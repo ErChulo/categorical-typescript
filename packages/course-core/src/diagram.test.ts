@@ -90,14 +90,14 @@ const erDiagram = {
       id: 'member',
       label: 'Member',
       attributes: [
-        { id: 'a1', name: 'memberId', key: true },
-        { id: 'a2', name: 'age', key: false },
+        { name: 'memberId', key: true },
+        { name: 'age', key: false },
       ],
     },
     {
       id: 'plan',
       label: 'Plan',
-      attributes: [{ id: 'a3', name: 'planId', key: true }],
+      attributes: [{ name: 'planId', key: true }],
     },
   ],
   relationships: [

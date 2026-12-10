@@ -14,7 +14,10 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   type mismatch, an implicit merge, an implicit copy, a crossing with no braiding, a port with no
   wire, an entity with no key, an unreachable state, a missing initial state and an image that
   moves an endpoint. `diagram.test.ts` holds 36 positive and negative fixtures, including a JSON
-  round trip and a layout move that changes nothing. G24.03 is `PASS`; R-L03 is met.
+  round trip and a layout move that changes nothing. G24.03 is `PASS`; R-L03 is met. The module is
+  a subpath export, `@ct/course-core/diagram`, so the app bundle does not carry it: it stayed at
+  446.93 kB. A graph and a commutative diagram share one schema factory, the functor reuses it for
+  both ends, and an entity attribute has a name instead of a name and an unused id.
 - The AMD-004 and AMD-005 amendments, and the registry around them. `docs/amendments/AMD-004.md`
   adds visual-first modeling and gate G24; `docs/amendments/AMD-005.md` adds syntax highlighting and
   gate G25. `docs/REQUIREMENTS.md` gains sections L and M (R-L01 to R-L14, R-M01 to R-M08),

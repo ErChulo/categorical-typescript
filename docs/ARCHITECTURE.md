@@ -39,7 +39,8 @@ passed in as an argument. This keeps the rules testable in Node and reusable by 
   graph, commutative diagram, string diagram, entity relationship, state machine and functor.
   Layout is optional and separate. `validateDiagram` returns path, code and message for each
   defect, and never infers equality from geometry. Six model kinds exist; natural transformation
-  and adjunction arrive with M24 and M30.
+  and adjunction arrive with M24 and M30. The shell imports it from `@ct/course-core/diagram`, not
+  from the package root, so the IR stays out of the app bundle until a screen uses it.
 
 ## Lesson content
 

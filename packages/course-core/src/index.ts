@@ -1,6 +1,5 @@
 export * from './content.ts';
 export * from './curriculum.ts';
-export * from './diagram.ts';
 export * from './grading.ts';
 export * from './progress.ts';
 export * from './schema.ts';

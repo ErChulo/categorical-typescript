@@ -3,64 +3,33 @@
  *
  * One source of truth for every visual model (ADR 0008). The document is a versioned,
  * discriminated union: a directed graph is not a string diagram, and neither is a state machine
- * with a flag. Layout lives in its own optional branch, so moving a box cannot change what the
- * diagram means.
+ * with a flag. Layout lives in its own optional branch, so moving a box cannot change meaning.
  *
- * This module validates shape and the semantic rules of AMD-004 §4:
+ * The checks follow AMD-004 §4: equality is a stated equation between parallel paths, never
+ * geometry; a wire joins one output port to one input port of the same type; a merge, a copy or a
+ * crossing needs an explicit structure; a state machine needs a real initial state and every state
+ * must be reachable; a functor must map every element and preserve endpoints.
  *
- * - a graph is not a category, so equality is an equation, never geometry;
- * - two paths are equal only when the equation is stated, and only when they are parallel;
- * - a string-diagram wire joins one output port to one input port of the same type;
- * - a merge or a copy needs an explicit morphism, so it is an error on a port;
- * - a crossing needs a declared braiding or symmetry;
- * - a state machine needs an initial state and every state must be reachable.
- *
- * Functors cover objects and arrows and must preserve endpoints. Natural-transformation and
- * adjunction documents arrive with modules M24 and M30; the union grows, it is not reshaped.
+ * This module is exported as `@ct/course-core/diagram`, not from the package root, so the app does
+ * not carry the IR until a screen uses it. Natural-transformation and adjunction documents arrive
+ * with M24 and M30.
  */
 
 import { z } from 'zod';
 
 export const DIAGRAM_SCHEMA_VERSION = 1;
 
-export const DIAGRAM_KINDS = [
-  'directed-graph',
-  'commutative-diagram',
-  'string-diagram',
-  'entity-relationship',
-  'state-machine',
-  'functor',
-] as const;
-
-export type DiagramKind = (typeof DIAGRAM_KINDS)[number];
-
 const nonBlank = z.string().min(1).regex(/\S/, 'Needs a visible character, not only spaces.');
 const label = nonBlank.max(120);
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, 'Use lower case letters, digits and hyphens.');
 const typeName = nonBlank.max(120);
 
-const graphObjectSchema = z
-  .object({
-    /** Stable id. A learner never sees it, a test and an export depend on it. */
-    id,
-    /** The type or object the node stands for, for example `Eligibility`. */
-    label,
-  })
-  .strict();
-
-const arrowSchema = z
-  .object({
-    id,
-    label,
-    from: id,
-    to: id,
-  })
-  .strict();
-
+const graphObjectSchema = z.object({ id, label }).strict();
+const arrowSchema = z.object({ id, label, from: id, to: id }).strict();
 const equationSchema = z
   .object({
     id,
-    /** How a reader says the equation out loud. */
+    /** How a reader says the equation out loud. Required: an equality is stated, not implied. */
     statement: label,
     /** Arrow ids in composition order. */
     left: z.array(id).min(1),
@@ -68,75 +37,52 @@ const equationSchema = z
   })
   .strict();
 
-const layoutSchema = z
-  .object({
-    nodes: z
-      .array(z.object({ id, x: z.number(), y: z.number() }).strict())
-      .default([]),
-  })
-  .strict();
+const layout = {
+  /** Rendering data only. Coordinates never reach a semantic check. */
+  layout: z
+    .object({
+      nodes: z.array(z.object({ id, x: z.number(), y: z.number() }).strict()).default([]),
+    })
+    .strict()
+    .optional(),
+};
 
-const graphBody = {
+const graphContent = {
   objects: z.array(graphObjectSchema).min(1),
   arrows: z.array(arrowSchema).default([]),
   equations: z.array(equationSchema).default([]),
 };
 
-const layout = z.object({ layout: layoutSchema.optional() }).strict();
+const graphFieldsSchema = z.object(graphContent).strict();
 
-const graphDocumentSchema = z
-  .object({
-    schemaVersion: z.literal(DIAGRAM_SCHEMA_VERSION),
-    kind: z.literal('directed-graph'),
-    id,
-    title: label,
-    ...graphBody,
-    ...layout.shape,
-  })
-  .strict();
+/** A graph and a commutative diagram share one body; only the equation rule differs. */
+const graphDocument = (kind: 'directed-graph' | 'commutative-diagram') =>
+  z
+    .object({
+      schemaVersion: z.literal(DIAGRAM_SCHEMA_VERSION),
+      kind: z.literal(kind),
+      id,
+      title: label,
+      ...graphContent,
+      ...layout,
+    })
+    .strict();
 
-const commutativeDocumentSchema = z
-  .object({
-    schemaVersion: z.literal(DIAGRAM_SCHEMA_VERSION),
-    kind: z.literal('commutative-diagram'),
-    id,
-    title: label,
-    ...graphBody,
-    ...layout.shape,
-  })
-  .strict();
-
-const portSchema = z
-  .object({
-    id,
-    label,
-    type: typeName,
-  })
-  .strict();
+const portSchema = z.object({ id, label, type: typeName }).strict();
 
 const boxSchema = z
   .object({
     id,
     label,
-    /** Ordered: the order is the tensor factor order of the box. */
+    /** Ordered: the order is the box's tensor factor order. */
     inputs: z.array(portSchema).default([]),
     outputs: z.array(portSchema).default([]),
   })
   .strict();
 
 const endpointSchema = z.object({ box: id, port: id }).strict();
-
-const wireSchema = z
-  .object({
-    id,
-    from: endpointSchema,
-    to: endpointSchema,
-  })
-  .strict();
-
-const crossingSchema = z
-  .object({ id, over: id, under: id })
-  .strict();
+const wireSchema = z.object({ id, from: endpointSchema, to: endpointSchema }).strict();
+const crossingSchema = z.object({ id, over: id, under: id }).strict();
 
 const stringDocumentSchema = z
   .object({
@@ -144,34 +90,23 @@ const stringDocumentSchema = z
     kind: z.literal('string-diagram'),
     id,
     title: label,
-    /** The declared monoidal structure. A crossing is legal only under a braiding. */
     structure: z
-      .object({
-        tensor: label,
-        braided: z.boolean(),
-        symmetric: z.boolean(),
-      })
+      .object({ tensor: label, braided: z.boolean(), symmetric: z.boolean() })
       .strict(),
     boxes: z.array(boxSchema).min(1),
     wires: z.array(wireSchema).default([]),
     crossings: z.array(crossingSchema).default([]),
-    ...layout.shape,
+    ...layout,
   })
   .strict();
 
-const attributeSchema = z.object({ id, name: label, key: z.boolean() }).strict();
-
 const entitySchema = z
-  .object({ id, label, attributes: z.array(attributeSchema).min(1) })
-  .strict();
-
-const relationshipSchema = z
   .object({
     id,
     label,
-    from: id,
-    to: id,
-    cardinality: z.enum(['1-1', '1-n', 'n-1', 'n-n']),
+    attributes: z
+      .array(z.object({ name: label, key: z.boolean() }).strict())
+      .min(1),
   })
   .strict();
 
@@ -182,14 +117,22 @@ const erDocumentSchema = z
     id,
     title: label,
     entities: z.array(entitySchema).min(1),
-    relationships: z.array(relationshipSchema).default([]),
-    ...layout.shape,
+    relationships: z
+      .array(
+        z
+          .object({
+            id,
+            label,
+            from: id,
+            to: id,
+            cardinality: z.enum(['1-1', '1-n', 'n-1', 'n-n']),
+          })
+          .strict(),
+      )
+      .default([]),
+    ...layout,
   })
   .strict();
-
-const stateSchema = z.object({ id, label }).strict();
-const eventSchema = z.object({ id, label }).strict();
-const transitionSchema = z.object({ id, from: id, event: id, to: id }).strict();
 
 const stateMachineSchema = z
   .object({
@@ -198,14 +141,14 @@ const stateMachineSchema = z
     id,
     title: label,
     initial: id,
-    states: z.array(stateSchema).min(1),
-    events: z.array(eventSchema),
-    transitions: z.array(transitionSchema).default([]),
-    ...layout.shape,
+    states: z.array(z.object({ id, label }).strict()).min(1),
+    events: z.array(z.object({ id, label }).strict()),
+    transitions: z
+      .array(z.object({ id, from: id, event: id, to: id }).strict())
+      .default([]),
+    ...layout,
   })
   .strict();
-
-const mappingSchema = z.object({ source: id, target: id }).strict();
 
 const functorDocumentSchema = z
   .object({
@@ -213,17 +156,17 @@ const functorDocumentSchema = z
     kind: z.literal('functor'),
     id,
     title: label,
-    source: z.object(graphBody).strict(),
-    target: z.object(graphBody).strict(),
-    onObjects: z.array(mappingSchema),
-    onArrows: z.array(mappingSchema),
-    ...layout.shape,
+    source: graphFieldsSchema,
+    target: graphFieldsSchema,
+    onObjects: z.array(z.object({ source: id, target: id }).strict()),
+    onArrows: z.array(z.object({ source: id, target: id }).strict()),
+    ...layout,
   })
   .strict();
 
 export const diagramDocumentSchema = z.discriminatedUnion('kind', [
-  graphDocumentSchema,
-  commutativeDocumentSchema,
+  graphDocument('directed-graph'),
+  graphDocument('commutative-diagram'),
   stringDocumentSchema,
   erDocumentSchema,
   stateMachineSchema,
@@ -231,14 +174,8 @@ export const diagramDocumentSchema = z.discriminatedUnion('kind', [
 ]);
 
 export type DiagramDocument = z.infer<typeof diagramDocumentSchema>;
-export type DiagramObject = z.infer<typeof graphObjectSchema>;
-export type DiagramArrow = z.infer<typeof arrowSchema>;
-export type DiagramEquation = z.infer<typeof equationSchema>;
-export type DiagramBox = z.infer<typeof boxSchema>;
-export type DiagramPort = z.infer<typeof portSchema>;
-export type DiagramWire = z.infer<typeof wireSchema>;
 
-export const DIAGRAM_ISSUE_CODES = [
+const ISSUE_CODES = [
   'SCHEMA',
   'DUPLICATE_ID',
   'UNKNOWN_REFERENCE',
@@ -257,7 +194,7 @@ export const DIAGRAM_ISSUE_CODES = [
   'ENDPOINT_NOT_PRESERVED',
 ] as const;
 
-export type DiagramIssueCode = (typeof DIAGRAM_ISSUE_CODES)[number];
+export type DiagramIssueCode = (typeof ISSUE_CODES)[number];
 
 export interface DiagramIssue {
   /** Where the problem is, for example `arrows[a2].to`. */
@@ -274,47 +211,38 @@ export type ParseDiagramResult =
 export function parseDiagramDocument(raw: unknown): ParseDiagramResult {
   const parsed = diagramDocumentSchema.safeParse(raw);
   if (!parsed.success) {
-    const issues = parsed.error.issues.map((issue) => ({
-      path: issue.path.length === 0 ? 'document' : issue.path.join('.'),
-      code: 'SCHEMA' as const,
-      message: issue.message,
-    }));
-    return { ok: false, issues };
+    return {
+      ok: false,
+      issues: parsed.error.issues.map((issue) => ({
+        path: issue.path.length === 0 ? 'document' : issue.path.join('.'),
+        code: 'SCHEMA',
+        message: issue.message,
+      })),
+    };
   }
   return { ok: true, document: parsed.data };
 }
 
-const unique = <T>(list: readonly T[], keyOf: (item: T) => string, where: (item: T) => string) => {
+type GraphBody = z.infer<typeof graphFieldsSchema>;
+
+function duplicateIds<T>(list: readonly T[], keyOf: (item: T) => string, at: (item: T) => string) {
   const issues: DiagramIssue[] = [];
   const seen = new Set<string>();
   for (const item of list) {
     const key = keyOf(item);
     if (seen.has(key)) {
-      issues.push({
-        path: where(item),
-        code: 'DUPLICATE_ID',
-        message: `Id ${key} is used twice.`,
-      });
+      issues.push({ path: at(item), code: 'DUPLICATE_ID', message: `Id ${key} is used twice.` });
     }
     seen.add(key);
   }
   return issues;
-};
-
-interface GraphCheck {
-  readonly issues: DiagramIssue[];
-  readonly objectIds: Set<string>;
-  readonly arrowById: Map<string, DiagramArrow>;
 }
 
-function checkGraph(
-  body: { objects: readonly DiagramObject[]; arrows: readonly DiagramArrow[]; equations: readonly DiagramEquation[] },
-  prefix: string,
-): GraphCheck {
+function checkGraph(body: GraphBody, prefix: string): DiagramIssue[] {
   const issues: DiagramIssue[] = [
-    ...unique(body.objects, (item) => item.id, (item) => `${prefix}objects[${item.id}]`),
-    ...unique(body.arrows, (item) => item.id, (item) => `${prefix}arrows[${item.id}]`),
-    ...unique(body.equations, (item) => item.id, (item) => `${prefix}equations[${item.id}]`),
+    ...duplicateIds(body.objects, (item) => item.id, (item) => `${prefix}objects[${item.id}]`),
+    ...duplicateIds(body.arrows, (item) => item.id, (item) => `${prefix}arrows[${item.id}]`),
+    ...duplicateIds(body.equations, (item) => item.id, (item) => `${prefix}equations[${item.id}]`),
   ];
 
   const objectIds = new Set(body.objects.map((item) => item.id));
@@ -333,35 +261,35 @@ function checkGraph(
   });
 
   body.equations.forEach((equation, index) => {
-    const sides = [equation.left, equation.right] as const;
     const ends: Array<{ start: string; end: string } | null> = [];
 
-    sides.forEach((side, sideIndex) => {
+    for (const [sideIndex, side] of [equation.left, equation.right].entries()) {
+      const sideName = sideIndex === 0 ? 'left' : 'right';
       const first = arrowById.get(side[0] ?? '');
       if (first === undefined) {
         issues.push({
-          path: `${prefix}equations[${index}].${sideIndex === 0 ? 'left' : 'right'}[0]`,
+          path: `${prefix}equations[${index}].${sideName}[0]`,
           code: 'UNKNOWN_REFERENCE',
           message: `Arrow ${side[0]} is not in the diagram.`,
         });
         ends.push(null);
-        return;
+        continue;
       }
       let previous = first;
       for (const [position, arrowId] of side.entries()) {
         const arrow = arrowById.get(arrowId);
         if (arrow === undefined) {
           issues.push({
-            path: `${prefix}equations[${index}].${sideIndex === 0 ? 'left' : 'right'}[${position}]`,
+            path: `${prefix}equations[${index}].${sideName}[${position}]`,
             code: 'UNKNOWN_REFERENCE',
             message: `Arrow ${arrowId} is not in the diagram.`,
           });
           ends.push(null);
-          return;
+          break;
         }
         if (previous !== arrow && previous.to !== arrow.from) {
           issues.push({
-            path: `${prefix}equations[${index}].${sideIndex === 0 ? 'left' : 'right'}[${position}]`,
+            path: `${prefix}equations[${index}].${sideName}[${position}]`,
             code: 'NOT_COMPOSABLE',
             message: `Arrow ${arrowId} does not start where ${previous.id} ends.`,
           });
@@ -369,28 +297,26 @@ function checkGraph(
         previous = arrow;
       }
       ends.push({ start: first.from, end: previous.to });
-    });
+    }
 
     const [left, right] = ends;
-    if (left !== null && left !== undefined && right !== null && right !== undefined) {
-      if (left.start !== right.start || left.end !== right.end) {
-        issues.push({
-          path: `${prefix}equations[${index}]`,
-          code: 'NOT_PARALLEL',
-          message: `The two paths do not have the same start and end, so they cannot be equal.`,
-        });
-      }
+    if (left != null && right != null && (left.start !== right.start || left.end !== right.end)) {
+      issues.push({
+        path: `${prefix}equations[${index}]`,
+        code: 'NOT_PARALLEL',
+        message: 'The two paths do not have the same start and end, so they cannot be equal.',
+      });
     }
   });
 
-  return { issues, objectIds, arrowById };
+  return issues;
 }
 
-function checkStringDiagram(document: Extract<DiagramDocument, { kind: 'string-diagram' }>): DiagramIssue[] {
+function checkStringDiagram(document: Extract<DiagramDocument, { kind: 'string-diagram' }>) {
   const issues: DiagramIssue[] = [
-    ...unique(document.boxes, (box) => box.id, (box) => `boxes[${box.id}]`),
-    ...unique(document.wires, (wire) => wire.id, (wire) => `wires[${wire.id}]`),
-    ...unique(document.crossings, (crossing) => crossing.id, (crossing) => `crossings[${crossing.id}]`),
+    ...duplicateIds(document.boxes, (box) => box.id, (box) => `boxes[${box.id}]`),
+    ...duplicateIds(document.wires, (wire) => wire.id, (wire) => `wires[${wire.id}]`),
+    ...duplicateIds(document.crossings, (crossing) => crossing.id, (crossing) => `crossings[${crossing.id}]`),
   ];
 
   if (document.structure.symmetric && !document.structure.braided) {
@@ -402,38 +328,30 @@ function checkStringDiagram(document: Extract<DiagramDocument, { kind: 'string-d
   }
 
   const boxes = new Map(document.boxes.map((box) => [box.id, box]));
-  const inputPorts = new Map<string, Set<string>>();
-  const outputPorts = new Map<string, Set<string>>();
+  const portType = new Map<string, string>();
   for (const box of document.boxes) {
     issues.push(
-      ...unique(box.inputs, (port) => port.id, (port) => `boxes[${box.id}].inputs[${port.id}]`),
-      ...unique(box.outputs, (port) => port.id, (port) => `boxes[${box.id}].outputs[${port.id}]`),
+      ...duplicateIds(box.inputs, (port) => port.id, (port) => `boxes[${box.id}].inputs[${port.id}]`),
+      ...duplicateIds(box.outputs, (port) => port.id, (port) => `boxes[${box.id}].outputs[${port.id}]`),
     );
-    inputPorts.set(box.id, new Set(box.inputs.map((port) => port.id)));
-    outputPorts.set(box.id, new Set(box.outputs.map((port) => port.id)));
-  }
-
-  const wireById = new Map(document.wires.map((wire) => [wire.id, wire]));
-  const inbound = new Map<string, number>();
-  const outbound = new Map<string, number>();
-  const portType = new Map<string, string>();
-
-  for (const box of document.boxes) {
     for (const port of box.inputs) portType.set(`${box.id}:in:${port.id}`, port.type);
     for (const port of box.outputs) portType.set(`${box.id}:out:${port.id}`, port.type);
   }
 
+  const inbound = new Map<string, number>();
+  const outbound = new Map<string, number>();
+
   document.wires.forEach((wire, index) => {
-    const sourceBox = boxes.get(wire.from.box);
-    const targetBox = boxes.get(wire.to.box);
-    if (sourceBox === undefined || !outputPorts.get(wire.from.box)?.has(wire.from.port)) {
+    const fromKey = `${wire.from.box}:out:${wire.from.port}`;
+    const toKey = `${wire.to.box}:in:${wire.to.port}`;
+    if (!boxes.has(wire.from.box) || !portType.has(fromKey)) {
       issues.push({
         path: `wires[${index}].from`,
         code: 'UNKNOWN_REFERENCE',
         message: `Output port ${wire.from.box}:${wire.from.port} does not exist.`,
       });
     }
-    if (targetBox === undefined || !inputPorts.get(wire.to.box)?.has(wire.to.port)) {
+    if (!boxes.has(wire.to.box) || !portType.has(toKey)) {
       issues.push({
         path: `wires[${index}].to`,
         code: 'UNKNOWN_REFERENCE',
@@ -441,8 +359,6 @@ function checkStringDiagram(document: Extract<DiagramDocument, { kind: 'string-d
       });
     }
 
-    const fromKey = `${wire.from.box}:out:${wire.from.port}`;
-    const toKey = `${wire.to.box}:in:${wire.to.port}`;
     const fromType = portType.get(fromKey);
     const toType = portType.get(toKey);
     if (fromType !== undefined && toType !== undefined && fromType !== toType) {
@@ -453,25 +369,23 @@ function checkStringDiagram(document: Extract<DiagramDocument, { kind: 'string-d
       });
     }
 
-    const inCount = (inbound.get(toKey) ?? 0) + 1;
-    inbound.set(toKey, inCount);
-    if (inCount === 2) {
+    if ((inbound.get(toKey) ?? 0) === 1) {
       issues.push({
         path: `wires[${index}].to`,
         code: 'IMPLICIT_MERGE',
         message: `Two wires end at ${wire.to.box}:${wire.to.port}. A merge needs an explicit box.`,
       });
     }
+    inbound.set(toKey, (inbound.get(toKey) ?? 0) + 1);
 
-    const outCount = (outbound.get(fromKey) ?? 0) + 1;
-    outbound.set(fromKey, outCount);
-    if (outCount === 2) {
+    if ((outbound.get(fromKey) ?? 0) === 1) {
       issues.push({
         path: `wires[${index}].from`,
         code: 'IMPLICIT_COPY',
         message: `One output feeds two wires from ${wire.from.box}:${wire.from.port}. A copy needs an explicit box.`,
       });
     }
+    outbound.set(fromKey, (outbound.get(fromKey) ?? 0) + 1);
   });
 
   for (const box of document.boxes) {
@@ -496,9 +410,10 @@ function checkStringDiagram(document: Extract<DiagramDocument, { kind: 'string-d
   }
 
   const braided = document.structure.braided || document.structure.symmetric;
+  const wireIds = new Set(document.wires.map((wire) => wire.id));
   document.crossings.forEach((crossing, index) => {
     for (const end of ['over', 'under'] as const) {
-      if (!wireById.has(crossing[end])) {
+      if (!wireIds.has(crossing[end])) {
         issues.push({
           path: `crossings[${index}].${end}`,
           code: 'UNKNOWN_REFERENCE',
@@ -518,12 +433,10 @@ function checkStringDiagram(document: Extract<DiagramDocument, { kind: 'string-d
   return issues;
 }
 
-function checkEntityRelationship(
-  document: Extract<DiagramDocument, { kind: 'entity-relationship' }>,
-): DiagramIssue[] {
+function checkEntityRelationship(document: Extract<DiagramDocument, { kind: 'entity-relationship' }>) {
   const issues: DiagramIssue[] = [
-    ...unique(document.entities, (entity) => entity.id, (entity) => `entities[${entity.id}]`),
-    ...unique(
+    ...duplicateIds(document.entities, (entity) => entity.id, (entity) => `entities[${entity.id}]`),
+    ...duplicateIds(
       document.relationships,
       (relationship) => relationship.id,
       (relationship) => `relationships[${relationship.id}]`,
@@ -533,13 +446,6 @@ function checkEntityRelationship(
   const entityIds = new Set(document.entities.map((entity) => entity.id));
 
   document.entities.forEach((entity, index) => {
-    issues.push(
-      ...unique(
-        entity.attributes,
-        (attribute) => attribute.id,
-        (attribute) => `entities[${index}].attributes[${attribute.id}]`,
-      ),
-    );
     const names = new Set<string>();
     for (const attribute of entity.attributes) {
       if (names.has(attribute.name)) {
@@ -575,13 +481,15 @@ function checkEntityRelationship(
   return issues;
 }
 
-function checkStateMachine(
-  document: Extract<DiagramDocument, { kind: 'state-machine' }>,
-): DiagramIssue[] {
+function checkStateMachine(document: Extract<DiagramDocument, { kind: 'state-machine' }>) {
   const issues: DiagramIssue[] = [
-    ...unique(document.states, (state) => state.id, (state) => `states[${state.id}]`),
-    ...unique(document.events, (event) => event.id, (event) => `events[${event.id}]`),
-    ...unique(document.transitions, (transition) => transition.id, (transition) => `transitions[${transition.id}]`),
+    ...duplicateIds(document.states, (state) => state.id, (state) => `states[${state.id}]`),
+    ...duplicateIds(document.events, (event) => event.id, (event) => `events[${event.id}]`),
+    ...duplicateIds(
+      document.transitions,
+      (transition) => transition.id,
+      (transition) => `transitions[${transition.id}]`,
+    ),
   ];
 
   const stateIds = new Set(document.states.map((state) => state.id));
@@ -620,10 +528,10 @@ function checkStateMachine(
     while (queue.length > 0) {
       const current = queue.shift() as string;
       for (const transition of document.transitions) {
-        if (transition.from === current && stateIds.has(transition.to) && !reached.has(transition.to)) {
-          reached.add(transition.to);
-          queue.push(transition.to);
-        }
+        if (transition.from !== current) continue;
+        if (!stateIds.has(transition.to) || reached.has(transition.to)) continue;
+        reached.add(transition.to);
+        queue.push(transition.to);
       }
     }
     document.states.forEach((state, index) => {
@@ -640,10 +548,11 @@ function checkStateMachine(
   return issues;
 }
 
-function checkFunctor(document: Extract<DiagramDocument, { kind: 'functor' }>): DiagramIssue[] {
-  const source = checkGraph(document.source, 'source.');
-  const target = checkGraph(document.target, 'target.');
-  const issues = [...source.issues, ...target.issues];
+function checkFunctor(document: Extract<DiagramDocument, { kind: 'functor' }>) {
+  const issues = [
+    ...checkGraph(document.source, 'source.'),
+    ...checkGraph(document.target, 'target.'),
+  ];
 
   const sourceObjects = new Set(document.source.objects.map((object) => object.id));
   const sourceArrows = new Map(document.source.arrows.map((arrow) => [arrow.id, arrow]));
@@ -723,9 +632,7 @@ function checkFunctor(document: Extract<DiagramDocument, { kind: 'functor' }>): 
     }
     const image = targetArrows.get(imageId);
     if (image === undefined) continue;
-    const expectedFrom = objectMap.get(arrow.from);
-    const expectedTo = objectMap.get(arrow.to);
-    if (image.from !== expectedFrom || image.to !== expectedTo) {
+    if (image.from !== objectMap.get(arrow.from) || image.to !== objectMap.get(arrow.to)) {
       issues.push({
         path: `onArrows[${arrowId}]`,
         code: 'ENDPOINT_NOT_PRESERVED',
@@ -742,7 +649,7 @@ export function validateDiagram(document: DiagramDocument): readonly DiagramIssu
   switch (document.kind) {
     case 'directed-graph':
     case 'commutative-diagram': {
-      const { issues } = checkGraph(document, '');
+      const issues = checkGraph(document, '');
       if (document.kind === 'directed-graph' && document.equations.length > 0) {
         issues.push({
           path: 'equations',
