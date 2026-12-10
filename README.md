@@ -36,6 +36,21 @@ npm run build          # hosted static build -> apps/web/dist
 npm run build:offline  # single self-contained HTML file -> apps/web/dist-offline
 ```
 
+## Hosted builds
+
+Vercel builds from `vercel.json`: `npm run build`, output `apps/web/dist`, and every path is
+rewritten to `index.html`. Import the repository at <https://vercel.com/new>; it needs no
+variables or keys.
+
+GitHub Pages serves the same files from the `gh-pages` branch at
+<https://erchulo.github.io/categorical-typescript/>. Rebuild that branch with:
+
+```bash
+npm run build -w @ct/web -- --base=/categorical-typescript/
+cp apps/web/dist/index.html apps/web/dist/404.html   # deep links keep working
+touch apps/web/dist/.nojekyll                        # Jekyll must not filter the assets
+```
+
 ## Layout
 
 ```

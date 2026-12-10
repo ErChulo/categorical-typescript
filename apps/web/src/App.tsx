@@ -89,11 +89,14 @@ function LangShell() {
   );
 }
 
-const Router = window.location.protocol === 'file:' ? HashRouter : BrowserRouter;
+const isFile = window.location.protocol === 'file:';
+const Router = isFile ? HashRouter : BrowserRouter;
+/** A site served from a subpath (GitHub Pages) needs the path on every route. */
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined;
 
 export function App() {
   return (
-    <Router>
+    <Router basename={isFile ? undefined : basename}>
       <Routes>
         <Route path="/" element={<RedirectToStoredLanguage />} />
         <Route path="/:lang/*" element={<LangShell />} />

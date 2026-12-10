@@ -19,6 +19,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
   const menuButton = useRef<HTMLButtonElement>(null);
+  const topbar = useRef<HTMLElement>(null);
 
   useEffect(() => {
     document.documentElement.dataset.theme = record.theme;
@@ -28,6 +29,23 @@ export function Layout({ children }: { children: ReactNode }) {
   useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
+
+  // The header can grow: pinned offsets follow its real height.
+  useEffect(() => {
+    const bar = topbar.current;
+    if (bar === null) return;
+    const root = document.documentElement;
+    const apply = (): void => {
+      root.style.setProperty('--header-h', `${Math.round(bar.getBoundingClientRect().height)}px`);
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(bar);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--header-h');
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -53,7 +71,7 @@ export function Layout({ children }: { children: ReactNode }) {
         {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
       </a>
 
-      <header className="topbar">
+      <header className="topbar" ref={topbar}>
         <button
           ref={menuButton}
           type="button"

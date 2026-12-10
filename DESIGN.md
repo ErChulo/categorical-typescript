@@ -92,6 +92,13 @@ Space and shape
 - Practice: each answer is a `<details>` whose summary is a disclosure, marked with the same
   CSS triangle as the lesson toggle. It is never a bare link.
 - Note: one muted line above the example rows, never a box.
+- Header: it wraps instead of clipping when the text gets large. The controls go down to
+  0.8rem type and 0.5rem side padding below 420px so that Spanish fits at 320px. Every pinned
+  offset (anchor scroll, the rail, the drawer) uses `--header-h`, which layout sets from the
+  measured bar height.
+- Focus ring: 2px accent on paper, 2px white on the blue field, because blue on blue is
+  invisible. Inside a clipping frame (the segmented switch, the drawer) the ring moves inward
+  with `outline-offset: -3px`; a pressed segment switches it to the dark blue.
 
 ## Motion
 
@@ -104,5 +111,6 @@ None by default. Reduced motion is respected. No entrance animation.
 - No cards for page structure. Rules, lists and tables carry the hierarchy.
 - No coloured left border above 1px except the active lesson in the rail, which is the
   reference's own convention.
-- Spanish must not clip at 390px. Both themes must meet 4.5:1 for body text and 3:1 for large
-  text.
+- No page may scroll sideways at 320px. Spanish must not clip at 320px, 390px or at 200%
+  zoom. A focused control must never lose its ring to a clipping parent or to the page edge.
+  Both themes must meet 4.5:1 for body text and 3:1 for large text.
