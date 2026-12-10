@@ -4,7 +4,7 @@ Baseline: AMD-005 revision 1.0, gate G25. This file records what exists, what is
 blocks each subgate. It claims no pass. The gate rows live in `docs/ACCEPTANCE-GATES.md`, and the
 requirements are R-M01 to R-M08 in `docs/REQUIREMENTS.md`.
 
-Inspected on 2026-12-10 at commit `38aff21`.
+Inspected on 2026-12-10 at commit `8fce8b4`.
 
 ## Summary
 

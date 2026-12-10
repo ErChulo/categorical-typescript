@@ -4,14 +4,15 @@ Baseline: AMD-004 revision 1.0, gate G24. This file records what exists, what is
 blocks each subgate. It claims no pass. The gate rows live in `docs/ACCEPTANCE-GATES.md`, and the
 requirements are R-L01 to R-L14 in `docs/REQUIREMENTS.md`.
 
-Inspected on 2026-12-10 at commit `38aff21`.
+Inspected on 2026-12-10 at commit `8fce8b4`.
 
 ## Summary
 
 - 43 course modules and 12 capstones are listed; 2 lessons are authored, both about the shell.
 - The requirements workbench stores two of seven stages: the requirement text and its annotations.
 - There is no diagram model, no diagram editor, no browser compiler and no browser test suite.
-- 2 of 14 subgates have any evidence: G24.13 (the four checks pass) and none else.
+- 1 of 14 subgates has evidence: G24.13, because the four checks pass. Every other subgate is
+  `NOT VERIFIED`.
 - Every approved decision is recorded: ADR 0008 (IR), 0009 (rendering), 0010 (generation limits),
   0012 (schema v3), 0013 (reassessment).
 
