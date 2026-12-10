@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * Source update report. Pure: the data comes in, the markdown goes out.
  *
@@ -7,66 +8,88 @@
  * TypeScript source record exists at all.
  *
  * It cannot fetch, compare or review anything. It writes no file and never claims a step is done.
+ *
+ * Plain JavaScript on purpose, with no import of its own: the maintenance script and the tests
+ * load this exact file, and Node needs no type-stripping flag for it. Type checking comes from
+ * the JSDoc types below and `checkJs`.
  */
 
-import { compareVersions } from './version.ts';
+/**
+ * @typedef {object} SourceUpdateFeature
+ * @property {string} id
+ * @property {string} feature
+ * @property {string} introducedIn
+ * @property {string | null} chapter
+ * @property {string} status
+ */
 
-export interface SourceUpdateFeature {
-  readonly id: string;
-  readonly feature: string;
-  readonly introducedIn: string;
-  readonly chapter: string | null;
-  readonly status: string;
+/**
+ * @typedef {object} SourceUpdateLesson
+ * @property {string} id
+ * @property {string} minimum
+ * @property {string[]} features
+ * @property {string} compatibility
+ */
+
+/**
+ * @typedef {object} SourceUpdateSource
+ * @property {string} id
+ * @property {string} title
+ * @property {string} publisher
+ * @property {string} version
+ * @property {string[]} concepts
+ */
+
+/**
+ * @typedef {object} SourceUpdateInput
+ * @property {string} currentVersion `version.json` `targetVersion`: the compiler the course teaches today.
+ * @property {string} nextVersion The stable release that triggered the report.
+ * @property {string} generatedAt ISO timestamp, passed in, so the output is reproducible.
+ * @property {SourceUpdateFeature[]} features
+ * @property {SourceUpdateLesson[]} lessons
+ * @property {SourceUpdateSource[]} sources
+ */
+
+/**
+ * @typedef {object} SourceUpdateReport
+ * @property {string} markdown The whole checklist, ready to write to `docs/version-reports/`.
+ * @property {boolean} isUpgrade True when `nextVersion` is newer than `currentVersion`.
+ * @property {string[]} affectedFeatures Feature ids that are new in this release, or already in use.
+ * @property {string[]} affectedLessons Lesson ids that use an affected feature.
+ * @property {string[]} typescriptSources Manifest records that hold TypeScript material.
+ * @property {boolean} needsCorpusRecord True when the manifest has no TypeScript record.
+ * @property {string[]} steps The ordered steps, one line each.
+ */
+
+/**
+ * Numeric semantic version comparison, the same rule as `compareVersions` in `version.ts`.
+ * Kept here so this module imports nothing: `version.ts` is TypeScript, and the script must load
+ * this file on Node without a flag. `sourceUpdate.test.ts` checks that both agree.
+ *
+ * @param {string} a
+ * @param {string} b
+ * @returns {number}
+ */
+function compareVersions(a, b) {
+  const left = a.split('.').map((part) => Number.parseInt(part, 10));
+  const right = b.split('.').map((part) => Number.parseInt(part, 10));
+  for (let index = 0; index < 3; index += 1) {
+    const x = Number.isFinite(left[index]) ? (left[index] ?? 0) : 0;
+    const y = Number.isFinite(right[index]) ? (right[index] ?? 0) : 0;
+    if (x !== y) return x < y ? -1 : 1;
+  }
+  return 0;
 }
 
-export interface SourceUpdateLesson {
-  readonly id: string;
-  readonly minimum: string;
-  readonly features: readonly string[];
-  readonly compatibility: string;
-}
-
-export interface SourceUpdateSource {
-  readonly id: string;
-  readonly title: string;
-  readonly publisher: string;
-  readonly version: string;
-  readonly concepts: readonly string[];
-}
-
-export interface SourceUpdateInput {
-  /** `version.json` `targetVersion`: the compiler the course teaches today. */
-  readonly currentVersion: string;
-  /** The stable release that triggered the report. */
-  readonly nextVersion: string;
-  /** ISO timestamp, passed in, so the output is reproducible. */
-  readonly generatedAt: string;
-  readonly features: readonly SourceUpdateFeature[];
-  readonly lessons: readonly SourceUpdateLesson[];
-  readonly sources: readonly SourceUpdateSource[];
-}
-
-export interface SourceUpdateReport {
-  /** The whole checklist, ready to write to `docs/version-reports/`. */
-  readonly markdown: string;
-  /** True when `nextVersion` is newer than `currentVersion`. */
-  readonly isUpgrade: boolean;
-  /** Feature ids that are new in this release, or already in use. */
-  readonly affectedFeatures: readonly string[];
-  /** Lesson ids that use an affected feature. */
-  readonly affectedLessons: readonly string[];
-  /** Manifest records that hold TypeScript material. */
-  readonly typescriptSources: readonly string[];
-  /** True when the manifest has no TypeScript record, so no corpus can be compared. */
-  readonly needsCorpusRecord: boolean;
-  /** The ordered steps, one line each. */
-  readonly steps: readonly string[];
-}
-
-/** The steps a maintainer must finish. None of them is done by this module. */
-export function sourceUpdateSteps(nextVersion: string): readonly string[] {
+/**
+ * The steps a maintainer must finish. None of them is done by this module.
+ *
+ * @param {string} nextVersion
+ * @returns {string[]}
+ */
+export function sourceUpdateSteps(nextVersion) {
   return [
-    `Record the evidence. Add the official release notes, each changed documentation page and the relevant official test file to \`sources/manifest.json\` as records with a snapshot, a SHA-256 and a licence notice, then run \`npm run sources:fetch -- --write\`.`,
+    'Record the evidence. Add the official release notes, each changed documentation page and the relevant official test file to `sources/manifest.json` as records with a snapshot, a SHA-256 and a licence notice, then run `npm run sources:fetch -- --write`.',
     'Compare the corpus. Read the new records against the old ones and list every claim that moved, changed or vanished.',
     'Identify the affected items. Start from the features and the lessons in this report, then add what the comparison found.',
     "Update both languages. English and Spanish text, the feature inventory, the compiler options and each lesson's `version.minimum`.",
@@ -77,10 +100,18 @@ export function sourceUpdateSteps(nextVersion: string): readonly string[] {
   ];
 }
 
-const isTypeScriptSource = (source: SourceUpdateSource): boolean =>
+/**
+ * @param {SourceUpdateSource} source
+ * @returns {boolean}
+ */
+const isTypeScriptSource = (source) =>
   /typescript/i.test(source.title) || /typescript/i.test(source.publisher);
 
-export function buildSourceUpdateReport(input: SourceUpdateInput): SourceUpdateReport {
+/**
+ * @param {SourceUpdateInput} input
+ * @returns {SourceUpdateReport}
+ */
+export function buildSourceUpdateReport(input) {
   const isUpgrade = compareVersions(input.nextVersion, input.currentVersion) > 0;
 
   const affectedFeatures = input.features
@@ -98,7 +129,8 @@ export function buildSourceUpdateReport(input: SourceUpdateInput): SourceUpdateR
   const needsCorpusRecord = typescriptSources.length === 0;
   const steps = sourceUpdateSteps(input.nextVersion);
 
-  const lines: string[] = [];
+  /** @type {string[]} */
+  const lines = [];
   lines.push(`# Source update for TypeScript ${input.nextVersion}`);
   lines.push('');
   lines.push(
@@ -163,7 +195,8 @@ export function buildSourceUpdateReport(input: SourceUpdateInput): SourceUpdateR
     );
   } else {
     for (const id of affectedLessons) {
-      const lesson = input.lessons.find((item) => item.id === id) as SourceUpdateLesson;
+      const lesson = input.lessons.find((item) => item.id === id);
+      if (!lesson) continue;
       lines.push(
         `- \`${id}\`: minimum ${lesson.minimum}, compatibility ${lesson.compatibility}, features ${lesson.features.join(', ')}`,
       );

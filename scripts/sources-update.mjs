@@ -13,11 +13,9 @@
  * Usage:
  *   npm run sources:update -- --version 7.1.0 [--note "why now"]
  *
- * This script imports the tested report builder from `packages/course-core/src/sourceUpdate.ts`.
- * Node.js strips the types on the fly. Node 22.11 to 22.17 need the `--experimental-strip-types`
- * flag for that, and Node 22.18 and newer strip by default; the npm script passes the flag, so
- * both work. Calling `node scripts/sources-update.mjs` by hand on the oldest supported Node fails
- * with ERR_UNKNOWN_FILE_EXTENSION.
+ * The report builder is `packages/course-core/src/sourceUpdate.js`: plain JavaScript, the same file
+ * the core tests load. Node 22.11 needs no flag for it, and `checkJs` type-checks it in
+ * `npm run typecheck`.
  */
 
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
@@ -63,7 +61,7 @@ if (!semver.test(requested ?? '')) {
   }
 
   const { buildSourceUpdateReport } = await import(
-    '../packages/course-core/src/sourceUpdate.ts'
+    '../packages/course-core/src/sourceUpdate.js'
   );
 
   const report = buildSourceUpdateReport({

@@ -64,11 +64,16 @@ jobs:
       - name: Install from the lockfile
         run: npm ci
 
-      # `engines` allows >=22.11.0. Node 22.11 to 22.17 need the strip-types flag to import the
-      # TypeScript report builder, so this job fails if the command stops working on that floor.
+      # `engines` allows >=22.11.0, so the maintenance command must run there. This job fails if the
+      # command needs a newer Node, a flag or a build step.
       - name: Write the source update report
         shell: bash
         run: |
+          # The shared module must stay plain JavaScript: no import, no re-export, no flag.
+          if grep -Eq '^\s*(import|export .* from)' packages/course-core/src/sourceUpdate.js; then
+            echo '::error title=Shared module imports something::packages/course-core/src/sourceUpdate.js must load on the oldest Node with no flag. Remove the import.'
+            exit 1
+          fi
           version=$(node -p "JSON.parse(require('fs').readFileSync('version.json', 'utf8')).targetVersion")
           npm run sources:update -- --version "$version"
           report="docs/version-reports/source-update-$version.md"

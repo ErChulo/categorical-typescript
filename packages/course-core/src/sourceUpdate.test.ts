@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import {
-  buildSourceUpdateReport,
-  sourceUpdateSteps,
-  type SourceUpdateInput,
-} from './sourceUpdate.ts';
+import { compareVersions } from './version.ts';
+import { buildSourceUpdateReport, sourceUpdateSteps } from './sourceUpdate.js';
+import type { SourceUpdateInput } from './sourceUpdate.js';
 
 const input: SourceUpdateInput = {
   currentVersion: '7.0.2',
@@ -39,6 +37,11 @@ describe('buildSourceUpdateReport', () => {
   it('does not call an older or equal release an upgrade', () => {
     expect(buildSourceUpdateReport({ ...input, nextVersion: '7.0.2' }).isUpgrade).toBe(false);
     expect(buildSourceUpdateReport({ ...input, nextVersion: '7.0.0' }).isUpgrade).toBe(false);
+  });
+
+  it('orders versions by number, not by text', () => {
+    expect(buildSourceUpdateReport({ ...input, nextVersion: '7.10.0' }).isUpgrade).toBe(true);
+    expect(buildSourceUpdateReport({ ...input, currentVersion: '7.10.0' }).isUpgrade).toBe(false);
   });
 
   it('lists a feature that is new in the release and a feature in use', () => {
@@ -102,5 +105,23 @@ describe('buildSourceUpdateReport', () => {
     const report = buildSourceUpdateReport(input);
     expect(report.markdown).toContain('# Source update for TypeScript 7.1.0');
     expect(report.markdown).toContain('2026-12-10T21:00:00.000Z');
+  });
+});
+
+describe('the shared module', () => {
+  it('orders versions the same way as compareVersions in version.ts', () => {
+    const pairs: Array<[string, string]> = [
+      ['7.0.2', '7.0.2'],
+      ['7.0.3', '7.0.2'],
+      ['7.0.2', '7.0.3'],
+      ['7.10.0', '7.9.3'],
+      ['7.9.3', '7.10.0'],
+      ['5.9', '5.9.0'],
+    ];
+    for (const [a, b] of pairs) {
+      const local = buildSourceUpdateReport({ ...input, currentVersion: b, nextVersion: a }).isUpgrade;
+      const shared = compareVersions(a, b) > 0;
+      expect(local).toBe(shared);
+    }
   });
 });
