@@ -30,8 +30,11 @@ compiler, the three exact pins, the application version or the ECMAScript target
 
 ## Freshness and status
 
-`freshnessDays` is 30. A maintainer runs the check at least once a month; CI will run it later
-(G21.11 is not built).
+`freshnessDays` is 30. A maintainer runs the check at least once a month. GitHub Actions runs it
+every Monday and on demand (`.github/workflows/typescript-monitor.yml`): the run summary shows the
+pinned and latest stable versions, and the run fails when a newer stable release exists or the
+lookup fails. A failed run is a signal, not a broken build, and nothing is published by the
+workflow. The first scheduled run has not happened yet, so the check still ran only by hand.
 
 The panel shows one of five phrases, in both languages, in this order of precedence:
 
@@ -95,7 +98,7 @@ planned.
 
 ## Not built
 
-- CI monitoring (G21.11) and the scheduled check.
+- A run record for the scheduled check (G21.11). The workflow exists in `.github/workflows/`, but the tree was committed without a push, so no run result exists yet.
 - The embedded compiler in the browser, so the three-way comparison of installed, embedded and
   curriculum versions (G21.04) is two-way today.
 - Playground export (G21.15).

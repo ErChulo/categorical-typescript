@@ -1,0 +1,59 @@
+name: TypeScript monitor
+
+# VER-010: a periodic schedule and manual invocation. The check compares the pinned
+# TypeScript version with the latest stable release on the npm registry and writes the
+# result to the run summary. It never publishes an upgrade: a newer release fails this
+# run, so maintainers get a red run and an annotation, then upgrade by hand.
+# A red run means an upgrade candidate exists, or the registry did not answer.
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  currency:
+    name: Pinned version against the npm registry
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install from the lockfile
+        run: npm ci
+
+      - name: Compare the pin with the latest stable release
+        shell: bash
+        run: |
+          status=0
+          npm run typescript:check > typescript-check.log 2>&1 || status=$?
+          cat typescript-check.log
+          {
+            echo '### TypeScript currency'
+            echo
+            echo '```'
+            cat typescript-check.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$status" -ne 0 ]; then
+            echo '::error title=Lookup failed::The npm registry did not answer, so currency is not verified. version.json is unchanged.'
+            exit "$status"
+          fi
+
+          if grep -Fq 'update available' typescript-check.log; then
+            echo '::warning title=TypeScript update available::Read the release notes, then run npm run typescript:upgrade -- <version> locally. Nothing is published automatically.'
+            exit 1
+          fi
+
+          echo 'The pinned version is current. No upgrade candidate.'
