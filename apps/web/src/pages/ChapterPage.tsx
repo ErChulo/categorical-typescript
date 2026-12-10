@@ -26,16 +26,35 @@ export function ChapterPage() {
     );
     if (nodes.length === 0) return;
 
+    let frame = 0;
+
     const update = () => {
       const line = window.innerHeight * 0.3;
       const next = [...nodes].reverse().find((node) => node.getBoundingClientRect().top <= line);
-      setActiveLesson(next?.dataset.lessonAnchor ?? nodes[0]?.dataset.lessonAnchor ?? null);
+      const firstOpen = nodes.find(
+        (node) => node instanceof HTMLDetailsElement && node.open,
+      );
+      setActiveLesson(next?.dataset.lessonAnchor ?? firstOpen?.dataset.lessonAnchor ?? null);
     };
 
-    const observer = new IntersectionObserver(update, { threshold: [0, 0.25, 0.5, 1] });
-    nodes.forEach((node) => observer.observe(node));
+    const schedule = () => {
+      if (frame !== 0) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        update();
+      });
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    nodes.forEach((node) => node.addEventListener('toggle', schedule));
     update();
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      nodes.forEach((node) => node.removeEventListener('toggle', schedule));
+      window.cancelAnimationFrame(frame);
+    };
   }, [moduleId]);
 
   const module = COURSE_MODULES.find((item) => item.id === moduleId);
