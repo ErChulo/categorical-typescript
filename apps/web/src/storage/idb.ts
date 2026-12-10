@@ -27,18 +27,46 @@ export interface Database {
   remove(store: StoreName, key: string): Promise<void>;
 }
 
+/**
+ * A blocked version upgrade can leave the open request waiting with no event at all, and the
+ * page then sits on its loading mark. Three seconds is enough for a small local database; after
+ * that the caller falls back to localStorage or memory (ADR 0006).
+ */
+export const OPEN_TIMEOUT_MS = 3000;
+
 function open(factory: IDBFactory): Promise<IDBDatabase> {
   return new Promise<IDBDatabase>((resolve, reject) => {
     const request = factory.open(DB_NAME, DB_VERSION);
+    let settled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const fail = (error: Error): void => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      reject(error);
+    };
+
+    timer = setTimeout(() => fail(new Error('The database did not open in time.')), OPEN_TIMEOUT_MS);
+
     request.onupgradeneeded = () => {
       const database = request.result;
       for (const store of STORES) {
         if (!database.objectStoreNames.contains(store)) database.createObjectStore(store);
       }
     };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new Error('The database did not open.'));
-    request.onblocked = () => reject(new Error('Another tab holds an older database version.'));
+    request.onsuccess = () => {
+      if (settled) {
+        // The page already fell back. Close this handle so it cannot block another tab.
+        request.result.close();
+        return;
+      }
+      settled = true;
+      clearTimeout(timer);
+      resolve(request.result);
+    };
+    request.onerror = () => fail(request.error ?? new Error('The database did not open.'));
+    request.onblocked = () => fail(new Error('Another tab holds an older database version.'));
   });
 }
 

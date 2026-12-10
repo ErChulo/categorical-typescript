@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   COURSE_REVISION,
   addAttempt,
@@ -12,7 +12,7 @@ import {
   createProgressStore,
   type StorageEnvironment,
 } from './progressStore.ts';
-import { PROGRESS_STORE } from './idb.ts';
+import { OPEN_TIMEOUT_MS, PROGRESS_STORE } from './idb.ts';
 import { fakeIndexedDb } from './fakeIndexedDb.ts';
 
 const NOW = '2026-12-10T09:00:00.000Z';
@@ -163,6 +163,26 @@ describe('progress storage', () => {
     expect(loaded.record).toBeNull();
     expect(loaded.warning).toContain('Stored progress was discarded.');
     expect(idb.entries(PROGRESS_STORE).get(STORAGE_KEY)).toBe('not json');
+  });
+
+  it('falls back when the database open never answers', async () => {
+    vi.useFakeTimers();
+    try {
+      const local = fakeLocal();
+      const loaded = createProgressStore({
+        idbFactory: fakeIndexedDb({ hangOpen: true }).factory,
+        local: local.storage,
+      }).load();
+
+      await vi.advanceTimersByTimeAsync(OPEN_TIMEOUT_MS);
+      const outcome = await loaded;
+
+      expect(outcome.kind).toBe('localstorage');
+      expect(outcome.durable).toBe(true);
+      expect(outcome.record).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('uses the last saved copy when the IndexedDB text fails its check', async () => {

@@ -25,11 +25,17 @@ version upgrades; the shell needs the record before it renders a page.
    run before React state exists: the `/` language redirect and the content error page. The mirror
    keeps their synchronous read correct. IndexedDB stays the source of truth.
 5. Export and import remain the durability guarantee.
+6. A database open that has not answered within 3 seconds is treated as blocked. The adapter
+   falls back as above, and a late success closes its handle so it cannot block another tab. A
+   live check found that an old tab holding the previous database version could leave the page on
+   its loading mark with no event at all.
 
 ## Consequences
 
 - A browser with no IndexedDB still keeps progress, and Settings names the store in use.
 - No new dependency: a short promise wrapper covers the part of the IndexedDB API the adapter uses.
-- Attempt history still lives only in memory. That is phase 6 (OI-026).
-- `progressStore.test.ts` covers the IndexedDB path, the migration, both fallbacks, the corrupted
-  record and the write order against a small in-memory IndexedDB stand-in.
+- Attempt history is stored in the same record (schema 2, ADR 0007).
+- `progressStore.test.ts` covers the IndexedDB path, the migration, both fallbacks, the open
+  timeout, the corrupted record and the write order against a small in-memory IndexedDB stand-in.
+- A stale tab can delay the first load by at most 3 seconds; it cannot hold the page on the loading
+  mark.

@@ -13,6 +13,9 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   list; a version 1 file migrates on load or import. A pass is labelled a practice pass and does
   not unlock a module, because every published item is a draft (R-J14). ADR 0007 records both
   rules.
+- A 3-second limit on opening the IndexedDB database. An old tab that holds the previous database
+  version can block the upgrade with no event at all, and the page then stayed on its loading mark.
+  The adapter now falls back to local storage, or to memory, and closes a late handle.
 - An on-screen rubric on the assessment page. A table gives the five parts one row each and the
   three marks one column each: 20 points for a complete answer, 10 for a partial one and 0 for no
   answer. The learner can read the criteria while marking. The engine does not read the rubric.

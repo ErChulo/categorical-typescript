@@ -38,7 +38,7 @@ export interface FakeIndexedDb {
   entries(store: string): Map<string, unknown>;
 }
 
-export function fakeIndexedDb(options: { failOpen?: boolean } = {}): FakeIndexedDb {
+export function fakeIndexedDb(options: { failOpen?: boolean; hangOpen?: boolean } = {}): FakeIndexedDb {
   const data = new Map<string, Map<string, unknown>>();
   let upgraded = false;
 
@@ -93,6 +93,8 @@ export function fakeIndexedDb(options: { failOpen?: boolean } = {}): FakeIndexed
     open() {
       const request = newRequest();
       request.result = database;
+      // A blocked upgrade can leave the request waiting with no event at all.
+      if (options.hangOpen === true) return request;
       queueMicrotask(() => {
         if (options.failOpen === true) {
           request.error = new Error('The database did not open.');
