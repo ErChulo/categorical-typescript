@@ -6,6 +6,11 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- IndexedDB progress storage. `apps/web/src/storage/progressStore.ts` opens the database when the
+  browser provides it, falls back to a write-probed `localStorage`, then to memory with a visible
+  warning. The first load copies a record left by the `localStorage` era, writes are serialized,
+  and Settings names the store in use. ADR 0006 records the decision; `progressStore.test.ts`
+  covers each path.
 - Assessment grading. `packages/course-core/src/grading.ts` applies the 90/100 pass mark, five
   20-point parts, zero critical errors and three retry variants. A part with no evidence cannot
   pass, and `markModulePassed` is the only path to PASSED: it needs complete lessons and a passed

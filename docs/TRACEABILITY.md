@@ -14,7 +14,8 @@ Requirement ID to source, code and check. Keep this file current when you change
 | R-C02 language keeps work | ADR 0002 | `apps/web/src/i18n/LanguageProvider.tsx` | Manual: switch language after marking a lesson |
 | R-C03, R-C04 theme and focus | `apps/web/src/styles.css` | same | Manual; contrast audit pending |
 | R-D01 versioned record | ADR 0003 | `packages/course-core/src/progress.ts` | `progress.test.ts` "rejects unknown schema version" |
-| R-D03 import validation | `apps/web/src/storage/exportImport.ts` | same | `exportImport.test.ts` corrupted input |
+| R-D03 import validation | `packages/course-core/src/schema.ts` | `apps/web/src/state/ProgressContext.tsx` | `progress.test.ts` corrupted input; `SettingsPage.tsx` shows the error |
+| R-D04 IndexedDB and fallback | ADR 0006 | `apps/web/src/storage/progressStore.ts` | `progressStore.test.ts` covers each backend and the migration |
 | R-D06 reset needs confirmation | `SettingsPage.tsx` | same | Manual |
 | R-E01, R-E02 gating | `packages/course-core/src/progress.ts` | same | `progress.test.ts` "locks a module until prerequisites pass" |
 | R-F01 hosted build | `vercel.json` | `apps/web/dist` | `npm run build` |

@@ -101,9 +101,11 @@ export const es: Dictionary = {
   'settings.resetNo': 'Cancelar',
   'settings.imported': 'Progreso importado.',
   'settings.exported': 'Archivo de progreso descargado.',
-  'settings.storageWarning':
-    'Este navegador rechazó el almacenamiento local. El progreso vive solo en memoria. Exporta antes de cerrar la página.',
-  'settings.storageOk': 'El almacenamiento local está disponible.',
+  'settings.storageIndexedDb': 'El progreso se guarda en este navegador (IndexedDB).',
+  'settings.storageLocal':
+    'IndexedDB no está disponible. El progreso se guarda en el almacenamiento local de este navegador.',
+  'settings.storageMemory':
+    'Este navegador rechazó el almacenamiento. El progreso vive solo en memoria. Exporta antes de cerrar la página.',
   'settings.revision': 'Revisión del curso',
   'settings.schema': 'Esquema de progreso',
 

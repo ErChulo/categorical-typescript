@@ -11,6 +11,7 @@ import {
 } from 'react-router-dom';
 import { I18nProvider, type Lang } from './i18n/index.tsx';
 import { ProgressProvider, useProgress } from './state/ProgressContext.tsx';
+import { loadProgress } from './storage/progressStore.ts';
 import { Layout } from './components/Layout.tsx';
 import { DashboardPage } from './pages/DashboardPage.tsx';
 import { CurriculumPage } from './pages/CurriculumPage.tsx';
@@ -35,17 +36,16 @@ function RedirectToStoredLanguage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    let lang: Lang = 'en';
-    try {
-      const raw = window.localStorage.getItem('ct.progress.v1');
-      if (raw !== null) {
-        const parsed = JSON.parse(raw) as { language?: unknown };
-        if (parsed.language === 'es') lang = 'es';
-      }
-    } catch {
-      lang = 'en';
-    }
-    navigate(`/${lang}/dashboard${location.search}`, { replace: true });
+    let cancelled = false;
+    // The record can live in IndexedDB, so the redirect waits for the store.
+    void loadProgress().then((outcome) => {
+      if (cancelled) return;
+      const lang: Lang = outcome.record?.language === 'es' ? 'es' : 'en';
+      navigate(`/${lang}/dashboard${location.search}`, { replace: true });
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [navigate, location.search]);
 
   return <p className="loading">…</p>;

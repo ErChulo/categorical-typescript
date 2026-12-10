@@ -1,6 +1,7 @@
 # Test plan
 
-Status: P2. Core rules, content schema and the import path have automated tests.
+Status: P2. Core rules, content schema, the import path and the storage adapter have automated
+tests.
 
 ## Automated (Vitest, Node)
 
@@ -9,7 +10,7 @@ Status: P2. Core rules, content schema and the import path have automated tests.
 | Curriculum data | `packages/course-core/src/curriculum.test.ts` | 43 modules, unique IDs, all 85 baseline IDs assigned, phases ordered |
 | Graph rules | `packages/course-core/src/validation.test.ts` | missing prerequisite rejected, cycle rejected, self-reference rejected, valid graph accepted |
 | Progress rules | `packages/course-core/src/progress.test.ts` | locked until prerequisites pass, no automatic pass, lesson completion recorded once, unknown module rejected, schema version checked, corrupted record rejected |
-| Import path | `apps/web/src/storage/exportImport.test.ts` | valid file accepted, unknown field rejected, wrong version rejected, oversize rejected |
+| Storage adapter | `apps/web/src/storage/progressStore.test.ts` | IndexedDB round trip, one-time `localStorage` migration, fallback to `localStorage`, fallback to memory, downgrade when IndexedDB will not open, corrupted record rejected and kept, mirror for the pre-React readers, clear, write order |
 | Content schema | `packages/course-core/src/content.test.ts` | version 1 accepted, wrong version rejected, missing Spanish rejected, unknown key rejected, authored mismatch and missing content reported |
 | Content files | `apps/web/src/content/content.test.ts` | every file parses, the set agrees with the curriculum, a broken file maps to its file and field, module 01 lessons 1.1 and 1.2 load |
 

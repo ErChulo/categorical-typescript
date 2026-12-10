@@ -7,7 +7,8 @@ import { VersionPanel } from '../components/VersionPanel.tsx';
 
 export function SettingsPage() {
   const { t, lang } = useI18n();
-  const { record, durable, exportFile, importText, reset, setLanguage, setTheme } = useProgress();
+  const { record, durable, storageKind, exportFile, importText, reset, setLanguage, setTheme } =
+    useProgress();
   const navigate = useNavigate();
   const fileInput = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -75,7 +76,9 @@ export function SettingsPage() {
         <h2>{t('settings.data')}</h2>
         <p className="muted">{t('settings.dataBody')}</p>
         <p className={`small ${durable ? 'muted' : 'warn-text'}`} role="status">
-          {durable ? t('settings.storageOk') : t('settings.storageWarning')}
+          {!durable
+            ? t('settings.storageMemory')
+            : t(storageKind === 'indexeddb' ? 'settings.storageIndexedDb' : 'settings.storageLocal')}
         </p>
 
         <div className="row-gap">

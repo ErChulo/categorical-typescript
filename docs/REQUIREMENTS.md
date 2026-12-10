@@ -49,7 +49,7 @@ Sections I, J and K below track them. Gate evidence is in `docs/ACCEPTANCE-GATES
 | R-D01 | Versioned progress record with course revision | §9 | MET: schema v1 with `courseRevision` |
 | R-D02 | Reload keeps state | §13 G12 | MET: verified in a browser session |
 | R-D03 | Export and import with schema validation, corrupted input rejected | §8, §13 G12 | MET: strict Zod parse, size bound |
-| R-D04 | IndexedDB with feature detection, manual JSON fallback | §7, §8 | NOT STARTED: `localStorage` only (OI-002) |
+| R-D04 | IndexedDB with feature detection, manual JSON fallback | §7, §8 | MET: `apps/web/src/storage/progressStore.ts` opens IndexedDB when it exists, falls back to a probed `localStorage` and then memory, copies an older `localStorage` record on first load, and keeps export/import as the manual fallback; `progressStore.test.ts` covers each path |
 | R-D05 | Language switch preserves identity and attempt history | §9 | MET: single record, language is a field |
 | R-D06 | Reset requires confirmation | §8 | MET: two-step confirm |
 

@@ -99,9 +99,11 @@ export const en = {
   'settings.resetNo': 'Cancel',
   'settings.imported': 'Progress imported.',
   'settings.exported': 'Progress file downloaded.',
-  'settings.storageWarning':
-    'This browser refused local storage. Progress lives in memory only. Export before you close the page.',
-  'settings.storageOk': 'Local storage is available.',
+  'settings.storageIndexedDb': 'Progress is saved in this browser (IndexedDB).',
+  'settings.storageLocal':
+    'IndexedDB is not available. Progress is saved in this browser\u2019s local storage.',
+  'settings.storageMemory':
+    'This browser refused storage. Progress lives in memory only. Export before you close the page.',
   'settings.revision': 'Course revision',
   'settings.schema': 'Progress schema',
 

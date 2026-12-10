@@ -69,7 +69,8 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
 
 ## Limits of this build
 
-- Progress is stored in `localStorage`. The IndexedDB adapter is not written yet (OI-002).
+- Progress is stored in IndexedDB, with `localStorage` and memory fallbacks. Export/import keeps it
+  portable. See ADR 0006.
 - The TypeScript laboratory, assessment screen and requirements workbench do not exist yet. The
   grading rules themselves are in `packages/course-core/src/grading.ts`.
 - Module 01 has two authored lessons (1.1 and 1.2). Lessons 1.3 to 1.6 are listed and marked as not authored. Lesson 1.3 is on hold until the provenance pipeline exists (OI-014).

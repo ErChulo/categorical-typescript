@@ -66,8 +66,11 @@ domain, source references, review state). The loader also checks the minimum ver
 3. A module with some lessons complete is `IN_PROGRESS`.
 4. Otherwise it is `AVAILABLE`.
 
-Progress never lowers a state. Storage failures fall back to an in-memory record and set a visible
-warning flag.
+Progress never lowers a state. Progress is read from IndexedDB when the browser provides it. The
+adapter probes `localStorage` with a real write, falls back to `localStorage`, and then to memory
+with a visible warning. The first load copies a record left by the `localStorage` era into
+IndexedDB. The record loads before the first save, writes are serialized, and every write mirrors
+the JSON into the old key for the two readers that run before React. See ADR 0006.
 
 ## Routing
 
@@ -81,5 +84,5 @@ This makes the offline single-file build work without a server.
 ## Not built yet
 
 TypeScript laboratory, diagram editor, assessment screen, requirements engine, prompt engine,
-execution sandbox, IndexedDB adapter. The grading rules exist in `packages/course-core/src/grading.ts`
+execution sandbox. The grading rules exist in `packages/course-core/src/grading.ts`
 (see `docs/GRADING.md`), but no screen runs them. See `docs/OPEN-ITEMS.md`.

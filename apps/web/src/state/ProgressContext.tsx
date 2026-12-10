@@ -20,11 +20,18 @@ import {
   type ProgressRecord,
   type Theme,
 } from '@ct/course-core';
-import { clearProgress, downloadProgress, loadProgress, saveProgress } from '../storage/progressStore.ts';
+import {
+  clearProgress,
+  downloadProgress,
+  loadProgress,
+  saveProgress,
+  type StorageKind,
+} from '../storage/progressStore.ts';
 
 interface ProgressApi {
   readonly record: ProgressRecord;
   readonly durable: boolean;
+  readonly storageKind: StorageKind;
   readonly warning: string | null;
   readonly notice: string | null;
   markLesson: (moduleId: string, lessonId: string) => void;
@@ -53,17 +60,43 @@ export function ProgressProvider({
   initialTheme: Theme;
   children: ReactNode;
 }) {
-  const [loaded] = useState(() => loadProgress());
+  const [ready, setReady] = useState(false);
   const [record, setRecord] = useState<ProgressRecord>(
-    () => loaded.record ?? freshRecord(initialLanguage, initialTheme),
+    () => freshRecord(initialLanguage, initialTheme),
   );
-  const [durable, setDurable] = useState<boolean>(loaded.durable);
-  const [warning] = useState<string | null>(loaded.warning);
+  const [durable, setDurable] = useState(true);
+  const [storageKind, setStorageKind] = useState<StorageKind>('memory');
+  const [warning, setWarning] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
-    setDurable(saveProgress(record));
-  }, [record]);
+    let cancelled = false;
+    void loadProgress().then((outcome) => {
+      if (cancelled) return;
+      if (outcome.record !== null) setRecord(outcome.record);
+      setDurable(outcome.durable);
+      setStorageKind(outcome.kind);
+      setWarning(outcome.warning);
+      setReady(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Load first, then save. A save before the load finishes would replace stored progress.
+  useEffect(() => {
+    if (!ready) return;
+    let cancelled = false;
+    void saveProgress(record).then((outcome) => {
+      if (cancelled) return;
+      setStorageKind(outcome.kind);
+      setDurable(outcome.ok && outcome.kind !== 'memory');
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [ready, record]);
 
   const markLesson = useCallback((moduleId: string, lessonId: string) => {
     const module = COURSE_MODULES.find((item) => item.id === moduleId);
@@ -83,7 +116,7 @@ export function ProgressProvider({
   }, []);
 
   const reset = useCallback(() => {
-    clearProgress();
+    void clearProgress();
     setRecord((current) => resetLessonProgress(current, now()));
     setNotice(null);
   }, []);
@@ -105,6 +138,7 @@ export function ProgressProvider({
     () => ({
       record,
       durable,
+      storageKind,
       warning,
       notice,
       markLesson,
@@ -115,8 +149,23 @@ export function ProgressProvider({
       importText,
       clearNotice,
     }),
-    [record, durable, warning, notice, markLesson, changeLanguage, changeTheme, reset, exportFile, importText, clearNotice],
+    [
+      record,
+      durable,
+      storageKind,
+      warning,
+      notice,
+      markLesson,
+      changeLanguage,
+      changeTheme,
+      reset,
+      exportFile,
+      importText,
+      clearNotice,
+    ],
   );
+
+  if (!ready) return <p className="loading">…</p>;
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }

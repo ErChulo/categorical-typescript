@@ -1,7 +1,8 @@
 # ADR 0003 — Storage behind an adapter, `localStorage` first
 
 Date: 2026-12-09
-Status: Accepted (temporary)
+Status: Accepted (temporary). Superseded in part by ADR 0006: IndexedDB is now the primary store,
+and `localStorage` is the fallback and the mirror.
 
 ## Context
 

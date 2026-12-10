@@ -5,7 +5,6 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | ID | Item | Why it matters | Blocked by |
 |---|---|---|---|
 | OI-001 | Verbatim owner specification is not in `docs/spec/` yet | Gate G20 needs a versioned copy; requirement IDs cite it | Owner to drop the file in; hash goes in `docs/REQUIREMENTS.md` |
-| OI-002 | IndexedDB adapter missing; `localStorage` only | Spec §7 prefers IndexedDB with feature detection | — |
 | OI-003 | Content for modules 02 to 43 and the 12 capstones | Gate G03 needs no placeholders | Chapter template review (OI-004); provenance pipeline (OI-019) |
 | OI-004 | Chapter template is applied to two lessons only | Every later chapter copies it; a defect multiplies | Editorial review; content now checked by schema v1 |
 | OI-006 | TypeScript laboratory, compiler diagnostics in the browser | Gates G09, G10; G22.06, G22.07 and G23.08 need it | Bundle-size measurement |
@@ -27,6 +26,7 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 
 | ID | Item | Closed | Evidence |
 |---|---|---|---|
+| OI-002 | IndexedDB adapter missing; `localStorage` only | 2026-12-10 | `apps/web/src/storage/progressStore.ts` with ADR 0006; IndexedDB primary, probed `localStorage` fallback, memory last, one-time migration; `progressStore.test.ts` |
 | OI-015 | Version manifest and compiler consistency check | 2026-12-10 | `version.json`, `scripts/verify-version.mjs`, run by every build. The embedded compiler is still open as OI-006 |
 | OI-016 | Version panel and bilingual version status | 2026-12-10 | `apps/web/src/components/VersionPanel.tsx`, footer line in `Layout.tsx`, five phrases in both dictionaries |
 | OI-024 | TypeScript upgrade from 5.9.3 to 7.0.2 | 2026-12-10 | `npm run typescript:upgrade -- 7.0.2`; all checks passed; `docs/version-reports/typescript-7.0.2.md` |
