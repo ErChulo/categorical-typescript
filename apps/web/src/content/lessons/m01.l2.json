@@ -20,8 +20,8 @@
       "es": "Borrar un archivo o una carpeta solo después de listarla."
     },
     {
-      "en": "Read the first lines and the size of a file without an editor.",
-      "es": "Leer las primeras líneas y el tamaño de un archivo sin editor."
+      "en": "Read the first lines of a file and count its lines without an editor.",
+      "es": "Leer las primeras líneas de un archivo y contar sus líneas sin editor."
     }
   ],
   "sections": [
@@ -52,8 +52,8 @@
           "es": "cp archivo destino copia. El original queda. cp -r copia una carpeta y todo su contenido. Sin -r, una carpeta es un error."
         },
         {
-          "en": "mv file target moves. On the same disk it is a rename, so it is fast and the data is not copied. mv data/ archive/ puts the folder inside archive. mv data/ archive moves it and gives it the new name archive.",
-          "es": "mv archivo destino mueve. En el mismo disco es un renombrado, así que es rápido y los datos no se copian. mv data/ archive/ pone la carpeta dentro de archive. mv data/ archive la mueve y le pone el nombre archive."
+          "en": "mv file target moves. On the same disk it is a rename, so it is fast and the data is not copied. mv data/ archive/ puts the folder inside archive. mv data/ archive gives the folder the new name archive, but only when archive does not exist yet.",
+          "es": "mv archivo destino mueve. En el mismo disco es un renombrado, así que es rápido y los datos no se copian. mv data/ archive/ pone la carpeta dentro de archive. mv data/ archive le pone el nombre archive a la carpeta, pero solo si archive aún no existe."
         },
         {
           "en": "cp and mv overwrite an existing target with no question. Use cp -i or mv -i when the target may exist.",
@@ -90,18 +90,14 @@
         {
           "en": "wc -l counts lines, which is also a quick count of records in a text file. With a pipe, the count comes from another command: head -n 3 log.txt | wc -l prints 3.",
           "es": "wc -l cuenta líneas, y eso también es un conteo rápido de registros en un archivo de texto. Con una tubería, el conteo viene de otro comando: head -n 3 log.txt | wc -l muestra 3."
-        },
-        {
-          "en": "A file that starts with a dot is hidden from a plain ls. ls -a shows it. Do not rename a hidden file unless you know which program reads it.",
-          "es": "Un archivo que empieza por punto queda oculto para un ls simple. ls -a lo muestra. No renombres un archivo oculto sin saber qué programa lo lee."
         }
       ]
     }
   ],
   "example": {
     "intro": {
-      "en": "Build a small folder tree, change it, read it, then remove it. Every command acts on the folder you are in, so run pwd first.",
-      "es": "Construye un árbol pequeño de carpetas, cámbialo, léelo y luego bórralo. Cada comando actúa en la carpeta donde estás, así que ejecuta pwd primero."
+      "en": "Build a small folder tree, change it, read it, then delete one folder. Every command acts on the folder you are in, so check where you are with pwd first.",
+      "es": "Construye un árbol pequeño de carpetas, cámbialo, léelo y luego borra una carpeta. Cada comando actúa en la carpeta donde estás, así que comprueba con pwd dónde estás primero."
     },
     "steps": [
       {
@@ -135,8 +131,8 @@
       {
         "command": "echo 'first line' > plan.txt && echo 'second line' >> plan.txt",
         "comment": {
-          "en": "One > replaces the content, two >> add a line.",
-          "es": "Un > reemplaza el contenido, dos >> agregan una línea."
+          "en": "The first > replaces the content. The >> adds one line.",
+          "es": "El primer > reemplaza el contenido. El >> agrega una línea."
         }
       },
       {
@@ -163,12 +159,12 @@
     ],
     "notes": [
       {
-                  "en": "A path that ends with / names a folder, and so does a path that already exists. cp plan.txt notes/ and cp plan.txt notes both copy the file into the folder. To copy with a new name, write the full path: cp plan.txt notes/plan-copy.txt.",
+        "en": "A path that ends with / names a folder, and so does a path that already exists. cp plan.txt notes/ and cp plan.txt notes both copy the file into the folder. To copy with a new name, write the full path: cp plan.txt notes/plan-copy.txt.",
           "es": "Una ruta que termina en / nombra una carpeta, y una ruta que ya existe también. cp plan.txt notes/ y cp plan.txt notes copian el archivo dentro de la carpeta. Para copiarlo con otro nombre, escribe la ruta completa: cp plan.txt notes/plan-copy.txt."
       },
       {
-        "en": "PowerShell uses New-Item -ItemType Directory, New-Item -ItemType File, Copy-Item, Move-Item, Remove-Item and Get-Content. Get-ChildItem -Force shows the hidden names.",
-        "es": "PowerShell usa New-Item -ItemType Directory, New-Item -ItemType File, Copy-Item, Move-Item, Remove-Item y Get-Content. Get-ChildItem -Force muestra los nombres ocultos."
+        "en": "PowerShell uses New-Item -ItemType Directory, New-Item -ItemType File, Copy-Item, Move-Item, Remove-Item and Get-Content for the same jobs.",
+        "es": "PowerShell usa New-Item -ItemType Directory, New-Item -ItemType File, Copy-Item, Move-Item, Remove-Item y Get-Content para las mismas tareas."
       }
     ]
   },

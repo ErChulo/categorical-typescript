@@ -23,8 +23,7 @@ export const es: Dictionary = {
   'status.PASSED': 'Aprobado',
 
   'dash.title': 'Panel',
-  'dash.lead':
-    'Esta es la estructura del curso. Contiene el mapa curricular, el lector de capítulos y tu progreso. Por ahora hay dos lecciones escritas.',
+  'dash.lead': 'Esta es la estructura del curso. Contiene el mapa curricular, el lector de capítulos y tu progreso.',
   'dash.progress': 'Módulos aprobados',
   'dash.progressValue': '{passed} de {total}',
   'dash.continue': 'Continúa donde lo dejaste',
@@ -46,7 +45,6 @@ export const es: Dictionary = {
   'curriculum.emptyLessons': 'Contenido de lecciones aún no escrito.',
 
   'chapter.objectives': 'Objetivos de aprendizaje',
-  'chapter.theory': 'Teoría',
   'chapter.example': 'Ejemplo resuelto',
   'chapter.practice': 'Práctica (sin nota)',
   'chapter.showAnswer': 'Ver respuesta',
@@ -59,7 +57,6 @@ export const es: Dictionary = {
   'chapter.terminalNote':
     'Los comandos siguientes se ejecutan en tu propia terminal. Esta página no los ejecuta ni muestra salida real.',
   'chapter.prereqLocked': 'Este módulo está bloqueado. Aprueba {module} primero.',
-  'chapter.nextLesson': 'Lección siguiente',
 
   'workbench.title': 'Mesa de requisitos',
   'workbench.lead':

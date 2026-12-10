@@ -21,8 +21,7 @@ export const en = {
   'status.PASSED': 'Passed',
 
   'dash.title': 'Dashboard',
-  'dash.lead':
-    'This is the course shell. It holds the curriculum map, the chapter reader and your progress. Two lessons are written so far.',
+  'dash.lead': 'This is the course shell. It holds the curriculum map, the chapter reader and your progress.',
   'dash.progress': 'Modules passed',
   'dash.progressValue': '{passed} of {total}',
   'dash.continue': 'Continue where you stopped',
@@ -44,7 +43,6 @@ export const en = {
   'curriculum.emptyLessons': 'Lesson content not written yet.',
 
   'chapter.objectives': 'Learning objectives',
-  'chapter.theory': 'Theory',
   'chapter.example': 'Worked example',
   'chapter.practice': 'Practice (ungraded)',
   'chapter.showAnswer': 'Show answer',
@@ -57,7 +55,6 @@ export const en = {
   'chapter.terminalNote':
     'The commands below run in your own terminal. This page does not run them and does not show real output.',
   'chapter.prereqLocked': 'This module is locked. Pass {module} first.',
-  'chapter.nextLesson': 'Next lesson',
 
   'workbench.title': 'Requirements workbench',
   'workbench.lead':

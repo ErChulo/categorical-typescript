@@ -109,7 +109,7 @@ export function ChapterPage() {
                   <h2 id={`heading-${content.id}`}>
                     <span className="mono muted">{content.id}</span> {pick(content.title)}
                   </h2>
-                  <h3 className="section-title">{t('chapter.objectives')}</h3>
+                  <h3 className="section-heading">{t('chapter.objectives')}</h3>
                   <ul>
                     {content.objectives.map((objective, index) => (
                       <li key={index}>{pick(objective)}</li>
@@ -140,11 +140,13 @@ export function ChapterPage() {
                       </li>
                     ))}
                   </ol>
-                  <ul>
-                    {content.example.notes.map((note, index) => (
-                      <li key={index}>{pick(note)}</li>
-                    ))}
-                  </ul>
+                  {content.example.notes.length > 0 && (
+                    <ul>
+                      {content.example.notes.map((note, index) => (
+                        <li key={index}>{pick(note)}</li>
+                      ))}
+                    </ul>
+                  )}
                 </section>
 
                 <section className="panel">
