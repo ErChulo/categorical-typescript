@@ -6,6 +6,11 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- A provenance pipeline. `sources/manifest.json` records 16 GNU manual sections with publisher,
+  edition, retrieval date, archive revision, SHA-256, licence and a short excerpt; the retrieved
+  HTML is stored under `sources/snapshots/`. Lessons 1.1 and 1.2 cite 19 of those sections, and
+  `npm run validate:provenance` fails a build on a dangling id, a wrong locator or a changed
+  snapshot. `npm run sources:fetch` re-hashes the corpus.
 - Lesson schema v2. Every lesson file now declares its prerequisites, its compiler and runtime
   metadata (exact minimum, feature ids, options, compatibility, deprecations) and a provenance
   record (exercise class, origin, domain, source references, review state). A verified item

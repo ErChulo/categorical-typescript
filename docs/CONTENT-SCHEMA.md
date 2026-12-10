@@ -87,6 +87,10 @@ Phase 3 adds the source manifest and the references.
 The web loader passes the target version and the feature ids from `version.json` and the inventory.
 `npm run validate:content` runs the same checks. A mismatch fails the build.
 
+`npm run validate:provenance` resolves every `provenance.sourceRefs` entry against
+`sources/manifest.json`: the id must exist and the locator must be the source's section, anchor or
+URL. It runs before every build. See `docs/PROVENANCE.md`.
+
 ## Checks
 
 ```bash

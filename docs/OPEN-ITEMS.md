@@ -14,14 +14,12 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-008 | Diagram engine and categorical editor | Gate G08 | Typed IR design |
 | OI-009 | Requirements workbench is a page stub | Gate G13 | IR from OI-008 |
 | OI-010 | Contrast and screen-reader audit | Gate G18 | — |
-| OI-011 | Official reference matrix with versions and dates | Spec §4; replaced by the source manifest (OI-018) | — |
 | OI-012 | Audit handoff `docs/AUDIT-HANDOFF.md` | Gate G20 | Nothing to hand off until more exists |
 | OI-013 | Lesson content is bundled in the app; size not measured at full course size | 43 modules of JSON can push the offline single file past the budget | Content volume from OI-003 |
 | OI-014 | Lesson 1.3 and later content is on hold | AMD-002 forbids content without provenance. Writing first means rewriting or quarantining later | Provenance pipeline (OI-019) |
-| OI-018 | No source manifest, acquisition script or local snapshots | G22.01, G22.02, G22.11; nothing can be cited | — |
-| OI-019 | No provenance validation command and no CI gate | G22.03, G23.01; a missing citation cannot fail the build | OI-018 |
 | OI-020 | No Sources panel and no offline source index | G22.10; the learner cannot see where a claim comes from | OI-018 |
-| OI-021 | No exercise classification map or inventory | G23.01, G23.06; mixed modules are unclassified | OI-018 |
+| OI-021 | No exercise classification map or inventory | G23.01, G23.06; mixed modules are unclassified | Exercise inventory pass |
+| OI-025 | The PowerShell equivalents in lessons 1.1 and 1.2 have no source record, and no lesson has an editorial review | G23.03, G22.08; a named command without a citation is unverified | Editorial pass |
 | OI-022 | Two modules do not fit a single class: M05 (JavaScript runtime) and M33 to M37 (requirements method) | AMD-003 has four classes; a wrong default becomes wrong provenance | Owner decision, or a written policy choice |
 | OI-023 | No CI workflows at all | G21.11, G22.12, G23.08; nothing runs on a schedule or on push | — |
 
@@ -33,3 +31,6 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-016 | Version panel and bilingual version status | 2026-12-10 | `apps/web/src/components/VersionPanel.tsx`, footer line in `Layout.tsx`, five phrases in both dictionaries |
 | OI-024 | TypeScript upgrade from 5.9.3 to 7.0.2 | 2026-12-10 | `npm run typescript:upgrade -- 7.0.2`; all checks passed; `docs/version-reports/typescript-7.0.2.md` |
 | OI-017 | Lesson schema v2: version metadata, classification, origin and source references | 2026-12-10 | `packages/course-core/src/content.ts` at version 2; both lesson files migrated as `EX-002` drafts; tests for the provenance and version rules; `docs/CONTENT-SCHEMA.md` |
+| OI-011 | Official reference matrix with versions and dates | 2026-12-10 | Replaced by `sources/manifest.json`, which records publisher, edition, date, revision and hash per source |
+| OI-018 | No source manifest, acquisition script or local snapshots | 2026-12-10 | `sources/manifest.json`, 16 stored snapshots with SHA-256, `scripts/sources-fetch.mjs`, `docs/PROVENANCE.md` |
+| OI-019 | No provenance validation command and no CI gate | 2026-12-10 | `npm run validate:provenance` resolves all 19 lesson references and runs before every build. CI is still OI-023 |

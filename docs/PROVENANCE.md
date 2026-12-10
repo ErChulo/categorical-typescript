@@ -1,0 +1,93 @@
+# Provenance
+
+Status: phase 3, P2. Source records exist for lessons 1.1 and 1.2.
+
+Every instructional item must name a source record before it is written (AMD-002). This document
+describes the files, the checks and the limits.
+
+## Files
+
+- `sources/manifest.json` — the versioned source manifest. One record per retrieved section.
+- `sources/snapshots/` — the bytes that were retrieved, stored unchanged.
+- `scripts/sources-fetch.mjs` — checks the hashes, and can download a missing snapshot.
+- `scripts/validate-provenance.mjs` — checks the manifest and every lesson reference. It runs
+  before every build.
+
+## Record fields
+
+| Field | Meaning |
+|---|---|
+| `id` | Stable id, `SRC-...`. A lesson reference names it. |
+| `publisher` | Who published the source. |
+| `title` | Document title. |
+| `version` | Document edition or version, as shown on the page. |
+| `url` | Official address, `https`. |
+| `section` | Heading of the cited part. |
+| `anchor` | URL fragment or page file that holds the section. |
+| `revision` | `wayback-<timestamp>` when the snapshot came from the archive; `null` for a live page. |
+| `retrievedAt` | Date of retrieval, `YYYY-MM-DD`. |
+| `via` | `official-site` or `web-archive`. |
+| `snapshotUrl` | Exact address that answered. |
+| `snapshot` | Path of the stored bytes. |
+| `sha256` | Hash of those bytes. |
+| `method` | How the bytes were retrieved. |
+| `license` | Id in `licenses`. |
+| `attribution` | The notice the licence requires. |
+| `concepts` | Concept ids that the section supports. |
+| `excerpt` | Short text copied from the section. |
+
+`licenses` holds the licence name, URL, redistribution status and the path and hash of the licence
+text. Both manuals are under the GNU Free Documentation License 1.3, which permits copying with the
+notice. The evidence is `sources/snapshots/license-gfdl-1.3.html`.
+
+## How a lesson reference resolves
+
+A lesson stores `provenance.sourceRefs` as `{ sourceId, locator, supportedClaim }`.
+
+The check fails when:
+
+- `sourceId` is not in the manifest;
+- `locator` is not the source's `section`, `anchor` or `url`;
+- `supportedClaim` is empty;
+- `status` is `verified` and there is no reference;
+- `status` is `pending` and `reviewStatus` is not `draft`.
+
+Today both lessons are `pending` drafts with 19 references. Draft items cannot count toward a
+mastery gate, and no grading engine exists yet.
+
+## Commands
+
+```bash
+npm run validate:provenance           # manifest, hashes, references
+npm run sources:fetch                 # re-hash the stored snapshots, write nothing
+npm run sources:fetch -- --write      # record hashes that changed
+npm run sources:fetch -- --download   # fetch a missing snapshot
+npm run build                         # runs validate:provenance first
+```
+
+`sources:fetch` uses no network unless `--download` is given. The download tries the official URL,
+then the Wayback Machine raw copy, and records which one answered.
+
+## Retrieval on 2026-12-10
+
+- 4 pages came from `www.gnu.org` directly.
+- 12 pages came from the Wayback Machine because `www.gnu.org` did not answer from this machine.
+  Each record names its `wayback-...` revision.
+- The snapshots are byte-for-byte what the server sent, including the original HTML.
+
+## Limits
+
+- The check proves that a reference resolves and that the bytes did not change. It does not prove
+  that the source is the best one for the claim. That is a review decision.
+- The PowerShell equivalents named in lessons 1.1 and 1.2 have no source record yet (OI-025).
+- No lesson has an editorial or translation review. `reviewStatus` stays `draft`.
+- No Sources panel or offline source index exists yet; the sources ship as data, not as UI (OI-020).
+- No CI workflow runs the check; it runs in the local build (OI-023).
+
+## Adding a source
+
+1. Pick the official page and the exact section.
+2. Retrieve it, store it in `sources/snapshots/`, and add a record to `sources/manifest.json`.
+3. Run `npm run sources:fetch -- --write` to record the hash.
+4. Add the reference to the lesson with a `supportedClaim`.
+5. Run `npm run validate:provenance`.

@@ -7,6 +7,8 @@ Status: P2. This document records what exists, not what is planned. Planned part
 Local-first static single-page application. Functional core, imperative shell.
 
 ```
+sources/                   source manifest and retrieved snapshots (development data)
+scripts/                   version, upgrade and provenance checks
 apps/web/                  shell: routes, React components, browser adapters
   src/content/             lesson JSON (schema v2), loader and startup validation
   src/i18n/                UI strings, English and Spanish

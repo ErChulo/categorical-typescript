@@ -124,17 +124,17 @@ Source: `docs/amendments/AMD-002.md`. AMD-003 changes how G22.03 and G22.04 are 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
 | R-J01 | Official TypeScript material retrieved and inspected during development, with acquisition evidence | §2, G22.01 | NOT STARTED |
-| R-J02 | Ancillary topics use the listed official sources; mathematics and domains use primary literature | §2 | NOT STARTED |
-| R-J03 | Versioned source manifest: source ID, publisher, title, URL, section, date, version, revision, SHA-256, method, licence, anchors and supported concepts | §3, G22.02 | NOT STARTED |
-| R-J04 | Lawful local snapshots; no fabricated record, hash, quotation or permission; unavailable or conflicting sources reported and the content blocked | §3, G22.11 | NOT STARTED |
+| R-J02 | Ancillary topics use the listed official sources; mathematics and domains use primary literature | §2 | PARTIAL: the shell lessons cite the GNU Bash and Coreutils manuals; no TypeScript, mathematics or domain source is recorded yet |
+| R-J03 | Versioned source manifest: source ID, publisher, title, URL, section, date, version, revision, SHA-256, method, licence, anchors and supported concepts | §3, G22.02 | MET: `sources/manifest.json` holds every field for 16 records; `npm run validate:provenance` checks them |
+| R-J04 | Lawful local snapshots; no fabricated record, hash, quotation or permission; unavailable or conflicting sources reported and the content blocked | §3, G22.11 | PARTIAL: 16 snapshots are stored with real hashes and a licence record; `www.gnu.org` did not answer from this machine, so 12 pages came from the archive and say so. No blocked source exists yet |
 | R-J05 | The ten-step authoring pipeline, in order, for every chapter, lesson, example, question, hint, solution and grading rule | §4 | NOT STARTED |
-| R-J06 | Provenance on every published item: classification, origin, source references, target version, reference solution, validation tests and review status | §5, G22.03, G22.04 | PARTIAL: schema v2 records class, origin, source references, target version and review state per lesson; reference solution and validation test ids arrive with the grading phase |
+| R-J06 | Provenance on every published item: classification, origin, source references, target version, reference solution, validation tests and review status | §5, G22.03, G22.04 | PARTIAL: class, origin, target version, review state and 19 resolving references exist; reference solution and validation test ids arrive with the grading phase |
 | R-J07 | No citations attached after the fact; 100% of published items carry provenance | §4, §9 | NOT STARTED |
 | R-J08 | The pinned compiler is the evidence: semantic diagnostics, positive and negative assertions, intended diagnostic for each expected failure | §6, G22.06, G22.07 | NOT STARTED |
 | R-J09 | Answers, distractors, numerical values and diagrams validated independently | §6 | NOT STARTED |
 | R-J10 | The build rejects dangling references, missing language text, version mismatch, unverified published items and missing solutions or evidence | §6 | NOT STARTED |
 | R-J11 | Sources / Fuentes panel per lesson and exercise: publisher, title, section, version, official link; adapted material labelled | §7, G22.10 | NOT STARTED |
-| R-J12 | Offline source index and permitted excerpts, no network at run time, parity in both languages | §3, §7, G22.10 | NOT STARTED |
+| R-J12 | Offline source index and permitted excerpts, no network at run time, parity in both languages | §3, §7, G22.10 | PARTIAL: the manifest and snapshots are local files with no runtime network call; there is no source index or Sources panel yet (OI-020) |
 | R-J13 | A new stable TypeScript version triggers corpus comparison, bilingual updates and full revalidation, with no automatic publish | §8, G22.12 | NOT STARTED |
 | R-J14 | Draft and blocked items cannot count toward a mastery gate; answers are not revealed early | §5, G22.09 | NOT STARTED: no review status field |
 
@@ -146,7 +146,7 @@ Source: `docs/amendments/AMD-003.md`.
 |---|---|---|---|
 | R-K01 | Every exercise records EX-001 to EX-004, all classes that apply, plus a provenance record | §3, G23.01 | PARTIAL: every lesson file records its classes and a provenance record; both lessons are EX-002 drafts and the record is per lesson, not per exercise |
 | R-K02 | Pure TypeScript mechanics exercises derive from official examples, documentation or compiler tests, with exact locators | EX-001, G23.02 | NOT STARTED |
-| R-K03 | Environment exercises cite the official Node, npm, Bash or PowerShell documentation; commands validated in the declared environment; simulation labelled | EX-002, G23.03 | NOT STARTED: lessons 1.1 and 1.2 carry no citation |
+| R-K03 | Environment exercises cite the official Node, npm, Bash or PowerShell documentation; commands validated in the declared environment; simulation labelled | EX-002, G23.03 | PARTIAL: lessons 1.1 and 1.2 cite the GNU Bash and Coreutils sections; PowerShell is named without a citation, and no automated command test exists |
 | R-K04 | Category theory and functional programming may be original; the mathematics is verified and no finite test is claimed to prove a law | EX-003, G23.04 | NOT STARTED |
 | R-K05 | Domain exercises may be original, labelled original, with no fabricated origin citation | EX-004, G23.05 | NOT STARTED |
 | R-K06 | Application scenarios use only the seven approved domains | EX-004, G23.06 | PARTIAL: domain IDs exist, no scenario is published |

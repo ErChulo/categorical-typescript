@@ -66,19 +66,19 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 
 | Subgate | Criterion | Evidence in this tree | Status |
 |---|---|---|---|
-| G22.01 | Official TypeScript material retrieved and inspected; acquisition evidence available | No source manifest and no retrieval record. Lessons 1.1 and 1.2 are environment lessons (EX-002) and have no references either | NOT VERIFIED |
-| G22.02 | Versioned source manifest with locators, revision evidence and hashes | No `sources/` folder and no manifest | NOT VERIFIED |
-| G22.03 | Every published TypeScript item and assessment claim has official-source provenance | Schema v2 requires a provenance record with class, origin, source references and review state, and it rejects a `verified` item with no source. Lessons 1.1 and 1.2 are `EX-002` drafts with status `pending` and no citation, so no sourced item is published yet | PARTIAL |
-| G22.04 | Original exercises identified as adaptations of a real source; no fabricated attribution | Every file states an `origin` and an adaptation description. Both lessons record `documented-rule-adaptation` and claim no official origin. The real references arrive in phase 3 | PARTIAL |
+| G22.01 | Official TypeScript material retrieved and inspected; acquisition evidence available | No TypeScript lesson exists yet, so no TypeScript source record is due. The two environment lessons now cite 16 retrieved GNU manual sections, with hashes | NOT VERIFIED |
+| G22.02 | Versioned source manifest with locators, revision evidence and hashes | `sources/manifest.json` holds 16 records with publisher, title, edition, URL, section, anchor, retrieval date, archive revision, SHA-256, method, licence and excerpt. The snapshots are stored and their hashes are checked | PASS |
+| G22.03 | Every published TypeScript item and assessment claim has official-source provenance | Every claim in lessons 1.1 and 1.2 now names a manifest record and one of its sections; `npm run validate:provenance` fails on a dangling id or locator. Both lessons remain `pending` drafts, and no TypeScript claim is published | PARTIAL |
+| G22.04 | Original exercises identified as adaptations of a real source; no fabricated attribution | Both lessons record `documented-rule-adaptation` and an adaptation description that names the GNU manuals. The cited sections are the real ones, and no item claims to be an official exercise | PARTIAL |
 | G22.05 | Mathematical and domain claims supported, or labelled as fictional | No mathematical or domain claim is published, so there is nothing to support or label. The chapter and glossary show a general fiction label, which is not evidence for a specific claim | NOT VERIFIED |
 | G22.06 | Reference solutions compile; runtime tests pass under the pinned environment | No reference solution exists and no code example compiles in a check | NOT VERIFIED |
 | G22.07 | Negative type tests, diagnostics, quiz keys and distractors validated | No compiler diagnostic test and no graded quiz | NOT VERIFIED |
 | G22.08 | English and Spanish semantic parity verified | Both languages exist in every lesson file. Parity is a schema rule, not a semantic review | PARTIAL |
 | G22.09 | Prerequisite rules preserved and unsupported items blocked | `validateCurriculum` checks the module graph; lesson prerequisites are schema fields, checked for existence, self-reference and teaching order. A `blocked` provenance state exists, and draft lessons cannot pass a module because no grading exists | PARTIAL |
 | G22.10 | Source references in the GUI; offline source index works without network | No Sources panel and no index | NOT VERIFIED |
-| G22.11 | License and attribution compliance documented | No licence record for any source | NOT VERIFIED |
+| G22.11 | License and attribution compliance documented | Each record names the GNU Free Documentation License 1.3, carries the attribution notice, and the licence text is stored with its own hash. Redistribution status is `permitted-with-notice` | PASS |
 | G22.12 | Source update workflow integrated with AMD-001 and tested | No workflow | NOT VERIFIED |
-| G22.13 | Independent audit can reproduce retrieval, provenance checks and grading tests | No provenance check, no acquisition script and no grading tests. Nothing to reproduce | NOT VERIFIED |
+| G22.13 | Independent audit can reproduce retrieval, provenance checks and grading tests | The manifest names every address, revision and hash; `scripts/sources-fetch.mjs --download` rebuilds a missing snapshot, and `validate:provenance` is one command. No grading test exists yet | PARTIAL |
 
 ## G23 — Exercise classification and provenance
 
@@ -86,7 +86,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 |---|---|---|---|
 | G23.01 | Every exercise has a classification and a provenance record | Every lesson carries `EX-` classes and a provenance record, and `practice[].id` gives each question a stable id. Both lessons are `EX-002` drafts without sources, and provenance is per lesson, not per question | PARTIAL |
 | G23.02 | Pure mechanics exercises have verified official-source derivation | No EX-001 exercise is published yet | NOT VERIFIED |
-| G23.03 | Environment exercises cite the official documentation | Lessons 1.1 and 1.2 have no reference to the Bash, coreutils or PowerShell documentation | NOT VERIFIED |
+| G23.03 | Environment exercises cite the official documentation | Both lessons cite the specific Bash and coreutils sections (19 references). The PowerShell equivalents are named but not yet cited, and no lesson command was run in a declared environment by an automated test | PARTIAL |
 | G23.04 | Category theory exercises have verified mathematical foundations | No such exercise is published yet | NOT VERIFIED |
 | G23.05 | Original application exercises are allowed and correctly identified | No domain exercise is published yet | NOT VERIFIED |
 | G23.06 | Application scenarios use only the seven approved domains | No application scenario is published, so the rule is not exercised. The curriculum also carries non-domain labels (tooling, types, requirements and others) next to the seven domains | NOT VERIFIED |
