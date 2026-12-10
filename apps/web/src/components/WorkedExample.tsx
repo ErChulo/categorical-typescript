@@ -85,6 +85,7 @@ export function WorkedExample({
   note,
   steps,
   notes,
+  countLabel,
   copyLabel,
   copiedLabel,
 }: {
@@ -93,12 +94,16 @@ export function WorkedExample({
   note?: string;
   steps: readonly WorkedStep[];
   notes: readonly string[];
+  countLabel: string;
   copyLabel: string;
   copiedLabel: string;
 }) {
   return (
     <section className="lesson-section">
-      <h3>{heading}</h3>
+      <div className="section-head">
+        <h3>{heading}</h3>
+        <span className="section-count mono">{countLabel}</span>
+      </div>
       <p>{intro}</p>
       {note !== undefined && <p className="example-caveat">{note}</p>}
 

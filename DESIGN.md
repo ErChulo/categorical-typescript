@@ -16,7 +16,8 @@ Light theme (`:root[data-theme='light']`)
 | `--bg-soft` | `#f2f2f2` | raised strip, rail hover |
 | `--bg-subtle` | `#faf9f8` | quiet note |
 | `--border` | `#d8d8d8` | every rule |
-| `--border-strong` | `#c4c4c4` | control edge, table head |
+| `--border-strong` | `#c4c4c4` | table head, quiet edge |
+| `--control-edge` | `#8f8f8f` | edge of a small control (3:1 on white) |
 | `--text` | `#1a1a1a` | body |
 | `--muted` | `#5c5c5c` | secondary text |
 | `--accent` | `#3178c6` | header field, primary button |
@@ -35,6 +36,7 @@ Dark theme (`:root[data-theme='dark']`)
 | `--bg` | `#1e1e1e` |
 | `--bg-soft` | `#262626` |
 | `--border` | `#3e3e3e` |
+| `--control-edge` | `#8a8a8a` |
 | `--text` | `#f0f0f0` |
 | `--muted` | `#b8b8b8` |
 | `--accent` | `#719af4` |
@@ -50,7 +52,8 @@ Type
 
 Space and shape
 
-- Rhythm: multiples of 0.25rem; section breaks use a 1px rule, not a box.
+- Rhythm: multiples of 0.25rem; section breaks use a 1px rule, not a box. Inside a lesson the
+  gap between blocks is 1.75rem, and every section heading carries the same rule above it.
 - Radius `2px` (`--radius`). No shadow anywhere.
 - Container `75rem`; page padding `1.5rem`, `1rem` below 720px.
 
@@ -72,17 +75,22 @@ Space and shape
 - Lesson: `<details>` with a hairline summary row. The title is the heading, set at 1.85rem; the
   id and position sit in one quiet line under it; a triangle toggle sits at the right. Completion
   is stated in the rail and at the end of the lesson, not in the header. Completed lessons start
-  closed.
+  closed. Every section heading carries a 1px rule above it, so the prose column keeps the
+  same rhythm as the worked example.
 - Code block: `--code-bg`, 1px `--code-border`, mono at 0.85rem, horizontal scroll inside
   the block.
-- Worked example: one row per command, a 1px rule between rows. The command sits in a mono
-  left column with a muted number and a small `Copy` control at that column's right edge; its
-  explanation sits in a 21rem annotation column on the right. The two columns stack below
-  900px. This is the page's teaching engine, so it keeps the hairline rhythm and never becomes a
-  card.
+- Worked example: one row per command, a 1px rule between rows. The step number is a mono
+  numeral in its own 2.25rem gutter, set at 1.05rem and muted; the command follows at 0.95rem in
+  mono, with a small `Copy` control at the column's right edge. The explanation sits in a 21rem
+  annotation column at 0.9rem. The section heading carries the step count on its right, the way
+  the lesson header carries its toggle. The two columns stack below 900px. This is the page's
+  teaching engine, so it keeps the hairline rhythm and never becomes a card.
 - Lesson rail: it lists only written lessons. The lesson at the reading line carries
-  `aria-current` and the 3px accent edge. Unwritten lessons collapse into one muted line
-  ("4 more lessons planned"), never one row each.
+  `aria-current` and the 3px accent edge, in both layouts. One muted block at the foot states the
+  progress and the planned lessons ("1 of 2 lessons complete" then "4 more lessons planned"),
+  never two separate notes at different sizes.
+- Practice: each answer is a `<details>` whose summary is a disclosure, marked with the same
+  CSS triangle as the lesson toggle. It is never a bare link.
 - Note: one muted line above the example rows, never a box.
 
 ## Motion

@@ -46,6 +46,8 @@ export const es: Dictionary = {
 
   'chapter.objectives': 'Objetivos de aprendizaje',
   'chapter.example': 'Ejemplo resuelto',
+  'chapter.exampleSteps': '{count} pasos',
+  'chapter.exampleStep': '1 paso',
   'chapter.practice': 'Práctica',
   'chapter.showAnswer': 'Ver respuesta',
   'chapter.nextLesson': 'Siguiente lección',

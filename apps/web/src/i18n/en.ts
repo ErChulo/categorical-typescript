@@ -44,6 +44,8 @@ export const en = {
 
   'chapter.objectives': 'Learning objectives',
   'chapter.example': 'Worked example',
+  'chapter.exampleSteps': '{count} steps',
+  'chapter.exampleStep': '1 step',
   'chapter.practice': 'Practice',
   'chapter.showAnswer': 'Show answer',
   'chapter.nextLesson': 'Next lesson',

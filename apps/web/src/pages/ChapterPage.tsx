@@ -22,27 +22,22 @@ export function ChapterPage() {
 
   useEffect(() => {
     const nodes = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-lesson-anchor]'),
+      document.querySelectorAll<HTMLDetailsElement>('details[data-lesson-anchor]'),
     );
     if (nodes.length === 0) return;
 
     let frame = 0;
-
     const update = () => {
+      frame = 0;
       const line = window.innerHeight * 0.3;
-      const next = [...nodes].reverse().find((node) => node.getBoundingClientRect().top <= line);
-      const firstOpen = nodes.find(
-        (node) => node instanceof HTMLDetailsElement && node.open,
-      );
-      setActiveLesson(next?.dataset.lessonAnchor ?? firstOpen?.dataset.lessonAnchor ?? null);
+      let at = nodes.find((node) => node.open);
+      for (const node of nodes) {
+        if (node.getBoundingClientRect().top <= line) at = node;
+      }
+      setActiveLesson(at?.dataset.lessonAnchor ?? null);
     };
-
     const schedule = () => {
-      if (frame !== 0) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        update();
-      });
+      if (frame === 0) frame = window.requestAnimationFrame(update);
     };
 
     window.addEventListener('scroll', schedule, { passive: true });
@@ -79,6 +74,12 @@ export function ChapterPage() {
   const contents = written
     .map((lesson) => getLesson(lesson.id))
     .filter((lesson): lesson is LessonContent => lesson !== undefined);
+  const railFoot = [
+    lessons.required > 0
+      ? t('chapter.progress', { done: lessons.done, total: lessons.required })
+      : null,
+    unwritten > 0 ? t('chapter.planned', { count: unwritten }) : null,
+  ].filter((line): line is string => line !== null);
 
   function keepOpen(lessonId: string) {
     setKeptOpen((previous) => new Set(previous).add(lessonId));
@@ -146,12 +147,11 @@ export function ChapterPage() {
               );
             })}
           </ul>
-          {unwritten > 0 && (
-            <p className="rail-planned">{t('chapter.planned', { count: unwritten })}</p>
-          )}
-          {lessons.required > 0 && (
+          {railFoot.length > 0 && (
             <p className="rail-progress">
-              {t('chapter.progress', { done: lessons.done, total: lessons.required })}
+              {railFoot.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
             </p>
           )}
         </aside>
@@ -168,6 +168,7 @@ export function ChapterPage() {
               const isDone = done.has(content.id);
               const isOpen = !isDone || keptOpen.has(content.id);
               const next = contents[contentIndex + 1];
+              const stepCount = content.example.steps.length;
               return (
                 <details
                   className="lesson"
@@ -223,6 +224,11 @@ export function ChapterPage() {
                         comment: pick(step.comment),
                       }))}
                       notes={content.example.notes.map((note) => pick(note))}
+                      countLabel={
+                        stepCount === 1
+                          ? t('chapter.exampleStep')
+                          : t('chapter.exampleSteps', { count: stepCount })
+                      }
                       copyLabel={t('chapter.copy')}
                       copiedLabel={t('chapter.copied')}
                     />
