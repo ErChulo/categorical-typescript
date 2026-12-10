@@ -93,7 +93,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G23.07 | Domain formulas, rules and results validated | No domain formula exists in the app | NOT VERIFIED |
 | G23.08 | Compiler and execution tests pass under the pinned version | No compiler in the browser, no execution sandbox and no shell command test | NOT VERIFIED |
 | G23.09 | Both languages have equivalent content, provenance and assessment | No provenance exists in either language | NOT VERIFIED |
-| G23.10 | Prerequisite and grading regression tests pass | Prerequisite tests pass. The grading rules have 20 tests covering the pass mark, critical errors, missing evidence and retry limits. No published exercise bank exists yet | PARTIAL |
+| G23.10 | Prerequisite and grading regression tests pass | Prerequisite tests pass. The grading rules have 21 tests covering the pass mark, critical errors, missing evidence and retry limits. No published exercise bank exists yet | PARTIAL |
 
 ## What this means for content
 

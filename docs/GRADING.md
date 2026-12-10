@@ -46,8 +46,9 @@ critical error. A rejected attempt changes nothing.
 - a variant that the history already used.
 
 `nextVariant(history)` returns the lowest unused variant, or `null` when the history is full or the
-assessment passed. `summarizeAttempts(history)` reports the count, the best score, the total hints,
-the last status and the variants used.
+assessment passed. It uses the same pass and limit rule as `recordAttempt`, in one helper.
+`summarizeAttempts(history)` reports the count, the best score, the total hints and the last status.
+It does not repeat the variant list, because the history already holds it.
 
 ## From a pass to a module state
 

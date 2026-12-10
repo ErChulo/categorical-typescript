@@ -166,6 +166,11 @@ describe('retry rules', () => {
     expect(nextVariant([failing(1), failing(2), failing(3)])).toBeNull();
     expect(nextVariant([grade()])).toBeNull();
   });
+
+  it('offers no variant after a pass, even with variants unused', () => {
+    const passed = grade({ variant: 2 });
+    expect(nextVariant([failing(1), passed])).toBeNull();
+  });
 });
 
 describe('summarizeAttempts', () => {
@@ -180,7 +185,6 @@ describe('summarizeAttempts', () => {
       bestScore: 100,
       hintsUsed: 3,
       lastStatus: 'PASSED',
-      variantsUsed: [1, 2],
     });
   });
 
@@ -191,7 +195,6 @@ describe('summarizeAttempts', () => {
       bestScore: 0,
       hintsUsed: 0,
       lastStatus: null,
-      variantsUsed: [],
     });
   });
 });

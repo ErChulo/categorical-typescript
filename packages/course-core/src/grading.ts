@@ -14,11 +14,12 @@ export const GRADING_THRESHOLD = 90;
 export const ASSESSMENT_PARTS = 5;
 export const POINTS_PER_PART = 20;
 export const MAX_SCORE = ASSESSMENT_PARTS * POINTS_PER_PART;
-export const MAX_ATTEMPTS = 3;
 
 /** Three retry variants, in order. R-B04. */
 export const VARIANTS = [1, 2, 3] as const;
 export type Variant = (typeof VARIANTS)[number];
+
+export const MAX_ATTEMPTS = VARIANTS.length;
 
 export interface PartScore {
   /** Stable id of the part, for example `syntax`. The caller names the parts. */
@@ -64,7 +65,7 @@ const blank = (value: string): boolean => value.trim() === '';
 function validateInput(input: AttemptInput): string | null {
   if (blank(input.assessmentId)) return 'The attempt needs an assessment id.';
   if (!Number.isFinite(Date.parse(input.at))) return 'The attempt needs a valid ISO date.';
-  if (!VARIANTS.includes(input.variant)) return `The variant must be 1, 2 or 3.`;
+  if (!VARIANTS.includes(input.variant)) return 'The variant must be 1, 2 or 3.';
   if (!Number.isInteger(input.hintsUsed) || input.hintsUsed < 0) {
     return 'The hint count must be a whole number of 0 or more.';
   }
@@ -137,6 +138,17 @@ export function gradeAttempt(input: AttemptInput): GradeOutcome {
   };
 }
 
+/** Why the history blocks a new attempt, or null when it does not. */
+function retryBlock(previous: readonly Attempt[]): string | null {
+  if (previous.some((attempt) => attempt.passed)) {
+    return 'This assessment already passed; no further attempt is needed.';
+  }
+  if (previous.length >= MAX_ATTEMPTS) {
+    return `No attempts left; the limit is ${MAX_ATTEMPTS}.`;
+  }
+  return null;
+}
+
 /**
  * Grade and append one attempt to the history. Refuses a fourth attempt, a reused variant, and
  * any attempt after a pass.
@@ -145,12 +157,8 @@ export function recordAttempt(
   input: AttemptInput,
   previous: readonly Attempt[],
 ): GradeOutcome {
-  if (previous.some((attempt) => attempt.passed)) {
-    return { ok: false, error: 'This assessment already passed; no further attempt is needed.' };
-  }
-  if (previous.length >= MAX_ATTEMPTS) {
-    return { ok: false, error: `No attempts left; the limit is ${MAX_ATTEMPTS}.` };
-  }
+  const block = retryBlock(previous);
+  if (block !== null) return { ok: false, error: block };
   if (previous.some((attempt) => attempt.variant === input.variant)) {
     return { ok: false, error: `Variant ${input.variant} was already used.` };
   }
@@ -159,8 +167,7 @@ export function recordAttempt(
 
 /** The next unused variant, or null when the history is full or already passed. */
 export function nextVariant(previous: readonly Attempt[]): Variant | null {
-  if (previous.some((attempt) => attempt.passed)) return null;
-  if (previous.length >= MAX_ATTEMPTS) return null;
+  if (retryBlock(previous) !== null) return null;
   return VARIANTS.find((variant) => !previous.some((attempt) => attempt.variant === variant)) ?? null;
 }
 
@@ -170,17 +177,14 @@ export interface AttemptSummary {
   readonly bestScore: number;
   readonly hintsUsed: number;
   readonly lastStatus: GradingStatus | null;
-  readonly variantsUsed: readonly Variant[];
 }
 
 export function summarizeAttempts(previous: readonly Attempt[]): AttemptSummary {
-  const bestScore = previous.reduce((best, attempt) => Math.max(best, attempt.score), 0);
   return {
     attempts: previous.length,
     passed: previous.some((attempt) => attempt.passed),
-    bestScore,
+    bestScore: previous.reduce((best, attempt) => Math.max(best, attempt.score), 0),
     hintsUsed: previous.reduce((total, attempt) => total + attempt.hintsUsed, 0),
-    lastStatus: previous.length === 0 ? null : (previous[previous.length - 1]?.status ?? null),
-    variantsUsed: previous.map((attempt) => attempt.variant),
+    lastStatus: previous.at(-1)?.status ?? null,
   };
 }
