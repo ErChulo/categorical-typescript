@@ -23,7 +23,7 @@ in the folder, so a new file is picked up without a code change.
 | `title` | text | Must equal the lesson title in the curriculum. |
 | `prerequisites.modules` | string[] | Module ids. Each must exist in the curriculum. |
 | `prerequisites.lessons` | string[] | Lesson ids. Each must exist and come earlier in teaching order; no self-reference. |
-| `version.minimum` | string | Exact compiler version, for example `7.0.2`. Must equal the release target. |
+| `version.minimum` | string | Exact compiler version, for example `7.0.2`. Must not be newer than the release target. |
 | `version.features` | string[] | Feature ids from `docs/typescript-features.json`. Empty when the lesson uses no syntax. |
 | `version.compilerOptions` | string[] | Options the lesson depends on, for example `strict`. |
 | `version.runtime.node` | string | Node range, for example `>=22.11.0`. |
@@ -81,7 +81,7 @@ Phase 3 adds the source manifest and the references.
 - the title matches;
 - no two files use the same lesson id;
 - every prerequisite module and lesson exists, and a prerequisite lesson comes earlier;
-- `version.minimum` equals the release target;
+- `version.minimum` is not newer than the release target, compared number by number;
 - every feature id is in `docs/typescript-features.json`.
 
 The web loader passes the target version and the feature ids from `version.json` and the inventory.

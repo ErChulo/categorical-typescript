@@ -10,7 +10,7 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   metadata (exact minimum, feature ids, options, compatibility, deprecations) and a provenance
   record (exercise class, origin, domain, source references, review state). A verified item
   without a source fails. Lessons 1.1 and 1.2 are migrated as `EX-002` drafts. The build also
-  checks the minimum against `version.json` and every feature id against the inventory.
+  rejects a minimum newer than `version.json` and a feature id that is not in the inventory.
 - `version.json`, the single version manifest, with a strict schema in
   `packages/course-core/src/version.ts` and tests. The panel derives one of five statuses from it.
 - `npm run typescript:check` reads the npm registry, reports the pinned and latest stable

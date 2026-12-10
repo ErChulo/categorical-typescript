@@ -48,7 +48,8 @@ The curriculum keeps an `authored` flag per lesson. Validation requires exact ag
 Schema v2 adds three blocks to each file: `prerequisites` (modules and lessons), `version` (minimum
 compiler, features, options, runtime, compatibility) and `provenance` (exercise class, origin,
 domain, source references, review state). The loader also checks the minimum version against
-`version.json` and each feature id against `docs/typescript-features.json`. Both lessons are
+`version.json` (a lesson may name an older minimum, not a newer one) and each feature id against
+`docs/typescript-features.json`. Both lessons are
 `EX-002` drafts with no source yet; a verified item must name a source.
 
 ## Rules

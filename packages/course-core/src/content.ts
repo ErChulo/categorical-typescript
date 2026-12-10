@@ -19,6 +19,7 @@
 
 import { z } from 'zod';
 import type { CourseModule } from './curriculum.ts';
+import { compareVersions } from './version.ts';
 
 export const LESSON_SCHEMA_VERSION = 2;
 
@@ -164,7 +165,7 @@ const prerequisitesSchema = z
 
 const versionSchema = z
   .object({
-    /** Lowest compiler version that compiles this lesson. Cross-checked against the manifest. */
+    /** Lowest compiler version that compiles this lesson. The release must not be older. */
     minimum: z.string().regex(/^\d+\.\d+\.\d+$/, 'Use an exact version like 7.0.2.'),
     /** Feature ids from `docs/typescript-features.json`. Empty when the lesson uses no syntax. */
     features: z.array(z.string().regex(/^[a-z0-9-]+$/, 'Feature ids use lower case, digits and hyphens.')),
@@ -329,11 +330,14 @@ export function validateLessonSet(
       });
     }
 
-    if (checks.targetVersion !== undefined && lesson.version.minimum !== checks.targetVersion) {
+    if (
+      checks.targetVersion !== undefined &&
+      compareVersions(lesson.version.minimum, checks.targetVersion) > 0
+    ) {
       issues.push({
         code: 'VERSION_MISMATCH',
         subject: lesson.id,
-        detail: `Lesson declares ${lesson.version.minimum}; the release targets ${checks.targetVersion}.`,
+        detail: `Lesson needs ${lesson.version.minimum}; the release targets the older ${checks.targetVersion}.`,
       });
     }
 

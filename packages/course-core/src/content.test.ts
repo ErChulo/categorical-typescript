@@ -241,12 +241,20 @@ describe('validateLessonSet', () => {
     expect(codes([lesson(), lesson()], [moduleWith(true)])).toContain('DUPLICATE_CONTENT');
   });
 
-  it('reports a minimum version that differs from the release', () => {
-    expect(codes([lesson()], [moduleWith(true)], { targetVersion: '7.1.0' })).toContain('VERSION_MISMATCH');
+  it('reports a minimum version that is newer than the release', () => {
+    expect(codes([lesson()], [moduleWith(true)], { targetVersion: '7.0.1' })).toContain('VERSION_MISMATCH');
+  });
+
+  it('reports a newer major minimum than the release', () => {
+    expect(codes([lesson()], [moduleWith(true)], { targetVersion: '6.9.9' })).toContain('VERSION_MISMATCH');
   });
 
   it('accepts a minimum version that matches the release', () => {
     expect(codes([lesson()], [moduleWith(true)], { targetVersion: '7.0.2' })).toEqual([]);
+  });
+
+  it('accepts a minimum version that is older than the release', () => {
+    expect(codes([lesson()], [moduleWith(true)], { targetVersion: '7.1.0' })).toEqual([]);
   });
 
   it('reports a feature that the inventory does not list', () => {
