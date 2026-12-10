@@ -13,6 +13,8 @@ describes the files, the checks and the limits.
 - `scripts/sources-fetch.mjs` — checks the hashes, and can download a missing snapshot.
 - `scripts/validate-provenance.mjs` — checks the manifest and every lesson reference. It runs
   before every build.
+- `docs/SOURCE-UPDATE.md` — the steps to follow after the monitor fails, for a release and for a
+  changed snapshot.
 
 ## Record fields
 

@@ -21,6 +21,7 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-026 | No exercise bank, reference solutions or reviewed assessment | R-B04, R-J14; the screen grades and stores practice attempts, but no module can pass in the browser | Editorial review (OI-004) |
 | OI-027 | A stored progress record that fails its schema is written over by the next save | The page loads the valid localStorage copy when IndexedDB text is rejected; when both copies fail, the fresh record replaces the bad text with no export step | Keep-and-export flow for a rejected record |
 | OI-022 | Two modules do not fit a single class: M05 (JavaScript runtime) and M33 to M37 (requirements method) | AMD-003 has four classes; a wrong default becomes wrong provenance | Owner decision, or a written policy choice |
+| OI-028 | The source update workflow has never run, and the manifest holds no TypeScript record | G22.12; the report can name the steps, but steps 1 to 4 have no corpus to work on | One run of `source-update.yml` plus a TypeScript record: release notes, changed documentation, an official test file |
 
 ## Closed
 
@@ -34,5 +35,5 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-011 | Official reference matrix with versions and dates | 2026-12-10 | Replaced by `sources/manifest.json`, which records publisher, edition, date, revision and hash per source |
 | OI-018 | No source manifest, acquisition script or local snapshots | 2026-12-10 | `sources/manifest.json`, 16 stored snapshots with SHA-256, `scripts/sources-fetch.mjs`, `docs/PROVENANCE.md` |
 | OI-019 | No provenance validation command and no CI gate | 2026-12-10 | `npm run validate:provenance` resolves all 19 lesson references, runs before every build, and runs in the monitor job (OI-023 closed) |
-| OI-023 | CI workflows existed without a run result | 2026-12-10 | CI run 48644229583 passed on `a7abfac`. Monitor run 48644803703 passed both jobs from a manual start: version currency, snapshot hashes, provenance. The source update workflow (G22.12) and the compiler tests (G23.08) stay open as separate items |
+| OI-023 | CI workflows existed without a run result | 2026-12-10 | CI run 48644229583 passed on `a7abfac`. Monitor run 48644803703 passed both jobs from a manual start: version currency, snapshot hashes, provenance. The source update workflow now exists (OI-028) and the compiler tests (G23.08) stay open |
 | OI-005 | No grading engine | 2026-12-10 | `packages/course-core/src/grading.ts`: 90/100, five 20-point parts, no critical error, no pass without evidence, three variants; `markModulePassed` is the only path to PASSED; tests in `grading.test.ts` and `progress.test.ts` |

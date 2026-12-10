@@ -135,7 +135,7 @@ Source: `docs/amendments/AMD-002.md`. AMD-003 changes how G22.03 and G22.04 are 
 | R-J10 | The build rejects dangling references, missing language text, version mismatch, unverified published items and missing solutions or evidence | §6 | NOT STARTED |
 | R-J11 | Sources / Fuentes panel per lesson and exercise: publisher, title, section, version, official link; adapted material labelled | §7, G22.10 | NOT STARTED |
 | R-J12 | Offline source index and permitted excerpts, no network at run time, parity in both languages | §3, §7, G22.10 | PARTIAL: the manifest and snapshots are local files with no runtime network call; there is no source index or Sources panel yet (OI-020) |
-| R-J13 | A new stable TypeScript version triggers corpus comparison, bilingual updates and full revalidation, with no automatic publish | §8, G22.12 | NOT STARTED |
+| R-J13 | A new stable TypeScript version triggers corpus comparison, bilingual updates and full revalidation, with no automatic publish | §8, G22.12 | PARTIAL: the monitor detects the release, `source-update.yml` and `npm run sources:update` write the eight-step checklist, and `docs/SOURCE-UPDATE.md` gives the steps and the evidence to record. No run exists, and no TypeScript source record exists, so steps 1 to 4 have never been done |
 | R-J14 | Draft and blocked items cannot count toward a mastery gate; answers are not revealed early | §5, G22.09 | PARTIAL: every lesson file records `reviewStatus`, and nothing in the app calls `markModulePassed`, so no draft counts and the screen labels a pass a practice pass (ADR 0007). The pass function does not read the review status itself |
 
 ## K. Exercise classification (AMD-003, gate G23)

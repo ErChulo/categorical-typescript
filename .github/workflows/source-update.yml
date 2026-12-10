@@ -1,0 +1,79 @@
+name: Source update
+
+# G22.12 and AMD-002 §8: a new stable TypeScript release, or a changed source snapshot, starts
+# a corpus update. This workflow writes the checklist that a maintainer follows: which features
+# the release can touch, which lessons use them, and whether a TypeScript source record exists.
+#
+# The workflow fetches nothing, edits nothing and publishes nothing. It needs a version and a
+# reason from the maintainer, so it cannot run on a schedule: the person who saw the red run
+# starts it. The steps are in `docs/SOURCE-UPDATE.md`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Stable TypeScript version that triggered the update, for example 7.1.0'
+        required: true
+        type: string
+      note:
+        description: 'Why now. The release, the red monitor run, or the changed snapshot'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    name: Write the checklist
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install from the lockfile
+        run: npm ci
+
+      - name: Write the source update report
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+          NOTE: ${{ inputs.note }}
+        run: |
+          if [ -n "$NOTE" ]; then
+            npm run sources:update -- --version "$VERSION" --note "$NOTE"
+          else
+            npm run sources:update -- --version "$VERSION"
+          fi
+          report="docs/version-reports/source-update-$VERSION.md"
+          {
+            echo '### Source update checklist'
+            echo
+            cat "$report"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Name the gaps that stay open
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          report="docs/version-reports/source-update-$VERSION.md"
+          if grep -Fq 'no TypeScript record' "$report"; then
+            echo '::warning title=No TypeScript source record::The manifest holds no TypeScript material, so step 2 has nothing to compare. Add the release notes, the changed documentation and the relevant official test file first.'
+          fi
+          echo '::notice title=Next step::Follow docs/SOURCE-UPDATE.md and tick the boxes. This workflow wrote a plan; it did not fetch, edit or publish.'
+
+      - name: Keep the report
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-update-report
+          path: docs/version-reports/source-update-*.md
+          if-no-files-found: error
+          retention-days: 90

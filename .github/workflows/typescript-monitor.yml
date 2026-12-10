@@ -55,12 +55,12 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
           if [ "$status" -ne 0 ]; then
-            echo '::error title=Lookup failed::The npm registry did not answer, so currency is not verified. version.json is unchanged.'
+            echo '::error title=Lookup failed::The npm registry did not answer, so currency is not verified. version.json is unchanged. Re-run the workflow; docs/SOURCE-UPDATE.md lists the signals.'
             exit "$status"
           fi
 
           if grep -Fq 'update available' typescript-check.log; then
-            echo '::warning title=TypeScript update available::Read the release notes, then run npm run typescript:upgrade -- <version> locally. Nothing is published automatically.'
+            echo '::warning title=TypeScript update available::Read the release notes, then start the Source update workflow or run npm run sources:update -- <version> for the checklist. docs/SOURCE-UPDATE.md gives the steps. Nothing is published automatically.'
             exit 1
           fi
 
@@ -95,7 +95,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
           if [ "$status" -ne 0 ]; then
-            echo '::error title=Source snapshot changed or missing::A snapshot no longer matches the hash in sources/manifest.json, or a snapshot file is gone. Read the log, then run npm run sources:fetch -- --write only when the changed bytes are the ones to keep. This workflow writes nothing.'
+            echo '::error title=Source snapshot changed or missing::A snapshot no longer matches the hash in sources/manifest.json, or a snapshot file is gone. Read the log, then follow docs/SOURCE-UPDATE.md, Path B. This workflow writes nothing.'
             exit "$status"
           fi
 

@@ -39,6 +39,10 @@ workflow. The same run has a second job: it re-hashes every stored source snapsh
 `validate:provenance`, so a changed or missing snapshot fails the weekly run too. A manual run on
 2026-12-10 (run 48644803703) passed both jobs. The Monday schedule has not fired yet.
 
+When a run fails on a newer release, the next steps are in `docs/SOURCE-UPDATE.md`, not in this
+file. `npm run sources:update -- <version>` and the `source-update` workflow write the checklist:
+the release evidence, the corpus comparison, the bilingual update and the full revalidation.
+
 The panel shows one of five phrases, in both languages, in this order of precedence:
 
 | Status | When | English | Spanish |

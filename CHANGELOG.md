@@ -6,6 +6,14 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- A source update workflow for G22.12. `npm run sources:update -- <version>` reads the version
+  manifest, the feature inventory, the lessons and the source manifest, then writes
+  `docs/version-reports/source-update-<version>.md`: eight steps to follow, the features the release
+  can touch, the lessons that use them, and whether a TypeScript source record exists. The
+  `source-update.yml` workflow takes a version and a reason, writes the same report to the run
+  summary and keeps it as an artifact. `docs/SOURCE-UPDATE.md` gives the steps for a new release and
+  for a changed or missing snapshot. Neither the script nor the workflow fetches, edits or publishes.
+  The monitor annotations now name that runbook.
 - Two GitHub Actions workflows. `ci.yml` runs the four checks from `AGENTS.md` (typecheck, tests,
   content, build) on every push to `main` and every pull request; the build adds the version and
   provenance checks. `typescript-monitor.yml` runs every Monday and on demand: it compares the

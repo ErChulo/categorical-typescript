@@ -37,11 +37,14 @@ npm run build:offline  # single self-contained HTML file -> apps/web/dist-offlin
 npm run verify:version # fail when version.json, the pins and the compiler disagree
 npm run typescript:check            # compare the pinned TypeScript with the latest stable
 npm run typescript:upgrade -- <version>  # mechanical upgrade; manual review after
+npm run sources:update -- <version>     # write the source update checklist
 ```
 
 GitHub Actions runs these four checks on every push to `main` and every pull request
 (`.github/workflows/ci.yml`). Every Monday and on demand, `.github/workflows/typescript-monitor.yml`
-checks the TypeScript version, re-hashes the source snapshots and runs the provenance check.
+checks the TypeScript version, re-hashes the source snapshots and runs the provenance check. When a
+run fails, `docs/SOURCE-UPDATE.md` gives the steps, and `.github/workflows/source-update.yml` writes
+the checklist for the release that failed.
 
 The build runs `verify:version` first. `version.json` is the single version manifest; see
 `docs/TYPESCRIPT-VERSIONS.md` for the freshness policy, the status phrases and the feature
