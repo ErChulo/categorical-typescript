@@ -39,8 +39,8 @@ npm run build:offline  # single self-contained HTML file -> apps/web/dist-offlin
 ## Hosted builds
 
 Vercel builds from `vercel.json`: `npm run build`, output `apps/web/dist`, and every path is
-rewritten to `index.html`. Import the repository at <https://vercel.com/new>; it needs no
-variables or keys.
+rewritten to `index.html`. The live site is <https://categorical-typescript.vercel.app>. The
+project is linked to this repository, so every push to `main` deploys production.
 
 GitHub Pages serves the same files from the `gh-pages` branch at
 <https://erchulo.github.io/categorical-typescript/>. Rebuild that branch with:
