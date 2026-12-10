@@ -1,0 +1,102 @@
+# Acceptance gates
+
+Status: baseline gates G01 to G20 from SPEC-v1 §13, plus G21, G22 and G23 from the owner
+amendments. The verbatim SPEC-v1 copy is still missing (OI-001), so G01 to G20 are not restated
+here. They stay in force and are tracked in `docs/REQUIREMENTS.md`.
+
+Sources:
+
+- `docs/amendments/AMD-001.md` (revision 1.1) — G21, TypeScript version currency and upgradeability.
+- `docs/amendments/AMD-002.md` (revision 1.0) — G22, source-grounded curriculum.
+- `docs/amendments/AMD-003.md` (revision 1.0) — G23, exercise classification and provenance.
+
+## Rules for this file
+
+- A gate passes only when every subgate passes. There is no partial pass and no waiver.
+- Each subgate has its own status. A `PASS` subgate does not mean its gate passes.
+- Status values:
+  - `PASS`: an inspectable file or a command with its exit code proves the whole criterion.
+  - `PARTIAL`: some evidence exists and part of the criterion is met. The criterion as written is
+    not met.
+  - `NOT VERIFIED`: no evidence yet, or the check cannot run in this revision.
+- An unexecuted check is `NOT VERIFIED`. It is never `PASS`.
+- Evidence means a command with its exit code, a test name, or a file that can be inspected. A claim
+  without a path or a command is not evidence.
+- The status of a subgate is decided by its own criterion, not by the gate it belongs to. A narrow
+  criterion can pass while the gate fails. For example, G21.02 asks only for an exact pin, so it is
+  `PASS`; R-I02 in the register also asks that `npm ci` rebuild the tree, so it is `PARTIAL`.
+- G21, G22 and G23 cannot make up for a failure in any other gate.
+
+## How G22 is read after AMD-003
+
+AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
+
+- Official-source derivation is required only for the component that teaches pure TypeScript
+  mechanics (EX-001) and for environment mechanics (EX-002), which use their own official
+  documentation.
+- Category theory and domain exercises may be original (EX-003, EX-004). Label them as original.
+  Never invent an official origin for them.
+- G22.03 means: every claim about TypeScript behaviour traces to a specific official source. It
+  does not mean every exercise came from the TypeScript documentation.
+- G22.04 means: an adapted item names its real source, and an original item says it is original.
+- The other G22 subgates are unchanged.
+
+## G21 — TypeScript version currency and upgradeability
+
+| Subgate | Criterion | Evidence in this tree | Status |
+|---|---|---|---|
+| G21.01 | Latest stable version verified against authoritative sources | TypeScript is pinned at 5.9.3. The latest stable version is not checked against npm and the release notes | NOT VERIFIED |
+| G21.02 | Exact TypeScript version pinned | `typescript: "5.9.3"` with no `^` or `~` in the root, core and web `package.json` files. `node_modules/typescript` and `package-lock.json` both report 5.9.3 | PASS |
+| G21.03 | Reproducible dependency installation | `package-lock.json` is committed. `npm ci` is not run on a clean tree | PARTIAL |
+| G21.04 | Installed, embedded and curriculum compiler consistency | No embedded compiler and no version manifest, so nothing compares the three | NOT VERIFIED |
+| G21.05 | Version information visible in GUI | No version panel and no version text in the shell | NOT VERIFIED |
+| G21.06 | Complete bilingual version information | No version strings in either dictionary | NOT VERIFIED |
+| G21.07 | Lesson compatibility metadata | Lesson schema v1 has no version, feature or runtime fields | NOT VERIFIED |
+| G21.08 | Versioned TypeScript feature inventory | No inventory file | NOT VERIFIED |
+| G21.09 | Functional version detection command | No `typescript:check` script | NOT VERIFIED |
+| G21.10 | Documented and tested upgrade procedure | No upgrade command and no guide. Work is manual | NOT VERIFIED |
+| G21.11 | Automated CI version monitoring | No `.github/` workflow exists | NOT VERIFIED |
+| G21.12 | Complete regression validation | The four checks (typecheck, tests, content check, build) passed at commit 4f3d929. The VER-011 list needs compiler diagnostics, execution, grading and Playground tests, which do not exist | PARTIAL |
+| G21.13 | Academic progress preservation | `ProgressRecord` has `schemaVersion` and `courseRevision` (`packages/course-core/src/progress.ts`). There is no migration, no migration test and no export of a replacement offline artifact | PARTIAL |
+| G21.14 | Offline operation preserved | `npm run build:offline` writes one HTML file, and it opens from `file:` (ADR 0004). It carries no version metadata and no bundled compiler, so it cannot show the last verified version | PARTIAL |
+| G21.15 | Playground compatibility validated | No Playground export exists | NOT VERIFIED |
+| G21.16 | Reproducible rollback procedure | No rollback guide and no test | NOT VERIFIED |
+
+## G22 — Source-grounded curriculum
+
+| Subgate | Criterion | Evidence in this tree | Status |
+|---|---|---|---|
+| G22.01 | Official TypeScript material retrieved and inspected; acquisition evidence available | No source manifest and no retrieval record. Lessons 1.1 and 1.2 are environment lessons (EX-002) and have no references either | NOT VERIFIED |
+| G22.02 | Versioned source manifest with locators, revision evidence and hashes | No `sources/` folder and no manifest | NOT VERIFIED |
+| G22.03 | Every published TypeScript item and assessment claim has official-source provenance | Lesson JSON has no provenance fields. Practice items carry no reference | NOT VERIFIED |
+| G22.04 | Original exercises identified as adaptations of a real source; no fabricated attribution | No origin field. No item claims a source, so nothing is falsely attributed, but nothing is recorded either | NOT VERIFIED |
+| G22.05 | Mathematical and domain claims supported, or labelled as fictional | No mathematical or domain claim is published, so there is nothing to support or label. The chapter and glossary show a general fiction label, which is not evidence for a specific claim | NOT VERIFIED |
+| G22.06 | Reference solutions compile; runtime tests pass under the pinned environment | No reference solution exists and no code example compiles in a check | NOT VERIFIED |
+| G22.07 | Negative type tests, diagnostics, quiz keys and distractors validated | No compiler diagnostic test and no graded quiz | NOT VERIFIED |
+| G22.08 | English and Spanish semantic parity verified | Both languages exist in every lesson file. Parity is a schema rule, not a semantic review | PARTIAL |
+| G22.09 | Prerequisite rules preserved and unsupported items blocked | `validateCurriculum` checks the graph. There is no blocked state for content items | PARTIAL |
+| G22.10 | Source references in the GUI; offline source index works without network | No Sources panel and no index | NOT VERIFIED |
+| G22.11 | License and attribution compliance documented | No licence record for any source | NOT VERIFIED |
+| G22.12 | Source update workflow integrated with AMD-001 and tested | No workflow | NOT VERIFIED |
+| G22.13 | Independent audit can reproduce retrieval, provenance checks and grading tests | No provenance check, no acquisition script and no grading tests. Nothing to reproduce | NOT VERIFIED |
+
+## G23 — Exercise classification and provenance
+
+| Subgate | Criterion | Evidence in this tree | Status |
+|---|---|---|---|
+| G23.01 | Every exercise has a classification and a provenance record | The curriculum has no classification field and the lesson schema has no provenance field. Lessons 1.1 and 1.2 would be EX-002 | NOT VERIFIED |
+| G23.02 | Pure mechanics exercises have verified official-source derivation | No EX-001 exercise is published yet | NOT VERIFIED |
+| G23.03 | Environment exercises cite the official documentation | Lessons 1.1 and 1.2 have no reference to the Bash, coreutils or PowerShell documentation | NOT VERIFIED |
+| G23.04 | Category theory exercises have verified mathematical foundations | No such exercise is published yet | NOT VERIFIED |
+| G23.05 | Original application exercises are allowed and correctly identified | No domain exercise is published yet | NOT VERIFIED |
+| G23.06 | Application scenarios use only the seven approved domains | No application scenario is published, so the rule is not exercised. The curriculum also carries non-domain labels (tooling, types, requirements and others) next to the seven domains | NOT VERIFIED |
+| G23.07 | Domain formulas, rules and results validated | No domain formula exists in the app | NOT VERIFIED |
+| G23.08 | Compiler and execution tests pass under the pinned version | No compiler in the browser, no execution sandbox and no shell command test | NOT VERIFIED |
+| G23.09 | Both languages have equivalent content, provenance and assessment | No provenance exists in either language | NOT VERIFIED |
+| G23.10 | Prerequisite and grading regression tests pass | Prerequisite tests pass. No grading engine exists | PARTIAL |
+
+## What this means for content
+
+Lessons 1.1 and 1.2 are published without provenance records. Lesson 1.3 stays on hold (OI-014)
+until the provenance pipeline exists, because authoring more content first would create items that
+AMD-002 requires to be rewritten or quarantined.

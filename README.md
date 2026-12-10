@@ -14,6 +14,11 @@ routing and persistence, the curriculum graph, and lesson content as versioned J
 for every module is not written yet. Module 01 is the only authored chapter, and it is a vertical
 slice, not a finished course.
 
+Three mandatory owner amendments are now part of the plan: AMD-001 (TypeScript version
+management, gate G21), AMD-002 (source-grounded content, gate G22) and AMD-003 (exercise
+classification, gate G23). See `docs/amendments/` and `docs/ACCEPTANCE-GATES.md`. None of these
+gates passes yet.
+
 ## Requirements
 
 - Node.js 22.11 or newer (tested with Node 24.22.1)
@@ -44,5 +49,6 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
 
 - Progress is stored in `localStorage`. The IndexedDB adapter is not written yet (OI-002).
 - The TypeScript laboratory, grading engine and requirements workbench do not exist yet.
-- Module 01 has two authored lessons (1.1 and 1.2). Lessons 1.3 to 1.6 are listed and marked as not authored.
+- Module 01 has two authored lessons (1.1 and 1.2). Lessons 1.3 to 1.6 are listed and marked as not authored. Lesson 1.3 is on hold until the provenance pipeline exists (OI-014).
+- Published lessons carry no source references yet. AMD-002 requires them, so the existing two lessons need backfill before more content is written.
 - All domain content is fictional. This is an educational product, not a certified actuarial system.

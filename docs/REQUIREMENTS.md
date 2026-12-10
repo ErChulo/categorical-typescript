@@ -6,6 +6,10 @@ Baseline: **SPEC-v1**, the owner kickoff document `categorical-typescript-master
 Each requirement below has a stable ID, a spec section, a check and a status. Status values:
 `MET` (observed in this tree, with evidence), `PARTIAL`, `NOT STARTED`, `BLOCKED`.
 
+Amendments take precedence over SPEC-v1 where they conflict: AMD-001 (revision 1.1, gate G21),
+AMD-002 (revision 1.0, gate G22) and AMD-003 (revision 1.0, gate G23), all in `docs/amendments/`.
+Sections I, J and K below track them. Gate evidence is in `docs/ACCEPTANCE-GATES.md`.
+
 ## A. Product and scope
 
 | ID | Requirement | Spec | Status |
@@ -87,3 +91,66 @@ Each requirement below has a stable ID, a spec section, a check and a status. St
 | R-H03 | Curriculum schema validation and content checks | §7, §13 G03 | PARTIAL: graph and lesson schema are checked by `validate:content`; prose checks are editorial |
 | R-H04 | Tests for core rules | §13 G11 | MET: core unit tests pass |
 | R-H05 | Audit handoff document | §14 | NOT STARTED |
+
+## I. TypeScript version management (AMD-001, gate G21)
+
+Source: `docs/amendments/AMD-001.md`.
+
+| ID | Requirement | Spec | Status |
+|---|---|---|---|
+| R-I01 | Latest stable TypeScript version verified against the official registry and the release notes, with the source and the time of the check recorded | VER-001 | NOT STARTED: 5.9.3 is pinned, the latest stable version is not checked |
+| R-I02 | Exact TypeScript version pinned, no `^`, `~` or `latest`; `npm ci` rebuilds the tree from the lockfile | VER-002 | PARTIAL: exact pin in all three `package.json` files; `npm ci` not run on a clean tree |
+| R-I03 | One version manifest with the VER-003 fields, with the compiler version derived from the installed compiler | VER-003 | NOT STARTED |
+| R-I04 | The build fails when the installed compiler, the embedded compiler and the curriculum target disagree | VER-003 | NOT STARTED |
+| R-I05 | Application, curriculum and target versions always visible in the GUI | VER-004 | NOT STARTED |
+| R-I06 | Version panel with compiler version, latest known version, check date, Node baseline, ECMAScript target, status, release notes and curriculum changelog | VER-004 | NOT STARTED |
+| R-I07 | Version status in both languages, with the five defined phrases; no unverified value shown as current; offline build shows bundled metadata | VER-005, VER-013 | NOT STARTED |
+| R-I08 | Every lesson, example, exercise and laboratory declares minimum version, features, compiler options, runtime, compatibility and deprecations | VER-006 | NOT STARTED: lesson schema v1 has no version fields |
+| R-I09 | Versioned feature inventory: feature to introduction version, chapter, prerequisites, examples, tests and both languages | VER-007 | NOT STARTED |
+| R-I10 | `npm run typescript:check` reports upgrade availability, source and time, and reports lookup errors | VER-008 | NOT STARTED |
+| R-I11 | Documented and tested upgrade procedure with the nine steps and a compatibility report | VER-009 | NOT STARTED |
+| R-I12 | GitHub Actions workflow on a schedule and on demand, visible to maintainers, with no automatic publish | VER-010 | NOT STARTED: no `.github/` workflow |
+| R-I13 | Upgrade regression covers the VER-011 list, with expected failures marked and no weakened test | VER-011 | NOT STARTED: no compiler diagnostics, execution or grading tests exist |
+| R-I14 | Versioned progress migration keeps lessons, assessments, grades, attempts and preferences | VER-012 | PARTIAL: the record has `schemaVersion` and `courseRevision`; no migration and no test |
+| R-I15 | Offline build bundles the validated compiler and last-verified metadata and needs no network | VER-013 | PARTIAL: the offline build exists; it carries no version metadata |
+| R-I16 | Playground export with version selection, required configuration and a warning when the version is missing | VER-014 | NOT STARTED |
+| R-I17 | Tested rollback procedure that keeps academic records and reproduces each release from its commit and lockfile | VER-015 | NOT STARTED |
+
+## J. Source-grounded curriculum (AMD-002, gate G22)
+
+Source: `docs/amendments/AMD-002.md`. AMD-003 changes how G22.03 and G22.04 are read; see
+`docs/ACCEPTANCE-GATES.md`.
+
+| ID | Requirement | Spec | Status |
+|---|---|---|---|
+| R-J01 | Official TypeScript material retrieved and inspected during development, with acquisition evidence | §2, G22.01 | NOT STARTED |
+| R-J02 | Ancillary topics use the listed official sources; mathematics and domains use primary literature | §2 | NOT STARTED |
+| R-J03 | Versioned source manifest: source ID, publisher, title, URL, section, date, version, revision, SHA-256, method, licence, anchors and supported concepts | §3, G22.02 | NOT STARTED |
+| R-J04 | Lawful local snapshots; no fabricated record, hash, quotation or permission; unavailable or conflicting sources reported and the content blocked | §3, G22.11 | NOT STARTED |
+| R-J05 | The ten-step authoring pipeline, in order, for every chapter, lesson, example, question, hint, solution and grading rule | §4 | NOT STARTED |
+| R-J06 | Provenance on every published item: classification, origin, source references, target version, reference solution, validation tests and review status | §5, G22.03, G22.04 | NOT STARTED |
+| R-J07 | No citations attached after the fact; 100% of published items carry provenance | §4, §9 | NOT STARTED |
+| R-J08 | The pinned compiler is the evidence: semantic diagnostics, positive and negative assertions, intended diagnostic for each expected failure | §6, G22.06, G22.07 | NOT STARTED |
+| R-J09 | Answers, distractors, numerical values and diagrams validated independently | §6 | NOT STARTED |
+| R-J10 | The build rejects dangling references, missing language text, version mismatch, unverified published items and missing solutions or evidence | §6 | NOT STARTED |
+| R-J11 | Sources / Fuentes panel per lesson and exercise: publisher, title, section, version, official link; adapted material labelled | §7, G22.10 | NOT STARTED |
+| R-J12 | Offline source index and permitted excerpts, no network at run time, parity in both languages | §3, §7, G22.10 | NOT STARTED |
+| R-J13 | A new stable TypeScript version triggers corpus comparison, bilingual updates and full revalidation, with no automatic publish | §8, G22.12 | NOT STARTED |
+| R-J14 | Draft and blocked items cannot count toward a mastery gate; answers are not revealed early | §5, G22.09 | NOT STARTED: no review status field |
+
+## K. Exercise classification (AMD-003, gate G23)
+
+Source: `docs/amendments/AMD-003.md`.
+
+| ID | Requirement | Spec | Status |
+|---|---|---|---|
+| R-K01 | Every exercise records EX-001 to EX-004, all classes that apply, plus a provenance record | §3, G23.01 | NOT STARTED: no classification field |
+| R-K02 | Pure TypeScript mechanics exercises derive from official examples, documentation or compiler tests, with exact locators | EX-001, G23.02 | NOT STARTED |
+| R-K03 | Environment exercises cite the official Node, npm, Bash or PowerShell documentation; commands validated in the declared environment; simulation labelled | EX-002, G23.03 | NOT STARTED: lessons 1.1 and 1.2 carry no citation |
+| R-K04 | Category theory and functional programming may be original; the mathematics is verified and no finite test is claimed to prove a law | EX-003, G23.04 | NOT STARTED |
+| R-K05 | Domain exercises may be original, labelled original, with no fabricated origin citation | EX-004, G23.05 | NOT STARTED |
+| R-K06 | Application scenarios use only the seven approved domains | EX-004, G23.06 | PARTIAL: domain IDs exist, no scenario is published |
+| R-K07 | Domain formulas, rules, units, boundaries and results validated; external formulas cited; fictional rules labelled | EX-004, G23.07 | NOT STARTED |
+| R-K08 | Compiler and execution tests pass under the pinned TypeScript version | §4, G23.08 | NOT STARTED |
+| R-K09 | Both languages carry equivalent content, provenance and assessment | §3, G23.09 | NOT STARTED |
+| R-K10 | Prerequisite and grading regression tests pass; mechanics come before dependent application | §4, G23.10 | PARTIAL: prerequisite tests pass; no grading engine |

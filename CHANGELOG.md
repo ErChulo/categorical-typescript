@@ -4,7 +4,20 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ## [Unreleased]
 
+### Added
+
+- The three owner amendments are repository documents: `docs/amendments/AMD-001.md` (revision 1.1,
+  TypeScript version management, gate G21), `AMD-002.md` (revision 1.0, source-grounded curriculum,
+  gate G22) and `AMD-003.md` (revision 1.0, exercise classification, gate G23).
+- `docs/ACCEPTANCE-GATES.md` holds the G21, G22 and G23 tables with the evidence in this tree. One
+  subgate is marked PASS (G21.02, exact TypeScript pin); the rest are PARTIAL or NOT VERIFIED. It
+  also records how AMD-003 changes the reading of G22.03 and G22.04.
+- `docs/REQUIREMENTS.md` gains section I (R-I01 to R-I17), section J (R-J01 to R-J14) and section K
+  (R-K01 to R-K10).
+
 ### Changed
+
+- Lesson 1.3 and later content are on hold until the provenance pipeline exists (OI-014).
 
 - Module 01 lesson 1.2 ("Files and folders") is authored in English and Spanish, and the
   curriculum marks it as authored. The chapter page now shows every authored lesson, each with its
