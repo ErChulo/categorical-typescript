@@ -1,8 +1,9 @@
 # TypeScript version policy
 
 Status: phase 1 of AMD-001 is in the tree. The manifest, the check command, the upgrade command,
-the build-time agreement check, the version panel and the feature inventory exist. CI monitoring
-(G21.11), the embedded compiler (G21.04) and the Playground export (G21.15) do not.
+the build-time agreement check, the version panel and the feature inventory exist. The CI workflows
+exist too, but the monitor has no run record yet (G21.11). The embedded compiler (G21.04) and the
+Playground export (G21.15) do not exist.
 
 ## One manifest
 
@@ -34,7 +35,9 @@ compiler, the three exact pins, the application version or the ECMAScript target
 every Monday and on demand (`.github/workflows/typescript-monitor.yml`): the run summary shows the
 pinned and latest stable versions, and the run fails when a newer stable release exists or the
 lookup fails. A failed run is a signal, not a broken build, and nothing is published by the
-workflow. The first scheduled run has not happened yet, so the check still ran only by hand.
+workflow. The same run has a second job: it re-hashes every stored source snapshot and runs
+`validate:provenance`, so a changed or missing snapshot fails the weekly run too. Neither job has
+run on the schedule yet, so both are unproven.
 
 The panel shows one of five phrases, in both languages, in this order of precedence:
 
@@ -98,7 +101,8 @@ planned.
 
 ## Not built
 
-- A run record for the scheduled check (G21.11). The workflow exists in `.github/workflows/`, but the tree was committed without a push, so no run result exists yet.
+- A run record for the scheduled check (G21.11). The workflows exist and the CI workflow passed its
+  first run on 2026-12-10, but no monitor run has started, so the schedule has no result yet.
 - The embedded compiler in the browser, so the three-way comparison of installed, embedded and
   curriculum versions (G21.04) is two-way today.
 - Playground export (G21.15).

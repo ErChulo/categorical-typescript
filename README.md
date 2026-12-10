@@ -40,8 +40,8 @@ npm run typescript:upgrade -- <version>  # mechanical upgrade; manual review aft
 ```
 
 GitHub Actions runs these four checks on every push to `main` and every pull request
-(`.github/workflows/ci.yml`), and checks the TypeScript version every Monday and on demand
-(`.github/workflows/typescript-monitor.yml`).
+(`.github/workflows/ci.yml`). Every Monday and on demand, `.github/workflows/typescript-monitor.yml`
+checks the TypeScript version, re-hashes the source snapshots and runs the provenance check.
 
 The build runs `verify:version` first. `version.json` is the single version manifest; see
 `docs/TYPESCRIPT-VERSIONS.md` for the freshness policy, the status phrases and the feature

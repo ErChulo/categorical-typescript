@@ -21,7 +21,7 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-026 | No exercise bank, reference solutions or reviewed assessment | R-B04, R-J14; the screen grades and stores practice attempts, but no module can pass in the browser | Editorial review (OI-004) |
 | OI-027 | A stored progress record that fails its schema is written over by the next save | The page loads the valid localStorage copy when IndexedDB text is rejected; when both copies fail, the fresh record replaces the bad text with no export step | Keep-and-export flow for a rejected record |
 | OI-022 | Two modules do not fit a single class: M05 (JavaScript runtime) and M33 to M37 (requirements method) | AMD-003 has four classes; a wrong default becomes wrong provenance | Owner decision, or a written policy choice |
-| OI-023 | CI workflows exist, but no run result is recorded | `ci.yml` (four checks on push and pull request) and `typescript-monitor.yml` (weekly and on demand) are in the tree; no workflow has run, and the source update workflow (G22.12) and the compiler tests (G23.08) are still missing | Push to `main`, or the first scheduled run, for the run record |
+| OI-023 | The monitor has no run result | `ci.yml` (four checks on push and pull request) passed its first run, 48638153722, on 2026-12-10. `typescript-monitor.yml` (weekly and on demand) also checks the snapshot hashes and the provenance records, but no run has started. The source update workflow (G22.12) and the compiler tests (G23.08) are still missing | The first scheduled run, or a manual run, for the monitor record |
 
 ## Closed
 

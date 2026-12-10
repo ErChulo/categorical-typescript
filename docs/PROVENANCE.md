@@ -1,6 +1,7 @@
 # Provenance
 
-Status: phase 3, P2. Source records exist for lessons 1.1 and 1.2.
+Status: phase 3, P2. Source records exist for lessons 1.1 and 1.2. The weekly monitor re-checks
+the snapshot hashes and the records.
 
 Every instructional item must name a source record before it is written (AMD-002). This document
 describes the files, the checks and the limits.
@@ -68,6 +69,14 @@ npm run build                         # runs validate:provenance first
 `sources:fetch` uses no network unless `--download` is given. The download tries the official URL,
 then the Wayback Machine raw copy, and records which one answered.
 
+## Weekly check
+
+`.github/workflows/typescript-monitor.yml` runs every Monday and on demand. Its `sources` job runs
+`sources:fetch` and `validate:provenance` with no write step, puts both logs in the run summary and
+fails the run on a changed hash, a missing snapshot, a dangling reference or a broken licence
+record. A maintainer sees the red run in the Actions list; nobody has to remember the commands.
+The run record does not exist yet (OI-023).
+
 ## Retrieval on 2026-12-10
 
 - 4 pages came from `www.gnu.org` directly.
@@ -82,7 +91,8 @@ then the Wayback Machine raw copy, and records which one answered.
 - The PowerShell equivalents named in lessons 1.1 and 1.2 have no source record yet (OI-025).
 - No lesson has an editorial or translation review. `reviewStatus` stays `draft`.
 - No Sources panel or offline source index exists yet; the sources ship as data, not as UI (OI-020).
-- No CI workflow runs the check; it runs in the local build (OI-023).
+- The check runs in the local build and in the weekly monitor job. The monitor has no run result
+  yet, so the schedule is unproven (OI-023).
 
 ## Adding a source
 

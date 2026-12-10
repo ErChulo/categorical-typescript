@@ -10,8 +10,11 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   content, build) on every push to `main` and every pull request; the build adds the version and
   provenance checks. `typescript-monitor.yml` runs every Monday and on demand: it compares the
   pinned TypeScript version with the latest stable release, writes the result to the run summary,
-  and fails on a newer release or a failed lookup. It never publishes an upgrade. No run record
-  exists yet, so G21.11 stays `PARTIAL`.
+  and fails on a newer release or a failed lookup. A second job re-hashes every stored source
+  snapshot against `sources/manifest.json` and runs `validate:provenance`, so a changed or missing
+  snapshot fails the weekly run without a maintainer at a terminal. Neither workflow writes a file.
+  The CI workflow passed its first run on 2026-12-10; the monitor has no run record, so G21.11
+  stays `PARTIAL`.
 - Assessment screen. `/:lang/assessment/:moduleId` runs the grading rules in the app: five parts of
   20 points, a written answer per part, a self-mark against the rubric, the 90/100 pass mark, the
   missing-evidence rule and three variants. Every attempt is stored in the progress record with its

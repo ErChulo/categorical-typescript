@@ -1,10 +1,18 @@
 name: TypeScript monitor
 
-# VER-010: a periodic schedule and manual invocation. The check compares the pinned
-# TypeScript version with the latest stable release on the npm registry and writes the
-# result to the run summary. It never publishes an upgrade: a newer release fails this
-# run, so maintainers get a red run and an annotation, then upgrade by hand.
-# A red run means an upgrade candidate exists, or the registry did not answer.
+# VER-010: a periodic schedule and manual invocation. Two jobs run side by side.
+#
+# `currency` compares the pinned TypeScript version with the latest stable release on the npm
+# registry and writes the result to the run summary. It never publishes an upgrade: a newer
+# release fails the run, so maintainers get a red run and an annotation, then upgrade by hand.
+#
+# `sources` re-hashes every stored source snapshot against `sources/manifest.json`, then runs
+# the provenance check. A changed or missing snapshot, a dangling lesson reference or a broken
+# licence record fails the run. Nothing is written: a red run means drift, and a maintainer
+# decides which side is right.
+#
+# A red run means an upgrade candidate exists, a snapshot or record changed, or a check could
+# not answer. The workflow never changes a file and never publishes.
 
 on:
   schedule:
@@ -57,3 +65,59 @@ jobs:
           fi
 
           echo 'The pinned version is current. No upgrade candidate.'
+
+  sources:
+    name: Source snapshots and provenance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      # Both checks use Node.js built-in modules only, so this job installs no dependency.
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Re-hash the stored source snapshots
+        shell: bash
+        run: |
+          status=0
+          npm run sources:fetch > sources-check.log 2>&1 || status=$?
+          cat sources-check.log
+          {
+            echo '### Source snapshot hashes'
+            echo
+            echo '```'
+            cat sources-check.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$status" -ne 0 ]; then
+            echo '::error title=Source snapshot changed or missing::A snapshot no longer matches the hash in sources/manifest.json, or a snapshot file is gone. Read the log, then run npm run sources:fetch -- --write only when the changed bytes are the ones to keep. This workflow writes nothing.'
+            exit "$status"
+          fi
+
+          echo 'Every snapshot matches its recorded hash.'
+
+      - name: Check the provenance records
+        shell: bash
+        run: |
+          status=0
+          npm run validate:provenance > provenance-check.log 2>&1 || status=$?
+          cat provenance-check.log
+          {
+            echo '### Provenance'
+            echo
+            echo '```'
+            cat provenance-check.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$status" -ne 0 ]; then
+            echo '::error title=Provenance check failed::A lesson reference, a manifest field or a licence record does not resolve. Read the log above. This workflow writes nothing.'
+            exit "$status"
+          fi
+
+          echo 'Every lesson reference resolves to a source record.'
