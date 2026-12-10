@@ -6,6 +6,23 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- `version.json`, the single version manifest, with a strict schema in
+  `packages/course-core/src/version.ts` and tests. The panel derives one of five statuses from it.
+- `npm run typescript:check` reads the npm registry, reports the pinned and latest stable
+  versions, and can record the result in the manifest.
+- `npm run typescript:upgrade -- <version>` performs the mechanical upgrade, runs the checks and
+  writes a report that lists the manual steps it did not do. `--dry-run` prints the plan.
+- `npm run verify:version` runs before every hosted and offline build and fails when the manifest,
+  the installed compiler, the three exact pins, the application version or the ECMAScript target
+  disagree.
+- The version panel in Settings shows the application, curriculum, target, compiler, latest known,
+  verification date, Node baseline and ECMAScript target, with the five bilingual status phrases.
+  A quiet footer line carries the application, curriculum and target versions on every page.
+- `docs/typescript-features.json`, the versioned feature inventory, and
+  `docs/TYPESCRIPT-VERSIONS.md`, the version policy.
+- First registry check: latest stable is 7.0.2 (2026-12-10). The course still targets 5.9.3, so the
+  panel reports "Update available" and OI-024 tracks the upgrade.
+
 - The three owner amendments are repository documents: `docs/amendments/AMD-001.md` (revision 1.1,
   TypeScript version management, gate G21), `AMD-002.md` (revision 1.0, source-grounded curriculum,
   gate G22) and `AMD-003.md` (revision 1.0, exercise classification, gate G23).

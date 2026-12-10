@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { PROGRESS_SCHEMA_VERSION } from '@ct/course-core';
 import { useI18n, type Lang } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
+import { VersionPanel } from '../components/VersionPanel.tsx';
 
 export function SettingsPage() {
   const { t, lang } = useI18n();
@@ -131,6 +132,8 @@ export function SettingsPage() {
           </div>
         </dl>
       </section>
+
+      <VersionPanel />
 
       <section className="settings-section danger-zone">
         <h2>{t('settings.reset')}</h2>

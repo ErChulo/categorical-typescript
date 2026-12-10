@@ -12,8 +12,11 @@
   },
   "scripts": {
     "dev": "npm run dev -w @ct/web",
-    "build": "npm run build -w @ct/web",
-    "build:offline": "npm run build:offline -w @ct/web",
+    "build": "npm run verify:version && npm run build -w @ct/web",
+    "build:offline": "npm run verify:version && npm run build:offline -w @ct/web",
+    "verify:version": "node scripts/verify-version.mjs",
+    "typescript:check": "node scripts/typescript-check.mjs",
+    "typescript:upgrade": "node scripts/typescript-upgrade.mjs",
     "preview": "npm run preview -w @ct/web",
     "test": "npm run test -w @ct/course-core && npm run test -w @ct/web",
     "typecheck": "npm run typecheck -w @ct/course-core && npm run typecheck -w @ct/web",

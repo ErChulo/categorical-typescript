@@ -105,6 +105,28 @@ export const en = {
   'settings.revision': 'Course revision',
   'settings.schema': 'Progress schema',
 
+  'version.section': 'Versions',
+  'version.lead':
+    'The course targets one exact TypeScript version. This panel shows what this build was checked against; the learner never runs the check.',
+  'version.application': 'Application',
+  'version.curriculum': 'Curriculum',
+  'version.target': 'Target TypeScript',
+  'version.compiler': 'Installed compiler',
+  'version.latest': 'Latest known stable',
+  'version.verified': 'Verified at',
+  'version.notVerified': 'Not verified yet',
+  'version.node': 'Node.js baseline',
+  'version.ecma': 'ECMAScript target',
+  'version.releaseNotes': 'TypeScript release notes',
+  'version.changelog': 'Curriculum changelog',
+  'version.features': 'Feature inventory',
+  'version.footer': 'Application {app} · Curriculum {curriculum} · TypeScript {ts}',
+  'version.status.UP_TO_DATE': 'Up to date',
+  'version.status.UPDATE_AVAILABLE': 'Update available',
+  'version.status.VERIFICATION_REQUIRED': 'Verification required',
+  'version.status.OFFLINE': 'Offline — last verified version',
+  'version.status.MISMATCH': 'Version mismatch',
+
   'error.titleTag': 'Content error',
   'error.title': 'The course content did not load',
   'error.lead':

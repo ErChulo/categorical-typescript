@@ -65,6 +65,8 @@ Space and shape
 - The chapter page is a two-column docs page: a 15rem lesson rail (the only lesson index) and
   a text column. The rail becomes a horizontal strip below 1000px.
 - Every other page is one column with a `page-head` rule under the title.
+- A footer line closes every page: application, curriculum and target TypeScript versions, in
+  0.875rem muted mono. It is one line, never a panel.
 
 ## Components
 
@@ -92,6 +94,9 @@ Space and shape
 - Practice: each answer is a `<details>` whose summary is a disclosure, marked with the same
   CSS triangle as the lesson toggle. It is never a bare link.
 - Note: one muted line above the example rows, never a box.
+- Version panel: a `settings-section` with a status label, a `facts` grid of eight values and one
+  line of links. The status is a bordered word in `--ok`, `--warn` or `--danger`; the word carries
+  the meaning, so colour is never the only signal.
 - Header: it wraps instead of clipping when the text gets large. The controls go down to
   0.8rem type and 0.5rem side padding below 420px so that Spanish fits at 320px. Every pinned
   offset (anchor scroll, the rail, the drawer) uses `--header-h`, which layout sets from the

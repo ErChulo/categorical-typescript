@@ -34,7 +34,14 @@ npm test               # run the core unit tests
 npm run validate:content   # validate the curriculum graph and the lesson files
 npm run build          # hosted static build -> apps/web/dist
 npm run build:offline  # single self-contained HTML file -> apps/web/dist-offline
+npm run verify:version # fail when version.json, the pins and the compiler disagree
+npm run typescript:check            # compare the pinned TypeScript with the latest stable
+npm run typescript:upgrade -- <version>  # mechanical upgrade; manual review after
 ```
+
+The build runs `verify:version` first. `version.json` is the single version manifest; see
+`docs/TYPESCRIPT-VERSIONS.md` for the freshness policy, the status phrases and the feature
+inventory.
 
 ## Hosted builds
 

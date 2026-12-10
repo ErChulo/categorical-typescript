@@ -107,6 +107,28 @@ export const es: Dictionary = {
   'settings.revision': 'Revisión del curso',
   'settings.schema': 'Esquema de progreso',
 
+  'version.section': 'Versiones',
+  'version.lead':
+    'El curso apunta a una versión exacta de TypeScript. Este panel muestra contra qué se revisó esta compilación; el alumno nunca ejecuta la revisión.',
+  'version.application': 'Aplicación',
+  'version.curriculum': 'Plan de estudios',
+  'version.target': 'TypeScript objetivo',
+  'version.compiler': 'Compilador instalado',
+  'version.latest': 'Última versión estable conocida',
+  'version.verified': 'Verificado el',
+  'version.notVerified': 'Aún sin verificar',
+  'version.node': 'Base de Node.js',
+  'version.ecma': 'Objetivo de ECMAScript',
+  'version.releaseNotes': 'Notas de la versión de TypeScript',
+  'version.changelog': 'Registro de cambios del plan de estudios',
+  'version.features': 'Inventario de características',
+  'version.footer': 'Aplicación {app} · Plan {curriculum} · TypeScript {ts}',
+  'version.status.UP_TO_DATE': 'Actualizado',
+  'version.status.UPDATE_AVAILABLE': 'Actualización disponible',
+  'version.status.VERIFICATION_REQUIRED': 'Verificación requerida',
+  'version.status.OFFLINE': 'Sin conexión — última versión verificada',
+  'version.status.MISMATCH': 'Incompatibilidad de versiones',
+
   'error.titleTag': 'Error de contenido',
   'error.title': 'El contenido del curso no cargó',
   'error.lead':

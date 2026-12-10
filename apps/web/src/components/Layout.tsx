@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useI18n, type Lang } from '../i18n/index.tsx';
 import { LanguageSwitch } from './LanguageSwitch.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
+import { VERSION } from '../version.ts';
 
 const NAV = [
   { path: 'dashboard', key: 'nav.dashboard' },
@@ -162,6 +163,16 @@ export function Layout({ children }: { children: ReactNode }) {
           {children}
         </main>
       </div>
+
+      <footer className="site-foot">
+        <p className="small muted">
+          {t('version.footer', {
+            app: VERSION.applicationVersion,
+            curriculum: VERSION.curriculumVersion,
+            ts: VERSION.targetVersion,
+          })}
+        </p>
+      </footer>
     </div>
   );
 }

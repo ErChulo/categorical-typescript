@@ -98,21 +98,21 @@ Source: `docs/amendments/AMD-001.md`.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-I01 | Latest stable TypeScript version verified against the official registry and the release notes, with the source and the time of the check recorded | VER-001 | NOT STARTED: 5.9.3 is pinned, the latest stable version is not checked |
-| R-I02 | Exact TypeScript version pinned, no `^`, `~` or `latest`; `npm ci` rebuilds the tree from the lockfile | VER-002 | PARTIAL: exact pin in all three `package.json` files; `npm ci` not run on a clean tree |
-| R-I03 | One version manifest with the VER-003 fields, with the compiler version derived from the installed compiler | VER-003 | NOT STARTED |
-| R-I04 | The build fails when the installed compiler, the embedded compiler and the curriculum target disagree | VER-003 | NOT STARTED |
-| R-I05 | Application, curriculum and target versions always visible in the GUI | VER-004 | NOT STARTED |
-| R-I06 | Version panel with compiler version, latest known version, check date, Node baseline, ECMAScript target, status, release notes and curriculum changelog | VER-004 | NOT STARTED |
-| R-I07 | Version status in both languages, with the five defined phrases; no unverified value shown as current; offline build shows bundled metadata | VER-005, VER-013 | NOT STARTED |
+| R-I01 | Latest stable TypeScript version verified against the official registry and the release notes, with the source and the time of the check recorded | VER-001 | PARTIAL: `npm run typescript:check` verified 7.0.2 on 2026-12-10 and recorded the source and time; the course still targets 5.9.3 (OI-024) |
+| R-I02 | Exact TypeScript version pinned, no `^`, `~` or `latest`; `npm ci` rebuilds the tree from the lockfile | VER-002 | MET: exact pin in all three `package.json` files; `npm ci` ran on a tree with no `node_modules` on 2026-12-10, exit 0 |
+| R-I03 | One version manifest with the VER-003 fields, with the compiler version derived from the installed compiler | VER-003 | MET: `version.json` holds the fields; `npm run verify:version` fails when the installed compiler differs |
+| R-I04 | The build fails when the installed compiler, the embedded compiler and the curriculum target disagree | VER-003 | PARTIAL: the build fails on an installed, pin or target mismatch; there is no embedded compiler yet (OI-006) |
+| R-I05 | Application, curriculum and target versions always visible in the GUI | VER-004 | MET: the footer line on every page and the Settings panel |
+| R-I06 | Version panel with compiler version, latest known version, check date, Node baseline, ECMAScript target, status, release notes and curriculum changelog | VER-004 | MET: `apps/web/src/components/VersionPanel.tsx` |
+| R-I07 | Version status in both languages, with the five defined phrases; no unverified value shown as current; offline build shows bundled metadata | VER-005, VER-013 | MET: the five phrases are in both dictionaries, the 30-day freshness rule is in `docs/TYPESCRIPT-VERSIONS.md`, and the single-file build reports OFFLINE |
 | R-I08 | Every lesson, example, exercise and laboratory declares minimum version, features, compiler options, runtime, compatibility and deprecations | VER-006 | NOT STARTED: lesson schema v1 has no version fields |
-| R-I09 | Versioned feature inventory: feature to introduction version, chapter, prerequisites, examples, tests and both languages | VER-007 | NOT STARTED |
-| R-I10 | `npm run typescript:check` reports upgrade availability, source and time, and reports lookup errors | VER-008 | NOT STARTED |
-| R-I11 | Documented and tested upgrade procedure with the nine steps and a compatibility report | VER-009 | NOT STARTED |
+| R-I09 | Versioned feature inventory: feature to introduction version, chapter, prerequisites, examples, tests and both languages | VER-007 | PARTIAL: `docs/typescript-features.json` has every field; all entries are planned, none is in a graded exercise yet |
+| R-I10 | `npm run typescript:check` reports upgrade availability, source and time, and reports lookup errors | VER-008 | MET: exit 0 on 2026-12-10; a lookup failure exits non-zero and leaves the manifest alone |
+| R-I11 | Documented and tested upgrade procedure with the nine steps and a compatibility report | VER-009 | PARTIAL: the guide and the script exist and the dry run passed; no full upgrade was executed |
 | R-I12 | GitHub Actions workflow on a schedule and on demand, visible to maintainers, with no automatic publish | VER-010 | NOT STARTED: no `.github/` workflow |
 | R-I13 | Upgrade regression covers the VER-011 list, with expected failures marked and no weakened test | VER-011 | NOT STARTED: no compiler diagnostics, execution or grading tests exist |
 | R-I14 | Versioned progress migration keeps lessons, assessments, grades, attempts and preferences | VER-012 | PARTIAL: the record has `schemaVersion` and `courseRevision`; no migration and no test |
-| R-I15 | Offline build bundles the validated compiler and last-verified metadata and needs no network | VER-013 | PARTIAL: the offline build exists; it carries no version metadata |
+| R-I15 | Offline build bundles the validated compiler and last-verified metadata and needs no network | VER-013 | PARTIAL: the offline build bundles the manifest and reports OFFLINE; it carries no compiler |
 | R-I16 | Playground export with version selection, required configuration and a warning when the version is missing | VER-014 | NOT STARTED |
 | R-I17 | Tested rollback procedure that keeps academic records and reproduces each release from its commit and lockfile | VER-015 | NOT STARTED |
 
