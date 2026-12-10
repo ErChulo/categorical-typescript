@@ -184,7 +184,7 @@ approach, the exercise editor and the lesson schema; see ADR 0011 and ADR 0012.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-M01 | TypeScript, JavaScript, Bash, PowerShell, JSON and JSONC use their own grammar | §2.1, §2.3, G25.01 | NOT STARTED: a lesson step is `{ command, comment }` with no language id, and nothing highlights |
+| R-M01 | TypeScript, JavaScript, Bash, PowerShell, JSON and JSONC use their own grammar | §2.1, §2.3, G25.01 | PARTIAL: lesson schema v3 gives every block a `language` and `kind`, both lessons are migrated and an invalid pair fails the build; no grammar exists yet, so nothing highlights |
 | R-M02 | Every other language taught in the curriculum has an applicable grammar | §2.1, G25.02 | NOT STARTED: no language inventory exists yet |
 | R-M03 | Every code surface and exercise editor highlights, including lessons, solutions, generated code and documents in the app | §2.2, G25.03 | NOT STARTED: code renders as plain text in `WorkedExample.tsx`; the app has no editor |
 | R-M04 | Dark and light themes stay readable, and the code text does not change when the theme changes | §2.5, G25.04 | NOT STARTED: both themes have code colours, but no token colours |

@@ -1,6 +1,6 @@
 # Lesson content schema
 
-Status: version 2, P2.
+Status: version 3, P2.
 
 A lesson body is data. It is a JSON file in `apps/web/src/content/lessons/`. The schema lives in
 `packages/course-core/src/content.ts` and uses Zod with `.strict()`, so an unknown key fails.
@@ -8,16 +8,19 @@ A lesson body is data. It is a JSON file in `apps/web/src/content/lessons/`. The
 Version 2 adds prerequisites, version metadata and a provenance record. It replaces version 1; a
 file with `schemaVersion: 1` is rejected.
 
+Version 3 adds `language` and `kind` to every example step (ADR 0012), so a highlighter can pick a
+grammar from the data and a test can prove which grammar a lesson asks for.
+
 ## File names
 
 Use the lesson id in lower case: `m01.l1.json` for `M01.L1`. The loader reads every `*.json` file
 in the folder, so a new file is picked up without a code change.
 
-## Document, version 2
+## Document, version 3
 
 | Field | Type | Rule |
 |---|---|---|
-| `schemaVersion` | number | Must be `2`. |
+| `schemaVersion` | number | Must be `3`. |
 | `id` | string | `M01.L1` shape, no leading zero in the lesson number; must start with `moduleId.`. |
 | `moduleId` | string | `M01` shape; must exist in the curriculum. |
 | `title` | text | Must equal the lesson title in the curriculum. |
@@ -43,13 +46,29 @@ in the folder, so a new file is picked up without a code change.
 | `section.paragraphs` | text[] | At least 1 item. |
 | `example.intro` | text | Required. |
 | `example.steps` | step[] | At least 1 item. |
-| `example.steps[].command` | string | 1 to 400 characters. |
+| `example.steps[].text` | string | The exact bytes a reader copies, 1 to 400 characters. |
+| `example.steps[].language` | enum | `typescript`, `javascript`, `bash`, `powershell`, `json`, `jsonc` or `text`. |
+| `example.steps[].kind` | enum | `code`, `configuration`, `command` or `output`. |
 | `example.steps[].comment` | text | Required. |
 | `example.notes` | text[] | May be empty. |
 | `practice` | item[] | At least 1 item. |
 | `practice[].id` | string | `M01.L1.P1` shape and must start with the lesson id. Unique. |
 | `practice[].question` | text | Required. |
 | `practice[].answer` | text | Required. |
+
+Only these pairs are allowed. Any other pair fails at `example.steps[N].language`:
+
+| `language` | `kind` |
+|---|---|
+| `bash`, `powershell` | `command` |
+| `typescript`, `javascript` | `code` |
+| `json`, `jsonc` | `configuration` |
+| `text` | `output` |
+
+A version 2 file is migrated by `migrateLessonV2ToV3`: every old `command` step becomes
+`{ text, language: "bash", kind: "command" }`, because every v2 step was a shell command. The
+function leaves a version 3 document unchanged, so a second call changes nothing. A test holds a v2
+fixture and asserts the exact v3 output.
 
 `text` is an object with both languages: `{ "en": "...", "es": "..." }`. Each string holds at most
 4000 characters. The schema rejects an empty string, a string of spaces only, and a missing Spanish
@@ -119,7 +138,8 @@ production build too, so a broken course never shows a blank page.
 ## How to add a lesson
 
 1. Mark the lesson `authored: true` in `packages/course-core/src/curriculum.ts`.
-2. Add `apps/web/src/content/lessons/mNN.lM.json` with `schemaVersion: 2`.
+2. Add `apps/web/src/content/lessons/mNN.lM.json` with `schemaVersion: 3`, and give every step a
+   `language` and a `kind` from the table above.
 3. Fill `prerequisites`, `version` and `provenance`. Use `status: "pending"` and
    `reviewStatus: "draft"` until a source record exists.
 4. Run `npm run validate:content`.

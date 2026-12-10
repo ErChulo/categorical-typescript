@@ -120,8 +120,8 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 
 | Subgate | Criterion | Evidence in this tree | Status |
 |---|---|---|---|
-| G25.01 | TypeScript, JavaScript, Bash, PowerShell, JSON and JSONC use their own grammars | No highlighter and no language id; a step is `{ command, comment }` in `packages/course-core/src/content.ts` | NOT VERIFIED |
-| G25.02 | Every further language taught has an applicable grammar | No language inventory, so the set is not even listed | NOT VERIFIED |
+| G25.01 | TypeScript, JavaScript, Bash, PowerShell, JSON and JSONC use their own grammars | Lesson schema v3 carries `language` and `kind`, both lessons declare `bash`/`command`, and a wrong pair fails the build; no highlighter reads the fields yet | NOT VERIFIED |
+| G25.02 | Every further language taught has an applicable grammar | `BLOCK_LANGUAGES` lists the seven block languages and the pair table is enforced; no grammar exists for any of them yet | NOT VERIFIED |
 | G25.03 | Every code surface and exercise editor highlights | `WorkedExample.tsx` renders `step.command` as plain text; the error page has one `<pre>`; there is no editor | NOT VERIFIED |
 | G25.04 | Both themes stay readable and keep the code text when the theme changes | `styles.css` has `--code-bg` per theme and no token colour; no test changes the theme | NOT VERIFIED |
 | G25.05 | English and Spanish behave the same; keywords are not translated | No highlight surface or label exists | NOT VERIFIED |

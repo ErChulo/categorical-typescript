@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { CourseModule } from './curriculum.ts';
 import {
   LESSON_SCHEMA_VERSION,
+  migrateLessonV2ToV3,
   parseLessonContent,
   validateLessonSet,
   type LessonContent,
@@ -39,7 +40,9 @@ const base = (): Record<string, unknown> => ({
   ],
   example: {
     intro: { en: 'Intro.', es: 'Introducción.' },
-    steps: [{ command: 'pwd', comment: { en: 'Prints.', es: 'Muestra.' } }],
+    steps: [
+      { text: 'pwd', language: 'bash', kind: 'command', comment: { en: 'Prints.', es: 'Muestra.' } },
+    ],
     notes: [],
   },
   practice: [
@@ -87,8 +90,84 @@ const fields = (raw: unknown): string[] => {
   return result.ok ? [] : result.errors.map((error) => error.field);
 };
 
+const withStep = (patch: Record<string, unknown>): Record<string, unknown> => {
+  const raw = base();
+  const steps = (raw.example as { steps: Record<string, unknown>[] }).steps;
+  steps[0] = { ...steps[0], ...patch };
+  return raw;
+};
+
+const pairAccepted = (language: string, kind: string): boolean =>
+  parseLessonContent(withStep({ language, kind })).ok;
+
+describe('block language and kind', () => {
+  it('accepts each allowed pair', () => {
+    expect(pairAccepted('bash', 'command')).toBe(true);
+    expect(pairAccepted('powershell', 'command')).toBe(true);
+    expect(pairAccepted('typescript', 'code')).toBe(true);
+    expect(pairAccepted('javascript', 'code')).toBe(true);
+    expect(pairAccepted('json', 'configuration')).toBe(true);
+    expect(pairAccepted('jsonc', 'configuration')).toBe(true);
+    expect(pairAccepted('text', 'output')).toBe(true);
+  });
+
+  it('rejects a command written in TypeScript', () => {
+    expect(fields(withStep({ language: 'typescript', kind: 'command' }))).toContain(
+      'example.steps.0.language',
+    );
+  });
+
+  it('rejects a JSON block marked as code', () => {
+    expect(fields(withStep({ language: 'json', kind: 'code' }))).toContain('example.steps.0.language');
+  });
+
+  it('rejects an unknown language id', () => {
+    expect(fields(withStep({ language: 'rust' }))).toContain('example.steps.0.language');
+  });
+
+  it('rejects an unknown kind', () => {
+    expect(fields(withStep({ kind: 'prose' }))).toContain('example.steps.0.kind');
+  });
+
+  it('rejects a block with no language', () => {
+    const raw = withStep({});
+    const step = (raw.example as { steps: Record<string, unknown>[] }).steps[0];
+    delete step?.language;
+    expect(fields(raw)).toContain('example.steps.0.language');
+  });
+
+  it('rejects a block with no kind', () => {
+    const raw = withStep({});
+    const step = (raw.example as { steps: Record<string, unknown>[] }).steps[0];
+    delete step?.kind;
+    expect(fields(raw)).toContain('example.steps.0.kind');
+  });
+});
+
+describe('migrateLessonV2ToV3', () => {
+  const v2 = (): Record<string, unknown> => {
+    const raw = base();
+    raw.schemaVersion = 2;
+    raw.example = {
+      intro: { en: 'Intro.', es: 'Introducción.' },
+      steps: [{ command: 'pwd', comment: { en: 'Prints.', es: 'Muestra.' } }],
+      notes: [],
+    };
+    return raw;
+  };
+
+  it('turns every v2 command into an exact bash command block', () => {
+    expect(migrateLessonV2ToV3(v2())).toEqual(base());
+  });
+
+  it('leaves a version 3 document unchanged, so a second call is a no-op', () => {
+    const v3 = base();
+    expect(migrateLessonV2ToV3(v3)).toEqual(v3);
+  });
+});
+
 describe('parseLessonContent', () => {
-  it('accepts a version 2 lesson', () => {
+  it('accepts a version 3 lesson', () => {
     expect(parseLessonContent(base()).ok).toBe(true);
   });
 

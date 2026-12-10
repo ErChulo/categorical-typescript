@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 
 export interface WorkedStep {
-  readonly command: string;
+  /** The exact text of the block, as the lesson stores it. */
+  readonly text: string;
   readonly comment: string;
 }
 
@@ -114,8 +115,8 @@ export function WorkedExample({
               <span className="example-num" aria-hidden="true">
                 {index + 1}.
               </span>
-              <span className="example-code">{step.command}</span>
-              <CopyCommand text={step.command} label={copyLabel} copiedLabel={copiedLabel} />
+              <span className="example-code">{step.text}</span>
+              <CopyCommand text={step.text} label={copyLabel} copiedLabel={copiedLabel} />
             </p>
             <p className="example-note">{step.comment}</p>
           </li>

@@ -1,5 +1,5 @@
 /**
- * Lesson content schema, version 2.
+ * Lesson content schema, version 3.
  *
  * Lesson bodies are data, not code. They live in `apps/web/src/content/lessons/*.json`
  * and are parsed by this schema at build time and at app start. Unknown keys are
@@ -14,6 +14,11 @@
  * - `practice[].id`: a stable id per question, so a later grading engine can
  *   store attempts against it.
  *
+ * Version 3 adds AMD-005 §2.3 (ADR 0012): every code-bearing block says `language`
+ * and `kind`, so a highlighter can pick a grammar from the data. Allowed pairs are
+ * explicit; a command is Bash or PowerShell, code is TypeScript or JavaScript, a
+ * configuration is JSON or JSONC, and an output is plain text.
+ *
  * Pure: no browser, no React, no file system, no clock.
  */
 
@@ -21,7 +26,31 @@ import { z } from 'zod';
 import type { CourseModule } from './curriculum.ts';
 import { compareVersions } from './version.ts';
 
-export const LESSON_SCHEMA_VERSION = 2;
+export const LESSON_SCHEMA_VERSION = 3;
+
+/** Block languages the course teaches. `text` means no grammar (AMD-005 §2.1). */
+export const BLOCK_LANGUAGES = [
+  'typescript',
+  'javascript',
+  'bash',
+  'powershell',
+  'json',
+  'jsonc',
+  'text',
+] as const;
+
+export const BLOCK_KINDS = ['code', 'configuration', 'command', 'output'] as const;
+
+export type BlockLanguage = (typeof BLOCK_LANGUAGES)[number];
+export type BlockKind = (typeof BLOCK_KINDS)[number];
+
+/** The only language and kind pairs that make sense (ADR 0012 §2). */
+const ALLOWED_LANGUAGES: Readonly<Record<BlockKind, readonly BlockLanguage[]>> = {
+  code: ['typescript', 'javascript'],
+  configuration: ['json', 'jsonc'],
+  command: ['bash', 'powershell'],
+  output: ['text'],
+};
 
 /** Text ships to the browser as data, so one string is capped. OI-013 tracks the bundle size. */
 const MAX_TEXT = 4000;
@@ -46,10 +75,22 @@ const sectionSchema = z
 
 const stepSchema = z
   .object({
-    command: nonBlank.max(MAX_COMMAND),
+    /** The exact bytes a reader copies. Highlighting never rewrites this. */
+    text: nonBlank.max(MAX_COMMAND),
+    language: z.enum(BLOCK_LANGUAGES),
+    kind: z.enum(BLOCK_KINDS),
     comment: localizedTextSchema,
   })
-  .strict();
+  .strict()
+  .superRefine((value, ctx) => {
+    if (!ALLOWED_LANGUAGES[value.kind].includes(value.language)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['language'],
+        message: `A ${value.kind} block uses ${ALLOWED_LANGUAGES[value.kind].join(' or ')}.`,
+      });
+    }
+  });
 
 const practiceSchema = z
   .object({
@@ -230,6 +271,34 @@ export const lessonContentSchema = z
       }
     }
   });
+
+/**
+ * Migrate a version 2 lesson to version 3, byte for byte. Every v2 step was a shell
+ * command, so it becomes `{ text, language: 'bash', kind: 'command' }`. A document that
+ * is not version 2 is returned unchanged, so a second call changes nothing.
+ */
+export function migrateLessonV2ToV3(raw: unknown): unknown {
+  if (typeof raw !== 'object' || raw === null) return raw;
+  const document = raw as Record<string, unknown>;
+  if (document.schemaVersion !== 2) return raw;
+
+  const migrated: Record<string, unknown> = { ...document, schemaVersion: LESSON_SCHEMA_VERSION };
+  const example = document.example;
+  if (typeof example !== 'object' || example === null) return migrated;
+
+  const block = example as Record<string, unknown>;
+  if (!Array.isArray(block.steps)) return migrated;
+
+  migrated.example = {
+    ...block,
+    steps: block.steps.map((step) => {
+      if (typeof step !== 'object' || step === null) return step;
+      const { command, ...rest } = step as Record<string, unknown>;
+      return { ...rest, text: command, language: 'bash', kind: 'command' };
+    }),
+  };
+  return migrated;
+}
 
 export type LocalizedContent = z.infer<typeof localizedTextSchema>;
 export type LessonSection = z.infer<typeof sectionSchema>;

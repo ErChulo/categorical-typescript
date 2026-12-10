@@ -222,7 +222,7 @@ export function ChapterPage() {
                       intro={pick(content.example.intro)}
                       note={`${t('chapter.fiction')} ${t('chapter.terminalNote')}`}
                       steps={content.example.steps.map((step) => ({
-                        command: step.command,
+                        text: step.text,
                         comment: pick(step.comment),
                       }))}
                       notes={content.example.notes.map((note) => pick(note))}

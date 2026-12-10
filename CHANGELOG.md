@@ -6,6 +6,15 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- Lesson schema v3 (AMD-005, ADR 0012). Every example step now says `language` and `kind`, so a
+  highlighter can pick a grammar from the data. Only seven pairs are allowed: `bash`/`powershell`
+  with `command`, `typescript`/`javascript` with `code`, `json`/`jsonc` with `configuration`, and
+  `text` with `output`. A wrong pair fails with the field path, in the build and at app start. The
+  step text field is now `text`, because an output block is not a command; the copy button reads it
+  unchanged. Both lessons are migrated in this commit, so the tree is never half v3.
+  `migrateLessonV2ToV3` turns an old file into the exact v3 shape and is a no-op on v3; a test
+  drives it from a v2 fixture. Core suites: 198. G25.01 and G25.02 still need a grammar, so neither
+  row moved.
 - The canonical diagram IR (AMD-004, ADR 0008). `packages/course-core/src/diagram.ts` holds a
   versioned, strict union of six model kinds: typed graph, commutative diagram, string diagram,
   entity relationship, state machine and functor. `validateDiagram` reports every defect with a

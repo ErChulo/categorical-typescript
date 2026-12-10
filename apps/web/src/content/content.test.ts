@@ -10,7 +10,7 @@ const authoredLessonIds = (): string[] =>
   );
 
 const validLesson = (): Record<string, unknown> => ({
-  schemaVersion: 2,
+  schemaVersion: 3,
   id: 'M01.L1',
   moduleId: 'M01',
   title: { en: 'Title', es: 'Título' },
@@ -38,7 +38,9 @@ const validLesson = (): Record<string, unknown> => ({
   ],
   example: {
     intro: { en: 'Intro.', es: 'Introducción.' },
-    steps: [{ command: 'pwd', comment: { en: 'Prints.', es: 'Muestra.' } }],
+    steps: [
+      { text: 'pwd', language: 'bash', kind: 'command', comment: { en: 'Prints.', es: 'Muestra.' } },
+    ],
     notes: [],
   },
   practice: [
