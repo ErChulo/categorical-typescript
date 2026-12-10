@@ -30,6 +30,8 @@ passed in as an argument. This keeps the rules testable in Node and reusable by 
 - `CourseModule` — stable ID, phase, baseline module IDs, prerequisite IDs, bilingual title,
   lesson list, assigned domain, content status.
 - `ProgressState` — `LOCKED | AVAILABLE | IN_PROGRESS | REVIEW_REQUIRED | PASSED`.
+- `Attempt` — one graded assessment attempt: five part scores, critical errors, hints, variant
+  (1 to 3), status and score.
 - `ProgressRecord` — schema version, course revision, language, theme, per-module lesson
   completion, timestamps.
 - `CurriculumGraph` — modules plus an index, built once, validated at startup.
@@ -59,8 +61,8 @@ domain, source references, review state). The loader also checks the minimum ver
 `deriveModuleStatus(record, module, graph)` is the only place that decides a state:
 
 1. A module with unpassed prerequisites is `LOCKED`.
-2. A module with all lessons complete is `IN_PROGRESS` (a pass needs assessment, which does not
-   exist yet). It never becomes `PASSED` without assessment evidence.
+2. A module with all lessons complete is `PASSED` only when `markModulePassed` stored a passed
+   attempt. It never becomes `PASSED` without assessment evidence.
 3. A module with some lessons complete is `IN_PROGRESS`.
 4. Otherwise it is `AVAILABLE`.
 
@@ -78,5 +80,6 @@ This makes the offline single-file build work without a server.
 
 ## Not built yet
 
-TypeScript laboratory, diagram editor, grading engine, requirements engine, prompt engine,
-execution sandbox, IndexedDB adapter. See `docs/OPEN-ITEMS.md`.
+TypeScript laboratory, diagram editor, assessment screen, requirements engine, prompt engine,
+execution sandbox, IndexedDB adapter. The grading rules exist in `packages/course-core/src/grading.ts`
+(see `docs/GRADING.md`), but no screen runs them. See `docs/OPEN-ITEMS.md`.

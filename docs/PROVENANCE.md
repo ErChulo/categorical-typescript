@@ -53,7 +53,7 @@ The check fails when:
 - `status` is `pending` and `reviewStatus` is not `draft`.
 
 Today both lessons are `pending` drafts with 19 references. Draft items cannot count toward a
-mastery gate, and no grading engine exists yet.
+mastery gate, and no graded assessment is published yet.
 
 ## Commands
 

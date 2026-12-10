@@ -1,0 +1,78 @@
+# Grading
+
+Status: phase 4, P2. The rules exist in `packages/course-core/src/grading.ts`. No screen runs
+them yet.
+
+## Numbers
+
+From the owner specification §9, restated in R-E03:
+
+| Rule | Value |
+|---|---|
+| Pass mark | 90 out of 100 |
+| Parts per assessment | 5 |
+| Points per part | 20, whole numbers only |
+| Critical errors allowed | 0 |
+| Pass without evidence | never |
+| Retry variants | 3 (R-B04) |
+
+The five parts carry equal weight, so the score is the sum. The part ids are chosen by the
+assessment author (`syntax`, `safety`, and so on); the engine does not name them.
+
+## One attempt
+
+`gradeAttempt(input)` returns an attempt or a rejection.
+
+An attempt holds the assessment id, the ISO time, the variant, the hint count, the five part
+scores, the critical errors, the score, the status and the reasons.
+
+The status is decided in this order:
+
+1. `MISSING_EVIDENCE` — a part has blank evidence. This wins over a high score.
+2. `CRITICAL_ERROR` — at least one critical error is listed. This also wins over a high score.
+3. `PASSED` — the score is 90 or more.
+4. `BELOW_THRESHOLD` — anything else.
+
+The engine rejects an attempt with four or six parts, a part scored twice, points outside 0 to 20,
+a fraction of a point, a variant outside 1 to 3, a negative hint count, a bad date or a repeated
+critical error. A rejected attempt changes nothing.
+
+## Retries
+
+`recordAttempt(input, history)` refuses:
+
+- any attempt after a pass;
+- a fourth attempt;
+- a variant that the history already used.
+
+`nextVariant(history)` returns the lowest unused variant, or `null` when the history is full or the
+assessment passed. `summarizeAttempts(history)` reports the count, the best score, the total hints,
+the last status and the variants used.
+
+## From a pass to a module state
+
+`markModulePassed(record, module, attempt, now)` in `progress.ts` is the only way to reach PASSED:
+
+- every authored lesson must be complete;
+- the attempt must belong to the module and have passed;
+- the first pass time is kept.
+
+A failed attempt leaves the record unchanged, so the module stays `IN_PROGRESS`. The state machine
+still checks prerequisites first and still never lowers a state.
+
+## Tests
+
+`packages/course-core/src/grading.test.ts` covers the constants, the exact pass mark, one point
+below it, a critical error at full score, blank evidence, hints, malformed attempts, the three
+attempts, a reused variant, an attempt after a pass, the next variant and the summary.
+`progress.test.ts` covers the module pass: lessons first, a failed attempt refused, a passed
+attempt reaching PASSED, and the first pass time kept.
+
+## Not built
+
+- No assessment screen, no stored attempts and no attempt history in the progress record. Storage
+  is phase 5 and the workbench is phase 6 (OI-026).
+- No exercise bank and no critical-error catalogue. Lessons 1.1 and 1.2 have three practice
+  questions each, but they are not graded assessments.
+- No bilingual reason strings. The engine returns English reasons; a later UI maps them.
+- No reference solution or validation evidence for a graded item, so R-J06 stays partial.

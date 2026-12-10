@@ -8,7 +8,6 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-002 | IndexedDB adapter missing; `localStorage` only | Spec §7 prefers IndexedDB with feature detection | — |
 | OI-003 | Content for modules 02 to 43 and the 12 capstones | Gate G03 needs no placeholders | Chapter template review (OI-004); provenance pipeline (OI-019) |
 | OI-004 | Chapter template is applied to two lessons only | Every later chapter copies it; a defect multiplies | Editorial review; content now checked by schema v1 |
-| OI-005 | No grading engine, so no module can reach PASSED | Gating proof is partial: no module can pass | Assessment design review |
 | OI-006 | TypeScript laboratory, compiler diagnostics in the browser | Gates G09, G10; G22.06, G22.07 and G23.08 need it | Bundle-size measurement |
 | OI-007 | Execution sandbox and threat model | Gates G15 | iframe vs Worker prototype |
 | OI-008 | Diagram engine and categorical editor | Gate G08 | Typed IR design |
@@ -20,6 +19,7 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-020 | No Sources panel and no offline source index | G22.10; the learner cannot see where a claim comes from | OI-018 |
 | OI-021 | No exercise classification map or inventory | G23.01, G23.06; mixed modules are unclassified | Exercise inventory pass |
 | OI-025 | The PowerShell equivalents in lessons 1.1 and 1.2 have no source record, and no lesson has an editorial review | G23.03, G22.08; a named command without a citation is unverified | Editorial pass |
+| OI-026 | No assessment screen, stored attempts or exercise bank | R-E04, R-B04; the grading rules never run in the app, so no module can pass in the browser | Phase 5 storage, phase 6 workbench |
 | OI-022 | Two modules do not fit a single class: M05 (JavaScript runtime) and M33 to M37 (requirements method) | AMD-003 has four classes; a wrong default becomes wrong provenance | Owner decision, or a written policy choice |
 | OI-023 | No CI workflows at all | G21.11, G22.12, G23.08; nothing runs on a schedule or on push | — |
 
@@ -34,3 +34,4 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-011 | Official reference matrix with versions and dates | 2026-12-10 | Replaced by `sources/manifest.json`, which records publisher, edition, date, revision and hash per source |
 | OI-018 | No source manifest, acquisition script or local snapshots | 2026-12-10 | `sources/manifest.json`, 16 stored snapshots with SHA-256, `scripts/sources-fetch.mjs`, `docs/PROVENANCE.md` |
 | OI-019 | No provenance validation command and no CI gate | 2026-12-10 | `npm run validate:provenance` resolves all 19 lesson references and runs before every build. CI is still OI-023 |
+| OI-005 | No grading engine | 2026-12-10 | `packages/course-core/src/grading.ts`: 90/100, five 20-point parts, no critical error, no pass without evidence, three variants; `markModulePassed` is the only path to PASSED; tests in `grading.test.ts` and `progress.test.ts` |

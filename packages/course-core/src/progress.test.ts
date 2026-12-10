@@ -6,9 +6,11 @@ import {
   deriveModuleStatus,
   lessonProgress,
   markLessonComplete,
+  markModulePassed,
   resetLessonProgress,
   withLanguage,
 } from './progress.ts';
+import { gradeAttempt, type Attempt } from './grading.ts';
 import { MAX_IMPORT_BYTES, parseProgressText, serializeProgress } from './schema.ts';
 
 const NOW = '2026-12-09T10:00:00.000Z';
@@ -78,6 +80,72 @@ describe('progress rules', () => {
     const cleared = resetLessonProgress(first.record, NOW);
     expect(cleared.modules).toEqual({});
     expect(cleared.schemaVersion).toBe(1);
+  });
+});
+
+const passedAttempt = (): Attempt => {
+  const result = gradeAttempt({
+    assessmentId: 'M01',
+    at: NOW,
+    variant: 1,
+    hintsUsed: 0,
+    scores: [0, 1, 2, 3, 4].map((index) => ({ part: `p${index}`, points: 20, evidence: 'Derived.' })),
+    criticalErrors: [],
+  });
+  if (!result.ok) throw new Error(result.error);
+  return result.attempt;
+};
+
+describe('module pass', () => {
+  it('refuses a pass before the authored lessons are complete', () => {
+    const result = markModulePassed(empty(), m01, passedAttempt(), NOW);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toContain('M01.L1');
+  });
+
+  it('refuses a failed attempt', () => {
+    const first = markLessonComplete(empty(), m01, 'M01.L1', NOW);
+    if (!first.ok) throw new Error('expected ok');
+    const second = markLessonComplete(first.record, m01, 'M01.L2', NOW);
+    if (!second.ok) throw new Error('expected ok');
+
+    const failed = gradeAttempt({
+      assessmentId: 'M01',
+      at: NOW,
+      variant: 1,
+      hintsUsed: 0,
+      scores: [0, 1, 2, 3, 4].map((index) => ({ part: `p${index}`, points: 10, evidence: 'Derived.' })),
+      criticalErrors: [],
+    });
+    if (!failed.ok) throw new Error('expected a graded attempt');
+    expect(markModulePassed(second.record, m01, failed.attempt, NOW).ok).toBe(false);
+    expect(deriveModuleStatus(second.record, m01, modules)).toBe('IN_PROGRESS');
+  });
+
+  it('passes the module with complete lessons and a passed attempt', () => {
+    const first = markLessonComplete(empty(), m01, 'M01.L1', NOW);
+    if (!first.ok) throw new Error('expected ok');
+    const second = markLessonComplete(first.record, m01, 'M01.L2', NOW);
+    if (!second.ok) throw new Error('expected ok');
+
+    const result = markModulePassed(second.record, m01, passedAttempt(), NOW);
+    if (!result.ok) throw new Error(result.error);
+    expect(result.record.modules['M01']?.passedAt).toBe(NOW);
+    expect(deriveModuleStatus(result.record, m01, modules)).toBe('PASSED');
+    expect(deriveModuleStatus(result.record, m02, modules)).toBe('AVAILABLE');
+    expect(courseProgress(result.record, modules).passed).toBe(1);
+  });
+
+  it('keeps the first pass time', () => {
+    const first = markLessonComplete(empty(), m01, 'M01.L1', NOW);
+    if (!first.ok) throw new Error('expected ok');
+    const second = markLessonComplete(first.record, m01, 'M01.L2', NOW);
+    if (!second.ok) throw new Error('expected ok');
+    const passed = markModulePassed(second.record, m01, passedAttempt(), NOW);
+    if (!passed.ok) throw new Error(passed.error);
+    const later = markModulePassed(passed.record, m01, passedAttempt(), '2027-01-01T00:00:00.000Z');
+    if (!later.ok) throw new Error(later.error);
+    expect(later.record.modules['M01']?.passedAt).toBe(NOW);
   });
 });
 

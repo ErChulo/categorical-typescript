@@ -6,6 +6,10 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- Assessment grading. `packages/course-core/src/grading.ts` applies the 90/100 pass mark, five
+  20-point parts, zero critical errors and three retry variants. A part with no evidence cannot
+  pass, and `markModulePassed` is the only path to PASSED: it needs complete lessons and a passed
+  attempt. No screen runs the rules yet.
 - A provenance pipeline. `sources/manifest.json` records 16 GNU manual sections with publisher,
   edition, retrieval date, archive revision, SHA-256, licence and a short excerpt; the retrieved
   HTML is stored under `sources/snapshots/`. Lessons 1.1 and 1.2 cite 19 of those sections, and

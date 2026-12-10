@@ -38,8 +38,8 @@ the learner's data local: no account, no LLM, no telemetry, works offline.
 - Learners work in restricted offices: no external API, no runtime CDN, no sign-in.
 - Progress lives in the browser. A learner may move between the hosted site and the offline file,
   so export and import must stay compatible.
-- Modules unlock in a prerequisite chain. Lessons can be marked complete before the grading engine
-  exists; a module cannot pass without it.
+- Modules unlock in a prerequisite chain. Lessons can be marked complete before an assessment
+  runs; a module cannot pass without a graded attempt.
 - The course is self-study. No instructor sets the pace and no group reports exist.
 - The owner specification is SPEC-v1. Three owner amendments (AMD-001, AMD-002, AMD-003) take
   precedence over it where they conflict.
@@ -59,7 +59,7 @@ the learner's data local: no account, no LLM, no telemetry, works offline.
   procedure are required (G21) and not built yet.
 - Content must be source-grounded (G22) and each exercise classified (G23). No provenance pipeline
   exists yet, so lesson 1.3 and later content are on hold (OI-014).
-- Published content: module 01, lessons 1.1 and 1.2 only. No grading engine, no TypeScript
+-   Published content: module 01, lessons 1.1 and 1.2 only. No assessment screen, no TypeScript
   laboratory, no execution sandbox, no diagram editor, no requirements engine.
 - Progress storage is `localStorage` today; the IndexedDB adapter is not written.
 - No gate passes. G21, G22 and G23 are all open; see `docs/ACCEPTANCE-GATES.md`.

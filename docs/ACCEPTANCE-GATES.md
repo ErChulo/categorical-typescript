@@ -56,7 +56,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G21.09 | Functional version detection command | `npm run typescript:check` exited 0 on 2026-12-10 and printed the pinned version, the latest stable, the source and the timestamp | PASS |
 | G21.10 | Documented and tested upgrade procedure | `docs/TYPESCRIPT-VERSIONS.md` documents the steps; the dry run printed the plan; a real 5.9.3 to 7.0.2 upgrade ran every check and wrote `docs/version-reports/typescript-7.0.2.md` | PASS |
 | G21.11 | Automated CI version monitoring | No `.github/` workflow exists | NOT VERIFIED |
-| G21.12 | Complete regression validation | The four checks (typecheck, tests, content check, build) passed at commit 4f3d929. The VER-011 list needs compiler diagnostics, execution, grading and Playground tests, which do not exist | PARTIAL |
+| G21.12 | Complete regression validation | The four checks (typecheck, tests, content check, build) passed at commit 4f3d929. The VER-011 list needs compiler diagnostics, execution and Playground tests; the grading rules now have tests | PARTIAL |
 | G21.13 | Academic progress preservation | `ProgressRecord` has `schemaVersion` and `courseRevision` (`packages/course-core/src/progress.ts`). There is no migration, no migration test and no export of a replacement offline artifact | PARTIAL |
 | G21.14 | Offline operation preserved | `npm run build:offline` writes one 420 kB HTML file that imports the manifest and reports the OFFLINE status. It bundles no compiler | PARTIAL |
 | G21.15 | Playground compatibility validated | No Playground export exists | NOT VERIFIED |
@@ -74,11 +74,11 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G22.06 | Reference solutions compile; runtime tests pass under the pinned environment | No reference solution exists and no code example compiles in a check | NOT VERIFIED |
 | G22.07 | Negative type tests, diagnostics, quiz keys and distractors validated | No compiler diagnostic test and no graded quiz | NOT VERIFIED |
 | G22.08 | English and Spanish semantic parity verified | Both languages exist in every lesson file. Parity is a schema rule, not a semantic review | PARTIAL |
-| G22.09 | Prerequisite rules preserved and unsupported items blocked | `validateCurriculum` checks the module graph; lesson prerequisites are schema fields, checked for existence, self-reference and teaching order. A `blocked` provenance state exists, and draft lessons cannot pass a module because no grading exists | PARTIAL |
+| G22.09 | Prerequisite rules preserved and unsupported items blocked | `validateCurriculum` checks the module graph; lesson prerequisites are schema fields, checked for existence, self-reference and teaching order. A `blocked` provenance state exists, and a module passes only through a graded attempt with no critical error | PARTIAL |
 | G22.10 | Source references in the GUI; offline source index works without network | No Sources panel and no index | NOT VERIFIED |
 | G22.11 | License and attribution compliance documented | Each record names the GNU Free Documentation License 1.3, carries the attribution notice, and the licence text is stored with its own hash. Redistribution status is `permitted-with-notice` | PASS |
 | G22.12 | Source update workflow integrated with AMD-001 and tested | No workflow | NOT VERIFIED |
-| G22.13 | Independent audit can reproduce retrieval, provenance checks and grading tests | The manifest names every address, revision and hash; `scripts/sources-fetch.mjs --download` rebuilds a missing snapshot, and `validate:provenance` is one command. No grading test exists yet | PARTIAL |
+| G22.13 | Independent audit can reproduce retrieval, provenance checks and grading tests | The manifest names every address, revision and hash; `scripts/sources-fetch.mjs --download` rebuilds a missing snapshot, and `validate:provenance` is one command. The grading rules have unit tests, but no reference solution or grading evidence exists yet | PARTIAL |
 
 ## G23 — Exercise classification and provenance
 
@@ -93,7 +93,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G23.07 | Domain formulas, rules and results validated | No domain formula exists in the app | NOT VERIFIED |
 | G23.08 | Compiler and execution tests pass under the pinned version | No compiler in the browser, no execution sandbox and no shell command test | NOT VERIFIED |
 | G23.09 | Both languages have equivalent content, provenance and assessment | No provenance exists in either language | NOT VERIFIED |
-| G23.10 | Prerequisite and grading regression tests pass | Prerequisite tests pass. No grading engine exists | PARTIAL |
+| G23.10 | Prerequisite and grading regression tests pass | Prerequisite tests pass. The grading rules have 20 tests covering the pass mark, critical errors, missing evidence and retry limits. No published exercise bank exists yet | PARTIAL |
 
 ## What this means for content
 

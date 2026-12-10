@@ -1,0 +1,197 @@
+import { describe, expect, it } from 'vitest';
+import {
+  ASSESSMENT_PARTS,
+  GRADING_THRESHOLD,
+  MAX_ATTEMPTS,
+  MAX_SCORE,
+  POINTS_PER_PART,
+  VARIANTS,
+  gradeAttempt,
+  nextVariant,
+  recordAttempt,
+  summarizeAttempts,
+  type Attempt,
+  type PartScore,
+  type Variant,
+} from './grading.ts';
+
+const AT = '2026-12-10T10:00:00.000Z';
+
+const parts = (points: readonly number[], evidence = 'Answer with a derivation.'): PartScore[] =>
+  points.map((value, index) => ({ part: `p${index + 1}`, points: value, evidence }));
+
+const input = (overrides: Partial<Parameters<typeof gradeAttempt>[0]> = {}) => ({
+  assessmentId: 'M01',
+  at: AT,
+  variant: 1 as Variant,
+  hintsUsed: 0,
+  scores: parts([18, 18, 18, 18, 18]),
+  criticalErrors: [] as string[],
+  ...overrides,
+});
+
+const grade = (overrides: Partial<Parameters<typeof gradeAttempt>[0]> = {}): Attempt => {
+  const result = gradeAttempt(input(overrides));
+  if (!result.ok) throw new Error(result.error);
+  return result.attempt;
+};
+
+const failing = (variant: Variant, hintsUsed = 0): Attempt =>
+  grade({ variant, hintsUsed, scores: parts([10, 10, 10, 10, 10]) });
+
+const errorOf = (overrides: Partial<Parameters<typeof gradeAttempt>[0]> = {}): string => {
+  const result = gradeAttempt(input(overrides));
+  if (result.ok) throw new Error('expected a rejection');
+  return result.error;
+};
+
+describe('grading constants', () => {
+  it('uses five parts of 20 points and a pass mark of 90', () => {
+    expect(ASSESSMENT_PARTS).toBe(5);
+    expect(POINTS_PER_PART).toBe(20);
+    expect(MAX_SCORE).toBe(100);
+    expect(GRADING_THRESHOLD).toBe(90);
+    expect(VARIANTS).toEqual([1, 2, 3]);
+  });
+});
+
+describe('gradeAttempt', () => {
+  it('passes exactly on the pass mark', () => {
+    const attempt = grade();
+    expect(attempt.score).toBe(90);
+    expect(attempt.status).toBe('PASSED');
+    expect(attempt.passed).toBe(true);
+  });
+
+  it('fails one point below the pass mark', () => {
+    const attempt = grade({ scores: parts([20, 20, 20, 20, 9]) });
+    expect(attempt.score).toBe(89);
+    expect(attempt.status).toBe('BELOW_THRESHOLD');
+    expect(attempt.passed).toBe(false);
+  });
+
+  it('fails a full score that carries a critical error', () => {
+    const attempt = grade({ scores: parts([20, 20, 20, 20, 20]), criticalErrors: ['unsafe delete'] });
+    expect(attempt.score).toBe(100);
+    expect(attempt.status).toBe('CRITICAL_ERROR');
+    expect(attempt.passed).toBe(false);
+    expect(attempt.reasons.join(' ')).toContain('unsafe delete');
+  });
+
+  it('fails a full score when one part has no evidence', () => {
+    const attempt = grade({ scores: parts([20, 20, 20, 20, 20], '   ') });
+    expect(attempt.status).toBe('MISSING_EVIDENCE');
+    expect(attempt.passed).toBe(false);
+    expect(attempt.reasons.join(' ')).toContain('p1');
+  });
+
+  it('reports missing evidence before the score', () => {
+    const attempt = grade({ scores: parts([5, 5, 5, 5, 5], '') });
+    expect(attempt.status).toBe('MISSING_EVIDENCE');
+  });
+
+  it('counts hints and says so', () => {
+    const attempt = grade({ hintsUsed: 3 });
+    expect(attempt.hintsUsed).toBe(3);
+    expect(attempt.reasons.join(' ')).toContain('3 hint(s)');
+  });
+
+  it('keeps the attempt facts', () => {
+    const attempt = grade({ variant: 2, hintsUsed: 1 });
+    expect(attempt).toMatchObject({ assessmentId: 'M01', at: AT, variant: 2, score: 90 });
+    expect(attempt.maxScore).toBe(100);
+  });
+
+  it('rejects the wrong number of parts', () => {
+    expect(errorOf({ scores: parts([20, 20, 20, 20]) })).toContain('5 parts');
+  });
+
+  it('rejects a part scored twice', () => {
+    const doubled = parts([20, 20, 20, 20, 20]);
+    doubled[4] = { part: 'p1', points: 20, evidence: 'Again.' };
+    expect(errorOf({ scores: doubled })).toContain('scored twice');
+  });
+
+  it('rejects points outside 0 to 20', () => {
+    expect(errorOf({ scores: parts([21, 20, 20, 20, 20]) })).toContain('0 to 20');
+    expect(errorOf({ scores: parts([-1, 20, 20, 20, 20]) })).toContain('0 to 20');
+    expect(errorOf({ scores: parts([7.5, 20, 20, 20, 20]) })).toContain('whole number');
+  });
+
+  it('rejects a variant outside 1 to 3', () => {
+    expect(errorOf({ variant: 4 as Variant })).toContain('1, 2 or 3');
+  });
+
+  it('rejects a negative hint count', () => {
+    expect(errorOf({ hintsUsed: -1 })).toContain('hint count');
+  });
+
+  it('rejects an invalid date', () => {
+    expect(errorOf({ at: 'yesterday' })).toContain('ISO date');
+  });
+});
+
+describe('retry rules', () => {
+  it('records three attempts and refuses a fourth', () => {
+    const first = grade({ variant: 1, scores: parts([10, 10, 10, 10, 10]) });
+    const second = grade({ variant: 2, scores: parts([10, 10, 10, 10, 10]) });
+    const third = grade({ variant: 3, scores: parts([10, 10, 10, 10, 10]) });
+    expect(second.variant).toBe(2);
+    expect(third.variant).toBe(3);
+    expect(MAX_ATTEMPTS).toBe(3);
+
+    const fourth = recordAttempt(input({ variant: 1 }), [first, second, third]);
+    expect(fourth.ok).toBe(false);
+    if (!fourth.ok) expect(fourth.error).toContain('limit is 3');
+  });
+
+  it('refuses a variant that was already used', () => {
+    const first = failing(2);
+    const again = recordAttempt(input({ variant: 2 }), [first]);
+    expect(again.ok).toBe(false);
+    if (!again.ok) expect(again.error).toContain('Variant 2');
+  });
+
+  it('refuses another attempt after a pass', () => {
+    const passed = grade();
+    const after = recordAttempt(input({ variant: 2 }), [passed]);
+    expect(after.ok).toBe(false);
+  });
+
+  it('offers the next unused variant', () => {
+    expect(nextVariant([])).toBe(1);
+    expect(nextVariant([failing(1)])).toBe(2);
+    expect(nextVariant([failing(1), failing(2)])).toBe(3);
+    expect(nextVariant([failing(1), failing(3)])).toBe(2);
+    expect(nextVariant([failing(1), failing(2), failing(3)])).toBeNull();
+    expect(nextVariant([grade()])).toBeNull();
+  });
+});
+
+describe('summarizeAttempts', () => {
+  it('reports the best score, the hints and the last status', () => {
+    const history = [
+      grade({ variant: 1, scores: parts([10, 10, 10, 10, 10]), hintsUsed: 1 }),
+      grade({ variant: 2, scores: parts([20, 20, 20, 20, 20]), hintsUsed: 2 }),
+    ];
+    expect(summarizeAttempts(history)).toEqual({
+      attempts: 2,
+      passed: true,
+      bestScore: 100,
+      hintsUsed: 3,
+      lastStatus: 'PASSED',
+      variantsUsed: [1, 2],
+    });
+  });
+
+  it('reports an empty history', () => {
+    expect(summarizeAttempts([])).toEqual({
+      attempts: 0,
+      passed: false,
+      bestScore: 0,
+      hintsUsed: 0,
+      lastStatus: null,
+      variantsUsed: [],
+    });
+  });
+});

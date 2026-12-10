@@ -27,7 +27,7 @@ Sections I, J and K below track them. Gate evidence is in `docs/ACCEPTANCE-GATES
 | R-B01 | 85 baseline modules covered, crosswalk maintained | §4 | MET: `docs/CURRICULUM-COVERAGE.md` maps 01-85 |
 | R-B02 | Prerequisite graph: unique IDs, acyclic, no missing edges | §4, §13 G04 | MET: checked by `validateCurriculum` and a test |
 | R-B03 | Chapter template: ID, prerequisites, concepts, objectives, theory, diagram, math-to-code, worked example, laboratory, exercises, rubric, error review, glossary | §2 | PARTIAL: template documented, applied to module 01 lessons 1.1 and 1.2 |
-| R-B04 | Exercise progression recognition to synthesis, 3 retry variants | §2 | NOT STARTED |
+| R-B04 | Exercise progression recognition to synthesis, 3 retry variants | §2 | PARTIAL: the engine allows exactly 3 variants and refuses a reuse; no exercise bank has the variants yet |
 | R-B05 | No new concept assessed before it is taught | §2, §13 G04 | PARTIAL: graph check only, editorial review pending |
 | R-B06 | Seven applied domains, pension priority | §3 | PARTIAL: modules assigned, content pending |
 
@@ -59,9 +59,9 @@ Sections I, J and K below track them. Gate evidence is in `docs/ACCEPTANCE-GATES
 |---|---|---|---|
 | R-E01 | States LOCKED / AVAILABLE / IN_PROGRESS / REVIEW_REQUIRED / PASSED | §9 | MET |
 | R-E02 | A chapter unlocks only when every prerequisite is PASSED | §9 | MET: tested |
-| R-E03 | Default 90/100 threshold, 20/20/20/20/20 weights, zero critical errors | §9 | NOT STARTED: no grading engine yet |
-| R-E04 | Attempt history, hints used, retries kept | §9 | PARTIAL: lesson completion recorded, no attempts yet |
-| R-E05 | Missing evidence never counts as a pass | §9 | MET: no automatic pass path exists |
+| R-E03 | Default 90/100 threshold, 20/20/20/20/20 weights, zero critical errors | §9 | MET: `packages/course-core/src/grading.ts` fixes 5 parts of 20, a pass mark of 90 and no pass with a critical error; tests cover each boundary. No assessment screen exists yet |
+| R-E04 | Attempt history, hints used, retries kept | §9 | PARTIAL: the attempt type records the variant, hints and result, and the rules keep the history in memory; the record and storage do not hold attempts yet (OI-026) |
+| R-E05 | Missing evidence never counts as a pass | §9 | MET: a part with blank evidence returns MISSING_EVIDENCE and cannot pass, even at full points; tested |
 
 ## F. Execution and portability
 
@@ -153,4 +153,4 @@ Source: `docs/amendments/AMD-003.md`.
 | R-K07 | Domain formulas, rules, units, boundaries and results validated; external formulas cited; fictional rules labelled | EX-004, G23.07 | NOT STARTED |
 | R-K08 | Compiler and execution tests pass under the pinned TypeScript version | §4, G23.08 | NOT STARTED |
 | R-K09 | Both languages carry equivalent content, provenance and assessment | §3, G23.09 | NOT STARTED |
-| R-K10 | Prerequisite and grading regression tests pass; mechanics come before dependent application | §4, G23.10 | PARTIAL: prerequisite tests pass; no grading engine |
+| R-K10 | Prerequisite and grading regression tests pass; mechanics come before dependent application | §4, G23.10 | PARTIAL: prerequisite and grading tests pass; no published exercise order to check yet |

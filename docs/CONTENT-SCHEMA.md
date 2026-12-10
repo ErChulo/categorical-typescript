@@ -66,7 +66,8 @@ The schema rejects a contradiction, so a draft cannot look verified:
 - `EX-004` requires a domain from the seven approved domains. A domain on any other class fails.
 
 A `pending` item is not published evidence. Draft and blocked items cannot count toward a mastery
-gate (AMD-002 §5). No grading engine exists yet, so no item can pass a module.
+gate (AMD-002 §5). The grading rules exist, but no graded assessment is published yet, so no item
+can pass a module.
 
 Lessons 1.1 and 1.2 are `EX-002` drafts: written for this course, with no source recorded yet.
 Phase 3 adds the source manifest and the references.

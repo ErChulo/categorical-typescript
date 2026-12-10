@@ -4,6 +4,7 @@
  */
 
 import type { CourseModule } from './curriculum.ts';
+import type { Attempt } from './grading.ts';
 
 export const PROGRESS_SCHEMA_VERSION = 1;
 
@@ -125,6 +126,43 @@ export function markLessonComplete(
       modules: {
         ...record.modules,
         [module.id]: { ...own, lessonsCompleted },
+      },
+      updatedAt: now,
+    },
+  };
+}
+
+/**
+ * Store a module pass, but only when every authored lesson is complete and a graded attempt
+ * passed. A failed or partial attempt leaves the record unchanged, so no module reaches PASSED
+ * without evidence. The first pass time is kept.
+ */
+export function markModulePassed(
+  record: ProgressRecord,
+  module: CourseModule,
+  attempt: Attempt,
+  now: string,
+): ProgressUpdate {
+  const own = moduleRecord(record, module.id);
+  const missing = authoredLessons(module).filter((id) => !own.lessonsCompleted.includes(id));
+  if (missing.length > 0) {
+    return { ok: false, error: `Module ${module.id} needs these lessons first: ${missing.join(', ')}.` };
+  }
+  if (!attempt.passed) {
+    return { ok: false, error: `The attempt did not pass: ${attempt.score}/${attempt.maxScore}.` };
+  }
+  if (attempt.assessmentId !== module.id) {
+    return { ok: false, error: `Attempt ${attempt.assessmentId} does not belong to module ${module.id}.` };
+  }
+  if (own.passedAt !== null) return { ok: true, record };
+
+  return {
+    ok: true,
+    record: {
+      ...record,
+      modules: {
+        ...record.modules,
+        [module.id]: { ...own, passedAt: now },
       },
       updatedAt: now,
     },
