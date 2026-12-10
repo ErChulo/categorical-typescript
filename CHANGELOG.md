@@ -13,7 +13,9 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   `source-update.yml` workflow takes a version and a reason, writes the same report to the run
   summary and keeps it as an artifact. `docs/SOURCE-UPDATE.md` gives the steps for a new release and
   for a changed or missing snapshot. Neither the script nor the workflow fetches, edits or publishes.
-  The monitor annotations now name that runbook.
+  The monitor annotations now name that runbook. The npm script passes `--experimental-strip-types`,
+  because Node 22.11 to 22.17 need it to import the TypeScript report builder; the command
+  therefore runs on the oldest Node version that `engines` allows.
 - Two GitHub Actions workflows. `ci.yml` runs the four checks from `AGENTS.md` (typecheck, tests,
   content, build) on every push to `main` and every pull request; the build adds the version and
   provenance checks. `typescript-monitor.yml` runs every Monday and on demand: it compares the

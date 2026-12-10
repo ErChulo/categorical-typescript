@@ -24,6 +24,12 @@ Before Path A, write the plan:
 npm run sources:update -- --version 7.1.0 --note "monitor run 1234 failed"
 ```
 
+The command imports the report builder from `packages/course-core/src/sourceUpdate.ts`, so Node.js
+strips the types on the fly. Node 22.11 to 22.17 need the `--experimental-strip-types` flag for
+that; the npm script passes it, so the command runs on the oldest Node version that `engines`
+allows. Call the npm script, not `node scripts/sources-update.mjs`: without the flag, Node 22.11
+fails with `ERR_UNKNOWN_FILE_EXTENSION`. Node 22.18 and newer strip types by default.
+
 The command reads `version.json`, the feature inventory, the lesson files and the source manifest.
 It writes `docs/version-reports/source-update-7.1.0.md` and prints where it went. The report holds
 the eight steps, the features the release can touch, the lessons that use them, and whether a
