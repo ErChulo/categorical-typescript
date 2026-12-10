@@ -6,6 +6,12 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- Practice answers can carry a highlighted code block. A practice item now accepts an optional
+  `code` field with the same `text`, `language` and `kind` rules as an example step. The answer
+  prose stays; when an answer gives a command, the command appears below it with its grammar. The
+  two answers that name a command to run now carry one: `pwd` then `ls data` in 1.1, and `ls` in
+  1.2. `theme.test.tsx` mounts a block, toggles the theme and compares the exact text, including a
+  blank line and trailing spaces: G25.04 is `PASS`. `grammarName` was unused and is gone.
 - A CodeMirror 6 highlighter on the code surfaces (AMD-005, ADR 0011).
   `apps/web/src/highlight/grammar.ts` picks a grammar from the block's `language` and `kind`:
   TypeScript and JavaScript from `@codemirror/lang-javascript`, JSON from `@codemirror/lang-json`,

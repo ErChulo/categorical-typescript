@@ -186,8 +186,8 @@ approach, the exercise editor and the lesson schema; see ADR 0011 and ADR 0012.
 |---|---|---|---|
 | R-M01 | TypeScript, JavaScript, Bash, PowerShell, JSON and JSONC use their own grammar | §2.1, §2.3, G25.01 | MET: each block's `language` and `kind` pick a bundled grammar, and token-class tests cover all six |
 | R-M02 | Every other language taught in the curriculum has an applicable grammar | §2.1, G25.02 | MET: `BLOCK_LANGUAGES` is the inventory, and `text` is the explicit plain-text decision |
-| R-M03 | Every code surface and exercise editor highlights, including lessons, solutions, generated code and documents in the app | §2.2, G25.03 | PARTIAL: the worked example and the error page highlight; assessment answers and the exercise editor do not exist yet |
-| R-M04 | Dark and light themes stay readable, and the code text does not change when the theme changes | §2.5, G25.04 | NOT STARTED: both themes have code colours, but no token colours |
+| R-M03 | Every code surface and exercise editor highlights, including lessons, solutions, generated code and documents in the app | §2.2, G25.03 | PARTIAL: the worked example, the practice answers and the error page highlight; the exercise editor and generated-code preview do not exist yet |
+| R-M04 | Dark and light themes stay readable, and the code text does not change when the theme changes | §2.5, G25.04 | MET: 13 token colours per theme, and a test toggles the theme and compares the exact text |
 | R-M05 | English and Spanish behave the same; keywords and commands are never translated | §2.7, G25.05 | NOT STARTED: no highlight label or surface exists |
 | R-M06 | Copy and export keep the original executable text, whitespace and line breaks | §2.6, G25.06 | PARTIAL: the copy button reads the stored command, so the bytes are exact; no export test covers code |
 | R-M07 | Offline browser tests pass with network, Web Workers and WebAssembly disabled | §2.8, G25.07 | NOT STARTED |

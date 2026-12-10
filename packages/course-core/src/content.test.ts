@@ -136,6 +136,20 @@ describe('block language and kind', () => {
     expect(fields(raw)).toContain('example.steps.0.language');
   });
 
+  it('accepts an answer that carries a code block', () => {
+    const raw = base();
+    const item = (raw.practice as Record<string, unknown>[])[0] as Record<string, unknown>;
+    item.code = { text: 'pwd', language: 'bash', kind: 'command' };
+    expect(parseLessonContent(raw).ok).toBe(true);
+  });
+
+  it('rejects an answer code block with a wrong pair', () => {
+    const raw = base();
+    const item = (raw.practice as Record<string, unknown>[])[0] as Record<string, unknown>;
+    item.code = { text: 'const a = 1;', language: 'typescript', kind: 'command' };
+    expect(fields(raw)).toContain('practice.0.code.language');
+  });
+
   it('rejects a block with no kind', () => {
     const raw = withStep({});
     const step = (raw.example as { steps: Record<string, unknown>[] }).steps[0];

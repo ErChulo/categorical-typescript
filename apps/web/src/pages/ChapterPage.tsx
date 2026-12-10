@@ -12,6 +12,7 @@ import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
 import { WorkedExample } from '../components/WorkedExample.tsx';
+import { CodeBlock } from '../highlight/CodeBlock.tsx';
 
 export function ChapterPage() {
   const { moduleId } = useParams();
@@ -246,6 +247,14 @@ export function ChapterPage() {
                             <details>
                               <summary>{t('chapter.showAnswer')}<span className="sr-only">: {pick(item.question)}</span></summary>
                               <p className="muted">{pick(item.answer)}</p>
+                              {item.code !== undefined && (
+                                <CodeBlock
+                                  text={item.code.text}
+                                  language={item.code.language}
+                                  kind={item.code.kind}
+                                  className="answer-code"
+                                />
+                              )}
                             </details>
                           </li>
                         ))}

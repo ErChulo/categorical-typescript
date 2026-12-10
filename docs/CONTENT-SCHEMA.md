@@ -55,6 +55,7 @@ in the folder, so a new file is picked up without a code change.
 | `practice[].id` | string | `M01.L1.P1` shape and must start with the lesson id. Unique. |
 | `practice[].question` | text | Required. |
 | `practice[].answer` | text | Required. |
+| `practice[].code` | block | Optional. Same `text`, `language` and `kind` rules as an example step, with no comment. |
 
 Only these pairs are allowed. Any other pair fails at `example.steps[N].language`:
 

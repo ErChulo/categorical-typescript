@@ -39,22 +39,3 @@ export function grammarFor(language: BlockLanguage, kind: BlockKind): Extension 
       return powershell();
   }
 }
-
-/** The grammar name a surface shows and a test asserts, or `null` for plain text. */
-export function grammarName(language: BlockLanguage, kind: BlockKind): string | null {
-  if (kind === 'output' || language === 'text') return null;
-  switch (language) {
-    case 'typescript':
-      return 'typescript';
-    case 'javascript':
-      return 'javascript';
-    case 'json':
-      return 'json';
-    case 'jsonc':
-      return 'jsonc';
-    case 'bash':
-      return 'bash';
-    case 'powershell':
-      return 'powershell';
-  }
-}

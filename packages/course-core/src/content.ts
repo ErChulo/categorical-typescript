@@ -73,14 +73,29 @@ const sectionSchema = z
   })
   .strict();
 
+/** A block of code, a command or literal text, with the language it is written in. */
+const blockFields = {
+  /** The exact bytes a reader copies. Highlighting never rewrites this. */
+  text: nonBlank.max(MAX_COMMAND),
+  language: z.enum(BLOCK_LANGUAGES),
+  kind: z.enum(BLOCK_KINDS),
+};
+
+const blockSchema = z
+  .object(blockFields)
+  .strict()
+  .superRefine((value, ctx) => {
+    if (!ALLOWED_LANGUAGES[value.kind].includes(value.language)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['language'],
+        message: `A ${value.kind} block uses ${ALLOWED_LANGUAGES[value.kind].join(' or ')}.`,
+      });
+    }
+  });
+
 const stepSchema = z
-  .object({
-    /** The exact bytes a reader copies. Highlighting never rewrites this. */
-    text: nonBlank.max(MAX_COMMAND),
-    language: z.enum(BLOCK_LANGUAGES),
-    kind: z.enum(BLOCK_KINDS),
-    comment: localizedTextSchema,
-  })
+  .object({ ...blockFields, comment: localizedTextSchema })
   .strict()
   .superRefine((value, ctx) => {
     if (!ALLOWED_LANGUAGES[value.kind].includes(value.language)) {
@@ -97,6 +112,8 @@ const practiceSchema = z
     id: z.string().regex(/^M\d{2}\.L[1-9]\d?\.P[1-9]\d?$/, 'Exercise id must look like M01.L1.P1.'),
     question: localizedTextSchema,
     answer: localizedTextSchema,
+    /** The answer as a code block, when the answer gives a command or a snippet. */
+    code: blockSchema.optional(),
   })
   .strict();
 

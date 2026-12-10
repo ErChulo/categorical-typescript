@@ -40,8 +40,8 @@ with `json` or `jsonc`; everything else is `text`.
 |---|---|---|---|
 | G25.01 | Six bundled grammars behind `grammarFor(language, kind)`; token-class tests for each | Nothing | Done |
 | G25.02 | `BLOCK_LANGUAGES` inventory; Node, npm and Git are Bash commands, output is `text` | Nothing | Done |
-| G25.03 | Worked example and error page highlight through `CodeBlock` | Assessment answer highlighting, one editable exercise, a surface inventory | Phase 4; the editor needs OI-033 (where learner code is stored) |
-| G25.04 | 13 token colours for each theme in `styles.css`; no inline colour in the highlighter | A browser test that the code text is identical after a theme change | Phase 4 |
+| G25.03 | Worked example, practice answers and error page highlight through `CodeBlock` | One editable exercise, a generated-code preview, a surface inventory | Phase 4; the editor needs OI-033 (where learner code is stored) |
+| G25.04 | 13 token colours for each theme in `styles.css`; `theme.test.tsx` compares the code text after a theme change | Nothing | Done |
 | G25.05 | Both languages exist for every UI string | Labels for the editor and its feedback in both dictionaries, and a test that keywords are never translated | Phase 3 |
 | G25.06 | The copy button copies `step.text` with no transformation | A test that a copy and an export carry the exact bytes, including trailing spaces and blank lines | Phase 3 |
 | G25.07 | The offline build runs today and inlines every asset | An offline test with the network off, and with Workers and WebAssembly disabled, over a page with highlighting and the editor | Needs Playwright (OI-031) and a bundle measurement (OI-030) |
