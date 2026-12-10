@@ -3,6 +3,8 @@ import {
   ASSESSMENT_PARTS,
   GRADING_THRESHOLD,
   MAX_ATTEMPTS,
+  MAX_CRITICAL_ERROR_LENGTH,
+  MAX_EVIDENCE_LENGTH,
   MAX_SCORE,
   POINTS_PER_PART,
   VARIANTS,
@@ -14,6 +16,8 @@ import {
   type PartScore,
   type Variant,
 } from './grading.ts';
+import { addAttempt, createEmptyRecord } from './progress.ts';
+import { MAX_IMPORT_BYTES } from './schema.ts';
 
 const AT = '2026-12-10T10:00:00.000Z';
 
@@ -128,6 +132,31 @@ describe('gradeAttempt', () => {
 
   it('rejects an invalid date', () => {
     expect(errorOf({ at: 'yesterday' })).toContain('ISO date');
+  });
+
+  it('rejects evidence longer than the cap', () => {
+    const long = 'x'.repeat(MAX_EVIDENCE_LENGTH + 1);
+    expect(errorOf({ scores: parts([20, 20, 20, 20, 20], long) })).toContain(
+      'characters of evidence',
+    );
+  });
+
+  it('rejects a blank or over-long critical error', () => {
+    expect(errorOf({ criticalErrors: ['   '] })).toContain('1 to');
+    expect(errorOf({ criticalErrors: ['x'.repeat(MAX_CRITICAL_ERROR_LENGTH + 1)] })).toContain(
+      '1 to',
+    );
+  });
+
+  it('keeps three full attempts inside the record limit', () => {
+    const attempt = grade({
+      scores: parts([20, 20, 20, 20, 20], 'x'.repeat(MAX_EVIDENCE_LENGTH)),
+    });
+    let record = createEmptyRecord('rev-1', AT);
+    for (const variant of VARIANTS) {
+      record = addAttempt(record, 'M01', { ...attempt, variant }, AT);
+    }
+    expect(JSON.stringify(record).length).toBeLessThan(MAX_IMPORT_BYTES);
   });
 });
 

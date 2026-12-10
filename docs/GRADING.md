@@ -69,14 +69,33 @@ attempts, a reused variant, an attempt after a pass, the next variant and the su
 `progress.test.ts` covers the module pass: lessons first, a failed attempt refused, a passed
 attempt reaching PASSED, and the first pass time kept. It also covers stored attempts, the order,
 the version 1 migration and the rejection of a malformed attempt on import.
-`apps/web/src/storage/progressStore.test.ts` proves an attempt survives a save and a load.
+`apps/web/src/storage/progressStore.test.ts` proves an attempt survives a save and a load, and that
+a rejected IndexedDB text falls back to the last saved copy. `grading.test.ts` also checks the two
+text caps and that three full attempts fit inside one record.
 
 ## In the app
 
 `/:lang/assessment/:moduleId` runs one attempt. It has five parts with stable ids (`explain`,
 `inputs`, `steps`, `check`, `failure`), one written answer per part, and a self-mark of 0, 10 or
-20 points per part against the rubric. The learner marks their own work and the screen says so.
-The engine still decides the status, and a part with no answer returns `MISSING_EVIDENCE`.
+20 points per part. The learner marks their own work and the screen says so. The engine still
+decides the status, and a part with no answer returns `MISSING_EVIDENCE`.
+
+The rubric is a table on the page, above the form, with one row per part and one column for each
+mark: 20, 10 and 0. The 20 column says what a complete answer contains, the 10 column what a
+partial answer leaves out, and the 0 column what counts as no answer. The criteria describe the
+part prompts, not an exercise: an exercise bank does not exist yet (OI-026). The engine does not
+read the rubric and does not check it. The rubric is marking guidance, not lesson content, so it
+carries no source record.
+
+A module in the LOCKED state does not show the form and cannot store an attempt. A submit within
+one second of the last accepted one is ignored, so a double click cannot use up a retry.
+
+## Text limits
+
+One part may carry 2000 characters of evidence, and one critical error may carry 500 characters.
+The engine rejects a longer value, the answer box has the same limit, and the import schema uses
+the same numbers. Three attempts of five full parts therefore stay well below the 256 kB record
+limit: a record the app writes always loads again.
 
 `ProgressProvider.submitAttempt` calls `recordAttempt` with the stored history, so a fourth
 attempt, a reused variant and an attempt after a pass are refused in the browser. The attempt is
@@ -88,7 +107,8 @@ exists, the gate call is already present and tested.
 
 ## Not built
 
-- No exercise bank, no reference solutions and no critical-error catalogue (OI-026).
+- No exercise bank, no reference solutions and no critical-error catalogue (OI-026). The
+  rubric is marking guidance for the part prompts, not a worked answer.
 - No bilingual reason strings. The engine returns English reasons; the screen shows them under an
   English label and translates the status itself.
 - No reviewed assessment, so no module can pass in the browser yet.

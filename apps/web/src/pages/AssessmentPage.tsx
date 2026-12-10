@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   COURSE_MODULES,
   GRADING_THRESHOLD,
   MAX_ATTEMPTS,
+  MAX_EVIDENCE_LENGTH,
   MAX_SCORE,
   POINTS_PER_PART,
   VARIANTS,
@@ -37,6 +38,8 @@ export function AssessmentPage() {
   const [marks, setMarks] = useState<readonly number[]>([0, 0, 0, 0, 0]);
   const [hints, setHints] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  // A double click must not store a second attempt, because it would use up a variant.
+  const lastSubmit = useRef(0);
 
   const found = COURSE_MODULES.find((item) => item.id === moduleId);
 
@@ -70,6 +73,8 @@ export function AssessmentPage() {
 
   function submit(): void {
     if (variant === null) return;
+    const at = Date.now();
+    if (at - lastSubmit.current < 1000) return;
     const input: AttemptInput = {
       assessmentId: module.id,
       at: new Date().toISOString(),
@@ -87,6 +92,7 @@ export function AssessmentPage() {
       setError(outcome.error);
       return;
     }
+    lastSubmit.current = at;
     setError(null);
     setEvidence(['', '', '', '', '']);
     setMarks([0, 0, 0, 0, 0]);
@@ -157,7 +163,36 @@ export function AssessmentPage() {
         </section>
       )}
 
-      {summary.passed ? (
+      <section>
+        <h2>{t('assessment.rubricTitle')}</h2>
+        <p className="small muted">{t('assessment.rubricLead')}</p>
+        <div className="table-scroll">
+          <table className="table rubric-table">
+            <thead>
+              <tr>
+                <th scope="col">{t('assessment.rubricPart')}</th>
+                <th scope="col">{t('assessment.rubric20')}</th>
+                <th scope="col">{t('assessment.rubric10')}</th>
+                <th scope="col">{t('assessment.rubric0')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PARTS.map((part) => (
+                <tr key={part}>
+                  <th scope="row">
+                    {t(`assessment.part.${part}` as MessageKey)}
+                  </th>
+                  <td>{t(`assessment.rubric.${part}.20` as MessageKey)}</td>
+                  <td>{t(`assessment.rubric.${part}.10` as MessageKey)}</td>
+                  <td>{t(`assessment.rubric.${part}.0` as MessageKey)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {state === 'LOCKED' ? null : summary.passed ? (
         <p className="banner" role="status">
           {t('assessment.practicePass')}
         </p>
@@ -171,36 +206,42 @@ export function AssessmentPage() {
           <p className="muted">{t('assessment.lead')}</p>
 
           <ol className="assessment-parts">
-            {PARTS.map((part, index) => (
-              <li key={part} className="assessment-part">
-                <h3>
-                  {index + 1}. {t(`assessment.part.${part}` as MessageKey)}
-                </h3>
-                <label className="form-field">
-                  <span>{t('assessment.evidence')}</span>
-                  <textarea
-                    className="textarea"
-                    rows={3}
-                    value={evidence[index] ?? ''}
-                    onChange={(event) => setPart(index, event.target.value)}
-                  />
-                </label>
-                <label className="form-field form-field-inline">
-                  <span>{t('assessment.mark')}</span>
-                  <select
-                    className="select"
-                    value={marks[index] ?? 0}
-                    onChange={(event) => setMark(index, Number(event.target.value))}
-                  >
-                    {MARKS.map((points) => (
-                      <option key={points} value={points}>
-                        {t(`assessment.mark.${points}` as MessageKey, { points })}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </li>
-            ))}
+            {PARTS.map((part, index) => {
+              const title = t(`assessment.part.${part}` as MessageKey);
+              return (
+                <li key={part} className="assessment-part">
+                  <h3>
+                    {index + 1}. {title}
+                  </h3>
+                  <label className="form-field">
+                    <span>{t('assessment.evidence')}</span>
+                    <textarea
+                      className="textarea"
+                      rows={3}
+                      maxLength={MAX_EVIDENCE_LENGTH}
+                      aria-label={`${title}: ${t('assessment.evidence')}`}
+                      value={evidence[index] ?? ''}
+                      onChange={(event) => setPart(index, event.target.value)}
+                    />
+                  </label>
+                  <label className="form-field form-field-inline">
+                    <span>{t('assessment.mark')}</span>
+                    <select
+                      className="select"
+                      aria-label={`${title}: ${t('assessment.mark')}`}
+                      value={marks[index] ?? 0}
+                      onChange={(event) => setMark(index, Number(event.target.value))}
+                    >
+                      {MARKS.map((points) => (
+                        <option key={points} value={points}>
+                          {t(`assessment.mark.${points}` as MessageKey, { points })}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </li>
+              );
+            })}
           </ol>
 
           <label className="form-field form-field-inline">

@@ -3,6 +3,7 @@ import {
   ANNOTATION_ROLES,
   MAX_NOTE_LENGTH,
   MAX_REQUIREMENT_LENGTH,
+  MAX_TERM_LENGTH,
   MAX_TITLE_LENGTH,
   addAnnotation,
   createWorkbenchProject,
@@ -15,7 +16,7 @@ import {
 } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
-import { loadWorkbench, saveWorkbench } from '../storage/workbenchStore.ts';
+import { clearWorkbench, loadWorkbench, saveWorkbench } from '../storage/workbenchStore.ts';
 
 const STAGES = [
   { key: 'requirement', state: 'now' },
@@ -47,6 +48,8 @@ export function WorkbenchPage() {
   const { t, lang } = useI18n();
   const [project, setProject] = useState<WorkbenchProject | null>(null);
   const [loaded, setLoaded] = useState(false);
+  /** A stored draft that failed its check. The page keeps it and never writes over it. */
+  const [blocked, setBlocked] = useState<string | null>(null);
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [warning, setWarning] = useState<string | null>(null);
   const [term, setTerm] = useState('');
@@ -58,7 +61,13 @@ export function WorkbenchPage() {
     let cancelled = false;
     void loadWorkbench().then((outcome) => {
       if (cancelled) return;
-      setProject(outcome.project ?? createWorkbenchProject('WB-1', new Date().toISOString()));
+      if (outcome.project !== null) {
+        setProject(outcome.project);
+      } else if (outcome.warning !== null) {
+        setBlocked(outcome.warning);
+      } else {
+        setProject(createWorkbenchProject('WB-1', new Date().toISOString()));
+      }
       setWarning(outcome.warning);
       setLoaded(true);
     });
@@ -76,6 +85,32 @@ export function WorkbenchPage() {
     }, 500);
     return () => window.clearTimeout(timer);
   }, [loaded, project]);
+
+  if (blocked !== null) {
+    return (
+      <div className="stack">
+        <header className="page-head">
+          <h1>{t('workbench.title')}</h1>
+          <p className="lead">{t('workbench.lead')}</p>
+        </header>
+        <p className="banner banner-warn" role="alert">
+          {t('workbench.blocked')} {blocked}
+        </p>
+        <button
+          type="button"
+          className="button"
+          onClick={() => {
+            void clearWorkbench();
+            setProject(createWorkbenchProject('WB-1', new Date().toISOString()));
+            setBlocked(null);
+            setWarning(null);
+          }}
+        >
+          {t('workbench.startNew')}
+        </button>
+      </div>
+    );
+  }
 
   if (project === null) return <p className="loading">…</p>;
 
@@ -177,6 +212,7 @@ export function WorkbenchPage() {
             <input
               className="input"
               type="text"
+              maxLength={MAX_TERM_LENGTH}
               value={term}
               onChange={(event) => setTerm(event.target.value)}
             />

@@ -187,6 +187,17 @@ export function createProgressStore(environment: StorageEnvironment): ProgressSt
 
     const parsed = parseProgressText(raw);
     if (!parsed.ok) {
+      // The mirror usually holds the last good copy. Use it rather than start over.
+      const copy = current.kind === 'indexeddb' ? readLegacy(local) : null;
+      const fallback = copy === null || copy === raw ? null : parseProgressText(copy);
+      if (fallback !== null && fallback.ok) {
+        return {
+          record: fallback.record,
+          durable: true,
+          warning: `Stored progress was discarded. The last saved copy was used. ${parsed.error}`,
+          kind: current.kind,
+        };
+      }
       return {
         record: null,
         durable: current.kind !== 'memory',

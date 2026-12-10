@@ -15,6 +15,13 @@ export const ASSESSMENT_PARTS = 5;
 export const POINTS_PER_PART = 20;
 export const MAX_SCORE = ASSESSMENT_PARTS * POINTS_PER_PART;
 
+/**
+ * Caps on the text an attempt may carry. Three attempts of five parts at this cap stay well
+ * under the 256 kB record limit, so a record the engine accepts always loads again.
+ */
+export const MAX_EVIDENCE_LENGTH = 2000;
+export const MAX_CRITICAL_ERROR_LENGTH = 500;
+
 /** Three retry variants, in order. R-B04. */
 export const VARIANTS = [1, 2, 3] as const;
 export type Variant = (typeof VARIANTS)[number];
@@ -81,10 +88,20 @@ function validateInput(input: AttemptInput): string | null {
     if (!Number.isInteger(score.points) || score.points < 0 || score.points > POINTS_PER_PART) {
       return `Part ${score.part} must score a whole number from 0 to ${POINTS_PER_PART}.`;
     }
+    if (score.evidence.length > MAX_EVIDENCE_LENGTH) {
+      return `Part ${score.part} has more than ${MAX_EVIDENCE_LENGTH} characters of evidence.`;
+    }
   }
 
   if (new Set(input.criticalErrors).size !== input.criticalErrors.length) {
     return 'A critical error is listed twice.';
+  }
+  if (
+    input.criticalErrors.some(
+      (error) => error.trim() === '' || error.length > MAX_CRITICAL_ERROR_LENGTH,
+    )
+  ) {
+    return `A critical error must be 1 to ${MAX_CRITICAL_ERROR_LENGTH} characters.`;
   }
   return null;
 }

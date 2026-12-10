@@ -7,10 +7,16 @@
  */
 
 import { z } from 'zod';
+import {
+  MAX_ATTEMPTS,
+  MAX_CRITICAL_ERROR_LENGTH,
+  MAX_EVIDENCE_LENGTH,
+} from './grading.ts';
 import { PROGRESS_SCHEMA_VERSION, type ProgressRecord } from './progress.ts';
 
 export const MAX_IMPORT_BYTES = 256_000;
-export const MAX_ATTEMPTS_PER_MODULE = 50;
+/** The engine allows three attempts, so a record with a fourth is not a record this app writes. */
+export const MAX_ATTEMPTS_PER_MODULE = MAX_ATTEMPTS;
 
 const GRADING_STATUSES = [
   'PASSED',
@@ -23,7 +29,7 @@ const partScoreSchema = z
   .object({
     part: z.string().min(1).max(64),
     points: z.number().int().min(0).max(20),
-    evidence: z.string().max(20_000),
+    evidence: z.string().max(MAX_EVIDENCE_LENGTH),
   })
   .strict();
 
@@ -34,7 +40,7 @@ const attemptSchema = z
     variant: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     hintsUsed: z.number().int().min(0).max(999),
     scores: z.array(partScoreSchema).length(5),
-    criticalErrors: z.array(z.string().max(500)).max(20),
+    criticalErrors: z.array(z.string().max(MAX_CRITICAL_ERROR_LENGTH)).max(20),
     score: z.number().int().min(0).max(100),
     maxScore: z.number().int().min(0).max(100),
     status: z.enum(GRADING_STATUSES),

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   MAX_ANNOTATIONS,
   MAX_REQUIREMENT_LENGTH,
+  MAX_TERM_LENGTH,
   MAX_TITLE_LENGTH,
   WORKBENCH_SCHEMA_VERSION,
   addAnnotation,
@@ -79,6 +80,15 @@ describe('workbench project', () => {
   it('rejects an empty term', () => {
     const result = addAnnotation(withText(), { term: '   ', role: 'entity' }, 'a1', LATER);
     expect(result).toEqual({ ok: false, error: 'The term is empty.' });
+  });
+
+  it('rejects a term longer than the stored limit', () => {
+    const long = 'x'.repeat(MAX_TERM_LENGTH + 1);
+    const result = addAnnotation(withText(), { term: long, role: 'entity' }, 'a1', LATER);
+    expect(result).toEqual({
+      ok: false,
+      error: `The term is longer than ${MAX_TERM_LENGTH} characters.`,
+    });
   });
 
   it('rejects a term that is already annotated', () => {

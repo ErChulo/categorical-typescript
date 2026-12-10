@@ -165,6 +165,21 @@ describe('progress storage', () => {
     expect(idb.entries(PROGRESS_STORE).get(STORAGE_KEY)).toBe('not json');
   });
 
+  it('uses the last saved copy when the IndexedDB text fails its check', async () => {
+    const idb = fakeIndexedDb();
+    idb.entries(PROGRESS_STORE).set(STORAGE_KEY, '{"schemaVersion":2}');
+    const local = fakeLocal({ [STORAGE_KEY]: JSON.stringify(record('es')) });
+
+    const loaded = await createProgressStore({
+      idbFactory: idb.factory,
+      local: local.storage,
+    }).load();
+
+    expect(loaded.record?.language).toBe('es');
+    expect(loaded.warning).toContain('The last saved copy was used.');
+    expect(idb.entries(PROGRESS_STORE).get(STORAGE_KEY)).toBe('{"schemaVersion":2}');
+  });
+
   it('mirrors the record for the readers that run before React', async () => {
     const local = fakeLocal();
     await createProgressStore({ idbFactory: fakeIndexedDb().factory, local: local.storage }).save(

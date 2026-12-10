@@ -44,7 +44,17 @@ function open(factory: IDBFactory): Promise<IDBDatabase> {
 
 export function createDatabase(factory: IDBFactory): Database {
   let opening: Promise<IDBDatabase> | null = null;
-  const database = (): Promise<IDBDatabase> => (opening ??= open(factory));
+  /** A failed open is not cached, so one blocked attempt does not end the session. */
+  const database = (): Promise<IDBDatabase> => {
+    if (opening === null) {
+      const attempt = open(factory);
+      attempt.catch(() => {
+        if (opening === attempt) opening = null;
+      });
+      opening = attempt;
+    }
+    return opening;
+  };
 
   async function run<T>(
     store: StoreName,
@@ -61,9 +71,26 @@ export function createDatabase(factory: IDBFactory): Database {
         return;
       }
       const request = use(transaction.objectStore(store));
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error ?? new Error('The request failed.'));
-      transaction.onabort = () => reject(transaction.error ?? new Error('The transaction aborted.'));
+      let result: T;
+      let settled = false;
+      request.onsuccess = () => {
+        result = request.result;
+      };
+      request.onerror = () => {
+        settled = true;
+        reject(request.error ?? new Error('The request failed.'));
+      };
+      // Resolve on commit, not on the request, so an abort at commit time is not lost.
+      transaction.oncomplete = () => {
+        if (settled) return;
+        settled = true;
+        resolve(result);
+      };
+      transaction.onabort = () => {
+        if (settled) return;
+        settled = true;
+        reject(transaction.error ?? new Error('The transaction aborted.'));
+      };
     });
   }
 

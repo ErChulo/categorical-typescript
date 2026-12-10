@@ -90,6 +90,9 @@ export const es: Dictionary = {
   'workbench.saving': 'Guardando…',
   'workbench.saveError':
     'El navegador rechazó la escritura. Copia tu texto antes de cerrar la página.',
+  'workbench.blocked':
+    'El borrador guardado no pasó su revisión, así que esta página no lo cargó ni lo sobrescribirá.',
+  'workbench.startNew': 'Empezar un borrador nuevo',
   'workbench.stage.requirement': 'Requisito original',
   'workbench.stage.annotation': 'Anotación semántica',
   'workbench.stage.logic': 'Predicados',
@@ -110,7 +113,7 @@ export const es: Dictionary = {
   'assessment.lead':
     'Cinco partes, 20 puntos cada una. Tú mismo marcas tu respuesta con la rúbrica. El motor aplica la nota de aprobado, la regla de evidencia y el límite de tres variantes.',
   'assessment.draftNotice':
-    'Esto es una evaluación de práctica. Las dos lecciones son borradores, y un borrador no abre un módulo (R-J14). El intento se califica y se guarda igual.',
+    'Esto es una evaluación de práctica. Las lecciones escritas son borradores, y un borrador no abre un módulo (R-J14). El intento se califica y se guarda igual.',
   'assessment.locked': 'Este módulo está bloqueado. Aprueba {module} primero.',
   'assessment.lessonsLabel': 'Lecciones completas',
   'assessment.variantLabel': 'Intento',
@@ -133,6 +136,35 @@ export const es: Dictionary = {
   'assessment.mark.0': '0 — falta',
   'assessment.mark.10': '10 — parcial',
   'assessment.mark.20': '20 — completa',
+  'assessment.rubricTitle': 'Rúbrica',
+  'assessment.rubricLead':
+    'Las cinco partes se marcan igual. Lee la fila antes de elegir los puntos.',
+  'assessment.rubricPart': 'Parte',
+  'assessment.rubric20': '20 puntos — completa',
+  'assessment.rubric10': '10 puntos — parcial',
+  'assessment.rubric0': '0 puntos — falta',
+  'assessment.rubric.explain.20':
+    'Nombra la condición, el resultado y a quién aplica la regla, y define cada término que usa.',
+  'assessment.rubric.explain.10':
+    'Nombra el resultado pero deja la condición o el sujeto sin aclarar.',
+  'assessment.rubric.explain.0': 'Sin respuesta, o el enunciado repetido sin ninguna regla.',
+  'assessment.rubric.inputs.20':
+    'Nombra todas las entradas con su tipo y su rango válido, con la unidad cuando la regla usa una.',
+  'assessment.rubric.inputs.10': 'Nombra algunas entradas, o no da tipo ni rango.',
+  'assessment.rubric.inputs.0': 'Sin respuesta, o una lista de entradas sin tipos.',
+  'assessment.rubric.steps.20':
+    'Da todos los pasos en el orden en que se ejecutan, con cada comando o expresión completo.',
+  'assessment.rubric.steps.10': 'Da los pasos en otro orden, o deja uno fuera.',
+  'assessment.rubric.steps.0': 'Sin respuesta, o un resumen sin orden.',
+  'assessment.rubric.check.20':
+    'Muestra una comprobación con el resultado esperado y el resultado observado.',
+  'assessment.rubric.check.10': 'Nombra una comprobación pero no da el resultado esperado.',
+  'assessment.rubric.check.0':
+    'Sin respuesta, o afirma que el resultado es correcto sin ninguna comprobación.',
+  'assessment.rubric.failure.20':
+    'Nombra un caso de fallo, su entrada y lo que hace la regla entonces.',
+  'assessment.rubric.failure.10': 'Nombra un caso de fallo pero no su entrada ni su resultado.',
+  'assessment.rubric.failure.0': 'Sin respuesta, o un caso que no puede fallar.',
   'assessment.hints': 'Pistas usadas',
   'assessment.threshold':
     'La nota de aprobado es {threshold} de 100, y cada parte vale {perPart} puntos. Una parte sin evidencia no puede aprobar.',

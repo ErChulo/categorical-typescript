@@ -19,6 +19,7 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-021 | No exercise classification map or inventory | G23.01, G23.06; mixed modules are unclassified | Exercise inventory pass |
 | OI-025 | The PowerShell equivalents in lessons 1.1 and 1.2 have no source record, and no lesson has an editorial review | G23.03, G22.08; a named command without a citation is unverified | Editorial pass |
 | OI-026 | No exercise bank, reference solutions or reviewed assessment | R-B04, R-J14; the screen grades and stores practice attempts, but no module can pass in the browser | Editorial review (OI-004) |
+| OI-027 | A stored progress record that fails its schema is written over by the next save | The page loads the valid localStorage copy when IndexedDB text is rejected; when both copies fail, the fresh record replaces the bad text with no export step | Keep-and-export flow for a rejected record |
 | OI-022 | Two modules do not fit a single class: M05 (JavaScript runtime) and M33 to M37 (requirements method) | AMD-003 has four classes; a wrong default becomes wrong provenance | Owner decision, or a written policy choice |
 | OI-023 | No CI workflows at all | G21.11, G22.12, G23.08; nothing runs on a schedule or on push | — |
 

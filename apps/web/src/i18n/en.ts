@@ -88,6 +88,9 @@ export const en = {
   'workbench.saving': 'Saving…',
   'workbench.saveError':
     'The browser refused the write. Copy your text before you close the page.',
+  'workbench.blocked':
+    'The stored draft failed its check, so this page did not load it and will not overwrite it.',
+  'workbench.startNew': 'Start a new draft',
   'workbench.stage.requirement': 'Original requirement',
   'workbench.stage.annotation': 'Semantic annotation',
   'workbench.stage.logic': 'Predicates',
@@ -108,7 +111,7 @@ export const en = {
   'assessment.lead':
     'Five parts, 20 points each. You mark your own answer against the rubric. The engine applies the pass mark, the evidence rule and the three-variant limit.',
   'assessment.draftNotice':
-    'This is a practice assessment. Both lessons are drafts, and a draft cannot unlock a module (R-J14). The attempt is still graded and stored.',
+    'This is a practice assessment. The written lessons are drafts, and a draft cannot unlock a module (R-J14). The attempt is still graded and stored.',
   'assessment.locked': 'This module is locked. Pass {module} first.',
   'assessment.lessonsLabel': 'Lessons complete',
   'assessment.variantLabel': 'Attempt',
@@ -131,6 +134,31 @@ export const en = {
   'assessment.mark.0': '0 — missing',
   'assessment.mark.10': '10 — partial',
   'assessment.mark.20': '20 — complete',
+  'assessment.rubricTitle': 'Rubric',
+  'assessment.rubricLead':
+    'The five parts are marked the same way. Read the row before you choose the points.',
+  'assessment.rubricPart': 'Part',
+  'assessment.rubric20': '20 points — complete',
+  'assessment.rubric10': '10 points — partial',
+  'assessment.rubric0': '0 points — missing',
+  'assessment.rubric.explain.20':
+    'Names the condition, the result and who the rule applies to, and defines every term it uses.',
+  'assessment.rubric.explain.10': 'Names the result but leaves the condition or the subject unclear.',
+  'assessment.rubric.explain.0': 'No answer, or the prompt written again with no rule in it.',
+  'assessment.rubric.inputs.20':
+    'Names every input with its type and its valid range, with the unit where the rule uses one.',
+  'assessment.rubric.inputs.10': 'Names some inputs, or gives no type or no range.',
+  'assessment.rubric.inputs.0': 'No answer, or a list of inputs with no types.',
+  'assessment.rubric.steps.20':
+    'Gives every step in the order it runs, with each command or expression written in full.',
+  'assessment.rubric.steps.10': 'Gives the steps in a different order, or leaves one step out.',
+  'assessment.rubric.steps.0': 'No answer, or a summary with no order.',
+  'assessment.rubric.check.20': 'Shows a check with the expected result and the observed result.',
+  'assessment.rubric.check.10': 'Names a check but gives no expected result.',
+  'assessment.rubric.check.0': 'No answer, or a claim that the result is correct with no check.',
+  'assessment.rubric.failure.20': 'Names one failure case, its input and what the rule does then.',
+  'assessment.rubric.failure.10': 'Names a failure case but not its input or its outcome.',
+  'assessment.rubric.failure.0': 'No answer, or a case that cannot fail.',
   'assessment.hints': 'Hints used',
   'assessment.threshold':
     'The pass mark is {threshold} of 100, and each part is worth {perPart} points. A part with no evidence cannot pass.',

@@ -53,18 +53,39 @@ export function fakeIndexedDb(options: { failOpen?: boolean } = {}): FakeIndexed
     transaction: (name: string) => {
       const entries = data.get(name);
       if (entries === undefined) throw new Error(`No object store named ${name}.`);
+
+      const transaction = {
+        error: null as Error | null,
+        onabort: null as (() => void) | null,
+        oncomplete: null as (() => void) | null,
+        objectStore: () => objectStore,
+      };
+
+      // The commit signal follows the request, in a later microtask, as a real database does.
+      const commit = (): void => {
+        queueMicrotask(() => queueMicrotask(() => transaction.oncomplete?.()));
+      };
+
       const objectStore = {
-        get: (key: string) => done(entries.get(key)),
+        get: (key: string) => {
+          const request = done(entries.get(key));
+          commit();
+          return request;
+        },
         put: (value: unknown, key: string) => {
           entries.set(key, value);
-          return done(key);
+          const request = done(key);
+          commit();
+          return request;
         },
         delete: (key: string) => {
           entries.delete(key);
-          return done(undefined);
+          const request = done(undefined);
+          commit();
+          return request;
         },
       };
-      return { error: null, onabort: null, objectStore: () => objectStore };
+      return transaction;
     },
   };
 

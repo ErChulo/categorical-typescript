@@ -95,6 +95,9 @@ export function addAnnotation(
 ): WorkbenchUpdate {
   const term = input.term.trim();
   if (term === '') return { ok: false, error: 'The term is empty.' };
+  if (term.length > MAX_TERM_LENGTH) {
+    return { ok: false, error: `The term is longer than ${MAX_TERM_LENGTH} characters.` };
+  }
   if (!ANNOTATION_ROLES.includes(input.role)) {
     return { ok: false, error: `Unknown role ${String(input.role)}.` };
   }

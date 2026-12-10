@@ -13,6 +13,14 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   list; a version 1 file migrates on load or import. A pass is labelled a practice pass and does
   not unlock a module, because every published item is a draft (R-J14). ADR 0007 records both
   rules.
+- An on-screen rubric on the assessment page. A table gives the five parts one row each and the
+  three marks one column each: 20 points for a complete answer, 10 for a partial one and 0 for no
+  answer. The learner can read the criteria while marking. The engine does not read the rubric.
+- Text limits on an attempt. A part carries at most 2000 characters of evidence and a critical
+  error at most 500, checked by the engine, the import schema and the answer box. Three full
+  attempts stay well under the record limit, so a stored record loads again. A term in the
+  workbench is capped at the same length the stored schema accepts, and the page does not write
+  over a stored draft that failed its check.
 - Workbench storage and the first two pipeline stages. The page edits the project title, the
   requirement in English and Spanish, and its annotations (term, role, note) in a strict model.
   An annotation is marked stale when neither requirement text contains its term. The draft is
