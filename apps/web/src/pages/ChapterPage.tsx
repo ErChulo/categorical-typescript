@@ -215,7 +215,7 @@ export function ChapterPage() {
                           <li key={index}>
                             <p>{pick(item.question)}</p>
                             <details>
-                              <summary>{t('chapter.showAnswer')}</summary>
+                              <summary>{t('chapter.showAnswer')}<span className="sr-only">: {pick(item.question)}</span></summary>
                               <p className="muted">{pick(item.answer)}</p>
                             </details>
                           </li>
