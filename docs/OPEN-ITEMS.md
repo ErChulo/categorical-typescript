@@ -22,8 +22,7 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-027 | A stored progress record that fails its schema is written over by the next save | The page loads the valid localStorage copy when IndexedDB text is rejected; when both copies fail, the fresh record replaces the bad text with no export step | Keep-and-export flow for a rejected record |
 | OI-022 | Two modules do not fit a single class: M05 (JavaScript runtime) and M33 to M37 (requirements method) | AMD-003 has four classes; a wrong default becomes wrong provenance | Owner decision, or a written policy choice |
 | OI-028 | The source update workflow has never run, and the manifest holds no TypeScript record | G22.12; the report can name the steps, but steps 1 to 4 have no corpus to work on | One run of `source-update.yml` plus a TypeScript record: release notes, changed documentation, an official test file |
-| OI-029 | No maintained JSONC grammar exists in the packages the app uses | G25.01; a comment in a settings file must not look like a string | Write the small local grammar and test the six cases in ADR 0011 |
-| OI-030 | CodeMirror 6 and its grammars are not installed, and the offline file must stay small | G25.07 and G24.10; a large or remote grammar breaks the offline build | Measure the bundle, then bundle every grammar from `node_modules` |
+| OI-034 | A bare command word on its own line, such as `pwd`, gets no token from the Bash stream mode | G25.01 is met, but one common command looks unhighlighted; the mode marks a word only in a longer line | Accept it as a stream-mode limit, or add a small post-rule for a lone word |
 | OI-031 | No browser test harness | G24.04, G24.10, G25.07 and D04 need one across Chromium, Firefox and WebKit | Playwright as a dev dependency and a CI job; it never becomes a runtime dependency |
 | OI-032 | Lesson 1.1 is rewritten, and a stored completion must not certify old material | G24.01 and D02; a rewrite must not erase unaffected progress or silently keep a pass | Objective hash per lesson, progress schema 3, migration tests (ADR 0013) |
 | OI-033 | No place to store an exercise answer or code, and no export for it | D03 and AMD-004 §5; learner work must survive a reload, an export and the offline file | A store next to the workbench draft, included in the progress export |
@@ -33,6 +32,8 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | ID | Item | Closed | Evidence |
 |---|---|---|---|
 | OI-002 | IndexedDB adapter missing; `localStorage` only | 2026-12-10 | `apps/web/src/storage/progressStore.ts` with ADR 0006; IndexedDB primary, probed `localStorage` fallback, memory last, one-time migration; `progressStore.test.ts` |
+| OI-029 | No maintained JSONC grammar exists in the packages the app uses | 2026-12-10 | `apps/web/src/highlight/jsonc.ts`, a local stream language; `highlight.test.ts` covers the six ADR 0011 cases, including malformed input |
+| OI-030 | CodeMirror 6 and its grammars are not installed, and the offline file must stay small | 2026-12-10 | Every grammar is bundled from `node_modules`. The hosted bundle is 839.12 kB (275.52 kB gzip); the offline single file is 860.61 kB (280.77 kB gzip) |
 | OI-015 | Version manifest and compiler consistency check | 2026-12-10 | `version.json`, `scripts/verify-version.mjs`, run by every build. The embedded compiler is still open as OI-006 |
 | OI-016 | Version panel and bilingual version status | 2026-12-10 | `apps/web/src/components/VersionPanel.tsx`, footer line in `Layout.tsx`, five phrases in both dictionaries |
 | OI-024 | TypeScript upgrade from 5.9.3 to 7.0.2 | 2026-12-10 | `npm run typescript:upgrade -- 7.0.2`; all checks passed; `docs/version-reports/typescript-7.0.2.md` |

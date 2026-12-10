@@ -120,10 +120,10 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 
 | Subgate | Criterion | Evidence in this tree | Status |
 |---|---|---|---|
-| G25.01 | TypeScript, JavaScript, Bash, PowerShell, JSON and JSONC use their own grammars | Lesson schema v3 carries `language` and `kind`, both lessons declare `bash`/`command`, and a wrong pair fails the build; no highlighter reads the fields yet | NOT VERIFIED |
-| G25.02 | Every further language taught has an applicable grammar | `BLOCK_LANGUAGES` lists the seven block languages and the pair table is enforced; no grammar exists for any of them yet | NOT VERIFIED |
-| G25.03 | Every code surface and exercise editor highlights | `WorkedExample.tsx` renders `step.command` as plain text; the error page has one `<pre>`; there is no editor | NOT VERIFIED |
-| G25.04 | Both themes stay readable and keep the code text when the theme changes | `styles.css` has `--code-bg` per theme and no token colour; no test changes the theme | NOT VERIFIED |
+| G25.01 | TypeScript, JavaScript, Bash, PowerShell, JSON and JSONC use their own grammars | `apps/web/src/highlight/grammar.ts` maps each of the six to its own bundled grammar; `highlight.test.ts` checks a keyword, a JSON key, a PowerShell variable and a shell command, and proves a shell command never gets the TypeScript grammar | PASS |
+| G25.02 | Every further language taught has an applicable grammar | `BLOCK_LANGUAGES` is the inventory: the six taught languages map to a grammar, `text` is the explicit plain-text decision. Node, npm and Git appear as Bash commands; terminal output is `text` | PASS |
+| G25.03 | Every code surface and exercise editor highlights | The worked example and the error page now render with `CodeBlock` and a grammar from the data; assessment answers still render as text and there is no editor | PARTIAL |
+| G25.04 | Both themes stay readable and keep the code text when the theme changes | `styles.css` sets 13 `--tok-*` colours for each theme and the token classes carry no inline colour; no test changes the theme and compares the text | PARTIAL |
 | G25.05 | English and Spanish behave the same; keywords are not translated | No highlight surface or label exists | NOT VERIFIED |
 | G25.06 | Copy and export keep the original executable text, whitespace and line breaks | The copy button reads the stored command with no transformation; no test covers a copy or an export | PARTIAL |
 | G25.07 | Offline browser tests pass with network, Workers and WebAssembly disabled | The offline build exists; it has no highlighting to test | NOT VERIFIED |

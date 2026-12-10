@@ -6,6 +6,18 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- A CodeMirror 6 highlighter on the code surfaces (AMD-005, ADR 0011).
+  `apps/web/src/highlight/grammar.ts` picks a grammar from the block's `language` and `kind`:
+  TypeScript and JavaScript from `@codemirror/lang-javascript`, JSON from `@codemirror/lang-json`,
+  Bash and PowerShell from the bundled stream modes, and JSONC from a local stream language that
+  covers the six cases in the amendment. Every grammar is bundled; nothing is fetched at runtime.
+  `CodeBlock.tsx` renders a read-only instance for the worked example and the error page. The token
+  classes carry no colour: 13 `--tok-*` variables in `styles.css` set them for both themes, so a
+  theme change cannot rewrite the code. `highlight.test.ts` adds 12 tests. A shell command never
+  gets the TypeScript grammar, and comment-like text inside a JSONC string stays a string. The
+  hosted bundle is 839.12 kB (275.52 kB gzip); the offline single file is 860.61 kB (280.77 kB
+  gzip). A bare `pwd` on its own line gets no token from the stream mode; OI-034 records it. G25.01
+  and G25.02 are `PASS`; G25.03 and G25.04 are `PARTIAL`.
 - Lesson schema v3 (AMD-005, ADR 0012). Every example step now says `language` and `kind`, so a
   highlighter can pick a grammar from the data. Only seven pairs are allowed: `bash`/`powershell`
   with `command`, `typescript`/`javascript` with `code`, `json`/`jsonc` with `configuration`, and

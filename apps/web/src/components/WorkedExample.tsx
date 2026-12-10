@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import type { BlockKind, BlockLanguage } from '@ct/course-core';
+import { CodeBlock } from '../highlight/CodeBlock.tsx';
 
 export interface WorkedStep {
   /** The exact text of the block, as the lesson stores it. */
   readonly text: string;
+  readonly language: BlockLanguage;
+  readonly kind: BlockKind;
   readonly comment: string;
 }
 
@@ -111,13 +115,18 @@ export function WorkedExample({
       <ol className="example-steps">
         {steps.map((step, index) => (
           <li className="example-step" key={index}>
-            <p className="example-cmd">
+            <div className="example-cmd">
               <span className="example-num" aria-hidden="true">
                 {index + 1}.
               </span>
-              <span className="example-code">{step.text}</span>
+              <CodeBlock
+                text={step.text}
+                language={step.language}
+                kind={step.kind}
+                className="example-code"
+              />
               <CopyCommand text={step.text} label={copyLabel} copiedLabel={copiedLabel} />
-            </p>
+            </div>
             <p className="example-note">{step.comment}</p>
           </li>
         ))}

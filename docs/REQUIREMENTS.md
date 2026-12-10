@@ -184,9 +184,9 @@ approach, the exercise editor and the lesson schema; see ADR 0011 and ADR 0012.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-M01 | TypeScript, JavaScript, Bash, PowerShell, JSON and JSONC use their own grammar | §2.1, §2.3, G25.01 | PARTIAL: lesson schema v3 gives every block a `language` and `kind`, both lessons are migrated and an invalid pair fails the build; no grammar exists yet, so nothing highlights |
-| R-M02 | Every other language taught in the curriculum has an applicable grammar | §2.1, G25.02 | NOT STARTED: no language inventory exists yet |
-| R-M03 | Every code surface and exercise editor highlights, including lessons, solutions, generated code and documents in the app | §2.2, G25.03 | NOT STARTED: code renders as plain text in `WorkedExample.tsx`; the app has no editor |
+| R-M01 | TypeScript, JavaScript, Bash, PowerShell, JSON and JSONC use their own grammar | §2.1, §2.3, G25.01 | MET: each block's `language` and `kind` pick a bundled grammar, and token-class tests cover all six |
+| R-M02 | Every other language taught in the curriculum has an applicable grammar | §2.1, G25.02 | MET: `BLOCK_LANGUAGES` is the inventory, and `text` is the explicit plain-text decision |
+| R-M03 | Every code surface and exercise editor highlights, including lessons, solutions, generated code and documents in the app | §2.2, G25.03 | PARTIAL: the worked example and the error page highlight; assessment answers and the exercise editor do not exist yet |
 | R-M04 | Dark and light themes stay readable, and the code text does not change when the theme changes | §2.5, G25.04 | NOT STARTED: both themes have code colours, but no token colours |
 | R-M05 | English and Spanish behave the same; keywords and commands are never translated | §2.7, G25.05 | NOT STARTED: no highlight label or surface exists |
 | R-M06 | Copy and export keep the original executable text, whitespace and line breaks | §2.6, G25.06 | PARTIAL: the copy button reads the stored command, so the bytes are exact; no export test covers code |

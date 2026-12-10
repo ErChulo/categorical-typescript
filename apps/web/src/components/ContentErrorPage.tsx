@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from 'react';
+import { CodeBlock } from '../highlight/CodeBlock.tsx';
 import { translate, type Lang } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 import type { ContentProblem } from '../content/index.ts';
@@ -88,9 +89,12 @@ export function ContentErrorPage({ problems }: { problems: readonly ContentProbl
           <li>{t('error.fix3')}</li>
           <li>{t('error.fix4')}</li>
         </ol>
-        <pre className="code-block">
-          <code>npm run validate:content</code>
-        </pre>
+        <CodeBlock
+          text="npm run validate:content"
+          language="bash"
+          kind="command"
+          className="code-block"
+        />
 
         <button
           type="button"
