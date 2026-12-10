@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   COURSE_MODULES,
@@ -18,6 +18,25 @@ export function ChapterPage() {
   const { t, lang, pick } = useI18n();
   const { record, markLesson } = useProgress();
   const [keptOpen, setKeptOpen] = useState<ReadonlySet<string>>(new Set());
+  const [activeLesson, setActiveLesson] = useState<string | null>(null);
+
+  useEffect(() => {
+    const nodes = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-lesson-anchor]'),
+    );
+    if (nodes.length === 0) return;
+
+    const update = () => {
+      const line = window.innerHeight * 0.3;
+      const next = [...nodes].reverse().find((node) => node.getBoundingClientRect().top <= line);
+      setActiveLesson(next?.dataset.lessonAnchor ?? nodes[0]?.dataset.lessonAnchor ?? null);
+    };
+
+    const observer = new IntersectionObserver(update, { threshold: [0, 0.25, 0.5, 1] });
+    nodes.forEach((node) => observer.observe(node));
+    update();
+    return () => observer.disconnect();
+  }, [moduleId]);
 
   const module = COURSE_MODULES.find((item) => item.id === moduleId);
 
@@ -36,13 +55,21 @@ export function ChapterPage() {
   const state = deriveModuleStatus(record, module, COURSE_MODULES);
   const lessons = lessonProgress(record, module);
   const done = new Set(record.modules[module.id]?.lessonsCompleted ?? []);
-  const contents = module.lessons
-    .filter((lesson) => lesson.authored)
+  const written = module.lessons.filter((lesson) => lesson.authored);
+  const unwritten = module.lessons.length - written.length;
+  const contents = written
     .map((lesson) => getLesson(lesson.id))
     .filter((lesson): lesson is LessonContent => lesson !== undefined);
 
   function keepOpen(lessonId: string) {
     setKeptOpen((previous) => new Set(previous).add(lessonId));
+  }
+
+  function jumpTo(lessonId: string) {
+    setActiveLesson(lessonId);
+    keepOpen(lessonId);
+    const target = document.getElementById(`lesson-${lessonId}`);
+    if (target instanceof HTMLDetailsElement) target.open = true;
   }
 
   return (
@@ -73,28 +100,38 @@ export function ChapterPage() {
         <aside className="lesson-rail" aria-label={t('chapter.lessonList')}>
           <p className="rail-title">{t('chapter.lessonList')}</p>
           <ul className="rail-list">
-            {module.lessons.map((lesson) => {
+            {written.map((lesson) => {
               const isDone = done.has(lesson.id);
+              const isActive = activeLesson === lesson.id;
               return (
                 <li key={lesson.id}>
-                  {lesson.authored && state !== 'LOCKED' ? (
-                    <a className="rail-link" href={`#lesson-${lesson.id}`}>
+                  {state !== 'LOCKED' ? (
+                    <a
+                      className={isActive ? 'rail-link rail-link-current' : 'rail-link'}
+                      href={`#lesson-${lesson.id}`}
+                      aria-current={isActive ? 'true' : undefined}
+                      onClick={() => {
+                        jumpTo(lesson.id);
+                      }}
+                    >
                       <span className="mono">{lesson.id}</span>
                       <span>{pick(lesson.title)}</span>
                       {isDone && <span className="tag tag-ok">{t('chapter.completed')}</span>}
                     </a>
                   ) : (
-                    <span className="rail-link-empty">
+                    <span className="rail-plain">
                       <span className="mono">{lesson.id}</span> {pick(lesson.title)}
-                      {state !== 'LOCKED' && <span className="tag">{t('chapter.notAuthored')}</span>}
                     </span>
                   )}
                 </li>
               );
             })}
           </ul>
+          {unwritten > 0 && (
+            <p className="rail-planned">{t('chapter.planned', { count: unwritten })}</p>
+          )}
           {lessons.required > 0 && (
-            <p className="small muted rail-progress">
+            <p className="rail-progress">
               {t('chapter.progress', { done: lessons.done, total: lessons.required })}
             </p>
           )}
@@ -105,123 +142,118 @@ export function ChapterPage() {
             <p className="banner banner-warn">
               {t('chapter.prereqLocked', { module: module.prerequisites[0] ?? '?' })}
             </p>
+          ) : contents.length === 0 ? (
+            <p className="banner">{t('curriculum.emptyLessons')}</p>
           ) : (
-            <>
-              <p className="page-note">
-                {t('chapter.fiction')} {t('chapter.terminalNote')}
-              </p>
-
-              {contents.length === 0 ? (
-                <p className="banner">{t('curriculum.emptyLessons')}</p>
-              ) : (
-                contents.map((content, contentIndex) => {
-                  const isDone = done.has(content.id);
-                  const isOpen = !isDone || keptOpen.has(content.id);
-                  const next = contents[contentIndex + 1];
-                  return (
-                    <details
-                      className="lesson"
-                      key={content.id}
-                      id={`lesson-${content.id}`}
-                      open={isOpen}
-                    >
-                      <summary className="lesson-summary">
-                        <div>
-                          <h2>{pick(content.title)}</h2>
-                          <p className="lesson-meta">
-                            <span className="mono">{content.id}</span>
-                            <span>
-                              ·{' '}
-                              {t('chapter.lessonCount', {
-                                index: contentIndex + 1,
-                                total: contents.length,
-                              })}
-                            </span>
-                            {isDone && <span>· {t('chapter.completed')}</span>}
-                          </p>
-                        </div>
-                        <span className="lesson-toggle">
-                          {isDone ? t('chapter.showLesson') : t('chapter.hideLesson')}
+            contents.map((content, contentIndex) => {
+              const isDone = done.has(content.id);
+              const isOpen = !isDone || keptOpen.has(content.id);
+              const next = contents[contentIndex + 1];
+              return (
+                <details
+                  className="lesson"
+                  key={content.id}
+                  id={`lesson-${content.id}`}
+                  data-lesson-anchor={content.id}
+                  open={isOpen}
+                >
+                  <summary className="lesson-summary">
+                    <div>
+                      <h2>{pick(content.title)}</h2>
+                      <p className="lesson-meta">
+                        <span className="mono">{content.id}</span>
+                        <span>
+                          ·{' '}
+                          {t('chapter.lessonCount', {
+                            index: contentIndex + 1,
+                            total: contents.length,
+                          })}
                         </span>
-                      </summary>
+                      </p>
+                    </div>
+                    <span className="lesson-toggle">
+                      {isDone ? t('chapter.showLesson') : t('chapter.hideLesson')}
+                    </span>
+                  </summary>
 
-                      <div className="lesson-body">
-                        <section className="lesson-section">
-                          <h3>{t('chapter.objectives')}</h3>
-                          <ul>
-                            {content.objectives.map((objective, index) => (
-                              <li key={index}>{pick(objective)}</li>
-                            ))}
-                          </ul>
-                        </section>
-
-                        {content.sections.map((section, sectionIndex) => (
-                          <section className="lesson-section" key={sectionIndex}>
-                            <h3>{pick(section.heading)}</h3>
-                            {section.paragraphs.map((paragraph, index) => (
-                              <p key={index}>{pick(paragraph)}</p>
-                            ))}
-                          </section>
+                  <div className="lesson-body">
+                    <section className="lesson-section">
+                      <h3>{t('chapter.objectives')}</h3>
+                      <ul>
+                        {content.objectives.map((objective, index) => (
+                          <li key={index}>{pick(objective)}</li>
                         ))}
+                      </ul>
+                    </section>
 
-                        <WorkedExample
-                          heading={t('chapter.example')}
-                          intro={pick(content.example.intro)}
-                          steps={content.example.steps.map((step) => ({
-                            command: step.command,
-                            comment: pick(step.comment),
-                          }))}
-                          notes={content.example.notes.map((note) => pick(note))}
-                        />
+                    {content.sections.map((section, sectionIndex) => (
+                      <section className="lesson-section" key={sectionIndex}>
+                        <h3>{pick(section.heading)}</h3>
+                        {section.paragraphs.map((paragraph, index) => (
+                          <p key={index}>{pick(paragraph)}</p>
+                        ))}
+                      </section>
+                    ))}
 
-                        <section className="lesson-section">
-                          <h3>{t('chapter.practice')}</h3>
-                          <ol className="practice">
-                            {content.practice.map((item, index) => (
-                              <li key={index}>
-                                <p>{pick(item.question)}</p>
-                                <details>
-                                  <summary>{t('chapter.showAnswer')}</summary>
-                                  <p className="muted">{pick(item.answer)}</p>
-                                </details>
-                              </li>
-                            ))}
-                          </ol>
-                        </section>
+                    <WorkedExample
+                      heading={t('chapter.example')}
+                      intro={pick(content.example.intro)}
+                      note={`${t('chapter.fiction')} ${t('chapter.terminalNote')}`}
+                      steps={content.example.steps.map((step) => ({
+                        command: step.command,
+                        comment: pick(step.comment),
+                      }))}
+                      notes={content.example.notes.map((note) => pick(note))}
+                      copyLabel={t('chapter.copy')}
+                      copiedLabel={t('chapter.copied')}
+                    />
 
-                        <div className="lesson-actions">
-                          {isDone ? (
-                            <p className="done-line">✓ {t('chapter.completed')}</p>
-                          ) : (
-                            <button
-                              type="button"
-                              className="button"
-                              aria-label={`${t('chapter.complete')}: ${pick(content.title)}`}
-                              onClick={() => {
-                                keepOpen(content.id);
-                                markLesson(module.id, content.id);
-                              }}
-                            >
-                              {t('chapter.complete')}
-                            </button>
-                          )}
+                    <section className="lesson-section">
+                      <h3>{t('chapter.practice')}</h3>
+                      <ol className="practice">
+                        {content.practice.map((item, index) => (
+                          <li key={index}>
+                            <p>{pick(item.question)}</p>
+                            <details>
+                              <summary>{t('chapter.showAnswer')}</summary>
+                              <p className="muted">{pick(item.answer)}</p>
+                            </details>
+                          </li>
+                        ))}
+                      </ol>
+                    </section>
 
-                          {next !== undefined ? (
-                            <a className="button button-ghost lesson-next" href={`#lesson-${next.id}`}>
-                              {t('chapter.nextLesson')}: {next.id} →
-                            </a>
-                          ) : (
-                            <Link className="button button-ghost" to={`/${lang}/curriculum`}>
-                              {t('chapter.back')}
-                            </Link>
-                          )}
-                        </div>
-                      </div>
-                    </details>
-                  );
-                })
-              )}
-            </>
+                    <div className="lesson-actions">
+                      {isDone ? (
+                        <p className="done-line">✓ {t('chapter.completed')}</p>
+                      ) : (
+                        <button
+                          type="button"
+                          className="button"
+                          aria-label={`${t('chapter.complete')}: ${pick(content.title)}`}
+                          onClick={() => {
+                            keepOpen(content.id);
+                            markLesson(module.id, content.id);
+                          }}
+                        >
+                          {t('chapter.complete')}
+                        </button>
+                      )}
+
+                      {next !== undefined ? (
+                        <a className="button button-ghost lesson-next" href={`#lesson-${next.id}`}>
+                          {t('chapter.nextLesson')}: {next.id} →
+                        </a>
+                      ) : (
+                        <Link className="button button-ghost" to={`/${lang}/curriculum`}>
+                          {t('chapter.back')}
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </details>
+              );
+            })
           )}
         </div>
       </div>

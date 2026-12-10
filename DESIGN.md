@@ -70,15 +70,20 @@ Space and shape
 - Status badge: a 0.5rem square dot and a word, never a pill and never colour alone.
 - Tag: 1px hairline box, 0.75rem text.
 - Lesson: `<details>` with a hairline summary row. The title is the heading, set at 1.85rem; the
-  id, position and state sit in one quiet line under it; a triangle toggle sits at the right.
-  Completed lessons start closed.
+  id and position sit in one quiet line under it; a triangle toggle sits at the right. Completion
+  is stated in the rail and at the end of the lesson, not in the header. Completed lessons start
+  closed.
 - Code block: `--code-bg`, 1px `--code-border`, mono at 0.85rem, horizontal scroll inside
   the block.
 - Worked example: one row per command, a 1px rule between rows. The command sits in a mono
-  left column with a muted number; its explanation sits in a 21rem annotation column on the
-  right. The two columns stack below 900px. This is the page's teaching engine, so it keeps the
-  hairline rhythm and never becomes a card.
-- Note: hairline box on `--bg-subtle`, once per page.
+  left column with a muted number and a small `Copy` control at that column's right edge; its
+  explanation sits in a 21rem annotation column on the right. The two columns stack below
+  900px. This is the page's teaching engine, so it keeps the hairline rhythm and never becomes a
+  card.
+- Lesson rail: it lists only written lessons. The lesson at the reading line carries
+  `aria-current` and the 3px accent edge. Unwritten lessons collapse into one muted line
+  ("4 more lessons planned"), never one row each.
+- Note: one muted line above the example rows, never a box.
 
 ## Motion
 

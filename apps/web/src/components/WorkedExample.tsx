@@ -1,24 +1,106 @@
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+
 export interface WorkedStep {
   readonly command: string;
   readonly comment: string;
+}
+
+function legacyCopy(text: string): boolean {
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.left = '-999px';
+  document.body.append(area);
+  area.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  }
+  area.remove();
+  return ok;
+}
+
+function selectCommand(button: HTMLElement): void {
+  const code = button.parentElement?.querySelector('.example-code');
+  if (code === null || code === undefined) return;
+  const range = document.createRange();
+  range.selectNodeContents(code);
+  const selection = window.getSelection();
+  selection?.removeAllRanges();
+  selection?.addRange(range);
+}
+
+function CopyCommand({
+  text,
+  label,
+  copiedLabel,
+}: {
+  text: string;
+  label: string;
+  copiedLabel: string;
+}) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const copy = async (event: MouseEvent<HTMLButtonElement>): Promise<void> => {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch {
+      ok = legacyCopy(text);
+    }
+    if (!ok) {
+      selectCommand(event.currentTarget);
+      return;
+    }
+    setCopied(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <button
+      type="button"
+      className="copy-button"
+      aria-label={`${label}: ${text}`}
+      onClick={(event) => {
+        void copy(event);
+      }}
+    >
+      <span aria-live="polite">{copied ? copiedLabel : label}</span>
+    </button>
+  );
 }
 
 /** The worked example of a lesson: commands in a left column, explanations beside them. */
 export function WorkedExample({
   heading,
   intro,
+  note,
   steps,
   notes,
+  copyLabel,
+  copiedLabel,
 }: {
   heading: string;
   intro: string;
+  note?: string;
   steps: readonly WorkedStep[];
   notes: readonly string[];
+  copyLabel: string;
+  copiedLabel: string;
 }) {
   return (
     <section className="lesson-section">
       <h3>{heading}</h3>
       <p>{intro}</p>
+      {note !== undefined && <p className="example-caveat">{note}</p>}
 
       <ol className="example-steps">
         {steps.map((step, index) => (
@@ -28,6 +110,7 @@ export function WorkedExample({
                 {index + 1}.
               </span>
               <span className="example-code">{step.command}</span>
+              <CopyCommand text={step.command} label={copyLabel} copiedLabel={copiedLabel} />
             </p>
             <p className="example-note">{step.comment}</p>
           </li>
