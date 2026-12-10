@@ -1,9 +1,18 @@
 /**
- * Lesson content schema, version 1.
+ * Lesson content schema, version 2.
  *
  * Lesson bodies are data, not code. They live in `apps/web/src/content/lessons/*.json`
  * and are parsed by this schema at build time and at app start. Unknown keys are
  * rejected, so a typo fails loudly instead of silently dropping text.
+ *
+ * Version 2 adds the fields that gates G21.07, G22.03 and G23.01 need:
+ * - `prerequisites`: the modules and lessons a reader must finish first.
+ * - `version`: the compiler and runtime a lesson is checked against.
+ * - `provenance`: the exercise class, the origin, the review state and the
+ *   source references. A draft item records `pending` and no source, so an
+ *   unsourced lesson stays visible as a draft instead of claiming a source.
+ * - `practice[].id`: a stable id per question, so a later grading engine can
+ *   store attempts against it.
  *
  * Pure: no browser, no React, no file system, no clock.
  */
@@ -11,7 +20,7 @@
 import { z } from 'zod';
 import type { CourseModule } from './curriculum.ts';
 
-export const LESSON_SCHEMA_VERSION = 1;
+export const LESSON_SCHEMA_VERSION = 2;
 
 /** Text ships to the browser as data, so one string is capped. OI-013 tracks the bundle size. */
 const MAX_TEXT = 4000;
@@ -43,10 +52,141 @@ const stepSchema = z
 
 const practiceSchema = z
   .object({
+    id: z.string().regex(/^M\d{2}\.L[1-9]\d?\.P[1-9]\d?$/, 'Exercise id must look like M01.L1.P1.'),
     question: localizedTextSchema,
     answer: localizedTextSchema,
   })
   .strict();
+
+/** Exercise classes from AMD-003. A lesson may carry more than one. */
+export const EXERCISE_CLASSES = ['EX-001', 'EX-002', 'EX-003', 'EX-004'] as const;
+
+/** Exercise origin, AMD-002 §5 plus `original` for AMD-003 EX-003 and EX-004. */
+export const EXERCISE_ORIGINS = [
+  'official-example',
+  'official-test',
+  'documented-rule-adaptation',
+  'mathematical-or-domain-adaptation',
+  'original',
+] as const;
+
+/** The seven approved application domains, AMD-003 §2. No eighth domain. */
+export const APPROVED_DOMAINS = [
+  'pensions',
+  'insurance',
+  'finance',
+  'accounting',
+  'statistics',
+  'databases',
+  'physics',
+] as const;
+
+export const PROVENANCE_STATUSES = ['pending', 'verified', 'blocked'] as const;
+
+const sourceRefSchema = z
+  .object({
+    /** Stable id of a record in the source manifest (phase 3). */
+    sourceId: nonBlank.max(64),
+    /** Section, heading or test name inside the source. */
+    locator: nonBlank.max(300),
+    /** The claim in this lesson that the locator supports. */
+    supportedClaim: nonBlank.max(500),
+  })
+  .strict();
+
+const uniqueList = (values: readonly string[]): boolean => new Set(values).size === values.length;
+
+const provenanceSchema = z
+  .object({
+    status: z.enum(PROVENANCE_STATUSES),
+    classification: z.array(z.enum(EXERCISE_CLASSES)).min(1),
+    origin: z.enum(EXERCISE_ORIGINS),
+    domain: z.enum(APPROVED_DOMAINS).nullable(),
+    sourceRefs: z.array(sourceRefSchema),
+    /** How the item departs from its source, or how it was written. Always required. */
+    adaptationDescription: nonBlank.max(1000),
+    reviewStatus: z.enum(['draft', 'verified', 'blocked']),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    const fail = (path: (string | number)[], message: string): void => {
+      ctx.addIssue({ code: 'custom', path, message });
+    };
+
+    if (!uniqueList(value.classification)) {
+      fail(['classification'], 'List each class once.');
+    }
+
+    if (value.status === 'pending' && value.reviewStatus !== 'draft') {
+      fail(['reviewStatus'], 'A pending item is a draft.');
+    }
+    if (value.status === 'blocked' && value.reviewStatus !== 'blocked') {
+      fail(['reviewStatus'], 'A blocked item must be marked blocked.');
+    }
+    if (value.status === 'verified') {
+      if (value.reviewStatus !== 'verified') {
+        fail(['reviewStatus'], 'A verified item needs reviewStatus verified.');
+      }
+      if (value.sourceRefs.length === 0) {
+        fail(['sourceRefs'], 'A verified item needs at least one source reference.');
+      }
+    }
+
+    if (value.classification.includes('EX-001') && value.origin !== 'official-example' && value.origin !== 'official-test') {
+      fail(['origin'], 'EX-001 comes from an official example or an official compiler test.');
+    }
+
+    if (value.classification.includes('EX-004') && value.domain === null) {
+      fail(['domain'], 'EX-004 names one of the seven approved domains.');
+    }
+    if (!value.classification.includes('EX-004') && value.domain !== null) {
+      fail(['domain'], 'Only EX-004 carries an application domain.');
+    }
+
+    const seen = new Set<string>();
+    value.sourceRefs.forEach((ref, index) => {
+      const key = `${ref.sourceId}|${ref.locator}`;
+      if (seen.has(key)) fail(['sourceRefs', index], 'This reference is listed twice.');
+      seen.add(key);
+    });
+  });
+
+const prerequisitesSchema = z
+  .object({
+    modules: z.array(z.string().regex(/^M\d{2}$/, 'Module id must look like M01.')),
+    lessons: z.array(z.string().regex(/^M\d{2}\.L[1-9]\d?$/, 'Lesson id must look like M01.L1.')),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    if (!uniqueList(value.modules)) ctx.addIssue({ code: 'custom', path: ['modules'], message: 'List each module once.' });
+    if (!uniqueList(value.lessons)) ctx.addIssue({ code: 'custom', path: ['lessons'], message: 'List each lesson once.' });
+  });
+
+const versionSchema = z
+  .object({
+    /** Lowest compiler version that compiles this lesson. Cross-checked against the manifest. */
+    minimum: z.string().regex(/^\d+\.\d+\.\d+$/, 'Use an exact version like 7.0.2.'),
+    /** Feature ids from `docs/typescript-features.json`. Empty when the lesson uses no syntax. */
+    features: z.array(z.string().regex(/^[a-z0-9-]+$/, 'Feature ids use lower case, digits and hyphens.')),
+    /** Compiler options the lesson depends on, for example `strict`. */
+    compilerOptions: z.array(nonBlank.max(64)),
+    runtime: z
+      .object({
+        node: nonBlank.max(32),
+        browser: nonBlank.max(32),
+      })
+      .strict(),
+    compatibility: z.enum(['compatible', 'migration-required', 'unsupported']),
+    /** Deprecated constructs the lesson mentions, with the replacement. */
+    deprecations: z.array(nonBlank.max(200)),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    if (!uniqueList(value.features)) ctx.addIssue({ code: 'custom', path: ['features'], message: 'List each feature once.' });
+    if (!uniqueList(value.compilerOptions)) {
+      ctx.addIssue({ code: 'custom', path: ['compilerOptions'], message: 'List each option once.' });
+    }
+  });
 
 export const lessonContentSchema = z
   .object({
@@ -56,6 +196,9 @@ export const lessonContentSchema = z
     id: z.string().regex(/^M\d{2}\.L[1-9]\d?$/, 'Lesson id must look like M01.L1.'),
     moduleId: z.string().regex(/^M\d{2}$/, 'Module id must look like M01.'),
     title: localizedTextSchema,
+    prerequisites: prerequisitesSchema,
+    version: versionSchema,
+    provenance: provenanceSchema,
     objectives: z.array(localizedTextSchema).min(1),
     sections: z.array(sectionSchema).min(1),
     example: z
@@ -67,12 +210,34 @@ export const lessonContentSchema = z
       .strict(),
     practice: z.array(practiceSchema).min(1),
   })
-  .strict();
+  .strict()
+  .superRefine((value, ctx) => {
+    if (value.prerequisites.lessons.includes(value.id)) {
+      ctx.addIssue({ code: 'custom', path: ['prerequisites', 'lessons'], message: 'A lesson cannot require itself.' });
+    }
+    const ids = value.practice.map((item) => item.id);
+    if (!uniqueList(ids)) {
+      ctx.addIssue({ code: 'custom', path: ['practice'], message: 'Two questions use the same id.' });
+    }
+    for (const [index, item] of value.practice.entries()) {
+      if (!item.id.startsWith(`${value.id}.`)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['practice', index, 'id'],
+          message: `Exercise id must start with ${value.id}.`,
+        });
+      }
+    }
+  });
 
 export type LocalizedContent = z.infer<typeof localizedTextSchema>;
 export type LessonSection = z.infer<typeof sectionSchema>;
 export type LessonStep = z.infer<typeof stepSchema>;
 export type PracticeItem = z.infer<typeof practiceSchema>;
+export type LessonPrerequisites = z.infer<typeof prerequisitesSchema>;
+export type LessonVersion = z.infer<typeof versionSchema>;
+export type SourceRef = z.infer<typeof sourceRefSchema>;
+export type LessonProvenance = z.infer<typeof provenanceSchema>;
 export type LessonContent = z.infer<typeof lessonContentSchema>;
 
 export interface ContentParseError {
@@ -107,7 +272,11 @@ export type ContentIssueCode =
   | 'UNKNOWN_LESSON'
   | 'NOT_AUTHORED'
   | 'CONTENT_MISSING'
-  | 'TITLE_MISMATCH';
+  | 'TITLE_MISMATCH'
+  | 'UNKNOWN_PREREQUISITE'
+  | 'PREREQUISITE_ORDER'
+  | 'VERSION_MISMATCH'
+  | 'UNKNOWN_FEATURE';
 
 export interface ContentIssue {
   readonly code: ContentIssueCode;
@@ -115,17 +284,36 @@ export interface ContentIssue {
   readonly detail: string;
 }
 
+/** What the caller knows about the release: the pinned compiler and the feature inventory. */
+export interface LessonSetChecks {
+  readonly targetVersion?: string;
+  readonly features?: readonly string[];
+}
+
 /**
  * Cross-checks lesson documents against the curriculum: every document must name a
- * real module and a real lesson, and the `authored` flags must match the content set.
+ * real module and a real lesson, the `authored` flags must match the content set,
+ * prerequisites must exist and come earlier, and the version metadata must match the
+ * release when the caller passes it.
  */
 export function validateLessonSet(
   lessons: readonly LessonContent[],
   modules: readonly CourseModule[],
+  checks: LessonSetChecks = {},
 ): readonly ContentIssue[] {
   const issues: ContentIssue[] = [];
   const moduleById = new Map(modules.map((module) => [module.id, module] as const));
   const seen = new Set<string>();
+  const featureIds = checks.features === undefined ? undefined : new Set(checks.features);
+
+  const order = new Map<string, number>();
+  let step = 0;
+  for (const courseModule of modules) {
+    for (const ref of courseModule.lessons) {
+      order.set(ref.id, step);
+      step += 1;
+    }
+  }
 
   for (const lesson of lessons) {
     if (seen.has(lesson.id)) {
@@ -139,6 +327,54 @@ export function validateLessonSet(
         subject: lesson.id,
         detail: `Lesson id does not start with ${lesson.moduleId}.`,
       });
+    }
+
+    if (checks.targetVersion !== undefined && lesson.version.minimum !== checks.targetVersion) {
+      issues.push({
+        code: 'VERSION_MISMATCH',
+        subject: lesson.id,
+        detail: `Lesson declares ${lesson.version.minimum}; the release targets ${checks.targetVersion}.`,
+      });
+    }
+
+    if (featureIds !== undefined) {
+      for (const feature of lesson.version.features) {
+        if (!featureIds.has(feature)) {
+          issues.push({
+            code: 'UNKNOWN_FEATURE',
+            subject: lesson.id,
+            detail: `Feature ${feature} is not in the version inventory.`,
+          });
+        }
+      }
+    }
+
+    for (const prerequisite of lesson.prerequisites.modules) {
+      if (!moduleById.has(prerequisite)) {
+        issues.push({
+          code: 'UNKNOWN_PREREQUISITE',
+          subject: lesson.id,
+          detail: `Prerequisite module ${prerequisite} is not in the curriculum.`,
+        });
+      }
+    }
+
+    for (const prerequisite of lesson.prerequisites.lessons) {
+      if (prerequisite === lesson.id) {
+        issues.push({ code: 'UNKNOWN_PREREQUISITE', subject: lesson.id, detail: 'A lesson cannot require itself.' });
+      } else if (!order.has(prerequisite)) {
+        issues.push({
+          code: 'UNKNOWN_PREREQUISITE',
+          subject: lesson.id,
+          detail: `Prerequisite lesson ${prerequisite} is not in the curriculum.`,
+        });
+      } else if ((order.get(prerequisite) ?? 0) > (order.get(lesson.id) ?? 0)) {
+        issues.push({
+          code: 'PREREQUISITE_ORDER',
+          subject: lesson.id,
+          detail: `Prerequisite lesson ${prerequisite} comes after this lesson.`,
+        });
+      }
     }
 
     const courseModule = moduleById.get(lesson.moduleId);

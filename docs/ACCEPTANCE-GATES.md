@@ -51,7 +51,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G21.04 | Installed, embedded and curriculum compiler consistency | `npm run verify:version` fails a build when the installed compiler, the manifest, the three exact pins or the ECMAScript target disagree. There is no embedded compiler yet | PARTIAL |
 | G21.05 | Version information visible in GUI | Settings shows the version panel; every page carries a footer line with the application, curriculum and target versions | PASS |
 | G21.06 | Complete bilingual version information | The five status phrases are in `apps/web/src/i18n/en.ts` and `es.ts`; the panel renders one. Both languages were checked in the browser on 2026-12-10 | PASS |
-| G21.07 | Lesson compatibility metadata | Lesson schema v1 has no version, feature or runtime fields | NOT VERIFIED |
+| G21.07 | Lesson compatibility metadata | Lesson schema v2 requires `version` in every file: exact minimum, feature ids, compiler options, Node and browser runtime, compatibility and deprecations. The build fails when the minimum differs from the manifest or a feature id is not in the inventory | PASS |
 | G21.08 | Versioned TypeScript feature inventory | `docs/typescript-features.json` maps 11 features to introduction version, chapter, prerequisites, examples, tests and both languages. Every entry is planned; the excluded entry states its reason | PARTIAL |
 | G21.09 | Functional version detection command | `npm run typescript:check` exited 0 on 2026-12-10 and printed the pinned version, the latest stable, the source and the timestamp | PASS |
 | G21.10 | Documented and tested upgrade procedure | `docs/TYPESCRIPT-VERSIONS.md` documents the steps; the dry run printed the plan; a real 5.9.3 to 7.0.2 upgrade ran every check and wrote `docs/version-reports/typescript-7.0.2.md` | PASS |
@@ -68,13 +68,13 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 |---|---|---|---|
 | G22.01 | Official TypeScript material retrieved and inspected; acquisition evidence available | No source manifest and no retrieval record. Lessons 1.1 and 1.2 are environment lessons (EX-002) and have no references either | NOT VERIFIED |
 | G22.02 | Versioned source manifest with locators, revision evidence and hashes | No `sources/` folder and no manifest | NOT VERIFIED |
-| G22.03 | Every published TypeScript item and assessment claim has official-source provenance | Lesson JSON has no provenance fields. Practice items carry no reference | NOT VERIFIED |
-| G22.04 | Original exercises identified as adaptations of a real source; no fabricated attribution | No origin field. No item claims a source, so nothing is falsely attributed, but nothing is recorded either | NOT VERIFIED |
+| G22.03 | Every published TypeScript item and assessment claim has official-source provenance | Schema v2 requires a provenance record with class, origin, source references and review state, and it rejects a `verified` item with no source. Lessons 1.1 and 1.2 are `EX-002` drafts with status `pending` and no citation, so no sourced item is published yet | PARTIAL |
+| G22.04 | Original exercises identified as adaptations of a real source; no fabricated attribution | Every file states an `origin` and an adaptation description. Both lessons record `documented-rule-adaptation` and claim no official origin. The real references arrive in phase 3 | PARTIAL |
 | G22.05 | Mathematical and domain claims supported, or labelled as fictional | No mathematical or domain claim is published, so there is nothing to support or label. The chapter and glossary show a general fiction label, which is not evidence for a specific claim | NOT VERIFIED |
 | G22.06 | Reference solutions compile; runtime tests pass under the pinned environment | No reference solution exists and no code example compiles in a check | NOT VERIFIED |
 | G22.07 | Negative type tests, diagnostics, quiz keys and distractors validated | No compiler diagnostic test and no graded quiz | NOT VERIFIED |
 | G22.08 | English and Spanish semantic parity verified | Both languages exist in every lesson file. Parity is a schema rule, not a semantic review | PARTIAL |
-| G22.09 | Prerequisite rules preserved and unsupported items blocked | `validateCurriculum` checks the graph. There is no blocked state for content items | PARTIAL |
+| G22.09 | Prerequisite rules preserved and unsupported items blocked | `validateCurriculum` checks the module graph; lesson prerequisites are schema fields, checked for existence, self-reference and teaching order. A `blocked` provenance state exists, and draft lessons cannot pass a module because no grading exists | PARTIAL |
 | G22.10 | Source references in the GUI; offline source index works without network | No Sources panel and no index | NOT VERIFIED |
 | G22.11 | License and attribution compliance documented | No licence record for any source | NOT VERIFIED |
 | G22.12 | Source update workflow integrated with AMD-001 and tested | No workflow | NOT VERIFIED |
@@ -84,7 +84,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 
 | Subgate | Criterion | Evidence in this tree | Status |
 |---|---|---|---|
-| G23.01 | Every exercise has a classification and a provenance record | The curriculum has no classification field and the lesson schema has no provenance field. Lessons 1.1 and 1.2 would be EX-002 | NOT VERIFIED |
+| G23.01 | Every exercise has a classification and a provenance record | Every lesson carries `EX-` classes and a provenance record, and `practice[].id` gives each question a stable id. Both lessons are `EX-002` drafts without sources, and provenance is per lesson, not per question | PARTIAL |
 | G23.02 | Pure mechanics exercises have verified official-source derivation | No EX-001 exercise is published yet | NOT VERIFIED |
 | G23.03 | Environment exercises cite the official documentation | Lessons 1.1 and 1.2 have no reference to the Bash, coreutils or PowerShell documentation | NOT VERIFIED |
 | G23.04 | Category theory exercises have verified mathematical foundations | No such exercise is published yet | NOT VERIFIED |

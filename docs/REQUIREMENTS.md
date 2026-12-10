@@ -105,7 +105,7 @@ Source: `docs/amendments/AMD-001.md`.
 | R-I05 | Application, curriculum and target versions always visible in the GUI | VER-004 | MET: the footer line on every page and the Settings panel |
 | R-I06 | Version panel with compiler version, latest known version, check date, Node baseline, ECMAScript target, status, release notes and curriculum changelog | VER-004 | MET: `apps/web/src/components/VersionPanel.tsx` |
 | R-I07 | Version status in both languages, with the five defined phrases; no unverified value shown as current; offline build shows bundled metadata | VER-005, VER-013 | MET: the five phrases are in both dictionaries, the 30-day freshness rule is in `docs/TYPESCRIPT-VERSIONS.md`, and the single-file build reports OFFLINE |
-| R-I08 | Every lesson, example, exercise and laboratory declares minimum version, features, compiler options, runtime, compatibility and deprecations | VER-006 | NOT STARTED: lesson schema v1 has no version fields |
+| R-I08 | Every lesson, example, exercise and laboratory declares minimum version, features, compiler options, runtime, compatibility and deprecations | VER-006 | PARTIAL: lesson schema v2 requires all seven fields in every file, and the build rejects a minimum that differs from the target or a feature id outside the inventory; per-exercise overrides do not exist |
 | R-I09 | Versioned feature inventory: feature to introduction version, chapter, prerequisites, examples, tests and both languages | VER-007 | PARTIAL: `docs/typescript-features.json` has every field; all entries are planned, none is in a graded exercise yet |
 | R-I10 | `npm run typescript:check` reports upgrade availability, source and time, and reports lookup errors | VER-008 | MET: exit 0 on 2026-12-10; a lookup failure exits non-zero and leaves the manifest alone |
 | R-I11 | Documented and tested upgrade procedure with the nine steps and a compatibility report | VER-009 | MET: `docs/TYPESCRIPT-VERSIONS.md`, the dry run and the completed 5.9.3 to 7.0.2 upgrade with `docs/version-reports/typescript-7.0.2.md` |
@@ -128,7 +128,7 @@ Source: `docs/amendments/AMD-002.md`. AMD-003 changes how G22.03 and G22.04 are 
 | R-J03 | Versioned source manifest: source ID, publisher, title, URL, section, date, version, revision, SHA-256, method, licence, anchors and supported concepts | §3, G22.02 | NOT STARTED |
 | R-J04 | Lawful local snapshots; no fabricated record, hash, quotation or permission; unavailable or conflicting sources reported and the content blocked | §3, G22.11 | NOT STARTED |
 | R-J05 | The ten-step authoring pipeline, in order, for every chapter, lesson, example, question, hint, solution and grading rule | §4 | NOT STARTED |
-| R-J06 | Provenance on every published item: classification, origin, source references, target version, reference solution, validation tests and review status | §5, G22.03, G22.04 | NOT STARTED |
+| R-J06 | Provenance on every published item: classification, origin, source references, target version, reference solution, validation tests and review status | §5, G22.03, G22.04 | PARTIAL: schema v2 records class, origin, source references, target version and review state per lesson; reference solution and validation test ids arrive with the grading phase |
 | R-J07 | No citations attached after the fact; 100% of published items carry provenance | §4, §9 | NOT STARTED |
 | R-J08 | The pinned compiler is the evidence: semantic diagnostics, positive and negative assertions, intended diagnostic for each expected failure | §6, G22.06, G22.07 | NOT STARTED |
 | R-J09 | Answers, distractors, numerical values and diagrams validated independently | §6 | NOT STARTED |
@@ -144,7 +144,7 @@ Source: `docs/amendments/AMD-003.md`.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-K01 | Every exercise records EX-001 to EX-004, all classes that apply, plus a provenance record | §3, G23.01 | NOT STARTED: no classification field |
+| R-K01 | Every exercise records EX-001 to EX-004, all classes that apply, plus a provenance record | §3, G23.01 | PARTIAL: every lesson file records its classes and a provenance record; both lessons are EX-002 drafts and the record is per lesson, not per exercise |
 | R-K02 | Pure TypeScript mechanics exercises derive from official examples, documentation or compiler tests, with exact locators | EX-001, G23.02 | NOT STARTED |
 | R-K03 | Environment exercises cite the official Node, npm, Bash or PowerShell documentation; commands validated in the declared environment; simulation labelled | EX-002, G23.03 | NOT STARTED: lessons 1.1 and 1.2 carry no citation |
 | R-K04 | Category theory and functional programming may be original; the mathematics is verified and no finite test is claimed to prove a law | EX-003, G23.04 | NOT STARTED |

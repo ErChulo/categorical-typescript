@@ -1,23 +1,42 @@
 # Lesson content schema
 
-Status: version 1, P2.
+Status: version 2, P2.
 
 A lesson body is data. It is a JSON file in `apps/web/src/content/lessons/`. The schema lives in
 `packages/course-core/src/content.ts` and uses Zod with `.strict()`, so an unknown key fails.
+
+Version 2 adds prerequisites, version metadata and a provenance record. It replaces version 1; a
+file with `schemaVersion: 1` is rejected.
 
 ## File names
 
 Use the lesson id in lower case: `m01.l1.json` for `M01.L1`. The loader reads every `*.json` file
 in the folder, so a new file is picked up without a code change.
 
-## Document, version 1
+## Document, version 2
 
 | Field | Type | Rule |
 |---|---|---|
-| `schemaVersion` | number | Must be `1`. |
-| `id` | string | `M01.L1` shape, no leading zero in the lesson number; must start with `moduleId.` |
+| `schemaVersion` | number | Must be `2`. |
+| `id` | string | `M01.L1` shape, no leading zero in the lesson number; must start with `moduleId.`. |
 | `moduleId` | string | `M01` shape; must exist in the curriculum. |
 | `title` | text | Must equal the lesson title in the curriculum. |
+| `prerequisites.modules` | string[] | Module ids. Each must exist in the curriculum. |
+| `prerequisites.lessons` | string[] | Lesson ids. Each must exist and come earlier in teaching order; no self-reference. |
+| `version.minimum` | string | Exact compiler version, for example `7.0.2`. Must equal the release target. |
+| `version.features` | string[] | Feature ids from `docs/typescript-features.json`. Empty when the lesson uses no syntax. |
+| `version.compilerOptions` | string[] | Options the lesson depends on, for example `strict`. |
+| `version.runtime.node` | string | Node range, for example `>=22.11.0`. |
+| `version.runtime.browser` | string | ECMAScript target, for example `ES2022`. |
+| `version.compatibility` | enum | `compatible`, `migration-required` or `unsupported`. |
+| `version.deprecations` | string[] | Deprecated constructs the lesson mentions, with the replacement. |
+| `provenance.status` | enum | `pending`, `verified` or `blocked`. |
+| `provenance.classification` | string[] | At least one of `EX-001`, `EX-002`, `EX-003`, `EX-004` (AMD-003). No repeats. |
+| `provenance.origin` | enum | `official-example`, `official-test`, `documented-rule-adaptation`, `mathematical-or-domain-adaptation` or `original`. |
+| `provenance.domain` | enum or null | One of the seven approved domains. Required for `EX-004`, and allowed only there. |
+| `provenance.sourceRefs` | ref[] | Each `{ sourceId, locator, supportedClaim }`. Unique pairs. |
+| `provenance.adaptationDescription` | string | How the item departs from its source, or how it was written. Always required. |
+| `provenance.reviewStatus` | enum | `draft`, `verified` or `blocked`. |
 | `objectives` | text[] | At least 1 item. |
 | `sections` | section[] | At least 1 item. |
 | `section.heading` | text | Required. |
@@ -28,6 +47,7 @@ in the folder, so a new file is picked up without a code change.
 | `example.steps[].comment` | text | Required. |
 | `example.notes` | text[] | May be empty. |
 | `practice` | item[] | At least 1 item. |
+| `practice[].id` | string | `M01.L1.P1` shape and must start with the lesson id. Unique. |
 | `practice[].question` | text | Required. |
 | `practice[].answer` | text | Required. |
 
@@ -35,15 +55,37 @@ in the folder, so a new file is picked up without a code change.
 4000 characters. The schema rejects an empty string, a string of spaces only, and a missing Spanish
 string. There are no fixed limits on the number of items, so a long lesson does not fail.
 
+## Provenance rules
+
+The schema rejects a contradiction, so a draft cannot look verified:
+
+- `pending` requires `reviewStatus: "draft"`.
+- `blocked` requires `reviewStatus: "blocked"`.
+- `verified` requires `reviewStatus: "verified"` and at least one source reference.
+- `EX-001` requires the origin `official-example` or `official-test`.
+- `EX-004` requires a domain from the seven approved domains. A domain on any other class fails.
+
+A `pending` item is not published evidence. Draft and blocked items cannot count toward a mastery
+gate (AMD-002 §5). No grading engine exists yet, so no item can pass a module.
+
+Lessons 1.1 and 1.2 are `EX-002` drafts: written for this course, with no source recorded yet.
+Phase 3 adds the source manifest and the references.
+
 ## Cross-checks
 
-`validateLessonSet` compares the files with the curriculum:
+`validateLessonSet` compares the files with the curriculum and the release:
 
 - every file names a real module and a real lesson;
 - the lesson is marked `authored` in the curriculum;
 - every lesson marked `authored` has a file;
 - the title matches;
-- no two files use the same lesson id.
+- no two files use the same lesson id;
+- every prerequisite module and lesson exists, and a prerequisite lesson comes earlier;
+- `version.minimum` equals the release target;
+- every feature id is in `docs/typescript-features.json`.
+
+The web loader passes the target version and the feature ids from `version.json` and the inventory.
+`npm run validate:content` runs the same checks. A mismatch fails the build.
 
 ## Checks
 
@@ -60,18 +102,19 @@ instead of the course. The page names the file, the field and the message from t
 says that local progress is safe, and it shows the command that confirms the fix. This works in a
 production build too, so a broken course never shows a blank page.
 
-The build-time check stays: the content test asserts that `CONTENT_PROBLEMS` is empty and that the
-loaded lessons match the `authored` flags. A bad file fails that test and the build.
-
 ## Not checked
 
 - Prose quality, reading level and translation accuracy. These are editorial reviews.
 - That a command in a worked example is safe or correct on the learner's machine.
+- That a source reference resolves to a real manifest record. The manifest and that check arrive in
+  phase 3 (OI-018, OI-019).
 - That TypeScript code in an example compiles. No example has code yet. When one does, it needs a
   compile check under the declared configuration (`AGENTS.md`).
 
 ## How to add a lesson
 
 1. Mark the lesson `authored: true` in `packages/course-core/src/curriculum.ts`.
-2. Add `apps/web/src/content/lessons/mNN.lM.json` with `schemaVersion: 1`.
-3. Run `npm run validate:content`.
+2. Add `apps/web/src/content/lessons/mNN.lM.json` with `schemaVersion: 2`.
+3. Fill `prerequisites`, `version` and `provenance`. Use `status: "pending"` and
+   `reviewStatus: "draft"` until a source record exists.
+4. Run `npm run validate:content`.

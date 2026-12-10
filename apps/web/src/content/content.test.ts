@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE_MODULES } from '@ct/course-core';
-import { CONTENT_PROBLEMS, LESSONS, collectContent, getLesson } from './index.ts';
+import manifestJson from '../../../../version.json';
+import featuresJson from '../../../../docs/typescript-features.json';
+import { CONTENT_PROBLEMS, FEATURE_IDS, LESSONS, collectContent, getLesson } from './index.ts';
 
 const authoredLessonIds = (): string[] =>
   COURSE_MODULES.flatMap((module) =>
@@ -8,10 +10,28 @@ const authoredLessonIds = (): string[] =>
   );
 
 const validLesson = (): Record<string, unknown> => ({
-  schemaVersion: 1,
+  schemaVersion: 2,
   id: 'M01.L1',
   moduleId: 'M01',
   title: { en: 'Title', es: 'Título' },
+  prerequisites: { modules: [], lessons: [] },
+  version: {
+    minimum: manifestJson.targetVersion,
+    features: [],
+    compilerOptions: [],
+    runtime: { node: '>=22.11.0', browser: 'ES2022' },
+    compatibility: 'compatible',
+    deprecations: [],
+  },
+  provenance: {
+    status: 'pending',
+    classification: ['EX-002'],
+    origin: 'documented-rule-adaptation',
+    domain: null,
+    sourceRefs: [],
+    adaptationDescription: 'Written from general shell usage; the sources arrive in phase 3.',
+    reviewStatus: 'draft',
+  },
   objectives: [{ en: 'Learn.', es: 'Aprender.' }],
   sections: [
     { heading: { en: 'Heading', es: 'Encabezado' }, paragraphs: [{ en: 'Body.', es: 'Cuerpo.' }] },
@@ -21,7 +41,9 @@ const validLesson = (): Record<string, unknown> => ({
     steps: [{ command: 'pwd', comment: { en: 'Prints.', es: 'Muestra.' } }],
     notes: [],
   },
-  practice: [{ question: { en: 'Why?', es: '¿Por qué?' }, answer: { en: 'Because.', es: 'Porque.' } }],
+  practice: [
+    { id: 'M01.L1.P1', question: { en: 'Why?', es: '¿Por qué?' }, answer: { en: 'Because.', es: 'Porque.' } },
+  ],
 });
 
 describe('lesson content files', () => {
@@ -31,6 +53,11 @@ describe('lesson content files', () => {
 
   it('loads exactly the lessons that the curriculum marks as authored', () => {
     expect([...LESSONS.keys()].sort()).toEqual(authoredLessonIds().sort());
+  });
+
+  it('keeps the feature inventory on the release target version', () => {
+    expect((featuresJson as { typescript: string }).typescript).toBe(manifestJson.targetVersion);
+    expect(FEATURE_IDS.length).toBeGreaterThan(0);
   });
 
   it('serves module 01 lesson 1.1 and nothing for an unknown id', () => {
@@ -52,5 +79,21 @@ describe('lesson content files', () => {
       file: 'apps/web/src/content/lessons/m01.l1.json',
       field: 'title.es',
     });
+  });
+
+  it('maps a version mismatch to the lesson file', () => {
+    const lesson = validLesson();
+    (lesson.version as Record<string, unknown>).minimum = '8.0.0';
+    const { problems } = collectContent({ './lessons/m01.l1.json': lesson }, COURSE_MODULES);
+    expect(problems).toContainEqual(
+      expect.objectContaining({ code: 'VERSION_MISMATCH', file: 'apps/web/src/content/lessons/m01.l1.json' }),
+    );
+  });
+
+  it('rejects a lesson that requires itself', () => {
+    const lesson = validLesson();
+    (lesson.prerequisites as Record<string, unknown>).lessons = ['M01.L1'];
+    const { problems } = collectContent({ './lessons/m01.l1.json': lesson }, COURSE_MODULES);
+    expect(problems.some((problem) => problem.code === 'SCHEMA')).toBe(true);
   });
 });

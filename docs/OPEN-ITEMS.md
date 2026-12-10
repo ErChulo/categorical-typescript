@@ -18,9 +18,8 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-012 | Audit handoff `docs/AUDIT-HANDOFF.md` | Gate G20 | Nothing to hand off until more exists |
 | OI-013 | Lesson content is bundled in the app; size not measured at full course size | 43 modules of JSON can push the offline single file past the budget | Content volume from OI-003 |
 | OI-014 | Lesson 1.3 and later content is on hold | AMD-002 forbids content without provenance. Writing first means rewriting or quarantining later | Provenance pipeline (OI-019) |
-| OI-017 | Lesson schema v2: version metadata, classification, origin and source references | G21.07, G22.03, G23.01; every lesson file must gain the fields | OI-018 |
 | OI-018 | No source manifest, acquisition script or local snapshots | G22.01, G22.02, G22.11; nothing can be cited | — |
-| OI-019 | No provenance validation command and no CI gate | G22.03, G23.01; a missing citation cannot fail the build | OI-017, OI-018 |
+| OI-019 | No provenance validation command and no CI gate | G22.03, G23.01; a missing citation cannot fail the build | OI-018 |
 | OI-020 | No Sources panel and no offline source index | G22.10; the learner cannot see where a claim comes from | OI-018 |
 | OI-021 | No exercise classification map or inventory | G23.01, G23.06; mixed modules are unclassified | OI-018 |
 | OI-022 | Two modules do not fit a single class: M05 (JavaScript runtime) and M33 to M37 (requirements method) | AMD-003 has four classes; a wrong default becomes wrong provenance | Owner decision, or a written policy choice |
@@ -33,3 +32,4 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-015 | Version manifest and compiler consistency check | 2026-12-10 | `version.json`, `scripts/verify-version.mjs`, run by every build. The embedded compiler is still open as OI-006 |
 | OI-016 | Version panel and bilingual version status | 2026-12-10 | `apps/web/src/components/VersionPanel.tsx`, footer line in `Layout.tsx`, five phrases in both dictionaries |
 | OI-024 | TypeScript upgrade from 5.9.3 to 7.0.2 | 2026-12-10 | `npm run typescript:upgrade -- 7.0.2`; all checks passed; `docs/version-reports/typescript-7.0.2.md` |
+| OI-017 | Lesson schema v2: version metadata, classification, origin and source references | 2026-12-10 | `packages/course-core/src/content.ts` at version 2; both lesson files migrated as `EX-002` drafts; tests for the provenance and version rules; `docs/CONTENT-SCHEMA.md` |

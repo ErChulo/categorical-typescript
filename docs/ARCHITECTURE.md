@@ -8,7 +8,7 @@ Local-first static single-page application. Functional core, imperative shell.
 
 ```
 apps/web/                  shell: routes, React components, browser adapters
-  src/content/             lesson JSON (schema v1), loader and startup validation
+  src/content/             lesson JSON (schema v2), loader and startup validation
   src/i18n/                UI strings, English and Spanish
   src/storage/             storage adapter, schema check, export/import
 packages/course-core/      pure: curriculum graph, progress rules, validation
@@ -44,6 +44,12 @@ the check message. It never renders a blank page. The same checks run in
 The curriculum keeps an `authored` flag per lesson. Validation requires exact agreement: every
 `authored: true` lesson has a file, and every file names a lesson that is `authored: true`. See
 `docs/CONTENT-SCHEMA.md` and ADR 0005.
+
+Schema v2 adds three blocks to each file: `prerequisites` (modules and lessons), `version` (minimum
+compiler, features, options, runtime, compatibility) and `provenance` (exercise class, origin,
+domain, source references, review state). The loader also checks the minimum version against
+`version.json` and each feature id against `docs/typescript-features.json`. Both lessons are
+`EX-002` drafts with no source yet; a verified item must name a source.
 
 ## Rules
 

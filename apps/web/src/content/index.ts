@@ -1,12 +1,14 @@
 /**
  * Lesson content registry. Every JSON file in `./lessons/` is parsed with the versioned
- * schema in `@ct/course-core` and cross-checked against the curriculum at startup.
+ * schema in `@ct/course-core` and cross-checked against the curriculum, the release
+ * manifest and the feature inventory at startup.
  *
  * A bad file does not throw. It becomes an entry in `CONTENT_PROBLEMS`, and `main.tsx`
  * shows an error page instead of the course. `npm run validate:content` runs the same
  * checks in the build, so a bad file cannot reach a release.
  */
 
+import featuresJson from '../../../../docs/typescript-features.json';
 import {
   COURSE_MODULES,
   parseLessonContent,
@@ -15,8 +17,13 @@ import {
   type CourseModule,
   type LessonContent,
 } from '@ct/course-core';
+import { VERSION } from '../version.ts';
 
 const LESSON_DIR = 'apps/web/src/content/lessons';
+
+const inventory = featuresJson as { readonly features: readonly { readonly id: string }[] };
+
+export const FEATURE_IDS: readonly string[] = inventory.features.map((feature) => feature.id);
 
 export interface ContentProblem {
   /** Path of the file, as a person sees it in the repository. */
@@ -59,7 +66,12 @@ export function collectContent(
     if (!fileById.has(result.lesson.id)) fileById.set(result.lesson.id, file);
   }
 
-  for (const issue of validateLessonSet(lessons, modules)) {
+  const issues = validateLessonSet(lessons, modules, {
+    targetVersion: VERSION.targetVersion,
+    features: FEATURE_IDS,
+  });
+
+  for (const issue of issues) {
     problems.push({
       file: fileById.get(issue.subject) ?? `${LESSON_DIR}/`,
       message: `${issue.subject}: ${issue.detail}`,
