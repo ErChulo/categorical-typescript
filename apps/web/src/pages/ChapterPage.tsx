@@ -11,6 +11,7 @@ import { getLesson } from '../content/index.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
+import { WorkedExample } from '../components/WorkedExample.tsx';
 
 export function ChapterPage() {
   const { moduleId } = useParams();
@@ -46,174 +47,184 @@ export function ChapterPage() {
 
   return (
     <article className="stack">
-      <nav className="breadcrumb small">
+      <nav className="small">
         <Link to={`/${lang}/curriculum`}>{t('chapter.back')}</Link>
       </nav>
 
-      <header className="page-head">
-        <p className="eyebrow">{pick(PHASE_TITLES[module.phase])}</p>
-        <h1>
-          <span className="mono muted">{module.id}</span> {pick(module.title)}
-        </h1>
-        <p className="lead">{pick(module.summary)}</p>
-        <div className="row-gap">
-          <StatusBadge state={state} />
-          <span className="small muted">
-            {t('curriculum.prerequisites')}: {module.prerequisites.join(', ') || t('curriculum.none')}
-          </span>
-          <span className="small muted">
-            {t('curriculum.baseline')}: {module.baseline.join(', ')}
-          </span>
-        </div>
-      </header>
+      <div className="chapter-layout">
+        <header className="module-head">
+          <h1>
+            <span className="mono muted">{module.id}</span> {pick(module.title)}
+          </h1>
+          <p className="lead">{pick(module.summary)}</p>
+          <div className="module-facts">
+            <StatusBadge state={state} />
+            <span>{pick(PHASE_TITLES[module.phase])}</span>
+            <span>
+              {t('curriculum.prerequisites')}:{' '}
+              {module.prerequisites.join(', ') || t('curriculum.none')}
+            </span>
+            <span>
+              {t('curriculum.baseline')}: {module.baseline.join(', ')}
+            </span>
+          </div>
+        </header>
 
-      {state === 'LOCKED' ? (
-        <p className="banner banner-warn">
-          {t('chapter.prereqLocked', { module: module.prerequisites[0] ?? '?' })}
-        </p>
-      ) : (
-        <>
-          <section className="panel">
-            <h2>{t('chapter.lessonList')}</h2>
-            <ul className="lesson-list">
-              {module.lessons.map((lesson) => {
-                const isDone = done.has(lesson.id);
-                return (
-                  <li key={lesson.id}>
-                    {lesson.authored ? (
-                      <a className="mono" href={`#lesson-${lesson.id}`}>
-                        {lesson.id}
-                      </a>
-                    ) : (
-                      <span className="mono muted">{lesson.id}</span>
-                    )}
-                    <span className={lesson.authored ? '' : 'muted'}>{pick(lesson.title)}</span>
-                    {!lesson.authored && <span className="tag">{t('chapter.notAuthored')}</span>}
-                    {lesson.authored && isDone && <span className="tag tag-ok">{t('chapter.completed')}</span>}
-                  </li>
-                );
-              })}
-            </ul>
-            {lessons.required > 0 && (
-              <p className="small muted">
-                {t('chapter.progress', { done: lessons.done, total: lessons.required })}
-              </p>
-            )}
-          </section>
+        <aside className="lesson-rail" aria-label={t('chapter.lessonList')}>
+          <p className="rail-title">{t('chapter.lessonList')}</p>
+          <ul className="rail-list">
+            {module.lessons.map((lesson) => {
+              const isDone = done.has(lesson.id);
+              return (
+                <li key={lesson.id}>
+                  {lesson.authored && state !== 'LOCKED' ? (
+                    <a className="rail-link" href={`#lesson-${lesson.id}`}>
+                      <span className="mono">{lesson.id}</span>
+                      <span>{pick(lesson.title)}</span>
+                      {isDone && <span className="tag tag-ok">{t('chapter.completed')}</span>}
+                    </a>
+                  ) : (
+                    <span className="rail-link-empty">
+                      <span className="mono">{lesson.id}</span> {pick(lesson.title)}
+                      {state !== 'LOCKED' && <span className="tag">{t('chapter.notAuthored')}</span>}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          {lessons.required > 0 && (
+            <p className="small muted rail-progress">
+              {t('chapter.progress', { done: lessons.done, total: lessons.required })}
+            </p>
+          )}
+        </aside>
 
-          {contents.length === 0 ? (
-            <p className="banner">{t('curriculum.emptyLessons')}</p>
+        <div className="chapter-body">
+          {state === 'LOCKED' ? (
+            <p className="banner banner-warn">
+              {t('chapter.prereqLocked', { module: module.prerequisites[0] ?? '?' })}
+            </p>
           ) : (
             <>
-              <p className="page-note small muted">
+              <p className="page-note">
                 {t('chapter.fiction')} {t('chapter.terminalNote')}
               </p>
-              {contents.map((content, contentIndex) => {
-                const isDone = done.has(content.id);
-                const isOpen = !isDone || keptOpen.has(content.id);
-                return (
-                  <details className="lesson" key={content.id} id={`lesson-${content.id}`} open={isOpen}>
-                    <summary className="lesson-summary">
-                      <span>
-                        <span className="eyebrow">
-                          {t('chapter.lessonCount', {
-                            index: contentIndex + 1,
-                            total: contents.length,
-                          })}
-                        </span>
-                        <h2 id={`heading-${content.id}`}>
-                          <span className="mono muted">{content.id}</span> {pick(content.title)}
-                        </h2>
-                      </span>
-                      <span className="lesson-summary-meta">
-                        {isDone && <span className="tag tag-ok">{t('chapter.completed')}</span>}
-                        <span className="lesson-toggle-hint">
+
+              {contents.length === 0 ? (
+                <p className="banner">{t('curriculum.emptyLessons')}</p>
+              ) : (
+                contents.map((content, contentIndex) => {
+                  const isDone = done.has(content.id);
+                  const isOpen = !isDone || keptOpen.has(content.id);
+                  const next = contents[contentIndex + 1];
+                  return (
+                    <details
+                      className="lesson"
+                      key={content.id}
+                      id={`lesson-${content.id}`}
+                      open={isOpen}
+                    >
+                      <summary className="lesson-summary">
+                        <div>
+                          <h2>{pick(content.title)}</h2>
+                          <p className="lesson-meta">
+                            <span className="mono">{content.id}</span>
+                            <span>
+                              ·{' '}
+                              {t('chapter.lessonCount', {
+                                index: contentIndex + 1,
+                                total: contents.length,
+                              })}
+                            </span>
+                            {isDone && <span>· {t('chapter.completed')}</span>}
+                          </p>
+                        </div>
+                        <span className="lesson-toggle">
                           {isDone ? t('chapter.showLesson') : t('chapter.hideLesson')}
                         </span>
-                      </span>
-                    </summary>
+                      </summary>
 
-                    <div className="lesson-body stack">
-                      <section className="panel">
-                        <h3 className="section-heading">{t('chapter.objectives')}</h3>
-                        <ul>
-                          {content.objectives.map((objective, index) => (
-                            <li key={index}>{pick(objective)}</li>
-                          ))}
-                        </ul>
-                      </section>
-
-                      {content.sections.map((section, sectionIndex) => (
-                        <section className="panel prose" key={sectionIndex}>
-                          <h3 className="section-heading">{pick(section.heading)}</h3>
-                          {section.paragraphs.map((paragraph, index) => (
-                            <p key={index}>{pick(paragraph)}</p>
-                          ))}
-                        </section>
-                      ))}
-
-                      <section className="panel">
-                        <h3 className="section-heading">{t('chapter.example')}</h3>
-                        <p>{pick(content.example.intro)}</p>
-                        <ol className="steps">
-                          {content.example.steps.map((step, index) => (
-                            <li key={index}>
-                              <pre className="code-block">
-                                <code>{step.command}</code>
-                              </pre>
-                              <p className="small muted">{pick(step.comment)}</p>
-                            </li>
-                          ))}
-                        </ol>
-                        {content.example.notes.length > 0 && (
+                      <div className="lesson-body">
+                        <section className="lesson-section">
+                          <h3>{t('chapter.objectives')}</h3>
                           <ul>
-                            {content.example.notes.map((note, index) => (
-                              <li key={index}>{pick(note)}</li>
+                            {content.objectives.map((objective, index) => (
+                              <li key={index}>{pick(objective)}</li>
                             ))}
                           </ul>
-                        )}
-                      </section>
+                        </section>
 
-                      <section className="panel">
-                        <h3 className="section-heading">{t('chapter.practice')}</h3>
-                        <ol className="practice">
-                          {content.practice.map((item, index) => (
-                            <li key={index}>
-                              <p>{pick(item.question)}</p>
-                              <details>
-                                <summary>{t('chapter.showAnswer')}</summary>
-                                <p className="muted">{pick(item.answer)}</p>
-                              </details>
-                            </li>
-                          ))}
-                        </ol>
-                      </section>
+                        {content.sections.map((section, sectionIndex) => (
+                          <section className="lesson-section" key={sectionIndex}>
+                            <h3>{pick(section.heading)}</h3>
+                            {section.paragraphs.map((paragraph, index) => (
+                              <p key={index}>{pick(paragraph)}</p>
+                            ))}
+                          </section>
+                        ))}
 
-                      <section className="panel panel-action">
-                        {isDone ? (
-                          <p className="done-line">✓ {t('chapter.completed')}</p>
-                        ) : (
-                          <button
-                            type="button"
-                            className="button"
-                            aria-label={`${t('chapter.complete')}: ${pick(content.title)}`}
-                            onClick={() => {
-                              keepOpen(content.id);
-                              markLesson(module.id, content.id);
-                            }}
-                          >
-                            {t('chapter.complete')}
-                          </button>
-                        )}
-                      </section>
-                    </div>
-                  </details>
-                );
-              })}
+                        <WorkedExample
+                          heading={t('chapter.example')}
+                          intro={pick(content.example.intro)}
+                          steps={content.example.steps.map((step) => ({
+                            command: step.command,
+                            comment: pick(step.comment),
+                          }))}
+                          notes={content.example.notes.map((note) => pick(note))}
+                        />
+
+                        <section className="lesson-section">
+                          <h3>{t('chapter.practice')}</h3>
+                          <ol className="practice">
+                            {content.practice.map((item, index) => (
+                              <li key={index}>
+                                <p>{pick(item.question)}</p>
+                                <details>
+                                  <summary>{t('chapter.showAnswer')}</summary>
+                                  <p className="muted">{pick(item.answer)}</p>
+                                </details>
+                              </li>
+                            ))}
+                          </ol>
+                        </section>
+
+                        <div className="lesson-actions">
+                          {isDone ? (
+                            <p className="done-line">✓ {t('chapter.completed')}</p>
+                          ) : (
+                            <button
+                              type="button"
+                              className="button"
+                              aria-label={`${t('chapter.complete')}: ${pick(content.title)}`}
+                              onClick={() => {
+                                keepOpen(content.id);
+                                markLesson(module.id, content.id);
+                              }}
+                            >
+                              {t('chapter.complete')}
+                            </button>
+                          )}
+
+                          {next !== undefined ? (
+                            <a className="button button-ghost lesson-next" href={`#lesson-${next.id}`}>
+                              {t('chapter.nextLesson')}: {next.id} →
+                            </a>
+                          ) : (
+                            <Link className="button button-ghost" to={`/${lang}/curriculum`}>
+                              {t('chapter.back')}
+                            </Link>
+                          )}
+                        </div>
+                      </div>
+                    </details>
+                  );
+                })
+              )}
             </>
           )}
-        </>
-      )}
+        </div>
+      </div>
     </article>
   );
 }

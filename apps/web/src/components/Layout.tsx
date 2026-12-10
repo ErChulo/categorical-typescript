@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useI18n, type Lang } from '../i18n/index.tsx';
 import { LanguageSwitch } from './LanguageSwitch.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
@@ -18,6 +18,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     document.documentElement.dataset.theme = record.theme;
@@ -27,6 +28,18 @@ export function Layout({ children }: { children: ReactNode }) {
   useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
 
   const switchLanguage = (next: Lang): void => {
     if (next === lang) return;
@@ -42,22 +55,37 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <header className="topbar">
         <button
+          ref={menuButton}
           type="button"
-          className="icon-button menu-button"
+          className="menu-button"
           aria-expanded={open}
           aria-controls="sidebar"
           onClick={() => setOpen((value) => !value)}
         >
-          <span className="sr-only">{open ? t('nav.close') : t('nav.menu')}</span>
           <span aria-hidden="true">{open ? '×' : '≡'}</span>
+          <span className="menu-label">{open ? t('nav.close') : t('nav.menu')}</span>
         </button>
 
-        <div className="brand">
+        <Link className="brand" to={`/${lang}/dashboard`}>
           <span className="brand-mark" aria-hidden="true">
-            →
+            CT
           </span>
-          <span>{t('app.title')}</span>
-        </div>
+          <span className="brand-name">{t('app.title')}</span>
+        </Link>
+
+        <nav className="topbar-nav" aria-label={t('nav.menu')}>
+          {NAV.map((item) => (
+            <NavLink
+              key={item.path}
+              to={`/${lang}/${item.path}`}
+              className={({ isActive }) =>
+                isActive ? 'topbar-link topbar-link-active' : 'topbar-link'
+              }
+            >
+              {t(item.key)}
+            </NavLink>
+          ))}
+        </nav>
 
         <div className="topbar-actions">
           <LanguageSwitch lang={lang} onChange={switchLanguage} label={t('nav.language')} />
@@ -90,23 +118,27 @@ export function Layout({ children }: { children: ReactNode }) {
       )}
 
       <div className="body">
-        <nav id="sidebar" className={`sidebar${open ? ' sidebar-open' : ''}`} aria-label={t('nav.menu')}>
-          <ul>
-            {NAV.map((item) => (
-              <li key={item.path}>
-                <NavLink
-                  to={`/${lang}/${item.path}`}
-                  className={({ isActive }) => (isActive ? 'nav-link nav-link-active' : 'nav-link')}
-                >
-                  {t(item.key)}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-          <p className="sidebar-note">
-            {lang === 'es' ? 'Revisión del curso' : 'Course revision'} {record.courseRevision}
-          </p>
-        </nav>
+        {open && (
+          <>
+            <div className="drawer-backdrop" aria-hidden="true" onClick={() => setOpen(false)} />
+            <nav id="sidebar" className="drawer" aria-label={t('nav.menu')}>
+              <ul>
+                {NAV.map((item) => (
+                  <li key={item.path}>
+                    <NavLink
+                      to={`/${lang}/${item.path}`}
+                      className={({ isActive }) =>
+                        isActive ? 'drawer-link drawer-link-active' : 'drawer-link'
+                      }
+                    >
+                      {t(item.key)}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </>
+        )}
 
         <main id="main" className="main" tabIndex={-1}>
           {children}

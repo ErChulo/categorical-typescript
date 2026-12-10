@@ -37,14 +37,14 @@ export function CurriculumPage() {
                 const locked = state === 'LOCKED';
                 const prerequisite = module.prerequisites[0];
                 return (
-                  <li key={module.id} className={locked ? 'module-card module-card-locked' : 'module-card'}>
+                  <li key={module.id} className={locked ? 'module-card-locked' : undefined}>
                     <div className="module-row">
                       <div>
                         <h3 className="module-title">
-                          <span className="mono muted">{module.id}</span> {pick(module.title)}
+                          <span className="mono">{module.id}</span> {pick(module.title)}
                         </h3>
                         <p className="muted small">{pick(module.summary)}</p>
-                        <p className="meta small">
+                        <p className="meta">
                           {module.lessons.length > 0
                             ? `${t('curriculum.lessons', { count: module.lessons.length })} · ${t(
                                 'curriculum.authored',
@@ -52,7 +52,7 @@ export function CurriculumPage() {
                               )}`
                             : t('curriculum.emptyLessons')}
                         </p>
-                        <p className="meta small">
+                        <p className="meta">
                           {t('curriculum.baseline')}: {module.baseline.join(', ')}
                         </p>
                       </div>

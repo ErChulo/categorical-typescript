@@ -70,7 +70,7 @@ function LangShell() {
 
   return (
     <I18nProvider lang={lang}>
-      <ProgressProvider initialLanguage={lang} initialTheme="dark">
+      <ProgressProvider initialLanguage={lang} initialTheme="light">
         <LangSync lang={lang} />
         <Layout>
           <Routes>

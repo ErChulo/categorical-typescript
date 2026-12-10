@@ -77,28 +77,26 @@ export function GlossaryPage() {
         <p className="lead">{t('glossary.lead')}</p>
       </header>
 
-      <section className="panel">
-        <table className="table">
-          <thead>
-            <tr>
-              <th scope="col">{lang === 'es' ? 'Término' : 'Term'}</th>
-              <th scope="col">{t('glossary.notation')}</th>
-              <th scope="col">{lang === 'es' ? 'Significado' : 'Meaning'}</th>
-              <th scope="col">{lang === 'es' ? 'Módulo' : 'Module'}</th>
+      <table className="table">
+        <thead>
+          <tr>
+            <th scope="col">{lang === 'es' ? 'Término' : 'Term'}</th>
+            <th scope="col">{t('glossary.notation')}</th>
+            <th scope="col">{lang === 'es' ? 'Significado' : 'Meaning'}</th>
+            <th scope="col">{lang === 'es' ? 'Módulo' : 'Module'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {TERMS.map((item) => (
+            <tr key={item.term}>
+              <th scope="row">{item.term}</th>
+              <td className="mono small">{item.notation}</td>
+              <td>{lang === 'es' ? item.es : item.en}</td>
+              <td className="mono small">{item.module}</td>
             </tr>
-          </thead>
-          <tbody>
-            {TERMS.map((item) => (
-              <tr key={item.term}>
-                <th scope="row">{item.term}</th>
-                <td className="mono small">{item.notation}</td>
-                <td>{lang === 'es' ? item.es : item.en}</td>
-                <td className="mono small">{item.module}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
+          ))}
+        </tbody>
+      </table>
 
       <p className="small muted">{t('chapter.fiction')}</p>
     </div>

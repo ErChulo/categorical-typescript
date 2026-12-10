@@ -48,6 +48,7 @@ export const es: Dictionary = {
   'chapter.example': 'Ejemplo resuelto',
   'chapter.practice': 'Práctica',
   'chapter.showAnswer': 'Ver respuesta',
+  'chapter.nextLesson': 'Siguiente lección',
   'chapter.complete': 'Marcar lección como completa',
   'chapter.completed': 'Lección completa',
   'chapter.back': 'Volver al plan de estudios',

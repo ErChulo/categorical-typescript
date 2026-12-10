@@ -46,6 +46,7 @@ export const en = {
   'chapter.example': 'Worked example',
   'chapter.practice': 'Practice',
   'chapter.showAnswer': 'Show answer',
+  'chapter.nextLesson': 'Next lesson',
   'chapter.complete': 'Mark lesson complete',
   'chapter.completed': 'Lesson complete',
   'chapter.back': 'Back to curriculum',

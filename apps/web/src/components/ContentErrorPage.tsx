@@ -34,7 +34,7 @@ export function ContentErrorPage({ problems }: { problems: readonly ContentProbl
     translate(lang, key, vars);
 
   useLayoutEffect(() => {
-    document.documentElement.dataset.theme = stored.theme === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = stored.theme === 'dark' ? 'dark' : 'light';
     document.documentElement.lang = lang;
     document.title = `${translate(lang, 'error.titleTag')} — Categorical TypeScript`;
   }, [lang, stored]);

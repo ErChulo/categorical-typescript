@@ -31,7 +31,7 @@ export function SettingsPage() {
         <h1>{t('settings.title')}</h1>
       </header>
 
-      <section className="panel">
+      <section className="settings-section">
         <h2>{t('settings.language')}</h2>
         <div className="row-gap">
           {(['en', 'es'] as const).map((code) => (
@@ -48,7 +48,7 @@ export function SettingsPage() {
         </div>
       </section>
 
-      <section className="panel">
+      <section className="settings-section">
         <h2>{t('settings.theme')}</h2>
         <div className="row-gap">
           <button
@@ -70,7 +70,7 @@ export function SettingsPage() {
         </div>
       </section>
 
-      <section className="panel">
+      <section className="settings-section">
         <h2>{t('settings.data')}</h2>
         <p className="muted">{t('settings.dataBody')}</p>
         <p className={`small ${durable ? 'muted' : 'warn-text'}`} role="status">
@@ -104,7 +104,14 @@ export function SettingsPage() {
         </div>
 
         {message !== null && (
-          <p className={message.startsWith('Progress file rejected') || message.includes('rejected') ? 'warn-text small' : 'small muted'} role="status">
+          <p
+            className={
+              message.startsWith('Progress file rejected') || message.includes('rejected')
+                ? 'warn-text small'
+                : 'small muted'
+            }
+            role="status"
+          >
             {message}
           </p>
         )}
@@ -125,7 +132,7 @@ export function SettingsPage() {
         </dl>
       </section>
 
-      <section className="panel panel-danger">
+      <section className="settings-section danger-zone">
         <h2>{t('settings.reset')}</h2>
         {confirming ? (
           <div className="row-gap">

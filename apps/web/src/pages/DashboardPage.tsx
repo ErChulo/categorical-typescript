@@ -19,13 +19,11 @@ export function DashboardPage() {
         <p className="lead">{t('dash.lead')}</p>
       </header>
 
-      <section className="panel">
-        <div className="panel-head">
-          <h2>{t('dash.progress')}</h2>
-          <span className="mono">
-            {t('dash.progressValue', { passed: progress.passed, total: progress.total })}
-          </span>
-        </div>
+      <section>
+        <h2>{t('dash.progress')}</h2>
+        <p className="mono">
+          {t('dash.progressValue', { passed: progress.passed, total: progress.total })}
+        </p>
         <div className="meter" role="img" aria-label={`${progress.passed} / ${progress.total}`}>
           <div className="meter-fill" style={{ width: `${Math.round(progress.ratio * 100)}%` }} />
         </div>
@@ -33,29 +31,31 @@ export function DashboardPage() {
       </section>
 
       {next !== undefined && (
-        <section className="panel panel-accent">
-          <div className="panel-head">
-            <h2>{progress.passed === 0 && next.id === 'M01' ? t('dash.start') : t('dash.continue')}</h2>
+        <section>
+          <h2>{progress.passed === 0 && next.id === 'M01' ? t('dash.start') : t('dash.continue')}</h2>
+          <div className="row-gap">
+            <h3 className="module-title" style={{ margin: 0 }}>
+              <span className="mono muted">{next.id}</span> {pick(next.title)}
+            </h3>
             <StatusBadge state={deriveModuleStatus(record, next, COURSE_MODULES)} />
           </div>
-          <h3 className="module-title">
-            {next.id} · {pick(next.title)}
-          </h3>
           <p>{pick(next.summary)}</p>
           <Link className="button" to={`/${lang}/chapter/${next.id}`}>
-            {pick(next.title)} →
+            {next.id} →
           </Link>
         </section>
       )}
 
-      <section className="panel">
+      <section>
         <h2>{t('dash.capstones')}</h2>
         <p className="muted">{t('dash.capstonesBody')}</p>
         <ul className="plain-list">
           {CAPSTONES.map((capstone) => (
             <li key={capstone.id}>
               <span className="mono muted">{capstone.id}</span> {pick(capstone.title)}
-              {capstone.required ? <span className="tag">{lang === 'es' ? 'obligatorio' : 'required'}</span> : null}
+              {capstone.required ? (
+                <span className="tag">{lang === 'es' ? 'obligatorio' : 'required'}</span>
+              ) : null}
             </li>
           ))}
         </ul>

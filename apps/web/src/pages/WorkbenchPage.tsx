@@ -24,14 +24,14 @@ export function WorkbenchPage() {
         {t('workbench.status')}
       </p>
 
-      <section className="panel">
+      <section>
         <h2>{lang === 'es' ? 'Recorrido' : 'Pipeline'}</h2>
         <ol className="pipeline">
           {STAGES.map((stage, index) => (
             <li key={stage}>
               <span className="step-index mono">{String(index + 1).padStart(2, '0')}</span>
               <div>
-                <h3 className="module-title">{t(`workbench.stage.${stage}`)}</h3>
+                <h3>{t(`workbench.stage.${stage}`)}</h3>
                 <p className="small muted">{t('workbench.stage.note')}</p>
               </div>
             </li>
@@ -39,7 +39,7 @@ export function WorkbenchPage() {
         </ol>
       </section>
 
-      <section className="panel prose">
+      <section>
         <h2>{lang === 'es' ? 'Ejemplo de entrada' : 'Sample input'}</h2>
         <p className="muted small">
           {lang === 'es'

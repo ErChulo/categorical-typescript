@@ -14,9 +14,15 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   also records how AMD-003 changes the reading of G22.03 and G22.04.
 - `docs/REQUIREMENTS.md` gains section I (R-I01 to R-I17), section J (R-J01 to R-J14) and section K
   (R-K01 to R-K10).
+- `DESIGN.md` records the new visual system: tokens, type, layout, components and the rules that
+  keep it consistent.
 
 ### Changed
 
+- The whole app uses the TypeScript documentation design: a blue header, white paper, hairline
+  rules, a 15rem lesson rail as the only lesson index, light-weight headings and mono code. Cards
+  and shadows are gone. The chapter page now ends with the next lesson, and the lesson rail is the
+  single place that lists lessons. The default theme is light; both themes keep their contrast.
 - Lesson 1.3 and later content are on hold until the provenance pipeline exists (OI-014).
 
 - Module 01 lesson 1.2 ("Files and folders") is authored in English and Spanish, and the
