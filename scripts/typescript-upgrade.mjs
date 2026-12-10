@@ -75,10 +75,15 @@ for (const file of pinFiles) {
 console.log('3. Refreshing the lockfile.');
 execFileSync('npm', ['install'], { cwd: rootPath, stdio: 'inherit' });
 
+// The manifest moves with the pins before the checks: verify:version compares it
+// with the installed compiler, and that compiler is already the new one.
+console.log('4. Recording the new target in version.json.');
+writeJson('version.json', { ...manifest, targetVersion: target, compilerVersion: target });
+
 const checks = ['verify:version', 'typecheck', 'test', 'validate:content', 'build'];
 const results = [];
 for (const name of checks) {
-  console.log(`4. npm run ${name}`);
+  console.log(`5. npm run ${name}`);
   try {
     execFileSync('npm', ['run', name], { cwd: rootPath, stdio: 'inherit' });
     results.push([name, 'pass']);
@@ -90,7 +95,7 @@ for (const name of checks) {
 
 const failed = results.some(([, state]) => state === 'fail');
 if (!failed) {
-  console.log('5. Updating version.json.');
+  console.log('6. Recording the verified state in version.json.');
   const verifiedAt = new Date().toISOString();
   writeJson('version.json', {
     ...manifest,
@@ -131,7 +136,9 @@ writeFileSync(reportPath, lines.join('\n'));
 console.log(`Report: docs/version-reports/typescript-${target}.md`);
 
 if (failed) {
-  console.error('Upgrade stopped: a check failed. version.json is unchanged.');
+  console.error('Upgrade stopped: a check failed.');
+  console.error(`The tree is on TypeScript ${target}: the pins and the manifest agree.`);
+  console.error('Fix the failure, then run the checks again. The report marks the failure.');
   process.exit(1);
 }
 

@@ -20,8 +20,9 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   A quiet footer line carries the application, curriculum and target versions on every page.
 - `docs/typescript-features.json`, the versioned feature inventory, and
   `docs/TYPESCRIPT-VERSIONS.md`, the version policy.
-- First registry check: latest stable is 7.0.2 (2026-12-10). The course still targets 5.9.3, so the
-  panel reports "Update available" and OI-024 tracks the upgrade.
+- The course moved from TypeScript 5.9.3 to 7.0.2 with `npm run typescript:upgrade`. Every check
+  passed, the report is `docs/version-reports/typescript-7.0.2.md`, and the panel reports
+  "Up to date". The feature inventory records the 7.0 template literal change.
 
 - The three owner amendments are repository documents: `docs/amendments/AMD-001.md` (revision 1.1,
   TypeScript version management, gate G21), `AMD-002.md` (revision 1.0, source-grounded curriculum,

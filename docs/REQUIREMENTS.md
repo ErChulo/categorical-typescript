@@ -98,7 +98,7 @@ Source: `docs/amendments/AMD-001.md`.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-I01 | Latest stable TypeScript version verified against the official registry and the release notes, with the source and the time of the check recorded | VER-001 | PARTIAL: `npm run typescript:check` verified 7.0.2 on 2026-12-10 and recorded the source and time; the course still targets 5.9.3 (OI-024) |
+| R-I01 | Latest stable TypeScript version verified against the official registry and the release notes, with the source and the time of the check recorded | VER-001 | MET: `npm run typescript:check` verified 7.0.2 on 2026-12-10, the target is 7.0.2, and the 7.0 announcement was read |
 | R-I02 | Exact TypeScript version pinned, no `^`, `~` or `latest`; `npm ci` rebuilds the tree from the lockfile | VER-002 | MET: exact pin in all three `package.json` files; `npm ci` ran on a tree with no `node_modules` on 2026-12-10, exit 0 |
 | R-I03 | One version manifest with the VER-003 fields, with the compiler version derived from the installed compiler | VER-003 | MET: `version.json` holds the fields; `npm run verify:version` fails when the installed compiler differs |
 | R-I04 | The build fails when the installed compiler, the embedded compiler and the curriculum target disagree | VER-003 | PARTIAL: the build fails on an installed, pin or target mismatch; there is no embedded compiler yet (OI-006) |
@@ -108,7 +108,7 @@ Source: `docs/amendments/AMD-001.md`.
 | R-I08 | Every lesson, example, exercise and laboratory declares minimum version, features, compiler options, runtime, compatibility and deprecations | VER-006 | NOT STARTED: lesson schema v1 has no version fields |
 | R-I09 | Versioned feature inventory: feature to introduction version, chapter, prerequisites, examples, tests and both languages | VER-007 | PARTIAL: `docs/typescript-features.json` has every field; all entries are planned, none is in a graded exercise yet |
 | R-I10 | `npm run typescript:check` reports upgrade availability, source and time, and reports lookup errors | VER-008 | MET: exit 0 on 2026-12-10; a lookup failure exits non-zero and leaves the manifest alone |
-| R-I11 | Documented and tested upgrade procedure with the nine steps and a compatibility report | VER-009 | PARTIAL: the guide and the script exist and the dry run passed; no full upgrade was executed |
+| R-I11 | Documented and tested upgrade procedure with the nine steps and a compatibility report | VER-009 | MET: `docs/TYPESCRIPT-VERSIONS.md`, the dry run and the completed 5.9.3 to 7.0.2 upgrade with `docs/version-reports/typescript-7.0.2.md` |
 | R-I12 | GitHub Actions workflow on a schedule and on demand, visible to maintainers, with no automatic publish | VER-010 | NOT STARTED: no `.github/` workflow |
 | R-I13 | Upgrade regression covers the VER-011 list, with expected failures marked and no weakened test | VER-011 | NOT STARTED: no compiler diagnostics, execution or grading tests exist |
 | R-I14 | Versioned progress migration keeps lessons, assessments, grades, attempts and preferences | VER-012 | PARTIAL: the record has `schemaVersion` and `courseRevision`; no migration and no test |

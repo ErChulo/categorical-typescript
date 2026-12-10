@@ -80,9 +80,18 @@ planned.
 
 ## Current state
 
-- Target and installed compiler: TypeScript 5.9.3.
-- Latest stable seen on the npm registry: 7.0.2, checked 2026-12-10T15:32:13.400Z.
-- Panel status: **Update available**. The upgrade is booked as OI-024 and is not part of phase 1.
+- Target and installed compiler: TypeScript 7.0.2.
+- Latest stable seen on the npm registry: 7.0.2, checked 2026-12-10T15:38:54Z.
+- Panel status: **Up to date**.
+- The upgrade ran on 2026-12-10 with `npm run typescript:upgrade -- 7.0.2`. Every mechanical check
+  passed; the report is `docs/version-reports/typescript-7.0.2.md`.
+- The 7.0 announcement (2026-07-08) was read. It makes the 5.x deprecations hard errors and turns
+  `strict`, `module: esnext`, `types: []` and `rootDir: ./` into defaults. `tsconfig.base.json`
+  sets `strict`, `module`, `moduleResolution`, `target` and `types` explicitly, so the tree
+  compiled with no diagnostic and no source change.
+- No lesson contains TypeScript syntax yet, so no lesson text needed a version change.
+- TypeScript 7.1 is at release candidate (2026-12-04). It is not stable, so the registry still
+  reports 7.0.2 as the latest stable release.
 
 ## Not built
 

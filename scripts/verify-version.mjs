@@ -57,6 +57,40 @@ for (const [file, pin] of pins) {
   );
 }
 
+let features;
+try {
+  features = readJson(manifest.featuresFile);
+  check(
+    features.typescript === manifest.targetVersion,
+    `${manifest.featuresFile}: typescript ${features.typescript} does not match targetVersion ${manifest.targetVersion}.`,
+  );
+  check(
+    Array.isArray(features.features) && features.features.length > 0,
+    `${manifest.featuresFile}: needs a non-empty features array.`,
+  );
+  for (const feature of features.features ?? []) {
+    check(typeof feature.id === 'string' && feature.id.length > 0, `${manifest.featuresFile}: every feature needs an id.`);
+    check(
+      /^\d+\.\d+(\.\d+)?$/.test(String(feature.introducedIn)),
+      `${manifest.featuresFile}: feature ${feature.id} needs introducedIn as a version.`,
+    );
+    check(
+      ['planned', 'used', 'excluded'].includes(feature.status),
+      `${manifest.featuresFile}: feature ${feature.id} has status ${feature.status}.`,
+    );
+    check(
+      typeof feature.en === 'boolean' && typeof feature.es === 'boolean',
+      `${manifest.featuresFile}: feature ${feature.id} must state en and es.`,
+    );
+    check(
+      feature.status !== 'excluded' || typeof feature.exclusion === 'string',
+      `${manifest.featuresFile}: excluded feature ${feature.id} needs a reason.`,
+    );
+  }
+} catch (error) {
+  problems.push(`${manifest.featuresFile}: cannot be read (${error instanceof Error ? error.message : String(error)}).`);
+}
+
 const tsconfigTarget = String(baseConfig.compilerOptions?.target ?? '').toLowerCase();
 check(
   tsconfigTarget === String(manifest.ecmaTarget).toLowerCase(),

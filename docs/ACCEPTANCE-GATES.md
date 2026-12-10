@@ -45,7 +45,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 
 | Subgate | Criterion | Evidence in this tree | Status |
 |---|---|---|---|
-| G21.01 | Latest stable version verified against authoritative sources | `npm run typescript:check` read the npm registry on 2026-12-10T15:32Z and found 7.0.2 stable; the release notes were not machine-read. The course still targets 5.9.3, so the upgrade is pending (OI-024) | PARTIAL |
+| G21.01 | Latest stable version verified against authoritative sources | `npm run typescript:check` read the npm registry on 2026-12-10T15:38Z and found 7.0.2; the target is 7.0.2. The official announcement (2026-07-08) was read; 7.1 is only a release candidate | PASS |
 | G21.02 | Exact TypeScript version pinned | `typescript: "5.9.3"` with no `^` or `~` in the root, core and web `package.json` files. `node_modules/typescript` and `package-lock.json` both report 5.9.3 | PASS |
 | G21.03 | Reproducible dependency installation | `package-lock.json` is committed. `npm ci` ran on a tree with no `node_modules` on 2026-12-10 and exited 0 | PASS |
 | G21.04 | Installed, embedded and curriculum compiler consistency | `npm run verify:version` fails a build when the installed compiler, the manifest, the three exact pins or the ECMAScript target disagree. There is no embedded compiler yet | PARTIAL |
@@ -54,7 +54,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G21.07 | Lesson compatibility metadata | Lesson schema v1 has no version, feature or runtime fields | NOT VERIFIED |
 | G21.08 | Versioned TypeScript feature inventory | `docs/typescript-features.json` maps 11 features to introduction version, chapter, prerequisites, examples, tests and both languages. Every entry is planned; the excluded entry states its reason | PARTIAL |
 | G21.09 | Functional version detection command | `npm run typescript:check` exited 0 on 2026-12-10 and printed the pinned version, the latest stable, the source and the timestamp | PASS |
-| G21.10 | Documented and tested upgrade procedure | `docs/TYPESCRIPT-VERSIONS.md` documents the nine steps, and `npm run typescript:upgrade -- 7.0.2 --dry-run` printed the plan. A full upgrade was not executed | PARTIAL |
+| G21.10 | Documented and tested upgrade procedure | `docs/TYPESCRIPT-VERSIONS.md` documents the steps; the dry run printed the plan; a real 5.9.3 to 7.0.2 upgrade ran every check and wrote `docs/version-reports/typescript-7.0.2.md` | PASS |
 | G21.11 | Automated CI version monitoring | No `.github/` workflow exists | NOT VERIFIED |
 | G21.12 | Complete regression validation | The four checks (typecheck, tests, content check, build) passed at commit 4f3d929. The VER-011 list needs compiler diagnostics, execution, grading and Playground tests, which do not exist | PARTIAL |
 | G21.13 | Academic progress preservation | `ProgressRecord` has `schemaVersion` and `courseRevision` (`packages/course-core/src/progress.ts`). There is no migration, no migration test and no export of a replacement offline artifact | PARTIAL |

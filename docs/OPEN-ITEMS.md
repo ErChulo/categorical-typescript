@@ -25,7 +25,6 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-021 | No exercise classification map or inventory | G23.01, G23.06; mixed modules are unclassified | OI-018 |
 | OI-022 | Two modules do not fit a single class: M05 (JavaScript runtime) and M33 to M37 (requirements method) | AMD-003 has four classes; a wrong default becomes wrong provenance | Owner decision, or a written policy choice |
 | OI-023 | No CI workflows at all | G21.11, G22.12, G23.08; nothing runs on a schedule or on push | — |
-| OI-024 | The course targets TypeScript 5.9.3; the latest stable is 7.0.2 | G21.01: the pinned version is not the latest. The panel reports "Update available" | Release notes review and a full upgrade run (G21.10) |
 
 ## Closed
 
@@ -33,3 +32,4 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 |---|---|---|---|
 | OI-015 | Version manifest and compiler consistency check | 2026-12-10 | `version.json`, `scripts/verify-version.mjs`, run by every build. The embedded compiler is still open as OI-006 |
 | OI-016 | Version panel and bilingual version status | 2026-12-10 | `apps/web/src/components/VersionPanel.tsx`, footer line in `Layout.tsx`, five phrases in both dictionaries |
+| OI-024 | TypeScript upgrade from 5.9.3 to 7.0.2 | 2026-12-10 | `npm run typescript:upgrade -- 7.0.2`; all checks passed; `docs/version-reports/typescript-7.0.2.md` |
