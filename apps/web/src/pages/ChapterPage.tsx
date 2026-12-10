@@ -13,6 +13,7 @@ import { useProgress } from '../state/ProgressContext.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
 import { WorkedExample } from '../components/WorkedExample.tsx';
 import { CodeBlock } from '../highlight/CodeBlock.tsx';
+import { ExerciseEditor } from '../highlight/ExerciseEditor.tsx';
 
 export function ChapterPage() {
   const { moduleId } = useParams();
@@ -260,6 +261,10 @@ export function ChapterPage() {
                         ))}
                       </ol>
                     </section>
+
+                    {content.exercise !== undefined && (
+                      <ExerciseEditor exercise={content.exercise} />
+                    )}
 
                     <div className="lesson-actions">
                       {isDone ? (

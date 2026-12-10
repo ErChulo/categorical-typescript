@@ -246,6 +246,42 @@ describe('parseLessonContent', () => {
     (raw.prerequisites as Record<string, unknown>).lessons = ['M01.L1'];
     expect(fields(raw)).toContain('prerequisites.lessons');
   });
+
+  it('accepts an exercise with a matching language and kind', () => {
+    const raw = base();
+    raw.exercise = {
+      id: 'M01.L1.E1',
+      prompt: { en: 'Write the command.', es: 'Escribe el comando.' },
+      starter: 'pwd\n',
+      language: 'bash',
+      kind: 'command',
+    };
+    expect(parseLessonContent(raw).ok).toBe(true);
+  });
+
+  it('rejects an exercise whose id belongs to another lesson', () => {
+    const raw = base();
+    raw.exercise = {
+      id: 'M01.L2.E1',
+      prompt: { en: 'Write.', es: 'Escribe.' },
+      starter: '',
+      language: 'bash',
+      kind: 'command',
+    };
+    expect(fields(raw)).toContain('exercise.id');
+  });
+
+  it('rejects an exercise with a wrong pair', () => {
+    const raw = base();
+    raw.exercise = {
+      id: 'M01.L1.E1',
+      prompt: { en: 'Write.', es: 'Escribe.' },
+      starter: '',
+      language: 'json',
+      kind: 'command',
+    };
+    expect(fields(raw)).toContain('exercise.language');
+  });
 });
 
 describe('provenance rules', () => {

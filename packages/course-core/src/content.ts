@@ -44,6 +44,11 @@ export const BLOCK_KINDS = ['code', 'configuration', 'command', 'output'] as con
 export type BlockLanguage = (typeof BLOCK_LANGUAGES)[number];
 export type BlockKind = (typeof BLOCK_KINDS)[number];
 
+/** True when the language and the kind form one of the allowed pairs. */
+export function isAllowedBlockPair(language: BlockLanguage, kind: BlockKind): boolean {
+  return ALLOWED_LANGUAGES[kind].includes(language);
+}
+
 /** The only language and kind pairs that make sense (ADR 0012 §2). */
 const ALLOWED_LANGUAGES: Readonly<Record<BlockKind, readonly BlockLanguage[]>> = {
   code: ['typescript', 'javascript'],
@@ -247,6 +252,26 @@ const versionSchema = z
     }
   });
 
+const exerciseSchema = z
+  .object({
+    id: z.string().regex(/^M\d{2}\.L[1-9]\d?\.E[1-9]\d?$/, 'Exercise id must look like M01.L2.E1.'),
+    prompt: localizedTextSchema,
+    /** What the editor holds before the learner types. May be empty. */
+    starter: z.string().max(MAX_TEXT),
+    language: z.enum(BLOCK_LANGUAGES),
+    kind: z.enum(BLOCK_KINDS),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    if (!isAllowedBlockPair(value.language, value.kind)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['language'],
+        message: `A ${value.kind} exercise uses ${ALLOWED_LANGUAGES[value.kind].join(' or ')}.`,
+      });
+    }
+  });
+
 export const lessonContentSchema = z
   .object({
     schemaVersion: z.literal(LESSON_SCHEMA_VERSION, {
@@ -268,9 +293,18 @@ export const lessonContentSchema = z
       })
       .strict(),
     practice: z.array(practiceSchema).min(1),
+    /** One editable exercise per lesson. The text is stored on this device, not graded. */
+    exercise: exerciseSchema.optional(),
   })
   .strict()
   .superRefine((value, ctx) => {
+    if (value.exercise !== undefined && !value.exercise.id.startsWith(`${value.id}.`)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['exercise', 'id'],
+        message: `Exercise id must start with ${value.id}.`,
+      });
+    }
     if (value.prerequisites.lessons.includes(value.id)) {
       ctx.addIssue({ code: 'custom', path: ['prerequisites', 'lessons'], message: 'A lesson cannot require itself.' });
     }
@@ -321,6 +355,7 @@ export type LocalizedContent = z.infer<typeof localizedTextSchema>;
 export type LessonSection = z.infer<typeof sectionSchema>;
 export type LessonStep = z.infer<typeof stepSchema>;
 export type PracticeItem = z.infer<typeof practiceSchema>;
+export type LessonExercise = z.infer<typeof exerciseSchema>;
 export type LessonPrerequisites = z.infer<typeof prerequisitesSchema>;
 export type LessonVersion = z.infer<typeof versionSchema>;
 export type SourceRef = z.infer<typeof sourceRefSchema>;

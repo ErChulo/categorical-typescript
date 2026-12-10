@@ -1,4 +1,5 @@
 export * from './content.ts';
+export * from './code.ts';
 export * from './curriculum.ts';
 export * from './grading.ts';
 export * from './progress.ts';

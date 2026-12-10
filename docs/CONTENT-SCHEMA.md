@@ -56,6 +56,12 @@ in the folder, so a new file is picked up without a code change.
 | `practice[].question` | text | Required. |
 | `practice[].answer` | text | Required. |
 | `practice[].code` | block | Optional. Same `text`, `language` and `kind` rules as an example step, with no comment. |
+| `exercise` | object | Optional. One editable exercise per lesson. |
+| `exercise.id` | string | `M01.L2.E1` shape and must start with the lesson id. It is the key of the stored draft. |
+| `exercise.prompt` | text | Required. |
+| `exercise.starter` | string | What the editor holds before the learner types. May be empty. |
+| `exercise.language` | enum | Same seven languages. |
+| `exercise.kind` | enum | Same four kinds, with the same pair rules. |
 
 Only these pairs are allowed. Any other pair fails at `example.steps[N].language`:
 

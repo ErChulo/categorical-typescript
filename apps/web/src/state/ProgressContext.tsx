@@ -14,7 +14,6 @@ import {
   attemptsFor,
   createEmptyRecord,
   markLessonComplete,
-  parseProgressText,
   recordAttempt,
   resetLessonProgress,
   withLanguage,
@@ -26,13 +25,7 @@ import {
   type ProgressRecord,
   type Theme,
 } from '@ct/course-core';
-import {
-  clearProgress,
-  downloadProgress,
-  loadProgress,
-  saveProgress,
-  type StorageKind,
-} from '../storage/progressStore.ts';
+import { clearProgress, loadProgress, saveProgress, type StorageKind } from '../storage/progressStore.ts';
 
 interface ProgressApi {
   readonly record: ProgressRecord;
@@ -46,8 +39,8 @@ interface ProgressApi {
   setLanguage: (language: Language) => void;
   setTheme: (theme: Theme) => void;
   reset: () => void;
-  exportFile: () => void;
-  importText: (text: string) => { readonly ok: boolean; readonly error: string | null };
+  /** Replace the whole record, after an import file passed its schema. */
+  importRecord: (record: ProgressRecord) => void;
   clearNotice: () => void;
 }
 
@@ -151,15 +144,8 @@ export function ProgressProvider({
     setNotice(null);
   }, []);
 
-  const exportFile = useCallback(() => {
-    downloadProgress(record);
-  }, [record]);
-
-  const importText = useCallback((text: string) => {
-    const parsed = parseProgressText(text);
-    if (!parsed.ok) return { ok: false, error: parsed.error };
-    setRecord(parsed.record);
-    return { ok: true, error: null };
+  const importRecord = useCallback((next: ProgressRecord) => {
+    setRecord(next);
   }, []);
 
   const clearNotice = useCallback(() => setNotice(null), []);
@@ -177,8 +163,7 @@ export function ProgressProvider({
       setLanguage: changeLanguage,
       setTheme: changeTheme,
       reset,
-      exportFile,
-      importText,
+      importRecord,
       clearNotice,
     }),
     [
@@ -193,8 +178,7 @@ export function ProgressProvider({
       changeLanguage,
       changeTheme,
       reset,
-      exportFile,
-      importText,
+      importRecord,
       clearNotice,
     ],
   );

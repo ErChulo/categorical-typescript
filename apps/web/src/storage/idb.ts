@@ -4,13 +4,15 @@
  */
 
 export const DB_NAME = 'categorical-typescript';
-export const DB_VERSION = 2;
+export const DB_VERSION = 3;
 export const PROGRESS_STORE = 'progress';
 export const WORKBENCH_STORE = 'workbench';
+export const CODE_STORE = 'code';
 export const PROGRESS_KEY = 'ct.progress.v1';
 export const WORKBENCH_KEY = 'ct.workbench.v1';
+export const CODE_KEY = 'ct.code.v1';
 
-export const STORES = [PROGRESS_STORE, WORKBENCH_STORE] as const;
+export const STORES = [PROGRESS_STORE, WORKBENCH_STORE, CODE_STORE] as const;
 export type StoreName = (typeof STORES)[number];
 
 /** Which backend answered. `memory` means progress is lost when the page closes. */

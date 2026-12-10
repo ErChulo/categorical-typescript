@@ -6,6 +6,14 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- The editable exercise editor for module 01 (AMD-004 §5, OI-033). Lesson 1.2 asks the learner
+  to write four shell commands. `ExerciseEditor.tsx` is the editable CodeMirror instance: same
+  grammar and token theme as the display, a starter text, a `Saved` status and a clear button. The
+  draft is stored under `M01.L2.E1` in a new `code` object store (`ct.code.v1`, IndexedDB first,
+  localStorage fallback), so a reload keeps the work. The Settings export is now one file with the
+  progress record and every draft, read by `parseAppImport`; a bare progress file still imports.
+  The editor does not grade: deterministic grading still waits for the browser compiler (OI-006).
+  Core suites: 215. Web suites: 45. G25.03 and G25.08 are `PARTIAL`; OI-033 is closed.
 - Practice answers can carry a highlighted code block. A practice item now accepts an optional
   `code` field with the same `text`, `language` and `kind` rules as an example step. The answer
   prose stays; when an answer gives a command, the command appears below it with its grammar. The

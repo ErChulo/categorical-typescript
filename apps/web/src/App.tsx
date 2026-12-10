@@ -11,6 +11,7 @@ import {
 } from 'react-router-dom';
 import { I18nProvider, type Lang } from './i18n/index.tsx';
 import { ProgressProvider, useProgress } from './state/ProgressContext.tsx';
+import { CodeProvider } from './state/CodeContext.tsx';
 import { loadProgress } from './storage/progressStore.ts';
 import { Layout } from './components/Layout.tsx';
 import { DashboardPage } from './pages/DashboardPage.tsx';
@@ -72,7 +73,8 @@ function LangShell() {
   return (
     <I18nProvider lang={lang}>
       <ProgressProvider initialLanguage={lang} initialTheme="light">
-        <LangSync lang={lang} />
+        <CodeProvider>
+          <LangSync lang={lang} />
         <Layout>
           <Routes>
             <Route index element={<Navigate to="dashboard" replace />} />
@@ -85,7 +87,8 @@ function LangShell() {
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </Layout>
+          </Layout>
+        </CodeProvider>
       </ProgressProvider>
     </I18nProvider>
   );

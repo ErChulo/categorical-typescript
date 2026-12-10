@@ -1,14 +1,16 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { PROGRESS_SCHEMA_VERSION } from '@ct/course-core';
+import { PROGRESS_SCHEMA_VERSION, parseAppImport } from '@ct/course-core';
 import { useI18n, type Lang } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
+import { useCode } from '../state/CodeContext.tsx';
+import { downloadExport } from '../storage/exportFile.ts';
 import { VersionPanel } from '../components/VersionPanel.tsx';
 
 export function SettingsPage() {
   const { t, lang } = useI18n();
-  const { record, durable, storageKind, exportFile, importText, reset, setLanguage, setTheme } =
-    useProgress();
+  const { record, durable, storageKind, importRecord, reset, setLanguage, setTheme } = useProgress();
+  const { drafts, replaceAll } = useCode();
   const navigate = useNavigate();
   const fileInput = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -22,7 +24,11 @@ export function SettingsPage() {
   const onFile = async (file: File | undefined): Promise<void> => {
     if (file === undefined) return;
     const text = await file.text();
-    const result = importText(text);
+    const result = parseAppImport(text);
+    if (result.ok) {
+      importRecord(result.progress);
+      replaceAll(result.code);
+    }
     setMessage(result.ok ? t('settings.imported') : result.error);
     if (fileInput.current !== null) fileInput.current.value = '';
   };
@@ -86,7 +92,7 @@ export function SettingsPage() {
             type="button"
             className="button"
             onClick={() => {
-              exportFile();
+              downloadExport(record, drafts);
               setMessage(t('settings.exported'));
             }}
           >
