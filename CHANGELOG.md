@@ -14,7 +14,10 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   (0008), React Flow for graphs and SVG for string diagrams (0009), code generation limits (0010),
   CodeMirror 6 for display and editing (0011), lesson schema v3 with `language` and `kind` (0012),
   and reassessment after a rewritten lesson (0013). `docs/OPEN-ITEMS.md` schedules OI-006, turns
-  OI-008 into the IR item and adds OI-029 to OI-033. No code changed, and no gate row moved.
+  OI-008 into the IR item and adds OI-029 to OI-033. `docs/AMD-004-GAP.md` and
+  `docs/AMD-005-GAP.md` record what exists and what blocks each subgate, and
+  `docs/CURRICULUM-COVERAGE.md` section 6 maps the 15 visual techniques to the module that teaches
+  each one, with the one that has no module yet. No code changed, and no gate row moved.
 - A source update workflow for G22.12. `npm run sources:update -- <version>` reads the version
   manifest, the feature inventory, the lessons and the source manifest, then writes
   `docs/version-reports/source-update-<version>.md`: eight steps to follow, the features the release

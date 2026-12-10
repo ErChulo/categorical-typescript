@@ -1,0 +1,70 @@
+# AMD-005 gap matrix
+
+Baseline: AMD-005 revision 1.0, gate G25. This file records what exists, what is missing and what
+blocks each subgate. It claims no pass. The gate rows live in `docs/ACCEPTANCE-GATES.md`, and the
+requirements are R-M01 to R-M08 in `docs/REQUIREMENTS.md`.
+
+Inspected on 2026-12-10 at commit `38aff21`.
+
+## Summary
+
+- The app has no syntax highlighter and no code editor.
+- A lesson step is `{ command, comment }` (`packages/course-core/src/content.ts`). It carries no
+  language id, so the app cannot pick a grammar, and no test can check that it picked the right one.
+- Code appears in three places today: `components/WorkedExample.tsx` (plain text in
+  `.example-code`), `pages/AssessmentPage.tsx` (answers are text), and one `<pre class="code-block">`
+  on the error page.
+- `styles.css` defines `--code-bg` and `--code-border` for both themes. No token colour exists.
+- Approved: CodeMirror 6 for display and editing (ADR 0011), a local JSONC grammar, lesson schema v3
+  with `language` and `kind` (ADR 0012), and one graded editor exercise in module 01 (D03).
+
+## The language set
+
+| `language` | Used for | Grammar source | State |
+|---|---|---|---|
+| `typescript` | lesson code, generated code | `@codemirror/lang-javascript` | not installed |
+| `javascript` | runtime examples | `@codemirror/lang-javascript` | not installed |
+| `bash` | shell commands in lessons 1.1 and 1.2 | `@codemirror/legacy-modes` (shell) | not installed |
+| `powershell` | the PowerShell equivalent of a command | `@codemirror/legacy-modes` (powerShell) | not installed |
+| `json` | data and settings files | `@codemirror/lang-json` | not installed |
+| `jsonc` | settings files with comments | local stream language (ADR 0011) | not written |
+| `text` | terminal output, prose blocks | none; rendered as plain text | nothing to install |
+
+`kind` is one of `code`, `configuration`, `command` or `output`. Only four pairs are allowed:
+`command` with `bash` or `powershell`; `code` with `typescript` or `javascript`; `configuration`
+with `json` or `jsonc`; everything else is `text`.
+
+## Subgate by subgate
+
+| Subgate | Exists | Missing | Next step or blocker |
+|---|---|---|---|
+| G25.01 | The lesson schema, strict, with no language field | Schema v3, both lessons migrated, a rendering test per language | Phase 2 (schema), Phase 3 (component) |
+| G25.02 | No language inventory; the curriculum names Bash, PowerShell, Node, npm and Git | A list of every language the curriculum teaches, with a grammar or an explicit plain-text decision | Built with schema v3 |
+| G25.03 | Plain-text surfaces: worked example, error page, assessment answers | Highlighting on each surface, one editable exercise in module 01, a surface inventory | Phase 3; the editor needs OI-033 (where learner code is stored) |
+| G25.04 | Light and dark tokens for the page and the code background | Token colours for both themes, and a test that the code text is identical after a theme change | Phase 3 |
+| G25.05 | Both languages exist for every UI string | Labels for the editor and its feedback in both dictionaries, and a test that keywords are never translated | Phase 3 |
+| G25.06 | The copy button copies `step.command` with no transformation | A test that a copy and an export carry the exact bytes, including trailing spaces and blank lines | Phase 3 |
+| G25.07 | The offline build runs today and inlines every asset | An offline test with the network off, and with Workers and WebAssembly disabled, over a page with highlighting and the editor | Needs Playwright (OI-031) and a bundle measurement (OI-030) |
+| G25.08 | Core suites: 153 tests; web suites: 26 tests | Editor, workbench and diagram regression tests | After the editor and the workbench exist |
+
+## JSONC cases to test (D02)
+
+The local grammar must pass these six cases, and so must the rendered output:
+
+1. A line comment at the start of a line and after a value.
+2. A block comment across two lines, and one on a single line.
+3. A comment directly before or after a brace, a bracket, a comma or a colon.
+4. `http://` and `// not a comment` inside a string.
+5. Primitives: string, number, `true`, `false`, `null`; structure: braces, brackets, colon, comma.
+6. Malformed input: an unclosed string, an unclosed block comment, a trailing comma. The grammar
+   keeps highlighting sane and does not throw.
+
+This is highlighting. JSONC *validation* is a separate question and is not claimed here.
+
+## What must not happen
+
+- TypeScript highlighting on a shell command (AMD-005 §2.3).
+- Trailing spaces or blank lines lost on copy or export (§2.6).
+- A grammar fetched from a CDN, or a required Worker or WebAssembly module (§2.8).
+- Translated keywords or commands (§2.7).
+- A `PASS` claim based on coloured text instead of token classes (§4).

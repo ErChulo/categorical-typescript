@@ -193,3 +193,37 @@ rule that an assessed task uses only taught concepts.
 - Prose-level concept audit per lesson (spec §2, gate G04). Requires editorial review.
 - Reference matrix to official TypeScript, Node and category-theory sources with dates (§4).
 - Exercise banks, rubrics, retry variants.
+
+## 6. Visual techniques (AMD-004, G24.02)
+
+The 15 visual techniques of AMD-004 §3, in prerequisite order, with the module that teaches each
+one. `Lesson` is the lesson that introduces it, `Status` follows section 2: `authored` or `stub`.
+Every exercise and test cell is empty, so G24.02 is not met: the matrix is a plan, not evidence.
+
+| # | Visual technique | Computational correspondence | Module | Lesson | Exercise | Test | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | Directed graphs and typed arrows | Dependencies, inputs, outputs, function signatures | M01 informal, M07 typed arrows | 1.1 (rewrite), M07 | none | none | 1.1 authored without a diagram; M07 stub |
+| 2 | Paths, identity and composition diagrams | Pipelines, identity functions, associativity | M08 | M08 | none | none | stub |
+| 3 | Predicate trees, decision diagrams, tables | Boolean expressions, guards, branching, exhaustive cases | M09 | M09 | none | none | stub |
+| 4 | Product and projection diagrams | Records, tuples, projections, pairing | M10 | M10 | none | none | stub |
+| 5 | Coproduct and injection diagrams | Discriminated unions, injections, exhaustive elimination | M11 | M11 | none | none | stub |
+| 6 | Commutative diagrams | Equality of parallel composites, reconciliation | M08 informal, M34 formal | M08, M34 | none | none | stub |
+| 7 | Wire and string diagrams | Sequential and parallel composition, typed ports | M08 informal, M14 typed ports | M08, M14 | none | none | stub |
+| 8 | Entity-relationship diagrams | Entities, keys, cardinality, relational schemas | M35 | M35 | none | none | stub |
+| 9 | Pullback diagrams | Compatible pairs; joins with an explicit model | M35 | M35 | none | none | stub |
+| 10 | State-transition diagrams | Discriminated states, events, guarded transitions | M36 | M36 | none | none | stub |
+| 11 | Functorial diagrams | Generic mappings and preservation laws | M23 | M23 | none | none | stub |
+| 12 | Monoidal string diagrams | Tensor, unit, associators, parallel composition, coherence | no module yet | none | none | none | gap: needs a monoidal section, candidate M22 |
+| 13 | Kleisli diagrams | Composition of effectful functions for a monad | M26 | M26 | none | none | stub |
+| 14 | Natural transformation diagrams | Components and naturality squares | M24 | M24 | none | none | stub |
+| 15 | Adjunction diagrams | Hom-set correspondence, unit, counit, triangle identities | M30 | M30 | none | none | stub |
+
+What the table shows:
+
+- 14 of 15 techniques have a module home. Monoidal string diagrams have none, because no delivered
+  module teaches a monoidal category; M22 (semigroups and monoids) is the nearest candidate.
+- Technique 1 starts in module 01. The rewrite of lesson 1.1 introduces informal graphs and
+  input/output boxes, so visual work does not wait for module 07 (D02 of AMD-004).
+- No technique has an exercise or a test. Every row stays empty until the content exists.
+- Row order is a dependency guide, not a new module numbering; the module numbering of section 2
+  stands.

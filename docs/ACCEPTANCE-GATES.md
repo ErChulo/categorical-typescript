@@ -102,7 +102,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | Subgate | Criterion | Evidence in this tree | Status |
 |---|---|---|---|
 | G24.01 | First module has a graded visual exercise and a worked specification-to-code example | Lessons 1.1 and 1.2 teach the shell with text and commands only; neither has a diagram | NOT VERIFIED |
-| G24.02 | Coverage matrix for every visual technique: lesson, prerequisites, exercises, tests | `docs/CURRICULUM-COVERAGE.md` maps modules 01-85; no visual technique is mapped | NOT VERIFIED |
+| G24.02 | Coverage matrix for every visual technique: lesson, prerequisites, exercises, tests | `docs/CURRICULUM-COVERAGE.md` section 6 lists the 15 techniques with a module each; 14 have a module home, monoidal string diagrams have none. Every exercise and test cell is empty | NOT VERIFIED |
 | G24.03 | Graph, category and string-diagram semantics pass positive and negative fixtures | No diagram model, no fixture | NOT VERIFIED |
 | G24.04 | Construction, editing, keyboard control and accessible text alternative pass browser tests | The workbench stores a requirement and annotations; there is no editor and no browser test | NOT VERIFIED |
 | G24.05 | IR-to-TypeScript compiles with the pinned compiler; unsupported cases fail explicitly | No IR, no compiler in the browser (OI-006) | NOT VERIFIED |
