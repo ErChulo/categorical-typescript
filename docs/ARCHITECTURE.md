@@ -1,0 +1,73 @@
+# Architecture
+
+Status: P2. This document records what exists, not what is planned. Planned parts are marked.
+
+## Shape
+
+Local-first static single-page application. Functional core, imperative shell.
+
+```
+apps/web/                  shell: routes, React components, browser adapters
+  src/content/             lesson JSON (schema v1), loader and startup validation
+  src/i18n/                UI strings, English and Spanish
+  src/storage/             storage adapter, schema check, export/import
+packages/course-core/      pure: curriculum graph, progress rules, validation
+curriculum/                raw authored content that is not yet wired to the reader
+docs/                      requirements, ADRs, coverage, open items
+```
+
+## Dependency rule
+
+`apps/web` depends on `packages/course-core`. Nothing depends on `apps/web`.
+
+`packages/course-core` must not import React, the DOM, storage, `fetch` or `Date.now`. Time is
+passed in as an argument. This keeps the rules testable in Node and reusable by a CLI later.
+
+## Core model
+
+- `CourseModule` — stable ID, phase, baseline module IDs, prerequisite IDs, bilingual title,
+  lesson list, assigned domain, content status.
+- `ProgressState` — `LOCKED | AVAILABLE | IN_PROGRESS | REVIEW_REQUIRED | PASSED`.
+- `ProgressRecord` — schema version, course revision, language, theme, per-module lesson
+  completion, timestamps.
+- `CurriculumGraph` — modules plus an index, built once, validated at startup.
+
+## Lesson content
+
+Lesson bodies are JSON files in `apps/web/src/content/lessons/`, one per lesson. The schema lives in
+`packages/course-core/src/content.ts` and is strict. The loader reads every file with
+`import.meta.glob`, parses it, and cross-checks the set against the curriculum. A bad file is
+collected in `CONTENT_PROBLEMS`, and the app shows an error page that names the file, the field and
+the check message. It never renders a blank page. The same checks run in
+`npm run validate:content`, which fails the build.
+
+The curriculum keeps an `authored` flag per lesson. Validation requires exact agreement: every
+`authored: true` lesson has a file, and every file names a lesson that is `authored: true`. See
+`docs/CONTENT-SCHEMA.md` and ADR 0005.
+
+## Rules
+
+`deriveModuleStatus(record, module, graph)` is the only place that decides a state:
+
+1. A module with unpassed prerequisites is `LOCKED`.
+2. A module with all lessons complete is `IN_PROGRESS` (a pass needs assessment, which does not
+   exist yet). It never becomes `PASSED` without assessment evidence.
+3. A module with some lessons complete is `IN_PROGRESS`.
+4. Otherwise it is `AVAILABLE`.
+
+Progress never lowers a state. Storage failures fall back to an in-memory record and set a visible
+warning flag.
+
+## Routing
+
+`/` redirects to `/en/`. Every route carries the language segment: `/:lang/dashboard`,
+`/:lang/curriculum`, `/:lang/chapter/:moduleId`, `/:lang/workbench`, `/:lang/glossary`,
+`/:lang/settings`.
+
+The router is `HashRouter` when the page is opened from `file:`, and `BrowserRouter` otherwise.
+This makes the offline single-file build work without a server.
+
+## Not built yet
+
+TypeScript laboratory, diagram editor, grading engine, requirements engine, prompt engine,
+execution sandbox, IndexedDB adapter. See `docs/OPEN-ITEMS.md`.

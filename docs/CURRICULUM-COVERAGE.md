@@ -1,0 +1,195 @@
+# Curriculum coverage crosswalk
+
+Baseline: SPEC-v1 §4 (85 modules). Delivered: 43 course modules in 9 phases plus 12 capstones.
+Status column: `authored` (content written), `stub` (listed, no content).
+
+## 1. Baseline to delivered module
+
+| # | Baseline topic | Module | Phase |
+|---|---|---|---|
+| 01 | Terminal, Bash and PowerShell | M01 | A |
+| 02 | Node.js, npm, npx, dependencies, lockfiles | M02 | A |
+| 03 | package.json, scripts, project structure | M02 | A |
+| 04 | tsconfig.json and compiler options | M03 | A |
+| 05 | Compilation, transpilation, execution, source maps | M03 | A |
+| 06 | ES modules, CommonJS, interoperability | M03 | A |
+| 07 | Debugging, testing, Git, diagnostics | M04 | A |
+| 08 | Sets, objects, primitive types, values vs types | M06 | B |
+| 09 | Morphisms and typed functions | M07 | C |
+| 10 | Identity and composition | M08 | C |
+| 11 | Category axioms and algebraic laws | M08 | C |
+| 12 | Propositional logic and Boolean expressions | M09 | C |
+| 13 | Predicate logic, quantifiers, type guards | M09 | C |
+| 14 | Products, records, arrays, tuples | M10 | D |
+| 15 | Coproducts and discriminated unions | M11 | D |
+| 16 | Initial and terminal objects, never and unit | M12 | D |
+| 17 | Exponential objects, higher-order functions, currying | M13 | D |
+| 18 | Cartesian closed categories, evaluation, universal properties | M14 | D |
+| 19 | Isomorphisms and equivalent representations | M14 | D |
+| 20 | Structural type system and assignability | M15 | E |
+| 21 | Type inference and contextual typing | M15 | E |
+| 22 | Narrowing and control-flow analysis | M15 | E |
+| 23 | Literal types, const assertions, satisfies | M11 | D |
+| 24 | Union and intersection types | M16 | E |
+| 25 | Interfaces, type aliases, declaration merging | M16 | E |
+| 26 | Generics, constraints, defaults, inference | M17 | E |
+| 27 | Variance, function assignability, soundness limits | M18 | E |
+| 28 | keyof, typeof and indexed access | M19 | E |
+| 29 | Mapped types, modifiers, key remapping | M19 | E |
+| 30 | Conditional types | M20 | E |
+| 31 | Distributive conditional types and suppression | M20 | E |
+| 32 | infer and type extraction | M20 | E |
+| 33 | Template literal types | M20 | E |
+| 34 | Recursive types and instantiation limits | M21 | E |
+| 35 | Utility types and custom equivalents | M21 | E |
+| 36 | Branded and phantom types | M21 | E |
+| 37 | Type-level programming and type assertions | M21 | E |
+| 38 | Higher-kinded type emulation | M21 | E |
+| 39 | Advanced type transformations and compiler limits | M21 | E |
+| 40 | Semigroups | M22 | F |
+| 41 | Monoids | M22 | F |
+| 42 | Functors and functor laws | M23 | F |
+| 43 | Bifunctors | M23 | F |
+| 44 | Contravariant functors | M23 | F |
+| 45 | Natural transformations | M24 | F |
+| 46 | Applicative functors and independent validation | M25 | F |
+| 47 | Monads and dependent computation | M26 | F |
+| 48 | Kleisli categories and composition | M26 | F |
+| 49 | Comonads | M27 | F |
+| 50 | Traversable structures | M28 | F |
+| 51 | Foldable structures | M28 | F |
+| 52 | F-algebras | M29 | F |
+| 53 | Coalgebras | M29 | F |
+| 54 | Recursion schemes (cata, ana) | M29 | F |
+| 55 | Adjunctions | M30 | F |
+| 56 | Yoneda lemma and representation examples | M30 | F |
+| 57 | Profunctors | M30 | F |
+| 58 | Optics: lenses, prisms, traversals, laws | M31 | F |
+| 59 | Monad transformers and interacting effects | M32 | F |
+| 60 | Controlled natural language | M33 | G |
+| 61 | Semantic annotation | M33 | G |
+| 62 | Formal specification | M34 | G |
+| 63 | Commutative diagrams | M34 | G |
+| 64 | Universal properties | M34 | G |
+| 65 | Limits and colimits | M35 | G |
+| 66 | Pullbacks and pushouts | M35 | G |
+| 67 | Equalizers and coequalizers | M35 | G |
+| 68 | Domain invariants | M36 | G |
+| 69 | Algebraic domain modeling | M36 | G |
+| 70 | State machines and transitions | M36 | G |
+| 71 | Requirements traceability | M37 | G |
+| 72 | Specification-to-code transformations | M37 | G |
+| 73 | Functional error handling (Option, Result, Either) | M38 | H |
+| 74 | Async, Promise, cancellation, concurrency | M39 | H |
+| 75 | Functional dependency injection | M40 | H |
+| 76 | Immutability and persistent data structures | M40 | H |
+| 77 | Runtime schema validation at boundaries | M40 | H |
+| 78 | Property-based testing | M41 | H |
+| 79 | Algebraic law verification | M41 | H |
+| 80 | Object-oriented TypeScript and interoperability | M42 | H |
+| 81 | Functional software architecture, prototyping | M42 | H |
+| 82 | Functional libraries (fp-ts, Effect) | M43 | H |
+| 83 | Performance and computational complexity | M43 | H |
+| 84 | Bundling, declaration generation, packaging | M43 | H |
+| 85 | Complete software engineering projects | C01-C06, D01-D06 | I |
+
+All 85 baseline IDs are assigned. None are dropped.
+
+## 2. Delivered modules
+
+| Module | Title | Phase | Baseline | Status |
+|---|---|---|---|---|
+| M01 | Shell and files | A | 01 | authored (lesson 1.1 only) |
+| M02 | Node and reproducible installs | A | 02, 03 | stub |
+| M03 | The compiler | A | 04, 05, 06 | stub |
+| M04 | Diagnostics, tests, Git | A | 07 | stub |
+| M05 | JavaScript runtime semantics | B | additions | stub |
+| M06 | Values, types, sets | C | 08 | stub |
+| M07 | Morphisms | C | 09 | stub |
+| M08 | Identity and composition | C | 10, 11 | stub |
+| M09 | Logic and predicates | C | 12, 13 | stub |
+| M10 | Products | D | 14 | stub |
+| M11 | Sums | D | 15, 23 | stub |
+| M12 | Initial and terminal objects | D | 16 | stub |
+| M13 | Exponential objects | D | 17 | stub |
+| M14 | Universal properties and isomorphisms | D | 18, 19 | stub |
+| M15 | Structural typing, inference, narrowing | E | 20, 21, 22 | stub |
+| M16 | Unions, intersections, interfaces | E | 24, 25 | stub |
+| M17 | Generics | E | 26 | stub |
+| M18 | Variance | E | 27 | stub |
+| M19 | Keys and mapped types | E | 28, 29 | stub |
+| M20 | Conditional types | E | 30-33 | stub |
+| M21 | Recursive, utility, branded, HKT | E | 34-39 | stub |
+| M22 | Semigroups and monoids | F | 40, 41 | stub |
+| M23 | Functors | F | 42, 43, 44 | stub |
+| M24 | Natural transformations | F | 45 | stub |
+| M25 | Applicative | F | 46 | stub |
+| M26 | Monads and Kleisli | F | 47, 48 | stub |
+| M27 | Comonads | F | 49 | stub |
+| M28 | Foldable and Traversable | F | 50, 51 | stub |
+| M29 | Recursion schemes | F | 52, 53, 54 | stub |
+| M30 | Adjunctions, Yoneda, profunctors | F | 55, 56, 57 | stub |
+| M31 | Optics | F | 58 | stub |
+| M32 | Monad transformers | F | 59 | stub |
+| M33 | Controlled language and annotation | G | 60, 61 | stub |
+| M34 | Formal specification and diagrams | G | 62, 63, 64 | stub |
+| M35 | Limits, colimits, pullbacks | G | 65, 66, 67 | stub |
+| M36 | Invariants, algebraic modeling, state machines | G | 68, 69, 70 | stub |
+| M37 | Traceability and spec-to-code | G | 71, 72 | stub |
+| M38 | Functional error handling | H | 73 | stub |
+| M39 | Async and concurrency | H | 74 | stub |
+| M40 | DI, immutability, validation | H | 75, 76, 77 | stub |
+| M41 | Property tests and law verification | H | 78, 79 | stub |
+| M42 | OO interop and architecture | H | 80, 81 | stub |
+| M43 | Libraries, performance, packaging | H | 82, 83, 84 | stub |
+
+## 3. Coverage additions (spec §4, second table)
+
+| Addition | Taught in | Status |
+|---|---|---|
+| Variables, scopes, operators, equality, control flow, loops | M05 | stub |
+| Destructuring, spread, closures, rest and default parameters | M05 | stub |
+| Iterators and generators, collections | M05 | stub |
+| Dates, JSON, regex, numeric behaviour | M05 | stub |
+| Arrays and objects, references and copying | M05, M10 | stub |
+| any, unknown, void, null, undefined, never | M06, M12 | stub |
+| Optional properties, readonly, tuples, variadic tuples | M10 | stub |
+| Classes, access modifiers, abstract classes, static members | M42 | stub |
+| Decorators and version-dependent semantics | M42 | stub |
+| Namespaces, ambient declarations, declaration files | M42, M43 | stub |
+| Module augmentation, type-only imports, module resolution | M03, M16 | stub |
+| Assertions, non-null assertions, assertion functions | M15 | stub |
+| JSX and TSX | M42 | stub |
+| DOM and browser APIs, events, storage | M40 | stub |
+| Node filesystem, path and process APIs | M02 | stub |
+| Asynchronous I/O | M39 | stub |
+| CSV and JSON exchange | M40 | stub |
+| Database access concepts | M35 | stub |
+| Linting, security, error boundaries | M42 | stub |
+| Compiler-specific and legacy features, with warnings | M18, M21, M43 | stub |
+
+## 4. Reorder decisions
+
+The baseline is a coverage list, not a teaching order. These moves are deliberate; each keeps the
+rule that an assessed task uses only taught concepts.
+
+1. JavaScript runtime semantics (additions) run before baseline 08. No later concept works without
+   closures, equality and numeric behaviour.
+2. Baseline 23 (literal types) runs inside M11, before coproduct code. A discriminated union needs a
+   literal tag first.
+3. Baseline 09 and 10 run before 11. Category axioms are assessed after the learner can write and
+   compose functions.
+4. Testing tools arrive in M04 (baseline 07). Law exercises from M08 onward use them. The theory of
+   property-based testing is baseline 78, in M41.
+5. Baseline 73 deepens error handling in M38. Option and Either are introduced earlier as concrete
+   instances in M26, so capstone code is not blocked.
+6. Baseline 38 (HKT emulation) runs after 26 (generics), in M21.
+7. Baseline 66 (pullbacks) runs with SQL joins in M35, because the specification requires the
+   difference to be explicit.
+8. Baseline 19 merges with 18 in M14. Both are "two representations, one structure" arguments.
+
+## 5. Not yet done
+
+- Prose-level concept audit per lesson (spec §2, gate G04). Requires editorial review.
+- Reference matrix to official TypeScript, Node and category-theory sources with dates (§4).
+- Exercise banks, rubrics, retry variants.

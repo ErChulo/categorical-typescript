@@ -1,0 +1,168 @@
+import { Link, useParams } from 'react-router-dom';
+import {
+  COURSE_MODULES,
+  PHASE_TITLES,
+  deriveModuleStatus,
+  lessonProgress,
+} from '@ct/course-core';
+import { getLesson } from '../content/index.ts';
+import { useI18n } from '../i18n/index.tsx';
+import { useProgress } from '../state/ProgressContext.tsx';
+import { StatusBadge } from '../components/StatusBadge.tsx';
+
+export function ChapterPage() {
+  const { moduleId } = useParams();
+  const { t, lang, pick } = useI18n();
+  const { record, markLesson } = useProgress();
+
+  const module = COURSE_MODULES.find((item) => item.id === moduleId);
+
+  if (module === undefined) {
+    return (
+      <div className="stack">
+        <h1>404</h1>
+        <p>{lang === 'es' ? 'Ese módulo no existe.' : 'That module does not exist.'}</p>
+        <Link className="button" to={`/${lang}/curriculum`}>
+          {t('chapter.back')}
+        </Link>
+      </div>
+    );
+  }
+
+  const state = deriveModuleStatus(record, module, COURSE_MODULES);
+  const lessons = lessonProgress(record, module);
+  const done = new Set(record.modules[module.id]?.lessonsCompleted ?? []);
+  const authoredLessonId = module.lessons.find((lesson) => lesson.authored)?.id;
+  const content = getLesson(authoredLessonId);
+
+  return (
+    <article className="stack">
+      <nav className="breadcrumb small">
+        <Link to={`/${lang}/curriculum`}>{t('chapter.back')}</Link>
+      </nav>
+
+      <header className="page-head">
+        <p className="eyebrow">{pick(PHASE_TITLES[module.phase])}</p>
+        <h1>
+          <span className="mono muted">{module.id}</span> {pick(module.title)}
+        </h1>
+        <p className="lead">{pick(module.summary)}</p>
+        <div className="row-gap">
+          <StatusBadge state={state} />
+          <span className="small muted">
+            {t('curriculum.prerequisites')}: {module.prerequisites.join(', ') || t('curriculum.none')}
+          </span>
+          <span className="small muted">
+            {t('curriculum.baseline')}: {module.baseline.join(', ')}
+          </span>
+        </div>
+      </header>
+
+      {state === 'LOCKED' ? (
+        <p className="banner banner-warn">
+          {t('chapter.prereqLocked', { module: module.prerequisites[0] ?? '?' })}
+        </p>
+      ) : (
+        <>
+          <section className="panel">
+            <h2>{t('chapter.lessonList')}</h2>
+            <ul className="lesson-list">
+              {module.lessons.map((lesson) => {
+                const isDone = done.has(lesson.id);
+                return (
+                  <li key={lesson.id}>
+                    <span className="mono muted">{lesson.id}</span>
+                    <span className={lesson.authored ? '' : 'muted'}>{pick(lesson.title)}</span>
+                    {!lesson.authored && <span className="tag">{t('chapter.notAuthored')}</span>}
+                    {lesson.authored && isDone && <span className="tag tag-ok">{t('chapter.completed')}</span>}
+                  </li>
+                );
+              })}
+            </ul>
+            {lessons.required > 0 && (
+              <p className="small muted">
+                {lessons.done} / {lessons.required}
+              </p>
+            )}
+          </section>
+
+          {content === undefined ? (
+            <p className="banner">{t('curriculum.emptyLessons')}</p>
+          ) : (
+            <>
+              <section className="panel">
+                <h2>{pick(content.title)}</h2>
+                <h3 className="section-title">{t('chapter.objectives')}</h3>
+                <ul>
+                  {content.objectives.map((objective, index) => (
+                    <li key={index}>{pick(objective)}</li>
+                  ))}
+                </ul>
+              </section>
+
+              {content.sections.map((section, sectionIndex) => (
+                <section className="panel prose" key={sectionIndex}>
+                  <h2>{pick(section.heading)}</h2>
+                  {section.paragraphs.map((paragraph, index) => (
+                    <p key={index}>{pick(paragraph)}</p>
+                  ))}
+                </section>
+              ))}
+
+              <section className="panel">
+                <h2>{t('chapter.example')}</h2>
+                <p>{pick(content.example.intro)}</p>
+                <p className="banner small">{t('chapter.terminalNote')}</p>
+                <ol className="steps">
+                  {content.example.steps.map((step, index) => (
+                    <li key={index}>
+                      <pre className="code-block">
+                        <code>{step.command}</code>
+                      </pre>
+                      <p className="small muted">{pick(step.comment)}</p>
+                    </li>
+                  ))}
+                </ol>
+                <ul>
+                  {content.example.notes.map((note, index) => (
+                    <li key={index}>{pick(note)}</li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="panel">
+                <h2>{t('chapter.practice')}</h2>
+                <ol className="practice">
+                  {content.practice.map((item, index) => (
+                    <li key={index}>
+                      <p>{pick(item.question)}</p>
+                      <details>
+                        <summary>{t('chapter.showAnswer')}</summary>
+                        <p className="muted">{pick(item.answer)}</p>
+                      </details>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+
+              <section className="panel panel-action">
+                <p className="small muted">{t('chapter.fiction')}</p>
+                {done.has(content.id) ? (
+                  <p className="done-line">✓ {t('chapter.completed')}</p>
+                ) : (
+                  <button
+                    type="button"
+                    className="button"
+                    onClick={() => markLesson(module.id, content.id)}
+                  >
+                    {t('chapter.complete')}
+                  </button>
+                )}
+              </section>
+            </>
+          )}
+        </>
+      )}
+    </article>
+  );
+}

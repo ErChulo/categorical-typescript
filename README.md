@@ -1,1 +1,48 @@
+# Categorical TypeScript
 
+*From Natural Language to Executable Code through Category Theory*
+*Del lenguaje natural al código ejecutable mediante la teoría de categorías*
+
+A bilingual (English / Spanish) static web application. It teaches TypeScript, functional
+programming, type theory and applied category theory. The learner starts at the terminal and
+finishes with a working actuarial software project.
+
+## Status
+
+**P0 + P1 only.** This repository holds the baseline documents and the application shell with
+bilingual routing, persistence and the curriculum graph. Course content for every module is not
+written yet. Module 01 is the only authored chapter, and it is a vertical slice, not a finished
+course.
+
+## Requirements
+
+- Node.js 22.11 or newer (tested with Node 24.22.1)
+- npm 11 (tested with npm 11.19.1)
+
+## Commands
+
+```bash
+npm install            # install from the lockfile
+npm run dev            # start the dev server on http://localhost:3000
+npm run typecheck      # type-check the core package and the web app
+npm test               # run the core unit tests
+npm run validate:content   # validate the curriculum graph
+npm run build          # hosted static build -> apps/web/dist
+npm run build:offline  # single self-contained HTML file -> apps/web/dist-offline
+```
+
+## Layout
+
+```
+apps/web/                 # React UI, routing, storage adapters
+packages/course-core/     # pure curriculum data, progress rules, schema validation
+curriculum/               # authored lesson content (module 01 so far)
+docs/                     # requirements, architecture, ADRs, coverage, open items
+```
+
+## Limits of this build
+
+- Progress is stored in `localStorage`. The IndexedDB adapter is not written yet (OI-002).
+- The TypeScript laboratory, grading engine and requirements workbench do not exist yet.
+- Module 01 has one authored lesson (1.1). Lessons 1.2 to 1.6 are listed and marked as not authored.
+- All domain content is fictional. This is an educational product, not a certified actuarial system.

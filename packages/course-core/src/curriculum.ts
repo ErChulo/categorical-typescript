@@ -1,0 +1,619 @@
+/**
+ * Curriculum graph data. Pure data, no browser imports, no clock reads.
+ *
+ * Source: docs/CURRICULUM-COVERAGE.md (crosswalk of the 85 baseline modules).
+ * Prerequisites are a straight chain for now: module N needs module N-1.
+ * Later content may add cross-links when an exercise needs one, and
+ * validateCurriculum rejects a cycle.
+ */
+
+export type PhaseId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+
+export type DomainId =
+  | 'tooling'
+  | 'mathematics'
+  | 'types'
+  | 'category-theory'
+  | 'requirements'
+  | 'production'
+  | 'pensions'
+  | 'insurance'
+  | 'finance'
+  | 'accounting'
+  | 'statistics'
+  | 'databases'
+  | 'physics';
+
+export interface LocalizedText {
+  readonly en: string;
+  readonly es: string;
+}
+
+export interface LessonRef {
+  readonly id: string;
+  readonly title: LocalizedText;
+  /** True when the lesson body exists in apps/web/src/content. */
+  readonly authored: boolean;
+}
+
+export interface CourseModule {
+  readonly id: string;
+  readonly phase: PhaseId;
+  /** Baseline module numbers from the owner specification, §4. */
+  readonly baseline: readonly string[];
+  readonly prerequisites: readonly string[];
+  readonly title: LocalizedText;
+  readonly summary: LocalizedText;
+  readonly domain: DomainId;
+  readonly lessons: readonly LessonRef[];
+}
+
+export interface Capstone {
+  readonly id: string;
+  readonly title: LocalizedText;
+  readonly domain: DomainId;
+  readonly required: boolean;
+  /** Baseline module numbers this capstone completes. Baseline 85 lives here. */
+  readonly baseline: readonly string[];
+}
+
+export const PHASE_TITLES: Readonly<Record<PhaseId, LocalizedText>> = {
+  A: { en: 'Phase A: Toolchain', es: 'Fase A: Herramientas' },
+  B: { en: 'Phase B: Language substrate', es: 'Fase B: Base del lenguaje' },
+  C: { en: 'Phase C: Sets, functions, logic', es: 'Fase C: Conjuntos, funciones, lógica' },
+  D: { en: 'Phase D: Data shapes', es: 'Fase D: Formas de datos' },
+  E: { en: 'Phase E: Type engineering', es: 'Fase E: Ingeniería de tipos' },
+  F: { en: 'Phase F: Categorical programming', es: 'Fase F: Programación categórica' },
+  G: { en: 'Phase G: Formal requirements', es: 'Fase G: Requisitos formales' },
+  H: { en: 'Phase H: Production engineering', es: 'Fase H: Ingeniería de producción' },
+};
+
+type ModuleSeed = {
+  id: string;
+  phase: PhaseId;
+  baseline: string[];
+  title: LocalizedText;
+  summary: LocalizedText;
+  domain: DomainId;
+  lessons?: LessonRef[];
+};
+
+const moduleSeeds: readonly ModuleSeed[] = [
+  {
+    id: 'M01',
+    phase: 'A',
+    baseline: ['01'],
+    domain: 'tooling',
+    title: { en: 'Shell and files', es: 'Terminal y archivos' },
+    summary: {
+      en: 'Paths, files, pipes, exit status and environment variables. Learn to read a command before you run it.',
+      es: 'Rutas, archivos, tuberías, código de salida y variables de entorno. Aprende a leer un comando antes de ejecutarlo.',
+    },
+    lessons: [
+      {
+        id: 'M01.L1',
+        authored: true,
+        title: { en: 'Prompt, paths and safe commands', es: 'Símbolo del sistema, rutas y comandos seguros' },
+      },
+      {
+        id: 'M01.L2',
+        authored: false,
+        title: { en: 'Files and folders', es: 'Archivos y carpetas' },
+      },
+      {
+        id: 'M01.L3',
+        authored: false,
+        title: { en: 'Pipes, redirection and exit status', es: 'Tuberías, redirección y código de salida' },
+      },
+      {
+        id: 'M01.L4',
+        authored: false,
+        title: { en: 'Environment variables and PATH', es: 'Variables de entorno y PATH' },
+      },
+      {
+        id: 'M01.L5',
+        authored: false,
+        title: { en: 'Bash and PowerShell side by side', es: 'Bash y PowerShell lado a lado' },
+      },
+      {
+        id: 'M01.L6',
+        authored: false,
+        title: { en: 'Simulated terminal versus real execution', es: 'Terminal simulado frente a ejecución real' },
+      },
+    ],
+  },
+  {
+    id: 'M02',
+    phase: 'A',
+    baseline: ['02', '03'],
+    domain: 'tooling',
+    title: { en: 'Node and reproducible installs', es: 'Node e instalaciones reproducibles' },
+    summary: {
+      en: 'Node, npm, package.json, scripts, lockfiles and a project skeleton that another machine can rebuild.',
+      es: 'Node, npm, package.json, scripts, archivos de bloqueo y un esqueleto de proyecto que otra máquina puede reconstruir.',
+    },
+  },
+  {
+    id: 'M03',
+    phase: 'A',
+    baseline: ['04', '05', '06'],
+    domain: 'tooling',
+    title: { en: 'The compiler', es: 'El compilador' },
+    summary: {
+      en: 'tsconfig options, strictness, compile versus transpile, source maps, and ES modules against CommonJS.',
+      es: 'Opciones de tsconfig, rigor, compilar frente a transpilar, mapas de código y módulos ES frente a CommonJS.',
+    },
+  },
+  {
+    id: 'M04',
+    phase: 'A',
+    baseline: ['07'],
+    domain: 'tooling',
+    title: { en: 'Diagnostics, tests, Git', es: 'Diagnóstico, pruebas, Git' },
+    summary: {
+      en: 'Read compiler errors, debug a running program, write the first test, and keep small Git commits.',
+      es: 'Lee errores del compilador, depura un programa en ejecución, escribe la primera prueba y mantiene commits pequeños en Git.',
+    },
+  },
+  {
+    id: 'M05',
+    phase: 'B',
+    baseline: ['additions: JavaScript runtime'],
+    domain: 'tooling',
+    title: { en: 'JavaScript runtime semantics', es: 'Semántica del tiempo de ejecución de JavaScript' },
+    summary: {
+      en: 'Equality, coercion, NaN, scopes, closures, iterators, dates, JSON and numeric limits. Money and periods, done correctly.',
+      es: 'Igualdad, coerción, NaN, ámbitos, clausuras, iteradores, fechas, JSON y límites numéricos. Dinero y periodos, bien hechos.',
+    },
+  },
+  {
+    id: 'M06',
+    phase: 'C',
+    baseline: ['08'],
+    domain: 'mathematics',
+    title: { en: 'Values, types, sets', es: 'Valores, tipos, conjuntos' },
+    summary: {
+      en: 'A type is a set of values. unknown, any, void and never sit at the edges of that idea.',
+      es: 'Un tipo es un conjunto de valores. unknown, any, void y never están en los bordes de esa idea.',
+    },
+  },
+  {
+    id: 'M07',
+    phase: 'C',
+    baseline: ['09'],
+    domain: 'mathematics',
+    title: { en: 'Morphisms', es: 'Morfismos' },
+    summary: {
+      en: 'A typed function is an arrow from a domain to a codomain. The signature is a contract.',
+      es: 'Una función tipada es una flecha de un dominio a un codominio. La firma es un contrato.',
+    },
+  },
+  {
+    id: 'M08',
+    phase: 'C',
+    baseline: ['10', '11'],
+    domain: 'category-theory',
+    title: { en: 'Identity and composition', es: 'Identidad y composición' },
+    summary: {
+      en: 'Identity, composition, associativity and unit laws, with tests that fail when a law breaks.',
+      es: 'Identidad, composición, asociatividad y leyes de unidad, con pruebas que fallan cuando una ley se rompe.',
+    },
+  },
+  {
+    id: 'M09',
+    phase: 'C',
+    baseline: ['12', '13'],
+    domain: 'mathematics',
+    title: { en: 'Logic and predicates', es: 'Lógica y predicados' },
+    summary: {
+      en: 'Truth tables, De Morgan, quantifiers over finite data, and type guards as logic in the type system.',
+      es: 'Tablas de verdad, De Morgan, cuantificadores sobre datos finitos y guardas de tipo como lógica en el sistema de tipos.',
+    },
+  },
+  {
+    id: 'M10',
+    phase: 'D',
+    baseline: ['14'],
+    domain: 'types',
+    title: { en: 'Products', es: 'Productos' },
+    summary: {
+      en: 'Records, tuples and arrays as products, with projections and a JSON round trip.',
+      es: 'Registros, tuplas y arreglos como productos, con proyecciones y un viaje de ida y vuelta por JSON.',
+    },
+  },
+  {
+    id: 'M11',
+    phase: 'D',
+    baseline: ['15', '23'],
+    domain: 'types',
+    title: { en: 'Sums', es: 'Sumas' },
+    summary: {
+      en: 'Literal types first, then discriminated unions, exhaustiveness and parse-don\u2019t-validate.',
+      es: 'Primero tipos literales, luego uniones discriminadas, exhaustividad y validar-al-construir.',
+    },
+  },
+  {
+    id: 'M12',
+    phase: 'D',
+    baseline: ['16'],
+    domain: 'types',
+    title: { en: 'Initial and terminal objects', es: 'Objetos inicial y terminal' },
+    summary: {
+      en: 'Unit as terminal, never as initial, and the difference between a type and a runtime event.',
+      es: 'Unit como terminal, never como inicial y la diferencia entre un tipo y un evento en ejecución.',
+    },
+  },
+  {
+    id: 'M13',
+    phase: 'D',
+    baseline: ['17'],
+    domain: 'types',
+    title: { en: 'Exponential objects', es: 'Objetos exponenciales' },
+    summary: {
+      en: 'A function type is an exponential. Currying and partial application make that visible.',
+      es: 'Un tipo de función es un exponencial. El currying y la aplicación parcial lo hacen visible.',
+    },
+  },
+  {
+    id: 'M14',
+    phase: 'D',
+    baseline: ['18', '19'],
+    domain: 'category-theory',
+    title: { en: 'Universal properties and isomorphisms', es: 'Propiedades universales e isomorfismos' },
+    summary: {
+      en: 'Existence and uniqueness stated precisely, then used to prove two representations are the same.',
+      es: 'Existencia y unicidad dichas con precisión, y luego usadas para probar que dos representaciones son la misma.',
+    },
+  },
+  {
+    id: 'M15',
+    phase: 'E',
+    baseline: ['20', '21', '22'],
+    domain: 'types',
+    title: { en: 'Structural typing, inference, narrowing', es: 'Tipado estructural, inferencia, estrechamiento' },
+    summary: {
+      en: 'Why assignment compiles, how inference fills gaps, and how control flow narrows a union.',
+      es: 'Por qué compila una asignación, cómo la inferencia llena huecos y cómo el flujo de control estrecha una unión.',
+    },
+  },
+  {
+    id: 'M16',
+    phase: 'E',
+    baseline: ['24', '25'],
+    domain: 'types',
+    title: { en: 'Unions, intersections, interfaces', es: 'Uniones, intersecciones, interfaces' },
+    summary: {
+      en: 'The algebra of union and intersection, and how interfaces and aliases differ in practice.',
+      es: 'El álgebra de la unión y la intersección, y en qué se diferencian interfaces y alias en la práctica.',
+    },
+  },
+  {
+    id: 'M17',
+    phase: 'E',
+    baseline: ['26'],
+    domain: 'types',
+    title: { en: 'Generics', es: 'Genéricos' },
+    summary: {
+      en: 'Type parameters, constraints, defaults and inference sites. Reuse without leaking any.',
+      es: 'Parámetros de tipo, restricciones, valores por defecto y sitios de inferencia. Reutiliza sin filtrar any.',
+    },
+  },
+  {
+    id: 'M18',
+    phase: 'E',
+    baseline: ['27'],
+    domain: 'types',
+    title: { en: 'Variance', es: 'Varianza' },
+    summary: {
+      en: 'Covariance, contravariance, invariance, and the soundness holes TypeScript accepts.',
+      es: 'Covarianza, contravarianza, invarianza y los huecos de solidez que TypeScript acepta.',
+    },
+  },
+  {
+    id: 'M19',
+    phase: 'E',
+    baseline: ['28', '29'],
+    domain: 'types',
+    title: { en: 'Keys and mapped types', es: 'Claves y tipos mapeados' },
+    summary: {
+      en: 'keyof, typeof, indexed access and mapped types turn a shape into another shape without repetition.',
+      es: 'keyof, typeof, acceso por índice y tipos mapeados convierten una forma en otra sin repetición.',
+    },
+  },
+  {
+    id: 'M20',
+    phase: 'E',
+    baseline: ['30', '31', '32', '33'],
+    domain: 'types',
+    title: { en: 'Conditional types', es: 'Tipos condicionales' },
+    summary: {
+      en: 'Conditional types, distribution, infer, and template literal types for names that must agree.',
+      es: 'Tipos condicionales, distribución, infer y tipos literales de plantilla para nombres que deben coincidir.',
+    },
+  },
+  {
+    id: 'M21',
+    phase: 'E',
+    baseline: ['34', '35', '36', '37', '38', '39'],
+    domain: 'types',
+    title: { en: 'Recursive, utility, branded, HKT', es: 'Recursivos, utilidad, marcados, HKT' },
+    summary: {
+      en: 'Recursive types and their limits, utility types, branded types, type-level tests, and emulated HKT.',
+      es: 'Tipos recursivos y sus límites, tipos de utilidad, tipos marcados, pruebas a nivel de tipo y HKT emulados.',
+    },
+  },
+  {
+    id: 'M22',
+    phase: 'F',
+    baseline: ['40', '41'],
+    domain: 'category-theory',
+    title: { en: 'Semigroups and monoids', es: 'Semigrupos y monoides' },
+    summary: {
+      en: 'One law at a time. Associativity, identity, and folding a list into one value.',
+      es: 'Una ley a la vez. Asociatividad, identidad y plegar una lista en un valor.',
+    },
+  },
+  {
+    id: 'M23',
+    phase: 'F',
+    baseline: ['42', '43', '44'],
+    domain: 'category-theory',
+    title: { en: 'Functors', es: 'Funtores' },
+    summary: {
+      en: 'Map over a context, check the two functor laws, and see bifunctors and contravariant functors.',
+      es: 'Mapea sobre un contexto, verifica las dos leyes de funtor y conoce bifuntores y funtores contravariantes.',
+    },
+  },
+  {
+    id: 'M24',
+    phase: 'F',
+    baseline: ['45'],
+    domain: 'category-theory',
+    title: { en: 'Natural transformations', es: 'Transformaciones naturales' },
+    summary: {
+      en: 'A function that works for every type parameter, and the square that must commute.',
+      es: 'Una función que sirve para todo parámetro de tipo y el cuadrado que debe conmutar.',
+    },
+  },
+  {
+    id: 'M25',
+    phase: 'F',
+    baseline: ['46'],
+    domain: 'category-theory',
+    title: { en: 'Applicative', es: 'Aplicativo' },
+    summary: {
+      en: 'Combine independent computations and collect every error instead of stopping at the first.',
+      es: 'Combina cálculos independientes y recoge todos los errores en vez de parar en el primero.',
+    },
+  },
+  {
+    id: 'M26',
+    phase: 'F',
+    baseline: ['47', '48'],
+    domain: 'category-theory',
+    title: { en: 'Monads and Kleisli', es: 'Mónadas y Kleisli' },
+    summary: {
+      en: 'Sequencing that depends on a value, three laws, and composition of effectful arrows.',
+      es: 'Secuenciar según un valor, tres leyes y composición de flechas con efecto.',
+    },
+  },
+  {
+    id: 'M27',
+    phase: 'F',
+    baseline: ['49'],
+    domain: 'category-theory',
+    title: { en: 'Comonads', es: 'Comónadas' },
+    summary: {
+      en: 'The dual picture: a value with context. Useful for audit and period control, rare elsewhere.',
+      es: 'La imagen dual: un valor con contexto. Útil para auditoría y control de periodos, raro en otros sitios.',
+    },
+  },
+  {
+    id: 'M28',
+    phase: 'F',
+    baseline: ['50', '51'],
+    domain: 'category-theory',
+    title: { en: 'Foldable and Traversable', es: 'Plegables y Recorribles' },
+    summary: {
+      en: 'Reduce to one value, or walk a structure while effects happen in a known order.',
+      es: 'Reduce a un valor, o recorre una estructura mientras los efectos ocurren en un orden conocido.',
+    },
+  },
+  {
+    id: 'M29',
+    phase: 'F',
+    baseline: ['52', '53', '54'],
+    domain: 'category-theory',
+    title: { en: 'Recursion schemes', es: 'Esquemas de recursión' },
+    summary: {
+      en: 'F-algebras, catamorphisms, coalgebras and anamorphisms, and when plain recursion is better.',
+      es: 'F-álgebras, catamorfismos, coálgebras y anamorfismos, y cuándo la recursión simple es mejor.',
+    },
+  },
+  {
+    id: 'M30',
+    phase: 'F',
+    baseline: ['55', '56', '57'],
+    domain: 'category-theory',
+    title: { en: 'Adjunctions, Yoneda, profunctors', es: 'Adjunciones, Yoneda, profuntores' },
+    summary: {
+      en: 'The three ideas that explain why a refactor is safe, kept short and tied to code.',
+      es: 'Las tres ideas que explican por qué una refactorización es segura, breves y ligadas al código.',
+    },
+  },
+  {
+    id: 'M31',
+    phase: 'F',
+    baseline: ['58'],
+    domain: 'category-theory',
+    title: { en: 'Optics', es: 'Ópticas' },
+    summary: {
+      en: 'Lenses, prisms and traversals: read and update deep data without mutation.',
+      es: 'Lentes, prismas y recorridos: lee y actualiza datos profundos sin mutación.',
+    },
+  },
+  {
+    id: 'M32',
+    phase: 'F',
+    baseline: ['59'],
+    domain: 'category-theory',
+    title: { en: 'Monad transformers', es: 'Transformadores de mónadas' },
+    summary: {
+      en: 'Stack effects, lift between layers, and see why the stack order changes behaviour.',
+      es: 'Apila efectos, eleva entre capas y observa por qué el orden de la pila cambia el comportamiento.',
+    },
+  },
+  {
+    id: 'M33',
+    phase: 'G',
+    baseline: ['60', '61'],
+    domain: 'requirements',
+    title: { en: 'Controlled language and annotation', es: 'Lenguaje controlado y anotación' },
+    summary: {
+      en: 'Rewrite a business rule so it has one reading, then tag entities, conditions and ambiguity.',
+      es: 'Reescribe una regla de negocio para que tenga una sola lectura y marca entidades, condiciones y ambigüedad.',
+    },
+  },
+  {
+    id: 'M34',
+    phase: 'G',
+    baseline: ['62', '63', '64'],
+    domain: 'requirements',
+    title: { en: 'Specification and diagrams', es: 'Especificación y diagramas' },
+    summary: {
+      en: 'Predicates and axioms, then a commutative diagram with stated assumptions and honest status.',
+      es: 'Predicados y axiomas, luego un diagrama conmutativo con supuestos declarados y estado honesto.',
+    },
+  },
+  {
+    id: 'M35',
+    phase: 'G',
+    baseline: ['65', '66', '67'],
+    domain: 'databases',
+    title: { en: 'Limits, colimits, pullbacks', es: 'Límites, colímites, retrocesos' },
+    summary: {
+      en: 'Pullback against SQL join, with duplicate rows, nulls and bag semantics made explicit.',
+      es: 'El retroceso frente al join de SQL, con filas duplicadas, nulos y semántica de bolsa explícitos.',
+    },
+  },
+  {
+    id: 'M36',
+    phase: 'G',
+    baseline: ['68', '69', '70'],
+    domain: 'requirements',
+    title: { en: 'Invariants, algebraic modeling, state machines', es: 'Invariantes, modelado algebraico, máquinas de estado' },
+    summary: {
+      en: 'Make illegal states unrepresentable, and write the invariants as tests, not comments.',
+      es: 'Haz los estados ilegales irrepresentables y escribe los invariantes como pruebas, no como comentarios.',
+    },
+  },
+  {
+    id: 'M37',
+    phase: 'G',
+    baseline: ['71', '72'],
+    domain: 'requirements',
+    title: { en: 'Traceability and spec-to-code', es: 'Trazabilidad y especificación a código' },
+    summary: {
+      en: 'Requirement ID to type to function to test, with stale links marked instead of ignored.',
+      es: 'Del identificador de requisito al tipo, la función y la prueba, marcando enlaces obsoletos en vez de ignorarlos.',
+    },
+  },
+  {
+    id: 'M38',
+    phase: 'H',
+    baseline: ['73'],
+    domain: 'production',
+    title: { en: 'Functional error handling', es: 'Manejo funcional de errores' },
+    summary: {
+      en: 'Option, Result, Either, an error taxonomy, and unknown at the boundary.',
+      es: 'Option, Result, Either, una taxonomía de errores y unknown en la frontera.',
+    },
+  },
+  {
+    id: 'M39',
+    phase: 'H',
+    baseline: ['74'],
+    domain: 'production',
+    title: { en: 'Async and concurrency', es: 'Asincronía y concurrencia' },
+    summary: {
+      en: 'The event loop, Promise semantics, cancellation with AbortSignal, and bounded concurrency.',
+      es: 'El bucle de eventos, la semántica de Promise, la cancelación con AbortSignal y la concurrencia acotada.',
+    },
+  },
+  {
+    id: 'M40',
+    phase: 'H',
+    baseline: ['75', '76', '77'],
+    domain: 'production',
+    title: { en: 'DI, immutability, validation', es: 'Inyección, inmutabilidad, validación' },
+    summary: {
+      en: 'Ports and adapters, persistent structures, and schema checks at every external boundary.',
+      es: 'Puertos y adaptadores, estructuras persistentes y validación de esquema en cada frontera externa.',
+    },
+  },
+  {
+    id: 'M41',
+    phase: 'H',
+    baseline: ['78', '79'],
+    domain: 'production',
+    title: { en: 'Property tests and law verification', es: 'Pruebas de propiedades y verificación de leyes' },
+    summary: {
+      en: 'Generators, shrinking, independent oracles, and seeds that make a failure reproducible.',
+      es: 'Generadores, reducción, oráculos independientes y semillas que hacen reproducible un fallo.',
+    },
+  },
+  {
+    id: 'M42',
+    phase: 'H',
+    baseline: ['80', '81'],
+    domain: 'production',
+    title: { en: 'OO interop and architecture', es: 'Interoperabilidad OO y arquitectura' },
+    summary: {
+      en: 'Classes and decorators where they help, a functional core inside an imperative shell.',
+      es: 'Clases y decoradores donde ayudan, un núcleo funcional dentro de una cáscara imperativa.',
+    },
+  },
+  {
+    id: 'M43',
+    phase: 'H',
+    baseline: ['82', '83', '84'],
+    domain: 'production',
+    title: { en: 'Libraries, performance, packaging', es: 'Bibliotecas, rendimiento, empaquetado' },
+    summary: {
+      en: 'fp-ts and Effect as separate choices, complexity measurement, and shipping a typed package.',
+      es: 'fp-ts y Effect como opciones separadas, medición de complejidad y publicación de un paquete tipado.',
+    },
+  },
+];
+
+/** Prerequisites form a chain: module N needs module N-1. */
+export const COURSE_MODULES: readonly CourseModule[] = moduleSeeds.map((seed, index) => {
+  const previous = index === 0 ? undefined : moduleSeeds[index - 1];
+  return {
+    id: seed.id,
+    phase: seed.phase,
+    baseline: seed.baseline,
+    prerequisites: previous === undefined ? [] : [previous.id],
+    title: seed.title,
+    summary: seed.summary,
+    domain: seed.domain,
+    lessons: seed.lessons ?? [],
+  };
+});
+
+export const CAPSTONES: readonly Capstone[] = [
+  { id: 'C01', title: { en: 'Pension eligibility and vesting engine', es: 'Motor de elegibilidad y consolidación de pensión' }, domain: 'pensions', required: true, baseline: ['85'] },
+  { id: 'C02', title: { en: 'Actuarial equivalence library', es: 'Biblioteca de equivalencia actuarial' }, domain: 'pensions', required: true, baseline: [] },
+  { id: 'C03', title: { en: 'Participant data validation and reconciliation', es: 'Validación y conciliación de datos de participantes' }, domain: 'pensions', required: true, baseline: [] },
+  { id: 'C04', title: { en: 'DB pension valuation engine', es: 'Motor de valoración de pensión de beneficio definido' }, domain: 'pensions', required: true, baseline: [] },
+  { id: 'C05', title: { en: 'Configurable business-rule engine', es: 'Motor configurable de reglas de negocio' }, domain: 'pensions', required: true, baseline: [] },
+  { id: 'C06', title: { en: 'Complete offline actuarial SPA', es: 'Aplicación actuarial sin conexión' }, domain: 'pensions', required: true, baseline: [] },
+  { id: 'D01', title: { en: 'Claims and reserve pipeline', es: 'Flujo de siniestros y reservas' }, domain: 'insurance', required: false, baseline: [] },
+  { id: 'D02', title: { en: 'Bond cash-flow and duration engine', es: 'Motor de flujos de bonos y duración' }, domain: 'finance', required: false, baseline: [] },
+  { id: 'D03', title: { en: 'Double-entry ledger balancing', es: 'Cuadre de libro diario por partida doble' }, domain: 'accounting', required: false, baseline: [] },
+  { id: 'D04', title: { en: 'Seeded simulation and regression', es: 'Simulación con semilla y regresión' }, domain: 'statistics', required: false, baseline: [] },
+  { id: 'D05', title: { en: 'Relational integrity engine', es: 'Motor de integridad relacional' }, domain: 'databases', required: false, baseline: [] },
+  { id: 'D06', title: { en: 'Dimensional mechanics and thermodynamics', es: 'Mecánica dimensional y termodinámica' }, domain: 'physics', required: false, baseline: [] },
+];
+
+export const COURSE_REVISION = '2026.1';
