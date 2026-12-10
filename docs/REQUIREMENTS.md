@@ -7,8 +7,9 @@ Each requirement below has a stable ID, a spec section, a check and a status. St
 `MET` (observed in this tree, with evidence), `PARTIAL`, `NOT STARTED`, `BLOCKED`.
 
 Amendments take precedence over SPEC-v1 where they conflict: AMD-001 (revision 1.1, gate G21),
-AMD-002 (revision 1.0, gate G22) and AMD-003 (revision 1.0, gate G23), all in `docs/amendments/`.
-Sections I, J and K below track them. Gate evidence is in `docs/ACCEPTANCE-GATES.md`.
+AMD-002 (revision 1.0, gate G22), AMD-003 (revision 1.0, gate G23), AMD-004 (revision 1.0, gate
+G24) and AMD-005 (revision 1.0, gate G25), all in `docs/amendments/`. Sections I, J, K, L and M
+below track them. Gate evidence is in `docs/ACCEPTANCE-GATES.md`.
 
 ## A. Product and scope
 
@@ -154,3 +155,40 @@ Source: `docs/amendments/AMD-003.md`.
 | R-K08 | Compiler and execution tests pass under the pinned TypeScript version | §4, G23.08 | NOT STARTED |
 | R-K09 | Both languages carry equivalent content, provenance and assessment | §3, G23.09 | NOT STARTED |
 | R-K10 | Prerequisite and grading regression tests pass; mechanics come before dependent application | §4, G23.10 | PARTIAL: prerequisite and grading tests pass; no published exercise order to check yet |
+
+## L. Visual-first modeling (AMD-004, gate G24)
+
+Source: `docs/amendments/AMD-004.md`.
+
+| ID | Requirement | Spec | Status |
+|---|---|---|---|
+| R-L01 | The first module carries a graded visual modeling exercise and a worked specification-to-code example at its prerequisite level | §2, §3, G24.01 | NOT STARTED: lessons 1.1 and 1.2 carry no diagram, and module 01 teaches the shell only |
+| R-L02 | A coverage matrix maps every required visual technique to lessons, prerequisites, exercises and tests | §3, G24.02 | NOT STARTED: `docs/CURRICULUM-COVERAGE.md` maps modules, not visual techniques |
+| R-L03 | Graph, category and string-diagram semantics pass positive and negative fixtures: incompatible ports, unauthorised crossings, implicit merges | §4, G24.03 | NOT STARTED: no diagram model exists |
+| R-L04 | Visual construction, editing, keyboard control and an accessible text alternative pass browser tests | §5, G24.04 | NOT STARTED: the workbench has the requirement and annotation stages only (R-G02) |
+| R-L05 | Supported IR-to-TypeScript transformations compile with the pinned compiler and pass behaviour tests; unsupported cases fail explicitly | §6, G24.05 | NOT STARTED: no compiler in the browser (OI-006), no IR |
+| R-L06 | Traceability runs from requirement to diagram to code to test in executable end-to-end fixtures | §2, §5, G24.06 | NOT STARTED: an annotation is marked stale when its term disappears, but no diagram, code or test link exists |
+| R-L07 | Grading accepts supported equivalent layouts and rejects semantic defects; indeterminate equivalence is reported as indeterminate | §7, G24.07 | NOT STARTED: grading covers five written parts, not diagram structure |
+| R-L08 | Each of the seven approved domains has a verified end-to-end example with provenance and explicit assumptions | §8, G24.08 | NOT STARTED |
+| R-L09 | English and Spanish lessons, labels, feedback and assessments have semantic parity | §3, §7, G24.09 | NOT STARTED: no visual label or feedback exists in either language |
+| R-L10 | The offline build passes visual editing, grading, code generation, persistence and export with the network off and without Workers or WebAssembly | §6, G24.10 | NOT STARTED |
+| R-L11 | Diagram JSON export and import keep semantics, stable ids and traceability; malformed input and migration cases are tested | §5, §6, G24.11 | NOT STARTED: progress export and import exist, diagram JSON does not |
+| R-L12 | Mathematical and TypeScript claims cite inspectable authorities; a test is never presented as a proof | §4, G24.12 | NOT STARTED: the manifest holds no category theory or TypeScript record (R-J01) |
+| R-L13 | Existing curriculum, mastery gating, version management and release regression tests pass without weakening an earlier gate | §10, G24.13 | PARTIAL: the four checks pass at 59d3491; the diagram, editor and browser suites do not exist |
+| R-L14 | An independent audit verifies the work against AMD-004 with commit, commands, exit codes, results and limits | §10, G24.14 | NOT STARTED |
+
+## M. Syntax highlighting (AMD-005, gate G25)
+
+Source: `docs/amendments/AMD-005.md`. D01 to D04 of revision 1.0 fixed the engine, the JSONC
+approach, the exercise editor and the lesson schema; see ADR 0011 and ADR 0012.
+
+| ID | Requirement | Spec | Status |
+|---|---|---|---|
+| R-M01 | TypeScript, JavaScript, Bash, PowerShell, JSON and JSONC use their own grammar | §2.1, §2.3, G25.01 | NOT STARTED: a lesson step is `{ command, comment }` with no language id, and nothing highlights |
+| R-M02 | Every other language taught in the curriculum has an applicable grammar | §2.1, G25.02 | NOT STARTED: no language inventory exists yet |
+| R-M03 | Every code surface and exercise editor highlights, including lessons, solutions, generated code and documents in the app | §2.2, G25.03 | NOT STARTED: code renders as plain text in `WorkedExample.tsx`; the app has no editor |
+| R-M04 | Dark and light themes stay readable, and the code text does not change when the theme changes | §2.5, G25.04 | NOT STARTED: both themes have code colours, but no token colours |
+| R-M05 | English and Spanish behave the same; keywords and commands are never translated | §2.7, G25.05 | NOT STARTED: no highlight label or surface exists |
+| R-M06 | Copy and export keep the original executable text, whitespace and line breaks | §2.6, G25.06 | PARTIAL: the copy button reads the stored command, so the bytes are exact; no export test covers code |
+| R-M07 | Offline browser tests pass with network, Web Workers and WebAssembly disabled | §2.8, G25.07 | NOT STARTED |
+| R-M08 | Existing curriculum, editor, grading and diagram-workbench regression tests pass | §4, G25.08 | NOT STARTED: no editor or workbench test exists |

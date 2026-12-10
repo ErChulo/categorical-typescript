@@ -7,9 +7,9 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-001 | Verbatim owner specification is not in `docs/spec/` yet | Gate G20 needs a versioned copy; requirement IDs cite it | Owner to drop the file in; hash goes in `docs/REQUIREMENTS.md` |
 | OI-003 | Content for modules 02 to 43 and the 12 capstones | Gate G03 needs no placeholders | Chapter template review (OI-004); provenance pipeline (OI-019) |
 | OI-004 | Chapter template is applied to two lessons only | Every later chapter copies it; a defect multiplies | Editorial review; content now checked by schema v1 |
-| OI-006 | TypeScript laboratory, compiler diagnostics in the browser | Gates G09, G10; G22.06, G22.07 and G23.08 need it | Bundle-size measurement |
+| OI-006 | TypeScript laboratory, compiler diagnostics in the browser | Gates G09, G10; G22.06, G22.07, G23.08, G24.05 and G24.10 need it. AMD-004 places it before the generation phase, with a fallback when Workers and WebAssembly are missing | Bundle-size measurement, then the compiler in the browser |
 | OI-007 | Execution sandbox and threat model | Gates G15 | iframe vs Worker prototype |
-| OI-008 | Diagram engine and categorical editor | Gate G08 | Typed IR design |
+| OI-008 | Canonical diagram IR and visual workbench | Gates G08, G24.03, G24.04 and G24.11; the workbench has the requirement and annotation stages only | ADR 0008 and ADR 0009; the IR comes before any editor |
 | OI-009 | Requirements workbench covers two of seven stages | Gate G13; predicates, model, types, code, tests, prompt generation and import are missing | IR from OI-008 |
 | OI-010 | Contrast and screen-reader audit | Gate G18 | — |
 | OI-012 | Audit handoff `docs/AUDIT-HANDOFF.md` | Gate G20 | Nothing to hand off until more exists |
@@ -22,6 +22,11 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-027 | A stored progress record that fails its schema is written over by the next save | The page loads the valid localStorage copy when IndexedDB text is rejected; when both copies fail, the fresh record replaces the bad text with no export step | Keep-and-export flow for a rejected record |
 | OI-022 | Two modules do not fit a single class: M05 (JavaScript runtime) and M33 to M37 (requirements method) | AMD-003 has four classes; a wrong default becomes wrong provenance | Owner decision, or a written policy choice |
 | OI-028 | The source update workflow has never run, and the manifest holds no TypeScript record | G22.12; the report can name the steps, but steps 1 to 4 have no corpus to work on | One run of `source-update.yml` plus a TypeScript record: release notes, changed documentation, an official test file |
+| OI-029 | No maintained JSONC grammar exists in the packages the app uses | G25.01; a comment in a settings file must not look like a string | Write the small local grammar and test the six cases in ADR 0011 |
+| OI-030 | CodeMirror 6 and its grammars are not installed, and the offline file must stay small | G25.07 and G24.10; a large or remote grammar breaks the offline build | Measure the bundle, then bundle every grammar from `node_modules` |
+| OI-031 | No browser test harness | G24.04, G24.10, G25.07 and D04 need one across Chromium, Firefox and WebKit | Playwright as a dev dependency and a CI job; it never becomes a runtime dependency |
+| OI-032 | Lesson 1.1 is rewritten, and a stored completion must not certify old material | G24.01 and D02; a rewrite must not erase unaffected progress or silently keep a pass | Objective hash per lesson, progress schema 3, migration tests (ADR 0013) |
+| OI-033 | No place to store an exercise answer or code, and no export for it | D03 and AMD-004 §5; learner work must survive a reload, an export and the offline file | A store next to the workbench draft, included in the progress export |
 
 ## Closed
 

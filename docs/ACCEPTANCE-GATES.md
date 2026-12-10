@@ -1,14 +1,16 @@
 # Acceptance gates
 
-Status: baseline gates G01 to G20 from SPEC-v1 §13, plus G21, G22 and G23 from the owner
-amendments. The verbatim SPEC-v1 copy is still missing (OI-001), so G01 to G20 are not restated
-here. They stay in force and are tracked in `docs/REQUIREMENTS.md`.
+Status: baseline gates G01 to G20 from SPEC-v1 §13, plus G21, G22, G23, G24 and G25 from the
+owner amendments. The verbatim SPEC-v1 copy is still missing (OI-001), so G01 to G20 are not
+restated here. They stay in force and are tracked in `docs/REQUIREMENTS.md`.
 
 Sources:
 
 - `docs/amendments/AMD-001.md` (revision 1.1) — G21, TypeScript version currency and upgradeability.
 - `docs/amendments/AMD-002.md` (revision 1.0) — G22, source-grounded curriculum.
 - `docs/amendments/AMD-003.md` (revision 1.0) — G23, exercise classification and provenance.
+- `docs/amendments/AMD-004.md` (revision 1.0) — G24, visual-first modeling and diagram-to-code.
+- `docs/amendments/AMD-005.md` (revision 1.0) — G25, syntax highlighting.
 
 ## Rules for this file
 
@@ -25,7 +27,7 @@ Sources:
 - The status of a subgate is decided by its own criterion, not by the gate it belongs to. A narrow
   criterion can pass while the gate fails. For example, G21.02 asks only for an exact pin, so it is
   `PASS`; R-I02 in the register also asks that `npm ci` rebuild the tree, so it is `PARTIAL`.
-- G21, G22 and G23 cannot make up for a failure in any other gate.
+- G21, G22, G23, G24 and G25 cannot make up for a failure in any other gate.
 
 ## How G22 is read after AMD-003
 
@@ -94,6 +96,38 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G23.08 | Compiler and execution tests pass under the pinned version | No compiler in the browser, no execution sandbox and no shell command test | NOT VERIFIED |
 | G23.09 | Both languages have equivalent content, provenance and assessment | No provenance exists in either language | NOT VERIFIED |
 | G23.10 | Prerequisite and grading regression tests pass | Prerequisite tests pass. The grading rules have 21 tests covering the pass mark, critical errors, missing evidence and retry limits. No published exercise bank exists yet | PARTIAL |
+
+## G24 — Visual-first modeling (AMD-004)
+
+| Subgate | Criterion | Evidence in this tree | Status |
+|---|---|---|---|
+| G24.01 | First module has a graded visual exercise and a worked specification-to-code example | Lessons 1.1 and 1.2 teach the shell with text and commands only; neither has a diagram | NOT VERIFIED |
+| G24.02 | Coverage matrix for every visual technique: lesson, prerequisites, exercises, tests | `docs/CURRICULUM-COVERAGE.md` maps modules 01-85; no visual technique is mapped | NOT VERIFIED |
+| G24.03 | Graph, category and string-diagram semantics pass positive and negative fixtures | No diagram model, no fixture | NOT VERIFIED |
+| G24.04 | Construction, editing, keyboard control and accessible text alternative pass browser tests | The workbench stores a requirement and annotations; there is no editor and no browser test | NOT VERIFIED |
+| G24.05 | IR-to-TypeScript compiles with the pinned compiler; unsupported cases fail explicitly | No IR, no compiler in the browser (OI-006) | NOT VERIFIED |
+| G24.06 | Requirement to diagram to code to test traceability in executable fixtures | `staleAnnotations` links a term to the two requirement texts; no diagram, code or test link | NOT VERIFIED |
+| G24.07 | Grading accepts equivalent layouts and rejects semantic defects; indeterminate is reported | Grading covers five written parts and a self-mark; no diagram grading | NOT VERIFIED |
+| G24.08 | Each of the seven domains has a verified end-to-end example with provenance | No domain content | NOT VERIFIED |
+| G24.09 | English and Spanish lessons, labels, feedback and assessments have semantic parity | Two draft lessons carry both languages; no visual label or feedback exists | NOT VERIFIED |
+| G24.10 | Offline build passes visual editing, grading, code generation, persistence and export | The single-file build works; it carries no visual feature | NOT VERIFIED |
+| G24.11 | Diagram JSON export and import keep semantics, ids and traceability; malformed input tested | Progress export and import are tested; no diagram JSON | NOT VERIFIED |
+| G24.12 | Mathematical and TypeScript claims cite inspectable authorities; tests are not proofs | The manifest holds 16 GNU shell records and no category theory or TypeScript record | NOT VERIFIED |
+| G24.13 | Existing curriculum, gating, version management and regression tests pass without weakening | The four checks passed at `59d3491`; the diagram, editor and browser suites do not exist | PARTIAL |
+| G24.14 | An independent audit reports commit, commands, exit codes, results and limits | No audit | NOT VERIFIED |
+
+## G25 — Syntax highlighting (AMD-005)
+
+| Subgate | Criterion | Evidence in this tree | Status |
+|---|---|---|---|
+| G25.01 | TypeScript, JavaScript, Bash, PowerShell, JSON and JSONC use their own grammars | No highlighter and no language id; a step is `{ command, comment }` in `packages/course-core/src/content.ts` | NOT VERIFIED |
+| G25.02 | Every further language taught has an applicable grammar | No language inventory, so the set is not even listed | NOT VERIFIED |
+| G25.03 | Every code surface and exercise editor highlights | `WorkedExample.tsx` renders `step.command` as plain text; the error page has one `<pre>`; there is no editor | NOT VERIFIED |
+| G25.04 | Both themes stay readable and keep the code text when the theme changes | `styles.css` has `--code-bg` per theme and no token colour; no test changes the theme | NOT VERIFIED |
+| G25.05 | English and Spanish behave the same; keywords are not translated | No highlight surface or label exists | NOT VERIFIED |
+| G25.06 | Copy and export keep the original executable text, whitespace and line breaks | The copy button reads the stored command with no transformation; no test covers a copy or an export | PARTIAL |
+| G25.07 | Offline browser tests pass with network, Workers and WebAssembly disabled | The offline build exists; it has no highlighting to test | NOT VERIFIED |
+| G25.08 | Curriculum, editor, grading and diagram-workbench regression tests pass | No editor or workbench test exists yet | NOT VERIFIED |
 
 ## What this means for content
 

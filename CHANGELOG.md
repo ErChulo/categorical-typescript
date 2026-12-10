@@ -6,6 +6,15 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- The AMD-004 and AMD-005 amendments, and the registry around them. `docs/amendments/AMD-004.md`
+  adds visual-first modeling and gate G24; `docs/amendments/AMD-005.md` adds syntax highlighting and
+  gate G25. `docs/REQUIREMENTS.md` gains sections L and M (R-L01 to R-L14, R-M01 to R-M08),
+  `docs/ACCEPTANCE-GATES.md` gains 14 G24 rows and 8 G25 rows, all `NOT VERIFIED` except the two
+  with partial evidence (G24.13, G25.06). Six ADRs record the approved decisions: one canonical IR
+  (0008), React Flow for graphs and SVG for string diagrams (0009), code generation limits (0010),
+  CodeMirror 6 for display and editing (0011), lesson schema v3 with `language` and `kind` (0012),
+  and reassessment after a rewritten lesson (0013). `docs/OPEN-ITEMS.md` schedules OI-006, turns
+  OI-008 into the IR item and adds OI-029 to OI-033. No code changed, and no gate row moved.
 - A source update workflow for G22.12. `npm run sources:update -- <version>` reads the version
   manifest, the feature inventory, the lessons and the source manifest, then writes
   `docs/version-reports/source-update-<version>.md`: eight steps to follow, the features the release

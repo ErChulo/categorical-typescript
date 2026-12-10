@@ -9,6 +9,12 @@
 | [0005](adr/0005-lesson-content-as-data.md) | Lesson content is versioned JSON data | Accepted |
 | [0006](adr/0006-indexeddb-primary.md) | IndexedDB is the primary progress store | Accepted |
 | [0007](adr/0007-attempts-and-workbench-drafts.md) | Attempts live in the progress record; drafts cannot unlock a module | Accepted |
+| [0008](adr/0008-canonical-ir.md) | One canonical diagram IR, with model-specific schemas | Accepted |
+| [0009](adr/0009-diagram-rendering.md) | React Flow for graphs, plain SVG for formal string diagrams | Accepted |
+| [0010](adr/0010-code-generation-limits.md) | Code generation stops where the model stops | Accepted |
+| [0011](adr/0011-syntax-highlighting-engine.md) | CodeMirror 6 for display and editing, local grammars only | Accepted |
+| [0012](adr/0012-lesson-schema-v3.md) | Lesson schema v3: an explicit language and kind on every block | Accepted |
+| [0013](adr/0013-progress-reassessment.md) | A rewritten lesson asks for reassessment, it does not silently keep a pass | Accepted |
 
 New decisions go in this folder as `NNNN-short-name.md`. A material deviation from the owner
 specification needs owner approval and a line in the decision.
