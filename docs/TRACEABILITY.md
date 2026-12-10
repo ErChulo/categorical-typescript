@@ -17,6 +17,9 @@ Requirement ID to source, code and check. Keep this file current when you change
 | R-D03 import validation | `packages/course-core/src/schema.ts` | `apps/web/src/state/ProgressContext.tsx` | `progress.test.ts` corrupted input; `SettingsPage.tsx` shows the error |
 | R-D04 IndexedDB and fallback | ADR 0006 | `apps/web/src/storage/progressStore.ts` | `progressStore.test.ts` covers each backend and the migration |
 | R-D06 reset needs confirmation | `SettingsPage.tsx` | same | Manual |
+| R-E04 attempt history | `docs/GRADING.md`, ADR 0007 | `packages/course-core/src/progress.ts`, `apps/web/src/pages/AssessmentPage.tsx` | `progress.test.ts` stored attempts and migration; `progressStore.test.ts` save and load |
+| R-G01 workbench storage | ADR 0007 | `apps/web/src/pages/WorkbenchPage.tsx`, `apps/web/src/storage/workbenchStore.ts` | `workbenchStore.test.ts` |
+| R-G02, R-G03 annotation and stale mark | §6 | `packages/course-core/src/workbench.ts` | `workbench.test.ts` stale cases |
 | R-E01, R-E02 gating | `packages/course-core/src/progress.ts` | same | `progress.test.ts` "locks a module until prerequisites pass" |
 | R-F01 hosted build | `vercel.json` | `apps/web/dist` | `npm run build` |
 | R-F02 offline file | ADR 0004 | `vite.config.ts` offline mode | `npm run build:offline`, one `index.html`, no `src=` or `href=` to remote hosts |

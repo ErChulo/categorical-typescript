@@ -59,8 +59,8 @@ Sections I, J and K below track them. Gate evidence is in `docs/ACCEPTANCE-GATES
 |---|---|---|---|
 | R-E01 | States LOCKED / AVAILABLE / IN_PROGRESS / REVIEW_REQUIRED / PASSED | §9 | MET |
 | R-E02 | A chapter unlocks only when every prerequisite is PASSED | §9 | MET: tested |
-| R-E03 | Default 90/100 threshold, 20/20/20/20/20 weights, zero critical errors | §9 | MET: `packages/course-core/src/grading.ts` fixes 5 parts of 20, a pass mark of 90 and no pass with a critical error; tests cover each boundary. No assessment screen exists yet |
-| R-E04 | Attempt history, hints used, retries kept | §9 | PARTIAL: the attempt type records the variant, hints and result, and the rules keep the history in memory; the record and storage do not hold attempts yet (OI-026) |
+| R-E03 | Default 90/100 threshold, 20/20/20/20/20 weights, zero critical errors | §9 | MET: `packages/course-core/src/grading.ts` fixes 5 parts of 20, a pass mark of 90 and no pass with a critical error; tests cover each boundary, and the assessment screen runs the same rules |
+| R-E04 | Attempt history, hints used, retries kept | §9 | MET: progress schema 2 stores `attempts` per module; the screen grades with `recordAttempt`, stores the attempt with `addAttempt`, and the history survives a reload and an export; `progress.test.ts` and `progressStore.test.ts` cover it |
 | R-E05 | Missing evidence never counts as a pass | §9 | MET: a part with blank evidence returns MISSING_EVIDENCE and cannot pass, even at full points; tested |
 
 ## F. Execution and portability
@@ -77,9 +77,9 @@ Sections I, J and K below track them. Gate evidence is in `docs/ACCEPTANCE-GATES
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-G01 | Workbench independent of curriculum gates | §6 | PARTIAL: route exists, describes the pipeline, no editing yet |
-| R-G02 | Prose to annotation to specification to model to types to code to tests | §6 | NOT STARTED |
-| R-G03 | Traceability and stale-artifact marking | §6 | NOT STARTED |
+| R-G01 | Workbench independent of curriculum gates | §6 | MET: the page edits and stores a project with no gate; `apps/web/src/storage/workbenchStore.ts`, ADR 0007 |
+| R-G02 | Prose to annotation to specification to model to types to code to tests | §6 | PARTIAL: the requirement and the annotation stages exist and are stored; five later stages are not built |
+| R-G03 | Traceability and stale-artifact marking | §6 | PARTIAL: an annotation is marked stale when neither requirement text contains its term (`staleAnnotations`, tested, including a term the edit removed); no artifact chain yet |
 | R-G04 | Deterministic bilingual prompt generation, manual import with schema check | §6 | NOT STARTED |
 
 ## H. Quality gates
@@ -111,7 +111,7 @@ Source: `docs/amendments/AMD-001.md`.
 | R-I11 | Documented and tested upgrade procedure with the nine steps and a compatibility report | VER-009 | MET: `docs/TYPESCRIPT-VERSIONS.md`, the dry run and the completed 5.9.3 to 7.0.2 upgrade with `docs/version-reports/typescript-7.0.2.md` |
 | R-I12 | GitHub Actions workflow on a schedule and on demand, visible to maintainers, with no automatic publish | VER-010 | NOT STARTED: no `.github/` workflow |
 | R-I13 | Upgrade regression covers the VER-011 list, with expected failures marked and no weakened test | VER-011 | NOT STARTED: no compiler diagnostics, execution or grading tests exist |
-| R-I14 | Versioned progress migration keeps lessons, assessments, grades, attempts and preferences | VER-012 | PARTIAL: the record has `schemaVersion` and `courseRevision`; no migration and no test |
+| R-I14 | Versioned progress migration keeps lessons, assessments, grades, attempts and preferences | VER-012 | PARTIAL: schema 2 stores attempts, and a version 1 file migrates to 2 with `attempts: []` and its lessons kept; a test covers it. No migration beyond 1 to 2 |
 | R-I15 | Offline build bundles the validated compiler and last-verified metadata and needs no network | VER-013 | PARTIAL: the offline build bundles the manifest and reports OFFLINE; it carries no compiler |
 | R-I16 | Playground export with version selection, required configuration and a warning when the version is missing | VER-014 | NOT STARTED |
 | R-I17 | Tested rollback procedure that keeps academic records and reproduces each release from its commit and lockfile | VER-015 | NOT STARTED |

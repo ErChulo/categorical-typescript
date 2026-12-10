@@ -1,0 +1,109 @@
+/**
+ * Promise wrapper over the part of IndexedDB this app uses.
+ * One database, one object store per feature. Both stores are created on upgrade (ADR 0006).
+ */
+
+export const DB_NAME = 'categorical-typescript';
+export const DB_VERSION = 2;
+export const PROGRESS_STORE = 'progress';
+export const WORKBENCH_STORE = 'workbench';
+export const PROGRESS_KEY = 'ct.progress.v1';
+export const WORKBENCH_KEY = 'ct.workbench.v1';
+
+export const STORES = [PROGRESS_STORE, WORKBENCH_STORE] as const;
+export type StoreName = (typeof STORES)[number];
+
+/** Which backend answered. `memory` means progress is lost when the page closes. */
+export type StorageKind = 'indexeddb' | 'localstorage' | 'memory';
+
+export interface StorageEnvironment {
+  readonly idbFactory: IDBFactory | null;
+  readonly local: Storage | null;
+}
+
+export interface Database {
+  read(store: StoreName, key: string): Promise<unknown>;
+  write(store: StoreName, key: string, value: string): Promise<void>;
+  remove(store: StoreName, key: string): Promise<void>;
+}
+
+function open(factory: IDBFactory): Promise<IDBDatabase> {
+  return new Promise<IDBDatabase>((resolve, reject) => {
+    const request = factory.open(DB_NAME, DB_VERSION);
+    request.onupgradeneeded = () => {
+      const database = request.result;
+      for (const store of STORES) {
+        if (!database.objectStoreNames.contains(store)) database.createObjectStore(store);
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error ?? new Error('The database did not open.'));
+    request.onblocked = () => reject(new Error('Another tab holds an older database version.'));
+  });
+}
+
+export function createDatabase(factory: IDBFactory): Database {
+  let opening: Promise<IDBDatabase> | null = null;
+  const database = (): Promise<IDBDatabase> => (opening ??= open(factory));
+
+  async function run<T>(
+    store: StoreName,
+    mode: IDBTransactionMode,
+    use: (objectStore: IDBObjectStore) => IDBRequest<T>,
+  ): Promise<T> {
+    const db = await database();
+    return new Promise<T>((resolve, reject) => {
+      let transaction: IDBTransaction;
+      try {
+        transaction = db.transaction(store, mode);
+      } catch (error) {
+        reject(error);
+        return;
+      }
+      const request = use(transaction.objectStore(store));
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error ?? new Error('The request failed.'));
+      transaction.onabort = () => reject(transaction.error ?? new Error('The transaction aborted.'));
+    });
+  }
+
+  return {
+    read: (store, key) => run(store, 'readonly', (objectStore) => objectStore.get(key)),
+    write: async (store, key, value) => {
+      await run(store, 'readwrite', (objectStore) => objectStore.put(value, key));
+    },
+    remove: async (store, key) => {
+      await run(store, 'readwrite', (objectStore) => objectStore.delete(key));
+    },
+  };
+}
+
+/** Probes with a real write, because some browsers expose the object and then throw. */
+export function usableLocalStorage(local: Storage | null): Storage | null {
+  if (local === null) return null;
+  try {
+    local.setItem('ct.probe', '1');
+    local.removeItem('ct.probe');
+    return local;
+  } catch {
+    return null;
+  }
+}
+
+export function detectEnvironment(): StorageEnvironment {
+  let idbFactory: IDBFactory | null = null;
+  try {
+    idbFactory = typeof indexedDB === 'undefined' ? null : indexedDB;
+  } catch {
+    idbFactory = null;
+  }
+
+  let local: Storage | null = null;
+  try {
+    local = typeof localStorage === 'undefined' ? null : localStorage;
+  } catch {
+    local = null;
+  }
+
+  return { idbFactory, local };
+}

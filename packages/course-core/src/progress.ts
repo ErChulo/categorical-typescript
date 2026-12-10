@@ -6,7 +6,7 @@
 import type { CourseModule } from './curriculum.ts';
 import type { Attempt } from './grading.ts';
 
-export const PROGRESS_SCHEMA_VERSION = 1;
+export const PROGRESS_SCHEMA_VERSION = 2;
 
 export type Language = 'en' | 'es';
 export type Theme = 'dark' | 'light';
@@ -25,6 +25,8 @@ export interface ModuleProgress {
   readonly lessonsCompleted: readonly string[];
   /** Set only when assessment evidence exists. No such engine yet. */
   readonly passedAt: string | null;
+  /** Graded attempts, oldest first. Kept by every progress change. */
+  readonly attempts: readonly Attempt[];
 }
 
 export interface ProgressRecord {
@@ -59,7 +61,33 @@ export function createEmptyRecord(
 }
 
 function moduleRecord(record: ProgressRecord, moduleId: string): ModuleProgress {
-  return record.modules[moduleId] ?? { lessonsCompleted: [], passedAt: null };
+  return record.modules[moduleId] ?? { lessonsCompleted: [], passedAt: null, attempts: [] };
+}
+
+/** The stored attempt history for one module, oldest first. */
+export function attemptsFor(record: ProgressRecord, moduleId: string): readonly Attempt[] {
+  return moduleRecord(record, moduleId).attempts;
+}
+
+/**
+ * Append one graded attempt. The caller validates the attempt with `recordAttempt` first;
+ * this function only stores it, in order, and never changes a state.
+ */
+export function addAttempt(
+  record: ProgressRecord,
+  moduleId: string,
+  attempt: Attempt,
+  now: string,
+): ProgressRecord {
+  const own = moduleRecord(record, moduleId);
+  return {
+    ...record,
+    modules: {
+      ...record.modules,
+      [moduleId]: { ...own, attempts: [...own.attempts, attempt] },
+    },
+    updatedAt: now,
+  };
 }
 
 /**

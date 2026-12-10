@@ -19,6 +19,7 @@ import { ChapterPage } from './pages/ChapterPage.tsx';
 import { WorkbenchPage } from './pages/WorkbenchPage.tsx';
 import { GlossaryPage } from './pages/GlossaryPage.tsx';
 import { SettingsPage } from './pages/SettingsPage.tsx';
+import { AssessmentPage } from './pages/AssessmentPage.tsx';
 
 const isLang = (value: string | undefined): value is Lang => value === 'en' || value === 'es';
 
@@ -78,6 +79,7 @@ function LangShell() {
             <Route path="dashboard" element={<DashboardPage />} />
             <Route path="curriculum" element={<CurriculumPage />} />
             <Route path="chapter/:moduleId" element={<ChapterPage />} />
+            <Route path="assessment/:moduleId" element={<AssessmentPage />} />
             <Route path="workbench" element={<WorkbenchPage />} />
             <Route path="glossary" element={<GlossaryPage />} />
             <Route path="settings" element={<SettingsPage />} />

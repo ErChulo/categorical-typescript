@@ -10,6 +10,9 @@ tests.
 | Curriculum data | `packages/course-core/src/curriculum.test.ts` | 43 modules, unique IDs, all 85 baseline IDs assigned, phases ordered |
 | Graph rules | `packages/course-core/src/validation.test.ts` | missing prerequisite rejected, cycle rejected, self-reference rejected, valid graph accepted |
 | Progress rules | `packages/course-core/src/progress.test.ts` | locked until prerequisites pass, no automatic pass, lesson completion recorded once, unknown module rejected, schema version checked, corrupted record rejected |
+| Progress attempts | `packages/course-core/src/progress.test.ts` | an attempt is stored in order, survives a module pass, a version 1 file migrates with empty attempts, a malformed attempt is rejected on import |
+| Workbench model | `packages/course-core/src/workbench.test.ts` | title and text caps, annotation add and remove, duplicate refused, stale per language, strict parse |
+| Workbench storage | `apps/web/src/storage/workbenchStore.test.ts` | IndexedDB round trip, corrupted project rejected and kept, localStorage fallback, memory reported as non-durable, clear |
 | Storage adapter | `apps/web/src/storage/progressStore.test.ts` | IndexedDB round trip, one-time `localStorage` migration, fallback to `localStorage`, fallback to memory, downgrade when IndexedDB will not open, corrupted record rejected and kept, mirror for the pre-React readers, clear, write order |
 | Content schema | `packages/course-core/src/content.test.ts` | version 1 accepted, wrong version rejected, missing Spanish rejected, unknown key rejected, authored mismatch and missing content reported |
 | Content files | `apps/web/src/content/content.test.ts` | every file parses, the set agrees with the curriculum, a broken file maps to its file and field, module 01 lessons 1.1 and 1.2 load |
@@ -20,6 +23,11 @@ tests.
 2. Mark lessons 1.1 and 1.2 complete, reload, confirm the state is kept.
 3. Switch to `/es/...`, confirm the same progress and Spanish labels, no clipped text.
 4. Export progress, reset, import the file, confirm the state returns.
+4a. Complete both lessons of module 01, open the assessment, submit with one blank answer: status
+   `Missing evidence`. Submit five complete parts at 20 points: a practice pass, no extra attempt,
+   and the history survives a reload.
+4b. Open the workbench, paste a requirement in both languages, add an annotation, reload: the
+   project returns. Remove the term from one text: the annotation is marked stale for it.
 5. Import a text file that is not JSON, confirm a clear error and no data loss.
 6. Toggle theme, confirm both themes read and the focus ring is visible on Tab.
 7. Narrow the window to 360 px, confirm no horizontal scroll.

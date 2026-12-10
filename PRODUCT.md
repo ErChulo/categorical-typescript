@@ -59,8 +59,10 @@ the learner's data local: no account, no LLM, no telemetry, works offline.
   procedure are required (G21) and not built yet.
 - Content must be source-grounded (G22) and each exercise classified (G23). No provenance pipeline
   exists yet, so lesson 1.3 and later content are on hold (OI-014).
--   Published content: module 01, lessons 1.1 and 1.2 only. No assessment screen, no TypeScript
-  laboratory, no execution sandbox, no diagram editor, no requirements engine.
+- Published content: module 01, lessons 1.1 and 1.2 only. The assessment screen stores practice
+  attempts but cannot unlock a module while the items are drafts. The workbench stores a
+  requirement and annotations. No TypeScript laboratory, execution sandbox, diagram editor or
+  typed requirements model.
 - Progress storage is IndexedDB, with a `localStorage` fallback and memory as the last resort
   (ADR 0006).
 - No gate passes. G21, G22 and G23 are all open; see `docs/ACCEPTANCE-GATES.md`.

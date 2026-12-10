@@ -10,7 +10,7 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-006 | TypeScript laboratory, compiler diagnostics in the browser | Gates G09, G10; G22.06, G22.07 and G23.08 need it | Bundle-size measurement |
 | OI-007 | Execution sandbox and threat model | Gates G15 | iframe vs Worker prototype |
 | OI-008 | Diagram engine and categorical editor | Gate G08 | Typed IR design |
-| OI-009 | Requirements workbench is a page stub | Gate G13 | IR from OI-008 |
+| OI-009 | Requirements workbench covers two of seven stages | Gate G13; predicates, model, types, code, tests, prompt generation and import are missing | IR from OI-008 |
 | OI-010 | Contrast and screen-reader audit | Gate G18 | — |
 | OI-012 | Audit handoff `docs/AUDIT-HANDOFF.md` | Gate G20 | Nothing to hand off until more exists |
 | OI-013 | Lesson content is bundled in the app; size not measured at full course size | 43 modules of JSON can push the offline single file past the budget | Content volume from OI-003 |
@@ -18,7 +18,7 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-020 | No Sources panel and no offline source index | G22.10; the learner cannot see where a claim comes from | OI-018 |
 | OI-021 | No exercise classification map or inventory | G23.01, G23.06; mixed modules are unclassified | Exercise inventory pass |
 | OI-025 | The PowerShell equivalents in lessons 1.1 and 1.2 have no source record, and no lesson has an editorial review | G23.03, G22.08; a named command without a citation is unverified | Editorial pass |
-| OI-026 | No assessment screen, stored attempts or exercise bank | R-E04, R-B04; the grading rules never run in the app, so no module can pass in the browser | Phase 5 storage, phase 6 workbench |
+| OI-026 | No exercise bank, reference solutions or reviewed assessment | R-B04, R-J14; the screen grades and stores practice attempts, but no module can pass in the browser | Editorial review (OI-004) |
 | OI-022 | Two modules do not fit a single class: M05 (JavaScript runtime) and M33 to M37 (requirements method) | AMD-003 has four classes; a wrong default becomes wrong provenance | Owner decision, or a written policy choice |
 | OI-023 | No CI workflows at all | G21.11, G22.12, G23.08; nothing runs on a schedule or on push | — |
 

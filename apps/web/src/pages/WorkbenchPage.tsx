@@ -1,17 +1,105 @@
+import { useEffect, useState } from 'react';
+import {
+  ANNOTATION_ROLES,
+  MAX_NOTE_LENGTH,
+  MAX_REQUIREMENT_LENGTH,
+  MAX_TITLE_LENGTH,
+  addAnnotation,
+  createWorkbenchProject,
+  removeAnnotation,
+  setRequirement,
+  setTitle,
+  staleAnnotations,
+  type AnnotationRole,
+  type WorkbenchProject,
+} from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
+import type { MessageKey } from '../i18n/en.ts';
+import { loadWorkbench, saveWorkbench } from '../storage/workbenchStore.ts';
 
 const STAGES = [
-  'requirement',
-  'annotation',
-  'logic',
-  'model',
-  'types',
-  'code',
-  'tests',
+  { key: 'requirement', state: 'now' },
+  { key: 'annotation', state: 'now' },
+  { key: 'logic', state: 'soon' },
+  { key: 'model', state: 'soon' },
+  { key: 'types', state: 'soon' },
+  { key: 'code', state: 'soon' },
+  { key: 'tests', state: 'soon' },
 ] as const;
+
+const ROLE_KEY: Record<AnnotationRole, MessageKey> = {
+  entity: 'workbench.role.entity',
+  attribute: 'workbench.role.attribute',
+  value: 'workbench.role.value',
+  predicate: 'workbench.role.predicate',
+  rule: 'workbench.role.rule',
+};
+
+function nextAnnotationId(project: WorkbenchProject): string {
+  const highest = project.annotations.reduce((max, annotation) => {
+    const match = /(\d+)$/.exec(annotation.id);
+    return match === null ? max : Math.max(max, Number(match[1]));
+  }, 0);
+  return `AN-${String(highest + 1).padStart(2, '0')}`;
+}
 
 export function WorkbenchPage() {
   const { t, lang } = useI18n();
+  const [project, setProject] = useState<WorkbenchProject | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const [warning, setWarning] = useState<string | null>(null);
+  const [term, setTerm] = useState('');
+  const [role, setRole] = useState<AnnotationRole>('entity');
+  const [note, setNote] = useState('');
+  const [formError, setFormError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadWorkbench().then((outcome) => {
+      if (cancelled) return;
+      setProject(outcome.project ?? createWorkbenchProject('WB-1', new Date().toISOString()));
+      setWarning(outcome.warning);
+      setLoaded(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Autosave, because a draft that the learner forgot to save is lost work.
+  useEffect(() => {
+    if (!loaded || project === null) return;
+    setStatus('saving');
+    const timer = window.setTimeout(() => {
+      void saveWorkbench(project).then((ok) => setStatus(ok ? 'saved' : 'error'));
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [loaded, project]);
+
+  if (project === null) return <p className="loading">…</p>;
+
+  const stale = staleAnnotations(project);
+  const staleById = new Map(stale.map((item) => [item.id, item.missing] as const));
+  const stamp = (): string => new Date().toISOString();
+
+  function add(): void {
+    if (project === null) return;
+    const result = addAnnotation(
+      project,
+      { term, role, note },
+      nextAnnotationId(project),
+      stamp(),
+    );
+    if (!result.ok) {
+      setFormError(result.error);
+      return;
+    }
+    setProject(result.project);
+    setTerm('');
+    setNote('');
+    setFormError(null);
+  }
 
   return (
     <div className="stack">
@@ -24,35 +112,169 @@ export function WorkbenchPage() {
         {t('workbench.status')}
       </p>
 
+      {warning !== null && (
+        <p className="banner banner-warn" role="alert">
+          {warning}
+        </p>
+      )}
+
+      {status === 'error' && (
+        <p className="banner banner-warn" role="alert">
+          {t('workbench.saveError')}
+        </p>
+      )}
+
+      <section>
+        <h2>{t('workbench.stage.requirement')}</h2>
+        <p className="small muted">{t('workbench.fiction')}</p>
+
+        <label className="form-field">
+          <span>{t('workbench.projectTitle')}</span>
+          <input
+            className="input"
+            type="text"
+            maxLength={MAX_TITLE_LENGTH}
+            value={project.title}
+            onChange={(event) => setProject(setTitle(project, event.target.value, stamp()))}
+          />
+        </label>
+
+        <label className="form-field">
+          <span>{t('workbench.requirement.en')}</span>
+          <textarea
+            className="textarea"
+            rows={4}
+            maxLength={MAX_REQUIREMENT_LENGTH}
+            lang="en"
+            value={project.requirement.en}
+            onChange={(event) =>
+              setProject(setRequirement(project, 'en', event.target.value, stamp()))
+            }
+          />
+        </label>
+
+        <label className="form-field">
+          <span>{t('workbench.requirement.es')}</span>
+          <textarea
+            className="textarea"
+            rows={4}
+            maxLength={MAX_REQUIREMENT_LENGTH}
+            lang="es"
+            value={project.requirement.es}
+            onChange={(event) =>
+              setProject(setRequirement(project, 'es', event.target.value, stamp()))
+            }
+          />
+        </label>
+      </section>
+
+      <section>
+        <h2>{t('workbench.stage.annotation')}</h2>
+
+        <div className="form-row">
+          <label className="form-field">
+            <span>{t('workbench.term')}</span>
+            <input
+              className="input"
+              type="text"
+              value={term}
+              onChange={(event) => setTerm(event.target.value)}
+            />
+          </label>
+          <label className="form-field">
+            <span>{t('workbench.role')}</span>
+            <select
+              className="select"
+              value={role}
+              onChange={(event) => {
+                const value = event.target.value;
+                if (ANNOTATION_ROLES.includes(value as AnnotationRole)) {
+                  setRole(value as AnnotationRole);
+                }
+              }}
+            >
+              {ANNOTATION_ROLES.map((item) => (
+                <option key={item} value={item}>
+                  {t(ROLE_KEY[item])}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="form-field">
+            <span>{t('workbench.note')}</span>
+            <input
+              className="input"
+              type="text"
+              maxLength={MAX_NOTE_LENGTH}
+              value={note}
+              onChange={(event) => setNote(event.target.value)}
+            />
+          </label>
+        </div>
+
+        {formError !== null && (
+          <p className="small warn-text" role="alert">
+            {formError}
+          </p>
+        )}
+
+        <button type="button" className="button" onClick={add}>
+          {t('workbench.add')}
+        </button>
+
+        {project.annotations.length === 0 ? (
+          <p className="muted small">{t('workbench.empty')}</p>
+        ) : (
+          <ul className="annotation-list">
+            {project.annotations.map((annotation) => {
+              const missing = staleById.get(annotation.id);
+              return (
+                <li key={annotation.id} className="annotation">
+                  <div className="annotation-head">
+                    <span className="mono">{annotation.term}</span>
+                    <span className="tag">{t(ROLE_KEY[annotation.role])}</span>
+                    {missing !== undefined && (
+                      <span className="tag tag-warn">{t('workbench.stale')}</span>
+                    )}
+                    <button
+                      type="button"
+                      className="button button-ghost button-small"
+                      onClick={() => setProject(removeAnnotation(project, annotation.id, stamp()))}
+                    >
+                      {t('workbench.remove')}
+                    </button>
+                  </div>
+                  {annotation.note !== '' && <p className="small muted">{annotation.note}</p>}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
+        <p className="small muted" role="status">
+          {status === 'saved'
+            ? t('workbench.saved')
+            : status === 'saving'
+              ? t('workbench.saving')
+              : t('workbench.draftNotice')}
+        </p>
+      </section>
+
       <section>
         <h2>{lang === 'es' ? 'Recorrido' : 'Pipeline'}</h2>
         <ol className="pipeline">
           {STAGES.map((stage, index) => (
-            <li key={stage}>
+            <li key={stage.key}>
               <span className="step-index mono">{String(index + 1).padStart(2, '0')}</span>
               <div>
-                <h3>{t(`workbench.stage.${stage}`)}</h3>
-                <p className="small muted">{t('workbench.stage.note')}</p>
+                <h3>{t(`workbench.stage.${stage.key}` as MessageKey)}</h3>
+                <p className="small muted">
+                  {t(stage.state === 'now' ? 'workbench.stage.now' : 'workbench.stage.soon')}
+                </p>
               </div>
             </li>
           ))}
         </ol>
-      </section>
-
-      <section>
-        <h2>{lang === 'es' ? 'Ejemplo de entrada' : 'Sample input'}</h2>
-        <p className="muted small">
-          {lang === 'es'
-            ? 'Regla ficticia, solo para mostrar la forma de la entrada.'
-            : 'Fictional rule, shown only to demonstrate the input shape.'}
-        </p>
-        <pre className="code-block">
-          <code>
-            {lang === 'es'
-              ? 'Un participante adquiere el derecho a la pensión\ncuando su servicio acreditado alcanza 5 años\nantes de la fecha de terminación.'
-              : 'A participant vests in the pension\nwhen credited service reaches 5 years\nbefore the termination date.'}
-          </code>
-        </pre>
       </section>
     </div>
   );

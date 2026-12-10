@@ -71,8 +71,9 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
 
 - Progress is stored in IndexedDB, with `localStorage` and memory fallbacks. Export/import keeps it
   portable. See ADR 0006.
-- The TypeScript laboratory, assessment screen and requirements workbench do not exist yet. The
-  grading rules themselves are in `packages/course-core/src/grading.ts`.
+- The assessment screen grades and stores practice attempts, but no module can pass while every
+  published item is a draft (R-J14). The TypeScript laboratory and the five later workbench stages
+  do not exist yet.
 - Module 01 has two authored lessons (1.1 and 1.2). Lessons 1.3 to 1.6 are listed and marked as not authored. Lesson 1.3 is on hold until the provenance pipeline exists (OI-014).
 - Published lessons carry no source references yet. AMD-002 requires them, so the existing two lessons need backfill before more content is written.
 - All domain content is fictional. This is an educational product, not a certified actuarial system.

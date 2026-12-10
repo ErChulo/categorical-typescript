@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE_MODULES, COURSE_REVISION } from './curriculum.ts';
 import {
+  PROGRESS_SCHEMA_VERSION,
+  addAttempt,
+  attemptsFor,
   courseProgress,
   createEmptyRecord,
   deriveModuleStatus,
@@ -10,7 +13,7 @@ import {
   resetLessonProgress,
   withLanguage,
 } from './progress.ts';
-import { gradeAttempt, type Attempt } from './grading.ts';
+import { gradeAttempt, type Attempt, type Variant } from './grading.ts';
 import { MAX_IMPORT_BYTES, parseProgressText, serializeProgress } from './schema.ts';
 
 const NOW = '2026-12-09T10:00:00.000Z';
@@ -79,9 +82,26 @@ describe('progress rules', () => {
     if (!first.ok) throw new Error('expected ok');
     const cleared = resetLessonProgress(first.record, NOW);
     expect(cleared.modules).toEqual({});
-    expect(cleared.schemaVersion).toBe(1);
+    expect(cleared.schemaVersion).toBe(PROGRESS_SCHEMA_VERSION);
   });
 });
+
+const attemptAt = (variant: Variant, points = 20): Attempt => {
+  const result = gradeAttempt({
+    assessmentId: 'M01',
+    at: NOW,
+    variant,
+    hintsUsed: 1,
+    scores: [0, 1, 2, 3, 4].map((index) => ({
+      part: `p${index}`,
+      points,
+      evidence: 'Derived.',
+    })),
+    criticalErrors: [],
+  });
+  if (!result.ok) throw new Error(result.error);
+  return result.attempt;
+};
 
 const passedAttempt = (): Attempt => {
   const result = gradeAttempt({
@@ -95,6 +115,36 @@ const passedAttempt = (): Attempt => {
   if (!result.ok) throw new Error(result.error);
   return result.attempt;
 };
+
+describe('attempt history', () => {
+  it('stores attempts in order and keeps the record immutable', () => {
+    const first = addAttempt(empty(), 'M01', attemptAt(1), NOW);
+    expect(attemptsFor(first, 'M01')).toHaveLength(1);
+
+    const later = '2026-12-09T11:00:00.000Z';
+    const second = addAttempt(first, 'M01', attemptAt(2, 10), later);
+    expect(attemptsFor(second, 'M01').map((attempt) => attempt.variant)).toEqual([1, 2]);
+    expect(attemptsFor(first, 'M01')).toHaveLength(1);
+    expect(second.updatedAt).toBe(later);
+  });
+
+  it('returns no attempts for an unknown module', () => {
+    expect(attemptsFor(empty(), 'M99')).toEqual([]);
+  });
+
+  it('keeps attempts when a module passes', () => {
+    const first = markLessonComplete(empty(), m01, 'M01.L1', NOW);
+    if (!first.ok) throw new Error('expected ok');
+    const second = markLessonComplete(first.record, m01, 'M01.L2', NOW);
+    if (!second.ok) throw new Error('expected ok');
+    const stored = addAttempt(second.record, m01.id, passedAttempt(), NOW);
+
+    const result = markModulePassed(stored, m01, passedAttempt(), NOW);
+    if (!result.ok) throw new Error(result.error);
+    expect(result.record.modules['M01']?.passedAt).toBe(NOW);
+    expect(attemptsFor(result.record, 'M01')).toHaveLength(1);
+  });
+});
 
 describe('module pass', () => {
   it('refuses a pass before the authored lessons are complete', () => {
@@ -189,5 +239,66 @@ describe('progress schema', () => {
     const parsed = parseProgressText(JSON.stringify(tampered));
     expect(parsed.ok).toBe(false);
     if (!parsed.ok) expect(parsed.error).toContain('modules.M01');
+  });
+
+  it('migrates a version 1 file and keeps its lessons', () => {
+    const v1 = {
+      schemaVersion: 1,
+      courseRevision: COURSE_REVISION,
+      language: 'es',
+      theme: 'light',
+      modules: { M01: { lessonsCompleted: ['M01.L1'], passedAt: null } },
+      createdAt: NOW,
+      updatedAt: NOW,
+    };
+
+    const parsed = parseProgressText(JSON.stringify(v1));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(parsed.record.schemaVersion).toBe(PROGRESS_SCHEMA_VERSION);
+    expect(parsed.record.language).toBe('es');
+    expect(parsed.record.modules['M01']).toEqual({
+      lessonsCompleted: ['M01.L1'],
+      passedAt: null,
+      attempts: [],
+    });
+  });
+
+  it('round trips a record with two attempts', () => {
+    const record = addAttempt(
+      addAttempt(empty(), 'M01', attemptAt(1), NOW),
+      'M01',
+      attemptAt(2, 10),
+      NOW,
+    );
+
+    const parsed = parseProgressText(serializeProgress(record));
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) expect(parsed.record).toEqual(record);
+  });
+
+  it('rejects a stored attempt with six parts', () => {
+    const stored = addAttempt(empty(), 'M01', attemptAt(1), NOW);
+    const tampered = JSON.parse(serializeProgress(stored)) as {
+      modules: { M01: { attempts: { scores: unknown[] }[] } };
+    };
+    tampered.modules.M01.attempts[0]!.scores = [0, 1, 2, 3, 4, 5].map((index) => ({
+      part: `p${index}`,
+      points: 20,
+      evidence: 'Derived.',
+    }));
+
+    const parsed = parseProgressText(JSON.stringify(tampered));
+    expect(parsed.ok).toBe(false);
+    if (!parsed.ok) expect(parsed.error).toContain('attempts.0.scores');
+  });
+
+  it('rejects a stored attempt with an unknown variant', () => {
+    const stored = addAttempt(empty(), 'M01', attemptAt(1), NOW);
+    const tampered = JSON.parse(serializeProgress(stored)) as {
+      modules: { M01: { attempts: { variant: number }[] } };
+    };
+    tampered.modules.M01.attempts[0]!.variant = 4;
+    expect(parseProgressText(JSON.stringify(tampered)).ok).toBe(false);
   });
 });

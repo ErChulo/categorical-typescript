@@ -6,6 +6,17 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- Assessment screen. `/:lang/assessment/:moduleId` runs the grading rules in the app: five parts of
+  20 points, a written answer per part, a self-mark against the rubric, the 90/100 pass mark, the
+  missing-evidence rule and three variants. Every attempt is stored in the progress record with its
+  score, hints and status, and survives a reload and an export. Progress schema 2 adds the attempt
+  list; a version 1 file migrates on load or import. A pass is labelled a practice pass and does
+  not unlock a module, because every published item is a draft (R-J14). ADR 0007 records both
+  rules.
+- Workbench storage and the first two pipeline stages. The page edits the project title, the
+  requirement in English and Spanish, and its annotations (term, role, note) in a strict model.
+  An annotation is marked stale when neither requirement text contains its term. The draft is
+  stored in the `workbench` object store and comes back after a reload.
 - IndexedDB progress storage. `apps/web/src/storage/progressStore.ts` opens the database when the
   browser provides it, falls back to a write-probed `localStorage`, then to memory with a visible
   warning. The first load copies a record left by the `localStorage` era, writes are serialized,

@@ -1,18 +1,23 @@
 /**
- * Browser storage adapter. The only module that touches IndexedDB or localStorage.
- * ADR 0003 and ADR 0006: IndexedDB is the primary store, localStorage the fallback,
- * memory the last resort. Export and import remain the durability guarantee.
+ * Browser storage for the progress record. The only module that picks the progress backend.
+ * ADR 0003 and ADR 0006: IndexedDB first, localStorage second, memory last.
+ * Export and import stay the durability guarantee.
  */
 
 import { parseProgressText, type ProgressRecord } from '@ct/course-core';
+import {
+  PROGRESS_KEY,
+  PROGRESS_STORE,
+  createDatabase,
+  detectEnvironment,
+  usableLocalStorage,
+  type StorageEnvironment,
+  type StorageKind,
+} from './idb.ts';
 
-export const STORAGE_KEY = 'ct.progress.v1';
-const DB_NAME = 'categorical-typescript';
-const DB_STORE = 'progress';
-const DB_VERSION = 1;
-const PROBE_KEY = 'ct.probe';
+export type { StorageEnvironment, StorageKind };
 
-export type StorageKind = 'indexeddb' | 'localstorage' | 'memory';
+export const STORAGE_KEY = PROGRESS_KEY;
 
 export interface LoadOutcome {
   readonly record: ProgressRecord | null;
@@ -35,84 +40,10 @@ interface Backend {
   remove(): Promise<void>;
 }
 
-export interface StorageEnvironment {
-  readonly idbFactory: IDBFactory | null;
-  readonly local: Storage | null;
-}
-
 export interface ProgressStore {
   load(): Promise<LoadOutcome>;
   save(record: ProgressRecord): Promise<WriteOutcome>;
   clear(): Promise<WriteOutcome>;
-}
-
-function openDatabase(factory: IDBFactory): Promise<IDBDatabase> {
-  return new Promise<IDBDatabase>((resolve, reject) => {
-    const request = factory.open(DB_NAME, DB_VERSION);
-    request.onupgradeneeded = () => {
-      const database = request.result;
-      if (!database.objectStoreNames.contains(DB_STORE)) database.createObjectStore(DB_STORE);
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new Error('The database did not open.'));
-    request.onblocked = () => reject(new Error('Another tab holds an older database version.'));
-  });
-}
-
-function indexedDbBackend(factory: IDBFactory): Backend {
-  let opening: Promise<IDBDatabase> | null = null;
-  const database = (): Promise<IDBDatabase> => (opening ??= openDatabase(factory));
-
-  async function run<T>(
-    mode: IDBTransactionMode,
-    use: (store: IDBObjectStore) => IDBRequest<T>,
-  ): Promise<T> {
-    const db = await database();
-    return new Promise<T>((resolve, reject) => {
-      let transaction: IDBTransaction;
-      try {
-        transaction = db.transaction(DB_STORE, mode);
-      } catch (error) {
-        reject(error);
-        return;
-      }
-      const request = use(transaction.objectStore(DB_STORE));
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error ?? new Error('The request failed.'));
-      transaction.onabort = () => reject(transaction.error ?? new Error('The transaction aborted.'));
-    });
-  }
-
-  return {
-    kind: 'indexeddb',
-    read: async () => {
-      const value: unknown = await run('readonly', (store) => store.get(STORAGE_KEY));
-      return typeof value === 'string' ? value : null;
-    },
-    write: async (text) => {
-      try {
-        await run('readwrite', (store) => store.put(text, STORAGE_KEY));
-        return true;
-      } catch {
-        return false;
-      }
-    },
-    remove: async () => {
-      await run('readwrite', (store) => store.delete(STORAGE_KEY));
-    },
-  };
-}
-
-/** Probes with a real write, because some browsers expose the object and then throw. */
-function usableLocalStorage(local: Storage | null): Storage | null {
-  if (local === null) return null;
-  try {
-    local.setItem(PROBE_KEY, '1');
-    local.removeItem(PROBE_KEY);
-    return local;
-  } catch {
-    return null;
-  }
 }
 
 function readLegacy(local: Storage | null): string | null {
@@ -139,6 +70,8 @@ function mirrorWrite(local: Storage | null, text: string): void {
 
 export function createProgressStore(environment: StorageEnvironment): ProgressStore {
   const local = usableLocalStorage(environment.local);
+  const database =
+    environment.idbFactory === null ? null : createDatabase(environment.idbFactory);
 
   const memory: Backend = (() => {
     let text: string | null = null;
@@ -178,8 +111,25 @@ export function createProgressStore(environment: StorageEnvironment): ProgressSt
           },
         };
 
-  let current: Backend =
-    environment.idbFactory === null ? (onLocal ?? memory) : indexedDbBackend(environment.idbFactory);
+  const onIndexedDb: Backend | null =
+    database === null
+      ? null
+      : {
+          kind: 'indexeddb',
+          read: async () => {
+            const value = await database.read(PROGRESS_STORE, STORAGE_KEY);
+            return typeof value === 'string' ? value : null;
+          },
+          write: async (text) => {
+            await database.write(PROGRESS_STORE, STORAGE_KEY, text);
+            return true;
+          },
+          remove: async () => {
+            await database.remove(PROGRESS_STORE, STORAGE_KEY);
+          },
+        };
+
+  let current: Backend = onIndexedDb ?? onLocal ?? memory;
 
   function downgrade(): void {
     if (current.kind === 'indexeddb') current = onLocal ?? memory;
@@ -294,24 +244,6 @@ export function createProgressStore(environment: StorageEnvironment): ProgressSt
   }
 
   return { load, save, clear };
-}
-
-function detectEnvironment(): StorageEnvironment {
-  let idbFactory: IDBFactory | null = null;
-  try {
-    idbFactory = typeof indexedDB === 'undefined' ? null : indexedDB;
-  } catch {
-    idbFactory = null;
-  }
-
-  let local: Storage | null = null;
-  try {
-    local = typeof localStorage === 'undefined' ? null : localStorage;
-  } catch {
-    local = null;
-  }
-
-  return { idbFactory, local };
 }
 
 const store = createProgressStore(detectEnvironment());

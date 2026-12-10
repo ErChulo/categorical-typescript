@@ -69,6 +69,8 @@ export function ChapterPage() {
   const state = deriveModuleStatus(record, module, COURSE_MODULES);
   const lessons = lessonProgress(record, module);
   const done = new Set(record.modules[module.id]?.lessonsCompleted ?? []);
+  const moduleAttempts = record.modules[module.id]?.attempts ?? [];
+  const passedAssessment = moduleAttempts.some((attempt) => attempt.passed);
   const written = module.lessons.filter((lesson) => lesson.authored);
   const unwritten = module.lessons.length - written.length;
   const contents = written
@@ -279,6 +281,22 @@ export function ChapterPage() {
                 </details>
               );
             })
+          )}
+
+          {state !== 'LOCKED' && (
+            <section className="assessment-entry">
+              <h2>{t('assessment.title')}</h2>
+              <p className="muted">{t('assessment.entry.body')}</p>
+              <p className="small muted">
+                {moduleAttempts.length === 0
+                  ? t('assessment.entry.none')
+                  : t('assessment.entry.count', { count: moduleAttempts.length })}
+                {passedAssessment ? ` ${t('assessment.entry.passed')}` : ''}
+              </p>
+              <Link className="button button-ghost" to={`/${lang}/assessment/${module.id}`}>
+                {t('assessment.entry.action')}
+              </Link>
+            </section>
           )}
         </div>
       </div>

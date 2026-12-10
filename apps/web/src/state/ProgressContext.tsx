@@ -10,12 +10,18 @@ import {
 import {
   COURSE_MODULES,
   COURSE_REVISION,
+  addAttempt,
+  attemptsFor,
   createEmptyRecord,
   markLessonComplete,
   parseProgressText,
+  recordAttempt,
   resetLessonProgress,
   withLanguage,
   withTheme,
+  type Attempt,
+  type AttemptInput,
+  type GradeOutcome,
   type Language,
   type ProgressRecord,
   type Theme,
@@ -35,6 +41,8 @@ interface ProgressApi {
   readonly warning: string | null;
   readonly notice: string | null;
   markLesson: (moduleId: string, lessonId: string) => void;
+  attempts: (moduleId: string) => readonly Attempt[];
+  submitAttempt: (moduleId: string, input: AttemptInput) => GradeOutcome;
   setLanguage: (language: Language) => void;
   setTheme: (theme: Theme) => void;
   reset: () => void;
@@ -107,6 +115,28 @@ export function ProgressProvider({
     });
   }, []);
 
+  const attempts = useCallback(
+    (moduleId: string): readonly Attempt[] => attemptsFor(record, moduleId),
+    [record],
+  );
+
+  /**
+   * Grade one attempt and keep it. The history blocks a fourth attempt, a reused variant and
+   * any attempt after a pass. A pass here does not unlock the module: every published item is
+   * still a draft, and a draft cannot count toward a mastery gate (R-J14).
+   */
+  const submitAttempt = useCallback(
+    (moduleId: string, input: AttemptInput): GradeOutcome => {
+      const module = COURSE_MODULES.find((item) => item.id === moduleId);
+      if (module === undefined) return { ok: false, error: `Unknown module ${moduleId}.` };
+      const outcome = recordAttempt(input, attemptsFor(record, moduleId));
+      if (!outcome.ok) return outcome;
+      setRecord((current) => addAttempt(current, moduleId, outcome.attempt, now()));
+      return outcome;
+    },
+    [record],
+  );
+
   const changeLanguage = useCallback((language: Language) => {
     setRecord((current) => withLanguage(current, language));
   }, []);
@@ -142,6 +172,8 @@ export function ProgressProvider({
       warning,
       notice,
       markLesson,
+      attempts,
+      submitAttempt,
       setLanguage: changeLanguage,
       setTheme: changeTheme,
       reset,
@@ -156,6 +188,8 @@ export function ProgressProvider({
       warning,
       notice,
       markLesson,
+      attempts,
+      submitAttempt,
       changeLanguage,
       changeTheme,
       reset,

@@ -12,7 +12,7 @@ scripts/                   version, upgrade and provenance checks
 apps/web/                  shell: routes, React components, browser adapters
   src/content/             lesson JSON (schema v2), loader and startup validation
   src/i18n/                UI strings, English and Spanish
-  src/storage/             storage adapter, schema check, export/import
+  src/storage/             IndexedDB wrapper, progress and workbench stores, export/import
 packages/course-core/      pure: curriculum graph, progress rules, validation
 curriculum/                raw authored content that is not yet wired to the reader
 docs/                      requirements, ADRs, coverage, open items
@@ -66,6 +66,8 @@ domain, source references, review state). The loader also checks the minimum ver
 3. A module with some lessons complete is `IN_PROGRESS`.
 4. Otherwise it is `AVAILABLE`.
 
+Each module record also holds the attempt history (schema 2). `/:lang/assessment/:moduleId` grades one
+attempt with the pure rules and appends it; a version 1 record is migrated on load or import.
 Progress never lowers a state. Progress is read from IndexedDB when the browser provides it. The
 adapter probes `localStorage` with a real write, falls back to `localStorage`, and then to memory
 with a visible warning. The first load copies a record left by the `localStorage` era into
@@ -75,14 +77,15 @@ the JSON into the old key for the two readers that run before React. See ADR 000
 ## Routing
 
 `/` redirects to `/en/`. Every route carries the language segment: `/:lang/dashboard`,
-`/:lang/curriculum`, `/:lang/chapter/:moduleId`, `/:lang/workbench`, `/:lang/glossary`,
-`/:lang/settings`.
+`/:lang/curriculum`, `/:lang/chapter/:moduleId`, `/:lang/assessment/:moduleId`, `/:lang/workbench`,
+`/:lang/glossary`, `/:lang/settings`.
 
 The router is `HashRouter` when the page is opened from `file:`, and `BrowserRouter` otherwise.
 This makes the offline single-file build work without a server.
 
 ## Not built yet
 
-TypeScript laboratory, diagram editor, assessment screen, requirements engine, prompt engine,
-execution sandbox. The grading rules exist in `packages/course-core/src/grading.ts`
+TypeScript laboratory, diagram editor, the five later workbench stages, the prompt engine and the
+execution sandbox. The workbench stores a requirement and its annotations in the `workbench`
+store; the grading rules exist in `packages/course-core/src/grading.ts`
 (see `docs/GRADING.md`), but no screen runs them. See `docs/OPEN-ITEMS.md`.

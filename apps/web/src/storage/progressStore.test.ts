@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   COURSE_REVISION,
+  addAttempt,
   createEmptyRecord,
+  gradeAttempt,
   withLanguage,
   type ProgressRecord,
 } from '@ct/course-core';
@@ -10,85 +12,13 @@ import {
   createProgressStore,
   type StorageEnvironment,
 } from './progressStore.ts';
+import { PROGRESS_STORE } from './idb.ts';
+import { fakeIndexedDb } from './fakeIndexedDb.ts';
 
 const NOW = '2026-12-10T09:00:00.000Z';
 
 const record = (language: 'en' | 'es' = 'en'): ProgressRecord =>
   createEmptyRecord(COURSE_REVISION, NOW, language);
-
-interface FakeRequest {
-  result: unknown;
-  error: Error | null;
-  onsuccess: (() => void) | null;
-  onerror: (() => void) | null;
-  onupgradeneeded: (() => void) | null;
-  onblocked: (() => void) | null;
-}
-
-function newRequest(): FakeRequest {
-  return {
-    result: undefined,
-    error: null,
-    onsuccess: null,
-    onerror: null,
-    onupgradeneeded: null,
-    onblocked: null,
-  };
-}
-
-/** The small part of IndexedDB this adapter uses, over a Map. */
-function fakeIdb(options: { failOpen?: boolean } = {}): {
-  factory: IDBFactory;
-  data: Map<string, unknown>;
-} {
-  const data = new Map<string, unknown>();
-
-  const objectStore = {
-    get(key: string) {
-      const request = newRequest();
-      request.result = data.get(key);
-      queueMicrotask(() => request.onsuccess?.());
-      return request;
-    },
-    put(value: unknown, key: string) {
-      const request = newRequest();
-      data.set(key, value);
-      request.result = key;
-      queueMicrotask(() => request.onsuccess?.());
-      return request;
-    },
-    delete(key: string) {
-      const request = newRequest();
-      data.delete(key);
-      queueMicrotask(() => request.onsuccess?.());
-      return request;
-    },
-  };
-
-  const database = {
-    objectStoreNames: { contains: () => true },
-    createObjectStore: () => objectStore,
-    transaction: () => ({ error: null, onabort: null, objectStore: () => objectStore }),
-  };
-
-  const factory = {
-    open() {
-      const request = newRequest();
-      request.result = database;
-      queueMicrotask(() => {
-        if (options.failOpen === true) {
-          request.error = new Error('The database did not open.');
-          request.onerror?.();
-          return;
-        }
-        request.onsuccess?.();
-      });
-      return request;
-    },
-  };
-
-  return { factory: factory as unknown as IDBFactory, data };
-}
 
 function fakeLocal(initial: Record<string, string> = {}): {
   storage: Storage;
@@ -114,9 +44,10 @@ function refusedStorage(): Storage {
   return { getItem: refuse, setItem: refuse, removeItem: refuse } as unknown as Storage;
 }
 
+
 describe('progress storage', () => {
   it('saves and loads through IndexedDB', async () => {
-    const idb = fakeIdb();
+    const idb = fakeIndexedDb();
     const environment: StorageEnvironment = { idbFactory: idb.factory, local: null };
 
     const written = await createProgressStore(environment).save(record());
@@ -130,19 +61,62 @@ describe('progress storage', () => {
   });
 
   it('copies a stored localStorage record into IndexedDB once', async () => {
-    const idb = fakeIdb();
+    const idb = fakeIndexedDb();
     const local = fakeLocal({ [STORAGE_KEY]: JSON.stringify(record('es')) });
     const environment: StorageEnvironment = { idbFactory: idb.factory, local: local.storage };
 
     const first = await createProgressStore(environment).load();
     expect(first.kind).toBe('indexeddb');
     expect(first.record?.language).toBe('es');
-    expect(typeof idb.data.get(STORAGE_KEY)).toBe('string');
+    expect(typeof idb.entries(PROGRESS_STORE).get(STORAGE_KEY)).toBe('string');
 
     local.data.delete(STORAGE_KEY);
     const second = await createProgressStore(environment).load();
     expect(second.kind).toBe('indexeddb');
     expect(second.record?.language).toBe('es');
+  });
+
+  it('migrates a version 1 record and keeps attempts empty', async () => {
+    const idb = fakeIndexedDb();
+    const legacy = {
+      ...record(),
+      schemaVersion: 1,
+      modules: { M01: { lessonsCompleted: ['M01.L1'], passedAt: null } },
+    };
+    idb.entries(PROGRESS_STORE).set(STORAGE_KEY, JSON.stringify(legacy));
+
+    const loaded = await createProgressStore({ idbFactory: idb.factory, local: null }).load();
+
+    expect(loaded.record?.schemaVersion).toBe(2);
+    expect(loaded.record?.modules['M01']).toEqual({
+      lessonsCompleted: ['M01.L1'],
+      passedAt: null,
+      attempts: [],
+    });
+  });
+
+  it('keeps stored attempts across a save and a load', async () => {
+    const graded = gradeAttempt({
+      assessmentId: 'M01',
+      at: NOW,
+      variant: 1,
+      hintsUsed: 1,
+      scores: [0, 1, 2, 3, 4].map((index) => ({
+        part: `p${index}`,
+        points: 18,
+        evidence: 'Worked through the case.',
+      })),
+      criticalErrors: [],
+    });
+    if (!graded.ok) throw new Error(graded.error);
+    const saved = addAttempt(record(), 'M01', graded.attempt, NOW);
+    const environment: StorageEnvironment = { idbFactory: fakeIndexedDb().factory, local: null };
+
+    await createProgressStore(environment).save(saved);
+    const loaded = await createProgressStore(environment).load();
+
+    expect(loaded.record?.modules['M01']?.attempts).toHaveLength(1);
+    expect(loaded.record?.modules['M01']?.attempts[0]?.score).toBe(90);
   });
 
   it('falls back to localStorage when IndexedDB is missing', async () => {
@@ -161,7 +135,7 @@ describe('progress storage', () => {
   it('downgrades to localStorage when IndexedDB will not open', async () => {
     const local = fakeLocal({ [STORAGE_KEY]: JSON.stringify(record('es')) });
     const loaded = await createProgressStore({
-      idbFactory: fakeIdb({ failOpen: true }).factory,
+      idbFactory: fakeIndexedDb({ failOpen: true }).factory,
       local: local.storage,
     }).load();
 
@@ -182,18 +156,18 @@ describe('progress storage', () => {
   });
 
   it('rejects a corrupted stored record and leaves the text in place', async () => {
-    const idb = fakeIdb();
-    idb.data.set(STORAGE_KEY, 'not json');
+    const idb = fakeIndexedDb();
+    idb.entries(PROGRESS_STORE).set(STORAGE_KEY, 'not json');
 
     const loaded = await createProgressStore({ idbFactory: idb.factory, local: null }).load();
     expect(loaded.record).toBeNull();
     expect(loaded.warning).toContain('Stored progress was discarded.');
-    expect(idb.data.get(STORAGE_KEY)).toBe('not json');
+    expect(idb.entries(PROGRESS_STORE).get(STORAGE_KEY)).toBe('not json');
   });
 
   it('mirrors the record for the readers that run before React', async () => {
     const local = fakeLocal();
-    await createProgressStore({ idbFactory: fakeIdb().factory, local: local.storage }).save(
+    await createProgressStore({ idbFactory: fakeIndexedDb().factory, local: local.storage }).save(
       record('es'),
     );
 
@@ -203,19 +177,19 @@ describe('progress storage', () => {
   });
 
   it('clears both stores on reset', async () => {
-    const idb = fakeIdb();
+    const idb = fakeIndexedDb();
     const local = fakeLocal();
     const store = createProgressStore({ idbFactory: idb.factory, local: local.storage });
 
     await store.save(record());
     await store.clear();
 
-    expect(idb.data.has(STORAGE_KEY)).toBe(false);
+    expect(idb.entries(PROGRESS_STORE).has(STORAGE_KEY)).toBe(false);
     expect(local.data.has(STORAGE_KEY)).toBe(false);
   });
 
   it('writes in order so the newest record wins', async () => {
-    const idb = fakeIdb();
+    const idb = fakeIndexedDb();
     const store = createProgressStore({ idbFactory: idb.factory, local: null });
     const older = withLanguage(record('en'), 'es');
     const newer = record('en');

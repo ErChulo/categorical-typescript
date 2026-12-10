@@ -1,7 +1,7 @@
 # Grading
 
-Status: phase 4, P2. The rules exist in `packages/course-core/src/grading.ts`. No screen runs
-them yet.
+Status: phase 6, P2. The rules live in `packages/course-core/src/grading.ts`. The assessment screen
+runs them, and every attempt is stored in the progress record.
 
 ## Numbers
 
@@ -67,13 +67,29 @@ still checks prerequisites first and still never lowers a state.
 below it, a critical error at full score, blank evidence, hints, malformed attempts, the three
 attempts, a reused variant, an attempt after a pass, the next variant and the summary.
 `progress.test.ts` covers the module pass: lessons first, a failed attempt refused, a passed
-attempt reaching PASSED, and the first pass time kept.
+attempt reaching PASSED, and the first pass time kept. It also covers stored attempts, the order,
+the version 1 migration and the rejection of a malformed attempt on import.
+`apps/web/src/storage/progressStore.test.ts` proves an attempt survives a save and a load.
+
+## In the app
+
+`/:lang/assessment/:moduleId` runs one attempt. It has five parts with stable ids (`explain`,
+`inputs`, `steps`, `check`, `failure`), one written answer per part, and a self-mark of 0, 10 or
+20 points per part against the rubric. The learner marks their own work and the screen says so.
+The engine still decides the status, and a part with no answer returns `MISSING_EVIDENCE`.
+
+`ProgressProvider.submitAttempt` calls `recordAttempt` with the stored history, so a fourth
+attempt, a reused variant and an attempt after a pass are refused in the browser. The attempt is
+appended with `addAttempt`, and the record uses schema 2. A version 1 file is migrated on import.
+
+A pass is labelled a practice pass and does not call `markModulePassed`. Every lesson is still a
+draft, and R-J14 forbids a draft counting toward a mastery gate. When a reviewed assessment
+exists, the gate call is already present and tested.
 
 ## Not built
 
-- No assessment screen, no stored attempts and no attempt history in the progress record. Storage
-  is phase 5 and the workbench is phase 6 (OI-026).
-- No exercise bank and no critical-error catalogue. Lessons 1.1 and 1.2 have three practice
-  questions each, but they are not graded assessments.
-- No bilingual reason strings. The engine returns English reasons; a later UI maps them.
-- No reference solution or validation evidence for a graded item, so R-J06 stays partial.
+- No exercise bank, no reference solutions and no critical-error catalogue (OI-026).
+- No bilingual reason strings. The engine returns English reasons; the screen shows them under an
+  English label and translates the status itself.
+- No reviewed assessment, so no module can pass in the browser yet.
+- No validation evidence for a graded item, so R-J06 stays partial.
