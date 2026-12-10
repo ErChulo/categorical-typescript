@@ -46,3 +46,32 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  oldest-node:
+    name: Source update on Node 22.11.0
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install Node.js 22.11.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.11.0
+          cache: npm
+
+      - name: Install from the lockfile
+        run: npm ci
+
+      # `engines` allows >=22.11.0. Node 22.11 to 22.17 need the strip-types flag to import the
+      # TypeScript report builder, so this job fails if the command stops working on that floor.
+      - name: Write the source update report
+        shell: bash
+        run: |
+          version=$(node -p "JSON.parse(require('fs').readFileSync('version.json', 'utf8')).targetVersion")
+          npm run sources:update -- --version "$version"
+          report="docs/version-reports/source-update-$version.md"
+          test -s "$report"
+          test "$(grep -c '^- \[ \] ' "$report")" -eq 8
+          echo "Wrote $report with eight unticked steps."

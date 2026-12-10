@@ -30,6 +30,10 @@ that; the npm script passes it, so the command runs on the oldest Node version t
 allows. Call the npm script, not `node scripts/sources-update.mjs`: without the flag, Node 22.11
 fails with `ERR_UNKNOWN_FILE_EXTENSION`. Node 22.18 and newer strip types by default.
 
+CI runs the same command on Node 22.11.0, the oldest version that `engines` allows, and checks that
+the report holds eight unticked steps. A change that breaks the command on the floor turns that job
+red.
+
 The command reads `version.json`, the feature inventory, the lesson files and the source manifest.
 It writes `docs/version-reports/source-update-7.1.0.md` and prints where it went. The report holds
 the eight steps, the features the release can touch, the lessons that use them, and whether a

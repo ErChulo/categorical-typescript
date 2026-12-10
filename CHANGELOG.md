@@ -15,7 +15,8 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   for a changed or missing snapshot. Neither the script nor the workflow fetches, edits or publishes.
   The monitor annotations now name that runbook. The npm script passes `--experimental-strip-types`,
   because Node 22.11 to 22.17 need it to import the TypeScript report builder; the command
-  therefore runs on the oldest Node version that `engines` allows.
+  therefore runs on the oldest Node version that `engines` allows. A CI job on Node 22.11.0 runs the
+  command and checks that the report holds eight unticked steps.
 - Two GitHub Actions workflows. `ci.yml` runs the four checks from `AGENTS.md` (typecheck, tests,
   content, build) on every push to `main` and every pull request; the build adds the version and
   provenance checks. `typescript-monitor.yml` runs every Monday and on demand: it compares the
