@@ -6,6 +6,9 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Changed
 
+- Module 01 lesson 1.2 ("Files and folders") is authored in English and Spanish, and the
+  curriculum marks it as authored. The chapter page now shows every authored lesson, each with its
+  own objectives, example, practice and complete button. Lesson headings follow the page outline.
 - Lesson content is data. Lesson 1.1 moved from a TypeScript module to `m01.l1.json` with
   `schemaVersion: 1`. A strict Zod schema in `packages/course-core/src/content.ts` parses every file,
   and `validateLessonSet` cross-checks the files against the curriculum.

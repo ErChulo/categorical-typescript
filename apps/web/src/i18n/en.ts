@@ -22,7 +22,7 @@ export const en = {
 
   'dash.title': 'Dashboard',
   'dash.lead':
-    'This is the course shell. It holds the curriculum map, the chapter reader and your progress. One lesson is written so far.',
+    'This is the course shell. It holds the curriculum map, the chapter reader and your progress. Two lessons are written so far.',
   'dash.progress': 'Modules passed',
   'dash.progressValue': '{passed} of {total}',
   'dash.continue': 'Continue where you stopped',

@@ -99,7 +99,7 @@ All 85 baseline IDs are assigned. None are dropped.
 
 | Module | Title | Phase | Baseline | Status |
 |---|---|---|---|---|
-| M01 | Shell and files | A | 01 | authored (lesson 1.1 only) |
+| M01 | Shell and files | A | 01 | authored (lessons 1.1 and 1.2) |
 | M02 | Node and reproducible installs | A | 02, 03 | stub |
 | M03 | The compiler | A | 04, 05, 06 | stub |
 | M04 | Diagnostics, tests, Git | A | 07 | stub |

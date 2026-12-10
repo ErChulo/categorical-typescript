@@ -22,7 +22,7 @@ Each requirement below has a stable ID, a spec section, a check and a status. St
 |---|---|---|---|
 | R-B01 | 85 baseline modules covered, crosswalk maintained | §4 | MET: `docs/CURRICULUM-COVERAGE.md` maps 01-85 |
 | R-B02 | Prerequisite graph: unique IDs, acyclic, no missing edges | §4, §13 G04 | MET: checked by `validateCurriculum` and a test |
-| R-B03 | Chapter template: ID, prerequisites, concepts, objectives, theory, diagram, math-to-code, worked example, laboratory, exercises, rubric, error review, glossary | §2 | PARTIAL: template documented, applied to module 01 lesson 1.1 only |
+| R-B03 | Chapter template: ID, prerequisites, concepts, objectives, theory, diagram, math-to-code, worked example, laboratory, exercises, rubric, error review, glossary | §2 | PARTIAL: template documented, applied to module 01 lessons 1.1 and 1.2 |
 | R-B04 | Exercise progression recognition to synthesis, 3 retry variants | §2 | NOT STARTED |
 | R-B05 | No new concept assessed before it is taught | §2, §13 G04 | PARTIAL: graph check only, editorial review pending |
 | R-B06 | Seven applied domains, pension priority | §3 | PARTIAL: modules assigned, content pending |

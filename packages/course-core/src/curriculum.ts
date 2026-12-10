@@ -97,7 +97,7 @@ const moduleSeeds: readonly ModuleSeed[] = [
       },
       {
         id: 'M01.L2',
-        authored: false,
+        authored: true,
         title: { en: 'Files and folders', es: 'Archivos y carpetas' },
       },
       {

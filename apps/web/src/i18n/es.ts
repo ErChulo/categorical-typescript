@@ -24,7 +24,7 @@ export const es: Dictionary = {
 
   'dash.title': 'Panel',
   'dash.lead':
-    'Esta es la estructura del curso. Contiene el mapa curricular, el lector de capítulos y tu progreso. Por ahora hay una lección escrita.',
+    'Esta es la estructura del curso. Contiene el mapa curricular, el lector de capítulos y tu progreso. Por ahora hay dos lecciones escritas.',
   'dash.progress': 'Módulos aprobados',
   'dash.progressValue': '{passed} de {total}',
   'dash.continue': 'Continúa donde lo dejaste',

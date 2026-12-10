@@ -30,7 +30,7 @@ describe('progress rules', () => {
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(deriveModuleStatus(result.record, m01, modules)).toBe('IN_PROGRESS');
-    expect(lessonProgress(result.record, m01)).toEqual({ done: 1, required: 1, ratio: 1 });
+    expect(lessonProgress(result.record, m01)).toEqual({ done: 1, required: 2, ratio: 0.5 });
   });
 
   it('never reaches PASSED without assessment evidence', () => {
@@ -60,7 +60,7 @@ describe('progress rules', () => {
   });
 
   it('rejects a lesson that has no content', () => {
-    const result = markLessonComplete(empty(), m01, 'M01.L2', NOW);
+    const result = markLessonComplete(empty(), m01, 'M01.L3', NOW);
     expect(result.ok).toBe(false);
   });
 

@@ -9,10 +9,10 @@ finishes with a working actuarial software project.
 
 ## Status
 
-**P0 + P1 only.** This repository holds the baseline documents and the application shell with
-bilingual routing, persistence and the curriculum graph. Course content for every module is not
-written yet. Module 01 is the only authored chapter, and it is a vertical slice, not a finished
-course.
+**P0 to P2.** This repository holds the baseline documents, the application shell with bilingual
+routing and persistence, the curriculum graph, and lesson content as versioned JSON. Course content
+for every module is not written yet. Module 01 is the only authored chapter, and it is a vertical
+slice, not a finished course.
 
 ## Requirements
 
@@ -26,7 +26,7 @@ npm install            # install from the lockfile
 npm run dev            # start the dev server on http://localhost:3000
 npm run typecheck      # type-check the core package and the web app
 npm test               # run the core unit tests
-npm run validate:content   # validate the curriculum graph
+npm run validate:content   # validate the curriculum graph and the lesson files
 npm run build          # hosted static build -> apps/web/dist
 npm run build:offline  # single self-contained HTML file -> apps/web/dist-offline
 ```
@@ -44,5 +44,5 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
 
 - Progress is stored in `localStorage`. The IndexedDB adapter is not written yet (OI-002).
 - The TypeScript laboratory, grading engine and requirements workbench do not exist yet.
-- Module 01 has one authored lesson (1.1). Lessons 1.2 to 1.6 are listed and marked as not authored.
+- Module 01 has two authored lessons (1.1 and 1.2). Lessons 1.3 to 1.6 are listed and marked as not authored.
 - All domain content is fictional. This is an educational product, not a certified actuarial system.
