@@ -164,7 +164,7 @@ Source: `docs/amendments/AMD-004.md`.
 |---|---|---|---|
 | R-L01 | The first module carries a graded visual modeling exercise and a worked specification-to-code example at its prerequisite level | §2, §3, G24.01 | NOT STARTED: lessons 1.1 and 1.2 carry no diagram, and module 01 teaches the shell only |
 | R-L02 | A coverage matrix maps every required visual technique to lessons, prerequisites, exercises and tests | §3, G24.02 | NOT STARTED: `docs/CURRICULUM-COVERAGE.md` maps modules, not visual techniques |
-| R-L03 | Graph, category and string-diagram semantics pass positive and negative fixtures: incompatible ports, unauthorised crossings, implicit merges | §4, G24.03 | NOT STARTED: no diagram model exists |
+| R-L03 | Graph, category and string-diagram semantics pass positive and negative fixtures: incompatible ports, unauthorised crossings, implicit merges | §4, G24.03 | MET: `packages/course-core/src/diagram.ts` with 36 fixtures in `diagram.test.ts`; a type mismatch, an unauthorised crossing, an implicit merge, an implicit copy and a broken equation each fail |
 | R-L04 | Visual construction, editing, keyboard control and an accessible text alternative pass browser tests | §5, G24.04 | NOT STARTED: the workbench has the requirement and annotation stages only (R-G02) |
 | R-L05 | Supported IR-to-TypeScript transformations compile with the pinned compiler and pass behaviour tests; unsupported cases fail explicitly | §6, G24.05 | NOT STARTED: no compiler in the browser (OI-006), no IR |
 | R-L06 | Traceability runs from requirement to diagram to code to test in executable end-to-end fixtures | §2, §5, G24.06 | NOT STARTED: an annotation is marked stale when its term disappears, but no diagram, code or test link exists |
@@ -172,7 +172,7 @@ Source: `docs/amendments/AMD-004.md`.
 | R-L08 | Each of the seven approved domains has a verified end-to-end example with provenance and explicit assumptions | §8, G24.08 | NOT STARTED |
 | R-L09 | English and Spanish lessons, labels, feedback and assessments have semantic parity | §3, §7, G24.09 | NOT STARTED: no visual label or feedback exists in either language |
 | R-L10 | The offline build passes visual editing, grading, code generation, persistence and export with the network off and without Workers or WebAssembly | §6, G24.10 | NOT STARTED |
-| R-L11 | Diagram JSON export and import keep semantics, stable ids and traceability; malformed input and migration cases are tested | §5, §6, G24.11 | NOT STARTED: progress export and import exist, diagram JSON does not |
+| R-L11 | Diagram JSON export and import keep semantics, stable ids and traceability; malformed input and migration cases are tested | §5, §6, G24.11 | PARTIAL: the document schema is versioned and strict, an unknown version and an extra field are rejected, a JSON round trip keeps the verdict and ids, and malformed input is tested. No export or import UI exists, and no migration is needed yet |
 | R-L12 | Mathematical and TypeScript claims cite inspectable authorities; a test is never presented as a proof | §4, G24.12 | NOT STARTED: the manifest holds no category theory or TypeScript record (R-J01) |
 | R-L13 | Existing curriculum, mastery gating, version management and release regression tests pass without weakening an earlier gate | §10, G24.13 | PARTIAL: the four checks pass at 59d3491; the diagram, editor and browser suites do not exist |
 | R-L14 | An independent audit verifies the work against AMD-004 with commit, commands, exit codes, results and limits | §10, G24.14 | NOT STARTED |

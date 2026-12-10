@@ -103,7 +103,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 |---|---|---|---|
 | G24.01 | First module has a graded visual exercise and a worked specification-to-code example | Lessons 1.1 and 1.2 teach the shell with text and commands only; neither has a diagram | NOT VERIFIED |
 | G24.02 | Coverage matrix for every visual technique: lesson, prerequisites, exercises, tests | `docs/CURRICULUM-COVERAGE.md` section 6 lists the 15 techniques with a module each; 14 have a module home, monoidal string diagrams have none. Every exercise and test cell is empty | NOT VERIFIED |
-| G24.03 | Graph, category and string-diagram semantics pass positive and negative fixtures | No diagram model, no fixture | NOT VERIFIED |
+| G24.03 | Graph, category and string-diagram semantics pass positive and negative fixtures | `packages/course-core/src/diagram.ts` holds the versioned IR for six model kinds; `diagram.test.ts` has 36 fixtures covering a port type mismatch, an unauthorised crossing, an implicit merge, an implicit copy, non-parallel and non-composable equations, and endpoint preservation. `npm test` passed | PASS |
 | G24.04 | Construction, editing, keyboard control and accessible text alternative pass browser tests | The workbench stores a requirement and annotations; there is no editor and no browser test | NOT VERIFIED |
 | G24.05 | IR-to-TypeScript compiles with the pinned compiler; unsupported cases fail explicitly | No IR, no compiler in the browser (OI-006) | NOT VERIFIED |
 | G24.06 | Requirement to diagram to code to test traceability in executable fixtures | `staleAnnotations` links a term to the two requirement texts; no diagram, code or test link | NOT VERIFIED |

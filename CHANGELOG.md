@@ -6,6 +6,15 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- The canonical diagram IR (AMD-004, ADR 0008). `packages/course-core/src/diagram.ts` holds a
+  versioned, strict union of six model kinds: typed graph, commutative diagram, string diagram,
+  entity relationship, state machine and functor. `validateDiagram` reports every defect with a
+  path and a code: an arrow with no object, a path that does not compose, an equation between
+  non-parallel paths, an equation on a plain graph, a commutative diagram with no equation, a port
+  type mismatch, an implicit merge, an implicit copy, a crossing with no braiding, a port with no
+  wire, an entity with no key, an unreachable state, a missing initial state and an image that
+  moves an endpoint. `diagram.test.ts` holds 36 positive and negative fixtures, including a JSON
+  round trip and a layout move that changes nothing. G24.03 is `PASS`; R-L03 is met.
 - The AMD-004 and AMD-005 amendments, and the registry around them. `docs/amendments/AMD-004.md`
   adds visual-first modeling and gate G24; `docs/amendments/AMD-005.md` adds syntax highlighting and
   gate G25. `docs/REQUIREMENTS.md` gains sections L and M (R-L01 to R-L14, R-M01 to R-M08),

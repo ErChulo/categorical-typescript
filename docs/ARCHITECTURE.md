@@ -35,6 +35,11 @@ passed in as an argument. This keeps the rules testable in Node and reusable by 
 - `ProgressRecord` — schema version, course revision, language, theme, per-module lesson
   completion, timestamps.
 - `CurriculumGraph` — modules plus an index, built once, validated at startup.
+- `DiagramDocument` — the canonical visual IR (AMD-004, ADR 0008): a versioned union of typed
+  graph, commutative diagram, string diagram, entity relationship, state machine and functor.
+  Layout is optional and separate. `validateDiagram` returns path, code and message for each
+  defect, and never infers equality from geometry. Six model kinds exist; natural transformation
+  and adjunction arrive with M24 and M30.
 
 ## Lesson content
 
