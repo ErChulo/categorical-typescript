@@ -75,7 +75,7 @@ then the Wayback Machine raw copy, and records which one answered.
 `sources:fetch` and `validate:provenance` with no write step, puts both logs in the run summary and
 fails the run on a changed hash, a missing snapshot, a dangling reference or a broken licence
 record. A maintainer sees the red run in the Actions list; nobody has to remember the commands.
-The run record does not exist yet (OI-023).
+Run 48644803703 (2026-12-10) passed both steps.
 
 ## Retrieval on 2026-12-10
 
@@ -91,8 +91,8 @@ The run record does not exist yet (OI-023).
 - The PowerShell equivalents named in lessons 1.1 and 1.2 have no source record yet (OI-025).
 - No lesson has an editorial or translation review. `reviewStatus` stays `draft`.
 - No Sources panel or offline source index exists yet; the sources ship as data, not as UI (OI-020).
-- The check runs in the local build and in the weekly monitor job. The monitor has no run result
-  yet, so the schedule is unproven (OI-023).
+- The check runs in the local build and in the weekly monitor job, which passed from a manual
+  start on 2026-12-10 (run 48644803703). The Monday schedule has not fired yet.
 
 ## Adding a source
 

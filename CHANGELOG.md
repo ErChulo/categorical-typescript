@@ -13,8 +13,8 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   and fails on a newer release or a failed lookup. A second job re-hashes every stored source
   snapshot against `sources/manifest.json` and runs `validate:provenance`, so a changed or missing
   snapshot fails the weekly run without a maintainer at a terminal. Neither workflow writes a file.
-  The CI workflow passed its first run on 2026-12-10; the monitor has no run record, so G21.11
-  stays `PARTIAL`.
+  CI passed its first run on 2026-12-10 (48644229583), and the monitor passed a manual run the same
+  day (48644803703), so G21.11 and R-I12 are met and OI-023 is closed.
 - Assessment screen. `/:lang/assessment/:moduleId` runs the grading rules in the app: five parts of
   20 points, a written answer per part, a self-mark against the rubric, the 90/100 pass mark, the
   missing-evidence rule and three variants. Every attempt is stored in the progress record with its
