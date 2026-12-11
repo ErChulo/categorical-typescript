@@ -11,7 +11,14 @@ import manifestJson from '../../../../version.json';
 import featuresJson from '../../../../docs/typescript-features.json';
 import bankJson from './exercise-bank.json';
 import conceptsJson from './concepts.json';
-import { CONTENT_PROBLEMS, FEATURE_IDS, LESSONS, collectContent, getLesson } from './index.ts';
+import {
+  CONTENT_PROBLEMS,
+  FEATURE_IDS,
+  LESSONS,
+  collectContent,
+  conceptProblems,
+  getLesson,
+} from './index.ts';
 
 const authoredLessonIds = (): string[] =>
   COURSE_MODULES.flatMap((module) =>
@@ -126,6 +133,14 @@ describe('concept registry', () => {
       ],
     ]),
   );
+
+  it('turns a registry that does not parse into a content problem', () => {
+    const broken = parseConceptRegistry({ version: 2, concepts: [{ id: 'C-LOWER' }] });
+    expect(conceptProblems(broken)).toContainEqual(
+      expect.objectContaining({ file: 'apps/web/src/content/concepts.json', code: 'SCHEMA' }),
+    );
+    expect(conceptProblems(parseConceptRegistry(conceptsJson))).toEqual([]);
+  });
 
   it('parses against the registry schema', () => {
     const parsed = parseConceptRegistry(conceptsJson);

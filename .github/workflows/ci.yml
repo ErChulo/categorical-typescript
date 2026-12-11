@@ -45,6 +45,11 @@ jobs:
       - name: Validate content
         run: npm run validate:content
 
+      # The report is committed data. This fails when the bank changed and nobody ran
+      # `npm run report:bank`, so the counts in docs/ never drift from the bank.
+      - name: Check the exercise bank report
+        run: npm run check:bank
+
       - name: Build
         run: npm run build
 

@@ -191,6 +191,10 @@ Lessons 1.1 and 1.2 are `EX-002` drafts with GNU manual references. Lesson 8.1 i
 The web loader passes the target version and the feature ids from `version.json` and the inventory.
 `npm run validate:content` runs the same checks. A mismatch fails the build.
 
+`apps/web/src/content/concepts.json` is parsed at startup too. A registry that does not parse becomes
+a content problem, so the app shows the error page with the file and the field. It does not load the
+course with an empty concept set.
+
 `npm run validate:provenance` resolves every `provenance.sourceRefs` entry against
 `sources/manifest.json`: the id must exist and the locator must be the source's section, anchor or
 URL. It runs before every build. See `docs/PROVENANCE.md`.

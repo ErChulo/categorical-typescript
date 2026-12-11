@@ -61,6 +61,10 @@ jobs with the 29 tests (browser job 51.4 seconds), and run 48816759783 passed af
 blocked items separately, and names every group and domain gap. An empty bank fails the difficulty
 floor. The bank is empty, so the report shows 0 of 1,025.
 
+`npm run check:bank` regenerates the report in memory and fails when the committed file differs. It
+ignores the generated date, so a current report does not fail the next day. The CI `checks` job runs
+it after `validate:content`, so a changed bank with a stale report fails the workflow.
+
 ## Planned, not present
 
 Type assertion tests with expected diagnostics (positive and negative), property tests for laws,

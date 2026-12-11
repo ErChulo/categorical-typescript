@@ -14,6 +14,7 @@ import {
   parseConceptRegistry,
   parseLessonContent,
   validateLessonSet,
+  type ConceptParseResult,
   type ContentIssueCode,
   type CourseModule,
   type LessonContent,
@@ -22,6 +23,7 @@ import conceptsJson from './concepts.json';
 import { VERSION } from '../version.ts';
 
 const LESSON_DIR = 'apps/web/src/content/lessons';
+const CONCEPTS_FILE = 'apps/web/src/content/concepts.json';
 
 const inventory = featuresJson as { readonly features: readonly { readonly id: string }[] };
 
@@ -91,6 +93,20 @@ const files = import.meta.glob('./lessons/*.json', {
   import: 'default',
 }) as Record<string, unknown>;
 
+/**
+ * Problems from `concepts.json`. A registry that does not parse is a content problem, not a
+ * reason to skip the concept checks: the app would otherwise show a course with no concept ids.
+ */
+export function conceptProblems(result: ConceptParseResult): ContentProblem[] {
+  if (result.ok) return [];
+  return result.errors.map((error) => ({
+    file: CONCEPTS_FILE,
+    field: error.field,
+    message: error.message,
+    code: 'SCHEMA',
+  }));
+}
+
 const conceptRegistry = parseConceptRegistry(conceptsJson);
 const collected = collectContent(
   files,
@@ -98,7 +114,10 @@ const collected = collectContent(
   conceptRegistry.ok ? conceptRegistry.concepts : [],
 );
 
-export const CONTENT_PROBLEMS: readonly ContentProblem[] = collected.problems;
+export const CONTENT_PROBLEMS: readonly ContentProblem[] = [
+  ...collected.problems,
+  ...conceptProblems(conceptRegistry),
+];
 
 export const LESSONS: ReadonlyMap<string, LessonContent> = new Map(
   collected.lessons.map((lesson) => [lesson.id, lesson] as const),

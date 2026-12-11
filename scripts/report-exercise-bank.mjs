@@ -2,13 +2,15 @@
 /**
  * Write the actual exercise-bank counts and their gaps.
  *
- *   npm run report:bank
+ *   npm run report:bank          write docs/EXERCISE-BANK-REPORT.md
+ *   npm run check:bank           fail when the committed report is stale
  *
  * The bank is authored data. An empty bank writes a report of zeros, not an error,
- * so the gap is visible without pretending coverage exists.
+ * so the gap is visible without pretending coverage exists. The check ignores the
+ * generated date, so a current report does not go stale at midnight.
  */
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   BANK_TARGETS,
@@ -20,6 +22,7 @@ import {
 const root = fileURLToPath(new URL('..', import.meta.url));
 const bankPath = `${root}apps/web/src/content/exercise-bank.json`;
 const reportPath = `${root}docs/EXERCISE-BANK-REPORT.md`;
+const checkOnly = process.argv.includes('--check');
 
 const raw = JSON.parse(readFileSync(bankPath, 'utf8'));
 const parsed = parseExerciseBank(raw);
@@ -32,7 +35,23 @@ if (!parsed.ok) {
 const report = evaluateExerciseBank(parsed.items);
 const { counts } = report;
 const generatedAt = new Date().toISOString().slice(0, 10);
-writeFileSync(reportPath, renderExerciseBankReport(report, generatedAt));
+const markdown = renderExerciseBankReport(report, generatedAt);
+
+/** Drop the date, so only the content decides whether the report is stale. */
+const withoutDate = (text) => text.replace(/^Generated: \d{4}-\d{2}-\d{2}\./m, 'Generated: <date>.');
+
+if (checkOnly) {
+  const committed = existsSync(reportPath) ? readFileSync(reportPath, 'utf8') : '';
+  if (withoutDate(committed) !== withoutDate(markdown)) {
+    console.error('docs/EXERCISE-BANK-REPORT.md is stale.');
+    console.error('Run `npm run report:bank` and commit the result.');
+    process.exit(1);
+  }
+  console.log('docs/EXERCISE-BANK-REPORT.md matches the exercise bank.');
+  process.exit(0);
+}
+
+writeFileSync(reportPath, markdown);
 
 console.log(`Verified items: ${counts.total}`);
 console.log(`Draft or blocked: ${counts.draft}`);
