@@ -228,7 +228,10 @@ async function readStoredProgress(page: Page): Promise<string | null> {
 
 test('the Excel track opens and leaves the core progress unchanged', async ({ page }) => {
   await page.goto('/en/dashboard');
-  await expect(page.getByText('0 of 43')).toBeVisible();
+  const modulesPassed = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Modules passed' }),
+  });
+  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 43');
   await expect.poll(async () => readStoredProgress(page)).not.toBeNull();
   const before = await readStoredProgress(page);
 
@@ -245,7 +248,7 @@ test('the Excel track opens and leaves the core progress unchanged', async ({ pa
   await expect(page.getByRole('status').filter({ hasText: 'Not run in Excel' })).toBeVisible();
 
   await page.goto('/en/dashboard');
-  await expect(page.getByText('0 of 43')).toBeVisible();
+  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 43');
   const after = await readStoredProgress(page);
   expect(after).toBe(before);
 });
