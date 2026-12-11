@@ -8,7 +8,7 @@ Inspected on 2026-12-11 at commit `1b9d951`, with this documentation change in t
 
 ## Summary
 
-- The tree has two authored lessons, a small set of practice questions and one checked exercise.
+- The tree has three authored lessons, a small set of practice questions and one checked exercise.
   There is no exercise bank, no bank manifest and no counting report.
 - The lesson schema holds practice items and one exercise per lesson. It has no primary group, no
   difficulty level, no domain, no reference solution, no fixture set and no review status.
@@ -27,7 +27,7 @@ Inspected on 2026-12-11 at commit `1b9d951`, with this documentation change in t
 
 | Subgate | Exists | Missing | Next step or blocker |
 |---|---|---|---|
-| G29.01 | Two lessons, a small practice set, one checked exercise | 1,025 verified exercises, 580 mechanics and 445 mathematical or applied | Bank schema, then authoring waves |
+| G29.01 | Three lessons, a small practice set, one checked exercise | 1,025 verified exercises, 580 mechanics and 445 mathematical or applied | Bank schema, then authoring waves |
 | G29.02 | Nothing | The TS01–TS20 and MA01–MA07 counts, without double counting | Counting report from the bank |
 | G29.03 | Nothing | Concept coverage and level coverage for major constructions | Registry, then per-concept quotas |
 | G29.04 | Lesson-level ids only | Group, classification, prerequisite and difficulty metadata | Bank schema and validator |

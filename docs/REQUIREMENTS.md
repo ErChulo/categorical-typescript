@@ -108,7 +108,7 @@ Source: `docs/amendments/AMD-001.md`.
 | R-I05 | Application, curriculum and target versions always visible in the GUI | VER-004 | MET: the footer line on every page and the Settings panel |
 | R-I06 | Version panel with compiler version, latest known version, check date, Node baseline, ECMAScript target, status, release notes and curriculum changelog | VER-004 | MET: `apps/web/src/components/VersionPanel.tsx` |
 | R-I07 | Version status in both languages, with the five defined phrases; no unverified value shown as current; offline build shows bundled metadata | VER-005, VER-013 | MET: the five phrases are in both dictionaries, the 30-day freshness rule is in `docs/TYPESCRIPT-VERSIONS.md`, and the single-file build reports OFFLINE |
-| R-I08 | Every lesson, example, exercise and laboratory declares minimum version, features, compiler options, runtime, compatibility and deprecations | VER-006 | PARTIAL: lesson schema v3 requires all seven fields in every file, and the build rejects a minimum newer than the target, or a feature id outside the inventory; per-exercise overrides do not exist |
+| R-I08 | Every lesson, example, exercise and laboratory declares minimum version, features, compiler options, runtime, compatibility and deprecations | VER-006 | PARTIAL: lesson schema v4 requires all seven fields in every file, and the build rejects a minimum newer than the target, or a feature id outside the inventory; per-exercise overrides do not exist |
 | R-I09 | Versioned feature inventory: feature to introduction version, chapter, prerequisites, examples, tests and both languages | VER-007 | PARTIAL: `docs/typescript-features.json` has every field; all entries are planned, none is in a graded exercise yet |
 | R-I10 | `npm run typescript:check` reports upgrade availability, source and time, and reports lookup errors | VER-008 | MET: exit 0 on 2026-12-10; a lookup failure exits non-zero and leaves the manifest alone |
 | R-I11 | Documented and tested upgrade procedure with the nine steps and a compatibility report | VER-009 | MET: `docs/TYPESCRIPT-VERSIONS.md`, the dry run and the completed 5.9.3 to 7.0.2 upgrade with `docs/version-reports/typescript-7.0.2.md` |
@@ -313,11 +313,11 @@ cheapest adequate representation wins: static SVG first, then interactive SVG, t
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-R01 | Design tokens and reusable lesson and workbench components exist without breaking the current workflow | §2, G30.01 | PARTIAL: both themes, the lesson shell and the workbench exist; no motion component, reference panel or state-token set |
+| R-R01 | Design tokens and reusable lesson and workbench components exist without breaking the current workflow | §2, G30.01 | PARTIAL: both themes, the lesson shell, the workbench and one typed visual component exist; no reference panel or state-token set |
 | R-R02 | Both themes and languages pass layout, contrast, focus and keyboard review at the supported widths | §2, G30.02 | PARTIAL: both themes and both dictionaries exist; no measured contrast, focus or keyboard review |
-| R-R03 | Diagrams, equations and code share semantic ids and show invalid states as invalid | §2, G30.03 | PARTIAL: the diagram IR gives objects and arrows stable ids; no renderer and no invalid-state view |
-| R-R04 | Interactive animation consumes verified semantic states, and motion never changes the mathematics | §3, §4, G30.04 | NOT STARTED |
-| R-R05 | Playback, step, reset, speed and reduced-motion controls work, with a textual trace | §4, G30.05 | NOT STARTED |
+| R-R03 | Diagrams, equations and code share semantic ids and show invalid states as invalid | §2, G30.03 | PARTIAL: the diagram IR gives objects and arrows stable ids; the composition visual reads one model; no general renderer or invalid-state view |
+| R-R04 | Interactive animation consumes verified semantic states, and motion never changes the mathematics | §3, §4, G30.04 | PARTIAL: the composition visual reads a pure, tested model; no other animation exists |
+| R-R05 | Playback, step, reset, speed and reduced-motion controls work, with a textual trace | §4, G30.05 | PARTIAL: the composition visual has step, play, pause, reset and reduced motion; no speed control |
 | R-R06 | String-diagram motion keeps the declared monoidal rules and passes negative fixtures | §2, G30.06 | NOT STARTED: the IR has negative fixtures; no animation |
 | R-R07 | At least 12 reviewed microvideos match the inventory and link to a lesson and an active practice task | §5.1, G30.07 | NOT STARTED |
 | R-R08 | Each clip has correct mathematics, prerequisite order, readable frames and a stated purpose | §3, §5, G30.08 | NOT STARTED |

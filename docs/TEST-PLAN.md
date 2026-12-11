@@ -14,7 +14,7 @@ tests.
 | Workbench model | `packages/course-core/src/workbench.test.ts` | title and text caps, annotation add and remove, duplicate refused, stale per language, strict parse |
 | Workbench storage | `apps/web/src/storage/workbenchStore.test.ts` | IndexedDB round trip, corrupted project rejected and kept, localStorage fallback, memory reported as non-durable, clear |
 | Storage adapter | `apps/web/src/storage/progressStore.test.ts` | IndexedDB round trip, one-time `localStorage` migration, fallback to `localStorage`, fallback to memory, downgrade when IndexedDB will not open, corrupted record rejected and kept, mirror for the pre-React readers, clear, write order |
-| Content schema | `packages/course-core/src/content.test.ts` | version 3 accepted, version 2 migrated, an unknown version rejected, missing Spanish rejected, unknown key rejected, authored mismatch and missing content reported |
+| Content schema | `packages/course-core/src/content.test.ts` | version 4 accepted, version 2 migrated, an unknown version rejected, missing Spanish rejected, unknown key rejected, authored mismatch and missing content reported |
 | Content files | `apps/web/src/content/content.test.ts` | every file parses, the set agrees with the curriculum, a broken file maps to its file and field, module 01 lessons 1.1 and 1.2 load |
 
 ## Manual, per release
@@ -35,12 +35,14 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs six Chromium smoke tests in `tests/e2e/smoke.spec.ts`: the dashboard and its
-six routes, both module 01 lessons and the nine references of lesson 1.1, a failed exercise check,
-the documented answer, the language switch with a kept draft, and an export/import round trip. The
-`browser` job in `.github/workflows/ci.yml` installs Chromium with its system libraries and runs
-the suite on every push to `main`, every pull request and a manual start. Run 48774889682 passed
-all three jobs, including the six tests (2026-12-11). This container still cannot run the suite:
+`npm run test:e2e` runs eight Chromium smoke tests in `tests/e2e/smoke.spec.ts`: the dashboard and
+its six routes, both module 01 lessons and the nine references of lesson 1.1, a failed exercise
+check, the documented answer, the language switch with a kept draft, an export/import round trip,
+the composition preview with its steps and reduced-motion controls, and a check that the preview
+writes nothing to local storage, session storage or IndexedDB. The `browser` job in
+`.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
+push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
+including the six tests that existed then (2026-12-11). This container still cannot run the suite:
 the browser binary starts, but `libglib-2.0.so.0` is missing.
 
 ## Planned, not present

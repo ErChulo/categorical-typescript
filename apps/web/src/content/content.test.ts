@@ -11,7 +11,7 @@ const authoredLessonIds = (): string[] =>
   );
 
 const validLesson = (): Record<string, unknown> => ({
-  schemaVersion: 3,
+  schemaVersion: 4,
   id: 'M01.L1',
   moduleId: 'M01',
   title: { en: 'Title', es: 'Título' },

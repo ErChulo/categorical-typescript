@@ -1847,3 +1847,102 @@ details[open] > .lesson-summary .lesson-toggle::before {
 .lesson-sources .source-ref-list p:last-child {
   margin-bottom: 0;
 }
+
+/* Composition visual (AMD-010 §4). Values come from the typed model, not from CSS. */
+.composition-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+.composition-controls input[type='range'] {
+  flex: 1 1 12rem;
+  accent-color: var(--accent);
+}
+.composition-input-value {
+  min-width: 2rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.composition-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.composition-diagram {
+  width: 100%;
+  max-width: 40rem;
+  display: block;
+  margin: 0.5rem 0;
+}
+.composition-circle {
+  fill: var(--bg-soft);
+  stroke: var(--border-strong);
+  stroke-width: 2;
+  transition: stroke 160ms ease, fill 160ms ease;
+}
+.composition-circle.is-active {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+}
+.composition-node-name {
+  fill: var(--text);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.composition-node-value {
+  fill: var(--muted);
+  font-size: 0.95rem;
+}
+.composition-arrow {
+  stroke: var(--border-strong);
+  stroke-width: 2;
+  transition: stroke 160ms ease;
+}
+.composition-arrow.is-active {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.composition-arrow-head {
+  fill: var(--border-strong);
+}
+.composition-arrow-label {
+  fill: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.composition-trace {
+  margin: 0.5rem 0;
+  font-weight: 600;
+}
+.composition-code {
+  list-style: none;
+  padding: 0.75rem;
+  margin: 0.5rem 0;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  overflow-x: auto;
+}
+.composition-code li {
+  padding: 0.25rem 0.5rem;
+  border-left: 3px solid transparent;
+  white-space: pre;
+}
+.composition-code li.is-active {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  .composition-circle,
+  .composition-arrow {
+    transition: none;
+  }
+}
+.composition-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

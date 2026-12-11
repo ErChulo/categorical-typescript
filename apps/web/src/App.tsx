@@ -16,6 +16,7 @@ import { loadProgress } from './storage/progressStore.ts';
 import { Layout } from './components/Layout.tsx';
 import { DashboardPage } from './pages/DashboardPage.tsx';
 import { CurriculumPage } from './pages/CurriculumPage.tsx';
+import { PreviewPage } from './pages/PreviewPage.tsx';
 import { ChapterPage } from './pages/ChapterPage.tsx';
 import { WorkbenchPage } from './pages/WorkbenchPage.tsx';
 import { GlossaryPage } from './pages/GlossaryPage.tsx';
@@ -67,6 +68,38 @@ function NotFound() {
   );
 }
 
+/**
+ * The preview sits outside the progress and code providers on purpose: opening it, stepping
+ * through a visual and leaving it must write no record, no draft and no database.
+ */
+function PreviewShell() {
+  const { lang } = useParams();
+  if (!isLang(lang)) return <Navigate to="/en/dashboard" replace />;
+
+  return (
+    <I18nProvider lang={lang}>
+      <PreviewFrame lang={lang} />
+    </I18nProvider>
+  );
+}
+
+function PreviewFrame({ lang }: { lang: Lang }) {
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.theme = 'light';
+  }, [lang]);
+
+  return (
+    <div className="shell">
+      <div className="body">
+        <main id="main" className="main" tabIndex={-1}>
+          <PreviewPage />
+        </main>
+      </div>
+    </div>
+  );
+}
+
 function LangShell() {
   const { lang } = useParams();
   if (!isLang(lang)) return <Navigate to="/en/dashboard" replace />;
@@ -106,6 +139,7 @@ export function App() {
     <Router basename={isFile ? undefined : basename}>
       <Routes>
         <Route path="/" element={<RedirectToStoredLanguage />} />
+        <Route path="/:lang/preview/:lessonId" element={<PreviewShell />} />
         <Route path="/:lang/*" element={<LangShell />} />
         <Route path="*" element={<Navigate to="/en/dashboard" replace />} />
       </Routes>

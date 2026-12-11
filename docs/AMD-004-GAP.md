@@ -15,13 +15,13 @@ Inspected on 2026-12-10 at commit `8fce8b4`.
 - 2 of 14 subgates have evidence: G24.03 (the fixtures pass) and G24.13 (the four checks pass).
   Every other subgate is `NOT VERIFIED`.
 - Every approved decision is recorded: ADR 0008 (IR), 0009 (rendering), 0010 (generation limits),
-  0012 (schema v3), 0013 (reassessment).
+  0012 (language and kind), 0013 (reassessment).
 
 ## Subgate by subgate
 
 | Subgate | Exists | Missing | Next step or blocker |
 |---|---|---|---|
-| G24.01 | Lessons 1.1 and 1.2 (`apps/web/src/content/lessons/`), text and commands only | A diagram in lesson 1.1, a graded visual exercise, a worked spec-to-code example | D02 rewrite of 1.1; needs lesson schema v3 first (ADR 0012) and a source record for the diagram claim (AMD-002) |
+| G24.01 | Lessons 1.1 and 1.2 (`apps/web/src/content/lessons/`), text and commands only | A diagram in lesson 1.1, a graded visual exercise, a worked spec-to-code example | D02 rewrite of 1.1; needs the schema extension (ADR 0012) and a source record for the diagram claim (AMD-002) |
 | G24.02 | `docs/CURRICULUM-COVERAGE.md` section 9 lists the 15 techniques and the module for each | Lesson, exercise and test for each technique | Author content module by module; the matrix is a plan, not evidence |
 | G24.03 | `packages/course-core/src/diagram.ts`: versioned IR for typed graph, commutative diagram, string diagram, entity relationship, state machine and functor. `diagram.test.ts` has 36 fixtures | Natural-transformation and adjunction documents, which arrive with M24 and M30; no editor draws the IR yet | Add each model kind with its fixtures when its module is written |
 | G24.04 | `apps/web/src/pages/WorkbenchPage.tsx` edits text and annotations; `styling` has both themes | Graph editor, keyboard editing, undo/redo, accessible text view, browser tests | ADR 0009 (React Flow plus SVG), then Playwright (OI-031) |
@@ -38,7 +38,7 @@ Inspected on 2026-12-10 at commit `8fce8b4`.
 
 ## Dependency chain
 
-1. Lesson schema v3 (ADR 0012) and the progress reassessment rule (ADR 0013).
+1. The language and kind extension (ADR 0012) and the progress reassessment rule (ADR 0013).
 2. Canonical IR with fixtures (ADR 0008), pure core.
 3. Visual workbench (ADR 0009), plus the Playwright harness across three browsers.
 4. Compiler in the browser (OI-006), then generation (ADR 0010).

@@ -1,6 +1,7 @@
 export * from './content.ts';
 export * from './code.ts';
 export * from './concepts.ts';
+export * from './composition.ts';
 export * from './compiler.ts';
 export * from './exercise.ts';
 export * from './curriculum.ts';

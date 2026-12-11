@@ -1,7 +1,7 @@
 # Provenance
 
-Status: phase 3, P2. Source records exist for lessons 1.1 and 1.2. The weekly monitor re-checks
-the snapshot hashes and the records.
+Status: phase 3, P2. Source records exist for lessons 1.1, 1.2 and 8.1. The weekly monitor
+re-checks the snapshot hashes and the records.
 
 Every instructional item must name a source record before it is written (AMD-002). This document
 describes the files, the checks and the limits.
@@ -63,7 +63,7 @@ The check fails when:
 - `status` is `verified` and there is no reference;
 - `status` is `pending` and `reviewStatus` is not `draft`.
 
-Today both lessons are `pending` drafts with 19 references. Draft items cannot count toward a
+Today the three lessons are `pending` drafts with 20 references. Draft items cannot count toward a
 mastery gate, and no graded assessment is published yet.
 
 ## Commands
@@ -104,7 +104,7 @@ Run 48644803703 (2026-12-10) passed both steps.
   stored copies are named, so a reader knows where they are, but there is no viewer for them.
 - The claim and adaptation text is stored in English. A Spanish page shows it with a note that says
   so, because the source record has one text field, not two.
-- An exercise has no provenance of its own in schema 3. Its steps are covered by the references of
+- An exercise has no provenance of its own in schema 4. Its steps are covered by the references of
   its lesson.
 - The check runs in the local build and in the weekly monitor job, which passed from a manual
   start on 2026-12-10 (run 48644803703). The Monday schedule has not fired yet.

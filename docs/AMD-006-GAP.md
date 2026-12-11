@@ -8,8 +8,8 @@ Inspected on 2026-12-11 at commit `a3cb5e6`, with this documentation change in t
 
 ## Summary
 
-- The curriculum lists 43 modules in nine phases and 12 capstones. Two lessons are authored, both
-  about the shell. Neither is a complete applied exercise.
+- The curriculum lists 43 modules in nine phases and 12 capstones. Three lessons are authored:
+  two about the shell and one about composition. None is a complete applied exercise.
 - No lesson follows S01 to S08. The lesson schema has no field for a stage output, a requirement
   revision or a traceability id.
 - No pension case study exists. No Option, Result or validation content exists.

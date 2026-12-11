@@ -19,6 +19,10 @@
  * explicit; a command is Bash or PowerShell, code is TypeScript or JavaScript, a
  * configuration is JSON or JSONC, and an output is plain text.
  *
+ * Version 4 adds AMD-010: an optional `visual` block names one typed model that the
+ * lesson renders. The model carries its own bounds and constants, so the picture and
+ * the text cannot disagree. A lesson without a visual is unchanged.
+ *
  * Pure: no browser, no React, no file system, no clock.
  */
 
@@ -27,7 +31,7 @@ import { compileCommands } from './compiler.ts';
 import type { CourseModule } from './curriculum.ts';
 import { compareVersions } from './version.ts';
 
-export const LESSON_SCHEMA_VERSION = 3;
+export const LESSON_SCHEMA_VERSION = 4;
 
 /** Block languages the course teaches. `text` means no grammar (AMD-005 §2.1). */
 export const BLOCK_LANGUAGES = [
@@ -346,6 +350,34 @@ const exerciseSchema = z
     }
   });
 
+/** A visual model that a lesson renders. One kind today; add a kind with its tests. */
+const compositionVisualSchema = z
+  .object({
+    kind: z.literal('composition'),
+    title: localizedTextSchema,
+    caption: localizedTextSchema,
+    model: z
+      .object({
+        min: z.number().int().min(0).max(100),
+        max: z.number().int().min(1).max(100),
+        initial: z.number().int().min(0).max(100),
+        factor: z.number().int().min(1).max(10),
+        offset: z.number().int().min(-100).max(100),
+      })
+      .strict(),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    if (value.model.min >= value.model.max) {
+      ctx.addIssue({ code: 'custom', path: ['model', 'min'], message: 'min must be smaller than max.' });
+    }
+    if (value.model.initial < value.model.min || value.model.initial > value.model.max) {
+      ctx.addIssue({ code: 'custom', path: ['model', 'initial'], message: 'initial must be inside the range.' });
+    }
+  });
+
+const visualSchema = z.discriminatedUnion('kind', [compositionVisualSchema]);
+
 export const lessonContentSchema = z
   .object({
     schemaVersion: z.literal(LESSON_SCHEMA_VERSION, {
@@ -369,6 +401,8 @@ export const lessonContentSchema = z
     practice: z.array(practiceSchema).min(1),
     /** One editable exercise per lesson. The text is stored on this device and checked here. */
     exercise: exerciseSchema.optional(),
+    /** A typed model that the lesson draws and steps through. */
+    visual: visualSchema.optional(),
   })
   .strict()
   .superRefine((value, ctx) => {
@@ -407,7 +441,7 @@ export function migrateLessonV2ToV3(raw: unknown): unknown {
   const document = raw as Record<string, unknown>;
   if (document.schemaVersion !== 2) return raw;
 
-  const migrated: Record<string, unknown> = { ...document, schemaVersion: LESSON_SCHEMA_VERSION };
+  const migrated: Record<string, unknown> = { ...document, schemaVersion: 3 };
   const example = document.example;
   if (typeof example !== 'object' || example === null) return migrated;
 
@@ -431,6 +465,7 @@ export type LessonStep = z.infer<typeof stepSchema>;
 export type PracticeItem = z.infer<typeof practiceSchema>;
 export type LessonExercise = z.infer<typeof exerciseSchema>;
 export type ExerciseGrading = z.infer<typeof exerciseGradingSchema>;
+export type LessonVisual = z.infer<typeof visualSchema>;
 export type LessonPrerequisites = z.infer<typeof prerequisitesSchema>;
 export type LessonVersion = z.infer<typeof versionSchema>;
 export type SourceRef = z.infer<typeof sourceRefSchema>;

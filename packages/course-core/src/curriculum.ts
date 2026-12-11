@@ -198,6 +198,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Identity, composition, associativity and unit laws, with tests that fail when a law breaks.',
       es: 'Identidad, composición, asociatividad y leyes de unidad, con pruebas que fallan cuando una ley se rompe.',
     },
+    lessons: [
+      {
+        id: 'M08.L1',
+        authored: true,
+        title: { en: 'Composition and identity', es: 'Composición e identidad' },
+      },
+      {
+        id: 'M08.L2',
+        authored: false,
+        title: { en: 'Laws and tests', es: 'Leyes y pruebas' },
+      },
+    ],
   },
   {
     id: 'M09',

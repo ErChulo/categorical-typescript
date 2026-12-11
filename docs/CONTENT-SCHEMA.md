@@ -1,6 +1,6 @@
 # Lesson content schema
 
-Status: version 3, P2.
+Status: version 4, P2.
 
 A lesson body is data. It is a JSON file in `apps/web/src/content/lessons/`. The schema lives in
 `packages/course-core/src/content.ts` and uses Zod with `.strict()`, so an unknown key fails.
@@ -11,16 +11,19 @@ file with `schemaVersion: 1` is rejected.
 Version 3 adds `language` and `kind` to every example step (ADR 0012), so a highlighter can pick a
 grammar from the data and a test can prove which grammar a lesson asks for.
 
+Version 4 adds the optional `visual` block (AMD-010). It names one typed model, with its bounds and
+constants. A lesson without a visual is unchanged, so the two shell lessons stay valid.
+
 ## File names
 
 Use the lesson id in lower case: `m01.l1.json` for `M01.L1`. The loader reads every `*.json` file
 in the folder, so a new file is picked up without a code change.
 
-## Document, version 3
+## Document, version 4
 
 | Field | Type | Rule |
 |---|---|---|
-| `schemaVersion` | number | Must be `3`. |
+| `schemaVersion` | number | Must be `4`. |
 | `id` | string | `M01.L1` shape, no leading zero in the lesson number; must start with `moduleId.`. |
 | `moduleId` | string | `M01` shape; must exist in the curriculum. |
 | `title` | text | Must equal the lesson title in the curriculum. |
@@ -85,13 +88,25 @@ not have, a step with no line, an open quote, and an empty command name. A conte
 rejects one accepted form listed in two steps.
 
 A version 2 file is migrated by `migrateLessonV2ToV3`: every old `command` step becomes
-`{ text, language: "bash", kind: "command" }`, because every v2 step was a shell command. The
-function leaves a version 3 document unchanged, so a second call changes nothing. A test holds a v2
-fixture and asserts the exact v3 output.
+`{ text, language: "bash", kind: "command" }`, because every v2 step was a shell command. A test
+holds a v2 fixture and asserts the exact v3 output.
+
+Version 3 to 4 adds no field, because `visual` is optional. A v3 file stays valid once its
+`schemaVersion` is 4.
 
 `text` is an object with both languages: `{ "en": "...", "es": "..." }`. Each string holds at most
 4000 characters. The schema rejects an empty string, a string of spaces only, and a missing Spanish
 string. There are no fixed limits on the number of items, so a long lesson does not fail.
+
+## Visual (version 4)
+
+| Field | Type | Rule |
+|---|---|---|
+| `visual.kind` | string | `composition` today. A new kind needs its schema branch and tests. |
+| `visual.title`, `visual.caption` | text | Bilingual. The caption says what the learner can do. |
+| `visual.model.min`, `max` | number | Integers, `min` smaller than `max`. |
+| `visual.model.initial` | number | An integer inside the range; the first state uses it. |
+| `visual.model.factor`, `offset` | number | The constants of f and g. The view reads them; it holds no arithmetic of its own. |
 
 ## Provenance rules
 
@@ -107,8 +122,8 @@ A `pending` item is not published evidence. Draft and blocked items cannot count
 gate (AMD-002 §5). The grading rules exist, but no graded assessment is published yet, so no item
 can pass a module.
 
-Lessons 1.1 and 1.2 are `EX-002` drafts: written for this course, with no source recorded yet.
-Phase 3 adds the source manifest and the references.
+Lessons 1.1 and 1.2 are `EX-002` drafts with GNU manual references. Lesson 8.1 is an `EX-003` and
+`EX-004` draft with one reference. All three are `pending`.
 
 ## Cross-checks
 

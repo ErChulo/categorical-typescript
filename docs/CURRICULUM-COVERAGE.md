@@ -106,7 +106,7 @@ All 85 baseline IDs are assigned. None are dropped.
 | M05 | JavaScript runtime semantics | B | additions | stub |
 | M06 | Values, types, sets | C | 08 | stub |
 | M07 | Morphisms | C | 09 | stub |
-| M08 | Identity and composition | C | 10, 11 | stub |
+| M08 | Identity and composition | C | 10, 11 | authored (lesson 8.1) |
 | M09 | Logic and predicates | C | 12, 13 | stub |
 | M10 | Products | D | 14 | stub |
 | M11 | Sums | D | 15, 23 | stub |

@@ -63,7 +63,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G21.04 | Installed, embedded and curriculum compiler consistency | `npm run verify:version` fails a build when the installed compiler, the manifest, the three exact pins or the ECMAScript target disagree. There is no embedded compiler yet; ADR 0014 keeps the check on the Node side | PARTIAL |
 | G21.05 | Version information visible in GUI | Settings shows the version panel; every page carries a footer line with the application, curriculum and target versions | PASS |
 | G21.06 | Complete bilingual version information | The five status phrases are in `apps/web/src/i18n/en.ts` and `es.ts`; the panel renders one. Both languages were checked in the browser on 2026-12-10 | PASS |
-| G21.07 | Lesson compatibility metadata | Lesson schema v3 requires `version` in every file: exact minimum, feature ids, compiler options, Node and browser runtime, compatibility and deprecations. The build fails when the minimum is newer than the manifest or a feature id is not in the inventory | PASS |
+| G21.07 | Lesson compatibility metadata | Lesson schema v4 requires `version` in every file: exact minimum, feature ids, compiler options, Node and browser runtime, compatibility and deprecations. The build fails when the minimum is newer than the manifest or a feature id is not in the inventory | PASS |
 | G21.08 | Versioned TypeScript feature inventory | `docs/typescript-features.json` maps 12 features to introduction version, chapter, prerequisites, examples, tests and both languages. Every entry is planned; the excluded entry states its reason | PARTIAL |
 | G21.09 | Functional version detection command | `npm run typescript:check` exited 0 on 2026-12-11 and printed the pinned version, the latest stable, the source and the timestamp, then the installed package version, its browser entry and any WebAssembly file | PASS |
 | G21.10 | Documented and tested upgrade procedure | `docs/TYPESCRIPT-VERSIONS.md` documents the steps; the dry run printed the plan; a real 5.9.3 to 7.0.2 upgrade ran every check and wrote `docs/version-reports/typescript-7.0.2.md` | PASS |
@@ -98,7 +98,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 |---|---|---|---|
 | G23.01 | Every exercise has a classification and a provenance record | Every lesson carries `EX-` classes and a provenance record, and `practice[].id` gives each question a stable id. Both lessons are `EX-002` drafts without sources, and provenance is per lesson, not per question | PARTIAL |
 | G23.02 | Pure mechanics exercises have verified official-source derivation | No EX-001 exercise is published yet | NOT VERIFIED |
-| G23.03 | Environment exercises cite the official documentation | Both lessons cite the specific Bash and coreutils sections (19 references). The PowerShell equivalents are named but not yet cited, and no lesson command was run in a declared environment by an automated test | PARTIAL |
+| G23.03 | Environment exercises cite the official documentation | Both shell lessons cite the specific Bash and coreutils sections (19 references); lesson 8.1 adds one reference. The PowerShell equivalents are named but not yet cited, and no lesson command was run in a declared environment by an automated test | PARTIAL |
 | G23.04 | Category theory exercises have verified mathematical foundations | No such exercise is published yet | NOT VERIFIED |
 | G23.05 | Original application exercises are allowed and correctly identified | No domain exercise is published yet | NOT VERIFIED |
 | G23.06 | Application scenarios use only the seven approved domains | No application scenario is published, so the rule is not exercised. The curriculum also carries non-domain labels (tooling, types, requirements and others) next to the seven domains | NOT VERIFIED |
@@ -240,11 +240,11 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 
 | Subgate | Criterion | Evidence in this tree | Status |
 |---|---|---|---|
-| G30.01 | Design tokens and reusable lesson and workbench components exist without breaking the workflow | Both themes, the lesson shell and the workbench exist; no motion component, reference panel or state-token set | PARTIAL |
+| G30.01 | Design tokens and reusable lesson and workbench components exist without breaking the workflow | Both themes, the lesson shell, the workbench and one typed visual component exist; no reference panel or state-token set | PARTIAL |
 | G30.02 | Both themes and languages pass layout, contrast, focus and keyboard review | Both themes and both dictionaries exist; no measured contrast, focus or keyboard review | PARTIAL |
-| G30.03 | Diagrams, equations and code share semantic ids and show invalid states | The diagram IR gives objects and arrows stable ids; no renderer and no invalid-state view | PARTIAL |
-| G30.04 | Interactive animation uses verified states and does not change the mathematics | No animation exists | NOT VERIFIED |
-| G30.05 | Playback, stepping, reset, speed and reduced-motion controls work | No player exists | NOT VERIFIED |
+| G30.03 | Diagrams, equations and code share semantic ids and show invalid states | The diagram IR gives objects and arrows stable ids; the composition visual reads one model and shows pending values; no general renderer or invalid-state view | PARTIAL |
+| G30.04 | Interactive animation uses verified states and does not change the mathematics | The composition visual reads the pure `composition` model, which has 9 tests; no other animation exists | PARTIAL |
+| G30.05 | Playback, stepping, reset, speed and reduced-motion controls work | The composition visual has previous, next, play, pause, reset and reduced motion; no speed control | PARTIAL |
 | G30.06 | String-diagram motion keeps the monoidal rules and passes negative fixtures | The IR has negative fixtures; no animation | NOT VERIFIED |
 | G30.07 | At least 12 reviewed microvideos link to lessons and practice | No media folder, manifest or clip exists | NOT VERIFIED |
 | G30.08 | Every clip has correct mathematics, prerequisite order, readable frames and a stated purpose | No clip exists | NOT VERIFIED |
@@ -261,7 +261,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 
 ## What this means for content
 
-Lessons 1.1 and 1.2 are pending drafts with 19 source references. The provenance pipeline exists:
+Lessons 1.1, 1.2 and 8.1 are pending drafts with 20 source references. The provenance pipeline exists:
 the manifest and snapshots, `npm run validate:provenance`, the weekly monitor job and the Sources
 panel in both languages. Lesson 1.3 and later content stay on hold until each claim has a source
 record, because AMD-002 requires the record before the text, not a citation after it.

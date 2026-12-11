@@ -171,7 +171,7 @@ describe('migrateLessonV2ToV3', () => {
   };
 
   it('turns every v2 command into an exact bash command block', () => {
-    expect(migrateLessonV2ToV3(v2())).toEqual(base());
+    expect(migrateLessonV2ToV3(v2())).toEqual({ ...base(), schemaVersion: 3 });
   });
 
   it('leaves a version 3 document unchanged, so a second call is a no-op', () => {
@@ -188,6 +188,20 @@ describe('parseLessonContent', () => {
   it('rejects an unknown schema version', () => {
     const raw = { ...base(), schemaVersion: 1 };
     expect(fields(raw)).toContain('schemaVersion');
+  });
+
+  it('accepts a visual block and refuses one with an impossible range', () => {
+    const raw = base();
+    raw.visual = {
+      kind: 'composition',
+      title: { en: 'Compose', es: 'Compón' },
+      caption: { en: 'Two steps.', es: 'Dos pasos.' },
+      model: { min: 0, max: 20, initial: 5, factor: 2, offset: 10 },
+    };
+    expect(parseLessonContent(raw).ok).toBe(true);
+
+    (raw.visual as { model: Record<string, unknown> }).model.min = 30;
+    expect(fields(raw)).toContain('visual.model.min');
   });
 
   it('rejects a missing Spanish text', () => {

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 4,
+  "id": "M08.L1",
+  "moduleId": "M08",
+  "title": { "en": "Composition and identity", "es": "Composición e identidad" },
+  "prerequisites": { "modules": ["M07"], "lessons": [] },
+  "version": {
+    "minimum": "7.0.2",
+    "features": ["annotations"],
+    "compilerOptions": ["strict"],
+    "runtime": { "node": ">=22.11.0", "browser": "ES2022" },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": ["EX-003", "EX-004"],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-FUNCTION-COMPOSITION",
+        "locator": "Properties",
+        "supportedClaim": "The composition of functions is associative."
+      }
+    ],
+    "adaptationDescription": "The definition and the associativity law come from the cited article. The TypeScript example, the pension numbers and the exercises are written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    { "en": "Read a composition g ∘ f from left to right and apply it on the right first.", "es": "Leer una composición g ∘ f de izquierda a derecha y aplicarla primero por la derecha." },
+    { "en": "Explain why the middle type must match, and why a matching type does not prove a correct result.", "es": "Explicar por qué el tipo intermedio debe coincidir y por qué un tipo correcto no prueba un resultado correcto." },
+    { "en": "Use composition and identity to build a pension calculation from small functions.", "es": "Usar composición e identidad para construir un cálculo de pensión con funciones pequeñas." }
+  ],
+  "sections": [
+    {
+      "heading": { "en": "Two small functions", "es": "Dos funciones pequeñas" },
+      "paragraphs": [
+        { "en": "A function maps each admissible input to one output. Here f doubles a number and g adds ten. Each function has one job, one input type and one output type.", "es": "Una función lleva cada entrada admisible a una salida. Aquí f duplica un número y g suma diez. Cada función tiene una tarea, un tipo de entrada y un tipo de salida." },
+        { "en": "f: A → B and g: B → C. The output of f is the input of g, so the two functions fit together. The composition h = g ∘ f sends A to C.", "es": "f: A → B y g: B → C. La salida de f es la entrada de g, así que las dos funciones encajan. La composición h = g ∘ f lleva A a C." }
+      ]
+    },
+    {
+      "heading": { "en": "Order and equality", "es": "Orden e igualdad" },
+      "paragraphs": [
+        { "en": "h(x) = g(f(x)). The right function runs first. For x = 5, f gives 10 and g gives 20, so h(5) = 20.", "es": "h(x) = g(f(x)). La función de la derecha se ejecuta primero. Para x = 5, f da 10 y g da 20, así que h(5) = 20." },
+        { "en": "If the middle types do not match, the program does not compile. If they do match, the program still may compute the wrong business result. A type check is not a test of the formula.", "es": "Si los tipos intermedios no coinciden, el programa no compila. Si coinciden, el programa aún puede calcular un resultado de negocio incorrecto. Una comprobación de tipos no es una prueba de la fórmula." },
+        { "en": "Composition is associative: f ∘ (g ∘ h) = (f ∘ g) ∘ h. The identity function id(x) = x is neutral: id ∘ f = f and f ∘ id = f.", "es": "La composición es asociativa: f ∘ (g ∘ h) = (f ∘ g) ∘ h. La función identidad id(x) = x es neutra: id ∘ f = f y f ∘ id = f." }
+      ]
+    },
+    {
+      "heading": { "en": "The pension use", "es": "El uso en pensiones" },
+      "paragraphs": [
+        { "en": "A monthly benefit of 100 dollars becomes an annual benefit of 1,200 dollars at 12 months per year. An illustrative annual multiplier of 8 years then gives a liability of 9,600 dollars. This is a fictional teaching convention, not pension law.", "es": "Una prestación mensual de 100 dólares se convierte en una prestación anual de 1.200 dólares con 12 meses por año. Un multiplicador anual ilustrativo de 8 años da después un pasivo de 9.600 dólares. Es una convención ficticia de enseñanza, no derecho de pensiones." },
+        { "en": "The multiplier applies to the annual amount. It is not the month-equivalent factor of the applied case study, and it ignores interest, timing and mortality. State the convention before you multiply.", "es": "El multiplicador se aplica al importe anual. No es el factor en meses del caso aplicado e ignora interés, calendario y mortalidad. Declara la convención antes de multiplicar." },
+        { "en": "Small functions compose: monthlyToAnnual, then annualToLiability. A new requirement changes one function, and the tests show which results move.", "es": "Funciones pequeñas se componen: mensualAAnal, luego anualAPasivo. Un requisito nuevo cambia una función y las pruebas muestran qué resultados cambian." }
+      ]
+    }
+  ],
+  "visual": {
+    "kind": "composition",
+    "title": { "en": "Step through the composition", "es": "Recorre la composición paso a paso" },
+    "caption": { "en": "Choose an input, then use Next or Play. Each step shows one function and the code that runs.", "es": "Elige una entrada y usa Siguiente o Reproducir. Cada paso muestra una función y el código que se ejecuta." },
+    "model": { "min": 0, "max": 20, "initial": 5, "factor": 2, "offset": 10 }
+  },
+  "example": {
+    "intro": { "en": "Write the two functions and their composition. The types are explicit so the middle value is visible.", "es": "Escribe las dos funciones y su composición. Los tipos son explícitos para que el valor intermedio sea visible." },
+    "steps": [
+      {
+        "text": "const f = (x: number): number => 2 * x;",
+        "language": "typescript",
+        "kind": "code",
+        "comment": { "en": "f doubles its input.", "es": "f duplica su entrada." }
+      },
+      {
+        "text": "const g = (y: number): number => y + 10;",
+        "language": "typescript",
+        "kind": "code",
+        "comment": { "en": "g adds ten to its input.", "es": "g suma diez a su entrada." }
+      },
+      {
+        "text": "const h = (x: number): number => g(f(x));",
+        "language": "typescript",
+        "kind": "code",
+        "comment": { "en": "h runs f first, then g. A test checks h(5) === 20.", "es": "h ejecuta f primero y luego g. Una prueba comprueba h(5) === 20." }
+      }
+    ],
+    "notes": [
+      { "en": "The editor does not run this code in the browser yet (OI-006). Run it in Node with the pinned compiler.", "es": "El editor todavía no ejecuta este código en el navegador (OI-006). Ejecútalo en Node con el compilador fijado." }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M08.L1.P1",
+      "question": { "en": "With f(x) = 2x and g(y) = y + 10, what is h(4)?", "es": "Con f(x) = 2x y g(y) = y + 10, ¿cuál es h(4)?" },
+      "answer": { "en": "18. f(4) = 8, then g(8) = 18. Apply the right function first.", "es": "18. f(4) = 8 y luego g(8) = 18. Aplica primero la función de la derecha." }
+    },
+    {
+      "id": "M08.L1.P2",
+      "question": { "en": "Show that id is neutral for f on both sides when id(x) = x.", "es": "Muestra que id es neutra para f por ambos lados cuando id(x) = x." },
+      "answer": { "en": "(id ∘ f)(x) = id(f(x)) = f(x), and (f ∘ id)(x) = f(id(x)) = f(x). Both give the same result for every admissible x.", "es": "(id ∘ f)(x) = id(f(x)) = f(x), y (f ∘ id)(x) = f(id(x)) = f(x). Ambos dan el mismo resultado para toda x admisible." }
+    },
+    {
+      "id": "M08.L1.P3",
+      "question": { "en": "A monthly benefit is 100 dollars. Use an annual multiplier of 8 years. Which two functions do you compose, and what is the liability?", "es": "Una prestación mensual es de 100 dólares. Usa un multiplicador anual de 8 años. ¿Qué dos funciones compones y cuál es el pasivo?" },
+      "answer": { "en": "First annual = monthly × 12, then liability = annual × 8. The result is 9,600 dollars. State that the 8-year multiplier is illustrative and that the real factor depends on timing, interest and mortality.", "es": "Primero anual = mensual × 12, luego pasivo = anual × 8. El resultado es 9.600 dólares. Indica que el multiplicador de 8 años es ilustrativo y que el factor real depende del calendario, el interés y la mortalidad." }
+    }
+  ]
+}

@@ -8,8 +8,8 @@ Inspected on 2026-12-11 at commit `1b9d951`, with this documentation change in t
 
 ## Summary
 
-- No lesson covers quantities, units, dimensions or semantic roles. The two authored lessons are
-  about the shell: they teach a prompt, a path and command lines.
+- No lesson covers quantities, units, dimensions or semantic roles. The three authored lessons are
+  about the shell and function composition.
 - The curriculum has the right subjects in the right order (M06 values and types, M10 and M11
   products and coproducts, M16 records and unions, M21 generics, M22 monoids, M23 functors), but
   every one of those modules is a stub.

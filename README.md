@@ -89,6 +89,7 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
 - The assessment screen grades and stores practice attempts, but no module can pass while every
   published item is a draft (R-J14). The TypeScript laboratory and the five later workbench stages
   do not exist yet.
-- Module 01 has two authored lessons (1.1 and 1.2). Lessons 1.3 to 1.6 are listed and marked as not authored. Lesson 1.3 and later content stay on hold (OI-014) because AMD-002 needs a source record before the text.
-- Both lessons are pending drafts with 19 source references. The provenance pipeline exists: `npm run validate:provenance` runs before every build, the monitor job re-checks the snapshots, and the Sources panel lists each reference in both languages.
+- Module 01 has two authored lessons (1.1 and 1.2), and module 08 has lesson 8.1. The other lessons are listed and marked as not authored. Later content stays on hold (OI-014) because AMD-002 needs a source record before the text.
+- A labelled preview at `/:lang/preview/:lessonId` opens one authored lesson without unlocking its module, and stores no progress. The curriculum links to it from the locked M08 card.
+- The three lessons are pending drafts with 20 source references. The provenance pipeline exists: `npm run validate:provenance` runs before every build, the monitor job re-checks the snapshots, and the Sources panel lists each reference in both languages.
 - All domain content is fictional. This is an educational product, not a certified actuarial system.

@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Six browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
+ * Eight browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
  * so IndexedDB and localStorage are empty and no draft leaks from another test.
  */
 
@@ -45,7 +45,7 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
   // The page is opened by URL because the topbar nav moves into the drawer below 1000 px.
   await page.goto('/en/sources');
   await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
-  await expect(page.locator('li.source-card')).toHaveCount(17); // 16 sources and 1 licence
+  await expect(page.locator('li.source-card')).toHaveCount(18); // 17 sources and 1 licence
   await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeVisible();
 });
 
@@ -142,4 +142,54 @@ test('the export file brings the draft back on import', async ({ page }, testInf
   expect(restored).toContain('# exported note');
   expect(restored).toContain('touch keep-me.txt');
   expect(restored).not.toContain('replacement');
+});
+
+test('the composition preview steps and respects reduced motion', async ({ page }) => {
+  await page.goto('/en/curriculum');
+  await page.getByRole('link', { name: 'Preview lesson' }).first().click();
+  await expect(page).toHaveURL(/\/en\/preview\/M08\.L1$/);
+  await expect(page.getByRole('status').filter({ hasText: /^Preview\./ })).toBeVisible();
+
+  const trace = page.locator('.composition-trace');
+  await expect(page.locator('.composition-lab')).toBeVisible();
+  await expect(trace).toHaveText('Step 1: the input 5 waits at A.');
+
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(trace).toHaveText('Step 2: f sends 5 to 10.');
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(trace).toHaveText('Step 3: g sends 10 to 20. The composition gives 20.');
+  await expect(page.locator('.composition-node-value')).toHaveText(['5', '10', '20']);
+
+  // The preview shows the same body as the lesson: the worked example and the sources.
+  await expect(page.getByRole('heading', { name: 'Worked example' })).toBeVisible();
+  await expect(page.getByText('Sources for this lesson')).toBeVisible();
+  await expect(page.locator('.composition-code li.is-active')).toHaveCount(3);
+
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(trace).toHaveText('Step 1: the input 5 waits at A.');
+  await page.getByRole('button', { name: 'Play' }).click();
+  await expect(trace).toHaveText('Step 2: f sends 5 to 10.');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await expect(page.getByText('Motion is off')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Play' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(trace).toHaveText('Step 2: f sends 5 to 10.');
+});
+
+test('the preview stores no progress', async ({ page }) => {
+  await page.goto('/en/preview/M08.L1');
+  await expect(page.locator('.composition-lab')).toBeVisible();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 5 to 10.');
+
+  const stored = await page.evaluate(async () => ({
+    local: Object.keys(localStorage),
+    session: Object.keys(sessionStorage),
+    databases: (await indexedDB.databases()).map((database) => database.name ?? ''),
+  }));
+  expect(stored.local).toEqual([]);
+  expect(stored.session).toEqual([]);
+  expect(stored.databases).toEqual([]);
 });

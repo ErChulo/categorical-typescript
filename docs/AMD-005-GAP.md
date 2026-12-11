@@ -15,7 +15,7 @@ Inspected on 2026-12-10 at commit `8fce8b4`.
   `.example-code`), `pages/AssessmentPage.tsx` (answers are text), and one `<pre class="code-block">`
   on the error page.
 - `styles.css` defines `--code-bg` and `--code-border` for both themes. No token colour exists.
-- Approved: CodeMirror 6 for display and editing (ADR 0011), a local JSONC grammar, lesson schema v3
+- Approved: CodeMirror 6 for display and editing (ADR 0011), a local JSONC grammar, the schema extension in ADR 0012
   with `language` and `kind` (ADR 0012), and one graded editor exercise in module 01 (D03).
 
 ## The language set

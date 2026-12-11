@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 16 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(16);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(16);
+  it('holds the 17 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(17);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(17);
   });
 
   it('resolves every licence id', () => {
@@ -23,7 +23,8 @@ describe('sources panel data', () => {
       ['Bash Reference Manual', 'Edition 5.3'],
       ['GNU Coreutils manual', 'GNU Coreutils 9.9'],
       ['GNU Coreutils manual', 'GNU Coreutils 9.5'],
+      ['Function composition', 'Wikipedia, retrieved 2026-12-11'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(16);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(17);
   });
 });
