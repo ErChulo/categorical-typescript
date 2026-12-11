@@ -7,7 +7,7 @@ Declared support for this revision. Anything not listed is untested.
 | Node.js | 24.22.1 | tested |
 | Node.js minimum | 22.11.0 | declared by `engines`, not tested |
 | npm | 11.19.1 | tested |
-| TypeScript | 5.9.3 | tested |
+| TypeScript | 7.0.2 | tested |
 | React | 19.x | tested |
 | Vite | 7.x | tested |
 | Operating system | Linux (cloud VM) | tested |

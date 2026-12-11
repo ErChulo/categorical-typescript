@@ -217,6 +217,16 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   content test fails on the same problems.
 - `docs/CONTENT-SCHEMA.md` and ADR 0005. OI-013 records the content bundle size risk.
 
+### Fixed
+
+- Gate evidence caught up with the pin. G21.02 of `docs/ACCEPTANCE-GATES.md` cited
+  `typescript: "5.9.3"` after the tree moved to 7.0.2. Neighbouring rows had the same drift:
+  G21.07 said schema v2 (now v3), G21.08 said 11 features (now 12), G21.14 said a 420 kB offline
+  file (now 873.35 kB, 283.89 kB gzip), and G21.01, G21.09 and G21.12 now cite the 2026-12-11
+  check and commit `b1db132`. `docs/ENVIRONMENT-MATRIX.md` still said TypeScript 5.9.3, and
+  `docs/ARCHITECTURE.md` and R-I08 of `docs/REQUIREMENTS.md` still said lesson schema v2. All now
+  match `version.json` and the three manifests.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added
