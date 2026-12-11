@@ -11,9 +11,10 @@ AMD-002 (revision 1.0, gate G22), AMD-003 (revision 1.0, gate G23), AMD-004 (rev
 G24), AMD-005 (revision 1.0, gate G25), AMD-006 (revision 1.0, gate G26), AMD-007 (revision
 1.0, gate G27), AMD-008 (revision 1.0, gate G28), AMD-009 (revision 1.0, gate G29), AMD-010
 (revision 1.0, gate G30), AMD-011 (revision 1.0, gate G31), AMD-012 (revision 1.0, gate G32) and
-AMD-013 (revision 1.1, gate G33), all in `docs/amendments/`. The AMD-010-R1 responsive refinement
+AMD-013 (revision 1.1, gate G33) and AMD-014 (revision 1.0, gate G34), all in
+`docs/amendments/`. The AMD-010-R1 responsive refinement
 adds R-R19 to R-R34 under the existing G18 and G30 evidence. Sections I, J, K, L, M, N, O, P, Q, R,
-S, T and U below track them. Gate evidence is in `docs/ACCEPTANCE-GATES.md`.
+S, T, U and V below track them. Gate evidence is in `docs/ACCEPTANCE-GATES.md`.
 
 ## A. Product and scope
 
@@ -437,9 +438,34 @@ is sent, and the owner has not yet authorized a recipient or a key.
 | R-U18 | No paid dependency, upgrade, domain purchase or automatic billing is needed; plan eligibility is documented | §7, §8, G33.18 | PARTIAL: the tree uses no paid dependency and `vercel.json` targets the static app; plan eligibility and provider terms are not documented |
 | R-U19 | The certificate and log claim no accreditation, independent authentication or tamper proofing | §4, G33.19 | NOT STARTED: no certificate text or notice exists to review |
 | R-U20 | Existing gates G01–G32 and the regression tests stay intact, with no weaker grading or offline behavior | §10, G33.20 | PARTIAL: the four checks pass; G01–G32 are not all passing |
-| R-U21 | Passing requirements appear in both languages before assessment, in results and on the eligibility screen, and come from the authoritative grading setup | §2.1, G33.21 | NOT STARTED: `grading.ts` and `completion.ts` hold the rules; no policy block and no eligibility screen exists |
-| R-U22 | An eligibility checklist names outstanding mandatory work; a score below 90% fails, 90% passes when the other conditions hold, a critical error blocks the pass, and Excel does not affect eligibility | §2.1, G33.22 | NOT STARTED: the 90/100 boundary and the critical-error rule have tests; no checklist is shown or built from a record |
+| R-U21 | Passing requirements appear in both languages before assessment, in results and on the eligibility screen, and come from the authoritative grading setup | §2.1, G33.21 | PARTIAL: `policy.ts` reads the grading constants and the curriculum, and `PassingPolicy` shows them in both languages on the assessment page and the dashboard; no certificate eligibility screen exists |
+| R-U22 | An eligibility checklist names outstanding mandatory work; a score below 90% fails, 90% passes when the other conditions hold, a critical error blocks the pass, and Excel does not affect eligibility | §2.1, G33.22 | PARTIAL: `eligibility` lists outstanding modules, capstones and critical errors from the completion predicate, with boundary tests and a component test; no item links to its work and no certificate screen exists |
 | R-U23 | Direct PDF download gives one Letter landscape personalized page, and print-to-PDF stays as a fallback | §4.1, G33.23 | NOT STARTED: no certificate screen, renderer or PDF encoder |
 | R-U24 | Direct PNG download gives a 3300 × 2550 personalized image with readable text, correct artwork and no clipping or placeholder | §4.1, G33.24 | NOT STARTED: no canvas renderer and no artwork file |
 | R-U25 | PDF and PNG carry identical metadata, keep the ID across reloads and archived exports, and send no notification; long and accented names work in both languages | §4.1, G33.25 | NOT STARTED: no certificate record, export or name rule |
 | R-U26 | Both exports work offline with no network request, report errors and unsupported downloads clearly, and add no paid service or mandatory backend | §4.1, §9, G33.26 | NOT STARTED: the offline build makes no request and has no certificate export |
+
+## V. Pedagogical writing (AMD-014, gate G34)
+
+Source: `docs/amendments/AMD-014.md` and the canonical skill at
+`skills/categorical-pedagogy/SKILL.md` (v1.0, registered in `AGENTS.md`). The review evidence is in
+`docs/PEDAGOGICAL-EDITORIAL-AUDIT.md` and `docs/editorial-inventory.json`. Only three draft lessons
+exist, and no human or separate agent reviewed them.
+
+| ID | Requirement | Spec | Status |
+|---|---|---|---|
+| R-V01 | The canonical skill is installed, versioned and named in the agent instructions | §2, G34.01 | MET: `skills/categorical-pedagogy/` holds `SKILL.md` v1.0 and six references, and `AGENTS.md` names the path and its rules |
+| R-V02 | A complete content inventory maps every learner-facing item to review evidence | §4, G34.02 | PARTIAL: `docs/editorial-inventory.json` covers the 3 lessons, the glossary, both dictionaries, the Excel slice and the captions; `check:editorial` enforces lesson coverage. 40 modules have no content |
+| R-V03 | English is concise, natural and technically precise | §3, G34.03 | PARTIAL: a same-agent prose pass covered the three lessons, with before and after pairs in the audit; no independent editor |
+| R-V04 | Spanish is idiomatic, equivalent, with equivalent assessments and feedback | §3, G34.04 | PARTIAL: the same pass covered both languages; no independent Spanish review |
+| R-V05 | Major constructions keep engineering motivation, alternatives and demonstrable improvement | §3, G34.05 | PARTIAL: lesson 8.1 starts from the pension calculation, and lessons 1.1 and 1.2 gained a need opening; 40 modules have no content |
+| R-V06 | Prerequisite order and conceptual continuity stay valid | §3, G34.06 | PARTIAL: the schema, curriculum and content tests pass and the pass checked the lesson order; no lesson-rank check for planned concepts |
+| R-V07 | Definitions, notation, assumptions, equations and code contracts stay correct | §3, G34.07 | PARTIAL: content and provenance checks pass and no claim was added; no independent mathematical review |
+| R-V08 | Diagrams, captions, code and prose agree; dynamic media keep accessible equivalents | §3, G34.08 | PARTIAL: the composition visual has tests and static text alternatives; no microvideo or caption exists |
+| R-V09 | Hints and feedback explain errors without revealing answers early | §3, §4, G34.09 | PARTIAL: hints exist and the pass checked them; no check enforces the rule |
+| R-V10 | Sources, licences and fictional-domain labels stay accurate and traceable | §3, G34.10 | PARTIAL: 16 source records and provenance checks pass, and fixtures are labelled fictional; no published domain formula exists to label |
+| R-V11 | Changed executable examples and assessment oracles pass applicable verification | §4, G34.11 | NOT VERIFIED: no compiler or oracle run covers the lesson examples |
+| R-V12 | Existing IDs, progress and optional-material status are preserved or migrated correctly | §4, G34.12 | PARTIAL: ids and answers are unchanged and progress schema 3 migrates with tests; no certificate or historical eligibility exists |
+| R-V13 | Manual editorial review leaves no unresolved material defect, with reviewer type and scope recorded | §4, G34.13 | NOT STARTED: only a same-agent second pass ran; no human or separate agent reviewed the lessons |
+| R-V14 | No runtime AI dependency, paid service or unauthorized architectural change is added | §2, G34.14 | MET: no LLM, provider SDK, key or paid service exists; the skill is seven Markdown files |
+| R-V15 | All applicable G01–G33 and regression tests pass without weakened criteria | §5, G34.15 | PARTIAL: the four checks pass; G01–G33 are not all passing |

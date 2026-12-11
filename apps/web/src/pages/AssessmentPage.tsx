@@ -2,11 +2,9 @@ import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   COURSE_MODULES,
-  GRADING_THRESHOLD,
   MAX_ATTEMPTS,
   MAX_EVIDENCE_LENGTH,
   MAX_SCORE,
-  POINTS_PER_PART,
   VARIANTS,
   deriveModuleStatus,
   lessonProgress,
@@ -18,6 +16,7 @@ import {
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 import { useProgress } from '../state/ProgressContext.tsx';
+import { PassingPolicy } from '../components/PassingPolicy.tsx';
 
 /** Stable part ids. The engine does not name the parts; the assessment does. */
 const PARTS = ['explain', 'inputs', 'steps', 'check', 'failure'] as const;
@@ -115,6 +114,8 @@ export function AssessmentPage() {
       <p className="banner" role="note">
         {t('assessment.draftNotice')}
       </p>
+
+      <PassingPolicy record={record} />
 
       {state === 'LOCKED' && (
         <p className="banner banner-warn">
@@ -256,12 +257,6 @@ export function AssessmentPage() {
             />
           </label>
 
-          <p className="small muted">
-            {t('assessment.threshold', {
-              threshold: GRADING_THRESHOLD,
-              perPart: POINTS_PER_PART,
-            })}
-          </p>
           <p className="small muted">{t('assessment.criticalNote')}</p>
 
           {error !== null && (

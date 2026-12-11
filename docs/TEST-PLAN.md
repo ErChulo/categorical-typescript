@@ -22,6 +22,9 @@ tests.
 | Course runs | `packages/course-core/src/courseRun.test.ts` | seed and id validation, run completion and archive once, cycle reset, refused attempts, one submission time, semantic run-state problems, and stored run, cycle and attempt records |
 | Completion | `packages/course-core/src/completion.test.ts` | 43 modules plus the six required capstones, unresolved critical errors, optional projects and Excel ignored, capstone evidence rules, version 2 migration and a run round trip |
 | Import limit | `packages/course-core/src/importLimit.test.ts` | a full run of 129 graded attempts with 20-item assignments fits and loads, and the largest schema-allowed run record also fits |
+| Passing policy | `packages/course-core/src/policy.test.ts` | the displayed numbers come from the grading constants, 89 fails and 90 passes, the checklist names outstanding work and ignores optional capstones |
+| Policy screen | `apps/web/src/components/PassingPolicy.test.tsx` | the rules and checklist render in English and Spanish, with met and outstanding states, the right counts, and a count summary instead of ids |
+| Editorial inventory | `packages/course-core/src/editorial.test.ts`, `scripts/check-editorial.mjs` | strict entry shape, a duplicate id, a lesson with no row, a reviewed row without a reviewer, a pass without evidence, and coverage of the lesson files; evidence paths must exist |
 
 ## Manual, per release
 
@@ -66,6 +69,11 @@ is in `docs/RESPONSIVE-LAYOUT-AUDIT.md`.
 `apps/web/src/content/exercise-bank.json`. It counts verified items toward targets, reports draft and
 blocked items separately, and names every group and domain gap. An empty bank fails the difficulty
 floor. The bank is empty, so the report shows 0 of 1,025.
+
+`npm run check:editorial` validates `docs/editorial-inventory.json` against the lesson files and
+fails when a lesson has no row, a row is malformed, or a reviewed row has no evidence. It runs inside
+`validate:content` and alone. It proves coverage and shape; it does not judge prose, and no automated
+check replaces the editorial review recorded in `docs/PEDAGOGICAL-EDITORIAL-AUDIT.md`.
 
 `npm run check:bank` regenerates the report in memory and fails when the committed file differs. It
 ignores the generated date, so a current report does not fail the next day. The CI `checks` job runs

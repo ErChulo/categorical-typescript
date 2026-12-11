@@ -1,0 +1,77 @@
+import { describe, expect, it } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
+import {
+  COURSE_MODULES,
+  COURSE_REVISION,
+  createEmptyRecord,
+  markCapstonePassed,
+  requiredCapstones,
+  type ProgressRecord,
+} from '@ct/course-core';
+import { I18nProvider } from '../i18n/index.tsx';
+import { PassingPolicy } from './PassingPolicy.tsx';
+
+const NOW = '2026-12-11T10:00:00.000Z';
+const EMPTY = createEmptyRecord(COURSE_REVISION, NOW);
+
+const render = (record: ProgressRecord, lang: 'en' | 'es'): string =>
+  renderToStaticMarkup(
+    <MemoryRouter initialEntries={['/en/dashboard']}>
+      <I18nProvider lang={lang}>
+        <PassingPolicy record={record} />
+      </I18nProvider>
+    </MemoryRouter>,
+  );
+
+function completeRecord(): ProgressRecord {
+  const modules: Record<string, { lessonsCompleted: readonly string[]; passedAt: string | null; attempts: readonly [] }> = {};
+  for (const module of COURSE_MODULES) {
+    modules[module.id] = { lessonsCompleted: [], passedAt: NOW, attempts: [] };
+  }
+  let record: ProgressRecord = { ...EMPTY, modules };
+  for (const capstone of requiredCapstones()) {
+    const result = markCapstonePassed(record, capstone, 'Reviewed.', NOW);
+    if (!result.ok) throw new Error(result.error);
+    record = result.record;
+  }
+  return record;
+}
+
+describe('PassingPolicy', () => {
+  it('shows the threshold and the counts from the core policy', () => {
+    const html = render(EMPTY, 'en');
+    expect(html).toContain('How to pass');
+    expect(html).toContain('at least 90 of 100 points');
+    expect(html).toContain('all 43 modules and the 6 required capstones');
+    expect(html).toContain('0 of 43');
+    expect(html).toContain('0 of 6');
+  });
+
+  it('summarises the outstanding work by count', () => {
+    const html = render(EMPTY, 'en');
+    expect(html).toContain('Some mandatory work is still outstanding.');
+    expect(html).toContain('Outstanding');
+    expect(html).toContain('43 modules still open.');
+    expect(html).toContain('6 required capstones still open.');
+    expect(html).toContain('Excel extension');
+    expect(html).not.toContain('C01');
+    expect(html).not.toContain('M01');
+  });
+
+  it('shows every item met on a complete record', () => {
+    const html = render(completeRecord(), 'en');
+    expect(html).toContain('Every mandatory item is met.');
+    expect(html).toContain('43 of 43');
+    expect(html).toContain('6 of 6');
+    expect(html).not.toContain('Outstanding');
+  });
+
+  it('renders the Spanish policy with the same numbers', () => {
+    const html = render(EMPTY, 'es');
+    expect(html).toContain('Cómo aprobar');
+    expect(html).toContain('al menos 90 de 100 puntos');
+    expect(html).toContain('Pendiente');
+    expect(html).toContain('Extensión de Excel');
+  });
+});

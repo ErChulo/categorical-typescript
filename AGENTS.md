@@ -32,6 +32,18 @@ owner approval and an ADR.
   published until `npm run validate:provenance` passes.
 - Do not push, merge, publish or deploy without owner authorization.
 
+## Skills and editorial standard
+
+- Read `skills/categorical-pedagogy/SKILL.md` and the applicable reference file before you author
+  or review learner-facing text.
+- The skill covers lessons, exercises, hints, feedback, the glossary, diagrams, captions, workbench
+  guidance and the Excel material.
+- Use the skill at development time only. It is never a runtime dependency and never calls an
+  external service.
+- The specification and the amendments take precedence over the skill. Record a conflict instead of
+  following the skill.
+- Do not claim human review or Spanish ASD-STE100 certification.
+
 ## Checks before you report
 
 ```bash

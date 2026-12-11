@@ -369,6 +369,34 @@ export const en = {
     'The build runs the same check, so a file that fails here cannot reach a release.',
   'error.checkLanguage': 'The check reports in English.',
   'error.docs': 'Schema: docs/CONTENT-SCHEMA.md',
+
+  'policy.title': 'How to pass',
+  'policy.lead': 'These rules come from the grading settings, not from this screen.',
+  'policy.rule.score': 'Pass every mandatory assessment with at least {threshold} of {max} points.',
+  'policy.rule.all':
+    'Pass all {modules} modules and the {capstones} required capstones. This does not mean a perfect score on every attempt.',
+  'policy.rule.critical':
+    'Resolve every critical error. A score of {threshold} or more does not override a critical error.',
+  'policy.rule.evidence': 'Complete every required verification and persistence step.',
+  'policy.rule.excel':
+    'The optional Excel extension is ungraded and is not needed for the certificate.',
+  'policy.check.title': 'Before the certificate',
+  'policy.check.eligible': 'Every mandatory item is met.',
+  'policy.check.pending': 'Some mandatory work is still outstanding.',
+  'policy.check.link': 'Open the curriculum',
+  'policy.met': 'Met',
+  'policy.outstanding': 'Outstanding',
+  'policy.count': '{done} of {total}',
+  'policy.open.assessments': '{count} modules still open.',
+  'policy.open.capstones': '{count} required capstones still open.',
+  'policy.open.verification': '{count} capstones without evidence.',
+  'policy.open.criticalErrors': '{count} modules with a critical error.',
+  'policy.open.excel': '{count} Excel steps still open.',
+  'policy.item.assessments': 'Assessments and modules',
+  'policy.item.capstones': 'Required capstones',
+  'policy.item.verification': 'Verification evidence',
+  'policy.item.criticalErrors': 'Critical errors',
+  'policy.item.excel': 'Excel extension',
 } as const;
 
 export type Dictionary = { readonly [K in keyof typeof en]: string };

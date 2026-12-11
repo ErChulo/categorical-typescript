@@ -375,4 +375,32 @@ export const es: Dictionary = {
     'La compilación ejecuta la misma revisión, así que un archivo que falla aquí no llega a una versión publicada.',
   'error.checkLanguage': 'La revisión informa en inglés.',
   'error.docs': 'Esquema: docs/CONTENT-SCHEMA.md',
+
+  'policy.title': 'Cómo aprobar',
+  'policy.lead': 'Estas reglas vienen de la configuración de calificación, no de esta pantalla.',
+  'policy.rule.score': 'Aprueba cada evaluación obligatoria con al menos {threshold} de {max} puntos.',
+  'policy.rule.all':
+    'Aprueba los {modules} módulos y los {capstones} proyectos finales obligatorios. Esto no exige una puntuación perfecta en cada intento.',
+  'policy.rule.critical':
+    'Resuelve todos los errores críticos. Una puntuación de {threshold} o más no anula un error crítico.',
+  'policy.rule.evidence': 'Completa cada paso de verificación y persistencia.',
+  'policy.rule.excel':
+    'La extensión opcional de Excel no se califica y no hace falta para el certificado.',
+  'policy.check.title': 'Antes del certificado',
+  'policy.check.eligible': 'Todos los requisitos obligatorios están cumplidos.',
+  'policy.check.pending': 'Todavía queda trabajo obligatorio pendiente.',
+  'policy.check.link': 'Abrir el plan de estudios',
+  'policy.met': 'Cumplido',
+  'policy.outstanding': 'Pendiente',
+  'policy.count': '{done} de {total}',
+  'policy.open.assessments': 'Quedan {count} módulos abiertos.',
+  'policy.open.capstones': 'Quedan {count} proyectos finales obligatorios abiertos.',
+  'policy.open.verification': '{count} proyectos finales sin evidencia.',
+  'policy.open.criticalErrors': '{count} módulos con un error crítico.',
+  'policy.open.excel': 'Quedan {count} pasos de Excel abiertos.',
+  'policy.item.assessments': 'Evaluaciones y módulos',
+  'policy.item.capstones': 'Proyectos finales obligatorios',
+  'policy.item.verification': 'Evidencia de verificación',
+  'policy.item.criticalErrors': 'Errores críticos',
+  'policy.item.excel': 'Extensión de Excel',
 };

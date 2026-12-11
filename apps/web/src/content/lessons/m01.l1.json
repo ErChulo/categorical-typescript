@@ -8,7 +8,7 @@
   },
   "concepts": ["C-SHELL-PATHS", "C-EXIT-STATUS", "C-COMMAND-SAFETY"],
   "instructionalContract": {
-    "IC01": { "status": "planned" },
+    "IC01": { "status": "present", "evidence": "the weekly archive script in sections.0" },
     "IC02": { "status": "present", "evidence": "prerequisites: this is the entry lesson" },
     "IC03": { "status": "present", "evidence": "sections.0" },
     "IC04": { "status": "planned" },
@@ -77,21 +77,41 @@
   "sections": [
     {
       "heading": {
+        "en": "Why a script needs paths",
+        "es": "Por qué un script necesita rutas"
+      },
+      "paragraphs": [
+        {
+          "en": "You write a script that keeps a weekly archive. It runs at night, with no screen. The script receives one folder name, creates a folder for the week, checks where it is, and must leave every other file untouched.",
+          "es": "Escribes un script que mantiene un archivo semanal. Se ejecuta de noche, sin pantalla. El script recibe el nombre de una carpeta, crea una carpeta para la semana, comprueba dónde está y no debe tocar los demás archivos."
+        },
+        {
+          "en": "If the script uses the wrong folder, it still runs and still reports success. mkdir -p creates the tree in the wrong place, and the week's data lands there. The shell gives no warning, because every path you gave it existed.",
+          "es": "Si el script usa la carpeta equivocada, igual se ejecuta e igual informa éxito. mkdir -p crea el árbol en el lugar equivocado y los datos de la semana quedan allí. El intérprete de comandos no avisa, porque todas las rutas que le diste existían."
+        },
+        {
+          "en": "This lesson teaches you to read the prompt, tell an absolute path from a relative path, and check the exit status. Those three skills let you see the wrong folder before the script writes to it.",
+          "es": "Esta lección te enseña a leer el símbolo del sistema, distinguir una ruta absoluta de una relativa y revisar el código de salida. Esas tres habilidades te dejan ver la carpeta equivocada antes de que el script escriba en ella."
+        }
+      ]
+    },
+    {
+      "heading": {
         "en": "The prompt tells you where you are",
         "es": "El símbolo del sistema dice dónde estás"
       },
       "paragraphs": [
         {
-          "en": "A shell is a program that reads a line of text and runs it. The text before your cursor is the prompt. It is not part of the command.",
-          "es": "Un shell es un programa que lee una línea de texto y la ejecuta. El texto antes del cursor es el símbolo del sistema. No forma parte del comando."
+          "en": "The shell is a program that reads a line of text and runs it. The text before your cursor is the prompt. It is not part of the command.",
+          "es": "El intérprete de comandos es un programa que lee una línea de texto y la ejecuta. El texto antes del cursor es el símbolo del sistema. No forma parte del comando."
         },
         {
           "en": "A recent Bash prompt looks like this: user@host:~/work$ . Four parts: who you are, the machine, the current folder, and a symbol that marks the start of input. The dollar sign means a normal user. A hash means the root user, and then every command is dangerous.",
           "es": "Un símbolo reciente de Bash se ve así: user@host:~/work$ . Cuatro partes: quién eres, la máquina, la carpeta actual y un símbolo que marca el inicio de la entrada. El signo de dólar significa usuario normal. Una almohadilla significa el usuario root, y entonces cada comando es peligroso."
         },
         {
-          "en": "PowerShell uses a similar idea with a different shape: PS C:\\work> . The folder is a Windows path. The commands below are the same idea, not the same words.",
-          "es": "PowerShell usa una idea parecida con otra forma: PS C:\\work> . La carpeta es una ruta de Windows. Los comandos de abajo son la misma idea, no las mismas palabras."
+          "en": "PowerShell uses the same idea with a different shape: PS C:\\work> . The folder is a Windows path. The commands below are Bash commands; PowerShell does the same jobs with other names, given in the notes at the end.",
+          "es": "PowerShell usa la misma idea con otra forma: PS C:\\work> . La carpeta es una ruta de Windows. Los comandos de abajo son de Bash; PowerShell hace las mismas tareas con otros nombres, que están en las notas del final."
         }
       ]
     },
@@ -111,7 +131,7 @@
         },
         {
           "en": "A space in a path must be quoted: mkdir \"new folder\". Without quotes the shell sees two arguments.",
-          "es": "Un espacio en una ruta se debe citar: mkdir \"carpeta nueva\". Sin comillas el shell ve dos argumentos."
+          "es": "Un espacio en una ruta se debe citar: mkdir \"carpeta nueva\". Sin comillas el intérprete de comandos ve dos argumentos."
         }
       ]
     },
@@ -122,12 +142,12 @@
       },
       "paragraphs": [
         {
-          "en": "Three habits prevent most damage. First, read the whole command before you press Enter. Second, use the safe form of a destructive command: rm -i asks before each file. Third, run a listing command before a delete command, so you see exactly what the pattern matches.",
-          "es": "Tres hábitos evitan casi todo el daño. Primero, lee el comando completo antes de pulsar Enter. Segundo, usa la forma segura de un comando destructivo: rm -i pregunta antes de cada archivo. Tercero, ejecuta un comando de listado antes de uno de borrado, para ver exactamente qué coincide con el patrón."
+          "en": "Three rules prevent most damage. Read the whole command before you press Enter, because one flag you missed decides what the command touches. Use the safe form of a destructive command, because rm -i asks before each file. Run a listing command before a delete command, because ls shows the names that the pattern matches.",
+          "es": "Tres reglas evitan casi todo el daño. Lee el comando completo antes de presionar Enter, porque una opción que no viste decide qué toca el comando. Usa la forma segura de un comando destructivo, porque rm -i pregunta antes de cada archivo. Ejecuta un comando de listado antes de uno de borrado, porque ls muestra qué nombres coinciden con el patrón."
         },
         {
           "en": "Never paste a command you do not understand from a web page into a shell with elevated rights. A command that needs sudo changes the whole machine, not one folder.",
-          "es": "Nunca pegues en un shell con permisos elevados un comando que no entiendes, copiado de una página web. Un comando que necesita sudo cambia toda la máquina, no una carpeta."
+          "es": "Nunca pegues en un intérprete de comandos con permisos elevados un comando que no entiendes, copiado de una página web. Un comando que necesita sudo cambia toda la máquina, no una carpeta."
         }
       ]
     },

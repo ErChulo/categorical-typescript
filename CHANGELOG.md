@@ -6,6 +6,27 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- AMD-014, the pedagogical writing amendment, and gate G34. The editorial skill is installed at
+  `skills/categorical-pedagogy/` (SKILL.md v1.0 and six references) and registered in `AGENTS.md`;
+  the amendment, 15 G34 rows, 15 R-V requirements and the gap matrix name every obligation.
+- `npm run check:editorial`, which validates `docs/editorial-inventory.json` and fails when a lesson
+  has no row, a row is malformed, or a reviewed row has no evidence. It checks coverage and shape,
+  not prose quality. It is part of `validate:content` and stays runnable on its own.
+- An editorial pass over lessons 1.1, 1.2 and 8.1, with before/after evidence in
+  `docs/PEDAGOGICAL-EDITORIAL-AUDIT.md`. Lessons 1.1 and 1.2 gained an engineering-need opening,
+  lesson 8.1 now uses distinct symbols in the associativity law, and the Spanish uses one term each
+  for the shell and the prompt. Ids, commands, answers and grading are unchanged.
+- The passing policy and eligibility checklist (AMD-013 §2.1, G33.21 and G33.22).
+  `packages/course-core/src/policy.ts` builds every displayed number from `GRADING_THRESHOLD`,
+  `MAX_SCORE`, the 43 modules and the 6 required capstones, and `eligibility` lists outstanding
+  module, capstone and critical-error ids from the one completion predicate. `PassingPolicy`
+  shows the rules and the checklist in both languages on the assessment page, where the results
+  also appear, and on the dashboard. Tests cover 89 failing, 90 passing, a critical error, the
+  optional capstones, a complete record and both languages. There is no certificate eligibility
+  screen yet. Core suites: 431. Web suites: 68.
+- The policy and checklist show a count and a short summary for outstanding work, and no longer
+  list module or capstone ids. The assessment page no longer repeats the threshold sentence that the
+  policy block already states.
 - AMD-013 revision 1.1, which supersedes 1.0 in full. The amendment file now carries section 2.1
   (the learner-visible passing policy), section 4.1 (direct PDF and PNG exports), the PDF and PNG
   wording in section 9 and six new subgates, G33.21 to G33.26. Gates, requirements (R-U21 to

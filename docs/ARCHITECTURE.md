@@ -56,6 +56,12 @@ The curriculum keeps an `authored` flag per lesson. Validation requires exact ag
 `authored: true` lesson has a file, and every file names a lesson that is `authored: true`. See
 `docs/CONTENT-SCHEMA.md` and ADR 0005.
 
+The editorial side is separate. `docs/editorial-inventory.json` holds one row per learner-facing
+item, and `npm run check:editorial` (`packages/course-core/src/editorial.ts`) checks the row shape,
+the lesson coverage and the evidence paths. It runs inside `validate:content` and alone. It proves
+coverage and shape only. The review itself is recorded in `docs/PEDAGOGICAL-EDITORIAL-AUDIT.md`, and
+the skill that guides it is `skills/categorical-pedagogy/SKILL.md` (AMD-014).
+
 Schema v2 added three blocks to each file: `prerequisites` (modules and lessons), `version` (minimum
 compiler, features, options, runtime, compatibility) and `provenance` (exercise class, origin,
 domain, source references, review state). The loader also checks the minimum version against

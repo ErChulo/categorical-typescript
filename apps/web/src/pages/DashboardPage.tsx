@@ -3,6 +3,7 @@ import { CAPSTONES, COURSE_MODULES, courseProgress, deriveModuleStatus } from '@
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
+import { PassingPolicy } from '../components/PassingPolicy.tsx';
 
 export function DashboardPage() {
   const { t, lang, pick } = useI18n();
@@ -29,6 +30,8 @@ export function DashboardPage() {
         </div>
         <p className="muted small">{t('dash.notice.body')}</p>
       </section>
+
+      <PassingPolicy record={record} />
 
       {next !== undefined && (
         <section>
