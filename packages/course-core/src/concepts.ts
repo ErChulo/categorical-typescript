@@ -99,7 +99,8 @@ export interface ConceptContext {
 /**
  * Check the registry graph. Reports a duplicate id, an unknown introduction lesson, a missing or
  * self prerequisite, a cycle, a prerequisite taught after the concept that needs it, a concept
- * with no assessment, and an assessment that names no real item.
+ * with no assessment, and an assessment that names an unknown lesson or no real item. An item id
+ * must belong to its lesson; when item lists are given, the item must also appear in the list.
  */
 export function validateConceptRegistry(
   concepts: readonly Concept[],
@@ -147,12 +148,26 @@ export function validateConceptRegistry(
     }
 
     for (const assessment of concept.assessments) {
-      const items = context.itemsByLesson?.[assessment.lessonId];
-      if (items && !items.includes(assessment.itemId)) {
+      const lessonKnown = lessonRank.has(assessment.lessonId);
+      if (!lessonKnown) {
         issues.push({
           code: 'UNKNOWN_ASSESSMENT',
           conceptId: concept.id,
-          message: `${concept.id} names ${assessment.itemId}, which is not in ${assessment.lessonId}.`,
+          message: `${concept.id} names ${assessment.lessonId}, which is not in the teaching order.`,
+        });
+        continue;
+      }
+
+      const idMatchesLesson = assessment.itemId.startsWith(`${assessment.lessonId}.`);
+      const listed =
+        context.itemsByLesson === undefined
+          ? true
+          : (context.itemsByLesson[assessment.lessonId]?.includes(assessment.itemId) ?? false);
+      if (!idMatchesLesson || !listed) {
+        issues.push({
+          code: 'UNKNOWN_ASSESSMENT',
+          conceptId: concept.id,
+          message: `${concept.id} names ${assessment.itemId}, which is not an assessed item in ${assessment.lessonId}.`,
         });
       }
     }

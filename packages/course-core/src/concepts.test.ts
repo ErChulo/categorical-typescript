@@ -117,6 +117,46 @@ describe('validateConceptRegistry', () => {
     );
   });
 
+  it('reports an assessment lesson that is not in the teaching order', () => {
+    const issues = validateConceptRegistry(
+      [concept('C-PATHS', { assessments: [{ lessonId: 'M09.L1', itemId: 'M09.L1.P1' }] })],
+      context,
+    );
+    expect(issues).toContainEqual(
+      expect.objectContaining({ code: 'UNKNOWN_ASSESSMENT', conceptId: 'C-PATHS' }),
+    );
+  });
+
+  it('reports an unknown assessment lesson even when no item list is given', () => {
+    const issues = validateConceptRegistry(
+      [concept('C-PATHS', { assessments: [{ lessonId: 'M09.L1', itemId: 'M09.L1.P1' }] })],
+      { lessonOrder: ['M01.L1'] },
+    );
+    expect(issues).toContainEqual(
+      expect.objectContaining({ code: 'UNKNOWN_ASSESSMENT', conceptId: 'C-PATHS' }),
+    );
+  });
+
+  it('reports an item id that belongs to another lesson', () => {
+    const issues = validateConceptRegistry(
+      [concept('C-PATHS', { assessments: [{ lessonId: 'M01.L1', itemId: 'M01.L2.P1' }] })],
+      context,
+    );
+    expect(issues).toContainEqual(
+      expect.objectContaining({ code: 'UNKNOWN_ASSESSMENT', conceptId: 'C-PATHS' }),
+    );
+  });
+
+  it('reports a known lesson with no item list in the context', () => {
+    const issues = validateConceptRegistry(
+      [concept('C-PATHS', { assessments: [{ lessonId: 'M01.L2', itemId: 'M01.L2.P1' }] })],
+      { lessonOrder: ['M01.L1', 'M01.L2'], itemsByLesson: { 'M01.L1': ['M01.L1.P1'] } },
+    );
+    expect(issues).toContainEqual(
+      expect.objectContaining({ code: 'UNKNOWN_ASSESSMENT', conceptId: 'C-PATHS' }),
+    );
+  });
+
   it('reports a duplicate id once', () => {
     const issues = validateConceptRegistry([concept('C-PATHS'), concept('C-PATHS')], context);
     expect(issues.filter((issue) => issue.code === 'DUPLICATE_ID')).toHaveLength(1);
