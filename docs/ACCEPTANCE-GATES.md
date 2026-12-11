@@ -1,8 +1,8 @@
 # Acceptance gates
 
-Status: baseline gates G01 to G20 from SPEC-v1 §13, plus G21, G22, G23, G24 and G25 from the
-owner amendments. The verbatim SPEC-v1 copy is still missing (OI-001), so G01 to G20 are not
-restated here. They stay in force and are tracked in `docs/REQUIREMENTS.md`.
+Status: baseline gates G01 to G20 from SPEC-v1 §13, plus G21, G22, G23, G24, G25, G26 and G27
+from the owner amendments. The verbatim SPEC-v1 copy is still missing (OI-001), so G01 to G20 are
+not restated here. They stay in force and are tracked in `docs/REQUIREMENTS.md`.
 
 Sources:
 
@@ -11,6 +11,10 @@ Sources:
 - `docs/amendments/AMD-003.md` (revision 1.0) — G23, exercise classification and provenance.
 - `docs/amendments/AMD-004.md` (revision 1.0) — G24, visual-first modeling and diagram-to-code.
 - `docs/amendments/AMD-005.md` (revision 1.0) — G25, syntax highlighting.
+- `docs/amendments/AMD-006.md` (revision 1.0) — G26, engineering motivation and instructional
+  continuity.
+- `docs/amendments/AMD-007.md` (revision 1.0) — G27, foundational completeness and conceptual
+  traceability.
 
 ## Rules for this file
 
@@ -27,7 +31,7 @@ Sources:
 - The status of a subgate is decided by its own criterion, not by the gate it belongs to. A narrow
   criterion can pass while the gate fails. For example, G21.02 asks only for an exact pin, so it is
   `PASS`; R-I02 in the register also asks that `npm ci` rebuild the tree, so it is `PARTIAL`.
-- G21, G22, G23, G24 and G25 cannot make up for a failure in any other gate.
+- G21, G22, G23, G24, G25, G26 and G27 cannot make up for a failure in any other gate.
 
 ## How G22 is read after AMD-003
 
@@ -129,8 +133,58 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G25.07 | Offline browser tests pass with network, Workers and WebAssembly disabled | The offline build exists; it has no highlighting to test | NOT VERIFIED |
 | G25.08 | Curriculum, editor, grading and diagram-workbench regression tests pass | The editor has four jsdom tests and the draft store has three; the compiler has 15 tests and the exercise check has 12; the diagram IR has 36 fixtures; no workbench or grading test runs in a browser yet | PARTIAL |
 
+## G26 — Engineering motivation and instructional continuity (AMD-006)
+
+| Subgate | Criterion | Evidence in this tree | Status |
+|---|---|---|---|
+| G26.01 | The curriculum introduces a human need and visual reasoning in its first lesson | The first lesson, M01.L1, teaches the shell prompt, paths and commands; it has no desire and no diagram | NOT VERIFIED |
+| G26.02 | Every complete applied exercise has traceable outputs for S01–S08 | No applied exercise exists; both lessons are mechanics drafts | NOT VERIFIED |
+| G26.03 | Major constructions include engineering motivation, alternatives and formal semantics | No construction lesson has content, and the lesson schema has no motivation or alternatives field | NOT VERIFIED |
+| G26.04 | The pension case study has runnable milestones and explicit requirement changes | No case-study content exists | NOT VERIFIED |
+| G26.05 | Functor examples separate type constructors, functors and endofunctors; identity and composition checks pass | M23 is a stub; no functor example and no law test | NOT VERIFIED |
+| G26.06 | Missing, confirmed inconsistent and suspect information stay distinct; evidence survives lifting | No Option or Result content exists | NOT VERIFIED |
+| G26.07 | The five validation levels have fixtures with the specified outcomes | No validation fixture exists | NOT VERIFIED |
+| G26.08 | Independent error accumulation and dependent failure propagation are distinguished and tested | No applicative or monadic content exists | NOT VERIFIED |
+| G26.09 | Partial totals disclose excluded records and coverage; no silent zero or exclusion | No population computation exists | NOT VERIFIED |
+| G26.10 | Requirements, diagrams, formal models, code and tests stay traceable after a revision | The workbench marks a stale annotation; no diagram, code or test link exists | NOT VERIFIED |
+| G26.11 | The editor compiles and executes supported exercises with the pinned compiler and reports diagnostics and test results | The editor edits and checks command lines. The page has no TypeScript compiler and no execution (OI-006, OI-035, ADR 0014) | NOT VERIFIED |
+| G26.12 | A project survives save, close, reopen and re-execution | No project store exists; progress and exercise drafts survive a reload | NOT VERIFIED |
+| G26.13 | Source and multi-file project export/import round trips preserve code and metadata; a Node project runs in Node | The progress export carries drafts; there is no source or project export | NOT VERIFIED |
+| G26.14 | Offline operation and persistence work without Workers or WASM; storage failures are visible | The single-file build runs offline and the storage layer reports failure; there is no project or execution workflow to test | PARTIAL |
+| G26.15 | Prerequisite order, bilingual parity, provenance, highlighting and progress migrations stay valid | Module prerequisite tests, both dictionaries, provenance checks, highlighting and the v1→v2 progress migration exist; the concept order of AMD-007 is not met | PARTIAL |
+| G26.16 | Completion rejects an incomplete artifact, failed tests, an unsaved project and missing execution evidence | Grading rejects missing written evidence; no artifact, test or execution check exists | PARTIAL |
+| G26.17 | Execution isolation and resource-limit tests pass | No execution environment exists | NOT VERIFIED |
+| G26.18 | All existing mandatory gates and regression tests pass without weakened criteria | The four checks pass; the existing gates are not all passing, so no complete regression result exists | NOT VERIFIED |
+
+## G27 — Foundational completeness and conceptual traceability (AMD-007)
+
+| Subgate | Criterion | Evidence in this tree | Status |
+|---|---|---|---|
+| G27.01 | A complete concept registry exists and passes structural validation | No concept registry exists | NOT VERIFIED |
+| G27.02 | The mandatory prerequisite graph is acyclic and has no unresolved references | `validateCurriculum` proves the 43-module graph is acyclic and has no missing module id; no concept graph exists | PARTIAL |
+| G27.03 | Set-theoretic and logical foundations precede dependent categorical constructions | M09 (logic) is a stub and runs after M07 and M08 | NOT VERIFIED |
+| G27.04 | TypeScript syntax and semantics precede their required use in exercises | No lesson teaches the semantics before its use | NOT VERIFIED |
+| G27.05 | 0, 1, null, undefined, void and never have distinct, correct explanations | No lesson covers these types | NOT VERIFIED |
+| G27.06 | Products, coproducts, cardinality and type isomorphisms are explained correctly | M10, M11 and M14 are stubs | NOT VERIFIED |
+| G27.07 | Ordinary unions and discriminated unions are distinguished | No lesson teaches the distinction | NOT VERIFIED |
+| G27.08 | The course derives algebraic data types from explicit requirements | No lesson uses the ten-step derivation | NOT VERIFIED |
+| G27.09 | The Option representations and their limits are explained and tested | No Option content exists | NOT VERIFIED |
+| G27.10 | Nested optional states and present null payloads stay distinct | No Option content exists | NOT VERIFIED |
+| G27.11 | Object mapping, morphism mapping, value construction and lifting are distinguished | No functor or lifting lesson exists | NOT VERIFIED |
+| G27.12 | Functor identity and composition have explanations and executable verification | No functor lesson or law test exists | NOT VERIFIED |
+| G27.13 | Universal properties are distinguished from TypeScript representations | The diagram IR has commutative-diagram fixtures; no lesson explains a universal property | NOT VERIFIED |
+| G27.14 | TypeScript limits and the relevant assumptions are explicit | No lesson states them | NOT VERIFIED |
+| G27.15 | Every major concept satisfies the IC01–IC16 contract | The lesson schema has no IC field and no lesson is reviewed against the contract | NOT VERIFIED |
+| G27.16 | Required exercises contain no unexplained prerequisite concept or syntax | Module-level prerequisite tests pass; no instruction-level check exists | PARTIAL |
+| G27.17 | Independent assessments verify conceptual understanding and implementation competence | The written assessment runs; no concept or implementation assessment exists | PARTIAL |
+| G27.18 | English and Spanish instructional coverage remains equivalent | The shell, labels and UI are bilingual; no instructional coverage exists to compare | PARTIAL |
+| G27.19 | A curriculum-wide manual audit finds no unresolved material foundational defect | No audit exists | NOT VERIFIED |
+| G27.20 | Curriculum expansions preserve advanced material, progress and the seven domains | No expansion or migration has been made | NOT VERIFIED |
+| G27.21 | All gates G01–G26 and the regression tests pass without weakened criteria | G01–G26 are not all passing | NOT VERIFIED |
+
 ## What this means for content
 
-Lessons 1.1 and 1.2 are published without provenance records. Lesson 1.3 stays on hold (OI-014)
-until the provenance pipeline exists, because authoring more content first would create items that
-AMD-002 requires to be rewritten or quarantined.
+Lessons 1.1 and 1.2 are pending drafts with 19 source references. The provenance pipeline exists:
+the manifest and snapshots, `npm run validate:provenance`, the weekly monitor job and the Sources
+panel in both languages. Lesson 1.3 and later content stay on hold until each claim has a source
+record, because AMD-002 requires the record before the text, not a citation after it.

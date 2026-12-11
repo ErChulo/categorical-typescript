@@ -34,6 +34,8 @@ const CURRENT_STATE_DOCS = [
   'docs/ACCEPTANCE-GATES.md',
   'docs/AMD-004-GAP.md',
   'docs/AMD-005-GAP.md',
+  'docs/AMD-006-GAP.md',
+  'docs/AMD-007-GAP.md',
   'docs/ARCHITECTURE.md',
   'docs/CONTENT-SCHEMA.md',
   'docs/ENVIRONMENT-MATRIX.md',

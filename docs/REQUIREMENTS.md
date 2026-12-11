@@ -8,8 +8,9 @@ Each requirement below has a stable ID, a spec section, a check and a status. St
 
 Amendments take precedence over SPEC-v1 where they conflict: AMD-001 (revision 1.1, gate G21),
 AMD-002 (revision 1.0, gate G22), AMD-003 (revision 1.0, gate G23), AMD-004 (revision 1.0, gate
-G24) and AMD-005 (revision 1.0, gate G25), all in `docs/amendments/`. Sections I, J, K, L and M
-below track them. Gate evidence is in `docs/ACCEPTANCE-GATES.md`.
+G24), AMD-005 (revision 1.0, gate G25), AMD-006 (revision 1.0, gate G26) and AMD-007 (revision
+1.0, gate G27), all in `docs/amendments/`. Sections I, J, K, L, M, N and O below track them. Gate
+evidence is in `docs/ACCEPTANCE-GATES.md`.
 
 ## A. Product and scope
 
@@ -192,3 +193,60 @@ approach, the exercise editor and the lesson schema; see ADR 0011 and ADR 0012.
 | R-M06 | Copy and export keep the original executable text, whitespace and line breaks | §2.6, G25.06 | PARTIAL: the copy button reads the stored command, so the bytes are exact; no export test covers code |
 | R-M07 | Offline browser tests pass with network, Web Workers and WebAssembly disabled | §2.8, G25.07 | NOT STARTED |
 | R-M08 | Existing curriculum, editor, grading and diagram-workbench regression tests pass | §4, G25.08 | NOT STARTED: no editor or workbench test exists |
+
+## N. Engineering motivation and instructional continuity (AMD-006, gate G26)
+
+Source: `docs/amendments/AMD-006.md`. The eight stages are S01 desire, S02 requirements, S03
+visual model, S04 formal model, S05 contracts, S06 implementation, S07 verification and S08 save
+and recovery. A complete applied exercise needs all eight. Mechanics exercises may cover one stage.
+
+| ID | Requirement | Spec | Status |
+|---|---|---|---|
+| R-N01 | Every complete applied exercise follows S01–S08 and stores a traceable output for each stage | §2, G26.02 | NOT STARTED: no applied exercise exists |
+| R-N02 | A defect found in a later stage returns to the affected requirement, and the change reaches every dependent stage without a silent edit | §2, G26.10 | NOT STARTED |
+| R-N03 | Every major construction is taught with the nine-step sequence: need, initial solution, new requirement, alternatives, derivation, diagram, laws, TypeScript, tests | §3, G26.03 | NOT STARTED: no construction lesson has content |
+| R-N04 | Functor lessons separate type constructors, functors and endofunctors, and verify identity and composition | §3, G26.05 | NOT STARTED: M23 is a stub |
+| R-N05 | One pension case study grows with the course, with runnable milestones and explicit requirement changes | §4, G26.04 | NOT STARTED |
+| R-N06 | Missing, confirmed inconsistent and unresolved suspect information stay distinct, and evidence survives lifting | §4.4, G26.06 | NOT STARTED |
+| R-N07 | Intrinsic, relational, external, population and statistical validation have fixtures with the specified outcomes | §4.4, G26.07 | NOT STARTED |
+| R-N08 | Applicative validation accumulates independent errors; monadic composition propagates dependent failures; tests distinguish them | §4.5, G26.08 | NOT STARTED |
+| R-N09 | A partial population total names the excluded records and the coverage, and never substitutes zero | §4.4, G26.09 | NOT STARTED |
+| R-N10 | One workbench runs from requirement to diagram to contracts to code, with compile diagnostics, output and test results in the editor | §5, G26.11 | PARTIAL: the workbench stores the requirement and annotations; there is no diagram stage, project file, compiler or run (OI-006, OI-008, OI-009) |
+| R-N11 | A project survives save, session close, reopen and re-execution | §5, G26.12 | NOT STARTED: progress and exercise drafts persist; no project store |
+| R-N12 | Source files and multi-file projects export and import with configuration, fixtures, tests and run instructions; a Node project compiles and runs in Node | §5, G26.13 | PARTIAL: the progress file carries drafts; no source file or project export |
+| R-N13 | Offline use works without mandatory Workers or WebAssembly, and a storage failure is visible with an export recovery path | §5, G26.14 | PARTIAL: the single-file build runs offline and progress storage reports failure; no project or execution workflow |
+| R-N14 | Prerequisite order, bilingual parity, source provenance, syntax highlighting and progress migrations stay valid | §7, G26.15 | PARTIAL: the module graph test, both dictionaries, provenance checks, highlighting and the v1→v2 progress migration exist; no instruction-level concept order yet |
+| R-N15 | Completion rejects an incomplete artifact, failed tests, an unsaved project and missing execution evidence | §6, G26.16 | PARTIAL: grading rejects missing written evidence; no artifact or execution check exists |
+| R-N16 | Execution is isolated from the course, progress and project storage, with documented and tested limits | §5, G26.17 | NOT STARTED: no execution |
+| R-N17 | All existing mandatory gates and regression tests pass without weakened criteria | §8, G26.18 | PARTIAL: the four checks pass; many existing gates are NOT VERIFIED |
+| R-N18 | The curriculum map, prerequisite graph, exercise bank, source manifest, bilingual content and assessment model are updated, with ids and progress preserved and no runtime exercise generation | §7 | NOT STARTED: this revision has no new instruction |
+
+## O. Foundational completeness and conceptual traceability (AMD-007, gate G27)
+
+Source: `docs/amendments/AMD-007.md`. The IC01–IC16 contract is the instructional checklist for
+every major concept. The concept registry is the machine-readable record that the prerequisite
+checks read.
+
+| ID | Requirement | Spec | Status |
+|---|---|---|---|
+| R-O01 | A machine-readable concept registry holds the required fields for every concept | §8, G27.01 | NOT STARTED: no registry |
+| R-O02 | Every prerequisite id exists, the mandatory graph is acyclic, and every concept follows its prerequisites | §8, G27.02 | PARTIAL: the 43-module graph is acyclic and tested; no concept graph |
+| R-O03 | Set theory and logic precede the categorical constructions that use them | §3.1, §2, G27.03 | NOT STARTED: M09 (logic) is a stub and runs after M07 and M08 |
+| R-O04 | TypeScript syntax and semantics are taught before an exercise uses them | §3.2, G27.04 | NOT STARTED |
+| R-O05 | 0, 1, null, undefined, void and never have distinct explanations and examples | §3.4, G27.05 | NOT STARTED |
+| R-O06 | Products, coproducts, cardinality and type isomorphisms are explained with finite examples | §3.3, G27.06 | NOT STARTED: M10, M11 and M14 are stubs |
+| R-O07 | An ordinary union and a disjoint union are distinguished | §3.3, G27.07 | NOT STARTED |
+| R-O08 | The ten-step derivation turns a requirement into an algebraic data type, with valid and invalid values | §4, G27.08 | NOT STARTED |
+| R-O09 | The three Option representations and their limits are explained and tested | §4.1, G27.09 | NOT STARTED |
+| R-O10 | Nested optional states and a present null stay distinct | §4.1, G27.10 | NOT STARTED |
+| R-O11 | Object mapping, morphism mapping, value construction and lifting are kept apart | §5.3, G27.11 | NOT STARTED |
+| R-O12 | Functor identity and composition are explained and verified with executable tests | §5.3, §5.4, G27.12 | NOT STARTED |
+| R-O13 | A universal property is distinguished from its TypeScript representation | §5.2, G27.13 | NOT STARTED |
+| R-O14 | TypeScript limits and the assumptions they require are stated | §6, G27.14 | NOT STARTED |
+| R-O15 | Every major concept carries the IC01–IC16 elements | §7, G27.15 | NOT STARTED |
+| R-O16 | No required exercise uses an unexplained concept or syntax | §2, G27.16 | PARTIAL: module-level prerequisite checks pass; no instruction-level check |
+| R-O17 | Assessments test conceptual understanding and implementation competence | §10, G27.17 | PARTIAL: the written assessment runs; no concept or implementation assessment |
+| R-O18 | English and Spanish instructional coverage is equivalent | §9, G27.18 | PARTIAL: the shell, labels and UI are bilingual; instructional coverage does not exist yet |
+| R-O19 | A curriculum-wide manual foundational audit finds no unresolved defect | §9, G27.19 | NOT STARTED |
+| R-O20 | An expansion preserves advanced material, existing progress and the seven domains | §9, G27.20 | NOT STARTED: no expansion has been made |
+| R-O21 | All gates G01–G26 and the regression tests pass without weakened criteria | §11, G27.21 | PARTIAL: the four checks pass; G01–G26 are not all passing |
