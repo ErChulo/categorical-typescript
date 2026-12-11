@@ -35,22 +35,25 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs 28 Chromium tests. `tests/e2e/responsive.spec.ts` holds the 15-size
+`npm run test:e2e` runs 29 Chromium tests. `tests/e2e/responsive.spec.ts` holds the 15-size
 viewport matrix (nine routes at each size), the language and theme check at three widths, the
-orientation check and the panel-control check. The panel test also checks that Tab and Shift+Tab
-stay in focus mode, both wrap edges, and the restored focus after Escape. `tests/e2e/smoke.spec.ts` holds ten smoke tests: the dashboard and
+orientation check, the panel-control check and the panel-resize check. The panel test also checks
+that Tab and Shift+Tab stay in focus mode, both wrap edges, and the restored focus after Escape.
+The resize test drags the separator, reloads to read the saved split, checks both 288 px limits by
+keyboard and pointer, and checks that the handle is hidden at 390 px. `tests/e2e/smoke.spec.ts` holds ten smoke tests: the dashboard and
 its seven routes, both module 01 lessons and the nine references of lesson 1.1, a failed exercise
 check, the documented answer, the language switch with a kept draft, an export/import round trip,
 the composition preview with its steps and reduced-motion controls, a check that the preview
 writes nothing to local storage, session storage or IndexedDB, the optional Excel route with the core count unchanged, and the wide-workspace and phone-width layout measurements. Ten plus
-18 gives 28. The `browser` job in
+19 gives 29. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system
 libraries by default. On 2026-12-11 the 28 tests also ran here (28 passed, 1.2 minutes) after the
 Ubuntu noble libraries and fonts were extracted into a temporary directory; that workaround is not
-committed. Run 48811928838 passed all three jobs with the 28 tests on 2026-12-11 (browser job
-36.8 seconds). The layout evidence is in `docs/RESPONSIVE-LAYOUT-AUDIT.md`.
+committed. Run 48812471299 passed all three jobs with the 28 tests that existed then on
+2026-12-11 (browser job 34.5 seconds). The layout evidence is in
+`docs/RESPONSIVE-LAYOUT-AUDIT.md`.
 
 ## Planned, not present
 

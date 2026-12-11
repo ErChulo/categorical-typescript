@@ -278,16 +278,16 @@ requires under G18 and G30. A row is `PASS` only with a run or an inspectable ar
 | RL04 | Portrait and landscape remain usable | An orientation test at 820 × 1180 → 1180 × 820 keeps step 3 and its values | PARTIAL: one route; no virtual keyboard or safe-area check |
 | RL05 | No unintended page-level horizontal overflow | 15 sizes × 9 routes: page overflow at or below 1 px; the XL04 200 px overflow at portrait widths was fixed with `min-width: 0` | PASS: Chromium only |
 | RL06 | Navigation does not obscure essential content | Below 1000 px the menu button is visible; at 1000 px and above the top navigation is visible; no page overflow with the header | PARTIAL: drawer and short-height header not tested |
-| RL07 | Workspace panels remain usable after resizing | Expand, collapse, focus and restore-default controls exist; a browser test checks expand, the saved value, focus mode, Escape and the restored focus | PARTIAL: no pointer resize and no minimum panel-size enforcement |
+| RL07 | Workspace panels remain usable after resizing | A separator resizes the composition panels by pointer or arrow keys, with 288 px minimums and a saved split; a browser test covers drag, reload, both limits, a display-only clamp that keeps the stored split, and the hidden handle at 390 px | PASS: minimum enforced at a two-column width of 900 px or more |
 | RL08 | Diagrams keep their semantics during layout changes | The composition SVG keeps a fixed `viewBox`; the orientation test keeps the same values | PARTIAL: the diagram resize itself is not measured |
 | RL09 | Code and learner state survive viewport changes | Step state and values survive the orientation change | PARTIAL: editor draft and assessment state across a resize are not tested |
 | RL10 | Animation state remains valid after resizing | Step state is pure and survives the resize | PARTIAL: Play across a resize is not tested |
-| RL11 | Touch and keyboard interactions remain functional | Buttons are keyboard reachable; Escape closes focus mode; Tab and Shift+Tab stay in the dialog and focus returns on close | PARTIAL: no touch emulation and no screen-reader pass |
+| RL11 | Touch and keyboard interactions remain functional | Buttons and the separator are keyboard reachable; Escape closes focus mode; Tab and Shift+Tab stay in the dialog; the arrow keys resize the panels | PARTIAL: no touch emulation and no screen-reader pass |
 | RL12 | English and Spanish layouts remain usable without clipping | English and Spanish at 1920, 1024 and 390 px in light and dark pass the overflow check | PARTIAL: not all 15 sizes; no clipped-text scan |
 | RL13 | Dark and light themes keep accessible contrast | Both themes render and pass the overflow check | NOT VERIFIED: no measured contrast (OI-010) |
 | RL14 | Reduced-motion alternatives remain functional | Reduced motion is implemented and has one preview browser test | PARTIAL: one route only |
 | RL15 | Hosted and offline layouts are equivalent | The audit used the hosted build | NOT VERIFIED: no offline comparison |
-| RL16 | Existing regression tests pass without weaker criteria | The four checks pass; 28 browser tests pass locally and in CI run 48811928838 (36.8 s) | PASS: Chromium only |
+| RL16 | Existing regression tests pass without weaker criteria | The four checks pass; 29 browser tests pass locally | PARTIAL: the resize increment has not run in CI yet |
 
 ## G31 — Functional Excel and TypeScript casting (AMD-011)
 

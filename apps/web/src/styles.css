@@ -1948,9 +1948,37 @@ details[open] > .lesson-summary .lesson-toggle::before {
 .composition-side {
   min-width: 0;
 }
+.composition-resizer {
+  display: none;
+}
 @container (min-width: 900px) {
   .composition-stage {
     grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
+  }
+  .composition-lab.is-two-column .composition-resizer {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    width: 0.75rem;
+    min-height: 8rem;
+    cursor: col-resize;
+    touch-action: none;
+    border-radius: var(--radius);
+  }
+  .composition-resizer-grip {
+    width: 2px;
+    background: var(--border-strong);
+    border-radius: 1px;
+  }
+  .composition-lab.is-two-column .composition-resizer:hover,
+  .composition-lab.is-two-column .composition-resizer:focus-visible {
+    background: var(--accent-soft);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .composition-lab.is-two-column .composition-resizer:hover .composition-resizer-grip,
+  .composition-lab.is-two-column .composition-resizer:focus-visible .composition-resizer-grip {
+    background: var(--accent);
   }
   .composition-side {
     padding-top: 0.5rem;

@@ -73,6 +73,8 @@ export const en = {
   'layout.focus': 'Focus mode',
   'layout.exitFocus': 'Exit focus mode',
   'layout.reset': 'Restore default',
+  'layout.resize': 'Resize panels',
+  'layout.resizeHint': 'Drag, or use the arrow keys. Home and End reach the limits.',
   'exercise.title': 'Exercise',
   'exercise.saved': 'Saved',
   'exercise.saving': 'Saving…',

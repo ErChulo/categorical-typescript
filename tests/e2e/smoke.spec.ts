@@ -270,7 +270,10 @@ test('the lesson workspace uses a wide screen and stays inside a phone', async (
   expect(wide.lab).toBeGreaterThan(1200);
   expect(wide.prose).toBeLessThan(900);
   expect(wide.scroll).toBeLessThanOrEqual(wide.viewport + 1);
-  expect(wide.columns.split(' ')).toHaveLength(2);
+  const tracks = wide.columns.split(' ');
+  expect(tracks).toHaveLength(3);
+  expect(Math.round(Number.parseFloat(tracks[1] ?? '0'))).toBe(12);
+  expect(Number.parseFloat(tracks[0] ?? '0')).toBeGreaterThan(Number.parseFloat(tracks[2] ?? '0'));
 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();

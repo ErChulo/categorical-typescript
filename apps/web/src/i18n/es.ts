@@ -75,6 +75,8 @@ export const es: Dictionary = {
   'layout.focus': 'Modo enfoque',
   'layout.exitFocus': 'Salir del enfoque',
   'layout.reset': 'Restaurar',
+  'layout.resize': 'Cambiar el tamaño de los paneles',
+  'layout.resizeHint': 'Arrastra, o usa las teclas de flecha. Inicio y Fin llegan a los límites.',
   'exercise.title': 'Ejercicio',
   'exercise.saved': 'Guardado',
   'exercise.saving': 'Guardando…',

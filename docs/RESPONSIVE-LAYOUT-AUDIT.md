@@ -47,9 +47,9 @@ sources and settings.
 | VP14 | 568 × 320 | Small mobile landscape | PASS |
 | VP15 | 320 × 568 | Small mobile portrait | PASS |
 
-Two more tests cover language and theme at 1920, 1024 and 390 px, and an orientation change. A third
-extra test covers the panel controls, so the file has 18 tests. The suite also keeps the ten smoke
-tests in `tests/e2e/smoke.spec.ts`, for 28 in total.
+Two more tests cover language and theme at 1920, 1024 and 390 px, and an orientation change. Two
+more cover the panel controls and the panel resize, so the file has 19 tests. The suite also keeps
+the ten smoke tests in `tests/e2e/smoke.spec.ts`, for 29 in total.
 
 Command:
 
@@ -59,7 +59,7 @@ export FONTCONFIG_FILE=/tmp/fonts.conf
 npx playwright test --reporter=line
 ```
 
-Result: `28 passed (1.2m)`, exit 0, on 2026-12-11.
+Result: `29 passed (1.4m)`, exit 0, on 2026-12-11.
 
 ### Failure found and fixed during this increment
 
@@ -84,6 +84,7 @@ These values come from the running built app in the browser attached to this cha
 | Composition stage | 390 | one column, 348 px |
 | Excel columns | 1920 | 916 px + 764 px |
 | Excel code block | 390 | 348 px, local scroll |
+| Resized panel minimum | 1920 | 288 px per panel, from the test |
 | Page scroll width | 1920 | 1910 px |
 | Page scroll width | 2560 | 2550 px |
 | Page scroll width | 390 | 380 px |
@@ -96,13 +97,23 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 - Expand keeps the panel in the page and makes the diagram wider. The choice is saved in
   `localStorage` under `ct.layout.v1` as `{"version":1,"expanded":true}`. Collapse, or Restore
   default, removes the key.
+- The vertical separator between the diagram and the code resizes the two panels by pointer drag.
+  Each panel keeps a minimum of 18rem (288 px). The separator has `role="separator"`, and the arrow
+  keys move it by 3% (10% with Shift). Home and End go to the limits. The split is saved with the
+  expand choice under `ct.layout.v1`.
+- Below a 900 px container the handle is hidden and the panels stack. The current width clamps the
+  split for display only, so a wide choice cannot make a panel smaller than 288 px. The stored split
+  stays as the learner left it and returns when the screen is wide again.
 - Focus makes the panel a full-screen dialog. It locks body scroll, moves focus to its own button,
   and closes on Escape or the same button. Focus is a session state and is not saved.
 - Tab and Shift+Tab stay inside the dialog. The last control wraps to the first, and the first wraps
   back to the last. On close, focus returns to the control that opened focus mode.
 - The preference holds layout only. It stores no progress and no learner work.
-- The browser test checks the saved value after a reload, the dialog role, the locked body, 25 Tab
-  presses, 25 Shift+Tab presses, both wrap edges, Escape, the restored focus, and the reset.
+- The browser tests check the saved value after a reload, the dialog role, the locked body, 25 Tab
+  presses, 25 Shift+Tab presses, both wrap edges, Escape, the restored focus, and the reset. They
+  also drag the handle, check the saved split after a reload, check both 288 px limits, check that a
+  shrink to 1000 px clamps the display without changing the stored split, check that 1920 px
+  restores the panel width, and check that the handle is hidden at 390 px.
 
 ## Criterion status
 
@@ -114,16 +125,16 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 | RL04 | PARTIAL | Orientation test at 820 × 1180 → 1180 × 820 keeps step 3 and the values | One route; no virtual keyboard or safe-area check |
 | RL05 | PASS | All 15 sizes × 9 routes: page overflow at or below 1 px | Chromium only |
 | RL06 | PARTIAL | Menu button visible below 1000 px, top navigation above; no page overflow with the header | Drawer overlap and short-height header not tested |
-| RL07 | PARTIAL | Expand, collapse, focus and restore controls with a browser test, including the focus trap and restored focus | No pointer resize and no minimum panel-size enforcement |
+| RL07 | PASS | Expand, collapse, focus and restore controls, a 288 px minimum, pointer drag, arrow-key resize, Home and End limits, and a saved split; a browser test covers each | The minimum is enforced for a two-column container of 900 px or more |
 | RL08 | PARTIAL | Fixed `viewBox` scales the SVG; orientation test keeps the same values | Diagram resize itself is not measured |
 | RL09 | PARTIAL | Step state and values survive the orientation change | Editor draft and assessment state across a resize are not tested |
 | RL10 | PARTIAL | Step state is pure and survives the resize | Play animation across a resize is not tested |
-| RL11 | PARTIAL | Buttons are keyboard reachable; Escape closes focus mode; Tab and Shift+Tab stay in the dialog and focus returns on close | No touch emulation, no screen-reader pass |
+| RL11 | PARTIAL | Buttons and the separator are keyboard reachable; Escape closes focus mode; Tab and Shift+Tab stay in the dialog; the arrow keys resize the panels | No touch emulation, no screen-reader pass |
 | RL12 | PARTIAL | English and Spanish at 1920, 1024 and 390, light and dark, no overflow | Not all 15 sizes, no clipped-text scan |
 | RL13 | NOT VERIFIED | Both themes render | No contrast measurement (OI-010) |
 | RL14 | PARTIAL | One preview test with reduced motion | One route only |
 | RL15 | NOT VERIFIED | Hosted build used here | Offline build not compared |
-| RL16 | PASS | Typecheck, 376 unit tests, content validation and build pass; 28 browser tests pass locally and in CI run 48811928838 (36.8 s) | Chromium only |
+| RL16 | PARTIAL | Typecheck, 376 unit tests, content validation and build pass; 29 browser tests pass locally | The resize increment has not run in CI yet |
 
 ## Not verified
 

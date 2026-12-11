@@ -1,4 +1,11 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import type { LessonVisual } from '@ct/course-core';
 import {
   initialState,
@@ -15,28 +22,44 @@ type CompositionVisual = Extract<LessonVisual, { kind: 'composition' }>;
 
 /** One small layout preference. It holds no progress and no learner work. */
 const LAYOUT_KEY = 'ct.layout.v1';
+const DEFAULT_SPLIT = 0.62;
+const MIN_PANEL_PX = 288;
+const RESIZER_REM = 0.75;
+const STAGE_GAP_REM = 1.25;
+const TWO_COLUMN_PX = 900;
 
-function readExpanded(): boolean {
+type LayoutPreference = { expanded: boolean; split: number };
+
+function readLayout(): LayoutPreference {
+  const fallback: LayoutPreference = { expanded: false, split: DEFAULT_SPLIT };
   try {
-    if (typeof localStorage === 'undefined') return false;
+    if (typeof localStorage === 'undefined') return fallback;
     const raw = localStorage.getItem(LAYOUT_KEY);
-    if (raw === null) return false;
+    if (raw === null) return fallback;
     const parsed: unknown = JSON.parse(raw);
-    return (
-      typeof parsed === 'object' &&
-      parsed !== null &&
-      (parsed as { expanded?: unknown }).expanded === true
-    );
+    if (typeof parsed !== 'object' || parsed === null) return fallback;
+    const record = parsed as { expanded?: unknown; split?: unknown };
+    const split =
+      typeof record.split === 'number' && Number.isFinite(record.split)
+        ? Math.min(Math.max(record.split, 0.15), 0.85)
+        : DEFAULT_SPLIT;
+    return { expanded: record.expanded === true, split };
   } catch {
-    return false;
+    return fallback;
   }
 }
 
-function writeExpanded(expanded: boolean): void {
+function saveLayout(preference: LayoutPreference): void {
   try {
     if (typeof localStorage === 'undefined') return;
-    if (expanded) localStorage.setItem(LAYOUT_KEY, JSON.stringify({ version: 1, expanded }));
-    else localStorage.removeItem(LAYOUT_KEY);
+    if (!preference.expanded && Math.abs(preference.split - DEFAULT_SPLIT) < 0.001) {
+      localStorage.removeItem(LAYOUT_KEY);
+      return;
+    }
+    localStorage.setItem(
+      LAYOUT_KEY,
+      JSON.stringify({ version: 1, expanded: preference.expanded, split: preference.split }),
+    );
   } catch {
     // A refused write only loses the preference; the page still works.
   }
@@ -66,15 +89,48 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
   const { t, pick } = useI18n();
   const [state, setState] = useState<CompositionState>(() => initialState(visual.model));
   const [playing, setPlaying] = useState(false);
-  const [expanded, setExpanded] = useState<boolean>(readExpanded);
+  const [layout, setLayout] = useState<LayoutPreference>(readLayout);
   const [focused, setFocused] = useState(false);
+  const [twoColumn, setTwoColumn] = useState(false);
+  const [stageWidth, setStageWidth] = useState(0);
   const reduced = usePrefersReducedMotion();
   const inputId = useId();
   const titleId = useId();
   const timer = useRef<number | undefined>(undefined);
   const focusButton = useRef<HTMLButtonElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const handleRef = useRef<HTMLDivElement>(null);
+  const dragging = useRef(false);
+  const splitRef = useRef(layout.split);
+  const layoutRef = useRef(layout);
   const returnFocus = useRef<HTMLElement | null>(null);
+
+  const expanded = layout.expanded;
+
+  const updateLayout = (next: LayoutPreference, persist = true): void => {
+    layoutRef.current = next;
+    splitRef.current = next.split;
+    setLayout(next);
+    if (persist) saveLayout(next);
+  };
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const stage = stageRef.current;
+    if (section === null || stage === null || typeof ResizeObserver === 'undefined') return;
+    const update = (): void => {
+      setTwoColumn(section.clientWidth >= TWO_COLUMN_PX);
+      setStageWidth(stage.getBoundingClientRect().width);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(section);
+    observer.observe(stage);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     if (!focused) return;
@@ -149,6 +205,63 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
     [],
   );
 
+  const usableWidth = stageWidth - (STAGE_GAP_REM * 2 + RESIZER_REM) * 16;
+  const minSplit = usableWidth > MIN_PANEL_PX * 2 ? MIN_PANEL_PX / usableWidth : 0.5;
+  const displaySplit =
+    usableWidth > MIN_PANEL_PX * 2
+      ? Math.min(Math.max(layout.split, minSplit), 1 - minSplit)
+      : 0.5;
+
+  const splitFromPointer = (clientX: number): number | null => {
+    const stage = stageRef.current;
+    if (stage === null) return null;
+    const rect = stage.getBoundingClientRect();
+    const usable = rect.width - (STAGE_GAP_REM * 2 + RESIZER_REM) * 16;
+    if (usable <= MIN_PANEL_PX * 2) return null;
+    const min = MIN_PANEL_PX / usable;
+    const left =
+      clientX - rect.left - STAGE_GAP_REM * 16 - (RESIZER_REM * 16) / 2;
+    return Math.min(Math.max(left / usable, min), 1 - min);
+  };
+
+  const onResizeStart = (event: ReactPointerEvent<HTMLDivElement>): void => {
+    if (event.button !== 0) return;
+    dragging.current = true;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    event.currentTarget.focus();
+    event.preventDefault();
+  };
+
+  const onResizeMove = (event: ReactPointerEvent<HTMLDivElement>): void => {
+    if (!dragging.current) return;
+    const next = splitFromPointer(event.clientX);
+    if (next !== null) updateLayout({ ...layoutRef.current, split: next }, false);
+  };
+
+  const onResizeEnd = (event: ReactPointerEvent<HTMLDivElement>): void => {
+    if (!dragging.current) return;
+    dragging.current = false;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    saveLayout(layoutRef.current);
+  };
+
+  const onResizeKey = (event: ReactKeyboardEvent<HTMLDivElement>): void => {
+    const step = event.shiftKey ? 0.1 : 0.03;
+    // The keys move what the learner sees. The stored value keeps the intent for wider screens.
+    let next: number | null = null;
+    if (event.key === 'ArrowLeft') next = displaySplit - step;
+    else if (event.key === 'ArrowRight') next = displaySplit + step;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = 1;
+    if (next === null) return;
+    event.preventDefault();
+    // The stored split is the learner's choice. The current width clamps only the display.
+    const stored = Math.min(Math.max(next, 0.15), 0.85);
+    updateLayout({ ...layoutRef.current, split: stored });
+  };
+
   const values = visibleValues(state);
   const shown = (value: number | null): string =>
     value === null ? t('visual.pending') : String(value);
@@ -167,17 +280,12 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
         : t('visual.traceEnd', { a: values.a, b: shown(values.b), c: shown(values.c) });
 
   const toggleExpanded = (): void => {
-    setExpanded((current) => {
-      const next = !current;
-      writeExpanded(next);
-      return next;
-    });
+    updateLayout({ ...layoutRef.current, expanded: !layoutRef.current.expanded });
   };
 
   const restoreLayout = (): void => {
-    setExpanded(false);
     setFocused(false);
-    writeExpanded(false);
+    updateLayout({ expanded: false, split: DEFAULT_SPLIT });
   };
 
   const changeInput = (next: number): void => {
@@ -188,7 +296,7 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
   return (
     <section
       ref={sectionRef}
-      className={`lesson-section composition-lab${expanded ? ' is-expanded' : ''}${focused ? ' is-focused' : ''}`}
+      className={`lesson-section composition-lab${expanded ? ' is-expanded' : ''}${focused ? ' is-focused' : ''}${twoColumn ? ' is-two-column' : ''}`}
       aria-labelledby={titleId}
       role={focused ? 'dialog' : undefined}
       aria-modal={focused ? true : undefined}
@@ -291,7 +399,15 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
       </div>
       {reduced && <p className="small muted">{t('visual.noMotion')}</p>}
 
-      <div className="composition-stage">
+      <div
+        ref={stageRef}
+        className="composition-stage"
+        style={
+          twoColumn
+            ? { gridTemplateColumns: `${displaySplit}fr ${RESIZER_REM}rem ${1 - displaySplit}fr` }
+            : undefined
+        }
+      >
         <div className="composition-figure">
       <svg
         className="composition-diagram"
@@ -364,6 +480,26 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
       <p className="composition-trace" aria-live="polite">
         {trace}
       </p>
+        </div>
+
+        <div
+          ref={handleRef}
+          className="composition-resizer"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label={t('layout.resize')}
+          aria-valuenow={Math.round(displaySplit * 100)}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          title={t('layout.resizeHint')}
+          tabIndex={0}
+          onPointerDown={onResizeStart}
+          onPointerMove={onResizeMove}
+          onPointerUp={onResizeEnd}
+          onPointerCancel={onResizeEnd}
+          onKeyDown={onResizeKey}
+        >
+          <span className="composition-resizer-grip" aria-hidden="true" />
         </div>
 
         <div className="composition-side">
