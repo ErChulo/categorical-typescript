@@ -1,18 +1,33 @@
 import { describe, expect, it } from 'vitest';
 import type { CourseModule } from './curriculum.ts';
 import {
+  INSTRUCTIONAL_ELEMENTS,
   LESSON_SCHEMA_VERSION,
   migrateLessonV2ToV3,
+  migrateLessonV4ToV5,
   parseLessonContent,
   validateLessonSet,
   type LessonContent,
 } from './content.ts';
+
+const plannedContract = (): Record<string, { status: 'planned' }> =>
+  Object.fromEntries(INSTRUCTIONAL_ELEMENTS.map((element) => [element, { status: 'planned' }])) as Record<
+    string,
+    { status: 'planned' }
+  >;
+
+const presentContract = (): Record<string, { status: 'present'; evidence: string }> =>
+  Object.fromEntries(
+    INSTRUCTIONAL_ELEMENTS.map((element) => [element, { status: 'present', evidence: 'The lesson has this element.' }]),
+  ) as Record<string, { status: 'present'; evidence: string }>;
 
 const base = (): Record<string, unknown> => ({
   schemaVersion: LESSON_SCHEMA_VERSION,
   id: 'M01.L1',
   moduleId: 'M01',
   title: { en: 'Title', es: 'Título' },
+  concepts: ['C-SHELL-PATHS'],
+  instructionalContract: plannedContract(),
   prerequisites: { modules: [], lessons: [] },
   version: {
     minimum: '7.0.2',
@@ -99,6 +114,49 @@ const withStep = (patch: Record<string, unknown>): Record<string, unknown> => {
 
 const pairAccepted = (language: string, kind: string): boolean =>
   parseLessonContent(withStep({ language, kind })).ok;
+
+describe('instructional contract and concepts', () => {
+  it('requires every IC01–IC16 key', () => {
+    const raw = base();
+    const contract = raw.instructionalContract as Record<string, unknown>;
+    delete contract.IC16;
+    expect(fields(raw)).toContain('instructionalContract.IC16');
+  });
+
+  it('requires evidence on a present element', () => {
+    const raw = base();
+    (raw.instructionalContract as Record<string, unknown>).IC03 = { status: 'present' };
+    expect(fields(raw)).toContain('instructionalContract.IC03.evidence');
+  });
+
+  it('rejects evidence on a planned element', () => {
+    const raw = base();
+    (raw.instructionalContract as Record<string, unknown>).IC03 = {
+      status: 'planned',
+      evidence: 'not yet',
+    };
+    expect(fields(raw)).toContain('instructionalContract.IC03.evidence');
+  });
+
+  it('rejects a repeated concept id', () => {
+    const raw = base();
+    raw.concepts = ['C-SHELL-PATHS', 'C-SHELL-PATHS'];
+    expect(fields(raw)).toContain('concepts');
+  });
+
+  it('migrates version 4 to version 5 with an empty concept list and planned elements', () => {
+    const raw = base();
+    delete raw.concepts;
+    delete raw.instructionalContract;
+    raw.schemaVersion = 4;
+    const migrated = migrateLessonV4ToV5(raw) as Record<string, unknown>;
+    expect(migrated.schemaVersion).toBe(5);
+    expect(migrated.concepts).toEqual([]);
+    const contract = migrated.instructionalContract as Record<string, { status: string }>;
+    expect(Object.keys(contract)).toHaveLength(16);
+    expect(contract.IC01?.status).toBe('planned');
+  });
+});
 
 describe('block language and kind', () => {
   it('accepts each allowed pair', () => {
@@ -261,6 +319,48 @@ describe('parseLessonContent', () => {
     expect(fields(raw)).toContain('prerequisites.lessons');
   });
 
+  it('reports a lesson with no concept', () => {
+    const raw = base();
+    raw.concepts = [];
+    expect(codes([parsed(raw)], [moduleWith(true)])).toContain('NO_CONCEPTS');
+  });
+
+  it('reports an unknown concept when the registry is given', () => {
+    const raw = base();
+    raw.concepts = ['C-GONE'];
+    expect(
+      codes([parsed(raw)], [moduleWith(true)], {
+        concepts: [{ id: 'C-SHELL-PATHS', introducedIn: 'M01.L1' }],
+      }),
+    ).toContain('UNKNOWN_CONCEPT');
+  });
+
+  it('reports a concept introduced after the lesson', () => {
+    const second: Record<string, unknown> = {
+      ...base(),
+      id: 'M01.L2',
+      title: { en: 'Second', es: 'Segundo' },
+    };
+    second.practice = [
+      { id: 'M01.L2.P1', question: { en: 'Why?', es: '¿Por qué?' }, answer: { en: 'Because.', es: 'Porque.' } },
+    ];
+    expect(
+      codes(
+        [parsed(base()), parsed(second)],
+        [
+          {
+            ...moduleWith(true),
+            lessons: [
+              { id: 'M01.L1', authored: true, title: { en: 'Title', es: 'Título' } },
+              { id: 'M01.L2', authored: true, title: { en: 'Second', es: 'Segundo' } },
+            ],
+          },
+        ],
+        { concepts: [{ id: 'C-SHELL-PATHS', introducedIn: 'M01.L2' }] },
+      ),
+    ).toContain('CONCEPT_ORDER');
+  });
+
   it('accepts an exercise with a matching language and kind', () => {
     const raw = base();
     raw.exercise = {
@@ -370,7 +470,7 @@ describe('provenance rules', () => {
     expect(fields(withProvenance({ status: 'verified', reviewStatus: 'verified' }))).toContain('provenance.sourceRefs');
   });
 
-  it('accepts a verified item with a source reference', () => {
+  it('accepts a verified item with a source reference and every IC element', () => {
     const raw = withProvenance({
       status: 'verified',
       reviewStatus: 'verified',
@@ -378,7 +478,21 @@ describe('provenance rules', () => {
         { sourceId: 'SRC-BASH-MANUAL', locator: 'Shell Grammar, Simple Commands', supportedClaim: 'A command is a word and its arguments.' },
       ],
     });
+    raw.instructionalContract = presentContract();
     expect(parseLessonContent(raw).ok).toBe(true);
+  });
+
+  it('rejects a verified item with a planned IC element', () => {
+    const raw = withProvenance({
+      status: 'verified',
+      reviewStatus: 'verified',
+      sourceRefs: [
+        { sourceId: 'SRC-BASH-MANUAL', locator: 'Shell Grammar, Simple Commands', supportedClaim: 'A command is a word and its arguments.' },
+      ],
+    });
+    const contract = raw.instructionalContract as Record<string, unknown>;
+    contract.IC06 = { status: 'planned' };
+    expect(fields(raw)).toContain('instructionalContract.IC06');
   });
 
   it('rejects a pending item that is marked verified', () => {

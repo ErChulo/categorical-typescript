@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { COURSE_MODULES, parseConceptRegistry, validateConceptRegistry } from '@ct/course-core';
+import {
+  COURSE_MODULES,
+  INSTRUCTIONAL_ELEMENTS,
+  evaluateExerciseBank,
+  parseConceptRegistry,
+  parseExerciseBank,
+  validateConceptRegistry,
+} from '@ct/course-core';
 import manifestJson from '../../../../version.json';
 import featuresJson from '../../../../docs/typescript-features.json';
+import bankJson from './exercise-bank.json';
 import conceptsJson from './concepts.json';
 import { CONTENT_PROBLEMS, FEATURE_IDS, LESSONS, collectContent, getLesson } from './index.ts';
 
@@ -10,8 +18,13 @@ const authoredLessonIds = (): string[] =>
     module.lessons.filter((lesson) => lesson.authored).map((lesson) => lesson.id),
   );
 
+const plannedContract = (): Record<string, unknown> =>
+  Object.fromEntries(INSTRUCTIONAL_ELEMENTS.map((key) => [key, { status: 'planned' }]));
+
 const validLesson = (): Record<string, unknown> => ({
-  schemaVersion: 4,
+  schemaVersion: 5,
+  concepts: ['C-SHELL-PATHS'],
+  instructionalContract: plannedContract(),
   id: 'M01.L1',
   moduleId: 'M01',
   title: { en: 'Title', es: 'Título' },
@@ -103,6 +116,7 @@ describe('lesson content files', () => {
 
 describe('concept registry', () => {
   const lessonOrder = COURSE_MODULES.flatMap((module) => module.lessons.map((lesson) => lesson.id));
+  const moduleOrder = COURSE_MODULES.map((module) => module.id);
   const itemsByLesson = Object.fromEntries(
     [...LESSONS].map(([id, lesson]) => [
       id,
@@ -122,7 +136,27 @@ describe('concept registry', () => {
     const parsed = parseConceptRegistry(conceptsJson);
     if (!parsed.ok) throw new Error('the registry must parse before the graph check runs');
     expect(
-      validateConceptRegistry(parsed.concepts, { lessonOrder, itemsByLesson }),
+      validateConceptRegistry(parsed.concepts, { lessonOrder, itemsByLesson, moduleOrder }),
     ).toEqual([]);
+  });
+
+  it('covers every module with at least one concept', () => {
+    const parsed = parseConceptRegistry(conceptsJson);
+    if (!parsed.ok) throw new Error('the registry must parse before the coverage check runs');
+    const covered = new Set(
+      parsed.concepts.map((concept) => concept.introducedIn?.slice(0, 3) ?? concept.plannedModule),
+    );
+    expect(COURSE_MODULES.map((module) => module.id).filter((id) => !covered.has(id))).toEqual([]);
+  });
+});
+
+describe('exercise bank file', () => {
+  it('parses and counts zero items, not the targets', () => {
+    const parsed = parseExerciseBank(bankJson);
+    expect(parsed.ok ? [] : parsed.errors).toEqual([]);
+    if (!parsed.ok) throw new Error('the bank must parse');
+    const report = evaluateExerciseBank(parsed.items);
+    expect(report.counts.total).toBe(0);
+    expect(report.met.total).toBe(false);
   });
 });

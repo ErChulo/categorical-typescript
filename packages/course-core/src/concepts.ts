@@ -11,7 +11,7 @@
 
 import { z } from 'zod';
 
-export const CONCEPT_REGISTRY_VERSION = 1;
+export const CONCEPT_REGISTRY_VERSION = 2;
 
 /** Concept ids look like `C-SHELL-PATHS`. Uppercase letters, digits and single hyphens. */
 export const CONCEPT_ID_PATTERN = /^C-[A-Z0-9]+(?:-[A-Z0-9]+)*$/;
@@ -33,13 +33,38 @@ const conceptSchema = z
   .object({
     id: z.string().regex(CONCEPT_ID_PATTERN, CONCEPT_ID_MESSAGE),
     title: z.object({ en: nonBlank, es: nonBlank }).strict(),
-    introducedIn: z.string().regex(LESSON_ID_PATTERN, 'Lesson id must look like M01.L1.'),
+    /** `reviewed` means the lesson and its assessed items exist. */
+    status: z.enum(['planned', 'reviewed']),
+    /** The lesson that teaches it. Required for a reviewed concept. */
+    introducedIn: z.string().regex(LESSON_ID_PATTERN, 'Lesson id must look like M01.L1.').optional(),
+    /** The module that will teach it. Used only while the concept is planned. */
+    plannedModule: z.string().regex(/^M\d{2}$/, 'Module id must look like M01.').optional(),
     prerequisites: z.array(z.string().regex(CONCEPT_ID_PATTERN, CONCEPT_ID_MESSAGE)),
-    assessments: z
-      .array(assessmentSchema)
-      .min(1, 'Every concept needs at least one assessed item.'),
+    assessments: z.array(assessmentSchema),
   })
-  .strict();
+  .strict()
+  .superRefine((value, ctx) => {
+    const fail = (path: (string | number)[], message: string): void => {
+      ctx.addIssue({ code: 'custom', path, message });
+    };
+    if (value.introducedIn === undefined && value.plannedModule === undefined) {
+      fail(['introducedIn'], 'A concept names a lesson or a planned module.');
+    }
+    if (value.introducedIn !== undefined && value.plannedModule !== undefined) {
+      fail(['plannedModule'], 'A concept names a lesson or a planned module, not both.');
+    }
+    if (value.status === 'reviewed') {
+      if (value.introducedIn === undefined) {
+        fail(['introducedIn'], 'A reviewed concept names the lesson that teaches it.');
+      }
+      if (value.assessments.length === 0) {
+        fail(['assessments'], 'A reviewed concept needs at least one assessed item.');
+      }
+    }
+    if (value.status === 'planned' && value.introducedIn !== undefined) {
+      fail(['status'], 'A taught concept is reviewed, not planned.');
+    }
+  });
 
 const registrySchema = z
   .object({
@@ -81,7 +106,8 @@ export type ConceptIssueCode =
   | 'CYCLE'
   | 'ORDER_VIOLATION'
   | 'MISSING_ASSESSMENT'
-  | 'UNKNOWN_ASSESSMENT';
+  | 'UNKNOWN_ASSESSMENT'
+  | 'UNKNOWN_MODULE';
 
 export interface ConceptIssue {
   readonly code: ConceptIssueCode;
@@ -94,6 +120,8 @@ export interface ConceptContext {
   readonly lessonOrder: readonly string[];
   /** Assessed item ids per lesson. When given, an unresolved item is an error. */
   readonly itemsByLesson?: Readonly<Record<string, readonly string[]>>;
+  /** Module ids in teaching order, so a planned concept cannot name a missing module. */
+  readonly moduleOrder?: readonly string[];
 }
 
 /**
@@ -110,6 +138,7 @@ export function validateConceptRegistry(
   const byId = new Map<string, Concept>();
   const position = new Map<string, number>();
   const lessonRank = new Map(context.lessonOrder.map((lessonId, index) => [lessonId, index]));
+  const moduleRank = new Map((context.moduleOrder ?? []).map((moduleId, index) => [moduleId, index]));
 
   concepts.forEach((concept, index) => {
     if (byId.has(concept.id)) {
@@ -125,13 +154,14 @@ export function validateConceptRegistry(
   });
 
   const rankOf = (concept: Concept): number | undefined => {
+    if (concept.introducedIn === undefined) return undefined;
     const lesson = lessonRank.get(concept.introducedIn);
     if (lesson === undefined) return undefined;
     return lesson * 1000 + (position.get(concept.id) ?? 0);
   };
 
   for (const concept of byId.values()) {
-    if (!lessonRank.has(concept.introducedIn)) {
+    if (concept.introducedIn !== undefined && !lessonRank.has(concept.introducedIn)) {
       issues.push({
         code: 'UNKNOWN_LESSON',
         conceptId: concept.id,
@@ -139,7 +169,19 @@ export function validateConceptRegistry(
       });
     }
 
-    if (concept.assessments.length === 0) {
+    if (
+      concept.plannedModule !== undefined &&
+      context.moduleOrder !== undefined &&
+      !moduleRank.has(concept.plannedModule)
+    ) {
+      issues.push({
+        code: 'UNKNOWN_MODULE',
+        conceptId: concept.id,
+        message: `${concept.id} is planned for ${concept.plannedModule}, which is not in the curriculum.`,
+      });
+    }
+
+    if (concept.status === 'reviewed' && concept.assessments.length === 0) {
       issues.push({
         code: 'MISSING_ASSESSMENT',
         conceptId: concept.id,

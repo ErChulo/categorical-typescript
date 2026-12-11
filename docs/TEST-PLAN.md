@@ -14,7 +14,8 @@ tests.
 | Workbench model | `packages/course-core/src/workbench.test.ts` | title and text caps, annotation add and remove, duplicate refused, stale per language, strict parse |
 | Workbench storage | `apps/web/src/storage/workbenchStore.test.ts` | IndexedDB round trip, corrupted project rejected and kept, localStorage fallback, memory reported as non-durable, clear |
 | Storage adapter | `apps/web/src/storage/progressStore.test.ts` | IndexedDB round trip, one-time `localStorage` migration, fallback to `localStorage`, fallback to memory, downgrade when IndexedDB will not open, corrupted record rejected and kept, mirror for the pre-React readers, clear, write order |
-| Content schema | `packages/course-core/src/content.test.ts` | version 4 accepted, version 2 migrated, an unknown version rejected, missing Spanish rejected, unknown key rejected, authored mismatch and missing content reported |
+| Content schema | `packages/course-core/src/content.test.ts` | version 5 accepted, version 4 migrated, version 2 migrated, an unknown version rejected, missing Spanish rejected, unknown key rejected, the sixteen IC elements enforced, concept ids checked, authored mismatch and missing content reported |
+| Exercise bank | `packages/course-core/src/exerciseBank.test.ts` | schema groups and codes, verified fixture rule, duplicate id and prompt, unknown lesson, concept and variant, counting and target gaps |
 | Content files | `apps/web/src/content/content.test.ts` | every file parses, the set agrees with the curriculum, a broken file maps to its file and field, module 01 lessons 1.1 and 1.2 load |
 
 ## Manual, per release
@@ -49,10 +50,16 @@ writes nothing to local storage, session storage or IndexedDB, the optional Exce
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system
-libraries by default. On 2026-12-11 the 28 tests also ran here (28 passed, 1.2 minutes) after the
-Ubuntu noble libraries and fonts were extracted into a temporary directory; that workaround is not
-committed. Run 48816263074 passed all three jobs with the 29 tests on 2026-12-11 (browser job
-51.4 seconds). The layout evidence is in `docs/RESPONSIVE-LAYOUT-AUDIT.md`.
+libraries by default. On 2026-12-11 the 29 tests also ran here (29 passed) after the Ubuntu noble
+libraries and fonts were extracted into a temporary directory; that workaround is not committed. Run
+48816263074 passed all three
+jobs with the 29 tests (browser job 51.4 seconds), and run 48816759783 passed after the docs commit
+(browser job 45.0 seconds). The layout evidence is in `docs/RESPONSIVE-LAYOUT-AUDIT.md`.
+
+`npm run report:bank` writes `docs/EXERCISE-BANK-REPORT.md` from
+`apps/web/src/content/exercise-bank.json`. It counts verified items toward targets, reports draft and
+blocked items separately, and names every group and domain gap. An empty bank fails the difficulty
+floor. The bank is empty, so the report shows 0 of 1,025.
 
 ## Planned, not present
 

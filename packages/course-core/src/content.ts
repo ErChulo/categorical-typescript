@@ -1,5 +1,5 @@
 /**
- * Lesson content schema, version 3.
+ * Lesson content schema, version 5.
  *
  * Lesson bodies are data, not code. They live in `apps/web/src/content/lessons/*.json`
  * and are parsed by this schema at build time and at app start. Unknown keys are
@@ -23,15 +23,43 @@
  * lesson renders. The model carries its own bounds and constants, so the picture and
  * the text cannot disagree. A lesson without a visual is unchanged.
  *
+ * Version 5 adds AMD-007 §7 and §8: `concepts` names the concept registry ids the
+ * lesson teaches or uses, and `instructionalContract` records IC01–IC16. Every
+ * element says `present` with evidence or `planned`. A verified lesson must present
+ * all sixteen elements.
+ *
  * Pure: no browser, no React, no file system, no clock.
  */
 
 import { z } from 'zod';
 import { compileCommands } from './compiler.ts';
+import { CONCEPT_ID_PATTERN } from './concepts.ts';
 import type { CourseModule } from './curriculum.ts';
 import { compareVersions } from './version.ts';
 
-export const LESSON_SCHEMA_VERSION = 4;
+export const LESSON_SCHEMA_VERSION = 5;
+
+/** The AMD-007 §7 instructional contract, in order. */
+export const INSTRUCTIONAL_ELEMENTS = [
+  'IC01',
+  'IC02',
+  'IC03',
+  'IC04',
+  'IC05',
+  'IC06',
+  'IC07',
+  'IC08',
+  'IC09',
+  'IC10',
+  'IC11',
+  'IC12',
+  'IC13',
+  'IC14',
+  'IC15',
+  'IC16',
+] as const;
+
+export type InstructionalElementId = (typeof INSTRUCTIONAL_ELEMENTS)[number];
 
 /** Block languages the course teaches. `text` means no grammar (AMD-005 §2.1). */
 export const BLOCK_LANGUAGES = [
@@ -220,6 +248,49 @@ const provenanceSchema = z
     });
   });
 
+const instructionalElementSchema = z
+  .object({
+    status: z.enum(['present', 'planned']),
+    /** Where the element is, for example `sections.0`. Required when present. */
+    evidence: nonBlank.max(300).optional(),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    if (value.status === 'present' && value.evidence === undefined) {
+      ctx.addIssue({ code: 'custom', path: ['evidence'], message: 'A present element names its evidence.' });
+    }
+    if (value.status === 'planned' && value.evidence !== undefined) {
+      ctx.addIssue({ code: 'custom', path: ['evidence'], message: 'A planned element has no evidence yet.' });
+    }
+  });
+
+const instructionalContractSchema = z
+  .object({
+    IC01: instructionalElementSchema,
+    IC02: instructionalElementSchema,
+    IC03: instructionalElementSchema,
+    IC04: instructionalElementSchema,
+    IC05: instructionalElementSchema,
+    IC06: instructionalElementSchema,
+    IC07: instructionalElementSchema,
+    IC08: instructionalElementSchema,
+    IC09: instructionalElementSchema,
+    IC10: instructionalElementSchema,
+    IC11: instructionalElementSchema,
+    IC12: instructionalElementSchema,
+    IC13: instructionalElementSchema,
+    IC14: instructionalElementSchema,
+    IC15: instructionalElementSchema,
+    IC16: instructionalElementSchema,
+  })
+  .strict();
+
+const conceptIdListSchema = z
+  .array(z.string().regex(CONCEPT_ID_PATTERN, 'Concept id must look like C-SHELL-PATHS.'))
+  .superRefine((value, ctx) => {
+    if (!uniqueList(value)) ctx.addIssue({ code: 'custom', message: 'List each concept once.' });
+  });
+
 const prerequisitesSchema = z
   .object({
     modules: z.array(z.string().regex(/^M\d{2}$/, 'Module id must look like M01.')),
@@ -386,6 +457,10 @@ export const lessonContentSchema = z
     id: z.string().regex(/^M\d{2}\.L[1-9]\d?$/, 'Lesson id must look like M01.L1.'),
     moduleId: z.string().regex(/^M\d{2}$/, 'Module id must look like M01.'),
     title: localizedTextSchema,
+    /** Concept registry ids that this lesson teaches or uses. */
+    concepts: conceptIdListSchema,
+    /** The AMD-007 §7 checklist. Every key is required; an absent element is `planned`. */
+    instructionalContract: instructionalContractSchema,
     prerequisites: prerequisitesSchema,
     version: versionSchema,
     provenance: provenanceSchema,
@@ -416,6 +491,17 @@ export const lessonContentSchema = z
     if (value.prerequisites.lessons.includes(value.id)) {
       ctx.addIssue({ code: 'custom', path: ['prerequisites', 'lessons'], message: 'A lesson cannot require itself.' });
     }
+    if (value.provenance.status === 'verified') {
+      for (const element of INSTRUCTIONAL_ELEMENTS) {
+        if (value.instructionalContract[element].status !== 'present') {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['instructionalContract', element],
+            message: 'A verified lesson presents every IC01–IC16 element.',
+          });
+        }
+      }
+    }
     const ids = value.practice.map((item) => item.id);
     if (!uniqueList(ids)) {
       ctx.addIssue({ code: 'custom', path: ['practice'], message: 'Two questions use the same id.' });
@@ -436,6 +522,21 @@ export const lessonContentSchema = z
  * command, so it becomes `{ text, language: 'bash', kind: 'command' }`. A document that
  * is not version 2 is returned unchanged, so a second call changes nothing.
  */
+export function migrateLessonV4ToV5(raw: unknown): unknown {
+  if (typeof raw !== 'object' || raw === null) return raw;
+  const document = raw as Record<string, unknown>;
+  if (document.schemaVersion !== 4) return raw;
+  const planned = { status: 'planned' };
+  return {
+    ...document,
+    schemaVersion: 5,
+    concepts: Array.isArray(document.concepts) ? document.concepts : [],
+    instructionalContract: Object.fromEntries(
+      INSTRUCTIONAL_ELEMENTS.map((element) => [element, planned]),
+    ),
+  };
+}
+
 export function migrateLessonV2ToV3(raw: unknown): unknown {
   if (typeof raw !== 'object' || raw === null) return raw;
   const document = raw as Record<string, unknown>;
@@ -460,6 +561,8 @@ export function migrateLessonV2ToV3(raw: unknown): unknown {
 }
 
 export type LocalizedContent = z.infer<typeof localizedTextSchema>;
+export type InstructionalElement = z.infer<typeof instructionalElementSchema>;
+export type InstructionalContract = z.infer<typeof instructionalContractSchema>;
 export type LessonSection = z.infer<typeof sectionSchema>;
 export type LessonStep = z.infer<typeof stepSchema>;
 export type PracticeItem = z.infer<typeof practiceSchema>;
@@ -498,6 +601,9 @@ export function parseLessonContent(raw: unknown): ContentParseResult {
 }
 
 export type ContentIssueCode =
+  | 'NO_CONCEPTS'
+  | 'UNKNOWN_CONCEPT'
+  | 'CONCEPT_ORDER'
   | 'DUPLICATE_CONTENT'
   | 'MODULE_MISMATCH'
   | 'UNKNOWN_MODULE'
@@ -520,6 +626,8 @@ export interface ContentIssue {
 export interface LessonSetChecks {
   readonly targetVersion?: string;
   readonly features?: readonly string[];
+  /** The concept registry, so a lesson cannot cite an unknown or future concept. */
+  readonly concepts?: readonly { readonly id: string; readonly introducedIn?: string }[];
 }
 
 /**
@@ -537,6 +645,9 @@ export function validateLessonSet(
   const moduleById = new Map(modules.map((module) => [module.id, module] as const));
   const seen = new Set<string>();
   const featureIds = checks.features === undefined ? undefined : new Set(checks.features);
+  const conceptById = new Map(
+    (checks.concepts ?? []).map((concept) => [concept.id, concept] as const),
+  );
 
   const order = new Map<string, number>();
   let step = 0;
@@ -579,6 +690,41 @@ export function validateLessonSet(
             code: 'UNKNOWN_FEATURE',
             subject: lesson.id,
             detail: `Feature ${feature} is not in the version inventory.`,
+          });
+        }
+      }
+    }
+
+    if (lesson.concepts.length === 0) {
+      issues.push({
+        code: 'NO_CONCEPTS',
+        subject: lesson.id,
+        detail: 'The lesson names no concept from the registry.',
+      });
+    }
+    for (const conceptId of lesson.concepts) {
+      const concept = conceptById.get(conceptId);
+      if (checks.concepts !== undefined && concept === undefined) {
+        issues.push({
+          code: 'UNKNOWN_CONCEPT',
+          subject: lesson.id,
+          detail: `Concept ${conceptId} is not in the registry.`,
+        });
+        continue;
+      }
+      if (concept?.introducedIn !== undefined) {
+        const conceptRank = order.get(concept.introducedIn);
+        if (conceptRank === undefined) {
+          issues.push({
+            code: 'CONCEPT_ORDER',
+            subject: lesson.id,
+            detail: `Concept ${conceptId} is introduced in ${concept.introducedIn}, which is not in the teaching order.`,
+          });
+        } else if (conceptRank > (order.get(lesson.id) ?? 0)) {
+          issues.push({
+            code: 'CONCEPT_ORDER',
+            subject: lesson.id,
+            detail: `Concept ${conceptId} is introduced after this lesson.`,
           });
         }
       }

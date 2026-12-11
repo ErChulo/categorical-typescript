@@ -4,6 +4,7 @@ export * from './concepts.ts';
 export * from './composition.ts';
 export * from './compiler.ts';
 export * from './exercise.ts';
+export * from './exerciseBank.ts';
 export * from './curriculum.ts';
 export * from './excel.ts';
 export * from './grading.ts';

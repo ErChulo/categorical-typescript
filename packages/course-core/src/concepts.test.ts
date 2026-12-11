@@ -11,6 +11,7 @@ import {
 const concept = (id: string, patch: Partial<Concept> = {}): Concept => ({
   id,
   title: { en: id, es: id },
+  status: 'reviewed',
   introducedIn: 'M01.L1',
   prerequisites: [],
   assessments: [{ lessonId: 'M01.L1', itemId: 'M01.L1.P1' }],
@@ -37,13 +38,37 @@ describe('parseConceptRegistry', () => {
     expect(parsed.ok).toBe(true);
   });
 
-  it('rejects a concept with no assessment, so a hand-written file cannot skip it', () => {
+  it('rejects a reviewed concept with no assessment', () => {
     const parsed = parseConceptRegistry({
       version: CONCEPT_REGISTRY_VERSION,
       concepts: [concept('C-PATHS', { assessments: [] })],
     });
     expect(parsed.ok).toBe(false);
     if (!parsed.ok) expect(parsed.errors.map((error) => error.field)).toContain('concepts.0.assessments');
+  });
+
+  it('accepts a planned concept with a module and no assessment', () => {
+    const parsed = parseConceptRegistry({
+      version: CONCEPT_REGISTRY_VERSION,
+      concepts: [
+        concept('C-PATHS', {
+          status: 'planned',
+          introducedIn: undefined,
+          plannedModule: 'M02',
+          assessments: [],
+        }),
+      ],
+    });
+    expect(parsed.ok).toBe(true);
+  });
+
+  it('rejects a concept that names both a lesson and a planned module', () => {
+    expect(
+      parseConceptRegistry({
+        version: CONCEPT_REGISTRY_VERSION,
+        concepts: [concept('C-PATHS', { plannedModule: 'M02' })],
+      }).ok,
+    ).toBe(false);
   });
 
   it('rejects an unknown key', () => {
@@ -100,10 +125,42 @@ describe('validateConceptRegistry', () => {
     );
   });
 
-  it('reports a concept with no assessment', () => {
+  it('reports a reviewed concept with no assessment', () => {
     const issues = validateConceptRegistry([concept('C-PATHS', { assessments: [] })], context);
     expect(issues).toContainEqual(
       expect.objectContaining({ code: 'MISSING_ASSESSMENT', conceptId: 'C-PATHS' }),
+    );
+  });
+
+  it('accepts a planned concept with no assessment', () => {
+    const issues = validateConceptRegistry(
+      [
+        concept('C-PATHS', {
+          status: 'planned',
+          introducedIn: undefined,
+          plannedModule: 'M02',
+          assessments: [],
+        }),
+      ],
+      { ...context, moduleOrder: ['M01', 'M02'] },
+    );
+    expect(issues).toEqual([]);
+  });
+
+  it('reports a planned concept in a module that does not exist', () => {
+    const issues = validateConceptRegistry(
+      [
+        concept('C-PATHS', {
+          status: 'planned',
+          introducedIn: undefined,
+          plannedModule: 'M99',
+          assessments: [],
+        }),
+      ],
+      { ...context, moduleOrder: ['M01', 'M02'] },
+    );
+    expect(issues).toContainEqual(
+      expect.objectContaining({ code: 'UNKNOWN_MODULE', conceptId: 'C-PATHS' }),
     );
   });
 

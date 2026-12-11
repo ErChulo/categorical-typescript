@@ -1,6 +1,6 @@
 # Lesson content schema
 
-Status: version 4, P2.
+Status: version 5, P2.
 
 A lesson body is data. It is a JSON file in `apps/web/src/content/lessons/`. The schema lives in
 `packages/course-core/src/content.ts` and uses Zod with `.strict()`, so an unknown key fails.
@@ -12,21 +12,27 @@ Version 3 adds `language` and `kind` to every example step (ADR 0012), so a high
 grammar from the data and a test can prove which grammar a lesson asks for.
 
 Version 4 adds the optional `visual` block (AMD-010). It names one typed model, with its bounds and
-constants. A lesson without a visual is unchanged, so the two shell lessons stay valid.
+constants.
+
+Version 5 adds `concepts` and `instructionalContract` (AMD-007 §7 and §8). `concepts` names the
+registry ids that the lesson teaches or uses. `instructionalContract` records IC01–IC16: every
+element is `present` with evidence or `planned`. A verified lesson must present all sixteen.
 
 ## File names
 
 Use the lesson id in lower case: `m01.l1.json` for `M01.L1`. The loader reads every `*.json` file
 in the folder, so a new file is picked up without a code change.
 
-## Document, version 4
+## Document, version 5
 
 | Field | Type | Rule |
 |---|---|---|
-| `schemaVersion` | number | Must be `4`. |
+| `schemaVersion` | number | Must be `5`. |
 | `id` | string | `M01.L1` shape, no leading zero in the lesson number; must start with `moduleId.`. |
 | `moduleId` | string | `M01` shape; must exist in the curriculum. |
 | `title` | text | Must equal the lesson title in the curriculum. |
+| `concepts` | string[] | Concept registry ids. Each id must exist and be introduced in this lesson or earlier. No repeats. |
+| `instructionalContract` | object | All sixteen keys IC01–IC16. Each is `{ status, evidence? }`. |
 | `prerequisites.modules` | string[] | Module ids. Each must exist in the curriculum. |
 | `prerequisites.lessons` | string[] | Lesson ids. Each must exist and come earlier in teaching order; no self-reference. |
 | `version.minimum` | string | Exact compiler version, for example `7.0.2`. Must not be newer than the release target. |
@@ -91,12 +97,56 @@ A version 2 file is migrated by `migrateLessonV2ToV3`: every old `command` step 
 `{ text, language: "bash", kind: "command" }`, because every v2 step was a shell command. A test
 holds a v2 fixture and asserts the exact v3 output.
 
-Version 3 to 4 adds no field, because `visual` is optional. A v3 file stays valid once its
-`schemaVersion` is 4.
+Version 3 to 4 adds no required field, because `visual` is optional. Version 4 to 5 adds `concepts`
+and `instructionalContract`. `migrateLessonV4ToV5` fills an empty concept list and marks all sixteen
+elements `planned`; the lesson then fails the set check until its concepts and evidence are real.
 
 `text` is an object with both languages: `{ "en": "...", "es": "..." }`. Each string holds at most
 4000 characters. The schema rejects an empty string, a string of spaces only, and a missing Spanish
 string. There are no fixed limits on the number of items, so a long lesson does not fail.
+
+## Instructional contract (version 5)
+
+The contract is the AMD-007 §7 checklist. Every element is one of two states:
+
+| State | Rule |
+|---|---|
+| `present` | Names its `evidence`, for example `sections.0` or `exercise M01.L2.E1`. |
+| `planned` | Has no `evidence` yet. The element is missing on purpose. |
+
+| ID | Element |
+|---|---|
+| IC01 | Engineering motivation |
+| IC02 | Explicit prerequisite list |
+| IC03 | Informal explanation |
+| IC04 | Mathematical definition |
+| IC05 | Explanation of every new symbol |
+| IC06 | Visual representation |
+| IC07 | TypeScript representation |
+| IC08 | Explanation of the relevant syntax |
+| IC09 | Valid examples |
+| IC10 | Invalid examples and counterexamples |
+| IC11 | Mathematical and engineering limitations |
+| IC12 | Guided executable exercise |
+| IC13 | Independent graded exercise |
+| IC14 | Verification evidence |
+| IC15 | Connection to previous and subsequent concepts |
+| IC16 | Authoritative source references |
+
+A `pending` or `blocked` lesson may plan an element. A `verified` lesson may not: the schema rejects
+a planned element at `instructionalContract.ICxx`. The three draft lessons mark most elements
+`planned`; lesson 8.1 presents IC01–IC13 and IC15–IC16.
+
+## Concepts (version 5)
+
+The concept registry lives in `apps/web/src/content/concepts.json`. Version 2 of the registry has
+`planned` and `reviewed` concepts. A reviewed concept names a real lesson and at least one assessed
+item. A planned concept names its `plannedModule` and has no assessed item yet. The registry now
+covers all 43 modules: 9 concepts are reviewed and 82 are planned.
+
+The loader passes the registry to `validateLessonSet`. A lesson with no concept reports
+`NO_CONCEPTS`, an unknown id reports `UNKNOWN_CONCEPT`, and a concept taught after the lesson reports
+`CONCEPT_ORDER`.
 
 ## Visual (version 4)
 
@@ -172,8 +222,10 @@ production build too, so a broken course never shows a blank page.
 ## How to add a lesson
 
 1. Mark the lesson `authored: true` in `packages/course-core/src/curriculum.ts`.
-2. Add `apps/web/src/content/lessons/mNN.lM.json` with `schemaVersion: 3`, and give every step a
+2. Add `apps/web/src/content/lessons/mNN.lM.json` with `schemaVersion: 5`, and give every step a
    `language` and a `kind` from the table above.
 3. Fill `prerequisites`, `version` and `provenance`. Use `status: "pending"` and
    `reviewStatus: "draft"` until a source record exists.
-4. Run `npm run validate:content`.
+4. Add the concept ids and all sixteen IC elements. Mark an element `planned` until its evidence
+exists.
+5. Run `npm run validate:content`.

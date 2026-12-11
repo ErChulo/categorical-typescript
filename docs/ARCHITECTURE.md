@@ -10,7 +10,7 @@ Local-first static single-page application. Functional core, imperative shell.
 sources/                   source manifest and retrieved snapshots (development data)
 scripts/                   version, upgrade and provenance checks
 apps/web/                  shell: routes, React components, browser adapters
-  src/content/             lesson JSON (schema v4), loader and startup validation
+  src/content/             lesson JSON (schema 5), loader and startup validation
   src/i18n/                UI strings, English and Spanish
   src/storage/             IndexedDB wrapper, progress and workbench stores, export/import
 packages/course-core/      pure: curriculum graph, progress rules, validation
@@ -45,7 +45,8 @@ passed in as an argument. This keeps the rules testable in Node and reusable by 
 ## Lesson content
 
 Lesson bodies are JSON files in `apps/web/src/content/lessons/`, one per lesson. The schema lives in
-`packages/course-core/src/content.ts` and is strict. The loader reads every file with
+`packages/course-core/src/content.ts` (version 5) and is strict. Version 5 adds `concepts` and the
+IC01–IC16 `instructionalContract`. The loader reads every file with
 `import.meta.glob`, parses it, and cross-checks the set against the curriculum. A bad file is
 collected in `CONTENT_PROBLEMS`, and the app shows an error page that names the file, the field and
 the check message. It never renders a blank page. The same checks run in
@@ -55,7 +56,7 @@ The curriculum keeps an `authored` flag per lesson. Validation requires exact ag
 `authored: true` lesson has a file, and every file names a lesson that is `authored: true`. See
 `docs/CONTENT-SCHEMA.md` and ADR 0005.
 
-Schema v2 adds three blocks to each file: `prerequisites` (modules and lessons), `version` (minimum
+Schema v2 added three blocks to each file: `prerequisites` (modules and lessons), `version` (minimum
 compiler, features, options, runtime, compatibility) and `provenance` (exercise class, origin,
 domain, source references, review state). The loader also checks the minimum version against
 `version.json` (a lesson may name an older minimum, not a newer one) and each feature id against

@@ -104,7 +104,7 @@ Run 48644803703 (2026-12-10) passed both steps.
   stored copies are named, so a reader knows where they are, but there is no viewer for them.
 - The claim and adaptation text is stored in English. A Spanish page shows it with a note that says
   so, because the source record has one text field, not two.
-- An exercise has no provenance of its own in schema 4. Its steps are covered by the references of
+- An exercise has no provenance of its own in schema 5. Its steps are covered by the references of
   its lesson.
 - The check runs in the local build and in the weekly monitor job, which passed from a manual
   start on 2026-12-10 (run 48644803703). The Monday schedule has not fired yet.

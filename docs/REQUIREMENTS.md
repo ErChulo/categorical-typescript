@@ -110,7 +110,7 @@ Source: `docs/amendments/AMD-001.md`.
 | R-I05 | Application, curriculum and target versions always visible in the GUI | VER-004 | MET: the footer line on every page and the Settings panel |
 | R-I06 | Version panel with compiler version, latest known version, check date, Node baseline, ECMAScript target, status, release notes and curriculum changelog | VER-004 | MET: `apps/web/src/components/VersionPanel.tsx` |
 | R-I07 | Version status in both languages, with the five defined phrases; no unverified value shown as current; offline build shows bundled metadata | VER-005, VER-013 | MET: the five phrases are in both dictionaries, the 30-day freshness rule is in `docs/TYPESCRIPT-VERSIONS.md`, and the single-file build reports OFFLINE |
-| R-I08 | Every lesson, example, exercise and laboratory declares minimum version, features, compiler options, runtime, compatibility and deprecations | VER-006 | PARTIAL: lesson schema v4 requires all seven fields in every file, and the build rejects a minimum newer than the target, or a feature id outside the inventory; per-exercise overrides do not exist |
+| R-I08 | Every lesson, example, exercise and laboratory declares minimum version, features, compiler options, runtime, compatibility and deprecations | VER-006 | PARTIAL: lesson schema v5 requires all seven fields in every file, and the build rejects a minimum newer than the target, or a feature id outside the inventory; per-exercise overrides do not exist |
 | R-I09 | Versioned feature inventory: feature to introduction version, chapter, prerequisites, examples, tests and both languages | VER-007 | PARTIAL: `docs/typescript-features.json` has every field; all entries are planned, none is in a graded exercise yet |
 | R-I10 | `npm run typescript:check` reports upgrade availability, source and time, and reports lookup errors | VER-008 | MET: exit 0 on 2026-12-10; a lookup failure exits non-zero and leaves the manifest alone |
 | R-I11 | Documented and tested upgrade procedure with the nine steps and a compatibility report | VER-009 | MET: `docs/TYPESCRIPT-VERSIONS.md`, the dry run and the completed 5.9.3 to 7.0.2 upgrade with `docs/version-reports/typescript-7.0.2.md` |
@@ -232,8 +232,8 @@ checks read.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-O01 | A machine-readable concept registry holds the required fields for every concept | §8, G27.01 | PARTIAL: the schema, validator and seven M01 concepts exist; the registry does not cover the curriculum |
-| R-O02 | Every prerequisite id exists, the mandatory graph is acyclic, and every concept follows its prerequisites | §8, G27.02 | PARTIAL: the 43-module graph is acyclic and tested; no concept graph |
+| R-O01 | A machine-readable concept registry holds the required fields for every concept | §8, G27.01 | PARTIAL: registry version 2 covers all 43 modules with 9 reviewed and 82 planned concepts; the manual review is pending |
+| R-O02 | Every prerequisite id exists, the mandatory graph is acyclic, and every concept follows its prerequisites | §8, G27.02 | PARTIAL: the module graph and the concept graph validator pass their tests; planned concepts have no lesson rank until they are authored |
 | R-O03 | Set theory and logic precede the categorical constructions that use them | §3.1, §2, G27.03 | NOT STARTED: M09 (logic) is a stub and runs after M07 and M08 |
 | R-O04 | TypeScript syntax and semantics are taught before an exercise uses them | §3.2, G27.04 | NOT STARTED |
 | R-O05 | 0, 1, null, undefined, void and never have distinct explanations and examples | §3.4, G27.05 | NOT STARTED |
@@ -246,7 +246,7 @@ checks read.
 | R-O12 | Functor identity and composition are explained and verified with executable tests | §5.3, §5.4, G27.12 | NOT STARTED |
 | R-O13 | A universal property is distinguished from its TypeScript representation | §5.2, G27.13 | NOT STARTED |
 | R-O14 | TypeScript limits and the assumptions they require are stated | §6, G27.14 | NOT STARTED |
-| R-O15 | Every major concept carries the IC01–IC16 elements | §7, G27.15 | NOT STARTED |
+| R-O15 | Every major concept carries the IC01–IC16 elements | §7, G27.15 | PARTIAL: schema 5 requires the sixteen elements with evidence or a planned state; only three draft lessons record them |
 | R-O16 | No required exercise uses an unexplained concept or syntax | §2, G27.16 | PARTIAL: module-level prerequisite checks pass; no instruction-level check |
 | R-O17 | Assessments test conceptual understanding and implementation competence | §10, G27.17 | PARTIAL: the written assessment runs; no concept or implementation assessment |
 | R-O18 | English and Spanish instructional coverage is equivalent | §9, G27.18 | PARTIAL: the shell, labels and UI are bilingual; instructional coverage does not exist yet |
@@ -287,11 +287,11 @@ runtime, and it does not force the learner to finish every item.
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
 | R-Q01 | At least 1,025 distinct verified exercises exist: 580 TypeScript mechanics and 445 mathematical, categorical and applied | §2, G29.01 | NOT STARTED: two lessons carry a small practice set; no verified bank |
-| R-Q02 | Every TS01–TS20 and MA01–MA07 minimum is met without double counting | §2, G29.02 | NOT STARTED |
-| R-Q03 | Every required concept has practice and assessment, and major constructions cover the applicable levels | §3, §4, G29.03 | NOT STARTED |
-| R-Q04 | Primary group, classification, prerequisite and difficulty metadata are complete and valid | §3, §7, G29.04 | NOT STARTED |
+| R-Q02 | Every TS01–TS20 and MA01–MA07 minimum is met without double counting | §2, G29.02 | PARTIAL: the bank report checks all 27 minima; the bank is empty |
+| R-Q03 | Every required concept has practice and assessment, and major constructions cover the applicable levels | §3, §4, G29.03 | PARTIAL: 9 reviewed concepts have assessed items; 82 planned concepts do not |
+| R-Q04 | Primary group, classification, prerequisite and difficulty metadata are complete and valid | §3, §7, G29.04 | PARTIAL: `exerciseBank.ts` holds the schema, validator and counting report; the bank is empty |
 | R-Q05 | Each bank has at least 5% per level, 40% at L3–L6, and the mathematical bank has 25% at L5–L6 | §4, G29.05 | NOT STARTED |
-| R-Q06 | Translations, parameter-only variants, trivial fragments and duplicates do not inflate counts | §3, G29.06 | NOT STARTED |
+| R-Q06 | Translations, parameter-only variants, trivial fragments and duplicates do not inflate counts | §3, G29.06 | PARTIAL: duplicate ids and normalised duplicate prompts are rejected; code and near-duplicate review is manual |
 | R-Q07 | TypeScript mechanics come from official sources and pass pinned-compiler checks | §2.1, G29.07 | NOT STARTED |
 | R-Q08 | Imperative, functional and advanced language features have real practice, and compile-time questions differ from runtime questions | §2.1, §5, G29.08 | NOT STARTED |
 | R-Q09 | Each of the seven domains has at least 10 MA06 and 5 MA07 exercises | §3, G29.09 | NOT STARTED |

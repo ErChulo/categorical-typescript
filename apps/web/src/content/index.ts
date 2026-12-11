@@ -11,12 +11,14 @@
 import featuresJson from '../../../../docs/typescript-features.json';
 import {
   COURSE_MODULES,
+  parseConceptRegistry,
   parseLessonContent,
   validateLessonSet,
   type ContentIssueCode,
   type CourseModule,
   type LessonContent,
 } from '@ct/course-core';
+import conceptsJson from './concepts.json';
 import { VERSION } from '../version.ts';
 
 const LESSON_DIR = 'apps/web/src/content/lessons';
@@ -48,6 +50,7 @@ const fileName = (path: string): string => `${LESSON_DIR}/${path.replace(/^.*\//
 export function collectContent(
   files: Record<string, unknown>,
   modules: readonly CourseModule[],
+  concepts: readonly { readonly id: string; readonly introducedIn?: string }[] = [],
 ): ContentCollection {
   const lessons: LessonContent[] = [];
   const problems: ContentProblem[] = [];
@@ -69,6 +72,7 @@ export function collectContent(
   const issues = validateLessonSet(lessons, modules, {
     targetVersion: VERSION.targetVersion,
     features: FEATURE_IDS,
+    ...(concepts.length === 0 ? {} : { concepts }),
   });
 
   for (const issue of issues) {
@@ -87,7 +91,12 @@ const files = import.meta.glob('./lessons/*.json', {
   import: 'default',
 }) as Record<string, unknown>;
 
-const collected = collectContent(files, COURSE_MODULES);
+const conceptRegistry = parseConceptRegistry(conceptsJson);
+const collected = collectContent(
+  files,
+  COURSE_MODULES,
+  conceptRegistry.ok ? conceptRegistry.concepts : [],
+);
 
 export const CONTENT_PROBLEMS: readonly ContentProblem[] = collected.problems;
 

@@ -69,7 +69,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G21.04 | Installed, embedded and curriculum compiler consistency | `npm run verify:version` fails a build when the installed compiler, the manifest, the three exact pins or the ECMAScript target disagree. There is no embedded compiler yet; ADR 0014 keeps the check on the Node side | PARTIAL |
 | G21.05 | Version information visible in GUI | Settings shows the version panel; every page carries a footer line with the application, curriculum and target versions | PASS |
 | G21.06 | Complete bilingual version information | The five status phrases are in `apps/web/src/i18n/en.ts` and `es.ts`; the panel renders one. Both languages were checked in the browser on 2026-12-10 | PASS |
-| G21.07 | Lesson compatibility metadata | Lesson schema v4 requires `version` in every file: exact minimum, feature ids, compiler options, Node and browser runtime, compatibility and deprecations. The build fails when the minimum is newer than the manifest or a feature id is not in the inventory | PASS |
+| G21.07 | Lesson compatibility metadata | Lesson schema 5 requires `version` in every file: exact minimum, feature ids, compiler options, Node and browser runtime, compatibility and deprecations. The build fails when the minimum is newer than the manifest or a feature id is not in the inventory | PASS |
 | G21.08 | Versioned TypeScript feature inventory | `docs/typescript-features.json` maps 12 features to introduction version, chapter, prerequisites, examples, tests and both languages. Every entry is planned; the excluded entry states its reason | PARTIAL |
 | G21.09 | Functional version detection command | `npm run typescript:check` exited 0 on 2026-12-11 and printed the pinned version, the latest stable, the source and the timestamp, then the installed package version, its browser entry and any WebAssembly file | PASS |
 | G21.10 | Documented and tested upgrade procedure | `docs/TYPESCRIPT-VERSIONS.md` documents the steps; the dry run printed the plan; a real 5.9.3 to 7.0.2 upgrade ran every check and wrote `docs/version-reports/typescript-7.0.2.md` | PASS |
@@ -93,7 +93,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G22.07 | Negative type tests, diagnostics, quiz keys and distractors validated | No compiler diagnostic test and no graded quiz | NOT VERIFIED |
 | G22.08 | English and Spanish semantic parity verified | Both languages exist in every lesson file. Parity is a schema rule, not a semantic review | PARTIAL |
 | G22.09 | Prerequisite rules preserved and unsupported items blocked | `validateCurriculum` checks the module graph; lesson prerequisites are schema fields, checked for existence, self-reference and teaching order. A `blocked` provenance state exists, and a module passes only through a graded attempt with no critical error | PARTIAL |
-| G22.10 | Source references in the GUI; offline source index works without network | No Sources panel and no index | NOT VERIFIED |
+| G22.10 | Source references in the GUI; offline source index works without network | `/:lang/sources` lists the 16 manifest records with licence notices, and every lesson shows its source references; the index and excerpts are in the bundle (OI-020 closed) | PARTIAL: the offline file was not opened with the network off for this row |
 | G22.11 | License and attribution compliance documented | Each record names the GNU Free Documentation License 1.3, carries the attribution notice, and the licence text is stored with its own hash. Redistribution status is `permitted-with-notice` | PASS |
 | G22.12 | Source update workflow integrated with AMD-001 and tested | `.github/workflows/source-update.yml` takes a version and a reason, writes the checklist to the run summary and keeps it as an artifact. `npm run sources:update -- <version>` builds the same report, and 11 core tests cover it. `docs/SOURCE-UPDATE.md` gives the steps. No run has happened, and the manifest holds no TypeScript record, so the corpus comparison has never been done | PARTIAL |
 | G22.13 | Independent audit can reproduce retrieval, provenance checks and grading tests | The manifest names every address, revision and hash; `scripts/sources-fetch.mjs --download` rebuilds a missing snapshot, `validate:provenance` is one command, and the weekly monitor runs both without a maintainer. The monitor passed on 2026-12-10 (run 48644803703). The grading rules have unit tests, but no reference solution or grading evidence exists yet | PARTIAL |
@@ -172,8 +172,8 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 
 | Subgate | Criterion | Evidence in this tree | Status |
 |---|---|---|---|
-| G27.01 | A complete concept registry exists and passes structural validation | No concept registry exists | NOT VERIFIED |
-| G27.02 | The mandatory prerequisite graph is acyclic and has no unresolved references | `validateCurriculum` proves the 43-module graph is acyclic and has no missing module id; no concept graph exists | PARTIAL |
+| G27.01 | A complete concept registry exists and passes structural validation | `concepts.json` version 2 covers all 43 modules: 9 reviewed concepts with assessed items and 82 planned concepts with a target module. The validator and its tests pass | PARTIAL: a manual review of every concept record has not run |
+| G27.02 | The mandatory prerequisite graph is acyclic and has no unresolved references | `validateCurriculum` proves the 43-module graph is acyclic and has no missing module id. `validateConceptRegistry` checks concept prerequisites for missing ids, cycles and order violations; tests cover each case | PARTIAL: planned concepts have no lesson rank yet |
 | G27.03 | Set-theoretic and logical foundations precede dependent categorical constructions | M09 (logic) is a stub and runs after M07 and M08 | NOT VERIFIED |
 | G27.04 | TypeScript syntax and semantics precede their required use in exercises | No lesson teaches the semantics before its use | NOT VERIFIED |
 | G27.05 | 0, 1, null, undefined, void and never have distinct, correct explanations | No lesson covers these types | NOT VERIFIED |
@@ -186,7 +186,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G27.12 | Functor identity and composition have explanations and executable verification | No functor lesson or law test exists | NOT VERIFIED |
 | G27.13 | Universal properties are distinguished from TypeScript representations | The diagram IR has commutative-diagram fixtures; no lesson explains a universal property | NOT VERIFIED |
 | G27.14 | TypeScript limits and the relevant assumptions are explicit | No lesson states them | NOT VERIFIED |
-| G27.15 | Every major concept satisfies the IC01–IC16 contract | The lesson schema has no IC field and no lesson is reviewed against the contract | NOT VERIFIED |
+| G27.15 | Every major concept satisfies the IC01–IC16 contract | Lesson schema 5 requires all sixteen elements with `evidence` or a `planned` state; lessons 1.1, 1.2 and 8.1 record the contract, and a verified lesson must present all sixteen | PARTIAL: most elements are planned, and no lesson has an editorial review |
 | G27.16 | Required exercises contain no unexplained prerequisite concept or syntax | Module-level prerequisite tests pass; no instruction-level check exists | PARTIAL |
 | G27.17 | Independent assessments verify conceptual understanding and implementation competence | The written assessment runs; no concept or implementation assessment exists | PARTIAL |
 | G27.18 | English and Spanish instructional coverage remains equivalent | The shell, labels and UI are bilingual; no instructional coverage exists to compare | PARTIAL |
@@ -220,12 +220,12 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 
 | Subgate | Criterion | Evidence in this tree | Status |
 |---|---|---|---|
-| G29.01 | At least 1,025 verified exercises exist, 580 mechanics and 445 mathematical/categorical/applied | Two lessons carry a small practice set and one checked exercise; no verified bank | NOT VERIFIED |
-| G29.02 | Every TS01–TS20 and MA01–MA07 minimum passes without double counting | No bank or counting report exists | NOT VERIFIED |
-| G29.03 | Every required concept has practice and assessment; major constructions cover the levels | No concept registry and no bank | NOT VERIFIED |
-| G29.04 | Group, classification, prerequisite and difficulty metadata are complete and valid | No exercise metadata schema exists | NOT VERIFIED |
-| G29.05 | The difficulty distribution meets Section 4 | No distribution report exists | NOT VERIFIED |
-| G29.06 | Translations, variants, fragments and duplicates do not inflate counts | No duplicate check exists | NOT VERIFIED |
+| G29.01 | At least 1,025 verified exercises exist, 580 mechanics and 445 mathematical/categorical/applied | The bank schema and report exist, but the bank holds 0 verified items; two lessons carry a small practice set | NOT VERIFIED |
+| G29.02 | Every TS01–TS20 and MA01–MA07 minimum passes without double counting | `npm run report:bank` compares all 27 group minima with verified counts and names every gap; 0 of 1,025 items exist | PARTIAL |
+| G29.03 | Every required concept has practice and assessment; major constructions cover the levels | The registry covers all 43 modules, but planned concepts have no practice item and the bank is empty | PARTIAL |
+| G29.04 | Group, classification, prerequisite and difficulty metadata are complete and valid | `exerciseBank.ts` defines the item schema (group, code, domain, level, concepts, provenance) with a validator and tests; `npm run report:bank` writes the count report | PARTIAL: the bank holds 0 items |
+| G29.05 | The difficulty distribution meets Section 4 | `docs/EXERCISE-BANK-REPORT.md` shows L1–L6 counts and the 5%, 40% and 25% floors from verified items; an empty bank fails the level floor | PARTIAL: 0 items |
+| G29.06 | Translations, variants, fragments and duplicates do not inflate counts | `validateExerciseBank` reports a duplicate id and a prompt that repeats after normalisation; `variantOf` names a real item and a self-variant is rejected. Code and near-duplicate adjudication is manual | PARTIAL |
 | G29.07 | Mechanics exercises come from official sources and pass pinned-compiler checks | No mechanics exercise has a source record or compiler evidence | NOT VERIFIED |
 | G29.08 | Imperative, functional and advanced features have real practice, and compile-time differs from runtime | No mechanics bank exists | NOT VERIFIED |
 | G29.09 | The seven domains meet the MA06 and MA07 minima | No domain exercise exists | NOT VERIFIED |
@@ -233,7 +233,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G29.11 | Foundational exercises assess type algebra, 0 and 1, Option, payloads and lifting | No foundational exercise exists | NOT VERIFIED |
 | G29.12 | Dimensional exercises assess expressions and equations with counterexamples | No dimensional exercise exists | NOT VERIFIED |
 | G29.13 | The five equality and compatibility relations are distinguished and assessed | No such exercise exists | NOT VERIFIED |
-| G29.14 | Reference solutions, expected failures and numeric fixtures pass their checks | No bank, solution set or fixture set exists | NOT VERIFIED |
+| G29.14 | Reference solutions, expected failures and numeric fixtures pass their checks | The bank schema requires a reference solution and a non-empty fixture list for a verified item; no item or solution has run | NOT VERIFIED |
 | G29.15 | Grading accepts alternatives and reports an indeterminate result honestly | The exercise check accepts listed alternatives; the written assessment is self-marked and has no indeterminate result | PARTIAL |
 | G29.16 | Extra practice, hints, independent attempts and cumulative review work under the mastery rules | Attempt history and a three-attempt limit exist; no bank, hint sequence or review schedule | PARTIAL |
 | G29.17 | Prerequisite gates stop unintroduced concepts and syntax | Module-level prerequisite tests only | PARTIAL |
