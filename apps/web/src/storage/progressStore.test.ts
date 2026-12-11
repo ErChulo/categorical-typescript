@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  COURSE_MODULES,
   COURSE_REVISION,
   PROGRESS_SCHEMA_VERSION,
   addAttempt,
@@ -259,6 +260,42 @@ describe('progress storage', () => {
     const loaded = await store.load();
     expect(loaded.durable).toBe(true);
     expect(loaded.record?.modules['M01']?.attempts).toHaveLength(1);
+  });
+
+  it('refuses to save a record over the import limit and keeps the stored copy', async () => {
+    const idb = fakeIndexedDb();
+    const store = createProgressStore({ idbFactory: idb.factory, local: null });
+    await store.save(record('es'));
+
+    // 43 modules with three full attempts each exceed 1 MB of evidence text.
+    let huge = record();
+    for (const moduleId of COURSE_MODULES.map((module) => module.id)) {
+      for (const variant of [1, 2, 3] as const) {
+        const graded = gradeAttempt({
+          assessmentId: moduleId,
+          at: NOW,
+          variant,
+          hintsUsed: 0,
+          scores: [0, 1, 2, 3, 4].map((index) => ({
+            part: `p${index}`,
+            points: 20,
+            evidence: 'x'.repeat(2000),
+          })),
+          criticalErrors: [],
+        });
+        if (!graded.ok) throw new Error(graded.error);
+        huge = addAttempt(huge, moduleId, graded.attempt, NOW);
+      }
+    }
+
+    const refused = await store.save(huge);
+    expect(refused.ok).toBe(false);
+    expect(refused.error).toContain('too large to save');
+    expect(refused.error).toContain('1,000,000');
+
+    const loaded = await store.load();
+    expect(loaded.record?.language).toBe('es');
+    expect(loaded.record?.modules).toEqual({});
   });
 
   it('clears both stores on reset', async () => {

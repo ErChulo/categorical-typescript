@@ -39,7 +39,7 @@ Inspected on 2026-12-11, with this change in the working tree.
 | G32.05 | Blueprint check covers count, the permitted difficulty levels, objective coverage and no repeat, with tests; it has no per-stratum minimum | Any real blueprint or link to `AssessmentPage`; the bank is empty | Author blueprints with the bank |
 | G32.06 | Bank validator and `check:bank` unchanged; the selector skips every non-verified item | Authored items; a seeded instance counter that shows inflation is impossible | Author the bank (OI-026), then add the counter test |
 | G32.07 | None | Templates, parameter sets, oracles, boundary cases and validation evidence | Author templates under AMD-009 |
-| G32.08 | Novelty order (unexposed, then unattempted variant, then least recent) and no repeat within an assignment | Exposure history in the app | Persist exposure with the run |
+| G32.08 | Novelty order is unseen first, then least recently seen, with no repeat inside one assignment | The middle preference for an unattempted variant: the selector needs an attempted-item list, and the app stores none (OI-045); exposure history in the app | Add the attempted list with the run's exposure history |
 | G32.09 | `insufficient-bank` and `blueprint-unmet` results, a bounded alternative count and tests | A visible, translated message | Show the result in the assessment page |
 | G32.10 | Attempt records in the schema | Attempt IDs in the grading flow; the existing history is keyed by variant | Migrate the attempt flow, then test retry and resume |
 | G32.11 | Chapter-cycle records in the schema | A reset action, archive of the cycle and re-evaluation of dependent mastery | Build the reset flow with confirmation |

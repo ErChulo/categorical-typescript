@@ -171,6 +171,9 @@ function failure(
  * Order of preference: an item never seen, then the item seen longest ago. Ties break on a
  * seeded key, so one attempt always draws the same set. The first pass covers the blueprint
  * objectives; the second fills the remaining slots. No item appears twice.
+ *
+ * The amendment's middle preference, an unattempted variant, needs an attempted-item list that
+ * this input does not carry yet, so it is not implemented (OI-045).
  */
 export function selectAssignment(request: SelectionRequest): SelectionResult {
   const blueprintProblemsFound = blueprintProblems(request.blueprint);

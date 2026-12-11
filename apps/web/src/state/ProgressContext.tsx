@@ -68,6 +68,7 @@ export function ProgressProvider({
   const [durable, setDurable] = useState(true);
   const [storageKind, setStorageKind] = useState<StorageKind>('memory');
   const [warning, setWarning] = useState<string | null>(null);
+  const [writeWarning, setWriteWarning] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
@@ -92,6 +93,8 @@ export function ProgressProvider({
     void saveProgress(record).then((outcome) => {
       if (cancelled) return;
       setStorageKind(outcome.kind);
+      // A refused save must be visible: the record lives in this tab only until it shrinks.
+      setWriteWarning(outcome.error ?? null);
       setDurable(outcome.ok && outcome.kind !== 'memory');
     });
     return () => {
@@ -155,7 +158,7 @@ export function ProgressProvider({
       record,
       durable,
       storageKind,
-      warning,
+      warning: writeWarning ?? warning,
       notice,
       markLesson,
       attempts,
@@ -171,6 +174,7 @@ export function ProgressProvider({
       durable,
       storageKind,
       warning,
+      writeWarning,
       notice,
       markLesson,
       attempts,

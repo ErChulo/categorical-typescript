@@ -87,8 +87,10 @@ into the `localStorage` mirror, which shares a fixed budget: browsers allow 5 Mi
 per origin (MDN), and a measured Chromium build accepted 5,242,880 UTF-16 code units in keys and
 values together. The limit is therefore under a quarter of that budget. A full course run (43
 modules with three graded attempts each and 20-item assignments) measured 533,492 characters,
-under an eighth of it. A mirror write that hits the quota is caught, IndexedDB stays the source of
-truth, and the export file stays the durability guarantee.
+under an eighth of it. A save over the limit is refused: the store writes nothing, keeps the
+earlier copy, and returns a message that the app shows in its banner. A mirror write that hits the
+quota is caught, IndexedDB stays the source of truth, and the export file stays the durability
+guarantee.
 
 ## Routing
 

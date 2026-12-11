@@ -6,6 +6,11 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- A save-time size guard (OI-044). `progressStore.save` compares the serialized record with the
+  1 MB import limit, refuses a larger record and writes nothing, keeps the earlier stored copy,
+  and returns a message that names the size and the limit. `ProgressContext` shows that message in
+  the Layout banner. A web test saves 43 modules × 3 attempts with full-length evidence and
+  confirms the refusal and the kept copy. Web suites: 64.
 - AMD-012 and AMD-013, revision 1.0, as `docs/amendments/AMD-012.md` and `AMD-013.md`, with
   requirement sections T (R-T01 to R-T21) and U (R-U01 to R-U20), gates G32 and G33, gap matrices
   `docs/AMD-012-GAP.md` and `docs/AMD-013-GAP.md`, and five open items (OI-039 to OI-043).
@@ -24,7 +29,7 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   attempts. The import limit rises from 256 kB to 1 MB, because a full run with 129 graded
   attempts and their assignments did not fit; `importLimit.test.ts` builds that record and the
   largest record the schema allows, and loads both. A record with maximum-length evidence can
-  still pass the limit (OI-044). No interface action, certificate or email path exists yet.
+  still reach the limit; the save is then refused with a visible warning (OI-044 is closed). No interface action, certificate or email path exists yet.
   Core suites: 404. Web suites: 63.
 - A stricter exercise check (phase 3 of the plan). A line whose command name is empty, such as a
   lone `""`, gets its own `empty-command` finding in both languages. A quoted or escaped command

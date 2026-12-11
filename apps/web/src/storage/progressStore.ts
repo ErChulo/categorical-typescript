@@ -4,7 +4,7 @@
  * Export and import stay the durability guarantee.
  */
 
-import { parseProgressText, type ProgressRecord } from '@ct/course-core';
+import { MAX_IMPORT_BYTES, parseProgressText, type ProgressRecord } from '@ct/course-core';
 import {
   PROGRESS_KEY,
   PROGRESS_STORE,
@@ -31,6 +31,11 @@ export interface LoadOutcome {
 export interface WriteOutcome {
   readonly ok: boolean;
   readonly kind: StorageKind;
+  /**
+   * Set when the record was not written. A record over the import limit would not load again,
+   * so it is refused instead of stored. The caller must show this text.
+   */
+  readonly error?: string;
 }
 
 interface Backend {
@@ -224,6 +229,14 @@ export function createProgressStore(environment: StorageEnvironment): ProgressSt
 
   async function save(record: ProgressRecord): Promise<WriteOutcome> {
     const text = JSON.stringify(record);
+    // The import limit is also the save limit: a larger record could never load again.
+    if (text.length > MAX_IMPORT_BYTES) {
+      return {
+        ok: false,
+        kind: current.kind,
+        error: `Progress is too large to save: ${text.length.toLocaleString('en-US')} characters, over the ${MAX_IMPORT_BYTES.toLocaleString('en-US')} limit. Export the record, then remove old attempts.`,
+      };
+    }
     return enqueue(async () => {
       let ok = await current.write(text).catch(() => false);
       if (!ok && current.kind === 'indexeddb') {
