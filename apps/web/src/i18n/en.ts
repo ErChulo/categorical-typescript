@@ -160,6 +160,7 @@ export const en = {
   'assessment.back': 'Back to the chapter',
   'assessment.lead':
     'Five parts, 20 points each. You mark your own answers against the rubric. The engine applies the pass mark, the evidence rule and the three-variant limit.',
+  'assessment.evidenceRule': 'A part with no evidence cannot pass.',
   'assessment.draftNotice':
     'This is a practice assessment. The written lessons are drafts, and a draft cannot unlock a module (R-J14). The attempt is still graded and stored.',
   'assessment.locked': 'This module is locked. Pass {module} first.',
@@ -289,6 +290,7 @@ export const en = {
   'sources.records': 'Recorded sections',
   'sources.updated': 'Manifest date',
   'sources.sectionCount': '{count} sections',
+  'sources.sectionCountOne': '1 section',
   'sources.offlineNote':
     'This list works with no network: the records and the short quotes are part of the page. The full saved copies are in the repository under sources/snapshots. The links below open the publisher page, and are the only action that uses the network.',
   'sources.quoteNote': 'Short quote from the source, in its original language.',
@@ -393,6 +395,11 @@ export const en = {
   'policy.open.verification': '{count} capstones without evidence.',
   'policy.open.criticalErrors': '{count} modules with a critical error.',
   'policy.open.excel': '{count} Excel steps still open.',
+  'policy.openOne.assessments': '1 module still open.',
+  'policy.openOne.capstones': '1 required capstone still open.',
+  'policy.openOne.verification': '1 capstone without evidence.',
+  'policy.openOne.criticalErrors': '1 module with a critical error.',
+  'policy.openOne.excel': '1 Excel step still open.',
   'policy.item.assessments': 'Assessments and modules',
   'policy.item.capstones': 'Required capstones',
   'policy.item.verification': 'Verification evidence',

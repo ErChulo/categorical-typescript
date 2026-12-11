@@ -32,6 +32,7 @@ const ROUTES = [
   '/en/excel',
   '/en/excel/XL04',
   '/en/workbench',
+  '/en/glossary',
   '/en/sources',
   '/en/settings',
 ] as const;

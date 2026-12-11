@@ -46,15 +46,15 @@ const TERMS: readonly Term[] = [
   },
   {
     term: 'Coproduct',
-    en: 'One value from a choice of two. A discriminated union is the usual TypeScript form; the tag keeps the two cases apart.',
-    es: 'Un coproducto es un valor de una elección entre dos. Una unión discriminada es la forma habitual en TypeScript; la etiqueta mantiene separados los dos casos.',
+    en: 'A type whose values are one case or the other. A discriminated union is the usual TypeScript form; the tag keeps the two cases apart.',
+    es: 'Un coproducto es un tipo cuyos valores son uno u otro caso. Una unión discriminada es la forma habitual en TypeScript; la etiqueta mantiene separados los dos casos.',
     notation: 'A + B, ι₁, ι₂',
     module: 'M11',
   },
   {
     term: 'Functor',
-    en: 'A map between types that also maps each function, and keeps identity and composition.',
-    es: 'Un funtor es una correspondencia entre tipos que también lleva cada función y conserva la identidad y la composición.',
+    en: 'A map that sends each type to a type and each function to a function, and keeps identity and composition.',
+    es: 'Un funtor es una correspondencia que lleva cada tipo a un tipo y cada función a una función, y conserva la identidad y la composición.',
     notation: 'F<A> → F<B>',
     module: 'M23',
   },
@@ -77,7 +77,8 @@ export function GlossaryPage() {
         <p className="lead">{t('glossary.lead')}</p>
       </header>
 
-      <table className="table">
+      <div className="table-scroll">
+        <table className="table">
         <thead>
           <tr>
             <th scope="col">{lang === 'es' ? 'Término' : 'Term'}</th>
@@ -96,7 +97,8 @@ export function GlossaryPage() {
             </tr>
           ))}
         </tbody>
-      </table>
+        </table>
+      </div>
 
       <p className="small muted">{t('chapter.fiction')}</p>
     </div>

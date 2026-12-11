@@ -77,7 +77,10 @@ export function SourcesPage() {
             {group.title} <span className="mono muted">{group.version}</span>
           </h2>
           <p className="small muted">
-            {group.publisher} · {t('sources.sectionCount', { count: group.sources.length })}
+            {group.publisher} ·{' '}
+            {group.sources.length === 1
+              ? t('sources.sectionCountOne')
+              : t('sources.sectionCount', { count: group.sources.length })}
           </p>
 
           <ul className="source-list">

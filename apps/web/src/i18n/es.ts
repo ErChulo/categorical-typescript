@@ -162,6 +162,7 @@ export const es: Dictionary = {
   'assessment.back': 'Volver al capítulo',
   'assessment.lead':
     'Cinco partes, 20 puntos cada una. Tú mismo marcas tus respuestas con la rúbrica. El motor aplica la nota de aprobado, la regla de evidencia y el límite de tres variantes.',
+  'assessment.evidenceRule': 'Una parte sin evidencia no puede aprobar.',
   'assessment.draftNotice':
     'Esto es una evaluación de práctica. Las lecciones escritas son borradores, y un borrador no abre un módulo (R-J14). El intento se califica y se guarda igual.',
   'assessment.locked': 'Este módulo está bloqueado. Aprueba {module} primero.',
@@ -295,6 +296,7 @@ export const es: Dictionary = {
   'sources.records': 'Secciones registradas',
   'sources.updated': 'Fecha del manifiesto',
   'sources.sectionCount': '{count} secciones',
+  'sources.sectionCountOne': '1 sección',
   'sources.offlineNote':
     'Esta lista funciona sin red: los registros y las citas breves forman parte de la página. Las copias guardadas completas están en el repositorio, en sources/snapshots. Los enlaces de abajo abren la página del editor y son la única acción que usa la red.',
   'sources.quoteNote': 'Cita breve de la fuente, en su idioma original.',
@@ -399,6 +401,11 @@ export const es: Dictionary = {
   'policy.open.verification': '{count} proyectos finales sin evidencia.',
   'policy.open.criticalErrors': '{count} módulos con un error crítico.',
   'policy.open.excel': 'Quedan {count} pasos de Excel abiertos.',
+  'policy.openOne.assessments': 'Queda 1 módulo abierto.',
+  'policy.openOne.capstones': 'Queda 1 proyecto final obligatorio abierto.',
+  'policy.openOne.verification': '1 proyecto final sin evidencia.',
+  'policy.openOne.criticalErrors': '1 módulo con un error crítico.',
+  'policy.openOne.excel': 'Queda 1 paso de Excel abierto.',
   'policy.item.assessments': 'Evaluaciones y módulos',
   'policy.item.capstones': 'Proyectos finales obligatorios',
   'policy.item.verification': 'Evidencia de verificación',

@@ -141,16 +141,27 @@ the neutral value and state what it does.
   `references/bilingual-style.md`.
 - The notation column and the module column are unchanged. The term column stays in English, because
   the learner meets these names in the English documentation.
+- Two wording defects found in the audit round are fixed. Functor now says that a functor sends each
+  type to a type and each function to a function, so it no longer reads like one function. Coproduct
+  now defines a type, not one value.
+- The table now sits in a `.table-scroll` box, the same wrapper the rubric uses, and `/en/glossary`
+  is in the responsive route list. Before this, the table pushed the page past the viewport at
+  320 px.
 
 ### English interface dictionary
 
-- Removed `assessment.threshold`. No screen rendered it after the policy sentence moved to
-  `PassingPolicy`, and it kept a second hard-coded pass mark (`100`). The rule now lives only in the
+- Removed `assessment.threshold`. No screen rendered it, and it kept a second hard-coded pass mark
+  (`100`). The same string was the only place that stated the missing-evidence rule, so that rule now
+  has its own sentence, `assessment.evidenceRule`, under the rubric. The pass mark stays only in the
   policy block, with the values from core constants.
 - `assessment.lead`: "your own answer" became "your own answers", because the screen has five parts.
 - Added `curriculum.lessonOne`, `chapter.plannedOne` and `chapter.progressOne`. With one lesson, one
   unwritten lesson or one required lesson the screen used to read "1 lessons", "1 more lessons
   planned" and "0 of 1 lessons complete".
+- Added `sources.sectionCountOne`. The sources page used to read "1 sections" for the two groups
+  that hold one record.
+- Added one-item forms for the five `policy.open.*` messages. The old text would say "1 modules
+  still open" and "1 required capstones still open".
 - `excel.optional` and `excel.coreIsolation` now use short sentences. `excel.coreIsolation` states
   the tracked count in its own sentence.
 - `error.lead` is three sentences; "so the course stopped before it showed a page" had an unclear
@@ -194,10 +205,10 @@ runs."
 After (EN): "Choose an input and predict the result. Then use Next or Play. Each step shows one
 function, the code for it and the value it produces."
 
-Issue: the page never executes the lesson code (see `chapter.terminalNote`), so "the code that runs"
-claimed an execution that does not happen. Reason: name the code and the value, and add the
-prediction step that `references/instructional-patterns.md` asks for. The Spanish changed in the same
-way.
+Issue: the page never executes the lesson code (see the lesson's `example.notes` and OI-006), so "the
+code that runs" claimed an execution that does not happen. Reason: name the code and the value, and
+add the prediction step that `references/instructional-patterns.md` asks for. The Spanish changed in
+the same way.
 
 ## Findings
 
@@ -205,12 +216,15 @@ way.
   job and the failure the lesson prevents, so IC01 is `present` with the section as evidence.
 - M08.L1 recorded IC01 evidence at `sections.0`, but the pension calculation is in `sections.2`. The
   evidence string is corrected; the status was already `present`.
-- The second round found one order defect and one definition defect in the glossary, two Spanish
-  grammar defects, two missing singular forms, one dead dictionary string and several long
-  sentences. All are fixed above.
+- The second round found one order defect and two definition defects in the glossary, two Spanish
+  grammar defects, eight live one-item defects in the interface (two chapter counts, the section
+  count and the five policy messages), one guard form for a one-lesson module, one dead dictionary
+  string and several long sentences. The browser check found the rail defect, which the dictionary
+  read had missed. All are fixed above.
 - No mathematical or code defect was found in the lessons. The associativity symbol collision is a
   prose defect and is recorded here rather than in the requirements log.
-- No id, answer, command, grading string or progress field changed, so no migration is needed.
+- No id, answer, command, threshold, grading value or progress field changed, so no migration is
+  needed. The missing-evidence rule moved to its own sentence; it was not dropped.
 - Observation, not changed: `curriculum.lead` spells "43 modules" and "twelve capstones" as fixed
   text, and `dash.capstonesBody` spells "Six". The policy block reads the same counts from core
   constants. A future change to the curriculum counts must also edit these three sentences.
@@ -232,10 +246,17 @@ Run on 2026-12-11 from the repository root, after the second round:
 | `npm test` | 0 | 431 core in 26 files, 68 web in 10 files |
 | `npm run build` | 0 | provenance, version and the host bundle |
 
-Browser check on the dev server after the pass: the English and Spanish glossary pages show all
-eight terms with the new wording and no clipped text; the M08 chapter shows "0 of 1 lesson complete"
-and "1 more lesson planned" in English, and "0 de 1 lección completa" and "1 lección más prevista" in
-Spanish. Both languages show the same eight glossary rows and the same two rail lines.
+Browser check on the dev server after the pass, at 1344 px wide: the English and Spanish glossary
+pages show all eight terms with the new wording and no clipped text; the M08 chapter shows "0 of 1
+lesson complete" and "1 more lesson planned" in English, and "0 de 1 lección completa" and "1 lección
+más prevista" in Spanish. Both languages show the same eight glossary rows and the same two rail
+lines. At 390 px English and 320 px Spanish the glossary table scrolls inside its own box and the
+page does not overflow: scrollWidth minus innerWidth was -10 at both widths. The sources page shows
+"1 section" for the group with one record. The assessment page shows the missing-evidence rule once
+and the pass mark once.
+
+The one-item policy messages were not reached in the browser, because the sample record has many
+outstanding items. The type check covers their key names.
 
 ## Open
 

@@ -28,6 +28,11 @@ export function PassingPolicy({ record }: { record: ProgressRecord }) {
     return t('policy.count', { done, total });
   };
 
+  const openText = (id: EligibilityItemId, outstanding: number): string =>
+    outstanding === 1
+      ? t(`policy.openOne.${id}` as const)
+      : t(`policy.open.${id}` as const, { count: outstanding });
+
   return (
     <section className="policy" aria-labelledby="policy-title">
       <h2 id="policy-title">{t('policy.title')}</h2>
@@ -71,7 +76,7 @@ export function PassingPolicy({ record }: { record: ProgressRecord }) {
             )}
             {item.outstanding.length > 0 && (
               <span className="small block muted">
-                {t(`policy.open.${item.id}` as const, { count: item.outstanding.length })}
+                {openText(item.id, item.outstanding.length)}
               </span>
             )}
           </li>

@@ -167,6 +167,7 @@ export function AssessmentPage() {
       <section>
         <h2>{t('assessment.rubricTitle')}</h2>
         <p className="small muted">{t('assessment.rubricLead')}</p>
+        <p className="small muted">{t('assessment.evidenceRule')}</p>
         <div className="table-scroll">
           <table className="table rubric-table">
             <thead>
