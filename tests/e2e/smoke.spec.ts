@@ -56,6 +56,14 @@ test('module 01 shows both written lessons', async ({ page }) => {
   await expect(page.locator('details[data-lesson-anchor="M01.L1"]')).toHaveCount(1);
   await expect(page.locator('details[data-lesson-anchor="M01.L2"]')).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 3, name: 'Exercise' })).toBeVisible();
+
+  // Lesson 1.1 lists its nine references, and one links to the record in the Sources panel.
+  const firstLesson = page.locator('details[data-lesson-anchor="M01.L1"]');
+  await expect(firstLesson.locator('.source-ref-list > li')).toHaveCount(9);
+  await expect(firstLesson.getByText('Sources for this lesson')).toBeVisible();
+  await firstLesson.getByRole('link', { name: 'Open in the Sources panel' }).first().click();
+  await expect(page).toHaveURL(/\/en\/sources#source-SRC-BASH-PROMPT$/);
+  await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeVisible();
 });
 
 test('the exercise check reports a wrong answer', async ({ page }) => {

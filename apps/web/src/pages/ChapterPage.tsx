@@ -5,9 +5,11 @@ import {
   PHASE_TITLES,
   deriveModuleStatus,
   lessonProgress,
+  resolveSourceRefs,
   type LessonContent,
 } from '@ct/course-core';
 import { getLesson } from '../content/index.ts';
+import { SOURCE_SOURCES } from '../content/sources.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
@@ -264,6 +266,52 @@ export function ChapterPage() {
 
                     {content.exercise !== undefined && (
                       <ExerciseEditor exercise={content.exercise} />
+                    )}
+
+                    {content.provenance.sourceRefs.length > 0 && (
+                      <section className="lesson-section lesson-sources">
+                        <h3>{t('chapter.sources')}</h3>
+                        <p className="small muted">{t('chapter.sourcesNote')}</p>
+                        <ul className="source-ref-list">
+                          {resolveSourceRefs(
+                            content.provenance.sourceRefs,
+                            SOURCE_SOURCES,
+                          ).map(({ sourceId, locator, supportedClaim, source }) => (
+                            <li key={`${sourceId}|${locator}`}>
+                              <p>{supportedClaim}</p>
+                              {source === null ? (
+                                <p className="warn-text small">
+                                  {t('chapter.sourceMissing', { id: sourceId })}
+                                </p>
+                              ) : (
+                                <>
+                                  <p className="small muted">
+                                    {source.publisher} · {source.title} · {source.section} (
+                                    {source.version})
+                                  </p>
+                                  <p className="small">
+                                    <Link to={`/${lang}/sources#source-${source.id}`}>
+                                      {t('chapter.sourcePanel')}
+                                    </Link>
+                                    {' · '}
+                                    <a
+                                      href={source.url}
+                                      target="_blank"
+                                      rel="noreferrer noopener"
+                                    >
+                                      {t('sources.officialLink')}
+                                    </a>
+                                  </p>
+                                </>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                        <p className="small muted">
+                          {t('chapter.sourcesAdaptation')}:{' '}
+                          {content.provenance.adaptationDescription}
+                        </p>
+                      </section>
                     )}
 
                     <div className="lesson-actions">

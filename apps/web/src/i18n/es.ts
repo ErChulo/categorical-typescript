@@ -81,6 +81,12 @@ export const es: Dictionary = {
   'chapter.terminalNote':
     'Los comandos se ejecutan en tu propia terminal; esta página no los ejecuta ni muestra salida.',
   'chapter.prereqLocked': 'Este módulo está bloqueado. Aprueba {module} primero.',
+  'chapter.sources': 'Fuentes de esta lección',
+  'chapter.sourcesNote':
+    'Cada afirmación de abajo nombra el registro que la respalda. El texto de la afirmación y de la adaptación se guarda en inglés.',
+  'chapter.sourcesAdaptation': 'Cómo se aparta este material de sus fuentes',
+  'chapter.sourceMissing': 'El manifiesto no tiene registro para {id}.',
+  'chapter.sourcePanel': 'Abrir en el panel de fuentes',
 
   'workbench.title': 'Mesa de requisitos',
   'workbench.lead':

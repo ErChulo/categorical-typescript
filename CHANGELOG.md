@@ -6,6 +6,19 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- A Sources list in every lesson (R-J11, R-J12, OI-020). Each lesson ends with its
+  `provenance.sourceRefs`: the claim, the publisher, the document, the section, the edition, a link
+  to the record in the Sources panel and the official page, then the adaptation note. An id that
+  the manifest does not hold stays visible as a problem. The panel scrolls to the linked record,
+  because React Router changes the hash without a reload. `packages/course-core/src/sources.ts`
+  gains `resolveSourceRefs` with 2 tests. The browser smoke test checks the nine references of
+  lesson 1.1 and follows one link to `#source-SRC-BASH-PROMPT`. Core suites: 270. Web suites: 54.
+- The `browser` CI job ran for the first time and passed. Run 48774889682, commit `e7400f1`: all
+  three jobs succeeded, and the browser job took 46 seconds. Its Chromium install step and its
+  `npm run test:e2e` step both ran and passed; the failure-trace step was skipped because no test
+  failed. This is the first evidence that the six smoke tests pass in CI. The local container still
+  cannot run them: the browser binary starts, but `libglib-2.0.so.0` is missing and there is no
+  root to install it.
 - A Sources panel (R-J11, R-J12; OI-020, phase 2 of the plan). `/:lang/sources`, named Sources and
   Fuentes in the topbar, lists all 16 records of `sources/manifest.json`. The records are grouped by
   document and edition; each card shows the id, publisher, section, edition, retrieval date,

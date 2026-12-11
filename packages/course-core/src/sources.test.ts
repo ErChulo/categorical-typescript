@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   groupSourcesByDocument,
   parseSourceManifest,
+  resolveSourceRefs,
   type SourceRecord,
 } from './sources.ts';
 
@@ -85,6 +86,24 @@ describe('source manifest', () => {
 
   it('returns no manifest when any record has a problem', () => {
     expect(parseSourceManifest(manifest([record({ url: 'http://example.com' })])).manifest).toBeNull();
+  });
+
+  it('joins a lesson reference to its record', () => {
+    const source = record() as unknown as SourceRecord;
+    const [resolved] = resolveSourceRefs(
+      [{ sourceId: 'SRC-BASH-PROMPT', locator: '6.9 Controlling the Prompt', supportedClaim: 'Claim.' }],
+      [source],
+    );
+    expect(resolved?.source?.section).toBe('6.9 Controlling the Prompt');
+  });
+
+  it('keeps a reference whose id the manifest does not hold', () => {
+    const [resolved] = resolveSourceRefs(
+      [{ sourceId: 'SRC-MISSING', locator: 'x', supportedClaim: 'Claim.' }],
+      [record() as unknown as SourceRecord],
+    );
+    expect(resolved?.source).toBeNull();
+    expect(resolved?.supportedClaim).toBe('Claim.');
   });
 
   it('groups records by document and keeps a later edition apart', () => {

@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n/index.tsx';
 import {
   SOURCE_GROUPS,
@@ -16,6 +18,14 @@ import {
  */
 export function SourcesPage() {
   const { t } = useI18n();
+  const location = useLocation();
+
+  // A lesson links to one record. React Router changes the hash without a reload, so scroll here.
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (id === '') return;
+    document.getElementById(id)?.scrollIntoView({ block: 'start' });
+  }, [location.hash]);
 
   if (SOURCE_META === null) {
     return (

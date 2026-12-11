@@ -188,6 +188,30 @@ export function parseSourceManifest(value: unknown): SourceManifestResult {
   return { manifest: value as unknown as SourceManifest, problems };
 }
 
+/** The part of a lesson reference that this module reads. */
+export interface SourceRefInput {
+  readonly sourceId: string;
+  readonly locator: string;
+  readonly supportedClaim: string;
+}
+
+export interface ResolvedSourceRef extends SourceRefInput {
+  /** The manifest record, or `null` when the manifest has no such id. */
+  readonly source: SourceRecord | null;
+}
+
+/**
+ * Join a lesson's references to their records. A missing id stays in the list with `null`, so the
+ * page can name the problem instead of hiding the claim.
+ */
+export function resolveSourceRefs(
+  refs: readonly SourceRefInput[],
+  sources: readonly SourceRecord[],
+): readonly ResolvedSourceRef[] {
+  const byId = new Map(sources.map((source) => [source.id, source] as const));
+  return refs.map((ref) => ({ ...ref, source: byId.get(ref.sourceId) ?? null }));
+}
+
 /** Group the records by document, in manifest order. A later edition is its own group. */
 export function groupSourcesByDocument(
   sources: readonly SourceRecord[],

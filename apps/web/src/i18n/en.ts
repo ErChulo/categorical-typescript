@@ -79,6 +79,12 @@ export const en = {
   'chapter.terminalNote':
     'Commands run in your own terminal; this page does not run them and shows no output.',
   'chapter.prereqLocked': 'This module is locked. Pass {module} first.',
+  'chapter.sources': 'Sources for this lesson',
+  'chapter.sourcesNote':
+    'Each claim below names the record that supports it. The claim and the adaptation note are stored in English.',
+  'chapter.sourcesAdaptation': 'How this material departs from its sources',
+  'chapter.sourceMissing': 'The manifest has no record for {id}.',
+  'chapter.sourcePanel': 'Open in the Sources panel',
 
   'workbench.title': 'Requirements workbench',
   'workbench.lead':

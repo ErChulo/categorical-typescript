@@ -36,11 +36,12 @@ tests.
 ## Browser tests, present
 
 `npm run test:e2e` runs six Chromium smoke tests in `tests/e2e/smoke.spec.ts`: the dashboard and its
-six routes, both module 01 lessons, a failed exercise check, the documented answer, the language
-switch with a kept draft, and an export/import round trip. The `browser` job in
-`.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
-push to `main`, every pull request and a manual start. The suite has not run in a container without
-those libraries, and the job itself has not run yet.
+six routes, both module 01 lessons and the nine references of lesson 1.1, a failed exercise check,
+the documented answer, the language switch with a kept draft, and an export/import round trip. The
+`browser` job in `.github/workflows/ci.yml` installs Chromium with its system libraries and runs
+the suite on every push to `main`, every pull request and a manual start. Run 48774889682 passed
+all three jobs, including the six tests (2026-12-11). This container still cannot run the suite:
+the browser binary starts, but `libglib-2.0.so.0` is missing.
 
 ## Planned, not present
 
