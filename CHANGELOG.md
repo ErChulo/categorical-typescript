@@ -6,6 +6,14 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- A browser compiler probe for OI-035. `npm run typescript:check` now reads the installed
+  TypeScript package and reports three facts next to the version currency: the installed version,
+  the browser entry (a `browser` field, a `./browser` export, a `browser` export condition, or a
+  known browser file), and every WebAssembly file in the package. The pure decision lives in
+  `packages/course-core/src/compilerProbe.js` with 9 tests, so a release that adds a browser build
+  is detected by a test, not by a guess. On 7.0.2 the command prints `Browser entry: none`,
+  `WebAssembly: none` and names OI-035, and it exits 0: the absence is a known limit, not a failed
+  check. Core suites: 251. Web suites: 50.
 - A browser compiler and a deterministic exercise check (OI-006).
   `packages/course-core/src/compiler.ts` is the course's command front end: it scans a line into
   words with the Bash word rules the lesson teaches (single and double quotes, a backslash escape,

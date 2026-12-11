@@ -99,6 +99,9 @@ planned.
   `strict`, `module: esnext`, `types: []` and `rootDir: ./` into defaults. `tsconfig.base.json`
   sets `strict`, `module`, `moduleResolution`, `target` and `types` explicitly, so the tree
   compiled with no diagnostic and no source change.
+- `npm run typescript:check` also reports whether the installed package ships a browser compiler
+  entry or a WebAssembly build. On 2026-12-11 it reported no browser entry and no `.wasm` file for
+  7.0.2, which is the evidence for OI-035.
 - No lesson contains TypeScript syntax yet, so no lesson text needed a version change.
 - TypeScript 7.1 is at release candidate (2026-12-04). It is not stable, so the registry still
   reports 7.0.2 as the latest stable release.

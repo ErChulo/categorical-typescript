@@ -9,9 +9,18 @@
  * A lookup error is reported and exits non-zero. It is never reported as
  * currency. The release notes are not machine-checked: a maintainer must read
  * them before an upgrade.
+ *
+ * The command also reports whether the installed package ships a browser
+ * compiler entry or a WebAssembly build. That is the evidence OI-035 needs: with
+ * neither, no TypeScript compiler can run in the page, whatever the bundle size.
+ * The probe reads local files only and exits 0, because its absence is a known
+ * limit, not a broken check.
  */
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { probeCompilerPackage } from '../packages/course-core/src/compilerProbe.js';
 
 const root = new URL('..', import.meta.url);
 const manifestPath = new URL('version.json', root);
@@ -19,6 +28,7 @@ const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const write = process.argv.includes('--write');
 
 const source = 'https://registry.npmjs.org/typescript/latest';
+const installedRoot = fileURLToPath(new URL('../node_modules/typescript', import.meta.url));
 
 function parse(version) {
   return version.split('.').map((part) => Number.parseInt(part, 10));
@@ -68,6 +78,7 @@ console.log(`Latest stable: ${latest}`);
 console.log(`State:         ${state}`);
 console.log(`Source:        ${source}`);
 console.log(`Checked at:    ${verifiedAt}`);
+probeInstalledCompiler();
 
 if (write) {
   const next = {
@@ -83,3 +94,60 @@ if (write) {
 }
 
 console.log(`Release notes are not machine-checked. Read ${manifest.releaseNotesUrl} before an upgrade.`);
+
+/** Every file in the package, relative and with `/`, at most four levels and 2000 entries. */
+function listFiles(rootDir) {
+  const files = [];
+  let seen = 0;
+
+  function walk(directory, depth) {
+    if (depth > 4 || seen > 2000) return;
+    let entries;
+    try {
+      entries = readdirSync(directory, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      seen += 1;
+      if (seen > 2000) return;
+      const full = join(directory, entry.name);
+      if (entry.isDirectory()) walk(full, depth + 1);
+      else if (entry.isFile()) files.push(full.slice(rootDir.length + 1));
+    }
+  }
+
+  walk(rootDir, 0);
+  return files;
+}
+
+/** Read the installed package and say what a browser could load from it. */
+function probeInstalledCompiler() {
+  let pkg;
+  try {
+    pkg = JSON.parse(readFileSync(join(installedRoot, 'package.json'), 'utf8'));
+  } catch {
+    console.log(
+      'Browser:       the installed package is missing at node_modules/typescript, so it cannot be probed.',
+    );
+    return;
+  }
+
+  const probe = probeCompilerPackage({
+    version: typeof pkg.version === 'string' ? pkg.version : null,
+    browser: pkg.browser,
+    exports: pkg.exports,
+    files: listFiles(installedRoot),
+  });
+
+  console.log(
+    `Installed:     ${probe.version ?? 'unknown'} at node_modules/typescript (pinned ${manifest.targetVersion})`,
+  );
+  console.log(`Browser entry: ${probe.browserEntry ?? 'none'}`);
+  console.log(`WebAssembly:   ${probe.wasm.length === 0 ? 'none' : probe.wasm.join(', ')}`);
+  console.log(
+    probe.canRunInBrowser
+      ? 'OI-035:        this package can load code for a browser compiler. Reopen the item with this output.'
+      : 'OI-035:        no browser compiler entry and no WebAssembly build. The TypeScript compiler cannot run in the page.',
+  );
+}
