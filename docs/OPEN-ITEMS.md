@@ -32,13 +32,13 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-040 | No verified bank item, so no real assignment can be drawn | G32.04, G32.05, G32.08 and G32.09; the selector is tested with fixture items and returns `insufficient-bank` for the real bank, which holds 0 items | Authoring waves (OI-026) and per-item grading |
 | OI-041 | No capstone evidence, so completion cannot occur in the app | G33.01; `completion.ts` needs the six required capstone passes, and nothing records one | Capstone projects and an evidence path |
 | OI-042 | The certificate artwork, record, dialog and print view are not built | G33.02 to G33.11; the owner supplied the design in chat, but no image file is in the repository | Owner adds the PNG at an agreed path, then the record and the print view |
-| OI-045 | The selector has no unattempted-variant preference | G32.08; `selector.ts` orders unseen items first, then the least recently seen, and the amendment's middle step needs an attempted-item list that no stored run has | Add attempt history to the assignment input together with the run's exposure history |
 | OI-043 | The certificate notification endpoint and email are not built | G33.12 to G33.18; no `api/` function, Vercel secret, Resend account or authorized recipient exists | Owner decisions on the recipient, the key and one authorized test message |
 
 ## Closed
 
 | ID | Item | Closed | Evidence |
 |---|---|---|---|
+| OI-045 | The selector had no unattempted-variant preference | 2026-12-11 | `selector.ts` takes the seen and attempted id lists and orders unseen items first, then an unattempted variant of an attempted family, then the least recently seen; `selector.test.ts` covers each tier and the fallback; no run writes either list yet (OI-039) |
 | OI-044 | A record with maximum-length evidence can exceed the import limit | 2026-12-11 | `progressStore.save` refuses a record over `MAX_IMPORT_BYTES` with a message that names the size and the limit, writes nothing, and keeps the earlier stored copy; `ProgressContext` shows the message in the Layout banner; a web test saves a 1 MB-plus record and reloads the stored copy |
 | OI-020 | No Sources panel and no offline source index | 2026-12-11 | `/:lang/sources` lists all 16 manifest records, grouped by document, with the licence notice; every lesson shows its `sourceRefs` with the claim, citation, panel link and official link; the index and excerpts are in the bundle. `packages/course-core/src/sources.ts` has 10 tests; the CI browser job passed run 48774889682. The snapshot bytes are named, not rendered |
 | OI-002 | IndexedDB adapter missing; `localStorage` only | 2026-12-10 | `apps/web/src/storage/progressStore.ts` with ADR 0006; IndexedDB primary, probed `localStorage` fallback, memory last, one-time migration; `progressStore.test.ts` |

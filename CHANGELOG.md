@@ -6,6 +6,10 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- The full novelty order in the selector (OI-045 closed). `selector.ts` now takes the attempted-item
+  list and prefers an unattempted variant of an attempted family between a never-shown item and
+  the item seen longest ago. Four new tests cover each tier, the never-shown case, the fallback
+  when every variant was attempted, and a family that was never attempted. Core suites: 408.
 - A save-time size guard (OI-044). `progressStore.save` compares the serialized record with the
   1 MB import limit, refuses a larger record and writes nothing, keeps the earlier stored copy,
   and returns a message that names the size and the limit. `ProgressContext` shows that message in

@@ -9,6 +9,9 @@
  * It only chooses authored, verified items. It does not write questions, grade answers or
  * change a score. When the verified bank cannot satisfy the blueprint, it says so and names
  * what is missing; it never lowers the requirement to fill a quota.
+ *
+ * Novelty order (AMD-012 §5): an item never shown, then an unattempted variant of a family the
+ * learner has already attempted, then the item shown longest ago.
  */
 
 import { hashSeed, orderKey } from './random.ts';
@@ -60,6 +63,8 @@ export interface SelectionRequest {
   readonly mastery: readonly string[];
   /** Seen item ids, oldest first. */
   readonly exposure: readonly string[];
+  /** Item ids the learner has submitted, oldest first. A variant needs its family here. */
+  readonly attempted: readonly string[];
   /** The bank file version, kept with the assignment for reproducibility. */
   readonly bankVersion: number;
 }
@@ -168,12 +173,10 @@ function failure(
 /**
  * Draw one set for one attempt.
  *
- * Order of preference: an item never seen, then the item seen longest ago. Ties break on a
- * seeded key, so one attempt always draws the same set. The first pass covers the blueprint
- * objectives; the second fills the remaining slots. No item appears twice.
- *
- * The amendment's middle preference, an unattempted variant, needs an attempted-item list that
- * this input does not carry yet, so it is not implemented (OI-045).
+ * Order of preference: an item never seen, then an unattempted variant of a family that was
+ * attempted, then the item seen longest ago. Ties break on a seeded key, so one attempt always
+ * draws the same set. The first pass covers the blueprint objectives; the second fills the
+ * remaining slots. No item appears twice.
  */
 export function selectAssignment(request: SelectionRequest): SelectionResult {
   const blueprintProblemsFound = blueprintProblems(request.blueprint);
@@ -221,8 +224,22 @@ export function selectAssignment(request: SelectionRequest): SelectionResult {
   const key = (item: SelectableItem): number =>
     orderKey(seed, [request.blueprint.id, item.id]);
   const rank = (item: SelectableItem): number => exposureRank.get(item.id) ?? 0;
+  const attempted = new Set(request.attempted);
+
+  /**
+   * 0: never shown. 1: an unattempted variant whose family was attempted. 2: seen before.
+   * An item seen before outranks nothing here; the rank orders only the tie-break groups.
+   */
+  const tier = (item: SelectableItem): number => {
+    if (rank(item) === 0) return 0;
+    const family = item.variantOf;
+    if (family !== undefined && attempted.has(family) && !attempted.has(item.id)) return 1;
+    return 2;
+  };
 
   const ordered = [...eligible.items].sort((left, right) => {
+    const byTier = tier(left) - tier(right);
+    if (byTier !== 0) return byTier;
     const byRank = rank(left) - rank(right);
     if (byRank !== 0) return byRank;
     const byKey = key(left) - key(right);

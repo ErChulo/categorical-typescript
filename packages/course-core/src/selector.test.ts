@@ -48,6 +48,7 @@ const request = (over: Partial<SelectionRequest> = {}): SelectionRequest => ({
   blueprint: blueprint(),
   mastery: ['C-A', 'C-B'],
   exposure: [],
+  attempted: [],
   bankVersion: 1,
   ...over,
 });
@@ -155,6 +156,83 @@ describe('deterministic selection', () => {
     const first = ids(selectAssignment(request()));
     const second = ids(selectAssignment(request({ exposure: first })));
     expect(second.filter((id) => first.includes(id))).toEqual([]);
+  });
+
+  it('prefers an unattempted variant of an attempted family over a seen base item', () => {
+    const family = blueprint({ count: 1, objectives: ['C-A'] });
+    const items = [
+      item({ id: 'B-TS01-0001' }),
+      item({ id: 'B-TS01-0003', variantOf: 'B-TS01-0001' }),
+      item({ id: 'B-TS01-0004', variantOf: 'B-TS01-0001' }),
+    ];
+    const chosen = ids(
+      selectAssignment(
+        request({
+          items,
+          blueprint: family,
+          exposure: ['B-TS01-0001', 'B-TS01-0003', 'B-TS01-0004'],
+          attempted: ['B-TS01-0001'],
+        }),
+      ),
+    );
+    expect(chosen).toHaveLength(1);
+    expect(['B-TS01-0003', 'B-TS01-0004']).toContain(chosen[0]);
+  });
+
+  it('prefers a never-shown item over an unattempted variant', () => {
+    const family = blueprint({ count: 1, objectives: ['C-A'] });
+    const chosen = ids(
+      selectAssignment(
+        request({
+          blueprint: family,
+          items: [
+            item({ id: 'B-TS01-0001' }),
+            item({ id: 'B-TS01-0002' }),
+            item({ id: 'B-TS01-0003', variantOf: 'B-TS01-0001' }),
+          ],
+          exposure: ['B-TS01-0001', 'B-TS01-0003'],
+          attempted: ['B-TS01-0001'],
+        }),
+      ),
+    );
+    expect(chosen).toEqual(['B-TS01-0002']);
+  });
+
+  it('falls back to the least recently seen item when every variant was attempted', () => {
+    const family = blueprint({ count: 1, objectives: ['C-A'] });
+    const items = [
+      item({ id: 'B-TS01-0001' }),
+      item({ id: 'B-TS01-0003', variantOf: 'B-TS01-0001' }),
+      item({ id: 'B-TS01-0004', variantOf: 'B-TS01-0001' }),
+    ];
+    const chosen = ids(
+      selectAssignment(
+        request({
+          items,
+          blueprint: family,
+          exposure: ['B-TS01-0003', 'B-TS01-0004', 'B-TS01-0001'],
+          attempted: ['B-TS01-0003', 'B-TS01-0004', 'B-TS01-0001'],
+        }),
+      ),
+    );
+    expect(chosen).toEqual(['B-TS01-0003']);
+  });
+
+  it('does not treat a variant as special when its family was never attempted', () => {
+    const family = blueprint({ count: 1, objectives: ['C-A'] });
+    const chosen = ids(
+      selectAssignment(
+        request({
+          blueprint: family,
+          items: [
+            item({ id: 'B-TS01-0001' }),
+            item({ id: 'B-TS01-0003', variantOf: 'B-TS01-0001' }),
+          ],
+          exposure: ['B-TS01-0001', 'B-TS01-0003'],
+        }),
+      ),
+    );
+    expect(chosen).toEqual(['B-TS01-0001']);
   });
 
   it('applies the same coverage rule to additional practice', () => {
