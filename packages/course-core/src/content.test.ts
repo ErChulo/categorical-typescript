@@ -309,19 +309,6 @@ describe('parseLessonContent', () => {
     expect(fields(raw)).toContain('exercise.grading');
   });
 
-  it('rejects an accepted answer whose command name is quoted', () => {
-    const raw = base();
-    raw.exercise = {
-      id: 'M01.L1.E1',
-      prompt: { en: 'Write.', es: 'Escribe.' },
-      starter: '',
-      language: 'bash',
-      kind: 'command',
-      grading: { steps: [{ accepts: ['"pwd"'] }] },
-    };
-    expect(fields(raw)).toContain('exercise.grading.steps.0.accepts.0');
-  });
-
   it('rejects one accepted form in two steps', () => {
     const raw = base();
     raw.exercise = {

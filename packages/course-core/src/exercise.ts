@@ -26,7 +26,6 @@ export type ExerciseLineCode =
   | 'match'
   | 'mismatch'
   | 'unexpected'
-  | 'quoted-command'
   | 'empty-command';
 
 export interface ExerciseLineFinding {
@@ -63,13 +62,9 @@ export function checkExerciseAnswers(grading: ExerciseGradingSpec, text: string)
     if (index >= grading.steps.length) {
       return { line: command.line, step, code: 'unexpected' };
     }
-    // A command name must be a plain word. `"mkdir"`, `mk\dir` and `""mkdir` run the same
-    // command, but the editor shows something other than the command the lesson asks for.
+    // A quote pair with no text gives an empty command name, which no accepted form holds.
     if (command.words.length === 0 || command.words[0] === '') {
       return { line: command.line, step, code: 'empty-command' };
-    }
-    if (command.firstWordQuoted) {
-      return { line: command.line, step, code: 'quoted-command' };
     }
     const forms = accepted[index] ?? [];
     const matched = forms.some((words) => sameWords(words, command.words));

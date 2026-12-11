@@ -64,7 +64,7 @@ in the folder, so a new file is picked up without a code change.
 | `exercise.kind` | enum | Same four kinds, with the same pair rules. |
 | `exercise.grading` | object | Optional. The accepted answers the exercise is checked against. Allowed only when `kind` is `command`. |
 | `exercise.grading.steps` | step[] | 1 to 20 steps, one per line, in the order the lesson asks for. |
-| `exercise.grading.steps[].accepts` | string[] | 1 to 8 accepted forms of that line. Each is one command on one line, at most 400 characters, with every quote closed. No repeats, the command name is a plain word, and one form cannot belong to two steps. |
+| `exercise.grading.steps[].accepts` | string[] | 1 to 8 accepted forms of that line. Each is one command on one line, at most 400 characters, with every quote closed. No repeats, and one form cannot belong to two steps. |
 
 Only these pairs are allowed. Any other pair fails at `example.steps[N].language`:
 
@@ -79,11 +79,10 @@ Only these pairs are allowed. Any other pair fails at `example.steps[N].language
 accepted answer is compiled by `compileCommands`, which scans it into words with the Bash word
 rules (quotes, escapes and a `#` comment at the start of a word). The check compares word lists in
 order. It never runs the text, and it accepts any listed form, so `touch notes.txt` and
-`touch "notes.txt"` are the same answer. The first word is different: the command name must be a
-plain word. `"mkdir"`, `mk\dir` and `""mkdir` run the same command, but they hide the name, so the
-check rejects them. A check reports a line that does not match, a line the answer does not have, a
-step with no line, an open quote, a quoted command name, and an empty command name. A content check
-also rejects an accepted form whose command name is quoted, and one form listed in two steps.
+`touch "notes.txt"` are the same answer; a quoted or escaped command name such as `"mkdir"` or
+`mk\dir` is the same answer too. A check reports a line that does not match, a line the answer does
+not have, a step with no line, an open quote, and an empty command name. A content check also
+rejects one accepted form listed in two steps.
 
 A version 2 file is migrated by `migrateLessonV2ToV3`: every old `command` step becomes
 `{ text, language: "bash", kind: "command" }`, because every v2 step was a shell command. The

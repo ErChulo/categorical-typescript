@@ -302,13 +302,6 @@ const exerciseGradingSchema = z
 
         const command = compiled.commands[0];
         if (command === undefined) continue;
-        if (command.firstWordQuoted) {
-          ctx.addIssue({
-            code: 'custom',
-            path: ['steps', stepIndex, 'accepts', acceptIndex],
-            message: 'Write the command name as a plain word.',
-          });
-        }
         const key = JSON.stringify(command.words);
         const firstStep = seenForms.get(key);
         if (firstStep === undefined) {

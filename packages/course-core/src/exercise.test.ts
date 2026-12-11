@@ -56,18 +56,12 @@ describe('exercise check', () => {
     expect(checkExerciseAnswers(grading, 'MKDIR -p practice/03\ncd practice/03\ntouch notes.txt\nls').passed).toBe(false);
   });
 
-  it('fails a command name that a quote hides', () => {
-    const check = checkExerciseAnswers(grading, '"mkdir" -p practice/03\ncd practice/03\ntouch notes.txt\nls');
-    expect(check.passed).toBe(false);
-    expect(check.findings[0]).toEqual({ line: 1, step: 1, code: 'quoted-command' });
-  });
+  it('accepts a quoted or escaped command name when the words match', () => {
+    const quoted = checkExerciseAnswers(grading, '"mkdir" -p practice/03\ncd practice/03\ntouch notes.txt\nls');
+    expect(quoted.passed).toBe(true);
 
-  it('fails a command name that an escape or an empty quote hides', () => {
     const escaped = checkExerciseAnswers(grading, 'mk\\dir -p practice/03\ncd practice/03\ntouch notes.txt\nls');
-    expect(escaped.findings[0]?.code).toBe('quoted-command');
-
-    const empty = checkExerciseAnswers(grading, '""mkdir -p practice/03\ncd practice/03\ntouch notes.txt\nls');
-    expect(empty.findings[0]?.code).toBe('quoted-command');
+    expect(escaped.passed).toBe(true);
   });
 
   it('fails a line with an empty command name', () => {

@@ -5,9 +5,7 @@ describe('command compiler', () => {
   it('splits a line into words and keeps the line number', () => {
     const result = compileCommands('mkdir -p practice/03');
     expect(result.diagnostics).toEqual([]);
-    expect(result.commands).toEqual([
-      { line: 1, words: ['mkdir', '-p', 'practice/03'], firstWordQuoted: false },
-    ]);
+    expect(result.commands).toEqual([{ line: 1, words: ['mkdir', '-p', 'practice/03'] }]);
   });
 
   it('numbers every command line and skips blank and comment lines', () => {
@@ -75,18 +73,6 @@ describe('command compiler', () => {
   it('gives the same result on a second call', () => {
     const text = 'mkdir -p practice/03\ncd practice/03';
     expect(compileCommands(text)).toEqual(compileCommands(text));
-  });
-
-  it('marks a command name that a quote or an escape formed', () => {
-    expect(compileCommands('"mkdir" -p practice/03').commands[0]?.firstWordQuoted).toBe(true);
-    expect(compileCommands('mk\\dir -p practice/03').commands[0]?.firstWordQuoted).toBe(true);
-    expect(compileCommands('""mkdir -p practice/03').commands[0]?.firstWordQuoted).toBe(true);
-  });
-
-  it('leaves a quoted argument unflagged', () => {
-    const result = compileCommands('touch "my notes.txt"');
-    expect(result.commands[0]?.words).toEqual(['touch', 'my notes.txt']);
-    expect(result.commands[0]?.firstWordQuoted).toBe(false);
   });
 
   it('compares word lists word for word', () => {

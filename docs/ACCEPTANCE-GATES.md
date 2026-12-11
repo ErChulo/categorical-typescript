@@ -127,7 +127,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G25.05 | English and Spanish behave the same; keywords are not translated | The editor labels and its five check messages exist in both dictionaries; the check returns codes and numbers, and the UI translates them, so a keyword is never built from a label. No test yet compares the two languages | PARTIAL |
 | G25.06 | Copy and export keep the original executable text, whitespace and line breaks | The copy button reads the stored command with no transformation; no test covers a copy or an export | PARTIAL |
 | G25.07 | Offline browser tests pass with network, Workers and WebAssembly disabled | The offline build exists; it has no highlighting to test | NOT VERIFIED |
-| G25.08 | Curriculum, editor, grading and diagram-workbench regression tests pass | The editor has four jsdom tests and the draft store has three; the compiler has 17 tests and the exercise check has 13; the diagram IR has 36 fixtures; no workbench or grading test runs in a browser yet | PARTIAL |
+| G25.08 | Curriculum, editor, grading and diagram-workbench regression tests pass | The editor has four jsdom tests and the draft store has three; the compiler has 15 tests and the exercise check has 12; the diagram IR has 36 fixtures; no workbench or grading test runs in a browser yet | PARTIAL |
 
 ## What this means for content
 

@@ -144,8 +144,6 @@ function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
                       t('exercise.check.mismatch', { line: finding.line, step: finding.step })}
                     {finding.code === 'unexpected' &&
                       t('exercise.check.unexpected', { line: finding.line })}
-                    {finding.code === 'quoted-command' &&
-                      t('exercise.check.quoted', { line: finding.line })}
                     {finding.code === 'empty-command' &&
                       t('exercise.check.empty', { line: finding.line })}
                   </li>
