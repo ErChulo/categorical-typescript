@@ -172,7 +172,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 
 | Subgate | Criterion | Evidence in this tree | Status |
 |---|---|---|---|
-| G27.01 | A complete concept registry exists and passes structural validation | `concepts.json` version 2 covers all 43 modules: 9 reviewed concepts with assessed items and 82 planned concepts with a target module. The validator and its tests pass | PARTIAL: a manual review of every concept record has not run |
+| G27.01 | A complete concept registry exists and passes structural validation | `concepts.json` version 2 covers all 43 modules: 9 reviewed concepts with assessed items and 82 planned concepts with a target module. The validator and its tests pass. A registry that does not parse becomes a content problem, so startup stops: on 2026-12-11 a temporary break (a missing `title`) showed the error page in the browser, with `apps/web/src/content/concepts.json` as the file and `concepts.0.title` as the field | PARTIAL: a manual review of every concept record has not run |
 | G27.02 | The mandatory prerequisite graph is acyclic and has no unresolved references | `validateCurriculum` proves the 43-module graph is acyclic and has no missing module id. `validateConceptRegistry` checks concept prerequisites for missing ids, cycles and order violations; tests cover each case | PARTIAL: planned concepts have no lesson rank yet |
 | G27.03 | Set-theoretic and logical foundations precede dependent categorical constructions | M09 (logic) is a stub and runs after M07 and M08 | NOT VERIFIED |
 | G27.04 | TypeScript syntax and semantics precede their required use in exercises | No lesson teaches the semantics before its use | NOT VERIFIED |
@@ -221,7 +221,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | Subgate | Criterion | Evidence in this tree | Status |
 |---|---|---|---|
 | G29.01 | At least 1,025 verified exercises exist, 580 mechanics and 445 mathematical/categorical/applied | The bank schema and report exist, but the bank holds 0 verified items; two lessons carry a small practice set | NOT VERIFIED |
-| G29.02 | Every TS01–TS20 and MA01–MA07 minimum passes without double counting | `npm run report:bank` compares all 27 group minima with verified counts and names every gap; 0 of 1,025 items exist | PARTIAL |
+| G29.02 | Every TS01–TS20 and MA01–MA07 minimum passes without double counting | `npm run report:bank` compares all 27 group minima with verified counts and names every gap; 0 of 1,025 items exist. `npm run check:bank` fails when the committed report is stale, and CI run 48841150608 passed all three jobs on 2026-12-11 with that step | PARTIAL |
 | G29.03 | Every required concept has practice and assessment; major constructions cover the levels | The registry covers all 43 modules, but planned concepts have no practice item and the bank is empty | PARTIAL |
 | G29.04 | Group, classification, prerequisite and difficulty metadata are complete and valid | `exerciseBank.ts` defines the item schema (group, code, domain, level, concepts, provenance) with a validator and tests; `npm run report:bank` writes the count report | PARTIAL: the bank holds 0 items |
 | G29.05 | The difficulty distribution meets Section 4 | `docs/EXERCISE-BANK-REPORT.md` shows L1–L6 counts and the 5%, 40% and 25% floors from verified items; an empty bank fails the level floor | PARTIAL: 0 items |

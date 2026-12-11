@@ -53,8 +53,9 @@ including the six tests that existed then (2026-12-11). This container has no br
 libraries by default. On 2026-12-11 the 29 tests also ran here (29 passed) after the Ubuntu noble
 libraries and fonts were extracted into a temporary directory; that workaround is not committed. Run
 48816263074 passed all three
-jobs with the 29 tests (browser job 51.4 seconds), and run 48816759783 passed after the docs commit
-(browser job 45.0 seconds). The layout evidence is in `docs/RESPONSIVE-LAYOUT-AUDIT.md`.
+jobs with the 29 tests (browser job 51.4 seconds). Run 48816759783 passed after the docs commit
+(browser job 45.0 seconds). Run 48841150608 passed all three jobs on 2026-12-11. The layout evidence
+is in `docs/RESPONSIVE-LAYOUT-AUDIT.md`.
 
 `npm run report:bank` writes `docs/EXERCISE-BANK-REPORT.md` from
 `apps/web/src/content/exercise-bank.json`. It counts verified items toward targets, reports draft and
@@ -63,7 +64,14 @@ floor. The bank is empty, so the report shows 0 of 1,025.
 
 `npm run check:bank` regenerates the report in memory and fails when the committed file differs. It
 ignores the generated date, so a current report does not fail the next day. The CI `checks` job runs
-it after `validate:content`, so a changed bank with a stale report fails the workflow.
+it after `validate:content`, so a changed bank with a stale report fails the workflow. Run
+48841150608 passed all three jobs on 2026-12-11, including this step.
+
+Startup reports a registry that does not parse, instead of loading the course with no concept ids.
+On 2026-12-11 a temporary break in `concepts.json` (a missing `title`) showed the content error page
+in the browser: the file was `apps/web/src/content/concepts.json`, the field was `concepts.0.title`,
+the message was `Invalid input: expected object, received undefined`, and the code was `SCHEMA`. The
+file was put back, the page reloaded to the dashboard, and the four checks passed.
 
 ## Planned, not present
 
