@@ -6,6 +6,12 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- AMD-013 revision 1.1, which supersedes 1.0 in full. The amendment file now carries section 2.1
+  (the learner-visible passing policy), section 4.1 (direct PDF and PNG exports), the PDF and PNG
+  wording in section 9 and six new subgates, G33.21 to G33.26. Gates, requirements (R-U21 to
+  R-U26), the gap matrix and the open items (OI-046, OI-047) name each new obligation. All six
+  subgates are `NOT STARTED`: the tree has the grading rules and no policy screen, checklist,
+  renderer or export.
 - The full novelty order in the selector (OI-045 closed). `selector.ts` now takes the attempted-item
   list and prefers an unattempted variant of an attempted family between a never-shown item and
   the item seen longest ago. Four new tests cover each tier, the never-shown case, the fallback

@@ -26,8 +26,9 @@ Sources:
 - `docs/amendments/AMD-011.md` (revision 1.0) — G31, functional Excel and TypeScript casting.
 - `docs/amendments/AMD-012.md` (revision 1.0) — G32, controlled exercise randomization and
   reproducible mastery assessment.
-- `docs/amendments/AMD-013.md` (revision 1.0) — G33, certificate of completion and minimal
-  issuance logging.
+- `docs/amendments/AMD-013.md` (revision 1.1) — G33, certificate of completion and minimal
+  issuance logging, with the passing policy, the eligibility checklist and the direct PDF and PNG
+exports.
 
 ## Rules for this file
 
@@ -367,6 +368,12 @@ requires under G18 and G30. A row is `PASS` only with a run or an inspectable ar
 | G33.18 | No paid dependency, upgrade, domain purchase or automatic billing is required; current plan eligibility is documented. | The tree uses no paid dependency and `vercel.json` targets the static app; plan eligibility and provider terms are not documented | PARTIAL |
 | G33.19 | Certificate and log make no accreditation, independent authentication or tamper-proof claims. | No certificate text or notice exists to review | NOT STARTED |
 | G33.20 | Existing gates G01–G32 and regression tests remain intact; no weakening of grading or offline behavior. | The four checks pass; G01–G32 are not all passing | PARTIAL |
+| G33.21 | Passing requirements are visible in both languages before assessment, in results and in certificate eligibility; the display uses the authoritative grading configuration. | The rules live in `grading.ts` and `completion.ts`; no policy block and no eligibility screen exists | NOT STARTED |
+| G33.22 | Eligibility checklist identifies outstanding mandatory work; boundary scores below 90% fail, 90% passes when other conditions are satisfied, critical errors block passing, and optional Excel work does not affect eligibility. | The 90/100 boundary and the critical-error rule have tests in `grading.test.ts` and `completion.test.ts`; no checklist is shown, and no test drives the checklist from a record | NOT STARTED |
+| G33.23 | Direct PDF download creates a valid one-page Letter landscape personalized PDF; print-to-PDF remains available as a fallback. | No certificate screen, renderer or PDF encoder exists; no PDF sample exists | NOT STARTED |
+| G33.24 | Direct PNG download creates a valid 3300 × 2550 personalized PNG; visual inspection confirms readable text, correct artwork and no clipping or placeholder leakage. | No canvas renderer and no artwork file exist | NOT STARTED |
+| G33.25 | PDF and PNG contain identical certificate metadata, preserve the ID across reloads and archived exports, and do not trigger notification. Verify long and accented names in both languages. | No certificate record, export or name rule exists | NOT STARTED |
+| G33.26 | Both export formats work offline with zero network requests; errors and unsupported browser download behavior are explicit; no paid service or mandatory new backend is introduced. | The offline build makes no request today; it has no certificate export, so the offline export check cannot run | NOT STARTED |
 
 ## What this means for content
 

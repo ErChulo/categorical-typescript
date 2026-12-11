@@ -1,8 +1,8 @@
 # AMD-013 gap matrix
 
-Baseline: AMD-013 revision 1.0, gate G33. This file records what exists, what is missing and what
+Baseline: AMD-013 revision 1.1, gate G33. This file records what exists, what is missing and what
 blocks each subgate. It claims no pass. The gate rows live in `docs/ACCEPTANCE-GATES.md`, and the
-requirements are R-U01 to R-U20 in `docs/REQUIREMENTS.md`.
+requirements are R-U01 to R-U26 in `docs/REQUIREMENTS.md`.
 
 Inspected on 2026-12-11, with this change in the working tree.
 
@@ -13,16 +13,18 @@ Inspected on 2026-12-11, with this change in the working tree.
   not read the Excel track. Tests cover a complete record, each missing part and the Excel case.
 - Progress schema 3 stores capstone passes, course runs and archived runs. A test covers the
   migration from version 2.
-- Nothing else exists. There is no certificate record, no name dialog, no preview, no print view,
-  no ID generation, no storage or export of a certificate, no `api/` folder, no artwork file and no
-  email sending.
+- Nothing else exists. There is no passing policy or eligibility checklist on a screen, no
+  certificate record, no name dialog, no preview, no print view, no ID generation, no storage or
+  export of a certificate, no direct PDF or PNG download, no `api/` folder, no artwork file and no
+  email sending. Revision 1.1 adds the passing policy (G33.21, G33.22) and the two direct exports
+  (G33.23 to G33.26); both are unbuilt.
 - `vercel.json` exists and rewrites every path to `index.html`, so an `/api` path needs an explicit
   exclusion before any endpoint ships.
 - No module or capstone can pass in the browser, because `markModulePassed` is called only by
   tests and no capstone evidence exists. The predicate is therefore correct but cannot be reached
   by a learner today.
-- Subgate status: no `PASS`. G33.01, G33.04, G33.17 and G33.18 are `PARTIAL`; all other rows
-  are `NOT STARTED`.
+- Subgate status: no `PASS`. G33.01, G33.04, G33.17 and G33.18 are `PARTIAL`; the other 22 rows,
+  including G33.21 to G33.26, are `NOT STARTED`.
 
 ## Subgate by subgate
 
@@ -48,3 +50,9 @@ Inspected on 2026-12-11, with this change in the working tree.
 | G33.18 | No paid dependency, upgrade or domain exists | Documented plan eligibility and a cost ceiling | Check Vercel and Resend terms at deployment |
 | G33.19 | None | The local-assessment and no-accreditation statement, in both languages | Add with the print view |
 | G33.20 | `npm run typecheck`, `npm test`, `npm run validate:content` and `npm run build` pass | The existing gates are not all passing | Continue the gate work |
+| G33.21 | `GRADING_THRESHOLD`, the five parts and `courseComplete` are the only rules; the assessment page shows one threshold sentence | A policy block in both languages on the assessment instructions, the results and the eligibility screen; no screen reads the rules today | Build one policy module from the existing constants, then render it in the three places |
+| G33.22 | The 90/100 boundary and the critical-error rule have tests in `grading.test.ts` and `completion.test.ts` | A checklist built from a record, with met and outstanding items and links; a test for 89% failing and 90% passing with the other conditions | Build the checklist with the eligibility screen |
+| G33.23 | The browser Print / Save as PDF action exists as a print fallback only when a print view exists; none exists | A certificate screen, a one-page Letter landscape renderer and a PDF encoder; a PDF sample | Choose the PDF approach (local raster encoder or `pdf-lib`), then build and sample it |
+| G33.24 | None | A canvas renderer at 3300 × 2550, the artwork layer, text at output resolution and a visual check | Same screen step; needs the owner artwork file |
+| G33.25 | None | One rendering specification, identical metadata, long and accented name checks, and a test that export sends no notification | Build with the two exports |
+| G33.26 | The offline build makes no request and ships one HTML file | A certificate export in the offline file, a failed-download path and a browser check with the network off | Test after the exports exist |

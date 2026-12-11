@@ -82,4 +82,5 @@ file was put back, the page reloaded to the dashboard, and the four checks passe
 
 Type assertion tests with expected diagnostics (positive and negative), property tests for laws,
 Firefox and WebKit browser runs, adversarial sandbox tests, offline request audit, contrast audit
-(OI-031, OI-010).
+(OI-031, OI-010). AMD-013 revision 1.1 adds the passing-policy display, the eligibility checklist
+and the direct PDF and PNG exports; none is built, so no test exists yet.
