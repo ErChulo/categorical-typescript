@@ -46,10 +46,12 @@ export function CurriculumPage() {
                         <p className="muted small">{pick(module.summary)}</p>
                         <p className="meta">
                           {module.lessons.length > 0
-                            ? `${t('curriculum.lessons', { count: module.lessons.length })} · ${t(
-                                'curriculum.authored',
-                                { count: lessons.required },
-                              )}`
+                            ? `${t(
+                                module.lessons.length === 1
+                                  ? 'curriculum.lessonOne'
+                                  : 'curriculum.lessons',
+                                { count: module.lessons.length },
+                              )} · ${t('curriculum.authored', { count: lessons.required })}`
                             : t('curriculum.emptyLessons')}
                         </p>
                         <p className="meta">

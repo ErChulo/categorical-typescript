@@ -41,6 +41,7 @@ export const es: Dictionary = {
   'curriculum.prerequisites': 'Requisitos previos',
   'curriculum.none': 'Ninguno',
   'curriculum.lessons': '{count} lecciones',
+  'curriculum.lessonOne': '1 lección',
   'curriculum.authored': '{count} escritas',
   'curriculum.lockedHint': 'Bloqueado hasta aprobar {module}.',
   'curriculum.baseline': 'Módulos base',
@@ -95,6 +96,7 @@ export const es: Dictionary = {
   'chapter.copy': 'Copiar',
   'chapter.copied': 'Copiado',
   'chapter.planned': '{count} lecciones más previstas',
+  'chapter.plannedOne': '1 lección más prevista',
   'chapter.complete': 'Marcar lección como completa',
   'chapter.completed': 'Lección completa',
   'chapter.back': 'Volver al plan de estudios',
@@ -158,7 +160,7 @@ export const es: Dictionary = {
   'assessment.title': 'Evaluación',
   'assessment.back': 'Volver al capítulo',
   'assessment.lead':
-    'Cinco partes, 20 puntos cada una. Tú mismo marcas tu respuesta con la rúbrica. El motor aplica la nota de aprobado, la regla de evidencia y el límite de tres variantes.',
+    'Cinco partes, 20 puntos cada una. Tú mismo marcas tus respuestas con la rúbrica. El motor aplica la nota de aprobado, la regla de evidencia y el límite de tres variantes.',
   'assessment.draftNotice':
     'Esto es una evaluación de práctica. Las lecciones escritas son borradores, y un borrador no abre un módulo (R-J14). El intento se califica y se guarda igual.',
   'assessment.locked': 'Este módulo está bloqueado. Aprueba {module} primero.',
@@ -213,8 +215,6 @@ export const es: Dictionary = {
   'assessment.rubric.failure.10': 'Nombra un caso de fallo pero no su entrada ni su resultado.',
   'assessment.rubric.failure.0': 'Sin respuesta, o un caso que no puede fallar.',
   'assessment.hints': 'Pistas usadas',
-  'assessment.threshold':
-    'La nota de aprobado es {threshold} de 100, y cada parte vale {perPart} puntos. Una parte sin evidencia no puede aprobar.',
   'assessment.criticalNote':
     'Aún no existe un catálogo de errores críticos, así que este intento no lista ninguno. El motor sigue bloqueando el aprobado cuando hay uno.',
   'assessment.submit': 'Enviar intento',
@@ -236,17 +236,17 @@ export const es: Dictionary = {
   'excel.lead':
     'Una vía opcional de ingeniería. Toma una solución verificada en TypeScript y traduce la parte admitida a un destino de Excel.',
   'excel.optional':
-    'Material opcional. No se califica, no cuenta para completar el curso y no abre ningún módulo.',
+    'Material opcional. No se califica. No cuenta para completar el curso. No abre ningún módulo.',
   'excel.progress':
     'Hay {modules} módulos previstos, con al menos {items} ejercicios. Un módulo tiene una parte escrita en esta revisión.',
   'excel.modules': 'Módulos',
-  'excel.items': '{count} ejercicios',
+  'excel.items': '{count} ejercicios de práctica',
   'excel.open': 'Abrir la parte',
   'excel.planned': 'Previsto',
   'excel.targetBlocked':
     'Excel, Office Scripts y VBA no se ejecutan en este repositorio. Cada artefacto es texto candidato hasta que el propietario lo ejecute en un destino declarado.',
   'excel.coreIsolation':
-    'Esta vía queda fuera del curso base. No añade módulos al total de 43 y ninguno de sus {count} ejercicios previstos cuenta para AMD-009.',
+    'Esta vía queda fuera del curso base. No añade módulos al total de 43. Ninguno de sus {count} ejercicios previstos cuenta para AMD-009.',
   'excel.back': 'Volver a Traducción a Excel',
   'excel.missing': 'Ese módulo de traducción aún no existe.',
   'excel.lesson.lead':
@@ -276,7 +276,7 @@ export const es: Dictionary = {
     'La columna de revisión repite la aritmética del modelo. No prueba que un destino calcule el mismo valor.',
   'excel.limits': 'Límites en esta revisión',
   'excel.limits.execution':
-    'No hay un entorno de Excel, Office Scripts ni VBA, así que la evidencia de ejecución está bloqueada.',
+    'No hay un entorno para Excel, Office Scripts ni VBA, así que la evidencia de ejecución está bloqueada.',
   'excel.limits.subset':
     'Solo se admite un factor y un desplazamiento numéricos finitos. Una entrada no admitida devuelve un diagnóstico y ningún código.',
   'excel.limits.core': 'Esta página no guarda trabajo ni cambia el progreso base.',
@@ -360,7 +360,7 @@ export const es: Dictionary = {
   'error.titleTag': 'Error de contenido',
   'error.title': 'El contenido del curso no cargó',
   'error.lead':
-    'Un archivo de lección no pasó su revisión, así que el curso se detuvo antes de mostrar una página. El problema está en el contenido, no en tu navegador.',
+    'Un archivo de lección no pasó su revisión. El curso se detuvo antes de mostrar una página. El problema está en el contenido, no en tu navegador.',
   'error.safe': 'Tu progreso está guardado en este navegador. No se borró nada.',
   'error.found': 'Problemas encontrados: {count}',
   'error.file': 'Archivo',

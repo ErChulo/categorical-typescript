@@ -39,6 +39,7 @@ export const en = {
   'curriculum.prerequisites': 'Prerequisites',
   'curriculum.none': 'None',
   'curriculum.lessons': '{count} lessons',
+  'curriculum.lessonOne': '1 lesson',
   'curriculum.authored': '{count} written',
   'curriculum.lockedHint': 'Locked until {module} is passed.',
   'curriculum.baseline': 'Baseline modules',
@@ -93,6 +94,7 @@ export const en = {
   'chapter.copy': 'Copy',
   'chapter.copied': 'Copied',
   'chapter.planned': '{count} more lessons planned',
+  'chapter.plannedOne': '1 more lesson planned',
   'chapter.complete': 'Mark lesson complete',
   'chapter.completed': 'Lesson complete',
   'chapter.back': 'Back to curriculum',
@@ -156,7 +158,7 @@ export const en = {
   'assessment.title': 'Assessment',
   'assessment.back': 'Back to the chapter',
   'assessment.lead':
-    'Five parts, 20 points each. You mark your own answer against the rubric. The engine applies the pass mark, the evidence rule and the three-variant limit.',
+    'Five parts, 20 points each. You mark your own answers against the rubric. The engine applies the pass mark, the evidence rule and the three-variant limit.',
   'assessment.draftNotice':
     'This is a practice assessment. The written lessons are drafts, and a draft cannot unlock a module (R-J14). The attempt is still graded and stored.',
   'assessment.locked': 'This module is locked. Pass {module} first.',
@@ -207,8 +209,6 @@ export const en = {
   'assessment.rubric.failure.10': 'Names a failure case but not its input or its outcome.',
   'assessment.rubric.failure.0': 'No answer, or a case that cannot fail.',
   'assessment.hints': 'Hints used',
-  'assessment.threshold':
-    'The pass mark is {threshold} of 100, and each part is worth {perPart} points. A part with no evidence cannot pass.',
   'assessment.criticalNote':
     'No critical-error catalogue exists yet, so this attempt lists none. The engine still blocks a pass when one is listed.',
   'assessment.submit': 'Submit attempt',
@@ -230,7 +230,7 @@ export const en = {
   'excel.lead':
     'An optional engineering track. Take a solution you have verified in TypeScript and translate the supported part to an Excel target.',
   'excel.optional':
-    'Optional material. It is not graded, it does not count toward course completion and it does not unlock any module.',
+    'Optional material. It is not graded. It does not count toward course completion. It does not unlock any module.',
   'excel.progress':
     '{modules} modules are planned, with at least {items} practice items. One module has a written slice in this revision.',
   'excel.modules': 'Modules',
@@ -240,7 +240,7 @@ export const en = {
   'excel.targetBlocked':
     'Excel, Office Scripts and VBA do not run in this repository. Every artifact here is candidate text until the owner runs it in a declared target.',
   'excel.coreIsolation':
-    'This track stays outside the core course. It adds no module to the core total of 43 and none of its {count} planned practice items count toward AMD-009.',
+    'This track stays outside the core course. It adds no module to the core total of 43. None of its {count} planned practice items count toward AMD-009.',
   'excel.back': 'Back to Excel Casting',
   'excel.missing': 'That casting module does not exist yet.',
   'excel.lesson.lead':
@@ -354,7 +354,7 @@ export const en = {
   'error.titleTag': 'Content error',
   'error.title': 'The course content did not load',
   'error.lead':
-    'One lesson file failed its check, so the course stopped before it showed a page. The problem is in the content, not in your browser.',
+    'One lesson file failed its check. The course stopped before it showed a page. The problem is in the content, not in your browser.',
   'error.safe': 'Your progress is stored in this browser. Nothing was deleted.',
   'error.found': 'Problems found: {count}',
   'error.file': 'File',

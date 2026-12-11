@@ -81,7 +81,9 @@ export function ChapterPage() {
     lessons.required > 0
       ? t('chapter.progress', { done: lessons.done, total: lessons.required })
       : null,
-    unwritten > 0 ? t('chapter.planned', { count: unwritten }) : null,
+    unwritten > 0
+      ? t(unwritten === 1 ? 'chapter.plannedOne' : 'chapter.planned', { count: unwritten })
+      : null,
   ].filter((line): line is string => line !== null);
 
   function keepOpen(lessonId: string) {

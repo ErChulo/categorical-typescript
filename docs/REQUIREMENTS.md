@@ -456,8 +456,8 @@ exist, and no human or separate agent reviewed them.
 |---|---|---|---|
 | R-V01 | The canonical skill is installed, versioned and named in the agent instructions | §2, G34.01 | MET: `skills/categorical-pedagogy/` holds `SKILL.md` v1.0 and six references, and `AGENTS.md` names the path and its rules |
 | R-V02 | A complete content inventory maps every learner-facing item to review evidence | §4, G34.02 | PARTIAL: `docs/editorial-inventory.json` covers the 3 lessons, the glossary, both dictionaries, the Excel slice and the captions; `check:editorial` enforces lesson coverage. 40 modules have no content |
-| R-V03 | English is concise, natural and technically precise | §3, G34.03 | PARTIAL: a same-agent prose pass covered the three lessons, with before and after pairs in the audit; no independent editor |
-| R-V04 | Spanish is idiomatic, equivalent, with equivalent assessments and feedback | §3, G34.04 | PARTIAL: the same pass covered both languages; no independent Spanish review |
+| R-V03 | English is concise, natural and technically precise | §3, G34.03 | PARTIAL: a same-agent prose pass covered all 15 learner-facing items, with before and after pairs in the audit; no independent editor |
+| R-V04 | Spanish is idiomatic, equivalent, with equivalent assessments and feedback | §3, G34.04 | PARTIAL: the same pass covered both languages of all 15 items; no independent Spanish review |
 | R-V05 | Major constructions keep engineering motivation, alternatives and demonstrable improvement | §3, G34.05 | PARTIAL: lesson 8.1 starts from the pension calculation, and lessons 1.1 and 1.2 gained a need opening; 40 modules have no content |
 | R-V06 | Prerequisite order and conceptual continuity stay valid | §3, G34.06 | PARTIAL: the schema, curriculum and content tests pass and the pass checked the lesson order; no lesson-rank check for planned concepts |
 | R-V07 | Definitions, notation, assumptions, equations and code contracts stay correct | §3, G34.07 | PARTIAL: content and provenance checks pass and no claim was added; no independent mathematical review |
@@ -466,6 +466,6 @@ exist, and no human or separate agent reviewed them.
 | R-V10 | Sources, licences and fictional-domain labels stay accurate and traceable | §3, G34.10 | PARTIAL: 16 source records and provenance checks pass, and fixtures are labelled fictional; no published domain formula exists to label |
 | R-V11 | Changed executable examples and assessment oracles pass applicable verification | §4, G34.11 | NOT VERIFIED: no compiler or oracle run covers the lesson examples |
 | R-V12 | Existing IDs, progress and optional-material status are preserved or migrated correctly | §4, G34.12 | PARTIAL: ids and answers are unchanged and progress schema 3 migrates with tests; no certificate or historical eligibility exists |
-| R-V13 | Manual editorial review leaves no unresolved material defect, with reviewer type and scope recorded | §4, G34.13 | NOT STARTED: only a same-agent second pass ran; no human or separate agent reviewed the lessons |
+| R-V13 | Manual editorial review leaves no unresolved material defect, with reviewer type and scope recorded | §4, G34.13 | NOT STARTED: only a same-agent second pass ran; no human or separate agent reviewed the 15 items |
 | R-V14 | No runtime AI dependency, paid service or unauthorized architectural change is added | §2, G34.14 | MET: no LLM, provider SDK, key or paid service exists; the skill is seven Markdown files |
 | R-V15 | All applicable G01–G33 and regression tests pass without weakened criteria | §5, G34.15 | PARTIAL: the four checks pass; G01–G33 are not all passing |
