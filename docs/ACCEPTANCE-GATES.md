@@ -272,22 +272,22 @@ requires under G18 and G30. A row is `PASS` only with a run or an inspectable ar
 
 | ID | Criterion | Evidence in this tree | Status |
 |---|---|---|---|
-| RL01 | Interactive workspaces are not unnecessarily restricted to 1,200 px | `.main-workspace` raises the shell to 112rem; a preview measurement on 2026-12-11 at 1920 px gave a 1,712 px lab. A browser test checks more than 1,200 px | PARTIAL: manual measurement and a test exist, the test has not run in CI |
-| RL02 | Instructional prose keeps a readable line length | Prose uses `--prose: 68ch`; the same measurement gave a 685 px first section at 1920 px | PARTIAL: one route measured |
-| RL03 | Every supported viewport has a functional layout | 10 Chromium smoke tests; the layout test covers 1920 and 390 only | NOT VERIFIED: no full 15-size matrix |
-| RL04 | Portrait and landscape remain usable | No orientation test | NOT VERIFIED |
-| RL05 | No unintended page-level horizontal overflow | A preview check at 1920 px and 390 px found scroll width at or below the viewport; a browser assertion covers both | PARTIAL: two widths only |
-| RL06 | Navigation does not obscure essential content | Sticky header and drawer exist; no overlap test | NOT VERIFIED |
-| RL07 | Workspace panels remain usable after resizing | No panel controls or resize test | NOT VERIFIED |
-| RL08 | Diagrams keep their semantics during layout changes | The composition SVG scales with a fixed `viewBox`; no resize test | PARTIAL |
-| RL09 | Code and learner state survive viewport changes | Editor state lives in React and IndexedDB; no resize test | PARTIAL |
-| RL10 | Animation state remains valid after resizing | Step state is pure; no resize test | PARTIAL |
-| RL11 | Touch and keyboard interactions remain functional | Keyboard controls exist; no touch emulation test | NOT VERIFIED |
-| RL12 | English and Spanish layouts remain usable without clipping | Both dictionaries exist; no clipping test | NOT VERIFIED |
-| RL13 | Dark and light themes keep accessible contrast | Both themes exist; no measured contrast (OI-010) | NOT VERIFIED |
-| RL14 | Reduced-motion alternatives remain functional | Reduced motion is implemented and has one browser test | PARTIAL: one route only |
-| RL15 | Hosted and offline layouts are equivalent | Both builds exist; no layout comparison | NOT VERIFIED |
-| RL16 | Existing regression tests pass without weaker criteria | The four checks pass | PARTIAL: no matrix run yet |
+| RL01 | Interactive workspaces are not unnecessarily restricted to 1,200 px | The preview lab measured 1,712 px at 1920 and 2560 px; a browser test checks more than 1,200 px | PARTIAL: only the preview route measures width |
+| RL02 | Instructional prose keeps a readable line length | Prose uses `--prose: 68ch`; the preview reading column measured about 685 px at 1920 px | PARTIAL: one route measured |
+| RL03 | Every supported viewport has a functional layout | `tests/e2e/responsive.spec.ts` loads nine routes at 15 sizes; all passed in Chromium on 2026-12-11 | PARTIAL: functional depth beyond overflow and navigation is not covered |
+| RL04 | Portrait and landscape remain usable | An orientation test at 820 × 1180 → 1180 × 820 keeps step 3 and its values | PARTIAL: one route; no virtual keyboard or safe-area check |
+| RL05 | No unintended page-level horizontal overflow | 15 sizes × 9 routes: page overflow at or below 1 px; the XL04 200 px overflow at portrait widths was fixed with `min-width: 0` | PASS: Chromium only |
+| RL06 | Navigation does not obscure essential content | Below 1000 px the menu button is visible; at 1000 px and above the top navigation is visible; no page overflow with the header | PARTIAL: drawer and short-height header not tested |
+| RL07 | Workspace panels remain usable after resizing | Expand, collapse, focus and restore-default controls exist; a browser test checks expand, the saved value, focus mode, Escape and the restored focus | PARTIAL: no pointer resize and no minimum panel-size enforcement |
+| RL08 | Diagrams keep their semantics during layout changes | The composition SVG keeps a fixed `viewBox`; the orientation test keeps the same values | PARTIAL: the diagram resize itself is not measured |
+| RL09 | Code and learner state survive viewport changes | Step state and values survive the orientation change | PARTIAL: editor draft and assessment state across a resize are not tested |
+| RL10 | Animation state remains valid after resizing | Step state is pure and survives the resize | PARTIAL: Play across a resize is not tested |
+| RL11 | Touch and keyboard interactions remain functional | Buttons are keyboard reachable; Escape closes focus mode; Tab and Shift+Tab stay in the dialog and focus returns on close | PARTIAL: no touch emulation and no screen-reader pass |
+| RL12 | English and Spanish layouts remain usable without clipping | English and Spanish at 1920, 1024 and 390 px in light and dark pass the overflow check | PARTIAL: not all 15 sizes; no clipped-text scan |
+| RL13 | Dark and light themes keep accessible contrast | Both themes render and pass the overflow check | NOT VERIFIED: no measured contrast (OI-010) |
+| RL14 | Reduced-motion alternatives remain functional | Reduced motion is implemented and has one preview browser test | PARTIAL: one route only |
+| RL15 | Hosted and offline layouts are equivalent | The audit used the hosted build | NOT VERIFIED: no offline comparison |
+| RL16 | Existing regression tests pass without weaker criteria | The four checks pass; 28 browser tests pass locally | PARTIAL: the new suite has not run in CI at this revision |
 
 ## G31 — Functional Excel and TypeScript casting (AMD-011)
 

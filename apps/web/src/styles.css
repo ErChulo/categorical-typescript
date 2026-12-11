@@ -1885,6 +1885,40 @@ details[open] > .lesson-summary .lesson-toggle::before {
   margin: 0.75rem 0;
   max-width: var(--prose);
 }
+.composition-panel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.25rem;
+}
+.composition-lab.is-expanded .composition-diagram {
+  max-width: 56rem;
+}
+.composition-lab.is-expanded .composition-stage {
+  grid-template-columns: minmax(0, 1.4fr) minmax(20rem, 1fr);
+}
+.composition-lab.is-focused {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  max-width: none;
+  margin: 0;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem;
+  overflow: auto;
+  background: var(--bg);
+}
+.composition-lab.is-focused .composition-diagram {
+  max-width: 64rem;
+}
+.composition-lab.is-focused .composition-controls {
+  max-width: none;
+}
+.composition-lab.is-focused .section-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg);
+}
 .composition-controls input[type='range'] {
   flex: 1 1 12rem;
   accent-color: var(--accent);
@@ -1930,6 +1964,15 @@ details[open] > .lesson-summary .lesson-toggle::before {
 .excel-columns {
   display: grid;
   gap: 2rem;
+}
+.excel-columns > * {
+  min-width: 0;
+}
+.excel-code {
+  max-width: 100%;
+}
+.excel-columns .table-scroll {
+  max-width: 100%;
 }
 @container (min-width: 900px) {
   .excel-columns {

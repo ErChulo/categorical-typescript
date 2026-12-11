@@ -13,6 +13,35 @@ import { useI18n } from '../i18n/index.tsx';
 
 type CompositionVisual = Extract<LessonVisual, { kind: 'composition' }>;
 
+/** One small layout preference. It holds no progress and no learner work. */
+const LAYOUT_KEY = 'ct.layout.v1';
+
+function readExpanded(): boolean {
+  try {
+    if (typeof localStorage === 'undefined') return false;
+    const raw = localStorage.getItem(LAYOUT_KEY);
+    if (raw === null) return false;
+    const parsed: unknown = JSON.parse(raw);
+    return (
+      typeof parsed === 'object' &&
+      parsed !== null &&
+      (parsed as { expanded?: unknown }).expanded === true
+    );
+  } catch {
+    return false;
+  }
+}
+
+function writeExpanded(expanded: boolean): void {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    if (expanded) localStorage.setItem(LAYOUT_KEY, JSON.stringify({ version: 1, expanded }));
+    else localStorage.removeItem(LAYOUT_KEY);
+  } catch {
+    // A refused write only loses the preference; the page still works.
+  }
+}
+
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
 
@@ -37,10 +66,67 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
   const { t, pick } = useI18n();
   const [state, setState] = useState<CompositionState>(() => initialState(visual.model));
   const [playing, setPlaying] = useState(false);
+  const [expanded, setExpanded] = useState<boolean>(readExpanded);
+  const [focused, setFocused] = useState(false);
   const reduced = usePrefersReducedMotion();
   const inputId = useId();
   const titleId = useId();
   const timer = useRef<number | undefined>(undefined);
+  const focusButton = useRef<HTMLButtonElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!focused) return;
+    returnFocus.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    const onKey = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') {
+        setFocused(false);
+        return;
+      }
+      if (event.key !== 'Tab' || sectionRef.current === null) return;
+
+      const nodes = sectionRef.current.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      const list = Array.from(nodes).filter((node) => node.getClientRects().length > 0);
+      if (list.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first: HTMLElement | null = list[0] ?? null;
+      const last: HTMLElement | null = list[list.length - 1] ?? null;
+      if (first === null || last === null) {
+        event.preventDefault();
+        return;
+      }
+      const active = document.activeElement;
+
+      if (!sectionRef.current.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKey);
+    focusButton.current?.focus();
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previous;
+      const target = returnFocus.current ?? focusButton.current;
+      target?.focus();
+    };
+  }, [focused]);
 
   useEffect(() => {
     if (!playing) return;
@@ -80,18 +166,67 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
         ? t('visual.traceMiddle', { a: values.a, b: shown(values.b) })
         : t('visual.traceEnd', { a: values.a, b: shown(values.b), c: shown(values.c) });
 
+  const toggleExpanded = (): void => {
+    setExpanded((current) => {
+      const next = !current;
+      writeExpanded(next);
+      return next;
+    });
+  };
+
+  const restoreLayout = (): void => {
+    setExpanded(false);
+    setFocused(false);
+    writeExpanded(false);
+  };
+
   const changeInput = (next: number): void => {
     setPlaying(false);
     setState(withInput(visual.model, next));
   };
 
   return (
-    <section className="lesson-section composition-lab" aria-labelledby={titleId}>
+    <section
+      ref={sectionRef}
+      className={`lesson-section composition-lab${expanded ? ' is-expanded' : ''}${focused ? ' is-focused' : ''}`}
+      aria-labelledby={titleId}
+      role={focused ? 'dialog' : undefined}
+      aria-modal={focused ? true : undefined}
+    >
       <div className="section-head">
         <h3 id={titleId}>{pick(visual.title)}</h3>
         <span className="section-count mono">3</span>
       </div>
       <p>{pick(visual.caption)}</p>
+
+      <div className="composition-panel-controls" role="group" aria-label={t('layout.controls')}>
+        <button
+          type="button"
+          className="button button-ghost button-small"
+          aria-pressed={expanded}
+          onClick={toggleExpanded}
+        >
+          {expanded ? t('layout.collapse') : t('layout.expand')}
+        </button>
+        <button
+          ref={focusButton}
+          type="button"
+          className="button button-ghost button-small"
+          aria-pressed={focused}
+          onClick={() => {
+            setFocused((current) => !current);
+          }}
+        >
+          {focused ? t('layout.exitFocus') : t('layout.focus')}
+        </button>
+        <button
+          type="button"
+          className="button button-ghost button-small"
+          onClick={restoreLayout}
+        >
+          {t('layout.reset')}
+        </button>
+      </div>
 
       <div className="composition-controls">
         <label htmlFor={inputId}>{t('visual.input')}</label>

@@ -35,17 +35,21 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs ten Chromium smoke tests in `tests/e2e/smoke.spec.ts`: the dashboard and
+`npm run test:e2e` runs 28 Chromium tests. `tests/e2e/responsive.spec.ts` holds the 15-size
+viewport matrix (nine routes at each size), the language and theme check at three widths, the
+orientation check and the panel-control check. The panel test also checks that Tab and Shift+Tab
+stay in focus mode, both wrap edges, and the restored focus after Escape. `tests/e2e/smoke.spec.ts` holds ten smoke tests: the dashboard and
 its seven routes, both module 01 lessons and the nine references of lesson 1.1, a failed exercise
 check, the documented answer, the language switch with a kept draft, an export/import round trip,
 the composition preview with its steps and reduced-motion controls, a check that the preview
-writes nothing to local storage, session storage or IndexedDB, the optional Excel route with the
-core count unchanged, and the wide-workspace and phone-width layout measurements. The `browser` job in
+writes nothing to local storage, session storage or IndexedDB, the optional Excel route with the core count unchanged, and the wide-workspace and phone-width layout measurements. Ten plus
+18 gives 28. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system
-libraries by default. On 2026-12-11 the ten tests also ran here (10 passed) after the Ubuntu noble
-libraries and fonts were extracted into a temporary directory; that workaround is not committed.
+libraries by default. On 2026-12-11 the 28 tests also ran here (28 passed, 1.2 minutes) after the
+Ubuntu noble libraries and fonts were extracted into a temporary directory; that workaround is not
+committed. The layout evidence is in `docs/RESPONSIVE-LAYOUT-AUDIT.md`.
 
 ## Planned, not present
 
