@@ -45,7 +45,7 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
   // The page is opened by URL because the topbar nav moves into the drawer below 1000 px.
   await page.goto('/en/sources');
   await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
-  await expect(page.locator('li.source-card')).toHaveCount(18); // 17 sources and 1 licence
+  await expect(page.locator('li.source-card')).toHaveCount(19); // 17 sources and 2 licences
   await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeVisible();
 });
 
