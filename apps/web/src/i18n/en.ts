@@ -60,6 +60,8 @@ export const en = {
   'exercise.check.unexpected': 'Line {line}: the answer has no step here.',
   'exercise.check.missing': 'Step {step} has no line.',
   'exercise.check.quote': 'Line {line}: close the quote.',
+  'exercise.check.quoted': 'Line {line}: write the command name as a plain word.',
+  'exercise.check.empty': 'Line {line}: the command name is empty.',
   'exercise.note':
     'Your code is saved on this device. The progress export includes it. The check compares your commands; it does not run them.',
   'chapter.nextLesson': 'Next lesson',

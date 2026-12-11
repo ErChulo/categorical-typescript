@@ -273,6 +273,8 @@ const exerciseGradingSchema = z
   })
   .strict()
   .superRefine((value, ctx) => {
+    /** Words of each accepted form, so one command cannot satisfy two steps. */
+    const seenForms = new Map<string, number>();
     for (const [stepIndex, step] of value.steps.entries()) {
       if (!uniqueList(step.accepts)) {
         ctx.addIssue({
@@ -295,6 +297,27 @@ const exerciseGradingSchema = z
             code: 'custom',
             path: ['steps', stepIndex, 'accepts', acceptIndex],
             message: 'An accepted answer is one command on one line.',
+          });
+        }
+
+        const command = compiled.commands[0];
+        if (command === undefined) continue;
+        if (command.firstWordQuoted) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['steps', stepIndex, 'accepts', acceptIndex],
+            message: 'Write the command name as a plain word.',
+          });
+        }
+        const key = JSON.stringify(command.words);
+        const firstStep = seenForms.get(key);
+        if (firstStep === undefined) {
+          seenForms.set(key, stepIndex);
+        } else {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['steps', stepIndex, 'accepts', acceptIndex],
+            message: `This form already belongs to step ${firstStep + 1}.`,
           });
         }
       }

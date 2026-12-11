@@ -6,6 +6,15 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- A stricter exercise check (phase 3 of the plan). The check now rejects a command name that a
+  quote, a backslash or an empty quote pair hides: `"mkdir"`, `mk\dir` and `""mkdir` used to pass
+  for `mkdir`, because quote removal made the words equal. The compiler records whether a quote or
+  an escape formed the first word, and the check reports `quoted-command` or `empty-command` for
+  it with its own message in both languages. A quoted argument still passes, so `touch "notes.txt"`
+  is the same answer as `touch notes.txt`. The content check now also rejects an accepted form
+  whose command name is quoted, and one form listed in two steps, so bad answer data cannot make a
+  wrong answer pass. Tests: 2 new compiler tests, 4 new exercise-check tests and 2 new content
+  tests. Core suites: 278. Web suites: 54.
 - A Sources list in every lesson (R-J11, R-J12, OI-020). Each lesson ends with its
   `provenance.sourceRefs`: the claim, the publisher, the document, the section, the edition, a link
   to the record in the Sources panel and the official page, then the adaptation note. An id that

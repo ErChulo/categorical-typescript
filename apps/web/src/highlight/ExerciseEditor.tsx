@@ -140,9 +140,14 @@ function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
                 .filter((finding) => finding.code !== 'match')
                 .map((finding) => (
                   <li key={`line-${finding.line}`}>
-                    {finding.code === 'mismatch'
-                      ? t('exercise.check.mismatch', { line: finding.line, step: finding.step })
-                      : t('exercise.check.unexpected', { line: finding.line })}
+                    {finding.code === 'mismatch' &&
+                      t('exercise.check.mismatch', { line: finding.line, step: finding.step })}
+                    {finding.code === 'unexpected' &&
+                      t('exercise.check.unexpected', { line: finding.line })}
+                    {finding.code === 'quoted-command' &&
+                      t('exercise.check.quoted', { line: finding.line })}
+                    {finding.code === 'empty-command' &&
+                      t('exercise.check.empty', { line: finding.line })}
                   </li>
                 ))}
               {check.missing.map((step) => (

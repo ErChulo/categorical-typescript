@@ -62,6 +62,8 @@ export const es: Dictionary = {
   'exercise.check.unexpected': 'Línea {line}: la respuesta no tiene un paso aquí.',
   'exercise.check.missing': 'El paso {step} no tiene línea.',
   'exercise.check.quote': 'Línea {line}: cierra la comilla.',
+  'exercise.check.quoted': 'Línea {line}: escribe el nombre del comando como una palabra simple.',
+  'exercise.check.empty': 'Línea {line}: el nombre del comando está vacío.',
   'exercise.note':
     'Tu código se guarda en este dispositivo. La exportación del progreso lo incluye. La comprobación compara tus comandos; no los ejecuta.',
   'chapter.nextLesson': 'Siguiente lección',

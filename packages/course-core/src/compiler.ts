@@ -35,6 +35,12 @@ export interface CompiledCommand {
   readonly line: number;
   /** The words after quote removal, in order. The first word is the command name. */
   readonly words: readonly string[];
+  /**
+   * True when a quote or a backslash formed part of the first word, as in `"mkdir"`, `mk\dir`
+   * or `""mkdir`. The exercise check rejects these: the lesson asks for the command name as a
+   * plain word, and a hidden name can look like a different command in the editor.
+   */
+  readonly firstWordQuoted: boolean;
 }
 
 export interface CompiledCommands {
@@ -45,6 +51,7 @@ export interface CompiledCommands {
 interface LineScan {
   readonly words: readonly string[];
   readonly diagnostic: CommandDiagnostic | null;
+  readonly firstWordQuoted: boolean;
 }
 
 function scanLine(source: string, line: number): LineScan {
@@ -53,6 +60,7 @@ function scanLine(source: string, line: number): LineScan {
   let started = false;
   let quote: "'" | '"' | null = null;
   let quoteColumn = 0;
+  let firstWordQuoted = false;
   let diagnostic: CommandDiagnostic | null = null;
   let index = 0;
 
@@ -94,12 +102,14 @@ function scanLine(source: string, line: number): LineScan {
     if (character === "'" || character === '"') {
       quote = character;
       quoteColumn = index + 1;
+      if (words.length === 0) firstWordQuoted = true;
       started = true;
       index += 1;
       continue;
     }
 
     if (character === '\\' && index + 1 < source.length) {
+      if (words.length === 0) firstWordQuoted = true;
       word += source[index + 1] ?? '';
       started = true;
       index += 2;
@@ -116,7 +126,7 @@ function scanLine(source: string, line: number): LineScan {
   }
   if (started) words.push(word);
 
-  return { words, diagnostic };
+  return { words, diagnostic, firstWordQuoted: words.length > 0 && firstWordQuoted };
 }
 
 /** Scan text into commands. A blank line or a comment line adds no command. */
@@ -127,7 +137,13 @@ export function compileCommands(text: string): CompiledCommands {
   text.split(/\r?\n/).forEach((source, position) => {
     const scan = scanLine(source, position + 1);
     if (scan.diagnostic !== null) diagnostics.push(scan.diagnostic);
-    if (scan.words.length > 0) commands.push({ line: position + 1, words: scan.words });
+    if (scan.words.length > 0) {
+      commands.push({
+        line: position + 1,
+        words: scan.words,
+        firstWordQuoted: scan.firstWordQuoted,
+      });
+    }
   });
 
   return { commands, diagnostics };
