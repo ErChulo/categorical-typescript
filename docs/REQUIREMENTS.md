@@ -230,7 +230,7 @@ checks read.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-O01 | A machine-readable concept registry holds the required fields for every concept | §8, G27.01 | NOT STARTED: no registry |
+| R-O01 | A machine-readable concept registry holds the required fields for every concept | §8, G27.01 | PARTIAL: the schema, validator and seven M01 concepts exist; the registry does not cover the curriculum |
 | R-O02 | Every prerequisite id exists, the mandatory graph is acyclic, and every concept follows its prerequisites | §8, G27.02 | PARTIAL: the 43-module graph is acyclic and tested; no concept graph |
 | R-O03 | Set theory and logic precede the categorical constructions that use them | §3.1, §2, G27.03 | NOT STARTED: M09 (logic) is a stub and runs after M07 and M08 |
 | R-O04 | TypeScript syntax and semantics are taught before an exercise uses them | §3.2, G27.04 | NOT STARTED |

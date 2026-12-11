@@ -8,7 +8,8 @@ Inspected on 2026-12-11 at commit `a3cb5e6`, with this documentation change in t
 
 ## Summary
 
-- No concept registry exists. The machine-readable graph covers 43 modules, not concepts.
+- A concept registry schema and its prerequisite validator now exist, with seven M01 concepts.
+  The registry does not cover the other modules yet.
 - The module graph is acyclic, has unique ids and is tested. That is the only foundation check
   that runs today.
 - M06 (values, types, sets), M09 (logic), M10 to M14 (products to universal properties), M15
@@ -25,7 +26,7 @@ Inspected on 2026-12-11 at commit `a3cb5e6`, with this documentation change in t
 
 | Subgate | Exists | Missing | Next step or blocker |
 |---|---|---|---|
-| G27.01 | Nothing | The registry, its schema and a structural check | Write `concepts.json` and a pure validator with tests |
+| G27.01 | `concepts.ts` schema and validator; `concepts.json` holds seven M01 concepts | Concepts for the other modules, and a registry-wide review | Extend `concepts.json` module by module |
 | G27.02 | `validateCurriculum` checks module ids, acyclicity and baseline coverage | A concept graph with the same checks | Registry work |
 | G27.03 | M06 and M09 are listed | Logic taught before morphisms and composition | Move M09 before M07; migrate progress |
 | G27.04 | The lesson schema requires a version and a feature list | Lessons that teach syntax before it is used | Content work in M03, M06 and M15 |

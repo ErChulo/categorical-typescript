@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { COURSE_MODULES } from '@ct/course-core';
+import { COURSE_MODULES, parseConceptRegistry, validateConceptRegistry } from '@ct/course-core';
 import manifestJson from '../../../../version.json';
 import featuresJson from '../../../../docs/typescript-features.json';
+import conceptsJson from './concepts.json';
 import { CONTENT_PROBLEMS, FEATURE_IDS, LESSONS, collectContent, getLesson } from './index.ts';
 
 const authoredLessonIds = (): string[] =>
@@ -97,5 +98,31 @@ describe('lesson content files', () => {
     (lesson.prerequisites as Record<string, unknown>).lessons = ['M01.L1'];
     const { problems } = collectContent({ './lessons/m01.l1.json': lesson }, COURSE_MODULES);
     expect(problems.some((problem) => problem.code === 'SCHEMA')).toBe(true);
+  });
+});
+
+describe('concept registry', () => {
+  const lessonOrder = COURSE_MODULES.flatMap((module) => module.lessons.map((lesson) => lesson.id));
+  const itemsByLesson = Object.fromEntries(
+    [...LESSONS].map(([id, lesson]) => [
+      id,
+      [
+        ...lesson.practice.map((item) => item.id),
+        ...(lesson.exercise ? [lesson.exercise.id] : []),
+      ],
+    ]),
+  );
+
+  it('parses against the registry schema', () => {
+    const parsed = parseConceptRegistry(conceptsJson);
+    expect(parsed.ok ? [] : parsed.errors).toEqual([]);
+  });
+
+  it('passes the prerequisite check against the authored lessons', () => {
+    const parsed = parseConceptRegistry(conceptsJson);
+    if (!parsed.ok) throw new Error('the registry must parse before the graph check runs');
+    expect(
+      validateConceptRegistry(parsed.concepts, { lessonOrder, itemsByLesson }),
+    ).toEqual([]);
   });
 });
