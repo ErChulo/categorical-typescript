@@ -15,6 +15,7 @@
 | [0011](adr/0011-syntax-highlighting-engine.md) | CodeMirror 6 for display and editing, local grammars only | Accepted |
 | [0012](adr/0012-lesson-schema-v3.md) | Lesson schema v3: an explicit language and kind on every block | Accepted |
 | [0013](adr/0013-progress-reassessment.md) | A rewritten lesson asks for reassessment, it does not silently keep a pass | Accepted |
+| [0014](adr/0014-typescript-checks-on-the-node-side.md) | TypeScript checks stay on the Node side; the `typescript:check` probe decides when to look again | Accepted |
 
 New decisions go in this folder as `NNNN-short-name.md`. A material deviation from the owner
 specification needs owner approval and a line in the decision.

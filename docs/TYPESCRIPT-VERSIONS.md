@@ -101,7 +101,8 @@ planned.
   compiled with no diagnostic and no source change.
 - `npm run typescript:check` also reports whether the installed package ships a browser compiler
   entry or a WebAssembly build. On 2026-12-11 it reported no browser entry and no `.wasm` file for
-  7.0.2, which is the evidence for OI-035.
+  7.0.2, which is the evidence for OI-035. ADR 0014 uses that output as the only trigger to reopen
+  the item.
 - No lesson contains TypeScript syntax yet, so no lesson text needed a version change.
 - TypeScript 7.1 is at release candidate (2026-12-04). It is not stable, so the registry still
   reports 7.0.2 as the latest stable release.
@@ -109,6 +110,8 @@ planned.
 ## Not built
 
 - The embedded compiler in the browser, so the three-way comparison of installed, embedded and
-  curriculum versions (G21.04) is two-way today.
+  curriculum versions (G21.04) is two-way today. ADR 0014 records why: TypeScript checks stay on
+  the Node side with the pinned compiler, and a browser compiler enters only when the
+  `typescript:check` probe finds one.
 - Playground export (G21.15).
 - A tested rollback procedure (G21.16).
