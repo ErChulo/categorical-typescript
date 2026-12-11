@@ -6,6 +6,17 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- A Playwright harness with six Chromium smoke tests (OI-031, phase 1 of the plan). `@playwright/test`
+  1.66.0 is a dev dependency at the root; it is not in any runtime bundle. The tests live in
+  `tests/e2e/smoke.spec.ts` and run with `npm run test:e2e` on port 3100, so they never collide with
+  a preview server on 3000. The six cases are: the dashboard loads with its five routes; module 01
+  shows both lessons; a wrong answer is reported with the line; the documented answer passes; the
+  language switch keeps the draft; and an exported file brings the draft back on import. Each test
+  uses a fresh context, so no draft or progress leaks between them. **The suite did not run in this
+  container:** the headless shell needs system libraries such as `libglib-2.0.so.0`, and this image
+  has none and gives no root or sudo. I checked the same six flows in the signed preview browser and
+  all behaved as the tests expect. The step is not in the four checks and not in CI yet. Core suites:
+  260. Web suites: 50.
 - A doc version check, so a gate row cannot go stale again. `npm run check:docs` reads twelve
   current-state documents and fails on a TypeScript version or a lesson schema version that
   disagrees with `version.json` and `LESSON_SCHEMA_VERSION` in `content.ts`. The forms are the pin
