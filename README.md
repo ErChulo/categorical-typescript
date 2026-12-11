@@ -14,12 +14,13 @@ routing and persistence, the curriculum graph, and lesson content as versioned J
 for every module is not written yet. Module 01 is the only authored chapter, and it is a vertical
 slice, not a finished course.
 
-Nine mandatory owner amendments are now part of the plan: AMD-001 (TypeScript version
+Ten mandatory owner amendments are now part of the plan: AMD-001 (TypeScript version
 management, gate G21), AMD-002 (source-grounded content, gate G22), AMD-003 (exercise
 classification, gate G23), AMD-004 (visual-first modeling, gate G24), AMD-005 (syntax
 highlighting, gate G25), AMD-006 (engineering motivation and instructional continuity, gate G26),
 AMD-007 (foundational completeness, gate G27), AMD-008 (dimensional analysis and semantic type
-modeling, gate G28) and AMD-009 (deliberate practice and exercise density, gate G29). See
+modeling, gate G28), AMD-009 (deliberate practice and exercise density, gate G29) and AMD-010
+(design system, interactive mathematics and purposeful animation, gate G30). See
 `docs/amendments/` and `docs/ACCEPTANCE-GATES.md`. None of these gates passes yet.
 
 ## Requirements

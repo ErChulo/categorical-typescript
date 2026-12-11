@@ -66,7 +66,7 @@ the learner's data local: no account, no LLM, no telemetry, works offline.
   typed requirements model.
 - Progress storage is IndexedDB, with a `localStorage` fallback and memory as the last resort
   (ADR 0006).
-- No gate passes. G21 to G29 are all open; see `docs/ACCEPTANCE-GATES.md`.
+- No gate passes. G21 to G30 are all open; see `docs/ACCEPTANCE-GATES.md`.
 
 ## Brand Commitments
 

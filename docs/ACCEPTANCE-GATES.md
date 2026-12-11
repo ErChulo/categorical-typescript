@@ -1,7 +1,7 @@
 # Acceptance gates
 
-Status: baseline gates G01 to G20 from SPEC-v1 §13, plus G21, G22, G23, G24, G25, G26, G27, G28
-and G29 from the owner amendments. The verbatim SPEC-v1 copy is still missing (OI-001), so G01 to G20 are
+Status: baseline gates G01 to G20 from SPEC-v1 §13, plus G21, G22, G23, G24, G25, G26, G27, G28,
+G29 and G30 from the owner amendments. The verbatim SPEC-v1 copy is still missing (OI-001), so G01 to G20 are
 not restated here. They stay in force and are tracked in `docs/REQUIREMENTS.md`.
 
 Sources:
@@ -18,6 +18,8 @@ Sources:
 - `docs/amendments/AMD-008.md` (revision 1.0) — G28, dimensional analysis and semantic type
   modeling.
 - `docs/amendments/AMD-009.md` (revision 1.0) — G29, deliberate practice and exercise density.
+- `docs/amendments/AMD-010.md` (revision 1.0) — G30, educational design, interactive mathematics
+  and purposeful animation.
 
 ## Rules for this file
 
@@ -34,7 +36,7 @@ Sources:
 - The status of a subgate is decided by its own criterion, not by the gate it belongs to. A narrow
   criterion can pass while the gate fails. For example, G21.02 asks only for an exact pin, so it is
   `PASS`; R-I02 in the register also asks that `npm ci` rebuild the tree, so it is `PARTIAL`.
-- G21, G22, G23, G24, G25, G26, G27, G28 and G29 cannot make up for a failure in any other
+- G21, G22, G23, G24, G25, G26, G27, G28, G29 and G30 cannot make up for a failure in any other
   gate.
 
 ## How G22 is read after AMD-003
@@ -233,6 +235,29 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G29.19 | Persistence, export/import, migration, offline and restricted environments pass | Progress export/import and the offline build pass; execution is blocked (OI-006, OI-035) | PARTIAL |
 | G29.20 | The manual audit and duplicate adjudication leave no known material defect | No audit or duplicate register exists | NOT VERIFIED |
 | G29.21 | All gates G01–G28 and regression tests pass without weakened criteria | The four checks pass; G01–G28 are not all passing | NOT VERIFIED |
+
+## G30 — Educational design, interactive mathematics and animation (AMD-010)
+
+| Subgate | Criterion | Evidence in this tree | Status |
+|---|---|---|---|
+| G30.01 | Design tokens and reusable lesson and workbench components exist without breaking the workflow | Both themes, the lesson shell and the workbench exist; no motion component, reference panel or state-token set | PARTIAL |
+| G30.02 | Both themes and languages pass layout, contrast, focus and keyboard review | Both themes and both dictionaries exist; no measured contrast, focus or keyboard review | PARTIAL |
+| G30.03 | Diagrams, equations and code share semantic ids and show invalid states | The diagram IR gives objects and arrows stable ids; no renderer and no invalid-state view | PARTIAL |
+| G30.04 | Interactive animation uses verified states and does not change the mathematics | No animation exists | NOT VERIFIED |
+| G30.05 | Playback, stepping, reset, speed and reduced-motion controls work | No player exists | NOT VERIFIED |
+| G30.06 | String-diagram motion keeps the monoidal rules and passes negative fixtures | The IR has negative fixtures; no animation | NOT VERIFIED |
+| G30.07 | At least 12 reviewed microvideos link to lessons and practice | No media folder, manifest or clip exists | NOT VERIFIED |
+| G30.08 | Every clip has correct mathematics, prerequisite order, readable frames and a stated purpose | No clip exists | NOT VERIFIED |
+| G30.09 | Every clip has static steps and a bilingual explanation | No clip exists | NOT VERIFIED |
+| G30.10 | The media manifest validates ids, paths, hashes, sizes, license and render metadata | No manifest exists | NOT VERIFIED |
+| G30.11 | A clean local render and the media validation command both run | No Manim toolchain, render script or media file exists | NOT VERIFIED |
+| G30.12 | The hosted build plays real clips on demand, with no third-party runtime | No clip is in the build | NOT VERIFIED |
+| G30.13 | The offline single file keeps equivalent instruction without network, Workers or WASM | The single-file build exists; no media or static steps | NOT VERIFIED |
+| G30.14 | Asset-size and performance budgets are measured, and regressions are repaired | No media budget is measured | NOT VERIFIED |
+| G30.15 | The three local skills are written and used, with recorded evidence | No `skills/` directory exists | NOT VERIFIED |
+| G30.16 | No Remotion, paid dependency, paid service or unapproved spend; licenses reviewed | No Remotion and no paid dependency or service exists; no license inventory exists | PARTIAL |
+| G30.17 | Visual regression and manual pedagogical review leave no unresolved defect | No visual test or review exists | NOT VERIFIED |
+| G30.18 | All gates G01–G29 and regression tests pass without weakened criteria | The four checks pass; G01–G29 are not all passing | NOT VERIFIED |
 
 ## What this means for content
 

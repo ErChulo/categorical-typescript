@@ -14,7 +14,7 @@ owner approval and an ADR.
 1. Run `git status` and `git log --oneline -5`.
 2. Read `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, the ADRs and `docs/ACCEPTANCE-GATES.md`.
 3. Read `docs/OPEN-ITEMS.md`. Do not start an item that is blocked.
-4. Read the amendments in `docs/amendments/`. AMD-001 to AMD-009 take precedence over SPEC-v1
+4. Read the amendments in `docs/amendments/`. AMD-001 to AMD-010 take precedence over SPEC-v1
    where they conflict.
 
 ## Rules

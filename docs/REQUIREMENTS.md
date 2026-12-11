@@ -9,9 +9,9 @@ Each requirement below has a stable ID, a spec section, a check and a status. St
 Amendments take precedence over SPEC-v1 where they conflict: AMD-001 (revision 1.1, gate G21),
 AMD-002 (revision 1.0, gate G22), AMD-003 (revision 1.0, gate G23), AMD-004 (revision 1.0, gate
 G24), AMD-005 (revision 1.0, gate G25), AMD-006 (revision 1.0, gate G26), AMD-007 (revision
-1.0, gate G27), AMD-008 (revision 1.0, gate G28) and AMD-009 (revision 1.0, gate G29), all in
-`docs/amendments/`. Sections I, J, K, L, M, N, O, P and Q below track them. Gate evidence is in
-`docs/ACCEPTANCE-GATES.md`.
+1.0, gate G27), AMD-008 (revision 1.0, gate G28), AMD-009 (revision 1.0, gate G29) and AMD-010
+(revision 1.0, gate G30), all in `docs/amendments/`. Sections I, J, K, L, M, N, O, P, Q and R
+below track them. Gate evidence is in `docs/ACCEPTANCE-GATES.md`.
 
 ## A. Product and scope
 
@@ -305,3 +305,29 @@ runtime, and it does not force the learner to finish every item.
 | R-Q19 | Persistence, export/import, migration, offline use and the restricted environments pass | §8, G29.19 | PARTIAL: progress export/import and the offline build pass; execution is blocked (OI-006, OI-035) |
 | R-Q20 | A manual instructional audit and duplicate adjudication leave no known material defect | §9, G29.20 | NOT STARTED |
 | R-Q21 | All gates G01–G28 and the regression tests pass without weakened criteria | §10, G29.21 | PARTIAL: the four checks pass; G01–G28 are not all passing |
+
+## R. Educational design, interactive mathematics and animation (AMD-010, gate G30)
+
+Source: `docs/amendments/AMD-010.md`. Motion is a tool for a stated fact, not decoration. The
+cheapest adequate representation wins: static SVG first, then interactive SVG, then a short clip.
+
+| ID | Requirement | Spec | Status |
+|---|---|---|---|
+| R-R01 | Design tokens and reusable lesson and workbench components exist without breaking the current workflow | §2, G30.01 | PARTIAL: both themes, the lesson shell and the workbench exist; no motion component, reference panel or state-token set |
+| R-R02 | Both themes and languages pass layout, contrast, focus and keyboard review at the supported widths | §2, G30.02 | PARTIAL: both themes and both dictionaries exist; no measured contrast, focus or keyboard review |
+| R-R03 | Diagrams, equations and code share semantic ids and show invalid states as invalid | §2, G30.03 | PARTIAL: the diagram IR gives objects and arrows stable ids; no renderer and no invalid-state view |
+| R-R04 | Interactive animation consumes verified semantic states, and motion never changes the mathematics | §3, §4, G30.04 | NOT STARTED |
+| R-R05 | Playback, step, reset, speed and reduced-motion controls work, with a textual trace | §4, G30.05 | NOT STARTED |
+| R-R06 | String-diagram motion keeps the declared monoidal rules and passes negative fixtures | §2, G30.06 | NOT STARTED: the IR has negative fixtures; no animation |
+| R-R07 | At least 12 reviewed microvideos match the inventory and link to a lesson and an active practice task | §5.1, G30.07 | NOT STARTED |
+| R-R08 | Each clip has correct mathematics, prerequisite order, readable frames and a stated purpose | §3, §5, G30.08 | NOT STARTED |
+| R-R09 | Each clip has equivalent static steps and a bilingual explanation | §5, G30.09 | NOT STARTED |
+| R-R10 | The media manifest validates ids, paths, hashes, sizes, languages, license and render metadata | §6, G30.10 | NOT STARTED |
+| R-R11 | A clean local render and the media validation command both run | §6, G30.11 | NOT STARTED: no toolchain or media folder |
+| R-R12 | The hosted build plays real clips on demand, with local assets and no third-party runtime | §7, G30.12 | NOT STARTED |
+| R-R13 | The offline single file keeps equivalent instruction without network, Workers or WASM | §7, G30.13 | NOT STARTED: the single-file build exists; no media or static steps |
+| R-R14 | Asset-size and performance budgets are measured, and material regressions are repaired | §7, G30.14 | NOT STARTED |
+| R-R15 | The three local skills are written and used, with recorded review evidence | §8, G30.15 | NOT STARTED |
+| R-R16 | No Remotion, paid dependency, paid service or unapproved spend; licenses are reviewed | §1, §4, §5, G30.16 | PARTIAL: no Remotion and no paid dependency or service exists; no license inventory yet |
+| R-R17 | Visual regression and manual pedagogical review leave no unresolved mandatory defect | §6, G30.17 | NOT STARTED |
+| R-R18 | All gates G01–G29 and the regression tests pass without weakened criteria | §9, G30.18 | PARTIAL: the four checks pass; G01–G29 are not all passing |
