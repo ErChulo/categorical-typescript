@@ -8,9 +8,10 @@ Each requirement below has a stable ID, a spec section, a check and a status. St
 
 Amendments take precedence over SPEC-v1 where they conflict: AMD-001 (revision 1.1, gate G21),
 AMD-002 (revision 1.0, gate G22), AMD-003 (revision 1.0, gate G23), AMD-004 (revision 1.0, gate
-G24), AMD-005 (revision 1.0, gate G25), AMD-006 (revision 1.0, gate G26) and AMD-007 (revision
-1.0, gate G27), all in `docs/amendments/`. Sections I, J, K, L, M, N and O below track them. Gate
-evidence is in `docs/ACCEPTANCE-GATES.md`.
+G24), AMD-005 (revision 1.0, gate G25), AMD-006 (revision 1.0, gate G26), AMD-007 (revision
+1.0, gate G27), AMD-008 (revision 1.0, gate G28) and AMD-009 (revision 1.0, gate G29), all in
+`docs/amendments/`. Sections I, J, K, L, M, N, O, P and Q below track them. Gate evidence is in
+`docs/ACCEPTANCE-GATES.md`.
 
 ## A. Product and scope
 
@@ -250,3 +251,57 @@ checks read.
 | R-O19 | A curriculum-wide manual foundational audit finds no unresolved defect | §9, G27.19 | NOT STARTED |
 | R-O20 | An expansion preserves advanced material, existing progress and the seven domains | §9, G27.20 | NOT STARTED: no expansion has been made |
 | R-O21 | All gates G01–G26 and the regression tests pass without weakened criteria | §11, G27.21 | PARTIAL: the four checks pass; G01–G26 are not all passing |
+
+## P. Dimensional analysis and semantic type modeling (AMD-008, gate G28)
+
+Source: `docs/amendments/AMD-008.md`. Dimensional analysis is the intuitive bridge, not a proof of
+type theory. The formal distinctions come after the analogy.
+
+| ID | Requirement | Spec | Status |
+|---|---|---|---|
+| R-P01 | Informal dimensional reasoning appears early, before the formal constructions that depend on it, with no unexplained syntax | §2, G28.01 | NOT STARTED |
+| R-P02 | Magnitude, unit, physical dimension and semantic role are explained as distinct ideas | §3, G28.02 | NOT STARTED |
+| R-P03 | Dimensional operations, unit conversions and their limits are mathematically correct | §3, G28.03 | NOT STARTED |
+| R-P04 | Lessons state the limits of the analogy between dimensions and types | §1, §4, G28.04 | NOT STARTED |
+| R-P05 | Product input types, numerical multiplication, function contracts and composition are kept apart | §4, G28.05 | NOT STARTED |
+| R-P06 | Numeric aliases, tagged records and advanced representations appear in prerequisite order, and their real guarantees are tested | §5, G28.06 | NOT STARTED |
+| R-P07 | Incompatible dimensions and incompatible semantic roles have positive and negative fixtures | §8, G28.07 | NOT STARTED |
+| R-P08 | Unit conversions, affine conversions where taught and round-trip equality assumptions are verified | §3, §4, G28.08 | NOT STARTED |
+| R-P09 | The pension example states its payment-frequency convention and its liability is checked against an independent cash flow | §6, G28.09 | NOT STARTED |
+| R-P10 | Same-unit quantities with different business meanings stay distinct, and a missing quantity is never a zero | §5.4, §6, G28.10 | NOT STARTED |
+| R-P11 | Every approved domain has a complete, traceable compatibility exercise | §7, G28.11 | NOT STARTED |
+| R-P12 | Runtime validation rejects invalid external input and shows the limits of static typing | §8, G28.12 | NOT STARTED: no compiler or run in the page (OI-006, OI-035) |
+| R-P13 | A dimensionally consistent, well-typed but incorrect formula is caught by independent verification | §8, G28.13 | NOT STARTED |
+| R-P14 | Dimension algebra is not confused with type algebra, products, or the empty and unit types | §4, G28.14 | NOT STARTED |
+| R-P15 | Concept registry, prerequisite graph, source provenance and bilingual assessments are updated for the dimensional concepts | §9, G28.15 | PARTIAL: the 43-module graph, both dictionaries and the provenance checks exist; no dimensional concept or assessment |
+| R-P16 | Applied projects compile, execute, pass tests, persist, export/import and reopen | §8, G28.16 | NOT STARTED: the progress file persists; no project or execution |
+| R-P17 | All gates G01–G27 and the regression tests pass without weakened criteria | §9, G28.17 | PARTIAL: the four checks pass; G01–G27 are not all passing |
+
+## Q. Deliberate practice and exercise density (AMD-009, gate G29)
+
+Source: `docs/amendments/AMD-009.md`. The bank is authored and verified. It is not generated at
+runtime, and it does not force the learner to finish every item.
+
+| ID | Requirement | Spec | Status |
+|---|---|---|---|
+| R-Q01 | At least 1,025 distinct verified exercises exist: 580 TypeScript mechanics and 445 mathematical, categorical and applied | §2, G29.01 | NOT STARTED: two lessons carry a small practice set; no verified bank |
+| R-Q02 | Every TS01–TS20 and MA01–MA07 minimum is met without double counting | §2, G29.02 | NOT STARTED |
+| R-Q03 | Every required concept has practice and assessment, and major constructions cover the applicable levels | §3, §4, G29.03 | NOT STARTED |
+| R-Q04 | Primary group, classification, prerequisite and difficulty metadata are complete and valid | §3, §7, G29.04 | NOT STARTED |
+| R-Q05 | Each bank has at least 5% per level, 40% at L3–L6, and the mathematical bank has 25% at L5–L6 | §4, G29.05 | NOT STARTED |
+| R-Q06 | Translations, parameter-only variants, trivial fragments and duplicates do not inflate counts | §3, G29.06 | NOT STARTED |
+| R-Q07 | TypeScript mechanics come from official sources and pass pinned-compiler checks | §2.1, G29.07 | NOT STARTED |
+| R-Q08 | Imperative, functional and advanced language features have real practice, and compile-time questions differ from runtime questions | §2.1, §5, G29.08 | NOT STARTED |
+| R-Q09 | Each of the seven domains has at least 10 MA06 and 5 MA07 exercises | §3, G29.09 | NOT STARTED |
+| R-Q10 | Every counted MA06 and MA07 task follows S01–S08 and ships executable, recoverable reference artifacts | §2.2, G29.10 | NOT STARTED |
+| R-Q11 | Foundational exercises assess type algebra, 0 and 1, Option, discriminants, payloads and lifting | §6.2, G29.11 | NOT STARTED |
+| R-Q12 | Dimensional exercises assess expressions and equations, with counterexamples and stated conventions | §6.3, G29.12 | NOT STARTED |
+| R-Q13 | Value equality, type isomorphism, assignability, morphism equality and diagram commutativity are distinguished and assessed | §6.4, G29.13 | NOT STARTED |
+| R-Q14 | Reference solutions, expected compiler failures, runtime outcomes and numeric fixtures pass their checks | §7, G29.14 | NOT STARTED |
+| R-Q15 | Grading accepts supported alternatives and reports an indeterminate result honestly | §7, G29.15 | PARTIAL: the exercise check accepts listed alternatives; the written assessment is self-marked and has no indeterminate result |
+| R-Q16 | Extra practice, hints, independent attempts and cumulative review work under the existing mastery rules | §4, §8, G29.16 | PARTIAL: attempt history and a three-attempt limit exist; no bank, hint sequence or review schedule |
+| R-Q17 | Prerequisite gates stop an exercise from using an unintroduced concept or syntax | §4, G29.17 | PARTIAL: module-level prerequisite tests only |
+| R-Q18 | English and Spanish prompts, feedback, solutions and grading have semantic parity | §3, §7, G29.18 | PARTIAL: both dictionaries and both shell lessons; no exercise bank |
+| R-Q19 | Persistence, export/import, migration, offline use and the restricted environments pass | §8, G29.19 | PARTIAL: progress export/import and the offline build pass; execution is blocked (OI-006, OI-035) |
+| R-Q20 | A manual instructional audit and duplicate adjudication leave no known material defect | §9, G29.20 | NOT STARTED |
+| R-Q21 | All gates G01–G28 and the regression tests pass without weakened criteria | §10, G29.21 | PARTIAL: the four checks pass; G01–G28 are not all passing |

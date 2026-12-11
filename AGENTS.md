@@ -14,7 +14,7 @@ owner approval and an ADR.
 1. Run `git status` and `git log --oneline -5`.
 2. Read `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, the ADRs and `docs/ACCEPTANCE-GATES.md`.
 3. Read `docs/OPEN-ITEMS.md`. Do not start an item that is blocked.
-4. Read the amendments in `docs/amendments/`. AMD-001 to AMD-007 take precedence over SPEC-v1
+4. Read the amendments in `docs/amendments/`. AMD-001 to AMD-009 take precedence over SPEC-v1
    where they conflict.
 
 ## Rules
@@ -27,8 +27,9 @@ owner approval and an ADR.
 - Every code example in content must compile under the declared TypeScript configuration.
 - Do not claim a command ran if you did not run it. Label simulated terminal output.
 - Do not weaken a test to get a green result. Record corrections with an independent derivation.
-- Do not write new lesson content until the provenance pipeline exists (OI-014). AMD-002 requires a
-  source record before the content, not a citation after it.
+- Give every new claim a manifest source record and a stored snapshot before you write the text
+  (AMD-002). The two existing lessons are pending drafts with references. Do not mark a lesson
+  published until `npm run validate:provenance` passes.
 - Do not push, merge, publish or deploy without owner authorization.
 
 ## Checks before you report

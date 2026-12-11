@@ -1,7 +1,7 @@
 # Acceptance gates
 
-Status: baseline gates G01 to G20 from SPEC-v1 §13, plus G21, G22, G23, G24, G25, G26 and G27
-from the owner amendments. The verbatim SPEC-v1 copy is still missing (OI-001), so G01 to G20 are
+Status: baseline gates G01 to G20 from SPEC-v1 §13, plus G21, G22, G23, G24, G25, G26, G27, G28
+and G29 from the owner amendments. The verbatim SPEC-v1 copy is still missing (OI-001), so G01 to G20 are
 not restated here. They stay in force and are tracked in `docs/REQUIREMENTS.md`.
 
 Sources:
@@ -15,6 +15,9 @@ Sources:
   continuity.
 - `docs/amendments/AMD-007.md` (revision 1.0) — G27, foundational completeness and conceptual
   traceability.
+- `docs/amendments/AMD-008.md` (revision 1.0) — G28, dimensional analysis and semantic type
+  modeling.
+- `docs/amendments/AMD-009.md` (revision 1.0) — G29, deliberate practice and exercise density.
 
 ## Rules for this file
 
@@ -31,7 +34,8 @@ Sources:
 - The status of a subgate is decided by its own criterion, not by the gate it belongs to. A narrow
   criterion can pass while the gate fails. For example, G21.02 asks only for an exact pin, so it is
   `PASS`; R-I02 in the register also asks that `npm ci` rebuild the tree, so it is `PARTIAL`.
-- G21, G22, G23, G24, G25, G26 and G27 cannot make up for a failure in any other gate.
+- G21, G22, G23, G24, G25, G26, G27, G28 and G29 cannot make up for a failure in any other
+  gate.
 
 ## How G22 is read after AMD-003
 
@@ -181,6 +185,54 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G27.19 | A curriculum-wide manual audit finds no unresolved material foundational defect | No audit exists | NOT VERIFIED |
 | G27.20 | Curriculum expansions preserve advanced material, progress and the seven domains | No expansion or migration has been made | NOT VERIFIED |
 | G27.21 | All gates G01–G26 and the regression tests pass without weakened criteria | G01–G26 are not all passing | NOT VERIFIED |
+
+## G28 — Dimensional analysis and semantic type modeling (AMD-008)
+
+| Subgate | Criterion | Evidence in this tree | Status |
+|---|---|---|---|
+| G28.01 | Informal dimensional reasoning comes before the formal constructions that depend on it, with no unexplained syntax | No lesson covers quantities or units | NOT VERIFIED |
+| G28.02 | Quantity, magnitude, unit, dimension and semantic role are distinguished | No lesson covers the distinction | NOT VERIFIED |
+| G28.03 | Dimensional operations, conversion rules and their limits are correct | No lesson covers them | NOT VERIFIED |
+| G28.04 | The analogy between dimensions and types states its limits | No lesson covers the analogy | NOT VERIFIED |
+| G28.05 | Product input types, numerical multiplication, contracts and composition are distinguished | No lesson covers the derivation | NOT VERIFIED |
+| G28.06 | Aliases, tagged records and advanced representations follow prerequisite order, and their guarantees are tested | No representation lesson or test exists | NOT VERIFIED |
+| G28.07 | Incompatible dimensions and roles have positive and negative fixtures | No fixture exists | NOT VERIFIED |
+| G28.08 | Unit and affine conversions and round-trip assumptions are verified | No conversion or test exists | NOT VERIFIED |
+| G28.09 | The pension example states its frequency convention and an independent liability check | No pension case study exists | NOT VERIFIED |
+| G28.10 | Same-unit, different-meaning quantities and missing versus zero stay distinct | No such lesson or fixture exists | NOT VERIFIED |
+| G28.11 | All seven domains have complete compatibility exercises | No domain exercise exists | NOT VERIFIED |
+| G28.12 | Runtime validation rejects invalid external input and shows the limits of static typing | No compiler or run exists in the page (OI-006, OI-035) | NOT VERIFIED |
+| G28.13 | A consistent, well-typed but incorrect formula is caught by independent verification | No such fixture exists | NOT VERIFIED |
+| G28.14 | Dimension algebra is not confused with type algebra, products or 0 and 1 | No lesson covers dimension algebra | NOT VERIFIED |
+| G28.15 | Concept registry, prerequisite graph, source provenance and bilingual assessments are updated | The module graph, both dictionaries and the provenance checks exist; no concept registry and no dimensional assessment | PARTIAL |
+| G28.16 | Applied projects compile, execute, pass tests, persist, export/import and reopen | No project store or execution exists | NOT VERIFIED |
+| G28.17 | All gates G01–G27 and regression tests pass without weakened criteria | The four checks pass; G01–G27 are not all passing | NOT VERIFIED |
+
+## G29 — Deliberate practice and exercise density (AMD-009)
+
+| Subgate | Criterion | Evidence in this tree | Status |
+|---|---|---|---|
+| G29.01 | At least 1,025 verified exercises exist, 580 mechanics and 445 mathematical/categorical/applied | Two lessons carry a small practice set and one checked exercise; no verified bank | NOT VERIFIED |
+| G29.02 | Every TS01–TS20 and MA01–MA07 minimum passes without double counting | No bank or counting report exists | NOT VERIFIED |
+| G29.03 | Every required concept has practice and assessment; major constructions cover the levels | No concept registry and no bank | NOT VERIFIED |
+| G29.04 | Group, classification, prerequisite and difficulty metadata are complete and valid | No exercise metadata schema exists | NOT VERIFIED |
+| G29.05 | The difficulty distribution meets Section 4 | No distribution report exists | NOT VERIFIED |
+| G29.06 | Translations, variants, fragments and duplicates do not inflate counts | No duplicate check exists | NOT VERIFIED |
+| G29.07 | Mechanics exercises come from official sources and pass pinned-compiler checks | No mechanics exercise has a source record or compiler evidence | NOT VERIFIED |
+| G29.08 | Imperative, functional and advanced features have real practice, and compile-time differs from runtime | No mechanics bank exists | NOT VERIFIED |
+| G29.09 | The seven domains meet the MA06 and MA07 minima | No domain exercise exists | NOT VERIFIED |
+| G29.10 | Counted MA06 and MA07 tasks follow S01–S08 with executable, recoverable artifacts | No complete exercise exists | NOT VERIFIED |
+| G29.11 | Foundational exercises assess type algebra, 0 and 1, Option, payloads and lifting | No foundational exercise exists | NOT VERIFIED |
+| G29.12 | Dimensional exercises assess expressions and equations with counterexamples | No dimensional exercise exists | NOT VERIFIED |
+| G29.13 | The five equality and compatibility relations are distinguished and assessed | No such exercise exists | NOT VERIFIED |
+| G29.14 | Reference solutions, expected failures and numeric fixtures pass their checks | No bank, solution set or fixture set exists | NOT VERIFIED |
+| G29.15 | Grading accepts alternatives and reports an indeterminate result honestly | The exercise check accepts listed alternatives; the written assessment is self-marked and has no indeterminate result | PARTIAL |
+| G29.16 | Extra practice, hints, independent attempts and cumulative review work under the mastery rules | Attempt history and a three-attempt limit exist; no bank, hint sequence or review schedule | PARTIAL |
+| G29.17 | Prerequisite gates stop unintroduced concepts and syntax | Module-level prerequisite tests only | PARTIAL |
+| G29.18 | English and Spanish prompts, feedback, solutions and grading have parity | Both dictionaries and both shell lessons; no exercise bank | PARTIAL |
+| G29.19 | Persistence, export/import, migration, offline and restricted environments pass | Progress export/import and the offline build pass; execution is blocked (OI-006, OI-035) | PARTIAL |
+| G29.20 | The manual audit and duplicate adjudication leave no known material defect | No audit or duplicate register exists | NOT VERIFIED |
+| G29.21 | All gates G01–G28 and regression tests pass without weakened criteria | The four checks pass; G01–G28 are not all passing | NOT VERIFIED |
 
 ## What this means for content
 

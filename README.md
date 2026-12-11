@@ -14,12 +14,13 @@ routing and persistence, the curriculum graph, and lesson content as versioned J
 for every module is not written yet. Module 01 is the only authored chapter, and it is a vertical
 slice, not a finished course.
 
-Seven mandatory owner amendments are now part of the plan: AMD-001 (TypeScript version
+Nine mandatory owner amendments are now part of the plan: AMD-001 (TypeScript version
 management, gate G21), AMD-002 (source-grounded content, gate G22), AMD-003 (exercise
 classification, gate G23), AMD-004 (visual-first modeling, gate G24), AMD-005 (syntax
-highlighting, gate G25), AMD-006 (engineering motivation and instructional continuity, gate G26)
-and AMD-007 (foundational completeness, gate G27). See `docs/amendments/` and
-`docs/ACCEPTANCE-GATES.md`. None of these gates passes yet.
+highlighting, gate G25), AMD-006 (engineering motivation and instructional continuity, gate G26),
+AMD-007 (foundational completeness, gate G27), AMD-008 (dimensional analysis and semantic type
+modeling, gate G28) and AMD-009 (deliberate practice and exercise density, gate G29). See
+`docs/amendments/` and `docs/ACCEPTANCE-GATES.md`. None of these gates passes yet.
 
 ## Requirements
 
@@ -87,6 +88,6 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
 - The assessment screen grades and stores practice attempts, but no module can pass while every
   published item is a draft (R-J14). The TypeScript laboratory and the five later workbench stages
   do not exist yet.
-- Module 01 has two authored lessons (1.1 and 1.2). Lessons 1.3 to 1.6 are listed and marked as not authored. Lesson 1.3 is on hold until the provenance pipeline exists (OI-014).
-- Published lessons carry no source references yet. AMD-002 requires them, so the existing two lessons need backfill before more content is written.
+- Module 01 has two authored lessons (1.1 and 1.2). Lessons 1.3 to 1.6 are listed and marked as not authored. Lesson 1.3 and later content stay on hold (OI-014) because AMD-002 needs a source record before the text.
+- Both lessons are pending drafts with 19 source references. The provenance pipeline exists: `npm run validate:provenance` runs before every build, the monitor job re-checks the snapshots, and the Sources panel lists each reference in both languages.
 - All domain content is fictional. This is an educational product, not a certified actuarial system.

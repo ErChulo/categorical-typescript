@@ -36,6 +36,8 @@ const CURRENT_STATE_DOCS = [
   'docs/AMD-005-GAP.md',
   'docs/AMD-006-GAP.md',
   'docs/AMD-007-GAP.md',
+  'docs/AMD-008-GAP.md',
+  'docs/AMD-009-GAP.md',
   'docs/ARCHITECTURE.md',
   'docs/CONTENT-SCHEMA.md',
   'docs/ENVIRONMENT-MATRIX.md',
