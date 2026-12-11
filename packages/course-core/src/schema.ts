@@ -4,6 +4,10 @@
  *
  * Schema version 2 adds the attempt history per module. A stored or imported version 1 file
  * migrates on read: every module gains an empty `attempts` list and nothing else changes.
+ *
+ * Schema version 3 adds course runs with their seeds, chapter cycles, run attempts with their
+ * assignment snapshots, and capstone passes (AMD-012, AMD-013). A version 1 or version 2 file
+ * migrates on read with empty run records, so older progress still loads.
  */
 
 import { z } from 'zod';
@@ -12,9 +16,18 @@ import {
   MAX_CRITICAL_ERROR_LENGTH,
   MAX_EVIDENCE_LENGTH,
 } from './grading.ts';
+import {
+  courseRunSchema,
+  chapterCycleSchema,
+  runAttemptSchema,
+  MAX_RUNS,
+  MAX_CYCLES,
+  MAX_RUN_ATTEMPTS,
+} from './courseRun.ts';
+import { CAPSTONE_EVIDENCE_MAX } from './completion.ts';
 import { PROGRESS_SCHEMA_VERSION, type ProgressRecord } from './progress.ts';
 
-export const MAX_IMPORT_BYTES = 256_000;
+export const MAX_IMPORT_BYTES = 1_000_000;
 /** The engine allows three attempts, so a record with a fourth is not a record this app writes. */
 export const MAX_ATTEMPTS_PER_MODULE = MAX_ATTEMPTS;
 
@@ -57,9 +70,37 @@ const moduleProgressSchema = z
   })
   .strict();
 
+const capstoneProgressSchema = z
+  .object({
+    passedAt: z.string().min(1).max(40),
+    evidence: z.string().min(1).max(CAPSTONE_EVIDENCE_MAX),
+  })
+  .strict();
+
+const runRecordShape = {
+  activeRunId: z.string().min(1).max(32).nullable(),
+  runs: z.array(courseRunSchema).max(MAX_RUNS),
+  chapterCycles: z.array(chapterCycleSchema).max(MAX_CYCLES),
+  runAttempts: z.array(runAttemptSchema).max(MAX_RUN_ATTEMPTS),
+  capstones: z.record(z.string().regex(/^[A-Z]\d{2}$/), capstoneProgressSchema),
+} as const;
+
 export const progressRecordSchema = z
   .object({
     schemaVersion: z.literal(PROGRESS_SCHEMA_VERSION),
+    courseRevision: z.string().min(1).max(32),
+    language: z.enum(['en', 'es']),
+    theme: z.enum(['dark', 'light']),
+    modules: z.record(z.string().min(1).max(16), moduleProgressSchema),
+    ...runRecordShape,
+    createdAt: z.string().min(1).max(40),
+    updatedAt: z.string().min(1).max(40),
+  })
+  .strict();
+
+const versionTwoRecordSchema = z
+  .object({
+    schemaVersion: z.literal(2),
     courseRevision: z.string().min(1).max(32),
     language: z.enum(['en', 'es']),
     theme: z.enum(['dark', 'light']),
@@ -104,9 +145,17 @@ function readVersion(raw: unknown): unknown {
   return (raw as { schemaVersion?: unknown }).schemaVersion;
 }
 
+/** Fields a record from before version 3 did not have. */
+function emptyRunRecord(): Pick<
+  ProgressRecord,
+  'activeRunId' | 'runs' | 'chapterCycles' | 'runAttempts' | 'capstones'
+> {
+  return { activeRunId: null, runs: [], chapterCycles: [], runAttempts: [], capstones: {} };
+}
+
 export function parseProgressText(text: string): ParseResult {
   if (text.length > MAX_IMPORT_BYTES) {
-    return { ok: false, error: 'File is too large. The limit is 256 kB.' };
+    return { ok: false, error: 'File is too large. The limit is 1 MB.' };
   }
 
   let raw: unknown;
@@ -116,7 +165,9 @@ export function parseProgressText(text: string): ParseResult {
     return { ok: false, error: 'File is not valid JSON.' };
   }
 
-  if (readVersion(raw) === 1) {
+  const version = readVersion(raw);
+
+  if (version === 1) {
     const parsed = versionOneRecordSchema.safeParse(raw);
     if (!parsed.success) return rejected(parsed.error);
 
@@ -126,7 +177,25 @@ export function parseProgressText(text: string): ParseResult {
     }
     return {
       ok: true,
-      record: { ...parsed.data, schemaVersion: PROGRESS_SCHEMA_VERSION, modules },
+      record: {
+        ...parsed.data,
+        schemaVersion: PROGRESS_SCHEMA_VERSION,
+        modules,
+        ...emptyRunRecord(),
+      },
+    };
+  }
+
+  if (version === 2) {
+    const parsed = versionTwoRecordSchema.safeParse(raw);
+    if (!parsed.success) return rejected(parsed.error);
+    return {
+      ok: true,
+      record: {
+        ...parsed.data,
+        schemaVersion: PROGRESS_SCHEMA_VERSION,
+        ...emptyRunRecord(),
+      },
     };
   }
 

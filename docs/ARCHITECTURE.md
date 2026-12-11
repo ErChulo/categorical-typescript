@@ -81,6 +81,15 @@ with a visible warning. The first load copies a record left by the `localStorage
 IndexedDB. The record loads before the first save, writes are serialized, and every write mirrors
 the JSON into the old key for the two readers that run before React. See ADR 0006.
 
+Schema 3 adds course runs, chapter cycles, run attempts with their assignment snapshots, and
+capstone passes (AMD-012, AMD-013). The import limit is 1,000,000 characters. The same text goes
+into the `localStorage` mirror, which shares a fixed budget: browsers allow 5 MiB of local storage
+per origin (MDN), and a measured Chromium build accepted 5,242,880 UTF-16 code units in keys and
+values together. The limit is therefore under a quarter of that budget. A full course run (43
+modules with three graded attempts each and 20-item assignments) measured 533,492 characters,
+under an eighth of it. A mirror write that hits the quota is caught, IndexedDB stays the source of
+truth, and the export file stays the durability guarantee.
+
 ## Routing
 
 `/` redirects to `/en/`. Every route carries the language segment: `/:lang/dashboard`,

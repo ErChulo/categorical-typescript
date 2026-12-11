@@ -231,7 +231,7 @@ describe('progress schema', () => {
 
   it('rejects an oversize file', () => {
     const parsed = parseProgressText('x'.repeat(MAX_IMPORT_BYTES + 1));
-    expect(parsed).toEqual({ ok: false, error: 'File is too large. The limit is 256 kB.' });
+    expect(parsed).toEqual({ ok: false, error: 'File is too large. The limit is 1 MB.' });
   });
 
   it('reports where a shape error is', () => {

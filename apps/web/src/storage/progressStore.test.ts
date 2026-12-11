@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   COURSE_REVISION,
+  PROGRESS_SCHEMA_VERSION,
   addAttempt,
   createEmptyRecord,
   gradeAttempt,
@@ -79,15 +80,20 @@ describe('progress storage', () => {
   it('migrates a version 1 record and keeps attempts empty', async () => {
     const idb = fakeIndexedDb();
     const legacy = {
-      ...record(),
       schemaVersion: 1,
+      courseRevision: COURSE_REVISION,
+      language: 'en',
+      theme: 'dark',
       modules: { M01: { lessonsCompleted: ['M01.L1'], passedAt: null } },
+      createdAt: NOW,
+      updatedAt: NOW,
     };
     idb.entries(PROGRESS_STORE).set(STORAGE_KEY, JSON.stringify(legacy));
 
     const loaded = await createProgressStore({ idbFactory: idb.factory, local: null }).load();
 
-    expect(loaded.record?.schemaVersion).toBe(2);
+    expect(loaded.record?.schemaVersion).toBe(PROGRESS_SCHEMA_VERSION);
+    expect(loaded.record?.runs).toEqual([]);
     expect(loaded.record?.modules['M01']).toEqual({
       lessonsCompleted: ['M01.L1'],
       passedAt: null,
@@ -209,6 +215,50 @@ describe('progress storage', () => {
     const mirror = local.data.get(STORAGE_KEY);
     expect(typeof mirror).toBe('string');
     expect((JSON.parse(String(mirror)) as { language: string }).language).toBe('es');
+  });
+
+  it('keeps the IndexedDB record when the mirror write is over quota', async () => {
+    const idb = fakeIndexedDb();
+    const data = new Map<string, string>();
+    const small: Storage = {
+      getItem: (key) => data.get(key) ?? null,
+      setItem: (key, value) => {
+        // The real store throws a QuotaExceededError; the mirror must not take the save down.
+        if (value.length > 50) throw new Error('QuotaExceededError');
+        data.set(key, value);
+      },
+      removeItem: (key) => {
+        data.delete(key);
+      },
+      clear: () => data.clear(),
+      key: () => null,
+      get length() {
+        return data.size;
+      },
+    };
+    const graded = gradeAttempt({
+      assessmentId: 'M01',
+      at: NOW,
+      variant: 1,
+      hintsUsed: 0,
+      scores: [0, 1, 2, 3, 4].map((index) => ({
+        part: `p${index}`,
+        points: 20,
+        evidence: 'Worked through the case.'.repeat(80),
+      })),
+      criticalErrors: [],
+    });
+    if (!graded.ok) throw new Error(graded.error);
+    const big = addAttempt(record(), 'M01', graded.attempt, NOW);
+
+    const store = createProgressStore({ idbFactory: idb.factory, local: small });
+    const written = await store.save(big);
+    expect(written).toEqual({ ok: true, kind: 'indexeddb' });
+    expect(data.has(STORAGE_KEY)).toBe(false);
+
+    const loaded = await store.load();
+    expect(loaded.durable).toBe(true);
+    expect(loaded.record?.modules['M01']?.attempts).toHaveLength(1);
   });
 
   it('clears both stores on reset', async () => {

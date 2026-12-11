@@ -10,10 +10,10 @@ Amendments take precedence over SPEC-v1 where they conflict: AMD-001 (revision 1
 AMD-002 (revision 1.0, gate G22), AMD-003 (revision 1.0, gate G23), AMD-004 (revision 1.0, gate
 G24), AMD-005 (revision 1.0, gate G25), AMD-006 (revision 1.0, gate G26), AMD-007 (revision
 1.0, gate G27), AMD-008 (revision 1.0, gate G28), AMD-009 (revision 1.0, gate G29), AMD-010
-(revision 1.0, gate G30) and AMD-011 (revision 1.0, gate G31), all in `docs/amendments/`. The
-AMD-010-R1 responsive refinement adds R-R19 to R-R34 under the existing G18 and G30 evidence.
-Sections I, J, K, L, M, N, O, P, Q, R and S below track them. Gate evidence is in
-`docs/ACCEPTANCE-GATES.md`.
+(revision 1.0, gate G30), AMD-011 (revision 1.0, gate G31), AMD-012 (revision 1.0, gate G32) and
+AMD-013 (revision 1.0, gate G33), all in `docs/amendments/`. The AMD-010-R1 responsive refinement
+adds R-R19 to R-R34 under the existing G18 and G30 evidence. Sections I, J, K, L, M, N, O, P, Q, R,
+S, T and U below track them. Gate evidence is in `docs/ACCEPTANCE-GATES.md`.
 
 ## A. Product and scope
 
@@ -377,3 +377,62 @@ blocked until the owner runs the artifacts in a declared target.
 | R-S17 | Visuals and reduced-motion alternatives meet AMD-004 and AMD-010 | §9, G31.17 | NOT STARTED |
 | R-S18 | Offline use, local persistence, security and zero paid dependencies are preserved | §3, §11, G31.18 | PARTIAL: the page is local and stores nothing; offline build not checked |
 | R-S19 | All applicable G01–G30 gates and regression tests pass without weakened criteria | §12, G31.19 | PARTIAL: the four checks pass; G01–G30 are not all passing |
+
+## T. Controlled exercise randomization (AMD-012, gate G32)
+
+Source: `docs/amendments/AMD-012.md`. The bank holds 0 of 1,025 verified items, so a real graded
+selection cannot run yet. The pure selector, the deterministic PRNG and the course-run records exist
+and have tests. No interface action stores an assignment.
+
+| ID | Requirement | Spec | Status |
+|---|---|---|---|
+| R-T01 | Fixed examples stay stable; new-run and new-attempt triggers follow the lifecycle table | §2, G32.01 | PARTIAL: `courseRun.ts` holds the run, chapter-cycle, attempt and assignment records with tests; no interface action starts or retries a run |
+| R-T02 | Identical versioned inputs produce identical assignments and parameter values | §3, §5, G32.02 | PARTIAL: `random.ts` has a documented PRNG with test vectors, and the selector test shows the same inputs give the same ids; no cross-runtime or versioned selector manifest |
+| R-T03 | Refresh, navigation, closure, language, theme and orientation keep active assignments and drafts | §2, G32.03 | NOT STARTED: no assignment is written to storage |
+| R-T04 | The selector enforces prerequisites, verified status, objectives, difficulty, domain and environment | §5, G32.04 | PARTIAL: `selector.ts` filters on verified status, permitted concepts, difficulty strata and required codes, with tests; the bank holds 0 items |
+| R-T05 | Complete assessment sets satisfy the versioned blueprint and the grading and critical-error rules | §5, §6, G32.05 | PARTIAL: the selector checks the blueprint count, the permitted difficulty levels, objective coverage and no repeat with fixture sets; it has no per-stratum minimum, and no graded bank item exists |
+| R-T06 | Authored bank minima and provenance stay valid; generated instances do not inflate counts | §4, G32.06 | PARTIAL: `npm run check:bank` passes in CI and the report counts authored items only; the bank holds 0 of 1,025 items |
+| R-T07 | Template constraints, boundary cases, reference solutions and an independent oracle pass | §4, G32.07 | NOT STARTED: no template, parameter domain, oracle or boundary fixture exists |
+| R-T08 | Selection avoids within-attempt duplication and prefers novelty across retries and runs | §5, G32.08 | PARTIAL: the selector test proves one assignment never repeats an id and the unexposed-first order holds with a fixture bank; no exposure history from a run |
+| R-T09 | Exhausted, invalid or insufficient banks give bounded, explicit recovery or blocking behavior | §5, G32.09 | PARTIAL: the selector returns an explicit `insufficient-bank` result with a test; the interface shows no message yet |
+| R-T10 | Retry creates a distinct attempt and keeps prior results; an interrupted attempt resumes unchanged | §2, §8, G32.10 | PARTIAL: attempt records carry their own id and number, and tests keep prior attempts; nothing stores an interrupted attempt in the app |
+| R-T11 | Chapter reset archives history, re-evaluates dependent mastery and preserves all software artifacts | §8, G32.11 | PARTIAL: `courseRun.ts` has chapter-cycle records; no reset action, archive write or dependent-mastery re-evaluation exists |
+| R-T12 | Course restart creates a new run, archives the previous run and preserves projects, history and preferences | §2, §8, G32.12 | PARTIAL: run records and an archived-run list are in the schema with a migration test; no restart action exists |
+| R-T13 | Reset cancellation, duplicate events, concurrent-tab conflicts and interrupted persistence behave safely | §8, G32.13 | NOT STARTED: no confirmation, duplicate-event guard or conflict detection exists |
+| R-T14 | Additional practice targets eligible weak concepts without changing grades or bypassing mastery | §7, G32.14 | NOT STARTED: no practice selection or weak-concept policy exists |
+| R-T15 | English and Spanish use equivalent assignments, rubrics, feedback and stable IDs | §6, G32.15 | NOT STARTED: bank items carry both languages by schema; no assignment or feedback is compared across languages |
+| R-T16 | Export, import and migrations preserve assignments and history; incompatible versions fail visibly | §8, G32.16 | PARTIAL: progress schema 3 adds runs, an active run, chapter cycles, run attempts with assignment snapshots and capstones, with a migration test and a strict parse; no interface writes a run, so an export carries an empty run record today |
+| R-T17 | Manual review establishes reasonable content and difficulty equivalence across graded variants | §6, G32.17 | NOT VERIFIED: no graded variant exists to review |
+| R-T18 | Hosted and offline builds support the same lifecycle without mandatory network, Workers, WASM or an LLM | §5, §9, G32.18 | NOT STARTED: both builds work, and neither carries the run lifecycle |
+| R-T19 | AMD-011 stays optional and ungraded; randomization does not affect its separation from core mastery | §4, G32.19 | PARTIAL: `EXCEL_MODULES` stays outside `COURSE_MODULES` and `CAPSTONES`, and no selector input includes Excel; no end-to-end assertion |
+| R-T20 | End-to-end tests complete a path, retry, resume, reset and restart with reproducible evidence | §11, G32.20 | NOT STARTED: no module can pass in the app |
+| R-T21 | All existing mandatory gates and regression tests pass without weakened criteria | §10, G32.21 | PARTIAL: the four checks pass; G01–G31 are not all passing |
+
+## U. Certificate of completion (AMD-013, gate G33)
+
+Source: `docs/amendments/AMD-013.md`. The completion predicate is the only part in the tree. The
+artwork file, the certificate record, the dialog, the print view and the Vercel endpoint are not.
+No email is sent, and the owner has not yet authorized a recipient or a key.
+
+| ID | Requirement | Spec | Status |
+|---|---|---|---|
+| R-U01 | The authoritative completion predicate stops normal UI issuance before all mandatory work passes | §2, G33.01 | PARTIAL: `completion.ts` holds one pure predicate over all 43 modules, the six required capstones and unresolved critical errors, with tests; a critical error clears only on a later pass for the same module, and no issuance interface exists |
+| R-U02 | First completion opens the three-field name dialog; dismissal and resume work | §2, §3, G33.02 | NOT STARTED: no dialog, pending claim or resume action |
+| R-U03 | Name validation accepts accented and compound names and rejects unsafe input | §3, G33.03 | NOT STARTED: no name entry or validator |
+| R-U04 | Optional Excel work has no effect on eligibility | §2, G33.04 | PARTIAL: the predicate reads `COURSE_MODULES` and the six required `CAPSTONES` only; `excel.test.ts` keeps the track separate; no completion test carries Excel work |
+| R-U05 | Approved tessellated artwork is used, with no signature blank, no placeholder leak and correct ornament | §4, G33.05 | NOT STARTED: the artwork file is not in the repository; the design exists only in the owner's message |
+| R-U06 | English and Spanish print views have equivalent semantics and accessible text | §4, G33.06 | NOT STARTED: no print view exists |
+| R-U07 | Letter landscape print-to-PDF gives one legible page; A4 fit and long names are tested | §4, G33.07 | NOT STARTED: no print view and no PDF sample |
+| R-U08 | Secure UUID generation and a canonical ID format are tested | §5, G33.08 | NOT STARTED: no certificate id generator |
+| R-U09 | Reprint, reload, import, language change and retry keep the original ID, date and version | §5, G33.09 | NOT STARTED: no certificate record |
+| R-U10 | New completed runs get new IDs; earlier certificates and projects survive resets | §5, G33.10 | NOT STARTED: run records and an archived list are in the schema; no certificate and no reset action exists |
+| R-U11 | Persistence, export, import, migration and storage failure recovery pass | §5, G33.11 | NOT STARTED: no certificate is stored, exported or migrated |
+| R-U12 | Notification needs explicit consent and sends only date, version and certificate ID | §3, §6, G33.12 | NOT STARTED: no consent control and no request |
+| R-U13 | Vercel is the only endpoint host; server secrets and the recipient are not exposed to clients | §6, §7, G33.13 | NOT STARTED: `vercel.json` deploys the static app and no endpoint exists; the tree holds no secret |
+| R-U14 | The endpoint rejects invalid methods, payloads, extra fields, injection and recipient overrides | §8, G33.14 | NOT STARTED: no endpoint exists to test |
+| R-U15 | Rate limits, provider quota behavior and duplicate mitigation are tested; limits are documented | §8, G33.15 | NOT STARTED: no endpoint, idempotency state or quota record |
+| R-U16 | An authorized test email reaches the owner with the exact permitted fields; acceptance and delivery are told apart | §7, G33.16 | BLOCKED: no endpoint, recipient, key or owner authorization; a mock test would not prove delivery |
+| R-U17 | Offline certificate generation makes no network request, and notification failure blocks neither printing nor mastery | §9, G33.17 | NOT STARTED: no certificate exists in either build |
+| R-U18 | No paid dependency, upgrade, domain purchase or automatic billing is needed; plan eligibility is documented | §7, §8, G33.18 | PARTIAL: the tree uses no paid dependency and `vercel.json` targets the static app; plan eligibility and provider terms are not documented |
+| R-U19 | The certificate and log claim no accreditation, independent authentication or tamper proofing | §4, G33.19 | NOT STARTED: no certificate text or notice exists to review |
+| R-U20 | Existing gates G01–G32 and the regression tests stay intact, with no weaker grading or offline behavior | §10, G33.20 | PARTIAL: the four checks pass; G01–G32 are not all passing |

@@ -94,7 +94,7 @@ one second of the last accepted one is ignored, so a double click cannot use up 
 
 One part may carry 2000 characters of evidence, and one critical error may carry 500 characters.
 The engine rejects a longer value, the answer box has the same limit, and the import schema uses
-the same numbers. Three attempts of five full parts therefore stay well below the 256 kB record
+the same numbers. Three attempts of five full parts therefore stay well below the 1 MB record
 limit: a record the app writes always loads again.
 
 `ProgressProvider.submitAttempt` calls `recordAttempt` with the stored history, so a fourth

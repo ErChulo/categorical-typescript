@@ -17,6 +17,11 @@ tests.
 | Content schema | `packages/course-core/src/content.test.ts` | version 5 accepted, version 4 migrated, version 2 migrated, an unknown version rejected, missing Spanish rejected, unknown key rejected, the sixteen IC elements enforced, concept ids checked, authored mismatch and missing content reported |
 | Exercise bank | `packages/course-core/src/exerciseBank.test.ts` | schema groups and codes, verified fixture rule, duplicate id and prompt, unknown lesson, concept and variant, counting and target gaps |
 | Content files | `apps/web/src/content/content.test.ts` | every file parses, the set agrees with the curriculum, a broken file maps to its file and field, module 01 lessons 1.1 and 1.2 load |
+| Seeded randomness | `packages/course-core/src/random.test.ts` | fixed xorshift32 vectors, the zero-seed replacement, stable seed hashing and a bounded float |
+| Exercise selection | `packages/course-core/src/selector.test.ts` | blueprint rules, verified/concept/difficulty/code filters, duplicate ids, objective coverage, no repeat, unseen-first order, same inputs give the same set, and each explicit failure |
+| Course runs | `packages/course-core/src/courseRun.test.ts` | seed and id validation, run completion and archive once, cycle reset, refused attempts, one submission time, semantic run-state problems, and stored run, cycle and attempt records |
+| Completion | `packages/course-core/src/completion.test.ts` | 43 modules plus the six required capstones, unresolved critical errors, optional projects and Excel ignored, capstone evidence rules, version 2 migration and a run round trip |
+| Import limit | `packages/course-core/src/importLimit.test.ts` | a full run of 129 graded attempts with 20-item assignments fits and loads, and the largest schema-allowed run record also fits |
 
 ## Manual, per release
 

@@ -28,6 +28,12 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-037 | The Excel track has 15 planned modules and no practice items | G31.03; only the XL04 slice exists | Source records, then author in pathway order |
 | OI-038 | No responsive viewport matrix or audit exists | RL03, RL05, RL12, RL13 and RL15; `--max: 75rem` still caps the shell | `docs/RESPONSIVE-LAYOUT-AUDIT.md` and the 15-size Chromium matrix now exist; Firefox and WebKit, touch, contrast and offline comparison remain open |
 | OI-032 | Lesson 1.1 is rewritten, and a stored completion must not certify old material | G24.01 and D02; a rewrite must not erase unaffected progress or silently keep a pass | Objective hash per lesson, progress schema 3, migration tests (ADR 0013) |
+| OI-039 | No interface action starts, resumes or restarts a course run | G32.01, G32.03, G32.10 and G32.12; `courseRun.ts` and progress schema 3 hold the run, cycle and attempt records with tests, but nothing in the app creates a run, stores an assignment or draws items | Assignment persistence, then the three actions: more practice, reset chapter, restart course |
+| OI-040 | No verified bank item, so no real assignment can be drawn | G32.04, G32.05, G32.08 and G32.09; the selector is tested with fixture items and returns `insufficient-bank` for the real bank, which holds 0 items | Authoring waves (OI-026) and per-item grading |
+| OI-041 | No capstone evidence, so completion cannot occur in the app | G33.01; `completion.ts` needs the six required capstone passes, and nothing records one | Capstone projects and an evidence path |
+| OI-042 | The certificate artwork, record, dialog and print view are not built | G33.02 to G33.11; the owner supplied the design in chat, but no image file is in the repository | Owner adds the PNG at an agreed path, then the record and the print view |
+| OI-044 | A record with maximum-length evidence can exceed the import limit | R-D03, G32.16 and G33.11; one attempt may carry five parts of 2,000 characters, so 129 graded attempts with full evidence pass 1 MB, and a save does not check the size | A size check before the save, or a smaller evidence budget per attempt |
+| OI-043 | The certificate notification endpoint and email are not built | G33.12 to G33.18; no `api/` function, Vercel secret, Resend account or authorized recipient exists | Owner decisions on the recipient, the key and one authorized test message |
 
 ## Closed
 

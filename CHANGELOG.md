@@ -6,6 +6,26 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- AMD-012 and AMD-013, revision 1.0, as `docs/amendments/AMD-012.md` and `AMD-013.md`, with
+  requirement sections T (R-T01 to R-T21) and U (R-U01 to R-U20), gates G32 and G33, gap matrices
+  `docs/AMD-012-GAP.md` and `docs/AMD-013-GAP.md`, and five open items (OI-039 to OI-043).
+- The pure parts of AMD-012 and AMD-013. `random.ts` holds a documented xorshift32 generator with
+  fixed test vectors and a seed hash. `selector.ts` filters verified bank items by the learned
+  concepts, the blueprint difficulty strata and the permitted codes, then draws a set that covers
+  the blueprint objectives, preferring unseen items, with the same inputs giving the same set. It
+  reports `invalid-blueprint`, `invalid-seed`, `invalid-bank`, `insufficient-bank` or
+  `blueprint-unmet` instead of a weaker set. `courseRun.ts` defines runs with a stored seed,
+  chapter cycles, attempts and assignment snapshots, plus their semantic checks.   `completion.ts`
+  holds the one completion rule: all 43 modules, the six required capstones and no unresolved
+  critical error, with the optional Excel track excluded, and stores a capstone pass with its
+  evidence. A critical error clears only when a later attempt for the same module passes.
+  Progress schema 3 adds the run record and capstone passes, and migrates a version 1 or 2 file
+  with empty run records. An assignment holds at most 20 items and a record at most 300 run
+  attempts. The import limit rises from 256 kB to 1 MB, because a full run with 129 graded
+  attempts and their assignments did not fit; `importLimit.test.ts` builds that record and the
+  largest record the schema allows, and loads both. A record with maximum-length evidence can
+  still pass the limit (OI-044). No interface action, certificate or email path exists yet.
+  Core suites: 404. Web suites: 63.
 - A stricter exercise check (phase 3 of the plan). A line whose command name is empty, such as a
   lone `""`, gets its own `empty-command` finding in both languages. A quoted or escaped command
   name is still a match: `"mkdir"` and `mk\dir` run `mkdir`, so a correct answer must not fail.

@@ -3,10 +3,15 @@
  * The caller passes the current time as an ISO string.
  */
 
+import type { ChapterCycle, CourseRun, RunAttempt } from './courseRun.ts';
 import type { CourseModule } from './curriculum.ts';
 import type { Attempt } from './grading.ts';
 
-export const PROGRESS_SCHEMA_VERSION = 2;
+/**
+ * Version 3 adds the course-run record: runs with their seeds, chapter cycles, attempts with
+ * their assignment snapshots, and the capstone passes that completion checks (AMD-012, AMD-013).
+ */
+export const PROGRESS_SCHEMA_VERSION = 3;
 
 export type Language = 'en' | 'es';
 export type Theme = 'dark' | 'light';
@@ -29,12 +34,25 @@ export interface ModuleProgress {
   readonly attempts: readonly Attempt[];
 }
 
+export interface CapstoneProgress {
+  /** Set only when project evidence exists. */
+  readonly passedAt: string;
+  readonly evidence: string;
+}
+
 export interface ProgressRecord {
   readonly schemaVersion: number;
   readonly courseRevision: string;
   readonly language: Language;
   readonly theme: Theme;
   readonly modules: Readonly<Record<string, ModuleProgress>>;
+  /** One run is active; archived runs stay for history. */
+  readonly activeRunId: string | null;
+  readonly runs: readonly CourseRun[];
+  readonly chapterCycles: readonly ChapterCycle[];
+  readonly runAttempts: readonly RunAttempt[];
+  /** Required capstone passes, checked by `courseComplete`. */
+  readonly capstones: Readonly<Record<string, CapstoneProgress>>;
   readonly createdAt: string;
   readonly updatedAt: string;
 }
@@ -55,6 +73,11 @@ export function createEmptyRecord(
     language,
     theme,
     modules: {},
+    activeRunId: null,
+    runs: [],
+    chapterCycles: [],
+    runAttempts: [],
+    capstones: {},
     createdAt: now,
     updatedAt: now,
   };
@@ -198,7 +221,69 @@ export function markModulePassed(
 }
 
 export function resetLessonProgress(record: ProgressRecord, now: string): ProgressRecord {
-  return { ...record, modules: {}, updatedAt: now };
+  return { ...record, modules: {}, capstones: {}, activeRunId: null, updatedAt: now };
+}
+
+/** Add a run and make it the active one. A run id is never replaced silently. */
+export function addRun(record: ProgressRecord, run: CourseRun, now: string): ProgressUpdate {
+  if (record.runs.some((item) => item.id === run.id)) {
+    return { ok: false, error: `Run ${run.id} is already stored.` };
+  }
+  return {
+    ok: true,
+    record: {
+      ...record,
+      runs: [...record.runs, run],
+      activeRunId: run.id,
+      updatedAt: now,
+    },
+  };
+}
+
+/** Add one chapter cycle. Cycle ids are unique inside a run record. */
+export function addChapterCycle(
+  record: ProgressRecord,
+  cycle: ChapterCycle,
+  now: string,
+): ProgressUpdate {
+  if (record.chapterCycles.some((item) => item.id === cycle.id)) {
+    return { ok: false, error: `Cycle ${cycle.id} is already stored.` };
+  }
+  return {
+    ok: true,
+    record: { ...record, chapterCycles: [...record.chapterCycles, cycle], updatedAt: now },
+  };
+}
+
+/** Add one attempt, with the assignment that was drawn before it was shown. */
+export function addRunAttempt(
+  record: ProgressRecord,
+  attempt: RunAttempt,
+  now: string,
+): ProgressUpdate {
+  if (record.runAttempts.some((item) => item.id === attempt.id)) {
+    return { ok: false, error: `Attempt ${attempt.id} is already stored.` };
+  }
+  return {
+    ok: true,
+    record: { ...record, runAttempts: [...record.runAttempts, attempt], updatedAt: now },
+  };
+}
+
+/** Replace one stored run, for example to archive it. */
+export function replaceRun(record: ProgressRecord, run: CourseRun, now: string): ProgressUpdate {
+  if (!record.runs.some((item) => item.id === run.id)) {
+    return { ok: false, error: `Run ${run.id} is not stored.` };
+  }
+  return {
+    ok: true,
+    record: {
+      ...record,
+      runs: record.runs.map((item) => (item.id === run.id ? run : item)),
+      activeRunId: run.archivedAt === null ? run.id : null,
+      updatedAt: now,
+    },
+  };
 }
 
 export function withLanguage(record: ProgressRecord, language: Language): ProgressRecord {

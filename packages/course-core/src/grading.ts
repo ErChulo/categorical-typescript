@@ -17,7 +17,7 @@ export const MAX_SCORE = ASSESSMENT_PARTS * POINTS_PER_PART;
 
 /**
  * Caps on the text an attempt may carry. Three attempts of five parts at this cap stay well
- * under the 256 kB record limit, so a record the engine accepts always loads again.
+ * under the 1 MB record limit, so a record the engine accepts always loads again.
  */
 export const MAX_EVIDENCE_LENGTH = 2000;
 export const MAX_CRITICAL_ERROR_LENGTH = 500;

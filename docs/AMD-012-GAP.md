@@ -1,0 +1,55 @@
+# AMD-012 gap matrix
+
+Baseline: AMD-012 revision 1.0, gate G32. This file records what exists, what is missing and what
+blocks each subgate. It claims no pass. The gate rows live in `docs/ACCEPTANCE-GATES.md`, and the
+requirements are R-T01 to R-T21 in `docs/REQUIREMENTS.md`.
+
+Inspected on 2026-12-11, with this change in the working tree.
+
+## Summary
+
+- `packages/course-core/src/random.ts` holds one documented deterministic generator, a 32-bit seed
+  hash and a run-seed check, with fixed test vectors. It uses no `Math.random` and no clock.
+- `packages/course-core/src/selector.ts` holds the blueprint, the eligibility filter and the
+  selection: verified status, prerequisites against the mastery snapshot, difficulty strata,
+  objective coverage, stable order, deterministic tie-breaks, no repeat within one assignment and
+  explicit `insufficient-bank` and `blueprint-unmet` results.
+- `packages/course-core/src/courseRun.ts` holds the run, chapter-cycle, attempt and assignment
+  snapshot schema, with validation and a stored version for each reference.
+- `packages/course-core/src/completion.ts` holds one completion predicate: all 43 modules passed,
+  the six required capstones passed, no unresolved critical error. The Excel track is not read.
+- Progress schema 3 adds course runs, the active run, archived runs and capstone passes, with a
+  migration from version 2.
+- The bank holds 0 verified items, so the selector has no real supply. The app grades no bank item,
+  and `markModulePassed` is called only by tests, so no module or capstone can pass in the browser.
+- No learner interface uses the selector. There is no run history, no assignment persistence in the
+  browser, no attempt ID in the grading flow, no reset or restart action and no end-to-end test.
+- Subgate status: no `PASS`. G32.02, G32.04, G32.05, G32.06, G32.08, G32.09, G32.16, G32.18,
+  G32.19 and G32.21 are `PARTIAL`; G32.07 and G32.20 are `NOT VERIFIED`; the rest are
+  `NOT STARTED`.
+
+## Subgate by subgate
+
+| Subgate | Exists | Missing | Next step or blocker |
+|---|---|---|---|
+| G32.01 | Fixed worked examples are static lesson data and do not change between visits | A run trigger, an attempt trigger and a test that fixed examples stay stable across runs | Create the run on first start, then add the lifecycle test |
+| G32.02 | `random.ts` with documented constants and test vectors; `selector.test.ts` proves identical input gives identical output | A check across Node and the browser runtime | Add the browser side when the selector reaches the page |
+| G32.03 | The progress record survives reload | Any stored assignment, so there is nothing to restore | Persist assignments with the run |
+| G32.04 | Eligibility filter: verified status, prerequisites against mastery, difficulty strata and objective coverage | Domain, environment and language fields in the bank item schema | Extend the bank schema, then the filter |
+| G32.05 | Blueprint check covers count, the permitted difficulty levels, objective coverage and no repeat, with tests; it has no per-stratum minimum | Any real blueprint or link to `AssessmentPage`; the bank is empty | Author blueprints with the bank |
+| G32.06 | Bank validator and `check:bank` unchanged; the selector skips every non-verified item | Authored items; a seeded instance counter that shows inflation is impossible | Author the bank (OI-026), then add the counter test |
+| G32.07 | None | Templates, parameter sets, oracles, boundary cases and validation evidence | Author templates under AMD-009 |
+| G32.08 | Novelty order (unexposed, then unattempted variant, then least recent) and no repeat within an assignment | Exposure history in the app | Persist exposure with the run |
+| G32.09 | `insufficient-bank` and `blueprint-unmet` results, a bounded alternative count and tests | A visible, translated message | Show the result in the assessment page |
+| G32.10 | Attempt records in the schema | Attempt IDs in the grading flow; the existing history is keyed by variant | Migrate the attempt flow, then test retry and resume |
+| G32.11 | Chapter-cycle records in the schema | A reset action, archive of the cycle and re-evaluation of dependent mastery | Build the reset flow with confirmation |
+| G32.12 | Run and archive records in the schema | A restart action that keeps projects, history and preferences | Build the restart flow |
+| G32.13 | None | Cancellation, double-click, concurrent-tab and interrupted-write tests | Add after the actions exist |
+| G32.14 | A `practice` purpose in the selector | A weak-concept policy and the additional-practice action | Define the policy, then the action |
+| G32.15 | Bank prompts are bilingual data; item ids are language-neutral | Any assignment shown in the interface | Add the bilingual check with the page |
+| G32.16 | Schema validation and a version 2 to version 3 migration, with tests | Certificates and assignments in the export file; import of a run | Extend `parseAppImport` in the storage step |
+| G32.17 | None | Authored variants and an editorial equivalence review | Author and review (OI-026) |
+| G32.18 | The offline single-file build exists and needs no network | The lifecycle to test offline | Test after the actions exist |
+| G32.19 | The Excel track stays outside `COURSE_MODULES`; `completion.ts` does not read it and a test covers that | An end-to-end assertion on core totals | Add with the completion work |
+| G32.20 | None | The representative course path, retry, resume, reset and restart in a browser test | Blocked by content and by the missing actions |
+| G32.21 | `npm run typecheck`, `npm test`, `npm run validate:content` and `npm run build` pass | The existing gates are not all passing | Continue the gate work |

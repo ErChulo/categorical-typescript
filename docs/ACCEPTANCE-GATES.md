@@ -1,6 +1,6 @@
 # Acceptance gates
 
-Status: baseline gates G01 to G20 from SPEC-v1 §13, plus G21 to G31 from the owner amendments. The
+Status: baseline gates G01 to G20 from SPEC-v1 §13, plus G21 to G33 from the owner amendments. The
 verbatim SPEC-v1 copy is still missing (OI-001), so G01 to G20 are not restated here. They stay in
 force and are tracked in `docs/REQUIREMENTS.md`. The responsive refinement of G18 and G30 is
 tracked as RL01 to RL16.
@@ -24,6 +24,10 @@ Sources:
 - `docs/amendments/AMD-010-R1-responsive.md` (revision 1.0) — RL01 to RL16, responsive layout and
   the adaptive learning workspace. It refines G18 and G30; it adds no criterion of its own.
 - `docs/amendments/AMD-011.md` (revision 1.0) — G31, functional Excel and TypeScript casting.
+- `docs/amendments/AMD-012.md` (revision 1.0) — G32, controlled exercise randomization and
+  reproducible mastery assessment.
+- `docs/amendments/AMD-013.md` (revision 1.0) — G33, certificate of completion and minimal
+  issuance logging.
 
 ## Rules for this file
 
@@ -40,8 +44,8 @@ Sources:
 - The status of a subgate is decided by its own criterion, not by the gate it belongs to. A narrow
   criterion can pass while the gate fails. For example, G21.02 asks only for an exact pin, so it is
   `PASS`; R-I02 in the register also asks that `npm ci` rebuild the tree, so it is `PARTIAL`.
-- G21, G22, G23, G24, G25, G26, G27, G28, G29, G30 and G31 cannot make up for a failure in any
-  other gate.
+- G21, G22, G23, G24, G25, G26, G27, G28, G29, G30, G31, G32 and G33 cannot make up for a
+  failure in any other gate.
 - RL01 to RL16 are one refinement of G18 and G30. Each one is tracked on its own; a layout claim
   without a run is `NOT VERIFIED` or `BLOCKED`.
 
@@ -312,6 +316,57 @@ requires under G18 and G30. A row is `PASS` only with a run or an inspectable ar
 | G31.17 | Visuals, static alternatives and reduced motion meet AMD-004 and AMD-010 | The slice has no visual or motion | NOT VERIFIED |
 | G31.18 | Offline operation, persistence, security and zero paid dependencies are preserved | The page is local, stores nothing and adds no dependency | PARTIAL: offline build not checked |
 | G31.19 | All applicable G01–G30 requirements and regression tests pass without weakened criteria | The four checks pass; G01–G30 are not all passing | PARTIAL |
+
+## G32 — Controlled exercise randomization and reproducible mastery (AMD-012)
+
+| Subgate | Criterion | Evidence in this tree | Status |
+|---|---|---|---|
+| G32.01 | Fixed examples remain stable across runs; explicit new-run and attempt triggers follow the lifecycle table. | `packages/course-core/src/courseRun.ts` defines the run, chapter-cycle, attempt and assignment records and tests their transitions; the fixed worked examples are unchanged; no interface action starts a run or an attempt | PARTIAL |
+| G32.02 | Identical versioned inputs produce identical assignments and parameter values across supported runtimes. | `random.ts` holds a documented PRNG with test vectors, and the selector test shows the same inputs give the same item ids; no second runtime and no versioned selector manifest exists | PARTIAL |
+| G32.03 | Refresh, navigation, browser closure, language/theme changes and orientation changes preserve active assignments and drafts. | No assignment is written to storage; only progress and code drafts persist today | NOT STARTED |
+| G32.04 | Selector enforces prerequisites, verified status, objectives, difficulty, domain and environment constraints. | `selector.ts` filters on verified status, permitted concepts, blueprint difficulty strata and required codes, with tests; the bank holds 0 items, so no real selection runs | PARTIAL |
+| G32.05 | Complete assessment sets satisfy the versioned blueprint and existing grading/critical-error rules. | The selector checks the blueprint count, the permitted difficulty levels, objective coverage and no repeat, with fixture sets; it does not enforce a per-stratum minimum, and no bank item is graded, so no graded set exists | PARTIAL |
+| G32.06 | Authored bank minima and provenance remain valid; generated instances do not inflate counts. | `npm run check:bank` passes in CI and `npm run report:bank` counts authored items only; the bank holds 0 of 1,025 items, so no minimum is met | PARTIAL |
+| G32.07 | Template constraints, boundary cases, reference solutions and independent oracle checks pass. | No parameterized template, parameter domain, reference oracle or boundary fixture exists | NOT VERIFIED |
+| G32.08 | Selection avoids within-attempt duplication and prefers novelty across retries and runs where eligible supply permits. | `selector.test.ts` proves one assignment never repeats an id and the unexposed-first order holds with a fixture bank; no exposure history from a real run exists | PARTIAL |
+| G32.09 | Exhausted, invalid or insufficient banks produce bounded, explicit recovery or blocking behavior. | The selector returns an explicit `insufficient-bank` result and the tests cover it; the interface shows no message yet | PARTIAL |
+| G32.10 | Retrying creates a distinct attempt and preserves prior results; an interrupted attempt resumes unchanged. | Attempt records carry their own id and attempt number, and tests keep the prior attempts; nothing stores an interrupted attempt in the app | PARTIAL |
+| G32.11 | Chapter reset archives history, re-evaluates dependent mastery and preserves all software artifacts. | Chapter-cycle records exist in `courseRun.ts`; no reset action, archive write or dependent-mastery re-evaluation exists | PARTIAL |
+| G32.12 | Course restart creates a new run, archives the previous run and preserves projects, history and preferences. | Run records and an archived-run list are in the schema, with a migration test; no restart action exists | PARTIAL |
+| G32.13 | Reset cancellation, duplicate events, concurrent-tab conflicts and interrupted persistence have tested safe behavior. | No confirmation, duplicate-event guard or conflict detection exists | NOT STARTED |
+| G32.14 | Additional practice targets eligible weak concepts without changing grades or bypassing mastery. | No practice selection or weak-concept policy exists | NOT STARTED |
+| G32.15 | English and Spanish use equivalent assignments, rubrics, feedback and stable IDs. | Bank items carry both languages by schema; no assignment, rubric or feedback is compared across languages | NOT STARTED |
+| G32.16 | Export/import and versioned migrations preserve assignments and historical evidence; incompatible versions fail visibly. | Progress schema 3 adds runs, an active run, chapter cycles, run attempts with assignment snapshots, and capstones, with a migration test and a strict parse; no interface writes a run, so an export carries an empty run record today | PARTIAL |
+| G32.17 | Manual review establishes reasonable content and difficulty equivalence across representative graded variants. | No graded variant exists, so no review can run | NOT VERIFIED |
+| G32.18 | Hosted and offline distributions support the same essential lifecycle without mandatory network, Workers, WASM or LLM dependencies. | The hosted and offline builds work; neither carries the run lifecycle | NOT STARTED |
+| G32.19 | AMD-011 remains optional and ungraded; randomization does not affect its separation from core mastery. | `EXCEL_MODULES` stays outside `COURSE_MODULES` and `CAPSTONES`, and no selector input includes Excel; no end-to-end assertion exists | PARTIAL |
+| G32.20 | End-to-end tests complete a representative course path, retry, resume, reset and restart with reproducible evidence; full curriculum assignment coverage is checked separately. | No module can pass in the app, so no end-to-end path exists | NOT STARTED |
+| G32.21 | All existing mandatory gates and regression tests pass without weakened criteria. | The four checks pass; G01–G31 are not all passing | PARTIAL |
+
+## G33 — Certificate of completion and minimal issuance logging (AMD-013)
+
+| Subgate | Criterion | Evidence in this tree | Status |
+|---|---|---|---|
+| G33.01 | Authoritative completion predicate prevents normal UI issuance before all mandatory work passes. | `completion.ts` holds one pure predicate over all 43 modules, the six required capstones and unresolved critical errors, with tests; a critical error is cleared only by a later pass for the same module, and capstone evidence carries no critical-error field yet. No issuance interface exists, so the UI check cannot run | PARTIAL |
+| G33.02 | First completion opens the three-field name dialog; dismissal and resume work. | No dialog, pending claim state or resume action exists | NOT STARTED |
+| G33.03 | Name validation supports accented and compound names and rejects unsafe input. | No name entry or validator exists | NOT STARTED |
+| G33.04 | Optional Excel work has no effect on eligibility. | The predicate reads `COURSE_MODULES` and the six required `CAPSTONES` only, and `excel.test.ts` keeps the track separate; no completion test carries Excel work | PARTIAL |
+| G33.05 | Approved tessellated artwork is used, with no owner or learner signature blank, no placeholder leakage and correct mathematical ornament. | The artwork file is not in the repository; the design exists only in the owner's message | NOT STARTED |
+| G33.06 | English and Spanish print views have equivalent semantics and accessible text. | No print view exists | NOT STARTED |
+| G33.07 | Letter landscape print-to-PDF produces one legible page; A4 fit and long names are tested. | No print view and no PDF sample exist | NOT STARTED |
+| G33.08 | Secure UUID generation and canonical ID format are tested. | No certificate id generator exists | NOT STARTED |
+| G33.09 | Reprint, reload, import, language change and retry preserve the original ID, date and version. | No certificate record exists | NOT STARTED |
+| G33.10 | New completed runs receive new IDs; previous certificates and projects survive resets. | Run records and an archived-run list are in progress schema 3; no certificate and no reset action exists | NOT STARTED |
+| G33.11 | Persistence, export/import, migration and storage failure recovery pass. | No certificate is stored, exported or migrated | NOT STARTED |
+| G33.12 | Notification requires explicit consent and sends only date, version and certificate ID. | No consent control and no notification request exist | NOT STARTED |
+| G33.13 | Vercel is the only endpoint host; server secrets and recipient are not exposed to clients. | `vercel.json` deploys the static app and no endpoint exists; the tree holds no secret | NOT STARTED |
+| G33.14 | Endpoint rejects invalid methods, payloads, extra fields, injection and recipient overrides. | No endpoint exists to test | NOT STARTED |
+| G33.15 | Rate limits, provider quota behavior and duplicate mitigation are tested; limitations documented. | No endpoint, idempotency state or quota record exists | NOT STARTED |
+| G33.16 | Actual authorized test email arrives in the configured owner's inbox with exact permitted fields; distinguish acceptance from delivery. | No endpoint, recipient, key or owner authorization exists, and a mock test would not prove delivery | BLOCKED |
+| G33.17 | Offline certificate generation has zero network requests; notification failure does not block printing or mastery. | No certificate exists in either build | NOT STARTED |
+| G33.18 | No paid dependency, upgrade, domain purchase or automatic billing is required; current plan eligibility is documented. | The tree uses no paid dependency and `vercel.json` targets the static app; plan eligibility and provider terms are not documented | PARTIAL |
+| G33.19 | Certificate and log make no accreditation, independent authentication or tamper-proof claims. | No certificate text or notice exists to review | NOT STARTED |
+| G33.20 | Existing gates G01–G32 and regression tests remain intact; no weakening of grading or offline behavior. | The four checks pass; G01–G32 are not all passing | PARTIAL |
 
 ## What this means for content
 
