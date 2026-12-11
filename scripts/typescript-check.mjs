@@ -17,10 +17,11 @@
  * limit, not a broken check.
  */
 
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { probeCompilerPackage } from '../packages/course-core/src/compilerProbe.js';
+import { listPackageFiles } from './package-files.mjs';
 
 const root = new URL('..', import.meta.url);
 const manifestPath = new URL('version.json', root);
@@ -95,32 +96,6 @@ if (write) {
 
 console.log(`Release notes are not machine-checked. Read ${manifest.releaseNotesUrl} before an upgrade.`);
 
-/** Every file in the package, relative and with `/`, at most four levels and 2000 entries. */
-function listFiles(rootDir) {
-  const files = [];
-  let seen = 0;
-
-  function walk(directory, depth) {
-    if (depth > 4 || seen > 2000) return;
-    let entries;
-    try {
-      entries = readdirSync(directory, { withFileTypes: true });
-    } catch {
-      return;
-    }
-    for (const entry of entries) {
-      seen += 1;
-      if (seen > 2000) return;
-      const full = join(directory, entry.name);
-      if (entry.isDirectory()) walk(full, depth + 1);
-      else if (entry.isFile()) files.push(full.slice(rootDir.length + 1));
-    }
-  }
-
-  walk(rootDir, 0);
-  return files;
-}
-
 /** Read the installed package and say what a browser could load from it. */
 function probeInstalledCompiler() {
   let pkg;
@@ -133,17 +108,32 @@ function probeInstalledCompiler() {
     return;
   }
 
+  const { files, truncated } = listPackageFiles(installedRoot);
   const probe = probeCompilerPackage({
     version: typeof pkg.version === 'string' ? pkg.version : null,
     browser: pkg.browser,
     exports: pkg.exports,
-    files: listFiles(installedRoot),
+    files,
   });
 
   console.log(
     `Installed:     ${probe.version ?? 'unknown'} at node_modules/typescript (pinned ${manifest.targetVersion})`,
   );
   console.log(`Browser entry: ${probe.browserEntry ?? 'none'}`);
+
+  if (truncated) {
+    console.log('WebAssembly:   unknown, the file walk stopped at its limit');
+    console.log(
+      'Warning:       the walk stopped after four levels or 2000 entries, so this probe is incomplete. Raise the limit in scripts/package-files.mjs and run again.',
+    );
+    console.log(
+      probe.canRunInBrowser
+        ? 'OI-035:        this package can load code for a browser compiler. Reopen the item with this output.'
+        : 'OI-035:        nothing found, but the probe is incomplete. Do not read this as "no browser compiler".',
+    );
+    return;
+  }
+
   console.log(`WebAssembly:   ${probe.wasm.length === 0 ? 'none' : probe.wasm.join(', ')}`);
   console.log(
     probe.canRunInBrowser

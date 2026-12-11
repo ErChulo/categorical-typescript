@@ -15,12 +15,11 @@
  * script and the tests load the same file, and Node needs no type-stripping flag.
  */
 
-/** Entry files that older TypeScript releases shipped for the browser. */
-export const BROWSER_ENTRY_FILES = [
-  'lib/typescript.js',
-  'lib/typescriptServices.js',
-  'lib/tsserverlibrary.js',
-];
+/**
+ * Entry files that older TypeScript releases shipped for the browser. `lib/tsserverlibrary.js` is
+ * not in this list: it targets Node and needs the file system, so it is not a browser entry.
+ */
+export const BROWSER_ENTRY_FILES = ['lib/typescript.js', 'lib/typescriptServices.js'];
 
 /**
  * @param {unknown} value

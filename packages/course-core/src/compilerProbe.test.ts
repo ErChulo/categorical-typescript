@@ -62,6 +62,15 @@ describe('browser compiler probe', () => {
     expect(probe.canRunInBrowser).toBe(true);
   });
 
+  it('does not treat the Node tsserver library as a browser entry', () => {
+    const probe = probeCompilerPackage({
+      ...pinned,
+      files: [...pinned.files, 'lib/tsserverlibrary.js'],
+    });
+    expect(probe.browserEntry).toBeNull();
+    expect(probe.canRunInBrowser).toBe(false);
+  });
+
   it('lists every WebAssembly file once and in order', () => {
     const probe = probeCompilerPackage({
       ...pinned,
