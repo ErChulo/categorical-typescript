@@ -62,6 +62,9 @@ in the folder, so a new file is picked up without a code change.
 | `exercise.starter` | string | What the editor holds before the learner types. May be empty. |
 | `exercise.language` | enum | Same seven languages. |
 | `exercise.kind` | enum | Same four kinds, with the same pair rules. |
+| `exercise.grading` | object | Optional. The accepted answers the exercise is checked against. Allowed only when `kind` is `command`. |
+| `exercise.grading.steps` | step[] | 1 to 20 steps, one per line, in the order the lesson asks for. |
+| `exercise.grading.steps[].accepts` | string[] | 1 to 8 accepted forms of that line. Each is one command on one line, at most 400 characters, with every quote closed. No repeats. |
 
 Only these pairs are allowed. Any other pair fails at `example.steps[N].language`:
 
@@ -71,6 +74,13 @@ Only these pairs are allowed. Any other pair fails at `example.steps[N].language
 | `typescript`, `javascript` | `code` |
 | `json`, `jsonc` | `configuration` |
 | `text` | `output` |
+
+`exercise.grading` is data for the deterministic check in `packages/course-core/src/exercise.ts`. Each
+accepted answer is compiled by `compileCommands`, which scans it into words with the Bash word
+rules (quotes, escapes and a `#` comment at the start of a word). The check compares word lists in
+order. It never runs the text, and it accepts any listed form, so `touch notes.txt` and
+`touch "notes.txt"` are the same answer. A check reports a line that does not match, a line the
+answer does not have, a step with no line, and an open quote.
 
 A version 2 file is migrated by `migrateLessonV2ToV3`: every old `command` step becomes
 `{ text, language: "bash", kind: "command" }`, because every v2 step was a shell command. The

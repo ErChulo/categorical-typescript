@@ -6,6 +6,25 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- A browser compiler and a deterministic exercise check (OI-006).
+  `packages/course-core/src/compiler.ts` is the course's command front end: it scans a line into
+  words with the Bash word rules the lesson teaches (single and double quotes, a backslash escape,
+  `#` only at the start of a word), makes one command per line, and reports an open quote with its
+  line and column. `exercise.ts` compares the compiled draft with the accepted answers and returns a
+  verdict with the line that does not match, a line the answer does not have, a step with no line,
+  and the diagnostics. Both modules are pure and hold no clock, so the same text always gives the
+  same result. Nothing runs the learner's text: there is no `eval`, no `new Function`, no Worker, no
+  WebAssembly and no network. The exercise schema gains an optional `grading` field with 1 to 20
+  steps and 1 to 8 accepted forms each, allowed only on a `command` exercise; lesson 1.2 lists the
+  four accepted lines. The editor has a Check my answer button and a result panel with five
+  messages in both languages. The pinned TypeScript 7.0.2 package has no browser compiler API, so
+  the TypeScript laboratory stays open as OI-035 and no gate row over-claims it. Tests: 15 for the
+  compiler, 9 for the check, 4 more for the schema, 3 for the editor and 2 for the language set.
+  Core suites: 242. Web suites: 50. The hosted bundle is 850.86 kB (278.58 kB gzip).
+- Every specified language has a grammar and a token test. `highlight.test.ts` now walks every
+  allowed `language` and `kind` pair, asserts a grammar for each of the six code languages and none
+  for `text` or an output block, and asserts that a sample in each of the six languages gets a token
+  class from the theme.
 - The editable exercise editor for module 01 (AMD-004 §5, OI-033). Lesson 1.2 asks the learner
   to write four shell commands. `ExerciseEditor.tsx` is the editable CodeMirror instance: same
   grammar and token theme as the display, a starter text, a `Saved` status and a clear button. The

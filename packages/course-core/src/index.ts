@@ -1,5 +1,7 @@
 export * from './content.ts';
 export * from './code.ts';
+export * from './compiler.ts';
+export * from './exercise.ts';
 export * from './curriculum.ts';
 export * from './grading.ts';
 export * from './progress.ts';

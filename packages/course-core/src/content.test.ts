@@ -282,6 +282,56 @@ describe('parseLessonContent', () => {
     };
     expect(fields(raw)).toContain('exercise.language');
   });
+
+  it('accepts grading on a command exercise', () => {
+    const raw = base();
+    raw.exercise = {
+      id: 'M01.L1.E1',
+      prompt: { en: 'Write.', es: 'Escribe.' },
+      starter: '',
+      language: 'bash',
+      kind: 'command',
+      grading: { steps: [{ accepts: ['pwd'] }, { accepts: ['ls', 'ls -1'] }] },
+    };
+    expect(parseLessonContent(raw).ok).toBe(true);
+  });
+
+  it('rejects grading on an exercise that is not a command', () => {
+    const raw = base();
+    raw.exercise = {
+      id: 'M01.L1.E1',
+      prompt: { en: 'Write.', es: 'Escribe.' },
+      starter: '',
+      language: 'typescript',
+      kind: 'code',
+      grading: { steps: [{ accepts: ['const n = 1;'] }] },
+    };
+    expect(fields(raw)).toContain('exercise.grading');
+  });
+
+  it('rejects an accepted answer with two commands or an open quote', () => {
+    const two = base();
+    two.exercise = {
+      id: 'M01.L1.E1',
+      prompt: { en: 'Write.', es: 'Escribe.' },
+      starter: '',
+      language: 'bash',
+      kind: 'command',
+      grading: { steps: [{ accepts: ['pwd\nls'] }] },
+    };
+    expect(fields(two)).toContain('exercise.grading.steps.0.accepts.0');
+
+    const open = base();
+    open.exercise = {
+      id: 'M01.L1.E1',
+      prompt: { en: 'Write.', es: 'Escribe.' },
+      starter: '',
+      language: 'bash',
+      kind: 'command',
+      grading: { steps: [{ accepts: ['touch "notes.txt'] }] },
+    };
+    expect(fields(open)).toContain('exercise.grading.steps.0.accepts.0');
+  });
 });
 
 describe('provenance rules', () => {

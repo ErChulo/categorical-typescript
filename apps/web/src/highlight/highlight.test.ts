@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { EditorState, type Extension } from '@codemirror/state';
 import { ensureSyntaxTree, syntaxHighlighting } from '@codemirror/language';
 import { highlightTree } from '@lezer/highlight';
-import type { BlockKind, BlockLanguage } from '@ct/course-core';
+import { BLOCK_KINDS, BLOCK_LANGUAGES, isAllowedBlockPair, type BlockKind, type BlockLanguage } from '@ct/course-core';
 import { grammarFor } from './grammar.ts';
 import { codeHighlight } from './theme.ts';
 
@@ -43,6 +43,39 @@ describe('grammar selection', () => {
 
   it('gives terminal output no grammar', () => {
     expect(grammarFor('text', 'output')).toBeNull();
+  });
+
+  it('gives every allowed pair a grammar, and plain text none', () => {
+    for (const kind of BLOCK_KINDS) {
+      for (const language of BLOCK_LANGUAGES) {
+        if (!isAllowedBlockPair(language, kind)) continue;
+        if (language === 'text' || kind === 'output') {
+          expect(grammarFor(language, kind), `${language}/${kind}`).toBeNull();
+        } else {
+          expect(grammarFor(language, kind), `${language}/${kind}`).not.toBeNull();
+        }
+      }
+    }
+  });
+
+  const samples: ReadonlyArray<readonly [BlockLanguage, BlockKind, string]> = [
+    ['typescript', 'code', 'const count: number = 1;'],
+    ['javascript', 'code', 'function add(a, b) { return a + b; }'],
+    ['json', 'configuration', '{"count": 1}'],
+    ['jsonc', 'configuration', '// a note\n{"count": 1}'],
+    ['bash', 'command', 'mkdir -p practice/03'],
+    ['powershell', 'command', '$items = Get-ChildItem -Path C:\\work'],
+  ];
+
+  it('puts a token class on a sample in every specified language', () => {
+    for (const [language, kind, sample] of samples) {
+      const found = tokens(sample, language, kind);
+      expect(found.length, `${language} has no token`).toBeGreaterThan(0);
+      expect(
+        found.some((token) => token.classes.startsWith('tok-')),
+        `${language} has no token class`,
+      ).toBe(true);
+    }
   });
 
   it('highlights TypeScript keywords and types', () => {

@@ -1,9 +1,9 @@
 /**
  * Learner code drafts and the export file (ADR 0011 §6, OI-033).
  *
- * A draft is the learner's own text. It belongs to one exercise, keeps the language and kind
- * the exercise declared, and is never graded here: deterministic grading waits for the browser
- * compiler (OI-006).
+ * A draft is the learner's own text. It belongs to one exercise and keeps the language and
+ * kind the exercise declared. This module only stores it; the check reads it in `exercise.ts`
+ * and never changes the text.
  *
  * The export carries the progress record and every draft in one file. The reader also accepts
  * a bare progress record, so a file exported before drafts existed still imports.

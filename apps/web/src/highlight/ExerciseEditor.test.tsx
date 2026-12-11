@@ -15,6 +15,18 @@ const exercise: LessonExercise = {
   kind: 'command',
 };
 
+const gradedExercise: LessonExercise = {
+  ...exercise,
+  grading: {
+    steps: [
+      { accepts: ['mkdir -p practice/03'] },
+      { accepts: ['cd practice/03'] },
+      { accepts: ['touch notes.txt'] },
+      { accepts: ['ls', 'ls -a'] },
+    ],
+  },
+};
+
 let host: HTMLDivElement;
 let root: Root;
 
@@ -44,6 +56,41 @@ afterEach(async () => {
 
 const codeText = (): string =>
   [...host.querySelectorAll('.cm-line')].map((line) => line.textContent ?? '').join('\n');
+
+const storeDraft = (text: string): void => {
+  localStorage.setItem(
+    'ct.code.v1',
+    JSON.stringify({
+      schemaVersion: 1,
+      drafts: [
+        { id: 'M01.L2.E1', text, language: 'bash', kind: 'command', updatedAt: '2026-12-10T10:00:00.000Z' },
+      ],
+    }),
+  );
+};
+
+const render = async (value: LessonExercise): Promise<void> => {
+  await act(async () => {
+    root.render(
+      <I18nProvider lang="en">
+        <CodeProvider>
+          <ExerciseEditor exercise={value} />
+        </CodeProvider>
+      </I18nProvider>,
+    );
+  });
+  await flush();
+};
+
+const checkAnswer = async (): Promise<void> => {
+  const button = [...host.querySelectorAll('button')].find(
+    (element) => element.textContent === 'Check my answer',
+  );
+  expect(button).toBeDefined();
+  await act(async () => {
+    (button as HTMLButtonElement).click();
+  });
+};
 
 describe('exercise editor', () => {
   it('shows the starter text when no draft is stored', async () => {
@@ -91,5 +138,35 @@ describe('exercise editor', () => {
     await flush();
 
     expect(codeText()).toBe('mkdir -p practice/03\ncd practice/03');
+  });
+
+  it('checks the stored answer and reports a pass', async () => {
+    storeDraft('mkdir -p practice/03\ncd practice/03\ntouch notes.txt\nls -a');
+    await render(gradedExercise);
+
+    await checkAnswer();
+
+    expect(host.querySelector('.exercise-result')?.textContent).toContain(
+      'Correct. Your commands match the accepted answer.',
+    );
+    expect(host.querySelector('.exercise-result-list')).toBeNull();
+  });
+
+  it('names the line that does not match the answer', async () => {
+    storeDraft('mkdir -p practice/03\ncd practice/3\ntouch notes.txt\nls');
+    await render(gradedExercise);
+
+    await checkAnswer();
+
+    expect(host.querySelector('.exercise-result')?.textContent).toContain('Not yet. Read these lines.');
+    expect(host.querySelector('.exercise-result-list')?.textContent).toContain(
+      'Line 2: this is not step 2 of the answer.',
+    );
+  });
+
+  it('shows no check button when the exercise carries no accepted answers', async () => {
+    await render(exercise);
+    const labels = [...host.querySelectorAll('button')].map((button) => button.textContent);
+    expect(labels).not.toContain('Check my answer');
   });
 });

@@ -93,7 +93,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G23.05 | Original application exercises are allowed and correctly identified | No domain exercise is published yet | NOT VERIFIED |
 | G23.06 | Application scenarios use only the seven approved domains | No application scenario is published, so the rule is not exercised. The curriculum also carries non-domain labels (tooling, types, requirements and others) next to the seven domains | NOT VERIFIED |
 | G23.07 | Domain formulas, rules and results validated | No domain formula exists in the app | NOT VERIFIED |
-| G23.08 | Compiler and execution tests pass under the pinned version | No compiler in the browser, no execution sandbox and no shell command test | NOT VERIFIED |
+| G23.08 | Compiler and execution tests pass under the pinned version | `packages/course-core/src/compiler.ts` compiles an exercise answer into words with line and column diagnostics, and `exercise.ts` grades it deterministically with 24 tests. It is the course's command front end, not the pinned TypeScript compiler: package `typescript@7.0.2` exports no browser compiler API (OI-035). No execution sandbox and no shell run | NOT VERIFIED |
 | G23.09 | Both languages have equivalent content, provenance and assessment | No provenance exists in either language | NOT VERIFIED |
 | G23.10 | Prerequisite and grading regression tests pass | Prerequisite tests pass. The grading rules have 21 tests covering the pass mark, critical errors, missing evidence and retry limits. No published exercise bank exists yet | PARTIAL |
 
@@ -122,12 +122,12 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 |---|---|---|---|
 | G25.01 | TypeScript, JavaScript, Bash, PowerShell, JSON and JSONC use their own grammars | `apps/web/src/highlight/grammar.ts` maps each of the six to its own bundled grammar; `highlight.test.ts` checks a keyword, a JSON key, a PowerShell variable and a shell command, and proves a shell command never gets the TypeScript grammar | PASS |
 | G25.02 | Every further language taught has an applicable grammar | `BLOCK_LANGUAGES` is the inventory: the six taught languages map to a grammar, `text` is the explicit plain-text decision. Node, npm and Git appear as Bash commands; terminal output is `text` | PASS |
-| G25.03 | Every code surface and exercise editor highlights | The worked example, the practice answers, the error page and the editable exercise in module 01 all use a grammar from the data; generated code previews and workbench documents do not exist yet | PARTIAL |
+| G25.03 | Every code surface and exercise editor highlights | The worked example, the practice answers, the error page and the editable exercise in module 01 all use a grammar from the data. The exercise also checks its draft against the accepted answers with `checkExerciseAnswers`, which compiles both sides with `compileCommands`; `highlight.test.ts` proves every allowed pair has a grammar and that a sample in each of the six languages gets a token class. Generated code previews and workbench documents do not exist yet | PARTIAL |
 | G25.04 | Both themes stay readable and keep the code text when the theme changes | `styles.css` sets 13 `--tok-*` colours for each theme, the token classes carry no inline colour, and `theme.test.tsx` toggles the theme and compares the exact text, including a blank line and trailing spaces | PASS |
-| G25.05 | English and Spanish behave the same; keywords are not translated | No highlight surface or label exists | NOT VERIFIED |
+| G25.05 | English and Spanish behave the same; keywords are not translated | The editor labels and its five check messages exist in both dictionaries; the check returns codes and numbers, and the UI translates them, so a keyword is never built from a label. No test yet compares the two languages | PARTIAL |
 | G25.06 | Copy and export keep the original executable text, whitespace and line breaks | The copy button reads the stored command with no transformation; no test covers a copy or an export | PARTIAL |
 | G25.07 | Offline browser tests pass with network, Workers and WebAssembly disabled | The offline build exists; it has no highlighting to test | NOT VERIFIED |
-| G25.08 | Curriculum, editor, grading and diagram-workbench regression tests pass | The editor has two jsdom tests and the draft store has three; the diagram IR has 36 fixtures; no workbench or grading test runs in a browser yet | PARTIAL |
+| G25.08 | Curriculum, editor, grading and diagram-workbench regression tests pass | The editor has four jsdom tests and the draft store has three; the compiler has 15 tests and the exercise check has 9; the diagram IR has 36 fixtures; no workbench or grading test runs in a browser yet | PARTIAL |
 
 ## What this means for content
 

@@ -3,14 +3,16 @@
  * blocks, plus a draft store. The learner's text is saved after each pause, so a reload
  * keeps it; the Settings export carries it (OI-033).
  *
- * This editor does not grade. Deterministic grading waits for the browser compiler (OI-006).
+ * The check compiles the draft and the accepted answers with `compileCommands` and compares the
+ * words line by line. It does not run the text: the page has no shell, and learner code never
+ * goes through `eval`. A TypeScript exercise waits for a browser TypeScript compiler (OI-035).
  */
 
 import { useEffect, useRef, useState } from 'react';
 import { EditorState } from '@codemirror/state';
 import { syntaxHighlighting } from '@codemirror/language';
 import { EditorView } from '@codemirror/view';
-import type { LessonExercise } from '@ct/course-core';
+import { checkExerciseAnswers, type ExerciseCheck, type LessonExercise } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
 import { useCode } from '../state/CodeContext.tsx';
 import { grammarFor } from './grammar.ts';
@@ -41,6 +43,8 @@ function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const latest = useRef(draft(exercise.id)?.text ?? exercise.starter);
   const [saved, setSaved] = useState(true);
+  const [check, setCheck] = useState<ExerciseCheck | null>(null);
+  const grading = exercise.grading;
 
   useEffect(() => {
     const parent = host.current;
@@ -59,6 +63,7 @@ function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
           EditorView.updateListener.of((update) => {
             if (!update.docChanged) return;
             latest.current = update.state.doc.toString();
+            setCheck(null);
             setSaved(false);
             clearTimeout(timer.current);
             timer.current = setTimeout(() => {
@@ -82,6 +87,7 @@ function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
   const restore = (): void => {
     const editor = view.current;
     if (editor === null) return;
+    setCheck(null);
     editor.dispatch({
       changes: { from: 0, to: editor.state.doc.length, insert: exercise.starter },
     });
@@ -98,6 +104,17 @@ function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
       <p>{pick(exercise.prompt)}</p>
       <div className="exercise-editor" ref={host} data-language={exercise.language} />
       <div className="row-gap exercise-actions">
+        {grading !== undefined && (
+          <button
+            type="button"
+            className="button"
+            onClick={() => {
+              setCheck(checkExerciseAnswers(grading, latest.current));
+            }}
+          >
+            {t('exercise.check')}
+          </button>
+        )}
         <button
           type="button"
           className="button button-ghost"
@@ -109,6 +126,37 @@ function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
           {t('exercise.restart')}
         </button>
       </div>
+      {check !== null && (
+        <div
+          className={`exercise-result ${check.passed ? 'exercise-result-pass' : 'exercise-result-fail'}`}
+          role="status"
+        >
+          <p className="exercise-result-head">
+            {check.passed ? t('exercise.check.passed') : t('exercise.check.failed')}
+          </p>
+          {!check.passed && (
+            <ul className="exercise-result-list">
+              {check.findings
+                .filter((finding) => finding.code !== 'match')
+                .map((finding) => (
+                  <li key={`line-${finding.line}`}>
+                    {finding.code === 'mismatch'
+                      ? t('exercise.check.mismatch', { line: finding.line, step: finding.step })
+                      : t('exercise.check.unexpected', { line: finding.line })}
+                  </li>
+                ))}
+              {check.missing.map((step) => (
+                <li key={`missing-${step}`}>{t('exercise.check.missing', { step })}</li>
+              ))}
+              {check.diagnostics.map((diagnostic) => (
+                <li key={`quote-${diagnostic.line}-${diagnostic.column}`}>
+                  {t('exercise.check.quote', { line: diagnostic.line })}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
       <p className="small muted">{t('exercise.note')}</p>
     </section>
   );

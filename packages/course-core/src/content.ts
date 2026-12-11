@@ -23,6 +23,7 @@
  */
 
 import { z } from 'zod';
+import { compileCommands } from './compiler.ts';
 import type { CourseModule } from './curriculum.ts';
 import { compareVersions } from './version.ts';
 
@@ -252,6 +253,54 @@ const versionSchema = z
     }
   });
 
+/**
+ * The accepted answers an exercise is checked against. Each step is one line, and a step
+ * lists every form the lesson accepts. The entries are commands in the exercise language,
+ * so the check compares words, not strings.
+ */
+const exerciseGradingSchema = z
+  .object({
+    steps: z
+      .array(
+        z
+          .object({
+            accepts: z.array(nonBlank.max(MAX_COMMAND)).min(1).max(8),
+          })
+          .strict(),
+      )
+      .min(1)
+      .max(20),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    for (const [stepIndex, step] of value.steps.entries()) {
+      if (!uniqueList(step.accepts)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['steps', stepIndex, 'accepts'],
+          message: 'List each accepted form once.',
+        });
+      }
+      for (const [acceptIndex, answer] of step.accepts.entries()) {
+        const compiled = compileCommands(answer);
+        if (compiled.diagnostics.length > 0) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['steps', stepIndex, 'accepts', acceptIndex],
+            message: 'Close every quote in an accepted answer.',
+          });
+        }
+        if (compiled.commands.length !== 1) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['steps', stepIndex, 'accepts', acceptIndex],
+            message: 'An accepted answer is one command on one line.',
+          });
+        }
+      }
+    }
+  });
+
 const exerciseSchema = z
   .object({
     id: z.string().regex(/^M\d{2}\.L[1-9]\d?\.E[1-9]\d?$/, 'Exercise id must look like M01.L2.E1.'),
@@ -260,6 +309,8 @@ const exerciseSchema = z
     starter: z.string().max(MAX_TEXT),
     language: z.enum(BLOCK_LANGUAGES),
     kind: z.enum(BLOCK_KINDS),
+    /** The accepted answers. Absent when the exercise is not checked. */
+    grading: exerciseGradingSchema.optional(),
   })
   .strict()
   .superRefine((value, ctx) => {
@@ -268,6 +319,13 @@ const exerciseSchema = z
         code: 'custom',
         path: ['language'],
         message: `A ${value.kind} exercise uses ${ALLOWED_LANGUAGES[value.kind].join(' or ')}.`,
+      });
+    }
+    if (value.grading !== undefined && value.kind !== 'command') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['grading'],
+        message: 'Only a command exercise can be checked against accepted lines.',
       });
     }
   });
@@ -293,7 +351,7 @@ export const lessonContentSchema = z
       })
       .strict(),
     practice: z.array(practiceSchema).min(1),
-    /** One editable exercise per lesson. The text is stored on this device, not graded. */
+    /** One editable exercise per lesson. The text is stored on this device and checked here. */
     exercise: exerciseSchema.optional(),
   })
   .strict()
@@ -356,6 +414,7 @@ export type LessonSection = z.infer<typeof sectionSchema>;
 export type LessonStep = z.infer<typeof stepSchema>;
 export type PracticeItem = z.infer<typeof practiceSchema>;
 export type LessonExercise = z.infer<typeof exerciseSchema>;
+export type ExerciseGrading = z.infer<typeof exerciseGradingSchema>;
 export type LessonPrerequisites = z.infer<typeof prerequisitesSchema>;
 export type LessonVersion = z.infer<typeof versionSchema>;
 export type SourceRef = z.infer<typeof sourceRefSchema>;
