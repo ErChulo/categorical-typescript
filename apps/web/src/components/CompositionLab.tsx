@@ -156,6 +156,8 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
       </div>
       {reduced && <p className="small muted">{t('visual.noMotion')}</p>}
 
+      <div className="composition-stage">
+        <div className="composition-figure">
       <svg
         className="composition-diagram"
         viewBox="0 0 640 205"
@@ -227,7 +229,9 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
       <p className="composition-trace" aria-live="polite">
         {trace}
       </p>
+        </div>
 
+        <div className="composition-side">
       <ol className="composition-code">
         {codeLines.map((line) => (
           <li key={line.text} className={line.active ? 'is-active' : undefined}>
@@ -239,6 +243,8 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
       <p className="small muted">
         {t('visual.result')}: <strong className="mono">{shown(values.c)}</strong>
       </p>
+        </div>
+      </div>
     </section>
   );
 }

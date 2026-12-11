@@ -9,6 +9,7 @@ const NAV = [
   { path: 'dashboard', key: 'nav.dashboard' },
   { path: 'curriculum', key: 'nav.curriculum' },
   { path: 'workbench', key: 'nav.workbench' },
+  { path: 'excel', key: 'nav.excel' },
   { path: 'glossary', key: 'nav.glossary' },
   { path: 'sources', key: 'nav.sources' },
   { path: 'settings', key: 'nav.settings' },
@@ -160,7 +161,15 @@ export function Layout({ children }: { children: ReactNode }) {
           </>
         )}
 
-        <main id="main" className="main" tabIndex={-1}>
+        <main
+          id="main"
+          className={
+            /^\/(en|es)\/(chapter|excel)\/[^/]+$/.test(location.pathname)
+              ? 'main main-workspace'
+              : 'main'
+          }
+          tabIndex={-1}
+        >
           {children}
         </main>
       </div>

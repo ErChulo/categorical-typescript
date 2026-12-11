@@ -1,8 +1,9 @@
 # Acceptance gates
 
-Status: baseline gates G01 to G20 from SPEC-v1 §13, plus G21, G22, G23, G24, G25, G26, G27, G28,
-G29 and G30 from the owner amendments. The verbatim SPEC-v1 copy is still missing (OI-001), so G01 to G20 are
-not restated here. They stay in force and are tracked in `docs/REQUIREMENTS.md`.
+Status: baseline gates G01 to G20 from SPEC-v1 §13, plus G21 to G31 from the owner amendments. The
+verbatim SPEC-v1 copy is still missing (OI-001), so G01 to G20 are not restated here. They stay in
+force and are tracked in `docs/REQUIREMENTS.md`. The responsive refinement of G18 and G30 is
+tracked as RL01 to RL16.
 
 Sources:
 
@@ -20,6 +21,9 @@ Sources:
 - `docs/amendments/AMD-009.md` (revision 1.0) — G29, deliberate practice and exercise density.
 - `docs/amendments/AMD-010.md` (revision 1.0) — G30, educational design, interactive mathematics
   and purposeful animation.
+- `docs/amendments/AMD-010-R1-responsive.md` (revision 1.0) — RL01 to RL16, responsive layout and
+  the adaptive learning workspace. It refines G18 and G30; it adds no criterion of its own.
+- `docs/amendments/AMD-011.md` (revision 1.0) — G31, functional Excel and TypeScript casting.
 
 ## Rules for this file
 
@@ -36,8 +40,10 @@ Sources:
 - The status of a subgate is decided by its own criterion, not by the gate it belongs to. A narrow
   criterion can pass while the gate fails. For example, G21.02 asks only for an exact pin, so it is
   `PASS`; R-I02 in the register also asks that `npm ci` rebuild the tree, so it is `PARTIAL`.
-- G21, G22, G23, G24, G25, G26, G27, G28, G29 and G30 cannot make up for a failure in any other
-  gate.
+- G21, G22, G23, G24, G25, G26, G27, G28, G29, G30 and G31 cannot make up for a failure in any
+  other gate.
+- RL01 to RL16 are one refinement of G18 and G30. Each one is tracked on its own; a layout claim
+  without a run is `NOT VERIFIED` or `BLOCKED`.
 
 ## How G22 is read after AMD-003
 
@@ -258,6 +264,54 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G30.16 | No Remotion, paid dependency, paid service or unapproved spend; licenses reviewed | No Remotion and no paid dependency or service exists; no license inventory exists | PARTIAL |
 | G30.17 | Visual regression and manual pedagogical review leave no unresolved defect | No visual test or review exists | NOT VERIFIED |
 | G30.18 | All gates G01–G29 and regression tests pass without weakened criteria | The four checks pass; G01–G29 are not all passing | NOT VERIFIED |
+
+## G18 (refinement) — Responsive layout and adaptive workspace (AMD-010-R1)
+
+The verbatim G18 text is still missing (OI-001). These rows are the added checks the refinement
+requires under G18 and G30. A row is `PASS` only with a run or an inspectable artifact.
+
+| ID | Criterion | Evidence in this tree | Status |
+|---|---|---|---|
+| RL01 | Interactive workspaces are not unnecessarily restricted to 1,200 px | `.main-workspace` raises the shell to 112rem; a preview measurement on 2026-12-11 at 1920 px gave a 1,712 px lab. A browser test checks more than 1,200 px | PARTIAL: manual measurement and a test exist, the test has not run in CI |
+| RL02 | Instructional prose keeps a readable line length | Prose uses `--prose: 68ch`; the same measurement gave a 685 px first section at 1920 px | PARTIAL: one route measured |
+| RL03 | Every supported viewport has a functional layout | 10 Chromium smoke tests; the layout test covers 1920 and 390 only | NOT VERIFIED: no full 15-size matrix |
+| RL04 | Portrait and landscape remain usable | No orientation test | NOT VERIFIED |
+| RL05 | No unintended page-level horizontal overflow | A preview check at 1920 px and 390 px found scroll width at or below the viewport; a browser assertion covers both | PARTIAL: two widths only |
+| RL06 | Navigation does not obscure essential content | Sticky header and drawer exist; no overlap test | NOT VERIFIED |
+| RL07 | Workspace panels remain usable after resizing | No panel controls or resize test | NOT VERIFIED |
+| RL08 | Diagrams keep their semantics during layout changes | The composition SVG scales with a fixed `viewBox`; no resize test | PARTIAL |
+| RL09 | Code and learner state survive viewport changes | Editor state lives in React and IndexedDB; no resize test | PARTIAL |
+| RL10 | Animation state remains valid after resizing | Step state is pure; no resize test | PARTIAL |
+| RL11 | Touch and keyboard interactions remain functional | Keyboard controls exist; no touch emulation test | NOT VERIFIED |
+| RL12 | English and Spanish layouts remain usable without clipping | Both dictionaries exist; no clipping test | NOT VERIFIED |
+| RL13 | Dark and light themes keep accessible contrast | Both themes exist; no measured contrast (OI-010) | NOT VERIFIED |
+| RL14 | Reduced-motion alternatives remain functional | Reduced motion is implemented and has one browser test | PARTIAL: one route only |
+| RL15 | Hosted and offline layouts are equivalent | Both builds exist; no layout comparison | NOT VERIFIED |
+| RL16 | Existing regression tests pass without weaker criteria | The four checks pass | PARTIAL: no matrix run yet |
+
+## G31 — Functional Excel and TypeScript casting (AMD-011)
+
+| Subgate | Criterion | Evidence in this tree | Status |
+|---|---|---|---|
+| G31.01 | Independent optional navigation, prerequisite links and persistence work | `/en/excel`, the 15-module list and the XL04 slice exist; the page stores no extension work | PARTIAL |
+| G31.02 | No extension activity changes core grade, mastery, unlocking or counts | `EXCEL_MODULES` is separate from `COURSE_MODULES`; tests check the 150 target; no course count changed | PARTIAL: no end-to-end assertion yet |
+| G31.03 | 15 modules and at least 150 distinct practice items exist, with solutions | 15 modules and the 150 target exist; the items do not | NOT VERIFIED |
+| G31.04 | Bilingual content, provenance and accessible UI meet prior requirements | Titles and UI are bilingual; the slice has no manifest source record | NOT VERIFIED |
+| G31.05 | Four capability profiles and their limits are documented and tested | Modern, legacy, Office Scripts and VBA generators exist with limits; no target test | PARTIAL |
+| G31.06 | IR integration preserves semantics and traceability | A typed model feeds the generator; there is no canonical IR node link | PARTIAL |
+| G31.07 | Supported translations are deterministic and pass positive and negative tests | 14 core tests cover all profiles, the exact strings and an invalid model | PASS |
+| G31.08 | Unsupported translations produce precise diagnostics and no false success | A non-finite model returns `invalid-model` and no code | PARTIAL: one negative case only |
+| G31.09 | Modern formulas pass actual Excel execution tests | No Excel runtime; every artifact says `not-run` | BLOCKED |
+| G31.10 | Legacy formulas pass actual Excel execution tests | No Excel runtime | BLOCKED |
+| G31.11 | Office Scripts adapters pass target execution tests | No Office Scripts environment | BLOCKED |
+| G31.12 | VBA artifacts compile and run in an authorized environment | No macro-capable Excel environment | BLOCKED |
+| G31.13 | Type, shape, missing-value and error contracts survive translation | The Office Script adapter rejects a non-number; no product or coproduct model | PARTIAL |
+| G31.14 | Numerical equivalence, dates and rounding pass independent cases | Four hand-written cases cover 5, 0, -3 and 2.5; no date or rounding case | PARTIAL |
+| G31.15 | Six applied laboratories are complete and verified | None exists | NOT VERIFIED |
+| G31.16 | Exports preserve source, metadata and workbook integrity | No export exists | NOT VERIFIED |
+| G31.17 | Visuals, static alternatives and reduced motion meet AMD-004 and AMD-010 | The slice has no visual or motion | NOT VERIFIED |
+| G31.18 | Offline operation, persistence, security and zero paid dependencies are preserved | The page is local, stores nothing and adds no dependency | PARTIAL: offline build not checked |
+| G31.19 | All applicable G01–G30 requirements and regression tests pass without weakened criteria | The four checks pass; G01–G30 are not all passing | PARTIAL |
 
 ## What this means for content
 

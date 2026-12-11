@@ -227,3 +227,31 @@ What the table shows:
 - No technique has an exercise or a test. Every row stays empty until the content exists.
 - Row order is a dependency guide, not a new module numbering; the module numbering of section 2
   stands.
+
+## 8. Optional Excel track (AMD-011)
+
+This track is not part of the 43 core modules. It adds no module to the core total, no item to the
+AMD-009 bank and no unlocking condition. It ships one draft slice in this revision.
+
+| Module | Subject | Practice target | Status |
+|---|---|---:|---|
+| XL01 | Excel calculation model | 8 | planned |
+| XL02 | LET and bindings | 8 | planned |
+| XL03 | LAMBDA and named functions | 12 | planned |
+| XL04 | Composition and evaluation order | 12 | written slice |
+| XL05 | Dynamic arrays, MAP and FILTER | 14 | planned |
+| XL06 | REDUCE, SCAN and indexed shapes | 12 | planned |
+| XL07 | Product types and table contracts | 10 | planned |
+| XL08 | Coproducts, Option and Result | 12 | planned |
+| XL09 | Exponential types and currying | 8 | planned |
+| XL10 | Recursion and calculation limits | 8 | planned |
+| XL11 | Office Scripts: kernels and adapters | 10 | planned |
+| XL12 | VBA: typed functions and adapters | 10 | planned |
+| XL13 | TypeScript subset to IR | 10 | planned |
+| XL14 | Equivalence, dates and rounding | 10 | planned |
+| XL15 | Actuarial workbook projects | 6 | planned |
+| | **Total** | **150** | |
+
+The XL04 slice translates `f(x) = 2x` and `g(y) = y + 10` to a modern formula, a legacy formula,
+an Office Script and a VBA function. It has four hand-written expected cases. The artifact is
+candidate text: no Excel, Office Scripts or VBA runtime has run it (G31.09 to G31.12 are blocked).

@@ -34,6 +34,7 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
     'Dashboard',
     'Curriculum',
     'Workbench',
+    'Excel Casting',
     'Glossary',
     'Sources',
     'Settings',
@@ -192,4 +193,90 @@ test('the preview stores no progress', async ({ page }) => {
   expect(stored.local).toEqual([]);
   expect(stored.session).toEqual([]);
   expect(stored.databases).toEqual([]);
+});
+
+/** Read the stored progress text from IndexedDB, the same copy the app loads. */
+async function readStoredProgress(page: Page): Promise<string | null> {
+  return page.evaluate(async () => {
+    return new Promise<string | null>((resolve, reject) => {
+      const open = indexedDB.open('categorical-typescript');
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const db = open.result;
+        if (!db.objectStoreNames.contains('progress')) {
+          db.close();
+          resolve(null);
+          return;
+        }
+        const request = db
+          .transaction('progress', 'readonly')
+          .objectStore('progress')
+          .get('ct.progress.v1');
+        request.onsuccess = () => {
+          const value: unknown = request.result;
+          db.close();
+          resolve(typeof value === 'string' ? value : null);
+        };
+        request.onerror = () => {
+          db.close();
+          reject(request.error);
+        };
+      };
+    });
+  });
+}
+
+test('the Excel track opens and leaves the core progress unchanged', async ({ page }) => {
+  await page.goto('/en/dashboard');
+  await expect(page.getByText('0 of 43')).toBeVisible();
+  await expect.poll(async () => readStoredProgress(page)).not.toBeNull();
+  const before = await readStoredProgress(page);
+
+  await page.goto('/en/excel');
+  await expect(page.getByRole('heading', { level: 1, name: 'Excel Casting' })).toBeVisible();
+  await expect(page.locator('.module-list > li')).toHaveCount(15);
+  await page.getByRole('link', { name: 'Open the slice' }).click();
+  await expect(page).toHaveURL(/\/en\/excel\/XL04$/);
+  await expect(page.locator('.excel-code')).toContainText('=LET(fnDouble');
+
+  await page.getByRole('button', { name: 'Legacy formula' }).click();
+  await expect(page.locator('.excel-code')).toContainText('=2*A1+10');
+  await expect(page.locator('tbody tr')).toHaveCount(4);
+  await expect(page.getByRole('status').filter({ hasText: 'Not run in Excel' })).toBeVisible();
+
+  await page.goto('/en/dashboard');
+  await expect(page.getByText('0 of 43')).toBeVisible();
+  const after = await readStoredProgress(page);
+  expect(after).toBe(before);
+});
+
+test('the lesson workspace uses a wide screen and stays inside a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/en/preview/M08.L1');
+  await expect(page.locator('.composition-lab')).toBeVisible();
+
+  const wide = await page.evaluate(() => {
+    const lab = document.querySelector('.composition-lab');
+    const prose = document.querySelector('.lesson-body > .lesson-section');
+    const stage = document.querySelector('.composition-stage');
+    return {
+      viewport: window.innerWidth,
+      scroll: document.documentElement.scrollWidth,
+      lab: lab === null ? 0 : lab.getBoundingClientRect().width,
+      prose: prose === null ? 0 : prose.getBoundingClientRect().width,
+      columns: stage === null ? '' : getComputedStyle(stage).gridTemplateColumns,
+    };
+  });
+  expect(wide.lab).toBeGreaterThan(1200);
+  expect(wide.prose).toBeLessThan(900);
+  expect(wide.scroll).toBeLessThanOrEqual(wide.viewport + 1);
+  expect(wide.columns.split(' ')).toHaveLength(2);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();
+  const narrow = await page.evaluate(() => ({
+    viewport: window.innerWidth,
+    scroll: document.documentElement.scrollWidth,
+  }));
+  expect(narrow.scroll).toBeLessThanOrEqual(narrow.viewport + 1);
 });

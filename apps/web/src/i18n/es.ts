@@ -7,6 +7,7 @@ export const es: Dictionary = {
   'nav.dashboard': 'Panel',
   'nav.curriculum': 'Plan de estudios',
   'nav.workbench': 'Mesa de trabajo',
+  'nav.excel': 'Traducción a Excel',
   'nav.glossary': 'Glosario',
   'nav.sources': 'Fuentes',
   'nav.settings': 'Ajustes',
@@ -222,6 +223,55 @@ export const es: Dictionary = {
   'assessment.entry.count': 'Intentos hasta ahora: {count}.',
   'assessment.entry.passed': 'Un intento de práctica aprobó.',
   'assessment.entry.action': 'Abrir la evaluación',
+
+  'excel.title': 'Traducción a Excel',
+  'excel.lead':
+    'Una vía opcional de ingeniería. Toma una solución verificada en TypeScript y traduce la parte admitida a un destino de Excel.',
+  'excel.optional':
+    'Material opcional. No se califica, no cuenta para completar el curso y no abre ningún módulo.',
+  'excel.progress':
+    'Hay {modules} módulos previstos, con al menos {items} ejercicios. Un módulo tiene una parte escrita en esta revisión.',
+  'excel.modules': 'Módulos',
+  'excel.items': '{count} ejercicios',
+  'excel.open': 'Abrir la parte',
+  'excel.planned': 'Previsto',
+  'excel.targetBlocked':
+    'Excel, Office Scripts y VBA no se ejecutan en este repositorio. Cada artefacto es texto candidato hasta que el propietario lo ejecute en un destino declarado.',
+  'excel.coreIsolation':
+    'Esta vía queda fuera del curso base. No añade módulos al total de 43 y ninguno de sus {count} ejercicios previstos cuenta para AMD-009.',
+  'excel.back': 'Volver a Traducción a Excel',
+  'excel.missing': 'Ese módulo de traducción aún no existe.',
+  'excel.lesson.lead':
+    'Traduce una composición a cuatro destinos. El modelo no cambia; solo cambia la representación.',
+  'excel.lesson.notRun':
+    'No ejecutado en Excel. El texto generado no está verificado. Ejecútalo en tu destino antes de confiar en el resultado.',
+  'excel.model': 'Modelo',
+  'excel.model.f': 'f(x) = 2x',
+  'excel.model.g': 'g(y) = y + 10',
+  'excel.model.h': 'h(x) = g(f(x))',
+  'excel.model.input': 'La celda de entrada es A1. Los valores son ejemplos sintéticos.',
+  'excel.target': 'Perfil de destino',
+  'excel.profile.modern': 'Fórmula moderna',
+  'excel.profile.legacy': 'Fórmula heredada',
+  'excel.profile.scripts': 'Office Script',
+  'excel.profile.vba': 'VBA',
+  'excel.lesson.candidate':
+    'Salida candidata. Una prueba unitaria compara el texto; ninguna prueba la evalúa en una hoja de cálculo.',
+  'excel.cases': 'Casos esperados independientes',
+  'excel.cases.note': 'Cada valor esperado se escribió a mano, no se tomó del generador.',
+  'excel.case.input': 'Entrada',
+  'excel.case.expected': 'Esperado',
+  'excel.case.check': 'Revisión',
+  'excel.case.agrees': 'Coincide',
+  'excel.case.differs': 'Difiere',
+  'excel.cases.independent':
+    'La columna de revisión repite la aritmética del modelo. No prueba que un destino calcule el mismo valor.',
+  'excel.limits': 'Límites en esta revisión',
+  'excel.limits.execution':
+    'No hay un entorno de Excel, Office Scripts ni VBA, así que la evidencia de ejecución está bloqueada.',
+  'excel.limits.subset':
+    'Solo se admite un factor y un desplazamiento numéricos finitos. Una entrada no admitida devuelve un diagnóstico y ningún código.',
+  'excel.limits.core': 'Esta página no guarda trabajo ni cambia el progreso base.',
 
   'glossary.title': 'Glosario',
   'glossary.lead': 'Términos usados hasta ahora. La lista crece con el curso.',

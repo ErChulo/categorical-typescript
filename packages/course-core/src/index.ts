@@ -5,6 +5,7 @@ export * from './composition.ts';
 export * from './compiler.ts';
 export * from './exercise.ts';
 export * from './curriculum.ts';
+export * from './excel.ts';
 export * from './grading.ts';
 export * from './progress.ts';
 export * from './schema.ts';

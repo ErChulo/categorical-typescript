@@ -9,9 +9,11 @@ Each requirement below has a stable ID, a spec section, a check and a status. St
 Amendments take precedence over SPEC-v1 where they conflict: AMD-001 (revision 1.1, gate G21),
 AMD-002 (revision 1.0, gate G22), AMD-003 (revision 1.0, gate G23), AMD-004 (revision 1.0, gate
 G24), AMD-005 (revision 1.0, gate G25), AMD-006 (revision 1.0, gate G26), AMD-007 (revision
-1.0, gate G27), AMD-008 (revision 1.0, gate G28), AMD-009 (revision 1.0, gate G29) and AMD-010
-(revision 1.0, gate G30), all in `docs/amendments/`. Sections I, J, K, L, M, N, O, P, Q and R
-below track them. Gate evidence is in `docs/ACCEPTANCE-GATES.md`.
+1.0, gate G27), AMD-008 (revision 1.0, gate G28), AMD-009 (revision 1.0, gate G29), AMD-010
+(revision 1.0, gate G30) and AMD-011 (revision 1.0, gate G31), all in `docs/amendments/`. The
+AMD-010-R1 responsive refinement adds R-R19 to R-R34 under the existing G18 and G30 evidence.
+Sections I, J, K, L, M, N, O, P, Q, R and S below track them. Gate evidence is in
+`docs/ACCEPTANCE-GATES.md`.
 
 ## A. Product and scope
 
@@ -331,3 +333,47 @@ cheapest adequate representation wins: static SVG first, then interactive SVG, t
 | R-R16 | No Remotion, paid dependency, paid service or unapproved spend; licenses are reviewed | §1, §4, §5, G30.16 | PARTIAL: no Remotion and no paid dependency or service exists; no license inventory yet |
 | R-R17 | Visual regression and manual pedagogical review leave no unresolved mandatory defect | §6, G30.17 | NOT STARTED |
 | R-R18 | All gates G01–G29 and the regression tests pass without weakened criteria | §9, G30.18 | PARTIAL: the four checks pass; G01–G29 are not all passing |
+| R-R19 | An interactive workspace is not restricted to 1,200 px, while prose keeps 60–75 characters | RL01, RL02 | PARTIAL: `.main-workspace` uses 112rem; a 1920 px preview measured a 1,712 px lab and a 685 px prose column |
+| R-R20 | Every supported viewport and both orientations have a functional layout | RL03, RL04 | PARTIAL: 1920 and 390 px tested; no full matrix or orientation pass |
+| R-R21 | No unintended page-level or local horizontal overflow occurs | RL05 | PARTIAL: no page overflow at 1920 or 390 px; other widths not tested |
+| R-R22 | Navigation does not obscure essential content | RL06 | NOT STARTED |
+| R-R23 | Workspace panels can expand, collapse, resize, focus and restore defaults | RL07 | NOT STARTED |
+| R-R24 | Layout preferences persist locally, with a keyboard alternative to resizing | RL07 | NOT STARTED |
+| R-R25 | Diagram semantics and animation state survive a layout change | RL08, RL10 | PARTIAL: the composition state is pure; no resize test |
+| R-R26 | Code, learner work and the selected view survive a viewport or orientation change | RL09 | PARTIAL: state lives in React and IndexedDB; no resize test |
+| R-R27 | Touch and keyboard interactions remain functional at every mode | RL11 | NOT STARTED |
+| R-R28 | English and Spanish layouts remain usable without clipping | RL12 | NOT STARTED |
+| R-R29 | Dark and light themes keep measured accessible contrast | RL13 | NOT STARTED (OI-010) |
+| R-R30 | Reduced-motion alternatives keep working at every layout mode | RL14 | PARTIAL: one route and one browser test |
+| R-R31 | Hosted and offline builds keep equivalent layout functionality | RL15 | NOT STARTED |
+| R-R32 | The viewport matrix runs in Chromium, Firefox and WebKit where available | RL03 | NOT STARTED: Chromium only (OI-031) |
+| R-R33 | Screenshots and a manual inspection support the automated dimension checks | RL03, RL05 | NOT STARTED |
+| R-R34 | Existing gates and regression tests pass without weakened criteria | RL16 | PARTIAL: the four checks pass |
+
+## S. Functional Excel and TypeScript casting (AMD-011, gate G31)
+
+Source: `docs/amendments/AMD-011.md`. The track is optional and ungraded. It adds no module to the
+core total of 43 and no item to the AMD-009 bank. Excel, Office Scripts and VBA execution is
+blocked until the owner runs the artifacts in a declared target.
+
+| ID | Requirement | Spec | Status |
+|---|---|---|---|
+| R-S01 | Excel Casting has its own navigation entry, prerequisite links and separate persistence | §2, G31.01 | PARTIAL: the route and 15-module list exist; no saved extension work |
+| R-S02 | No extension activity changes core grade, mastery, unlocking, completion or AMD-009 counts | §2, G31.02 | PARTIAL: the track is a separate list; no end-to-end check |
+| R-S03 | All 15 modules and at least 150 distinct ungraded practice items exist with solutions | §5, G31.03 | NOT STARTED: 15 modules, no items |
+| R-S04 | The extension is bilingual, sourced and accessible | §5, §9, G31.04 | NOT STARTED: no manifest record for the slice |
+| R-S05 | Modern, legacy, Office Scripts and VBA profiles and limits are documented and tested | §3, §7, G31.05 | PARTIAL: four generators and stated limits; no target test |
+| R-S06 | The canonical IR is the source of truth, with traceability to generated artifacts | §4, G31.06 | PARTIAL: a typed model feeds the generator; no IR nodes |
+| R-S07 | Supported translations are deterministic and pass positive and negative tests | §4, §7, G31.07 | PASS: 14 `excel.test.ts` tests |
+| R-S08 | Unsupported input gets a precise diagnostic and no plausible code | §7, G31.08 | PARTIAL: one invalid-model case |
+| R-S09 | Modern formulas pass actual Microsoft Excel execution tests | §11, G31.09 | BLOCKED: no Excel runtime |
+| R-S10 | Legacy formulas pass actual compatible Excel execution tests | §11, G31.10 | BLOCKED |
+| R-S11 | Office Scripts adapters pass supported target tests | §11, G31.11 | BLOCKED |
+| R-S12 | VBA artifacts compile and run in an authorized environment | §11, G31.12 | BLOCKED |
+| R-S13 | Type, shape, missing-value and evidence contracts survive every supported translation | §6.2, G31.13 | PARTIAL: the adapter rejects a non-number |
+| R-S14 | Numerical equivalence, dates and rounding pass independent expected cases | §8, G31.14 | PARTIAL: four numeric cases; no dates or rounding |
+| R-S15 | Six applied pension laboratories are complete and recoverable | §10, G31.15 | NOT STARTED |
+| R-S16 | Exports carry source, metadata and verified workbook integrity | §9, G31.16 | NOT STARTED |
+| R-S17 | Visuals and reduced-motion alternatives meet AMD-004 and AMD-010 | §9, G31.17 | NOT STARTED |
+| R-S18 | Offline use, local persistence, security and zero paid dependencies are preserved | §3, §11, G31.18 | PARTIAL: the page is local and stores nothing; offline build not checked |
+| R-S19 | All applicable G01–G30 gates and regression tests pass without weakened criteria | §12, G31.19 | PARTIAL: the four checks pass; G01–G30 are not all passing |

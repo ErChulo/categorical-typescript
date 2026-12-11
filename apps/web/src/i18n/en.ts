@@ -5,6 +5,7 @@ export const en = {
   'nav.dashboard': 'Dashboard',
   'nav.curriculum': 'Curriculum',
   'nav.workbench': 'Workbench',
+  'nav.excel': 'Excel Casting',
   'nav.glossary': 'Glossary',
   'nav.sources': 'Sources',
   'nav.settings': 'Settings',
@@ -216,6 +217,55 @@ export const en = {
   'assessment.entry.count': 'Attempts so far: {count}.',
   'assessment.entry.passed': 'A practice attempt passed.',
   'assessment.entry.action': 'Open the assessment',
+
+  'excel.title': 'Excel Casting',
+  'excel.lead':
+    'An optional engineering track. Take a solution you have verified in TypeScript and translate the supported part to an Excel target.',
+  'excel.optional':
+    'Optional material. It is not graded, it does not count toward course completion and it does not unlock any module.',
+  'excel.progress':
+    '{modules} modules are planned, with at least {items} practice items. One module has a written slice in this revision.',
+  'excel.modules': 'Modules',
+  'excel.items': '{count} practice items',
+  'excel.open': 'Open the slice',
+  'excel.planned': 'Planned',
+  'excel.targetBlocked':
+    'Excel, Office Scripts and VBA do not run in this repository. Every artifact here is candidate text until the owner runs it in a declared target.',
+  'excel.coreIsolation':
+    'This track stays outside the core course. It adds no module to the core total of 43 and none of its {count} planned practice items count toward AMD-009.',
+  'excel.back': 'Back to Excel Casting',
+  'excel.missing': 'That casting module does not exist yet.',
+  'excel.lesson.lead':
+    'Translate one composition to four targets. The model stays the same; only the representation changes.',
+  'excel.lesson.notRun':
+    'Not run in Excel. The generated text is unverified. Run it in your own target before you trust a result.',
+  'excel.model': 'Model',
+  'excel.model.f': 'f(x) = 2x',
+  'excel.model.g': 'g(y) = y + 10',
+  'excel.model.h': 'h(x) = g(f(x))',
+  'excel.model.input': 'The input cell is A1. The values are synthetic examples.',
+  'excel.target': 'Target profile',
+  'excel.profile.modern': 'Modern formula',
+  'excel.profile.legacy': 'Legacy formula',
+  'excel.profile.scripts': 'Office Script',
+  'excel.profile.vba': 'VBA',
+  'excel.lesson.candidate':
+    'Candidate output. A unit test compares the text; no test evaluates it in a spreadsheet.',
+  'excel.cases': 'Independent expected cases',
+  'excel.cases.note': 'Each expected value was written by hand, not taken from the generator.',
+  'excel.case.input': 'Input',
+  'excel.case.expected': 'Expected',
+  'excel.case.check': 'Check',
+  'excel.case.agrees': 'Agrees',
+  'excel.case.differs': 'Differs',
+  'excel.cases.independent':
+    'The check column repeats the model arithmetic. It does not prove that a target calculates the same value.',
+  'excel.limits': 'Limits in this revision',
+  'excel.limits.execution':
+    'No Excel, Office Scripts or VBA runtime is available, so execution evidence is blocked.',
+  'excel.limits.subset':
+    'Only a finite numeric factor and offset are supported. Unsupported input returns a diagnostic and no code.',
+  'excel.limits.core': 'This page stores no work and changes no core progress.',
 
   'glossary.title': 'Glossary',
   'glossary.lead': 'Terms used so far. The list grows with the course.',

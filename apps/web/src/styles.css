@@ -11,8 +11,11 @@
   --font-mono: 'Cascadia Mono', 'Cascadia Code', Consolas, Menlo, Monaco, 'Liberation Mono', monospace;
   --rail: 15rem;
   --header-h: 3.5rem;
-  --max: 75rem;
-  --measure: 70ch;
+  --shell-max: 90rem;
+  --workspace-max: 112rem;
+  --prose: 68ch;
+  --max: var(--shell-max);
+  --measure: var(--prose);
   --radius: 2px;
   --button-bg: #3178c6;
   --button-bg-hover: #235a97;
@@ -421,9 +424,15 @@ pre,
   flex: 1;
   min-width: 0;
   width: 100%;
-  max-width: var(--max);
+  max-width: var(--shell-max);
   margin: 0 auto;
   padding: 2rem 1.5rem 4rem;
+}
+
+/* Chapter, preview and a casting lesson may use the wide workspace; prose stays capped. */
+.main-workspace {
+  max-width: var(--workspace-max);
+  padding-inline: clamp(1rem, 2.5vw, 2.5rem);
 }
 
 .stack > * + * {
@@ -810,6 +819,20 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .lesson-body {
   margin-top: 1.75rem;
+  container-type: inline-size;
+}
+
+/* Reading stays at a comfortable line length; the interactive lab may use the full width. */
+.lesson-body > .lesson-section {
+  max-width: var(--prose);
+}
+
+.lesson-body > .lesson-section.composition-lab {
+  max-width: none;
+}
+
+.lesson-body > .lesson-actions {
+  max-width: var(--prose);
 }
 
 .lesson-body > * + * {
@@ -963,6 +986,11 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .code-block code {
   white-space: pre;
+}
+
+.excel-code {
+  max-height: 26rem;
+  overflow: auto;
 }
 
 .cm-block {
@@ -1855,6 +1883,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   gap: 0.75rem;
   align-items: center;
   margin: 0.75rem 0;
+  max-width: var(--prose);
 }
 .composition-controls input[type='range'] {
   flex: 1 1 12rem;
@@ -1875,6 +1904,37 @@ details[open] > .lesson-summary .lesson-toggle::before {
   max-width: 40rem;
   display: block;
   margin: 0.5rem 0;
+}
+.composition-stage {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+.composition-figure,
+.composition-side {
+  min-width: 0;
+}
+@container (min-width: 900px) {
+  .composition-stage {
+    grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
+  }
+  .composition-side {
+    padding-top: 0.5rem;
+  }
+}
+
+/* XL04: the model and its code sit beside the cases when the workspace is wide. */
+.excel-lesson {
+  container-type: inline-size;
+}
+.excel-columns {
+  display: grid;
+  gap: 2rem;
+}
+@container (min-width: 900px) {
+  .excel-columns {
+    grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 1fr);
+  }
 }
 .composition-circle {
   fill: var(--bg-soft);

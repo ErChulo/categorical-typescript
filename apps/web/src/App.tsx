@@ -23,6 +23,8 @@ import { GlossaryPage } from './pages/GlossaryPage.tsx';
 import { SourcesPage } from './pages/SourcesPage.tsx';
 import { SettingsPage } from './pages/SettingsPage.tsx';
 import { AssessmentPage } from './pages/AssessmentPage.tsx';
+import { ExcelPage } from './pages/ExcelPage.tsx';
+import { ExcelLessonPage } from './pages/ExcelLessonPage.tsx';
 
 const isLang = (value: string | undefined): value is Lang => value === 'en' || value === 'es';
 
@@ -92,7 +94,7 @@ function PreviewFrame({ lang }: { lang: Lang }) {
   return (
     <div className="shell">
       <div className="body">
-        <main id="main" className="main" tabIndex={-1}>
+        <main id="main" className="main main-workspace" tabIndex={-1}>
           <PreviewPage />
         </main>
       </div>
@@ -117,6 +119,8 @@ function LangShell() {
             <Route path="chapter/:moduleId" element={<ChapterPage />} />
             <Route path="assessment/:moduleId" element={<AssessmentPage />} />
             <Route path="workbench" element={<WorkbenchPage />} />
+            <Route path="excel" element={<ExcelPage />} />
+            <Route path="excel/:moduleId" element={<ExcelLessonPage />} />
             <Route path="glossary" element={<GlossaryPage />} />
             <Route path="sources" element={<SourcesPage />} />
             <Route path="settings" element={<SettingsPage />} />

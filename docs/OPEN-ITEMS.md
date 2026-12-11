@@ -11,7 +11,7 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-007 | Execution sandbox and threat model | Gates G15 | iframe vs Worker prototype |
 | OI-008 | Canonical diagram IR and visual workbench | Gates G08, G24.03, G24.04 and G24.11; the workbench has the requirement and annotation stages only | ADR 0008 and ADR 0009; the IR comes before any editor |
 | OI-009 | Requirements workbench covers two of seven stages | Gate G13; predicates, model, types, code, tests, prompt generation and import are missing | IR from OI-008 |
-| OI-010 | Contrast and screen-reader audit | Gate G18 | — |
+| OI-010 | Contrast and screen-reader audit | Gate G18, RL13 | — |
 | OI-012 | Audit handoff `docs/AUDIT-HANDOFF.md` | Gate G20 | Nothing to hand off until more exists |
 | OI-013 | Lesson content is bundled in the app; size not measured at full course size | 43 modules of JSON can push the offline single file past the budget | Content volume from OI-003 |
 | OI-014 | Lesson 1.3 and later content is on hold | AMD-002 forbids content without provenance. Writing first means rewriting or quarantining later | Provenance pipeline (OI-019) |
@@ -24,6 +24,9 @@ Ordered by what blocks the most work. An item is closed only with evidence.
 | OI-034 | A bare command word on its own line, such as `pwd`, gets no token from the Bash stream mode | G25.01 is met, but one common command looks unhighlighted; the mode marks a word only in a longer line | Accept it as a stream-mode limit, or add a small post-rule for a lone word |
 | OI-031 | The browser suite covers Chromium only | G24.04, G24.10, G25.07 and D04 need one across Chromium, Firefox and WebKit. `@playwright/test` 1.66.0 is a dev dependency with 6 Chromium smoke tests (`tests/e2e/smoke.spec.ts`, `npm run test:e2e`). The `browser` job in `.github/workflows/ci.yml` runs `npx playwright install --with-deps chromium` and then `npm run test:e2e` on every CI run (push to `main`, pull request, manual start); run 48774889682 passed it on 2026-12-11 in 46 seconds. This container has no browser system libraries, so a local run still stops at launch. No Firefox or WebKit project | Firefox and WebKit projects |
 | OI-035 | The pinned TypeScript 7.0.2 package has no browser compiler API | The package exports `unstable/ast` and the native CLI only, so a TypeScript exercise cannot be type-checked in the page; the course's own command front end is the only compiler that runs there. **Decided 2026-12-11 (ADR 0014): TypeScript checks stay on the Node side with the pinned compiler; the page labels its own command front end and claims no type check.** The item reopens only when `npm run typescript:check` reports a browser entry or a `.wasm` file; `WebAssembly: unknown` means the walk was cut short, so raise the limit in `scripts/package-files.mjs` and run again | A browser build in a future pinned release |
+| OI-036 | The Excel target has never run | G31.09 to G31.12; the composition slice is candidate text with four unit tests | Owner-run verification package in Microsoft 365, Office Scripts and a macro-capable Excel |
+| OI-037 | The Excel track has 15 planned modules and no practice items | G31.03; only the XL04 slice exists | Source records, then author in pathway order |
+| OI-038 | No responsive viewport matrix or audit exists | RL03, RL05, RL12, RL13 and RL15; `--max: 75rem` still caps the shell | Build the layout increment, then run the 15 sizes in three engines |
 | OI-032 | Lesson 1.1 is rewritten, and a stored completion must not certify old material | G24.01 and D02; a rewrite must not erase unaffected progress or silently keep a pass | Objective hash per lesson, progress schema 3, migration tests (ADR 0013) |
 
 ## Closed

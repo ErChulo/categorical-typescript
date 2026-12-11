@@ -35,15 +35,17 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs eight Chromium smoke tests in `tests/e2e/smoke.spec.ts`: the dashboard and
-its six routes, both module 01 lessons and the nine references of lesson 1.1, a failed exercise
+`npm run test:e2e` runs ten Chromium smoke tests in `tests/e2e/smoke.spec.ts`: the dashboard and
+its seven routes, both module 01 lessons and the nine references of lesson 1.1, a failed exercise
 check, the documented answer, the language switch with a kept draft, an export/import round trip,
-the composition preview with its steps and reduced-motion controls, and a check that the preview
-writes nothing to local storage, session storage or IndexedDB. The `browser` job in
+the composition preview with its steps and reduced-motion controls, a check that the preview
+writes nothing to local storage, session storage or IndexedDB, the optional Excel route with the
+core count unchanged, and the wide-workspace and phone-width layout measurements. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
-including the six tests that existed then (2026-12-11). This container still cannot run the suite:
-the browser binary starts, but `libglib-2.0.so.0` is missing.
+including the six tests that existed then (2026-12-11). This container has no browser system
+libraries by default. On 2026-12-11 the ten tests also ran here (10 passed) after the Ubuntu noble
+libraries and fonts were extracted into a temporary directory; that workaround is not committed.
 
 ## Planned, not present
 
