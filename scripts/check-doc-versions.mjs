@@ -24,14 +24,23 @@ import {
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
-/** Documents that describe the tree as it is today. History files are left out on purpose. */
+/**
+ * Documents that describe the tree as it is today. History files are left out on purpose. The gap
+ * notes and the test plan hold history sentences too, but those name no version we check, so no
+ * line needs an exclusion.
+ */
 const CURRENT_STATE_DOCS = [
   'README.md',
   'docs/ACCEPTANCE-GATES.md',
+  'docs/AMD-004-GAP.md',
+  'docs/AMD-005-GAP.md',
   'docs/ARCHITECTURE.md',
   'docs/CONTENT-SCHEMA.md',
   'docs/ENVIRONMENT-MATRIX.md',
+  'docs/GRADING.md',
+  'docs/PROVENANCE.md',
   'docs/REQUIREMENTS.md',
+  'docs/TEST-PLAN.md',
   'docs/TYPESCRIPT-VERSIONS.md',
 ];
 

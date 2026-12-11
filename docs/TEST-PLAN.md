@@ -14,7 +14,7 @@ tests.
 | Workbench model | `packages/course-core/src/workbench.test.ts` | title and text caps, annotation add and remove, duplicate refused, stale per language, strict parse |
 | Workbench storage | `apps/web/src/storage/workbenchStore.test.ts` | IndexedDB round trip, corrupted project rejected and kept, localStorage fallback, memory reported as non-durable, clear |
 | Storage adapter | `apps/web/src/storage/progressStore.test.ts` | IndexedDB round trip, one-time `localStorage` migration, fallback to `localStorage`, fallback to memory, downgrade when IndexedDB will not open, corrupted record rejected and kept, mirror for the pre-React readers, clear, write order |
-| Content schema | `packages/course-core/src/content.test.ts` | version 1 accepted, wrong version rejected, missing Spanish rejected, unknown key rejected, authored mismatch and missing content reported |
+| Content schema | `packages/course-core/src/content.test.ts` | version 3 accepted, version 2 migrated, an unknown version rejected, missing Spanish rejected, unknown key rejected, authored mismatch and missing content reported |
 | Content files | `apps/web/src/content/content.test.ts` | every file parses, the set agrees with the curriculum, a broken file maps to its file and field, module 01 lessons 1.1 and 1.2 load |
 
 ## Manual, per release

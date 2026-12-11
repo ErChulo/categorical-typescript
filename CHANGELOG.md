@@ -6,7 +6,7 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
-- A doc version check, so a gate row cannot go stale again. `npm run check:docs` reads seven
+- A doc version check, so a gate row cannot go stale again. `npm run check:docs` reads twelve
   current-state documents and fails on a TypeScript version or a lesson schema version that
   disagrees with `version.json` and `LESSON_SCHEMA_VERSION` in `content.ts`. The forms are the pin
   (`typescript: "7.0.2"`, `"typescript": "7.0.2"`, `typescript@7.0.2`), prose (`TypeScript 7.0.2`),
@@ -16,7 +16,11 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   "a real 5.9.3 to 7.0.2 upgrade" names no keyword, so it is not a claim. The pure module
   `packages/course-core/src/docVersions.js` has 8 tests. `npm run validate:content` now runs the
   check first, so the CI step covers it. I saw it fail with two stale lines added to
-  `docs/ENVIRONMENT-MATRIX.md` and pass again after the restore. Core suites: 260. Web suites: 50.
+  `docs/ENVIRONMENT-MATRIX.md` and pass again after the restore. The list grew to include
+  `docs/GRADING.md`, `docs/TEST-PLAN.md`, `docs/PROVENANCE.md` and the two AMD gap notes; their
+  history sentences name no version the check reads. Reading `docs/TEST-PLAN.md` also showed a
+  stale test claim: it said "version 1 accepted" for content, while the tests accept version 3 and
+  reject version 1. Core suites: 260. Web suites: 50.
 - A browser compiler probe for OI-035. `npm run typescript:check` now reads the installed
   TypeScript package and reports three facts next to the version currency: the installed version,
   the browser entry (a `browser` field, a `./browser` export, a `browser` export condition, or a
