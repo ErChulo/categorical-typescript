@@ -15,6 +15,7 @@
     "build": "npm run verify:version && npm run validate:provenance && npm run build -w @ct/web",
     "build:offline": "npm run verify:version && npm run validate:provenance && npm run build:offline -w @ct/web",
     "verify:version": "node scripts/verify-version.mjs",
+    "check:docs": "node scripts/check-doc-versions.mjs",
     "typescript:check": "node scripts/typescript-check.mjs",
     "typescript:upgrade": "node scripts/typescript-upgrade.mjs",
     "validate:provenance": "node scripts/validate-provenance.mjs",
@@ -23,7 +24,7 @@
     "preview": "npm run preview -w @ct/web",
     "test": "npm run test -w @ct/course-core && npm run test -w @ct/web",
     "typecheck": "npm run typecheck -w @ct/course-core && npm run typecheck -w @ct/web",
-    "validate:content": "npm run validate:content -w @ct/web && npm run validate:content -w @ct/course-core"
+    "validate:content": "npm run check:docs && npm run validate:content -w @ct/web && npm run validate:content -w @ct/course-core"
   },
   "devDependencies": {
     "typescript": "7.0.2"

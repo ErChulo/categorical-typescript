@@ -31,7 +31,8 @@ npm install            # install from the lockfile
 npm run dev            # start the dev server on http://localhost:3000
 npm run typecheck      # type-check the core package and the web app
 npm test               # run the core unit tests
-npm run validate:content   # validate the curriculum graph and the lesson files
+npm run validate:content   # validate the curriculum graph, the lesson files and the doc versions
+npm run check:docs         # fail when a current-state doc disagrees with version.json
 npm run build          # hosted static build -> apps/web/dist
 npm run build:offline  # single self-contained HTML file -> apps/web/dist-offline
 npm run verify:version # fail when version.json, the pins and the compiler disagree
