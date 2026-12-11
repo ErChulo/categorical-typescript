@@ -15,6 +15,11 @@ describes the files, the checks and the limits.
   before every build.
 - `docs/SOURCE-UPDATE.md` — the steps to follow after the monitor fails, for a release and for a
   changed snapshot.
+- `apps/web/src/pages/SourcesPage.tsx` — the Sources panel at `/:lang/sources`. It reads the
+  manifest, groups the records by document and shows the publisher, section, edition, retrieval
+  date, official link, short excerpt, attribution and licence notice in both languages. The index
+  and the excerpts are in the bundle; the panel makes no network request. `packages/course-core/src/sources.ts`
+  applies the same rules as the build check, so a broken record shows a problem message.
 
 ## Record fields
 
@@ -92,7 +97,10 @@ Run 48644803703 (2026-12-10) passed both steps.
   that the source is the best one for the claim. That is a review decision.
 - The PowerShell equivalents named in lessons 1.1 and 1.2 have no source record yet (OI-025).
 - No lesson has an editorial or translation review. `reviewStatus` stays `draft`.
-- No Sources panel or offline source index exists yet; the sources ship as data, not as UI (OI-020).
+- The Sources panel is one page for the course. It does not yet appear next to a lesson or an
+  exercise, and it does not list `sourceRefs` (OI-020).
+- The panel shows the record and the short excerpt, not the snapshot bytes. The stored copies are
+  named, so a reader knows where they are, but there is no viewer for them (OI-020).
 - The check runs in the local build and in the weekly monitor job, which passed from a manual
   start on 2026-12-10 (run 48644803703). The Monday schedule has not fired yet.
 

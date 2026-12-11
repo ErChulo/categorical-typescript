@@ -43,7 +43,9 @@ npm run sources:update -- <version>     # write the source update checklist
 ```
 
 GitHub Actions runs these four checks on every push to `main` and every pull request
-(`.github/workflows/ci.yml`). Every Monday and on demand, `.github/workflows/typescript-monitor.yml`
+(`.github/workflows/ci.yml`). The same workflow has a `browser` job: it installs Chromium with its
+system libraries (`npx playwright install --with-deps chromium`) and runs `npm run test:e2e`.
+Every Monday and on demand, `.github/workflows/typescript-monitor.yml`
 checks the TypeScript version, re-hashes the source snapshots and runs the provenance check. When a
 run fails, `docs/SOURCE-UPDATE.md` gives the steps, and `.github/workflows/source-update.yml` writes
 the checklist for the release that failed.

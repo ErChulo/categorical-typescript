@@ -2,7 +2,8 @@ name: CI
 
 # The four checks from AGENTS.md run on every push to main and every pull request.
 # The build also runs verify:version and validate:provenance, so a version or source
-# mismatch fails this workflow.
+# mismatch fails this workflow. A separate job runs the browser smoke tests, because
+# they need Chromium and its system libraries.
 
 on:
   push:
@@ -46,6 +47,39 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  browser:
+    name: Browser smoke tests (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install from the lockfile
+        run: npm ci
+
+      # Chromium and the system libraries it needs (libglib, libnss and the rest).
+      - name: Install Chromium and its system libraries
+        run: npx playwright install --with-deps chromium
+
+      - name: Run the browser smoke tests
+        run: npm run test:e2e
+
+      - name: Keep the trace of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
 
   oldest-node:
     name: Source update on Node 22.11.0

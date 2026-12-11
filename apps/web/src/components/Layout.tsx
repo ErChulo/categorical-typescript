@@ -10,6 +10,7 @@ const NAV = [
   { path: 'curriculum', key: 'nav.curriculum' },
   { path: 'workbench', key: 'nav.workbench' },
   { path: 'glossary', key: 'nav.glossary' },
+  { path: 'sources', key: 'nav.sources' },
   { path: 'settings', key: 'nav.settings' },
 ] as const;
 

@@ -6,6 +6,23 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- A Sources panel (R-J11, R-J12; OI-020, phase 2 of the plan). `/:lang/sources`, named Sources and
+  Fuentes in the topbar, lists all 16 records of `sources/manifest.json`. The records are grouped by
+  document and edition; each card shows the id, publisher, section, edition, retrieval date,
+  archive revision, licence, concepts, the short excerpt, the attribution, the path of the stored
+  copy and the official link. The one licence record and its redistribution status follow the list.
+  The index and the excerpts are part of the bundle, so the page makes no network request; only a
+  link opens the publisher page. `packages/course-core/src/sources.ts` applies the same rules as
+  `validate-provenance.mjs` at page start, so a broken record shows a problem list instead of half
+  a page; it has 8 tests. The browser smoke test now expects the sixth topbar link and checks the
+  panel. The per-lesson view and the snapshot viewer stay open in OI-020. Core suites: 268. Web
+  suites: 54.
+- A `browser` job in `.github/workflows/ci.yml` (OI-031). It runs `npm ci`, then
+  `npx playwright install --with-deps chromium`, then `npm run test:e2e`. Chromium and the system
+  libraries are installed in the job, so the missing libraries that stop a local run in this
+  container do not affect CI. The job runs with the other CI jobs: on a push to `main`, on a pull
+  request and on a manual start. A failed run keeps `test-results/` as an artifact for seven days.
+  **This job has not run yet**: the next push is its first test.
 - A Playwright harness with six Chromium smoke tests (OI-031, phase 1 of the plan). `@playwright/test`
   1.66.0 is a dev dependency at the root; it is not in any runtime bundle. The tests live in
   `tests/e2e/smoke.spec.ts` and run with `npm run test:e2e` on port 3100, so they never collide with

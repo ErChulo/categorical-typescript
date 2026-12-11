@@ -33,7 +33,17 @@ tests.
 7. Narrow the window to 360 px, confirm no horizontal scroll.
 8. Run `npm run build:offline`, open the file with the network blocked, confirm no request is made.
 
+## Browser tests, present
+
+`npm run test:e2e` runs six Chromium smoke tests in `tests/e2e/smoke.spec.ts`: the dashboard and its
+six routes, both module 01 lessons, a failed exercise check, the documented answer, the language
+switch with a kept draft, and an export/import round trip. The `browser` job in
+`.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
+push to `main`, every pull request and a manual start. The suite has not run in a container without
+those libraries, and the job itself has not run yet.
+
 ## Planned, not present
 
 Type assertion tests with expected diagnostics (positive and negative), property tests for laws,
-Playwright end-to-end, adversarial sandbox tests, offline request audit, contrast audit.
+Firefox and WebKit browser runs, adversarial sandbox tests, offline request audit, contrast audit
+(OI-031, OI-010).

@@ -19,6 +19,7 @@ import { CurriculumPage } from './pages/CurriculumPage.tsx';
 import { ChapterPage } from './pages/ChapterPage.tsx';
 import { WorkbenchPage } from './pages/WorkbenchPage.tsx';
 import { GlossaryPage } from './pages/GlossaryPage.tsx';
+import { SourcesPage } from './pages/SourcesPage.tsx';
 import { SettingsPage } from './pages/SettingsPage.tsx';
 import { AssessmentPage } from './pages/AssessmentPage.tsx';
 
@@ -84,6 +85,7 @@ function LangShell() {
             <Route path="assessment/:moduleId" element={<AssessmentPage />} />
             <Route path="workbench" element={<WorkbenchPage />} />
             <Route path="glossary" element={<GlossaryPage />} />
+            <Route path="sources" element={<SourcesPage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

@@ -30,9 +30,23 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
   await expect(page.getByRole('heading', { level: 1, name: 'Dashboard' })).toBeVisible();
   // The topbar collapses into the drawer at narrow widths, so compare the links by text.
   const navTexts = await page.locator('nav.topbar-nav a').allInnerTexts();
-  expect(navTexts).toEqual(['Dashboard', 'Curriculum', 'Workbench', 'Glossary', 'Settings']);
+  expect(navTexts).toEqual([
+    'Dashboard',
+    'Curriculum',
+    'Workbench',
+    'Glossary',
+    'Sources',
+    'Settings',
+  ]);
   // The card reads "Start module 01" or "Continue where you stopped" when progress exists.
   await expect(page.getByRole('heading', { name: 'Modules passed' })).toBeVisible();
+
+  // The Sources panel reads the local manifest: sixteen records, grouped by document.
+  // The page is opened by URL because the topbar nav moves into the drawer below 1000 px.
+  await page.goto('/en/sources');
+  await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
+  await expect(page.locator('li.source-card')).toHaveCount(17); // 16 sources and 1 licence
+  await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeVisible();
 });
 
 test('module 01 shows both written lessons', async ({ page }) => {

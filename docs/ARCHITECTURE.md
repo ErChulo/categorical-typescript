@@ -84,7 +84,7 @@ the JSON into the old key for the two readers that run before React. See ADR 000
 
 `/` redirects to `/en/`. Every route carries the language segment: `/:lang/dashboard`,
 `/:lang/curriculum`, `/:lang/chapter/:moduleId`, `/:lang/assessment/:moduleId`, `/:lang/workbench`,
-`/:lang/glossary`, `/:lang/settings`.
+`/:lang/glossary`, `/:lang/sources`, `/:lang/settings`.
 
 The router is `HashRouter` when the page is opened from `file:`, and `BrowserRouter` otherwise.
 This makes the offline single-file build work without a server.
