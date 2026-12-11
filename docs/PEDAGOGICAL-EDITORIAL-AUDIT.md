@@ -148,8 +148,9 @@ the neutral value and state what it does.
   `PassingPolicy`, and it kept a second hard-coded pass mark (`100`). The rule now lives only in the
   policy block, with the values from core constants.
 - `assessment.lead`: "your own answer" became "your own answers", because the screen has five parts.
-- Added `curriculum.lessonOne` and `chapter.plannedOne`. With one lesson or one unwritten lesson the
-  screen used to read "1 lessons" and "1 more lessons planned".
+- Added `curriculum.lessonOne`, `chapter.plannedOne` and `chapter.progressOne`. With one lesson, one
+  unwritten lesson or one required lesson the screen used to read "1 lessons", "1 more lessons
+  planned" and "0 of 1 lessons complete".
 - `excel.optional` and `excel.coreIsolation` now use short sentences. `excel.coreIsolation` states
   the tracked count in its own sentence.
 - `error.lead` is three sentences; "so the course stopped before it showed a page" had an unclear
@@ -163,6 +164,17 @@ the neutral value and state what it does.
 - `excel.items`: "ejercicios" became "ejercicios de práctica", to match "practice items".
 - The singular keys and the sentence splits above are mirrored in Spanish.
 - The key set is identical to English; the `Dictionary` type enforces that.
+
+### Chapter rail singular counts
+
+Looked at in the browser on 2026-12-11. Module M08 has one written lesson and one planned lesson.
+The rail read "0 of 1 lessons complete" and "1 more lesson planned". The second line was already
+correct after the interface fix. The first line was a new defect, found by looking at the page rather
+than by reading the dictionary. `chapter.progressOne` now gives "0 of 1 lesson complete", and Spanish
+gives "0 de 1 lección completa" with "1 lección más prevista".
+
+No module in the current curriculum has exactly one lesson in total, so `curriculum.lessonOne` is not
+reachable with this data. It stays as a guard for the modules that are not written yet.
 
 ### Excel track
 
@@ -219,6 +231,11 @@ Run on 2026-12-11 from the repository root, after the second round:
 | `npm run typecheck` | 0 | no output |
 | `npm test` | 0 | 431 core in 26 files, 68 web in 10 files |
 | `npm run build` | 0 | provenance, version and the host bundle |
+
+Browser check on the dev server after the pass: the English and Spanish glossary pages show all
+eight terms with the new wording and no clipped text; the M08 chapter shows "0 of 1 lesson complete"
+and "1 more lesson planned" in English, and "0 de 1 lección completa" and "1 lección más prevista" in
+Spanish. Both languages show the same eight glossary rows and the same two rail lines.
 
 ## Open
 

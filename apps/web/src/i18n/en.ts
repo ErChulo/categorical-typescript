@@ -103,6 +103,7 @@ export const en = {
   'chapter.showLesson': 'Open lesson',
   'chapter.hideLesson': 'Close lesson',
   'chapter.progress': '{done} of {total} lessons complete',
+  'chapter.progressOne': '{done} of 1 lesson complete',
   'chapter.notAuthored': 'Coming soon',
   'chapter.fiction': 'All domain data is synthetic and the rules are fictional.',
   'chapter.terminalNote':

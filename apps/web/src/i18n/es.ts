@@ -105,6 +105,7 @@ export const es: Dictionary = {
   'chapter.showLesson': 'Abrir lección',
   'chapter.hideLesson': 'Cerrar lección',
   'chapter.progress': '{done} de {total} lecciones completas',
+  'chapter.progressOne': '{done} de 1 lección completa',
   'chapter.notAuthored': 'Próximamente',
   'chapter.fiction': 'Todos los datos del dominio son sintéticos y las reglas son ficticias.',
   'chapter.terminalNote':

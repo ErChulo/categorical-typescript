@@ -78,9 +78,11 @@ export function ChapterPage() {
     .map((lesson) => getLesson(lesson.id))
     .filter((lesson): lesson is LessonContent => lesson !== undefined);
   const railFoot = [
-    lessons.required > 0
-      ? t('chapter.progress', { done: lessons.done, total: lessons.required })
-      : null,
+    lessons.required === 1
+      ? t('chapter.progressOne', { done: lessons.done })
+      : lessons.required > 0
+        ? t('chapter.progress', { done: lessons.done, total: lessons.required })
+        : null,
     unwritten > 0
       ? t(unwritten === 1 ? 'chapter.plannedOne' : 'chapter.planned', { count: unwritten })
       : null,
