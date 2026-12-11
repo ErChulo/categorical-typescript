@@ -134,7 +134,7 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 | RL13 | NOT VERIFIED | Both themes render | No contrast measurement (OI-010) |
 | RL14 | PARTIAL | One preview test with reduced motion | One route only |
 | RL15 | NOT VERIFIED | Hosted build used here | Offline build not compared |
-| RL16 | PARTIAL | Typecheck, 376 unit tests, content validation and build pass; 29 browser tests pass locally | The resize increment has not run in CI yet |
+| RL16 | PASS | Typecheck, 376 unit tests, content validation and build pass; 29 browser tests pass locally and in CI run 48816263074 (51.4 s) | Chromium only |
 
 ## Not verified
 

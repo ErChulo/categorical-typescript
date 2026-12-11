@@ -51,9 +51,8 @@ push to `main`, every pull request and a manual start. Run 48774889682 passed al
 including the six tests that existed then (2026-12-11). This container has no browser system
 libraries by default. On 2026-12-11 the 28 tests also ran here (28 passed, 1.2 minutes) after the
 Ubuntu noble libraries and fonts were extracted into a temporary directory; that workaround is not
-committed. Run 48812471299 passed all three jobs with the 28 tests that existed then on
-2026-12-11 (browser job 34.5 seconds). The layout evidence is in
-`docs/RESPONSIVE-LAYOUT-AUDIT.md`.
+committed. Run 48816263074 passed all three jobs with the 29 tests on 2026-12-11 (browser job
+51.4 seconds). The layout evidence is in `docs/RESPONSIVE-LAYOUT-AUDIT.md`.
 
 ## Planned, not present
 
