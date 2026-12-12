@@ -132,11 +132,11 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G24.06 | Requirement to diagram to code to test traceability in executable fixtures | `staleAnnotations` links a term to the two requirement texts; no diagram, code or test link | NOT VERIFIED |
 | G24.07 | Grading accepts equivalent layouts and rejects semantic defects; indeterminate is reported | Grading covers five written parts and a self-mark; no diagram grading | NOT VERIFIED |
 | G24.08 | Each of the seven domains has a verified end-to-end example with provenance | No domain content | NOT VERIFIED |
-| G24.09 | English and Spanish lessons, labels, feedback and assessments have semantic parity | Two draft lessons carry both languages; no visual label or feedback exists | NOT VERIFIED |
+| G24.09 | English and Spanish lessons, labels, feedback and assessments have semantic parity | Eight draft lessons carry both languages; no visual label or feedback exists | NOT VERIFIED |
 | G24.10 | Offline build passes visual editing, grading, code generation, persistence and export | The single-file build works; it carries no visual feature | NOT VERIFIED |
 | G24.11 | Diagram JSON export and import keep semantics, ids and traceability; malformed input tested | Progress export and import are tested; no diagram JSON | NOT VERIFIED |
 | G24.12 | Mathematical and TypeScript claims cite inspectable authorities; tests are not proofs | The manifest holds 40 records: 16 GNU shell records, 11 npm documentation records, 8 TypeScript records, 4 Node.js records and 1 HTTP record; no category-theory record | NOT VERIFIED |
-| G24.13 | Existing curriculum, gating, version management and regression tests pass without weakening | The four checks passed at `59d3491`; the diagram, editor and browser suites do not exist | PARTIAL |
+| G24.13 | Existing curriculum, gating, version management and regression tests pass without weakening | The four checks passed at `d1f8a11`, and CI run 49014925427 passed them with the 29-test Chromium suite. The diagram IR has 36 fixtures and the editor has 4 jsdom tests; no visual editor exists | PARTIAL |
 | G24.14 | An independent audit reports commit, commands, exit codes, results and limits | No audit | NOT VERIFIED |
 
 ## G25 — Syntax highlighting (AMD-005)
@@ -157,7 +157,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | Subgate | Criterion | Evidence in this tree | Status |
 |---|---|---|---|
 | G26.01 | The curriculum introduces a human need and visual reasoning in its first lesson | The first lesson, M01.L1, teaches the shell prompt, paths and commands; it has no desire and no diagram | NOT VERIFIED |
-| G26.02 | Every complete applied exercise has traceable outputs for S01–S08 | No applied exercise exists; both lessons are mechanics drafts | NOT VERIFIED |
+| G26.02 | Every complete applied exercise has traceable outputs for S01–S08 | No applied exercise exists; the eight lessons are drafts | NOT VERIFIED |
 | G26.03 | Major constructions include engineering motivation, alternatives and formal semantics | No construction lesson has content, and the lesson schema has no motivation or alternatives field | NOT VERIFIED |
 | G26.04 | The pension case study has runnable milestones and explicit requirement changes | No case-study content exists | NOT VERIFIED |
 | G26.05 | Functor examples separate type constructors, functors and endofunctors; identity and composition checks pass | M23 is a stub; no functor example and no law test | NOT VERIFIED |
@@ -227,7 +227,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 
 | Subgate | Criterion | Evidence in this tree | Status |
 |---|---|---|---|
-| G29.01 | At least 1,025 verified exercises exist, 580 mechanics and 445 mathematical/categorical/applied | The bank schema and report exist, but the bank holds 0 verified items; two lessons carry a small practice set | NOT VERIFIED |
+| G29.01 | At least 1,025 verified exercises exist, 580 mechanics and 445 mathematical/categorical/applied | The bank schema and report exist, but the bank holds 0 verified items; eight lessons carry a small practice set | NOT VERIFIED |
 | G29.02 | Every TS01–TS20 and MA01–MA07 minimum passes without double counting | `npm run report:bank` compares all 27 group minima with verified counts and names every gap; 0 of 1,025 items exist. `npm run check:bank` fails when the committed report is stale, and CI run 48841150608 passed all three jobs on 2026-12-11 with that step | PARTIAL |
 | G29.03 | Every required concept has practice and assessment; major constructions cover the levels | The registry covers all 43 modules, but planned concepts have no practice item and the bank is empty | PARTIAL |
 | G29.04 | Group, classification, prerequisite and difficulty metadata are complete and valid | `exerciseBank.ts` defines the item schema (group, code, domain, level, concepts, provenance) with a validator and tests; `npm run report:bank` writes the count report | PARTIAL: the bank holds 0 items |

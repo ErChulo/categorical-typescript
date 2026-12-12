@@ -150,7 +150,7 @@ Source: `docs/amendments/AMD-003.md`.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-K01 | Every exercise records EX-001 to EX-004, all classes that apply, plus a provenance record | §3, G23.01 | PARTIAL: every lesson file records its classes and a provenance record; both lessons are EX-002 drafts and the record is per lesson, not per exercise |
+| R-K01 | Every exercise records EX-001 to EX-004, all classes that apply, plus a provenance record | §3, G23.01 | PARTIAL: all eight authored lessons record their classes and a provenance record; seven are `EX-002` drafts and one is `EX-003`/`EX-004`; the record is per lesson, not per exercise |
 | R-K02 | Pure TypeScript mechanics exercises derive from official examples, documentation or compiler tests, with exact locators | EX-001, G23.02 | NOT STARTED |
 | R-K03 | Environment exercises cite the official Node, npm, Bash or PowerShell documentation; commands validated in the declared environment; simulation labelled | EX-002, G23.03 | PARTIAL: lessons 1.1 and 1.2 cite the GNU Bash and Coreutils sections; PowerShell is named without a citation, and no automated command test exists |
 | R-K04 | Category theory and functional programming may be original; the mathematics is verified and no finite test is claimed to prove a law | EX-003, G23.04 | NOT STARTED |
@@ -178,8 +178,8 @@ Source: `docs/amendments/AMD-004.md`.
 | R-L09 | English and Spanish lessons, labels, feedback and assessments have semantic parity | §3, §7, G24.09 | NOT STARTED: no visual label or feedback exists in either language |
 | R-L10 | The offline build passes visual editing, grading, code generation, persistence and export with the network off and without Workers or WebAssembly | §6, G24.10 | NOT STARTED |
 | R-L11 | Diagram JSON export and import keep semantics, stable ids and traceability; malformed input and migration cases are tested | §5, §6, G24.11 | PARTIAL: the document schema is versioned and strict, an unknown version and an extra field are rejected, a JSON round trip keeps the verdict and ids, and malformed input is tested. No export or import UI exists, and no migration is needed yet |
-| R-L12 | Mathematical and TypeScript claims cite inspectable authorities; a test is never presented as a proof | §4, G24.12 | NOT STARTED: the manifest holds no category theory or TypeScript record (R-J01) |
-| R-L13 | Existing curriculum, mastery gating, version management and release regression tests pass without weakening an earlier gate | §10, G24.13 | PARTIAL: the four checks pass at 59d3491; the diagram, editor and browser suites do not exist |
+| R-L12 | Mathematical and TypeScript claims cite inspectable authorities; a test is never presented as a proof | §4, G24.12 | PARTIAL: eight TypeScript records support the module 03 claims; the manifest holds no category-theory record (R-J01) |
+| R-L13 | Existing curriculum, mastery gating, version management and release regression tests pass without weakening an earlier gate | §10, G24.13 | PARTIAL: the four checks pass at `d1f8a11`, and CI run 49014925427 passed them with the 29-test Chromium suite; the diagram and editor suites exist, but no visual editor or browser diagram test exists |
 | R-L14 | An independent audit verifies the work against AMD-004 with commit, commands, exit codes, results and limits | §10, G24.14 | NOT STARTED |
 
 ## M. Syntax highlighting (AMD-005, gate G25)
@@ -233,7 +233,7 @@ checks read.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-O01 | A machine-readable concept registry holds the required fields for every concept | §8, G27.01 | PARTIAL: registry version 2 covers all 43 modules with 11 reviewed and 80 planned concepts; the manual review is pending |
+| R-O01 | A machine-readable concept registry holds the required fields for every concept | §8, G27.01 | PARTIAL: registry version 2 covers all 43 modules with 13 reviewed and 78 planned concepts; the manual review is pending |
 | R-O02 | Every prerequisite id exists, the mandatory graph is acyclic, and every concept follows its prerequisites | §8, G27.02 | PARTIAL: the module graph and the concept graph validator pass their tests; planned concepts have no lesson rank until they are authored |
 | R-O03 | Set theory and logic precede the categorical constructions that use them | §3.1, §2, G27.03 | NOT STARTED: M09 (logic) is a stub and runs after M07 and M08 |
 | R-O04 | TypeScript syntax and semantics are taught before an exercise uses them | §3.2, G27.04 | NOT STARTED |
@@ -287,9 +287,9 @@ runtime, and it does not force the learner to finish every item.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-Q01 | At least 1,025 distinct verified exercises exist: 580 TypeScript mechanics and 445 mathematical, categorical and applied | §2, G29.01 | NOT STARTED: two lessons carry a small practice set; no verified bank |
+| R-Q01 | At least 1,025 distinct verified exercises exist: 580 TypeScript mechanics and 445 mathematical, categorical and applied | §2, G29.01 | NOT STARTED: eight lessons carry a small practice set; no verified bank |
 | R-Q02 | Every TS01–TS20 and MA01–MA07 minimum is met without double counting | §2, G29.02 | PARTIAL: the bank report checks all 27 minima; the bank is empty |
-| R-Q03 | Every required concept has practice and assessment, and major constructions cover the applicable levels | §3, §4, G29.03 | PARTIAL: 11 reviewed concepts have assessed items; 80 planned concepts do not |
+| R-Q03 | Every required concept has practice and assessment, and major constructions cover the applicable levels | §3, §4, G29.03 | PARTIAL: 13 reviewed concepts have assessed items; 78 planned concepts do not |
 | R-Q04 | Primary group, classification, prerequisite and difficulty metadata are complete and valid | §3, §7, G29.04 | PARTIAL: `exerciseBank.ts` holds the schema, validator and counting report; the bank is empty |
 | R-Q05 | Each bank has at least 5% per level, 40% at L3–L6, and the mathematical bank has 25% at L5–L6 | §4, G29.05 | NOT STARTED |
 | R-Q06 | Translations, parameter-only variants, trivial fragments and duplicates do not inflate counts | §3, G29.06 | PARTIAL: duplicate ids and normalised duplicate prompts are rejected; code and near-duplicate review is manual |
