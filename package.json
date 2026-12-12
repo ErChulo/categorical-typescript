@@ -16,6 +16,7 @@
     "build:offline": "npm run verify:version && npm run validate:provenance && npm run build:offline -w @ct/web",
     "verify:version": "node scripts/verify-version.mjs",
     "check:docs": "node scripts/check-doc-versions.mjs",
+    "check:counts": "node --experimental-strip-types scripts/check-doc-counts.mjs",
     "check:editorial": "node --experimental-strip-types scripts/check-editorial.mjs",
     "typescript:check": "node scripts/typescript-check.mjs",
     "typescript:upgrade": "node scripts/typescript-upgrade.mjs",
@@ -26,7 +27,7 @@
     "test": "npm run test -w @ct/course-core && npm run test -w @ct/web",
     "test:e2e": "playwright test",
     "typecheck": "npm run typecheck -w @ct/course-core && npm run typecheck -w @ct/web",
-    "validate:content": "npm run check:docs && npm run check:editorial && npm run validate:content -w @ct/web && npm run validate:content -w @ct/course-core",
+    "validate:content": "npm run check:docs && npm run check:counts && npm run check:editorial && npm run validate:content -w @ct/web && npm run validate:content -w @ct/course-core",
     "report:bank": "node --experimental-strip-types scripts/report-exercise-bank.mjs",
     "check:bank": "node --experimental-strip-types scripts/report-exercise-bank.mjs --check"
   },

@@ -117,7 +117,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G23.06 | Application scenarios use only the seven approved domains | No application scenario is published, so the rule is not exercised. The curriculum also carries non-domain labels (tooling, types, requirements and others) next to the seven domains | NOT VERIFIED |
 | G23.07 | Domain formulas, rules and results validated | No domain formula exists in the app | NOT VERIFIED |
 | G23.08 | Compiler and execution tests pass under the pinned version | `packages/course-core/src/compiler.ts` compiles an exercise answer into words with line and column diagnostics, and `exercise.ts` grades it deterministically with 24 tests. It is the course's command front end, not the pinned TypeScript compiler: package `typescript@7.0.2` exports no browser compiler API (OI-035, decided in ADR 0014: Node-side checks only). No execution sandbox and no shell run | NOT VERIFIED |
-| G23.09 | Both languages have equivalent content, provenance and assessment | No provenance exists in either language | NOT VERIFIED |
+| G23.09 | Both languages have equivalent content, provenance and assessment | Every authored lesson carries a provenance record in both languages; provenance is per lesson, not per exercise, and no graded assessment is published | NOT VERIFIED |
 | G23.10 | Prerequisite and grading regression tests pass | Prerequisite tests pass. The grading rules have 21 tests covering the pass mark, critical errors, missing evidence and retry limits. No published exercise bank exists yet | PARTIAL |
 
 ## G24 — Visual-first modeling (AMD-004)
@@ -135,7 +135,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G24.09 | English and Spanish lessons, labels, feedback and assessments have semantic parity | Eight draft lessons carry both languages; no visual label or feedback exists | NOT VERIFIED |
 | G24.10 | Offline build passes visual editing, grading, code generation, persistence and export | The single-file build works; it carries no visual feature | NOT VERIFIED |
 | G24.11 | Diagram JSON export and import keep semantics, ids and traceability; malformed input tested | Progress export and import are tested; no diagram JSON | NOT VERIFIED |
-| G24.12 | Mathematical and TypeScript claims cite inspectable authorities; tests are not proofs | The manifest holds 40 records: 16 GNU shell records, 11 npm documentation records, 8 TypeScript records, 4 Node.js records and 1 HTTP record; no category-theory record | NOT VERIFIED |
+| G24.12 | Mathematical and TypeScript claims cite inspectable authorities; tests are not proofs | The manifest holds 40 records: 16 GNU shell records, 11 npm documentation records, 8 TypeScript records, 4 Node.js records and 1 Wikimedia record; no category-theory record | NOT VERIFIED |
 | G24.13 | Existing curriculum, gating, version management and regression tests pass without weakening | The four checks passed at `d1f8a11`, and CI run 49014925427 passed them with the 29-test Chromium suite. The diagram IR has 36 fixtures and the editor has 4 jsdom tests; no visual editor exists | PARTIAL |
 | G24.14 | An independent audit reports commit, commands, exit codes, results and limits | No audit | NOT VERIFIED |
 
