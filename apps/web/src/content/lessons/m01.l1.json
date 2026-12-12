@@ -106,8 +106,8 @@
           "es": "El intérprete de comandos es un programa que lee una línea de texto y la ejecuta. El texto antes del cursor es el símbolo del sistema. No forma parte del comando."
         },
         {
-          "en": "A recent Bash prompt looks like this: user@host:~/work$ . Four parts: who you are, the machine, the current folder, and a symbol that marks the start of input. The dollar sign means a normal user. A hash means the root user, and then every command is dangerous.",
-          "es": "Un símbolo reciente de Bash se ve así: user@host:~/work$ . Cuatro partes: quién eres, la máquina, la carpeta actual y un símbolo que marca el inicio de la entrada. El signo de dólar significa usuario normal. Una almohadilla significa el usuario root, y entonces cada comando es peligroso."
+          "en": "A recent Bash prompt looks like this: user@host:~/work$ . Four parts: who you are, the machine, the current folder, and a symbol that marks the start of input. The dollar sign means a normal user. A hash means the root user, and then a mistake can change the whole machine.",
+          "es": "Un símbolo reciente de Bash se ve así: user@host:~/work$ . Cuatro partes: quién eres, la máquina, la carpeta actual y un símbolo que marca el inicio de la entrada. El signo de dólar significa usuario normal. Una almohadilla significa el usuario root, y entonces un error puede cambiar toda la máquina."
         },
         {
           "en": "PowerShell uses the same idea with a different shape: PS C:\\work> . The folder is a Windows path. The commands below are Bash commands; PowerShell does the same jobs with other names, given in the notes at the end.",
@@ -146,8 +146,8 @@
           "es": "Tres reglas evitan casi todo el daño. Lee el comando completo antes de presionar Enter, porque una opción que no viste decide qué toca el comando. Usa la forma segura de un comando destructivo, porque rm -i pregunta antes de cada archivo. Ejecuta un comando de listado antes de uno de borrado, porque ls muestra qué nombres coinciden con el patrón."
         },
         {
-          "en": "Never paste a command you do not understand from a web page into a shell with elevated rights. A command that needs sudo changes the whole machine, not one folder.",
-          "es": "Nunca pegues en un intérprete de comandos con permisos elevados un comando que no entiendes, copiado de una página web. Un comando que necesita sudo cambia toda la máquina, no una carpeta."
+          "en": "Never paste a command you do not understand from a web page into a shell with elevated rights. A command that needs sudo can change the whole machine, not one folder.",
+          "es": "Nunca pegues en un intérprete de comandos con permisos elevados un comando que no entiendes, copiado de una página web. Un comando que necesita sudo puede cambiar toda la máquina, no una carpeta."
         }
       ]
     },
@@ -158,8 +158,8 @@
       },
       "paragraphs": [
         {
-          "en": "Every command returns a number. Zero means success. Any other number means failure, and each program defines its own codes. In Bash the number is in the special variable $?. In PowerShell it is $LASTEXITCODE.",
-          "es": "Cada comando devuelve un número. Cero significa éxito. Cualquier otro número significa fallo, y cada programa define sus códigos. En Bash el número está en la variable especial $?. En PowerShell es $LASTEXITCODE."
+          "en": "In Bash, every command returns a number. Zero means success. Any other number means failure, and each program defines its own codes. The number is in the special variable $?. In PowerShell, $? is true when the last command succeeded. $LASTEXITCODE holds the exit code of the last native program, such as git; a cmdlet such as New-Item does not set it.",
+          "es": "En Bash, cada comando devuelve un número. Cero significa éxito. Cualquier otro número significa fallo, y cada programa define sus códigos. El número está en la variable especial $?. En PowerShell, $? es verdadero cuando el último comando tuvo éxito. $LASTEXITCODE guarda el código de salida del último programa nativo, como git; un cmdlet como New-Item no lo cambia."
         },
         {
           "en": "Build scripts rely on this. A script that stops on the first failure checks the exit status. If you ignore it, a failed build can look like a successful one.",
@@ -170,8 +170,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Make a scratch folder and read the result of each command. Start in your home folder. The lines after each command show the shape of the output; your machine will show its own names.",
-      "es": "Crea una carpeta de pruebas y lee el resultado de cada comando. Empieza en tu carpeta personal. Las líneas tras cada comando muestran la forma de la salida; tu máquina mostrará sus propios nombres."
+      "en": "Make a scratch folder and read the result of each command. Open a terminal first: Terminal on macOS, or your terminal app on Linux. Start in your home folder. The examples use Bash. Linux usually starts Bash, and macOS starts zsh; these commands work in both. On Windows, open WSL or Git Bash first. The lines after each command show the shape of the output; your machine will show its own names.",
+      "es": "Crea una carpeta de pruebas y lee el resultado de cada comando. Abre un terminal primero: Terminal en macOS, o tu aplicación de terminal en Linux. Empieza en tu carpeta personal. Los ejemplos usan Bash. Linux suele iniciar Bash y macOS inicia zsh; estos comandos funcionan en ambos. En Windows, abre WSL o Git Bash primero. Las líneas tras cada comando muestran la forma de la salida; tu máquina mostrará sus propios nombres."
     },
     "steps": [
       {
@@ -220,12 +220,12 @@
         }
       },
       {
-        "text": "cd ..",
+        "text": "cd ../..",
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Moves one level up.",
-          "es": "Sube un nivel."
+          "en": "Moves up two levels, to your home folder.",
+          "es": "Sube dos niveles, a tu carpeta personal."
         }
       },
       {
@@ -233,8 +233,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Lists the folder from the parent, using a relative path.",
-          "es": "Lista la carpeta desde el padre, con una ruta relativa."
+          "en": "Lists the sandbox folder from your home folder, using a relative path.",
+          "es": "Lista la carpeta sandbox desde tu carpeta personal, con una ruta relativa."
         }
       },
       {
@@ -262,12 +262,12 @@
     {
       "id": "M01.L1.P1",
       "question": {
-        "en": "You are in /home/ana/course. Which of these names /home/ana/course/data? Choose all that apply: data, ./data, ../course/data, ~/course/data.",
-        "es": "Estás en /home/ana/course. ¿Cuáles de estas rutas nombran /home/ana/course/data? Elige todas: data, ./data, ../course/data, ~/course/data."
+        "en": "You are in /home/ana/course, and your home folder is /home/ana. Which of these names /home/ana/course/data? Choose all that apply: data, ./data, ../course/data, ~/course/data.",
+        "es": "Estás en /home/ana/course, y tu carpeta personal es /home/ana. ¿Cuáles de estas rutas nombran /home/ana/course/data? Elige todas: data, ./data, ../course/data, ~/course/data."
       },
       "answer": {
-        "en": "All four. data and ./data are relative to the current folder. ../course/data goes up one level and back down. ~/course/data starts at the home folder, which is /home/ana. If the home folder were different, the last one would not match.",
-        "es": "Las cuatro. data y ./data son relativas a la carpeta actual. ../course/data sube un nivel y baja otra vez. ~/course/data empieza en la carpeta personal, que es /home/ana. Si la carpeta personal fuera otra, la última no coincidiría."
+        "en": "All four. data and ./data are relative to the current folder. ../course/data goes up one level and back down. ~/course/data starts at your home folder, /home/ana.",
+        "es": "Las cuatro. data y ./data son relativas a la carpeta actual. ../course/data sube un nivel y baja otra vez. ~/course/data empieza en tu carpeta personal, /home/ana."
       }
     },
     {
@@ -288,8 +288,8 @@
         "es": "¿Por qué es peligroso rm -rf data/ cuando la carpeta actual es incorrecta, y qué ejecutas primero?"
       },
       "answer": {
-        "en": "The path is relative, so it deletes data/ in whatever folder you are in, with no prompt and no undo. Run pwd and ls data first. Prefer rm -i, or name the absolute path.",
-        "es": "La ruta es relativa, así que borra data/ en la carpeta en la que estés, sin pregunta y sin deshacer. Ejecuta pwd y ls data primero. Prefiere rm -i o escribe la ruta absoluta."
+        "en": "The path is relative, so it deletes data/ in whatever folder you are in, with no prompt and no undo. Run pwd and ls data first. Prefer rm -ri, or name the absolute path.",
+        "es": "La ruta es relativa, así que borra data/ en la carpeta en la que estés, sin pregunta y sin deshacer. Ejecuta pwd y ls data primero. Prefiere rm -ri o escribe la ruta absoluta."
       },
       "code": {
         "text": "pwd\nls data",

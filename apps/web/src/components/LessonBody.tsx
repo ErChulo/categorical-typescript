@@ -14,6 +14,8 @@ import { WorkedExample } from './WorkedExample.tsx';
 export function LessonBody({ content }: { content: LessonContent }) {
   const { t, lang, pick } = useI18n();
   const stepCount = content.example.steps.length;
+  // The terminal note is true only for shell commands; code examples do not run in a terminal.
+  const runsInTerminal = content.example.steps.every((step) => step.language === 'bash');
 
   return (
     <>
@@ -40,7 +42,11 @@ export function LessonBody({ content }: { content: LessonContent }) {
       <WorkedExample
         heading={t('chapter.example')}
         intro={pick(content.example.intro)}
-        note={`${t('chapter.fiction')} ${t('chapter.terminalNote')}`}
+        note={
+          runsInTerminal
+            ? `${t('chapter.fiction')} ${t('chapter.terminalNote')}`
+            : t('chapter.fiction')
+        }
         steps={content.example.steps.map((step) => ({
           text: step.text,
           language: step.language,

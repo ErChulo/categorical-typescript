@@ -1,7 +1,8 @@
 # Pedagogical editorial audit
 
-AMD-014 (G34). This file records the editorial pass over the learner-facing material that exists in
-this tree. It is evidence for a same-agent review. It is not evidence of human review.
+AMD-014 (G34). This file records the editorial passes over the learner-facing material that exists
+in this tree: a same-agent second pass on 2026-12-11 and a separate-agent review on 2026-12-12.
+Neither is human review.
 
 Baseline inspected on 2026-12-11: lessons `M01.L1`, `M01.L2` and `M08.L1`; the eight glossary terms;
 the English and Spanish interface dictionaries; the Excel track; the composition visual caption.
@@ -14,7 +15,7 @@ the English and Spanish interface dictionaries; the Excel track; the composition
 - Content ids, concepts, prerequisites, commands, example code, practice answers and grading strings
   were kept. No source claim was added.
 - Reviewer: the same agent that prepared the earlier draft. That is a second pass, not an
-  independent review. `docs/OPEN-ITEMS.md` OI-048 records the missing independent review.
+  independent review. A separate-agent review ran later; its result is below.
 - Two rounds ran. The first round covered the three lessons. The second round covered the twelve
   remaining inventory rows: eight glossary terms, two interface dictionaries, the Excel track and
   the composition caption.
@@ -29,11 +30,15 @@ the English and Spanish interface dictionaries; the Excel track; the composition
 | Excel track | 1 | 1 | `apps/web/src/pages/ExcelPage.tsx`, `ExcelLessonPage.tsx`, this file |
 | Visual caption | 1 | 1 | `apps/web/src/content/lessons/m08.l1.json`, this file |
 
-`docs/editorial-inventory.json` holds one row per item, and all 15 rows now say `reviewed`. The check
-`npm run check:editorial` fails when a lesson has no row, a row is malformed, or a reviewed row
-claims a pass without evidence. The check does not judge prose.
+`docs/editorial-inventory.json` holds one row per item. The first separate-agent review left 6 rows
+`reviewed` and 9 `blocked`; after the fixes and a final full sweep, all 15 rows say `reviewed` and 0
+say `blocked`. The check `npm run check:editorial` fails when a lesson has no row, a row is
+malformed, or a reviewed row claims a pass without evidence. The check does not judge prose.
 
 ## Before and after
+
+This section records the 2026-12-11 pass. Later fixes supersede some of its passages; the current
+state is in *Fix pass and clean review* below.
 
 ### Mechanics lesson: M01.L1, destructive commands
 
@@ -221,8 +226,9 @@ the same way.
   count and the five policy messages), one guard form for a one-lesson module, one dead dictionary
   string and several long sentences. The browser check found the rail defect, which the dictionary
   read had missed. All are fixed above.
-- No mathematical or code defect was found in the lessons. The associativity symbol collision is a
-  prose defect and is recorded here rather than in the requirements log.
+- The same-agent pass found no mathematical or code defect in the lessons. The associativity
+  symbol collision is a prose defect and is recorded here rather than in the requirements log. The
+  separate-agent review later found the defects in its section below.
 - No id, answer, command, threshold, grading value or progress field changed, so no migration is
   needed. The missing-evidence rule moved to its own sentence; it was not dropped.
 - Observation, not changed: `curriculum.lead` spells "43 modules" and "twelve capstones" as fixed
@@ -258,7 +264,273 @@ and the pass mark once.
 The one-item policy messages were not reached in the browser, because the sample record has many
 outstanding items. The type check covers their key names.
 
+## Separate-agent review (2026-12-12)
+
+OI-048 asked for a reviewer other than the author. Six separate Freebuff agents reviewed the 15
+learner-facing items on 2026-12-12. Each agent read `SKILL.md` and all six reference files, applied
+`references/editorial-checklist.md`, and quoted the English and Spanish text with a file and line.
+They worked read-only, ran no commands, and the prompts told them not to read this file before
+they wrote their findings. They are separate agents, not human editors, and they share the repository and the model
+family. The reviewer type is `separate-agent`; the scope is all 15 items. The reviewer labels were
+`M01 lessons`, `M08 and caption`, `glossary`, `English UI`, `Spanish UI` and `Excel track`.
+
+| Item | Reviewer | Result | Material defects |
+|---|---|---|---|
+| M01.L1 | lessons 1.1 and 1.2 | blocked | 3 |
+| M01.L2 | lessons 1.1 and 1.2 | blocked | 3 |
+| M08.L1 | lesson 8.1 and caption | blocked | 3 |
+| VIS-COMPOSITION | lesson 8.1 and caption | blocked | 1 |
+| GLOSSARY-TYPE | glossary | reviewed | 0 |
+| GLOSSARY-MORPHISM | glossary | reviewed | 0 |
+| GLOSSARY-COMPOSITION | glossary | reviewed | 0 |
+| GLOSSARY-IDENTITY | glossary | blocked | 1 |
+| GLOSSARY-PRODUCT | glossary | blocked | 1 |
+| GLOSSARY-COPRODUCT | glossary | reviewed | 0 |
+| GLOSSARY-FUNCTOR | glossary | reviewed | 0 |
+| GLOSSARY-MONOID | glossary | reviewed | 0 |
+| UI-en | English interface | blocked | 7 |
+| UI-es | Spanish interface | blocked | 4 |
+| EXCEL-TRACK | Excel track | blocked | 5 |
+
+Six glossary terms passed: Type, Morphism, Composition, Coproduct, Functor and Monoid. The glossary
+reviewer added four minor notes, not blockers: Morphism uses "object" before it explains the course
+sense; the Spanish Composition entry does not repeat the "right arrow" cue; the Functor notation
+shows the type-level action only; Monoid does not state closure.
+
+### Material defects
+
+**M01.L1**
+
+1. The PowerShell exit-status sentence is wrong for cmdlets. `m01.l1.json:161-162` says "Every
+   command returns a number... In PowerShell it is `$LASTEXITCODE`." `$LASTEXITCODE` holds the status
+   of the last native program; a cmdlet such as `Get-ChildItem` returns an object and does not set
+   it. `$?` reports success. The lesson's own PowerShell note uses cmdlets.
+2. Practice 1 depends on an unstated home folder. `m01.l1.json:265-270` asks which paths name
+   `/home/ana/course/data` and includes `~/course/data`; the answer says "All four" and then "If the
+   home folder were different, the last one would not match." The question never says the home
+   folder is `/home/ana`.
+3. The entry lesson does not say how to open a terminal or that the examples use Bash. The example
+   intro (`m01.l1.json:173-174`) says "Start in your home folder"; the shared note (`en.ts:109-110`,
+   `es.ts:111-112`) says commands run in "your own terminal."
+
+**M01.L2**
+
+4. The `cp` note is false for an existing file. `m01.l2.json:249-250` says "a path that already
+   exists" names a folder. If `notes` is a file, `cp plan.txt notes` overwrites it. The `cp` manual
+   (`sources/snapshots/coreutils-cp.html:73-76`) copies into the last argument only when it is a
+   directory.
+5. The exercise rejects correct listings. `m01.l2.json:261, 269-272` accepts only `ls`, `ls -1`,
+   `ls -a` and `ls -1a`. `ls -l`, `ls -la` and `ls -A` also list the folder and fail the check. The
+   prompt does not restrict the flags.
+6. `wc -l` counts newline characters, not lines. `m01.l2.json:162-163` says "wc -l counts lines",
+   and practice 3 says 900 lines give 900. The Coreutils manual (`coreutils-wc.html:142-144`) says a
+   trailing partial line is not counted.
+
+**M08.L1 and the caption**
+
+7. `A`, `B` and `C` are types in the prose and value positions in the diagram. `m08.l1.json:59`
+   writes `f: A → B` and `g: B → C`; `CompositionLab.tsx:461-464` puts the values 5, 10 and 20 on
+   nodes named A, B and C; `en.ts:67` says "the input 5 waits at A." The lesson never says that for
+   these number functions A, B and C are all `number`.
+8. The engineering need comes after the definition. `m08.l1.json:56` starts with "Two small
+   functions"; the pension calculation is section 2 (`:71`). The contract's own IC01 evidence points
+   to that section (`:8`). The lesson shows the benefit but not the alternative of one large
+   function.
+9. The page adds the terminal note to a TypeScript example. `LessonBody.tsx:43` appends
+   `chapter.terminalNote` to every worked example. `m08.l1.json:108` says the editor does not run the
+   TypeScript code; the shared note (`en.ts:109-110`) says "Commands run in your own terminal."
+10. The caption miscounts the active functions. `m08.l1.json:82` says "Each step shows one
+    function..." At the first state no function is active; at the final state all three code lines
+    and all three arrows are active (`CompositionLab.tsx:271-272, 437, 449`). The Spanish has the
+    same defect.
+
+**Glossary**
+
+11. Identity: `GlossaryPage.tsx:35` says "Composing with it on either side gives back the same
+    arrow"; the nearest noun is the identity itself. The law must say that composing the identity
+    with any arrow returns that arrow. The Spanish (`:36`) has the same ambiguity.
+12. Product: `GlossaryPage.tsx:42` says "A pair of values with two projections that give each value
+    back." The notation `A × B` is a type, and "give each value back" does not say which projection
+    returns which value. A record is a value form, not the product type. The Spanish (`:43`) has the
+    same defect.
+
+**Interface text**
+
+13. `curriculum.lead` says nine phases; the page renders eight. `en.ts:38` and `es.ts:40` say "nine
+    phases" / "nueve fases"; `PhaseId` is A to H (`curriculum.ts:10`), `PHASE_TITLES` has eight
+    entries (`:60-69`), and `CurriculumPage.tsx:14` maps A to H. `PRODUCT.md:49` says eight.
+    `docs/AMD-006-GAP.md:11` repeats "nine" and also needs correction.
+14. `dash.capstonesBody` claims a rule the completion predicate does not apply. `en.ts:35` and
+    `es.ts:37` say each of the six pension projects needs six domain projects. `curriculum.ts` marks
+    C01-C06 required and D01-D06 optional; `completion.ts:59-61` requires only the required
+    capstones. "The other six" has no noun.
+15. `glossary.lead` says "Terms used so far" (`en.ts:281`, `es.ts:287`). Six of the eight terms
+    map to modules with no lesson (`GlossaryPage.tsx:11-77`); Composition and Identity map to M08,
+    which has M08.L1. The learner has not met the other six terms.
+16. The lesson toggle label follows completion, not the open state. `ChapterPage.tsx:201` uses
+    `isDone ? showLesson : hideLesson`, while `open` is `!isDone || keptOpen` (`:194`). A done lesson
+    kept open says "Open lesson" while it is open.
+17. `policy.rule.evidence` says "Complete every required verification and persistence step"
+    (`en.ts:383`, `es.ts:389`). `eligibility` checks capstone evidence (`policy.ts:83-91`), and the
+    checklist label is "Verification evidence." The learner cannot tell what a "persistence step"
+    is.
+18. `workbench.lead` promises stages the page marks "Not built" (`en.ts:120-121`, `es.ts:122-123`).
+    It tells the learner to write predicates, draw the model and generate types and tests;
+    `WorkbenchPage.tsx:20-28` marks those stages `soon`.
+19. The inputs rubric bands overlap. `en.ts:201` gives 10 points for "Names some inputs, or gives no
+    type or no range"; `en.ts:202` gives 0 for "No answer, or a list of inputs with no types." A list
+    of inputs with no types matches both. The pass mark is 90, so 10 points matter. The Spanish
+    (`es.ts:204-205`) has the same overlap.
+20. Spanish `curriculum.authored` renders "1 escritas" for M08. `es.ts:45` is "{count} escritas";
+    `CurriculumPage.tsx:54` calls it with `lessons.required`, which is 1 for M08
+    (`curriculum.ts:203-210`).
+21. The evidence rule is ambiguous in both languages. `en.ts:163` says "A part with no evidence
+    cannot pass"; `es.ts:165` says "Una parte sin evidencia no puede aprobar." The grading rule fails
+    the attempt, not one part. The sentence should name the attempt.
+
+**Excel track**
+
+22. The per-module count presents a target as existing items. `ExcelPage.tsx:45` renders
+    `excel.items` with `module.practiceTarget`; XL04 has 12 (`excel.ts:57`) and no items. The page
+    reads "12 practice items" next to "Open the slice."
+23. "Open the slice" / "Abrir la parte" is unexplained. `en.ts:240`, `es.ts:246`; the glossary does
+    not define "slice." The test asserts the link name (`tests/e2e/smoke.spec.ts:241`).
+24. "Owner" conflicts with the learner's own run. `en.ts:243` says artifacts stay candidate "until
+    the owner runs it"; `en.ts:250-251` tells the learner to run it in their own target. The learner
+    is not the owner.
+25. The lead asks for "a solution you have verified in TypeScript" (`en.ts:232-233`), but the page
+    shows no TypeScript reference. The only TypeScript is the Office Script target (`excel.ts:256-
+    271`); AMD-011 §6.1 gives a three-line reference.
+26. Office Script and VBA appear before their modules. `ExcelLessonPage.tsx:68-85` offers all four
+    targets; XL04's prerequisite is XL03 only (`excel.ts:57`), and XL11 and XL12 teach Office Scripts
+    and VBA (`:105-121`). The page does not label them as previews or show XL03.
+
+### Outside the 15 rows
+
+Two learner-facing claims sit outside the inventory and need a separate correction. The M08 module
+summary says "with tests that fail when a law breaks" (`curriculum.ts:198`), but IC14 is `planned`
+and no law-breaking test exists. `docs/AMD-006-GAP.md:11` says the curriculum has nine phases; the
+code and `PRODUCT.md` have eight. These are observations, not rows in the 15-item review.
+
+### Decision
+
+The review found material defects in 9 of the 15 items and none in the other 6. OI-048 stays open.
+G34.13 is `PARTIAL`: the reviewer type and scope are recorded, but the criterion also requires no
+unresolved material defect. No learner-facing text changed in this review; the nine blocked items
+keep their revisions. A new separate-agent review is required after the fixes.
+
+The reviewers ran no commands. The parent ran the four checks on 2026-12-12 after the inventory
+update:
+
+| Command | Exit code | Result |
+|---|---|---|
+| `npm run typecheck` | 0 | core and web |
+| `npm test` | 0 | 431 core tests in 26 files, 68 web tests in 10 files |
+| `npm run validate:content` | 0 | content schema, 15 editorial rows (6 reviewed, 9 blocked), curriculum graph |
+| `npm run build` | 0 | version, provenance and the host bundle |
+
+The checks verify the repository. They do not verify the reviewers' judgment, and they do not make
+G34.13 pass.
+
+## Fix pass and clean review (2026-12-12)
+
+Every material defect in the nine blocked rows was fixed in the working tree. No learner id,
+threshold, score or progress field changed. The practice answers, the M01.L2 exercise prompt and its
+accepted forms changed only as listed below. The inventory records a new revision for each edited
+item.
+
+### What changed
+
+- M01.L1: the exit status is scoped to Bash, and the PowerShell sentences now say that `$?` is true
+  or false and that `$LASTEXITCODE` belongs to the last native program. Practice 1 states the home
+  folder. The example says where to open a terminal and that macOS starts zsh while the commands
+  work in both shells. The walkthrough uses `cd ../..` so the following `ls sandbox` runs from the
+  home folder. Practice 3 gives `rm -ri` for a folder. The root-prompt and sudo sentences no longer
+  overstate the risk.
+- M01.L2: the `cp` note says an existing file is replaced, and the body says a folder needs `-r`,
+  `-R` or `-a`. `wc -l` is a newline count, with the trailing-partial-line rule; practice 3 states
+  that every line ends with a newline. The exercise asks for the plain `ls` command, fixes the
+  spelling of `practice/03` and `notes.txt`, and accepts the `./` and trailing-slash path forms.
+- M08.L1: section 0 opens with the pension job and the one-large-function alternative. It says A, B
+  and C are the type `number` and that the diagram writes each value above the type name. The
+  associativity law uses `p`, `q`, `r` with explicit types. The pension paragraph no longer claims
+  that tests show which results move, and the example says to compile with the pinned compiler and
+  run the output in Node.
+- VIS-COMPOSITION: the caption says the steps add f, then g and h, and show the value at each point.
+  The trace says "the value 5 waits at A".
+- Glossary: Identity says that composing with any arrow returns that arrow; Product defines the pair
+  type and names which projection returns which value; Morphism says "from one type to another".
+- UI-en and UI-es: eight phases; six required and six optional capstones; a true glossary lead; the
+  toggle follows the open state; the evidence rule names a part with no evidence; the workbench lead
+  stops promising unbuilt stages; the inputs bands no longer overlap; Spanish has "1 escrita"; the
+  Excel strings describe planned targets, previews and a TypeScript reference.
+- EXCEL-TRACK: the page shows the three-line TypeScript reference from AMD-011 §6.1, labels counts as
+  targets, says "Open this module", removes "owner", names XL11, XL12 and XL03, and keeps no internal
+  amendment id in learner text.
+- Outside the 15 rows: `curriculum.ts` no longer claims that law-breaking tests exist, and
+  `docs/AMD-006-GAP.md` says eight phases.
+
+### Reviews after the fixes
+
+- Six agents ran after the first fix pass. Three had a written brief; three had none, and two of
+  those reviewed all 15 on their own initiative. They found further defects in M01.L1, M01.L2,
+  M08.L1, UI-en and UI-es. All were fixed.
+- Four agents then reviewed the four areas. Thirteen items passed. M01.L2 had one defect (the `cp`
+  source claim omitted `-R`) and GLOSSARY-IDENTITY had one (the Spanish `Compónla`). Both were fixed.
+- A full sweep by four agents passed thirteen items. It found two defects in M01.L1 (the walkthrough
+  ran `ls sandbox` from inside `sandbox`) and M01.L2 (correct path forms were rejected). Both were
+  fixed.
+- Two agents then reviewed M01.L1 and M01.L2 only. Both items passed.
+- A final full sweep by four agents reviewed all 15 items on the current text. All 15 passed with no
+  material defect.
+- The audit after that sweep found that the preview banner stated a false reason on an available
+  module. The banner is now neutral in both languages, and a focused separate-agent review passed
+  UI-en and UI-es again. No other learner-facing text changed after the sweep.
+
+The reviewers are agents, not people. They share this conversation, which holds the earlier findings
+and fixes, so these reviews were not blind. Each was told to re-verify every prior claim against the
+current files. This is a separate-agent result, not human review and not a Spanish certification.
+The reviewer type is `separate-agent` for all 15 rows; the scope is all 15 items.
+
+### Post-audit corrections
+
+The audit found record inconsistencies and one false interface sentence. All were fixed:
+
+- The preview banner said the lesson was not open because its prerequisite was not passed. The
+  public preview route also serves available lessons, so the sentence was false there. It now says
+  only that the page stores no progress, in both languages.
+- The coverage paragraph and the fix-pass opening now match the inventory (15 reviewed, 0 blocked)
+  and no longer say that no answer or command set changed.
+- R-V03, R-V04 and R-V07 are `PARTIAL`, the same as G34.03, G34.04 and G34.07. The gap matrix no
+  longer lists a human editor or a Spanish certification as a missing criterion.
+- G27.15 no longer says that no lesson has an editorial review.
+- OI-046 and OI-047 moved from the closed table to the open table.
+- The M01.L2 `rm` source claim now matches the body, and two JSON blocks are indented like their
+  neighbours.
+
+Browser check on the dev server after the banner change: `/en/preview/M01.L1` shows "Preview. This
+page does not store progress." and `/es/preview/M01.L1` shows "Vista previa. Esta página no guarda
+progreso." The Excel lesson shows the TypeScript reference heading, the three AMD-011 §6.1 lines and
+the preview note. On `/en/chapter/M01`, both lessons start open with "Close lesson"; closing the
+first changes its label to "Open lesson" and leaves the second open.
+
+### Result
+
+OI-048 closes: every item's current text has a passing separate-agent review. The final full sweep
+passed all 15, and the two UI rows passed again after the preview banner was corrected. Every defect
+from the earlier rounds was fixed and re-reviewed. G34.13 is `PASS`. The reviewers' minor notes
+remain in the record above; none is material.
+
+Checks after the fixes, from the repository root on 2026-12-12:
+
+| Command | Exit code | Result |
+|---|---|---|
+| `npm run typecheck` | 0 | core and web |
+| `npm test` | 0 | the core workspace and 68 web tests in 10 files |
+| `npm run validate:content` | 0 | 9 validation tests |
+| `npm run build` | 0 | version, provenance and the host bundle |
+| `npm run check:editorial` | 0 | 15 entries, 15 reviewed, 0 blocked |
+
 ## Open
 
-- Independent or human review of all 15 items: OI-048.
 - 40 of 43 modules have no content and no editorial row: OI-049.

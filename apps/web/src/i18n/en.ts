@@ -32,15 +32,17 @@ export const en = {
   'dash.notice.body':
     'No module can pass yet. The assessment screen runs the grading rules and keeps every attempt, but a draft assessment cannot unlock a module. Lessons can be marked complete and the state is kept.',
   'dash.capstones': 'Capstones',
-  'dash.capstonesBody': 'Six pension projects are required. Each one needs six domain projects picked from the other six.',
+  'dash.capstonesBody':
+    'Six pension projects are required. Six domain projects are optional, and they never block completion.',
 
   'curriculum.title': 'Curriculum',
-  'curriculum.lead': '43 modules in nine phases, then twelve capstones. A module opens when its prerequisite is passed.',
+  'curriculum.lead': '43 modules in eight phases, then twelve capstones. A module opens when its prerequisite is passed.',
   'curriculum.prerequisites': 'Prerequisites',
   'curriculum.none': 'None',
   'curriculum.lessons': '{count} lessons',
   'curriculum.lessonOne': '1 lesson',
   'curriculum.authored': '{count} written',
+  'curriculum.authoredOne': '1 written',
   'curriculum.lockedHint': 'Locked until {module} is passed.',
   'curriculum.baseline': 'Baseline modules',
   'curriculum.emptyLessons': 'No lessons yet for this module.',
@@ -52,8 +54,7 @@ export const en = {
   'chapter.practice': 'Practice',
   'chapter.showAnswer': 'Show answer',
   'preview.open': 'Preview lesson',
-  'preview.banner':
-    'Preview. This lesson is not open yet, because its prerequisite module is not passed. The page stores no progress.',
+  'preview.banner': 'Preview. This page does not store progress.',
   'preview.note': 'Review the explanation and the steps. Nothing here unlocks the module or counts as work.',
   'preview.back': 'Back to the curriculum',
   'visual.input': 'Input value',
@@ -64,7 +65,7 @@ export const en = {
   'visual.reset': 'Reset',
   'visual.noMotion': 'Motion is off. Use Previous and Next to see each step.',
   'visual.pending': 'pending',
-  'visual.traceStart': 'Step 1: the input {a} waits at A.',
+  'visual.traceStart': 'Step 1: the value {a} waits at A.',
   'visual.traceMiddle': 'Step 2: f sends {a} to {b}.',
   'visual.traceEnd': 'Step 3: g sends {b} to {c}. The composition gives {c}.',
   'visual.result': 'Result',
@@ -118,7 +119,7 @@ export const en = {
 
   'workbench.title': 'Requirements workbench',
   'workbench.lead':
-    'A separate workspace: paste a business rule, mark the terms, write the predicates, draw the model, generate types and tests. It is not gated by the course.',
+    'A separate workspace: paste a business rule and mark its terms. The later stages are not built yet. It is not gated by the course.',
   'workbench.status':
     'Status in this revision: the requirement and the annotations are stored in this browser. The later stages are not built.',
   'workbench.draftNotice': 'Your draft is stored in this browser only. Export is not built yet.',
@@ -160,7 +161,7 @@ export const en = {
   'assessment.back': 'Back to the chapter',
   'assessment.lead':
     'Five parts, 20 points each. You mark your own answers against the rubric. The engine applies the pass mark, the evidence rule and the three-variant limit.',
-  'assessment.evidenceRule': 'A part with no evidence cannot pass.',
+  'assessment.evidenceRule': 'An attempt with a part that has no evidence cannot pass.',
   'assessment.draftNotice':
     'This is a practice assessment. The written lessons are drafts, and a draft cannot unlock a module (R-J14). The attempt is still graded and stored.',
   'assessment.locked': 'This module is locked. Pass {module} first.',
@@ -198,8 +199,9 @@ export const en = {
   'assessment.rubric.explain.0': 'No answer, or the prompt written again with no rule in it.',
   'assessment.rubric.inputs.20':
     'Names every input with its type and its valid range, with the unit where the rule uses one.',
-  'assessment.rubric.inputs.10': 'Names some inputs, or gives no type or no range.',
-  'assessment.rubric.inputs.0': 'No answer, or a list of inputs with no types.',
+  'assessment.rubric.inputs.10':
+    'Names at least one input with a type, but the answer is incomplete or has a wrong type, range or unit.',
+  'assessment.rubric.inputs.0': 'No answer, or no input with a type.',
   'assessment.rubric.steps.20':
     'Gives every step in the order it runs, with each command or expression written in full.',
   'assessment.rubric.steps.10': 'Gives the steps in a different order, or leaves one step out.',
@@ -230,19 +232,20 @@ export const en = {
 
   'excel.title': 'Excel Casting',
   'excel.lead':
-    'An optional engineering track. Take a solution you have verified in TypeScript and translate the supported part to an Excel target.',
+    'An optional engineering track. Take a small calculation written in TypeScript and translate the supported part to an Excel target.',
   'excel.optional':
     'Optional material. It is not graded. It does not count toward course completion. It does not unlock any module.',
   'excel.progress':
-    '{modules} modules are planned, with at least {items} practice items. One module has a written slice in this revision.',
+    '{modules} modules are planned, with at least {items} practice items in the full track. One module has written material in this revision.',
   'excel.modules': 'Modules',
-  'excel.items': '{count} practice items',
-  'excel.open': 'Open the slice',
+  'excel.items': '{count} practice items planned',
+  'excel.itemsNote': 'The counts are targets for the full track. No practice items exist in this revision.',
+  'excel.open': 'Open this module',
   'excel.planned': 'Planned',
   'excel.targetBlocked':
-    'Excel, Office Scripts and VBA do not run in this repository. Every artifact here is candidate text until the owner runs it in a declared target.',
+    'Excel, Office Scripts and VBA do not run in this repository. Every artifact here is candidate text until it runs in a declared target.',
   'excel.coreIsolation':
-    'This track stays outside the core course. It adds no module to the core total of 43. None of its {count} planned practice items count toward AMD-009.',
+    'This track stays outside the core course. It adds no module to the core total of 43. None of its {count} planned practice items count toward the core course.',
   'excel.back': 'Back to Excel Casting',
   'excel.missing': 'That casting module does not exist yet.',
   'excel.lesson.lead':
@@ -255,6 +258,10 @@ export const en = {
   'excel.model.h': 'h(x) = g(f(x))',
   'excel.model.input': 'The input cell is A1. The values are synthetic examples.',
   'excel.target': 'Target profile',
+  'excel.target.preview':
+    'Office Script and VBA are previews. XL11 and XL12 teach them, and XL03 is the prerequisite for this module.',
+  'excel.reference': 'TypeScript reference',
+  'excel.referenceNote': 'This is the source for the translation. The page does not run this code.',
   'excel.profile.modern': 'Modern formula',
   'excel.profile.legacy': 'Legacy formula',
   'excel.profile.scripts': 'Office Script',
@@ -278,7 +285,7 @@ export const en = {
   'excel.limits.core': 'This page stores no work and changes no core progress.',
 
   'glossary.title': 'Glossary',
-  'glossary.lead': 'Terms used so far. The list grows with the course.',
+  'glossary.lead': 'Terms used in this course. The list grows with the course.',
   'glossary.en': 'English',
   'glossary.es': 'Spanish',
   'glossary.notation': 'Notation',
@@ -380,7 +387,7 @@ export const en = {
     'Pass all {modules} modules and the {capstones} required capstones. This does not mean a perfect score on every attempt.',
   'policy.rule.critical':
     'Resolve every critical error. A score of {threshold} or more does not override a critical error.',
-  'policy.rule.evidence': 'Complete every required verification and persistence step.',
+  'policy.rule.evidence': 'Give verification evidence for every required capstone.',
   'policy.rule.excel':
     'The optional Excel extension is ungraded and is not needed for the certificate.',
   'policy.check.title': 'Before the certificate',

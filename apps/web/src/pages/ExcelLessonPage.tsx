@@ -9,6 +9,7 @@ import {
   castComposition,
   type ExcelProfile,
 } from '@ct/course-core';
+import { CodeBlock } from '../highlight/CodeBlock.tsx';
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 
@@ -59,6 +60,20 @@ export function ExcelLessonPage() {
       <div className="excel-columns">
       <div className="stack">
       <section className="lesson-section">
+        <h3>{t('excel.reference')}</h3>
+        <CodeBlock
+          text={
+            'const f = (x: number): number => 2 * x;\n' +
+            'const g = (x: number): number => x + 10;\n' +
+            'const h = (x: number): number => g(f(x));'
+          }
+          language="typescript"
+          kind="code"
+        />
+        <p className="small muted">{t('excel.referenceNote')}</p>
+      </section>
+
+      <section className="lesson-section">
         <h3>{t('excel.model')}</h3>
         <p className="mono">{t('excel.model.f')}</p>
         <p className="mono">{t('excel.model.g')}</p>
@@ -83,6 +98,7 @@ export function ExcelLessonPage() {
             </button>
           ))}
         </div>
+        <p className="small muted">{t('excel.target.preview')}</p>
 
         {result.ok ? (
           <>

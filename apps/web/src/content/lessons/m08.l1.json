@@ -5,7 +5,7 @@
   "title": { "en": "Composition and identity", "es": "Composición e identidad" },
   "concepts": ["C-FUNCTION-COMPOSITION", "C-IDENTITY-LAW"],
   "instructionalContract": {
-    "IC01": { "status": "present", "evidence": "the pension calculation in sections.2" },
+    "IC01": { "status": "present", "evidence": "the pension job and the two small functions in sections.0" },
     "IC02": { "status": "present", "evidence": "prerequisites.modules: M07" },
     "IC03": { "status": "present", "evidence": "sections.0 and sections.1" },
     "IC04": { "status": "present", "evidence": "the definition h(x) = g(f(x))" },
@@ -55,8 +55,8 @@
     {
       "heading": { "en": "Two small functions", "es": "Dos funciones pequeñas" },
       "paragraphs": [
-        { "en": "A function maps each admissible input to one output. In this course a function is total and typed: every value of its input type has exactly one output. Here f doubles a number and g adds ten. Each function has one job, one input type and one output type.", "es": "Una función lleva cada entrada admisible a una salida. En este curso una función es total y tipada: cada valor de su tipo de entrada tiene exactamente una salida. Aquí f duplica un número y g suma diez. Cada función tiene una tarea, un tipo de entrada y un tipo de salida." },
-        { "en": "f: A → B and g: B → C. The output of f is the input of g, so the two functions fit together. The composition h = g ∘ f sends A to C.", "es": "f: A → B y g: B → C. La salida de f es la entrada de g, así que las dos funciones encajan. La composición h = g ∘ f lleva A a C." }
+        { "en": "A pension calculation turns a monthly benefit into an annual benefit, then into a liability. One large function would do both steps, but a new rule then changes the whole function, and no test shows which result moved. Two small functions avoid that. In this course a function is total and typed: every value of its input type has exactly one output. Here f doubles a number and g adds ten. Each function has one job, one input type and one output type.", "es": "Un cálculo de pensión convierte una prestación mensual en una prestación anual y luego en un pasivo. Una función grande haría los dos pasos, pero un requisito nuevo cambia toda la función y ninguna prueba muestra qué resultado se movió. Dos funciones pequeñas evitan eso. En este curso una función es total y tipada: cada valor de su tipo de entrada tiene exactamente una salida. Aquí f duplica un número y g suma diez. Cada función tiene una tarea, un tipo de entrada y un tipo de salida." },
+        { "en": "f: A → B and g: B → C. For these number functions, A, B and C are all the type number; the diagram writes the value at each point above the type name. The output of f is the input of g, so the two functions fit together. The composition h = g ∘ f sends A to C.", "es": "f: A → B y g: B → C. Para estas funciones numéricas, A, B y C son el tipo number; el diagrama escribe el valor de cada punto encima del nombre del tipo. La salida de f es la entrada de g, así que las dos funciones encajan. La composición h = g ∘ f lleva A a C." }
       ]
     },
     {
@@ -64,26 +64,26 @@
       "paragraphs": [
         { "en": "h(x) = g(f(x)). The right function runs first. For x = 5, f gives 10 and g gives 20, so h(5) = 20.", "es": "h(x) = g(f(x)). La función de la derecha se ejecuta primero. Para x = 5, f da 10 y g da 20, así que h(5) = 20." },
         { "en": "If the middle types do not match, the program does not compile. If they do match, the program still may compute the wrong business result. A type check is not a test of the formula.", "es": "Si los tipos intermedios no coinciden, el programa no compila. Si coinciden, el programa aún puede calcular un resultado de negocio incorrecto. Una comprobación de tipos no es una prueba de la fórmula." },
-        { "en": "Composition fixes the order of the calls, not the functions. f and g keep their meaning, and h is a new function built from them. Composition is associative: for three composable functions f, g and k, f ∘ (g ∘ k) = (f ∘ g) ∘ k. The identity function id(x) = x is neutral: id ∘ f = f and f ∘ id = f, with no change to any returned value.", "es": "La composición fija el orden de las llamadas, no las funciones. f y g conservan su significado y h es una función nueva construida con ellas. La composición es asociativa: para tres funciones componibles f, g y k, f ∘ (g ∘ k) = (f ∘ g) ∘ k. La función identidad id(x) = x es neutra: id ∘ f = f y f ∘ id = f, sin cambiar ningún valor devuelto." }
+        { "en": "Composition fixes the order of the calls, not the functions. f and g keep their meaning, and h is a new function built from them. Composition is associative: for three composable functions p: A → B, q: B → C and r: C → D, r ∘ (q ∘ p) = (r ∘ q) ∘ p. The identity function id(x) = x is neutral: id ∘ f = f and f ∘ id = f, with no change to any returned value.", "es": "La composición fija el orden de las llamadas, no las funciones. f y g conservan su significado y h es una función nueva construida con ellas. La composición es asociativa: para tres funciones componibles p: A → B, q: B → C y r: C → D, r ∘ (q ∘ p) = (r ∘ q) ∘ p. La función identidad id(x) = x es neutra: id ∘ f = f y f ∘ id = f, sin cambiar ningún valor devuelto." }
       ]
     },
     {
       "heading": { "en": "The pension calculation", "es": "El cálculo de pensión" },
       "paragraphs": [
         { "en": "A monthly benefit of 100 dollars becomes an annual benefit of 1,200 dollars at 12 months per year. An illustrative annual multiplier of 8 years then gives a liability of 9,600 dollars. This is a fictional teaching convention, not pension law.", "es": "Una prestación mensual de 100 dólares se convierte en una prestación anual de 1.200 dólares con 12 meses por año. Un multiplicador anual ilustrativo de 8 años da después un pasivo de 9.600 dólares. Es una convención ficticia de enseñanza, no derecho de pensiones." },
-        { "en": "The multiplier applies to the annual amount. It is not the month-equivalent factor of the applied case study, and it ignores interest, timing and mortality. State the convention before you multiply.", "es": "El multiplicador se aplica al importe anual. No es el factor en meses del caso aplicado e ignora interés, calendario y mortalidad. Declara la convención antes de multiplicar." },
-        { "en": "Small functions compose: monthlyToAnnual, then annualToLiability. A new requirement changes one function, and the tests show which results move.", "es": "Funciones pequeñas se componen: mensualAAnal, luego anualAPasivo. Un requisito nuevo cambia una función y las pruebas muestran qué resultados cambian." }
+        { "en": "The multiplier applies to the annual amount. It ignores interest, timing and mortality. State the convention before you multiply.", "es": "El multiplicador se aplica al importe anual. Ignora interés, calendario y mortalidad. Declara la convención antes de multiplicar." },
+        { "en": "Small functions compose: monthlyToAnnual, then annualToLiability. A new requirement changes one function, and you can test that function alone.", "es": "Funciones pequeñas se componen: mensualAAnal, luego anualAPasivo. Un requisito nuevo cambia una función y puedes probar esa función sola." }
       ]
     }
   ],
   "visual": {
     "kind": "composition",
     "title": { "en": "Step through the composition", "es": "Recorre la composición paso a paso" },
-    "caption": { "en": "Choose an input and predict the result. Then use Next or Play. Each step shows one function, the code for it and the value it produces.", "es": "Elige una entrada y predice el resultado. Luego usa Siguiente o Reproducir. Cada paso muestra una función, su código y el valor que produce." },
+    "caption": { "en": "Choose an input and predict the result. Then use Next or Play. The steps add f, then g and h, and show the value at each point.", "es": "Elige una entrada y predice el resultado. Luego usa Siguiente o Reproducir. Los pasos añaden f y después g y h, y muestran el valor en cada punto." },
     "model": { "min": 0, "max": 20, "initial": 5, "factor": 2, "offset": 10 }
   },
   "example": {
-    "intro": { "en": "Write the two functions and their composition. The types are explicit so the middle value is visible.", "es": "Escribe las dos funciones y su composición. Los tipos son explícitos para que el valor intermedio sea visible." },
+    "intro": { "en": "Write the two functions and their composition. The types are explicit so the middle type is visible.", "es": "Escribe las dos funciones y su composición. Los tipos son explícitos para que el tipo intermedio sea visible." },
     "steps": [
       {
         "text": "const f = (x: number): number => 2 * x;",
@@ -105,7 +105,7 @@
       }
     ],
     "notes": [
-      { "en": "The editor does not run this code in the browser yet (OI-006). Run it in Node with the pinned compiler.", "es": "El editor todavía no ejecuta este código en el navegador (OI-006). Ejecútalo en Node con el compilador fijado." }
+      { "en": "The editor does not run this code in the browser yet (OI-006). Compile it with the pinned TypeScript compiler and run the output in Node.", "es": "El editor todavía no ejecuta este código en el navegador (OI-006). Compílalo con el compilador de TypeScript fijado y ejecuta la salida en Node." }
     ]
   },
   "practice": [

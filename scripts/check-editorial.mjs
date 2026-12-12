@@ -69,7 +69,7 @@ console.log(
   `Kinds: lesson ${counts.lesson}, glossary ${counts.glossary}, ui ${counts.ui}, excel ${counts.excel}, caption ${counts.caption}.`,
 );
 console.log(
-  `Reviewed: ${parsed.inventory.entries.filter((entry) => entry.reviewState === 'reviewed').length}. Not reviewed: ${parsed.inventory.entries.filter((entry) => entry.reviewState === 'not-reviewed').length}.`,
+  `Reviewed: ${parsed.inventory.entries.filter((entry) => entry.reviewState === 'reviewed').length}. Blocked: ${parsed.inventory.entries.filter((entry) => entry.reviewState === 'blocked').length}. Not reviewed: ${parsed.inventory.entries.filter((entry) => entry.reviewState === 'not-reviewed').length}.`,
 );
 console.log('This check proves coverage and shape only. It is not a pedagogical review.');
 

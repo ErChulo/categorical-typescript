@@ -20,7 +20,7 @@ const render = (lang: 'en' | 'es'): string =>
 describe('CompositionLab', () => {
   it('renders the first state with pending values and the controls', () => {
     const html = render('en');
-    expect(html).toContain('Step 1: the input 5 waits at A.');
+    expect(html).toContain('Step 1: the value 5 waits at A.');
     expect(html).toContain('pending');
     expect(html).toContain('g ∘ f');
     expect(html).toContain('Input value');
@@ -29,7 +29,7 @@ describe('CompositionLab', () => {
 
   it('renders the Spanish labels with the same model values', () => {
     const html = render('es');
-    expect(html).toContain('Paso 1: la entrada 5 espera en A.');
+    expect(html).toContain('Paso 1: el valor 5 espera en A.');
     expect(html).toContain('Valor de entrada');
     expect(html).toContain('2 * x');
     expect(html).toContain('y + 10');

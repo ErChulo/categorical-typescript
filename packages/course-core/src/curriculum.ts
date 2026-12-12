@@ -195,8 +195,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Identity and composition', es: 'Identidad y composición' },
     summary: {
-      en: 'Identity, composition, associativity and unit laws, with tests that fail when a law breaks.',
-      es: 'Identidad, composición, asociatividad y leyes de unidad, con pruebas que fallan cuando una ley se rompe.',
+      en: 'Identity, composition, associativity and unit laws. The tests for the laws are planned.',
+      es: 'Identidad, composición, asociatividad y leyes de unidad. Las pruebas de las leyes están previstas.',
     },
     lessons: [
       {

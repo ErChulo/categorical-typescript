@@ -34,15 +34,17 @@ export const es: Dictionary = {
   'dash.notice.body':
     'Ningún módulo puede aprobarse todavía. La pantalla de evaluación aplica las reglas y guarda cada intento, pero una evaluación en borrador no abre un módulo. Las lecciones se pueden marcar como completas y el estado se conserva.',
   'dash.capstones': 'Proyectos finales',
-  'dash.capstonesBody': 'Seis proyectos de pensión son obligatorios. Cada uno necesita seis proyectos de dominio elegidos entre los otros seis.',
+  'dash.capstonesBody':
+    'Seis proyectos de pensión son obligatorios. Seis proyectos de dominio son opcionales y nunca bloquean la finalización del curso.',
 
   'curriculum.title': 'Plan de estudios',
-  'curriculum.lead': '43 módulos en nueve fases y luego doce proyectos finales. Un módulo se abre cuando su requisito previo está aprobado.',
+  'curriculum.lead': '43 módulos en ocho fases y luego doce proyectos finales. Un módulo se abre cuando su requisito previo está aprobado.',
   'curriculum.prerequisites': 'Requisitos previos',
   'curriculum.none': 'Ninguno',
   'curriculum.lessons': '{count} lecciones',
   'curriculum.lessonOne': '1 lección',
   'curriculum.authored': '{count} escritas',
+  'curriculum.authoredOne': '1 escrita',
   'curriculum.lockedHint': 'Bloqueado hasta aprobar {module}.',
   'curriculum.baseline': 'Módulos base',
   'curriculum.emptyLessons': 'Aún no hay lecciones para este módulo.',
@@ -54,8 +56,7 @@ export const es: Dictionary = {
   'chapter.practice': 'Práctica',
   'chapter.showAnswer': 'Ver respuesta',
   'preview.open': 'Ver lección',
-  'preview.banner':
-    'Vista previa. Esta lección todavía no está abierta porque su módulo previo no está aprobado. La página no guarda progreso.',
+  'preview.banner': 'Vista previa. Esta página no guarda progreso.',
   'preview.note': 'Revisa la explicación y los pasos. Nada aquí abre el módulo ni cuenta como trabajo.',
   'preview.back': 'Volver al plan de estudios',
   'visual.input': 'Valor de entrada',
@@ -66,7 +67,7 @@ export const es: Dictionary = {
   'visual.reset': 'Reiniciar',
   'visual.noMotion': 'El movimiento está apagado. Usa Anterior y Siguiente para ver cada paso.',
   'visual.pending': 'pendiente',
-  'visual.traceStart': 'Paso 1: la entrada {a} espera en A.',
+  'visual.traceStart': 'Paso 1: el valor {a} espera en A.',
   'visual.traceMiddle': 'Paso 2: f lleva {a} a {b}.',
   'visual.traceEnd': 'Paso 3: g lleva {b} a {c}. La composición da {c}.',
   'visual.result': 'Resultado',
@@ -120,7 +121,7 @@ export const es: Dictionary = {
 
   'workbench.title': 'Mesa de requisitos',
   'workbench.lead':
-    'Un espacio aparte: pega una regla de negocio, marca los términos, escribe los predicados, dibuja el modelo y genera tipos y pruebas. No depende de los bloqueos del curso.',
+    'Un espacio aparte: pega una regla de negocio y marca sus términos. Las etapas siguientes aún no están construidas. No depende de los bloqueos del curso.',
   'workbench.status':
     'Estado en esta revisión: el requisito y las anotaciones se guardan en este navegador. Las etapas siguientes no están construidas.',
   'workbench.draftNotice': 'Tu borrador se guarda solo en este navegador. La exportación aún no está construida.',
@@ -162,7 +163,7 @@ export const es: Dictionary = {
   'assessment.back': 'Volver al capítulo',
   'assessment.lead':
     'Cinco partes, 20 puntos cada una. Tú mismo marcas tus respuestas con la rúbrica. El motor aplica la nota de aprobado, la regla de evidencia y el límite de tres variantes.',
-  'assessment.evidenceRule': 'Una parte sin evidencia no puede aprobar.',
+  'assessment.evidenceRule': 'Un intento con una parte sin evidencia no puede aprobarse.',
   'assessment.draftNotice':
     'Esto es una evaluación de práctica. Las lecciones escritas son borradores, y un borrador no abre un módulo (R-J14). El intento se califica y se guarda igual.',
   'assessment.locked': 'Este módulo está bloqueado. Aprueba {module} primero.',
@@ -201,8 +202,9 @@ export const es: Dictionary = {
   'assessment.rubric.explain.0': 'Sin respuesta, o el enunciado repetido sin ninguna regla.',
   'assessment.rubric.inputs.20':
     'Nombra todas las entradas con su tipo y su rango válido, con la unidad cuando la regla usa una.',
-  'assessment.rubric.inputs.10': 'Nombra algunas entradas, o no da tipo ni rango.',
-  'assessment.rubric.inputs.0': 'Sin respuesta, o una lista de entradas sin tipos.',
+  'assessment.rubric.inputs.10':
+    'Nombra al menos una entrada con tipo, pero la respuesta está incompleta o tiene un tipo, un rango o una unidad incorrectos.',
+  'assessment.rubric.inputs.0': 'Sin respuesta, o ninguna entrada con tipo.',
   'assessment.rubric.steps.20':
     'Da todos los pasos en el orden en que se ejecutan, con cada comando o expresión completo.',
   'assessment.rubric.steps.10': 'Da los pasos en otro orden, o deja uno fuera.',
@@ -236,19 +238,20 @@ export const es: Dictionary = {
 
   'excel.title': 'Traducción a Excel',
   'excel.lead':
-    'Una vía opcional de ingeniería. Toma una solución verificada en TypeScript y traduce la parte admitida a un destino de Excel.',
+    'Una vía opcional de ingeniería. Toma un cálculo pequeño escrito en TypeScript y traduce la parte admitida a un destino de Excel.',
   'excel.optional':
     'Material opcional. No se califica. No cuenta para completar el curso. No abre ningún módulo.',
   'excel.progress':
-    'Hay {modules} módulos previstos, con al menos {items} ejercicios. Un módulo tiene una parte escrita en esta revisión.',
+    'Hay {modules} módulos previstos, con al menos {items} ejercicios de práctica en la vía completa. Un módulo tiene material escrito en esta revisión.',
   'excel.modules': 'Módulos',
-  'excel.items': '{count} ejercicios de práctica',
-  'excel.open': 'Abrir la parte',
+  'excel.items': '{count} ejercicios de práctica previstos',
+  'excel.itemsNote': 'Los recuentos son objetivos de la vía completa. No hay ejercicios en esta revisión.',
+  'excel.open': 'Abrir este módulo',
   'excel.planned': 'Previsto',
   'excel.targetBlocked':
-    'Excel, Office Scripts y VBA no se ejecutan en este repositorio. Cada artefacto es texto candidato hasta que el propietario lo ejecute en un destino declarado.',
+    'Excel, Office Scripts y VBA no se ejecutan en este repositorio. Cada artefacto es texto candidato hasta que se ejecute en un destino declarado.',
   'excel.coreIsolation':
-    'Esta vía queda fuera del curso base. No añade módulos al total de 43. Ninguno de sus {count} ejercicios previstos cuenta para AMD-009.',
+    'Esta vía queda fuera del curso base. No añade módulos al total de 43. Ninguno de sus {count} ejercicios previstos cuenta para el curso base.',
   'excel.back': 'Volver a Traducción a Excel',
   'excel.missing': 'Ese módulo de traducción aún no existe.',
   'excel.lesson.lead':
@@ -261,6 +264,10 @@ export const es: Dictionary = {
   'excel.model.h': 'h(x) = g(f(x))',
   'excel.model.input': 'La celda de entrada es A1. Los valores son ejemplos sintéticos.',
   'excel.target': 'Perfil de destino',
+  'excel.target.preview':
+    'Office Script y VBA son vistas previas. XL11 y XL12 los enseñan, y XL03 es el requisito previo de este módulo.',
+  'excel.reference': 'Referencia en TypeScript',
+  'excel.referenceNote': 'Es la fuente de la traducción. La página no ejecuta este código.',
   'excel.profile.modern': 'Fórmula moderna',
   'excel.profile.legacy': 'Fórmula heredada',
   'excel.profile.scripts': 'Office Script',
@@ -284,7 +291,7 @@ export const es: Dictionary = {
   'excel.limits.core': 'Esta página no guarda trabajo ni cambia el progreso base.',
 
   'glossary.title': 'Glosario',
-  'glossary.lead': 'Términos usados hasta ahora. La lista crece con el curso.',
+  'glossary.lead': 'Términos que usa este curso. La lista crece con el curso.',
   'glossary.en': 'Inglés',
   'glossary.es': 'Español',
   'glossary.notation': 'Notación',
@@ -386,7 +393,7 @@ export const es: Dictionary = {
     'Aprueba los {modules} módulos y los {capstones} proyectos finales obligatorios. Esto no exige una puntuación perfecta en cada intento.',
   'policy.rule.critical':
     'Resuelve todos los errores críticos. Una puntuación de {threshold} o más no anula un error crítico.',
-  'policy.rule.evidence': 'Completa cada paso de verificación y persistencia.',
+  'policy.rule.evidence': 'Da evidencia de verificación de cada proyecto final obligatorio.',
   'policy.rule.excel':
     'La extensión opcional de Excel no se califica y no hace falta para el certificado.',
   'policy.check.title': 'Antes del certificado',

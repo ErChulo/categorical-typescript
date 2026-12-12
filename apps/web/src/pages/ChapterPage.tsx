@@ -19,6 +19,7 @@ export function ChapterPage() {
   const { t, lang, pick } = useI18n();
   const { record, markLesson } = useProgress();
   const [keptOpen, setKeptOpen] = useState<ReadonlySet<string>>(new Set());
+  const [toggled, setToggled] = useState<ReadonlyMap<string, boolean>>(new Map());
   const [activeLesson, setActiveLesson] = useState<string | null>(null);
 
   useEffect(() => {
@@ -173,7 +174,8 @@ export function ChapterPage() {
           ) : (
             contents.map((content, contentIndex) => {
               const isDone = done.has(content.id);
-              const isOpen = !isDone || keptOpen.has(content.id);
+              const defaultOpen = !isDone || keptOpen.has(content.id);
+              const isOpen = toggled.get(content.id) ?? defaultOpen;
               const next = contents[contentIndex + 1];
               return (
                 <details
@@ -182,6 +184,14 @@ export function ChapterPage() {
                   id={`lesson-${content.id}`}
                   data-lesson-anchor={content.id}
                   open={isOpen}
+                  onToggle={(event) => {
+                    const open = event.currentTarget.open;
+                    setToggled((previous) =>
+                      previous.get(content.id) === open
+                        ? previous
+                        : new Map(previous).set(content.id, open),
+                    );
+                  }}
                 >
                   <summary className="lesson-summary">
                     <div>
@@ -198,7 +208,7 @@ export function ChapterPage() {
                       </p>
                     </div>
                     <span className="lesson-toggle">
-                      {isDone ? t('chapter.showLesson') : t('chapter.hideLesson')}
+                      {isOpen ? t('chapter.hideLesson') : t('chapter.showLesson')}
                     </span>
                   </summary>
 

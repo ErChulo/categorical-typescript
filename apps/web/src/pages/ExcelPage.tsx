@@ -61,6 +61,7 @@ export function ExcelPage() {
             </li>
           ))}
         </ul>
+        <p className="small muted">{t('excel.itemsNote')}</p>
       </section>
 
       <p className="small muted">{t('excel.targetBlocked')}</p>

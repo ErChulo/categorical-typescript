@@ -45,12 +45,12 @@
     "sourceRefs": [
       { "sourceId": "SRC-COREUTILS-MKDIR", "locator": "12.3 mkdir: Make directories", "supportedClaim": "mkdir -p makes the whole folder chain and does not fail when the folder exists." },
       { "sourceId": "SRC-COREUTILS-TOUCH", "locator": "13.4 touch: Change file timestamps", "supportedClaim": "touch creates an empty file or updates the times of an existing one." },
-      { "sourceId": "SRC-COREUTILS-CP", "locator": "11.1 cp: Copy files and directories", "supportedClaim": "cp copies, the original stays, and a folder needs -r or -a." },
+      { "sourceId": "SRC-COREUTILS-CP", "locator": "11.1 cp: Copy files and directories", "supportedClaim": "cp copies, the original stays, and a folder needs -r, -R or -a." },
       { "sourceId": "SRC-COREUTILS-MV", "locator": "11.4 mv: Move (rename) files", "supportedClaim": "mv moves or renames, and -i prompts before an overwrite." },
-      { "sourceId": "SRC-COREUTILS-RM", "locator": "11.5 rm: Remove files or directories", "supportedClaim": "rm ignores folders unless -r is given, and -i prompts for each file." },
+      { "sourceId": "SRC-COREUTILS-RM", "locator": "11.5 rm: Remove files or directories", "supportedClaim": "rm removes files, needs -r for a folder, and -i prompts before any removal." },
       { "sourceId": "SRC-COREUTILS-HEAD", "locator": "5.1 head: Output the first part of files", "supportedClaim": "head -n prints the first lines of a file." },
       { "sourceId": "SRC-COREUTILS-TAIL", "locator": "5.2 tail: Output the last part of files", "supportedClaim": "tail -n prints the last lines of a file." },
-      { "sourceId": "SRC-COREUTILS-WC", "locator": "6.1 wc: Print newline, word, and byte counts", "supportedClaim": "wc -l prints the newline count, which counts lines in a text file." },
+      { "sourceId": "SRC-COREUTILS-WC", "locator": "6.1 wc: Print newline, word, and byte counts", "supportedClaim": "wc -l prints only the newline counts." },
       { "sourceId": "SRC-COREUTILS-CAT", "locator": "3.1 cat: Concatenate and write files", "supportedClaim": "cat prints the whole file to standard output." },
       { "sourceId": "SRC-COREUTILS-LS", "locator": "10.1 ls: List directory contents", "supportedClaim": "ls shows the names that a pattern matches before a delete command." }
     ],
@@ -71,8 +71,8 @@
       "es": "Borrar un archivo o una carpeta solo después de listarla."
     },
     {
-      "en": "Read the first lines of a file and count its lines without an editor.",
-      "es": "Leer las primeras líneas de un archivo y contar sus líneas sin editor."
+      "en": "Read the first lines of a file and count its lines with wc -l, without an editor.",
+      "es": "Leer las primeras líneas de un archivo y contar sus líneas con wc -l, sin editor."
     }
   ],
   "sections": [
@@ -119,12 +119,12 @@
       },
       "paragraphs": [
         {
-          "en": "cp file target copies. The original stays. cp -r copies a folder and everything in it. Without -r, a folder is an error.",
-          "es": "cp archivo destino copia. El original queda. cp -r copia una carpeta y todo su contenido. Sin -r, una carpeta es un error."
+          "en": "cp file target copies. The original stays. cp -r copies a folder and everything in it. A folder needs -r, -R or -a; without one of them, cp reports an error.",
+          "es": "cp archivo destino copia. El original queda. cp -r copia una carpeta y todo su contenido. Una carpeta necesita -r, -R o -a; sin una de ellas, cp da un error."
         },
         {
-          "en": "mv file target moves. On the same disk it is a rename, so it is fast and the data is not copied. mv data/ archive/ puts the folder inside archive. mv data/ archive gives the folder the new name archive, but only when archive does not exist yet.",
-          "es": "mv archivo destino mueve. En el mismo disco es un renombrado, así que es rápido y los datos no se copian. mv data/ archive/ pone la carpeta dentro de archive. mv data/ archive le pone el nombre archive a la carpeta, pero solo si archive aún no existe."
+          "en": "mv file target moves. On the same disk it is a rename, so it is fast and the data is not copied. mv data/ archive/ puts the folder inside archive, when archive exists. mv data/ archive gives the folder the new name archive, but only when archive does not exist yet.",
+          "es": "mv archivo destino mueve. En el mismo disco es un renombrado, así que es rápido y los datos no se copian. mv data/ archive/ pone la carpeta dentro de archive, cuando archive existe. mv data/ archive le pone el nombre archive a la carpeta, pero solo si archive aún no existe."
         },
         {
           "en": "cp and mv overwrite an existing target with no question. Use cp -i or mv -i when the target may exist.",
@@ -139,8 +139,8 @@
       },
       "paragraphs": [
         {
-          "en": "rm names a file and deletes it. There is no trash and no undo. rm -r names a folder and deletes the folder with everything inside. rm -i asks before each item.",
-          "es": "rm nombra un archivo y lo borra. No hay papelera y no se deshace. rm -r nombra una carpeta y la borra con todo su contenido. rm -i pregunta antes de cada elemento."
+          "en": "rm names a file and deletes it. There is no trash and no undo. rm -r names a folder and deletes the folder with everything inside. rm -ri asks before each item in a folder.",
+          "es": "rm nombra un archivo y lo borra. No hay papelera y no se deshace. rm -r nombra una carpeta y la borra con todo su contenido. rm -ri pregunta antes de cada elemento de una carpeta."
         },
         {
           "en": "A pattern is dangerous here. rm -r data* deletes every name that starts with data. Run ls data* first, then repeat the same pattern with rm. Read the list before you delete it.",
@@ -159,8 +159,8 @@
           "es": "cat muestra el archivo completo. head -n 5 muestra las cinco primeras líneas y tail -n 5 las cinco últimas. Úsalos en un registro antes de abrir el archivo completo."
         },
         {
-          "en": "wc -l counts lines, which is also a quick count of records in a text file. With a pipe, the count comes from another command: head -n 3 log.txt | wc -l prints 3.",
-          "es": "wc -l cuenta líneas, y eso también es un conteo rápido de registros en un archivo de texto. Con una tubería, el conteo viene de otro comando: head -n 3 log.txt | wc -l muestra 3."
+          "en": "wc -l counts newline characters, not lines. Each complete line ends with one newline, so a text file whose last line ends with a newline gives one newline per line. A last line with no newline is not counted. With a pipe, the count comes from another command: head -n 3 log.txt | wc -l prints 3.",
+          "es": "wc -l cuenta caracteres de nueva línea, no líneas. Cada línea completa termina en una nueva línea, así que un archivo de texto cuya última línea termina en nueva línea da una nueva línea por línea. Una última línea sin nueva línea no se cuenta. Con una tubería, el conteo viene de otro comando: head -n 3 log.txt | wc -l muestra 3."
         }
       ]
     }
@@ -230,8 +230,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Counts two lines.",
-          "es": "Cuenta dos líneas."
+          "en": "Prints 2 for plan.txt: each line ends with one newline.",
+          "es": "Muestra 2 para plan.txt: cada línea termina en una nueva línea."
         }
       },
       {
@@ -246,8 +246,8 @@
     ],
     "notes": [
       {
-        "en": "A path that ends with / names a folder, and so does a path that already exists. cp plan.txt notes/ and cp plan.txt notes both copy the file into the folder. To copy with a new name, write the full path: cp plan.txt notes/plan-copy.txt.",
-          "es": "Una ruta que termina en / nombra una carpeta, y una ruta que ya existe también. cp plan.txt notes/ y cp plan.txt notes copian el archivo dentro de la carpeta. Para copiarlo con otro nombre, escribe la ruta completa: cp plan.txt notes/plan-copy.txt."
+        "en": "A path that ends with / must name a folder. cp plan.txt notes/ copies the file into the folder. When the last argument is a file that exists, cp replaces the text of that file. To copy with a new name, write the full path: cp plan.txt notes/plan-copy.txt.",
+        "es": "Una ruta que termina en / debe nombrar una carpeta. cp plan.txt notes/ copia el archivo dentro de la carpeta. Cuando el último argumento es un archivo que existe, cp reemplaza el texto de ese archivo. Para copiarlo con otro nombre, escribe la ruta completa: cp plan.txt notes/plan-copy.txt."
       },
       {
         "en": "PowerShell uses New-Item -ItemType Directory, New-Item -ItemType File, Copy-Item, Move-Item, Remove-Item and Get-Content for the same jobs.",
@@ -258,18 +258,32 @@
   "exercise": {
     "id": "M01.L2.E1",
     "prompt": {
-      "en": "Write the commands that make the folder chain practice/03, enter it, reserve an empty file named notes.txt, and list the folder. One command per line.",
-      "es": "Escribe los comandos que crean la cadena de carpetas practice/03, entran en ella, reservan un archivo vacío llamado notes.txt y listan la carpeta. Un comando por línea."
+      "en": "Write the commands that make the folder chain practice/03, enter it, reserve an empty file named notes.txt, and list the folder with the plain ls command, with no flags. Use practice/03 and notes.txt exactly as written; the check compares the words. One command per line.",
+      "es": "Escribe los comandos que crean la cadena de carpetas practice/03, entran en ella, reservan un archivo vacío llamado notes.txt y listan la carpeta con el comando ls simple, sin opciones. Usa practice/03 y notes.txt exactamente como están escritos; la comprobación compara las palabras. Un comando por línea."
     },
     "starter": "# one command per line\n",
     "language": "bash",
     "kind": "command",
     "grading": {
       "steps": [
-        { "accepts": ["mkdir -p practice/03", "mkdir --parents practice/03"] },
-        { "accepts": ["cd practice/03", "cd ./practice/03"] },
+        {
+          "accepts": [
+            "mkdir -p practice/03",
+            "mkdir --parents practice/03",
+            "mkdir -p ./practice/03",
+            "mkdir --parents ./practice/03"
+          ]
+        },
+        {
+          "accepts": [
+            "cd practice/03",
+            "cd ./practice/03",
+            "cd practice/03/",
+            "cd ./practice/03/"
+          ]
+        },
         { "accepts": ["touch notes.txt", "touch ./notes.txt"] },
-        { "accepts": ["ls", "ls -1", "ls -a", "ls -1a"] }
+        { "accepts": ["ls", "ls .", "ls ./"] }
       ]
     }
   },
@@ -304,12 +318,12 @@
     {
       "id": "M01.L2.P3",
       "question": {
-        "en": "A log has 900 lines. Which command prints the last 5 lines, and which prints the number of lines without printing the text?",
-        "es": "Un registro tiene 900 líneas. ¿Qué comando muestra las últimas 5 líneas y qué comando muestra el número de líneas sin mostrar el texto?"
+        "en": "A log has 900 lines, and every line ends with a newline. Which command prints the last 5 lines, and which prints the number of lines without printing the text?",
+        "es": "Un registro tiene 900 líneas y cada línea termina en una nueva línea. ¿Qué comando muestra las últimas 5 líneas y qué comando muestra el número de líneas sin mostrar el texto?"
       },
       "answer": {
-        "en": "tail -n 5 log.txt prints the last five lines. wc -l log.txt prints 900 with the file name. tail -n 5 log.txt | wc -l prints 5.",
-        "es": "tail -n 5 log.txt muestra las últimas cinco líneas. wc -l log.txt muestra 900 con el nombre del archivo. tail -n 5 log.txt | wc -l muestra 5."
+        "en": "tail -n 5 log.txt prints the last five lines. wc -l log.txt prints 900 with the file name, because each of the 900 lines ends with a newline. tail -n 5 log.txt | wc -l prints 5.",
+        "es": "tail -n 5 log.txt muestra las últimas cinco líneas. wc -l log.txt muestra 900 con el nombre del archivo, porque cada una de las 900 líneas termina en una nueva línea. tail -n 5 log.txt | wc -l muestra 5."
       }
     }
   ]

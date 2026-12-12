@@ -238,7 +238,7 @@ test('the Excel track opens and leaves the core progress unchanged', async ({ pa
   await page.goto('/en/excel');
   await expect(page.getByRole('heading', { level: 1, name: 'Excel Casting' })).toBeVisible();
   await expect(page.locator('.module-list > li')).toHaveCount(15);
-  await page.getByRole('link', { name: 'Open the slice' }).click();
+  await page.getByRole('link', { name: 'Open this module' }).click();
   await expect(page).toHaveURL(/\/en\/excel\/XL04$/);
   await expect(page.locator('.excel-code')).toContainText('=LET(fnDouble');
 
