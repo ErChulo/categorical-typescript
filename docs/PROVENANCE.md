@@ -1,7 +1,8 @@
 # Provenance
 
-Status: phase 3, P2. Source records exist for lessons 1.1, 1.2 and 8.1. The weekly monitor
-re-checks the snapshot hashes and the records.
+Status: phase 3, P2. Source records exist for lessons 1.1, 1.2 and 8.1. Module 02 has twelve records
+for its two planned lessons; no lesson cites them yet. The weekly monitor re-checks the snapshot
+hashes and the records.
 
 Every instructional item must name a source record before it is written (AMD-002). This document
 describes the files, the checks and the limits.
@@ -49,7 +50,10 @@ describes the files, the checks and the limits.
 
 `licenses` holds the licence name, URL, redistribution status and the path and hash of the licence
 text. Both manuals are under the GNU Free Documentation License 1.3, which permits copying with the
-notice. The evidence is `sources/snapshots/license-gfdl-1.3.html`.
+notice. The evidence is `sources/snapshots/license-gfdl-1.3.html`. The Node.js website pages use
+the MIT License (`sources/snapshots/license-mit.txt`). The npm documentation uses CC BY 4.0: the
+legal code is `sources/snapshots/license-cc-by-4.0.html`, and the grant in the documentation README
+is `sources/snapshots/npm-docs-license-grant.txt`.
 
 ## How a lesson reference resolves
 
@@ -63,8 +67,9 @@ The check fails when:
 - `status` is `verified` and there is no reference;
 - `status` is `pending` and `reviewStatus` is not `draft`.
 
-Today the three lessons are `pending` drafts with 20 references. Draft items cannot count toward a
-mastery gate, and no graded assessment is published yet.
+Today the three lessons are `pending` drafts with 20 references. The twelve module 02 records have no
+lesson reference yet. Draft items cannot count toward a mastery gate, and no graded assessment is
+published yet.
 
 ## Commands
 
@@ -93,6 +98,15 @@ Run 48644803703 (2026-12-10) passed both steps.
 - 12 pages came from the Wayback Machine because `www.gnu.org` did not answer from this machine.
   Each record names its `wayback-...` revision.
 - The snapshots are byte-for-byte what the server sent, including the original HTML.
+
+## Retrieval on 2026-12-12
+
+- 12 module 02 records from 10 pages came from `nodejs.org` and `docs.npmjs.com` directly. No
+  archive copy was needed. Three records share the package.json page.
+- The Node.js website licence, the CC BY 4.0 legal code and the npm documentation grant came from
+  their official addresses.
+- The npm documentation index offers npm CLI 11.21.3. The environment pins npm 11.19.1, so a
+  command that changed between the two needs its own check before a lesson uses it.
 
 ## Limits
 

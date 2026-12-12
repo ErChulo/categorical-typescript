@@ -43,6 +43,7 @@ const CURRENT_STATE_DOCS = [
   'docs/CONTENT-SCHEMA.md',
   'docs/ENVIRONMENT-MATRIX.md',
   'docs/GRADING.md',
+  'docs/OI-049-PLAN.md',
   'docs/PROVENANCE.md',
   'docs/REQUIREMENTS.md',
   'docs/TEST-PLAN.md',

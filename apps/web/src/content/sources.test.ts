@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 17 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(17);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(17);
+  it('holds the 29 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(29);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(29);
   });
 
   it('resolves every licence id', () => {
@@ -24,7 +24,17 @@ describe('sources panel data', () => {
       ['GNU Coreutils manual', 'GNU Coreutils 9.9'],
       ['GNU Coreutils manual', 'GNU Coreutils 9.5'],
       ['Function composition', 'Wikipedia, retrieved 2026-12-11'],
+      ['Introduction to Node.js', 'Node.js Learn, retrieved 2026-12-12'],
+      ['An introduction to the npm package manager', 'Node.js Learn, retrieved 2026-12-12'],
+      ['package.json', 'npm CLI 11.21.3 (v11 docs)'],
+      ['npm-install', 'npm CLI 11.21.3 (v11 docs)'],
+      ['package-lock.json', 'npm CLI 11.21.3 (v11 docs)'],
+      ['npm-ci', 'npm CLI 11.21.3 (v11 docs)'],
+      ['npm-run', 'npm CLI 11.21.3 (v11 docs)'],
+      ['npx', 'npm CLI 11.21.3 (v11 docs)'],
+      ['Downloading and installing Node.js and npm', 'npm Docs, retrieved 2026-12-12'],
+      ['npm-init', 'npm CLI 11.21.3 (v11 docs)'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(17);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(29);
   });
 });
