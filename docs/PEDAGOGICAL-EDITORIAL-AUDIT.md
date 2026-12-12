@@ -461,9 +461,9 @@ item.
 - Glossary: Identity says that composing with any arrow returns that arrow; Product defines the pair
   type and names which projection returns which value; Morphism says "from one type to another".
 - UI-en and UI-es: eight phases; six required and six optional capstones; a true glossary lead; the
-  toggle follows the open state; the evidence rule names a part with no evidence; the workbench lead
-  stops promising unbuilt stages; the inputs bands no longer overlap; Spanish has "1 escrita"; the
-  Excel strings describe planned targets, previews and a TypeScript reference.
+  toggle follows the open state; the evidence rule names an attempt with a part that has no evidence;
+  the workbench lead stops promising unbuilt stages; the inputs bands no longer overlap; Spanish has
+  "1 escrita"; the Excel strings describe planned targets, previews and a TypeScript reference.
 - EXCEL-TRACK: the page shows the three-line TypeScript reference from AMD-011 §6.1, labels counts as
   targets, says "Open this module", removes "owner", names XL11, XL12 and XL03, and keeps no internal
   amendment id in learner text.
@@ -530,6 +530,15 @@ Checks after the fixes, from the repository root on 2026-12-12:
 | `npm run validate:content` | 0 | 9 validation tests |
 | `npm run build` | 0 | version, provenance and the host bundle |
 | `npm run check:editorial` | 0 | 15 entries, 15 reviewed, 0 blocked |
+
+The browser smoke suite did not run in this workspace. Its Chromium needs `libglib-2.0.so.0`, the
+workspace has no root, and the CI job logs need admin rights, so only CI could run it. The first CI
+run failed the browser job because `tests/e2e/smoke.spec.ts` still expected the old trace text "the
+input 5". Two assertions now expect "the value 5", the same copy the lesson and the unit test use;
+no assertion was removed or loosened. CI run
+[48983465058](https://github.com/ErChulo/categorical-typescript/actions/runs/48983465058) on commit
+`c97ec56` passed the browser job, the checks job (typecheck, test, validate, bank, build) and the
+oldest-Node job.
 
 ## Open
 

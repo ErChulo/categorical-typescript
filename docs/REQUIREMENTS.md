@@ -450,7 +450,7 @@ is sent, and the owner has not yet authorized a recipient or a key.
 Source: `docs/amendments/AMD-014.md` and the canonical skill at
 `skills/categorical-pedagogy/SKILL.md` (v1.0, registered in `AGENTS.md`). The review evidence is in
 `docs/PEDAGOGICAL-EDITORIAL-AUDIT.md` and `docs/editorial-inventory.json`. Only three draft lessons
-exist, and no human or separate agent reviewed them.
+exist. Separate agents reviewed all 15 inventory items on 2026-12-12; no human editor reviewed them.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
