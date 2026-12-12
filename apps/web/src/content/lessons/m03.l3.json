@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 5,
+  "id": "M03.L3",
+  "moduleId": "M03",
+  "title": {
+    "en": "ES modules and CommonJS",
+    "es": "Módulos ES y CommonJS"
+  },
+  "concepts": ["C-MODULES-SOURCE-MAPS"],
+  "instructionalContract": {
+    "IC01": { "status": "present", "evidence": "the two package formats in sections.0" },
+    "IC02": { "status": "present", "evidence": "prerequisites: module M03 and lesson M03.L2" },
+    "IC03": { "status": "present", "evidence": "sections.0 to sections.4" },
+    "IC04": { "status": "planned" },
+    "IC05": { "status": "present", "evidence": "the type field, extensions and module nodenext in sections.1 to sections.3" },
+    "IC06": { "status": "planned" },
+    "IC07": { "status": "present", "evidence": "the rate.ts and main.ts blocks in example.steps" },
+    "IC08": { "status": "present", "evidence": "the package field and the commands in sections.1 to sections.3 and example.steps" },
+    "IC09": { "status": "present", "evidence": "example.steps" },
+    "IC10": { "status": "planned" },
+    "IC11": { "status": "present", "evidence": "the syntax detection limit in sections.2 and the mixed-package limit in sections.4" },
+    "IC12": { "status": "present", "evidence": "example.steps" },
+    "IC13": { "status": "present", "evidence": "practice and exercise M03.L3.E1" },
+    "IC14": { "status": "planned" },
+    "IC15": { "status": "present", "evidence": "sections.0 uses the build from lesson 3.2 and sections.4 closes the module" },
+    "IC16": { "status": "present", "evidence": "provenance.sourceRefs" }
+  },
+  "prerequisites": {
+    "modules": ["M03"],
+    "lessons": ["M03.L2"]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [],
+    "compilerOptions": ["strict", "module", "moduleResolution", "target", "outDir", "rootDir", "sourceMap"],
+    "runtime": { "node": ">=22.11.0", "browser": "ES2022" },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": ["EX-002"],
+    "origin": "documented-rule-adaptation",
+    "domain": null,
+    "sourceRefs": [
+      { "sourceId": "SRC-TS-MODULES-REFERENCE", "locator": "Module syntax", "supportedClaim": ".mjs files are always ES modules, .cjs files are always CommonJS, and .js files follow the nearest package.json type field." },
+      { "sourceId": "SRC-NODE-PACKAGES", "locator": "Determining module system", "supportedClaim": "Node.js uses the type field to decide the format of .js files, inspects ambiguous files for ES module syntax, and package authors should always include the field." },
+      { "sourceId": "SRC-TS-MODULE", "locator": "module", "supportedClaim": "The module page says you very likely want nodenext for modern Node.js projects." }
+    ],
+    "adaptationDescription": "Written for this course from the TypeScript 7.0.2 documentation and the Node.js v26.15.0 documentation. The commands were run in a scratch project with the pinned compiler and Node 24.22.1. One main.ts emitted ES module syntax under type module and CommonJS syntax under type commonjs.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Say which file extensions force an ES module and which force CommonJS.",
+      "es": "Decir qué extensiones de archivo fuerzan un módulo ES y cuáles fuerzan CommonJS."
+    },
+    {
+      "en": "Explain what the package.json type field changes for .js files.",
+      "es": "Explicar qué cambia el campo type de package.json para los archivos .js."
+    },
+    {
+      "en": "Run one compiled program as an ES module and as CommonJS.",
+      "es": "Ejecutar un programa compilado como módulo ES y como CommonJS."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Why a project meets two module systems",
+        "es": "Por qué un proyecto encuentra dos sistemas de módulos"
+      },
+      "paragraphs": [
+        {
+          "en": "A project can install a package that uses ES modules and a package that uses CommonJS. Node.js must load both.",
+          "es": "Un proyecto puede instalar un paquete que usa módulos ES y un paquete que usa CommonJS. Node.js debe cargar ambos."
+        },
+        {
+          "en": "Node.js decides the format of a file before the code runs. A module syntax error stops the file at load time, before the first line runs.",
+          "es": "Node.js decide el formato de un archivo antes de que se ejecute el código. Un error de sintaxis de módulo detiene el archivo al cargarlo, antes de que se ejecute la primera línea."
+        },
+        {
+          "en": "This lesson uses the build from lesson 3.2. The types are already checked. The question here is the format of the output.",
+          "es": "Esta lección usa la compilación de la lección 3.2. Los tipos ya están comprobados. La pregunta aquí es el formato de la salida."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The extension decides the format",
+        "es": "La extensión decide el formato"
+      },
+      "paragraphs": [
+        {
+          "en": "Node.js reads the extension first. A .mjs file is always an ES module. A .cjs file is always a CommonJS module.",
+          "es": "Node.js lee la extensión primero. Un archivo .mjs es siempre un módulo ES. Un archivo .cjs es siempre un módulo CommonJS."
+        },
+        {
+          "en": "The extension does not depend on package.json. Use it when one file must differ from the rest of the package.",
+          "es": "La extensión no depende de package.json. Úsala cuando un archivo deba diferir del resto del paquete."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "package.json type decides the .js files",
+        "es": "El campo type de package.json decide los archivos .js"
+      },
+      "paragraphs": [
+        {
+          "en": "A .js file follows the nearest package.json. If type is module, Node.js treats the file as an ES module. If type is commonjs, Node.js treats the file as CommonJS. If the field is absent, the next paragraph gives the rule.",
+          "es": "Un archivo .js sigue el package.json más cercano. Si type es module, Node.js trata el archivo como módulo ES. Si type es commonjs, Node.js trata el archivo como CommonJS. Si el campo no está, el párrafo siguiente da la regla."
+        },
+        {
+          "en": "If the package has no type field, Node.js tries CommonJS first. If the file uses ES module syntax, the CommonJS evaluation fails and Node.js retries the file as an ES module.",
+          "es": "Si el paquete no tiene el campo type, Node.js intenta CommonJS primero. Si el archivo usa sintaxis de módulo ES, la evaluación como CommonJS falla y Node.js reintenta el archivo como módulo ES."
+        },
+        {
+          "en": "The Node.js documentation asks package authors to always include the type field, even when all sources are CommonJS.",
+          "es": "La documentación de Node.js pide a los autores de paquetes que siempre incluyan el campo type, incluso cuando todo el código fuente es CommonJS."
+        },
+        {
+          "en": "Be explicit. Without the field, Node.js inspects the file.",
+          "es": "Sé explícito. Sin el campo, Node.js inspecciona el archivo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The compiler follows the same rule",
+        "es": "El compilador sigue la misma regla"
+      },
+      "paragraphs": [
+        {
+          "en": "module nodenext tells the compiler to use the Node.js rule. The package type and the file extension choose the output format.",
+          "es": "module nodenext dice al compilador que use la regla de Node.js. El campo type del paquete y la extensión del archivo eligen el formato de salida."
+        },
+        {
+          "en": "The example compiles one main.ts twice. Under type module, dist/main.js keeps the import line. Under type commonjs, dist/main.js uses require.",
+          "es": "El ejemplo compila un main.ts dos veces. Con type module, dist/main.js mantiene la línea import. Con type commonjs, dist/main.js usa require."
+        },
+        {
+          "en": "The source does not change. The package field selects the format.",
+          "es": "El código fuente no cambia. El campo del paquete selecciona el formato."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Choose the format for the project",
+        "es": "Elige el formato del proyecto"
+      },
+      "paragraphs": [
+        {
+          "en": "Choose the format and record it in package.json. A package that mixes formats needs a clear rule for each file.",
+          "es": "Elige el formato y regístralo en package.json. Un paquete que mezcla formatos necesita una regla clara para cada archivo."
+        },
+        {
+          "en": "Run the compiled output, not only the type check. A type check does not load the module.",
+          "es": "Ejecuta la salida compilada, no solo la comprobación de tipos. Una comprobación de tipos no carga el módulo."
+        },
+        {
+          "en": "Two runs of the same source in two formats confirm the rule. The Node.js page records v26.15.0; these commands ran on Node 24.22.1.",
+          "es": "Dos ejecuciones del mismo código en dos formatos confirman la regla. La página de Node.js registra v26.15.0; estos comandos se ejecutaron en Node 24.22.1."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Start in the folder that contains pension-lab. Use the pension-lab project from lesson 3.2. Write one module that exports a value and one module that imports it. Compile and run the program as an ES module. Then change the package type, compile again, and run the same source as CommonJS.",
+      "es": "Empieza en la carpeta que contiene pension-lab. Usa el proyecto pension-lab de la lección 3.2. Escribe un módulo que exporta un valor y otro que lo importa. Compila y ejecuta el programa como módulo ES. Después cambia el tipo del paquete, compila otra vez y ejecuta el mismo código como CommonJS."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 3.2.",
+          "es": "Entra en el proyecto de la lección 3.2."
+        }
+      },
+      {
+        "text": "npm pkg set type=module",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Sets the package format to ES modules.",
+          "es": "Fija el formato del paquete como módulos ES."
+        }
+      },
+      {
+        "text": "printf 'export const rate = 0.02;\\n' > src/rate.ts",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Replaces rate.ts with a module that exports one value.",
+          "es": "Reemplaza rate.ts con un módulo que exporta un valor."
+        }
+      },
+      {
+        "text": "printf \"import { rate } from './rate.js';\\nconsole.log(rate);\\n\" > src/main.ts",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes a module that imports the value and prints it.",
+          "es": "Escribe un módulo que importa el valor y lo imprime."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/main.js as an ES module.",
+          "es": "Escribe dist/main.js como módulo ES."
+        }
+      },
+      {
+        "text": "node dist/main.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Prints 0.02.",
+          "es": "Imprime 0.02."
+        }
+      },
+      {
+        "text": "npm pkg set type=commonjs",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Sets the package format to CommonJS.",
+          "es": "Fija el formato del paquete como CommonJS."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/main.js as CommonJS.",
+          "es": "Escribe dist/main.js como CommonJS."
+        }
+      },
+      {
+        "text": "node dist/main.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Prints 0.02 again.",
+          "es": "Imprime 0.02 otra vez."
+        }
+      },
+      {
+        "text": "cat dist/main.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Shows require in the emitted file.",
+          "es": "Muestra require en el archivo emitido."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "A .js file follows package.json. Use .mjs or .cjs when one file must differ from the package.",
+        "es": "Un archivo .js sigue package.json. Usa .mjs o .cjs cuando un archivo deba diferir del paquete."
+      },
+      {
+        "en": "The Node.js page records v26.15.0. The commands here ran on Node 24.22.1.",
+        "es": "La página de Node.js registra v26.15.0. Los comandos de aquí se ejecutaron en Node 24.22.1."
+      }
+    ]
+  },
+  "exercise": {
+    "id": "M03.L3.E1",
+    "prompt": {
+      "en": "In pension-lab, set the package type to module, write one module that exports a value and one module that imports it, compile, and run the output. Then set the package type to commonjs, compile to dist-cjs, and run the output. Use the example lines; add --outDir dist-cjs to the second compile. One command per line.",
+      "es": "En pension-lab, fija el tipo del paquete como module, escribe un módulo que exporta un valor y otro que lo importa, compila y ejecuta la salida. Después fija el tipo del paquete como commonjs, compila a dist-cjs y ejecuta la salida. Usa las líneas del ejemplo; agrega --outDir dist-cjs a la segunda compilación. Un comando por línea."
+    },
+    "starter": "# one command per line\n",
+    "language": "bash",
+    "kind": "command",
+    "grading": {
+      "steps": [
+        {
+          "accepts": ["npm pkg set type=module"]
+        },
+        {
+          "accepts": ["printf 'export const rate = 0.02;\\n' > src/rate.ts"]
+        },
+        {
+          "accepts": ["printf \"import { rate } from './rate.js';\\nconsole.log(rate);\\n\" > src/main.ts"]
+        },
+        {
+          "accepts": ["npx tsc"]
+        },
+        {
+          "accepts": ["node dist/main.js"]
+        },
+        {
+          "accepts": ["npm pkg set type=commonjs"]
+        },
+        {
+          "accepts": ["npx tsc --outDir dist-cjs"]
+        },
+        {
+          "accepts": ["node dist-cjs/main.js"]
+        }
+      ]
+    }
+  },
+  "practice": [
+    {
+      "id": "M03.L3.P1",
+      "question": {
+        "en": "Which file is always an ES module: rate.mjs or rate.cjs?",
+        "es": "¿Qué archivo es siempre un módulo ES: rate.mjs o rate.cjs?"
+      },
+      "answer": {
+        "en": "rate.mjs is always an ES module. rate.cjs is always CommonJS.",
+        "es": "rate.mjs es siempre un módulo ES. rate.cjs es siempre CommonJS."
+      }
+    },
+    {
+      "id": "M03.L3.P2",
+      "question": {
+        "en": "package.json has no type field. Node.js reads a .js file that uses ES module syntax. What happens?",
+        "es": "package.json no tiene el campo type. Node.js lee un archivo .js que usa sintaxis de módulo ES. ¿Qué ocurre?"
+      },
+      "answer": {
+        "en": "Node.js tries CommonJS first. The ES module syntax fails, so Node.js retries the file as an ES module.",
+        "es": "Node.js intenta CommonJS primero. La sintaxis de módulo ES falla, así que Node.js reintenta el archivo como módulo ES."
+      }
+    },
+    {
+      "id": "M03.L3.P3",
+      "question": {
+        "en": "The same main.ts writes import under type module and require under type commonjs. Why?",
+        "es": "El mismo main.ts escribe import con type module y require con type commonjs. ¿Por qué?"
+      },
+      "answer": {
+        "en": "The compiler writes the format that Node.js will use. The package type and the extension decide it.",
+        "es": "El compilador escribe el formato que usará Node.js. El tipo del paquete y la extensión lo deciden."
+      }
+    }
+  ]
+}

@@ -4,8 +4,8 @@ AMD-014 (G34). This file records the editorial passes over the learner-facing ma
 in this tree: a same-agent second pass on 2026-12-11 and a separate-agent review on 2026-12-12.
 Neither is human review.
 
-The sections below record the 15-item review. The inventory now holds 17 rows; the M02 review is at
-the end of this file.
+The sections below record the first review rounds. The inventory holds 20 rows; the M02 review and
+the M03 review are at the end of this file.
 
 Baseline inspected on 2026-12-11: lessons `M01.L1`, `M01.L2` and `M08.L1`; the eight glossary terms;
 the English and Spanish interface dictionaries; the Excel track; the composition visual caption.
@@ -672,6 +672,44 @@ The audit of this turn found stale current-state counts and the blank preview. A
   draft store. It now shows the prompt and the starter text without a draft store, and a new test
   covers it. The change adds no interface text, so the UI rows keep their revision.
 
+## M03 review (2026-12-12)
+
+Three separate agents reviewed lessons 3.1, 3.2 and 3.3, one agent per lesson and both languages.
+The review used `skills/categorical-pedagogy/SKILL.md` v1.0 and its
+`references/editorial-checklist.md`, the lesson objectives and sourceRefs, and a fresh command run.
+Each first round failed: five material defects per lesson, fifteen in total. The defects were
+claims without a source record (`noEmit`, `--enable-source-maps`), an objective that was not
+assessed, a note that named `package.json` for `tsconfig.json` keys, an overbroad load-time claim,
+a contradiction with Node's syntax detection, a missing start folder, a learner path that left
+`rate.ts` untyped, an exercise that named lines not in the example, Spanish meaning errors, and
+unsourced or overstated sentences. All were fixed. A separate verifier then read all three fixed
+lessons in both languages and re-ran the command chains. It reported PASS for English and Spanish
+with no material defect.
+
+| Lesson | First round | Fixed | Post-fix verification |
+|---|---|---|---|
+| 3.1 | 5 material defects | noEmit source, objective 1 assessment, note file, key description, Spanish error wording | PASS both languages |
+| 3.2 | 5 material defects | source-map flag source, start folder, typed rate.ts, Spanish wording, unsourced speed claim | PASS both languages |
+| 3.3 | 5 material defects | load-time claim, type-field contradiction, same-output claim, module wording, exercise source | PASS both languages |
+
+The inventory now holds 20 rows: 20 `reviewed`, 0 `blocked`, 0 `not-reviewed`. The rows record
+`reviewerType: "separate-agent"`, three passing review fields and three checks each. The reviewers
+are agents, not people, and they share this conversation, so the review is not human or blind. No
+Spanish certification is claimed.
+
+Provenance now has 40 source records and 48 references. Module 03 added ten records. The two
+added during the review are `SRC-TS-NOEMIT` and `SRC-NODE-CLI`; both have stored snapshots and
+hashes.
+
+The preview was opened for all three lessons on the development server. 3.1 showed five sections,
+eight steps, four practice items and the exercise. 3.2 showed the typed `rate.ts` step, the crash
+step and the source-map comparison. 3.3 showed the module steps, the `cat` step that prints the
+emitted file, and the `dist-cjs` command. No page showed an error message. The Playwright smoke suite still cannot run
+on this host because `libglib-2.0.so.0` is missing.
+
+The four checks passed after the review fixes: typecheck 0; test 0 (431 core, 69 web);
+validate:content 0 (20 editorial rows, 20 reviewed); build 0 (40 sources, 48 references).
+
 ## Open
 
-- 40 of 43 modules have no content and no editorial row: OI-049.
+- 39 of 43 modules have no content and no editorial row: OI-049.

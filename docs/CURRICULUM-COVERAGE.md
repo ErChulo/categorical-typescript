@@ -101,7 +101,7 @@ All 85 baseline IDs are assigned. None are dropped.
 |---|---|---|---|---|
 | M01 | Shell and files | A | 01 | authored (lessons 1.1 and 1.2) |
 | M02 | Node and reproducible installs | A | 02, 03 | authored (lessons 2.1 and 2.2) |
-| M03 | The compiler | A | 04, 05, 06 | stub |
+| M03 | The compiler | A | 04, 05, 06 | authored (lessons 3.1 to 3.3) |
 | M04 | Diagnostics, tests, Git | A | 07 | stub |
 | M05 | JavaScript runtime semantics | B | additions | stub |
 | M06 | Values, types, sets | C | 08 | stub |

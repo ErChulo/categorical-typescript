@@ -71,7 +71,7 @@ Inspected on 2026-12-11 at commit `f69411a`, with these changes in the working t
 ## Blockers
 
 - **Volume:** 1,025 verified exercises is the largest authoring task in the programme. The bank
-  cannot pass on existing content; the five lessons hold only a small practice set.
+  cannot pass on existing content; the eight lessons hold only a small practice set.
 - **Execution:** OI-006 and OI-035. ADR 0014 keeps checks on the Node side. G29.10 and G29.19
   cannot pass until learner projects can compile and run.
 - **Sources:** mechanics exercises need official TypeScript sources with lawful snapshots, and

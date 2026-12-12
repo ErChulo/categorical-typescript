@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 30 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(30);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(30);
+  it('holds the 40 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(40);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(40);
   });
 
   it('resolves every licence id', () => {
@@ -35,7 +35,17 @@ describe('sources panel data', () => {
       ['npm-pkg', 'npm CLI 11.21.3 (v11 docs)'],
       ['Downloading and installing Node.js and npm', 'npm Docs, retrieved 2026-12-12'],
       ['npm-init', 'npm CLI 11.21.3 (v11 docs)'],
+      ['What is a tsconfig.json', 'TypeScript 7.0.2 documentation'],
+      ['strict', 'TypeScript 7.0.2 documentation'],
+      ['module', 'TypeScript 7.0.2 documentation'],
+      ['sourceMap', 'TypeScript 7.0.2 documentation'],
+      ['outDir', 'TypeScript 7.0.2 documentation'],
+      ['rootDir', 'TypeScript 7.0.2 documentation'],
+      ['Modules - Reference', 'TypeScript 7.0.2 documentation'],
+      ['Modules: Packages', 'Node.js v26.15.0 documentation'],
+      ['noEmit', 'TypeScript 7.0.2 documentation'],
+      ['Command-line API', 'Node.js v26.15.0 documentation'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(30);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(40);
   });
 });

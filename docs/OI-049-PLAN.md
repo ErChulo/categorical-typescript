@@ -128,20 +128,28 @@ recorded or simulated.
 
 Phase A, baseline topics 04, 05 and 06. Three lessons.
 
+Status 2026-12-12: the ten source records, the two licence evidence files and lessons 3.1 to 3.3
+are written. Separate-agent reviews ran; every material defect is fixed, and the post-fix
+verification passed both languages. The commands were run in a scratch project.
+
 | Lesson | Title | Concept |
 |---|---|---|
 | M03.L1 | tsconfig and strictness | `C-COMPILER-OPTIONS` |
 | M03.L2 | Compile, transpile and source maps | `C-MODULES-SOURCE-MAPS` |
 | M03.L3 | ES modules and CommonJS | `C-MODULES-SOURCE-MAPS` |
 
-Sources to retrieve and record, all on the official TypeScript site:
+Sources retrieved and recorded from the official sites:
 
 - tsconfig.json: `https://www.typescriptlang.org/docs/handbook/tsconfig-json.html`
 - `strict`: `https://www.typescriptlang.org/tsconfig/strict.html`
 - `module`: `https://www.typescriptlang.org/tsconfig/module.html`
 - `sourceMap`: `https://www.typescriptlang.org/tsconfig/sourceMap.html`
+- `outDir`: `https://www.typescriptlang.org/tsconfig/outDir.html`
+- `rootDir`: `https://www.typescriptlang.org/tsconfig/rootDir.html`
+- `noEmit`: `https://www.typescriptlang.org/tsconfig/noEmit.html`
 - Modules reference: `https://www.typescriptlang.org/docs/handbook/modules/reference.html`
 - Node.js, Modules: Packages: `https://nodejs.org/api/packages.html`
+- Node.js, Command-line API, `--enable-source-maps`: `https://nodejs.org/api/cli.html#--enable-source-maps`
 
 The site repository reports CC-BY-4.0. Store the repository licence file from branch `v2` and the
 GitHub API licence record before the first source record. The `CC-BY-4.0` licence record already
@@ -191,7 +199,8 @@ Checks before the text:
    checked.
 2. M02 lessons L1 and L2. Done 2026-12-12. The separate-agent reviews ran and every defect they
    found is fixed; the final review is recorded in `docs/PEDAGOGICAL-EDITORIAL-AUDIT.md`.
-3. M03 sources and licence evidence, then lessons L1 to L3, then the review.
+3. M03 sources and licence evidence, and lessons L1 to L3. Written 2026-12-12: ten records and
+two licence evidence files. Separate-agent reviews passed after the fixes.
 4. M04 sources and GPL-2.0 evidence, then lessons L1 and L2, then the review.
 5. Plan M09 as the fourth module.
 

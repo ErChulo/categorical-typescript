@@ -155,6 +155,23 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'tsconfig options, strictness, compile versus transpile, source maps, and ES modules against CommonJS.',
       es: 'Opciones de tsconfig, rigor, compilar frente a transpilar, mapas de código y módulos ES frente a CommonJS.',
     },
+    lessons: [
+      {
+        id: 'M03.L1',
+        authored: true,
+        title: { en: 'tsconfig and strictness', es: 'tsconfig y rigor' },
+      },
+      {
+        id: 'M03.L2',
+        authored: true,
+        title: { en: 'Compile, transpile and source maps', es: 'Compilar, transpilar y mapas de código' },
+      },
+      {
+        id: 'M03.L3',
+        authored: true,
+        title: { en: 'ES modules and CommonJS', es: 'Módulos ES y CommonJS' },
+      },
+    ],
   },
   {
     id: 'M04',

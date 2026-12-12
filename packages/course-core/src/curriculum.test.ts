@@ -57,6 +57,6 @@ describe('curriculum data', () => {
     const authored = COURSE_MODULES.flatMap((module) =>
       module.lessons.filter((lesson) => lesson.authored).map((lesson) => lesson.id),
     );
-    expect(authored).toEqual(['M01.L1', 'M01.L2', 'M02.L1', 'M02.L2', 'M08.L1']);
+    expect(authored).toEqual(['M01.L1', 'M01.L2', 'M02.L1', 'M02.L2', 'M03.L1', 'M03.L2', 'M03.L3', 'M08.L1']);
   });
 });

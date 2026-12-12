@@ -1,7 +1,7 @@
 # Provenance
 
-Status: phase 3, P2. Source records exist for lessons 1.1, 1.2, 2.1, 2.2 and 8.1. All 30 records
-are cited by a lesson. The weekly monitor re-checks the snapshot hashes and the records.
+Status: phase 3, P2. Source records exist for lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3 and 8.1. All
+40 records are cited by a lesson. The weekly monitor re-checks the snapshot hashes and the records.
 
 Every instructional item must name a source record before it is written (AMD-002). This document
 describes the files, the checks and the limits.
@@ -66,7 +66,7 @@ The check fails when:
 - `status` is `verified` and there is no reference;
 - `status` is `pending` and `reviewStatus` is not `draft`.
 
-Today the five lessons are `pending` drafts with 33 references. Draft items cannot count toward a
+Today the eight lessons are `pending` drafts with 48 references. Draft items cannot count toward a
 mastery gate, and no graded assessment is published yet.
 
 ## Commands
@@ -106,13 +106,25 @@ Run 48644803703 (2026-12-10) passed both steps.
 - The npm documentation index offers npm CLI 11.21.3. The environment pins npm 11.19.1, so a
   command that changed between the two needs its own check before a lesson uses it.
 
+## Retrieval on 2026-12-12 for module 03
+
+- Ten module 03 records from ten pages came from `www.typescriptlang.org` and `nodejs.org`
+  directly. No archive copy was needed. The last two are the TypeScript `noEmit` page and the
+  Node.js `--enable-source-maps` section.
+- The TypeScript website licence text, its GitHub API licence record and the Node.js core MIT
+  notice were stored with their hashes. The API record is supporting acquisition evidence at
+  `sources/snapshots/typescript-website-license-api.json`; the manifest evidence path is the
+  licence text.
+- The Node.js API page records v26.15.0. The environment runs Node 24.22.1; the module format rules
+  used in lesson 3.3 were run on that version.
+
 ## Limits
 
 - The check proves that a reference resolves and that the bytes did not change. It does not prove
   that the source is the best one for the claim. That is a review decision.
 - The PowerShell equivalents named in lessons 1.1 and 1.2 have no source record yet (OI-025).
-- The five lessons have a separate-agent editorial review; no human editor or translator reviewed
-  them. `reviewStatus` stays `draft`.
+- All eight lessons have a separate-agent editorial review. No human editor or translator
+  reviewed any lesson. `reviewStatus` stays `draft`.
 - The panel and the lesson list show the record and the short excerpt, not the snapshot bytes. The
   stored copies are named, so a reader knows where they are, but there is no viewer for them.
 - The claim and adaptation text is stored in English. A Spanish page shows it with a note that says

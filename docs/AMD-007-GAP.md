@@ -29,10 +29,10 @@ Inspected on 2026-12-11 at commit `f69411a`, with these changes in the working t
 
 | Subgate | Exists | Missing | Next step or blocker |
 |---|---|---|---|
-| G27.01 | `concepts.ts` schema and validator; `concepts.json` version 2 covers all 43 modules with 11 reviewed and 80 planned concepts | A registry-wide review, and a practice item for each planned concept | Editorial review after the content waves |
-| G27.02 | `validateCurriculum` checks module ids, acyclicity and baseline coverage; `validateConceptRegistry` checks concept ids, cycles and order | A lesson rank for the 80 planned concepts | Content waves, then rank each concept |
+| G27.01 | `concepts.ts` schema and validator; `concepts.json` version 2 covers all 43 modules with 13 reviewed and 78 planned concepts | A registry-wide review, and a practice item for each planned concept | Editorial review after the content waves |
+| G27.02 | `validateCurriculum` checks module ids, acyclicity and baseline coverage; `validateConceptRegistry` checks concept ids, cycles and order | A lesson rank for the 78 planned concepts | Content waves, then rank each concept |
 | G27.03 | M06 and M09 are listed | Logic taught before morphisms and composition | Move M09 before M07; migrate progress |
-| G27.04 | The lesson schema requires a version and a feature list | Lessons that teach syntax before it is used | Content work in M03, M06 and M15 |
+| G27.04 | The lesson schema requires a version and a feature list | Lessons that teach syntax before it is used | Content work in M06 and M15 |
 | G27.05 | M12 is listed as initial and terminal objects | Lessons on 0, 1, null, undefined, void and never | M12 content, before Option |
 | G27.06 | M10, M11, M13 and M14 are listed | Cardinality, isomorphisms and worked examples | Content and fixtures |
 | G27.07 | The lesson schema itself uses a discriminated union | A lesson that separates an ordinary union from a disjoint union | M11 content |
@@ -43,7 +43,7 @@ Inspected on 2026-12-11 at commit `f69411a`, with these changes in the working t
 | G27.12 | Nothing | Identity and composition tests for a functor | M23 tests |
 | G27.13 | A commutative-diagram IR with 36 fixtures | A lesson that separates a universal property from its representation | M14 and M10 content |
 | G27.14 | `docs/ENVIRONMENT-MATRIX.md` lists the limits | Lessons that state the assumptions they need | M18, M21, M41 and M43 content |
-| G27.15 | Lesson schema 5 requires IC01–IC16 with evidence or a planned state; five lessons record it | Every IC element present and reviewed in every major concept | Content and editorial review |
+| G27.15 | Lesson schema 5 requires IC01–IC16 with evidence or a planned state; eight lessons record it | Every IC element present and reviewed in every major concept | Content and editorial review |
 | G27.16 | Module-level prerequisite tests | A check that every exercise uses only introduced concepts | Registry links to lessons and exercises |
 | G27.17 | The written assessment with five parts | Concept and implementation assessment | Follows the registry and the exercises |
 | G27.18 | Both dictionaries and both shell lessons | Equivalent instructional coverage | Content work, checked at each lesson |

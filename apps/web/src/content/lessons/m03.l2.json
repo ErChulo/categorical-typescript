@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 5,
+  "id": "M03.L2",
+  "moduleId": "M03",
+  "title": {
+    "en": "Compile, transpile and source maps",
+    "es": "Compilar, transpilar y mapas de código"
+  },
+  "concepts": ["C-MODULES-SOURCE-MAPS"],
+  "instructionalContract": {
+    "IC01": { "status": "present", "evidence": "the two-machine build in sections.0" },
+    "IC02": { "status": "present", "evidence": "prerequisites: module M03 and lesson M03.L1" },
+    "IC03": { "status": "present", "evidence": "sections.0 to sections.4" },
+    "IC04": { "status": "planned" },
+    "IC05": { "status": "present", "evidence": "outDir, rootDir and sourceMap in sections.1 to sections.3, and --enable-source-maps in sections.3 and sections.4" },
+    "IC06": { "status": "planned" },
+    "IC07": { "status": "present", "evidence": "the crash.ts block in example.steps" },
+    "IC08": { "status": "present", "evidence": "the tsconfig keys and the two commands in sections.1 to sections.3 and example.steps" },
+    "IC09": { "status": "present", "evidence": "example.steps" },
+    "IC10": { "status": "present", "evidence": "the clean compile in sections.1 and the runtime crash in example.steps" },
+    "IC11": { "status": "present", "evidence": "the transpile limit in sections.2 and the map limit in sections.4" },
+    "IC12": { "status": "present", "evidence": "example.steps" },
+    "IC13": { "status": "present", "evidence": "practice and exercise M03.L2.E1" },
+    "IC14": { "status": "planned" },
+    "IC15": { "status": "present", "evidence": "the example intro uses the M03.L1 project and sections.4 names lesson 3.3" },
+    "IC16": { "status": "present", "evidence": "provenance.sourceRefs" }
+  },
+  "prerequisites": {
+    "modules": ["M03"],
+    "lessons": ["M03.L1"]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [],
+    "compilerOptions": ["strict", "module", "moduleResolution", "target", "outDir", "rootDir", "sourceMap"],
+    "runtime": { "node": ">=22.11.0", "browser": "ES2022" },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": ["EX-002"],
+    "origin": "documented-rule-adaptation",
+    "domain": null,
+    "sourceRefs": [
+      { "sourceId": "SRC-TS-TSCONFIG", "locator": "Overview", "supportedClaim": "tsc reads the settings in tsconfig.json for the project." },
+      { "sourceId": "SRC-TS-NOEMIT", "locator": "noEmit", "supportedClaim": "tsc checks the types, and without noEmit it emits the compiler output." },
+      { "sourceId": "SRC-TS-SOURCEMAP", "locator": "sourceMap", "supportedClaim": "sourceMap emits .js.map files that let debuggers show the original TypeScript source." },
+      { "sourceId": "SRC-NODE-CLI", "locator": "--enable-source-maps", "supportedClaim": "Node.js enables source map support for stack traces with --enable-source-maps." },
+      { "sourceId": "SRC-TS-OUTDIR", "locator": "outDir", "supportedClaim": "outDir puts the emitted .js and .js.map files in one directory." },
+      { "sourceId": "SRC-TS-ROOTDIR", "locator": "rootDir", "supportedClaim": "rootDir keeps the input folder structure in the output folder." }
+    ],
+    "adaptationDescription": "Written for this course from the TypeScript 7.0.2 documentation. The commands and the stack frames were run in a scratch project with the pinned compiler and Node 24.22.1. The term transpile is defined for this course as removing the types without a type check; the cited pages describe compilation and source maps.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Say what tsc checks and what it writes.",
+      "es": "Decir qué comprueba tsc y qué escribe."
+    },
+    {
+      "en": "Explain what a source map changes in an error report.",
+      "es": "Explicar qué cambia un mapa de código en un informe de error."
+    },
+    {
+      "en": "Run compiled JavaScript with and without source maps and compare the stack frames.",
+      "es": "Ejecutar JavaScript compilado con y sin mapas de código y comparar los marcos de la pila."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Why the build must leave a record",
+        "es": "Por qué la compilación debe dejar un registro"
+      },
+      "paragraphs": [
+        {
+          "en": "This project removes the types first. Node.js then loads the emitted JavaScript. The build step writes the files that Node.js loads.",
+          "es": "Este proyecto quita los tipos primero. Node.js carga después el JavaScript emitido. El paso de compilación escribe los archivos que carga Node.js."
+        },
+        {
+          "en": "The output folder is a record of the build. If two machines write different output, an error can appear on one machine only.",
+          "es": "La carpeta de salida es un registro de la compilación. Si dos máquinas escriben salidas diferentes, un error puede aparecer en una sola máquina."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "tsc checks the types and writes JavaScript",
+        "es": "tsc comprueba los tipos y escribe JavaScript"
+      },
+      "paragraphs": [
+        {
+          "en": "npx tsc reads tsconfig.json, checks the types and writes the output. The example writes .js files and .js.map files into dist.",
+          "es": "npx tsc lee tsconfig.json, comprueba los tipos y escribe la salida. El ejemplo escribe archivos .js y .js.map en dist."
+        },
+        {
+          "en": "outDir names the output folder. rootDir names the input root, so dist keeps the folder structure of src.",
+          "es": "outDir nombra la carpeta de salida. rootDir nombra la raíz de entrada, así que dist conserva la estructura de carpetas de src."
+        },
+        {
+          "en": "The type check and the output are two jobs of one command. A clean compile means the types agree. It does not mean the program works.",
+          "es": "La comprobación de tipos y la salida son dos tareas de un comando. Una compilación limpia significa que los tipos son coherentes. No significa que el programa funcione."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Transpiling is not a type check",
+        "es": "Transpilar no es comprobar tipos"
+      },
+      "paragraphs": [
+        {
+          "en": "In this course, transpiling means removing the types without a type check.",
+          "es": "En este curso, transpilar significa quitar los tipos sin una comprobación de tipos."
+        },
+        {
+          "en": "The result can contain a type error. Node.js starts the program, and the failure appears later or not at all.",
+          "es": "El resultado puede contener un error de tipos. Node.js inicia el programa, y el fallo aparece después o no aparece."
+        },
+        {
+          "en": "Use npx tsc --noEmit in the check step. Use the emitted files for the run. A fast transpiler can replace the emit step, not the check.",
+          "es": "Usa npx tsc --noEmit en el paso de comprobación. Usa los archivos emitidos para la ejecución. Un transpilador rápido puede reemplazar el paso de emisión, no la comprobación."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The source map points back to the source",
+        "es": "El mapa de código señala el código fuente"
+      },
+      "paragraphs": [
+        {
+          "en": "sourceMap true writes a .js.map file next to each .js file. The map lets a debugger show the original TypeScript source while it works with the emitted JavaScript.",
+          "es": "sourceMap true escribe un archivo .js.map junto a cada archivo .js. El mapa permite que un depurador muestre el código TypeScript original mientras trabaja con el JavaScript emitido."
+        },
+        {
+          "en": "The example throws an error. Without the map, the frame names dist/crash.js:5. With node --enable-source-maps, the frame names src/crash.ts:2.",
+          "es": "El ejemplo lanza un error. Sin el mapa, el marco nombra dist/crash.js:5. Con node --enable-source-maps, el marco nombra src/crash.ts:2."
+        },
+        {
+          "en": "The map does not change the program. It changes the position that the error report names.",
+          "es": "El mapa no cambia el programa. Cambia la posición que nombra el informe de error."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Where the map stops",
+        "es": "Dónde termina el mapa"
+      },
+      "paragraphs": [
+        {
+          "en": "A source map is a record of positions. It does not check a type and does not prove a value.",
+          "es": "Un mapa de código es un registro de posiciones. No comprueba un tipo y no demuestra un valor."
+        },
+        {
+          "en": "Node.js enables source map support for stack traces with --enable-source-maps. Other tools have their own setting.",
+          "es": "Node.js activa la compatibilidad con mapas de código para las pilas de errores con --enable-source-maps. Otras herramientas tienen su propio ajuste."
+        },
+        {
+          "en": "Do not edit dist by hand. It is built from src, and lesson 3.3 sets the module format for the same build.",
+          "es": "No edites dist a mano. Se construye desde src, y la lección 3.3 fija el formato de módulo para la misma compilación."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Start in the folder that contains pension-lab. Use the pension-lab project from lesson 3.1. Add source maps, restore the typed rate.ts, write a module that stops with an error, compile it, and compare the error report with and without the map.",
+      "es": "Empieza en la carpeta que contiene pension-lab. Usa el proyecto pension-lab de la lección 3.1. Agrega mapas de código, restaura los tipos de src/rate.ts, escribe un módulo que se detiene con un error, compílalo y compara el informe de error con y sin el mapa."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 3.1.",
+          "es": "Entra en el proyecto de la lección 3.1."
+        }
+      },
+      {
+        "text": "printf '%s\\n' '{\"compilerOptions\":{\"strict\":true,\"target\":\"ES2022\",\"module\":\"nodenext\",\"moduleResolution\":\"nodenext\",\"sourceMap\":true,\"outDir\":\"dist\",\"rootDir\":\"src\"},\"include\":[\"src\"]}' > tsconfig.json",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Adds sourceMap to the settings from lesson 3.1.",
+          "es": "Agrega sourceMap a los ajustes de la lección 3.1."
+        }
+      },
+      {
+        "text": "{\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"target\": \"ES2022\",\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"sourceMap\": true,\n    \"outDir\": \"dist\",\n    \"rootDir\": \"src\"\n  },\n  \"include\": [\"src\"]\n}",
+        "language": "json",
+        "kind": "configuration",
+        "comment": {
+          "en": "The same file, with indentation for reading.",
+          "es": "El mismo archivo, con sangría para leerlo."
+        }
+      },
+      {
+        "text": "printf 'export function fail(): never {\\n  throw new Error(\"boom\");\\n}\\nfail();\\n' > src/crash.ts",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes a function that throws, and calls it.",
+          "es": "Escribe una función que lanza un error, y la llama."
+        }
+      },
+      {
+        "text": "printf 'export function rate(x: number): number { return x * 2; }\\n' > src/rate.ts",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Restores the typed function from lesson 3.1. The exercise there may have left it untyped.",
+          "es": "Restaura la función tipada de la lección 3.1. El ejercicio de allí pudo dejarla sin tipos."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist/crash.js with its map.",
+          "es": "Comprueba los tipos y escribe dist/crash.js con su mapa."
+        }
+      },
+      {
+        "text": "ls dist",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Shows crash.js, crash.js.map, rate.js and rate.js.map.",
+          "es": "Muestra crash.js, crash.js.map, rate.js y rate.js.map."
+        }
+      },
+      {
+        "text": "node dist/crash.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Stops with the error. The frame names dist/crash.js:5.",
+          "es": "Se detiene con el error. El marco nombra dist/crash.js:5."
+        }
+      },
+      {
+        "text": "node --enable-source-maps dist/crash.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "The same error. The frame names src/crash.ts:2.",
+          "es": "El mismo error. El marco nombra src/crash.ts:2."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The last two commands stop with exit code 1 on purpose. The error is the output you read.",
+        "es": "Los dos últimos comandos se detienen con el código 1 a propósito. El error es la salida que lees."
+      },
+      {
+        "en": "A run without --enable-source-maps does not use the map in the stack trace. The program still stops at the same place.",
+        "es": "Una ejecución sin --enable-source-maps no usa el mapa en la pila del error. El programa se detiene igualmente en el mismo lugar."
+      },
+      {
+        "en": "The typed rate.ts step repairs the file if lesson 3.1's exercise left the parameter untyped.",
+        "es": "El paso del rate.ts tipado repara el archivo si el ejercicio de la lección 3.1 dejó el parámetro sin tipo."
+      }
+    ]
+  },
+  "exercise": {
+    "id": "M03.L2.E1",
+    "prompt": {
+      "en": "In pension-lab, write the tsconfig from lesson 3.1 with source maps, restore the typed src/rate.ts from lesson 3.1, write src/crash.ts from the example, compile the project, run the output without source maps, and run it again with source maps. Both runs stop with the error; compare the frame. Use the exact lines from the example. One command per line.",
+      "es": "En pension-lab, escribe el tsconfig de la lección 3.1 con mapas de código, restaura los tipos de src/rate.ts de la lección 3.1, escribe src/crash.ts del ejemplo, compila el proyecto, ejecuta la salida sin mapas de código y ejecútala otra vez con mapas de código. Las dos ejecuciones se detienen con el error; compara el marco. Usa las líneas exactas del ejemplo. Un comando por línea."
+    },
+    "starter": "# one command per line\n",
+    "language": "bash",
+    "kind": "command",
+    "grading": {
+      "steps": [
+        {
+          "accepts": ["printf '%s\\n' '{\"compilerOptions\":{\"strict\":true,\"target\":\"ES2022\",\"module\":\"nodenext\",\"moduleResolution\":\"nodenext\",\"sourceMap\":true,\"outDir\":\"dist\",\"rootDir\":\"src\"},\"include\":[\"src\"]}' > tsconfig.json"]
+        },
+        {
+          "accepts": ["printf 'export function rate(x: number): number { return x * 2; }\\n' > src/rate.ts"]
+        },
+        {
+          "accepts": ["printf 'export function fail(): never {\\n  throw new Error(\"boom\");\\n}\\nfail();\\n' > src/crash.ts"]
+        },
+        {
+          "accepts": ["npx tsc"]
+        },
+        {
+          "accepts": ["node dist/crash.js"]
+        },
+        {
+          "accepts": ["node --enable-source-maps dist/crash.js"]
+        }
+      ]
+    }
+  },
+  "practice": [
+    {
+      "id": "M03.L2.P1",
+      "question": {
+        "en": "npx tsc exits with code 0 and writes dist/rate.js. Did the command check the types?",
+        "es": "npx tsc termina con el código 0 y escribe dist/rate.js. ¿El comando comprobó los tipos?"
+      },
+      "answer": {
+        "en": "Yes. tsc checks the types and writes the JavaScript in the same run. The two jobs belong to one command.",
+        "es": "Sí. tsc comprueba los tipos y escribe el JavaScript en la misma ejecución. Las dos tareas pertenecen a un comando."
+      }
+    },
+    {
+      "id": "M03.L2.P2",
+      "question": {
+        "en": "The stack names dist/crash.js:5. With --enable-source-maps it names src/crash.ts:2. Why?",
+        "es": "La pila nombra dist/crash.js:5. Con --enable-source-maps nombra src/crash.ts:2. ¿Por qué?"
+      },
+      "answer": {
+        "en": "The .js.map records where each emitted position came from. Node.js reads the map and reports the original source position.",
+        "es": "El archivo .js.map registra de dónde viene cada posición emitida. Node.js lee el mapa e informa la posición original en el código fuente."
+      }
+    },
+    {
+      "id": "M03.L2.P3",
+      "question": {
+        "en": "A tool removes the types without a type check. What can reach Node.js?",
+        "es": "Una herramienta quita los tipos sin una comprobación de tipos. ¿Qué puede llegar a Node.js?"
+      },
+      "answer": {
+        "en": "JavaScript that can still contain a type error. The program can start and fail later, or give a wrong result.",
+        "es": "JavaScript que todavía puede contener un error de tipos. El programa puede iniciarse y fallar después, o dar un resultado incorrecto."
+      }
+    }
+  ]
+}

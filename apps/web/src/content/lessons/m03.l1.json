@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 5,
+  "id": "M03.L1",
+  "moduleId": "M03",
+  "title": {
+    "en": "tsconfig and strictness",
+    "es": "tsconfig y rigor"
+  },
+  "concepts": ["C-COMPILER-OPTIONS"],
+  "instructionalContract": {
+    "IC01": { "status": "present", "evidence": "the three-machine problem in sections.0" },
+    "IC02": { "status": "present", "evidence": "prerequisites: module M02 and lesson M02.L2" },
+    "IC03": { "status": "present", "evidence": "sections.0 to sections.4" },
+    "IC04": { "status": "planned" },
+    "IC05": { "status": "present", "evidence": "strict, noEmit and the tsconfig keys in sections.1 to sections.3" },
+    "IC06": { "status": "planned" },
+    "IC07": { "status": "present", "evidence": "the rate.ts block in example.steps" },
+    "IC08": { "status": "present", "evidence": "the JSON keys and the command flags in sections.1 to sections.3 and example.steps" },
+    "IC09": { "status": "present", "evidence": "example.steps" },
+    "IC10": { "status": "present", "evidence": "the TS7006 error in sections.3" },
+    "IC11": { "status": "present", "evidence": "the strict family limit in sections.2 and the runtime limit in sections.4" },
+    "IC12": { "status": "present", "evidence": "example.steps" },
+    "IC13": { "status": "present", "evidence": "practice and exercise M03.L1.E1" },
+    "IC14": { "status": "planned" },
+    "IC15": { "status": "present", "evidence": "the example intro uses the M02 project and sections.4 names lesson 3.2" },
+    "IC16": { "status": "present", "evidence": "provenance.sourceRefs" }
+  },
+  "prerequisites": {
+    "modules": ["M02"],
+    "lessons": ["M02.L2"]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [],
+    "compilerOptions": ["strict", "module", "moduleResolution", "target", "outDir", "rootDir", "noEmit"],
+    "runtime": { "node": ">=22.11.0", "browser": "ES2022" },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": ["EX-002"],
+    "origin": "documented-rule-adaptation",
+    "domain": null,
+    "sourceRefs": [
+      { "sourceId": "SRC-TS-TSCONFIG", "locator": "Overview", "supportedClaim": "tsc with no input files searches for tsconfig.json in the current folder and each parent folder." },
+      { "sourceId": "SRC-TS-NOEMIT", "locator": "noEmit", "supportedClaim": "noEmit runs the type check and writes no compiler output." },
+      { "sourceId": "SRC-TS-STRICT", "locator": "strict", "supportedClaim": "strict enables the strict mode family, and a later compiler can add checks under it." },
+      { "sourceId": "SRC-TS-MODULE", "locator": "module", "supportedClaim": "The module page says you very likely want nodenext for modern Node.js projects." },
+      { "sourceId": "SRC-TS-OUTDIR", "locator": "outDir", "supportedClaim": "outDir puts the emitted .js and .js.map files in one directory." },
+      { "sourceId": "SRC-TS-ROOTDIR", "locator": "rootDir", "supportedClaim": "rootDir keeps the input folder structure in the output folder." }
+    ],
+    "adaptationDescription": "Written for this course from the TypeScript 7.0.2 documentation. The commands and the diagnostic were run in a scratch project with the pinned compiler. The one-line tsconfig is the same JSON as the formatted block; the formatting is only for reading.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Read tsconfig.json and name the option that turns on strict checking.",
+      "es": "Leer tsconfig.json y nombrar la opción que activa la comprobación estricta."
+    },
+    {
+      "en": "Say why a project keeps its compiler settings in a file.",
+      "es": "Decir por qué un proyecto guarda los ajustes del compilador en un archivo."
+    },
+    {
+      "en": "Run a type check that writes no files and read its first error.",
+      "es": "Ejecutar una comprobación de tipos que no escribe archivos y leer su primer error."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Why the settings need a file",
+        "es": "Por qué los ajustes necesitan un archivo"
+      },
+      "paragraphs": [
+        {
+          "en": "A build runs on your machine, on a teammate's machine and on a build server. The compiler must read the same settings on all three.",
+          "es": "Una compilación se ejecuta en tu máquina, en la de un compañero y en un servidor de compilación. El compilador debe leer los mismos ajustes en las tres."
+        },
+        {
+          "en": "You can pass an option to one command. That choice stays in your shell history. The next machine starts with the compiler defaults, and the result can differ.",
+          "es": "Puedes pasar una opción a un comando. Esa elección queda en el historial de tu terminal. La siguiente máquina empieza con los valores predeterminados del compilador, y el resultado puede diferir."
+        },
+        {
+          "en": "tsconfig.json records the settings next to the code. The compiler reads the file, so every machine checks the same rules.",
+          "es": "tsconfig.json guarda los ajustes junto al código. El compilador lee el archivo, así que cada máquina comprueba las mismas reglas."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "tsconfig.json tells the compiler what to check",
+        "es": "tsconfig.json dice al compilador qué comprobar"
+      },
+      "paragraphs": [
+        {
+          "en": "When you run tsc with no input files, the compiler searches for tsconfig.json in the current folder and then in each parent folder.",
+          "es": "Cuando ejecutas tsc sin archivos de entrada, el compilador busca tsconfig.json en la carpeta actual y después en cada carpeta superior."
+        },
+        {
+          "en": "The file holds a compilerOptions object. Each key changes a check or the output. The example sets strict, target, module, moduleResolution, outDir and rootDir.",
+          "es": "El archivo contiene un objeto compilerOptions. Cada clave cambia una comprobación o la salida. El ejemplo fija strict, target, module, moduleResolution, outDir y rootDir."
+        },
+        {
+          "en": "module nodenext makes the compiler write the module format that Node.js will load. The module page says you very likely want nodenext for modern Node.js projects.",
+          "es": "module nodenext hace que el compilador escriba el formato de módulo que cargará Node.js. La página de module dice que lo más probable es que quieras nodenext para proyectos modernos de Node.js."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "strict is a family of checks",
+        "es": "strict es una familia de comprobaciones"
+      },
+      "paragraphs": [
+        {
+          "en": "strict enables a wide range of type checks. The documentation says that these checks give stronger guarantees of program correctness.",
+          "es": "strict activa una amplia gama de comprobaciones de tipos. La documentación dice que estas comprobaciones dan garantías más fuertes de corrección del programa."
+        },
+        {
+          "en": "The family can grow. A newer compiler can add a check under strict and reject code that passed before. The pinned compiler version from lesson 2.2 keeps the rules stable.",
+          "es": "La familia puede crecer. Un compilador más nuevo puede agregar una comprobación bajo strict y rechazar código que antes pasaba. La versión fijada del compilador de la lección 2.2 mantiene las reglas estables."
+        },
+        {
+          "en": "The first error in the example is TS7006: the parameter x has no type, so TypeScript treats it as any.",
+          "es": "El primer error del ejemplo es TS7006: el parámetro x no tiene tipo, así que TypeScript lo trata como any."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A check that writes no files",
+        "es": "Una comprobación que no escribe archivos"
+      },
+      "paragraphs": [
+        {
+          "en": "npx tsc --noEmit checks the project and writes no JavaScript. Use it before a build or in a review.",
+          "es": "npx tsc --noEmit comprueba el proyecto y no escribe JavaScript. Úsalo antes de una compilación o en una revisión."
+        },
+        {
+          "en": "The example prints src/rate.ts(1,22): error TS7006: Parameter 'x' implicitly has an 'any' type. The command exits with code 1.",
+          "es": "El ejemplo imprime src/rate.ts(1,22): error TS7006: Parameter 'x' implicitly has an 'any' type. El comando termina con el código 1."
+        },
+        {
+          "en": "Add the parameter type and the return type, then run the same command. It prints nothing and exits with code 0.",
+          "es": "Agrega el tipo del parámetro y el tipo del resultado, y ejecuta el mismo comando. No imprime nada y termina con el código 0."
+        },
+        {
+          "en": "Read the first error before you change the file. One error can hide another.",
+          "es": "Lee el primer error antes de cambiar el archivo. Un error puede ocultar otro."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Where the settings stop",
+        "es": "Dónde terminan los ajustes"
+      },
+      "paragraphs": [
+        {
+          "en": "The check compares types. It does not run the program and does not prove a runtime result.",
+          "es": "La comprobación compara tipos. No ejecuta el programa y no demuestra un resultado en tiempo de ejecución."
+        },
+        {
+          "en": "Keep tsconfig.json with the project, next to package.json and the lockfile. Lesson 3.2 compiles the same project and reads the output.",
+          "es": "Mantén tsconfig.json con el proyecto, junto a package.json y el archivo de bloqueo. La lección 3.2 compila el mismo proyecto y lee la salida."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Use the pension-lab project from lesson 2.2. Write the settings, add a small module, run the check, read the error, add the types, and run the check again.",
+      "es": "Usa el proyecto pension-lab de la lección 2.2. Escribe los ajustes, agrega un módulo pequeño, ejecuta la comprobación, lee el error, agrega los tipos y ejecuta la comprobación otra vez."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 2.2.",
+          "es": "Entra en el proyecto de la lección 2.2."
+        }
+      },
+      {
+        "text": "mkdir -p src",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Creates the source folder.",
+          "es": "Crea la carpeta de código fuente."
+        }
+      },
+      {
+        "text": "printf '%s\\n' '{\"compilerOptions\":{\"strict\":true,\"target\":\"ES2022\",\"module\":\"nodenext\",\"moduleResolution\":\"nodenext\",\"outDir\":\"dist\",\"rootDir\":\"src\"},\"include\":[\"src\"]}' > tsconfig.json",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes the settings file in one line. printf writes the text, and %s\\n ends the line.",
+          "es": "Escribe el archivo de ajustes en una línea. printf escribe el texto, y %s\\n termina la línea."
+        }
+      },
+      {
+        "text": "{\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"target\": \"ES2022\",\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"outDir\": \"dist\",\n    \"rootDir\": \"src\"\n  },\n  \"include\": [\"src\"]\n}",
+        "language": "json",
+        "kind": "configuration",
+        "comment": {
+          "en": "The same file, with indentation for reading.",
+          "es": "El mismo archivo, con sangría para leerlo."
+        }
+      },
+      {
+        "text": "printf 'export function rate(x) { return x * 2; }\\n' > src/rate.ts",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes a module with one untyped parameter.",
+          "es": "Escribe un módulo con un parámetro sin tipo."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes no files. It prints the TS7006 error.",
+          "es": "Comprueba los tipos y no escribe archivos. Imprime el error TS7006."
+        }
+      },
+      {
+        "text": "printf 'export function rate(x: number): number { return x * 2; }\\n' > src/rate.ts",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Adds the parameter type and the return type.",
+          "es": "Agrega el tipo del parámetro y el tipo del resultado."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Prints nothing and exits with code 0.",
+          "es": "No imprime nada y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The JSON block is the same file as the printed line. Only the indentation differs.",
+        "es": "El bloque JSON es el mismo archivo que la línea impresa. Solo cambia la sangría."
+      },
+      {
+        "en": "Your package.json can differ from the one in lesson 2.2. In tsconfig.json, the strict, module and folder keys are the ones this lesson needs.",
+        "es": "Tu package.json puede diferir del de la lección 2.2. En tsconfig.json, las claves strict, module y las de carpetas son las que necesita esta lección."
+      }
+    ]
+  },
+  "exercise": {
+    "id": "M03.L1.E1",
+    "prompt": {
+      "en": "In pension-lab, make the src folder, write the strict tsconfig from the example, write src/rate.ts with an untyped parameter, and run a check that writes no files. The check must report an error about the untyped parameter. Use the exact lines from the example. One command per line.",
+      "es": "En pension-lab, crea la carpeta src, escribe el tsconfig estricto del ejemplo, escribe src/rate.ts con un parámetro sin tipo y ejecuta una comprobación que no escriba archivos. La comprobación debe informar un error sobre el parámetro sin tipo. Usa las líneas exactas del ejemplo. Un comando por línea."
+    },
+    "starter": "# one command per line\n",
+    "language": "bash",
+    "kind": "command",
+    "grading": {
+      "steps": [
+        {
+          "accepts": ["mkdir -p src"]
+        },
+        {
+          "accepts": ["printf '%s\\n' '{\"compilerOptions\":{\"strict\":true,\"target\":\"ES2022\",\"module\":\"nodenext\",\"moduleResolution\":\"nodenext\",\"outDir\":\"dist\",\"rootDir\":\"src\"},\"include\":[\"src\"]}' > tsconfig.json"]
+        },
+        {
+          "accepts": ["printf 'export function rate(x) { return x * 2; }\\n' > src/rate.ts"]
+        },
+        {
+          "accepts": ["npx tsc --noEmit"]
+        }
+      ]
+    }
+  },
+  "practice": [
+    {
+      "id": "M03.L1.P1",
+      "question": {
+        "en": "A teammate runs npx tsc in pension-lab with no file arguments. Where does the compiler look for settings?",
+        "es": "Un compañero ejecuta npx tsc en pension-lab sin archivos de entrada. ¿Dónde busca el compilador los ajustes?"
+      },
+      "answer": {
+        "en": "In tsconfig.json in the current folder first. If the file is absent, it searches each parent folder.",
+        "es": "En tsconfig.json en la carpeta actual primero. Si el archivo no está, busca en cada carpeta superior."
+      }
+    },
+    {
+      "id": "M03.L1.P2",
+      "question": {
+        "en": "Which compiler option turns on the strict family of checks? With that option on, what does the check report for the untyped parameter x?",
+        "es": "¿Qué opción del compilador activa la familia de comprobaciones estrictas? Con esa opción activa, ¿qué error muestra la comprobación para el parámetro x sin tipo?"
+      },
+      "answer": {
+        "en": "strict. The check reports TS7006: Parameter 'x' implicitly has an 'any' type.",
+        "es": "strict. La comprobación muestra TS7006: Parameter 'x' implicitly has an 'any' type."
+      }
+    },
+    {
+      "id": "M03.L1.P3",
+      "question": {
+        "en": "npx tsc --noEmit prints nothing and exits with code 0. Does that prove the program works at runtime?",
+        "es": "npx tsc --noEmit no imprime nada y termina con el código 0. ¿Eso demuestra que el programa funciona en tiempo de ejecución?"
+      },
+      "answer": {
+        "en": "No. It proves that the types agree. The check does not run the program.",
+        "es": "No. Demuestra que los tipos son coherentes. La comprobación no ejecuta el programa."
+      }
+    },
+    {
+      "id": "M03.L1.P4",
+      "question": {
+        "en": "Why keep the compiler settings in tsconfig.json instead of typing them on one command?",
+        "es": "¿Por qué guardar los ajustes del compilador en tsconfig.json en vez de escribirlos en un comando?"
+      },
+      "answer": {
+        "en": "The file travels with the project. Your machine, a teammate's machine and the build server read the same settings.",
+        "es": "El archivo viaja con el proyecto. Tu máquina, la de un compañero y el servidor de compilación leen los mismos ajustes."
+      }
+    }
+  ]
+}
