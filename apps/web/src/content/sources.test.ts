@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 29 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(29);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(29);
+  it('holds the 30 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(30);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(30);
   });
 
   it('resolves every licence id', () => {
@@ -32,9 +32,10 @@ describe('sources panel data', () => {
       ['npm-ci', 'npm CLI 11.21.3 (v11 docs)'],
       ['npm-run', 'npm CLI 11.21.3 (v11 docs)'],
       ['npx', 'npm CLI 11.21.3 (v11 docs)'],
+      ['npm-pkg', 'npm CLI 11.21.3 (v11 docs)'],
       ['Downloading and installing Node.js and npm', 'npm Docs, retrieved 2026-12-12'],
       ['npm-init', 'npm CLI 11.21.3 (v11 docs)'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(29);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(30);
   });
 });

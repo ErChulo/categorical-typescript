@@ -4,6 +4,9 @@ AMD-014 (G34). This file records the editorial passes over the learner-facing ma
 in this tree: a same-agent second pass on 2026-12-11 and a separate-agent review on 2026-12-12.
 Neither is human review.
 
+The sections below record the 15-item review. The inventory now holds 17 rows; the M02 review is at
+the end of this file.
+
 Baseline inspected on 2026-12-11: lessons `M01.L1`, `M01.L2` and `M08.L1`; the eight glossary terms;
 the English and Spanish interface dictionaries; the Excel track; the composition visual caption.
 
@@ -539,6 +542,135 @@ no assertion was removed or loosened. CI run
 [48983465058](https://github.com/ErChulo/categorical-typescript/actions/runs/48983465058) on commit
 `c97ec56` passed the browser job, the checks job (typecheck, test, validate, bank, build) and the
 oldest-Node job.
+
+## M02 review (2026-12-12)
+
+OI-049 added lessons 2.1 and 2.2. The two lessons cite 13 source records: five in M02.L1 and eight
+in M02.L2, including `SRC-NPM-PKG`. Nine separate agent instances reviewed the work across four
+rounds (three, three, two and one). They are agents, not people, and they share this conversation,
+so the review is not blind and is not human review. Each read `SKILL.md`, all six reference files
+and `references/editorial-checklist.md`, ran the commands in a scratch folder, and quoted the text
+that it judged. No learner-facing text changed after the final rounds passed, except practice 2 of
+M02.L2, which a focused separate-agent check then passed.
+
+### Round one
+
+| Item | Verdict | Material defects |
+|---|---|---|
+| M02.L1 | blocked | 5 |
+| M02.L2 | blocked | 6 |
+
+- M02.L1: the section 0 heading said the versions must match, but the lesson accepts Node.js
+  22.11.0 or newer. The exercise rejected the plain `mkdir pension-lab` and the trailing-slash
+  forms. It rejected `node --version` and `npm --version`. The prompt gave no start folder, so a
+  learner could nest `pension-lab`. IC15 cited `sections.0` for the M01 folder commands, which are
+  in `example.steps`.
+- M02.L2: the example showed a `check` script that no step added, so `npm run check` failed. The
+  prompt said "TypeScript" but the package is `typescript`. The prompt did not name the commands, so
+  correct forms such as `ls -l` failed. Objectives 1 and 2 had no assessed item. "Tree" was not
+  defined. The intro promised two file reads and gave one.
+- The evidence reviewer confirmed every snapshot hash and every source claim. It found the same
+  unstated edit and IC15 pointers, and added that `mkdir --parents` is a GNU option that macOS
+  rejects.
+
+### Round two
+
+| Item | Verdict | Material defects |
+|---|---|---|
+| M02.L1 | blocked | 2 |
+| M02.L2 | blocked | 2 |
+| Records | blocked | 2 |
+
+- M02.L1: objective 1 did not assess what npm installs, and no assessed item ran an npx command.
+- M02.L2: "npm writes package-lock.json when a command changes package.json" was false for
+  `npm pkg set`, which changes the file without rewriting the lockfile. The exercise also rejected
+  `ls -l package-lock.json`.
+- Records: the M02.L2 row lacked `SRC-NPM-PKG`, and the plan claimed a pass that had not happened.
+
+### Round three
+
+| Item | Verdict | Material defects |
+|---|---|---|
+| M02.L1 | pass | 0 |
+| M02.L2 | blocked | 2 |
+
+- The M02.L2 prompt did not limit `ls` flags, so `ls -la` was correct but failed.
+- The `npm install` comparison sentence dropped the source's "with no package argument" condition,
+  which the example's `npm install typescript@7.0.2` contradicted.
+
+### Round four
+
+M02.L2 passed with no material defect. M02.L1 was unchanged after its round-three pass.
+
+### What changed
+
+- M02.L1: the heading now says the versions matter. The exercise accepts the plain `mkdir`, the
+  `./` and trailing-slash forms, the long version flags and the pinned npx command; the prompt
+  starts outside `pension-lab`. Practice 1 asks what npm installs. IC15 names `example.steps`. The
+  V8 engine is named in full, `package.json` is defined at first use, the npm source claim no
+  longer says "removes", and the Spanish prompt and answers are natural.
+- M02.L2: the example adds the check script with `npm pkg set`, backed by the new `SRC-NPM-PKG`
+  record and snapshot. The intro reads `package.json` only. The exercise names each command, uses
+  the lowercase package name, shows `package-lock.json` with the plain `ls`, and adds and runs the
+  script; objectives 1 and 2 are assessed. The lesson defines the tree and the manifest, names the
+  caret range, scopes the lockfile rule to `npm install` with no package argument, says "In this
+  project" for the `npm ci` lockfile need, and points forward to lesson 3.1.
+- Records: `docs/OI-049-PLAN.md` now gives the true review state, and `sources/manifest.json`
+  holds `SRC-NPM-PKG` with its hash. `sources.test.ts` counts 30 records, and the browser smoke test
+  counts 35 cards (30 sources and 5 licences).
+
+### Final review state
+
+Both rows in `docs/editorial-inventory.json` are `reviewed` with `reviewerType: "separate-agent"`,
+all three review fields `pass`, and three checks. The inventory holds 17 rows: 17 reviewed, 0
+blocked. The revision numbers are manual counters; the lesson files carry no revision field. Minor
+notes remain; none is material. Examples: section 2 of M02.L1 narrows `package.json` to the
+dependency list, and the Spanish says "motor V8" where English says "V8 JavaScript engine".
+
+Observation: `M01.L2.E1` still accepts `mkdir --parents`, which macOS rejects. It is a leniency in
+an earlier reviewed item, not a requirement, and it is left for the next M01 pass.
+
+### Verification
+
+Run from the repository root on 2026-12-12 after the inventory update:
+
+| Command | Exit code | Result |
+|---|---|---|
+| `npm run typecheck` | 0 | core and web |
+| `npm test` | 0 | 431 core tests in 26 files, 69 web tests in 10 files |
+| `npm run validate:content` | 0 | content schema, 17 editorial rows, curriculum graph |
+| `npm run build` | 0 | version, provenance (30 sources, 33 references) and the host bundle |
+| `npm run check:editorial` | 0 | 17 entries, 17 reviewed, 0 blocked |
+| `npm run validate:provenance` | 0 | 30 sources, 5 lessons, 33 references, 0 unused |
+
+Browser check on the dev server after the fixes, on 2026-12-12: `/en/preview/M02.L1` and
+`/es/preview/M02.L2` render with the new steps, the start-outside instruction, the npm question,
+the `npm pkg set` step, the plain-`ls` instruction and the new P2 question. `/en/chapter/M02` lists
+both lessons and reads "0 of 2 lessons complete". The Sources page shows 35 cards, including
+`SRC-NPM-PKG`. At 390 px English and 320 px Spanish, `scrollWidth` minus `innerWidth` was -10 on
+M02.L2, so the page does not overflow.
+
+The first preview attempt was blank. `ExerciseEditor` called `useCode` outside `CodeProvider`, and
+the preview sits outside that provider by design. The fix is in *Post-audit corrections* below.
+macOS was not run; this host is Linux. No human editor reviewed the lessons, and no Spanish
+certification is claimed.
+
+### Post-audit corrections
+
+The audit of this turn found stale current-state counts and the blank preview. All are fixed:
+
+- The counts now match the manifest and the inventory: 30 source records and 33 references in
+  README, REQUIREMENTS, ACCEPTANCE-GATES and PROVENANCE; 13 module 02 records from 11 pages; 28
+  snapshot files hold 30 records; 17 reviewed rows; five authored lessons in AMD-006 and AMD-009.
+  The layout block no longer names a `curriculum/` folder that does not exist, and the smoke-test
+  comment says 30 records.
+- The round-two table now counts two M02.L2 defects and two record defects, and the smoke test is
+  described as 35 cards. The audit also says that the inventory revisions are manual counters.
+- Practice 2 in M02.L2 now asks why the project keeps the lockfile, so objective 3 is assessed by
+  P1 and P2. A focused separate-agent check passed the item, its Spanish and the objective coverage.
+- The preview page crashed for a lesson with an exercise, because `ExerciseEditor` required the
+  draft store. It now shows the prompt and the starter text without a draft store, and a new test
+  covers it. The change adds no interface text, so the UI rows keep their revision.
 
 ## Open
 

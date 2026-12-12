@@ -14,7 +14,8 @@ import { syntaxHighlighting } from '@codemirror/language';
 import { EditorView } from '@codemirror/view';
 import { checkExerciseAnswers, type ExerciseCheck, type LessonExercise } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
-import { useCode } from '../state/CodeContext.tsx';
+import { useCode, useOptionalCode } from '../state/CodeContext.tsx';
+import { CodeBlock } from './CodeBlock.tsx';
 import { grammarFor } from './grammar.ts';
 import { codeHighlight } from './theme.ts';
 
@@ -30,9 +31,24 @@ const editorTheme = EditorView.theme({
 });
 
 export function ExerciseEditor({ exercise }: { exercise: LessonExercise }) {
-  const { ready } = useCode();
-  if (!ready) return null;
+  const code = useOptionalCode();
+  // The preview sits outside the draft store, so it shows the task without the editor.
+  if (code === null) return <ExercisePreview exercise={exercise} />;
+  if (!code.ready) return null;
   return <LoadedEditor exercise={exercise} />;
+}
+
+function ExercisePreview({ exercise }: { exercise: LessonExercise }) {
+  const { t, pick } = useI18n();
+  return (
+    <section className="lesson-section exercise">
+      <div className="section-head">
+        <h3>{t('exercise.title')}</h3>
+      </div>
+      <p>{pick(exercise.prompt)}</p>
+      <CodeBlock text={exercise.starter} language={exercise.language} kind={exercise.kind} />
+    </section>
+  );
 }
 
 function LoadedEditor({ exercise }: { exercise: LessonExercise }) {

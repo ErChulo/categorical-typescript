@@ -60,13 +60,13 @@ the learner's data local: no account, no LLM, no telemetry, works offline.
 - Content must be source-grounded (G22) and each exercise classified (G23). The provenance
   pipeline exists, so lesson 1.3 and later content stay on hold (OI-014) until each claim has a
   source record.
-- Published content: module 01 lessons 1.1 and 1.2, and module 08 lesson 8.1. The assessment screen stores practice
+- Published content: module 01 lessons 1.1 and 1.2, module 02 lessons 2.1 and 2.2, and module 08 lesson 8.1. The assessment screen stores practice
   attempts but cannot unlock a module while the items are drafts. The workbench stores a
   requirement and annotations. No TypeScript laboratory, execution sandbox, diagram editor or
   typed requirements model.
 - Progress storage is IndexedDB, with a `localStorage` fallback and memory as the last resort
   (ADR 0006).
-- No gate passes. G21 to G30 are all open; see `docs/ACCEPTANCE-GATES.md`.
+- No gate passes in full; `docs/ACCEPTANCE-GATES.md` gives each subgate.
 
 ## Brand Commitments
 
@@ -81,7 +81,7 @@ the learner's data local: no account, no LLM, no telemetry, works offline.
 None. There are no testimonials, customers, case studies, benchmarks, pricing, licences, press or
 deployment records. Future work must not invent them.
 
-The only evidence available is the repository itself: the curriculum graph, three lessons, the
+The only evidence available is the repository itself: the curriculum graph, five lessons, the
 requirements register, the gate register and the amendments.
 
 ## Product Principles

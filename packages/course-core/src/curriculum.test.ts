@@ -53,10 +53,10 @@ describe('curriculum data', () => {
     expect(COURSE_REVISION).toMatch(/^\d{4}\.\d+$/);
   });
 
-  it('authors lessons 1.1, 1.2 and 8.1 so far', () => {
+  it('authors the lessons that have content files', () => {
     const authored = COURSE_MODULES.flatMap((module) =>
       module.lessons.filter((lesson) => lesson.authored).map((lesson) => lesson.id),
     );
-    expect(authored).toEqual(['M01.L1', 'M01.L2', 'M08.L1']);
+    expect(authored).toEqual(['M01.L1', 'M01.L2', 'M02.L1', 'M02.L2', 'M08.L1']);
   });
 });

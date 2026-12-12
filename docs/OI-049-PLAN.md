@@ -73,6 +73,10 @@ lesson uses it.
 
 Phase A, baseline topics 02 and 03. Two lessons.
 
+Status 2026-12-12: both lessons are written, and both editorial rows are recorded. Separate-agent
+reviews ran; every material defect they found is fixed, and the evidence is in
+`docs/PEDAGOGICAL-EDITORIAL-AUDIT.md`.
+
 | Lesson | Title | Concept | The learner can |
 |---|---|---|---|
 | M02.L1 | Node, npm and one toolchain | `C-NODE-RUNTIME` | say what Node runs and what npm installs, print both versions, start a project, and run one package command with `npx` |
@@ -80,7 +84,7 @@ Phase A, baseline topics 02 and 03. Two lessons.
 
 ### Sources
 
-All twelve records were retrieved from the official site on 2026-12-12 and stored with their hashes.
+All thirteen records were retrieved from the official site on 2026-12-12 and stored with their hashes.
 The table names the claim each section can support.
 
 | Record | Page and section | Claim |
@@ -94,6 +98,7 @@ The table names the claim each section can support.
 | `SRC-NPM-PACKAGE-LOCK` | package-lock.json, Description | The lockfile describes the exact tree, so later installs match it. |
 | `SRC-NPM-CI` | npm-ci, Description | `npm ci` makes a clean install for automation and needs the lockfile. |
 | `SRC-NPM-RUN` | npm-run, Description | `npm run` runs a command from the `scripts` object. |
+| `SRC-NPM-PKG` | npm-pkg, Description | `npm pkg set` writes a dot-separated key in `package.json`. |
 | `SRC-NPM-NPX` | npx, Description | `npx` runs a package command from a local or remote package. |
 | `SRC-NPM-DOWNLOADING` | Downloading and installing Node.js and npm, Checking your version of npm and Node.js | `node -v` and `npm -v` print the installed versions. |
 | `SRC-NPM-INIT` | npm-init, Description | `npm init -y` writes a `package.json` without questions. |
@@ -103,15 +108,18 @@ Licences: `MIT` for the Node.js website, evidence `sources/snapshots/license-mit
 which records the grant in the documentation README. The legal code is `CC-BY-4.0`, evidence
 `sources/snapshots/license-cc-by-4.0.html`.
 
-### What the lessons still need
+### What the lessons have
 
-- Objectives: three per lesson.
-- Practice: three items per lesson, and one command exercise per lesson with accepted forms.
-- Text: English and Spanish.
-- Checks: run `node -v`, `npm -v`, `npm init -y`, `npm install`, `npm run` and `npm ci` in a scratch
-  copy of `pension-lab`; record the output; parse both JSON blocks.
-- Two rows in `docs/editorial-inventory.json`.
-- One review, then a second review after the fixes.
+- Three objectives per lesson.
+- Three practice items per lesson, and one command exercise per lesson with accepted forms.
+- English and Spanish text.
+- The commands were run in a scratch copy on 2026-12-12: `node -v`, `npm -v`, `npm init -y`,
+  `npm install typescript@7.0.2`, `npm pkg set scripts.check="node -v"`, `npm run check`, `npm ci`,
+  `ls package-lock.json` and `npx --yes typescript@7.0.2 --version`. They returned the results named
+  in the text.
+- Two rows in `docs/editorial-inventory.json`, added before review.
+- Several review rounds by separate agents. The fixes are recorded. The reviewer type is
+  `separate-agent`, not a person.
 
 No lesson may claim that an install ran on the learner's machine. Terminal output is labelled as
 recorded or simulated.
@@ -179,9 +187,10 @@ Checks before the text:
 
 ## 6. Work order
 
-1. M02 sources and licences. Done 2026-12-12: twelve records, three licence records, hashes
+1. M02 sources and licences. Done 2026-12-12: thirteen records, three licence records, hashes
    checked.
-2. M02 lessons L1 and L2, then the review.
+2. M02 lessons L1 and L2. Done 2026-12-12. The separate-agent reviews ran and every defect they
+   found is fixed; the final review is recorded in `docs/PEDAGOGICAL-EDITORIAL-AUDIT.md`.
 3. M03 sources and licence evidence, then lessons L1 to L3, then the review.
 4. M04 sources and GPL-2.0 evidence, then lessons L1 and L2, then the review.
 5. Plan M09 as the fourth module.
@@ -205,4 +214,5 @@ A green build alone is not done. It proves the schema, not the teaching.
 - No human editor has reviewed the lessons. The record says so.
 - No browser compiler exists (OI-035), so TypeScript checks run on Node, not in the page.
 - The npm documentation is at 11.21.3; the environment pins 11.19.1.
-- A source record with no lesson reference is not content. M02 has twelve such records today.
+- A source record with no lesson reference is not content. Every M02 record now has a lesson
+  reference.

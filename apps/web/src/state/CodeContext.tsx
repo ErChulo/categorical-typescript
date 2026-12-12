@@ -93,3 +93,8 @@ export function useCode(): CodeApi {
   if (value === null) throw new Error('useCode used outside CodeProvider.');
   return value;
 }
+
+/** The draft store, or null outside a provider. The preview shows the exercise read-only. */
+export function useOptionalCode(): CodeApi | null {
+  return useContext(CodeContext);
+}

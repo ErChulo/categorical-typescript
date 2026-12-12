@@ -29,9 +29,9 @@ Inspected on 2026-12-11 at commit `f69411a`, with these changes in the working t
 
 | Subgate | Exists | Missing | Next step or blocker |
 |---|---|---|---|
-| G29.01 | Three lessons, a small practice set, one checked exercise | 1,025 verified exercises, 580 mechanics and 445 mathematical or applied | Bank schema, then authoring waves |
+| G29.01 | Five lessons, a small practice set, one checked exercise per lesson | 1,025 verified exercises, 580 mechanics and 445 mathematical or applied | Bank schema, then authoring waves |
 | G29.02 | `npm run report:bank` checks all 27 group minima against verified counts | Items in every group | Authoring waves |
-| G29.03 | 9 reviewed concepts name assessed items; the registry covers 43 modules | Practice for the 82 planned concepts, and level coverage for major constructions | Authoring waves |
+| G29.03 | 11 reviewed concepts name assessed items; the registry covers 43 modules | Practice for the 80 planned concepts, and level coverage for major constructions | Authoring waves |
 | G29.04 | `exerciseBank.ts` item schema, validator and `npm run report:bank`; lesson-level ids | Items in the bank | Authoring waves |
 | G29.05 | `docs/EXERCISE-BANK-REPORT.md` shows L1–L6 counts and the 5%, 40% and 25% floors; an empty bank fails the level floor | Verified items across L1–L6 | Authoring waves |
 | G29.06 | Duplicate id and normalised duplicate prompt checks, with tests | Code and near-duplicate detection, and manual adjudication | Duplicate register and tooling |
@@ -71,7 +71,7 @@ Inspected on 2026-12-11 at commit `f69411a`, with these changes in the working t
 ## Blockers
 
 - **Volume:** 1,025 verified exercises is the largest authoring task in the programme. The bank
-  cannot pass on existing content; the two lessons hold only a small practice set.
+  cannot pass on existing content; the five lessons hold only a small practice set.
 - **Execution:** OI-006 and OI-035. ADR 0014 keeps checks on the Node side. G29.10 and G29.19
   cannot pass until learner projects can compile and run.
 - **Sources:** mechanics exercises need official TypeScript sources with lawful snapshots, and

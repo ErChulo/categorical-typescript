@@ -11,17 +11,12 @@ finishes with a working actuarial software project.
 
 **P0 to P2.** This repository holds the baseline documents, the application shell with bilingual
 routing and persistence, the curriculum graph, and lesson content as versioned JSON. Course content
-for every module is not written yet. Module 01 is the only authored chapter, and it is a vertical
-slice, not a finished course.
+for every module is not written yet. Modules 01, 02 and 08 are authored chapters; they are
+vertical slices, not a finished course.
 
-Ten mandatory owner amendments are now part of the plan: AMD-001 (TypeScript version
-management, gate G21), AMD-002 (source-grounded content, gate G22), AMD-003 (exercise
-classification, gate G23), AMD-004 (visual-first modeling, gate G24), AMD-005 (syntax
-highlighting, gate G25), AMD-006 (engineering motivation and instructional continuity, gate G26),
-AMD-007 (foundational completeness, gate G27), AMD-008 (dimensional analysis and semantic type
-modeling, gate G28), AMD-009 (deliberate practice and exercise density, gate G29) and AMD-010
-(design system, interactive mathematics and purposeful animation, gate G30). See
-`docs/amendments/` and `docs/ACCEPTANCE-GATES.md`. None of these gates passes yet.
+Fourteen mandatory owner amendments are now part of the plan, AMD-001 to AMD-014. The first ten
+are gates G21 to G30; AMD-011 to AMD-014 add gates G31 to G34. See `docs/amendments/` and
+`docs/ACCEPTANCE-GATES.md`. No gate passes in full yet.
 
 ## Requirements
 
@@ -78,7 +73,8 @@ touch apps/web/dist/.nojekyll                        # Jekyll must not filter th
 ```
 apps/web/                 # React UI, routing, storage adapters
 packages/course-core/     # pure curriculum data, progress rules, schema validation
-curriculum/               # authored lesson content (module 01 so far)
+apps/web/src/content/     # lesson JSON and the concept registry
+sources/                  # source manifest and stored snapshots
 docs/                     # requirements, architecture, ADRs, coverage, open items
 ```
 
@@ -89,7 +85,7 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
 - The assessment screen grades and stores practice attempts, but no module can pass while every
   published item is a draft (R-J14). The TypeScript laboratory and the five later workbench stages
   do not exist yet.
-- Module 01 has two authored lessons (1.1 and 1.2), and module 08 has lesson 8.1. The other lessons are listed and marked as not authored. Later content stays on hold (OI-014) because AMD-002 needs a source record before the text.
+- Module 01 has two authored lessons (1.1 and 1.2), module 02 has lessons 2.1 and 2.2, and module 08 has lesson 8.1. The other lessons are listed and marked as not authored. Later content stays on hold (OI-014) because AMD-002 needs a source record before the text.
 - A labelled preview at `/:lang/preview/:lessonId` opens one authored lesson without unlocking its module, and stores no progress. The curriculum links to it from the locked M08 card.
-- The three lessons are pending drafts with 20 source references. The provenance pipeline exists: `npm run validate:provenance` runs before every build, the monitor job re-checks the snapshots, and the Sources panel lists each reference in both languages.
+- The five lessons are pending drafts with 33 source references. The provenance pipeline exists: `npm run validate:provenance` runs before every build, the monitor job re-checks the snapshots, and the Sources panel lists each reference in both languages.
 - All domain content is fictional. This is an educational product, not a certified actuarial system.

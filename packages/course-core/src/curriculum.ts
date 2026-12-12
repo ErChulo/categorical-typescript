@@ -132,6 +132,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Node, npm, package.json, scripts, lockfiles and a project skeleton that another machine can rebuild.',
       es: 'Node, npm, package.json, scripts, archivos de bloqueo y un esqueleto de proyecto que otra máquina puede reconstruir.',
     },
+    lessons: [
+      {
+        id: 'M02.L1',
+        authored: true,
+        title: { en: 'Node, npm and one toolchain', es: 'Node, npm y una cadena de herramientas' },
+      },
+      {
+        id: 'M02.L2',
+        authored: true,
+        title: { en: 'package.json, scripts and a lockfile', es: 'package.json, scripts y un archivo de bloqueo' },
+      },
+    ],
   },
   {
     id: 'M03',

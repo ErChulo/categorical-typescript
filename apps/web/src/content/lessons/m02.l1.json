@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 5,
+  "id": "M02.L1",
+  "moduleId": "M02",
+  "title": {
+    "en": "Node, npm and one toolchain",
+    "es": "Node, npm y una cadena de herramientas"
+  },
+  "concepts": ["C-NODE-RUNTIME"],
+  "instructionalContract": {
+    "IC01": { "status": "present", "evidence": "the three-machine problem in sections.0" },
+    "IC02": { "status": "present", "evidence": "prerequisites: module M01 and lesson M01.L2" },
+    "IC03": { "status": "present", "evidence": "sections.0 to sections.4" },
+    "IC04": { "status": "planned" },
+    "IC05": { "status": "present", "evidence": "runtime, dependency, -y and --yes in sections.1 to sections.4" },
+    "IC06": { "status": "planned" },
+    "IC07": { "status": "planned" },
+    "IC08": { "status": "present", "evidence": "the flags in sections.3 and sections.4 and the step comments" },
+    "IC09": { "status": "present", "evidence": "example.steps" },
+    "IC10": { "status": "planned" },
+    "IC11": { "status": "present", "evidence": "the version check limit in sections.3 and the network limit in sections.4" },
+    "IC12": { "status": "present", "evidence": "example.steps" },
+    "IC13": { "status": "present", "evidence": "practice and exercise M02.L1.E1" },
+    "IC14": { "status": "planned" },
+    "IC15": { "status": "present", "evidence": "example.steps reuse the mkdir and cd commands from M01, and sections.4 names lesson 2.2" },
+    "IC16": { "status": "present", "evidence": "provenance.sourceRefs" }
+  },
+  "prerequisites": {
+    "modules": ["M01"],
+    "lessons": ["M01.L2"]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [],
+    "compilerOptions": [],
+    "runtime": { "node": ">=22.11.0", "browser": "ES2022" },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": ["EX-002"],
+    "origin": "documented-rule-adaptation",
+    "domain": null,
+    "sourceRefs": [
+      { "sourceId": "SRC-NODE-LEARN-INTRO", "locator": "Introduction to Node.js", "supportedClaim": "Node.js is an open-source and cross-platform JavaScript runtime that runs V8 outside the browser, in one process." },
+      { "sourceId": "SRC-NODE-LEARN-NPM", "locator": "An introduction to the npm package manager", "supportedClaim": "npm is the standard package manager for Node.js and installs a project's dependencies into node_modules." },
+      { "sourceId": "SRC-NPM-DOWNLOADING", "locator": "Checking your version of npm and Node.js", "supportedClaim": "node -v and npm -v print the installed versions." },
+      { "sourceId": "SRC-NPM-INIT", "locator": "Description", "supportedClaim": "npm init writes a package.json, and -y or --yes skips the questions." },
+      { "sourceId": "SRC-NPM-NPX", "locator": "Description", "supportedClaim": "npx runs a command from a local or remote package, and --yes suppresses the install prompt." }
+    ],
+    "adaptationDescription": "Written for this course from the Node.js Learn pages and the npm CLI documentation. The commands are the documented ones; the example uses a scratch folder and the course's pinned versions. No PowerShell equivalent is claimed.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Say what Node.js runs and what npm installs.",
+      "es": "Decir qué ejecuta Node.js y qué instala npm."
+    },
+    {
+      "en": "Read the Node.js and npm versions and compare Node.js with the course minimum.",
+      "es": "Leer las versiones de Node.js y npm y comparar Node.js con el mínimo del curso."
+    },
+    {
+      "en": "Start a project with npm init -y and run one package command with npx.",
+      "es": "Iniciar un proyecto con npm init -y y ejecutar un comando de paquete con npx."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Why the versions matter",
+        "es": "Por qué importan las versiones"
+      },
+      "paragraphs": [
+        {
+          "en": "A project runs on your machine, on a teammate's machine and on a build server. The same code must work on all three.",
+          "es": "Un proyecto se ejecuta en tu máquina, en la de un compañero y en un servidor de compilación. El mismo código debe funcionar en las tres."
+        },
+        {
+          "en": "The toolchain is the set of tools that build and run the project: Node.js, npm and the compiler. A different Node.js or npm can change the result of a command.",
+          "es": "La cadena de herramientas es el conjunto de herramientas que compilan y ejecutan el proyecto: Node.js, npm y el compilador. Un Node.js o un npm diferente puede cambiar el resultado de un comando."
+        },
+        {
+          "en": "Read the two versions before you run the project. This lesson shows what Node.js runs, what npm installs, how to read the versions and how to start a project with npm init.",
+          "es": "Lee las dos versiones antes de ejecutar el proyecto. Esta lección muestra qué ejecuta Node.js, qué instala npm, cómo leer las versiones y cómo iniciar un proyecto con npm init."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Node.js runs JavaScript outside a browser",
+        "es": "Node.js ejecuta JavaScript fuera del navegador"
+      },
+      "paragraphs": [
+        {
+          "en": "Node.js is an open-source and cross-platform JavaScript runtime environment. A runtime is the program that runs your code.",
+          "es": "Node.js es un entorno de ejecución de JavaScript de código abierto y multiplataforma. Un entorno de ejecución es el programa que ejecuta tu código."
+        },
+        {
+          "en": "Node.js runs the V8 JavaScript engine, the core of Google Chrome, outside the browser. A Node.js application runs in one process.",
+          "es": "Node.js ejecuta el motor V8, el núcleo de Google Chrome, fuera del navegador. Una aplicación de Node.js se ejecuta en un solo proceso."
+        },
+        {
+          "en": "This course uses Node.js to run the TypeScript compiler and the tests. The project does not build a web server.",
+          "es": "Este curso usa Node.js para ejecutar el compilador de TypeScript y las pruebas. El proyecto no construye un servidor web."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "npm installs what the project needs",
+        "es": "npm instala lo que necesita el proyecto"
+      },
+      "paragraphs": [
+        {
+          "en": "npm is the standard package manager for Node.js. A package manager installs and updates the code that a project depends on.",
+          "es": "npm es el gestor de paquetes estándar de Node.js. Un gestor de paquetes instala y actualiza el código del que depende un proyecto."
+        },
+        {
+          "en": "A dependency is pre-built code, such as a library, that the application needs. npm installs dependencies into the node_modules folder.",
+          "es": "Una dependencia es código ya construido, como una biblioteca, que necesita la aplicación. npm instala las dependencias en la carpeta node_modules."
+        },
+        {
+          "en": "package.json is the file that lists the project's dependencies. When a project has this file, npm install installs everything that the file lists. npm creates node_modules when the folder is absent.",
+          "es": "package.json es el archivo que enumera las dependencias del proyecto. Cuando un proyecto tiene este archivo, npm install instala todo lo que el archivo enumera. npm crea node_modules cuando la carpeta no existe."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Read the versions first",
+        "es": "Lee las versiones primero"
+      },
+      "paragraphs": [
+        {
+          "en": "node -v prints the Node.js version. npm -v prints the npm version. This lesson uses the short form -v, as the npm documentation does.",
+          "es": "node -v imprime la versión de Node.js. npm -v imprime la versión de npm. Esta lección usa la forma corta -v, como la documentación de npm."
+        },
+        {
+          "en": "The course environment recorded Node.js v24.22.1 and npm 11.19.1. This course requires Node.js 22.11.0 or newer.",
+          "es": "El entorno del curso registró Node.js v24.22.1 y npm 11.19.1. Este curso requiere Node.js 22.11.0 o posterior."
+        },
+        {
+          "en": "A version check only reads numbers. It does not install or change anything. If the Node.js version is older than the course minimum, stop and install a supported version.",
+          "es": "Una comprobación de versión solo lee números. No instala ni cambia nada. Si la versión de Node.js es anterior al mínimo del curso, detente e instala una versión compatible."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Start a project and run one tool",
+        "es": "Inicia un proyecto y ejecuta una herramienta"
+      },
+      "paragraphs": [
+        {
+          "en": "npm init writes a package.json file. npm init -y writes it with the default answers and no questions. The short form -y means --yes.",
+          "es": "npm init escribe un archivo package.json. npm init -y lo escribe con las respuestas predeterminadas y sin preguntas. La forma corta -y significa --yes."
+        },
+        {
+          "en": "npx runs a command from a package. When the package is in the project, npx runs that copy. When it is not, npm fetches the package into its cache and prints a prompt. --yes accepts the prompt.",
+          "es": "npx ejecuta un comando de un paquete. Cuando el paquete está en el proyecto, npx ejecuta esa copia. Cuando no está, npm descarga el paquete en su caché y muestra una pregunta de confirmación. --yes responde que sí."
+        },
+        {
+          "en": "npx --yes typescript@7.0.2 --version runs the pinned compiler and prints Version 7.0.2. The command does not add TypeScript to package.json. Lesson 2.2 adds it as a dependency.",
+          "es": "npx --yes typescript@7.0.2 --version ejecuta el compilador fijado e imprime Version 7.0.2. El comando no agrega TypeScript a package.json. La lección 2.2 lo agrega como dependencia."
+        },
+        {
+          "en": "A remote fetch needs network access. A package that is already in the project does not.",
+          "es": "Una descarga remota necesita acceso a la red. Un paquete que ya está en el proyecto no."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Start in the folder that will hold the project. Read the two versions, write package.json, and run the pinned compiler through npx.",
+      "es": "Empieza en la carpeta que contendrá el proyecto. Lee las dos versiones, escribe package.json y ejecuta el compilador fijado con npx."
+    },
+    "steps": [
+      {
+        "text": "mkdir -p pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Creates the project folder. -p avoids an error when the folder already exists.",
+          "es": "Crea la carpeta del proyecto. -p evita un error cuando la carpeta ya existe."
+        }
+      },
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the new folder.",
+          "es": "Entra en la carpeta nueva."
+        }
+      },
+      {
+        "text": "node -v",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Prints the Node.js version. The course environment recorded v24.22.1.",
+          "es": "Imprime la versión de Node.js. El entorno del curso registró v24.22.1."
+        }
+      },
+      {
+        "text": "npm -v",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Prints the npm version. The course environment recorded 11.19.1.",
+          "es": "Imprime la versión de npm. El entorno del curso registró 11.19.1."
+        }
+      },
+      {
+        "text": "npm init -y",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes package.json with the default answers and no questions.",
+          "es": "Escribe package.json con las respuestas predeterminadas y sin preguntas."
+        }
+      },
+      {
+        "text": "npx --yes typescript@7.0.2 --version",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Fetches the pinned compiler into the npm cache when it is absent, and prints Version 7.0.2. The first fetch needs network access.",
+          "es": "Descarga el compilador fijado en la caché de npm cuando no está, e imprime Version 7.0.2. La primera descarga necesita acceso a la red."
+        }
+      },
+      {
+        "text": "ls",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Shows package.json in the folder.",
+          "es": "Muestra package.json en la carpeta."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "Your versions can differ from the course environment. Compare Node.js with the course minimum, not with the recorded number.",
+        "es": "Tus versiones pueden diferir de las del entorno del curso. Compara Node.js con el mínimo del curso, no con el número registrado."
+      },
+      {
+        "en": "npx does not change package.json. Lesson 2.2 adds TypeScript as a dependency, so later lessons run it from node_modules.",
+        "es": "npx no cambia package.json. La lección 2.2 agrega TypeScript como dependencia, así que las lecciones posteriores lo ejecutan desde node_modules."
+      }
+    ]
+  },
+  "exercise": {
+    "id": "M02.L1.E1",
+    "prompt": {
+      "en": "Start outside pension-lab. Create the folder pension-lab, enter it, write a package.json with no questions, print the Node.js and npm versions, and run the pinned compiler with the exact npx command from the example. Use pension-lab exactly as written. One command per line.",
+      "es": "Empieza fuera de pension-lab. Crea la carpeta pension-lab, entra en ella, escribe un package.json sin que haga preguntas, imprime las versiones de Node.js y npm y ejecuta el compilador fijado con el comando npx exacto del ejemplo. Usa pension-lab exactamente como está escrito. Un comando por línea."
+    },
+    "starter": "# one command per line\n",
+    "language": "bash",
+    "kind": "command",
+    "grading": {
+      "steps": [
+        {
+          "accepts": [
+            "mkdir -p pension-lab",
+            "mkdir -p ./pension-lab",
+            "mkdir -p pension-lab/",
+            "mkdir -p ./pension-lab/",
+            "mkdir pension-lab",
+            "mkdir pension-lab/",
+            "mkdir ./pension-lab"
+          ]
+        },
+        {
+          "accepts": [
+            "cd pension-lab",
+            "cd ./pension-lab",
+            "cd pension-lab/",
+            "cd ./pension-lab/"
+          ]
+        },
+        {
+          "accepts": ["npm init -y", "npm init --yes"]
+        },
+        {
+          "accepts": ["node -v", "node --version"]
+        },
+        {
+          "accepts": ["npm -v", "npm --version"]
+        },
+        {
+          "accepts": ["npx --yes typescript@7.0.2 --version"]
+        }
+      ]
+    }
+  },
+  "practice": [
+    {
+      "id": "M02.L1.P1",
+      "question": {
+        "en": "What does Node.js run, and what does npm install?",
+        "es": "¿Qué ejecuta Node.js y qué instala npm?"
+      },
+      "answer": {
+        "en": "Node.js runs the V8 JavaScript engine outside the browser, in one process. npm installs the dependencies that package.json lists into node_modules.",
+        "es": "Node.js ejecuta el motor V8 de JavaScript fuera del navegador, en un solo proceso. npm instala en node_modules las dependencias que enumera package.json."
+      }
+    },
+    {
+      "id": "M02.L1.P2",
+      "question": {
+        "en": "Suppose node -v prints v22.11.0. The course requires 22.11.0 or newer. Is the version acceptable, and does the command install anything?",
+        "es": "Supón que node -v imprime v22.11.0. El curso requiere 22.11.0 o posterior. ¿La versión es aceptable y el comando instala algo?"
+      },
+      "answer": {
+        "en": "Yes. 22.11.0 is equal to the minimum, so the version is acceptable. The command only prints the version; it installs nothing.",
+        "es": "Sí. 22.11.0 es igual al mínimo, así que la versión es aceptable. El comando solo imprime la versión; no instala nada."
+      }
+    },
+    {
+      "id": "M02.L1.P3",
+      "question": {
+        "en": "The package typescript@7.0.2 is not in the project. What does npx --yes typescript@7.0.2 --version do, and does package.json change?",
+        "es": "El paquete typescript@7.0.2 no está en el proyecto. ¿Qué hace npx --yes typescript@7.0.2 --version y cambia package.json?"
+      },
+      "answer": {
+        "en": "npm fetches the package into its cache and runs the compiler, which prints Version 7.0.2. --yes accepts the prompt. package.json does not change.",
+        "es": "npm descarga el paquete en su caché y ejecuta el compilador, que imprime Version 7.0.2. --yes responde que sí. package.json no cambia."
+      }
+    }
+  ]
+}

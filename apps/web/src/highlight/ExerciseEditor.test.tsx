@@ -164,6 +164,22 @@ describe('exercise editor', () => {
     );
   });
 
+  it('shows the task without an editor when no draft store is present, as the preview needs', async () => {
+    await act(async () => {
+      root.render(
+        <I18nProvider lang="en">
+          <ExerciseEditor exercise={exercise} />
+        </I18nProvider>,
+      );
+    });
+    await flush();
+
+    expect(host.textContent).toContain('Write the commands.');
+    expect(host.textContent).toContain('# one command per line');
+    const labels = [...host.querySelectorAll('button')].map((button) => button.textContent);
+    expect(labels).not.toContain('Check my answer');
+  });
+
   it('shows no check button when the exercise carries no accepted answers', async () => {
     await render(exercise);
     const labels = [...host.querySelectorAll('button')].map((button) => button.textContent);

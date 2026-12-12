@@ -100,7 +100,7 @@ All 85 baseline IDs are assigned. None are dropped.
 | Module | Title | Phase | Baseline | Status |
 |---|---|---|---|---|
 | M01 | Shell and files | A | 01 | authored (lessons 1.1 and 1.2) |
-| M02 | Node and reproducible installs | A | 02, 03 | stub |
+| M02 | Node and reproducible installs | A | 02, 03 | authored (lessons 2.1 and 2.2) |
 | M03 | The compiler | A | 04, 05, 06 | stub |
 | M04 | Diagnostics, tests, Git | A | 07 | stub |
 | M05 | JavaScript runtime semantics | B | additions | stub |

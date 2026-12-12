@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 5,
+  "id": "M02.L2",
+  "moduleId": "M02",
+  "title": {
+    "en": "package.json, scripts and a lockfile",
+    "es": "package.json, scripts y un archivo de bloqueo"
+  },
+  "concepts": ["C-REPRODUCIBLE-INSTALL"],
+  "instructionalContract": {
+    "IC01": { "status": "present", "evidence": "the two-machine install in sections.0" },
+    "IC02": { "status": "present", "evidence": "prerequisites: module M02 and lesson M02.L1" },
+    "IC03": { "status": "present", "evidence": "sections.0 to sections.4" },
+    "IC04": { "status": "planned" },
+    "IC05": { "status": "present", "evidence": "dependency, range, caret and lockfile in sections.1 to sections.3" },
+    "IC06": { "status": "planned" },
+    "IC07": { "status": "planned" },
+    "IC08": { "status": "present", "evidence": "the scripts object and the npm commands in sections.2 and example.steps" },
+    "IC09": { "status": "present", "evidence": "example.steps" },
+    "IC10": { "status": "present", "evidence": "the npm ci error in sections.4" },
+    "IC11": { "status": "present", "evidence": "the range limit and the lockfile need in sections.1 and sections.3" },
+    "IC12": { "status": "present", "evidence": "example.steps" },
+    "IC13": { "status": "present", "evidence": "practice and exercise M02.L2.E1" },
+    "IC14": { "status": "planned" },
+    "IC15": { "status": "present", "evidence": "example.intro uses the pension-lab project from M02.L1, and sections.4 names lesson 3.1" },
+    "IC16": { "status": "present", "evidence": "provenance.sourceRefs" }
+  },
+  "prerequisites": {
+    "modules": ["M02"],
+    "lessons": ["M02.L1"]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [],
+    "compilerOptions": [],
+    "runtime": { "node": ">=22.11.0", "browser": "ES2022" },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": ["EX-002"],
+    "origin": "documented-rule-adaptation",
+    "domain": null,
+    "sourceRefs": [
+      { "sourceId": "SRC-NPM-PACKAGE-JSON", "locator": "Description", "supportedClaim": "package.json must be actual JSON, not a JavaScript object literal." },
+      { "sourceId": "SRC-NPM-PACKAGE-JSON-SCRIPTS", "locator": "scripts", "supportedClaim": "The scripts property maps a name to a command." },
+      { "sourceId": "SRC-NPM-PACKAGE-JSON-DEPS", "locator": "dependencies", "supportedClaim": "A dependency maps a package name to a version range, and a caret range means compatible with that version." },
+      { "sourceId": "SRC-NPM-INSTALL", "locator": "Description", "supportedClaim": "npm install installs a package and its dependencies, and it uses the lockfile when the file exists." },
+      { "sourceId": "SRC-NPM-PACKAGE-LOCK", "locator": "Description", "supportedClaim": "The lockfile describes the exact tree, so later installs produce identical trees." },
+      { "sourceId": "SRC-NPM-CI", "locator": "Description", "supportedClaim": "npm ci needs the lockfile, removes node_modules, never writes package.json or the lockfile, and exits with an error when the two files disagree." },
+      { "sourceId": "SRC-NPM-RUN", "locator": "Description", "supportedClaim": "npm run runs a command from the scripts object and lists the scripts when no command is given." },
+      { "sourceId": "SRC-NPM-PKG", "locator": "Description", "supportedClaim": "npm pkg set writes a value at a dot-separated key in package.json, so it can add a script entry." }
+    ],
+    "adaptationDescription": "Written for this course from the npm CLI 11 documentation. The commands are the documented ones; the example uses the course project, a pinned TypeScript version and synthetic names. No PowerShell equivalent is claimed.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Read package.json and say which field lists a dependency.",
+      "es": "Leer package.json y decir qué campo enumera una dependencia."
+    },
+    {
+      "en": "Add a script and run it with npm run.",
+      "es": "Agregar un script y ejecutarlo con npm run."
+    },
+    {
+      "en": "Explain why the lockfile stays with the project and how npm ci uses it.",
+      "es": "Explicar por qué el archivo de bloqueo permanece con el proyecto y cómo lo usa npm ci."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Why the install must be reproducible",
+        "es": "Por qué la instalación debe ser reproducible"
+      },
+      "paragraphs": [
+        {
+          "en": "Two machines install the same project. One installs today; the other installs next month. The installed tree must be the same.",
+          "es": "Dos máquinas instalan el mismo proyecto. Una instala hoy; la otra instala el mes que viene. El árbol instalado debe ser el mismo."
+        },
+        {
+          "en": "A range can allow more than one version. If each install picks a different version, a test can pass on one machine and fail on the other.",
+          "es": "Un rango puede permitir más de una versión. Si cada instalación elige una versión diferente, una prueba puede pasar en una máquina y fallar en la otra."
+        },
+        {
+          "en": "A reproducible install uses two records: package.json states the ranges, and package-lock.json states the exact tree. The tree is the set of installed packages, with their versions and their own dependencies.",
+          "es": "Una instalación reproducible usa dos registros: package.json declara los rangos y package-lock.json declara el árbol exacto. El árbol es el conjunto de paquetes instalados, con sus versiones y sus propias dependencias."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "package.json is the manifest",
+        "es": "package.json es el manifiesto"
+      },
+      "paragraphs": [
+        {
+          "en": "package.json is the manifest, the file that records the project's name, version, scripts and dependencies. It must be actual JSON, not a JavaScript object literal.",
+          "es": "package.json es el manifiesto, el archivo que registra el nombre, la versión, los scripts y las dependencias del proyecto. Debe ser JSON real, no un literal de objeto de JavaScript."
+        },
+        {
+          "en": "The dependencies object maps a package name to a version range. The caret range ^7.0.2 means compatible with 7.0.2. It does not name one exact version.",
+          "es": "El objeto dependencies asigna un nombre de paquete a un rango de versiones. El rango con circunflejo ^7.0.2 significa «compatible con 7.0.2». No indica una única versión exacta."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "scripts holds the commands you repeat",
+        "es": "scripts guarda los comandos que repites"
+      },
+      "paragraphs": [
+        {
+          "en": "The scripts property is a dictionary. The key is the name of the script, and the value is the command.",
+          "es": "La propiedad scripts es un diccionario. La clave es el nombre del script y el valor es el comando."
+        },
+        {
+          "en": "A script with the key check and the value node -v runs with npm run check.",
+          "es": "Un script con la clave check y el valor node -v se ejecuta con npm run check."
+        },
+        {
+          "en": "npm run with no command lists the available scripts.",
+          "es": "npm run sin un comando enumera los scripts disponibles."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The lockfile records the exact tree",
+        "es": "El archivo de bloqueo registra el árbol exacto"
+      },
+      "paragraphs": [
+        {
+          "en": "npm install writes package-lock.json when it changes package.json or the node_modules tree.",
+          "es": "npm install escribe package-lock.json cuando cambia package.json o el árbol de node_modules."
+        },
+        {
+          "en": "The lockfile describes the exact tree that npm generated. A later install can generate the same tree, even when a dependency publishes a new version.",
+          "es": "El archivo de bloqueo describe el árbol exacto que generó npm. Una instalación posterior puede generar el mismo árbol, aunque una dependencia publique una versión nueva."
+        },
+        {
+          "en": "Keep package-lock.json with the project. The file is a record for every machine that installs the project.",
+          "es": "Mantén package-lock.json con el proyecto. El archivo es un registro para cada máquina que instala el proyecto."
+        },
+        {
+          "en": "npm install with no package argument compares the two files. When the lockfile versions satisfy the ranges in package.json, npm installs the exact lockfile versions. When the lockfile versions do not satisfy the ranges, npm resolves new versions and updates the lockfile.",
+          "es": "npm install sin un argumento de paquete compara los dos archivos. Cuando las versiones del archivo de bloqueo satisfacen los rangos de package.json, npm instala las versiones exactas del archivo de bloqueo. Cuando las versiones del archivo de bloqueo no satisfacen los rangos, npm resuelve versiones nuevas y actualiza el archivo de bloqueo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "npm ci rebuilds the recorded tree",
+        "es": "npm ci reconstruye el árbol registrado"
+      },
+      "paragraphs": [
+        {
+          "en": "In this project, npm ci needs package-lock.json.",
+          "es": "En este proyecto, npm ci necesita package-lock.json."
+        },
+        {
+          "en": "npm ci removes node_modules before it installs. It never writes package.json or the lockfile; the install is frozen.",
+          "es": "npm ci borra node_modules antes de instalar. Nunca escribe package.json ni el archivo de bloqueo; la instalación está congelada."
+        },
+        {
+          "en": "When the lockfile does not match package.json, npm ci exits with an error. It does not update the lockfile.",
+          "es": "Cuando el archivo de bloqueo no coincide con package.json, npm ci termina con un error. No actualiza el archivo de bloqueo."
+        },
+        {
+          "en": "Use npm install to change the tree. Use npm ci to rebuild the recorded tree on a clean machine or a build server. Lesson 3.1 will add tsconfig.json to this project.",
+          "es": "Usa npm install para cambiar el árbol. Usa npm ci para reconstruir el árbol registrado en una máquina limpia o en un servidor de compilación. La lección 3.1 agregará tsconfig.json a este proyecto."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Use the pension-lab folder from lesson 2.1. Add the pinned compiler, read package.json, add a check script, run it, then rebuild the tree from the lockfile. Start in the folder that contains pension-lab.",
+      "es": "Usa la carpeta pension-lab de la lección 2.1. Agrega el compilador fijado, lee package.json, agrega un script de comprobación, ejecútalo y reconstruye el árbol desde el archivo de bloqueo. Empieza en la carpeta que contiene pension-lab."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 2.1.",
+          "es": "Entra en el proyecto de la lección 2.1."
+        }
+      },
+      {
+        "text": "npm install typescript@7.0.2",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Adds TypeScript to dependencies. With the default save prefix, npm writes a range such as ^7.0.2.",
+          "es": "Agrega TypeScript a las dependencias. Con el prefijo de guardado predeterminado, npm escribe un rango como ^7.0.2."
+        }
+      },
+      {
+        "text": "npm pkg set scripts.check=\"node -v\"",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Adds the check script. The dot-separated key names the scripts object and the script.",
+          "es": "Agrega el script check. La clave con puntos nombra el objeto scripts y el script."
+        }
+      },
+      {
+        "text": "cat package.json",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Shows the dependency range and the new check script.",
+          "es": "Muestra el rango de la dependencia y el script check nuevo."
+        }
+      },
+      {
+        "text": "{\n  \"name\": \"pension-lab\",\n  \"version\": \"1.0.0\",\n  \"description\": \"\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\",\n    \"check\": \"node -v\"\n  },\n  \"keywords\": [],\n  \"author\": \"\",\n  \"license\": \"ISC\",\n  \"type\": \"commonjs\",\n  \"dependencies\": {\n    \"typescript\": \"^7.0.2\"\n  }\n}",
+        "language": "json",
+        "kind": "configuration",
+        "comment": {
+          "en": "The file from the course environment after the npm pkg set step. The check entry sits in scripts, next to the test entry.",
+          "es": "El archivo del entorno del curso después del paso npm pkg set. La entrada check está en scripts, junto a la entrada test."
+        }
+      },
+      {
+        "text": "npm run check",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs node -v through the check script.",
+          "es": "Ejecuta node -v mediante el script check."
+        }
+      },
+      {
+        "text": "npm ci",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Installs the exact tree from package-lock.json.",
+          "es": "Instala el árbol exacto de package-lock.json."
+        }
+      },
+      {
+        "text": "ls package-lock.json",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Shows that the lockfile is still in the project.",
+          "es": "Muestra que el archivo de bloqueo sigue en el proyecto."
+        }
+      },
+      {
+        "text": "ls node_modules/typescript/package.json",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Shows the compiler back in the tree.",
+          "es": "Muestra el compilador de nuevo en el árbol."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The caret range accepts compatible updates. The lockfile keeps the exact version that you tested. When you want a new version, run npm install for that version and keep both files.",
+        "es": "El rango con circunflejo acepta actualizaciones compatibles. El archivo de bloqueo mantiene la versión exacta que probaste. Cuando quieras una versión nueva, ejecuta npm install para esa versión y conserva los dos archivos."
+      },
+      {
+        "en": "npm ci exits with an error when the two files disagree. That error is a signal, not a bug. Run npm install to update the lockfile, then run npm ci again.",
+        "es": "npm ci termina con un error cuando los dos archivos no coinciden. Ese error es una señal, no un defecto. Ejecuta npm install para actualizar el archivo de bloqueo y ejecuta npm ci de nuevo."
+      },
+      {
+        "en": "Your package.json can differ from the block above. The scripts and dependencies entries are the ones this lesson needs.",
+        "es": "Tu package.json puede diferir del bloque anterior. Las entradas scripts y dependencies son las que necesita esta lección."
+      },
+      {
+        "en": "The first install fetches the packages it needs. npm ci can reuse the cache when it holds the packages.",
+        "es": "La primera instalación descarga los paquetes que necesita. npm ci puede reutilizar la caché cuando contiene los paquetes."
+      }
+    ]
+  },
+  "exercise": {
+    "id": "M02.L2.E1",
+    "prompt": {
+      "en": "In the pension-lab folder, install the package typescript@7.0.2 as a dependency. Show package-lock.json with the plain ls command, with no flags. Add, with npm pkg set, a check script that runs node -v. Run the script with npm run. Rebuild the tree with npm ci. Use the exact names. One command per line.",
+      "es": "En la carpeta pension-lab, instala el paquete typescript@7.0.2 como dependencia. Muestra package-lock.json con el comando ls simple, sin opciones. Agrega con npm pkg set un script check que ejecute node -v. Ejecuta el script con npm run. Reconstruye el árbol con npm ci. Usa los nombres exactos. Un comando por línea."
+    },
+    "starter": "# one command per line\n",
+    "language": "bash",
+    "kind": "command",
+    "grading": {
+      "steps": [
+        {
+          "accepts": [
+            "npm install typescript@7.0.2",
+            "npm i typescript@7.0.2",
+            "npm add typescript@7.0.2",
+            "npm install typescript@7.0.2 --save",
+            "npm install --save typescript@7.0.2",
+            "npm i --save typescript@7.0.2",
+            "npm add --save typescript@7.0.2"
+          ]
+        },
+        {
+          "accepts": ["ls package-lock.json", "ls ./package-lock.json"]
+        },
+        {
+          "accepts": ["npm pkg set scripts.check=\"node -v\""]
+        },
+        {
+          "accepts": ["npm run check"]
+        },
+        {
+          "accepts": ["npm ci"]
+        }
+      ]
+    }
+  },
+  "practice": [
+    {
+      "id": "M02.L2.P1",
+      "question": {
+        "en": "package.json records typescript as ^7.0.2. package-lock.json records 7.0.2. Which field in package.json holds the range, which version does npm ci install, and which file decides it?",
+        "es": "package.json registra typescript como ^7.0.2. package-lock.json registra 7.0.2. ¿Qué campo de package.json contiene el rango, qué versión instala npm ci y qué archivo la decide?"
+      },
+      "answer": {
+        "en": "The dependencies field holds the range. npm ci installs 7.0.2. The lockfile decides the exact version; package.json states only the range.",
+        "es": "El campo dependencies contiene el rango. npm ci instala 7.0.2. El archivo de bloqueo decide la versión exacta; package.json solo declara el rango."
+      }
+    },
+    {
+      "id": "M02.L2.P2",
+      "question": {
+        "en": "Why does the project keep package-lock.json, why does npm ci fail when package.json and package-lock.json disagree, and which command updates the lockfile?",
+        "es": "¿Por qué el proyecto conserva package-lock.json, por qué falla npm ci cuando package.json y package-lock.json no coinciden y qué comando actualiza el archivo de bloqueo?"
+      },
+      "answer": {
+        "en": "The lockfile records the exact tree, so every machine installs the same versions. npm ci refuses to change the lockfile, so it exits with an error when the two files disagree. npm install resolves the ranges and updates the lockfile.",
+        "es": "El archivo de bloqueo registra el árbol exacto, así que cada máquina instala las mismas versiones. npm ci se niega a cambiar el archivo de bloqueo, así que termina con un error cuando los dos archivos no coinciden. npm install resuelve los rangos y actualiza el archivo de bloqueo."
+      }
+    },
+    {
+      "id": "M02.L2.P3",
+      "question": {
+        "en": "A script has the key check and the value node -v. Which command runs it, and how do you list all scripts?",
+        "es": "Un script tiene la clave check y el valor node -v. ¿Qué comando lo ejecuta y cómo enumeras todos los scripts?"
+      },
+      "answer": {
+        "en": "npm run check runs it. npm run with no command lists the scripts.",
+        "es": "npm run check lo ejecuta. npm run sin un comando enumera los scripts."
+      }
+    }
+  ]
+}
