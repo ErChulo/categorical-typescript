@@ -143,8 +143,8 @@ The concept registry lives in `apps/web/src/content/concepts.json`. Version 2 of
 `planned` and `reviewed` concepts. A reviewed concept names a real lesson and at least one assessed
 item. A planned concept names its `plannedModule` and has no assessed item yet. `reviewed` here
 means that the lesson and its assessed items exist; it is not an editorial pass. The editorial
-state stays in `docs/editorial-inventory.json`. The registry now covers all 43 modules: 13 concepts
-are reviewed and 78 are planned.
+state stays in `docs/editorial-inventory.json`. The registry now covers every curriculum module.
+`docs/CURRENT-STATE.md` gives the reviewed and planned concept counts.
 
 The loader passes the registry to `validateLessonSet`. A lesson with no concept reports
 `NO_CONCEPTS`, an unknown id reports `UNKNOWN_CONCEPT`, and a concept taught after the lesson reports
@@ -174,9 +174,9 @@ A `pending` item is not published evidence. Draft and blocked items cannot count
 gate (AMD-002 §5). The grading rules exist, but no graded assessment is published yet, so no item
 can pass a module.
 
-Lessons 1.1 and 1.2 are `EX-002` drafts with GNU manual references. Lessons 2.1 and 2.2 are `EX-002`
-drafts with Node.js and npm references. Lesson 8.1 is an `EX-003` and `EX-004` draft with one
-reference. All five are `pending`.
+Lessons 1.1 and 1.2 are `EX-002` drafts with GNU manual references. Lessons 2.1 to 3.3 are
+`EX-002` drafts with Node.js, npm and TypeScript references. Lesson 8.1 is an `EX-003` and `EX-004`
+draft with one reference. Every lesson is `pending`.
 
 ## Cross-checks
 

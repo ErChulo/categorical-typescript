@@ -14,7 +14,9 @@ G24), AMD-005 (revision 1.0, gate G25), AMD-006 (revision 1.0, gate G26), AMD-00
 AMD-013 (revision 1.1, gate G33) and AMD-014 (revision 1.0, gate G34), all in
 `docs/amendments/`. The AMD-010-R1 responsive refinement
 adds R-R19 to R-R34 under the existing G18 and G30 evidence. Sections I, J, K, L, M, N, O, P, Q, R,
-S, T, U and V below track them. Gate evidence is in `docs/ACCEPTANCE-GATES.md`.
+S, T, U and V below track them. Gate evidence is in `docs/ACCEPTANCE-GATES.md`. The counts of
+source records, lessons, inventory items and concepts are in `docs/CURRENT-STATE.md`. This register
+names a count only when the number is part of the criterion, such as the 1,025 exercise target.
 
 ## A. Product and scope
 
@@ -32,7 +34,7 @@ S, T, U and V below track them. Gate evidence is in `docs/ACCEPTANCE-GATES.md`.
 |---|---|---|---|
 | R-B01 | 85 baseline modules covered, crosswalk maintained | §4 | MET: `docs/CURRICULUM-COVERAGE.md` maps 01-85 |
 | R-B02 | Prerequisite graph: unique IDs, acyclic, no missing edges | §4, §13 G04 | MET: checked by `validateCurriculum` and a test |
-| R-B03 | Chapter template: ID, prerequisites, concepts, objectives, theory, diagram, math-to-code, worked example, laboratory, exercises, rubric, error review, glossary | §2 | PARTIAL: template documented; lessons 1.1, 1.2, 2.1, 2.2 and 8.1 use the schema, but diagrams, math-to-code steps and rubrics are missing |
+| R-B03 | Chapter template: ID, prerequisites, concepts, objectives, theory, diagram, math-to-code, worked example, laboratory, exercises, rubric, error review, glossary | §2 | PARTIAL: template documented; lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3 and 8.1 use the schema, but diagrams, math-to-code steps and rubrics are missing |
 | R-B04 | Exercise progression recognition to synthesis, 3 retry variants | §2 | PARTIAL: the engine allows exactly 3 variants and refuses a reuse; no exercise bank has the variants yet |
 | R-B05 | No new concept assessed before it is taught | §2, §13 G04 | PARTIAL: graph check only, editorial review pending |
 | R-B06 | Seven applied domains, pension priority | §3 | PARTIAL: modules assigned, content pending |
@@ -130,18 +132,18 @@ Source: `docs/amendments/AMD-002.md`. AMD-003 changes how G22.03 and G22.04 are 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
 | R-J01 | Official TypeScript material retrieved and inspected during development, with acquisition evidence | §2, G22.01 | NOT STARTED |
-| R-J02 | Ancillary topics use the listed official sources; mathematics and domains use primary literature | §2 | PARTIAL: the shell lessons cite the GNU Bash and Coreutils manuals; module 02 has thirteen Node.js and npm records that lessons 2.1 and 2.2 cite; module 03 has ten TypeScript and Node.js records that lessons 3.1 to 3.3 cite; no mathematics or domain source is recorded yet |
-| R-J03 | Versioned source manifest: source ID, publisher, title, URL, section, date, version, revision, SHA-256, method, licence, anchors and supported concepts | §3, G22.02 | MET: `sources/manifest.json` holds every field for 40 records; `npm run validate:provenance` checks them |
-| R-J04 | Lawful local snapshots; no fabricated record, hash, quotation or permission; unavailable or conflicting sources reported and the content blocked | §3, G22.11 | PARTIAL: 46 snapshot files hold 38 source snapshots for 40 records, seven licence evidence files and one GitHub API licence record, with real hashes; `www.gnu.org` did not answer from this machine, so 12 pages came from the archive and say so. No blocked source exists yet |
+| R-J02 | Ancillary topics use the listed official sources; mathematics and domains use primary literature | §2 | PARTIAL: the shell lessons cite the GNU Bash and Coreutils manuals; module 02 has Node.js and npm records that lessons 2.1 and 2.2 cite; module 03 has TypeScript and Node.js records that lessons 3.1 to 3.3 cite; no mathematics or domain source is recorded yet |
+| R-J03 | Versioned source manifest: source ID, publisher, title, URL, section, date, version, revision, SHA-256, method, licence, anchors and supported concepts | §3, G22.02 | MET: `sources/manifest.json` holds every field for every record; `npm run validate:provenance` checks them |
+| R-J04 | Lawful local snapshots; no fabricated record, hash, quotation or permission; unavailable or conflicting sources reported and the content blocked | §3, G22.11 | PARTIAL: the snapshot folder holds the source snapshots, the licence evidence files and the GitHub API licence record, with real hashes; `docs/CURRENT-STATE.md` gives the counts. `www.gnu.org` did not answer from this machine, so those pages came from the archive and say so. No blocked source exists yet |
 | R-J05 | The ten-step authoring pipeline, in order, for every chapter, lesson, example, question, hint, solution and grading rule | §4 | NOT STARTED |
-| R-J06 | Provenance on every published item: classification, origin, source references, target version, reference solution, validation tests and review status | §5, G22.03, G22.04 | PARTIAL: class, origin, target version, review state and 48 resolving references exist; reference solution and validation test ids arrive with the grading phase |
+| R-J06 | Provenance on every published item: classification, origin, source references, target version, reference solution, validation tests and review status | §5, G22.03, G22.04 | PARTIAL: class, origin, target version, review state and resolving references exist; reference solution and validation test ids arrive with the grading phase |
 | R-J07 | No citations attached after the fact; 100% of published items carry provenance | §4, §9 | NOT STARTED |
 | R-J08 | The pinned compiler is the evidence: semantic diagnostics, positive and negative assertions, intended diagnostic for each expected failure | §6, G22.06, G22.07 | NOT STARTED |
 | R-J09 | Answers, distractors, numerical values and diagrams validated independently | §6 | NOT STARTED |
 | R-J10 | The build rejects dangling references, missing language text, version mismatch, unverified published items and missing solutions or evidence | §6 | NOT STARTED |
 | R-J11 | Sources / Fuentes panel per lesson and exercise: publisher, title, section, version, official link; adapted material labelled | §7, G22.10 | MET: every lesson ends with a Sources for this lesson list. Each reference shows the claim, the publisher, the document, the section, the edition, a link to the record in `/:lang/sources` and the official page. The adaptation note is labelled and shown. The exercise uses its lesson's references: the schema gives an exercise no provenance of its own |
 | R-J12 | Offline source index and permitted excerpts, no network at run time, parity in both languages | §3, §7, G22.10 | MET: `/:lang/sources` and the lesson lists read the local manifest; the short excerpts, the licence name and the attribution ship in the bundle, so the page makes no request. Both languages label the index, and the English source text is marked as English. The snapshot bytes stay in the repository and the page names their path |
-| R-J13 | A new stable TypeScript version triggers corpus comparison, bilingual updates and full revalidation, with no automatic publish | §8, G22.12 | PARTIAL: the monitor detects the release, `source-update.yml` and `npm run sources:update` write the eight-step checklist, and `docs/SOURCE-UPDATE.md` gives the steps and the evidence to record. No run exists, and no TypeScript source record exists, so steps 1 to 4 have never been done |
+| R-J13 | A new stable TypeScript version triggers corpus comparison, bilingual updates and full revalidation, with no automatic publish | §8, G22.12 | PARTIAL: the monitor detects the release, `source-update.yml` and `npm run sources:update` write the eight-step checklist, and `docs/SOURCE-UPDATE.md` gives the steps and the evidence to record. No run exists, so the corpus comparison and the later steps have never been done |
 | R-J14 | Draft and blocked items cannot count toward a mastery gate; answers are not revealed early | §5, G22.09 | PARTIAL: every lesson file records `reviewStatus`, and nothing in the app calls `markModulePassed`, so no draft counts and the screen labels a pass a practice pass (ADR 0007). The pass function does not read the review status itself |
 
 ## K. Exercise classification (AMD-003, gate G23)
@@ -150,7 +152,7 @@ Source: `docs/amendments/AMD-003.md`.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-K01 | Every exercise records EX-001 to EX-004, all classes that apply, plus a provenance record | §3, G23.01 | PARTIAL: all eight authored lessons record their classes and a provenance record; seven are `EX-002` drafts and one is `EX-003`/`EX-004`; the record is per lesson, not per exercise |
+| R-K01 | Every exercise records EX-001 to EX-004, all classes that apply, plus a provenance record | §3, G23.01 | PARTIAL: every authored lesson records its classes and a provenance record; the lessons are `EX-002` drafts, except one that is `EX-003`/`EX-004`; the record is per lesson, not per exercise |
 | R-K02 | Pure TypeScript mechanics exercises derive from official examples, documentation or compiler tests, with exact locators | EX-001, G23.02 | NOT STARTED |
 | R-K03 | Environment exercises cite the official Node, npm, Bash or PowerShell documentation; commands validated in the declared environment; simulation labelled | EX-002, G23.03 | PARTIAL: lessons 1.1 and 1.2 cite the GNU Bash and Coreutils sections; PowerShell is named without a citation, and no automated command test exists |
 | R-K04 | Category theory and functional programming may be original; the mathematics is verified and no finite test is claimed to prove a law | EX-003, G23.04 | NOT STARTED |
@@ -178,7 +180,7 @@ Source: `docs/amendments/AMD-004.md`.
 | R-L09 | English and Spanish lessons, labels, feedback and assessments have semantic parity | §3, §7, G24.09 | NOT STARTED: no visual label or feedback exists in either language |
 | R-L10 | The offline build passes visual editing, grading, code generation, persistence and export with the network off and without Workers or WebAssembly | §6, G24.10 | NOT STARTED |
 | R-L11 | Diagram JSON export and import keep semantics, stable ids and traceability; malformed input and migration cases are tested | §5, §6, G24.11 | PARTIAL: the document schema is versioned and strict, an unknown version and an extra field are rejected, a JSON round trip keeps the verdict and ids, and malformed input is tested. No export or import UI exists, and no migration is needed yet |
-| R-L12 | Mathematical and TypeScript claims cite inspectable authorities; a test is never presented as a proof | §4, G24.12 | PARTIAL: eight TypeScript records support the module 03 claims; the manifest holds no category-theory record (R-J01) |
+| R-L12 | Mathematical and TypeScript claims cite inspectable authorities; a test is never presented as a proof | §4, G24.12 | PARTIAL: the TypeScript records support the module 03 claims; the manifest holds no category-theory record (R-J01) |
 | R-L13 | Existing curriculum, mastery gating, version management and release regression tests pass without weakening an earlier gate | §10, G24.13 | PARTIAL: the four checks pass at `d1f8a11`, and CI run 49014925427 passed them with the 29-test Chromium suite; the diagram and editor suites exist, but no visual editor or browser diagram test exists |
 | R-L14 | An independent audit verifies the work against AMD-004 with commit, commands, exit codes, results and limits | §10, G24.14 | NOT STARTED |
 
@@ -233,7 +235,7 @@ checks read.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-O01 | A machine-readable concept registry holds the required fields for every concept | §8, G27.01 | PARTIAL: registry version 2 covers all 43 modules with 13 reviewed and 78 planned concepts; the manual review is pending |
+| R-O01 | A machine-readable concept registry holds the required fields for every concept | §8, G27.01 | PARTIAL: registry version 2 covers every curriculum module, with reviewed and planned concepts; the manual review is pending |
 | R-O02 | Every prerequisite id exists, the mandatory graph is acyclic, and every concept follows its prerequisites | §8, G27.02 | PARTIAL: the module graph and the concept graph validator pass their tests; planned concepts have no lesson rank until they are authored |
 | R-O03 | Set theory and logic precede the categorical constructions that use them | §3.1, §2, G27.03 | NOT STARTED: M09 (logic) is a stub and runs after M07 and M08 |
 | R-O04 | TypeScript syntax and semantics are taught before an exercise uses them | §3.2, G27.04 | NOT STARTED |
@@ -247,7 +249,7 @@ checks read.
 | R-O12 | Functor identity and composition are explained and verified with executable tests | §5.3, §5.4, G27.12 | NOT STARTED |
 | R-O13 | A universal property is distinguished from its TypeScript representation | §5.2, G27.13 | NOT STARTED |
 | R-O14 | TypeScript limits and the assumptions they require are stated | §6, G27.14 | NOT STARTED |
-| R-O15 | Every major concept carries the IC01–IC16 elements | §7, G27.15 | PARTIAL: schema 5 requires the sixteen elements with evidence or a planned state; only three draft lessons record them |
+| R-O15 | Every major concept carries the IC01–IC16 elements | §7, G27.15 | PARTIAL: schema 5 requires the sixteen elements with evidence or a planned state; every draft lesson records the contract |
 | R-O16 | No required exercise uses an unexplained concept or syntax | §2, G27.16 | PARTIAL: module-level prerequisite checks pass; no instruction-level check |
 | R-O17 | Assessments test conceptual understanding and implementation competence | §10, G27.17 | PARTIAL: the written assessment runs; no concept or implementation assessment |
 | R-O18 | English and Spanish instructional coverage is equivalent | §9, G27.18 | PARTIAL: the shell, labels and UI are bilingual; instructional coverage does not exist yet |
@@ -276,7 +278,7 @@ type theory. The formal distinctions come after the analogy.
 | R-P12 | Runtime validation rejects invalid external input and shows the limits of static typing | §8, G28.12 | NOT STARTED: no compiler or run in the page (OI-006, OI-035) |
 | R-P13 | A dimensionally consistent, well-typed but incorrect formula is caught by independent verification | §8, G28.13 | NOT STARTED |
 | R-P14 | Dimension algebra is not confused with type algebra, products, or the empty and unit types | §4, G28.14 | NOT STARTED |
-| R-P15 | Concept registry, prerequisite graph, source provenance and bilingual assessments are updated for the dimensional concepts | §9, G28.15 | PARTIAL: the 43-module graph, both dictionaries and the provenance checks exist; no dimensional concept or assessment |
+| R-P15 | Concept registry, prerequisite graph, source provenance and bilingual assessments are updated for the dimensional concepts | §9, G28.15 | PARTIAL: the module graph, both dictionaries and the provenance checks exist; no dimensional concept or assessment |
 | R-P16 | Applied projects compile, execute, pass tests, persist, export/import and reopen | §8, G28.16 | NOT STARTED: the progress file persists; no project or execution |
 | R-P17 | All gates G01–G27 and the regression tests pass without weakened criteria | §9, G28.17 | PARTIAL: the four checks pass; G01–G27 are not all passing |
 
@@ -287,9 +289,9 @@ runtime, and it does not force the learner to finish every item.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-Q01 | At least 1,025 distinct verified exercises exist: 580 TypeScript mechanics and 445 mathematical, categorical and applied | §2, G29.01 | NOT STARTED: eight lessons carry a small practice set; no verified bank |
+| R-Q01 | At least 1,025 distinct verified exercises exist: 580 TypeScript mechanics and 445 mathematical, categorical and applied | §2, G29.01 | NOT STARTED: the lessons carry a small practice set; no verified bank |
 | R-Q02 | Every TS01–TS20 and MA01–MA07 minimum is met without double counting | §2, G29.02 | PARTIAL: the bank report checks all 27 minima; the bank is empty |
-| R-Q03 | Every required concept has practice and assessment, and major constructions cover the applicable levels | §3, §4, G29.03 | PARTIAL: 13 reviewed concepts have assessed items; 78 planned concepts do not |
+| R-Q03 | Every required concept has practice and assessment, and major constructions cover the applicable levels | §3, §4, G29.03 | PARTIAL: reviewed concepts have assessed items; planned concepts do not |
 | R-Q04 | Primary group, classification, prerequisite and difficulty metadata are complete and valid | §3, §7, G29.04 | PARTIAL: `exerciseBank.ts` holds the schema, validator and counting report; the bank is empty |
 | R-Q05 | Each bank has at least 5% per level, 40% at L3–L6, and the mathematical bank has 25% at L5–L6 | §4, G29.05 | NOT STARTED |
 | R-Q06 | Translations, parameter-only variants, trivial fragments and duplicates do not inflate counts | §3, G29.06 | PARTIAL: duplicate ids and normalised duplicate prompts are rejected; code and near-duplicate review is manual |
@@ -354,7 +356,7 @@ cheapest adequate representation wins: static SVG first, then interactive SVG, t
 ## S. Functional Excel and TypeScript casting (AMD-011, gate G31)
 
 Source: `docs/amendments/AMD-011.md`. The track is optional and ungraded. It adds no module to the
-core total of 43 and no item to the AMD-009 bank. Excel, Office Scripts and VBA execution is
+core total and no item to the AMD-009 bank. Excel, Office Scripts and VBA execution is
 blocked until the owner runs the artifacts in a declared target.
 
 | ID | Requirement | Spec | Status |
@@ -418,7 +420,7 @@ is sent, and the owner has not yet authorized a recipient or a key.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-U01 | The authoritative completion predicate stops normal UI issuance before all mandatory work passes | §2, G33.01 | PARTIAL: `completion.ts` holds one pure predicate over all 43 modules, the six required capstones and unresolved critical errors, with tests; a critical error clears only on a later pass for the same module, and no issuance interface exists |
+| R-U01 | The authoritative completion predicate stops normal UI issuance before all mandatory work passes | §2, G33.01 | PARTIAL: `completion.ts` holds one pure predicate over every curriculum module, the six required capstones and unresolved critical errors, with tests; a critical error clears only on a later pass for the same module, and no issuance interface exists |
 | R-U02 | First completion opens the three-field name dialog; dismissal and resume work | §2, §3, G33.02 | NOT STARTED: no dialog, pending claim or resume action |
 | R-U03 | Name validation accepts accented and compound names and rejects unsafe input | §3, G33.03 | NOT STARTED: no name entry or validator |
 | R-U04 | Optional Excel work has no effect on eligibility | §2, G33.04 | PARTIAL: the predicate reads `COURSE_MODULES` and the six required `CAPSTONES` only; `excel.test.ts` keeps the track separate; no completion test carries Excel work |
@@ -449,24 +451,24 @@ is sent, and the owner has not yet authorized a recipient or a key.
 
 Source: `docs/amendments/AMD-014.md` and the canonical skill at
 `skills/categorical-pedagogy/SKILL.md` (v1.0, registered in `AGENTS.md`). The review evidence is in
-`docs/PEDAGOGICAL-EDITORIAL-AUDIT.md` and `docs/editorial-inventory.json`. Eight draft lessons
-exist. Separate agents reviewed all 20 inventory items on 2026-12-12. No human editor reviewed
+`docs/PEDAGOGICAL-EDITORIAL-AUDIT.md` and `docs/editorial-inventory.json`. Draft lessons
+exist. Separate agents reviewed every inventory item on 2026-12-12. No human editor reviewed
 them.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
 | R-V01 | The canonical skill is installed, versioned and named in the agent instructions | §2, G34.01 | MET: `skills/categorical-pedagogy/` holds `SKILL.md` v1.0 and six references, and `AGENTS.md` names the path and its rules |
-| R-V02 | A complete content inventory maps every learner-facing item to review evidence | §4, G34.02 | PARTIAL: `docs/editorial-inventory.json` covers the 8 lessons, the glossary, both dictionaries, the Excel slice and the captions; `check:editorial` enforces lesson coverage. 39 modules have no content |
-| R-V03 | English is concise, natural and technically precise | §3, G34.03 | PARTIAL: separate-agent reviews passed all 20 learner-facing items after the prose defects were fixed; the reviewers are agents, not human editors; 39 modules have no content |
-| R-V04 | Spanish is idiomatic, equivalent, with equivalent assessments and feedback | §3, G34.04 | PARTIAL: the UI-es and shared dictionary defects were fixed, and the final sweep passed UI-es; no Spanish reader or certification exists; all 20 items reviewed; 39 modules have no content |
-| R-V05 | Major constructions keep engineering motivation, alternatives and demonstrable improvement | §3, G34.05 | PARTIAL: lessons 1.1 and 1.2 have a need opening, and M08.L1 now states the pension job and the one-large-function alternative before the definition; lessons 3.1 to 3.3 open with a build need; 39 modules have no content |
+| R-V02 | A complete content inventory maps every learner-facing item to review evidence | §4, G34.02 | PARTIAL: `docs/editorial-inventory.json` covers the lessons, the glossary, both dictionaries, the Excel slice and the captions; `check:editorial` enforces lesson coverage. The other modules have no content |
+| R-V03 | English is concise, natural and technically precise | §3, G34.03 | PARTIAL: separate-agent reviews passed every learner-facing item after the prose defects were fixed; the reviewers are agents, not human editors; the other modules have no content |
+| R-V04 | Spanish is idiomatic, equivalent, with equivalent assessments and feedback | §3, G34.04 | PARTIAL: the UI-es and shared dictionary defects were fixed, and the final sweep passed UI-es; no Spanish reader or certification exists; every item reviewed; the other modules have no content |
+| R-V05 | Major constructions keep engineering motivation, alternatives and demonstrable improvement | §3, G34.05 | PARTIAL: lessons 1.1 and 1.2 have a need opening, and M08.L1 now states the pension job and the one-large-function alternative before the definition; lessons 3.1 to 3.3 open with a build need; the other modules have no content |
 | R-V06 | Prerequisite order and conceptual continuity stay valid | §3, G34.06 | PARTIAL: the schema, curriculum and content tests pass and the pass checked the lesson order; no lesson-rank check for planned concepts |
-| R-V07 | Definitions, notation, assumptions, equations and code contracts stay correct | §3, G34.07 | PARTIAL: the Identity and Product glossary defects and the M08.L1 type/value ambiguity were fixed, and separate-agent reviews passed all 20 items; 39 modules have no content |
+| R-V07 | Definitions, notation, assumptions, equations and code contracts stay correct | §3, G34.07 | PARTIAL: the Identity and Product glossary defects and the M08.L1 type/value ambiguity were fixed, and separate-agent reviews passed every item; the other modules have no content |
 | R-V08 | Diagrams, captions, code and prose agree; dynamic media keep accessible equivalents | §3, G34.08 | PARTIAL: the caption now matches the step states and passed the final review; the visual has tests and static text alternatives; no microvideo exists |
 | R-V09 | Hints and feedback explain errors without revealing answers early | §3, §4, G34.09 | PARTIAL: hints exist and the pass checked them; no check enforces the rule |
-| R-V10 | Sources, licences and fictional-domain labels stay accurate and traceable | §3, G34.10 | PARTIAL: 40 source records and provenance checks pass, and fixtures are labelled fictional; no published domain formula exists to label |
+| R-V10 | Sources, licences and fictional-domain labels stay accurate and traceable | §3, G34.10 | PARTIAL: every source record has a licence and a hash, the provenance checks pass, and fixtures are labelled fictional; no published domain formula exists to label |
 | R-V11 | Changed executable examples and assessment oracles pass applicable verification | §4, G34.11 | NOT VERIFIED: no compiler or oracle run covers the lesson examples |
 | R-V12 | Existing IDs, progress and optional-material status are preserved or migrated correctly | §4, G34.12 | PARTIAL: ids and answers are unchanged and progress schema 3 migrates with tests; no certificate or historical eligibility exists |
-| R-V13 | Manual editorial review leaves no unresolved material defect, with reviewer type and scope recorded | §4, G34.13 | MET: separate-agent reviews on 2026-12-12 passed all 20 learner-facing items with no material defect, and the reviewer type and scope are recorded; the reviewers are agents, not human editors |
+| R-V13 | Manual editorial review leaves no unresolved material defect, with reviewer type and scope recorded | §4, G34.13 | MET: separate-agent reviews on 2026-12-12 passed every learner-facing item with no material defect, and the reviewer type and scope are recorded; the reviewers are agents, not human editors |
 | R-V14 | No runtime AI dependency, paid service or unauthorized architectural change is added | §2, G34.14 | MET: no LLM, provider SDK, key or paid service exists; the skill is seven Markdown files |
 | R-V15 | All applicable G01–G33 and regression tests pass without weakened criteria | §5, G34.15 | PARTIAL: the four checks pass; G01–G33 are not all passing |

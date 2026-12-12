@@ -108,15 +108,6 @@ export function findCountClaims(text: string, pattern: RegExp, group = 1): DocCo
   return matches;
 }
 
-/** Find the first match of a claim pattern. Return null when it is absent or has no number. */
-export function findCountClaim(
-  text: string,
-  pattern: RegExp,
-  group = 1,
-): DocCountMatch | null {
-  return findCountClaims(text, pattern, group)[0] ?? null;
-}
-
 /**
  * Compare every claim with its fact. A claim that is absent is a failure too: a rewritten
  * sentence must update the claim list instead of silently dropping the check.

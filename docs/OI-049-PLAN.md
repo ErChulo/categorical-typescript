@@ -84,7 +84,7 @@ reviews ran; every material defect they found is fixed, and the evidence is in
 
 ### Sources
 
-All thirteen records were retrieved from the official site on 2026-12-12 and stored with their hashes.
+The records were retrieved from the official site on 2026-12-12 and stored with their hashes.
 The table names the claim each section can support.
 
 | Record | Page and section | Claim |
@@ -128,7 +128,7 @@ recorded or simulated.
 
 Phase A, baseline topics 04, 05 and 06. Three lessons.
 
-Status 2026-12-12: the ten source records, the two licence evidence files and lessons 3.1 to 3.3
+Status 2026-12-12: the source records, the licence evidence files and lessons 3.1 to 3.3
 are written. Separate-agent reviews ran; every material defect is fixed, and the post-fix
 verification passed both languages. The commands were run in a scratch project.
 
@@ -195,12 +195,12 @@ Checks before the text:
 
 ## 6. Work order
 
-1. M02 sources and licences. Done 2026-12-12: thirteen records, three licence records, hashes
+1. M02 sources and licences. Done 2026-12-12: the records and the licence records, hashes
    checked.
 2. M02 lessons L1 and L2. Done 2026-12-12. The separate-agent reviews ran and every defect they
    found is fixed; the final review is recorded in `docs/PEDAGOGICAL-EDITORIAL-AUDIT.md`.
-3. M03 sources and licence evidence, and lessons L1 to L3. Written 2026-12-12: ten records and
-two licence evidence files. Separate-agent reviews passed after the fixes.
+3. M03 sources and licence evidence, and lessons L1 to L3. Written 2026-12-12: the records and
+the licence evidence files. Separate-agent reviews passed after the fixes.
 4. M04 sources and GPL-2.0 evidence, then lessons L1 and L2, then the review.
 5. Plan M09 as the fourth module.
 

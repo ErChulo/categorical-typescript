@@ -82,8 +82,9 @@ the learner's data local: no account, no LLM, no telemetry, works offline.
 None. There are no testimonials, customers, case studies, benchmarks, pricing, licences, press or
 deployment records. Future work must not invent them.
 
-The only evidence available is the repository itself: the curriculum graph, eight lessons, the
-requirements register, the gate register and the amendments.
+The only evidence available is the repository itself: the curriculum graph, the lesson files, the
+requirements register, the gate register and the amendments. `docs/CURRENT-STATE.md` gives the
+current counts.
 
 ## Product Principles
 

@@ -11,7 +11,7 @@ finishes with a working actuarial software project.
 
 **P0 to P2.** This repository holds the baseline documents, the application shell with bilingual
 routing and persistence, the curriculum graph, and lesson content as versioned JSON. Course content
-for every module is not written yet. Modules 01, 02 and 08 are authored chapters; they are
+for every module is not written yet. Modules 01, 02, 03 and 08 are authored chapters; they are
 vertical slices, not a finished course.
 
 Fourteen mandatory owner amendments are now part of the plan, AMD-001 to AMD-014. The first ten
@@ -33,7 +33,8 @@ npm test               # run the core unit tests
 npm run test:e2e       # Playwright smoke tests; first run: npx playwright install --with-deps chromium
 npm run validate:content   # curriculum graph, lesson files, editorial inventory, doc versions, counts
 npm run check:docs         # fail when a current-state doc disagrees with version.json
-npm run check:counts       # fail when a doc count disagrees with the manifest, inventory or curriculum
+npm run check:counts       # fail when the generated counts block or an inline claim is stale
+npm run report:counts      # write the generated block in docs/CURRENT-STATE.md
 npm run build          # hosted static build -> apps/web/dist
 npm run build:offline  # single self-contained HTML file -> apps/web/dist-offline
 npm run verify:version # fail when version.json, the pins and the compiler disagree
@@ -88,5 +89,5 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
   do not exist yet.
 - Module 01 has two authored lessons (1.1 and 1.2), module 02 has lessons 2.1 and 2.2, module 03 has lessons 3.1 to 3.3, and module 08 has lesson 8.1. The other lessons are listed and marked as not authored. Later content stays on hold (OI-014) because AMD-002 needs a source record before the text.
 - A labelled preview at `/:lang/preview/:lessonId` opens one authored lesson without unlocking its module, and stores no progress. The curriculum links to it from each locked module card that has a written lesson.
-- The eight lessons are pending drafts with 48 source references. The provenance pipeline exists: `npm run validate:provenance` runs before every build, the monitor job re-checks the snapshots, and the Sources panel lists each reference in both languages.
+- The lessons are pending drafts. `docs/CURRENT-STATE.md` gives the lesson, reference, source and concept counts. The provenance pipeline exists: `npm run validate:provenance` runs before every build, the monitor job re-checks the snapshots, and the Sources panel lists each reference in both languages.
 - All domain content is fictional. This is an educational product, not a certified actuarial system.

@@ -1,0 +1,106 @@
+# Current state
+
+Status: the block below is generated. The other current-state documents send their counts here,
+so a changed lesson, source, licence or concept updates one file.
+
+Run `npm run report:counts` to write the block again. `npm run check:counts` fails when the block
+disagrees with the tree, when an inline claim disagrees with the tree, and when the data files
+disagree with each other. Do not edit the block by hand.
+
+<!-- counts:start -->
+## Content
+
+| Measure | Value |
+| --- | ---: |
+| Curriculum modules | 43 |
+| Modules with no content | 39 |
+| Authored lessons | 8 |
+| Source references in lessons | 48 |
+
+## Source records
+
+| Measure | Value |
+| --- | ---: |
+| Source records | 40 |
+| Licences | 7 |
+| Snapshot files | 46 |
+| Source snapshots | 38 |
+| Licence evidence files | 7 |
+| GitHub API licence records | 1 |
+
+| Publisher | Source records |
+| --- | ---: |
+| Free Software Foundation (GNU manuals) | 16 |
+| npm, Inc. | 11 |
+| Microsoft (TypeScript) | 8 |
+| OpenJS Foundation (Node.js) | 4 |
+| Wikimedia Foundation | 1 |
+
+## Module evidence
+
+| Module | Source records | Pages | Licence ids |
+| --- | ---: | ---: | ---: |
+| Module 02 | 13 | 11 | 2 |
+| Module 03 | 10 | 10 | 2 |
+
+| Module 03 records by publisher | Records | Pages |
+| --- | ---: | ---: |
+| Microsoft (TypeScript) | 8 | 8 |
+| OpenJS Foundation (Node.js) | 2 | 2 |
+
+## Editorial inventory
+
+| Measure | Value |
+| --- | ---: |
+| Rows | 20 |
+| Reviewed | 20 |
+| Blocked | 0 |
+| Not reviewed | 0 |
+
+| Kind | Rows |
+| --- | ---: |
+| Lessons | 8 |
+| Glossary terms | 8 |
+| Interface dictionaries | 2 |
+| Excel track | 1 |
+| Captions | 1 |
+
+## Concepts
+
+| Measure | Value |
+| --- | ---: |
+| Reviewed concepts | 13 |
+| Planned concepts | 78 |
+| Modules with a concept record | 43 |
+
+## Provenance classes
+
+| Measure | Value |
+| --- | ---: |
+| Lessons classified `EX-002` | 7 |
+| Lessons classified `EX-003` or `EX-004` | 1 |
+| References in lesson 1.1 | 9 |
+<!-- counts:end -->
+
+## Where each number comes from
+
+| Number | Source |
+|---|---|
+| Curriculum modules, authored lessons, modules with no content | `packages/course-core/src/curriculum.ts` |
+| Lesson files, source references, provenance classes | `apps/web/src/content/lessons/*.json` |
+| Source records, publishers, licences, snapshots, page counts | `sources/manifest.json` and `sources/snapshots/` |
+| Inventory rows, kinds and review states | `docs/editorial-inventory.json` |
+| Reviewed and planned concepts | `apps/web/src/content/concepts.json` |
+
+## Limits
+
+- The block proves counts. It does not prove quality, accuracy or review.
+- A source record proves that a page was retrieved and stored. It does not prove that the page is
+  the best support for a claim.
+- `reviewed` in the concept registry means that a lesson and its assessed items exist. It is not an
+  editorial pass.
+- The block says nothing about the 1,025 exercise target, the browser tests or the gate status.
+  Those numbers have their own reports and registers.
+- The check compares the generated block and the short inline claim list. It cannot see a new
+  hand-copied number in a sentence. When a count must stay inline, add it to the claim list in
+  `scripts/check-doc-counts.mjs`.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   checkDocCountClaims,
-  findCountClaim,
+  findCountClaims,
   normalizeDocText,
   parseCountToken,
   type DocCountClaim,
@@ -20,13 +20,13 @@ describe('count claims in documents', () => {
 
   it('matches a claim across a line break', () => {
     const text = 'All\n40 records are cited\nby a lesson.';
-    const found = findCountClaim(text, /All (\d+) records are cited/);
+    const [found] = findCountClaims(text, /All (\d+) records are cited/);
     expect(found?.value).toBe(40);
     expect(found?.excerpt).toContain('All 40 records are cited');
   });
 
-  it('returns null when the sentence is absent', () => {
-    expect(findCountClaim('The tree holds no source record.', /holds (\d+) records/)).toBeNull();
+  it('returns no match when the sentence is absent', () => {
+    expect(findCountClaims('The tree holds no source record.', /holds (\d+) records/)).toEqual([]);
   });
 
   it('collapses white space for matching', () => {

@@ -1,6 +1,6 @@
 # Curriculum coverage crosswalk
 
-Baseline: SPEC-v1 §4 (85 modules). Delivered: 43 course modules in 9 phases plus 12 capstones.
+Baseline: SPEC-v1 §4 (85 modules). Delivered: every course module in eight phases plus 12 capstones.
 Status column: `authored` (content written), `stub` (listed, no content).
 
 ## 1. Baseline to delivered module
@@ -230,7 +230,7 @@ What the table shows:
 
 ## 8. Optional Excel track (AMD-011)
 
-This track is not part of the 43 core modules. It adds no module to the core total, no item to the
+This track is not part of the core curriculum. It adds no module to the core total, no item to the
 AMD-009 bank and no unlocking condition. It ships one draft slice in this revision.
 
 | Module | Subject | Practice target | Status |

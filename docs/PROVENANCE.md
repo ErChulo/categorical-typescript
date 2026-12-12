@@ -1,7 +1,8 @@
 # Provenance
 
-Status: phase 3, P2. Source records exist for lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3 and 8.1. All
-40 records are cited by a lesson. The weekly monitor re-checks the snapshot hashes and the records.
+Status: phase 3, P2. Source records exist for lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3 and 8.1.
+Every record is cited by a lesson. `docs/CURRENT-STATE.md` gives the record, reference and page
+counts. The weekly monitor re-checks the snapshot hashes and the records.
 
 Every instructional item must name a source record before it is written (AMD-002). This document
 describes the files, the checks and the limits.
@@ -66,8 +67,8 @@ The check fails when:
 - `status` is `verified` and there is no reference;
 - `status` is `pending` and `reviewStatus` is not `draft`.
 
-Today the eight lessons are `pending` drafts with 48 references. Draft items cannot count toward a
-mastery gate, and no graded assessment is published yet.
+Today the lessons are `pending` drafts. Draft items cannot count toward a mastery gate, and no
+graded assessment is published yet.
 
 ## Commands
 
@@ -99,8 +100,8 @@ Run 48644803703 (2026-12-10) passed both steps.
 
 ## Retrieval on 2026-12-12
 
-- 13 module 02 records from 11 pages came from `nodejs.org` and `docs.npmjs.com` directly. No
-  archive copy was needed. Three records share the package.json page.
+- The module 02 records came from `nodejs.org` and `docs.npmjs.com` directly. No archive copy was
+  needed. Three records share the package.json page.
 - The Node.js website licence, the CC BY 4.0 legal code and the npm documentation grant came from
   their official addresses.
 - The npm documentation index offers npm CLI 11.21.3. The environment pins npm 11.19.1, so a
@@ -108,9 +109,9 @@ Run 48644803703 (2026-12-10) passed both steps.
 
 ## Retrieval on 2026-12-12 for module 03
 
-- Ten module 03 records from ten pages came from `www.typescriptlang.org` and `nodejs.org`
-  directly. No archive copy was needed. The last two are the TypeScript `noEmit` page and the
-  Node.js `--enable-source-maps` section.
+- The module 03 records came from `www.typescriptlang.org` and `nodejs.org` directly. No archive
+  copy was needed. The last two are the TypeScript `noEmit` page and the Node.js
+  `--enable-source-maps` section.
 - The TypeScript website licence text, its GitHub API licence record and the Node.js core MIT
   notice were stored with their hashes. The API record is supporting acquisition evidence at
   `sources/snapshots/typescript-website-license-api.json`; the manifest evidence path is the
@@ -123,7 +124,7 @@ Run 48644803703 (2026-12-10) passed both steps.
 - The check proves that a reference resolves and that the bytes did not change. It does not prove
   that the source is the best one for the claim. That is a review decision.
 - The PowerShell equivalents named in lessons 1.1 and 1.2 have no source record yet (OI-025).
-- All eight lessons have a separate-agent editorial review. No human editor or translator
+- Every lesson has a separate-agent editorial review. No human editor or translator
   reviewed any lesson. `reviewStatus` stays `draft`.
 - The panel and the lesson list show the record and the short excerpt, not the snapshot bytes. The
   stored copies are named, so a reader knows where they are, but there is no viewer for them.

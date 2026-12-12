@@ -4,8 +4,8 @@ AMD-014 (G34). This file records the editorial passes over the learner-facing ma
 in this tree: a same-agent second pass on 2026-12-11 and a separate-agent review on 2026-12-12.
 Neither is human review.
 
-The sections below record the first review rounds. The inventory holds 20 rows; the M02 review and
-the M03 review are at the end of this file.
+The sections below record the first review rounds. `docs/CURRENT-STATE.md` gives the inventory
+row count; the M02 review and the M03 review are at the end of this file.
 
 Baseline inspected on 2026-12-11: lessons `M01.L1`, `M01.L2` and `M08.L1`; the eight glossary terms;
 the English and Spanish interface dictionaries; the Excel track; the composition visual caption.
@@ -692,13 +692,14 @@ with no material defect.
 | 3.2 | 5 material defects | source-map flag source, start folder, typed rate.ts, Spanish wording, unsourced speed claim | PASS both languages |
 | 3.3 | 5 material defects | load-time claim, type-field contradiction, same-output claim, module wording, exercise source | PASS both languages |
 
-The inventory now holds 20 rows: 20 `reviewed`, 0 `blocked`, 0 `not-reviewed`. The rows record
+Every inventory row is `reviewed`; no row is `blocked` or `not-reviewed`. `docs/CURRENT-STATE.md`
+gives the row count. The rows record
 `reviewerType: "separate-agent"`, three passing review fields and three checks each. The reviewers
 are agents, not people, and they share this conversation, so the review is not human or blind. No
 Spanish certification is claimed.
 
-Provenance now has 40 source records and 48 references. Module 03 added ten records. The two
-added during the review are `SRC-TS-NOEMIT` and `SRC-NODE-CLI`; both have stored snapshots and
+Provenance now covers every authored lesson. Module 03 added records during the review. The two
+added are `SRC-TS-NOEMIT` and `SRC-NODE-CLI`; both have stored snapshots and
 hashes.
 
 The preview was opened for all three lessons on the development server. 3.1 showed five sections,
@@ -712,4 +713,4 @@ validate:content 0 (20 editorial rows, 20 reviewed); build 0 (40 sources, 48 ref
 
 ## Open
 
-- 39 of 43 modules have no content and no editorial row: OI-049.
+- The modules outside the authored set have no content and no editorial row: OI-049.

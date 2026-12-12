@@ -7,7 +7,7 @@ tests.
 
 | Area | File | What it proves |
 |---|---|---|
-| Curriculum data | `packages/course-core/src/curriculum.test.ts` | 43 modules, unique IDs, all 85 baseline IDs assigned, phases ordered |
+| Curriculum data | `packages/course-core/src/curriculum.test.ts` | every module, unique IDs, all 85 baseline IDs assigned, phases ordered |
 | Graph rules | `packages/course-core/src/validation.test.ts` | missing prerequisite rejected, cycle rejected, self-reference rejected, valid graph accepted |
 | Progress rules | `packages/course-core/src/progress.test.ts` | locked until prerequisites pass, no automatic pass, lesson completion recorded once, unknown module rejected, schema version checked, corrupted record rejected |
 | Progress attempts | `packages/course-core/src/progress.test.ts` | an attempt is stored in order, survives a module pass, a version 1 file migrates with empty attempts, a malformed attempt is rejected on import |
@@ -20,7 +20,7 @@ tests.
 | Seeded randomness | `packages/course-core/src/random.test.ts` | fixed xorshift32 vectors, the zero-seed replacement, stable seed hashing and a bounded float |
 | Exercise selection | `packages/course-core/src/selector.test.ts` | blueprint rules, verified/concept/difficulty/code filters, duplicate ids, objective coverage, no repeat, the three novelty tiers (unseen, unattempted variant, least recently seen), same inputs give the same set, and each explicit failure |
 | Course runs | `packages/course-core/src/courseRun.test.ts` | seed and id validation, run completion and archive once, cycle reset, refused attempts, one submission time, semantic run-state problems, and stored run, cycle and attempt records |
-| Completion | `packages/course-core/src/completion.test.ts` | 43 modules plus the six required capstones, unresolved critical errors, optional projects and Excel ignored, capstone evidence rules, version 2 migration and a run round trip |
+| Completion | `packages/course-core/src/completion.test.ts` | every module plus the six required capstones, unresolved critical errors, optional projects and Excel ignored, capstone evidence rules, version 2 migration and a run round trip |
 | Import limit | `packages/course-core/src/importLimit.test.ts` | a full run of 129 graded attempts with 20-item assignments fits and loads, and the largest schema-allowed run record also fits |
 | Passing policy | `packages/course-core/src/policy.test.ts` | the displayed numbers come from the grading constants, 89 fails and 90 passes, the checklist names outstanding work and ignores optional capstones |
 | Policy screen | `apps/web/src/components/PassingPolicy.test.tsx` | the rules and checklist render in English and Spanish, with met and outstanding states, the right counts, and a count summary instead of ids |
@@ -50,7 +50,7 @@ orientation check, the panel-control check and the panel-resize check. The panel
 that Tab and Shift+Tab stay in focus mode, both wrap edges, and the restored focus after Escape.
 The resize test drags the separator, reloads to read the saved split, checks both 288 px limits by
 keyboard and pointer, and checks that the handle is hidden at 390 px. `tests/e2e/smoke.spec.ts` holds ten smoke tests: the dashboard and
-its seven routes, both module 01 lessons and the nine references of lesson 1.1, a failed exercise
+its seven routes, both module 01 lessons and the references of lesson 1.1, a failed exercise
 check, the documented answer, the language switch with a kept draft, an export/import round trip,
 the composition preview with its steps and reduced-motion controls, a check that the preview
 writes nothing to local storage, session storage or IndexedDB, the optional Excel route with the core count unchanged, and the wide-workspace and phone-width layout measurements. Ten plus
