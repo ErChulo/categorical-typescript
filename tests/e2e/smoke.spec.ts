@@ -153,7 +153,7 @@ test('the composition preview steps and respects reduced motion', async ({ page 
 
   const trace = page.locator('.composition-trace');
   await expect(page.locator('.composition-lab')).toBeVisible();
-  await expect(trace).toHaveText('Step 1: the input 5 waits at A.');
+  await expect(trace).toHaveText('Step 1: the value 5 waits at A.');
 
   await page.getByRole('button', { name: 'Next' }).click();
   await expect(trace).toHaveText('Step 2: f sends 5 to 10.');
@@ -167,7 +167,7 @@ test('the composition preview steps and respects reduced motion', async ({ page 
   await expect(page.locator('.composition-code li.is-active')).toHaveCount(3);
 
   await page.getByRole('button', { name: 'Reset' }).click();
-  await expect(trace).toHaveText('Step 1: the input 5 waits at A.');
+  await expect(trace).toHaveText('Step 1: the value 5 waits at A.');
   await page.getByRole('button', { name: 'Play' }).click();
   await expect(trace).toHaveText('Step 2: f sends 5 to 10.');
 
