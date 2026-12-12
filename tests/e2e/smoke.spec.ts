@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Eight browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
+ * Ten browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
  * so IndexedDB and localStorage are empty and no draft leaks from another test.
  */
 
@@ -147,7 +147,9 @@ test('the export file brings the draft back on import', async ({ page }, testInf
 
 test('the composition preview steps and respects reduced motion', async ({ page }) => {
   await page.goto('/en/curriculum');
-  await page.getByRole('link', { name: 'Preview lesson' }).first().click();
+  // More than one locked module now has a written lesson, so click the M08 link itself.
+  const card = page.locator('li', { has: page.getByRole('heading', { name: /M08/ }) });
+  await card.getByRole('link', { name: 'Preview lesson' }).click();
   await expect(page).toHaveURL(/\/en\/preview\/M08\.L1$/);
   await expect(page.getByRole('status').filter({ hasText: /^Preview\./ })).toBeVisible();
 
