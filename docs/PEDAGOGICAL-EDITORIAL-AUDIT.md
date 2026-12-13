@@ -949,6 +949,49 @@ and 69 planned concepts, and 34 modules with no content. The inventory row is `r
 agent, not a person, and shares this conversation; the review is not human or blind. No Spanish
 certification is claimed. The lesson preview was not opened in a browser during this review.
 
+## M12.L2 review (2026-12-13)
+
+One separate agent audited lesson 12.2. It used `skills/categorical-pedagogy/SKILL.md` v1.0, the
+editorial checklist, the four source records and the exact example steps. The scope was English,
+Spanish, mathematical and TypeScript accuracy, provenance, the assessment item, the counts and the
+review record. It found these material defects:
+
+1. `logPayment` was described as logging, but the function did nothing. Both languages now call it
+   a placeholder that writes no log; the function comment says so too.
+2. The lesson added duplicate imports from the same modules. The existing `./units.js` imports in
+   `src/type-checks.ts` and `test/units.test.js` are now merged, and the steps replace them.
+3. IC15 claimed continuity with M13, but the lesson did not name M13. Section 4 now names M13
+   exponential objects and the function type.
+4. The classifier said `1` was represented by `undefined` or `null`. It now says `1` is the terminal
+   object, `Unit = undefined` is a one-value type, and `null` is a separate one-value type.
+5. The review record was incomplete. This section, work-order item 17, the reviewed row and the
+   counts are now recorded, and G27.15 names lesson 12.2.
+
+The audit also noted that the M12.L1 commit includes the source-count tests. I treat
+`apps/web/src/content/sources.test.ts` and the source-card count in `tests/e2e/smoke.spec.ts` as
+source changes; the commit is not amended.
+
+The scratch run used TypeScript 7.0.2 and Node.js 24.22.1. `tsc --noEmit` exited 0, `tsc` exited
+0, and `node --test test/units.test.js` produced eleven passing tests. Without the directives, the
+three new lines produced TS2322 three times: `void` to `undefined`, `null` to `undefined`, and a
+number returned from a literal `void` function. The whole fixture produced fifteen errors because
+the M11 and 12.1 directives were also removed. `npm run validate:provenance` passed with 67
+sources, 18 lessons, 84 references and 0 unused records.
+
+The English and Spanish previews load with 14 steps, 3 practice items and 4 source references, no
+warning and no horizontal overflow. Practice 3 opens and its answer contains the six-way
+classification. The focused browser test could not run: Chromium failed to launch because
+`libglib-2.0.so.0` is missing. The full 33-test suite has not run; this is recorded, not claimed as
+a pass.
+
+The four checks pass after the fixes: typecheck 0; test 0 (450 core, 69 web); validate:content 0
+(30 editorial rows, 30 reviewed); build 0. `check:bank` and `check:counts` pass. The counts block
+shows 67 sources, 84 references, 18 lessons, 30 reviewed rows, 23 reviewed and 68 planned concepts,
+and 34 modules with no content. The inventory row is `reviewed` with
+`reviewerType: "separate-agent"`, three passing review fields and four checks; the browser check is
+`not-run` for the reason above. The reviewer is one agent, not a person, and shares this
+conversation; the review is not human or blind. No Spanish certification is claimed.
+
 ## Open
 
 - The modules outside the authored set have no content and no editorial row: OI-049.

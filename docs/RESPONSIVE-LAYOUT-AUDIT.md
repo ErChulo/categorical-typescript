@@ -49,7 +49,7 @@ workbench, sources and settings.
 
 Two more tests cover language and theme at 1920, 1024 and 390 px, and an orientation change. Two
 more cover the panel controls and the panel resize, so the file has 19 tests. The suite also keeps
-the thirteen smoke tests in `tests/e2e/smoke.spec.ts`, for 32 in total.
+the fourteen smoke tests in `tests/e2e/smoke.spec.ts`, for 33 in total.
 
 Command:
 
@@ -61,9 +61,9 @@ npx playwright test --reporter=line
 
 Result (2026-12-11): `29 passed (1.4m)`, exit 0.
 
-Update 2026-12-13: the suite has 32 tests and the matrix has ten routes. The M09.L2 matrix route and
-the M10.L2 and M11.L2 smoke tests were added. The 32 tests passed on Chromium 160.0.8195.19 with Node 24.22.1, using the same temporary
-library extraction. The 29-test result above is the earlier run.
+Update 2026-12-13: the suite has 33 tests and the matrix has ten routes. The M09.L2 matrix route
+and the M10.L2, M11.L2 and M12.L2 smoke tests were added. The 32 tests passed on Chromium 160.0.8195.19 with Node 24.22.1, using the same temporary
+library extraction, before the M12.L2 test; the 33-test suite has not run here. The 29-test result above is the earlier run.
 
 ### Failure found and fixed during this increment
 

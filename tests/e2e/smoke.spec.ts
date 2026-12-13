@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Thirteen browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
+ * Fourteen browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
  * so IndexedDB and localStorage are empty and no draft leaks from another test.
  */
 
@@ -42,11 +42,11 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
   // The card reads "Start module 01" or "Continue where you stopped" when progress exists.
   await expect(page.getByRole('heading', { name: 'Modules passed' })).toBeVisible();
 
-  // The Sources panel reads the local manifest: 61 records, grouped by document.
+  // The Sources panel reads the local manifest: 67 records, grouped by document.
   // The page is opened by URL because the topbar nav moves into the drawer below 1000 px.
   await page.goto('/en/sources');
   await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
-  await expect(page.locator('li.source-card')).toHaveCount(71); // 61 sources and 10 licences
+  await expect(page.locator('li.source-card')).toHaveCount(77); // 67 sources and 10 licences
   await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeVisible();
 });
 
@@ -316,6 +316,46 @@ test('lesson 11.2 preview shows coproducts and discriminated unions in both lang
   await expect(thirdSpanish.locator('details > p')).toContainText(
     'cada etiqueta de la unión declarada tiene un caso',
   );
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+  ).toBe(true);
+});
+
+test('lesson 12.2 preview distinguishes never, void and unit in both languages', async ({ page }) => {
+  await page.goto('/en/preview/M12.L2');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'M12.L2 Never, void and unit' }),
+  ).toBeVisible();
+  await expect(page.locator('ol.example-steps > li')).toHaveCount(14);
+  await expect(page.locator('ol.practice > li')).toHaveCount(3);
+  await expect(page.locator('.source-ref-list > li')).toHaveCount(4);
+  await expect(page.locator('.warn-text')).toHaveCount(0);
+  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(1);
+
+  const third = page.locator('ol.practice > li').nth(2);
+  await expect(third.locator('p').first()).toContainText('Classify');
+  await third.locator('summary').click();
+  await expect(third.locator('details > p')).toContainText('initial object');
+  await expect(third.locator('details > p')).toContainText('missing JSON property');
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+  ).toBe(true);
+
+  await page.goto('/es/preview/M12.L2');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'M12.L2 Never, void y unidad' }),
+  ).toBeVisible();
+  await expect(page.locator('ol.example-steps > li')).toHaveCount(14);
+  await expect(page.locator('ol.practice > li')).toHaveCount(3);
+  await expect(page.locator('.source-ref-list > li')).toHaveCount(4);
+  await expect(page.locator('.warn-text')).toHaveCount(0);
+  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(1);
+
+  const thirdSpanish = page.locator('ol.practice > li').nth(2);
+  await expect(thirdSpanish.locator('p').first()).toContainText('Clasifica');
+  await thirdSpanish.locator('summary').click();
+  await expect(thirdSpanish.locator('details > p')).toContainText('objeto inicial');
+  await expect(thirdSpanish.locator('details > p')).toContainText('propiedad JSON faltante');
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
   ).toBe(true);

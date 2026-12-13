@@ -185,7 +185,11 @@ Run 48644803703 (2026-12-10) passed both steps.
   `npm run validate:provenance`.
 - The TypeScript 2.0 page predates `unknown`. The lesson states the current 7.0.2 rule for
   assignability and labels the difference as an adaptation in its provenance note.
-- The two records for 12.2, `SRC-TS-VOID` and `SRC-MDN-UNDEFINED`, are not stored yet.
+- Lesson 12.2 cites `SRC-TS-VOID` for `void` and `SRC-MDN-UNDEFINED` for `Description`, plus
+  `SRC-TS-NEVER` and `SRC-TS-NULL-UNDEFINED` from 12.1. The two new snapshots are
+  `sources/snapshots/typescript-functions.html` and `sources/snapshots/mdn-undefined.html`; all
+  four locators resolve through `npm run validate:provenance`.
+- The `void` record reuses `CC-BY-4.0-TS`; the MDN record reuses `CC-BY-SA-2.5`.
 
 ## Limits
 

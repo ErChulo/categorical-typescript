@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 65 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(65);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(65);
+  it('holds the 67 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(67);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(67);
   });
 
   it('resolves every licence id', () => {
@@ -63,7 +63,9 @@ describe('sources panel data', () => {
       ['JSON.stringify()', 'MDN Web Docs, retrieved 2026-12-13'],
       ['JSON.parse()', 'MDN Web Docs, retrieved 2026-12-13'],
       ['TypeScript 2.0', 'TypeScript 2.0 release notes'],
+      ['More on Functions', 'TypeScript 7.0.2 documentation'],
+      ['undefined', 'MDN Web Docs, retrieved 2026-12-13'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(65);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(67);
   });
 });

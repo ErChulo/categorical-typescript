@@ -339,7 +339,7 @@ const moduleSeeds: readonly ModuleSeed[] = [
       },
       {
         id: 'M12.L2',
-        authored: false,
+        authored: true,
         title: { en: 'Never, void and unit', es: 'Never, void y unidad' },
       },
     ],

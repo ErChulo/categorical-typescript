@@ -607,10 +607,11 @@ from 55 to 57, TypeScript records from 11 to 13 and arXiv records from 1 to 2.
 
 Phase D, baseline topic 16. Two lessons.
 
-Status 2026-12-13: lesson 12.1 is written in both languages. The four records for 12.1 are cited,
-`curriculum.ts` marks 12.1 authored, and the editorial row is reviewed. Lesson 12.2 and the two
-records for it remain. This section fixes the lesson split, the source records and the work before
-lesson 12.1. It is not a review. The module summary already says "Unit as terminal, never as
+Status 2026-12-13: both lessons are written in both languages. Lesson 12.1 cites its four records,
+`curriculum.ts` marks 12.1 authored, and its editorial row is reviewed. Lesson 12.2 cites the four
+records for `never`, `null`/`undefined`, `void` and the runtime `undefined` value; its editorial row
+is reviewed. This section fixes the lesson split, the source records and the work before both
+lessons. It is not a review. The module summary already says "Unit as terminal, never as
 initial, and the difference between a type and a runtime event."
 
 | Lesson | Title | Concept |
@@ -802,7 +803,9 @@ labelled (R-A03). Do not claim a browser type check: the page has no TypeScript 
    sources, 80 references, 17 lessons and 29 reviewed rows.
 6. Before 12.2, add `SRC-TS-VOID` and `SRC-MDN-UNDEFINED`, extend `src/units.ts` and
    `test/units.test.js`, then write 12.2 with its four source refs. The suite gains a bilingual
-   M12.L2 preview test.
+   M12.L2 preview test. Done 2026-12-13: both records and snapshots are stored; `units.ts` gains
+   `failPayment`, `noReturn` and `logPayment`; the scratch has eleven passing tests; 12.2 cites all
+   four records; the preview test is in `tests/e2e/smoke.spec.ts`.
 
 ### Assessment and review
 
@@ -815,22 +818,22 @@ labelled (R-A03). Do not claim a browser type check: the page has no TypeScript 
 - Review both languages with separate agents, fix every material defect, then recheck. The
   reviewers are agents, not people, and share this conversation.
 - Add editorial rows and set them to `reviewed` only after the reviews pass.
-- M12.L1 and M12.L2 are planned to supply the distinct explanations for `0`, `1`, `null`,
-  `undefined`, `void` and `never` that G27.05 asks for. G27.06 and G28.14 gain the 0 and 1
-  cardinalities and the identities `A × 1 ≅ A` and `A + 0 ≅ A`, but they stay PARTIAL: general
-  isomorphisms are M14, and the dimension algebra is M22.
+- M12.L1 and M12.L2 supply the distinct explanations for `0`, `1`, `null`, `undefined`, `void`
+  and `never` that G27.05 asks for. G27.06 and G28.14 gain the 0 and 1 cardinalities and the
+  identities `A × 1 ≅ A` and `A + 0 ≅ A`, but they stay PARTIAL: general isomorphisms are M14, and
+  the dimension algebra is M22.
 - G27.13 gains another universal-property example but stays PARTIAL until M14. G27.14 gains the
-  `strictNullChecks`, no-`any` and compile-time versus runtime assumptions but stays PARTIAL: 12.2
-  still adds `null`, `void` and runtime events.
+  `strictNullChecks`, no-`any` and compile-time versus runtime assumptions and is now MET: 12.2
+  adds `null`, `void` and runtime events.
 - M12 does not introduce `Option` or `Result`. The registry has no Option concept for M12, and
   M38 owns G26.06, G27.09 and G27.10.
-- Add a bilingual M12.L2 preview test, like the M10.L2 and M11.L2 tests.
+- The bilingual M12.L2 preview test is in `tests/e2e/smoke.spec.ts`, like the M10.L2 and M11.L2
+  tests.
 - Update `curriculum.ts` with the two lesson entries, `curriculum.test.ts`, the coverage table,
   README, provenance, the counts block, the acceptance-gate evidence, OI-049 and the editorial
   audit.
-- Update the hand-copied counts: `sources.test.ts` (67 records and 45 document groups),
-  `countsBlock.test.ts`, the 77-card count in `tests/e2e/smoke.spec.ts`, and the 33-test count in
-  the browser-test documents.
+- Done 2026-12-13: `sources.test.ts` has 67 records and 45 document groups; `smoke.spec.ts` has 77
+  source cards and 33 tests; the browser-test documents name 33 tests.
 
 After 12.1 only, the tree has 65 sources, 80 references, 17 lessons, 29 reviewed inventory rows,
 22 reviewed and 69 planned concepts, and 34 modules without content. After both lessons, expect
@@ -900,6 +903,15 @@ the licence evidence files. Separate-agent reviews passed after the fixes.
     references, 17 lessons, 29 reviewed rows); build 0. `check:bank` and `check:counts` pass. Lesson
     12.2 is next.
 
+17. M12 lesson 12.2. Written 2026-12-13: both languages, three objectives, four sections, 14
+    example steps, 11 tests, three practice items and the four cited records. The curriculum,
+    concept registry, editorial row, coverage, README, provenance, gates, requirements, OI-049 and
+    counts are updated. A separate-agent audit fixed the logPayment placeholder, duplicate imports,
+    IC15/M13 evidence, classifier wording and review records. The four checks pass: typecheck 0;
+    test 0 (450 core, 69 web); validate:content 0 (30 rows, 30 reviewed); build 0. `check:bank` and
+    `check:counts` pass. The focused browser test could not launch because Chromium lacks
+    `libglib-2.0.so.0`; both previews were checked. M12 is complete; M13 is next.
+
 ## 11. Done when
 
 A module is done for this block when:
@@ -922,7 +934,7 @@ A green build alone is not done. It proves the schema, not the teaching.
 - A source record with no lesson reference is not content. Every M02 record now has a lesson
   reference.
 - M09, M10 and M11 are written. Each module has two lessons in both languages with three
-  practice items each and cited records; all six editorial rows are reviewed. M12 lesson 12.1 is
-  written; 12.2 has no lesson text. The chapter route stays locked until M05 to M08 have content
-  and the assessment path exists; the preview routes can show the written lessons. M13 is next
-  after M12.
+  practice items each and cited records; all six editorial rows are reviewed. M12 lessons 12.1
+  and 12.2 are written; 12.2 is reviewed. The chapter route stays locked until M05 to M08 have
+  content and the assessment path exists; the preview routes can show the written lessons. M13 is
+  next after M12.

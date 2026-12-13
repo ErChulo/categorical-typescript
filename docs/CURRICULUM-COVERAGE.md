@@ -110,7 +110,7 @@ All 85 baseline IDs are assigned. None are dropped.
 | M09 | Logic and predicates | C | 12, 13 | authored (lessons 9.1 and 9.2) |
 | M10 | Products | D | 14 | authored (lessons 10.1 and 10.2) |
 | M11 | Sums | D | 15, 23 | authored (lessons 11.1 and 11.2) |
-| M12 | Initial and terminal objects | D | 16 | authored (lesson 12.1) |
+| M12 | Initial and terminal objects | D | 16 | authored (lessons 12.1 and 12.2) |
 | M13 | Exponential objects | D | 17 | stub |
 | M14 | Universal properties and isomorphisms | D | 18, 19 | stub |
 | M15 | Structural typing, inference, narrowing | E | 20, 21, 22 | stub |
@@ -152,7 +152,7 @@ All 85 baseline IDs are assigned. None are dropped.
 | Iterators and generators, collections | M05 | stub |
 | Dates, JSON, regex, numeric behaviour | M05 | stub |
 | Arrays and objects, references and copying | M05, M10 | M05 stub; M10 lesson 10.1 contrasts arrays with tuples; references and copying are not taught |
-| any, unknown, void, null, undefined, never | M06, M12 | stub |
+| any, unknown, void, null, undefined, never | M06, M12 | M06 stub; M12 lessons 12.1 and 12.2 cover never, undefined, null and void |
 | Optional properties, readonly, tuples, variadic tuples | M10 | Optional properties and readonly in 10.2; tuples in 10.1; variadic tuples are not taught |
 | Classes, access modifiers, abstract classes, static members | M42 | stub |
 | Decorators and version-dependent semantics | M42 | stub |

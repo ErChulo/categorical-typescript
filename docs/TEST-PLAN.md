@@ -44,26 +44,24 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs 32 Chromium tests. `tests/e2e/responsive.spec.ts` holds the 15-size
+`npm run test:e2e` runs 33 Chromium tests. `tests/e2e/responsive.spec.ts` holds the 15-size
 viewport matrix (ten routes at each size), the language and theme check at three widths, the
 orientation check, the panel-control check and the panel-resize check. The panel test also checks
 that Tab and Shift+Tab stay in focus mode, both wrap edges, and the restored focus after Escape.
 The resize test drags the separator, reloads to read the saved split, checks both 288 px limits by
-keyboard and pointer, and checks that the handle is hidden at 390 px. `tests/e2e/smoke.spec.ts` holds thirteen smoke tests: the dashboard and
+keyboard and pointer, and checks that the handle is hidden at 390 px. `tests/e2e/smoke.spec.ts` holds fourteen smoke tests: the dashboard and
 its seven routes, both module 01 lessons and the references of lesson 1.1, a failed exercise
 check, the documented answer, the language switch with a kept draft, an export/import round trip,
 the composition preview with its steps and reduced-motion controls, a check that the preview
 writes nothing to local storage, session storage or IndexedDB, the bilingual M09.L2 preview with
-its quantifier boundary, the bilingual M10.L2 preview with its expected readonly failure, the
-bilingual M11.L2 preview with its coproduct and exhaustiveness checks, the
-optional Excel route with the core count unchanged, and the
-wide-workspace and phone-width layout measurements. Thirteen plus 19 gives 32. The `browser` job in
+its quantifier boundary, the bilingual M10.L2 preview with its expected readonly failure, the bilingual M11.L2 preview with its coproduct and exhaustiveness checks, the bilingual M12.L2
+preview with its never, void and unit classification, the optional Excel route with the core count unchanged, and the
+wide-workspace and phone-width layout measurements. Fourteen plus 19 gives 33. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system
 libraries by default. On 2026-12-11 the 29 tests also ran here (29 passed) after the Ubuntu noble
-libraries and fonts were extracted into a temporary directory; that workaround is not committed. On
-2026-12-13 the 32 tests ran here (32 passed), including the new M09.L2, M10.L2 and M11.L2 tests.
+libraries and fonts were extracted into a temporary directory; that workaround is not committed. On 2026-12-13 the 32 tests ran here (32 passed), including the M09.L2, M10.L2 and M11.L2 tests. The M12.L2 test was added after that run; the 33-test suite has not run here.
 Run 48816263074 passed all three
 jobs with the 29 tests (browser job 51.4 seconds). Run 48816759783 passed after the docs commit
 (browser job 45.0 seconds). Run 48841150608 passed all three jobs on 2026-12-11. Those CI runs
