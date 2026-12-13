@@ -980,16 +980,16 @@ sources, 18 lessons, 84 references and 0 unused records.
 
 The English and Spanish previews load with 14 steps, 3 practice items and 4 source references, no
 warning and no horizontal overflow. Practice 3 opens and its answer contains the six-way
-classification. The focused browser test could not run: Chromium failed to launch because
-`libglib-2.0.so.0` is missing. The full 33-test suite has not run; this is recorded, not claimed as
-a pass.
+classification. The full 33-test Playwright suite passed on 2026-12-13: 33 passed (1.1m) with the
+temporary Chromium library extraction. It includes the M12.L2 preview test and the 77-card source
+count.
 
 The four checks pass after the fixes: typecheck 0; test 0 (450 core, 69 web); validate:content 0
 (30 editorial rows, 30 reviewed); build 0. `check:bank` and `check:counts` pass. The counts block
 shows 67 sources, 84 references, 18 lessons, 30 reviewed rows, 23 reviewed and 68 planned concepts,
 and 34 modules with no content. The inventory row is `reviewed` with
 `reviewerType: "separate-agent"`, three passing review fields and four checks; the browser check is
-`not-run` for the reason above. The reviewer is one agent, not a person, and shares this
+`pass` (the 33-test suite). The reviewer is one agent, not a person, and shares this
 conversation; the review is not human or blind. No Spanish certification is claimed.
 
 ## Open

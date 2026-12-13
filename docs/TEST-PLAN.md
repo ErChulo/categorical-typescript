@@ -61,7 +61,7 @@ wide-workspace and phone-width layout measurements. Fourteen plus 19 gives 33. T
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system
 libraries by default. On 2026-12-11 the 29 tests also ran here (29 passed) after the Ubuntu noble
-libraries and fonts were extracted into a temporary directory; that workaround is not committed. On 2026-12-13 the 32 tests ran here (32 passed), including the M09.L2, M10.L2 and M11.L2 tests. The M12.L2 test was added after that run; the 33-test suite has not run here.
+libraries and fonts were extracted into a temporary directory; that workaround is not committed. On 2026-12-13 the 32 tests ran here (32 passed), including the M09.L2, M10.L2 and M11.L2 tests. On 2026-12-13 the 33 tests passed here (1.1m), including the M12.L2 preview test and the 77-card source count, using the same temporary library extraction.
 Run 48816263074 passed all three
 jobs with the 29 tests (browser job 51.4 seconds). Run 48816759783 passed after the docs commit
 (browser job 45.0 seconds). Run 48841150608 passed all three jobs on 2026-12-11. Those CI runs
