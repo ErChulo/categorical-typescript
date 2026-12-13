@@ -905,6 +905,50 @@ with `reviewerType: "separate-agent"`, three passing review fields and three che
 is one agent, not a person, and shares this conversation; the review is not human or blind. No
 Spanish certification is claimed.
 
+## M12.L1 review (2026-12-13)
+
+One separate agent audited lesson 12.1. It used `skills/categorical-pedagogy/SKILL.md` v1.0, the
+editorial checklist, the four source records and the exact example steps. The scope was English,
+Spanish, mathematical and TypeScript accuracy, provenance, the assessment item and the recorded
+counts. It found these material defects:
+
+1. `any` was said to be assignable to and from every type. TypeScript 7.0.2 rejects `any` to
+   `never`; both languages now say "every type except `never`".
+2. `void` was said not to have exactly one value. `void` accepts `undefined`; the lesson now calls
+   it a return-type marker, not the unit type, and leaves the distinction to 12.2.
+3. The text said six tests cover six inputs. The six tests cover three `toUnit` inputs, two
+   throwing calls and one acknowledgement; the text now says so.
+4. `absurd` was said to be accepted because `never` is assignable to every type. The parameter is
+   accepted for that reason; the body throws, so it never returns a `T`. The two facts are now
+   separate.
+5. The terminal section said only that singletons are isomorphic. It now says any two terminal
+   objects are isomorphic by a unique isomorphism.
+6. `<T>`, `<A>` and `declare const empty` were not explained. The lesson now explains type
+   parameters and the ambient declaration, and IC05 names them.
+7. The IC08 and IC10 evidence pointed at sections that did not state those facts. They now point
+   at the example steps, the notes and the practice items.
+8. The example steps did not reproduce the scratch files byte for byte: blank lines and the final
+   newline were missing. The steps now rebuild `src/units.ts`, the new part of
+   `src/type-checks.ts` and `test/units.test.js` exactly.
+9. Three comments counted the wrong things ("four declarations" for five, "both files" for three,
+   and two output files for three), and `undefined` was called a compile-time type. All are fixed.
+
+The audit also found that the plan said M12.L1 needs M11.L1. The lesson uses the payment type and
+the `never` branch from 11.2, so the plan now says M11.L2. Two Spanish phrases were also fixed. No
+material defect remains.
+
+The scratch run used TypeScript 7.0.2 and Node.js 24.22.1. `tsc --noEmit` exited 0 with the three
+directives; without them, the fixture produced TS2322 three times: `'x'` to `never`, `null` to
+`undefined`, and `'weekly'` to `Schedule`. `tsc` exited 0, and `node --test test/units.test.js`
+produced six passing tests. `npm run validate:provenance` passed with 65 sources, 17 lessons, 80
+references and 0 unused records. The four checks passed: typecheck 0; test 0 (450 core, 69 web);
+validate:content 0 (29 editorial rows, 29 reviewed); build 0. `check:bank` and `check:counts`
+passed; the counts block shows 65 sources, 80 references, 17 lessons, 29 reviewed rows, 22 reviewed
+and 69 planned concepts, and 34 modules with no content. The inventory row is `reviewed` with
+`reviewerType: "separate-agent"`, three passing review fields and three checks. The reviewer is one
+agent, not a person, and shares this conversation; the review is not human or blind. No Spanish
+certification is claimed. The lesson preview was not opened in a browser during this review.
+
 ## Open
 
 - The modules outside the authored set have no content and no editorial row: OI-049.

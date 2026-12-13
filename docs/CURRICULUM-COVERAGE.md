@@ -110,7 +110,7 @@ All 85 baseline IDs are assigned. None are dropped.
 | M09 | Logic and predicates | C | 12, 13 | authored (lessons 9.1 and 9.2) |
 | M10 | Products | D | 14 | authored (lessons 10.1 and 10.2) |
 | M11 | Sums | D | 15, 23 | authored (lessons 11.1 and 11.2) |
-| M12 | Initial and terminal objects | D | 16 | stub |
+| M12 | Initial and terminal objects | D | 16 | authored (lesson 12.1) |
 | M13 | Exponential objects | D | 17 | stub |
 | M14 | Universal properties and isomorphisms | D | 18, 19 | stub |
 | M15 | Structural typing, inference, narrowing | E | 20, 21, 22 | stub |

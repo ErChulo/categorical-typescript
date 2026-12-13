@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 61 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(61);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(61);
+  it('holds the 65 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(65);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(65);
   });
 
   it('resolves every licence id', () => {
@@ -62,7 +62,8 @@ describe('sources panel data', () => {
       ['Category Theory for Programming', 'arXiv:2209.01259v2, 2026-03-05'],
       ['JSON.stringify()', 'MDN Web Docs, retrieved 2026-12-13'],
       ['JSON.parse()', 'MDN Web Docs, retrieved 2026-12-13'],
+      ['TypeScript 2.0', 'TypeScript 2.0 release notes'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(61);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(65);
   });
 });

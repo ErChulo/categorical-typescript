@@ -607,10 +607,11 @@ from 55 to 57, TypeScript records from 11 to 13 and arXiv records from 1 to 2.
 
 Phase D, baseline topic 16. Two lessons.
 
-Status 2026-12-13: plan only. No M12 lesson, source record or curriculum lesson entry exists yet.
-This section fixes the lesson split, the source records and the work before lesson 12.1. It is not a
-review. The module summary already says "Unit as terminal, never as initial, and the difference
-between a type and a runtime event."
+Status 2026-12-13: lesson 12.1 is written in both languages. The four records for 12.1 are cited,
+`curriculum.ts` marks 12.1 authored, and the editorial row is reviewed. Lesson 12.2 and the two
+records for it remain. This section fixes the lesson split, the source records and the work before
+lesson 12.1. It is not a review. The module summary already says "Unit as terminal, never as
+initial, and the difference between a type and a runtime event."
 
 | Lesson | Title | Concept |
 |---|---|---|
@@ -618,7 +619,8 @@ between a type and a runtime event."
 | M12.L2 | Never, void and unit | `C-NEVER-UNIT` |
 
 Module prerequisite: M11. Concept prerequisite: `C-LITERAL-TAGS`, reviewed in M11.L1. M12.L1 needs
-M11.L1, and M12.L2 needs M12.L1. `C-INITIAL-TERMINAL` is assessed with `M12.L1.P3`;
+M11.L2 (it uses the payment type and the `never` branch from 11.2), and M12.L2 needs M12.L1.
+`C-INITIAL-TERMINAL` is assessed with `M12.L1.P3`;
 `C-NEVER-UNIT` is assessed with `M12.L2.P3`.
 
 The shared preflight in section 2 applies to both lessons.
@@ -779,18 +781,25 @@ labelled (R-A03). Do not claim a browser type check: the page has no TypeScript 
 ### Before lesson 12.1
 
 1. Confirm the concept registry: `C-INITIAL-TERMINAL` and `C-NEVER-UNIT` are planned for M12 with
-   the prerequisites above. No edit is expected; run the registry tests.
+   the prerequisites above. No edit is expected; run the registry tests. Done 2026-12-13: the
+   registry already lists both concepts, and the tests pass.
 2. Add `M12.L1` and `M12.L2` to `curriculum.ts` with `authored: false`. The curriculum page then
-   counts two lessons and none written, and the module page names both as planned. The authored
-   list in `curriculum.test.ts` does not change until a lesson file exists.
+   counts two lessons and none written, and the module page says two more lessons are planned. The
+   authored list in `curriculum.test.ts` does not change until a lesson file exists. Done 2026-12-13:
+   both entries are in place.
 3. Add `SRC-CT4P-INITIAL`, `SRC-CT4P-TERMINAL`, `SRC-TS-NEVER` and `SRC-TS-NULL-UNDEFINED` with
    their snapshots and hashes; run provenance. Do not add the `void` or MDN records yet; they
-   belong to 12.2.
+   belong to 12.2. Done 2026-12-13: the four records and the TypeScript 2.0 snapshot are stored,
+   and provenance passes with four unused records.
 4. Add `src/units.ts` and `test/units.test.js`, and extend `src/type-checks.ts`, in the scratch
    `pension-lab`; run the compile-only and runtime checks above, then record the exact output and
-   the version pins.
+   the version pins. Done 2026-12-13: `tsc --noEmit` 0, `tsc` 0, six tests pass; without the
+   directives the fixture gives TS2322 three times.
 5. Write `m12.l1.json` in both languages, set `M12.L1` to `authored: true`, add its four source
-   refs and its editorial row, and run the four checks plus `check:bank` and `check:counts`.
+   refs and its editorial row, and run the four checks plus `check:bank` and `check:counts`. Done
+   2026-12-13: both languages, three practice items, the four cited records and a reviewed
+   editorial row. The four checks, `check:bank` and `check:counts` pass; the block shows 65
+   sources, 80 references, 17 lessons and 29 reviewed rows.
 6. Before 12.2, add `SRC-TS-VOID` and `SRC-MDN-UNDEFINED`, extend `src/units.ts` and
    `test/units.test.js`, then write 12.2 with its four source refs. The suite gains a bilingual
    M12.L2 preview test.
@@ -811,8 +820,8 @@ labelled (R-A03). Do not claim a browser type check: the page has no TypeScript 
   cardinalities and the identities `A × 1 ≅ A` and `A + 0 ≅ A`, but they stay PARTIAL: general
   isomorphisms are M14, and the dimension algebra is M22.
 - G27.13 gains another universal-property example but stays PARTIAL until M14. G27.14 gains the
-  `strictNullChecks`, no-`any` and compile-time versus runtime assumptions but stays PARTIAL: no
-  lesson collects every assumption in one place.
+  `strictNullChecks`, no-`any` and compile-time versus runtime assumptions but stays PARTIAL: 12.2
+  still adds `null`, `void` and runtime events.
 - M12 does not introduce `Option` or `Result`. The registry has no Option concept for M12, and
   M38 owns G26.06, G27.09 and G27.10.
 - Add a bilingual M12.L2 preview test, like the M10.L2 and M11.L2 tests.
@@ -823,7 +832,9 @@ labelled (R-A03). Do not claim a browser type check: the page has no TypeScript 
   `countsBlock.test.ts`, the 77-card count in `tests/e2e/smoke.spec.ts`, and the 33-test count in
   the browser-test documents.
 
-After both lessons, expect 67 sources, 10 licences, 84 references, 18 lessons, 30 reviewed
+After 12.1 only, the tree has 65 sources, 80 references, 17 lessons, 29 reviewed inventory rows,
+22 reviewed and 69 planned concepts, and 34 modules without content. After both lessons, expect
+67 sources, 10 licences, 84 references, 18 lessons, 30 reviewed
 inventory rows, 23 reviewed and 68 planned concepts, 34 modules without content, 45 document
 groups and 77 source cards. The six new records add three TypeScript records, one MDN record and
 two arXiv records; three new snapshots are stored and the existing category PDF is reused.
@@ -875,6 +886,19 @@ the licence evidence files. Separate-agent reviews passed after the fixes.
 14. Plan M12. Planned 2026-12-13: section 9 gives two lessons, six new source records, the staged
     pre-work before lesson 12.1 and a bilingual M12.L2 browser test. No M12 lesson text or source
     record is added by this plan.
+15. M12 pre-work. Done 2026-12-13: `M12.L1` and `M12.L2` are in `curriculum.ts`, and
+    `SRC-CT4P-INITIAL`, `SRC-CT4P-TERMINAL`, `SRC-TS-NEVER` and `SRC-TS-NULL-UNDEFINED` are stored
+    with their hashes. The TypeScript 2.0 page is the new snapshot; the category PDF is reused.
+    `npm run validate:provenance`, `npm test`, `npm run typecheck` and `npm run build` pass. The
+    scratch examples, lesson 12.1 and the four checks follow in item 16.
+16. M12 lesson 12.1. Written 2026-12-13: both languages, three objectives, four sections, 15
+    example steps, six tests, three practice items and the four cited records. The curriculum,
+    concept registry, editorial row, coverage, README, provenance, gates, requirements, OI-049 and
+    counts are updated. A separate-agent audit found and fixed the TypeScript assignability, void,
+    test-count, absurd, terminal-isomorphism, syntax-evidence and byte-faithfulness defects. The
+    four checks pass: typecheck 0; test 0 (450 core, 69 web); validate:content 0 (65 sources, 80
+    references, 17 lessons, 29 reviewed rows); build 0. `check:bank` and `check:counts` pass. Lesson
+    12.2 is next.
 
 ## 11. Done when
 
@@ -898,7 +922,7 @@ A green build alone is not done. It proves the schema, not the teaching.
 - A source record with no lesson reference is not content. Every M02 record now has a lesson
   reference.
 - M09, M10 and M11 are written. Each module has two lessons in both languages with three
-  practice items each and cited records; all six editorial rows are reviewed. M12 is planned in
-  section 9 and has no lesson text. The chapter route stays locked until M05 to M08 have content
+  practice items each and cited records; all six editorial rows are reviewed. M12 lesson 12.1 is
+  written; 12.2 has no lesson text. The chapter route stays locked until M05 to M08 have content
   and the assessment path exists; the preview routes can show the written lessons. M13 is next
   after M12.

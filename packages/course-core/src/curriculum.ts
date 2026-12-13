@@ -331,6 +331,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Unit as terminal, never as initial, and the difference between a type and a runtime event.',
       es: 'Unit como terminal, never como inicial y la diferencia entre un tipo y un evento en ejecución.',
     },
+    lessons: [
+      {
+        id: 'M12.L1',
+        authored: true,
+        title: { en: 'Initial and terminal objects', es: 'Objetos inicial y terminal' },
+      },
+      {
+        id: 'M12.L2',
+        authored: false,
+        title: { en: 'Never, void and unit', es: 'Never, void y unidad' },
+      },
+    ],
   },
   {
     id: 'M13',

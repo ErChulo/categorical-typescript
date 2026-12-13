@@ -1,11 +1,12 @@
 # Provenance
 
 Status: phase 3, P2. Source records exist for lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3, 4.1, 4.2,
-8.1, 9.1, 9.2, 10.1, 10.2, 11.1 and 11.2. Every record is cited by a lesson; lesson 9.1 cites all
-four M09 records, lesson 9.2 cites the narrowing and quantifier records, lesson 10.1 cites the
+8.1, 9.1, 9.2, 10.1, 10.2, 11.1, 11.2 and 12.1. Every record is cited by a lesson; lesson 9.1 cites
+all four M09 records, lesson 9.2 cites the narrowing and quantifier records, lesson 10.1 cites the
 category-theory and Object Types records, lesson 10.2 cites Object Types and both MDN JSON records,
-lesson 11.1 cites the Everyday Types and TypeScript 4.9 records, and lesson 11.2 cites the
-coproduct, narrowing and literal-types records.
+lesson 11.1 cites the Everyday Types and TypeScript 4.9 records, lesson 11.2 cites the coproduct,
+narrowing and literal-types records, and lesson 12.1 cites the initial-object, terminal-object,
+never and null/undefined records.
 `docs/CURRENT-STATE.md` gives the record, reference and page counts. The weekly monitor re-checks
 the snapshot hashes and the records.
 
@@ -172,6 +173,19 @@ Run 48644803703 (2026-12-10) passed both steps.
   for "Discriminated unions" and "Exhaustiveness checking", and `SRC-TS-LITERAL-TYPES` for the
   tag. The coproduct record reuses `sources/snapshots/ct4p-products.pdf` and its hash; its locator
   is `5.4 (Binary) Coproducts`.
+
+## Retrieval on 2026-12-13 for module 12
+
+- The two category-theory records reuse the stored arXiv PDF; the two TypeScript 2.0 records share
+  the new release-notes snapshot. Both came from official sites directly. No archive copy was
+  needed.
+- Lesson 12.1 cites `SRC-CT4P-INITIAL` for `5.1 Initial Objects`, `SRC-CT4P-TERMINAL` for
+  `5.2 Terminal Objects`, `SRC-TS-NEVER` for `The never type`, and
+  `SRC-TS-NULL-UNDEFINED` for `Null- and undefined-aware types`. All four locators resolve through
+  `npm run validate:provenance`.
+- The TypeScript 2.0 page predates `unknown`. The lesson states the current 7.0.2 rule for
+  assignability and labels the difference as an adaptation in its provenance note.
+- The two records for 12.2, `SRC-TS-VOID` and `SRC-MDN-UNDEFINED`, are not stored yet.
 
 ## Limits
 

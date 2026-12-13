@@ -13,18 +13,18 @@ disagree with each other. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Curriculum modules | 43 |
-| Modules with no content | 35 |
-| Authored lessons | 16 |
-| Source references in lessons | 76 |
+| Modules with no content | 34 |
+| Authored lessons | 17 |
+| Source references in lessons | 80 |
 
 ## Source records
 
 | Measure | Value |
 | --- | ---: |
-| Source records | 61 |
+| Source records | 65 |
 | Licences | 10 |
-| Snapshot files | 68 |
-| Source snapshots | 57 |
+| Snapshot files | 69 |
+| Source snapshots | 58 |
 | Licence evidence files | 10 |
 | GitHub API licence records | 1 |
 
@@ -32,13 +32,13 @@ disagree with each other. Do not edit the block by hand.
 | --- | ---: |
 | Free Software Foundation (GNU manuals) | 16 |
 | npm, Inc. | 11 |
-| Microsoft (TypeScript) | 13 |
+| Microsoft (TypeScript) | 15 |
 | OpenJS Foundation (Node.js) | 8 |
 | Git project (manual pages) | 5 |
 | Wikimedia Foundation | 1 |
 | University of Calgary (forall x: Calgary) | 3 |
 | Mozilla (MDN) | 2 |
-| arXiv | 2 |
+| arXiv | 4 |
 
 ## Module evidence
 
@@ -57,14 +57,14 @@ disagree with each other. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Rows | 28 |
-| Reviewed | 28 |
+| Rows | 29 |
+| Reviewed | 29 |
 | Blocked | 0 |
 | Not reviewed | 0 |
 
 | Kind | Rows |
 | --- | ---: |
-| Lessons | 16 |
+| Lessons | 17 |
 | Glossary terms | 8 |
 | Interface dictionaries | 2 |
 | Excel track | 1 |
@@ -74,8 +74,8 @@ disagree with each other. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Reviewed concepts | 21 |
-| Planned concepts | 70 |
+| Reviewed concepts | 22 |
+| Planned concepts | 69 |
 | Modules with a concept record | 43 |
 
 ## Provenance classes
@@ -83,7 +83,7 @@ disagree with each other. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Lessons classified `EX-002` | 9 |
-| Lessons classified `EX-003` or `EX-004` | 7 |
+| Lessons classified `EX-003` or `EX-004` | 8 |
 | References in lesson 1.1 | 9 |
 <!-- counts:end -->
 
