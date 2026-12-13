@@ -308,6 +308,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Literal types first, then discriminated unions, exhaustiveness and parse-don\u2019t-validate.',
       es: 'Primero tipos literales, luego uniones discriminadas, exhaustividad y validar-al-construir.',
     },
+    lessons: [
+      {
+        id: 'M11.L1',
+        authored: true,
+        title: { en: 'Literal types and tags', es: 'Tipos literales y etiquetas' },
+      },
+      {
+        id: 'M11.L2',
+        authored: true,
+        title: { en: 'Coproducts and discriminated unions', es: 'Coproductos y uniones discriminadas' },
+      },
+    ],
   },
   {
     id: 'M12',

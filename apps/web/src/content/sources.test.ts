@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 58 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(58);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(58);
+  it('holds the 61 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(61);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(61);
   });
 
   it('resolves every licence id', () => {
@@ -57,10 +57,12 @@ describe('sources panel data', () => {
       ['Narrowing', 'TypeScript 7.0.2 documentation'],
       ['forall x: Calgary', 'Fall 2025 (2026-10-22 bb86fe9)'],
       ['Object Types', 'TypeScript 7.0.2 documentation'],
+      ['Everyday Types', 'TypeScript 7.0.2 documentation'],
+      ['TypeScript 4.9', 'TypeScript 4.9 release notes'],
       ['Category Theory for Programming', 'arXiv:2209.01259v2, 2026-03-05'],
       ['JSON.stringify()', 'MDN Web Docs, retrieved 2026-12-13'],
       ['JSON.parse()', 'MDN Web Docs, retrieved 2026-12-13'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(58);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(61);
   });
 });

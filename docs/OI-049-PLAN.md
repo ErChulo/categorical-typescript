@@ -1,6 +1,6 @@
 # OI-049 module block plan
 
-Status: plan, 2026-12-12; M09 and M10 sections added 2026-12-13. This file chooses the next
+Status: plan, 2026-12-12; M09, M10 and M11 sections added 2026-12-13. This file chooses the next
 modules and the work each one needs before its first lesson. It is not lesson content and it does
 not claim a review.
 
@@ -431,7 +431,179 @@ After M10, the counts block shows 58 sources, 10 licences, 71 references, 14 les
 inventory rows, 19 reviewed and 72 planned concepts in 43 modules, and 36 modules with no content.
 The Sources panel has 40 document groups.
 
-## 8. Work order
+## 8. M11: Sums
+
+Phase D, baseline topics 15 and 23. Two lessons.
+
+Status 2026-12-13: pre-work done and lessons 11.1 and 11.2 written. Lesson 11.1 cites the two stored
+TypeScript records, and lesson 11.2 cites the coproduct record, the extended narrowing record and
+the literal-types record, so `check:counts` passes. This section fixes the lesson split, the source
+records and the work before lesson 11.1. It is not a review. The module summary already says
+"Literal types first, then discriminated unions, exhaustiveness and parse-don't-validate."
+
+| Lesson | Title | Concept |
+|---|---|---|
+| M11.L1 | Literal types and tags | `C-LITERAL-TAGS` |
+| M11.L2 | Coproducts and discriminated unions | `C-COPRODUCTS` |
+
+Module prerequisite: M10. Concept prerequisite: `C-OPTIONAL-RECORDS`, reviewed in M10.L2.
+M11.L1 needs M10.L2, and M11.L2 needs M11.L1. `C-LITERAL-TAGS` is reviewed with `M11.L1.P3`;
+`C-COPRODUCTS` is reviewed with `M11.L2.P3`.
+
+The shared preflight in section 2 applies to both lessons.
+
+### Concept order
+
+The registry first listed `C-COPRODUCTS` before `C-LITERAL-TAGS`, which did not match the teaching
+order: a discriminated union needs a literal tag before the coproduct lesson can use it. The
+pre-work changed the planned prerequisites to:
+
+- `C-LITERAL-TAGS`: prerequisite `C-OPTIONAL-RECORDS`;
+- `C-COPRODUCTS`: prerequisite `C-LITERAL-TAGS`.
+
+This keeps `C-OPTIONAL-RECORDS` on the path and leaves `C-INITIAL-TERMINAL`, which already needs
+`C-LITERAL-TAGS`, in the right order. The registry check must pass before either lesson is written.
+
+### Access before a learner can take M11
+
+The chapter route unlocks a module only when M10 is PASSED. M05 to M07 have no content, M08.L2 is
+missing, and no module can pass in the browser until an assessment path exists (OI-026). Until
+then, review both lessons through `/en/preview/M11.L1`, `/es/preview/M11.L1`,
+`/en/preview/M11.L2` and `/es/preview/M11.L2`. The chapter route stays locked. This does not block
+writing the lessons.
+
+### What each lesson teaches
+
+M11.L1:
+
+- a literal type names one string, number or boolean value, and a union names a finite set of them;
+- why `let` widens a literal to `string`, and how `const` and `as const` keep the literal type;
+- `satisfies` to check an object against a type without widening its inferred properties;
+- a fictional `kind` tag such as `'active' | 'retired'`, without yet forming a union of records.
+
+M11.L2:
+
+- a coproduct `A + B`, its two injections and its eliminator `[f, g]`;
+- the universal property: every pair of maps from the two parts factors through the coproduct by
+  exactly one map;
+- a discriminated union of tagged records, `switch` narrowing on the tag, and a `never` check for
+  exhaustiveness;
+- the difference between a plain union, which can overlap, and a tagged disjoint union;
+- the ten-step derivation in AMD-007 section 4, from explicit payment requirements to the tagged
+  union, with valid and invalid values, compiler checks and consuming functions (G27.08);
+- parse, do not validate: a parser returns the typed alternative for a known tag and rejects an
+  unknown tag;
+- a fictional pension payment with two tagged alternatives, and validation before use.
+
+Both lessons use `pension-lab` from M10. The delta is `src/sums.ts` and `test/sums.test.js`; the
+tests import the emitted files, as lesson 10.2 does. No new package and no new dependency.
+
+### Sources to retrieve
+
+| Record | Page and section | Claim |
+|---|---|---|
+| `SRC-TS-LITERAL-TYPES` | TypeScript Handbook, "Everyday Types", sections "Literal Types" and "Literal Inference" | A literal type names a specific string, number or boolean; `as const` keeps the literal types of an object instead of widening them. |
+| `SRC-TS-SATISFIES` | TypeScript 4.9 release notes, "The `satisfies` Operator" | `satisfies` checks that an expression matches a type without changing the inferred type of that expression. |
+| `SRC-CT4P-COPRODUCTS` | Ahrens and Wullaert, *Category Theory for Programming*, arXiv:2209.01259v2, section 5.4 "(Binary) Coproducts" | A coproduct of A and B is an object C with two injections; every pair of maps from A and B into D factors through C by exactly one map. |
+| `SRC-TS-NARROWING` | The existing TypeScript "Narrowing" record, sections "Discriminated unions" and "Exhaustiveness checking" | A common literal property narrows each union member, and a `switch` can use `never` to detect a missing case. |
+
+Three records are new: `SRC-TS-LITERAL-TYPES`, `SRC-TS-SATISFIES` and `SRC-CT4P-COPRODUCTS`.
+`SRC-TS-NARROWING` already exists and is cited by M09. Lesson 11.1 cites the two new TypeScript
+records; lesson 11.2 cites the coproduct and narrowing records and reuses the literal-types record.
+That is five references. The two TypeScript records are stored before 11.1 and stay unused until
+that lesson cites them; the coproduct record joins 11.2 in the same change as the lesson that
+cites it.
+
+Store these bytes unchanged and record their hashes:
+
+- `sources/snapshots/typescript-everyday-types.html` from
+  `https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#literal-types`;
+- `sources/snapshots/typescript-4-9-satisfies.html` from
+  `https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html#the-satisfies-operator`;
+- `sources/snapshots/ct4p-products.pdf` already holds section 5.4; reuse it and its hash.
+
+The new source records need no new licence. The TypeScript pages reuse `CC-BY-4.0-TS`; the PDF
+reuses `CC-BY-SA-4.0`. Use the section heading as the locator and the page anchor as the anchor.
+The category-theory record uses `S5.4`. The existing `SRC-TS-NARROWING` record uses `Narrowing` as its
+locator; its claim names the two subsections. Before 11.2, extend that record's concepts with
+`discriminated-unions` and `exhaustiveness`; do not duplicate its page or snapshot.
+
+Use the shared fields in section 2 for each new record, with these fixed values:
+
+- `SRC-TS-LITERAL-TYPES`: Microsoft, version `TypeScript 7.0.2 documentation`, retrieved
+  `2026-12-13`, `via` `official-site`, method `curl -L --compressed; the HTML response is stored
+  unchanged`, concepts `literal-types`, `literal-inference`, `as-const`, and the Microsoft
+  attribution already used by `SRC-TS-OBJECT-TYPES`;
+- `SRC-TS-SATISFIES`: Microsoft, version `TypeScript 4.9 release notes`, retrieved `2026-12-13`,
+  `via` `official-site`, same method and attribution, concepts `satisfies`, `type-inference`;
+- `SRC-CT4P-COPRODUCTS`: arXiv, version `arXiv:2209.01259v2, 2026-03-05`, URL
+  `https://arxiv.org/pdf/2209.01259`, retrieved `2026-12-13`, `via` `official-site`, method that
+  stores the existing PDF unchanged, attribution from `SRC-CT4P-PRODUCTS`, concepts `coproducts`,
+  `injections`, `universal-property`.
+
+Use the first sentence of each section as the excerpt and set `revision` to `null`.
+
+### Verification before the text
+
+Build the examples in a scratch `pension-lab` from M10 and record the exact output:
+
+- `npx tsc --noEmit` with the M03 `tsconfig.json` and a compile-only fixture: `as const` keeps the
+  literal type, a valid `satisfies` keeps the inferred type, `// @ts-expect-error` catches a
+  misspelled key, and another catches a missing union case;
+- `npx tsc`, then `node --test test/sums.test.js`;
+- at least seven runtime tests: left and right injection, matching both alternatives, an exhaustive
+  switch, a parser that returns the tagged payment for valid input, and a parser that rejects an
+  unknown tag;
+- every source locator and hash through `npm run validate:provenance` after the records are added.
+
+Every code block must compile under TypeScript 7.0.2. The pension payment is fictional and labelled
+(R-A03). Do not claim a browser type check: the page has no TypeScript compiler (OI-035).
+
+### Before lesson 11.1
+
+1. In `concepts.json`, swap the two planned prerequisites described above. Run the registry tests.
+2. Add `M11.L1` and `M11.L2` to `curriculum.ts` with `authored: false`. Per-lesson prerequisites
+   live in the lesson JSON, not in `curriculum.ts`. The curriculum page then counts two lessons and
+   none written, and the module page names both as planned. A preview route returns a lesson only
+   when its content file exists.
+3. Add `SRC-TS-LITERAL-TYPES` and `SRC-TS-SATISFIES` with their snapshots and hashes; run provenance.
+   Do not add the coproduct record yet; it belongs to 11.2.
+4. Add `src/sums.ts`, `src/type-checks.ts` and `test/sums.test.js` to the scratch `pension-lab`, then
+   run the compile-only and runtime checks above; record the exact output and the version pins. Done
+   2026-12-13: `tsc --noEmit` exited 0, the same fixture without the directives produced five
+   expected errors, seven tag tests passed, and the module fixture passed eight tests; a missing
+   union case failed with TS2345.
+5. Write `m11.l1.json` in both languages, set `M11.L1` to `authored: true`, add its two source refs
+   and its editorial row, and run the four checks plus `check:bank`. The editorial check compares
+   inventory rows with authored lessons, so no M11 row can exist earlier. Done 2026-12-13: both
+   languages, three practice items, the two cited records, the curriculum entry and a reviewed
+   editorial row; the four checks, `check:bank` and `check:counts` pass.
+6. Before 11.2, add `SRC-CT4P-COPRODUCTS`, extend `SRC-TS-NARROWING`, then write 11.2. Done
+   2026-12-13: the coproduct record reuses the stored PDF and its hash, the narrowing record gains
+   `discriminated-unions` and `exhaustiveness`, and lesson 11.2 cites all three records.
+
+### Assessment and review
+
+- Three objectives per lesson, and three practice items per lesson.
+- One practice item per concept is the assessment: `C-LITERAL-TAGS` in M11.L1.P3 and
+  `C-COPRODUCTS` in M11.L2.P3.
+- No exercise is planned. The chapter route is locked, and the preview route cannot show the
+  interactive editor, so the practice items carry the assessed work.
+- Review both languages with separate agents, fix every material defect, then recheck. The
+  reviewers are agents, not people, and share this conversation.
+- Add editorial rows and set them to `reviewed` only after the reviews pass.
+- 11.2 records the ten-step derivation and its valid and invalid values as G27.08 evidence; no
+  other acceptance gate is claimed by this plan.
+- Update `curriculum.ts` with the two lesson entries, `curriculum.test.ts`, the coverage table,
+  README, provenance, the counts block, the acceptance-gate evidence, OI-049 and this audit.
+
+After both lessons, expect 61 sources, 10 licences, 76 references, 16 lessons, 28 reviewed inventory
+rows, 21 reviewed and 70 planned concepts, 35 modules without content, 42 document groups and 71
+source cards. The three new records add two TypeScript source records, one arXiv record and two
+snapshots; the existing category PDF is reused. Snapshot files rise from 66 to 68, source snapshots
+from 55 to 57, TypeScript records from 11 to 13 and arXiv records from 1 to 2.
+
+## 9. Work order
 
 1. M02 sources and licences. Done 2026-12-12: the records and the licence records, hashes
    checked.
@@ -456,8 +628,24 @@ the licence evidence files. Separate-agent reviews passed after the fixes.
    `CC-BY-SA-2.5` licence, two lessons in both languages, five product tests and six optional-record
    tests. The English/technical and Spanish/parity reviews ran; their material defects are fixed
    and the post-fix recheck passed.
+10. Plan M11. Planned 2026-12-13: section 8 gives two lessons, three new source records, one reused
+    narrowing record, the concept-order correction and the preflight before lesson 11.1.
+11. M11 pre-work. Done 2026-12-13: the `C-LITERAL-TAGS` and `C-COPRODUCTS` prerequisites are
+    swapped, both lesson entries are in `curriculum.ts` with `authored: false`, and
+    `SRC-TS-LITERAL-TYPES` and `SRC-TS-SATISFIES` are stored with their snapshots and hashes. No
+    lesson text or coproduct record is added. `npm test`, `npm run typecheck` and `npm run build`
+    pass. `npm run check:counts` reports the two records as unused and the counts block as stale
+    until lesson 11.1 cites them.
+12. M11 lesson 11.1. Written 2026-12-13: both languages, three practice items, the two cited
+    TypeScript records, a compile-only fixture with five expected errors, seven tag tests and the
+    updated curriculum, inventory, coverage and counts. A separate-agent audit ran; every material
+    defect is fixed and the post-fix checks pass. Lesson 11.2 follows.
+13. M11 lesson 11.2. Written 2026-12-13: both languages, three practice items, the coproduct,
+    narrowing and literal-types records, the ten-step derivation, the `never` check and eight new
+    runtime tests. A separate-agent audit ran; every material defect is fixed and the post-fix
+    checks pass.
 
-## 9. Done when
+## 10. Done when
 
 A module is done for this block when:
 
@@ -471,7 +659,7 @@ A module is done for this block when:
 
 A green build alone is not done. It proves the schema, not the teaching.
 
-## 10. Limits
+## 11. Limits
 
 - No human editor has reviewed the lessons. The record says so.
 - No browser compiler exists (OI-035), so TypeScript checks run on Node, not in the page.
@@ -479,6 +667,6 @@ A green build alone is not done. It proves the schema, not the teaching.
 - A source record with no lesson reference is not content. Every M02 record now has a lesson
   reference.
 - M09 and M10 are written. Both modules have two lessons in both languages with three practice
-  items each and cited records; all four editorial rows are reviewed. The chapter route stays
-  locked until M05 to M08 have content and the assessment path exists; the preview routes can show
-  the lessons. M11 is next.
+  items each and cited records; all four editorial rows are reviewed. M11 lessons 11.1 and 11.2 are
+  written. The chapter route stays locked until M05 to M08 have content and the assessment path
+  exists; the preview routes can show the written lessons. M12 is next after M11.

@@ -109,7 +109,7 @@ All 85 baseline IDs are assigned. None are dropped.
 | M08 | Identity and composition | C | 10, 11 | authored (lesson 8.1) |
 | M09 | Logic and predicates | C | 12, 13 | authored (lessons 9.1 and 9.2) |
 | M10 | Products | D | 14 | authored (lessons 10.1 and 10.2) |
-| M11 | Sums | D | 15, 23 | stub |
+| M11 | Sums | D | 15, 23 | authored (lessons 11.1 and 11.2) |
 | M12 | Initial and terminal objects | D | 16 | stub |
 | M13 | Exponential objects | D | 17 | stub |
 | M14 | Universal properties and isomorphisms | D | 18, 19 | stub |
@@ -206,7 +206,7 @@ Every exercise and test cell is empty, so G24.02 is not met: the matrix is a pla
 | 2 | Paths, identity and composition diagrams | Pipelines, identity functions, associativity | M08 | M08 | none | none | stub |
 | 3 | Predicate trees, decision diagrams, tables | Boolean expressions, guards, branching, exhaustive cases | M09 | M09 | none | none | 9.1 and 9.2 authored without a visual |
 | 4 | Product and projection diagrams | Records, tuples, projections, pairing | M10 | M10 | none | none | 10.1 and 10.2 authored without a diagram |
-| 5 | Coproduct and injection diagrams | Discriminated unions, injections, exhaustive elimination | M11 | M11 | none | none | stub |
+| 5 | Coproduct and injection diagrams | Discriminated unions, injections, exhaustive elimination | M11 | M11 | none | none | 11.1 and 11.2 authored without a diagram |
 | 6 | Commutative diagrams | Equality of parallel composites, reconciliation | M08 informal, M34 formal | M08, M34 | none | none | stub |
 | 7 | Wire and string diagrams | Sequential and parallel composition, typed ports | M08 informal, M14 typed ports | M08, M14 | none | none | stub |
 | 8 | Entity-relationship diagrams | Entities, keys, cardinality, relational schemas | M35 | M35 | none | none | stub |

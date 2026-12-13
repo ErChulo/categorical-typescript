@@ -5,7 +5,7 @@ in this tree: a same-agent second pass on 2026-12-11 and a separate-agent review
 Neither is human review.
 
 The sections below record the first review rounds. `docs/CURRENT-STATE.md` gives the inventory
-row count; the M02, M03, M04, M09 and M10 reviews are at the end of this file.
+row count; the M02, M03, M04, M09, M10 and M11 reviews are at the end of this file.
 
 Baseline inspected on 2026-12-11: lessons `M01.L1`, `M01.L2` and `M08.L1`; the eight glossary terms;
 the English and Spanish interface dictionaries; the Excel track; the composition visual caption.
@@ -828,6 +828,81 @@ The full Playwright suite then passed 31 tests, including the new bilingual M10.
 inventory rows record `reviewerType: "separate-agent"`, three passing review fields and three
 checks. The reviewers are agents, not people, and share this conversation, so the review is not
 human or blind. No Spanish certification is claimed.
+
+## M11.L1 review (2026-12-13)
+
+One separate agent audited lesson 11.1. It used `skills/categorical-pedagogy/SKILL.md` v1.0, the
+editorial checklist, the two source records and the exact example steps. The scope was English,
+Spanish, technical accuracy, provenance, the assessment item and the recorded counts. It found six
+material defects:
+
+1. Section 2 said a `{ kind: PensionState }` annotation stops `annotated.kind = 'retired'`. That is
+   false: the annotation allows `'retired'` and rejects `'actve'`. Both languages now state the
+   correct rule.
+2. Section 3 said the tag lets the compiler narrow a union in a `switch`. Switch narrowing belongs
+   to lesson 11.2; the sentence is now a forward reference, and 11.1 stops at the tag.
+3. The same paragraph gave M10.2 the products. M10.1 supplied products; M10.2 added optional and
+   readonly fields. Both languages now say so.
+4. IC05 evidence named sections 1 to 3, but section 0 defines the tag. It now names sections 0 to 3.
+5. The editorial row mixed the 11.2 module fixture into 11.1. The row now records the five expected
+   diagnostics from the 11.1 fixture instead.
+6. A browser smoke-test comment said 58 source records; the tree has 60. The comment is corrected.
+
+All six were fixed. The audit also noted that `docs/CONTENT-SCHEMA.md` did not name lesson 11.1 in
+its all-but-one contract sentence; it now does. No material defect remains.
+
+The exact 16 steps reconstruct the three files byte for byte. `npx tsc --noEmit` exited 0 with the
+five `// @ts-expect-error` directives; the same fixture without them produced exactly TS2322 twice,
+TS2820, TS2353 and TS2540. `npx tsc` exited 0, and `node --test test/sums.test.js` produced seven
+passing tests. Practice 3's misspelled tag fails with TS2820. The separate module fixture passed
+eight tests, and an incomplete union switch failed with TS2345. `npm run validate:provenance`
+passed with 60 sources, 15 lessons, 73 references and 0 unused records.
+
+After the fixes, the four checks passed: typecheck 0; test 0 (450 core, 69 web); validate:content 0
+(27 editorial rows, 27 reviewed); build 0. `check:bank` and `check:counts` passed, and the counts
+block shows 60 sources, 73 references, 15 lessons, 27 reviewed rows, 20 reviewed and 71 planned
+concepts, and 35 modules with no content. The inventory row is `reviewed` with
+`reviewerType: "separate-agent"`, three passing review fields and three checks. The reviewer is one
+agent, not a person, and shares this conversation; the review is not human or blind. No Spanish
+certification is claimed. The lesson preview was not opened in a browser during this review.
+
+## M11.L2 review (2026-12-13)
+
+One separate agent audited lesson 11.2. It used `skills/categorical-pedagogy/SKILL.md` v1.0, the
+editorial checklist, the three source records and the exact example steps. The scope was English,
+Spanish, technical accuracy, provenance, the assessment item and the recorded counts. It found
+six material defects:
+
+1. `never` was used without a definition. Both languages now say that `never` is the type with no
+   values and that it marks a branch that cannot be reached.
+2. The introduction of `ιl` and `ιr` did not name the letter. Both languages now say that `ι` is
+   iota and that the subscripts mean left and right.
+3. The adaptation note said "never is a compile-time check". `never` is a type; the exhaustiveness
+   check is compile-time. The note now says so.
+4. The IC08 evidence claimed that the union bar was explained, but the text did not restate it.
+   Both languages now name the vertical bar `|` as the union operator from lesson 11.1.
+5. The compile-only fixture repeated the positive switch as a second function, `label`.
+   `describePayment` already supplies the positive case, so `label` is removed and `missingCase`
+   remains the negative fixture.
+6. Four acceptance rows still said no lesson covered `never` or stated the TypeScript limits. The
+   rows for G27.05, G27.14, R-O05 and R-O14 now record the M11.L2 evidence as PARTIAL. G27.07 is
+   now MET because the audit passed the ordinary-union and tagged-union distinction.
+
+All six were fixed. The ten-step derivation is now two paragraphs, steps 1 to 5 and steps 6 to 10.
+The exact 23 steps rebuild `src/sums.ts`, `src/type-checks.ts` and `test/sums.test.js` byte for
+byte. `npx tsc --noEmit` exited 0 with the four new `// @ts-expect-error` directives. Without them,
+the new lines produce TS2322 for the unknown tag, TS2322 for the missing `months`, TS2353 for the
+`months` field on the annual record, and TS2322 for the unhandled annual case in `never`. `npx tsc`
+exited 0, and `node --test test/sums.test.js` produced 15 passing tests: seven from lesson 11.1 and
+eight new. `npm run validate:provenance` passed with 61 sources, 16 lessons, 76 references and 0
+unused records. The audit opened both previews, the first practice answer opened, and there was no
+horizontal overflow. The four checks passed: typecheck 0; test 0 (450 core, 69 web);
+validate:content 0 (28 editorial rows, 28 reviewed); build 0. `check:bank` and `check:counts`
+passed, and the counts block shows 61 sources, 76 references, 16 lessons, 28 reviewed rows, 21
+reviewed and 70 planned concepts, and 35 modules with no content. The inventory row is `reviewed`
+with `reviewerType: "separate-agent"`, three passing review fields and three checks. The reviewer
+is one agent, not a person, and shares this conversation; the review is not human or blind. No
+Spanish certification is claimed.
 
 ## Open
 

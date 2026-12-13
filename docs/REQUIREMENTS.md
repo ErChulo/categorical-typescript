@@ -239,16 +239,16 @@ checks read.
 | R-O02 | Every prerequisite id exists, the mandatory graph is acyclic, and every concept follows its prerequisites | §8, G27.02 | PARTIAL: the module graph and the concept graph validator pass their tests; planned concepts have no lesson rank until they are authored |
 | R-O03 | Set theory and logic precede the categorical constructions that use them | §3.1, §2, G27.03 | PARTIAL: M09.L1 teaches propositions, truth tables and De Morgan; M09.L2 teaches predicates, quantifiers and guards |
 | R-O04 | TypeScript syntax and semantics are taught before an exercise uses them | §3.2, G27.04 | NOT STARTED |
-| R-O05 | 0, 1, null, undefined, void and never have distinct explanations and examples | §3.4, G27.05 | NOT STARTED |
-| R-O06 | Products, coproducts, cardinality and type isomorphisms are explained with finite examples | §3.3, G27.06 | PARTIAL: M10.L1 and M10.L2 explain products and optional and readonly records; M11 and M14 are stubs, and cardinality and type isomorphisms have no lesson |
-| R-O07 | An ordinary union and a disjoint union are distinguished | §3.3, G27.07 | NOT STARTED |
-| R-O08 | The ten-step derivation turns a requirement into an algebraic data type, with valid and invalid values | §4, G27.08 | NOT STARTED |
+| R-O05 | 0, 1, null, undefined, void and never have distinct explanations and examples | §3.4, G27.05 | PARTIAL: M11.L2 explains `never` as the type with no values and uses it for exhaustiveness; 0, 1, null, undefined and void still have no lesson |
+| R-O06 | Products, coproducts, cardinality and type isomorphisms are explained with finite examples | §3.3, G27.06 | PARTIAL: M10.L1 and M10.L2 explain products and optional and readonly records; M11.L1 explains literal tags; M11.L2 explains coproducts, injections, the universal property and the finite rule `|A + B| = |A| + |B|`; M14 is a stub, and type isomorphisms have no lesson |
+| R-O07 | An ordinary union and a disjoint union are distinguished | §3.3, G27.07 | MET: M11.L2 section 2 distinguishes an ordinary union from a tagged disjoint union, and practice P2 checks the distinction |
+| R-O08 | The ten-step derivation turns a requirement into an algebraic data type, with valid and invalid values | §4, G27.08 | MET: M11.L2 applies the ten steps to a fictional payment requirement, with valid and invalid values, compiler checks and consuming functions |
 | R-O09 | The three Option representations and their limits are explained and tested | §4.1, G27.09 | NOT STARTED |
 | R-O10 | Nested optional states and a present null stay distinct | §4.1, G27.10 | NOT STARTED |
 | R-O11 | Object mapping, morphism mapping, value construction and lifting are kept apart | §5.3, G27.11 | NOT STARTED |
 | R-O12 | Functor identity and composition are explained and verified with executable tests | §5.3, §5.4, G27.12 | NOT STARTED |
-| R-O13 | A universal property is distinguished from its TypeScript representation | §5.2, G27.13 | NOT STARTED |
-| R-O14 | TypeScript limits and the assumptions they require are stated | §6, G27.14 | NOT STARTED |
+| R-O13 | A universal property is distinguished from its TypeScript representation | §5.2, G27.13 | PARTIAL: M10.L1 states the product universal property, and M11.L2 states the coproduct universal property and separates it from the TypeScript discriminated-union representation; the general theory is M14, which is a stub |
+| R-O14 | TypeScript limits and the assumptions they require are stated | §6, G27.14 | PARTIAL: M10.L2 and M11.L2 state compile-time limits, structural typing, runtime validation and finite test evidence; no lesson collects every assumption in one place |
 | R-O15 | Every major concept carries the IC01–IC16 elements | §7, G27.15 | PARTIAL: schema 5 requires the sixteen elements with evidence or a planned state; every draft lesson records the contract |
 | R-O16 | No required exercise uses an unexplained concept or syntax | §2, G27.16 | PARTIAL: module-level prerequisite checks pass; no instruction-level check |
 | R-O17 | Assessments test conceptual understanding and implementation competence | §10, G27.17 | PARTIAL: the written assessment runs; no concept or implementation assessment |

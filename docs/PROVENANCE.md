@@ -1,9 +1,11 @@
 # Provenance
 
 Status: phase 3, P2. Source records exist for lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3, 4.1, 4.2,
-8.1, 9.1, 9.2, 10.1 and 10.2. Every record is cited by a lesson; lesson 9.1 cites all four M09
-records, lesson 9.2 cites the narrowing and quantifier records, lesson 10.1 cites the category-theory
-and Object Types records, and lesson 10.2 cites Object Types and both MDN JSON records.
+8.1, 9.1, 9.2, 10.1, 10.2, 11.1 and 11.2. Every record is cited by a lesson; lesson 9.1 cites all
+four M09 records, lesson 9.2 cites the narrowing and quantifier records, lesson 10.1 cites the
+category-theory and Object Types records, lesson 10.2 cites Object Types and both MDN JSON records,
+lesson 11.1 cites the Everyday Types and TypeScript 4.9 records, and lesson 11.2 cites the
+coproduct, narrowing and literal-types records.
 `docs/CURRENT-STATE.md` gives the record, reference and page counts. The weekly monitor re-checks
 the snapshot hashes and the records.
 
@@ -156,6 +158,20 @@ Run 48644803703 (2026-12-10) passed both steps.
 - The four records use the page or chapter heading as the locator: `Narrowing`, `Characteristic
   truth tables`, `19.5 De Morgan Rules` and `Building blocks of FOL`.
 - Lesson 9.1 cites all four records; lesson 9.2 uses the narrowing and quantifier records in full.
+
+## Retrieval on 2026-12-13 for module 11
+
+- The Everyday Types page and the TypeScript 4.9 release notes came from
+  `www.typescriptlang.org` directly. No archive copy was needed.
+- The records are `SRC-TS-LITERAL-TYPES` for "Literal Types" and "Literal Inference", and
+  `SRC-TS-SATISFIES` for "The satisfies Operator". Both reuse the `CC-BY-4.0-TS` record and its
+  stored website licence.
+- Lesson 11.1 cites both records. Its locators are `Literal Types` and `The satisfies Operator`;
+  both resolve through `npm run validate:provenance`.
+- Lesson 11.2 cites `SRC-CT4P-COPRODUCTS` for section 5.4, the existing `SRC-TS-NARROWING` record
+  for "Discriminated unions" and "Exhaustiveness checking", and `SRC-TS-LITERAL-TYPES` for the
+  tag. The coproduct record reuses `sources/snapshots/ct4p-products.pdf` and its hash; its locator
+  is `5.4 (Binary) Coproducts`.
 
 ## Limits
 

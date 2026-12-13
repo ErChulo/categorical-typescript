@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 5,
+  "id": "M11.L2",
+  "moduleId": "M11",
+  "title": {
+    "en": "Coproducts and discriminated unions",
+    "es": "Coproductos y uniones discriminadas"
+  },
+  "concepts": [
+    "C-COPRODUCTS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents the payment with optional fields that accept both alternatives and neither"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M11; prerequisites.lessons: M11.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 defines the coproduct A + B, its injections, its eliminator and the universal property; sections.2 defines the discriminated union and the never check"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 explains A + B, iota, the bracket eliminator, composition and cardinality; sections.2 explains kind, switch, case, default and never"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the union bar, the literal tag, switch, case, default and never; sections.3 explains the parser checks"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.3"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "sections.2 and sections.3 state the unknown tag, the missing months, the wrong field and the missing case; practice M11.L2.P2 and M11.L2.P3"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.2 and sections.3 state the compile-time limit of never, structural typing, runtime JSON and the finite test set; example.notes.5"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M11.L2.P1 to M11.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 15 passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 and sections.3 connect M10 products and M11.L1 tags to M12 and M14"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M11"
+    ],
+    "lessons": [
+      "M11.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "discriminated-unions",
+      "literal-types",
+      "strict-null-checks",
+      "union-types",
+      "unknown"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CT4P-COPRODUCTS",
+        "locator": "5.4 (Binary) Coproducts",
+        "supportedClaim": "A coproduct of A and B is an object C with two injections, and every pair of maps from A and B into D factors through C by exactly one map."
+      },
+      {
+        "sourceId": "SRC-TS-NARROWING",
+        "locator": "Narrowing",
+        "supportedClaim": "A common literal property narrows each union member, and a switch can use never to detect a missing case."
+      },
+      {
+        "sourceId": "SRC-TS-LITERAL-TYPES",
+        "locator": "Literal Types",
+        "supportedClaim": "A literal type names one specific string value, and a union of literal types names a finite set of tags."
+      }
+    ],
+    "adaptationDescription": "The coproduct definition, the injections, the eliminator and the universal property are adapted from section 5.4 of Category Theory for Programming. The discriminated-union and exhaustiveness rules are adapted from the TypeScript Narrowing page, and the literal tag from the Everyday Types page. The pension payment, the two records, the functions and the tests are written for this course and are fictional. The lesson separates the mathematical universal property from its TypeScript representation, states that the exhaustiveness check is compile-time only, and parses external JSON before use. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Read a coproduct with its two injections and its eliminator, and state its universal property.",
+      "es": "Leer un coproducto con sus dos inyecciones y su eliminador, y enunciar su propiedad universal."
+    },
+    {
+      "en": "Derive a discriminated union from a written payment requirement, with a tag, valid values and invalid values.",
+      "es": "Derivar una unión discriminada de un requisito de pago escrito, con una etiqueta, valores válidos y valores inválidos."
+    },
+    {
+      "en": "Use a switch on the tag to narrow the value, use a never check, and parse external data into a typed alternative before use.",
+      "es": "Usar un switch sobre la etiqueta para estrechar el valor, usar una comprobación con never y analizar datos externos en una alternativa tipada antes de usarlos."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Two payments, one type",
+        "es": "Dos pagos, un tipo"
+      },
+      "paragraphs": [
+        {
+          "en": "A pension payment is monthly or annual. A monthly payment has an amount and a number of months. An annual payment has an amount and a year. A record with three optional fields, `{ amount: number; months?: number; year?: number }`, compiles when both `months` and `year` are present. It also compiles when neither is present. The type does not say which alternative is valid.",
+          "es": "Un pago de pensión es mensual o anual. Un pago mensual tiene un importe y un número de meses. Un pago anual tiene un importe y un año. Un registro con tres campos opcionales, `{ amount: number; months?: number; year?: number }`, compila cuando están presentes `months` y `year`. También compila cuando no está ninguno. El tipo no dice qué alternativa es válida."
+        },
+        {
+          "en": "A coproduct is the mathematical construction for two alternatives. In TypeScript, a discriminated union represents it: one record for each alternative, and each record carries a literal tag. This lesson derives that union from the payment requirement. It gives the two injections, the eliminator, the universal property, the `never` check and a parser that rejects an unknown tag.",
+          "es": "Un coproducto es la construcción matemática para dos alternativas. En TypeScript, una unión discriminada lo representa: un registro por cada alternativa, y cada registro lleva una etiqueta literal. Esta lección deriva esa unión del requisito de pago. Presenta las dos inyecciones, el eliminador, la propiedad universal, la comprobación con `never` y un analizador que rechaza una etiqueta desconocida."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A coproduct and its universal property",
+        "es": "Un coproducto y su propiedad universal"
+      },
+      "paragraphs": [
+        {
+          "en": "In set theory, the coproduct `A + B` is a disjoint union. Each value of `A` is tagged with the left side, and each value of `B` with the right side. The two injections put a value into the sum: `ιl: A → A + B` and `ιr: B → A + B`. The tag keeps the sides apart even when `A` and `B` contain the same value. If `A` has two values and `B` has three, `A + B` has five; `|A|` means the number of values in `A`, and the cardinality rule is `|A + B| = |A| + |B|`. The letter `ι` is iota; the subscript `l` means left and `r` means right.",
+          "es": "En teoría de conjuntos, el coproducto `A + B` es una unión disjunta. Cada valor de `A` se etiqueta con el lado izquierdo, y cada valor de `B` con el derecho. Las dos inyecciones ponen un valor en la suma: `ιl: A → A + B` y `ιr: B → A + B`. La etiqueta mantiene los lados separados aunque `A` y `B` contengan el mismo valor. Si `A` tiene dos valores y `B` tiene tres, `A + B` tiene cinco; `|A|` significa el número de valores de `A`, y la regla de cardinalidad es `|A + B| = |A| + |B|`. La letra `ι` es iota; el subíndice `l` significa izquierda y `r` significa derecha."
+        },
+        {
+          "en": "The general definition does not mention sets. A coproduct of `A` and `B` is an object `C` with two maps, `ιl: A → C` and `ιr: B → C`. For every object `D` and every pair of maps `f: A → D` and `g: B → D`, there is exactly one map `[f, g]: C → D` such that `[f, g] ∘ ιl = f` and `[f, g] ∘ ιr = g`. This is the universal property. The pair of maps factors through `C`, and the factoring map is unique. The circle `∘` means composition, as in lesson 8.1.",
+          "es": "La definición general no menciona conjuntos. Un coproducto de `A` y `B` es un objeto `C` con dos mapas, `ιl: A → C` e `ιr: B → C`. Para cada objeto `D` y cada par de mapas `f: A → D` y `g: B → D`, existe exactamente un mapa `[f, g]: C → D` tal que `[f, g] ∘ ιl = f` y `[f, g] ∘ ιr = g`. Esta es la propiedad universal. El par de mapas factoriza por `C`, y el mapa que factoriza es único. El círculo `∘` significa composición, como en la lección 8.1."
+        },
+        {
+          "en": "The source text writes the coproduct as `(C, ιl, ιr)` and the eliminator as `[il, ir]`. This course writes the same idea in TypeScript. `monthlyPayment` and `annualPayment` are the injections. The `switch` that calls the two case functions is the eliminator. The two case functions are `f` and `g`, and `describePayment` is `[f, g]`. The tag name `kind` and the tag values `'monthly'` and `'annual'` are engineering decisions; the mathematics fixes only the existence and uniqueness of the eliminator.",
+          "es": "El texto fuente escribe el coproducto como `(C, ιl, ιr)` y el eliminador como `[il, ir]`. Este curso escribe la misma idea en TypeScript. `monthlyPayment` y `annualPayment` son las inyecciones. El `switch` que llama a las dos funciones de caso es el eliminador. Las dos funciones de caso son `f` y `g`, y `describePayment` es `[f, g]`. El nombre de la etiqueta `kind` y sus valores `'monthly'` y `'annual'` son decisiones de ingeniería; la matemática solo fija la existencia y la unicidad del eliminador."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A tagged union that the compiler can narrow",
+        "es": "Una unión etiquetada que el compilador puede estrechar"
+      },
+      "paragraphs": [
+        {
+          "en": "The type has two records. `MonthlyPayment` has `readonly kind: 'monthly'`, `amount` and `months`. `AnnualPayment` has `readonly kind: 'annual'`, `amount` and `year`. `PensionPayment` is their union. The vertical bar `|` is the union operator from lesson 11.1. The tag is a literal type, so the compiler knows the two names. Each record carries only the fields that its alternative needs. A field named `value` or `data` is not required; the payload follows from the information requirement.",
+          "es": "El tipo tiene dos registros. `MonthlyPayment` tiene `readonly kind: 'monthly'`, `amount` y `months`. `AnnualPayment` tiene `readonly kind: 'annual'`, `amount` y `year`. `PensionPayment` es su unión. La barra vertical `|` es el operador de unión de la lección 11.1. La etiqueta es un tipo literal, así que el compilador conoce los dos nombres. Cada registro lleva solo los campos que necesita su alternativa. No se requiere un campo llamado `value` o `data`; la carga útil se deduce del requisito de información."
+        },
+        {
+          "en": "A `switch (payment.kind)` narrows the value. In `case 'monthly'`, the compiler knows that `payment` is `MonthlyPayment`, so `payment.months` is allowed. In `case 'annual'`, it knows `AnnualPayment`, so `payment.year` is allowed. In `default`, the type is `never` when both cases are present. `never` is the type with no values; it marks a branch that cannot be reached. The assignment `const unreachable: never = payment` compiles only while every alternative is handled. Add a third alternative and omit its case, and the assignment fails with TS2322. The check is compile-time only; it does not run.",
+          "es": "Un `switch (payment.kind)` estrecha el valor. En `case 'monthly'`, el compilador sabe que `payment` es `MonthlyPayment`, así que `payment.months` está permitido. En `case 'annual'`, sabe que es `AnnualPayment`, así que `payment.year` está permitido. En `default`, el tipo es `never` cuando están los dos casos. `never` es el tipo sin valores; marca una rama que no se puede alcanzar. La asignación `const unreachable: never = payment` compila solo mientras se maneja cada alternativa. Agrega una tercera alternativa y omite su caso, y la asignación falla con TS2322. La comprobación es solo de compilación; no se ejecuta."
+        },
+        {
+          "en": "An ordinary union is not always a disjoint union. `type Amount = number | number` is just `number`. `type Row = { amount: number } | { amount: number }` has two alternatives with the same shape, so the union adds no information. A value of that type does not say which alternative it came from. A tag adds that information: each alternative has a different literal and a different payload. TypeScript still uses structural typing. A fresh object literal with an extra field is rejected by the excess-property check, but a value from JSON is not checked until code checks it.",
+          "es": "Una unión ordinaria no siempre es una unión disjunta. `type Amount = number | number` es solo `number`. `type Row = { amount: number } | { amount: number }` tiene dos alternativas con la misma forma, así que la unión no añade información. Un valor de ese tipo no dice de qué alternativa viene. Una etiqueta añade esa información: cada alternativa tiene un literal distinto y una carga útil distinta. TypeScript sigue usando tipado estructural. Un objeto literal nuevo con un campo extra se rechaza por la comprobación de propiedades en exceso, pero un valor de JSON no se comprueba hasta que el código lo comprueba."
+        },
+        {
+          "en": "The `never` check proves that the `switch` handles every tag in the declared union. It does not prove that an external value has a known tag. `parsePensionPayment` checks the runtime value. It reads `unknown`, checks the tag and the payload, and returns a typed alternative or throws. This is parse, do not validate: the parser returns the typed value, and the caller does not keep an unchecked object.",
+          "es": "La comprobación con `never` demuestra que el `switch` maneja cada etiqueta de la unión declarada. No demuestra que un valor externo tenga una etiqueta conocida. `parsePensionPayment` comprueba el valor en ejecución. Lee `unknown`, comprueba la etiqueta y la carga útil, y devuelve una alternativa tipada o lanza un error. Esto es analizar, no validar: el analizador devuelve el valor tipado, y quien llama no conserva un objeto sin comprobar."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "From requirement to type, step by step",
+        "es": "Del requisito al tipo, paso a paso"
+      },
+      "paragraphs": [
+        {
+          "en": "AMD-007 gives ten steps. This lesson applies them to the payment requirement. 1: the states are monthly and annual. 2: they are mutually exclusive, because one payment follows one schedule. 3: monthly needs an amount and a number of months; annual needs an amount and a year. 4: each state gets its own record. 5: the discriminant is `kind`, with `'monthly'` and `'annual'`.",
+          "es": "AMD-007 da diez pasos. Esta lección los aplica al requisito de pago. 1: los estados son mensual y anual. 2: son mutuamente excluyentes, porque un pago sigue un solo calendario. 3: el mensual necesita un importe y un número de meses; el anual necesita un importe y un año. 4: cada estado recibe su propio registro. 5: el discriminante es `kind`, con `'monthly'` y `'annual'`."
+        },
+        {
+          "en": "6: the complete type is `MonthlyPayment | AnnualPayment`. 7: valid values are `monthlyPayment(1200, 12)` and `annualPayment(14400, 2026)`. 8: invalid values include an unknown tag, a monthly value without `months`, and a fresh annual literal with `months`. 9: the compiler rejects each invalid value, and `never` rejects a missing case. 10: `describePayment`, `totalPaid` and `parsePensionPayment` consume the type, and eight new tests check them.",
+          "es": "6: el tipo completo es `MonthlyPayment | AnnualPayment`. 7: los valores válidos son `monthlyPayment(1200, 12)` y `annualPayment(14400, 2026)`. 8: los valores inválidos incluyen una etiqueta desconocida, un valor mensual sin `months` y un literal anual nuevo con `months`. 9: el compilador rechaza cada valor inválido, y `never` rechaza un caso ausente. 10: `describePayment`, `totalPaid` y `parsePensionPayment` consumen el tipo, y ocho pruebas nuevas los comprueban."
+        },
+        {
+          "en": "The paper and the compiler use different words for the same construction. The paper says `C`, `ιl`, `ιr` and `[il, ir]`; the code says `PensionPayment`, `monthlyPayment`, `annualPayment` and `describePayment`. The tag values are not forced by mathematics. A different program could use `'M'` and `'A'`, or `0` and `1`. The payload fields are also decisions: `months` and `year` are the information that each alternative needs. The tests are evidence for their inputs, not a proof for every external payment.",
+          "es": "El artículo y el compilador usan palabras distintas para la misma construcción. El artículo dice `C`, `ιl`, `ιr` e `[il, ir]`; el código dice `PensionPayment`, `monthlyPayment`, `annualPayment` y `describePayment`. La matemática no obliga a usar estos valores de etiqueta. Otro programa podría usar `'M'` y `'A'`, o `0` y `1`. Los campos de carga útil también son decisiones: `months` y `year` son la información que necesita cada alternativa. Las pruebas son evidencia para sus entradas, no una prueba para cada pago externo."
+        },
+        {
+          "en": "The tests cover both injections, both eliminator cases, both `totalPaid` cases, a valid parse and a rejected unknown tag. The parser accepts a known tag only when its payload has the right type. A tag does not validate an amount, a year or a business rule. Add those checks in the parser or in a later function, and test each one. The lesson 11.1 tests stay in the same file, so the command reports 15 tests: seven from 11.1 and eight new ones.",
+          "es": "Las pruebas cubren las dos inyecciones, los dos casos del eliminador, los dos casos de `totalPaid`, un análisis válido y una etiqueta desconocida rechazada. El analizador acepta una etiqueta conocida solo cuando su carga útil tiene el tipo correcto. Una etiqueta no valida un importe, un año ni una regla de negocio. Añade esas comprobaciones en el analizador o en una función posterior, y prueba cada una. Las pruebas de la lección 11.1 permanecen en el mismo archivo, así que el comando informa 15 pruebas: siete de la 11.1 y ocho nuevas."
+        },
+        {
+          "en": "M10 supplied products, and M10.2 added optional and readonly fields. M11.1 supplied the literal tag. This lesson supplies the sum: two injections, one eliminator and a universal property. M12 studies the initial and terminal objects, and M14 studies universal properties and isomorphisms in general. The sum is the second half of the type algebra that started with the product.",
+          "es": "La lección 10 aportó productos, y la 10.2 añadió campos opcionales y de solo lectura. La 11.1 aportó la etiqueta literal. Esta lección aporta la suma: dos inyecciones, un eliminador y una propiedad universal. La lección 12 estudia los objetos inicial y terminal, y la 14 estudia las propiedades universales y los isomorfismos en general. La suma es la segunda mitad del álgebra de tipos que empezó con el producto."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 11.1. Append the new types and functions to src/sums.ts, replace the import in src/type-checks.ts, and replace the import in test/sums.test.js. Then append the new checks and eight tests. Check the compile-only file, compile, then run 15 tests. The pension payments are fictional.",
+      "es": "Abre pension-lab de la lección 11.1. Agrega los tipos y las funciones nuevos a src/sums.ts, reemplaza el import de src/type-checks.ts y reemplaza el import de test/sums.test.js. Después agrega las comprobaciones nuevas y ocho pruebas. Comprueba el archivo de solo compilación, compila y ejecuta 15 pruebas. Los pagos de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 11.1.",
+          "es": "Entra en el proyecto de la lección 11.1."
+        }
+      },
+      {
+        "text": "\nexport type MonthlyPayment = {\n  readonly kind: 'monthly';\n  amount: number;\n  months: number;\n};\n\nexport type AnnualPayment = {\n  readonly kind: 'annual';\n  amount: number;\n  year: number;\n};\n\nexport type PensionPayment = MonthlyPayment | AnnualPayment;",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this part to src/sums.ts. Two records carry different literal tags.",
+          "es": "Agrega esta parte a src/sums.ts. Dos registros llevan etiquetas literales distintas."
+        }
+      },
+      {
+        "text": "\n\nexport function monthlyPayment(amount: number, months: number): PensionPayment {\n  return { kind: 'monthly', amount, months };\n}\n\nexport function annualPayment(amount: number, year: number): PensionPayment {\n  return { kind: 'annual', amount, year };\n}",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this part. The two functions are the injections.",
+          "es": "Agrega esta parte. Las dos funciones son las inyecciones."
+        }
+      },
+      {
+        "text": "\n\nfunction describeMonthly(payment: MonthlyPayment): string {\n  return `${payment.amount} each month for ${payment.months} months`;\n}\n\nfunction describeAnnual(payment: AnnualPayment): string {\n  return `${payment.amount} in ${payment.year}`;\n}",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this part. These are f and g: one function for each alternative.",
+          "es": "Agrega esta parte. Estas son f y g: una función por cada alternativa."
+        }
+      },
+      {
+        "text": "\n\nexport function describePayment(payment: PensionPayment): string {\n  switch (payment.kind) {\n    case 'monthly':\n      return describeMonthly(payment);\n    case 'annual':\n      return describeAnnual(payment);\n    default: {\n      const unreachable: never = payment;\n      return unreachable;\n    }\n  }\n}",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this part. The switch is the eliminator, and never checks the cases.",
+          "es": "Agrega esta parte. El switch es el eliminador, y never comprueba los casos."
+        }
+      },
+      {
+        "text": "\n\nexport function totalPaid(payment: PensionPayment): number {\n  return payment.kind === 'monthly'\n    ? payment.amount * payment.months\n    : payment.amount;\n}",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this part. The function reads the tag to choose the calculation.",
+          "es": "Agrega esta parte. La función lee la etiqueta para elegir el cálculo."
+        }
+      },
+      {
+        "text": "\n\nexport function parsePensionPayment(text: string): PensionPayment {\n  const value: unknown = JSON.parse(text);\n  if (typeof value !== 'object' || value === null) {\n    throw new Error('invalid payment');\n  }\n  const candidate = value as {\n    kind?: unknown;\n    amount?: unknown;\n    months?: unknown;\n    year?: unknown;\n  };",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this part. The parser reads unknown JSON and checks the object and the payload fields.",
+          "es": "Agrega esta parte. El analizador lee JSON desconocido y comprueba el objeto y los campos de carga útil."
+        }
+      },
+      {
+        "text": "\n  if (typeof candidate.amount !== 'number') {\n    throw new Error('invalid payment');\n  }\n  if (candidate.kind === 'monthly' && typeof candidate.months === 'number') {\n    return monthlyPayment(candidate.amount, candidate.months);\n  }",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this part. A known monthly tag needs a number of months.",
+          "es": "Agrega esta parte. Una etiqueta monthly conocida necesita un número de meses."
+        }
+      },
+      {
+        "text": "\n  if (candidate.kind === 'annual' && typeof candidate.year === 'number') {\n    return annualPayment(candidate.amount, candidate.year);\n  }\n  throw new Error('invalid payment');\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this last part. An annual tag needs a year; any other value is rejected.",
+          "es": "Agrega esta última parte. Una etiqueta annual necesita un año; cualquier otro valor se rechaza."
+        }
+      },
+      {
+        "text": "import {\n  annualPayment,\n  monthlyPayment,\n  type PensionState,\n  type PensionPayment,\n} from './sums.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Replace the first import in src/type-checks.ts with this block. It adds the two value imports and the PensionPayment type.",
+          "es": "Reemplaza el primer import de src/type-checks.ts por este bloque. Añade las dos importaciones de valor y el tipo PensionPayment."
+        }
+      },
+      {
+        "text": "\n\nconst monthly: PensionPayment = monthlyPayment(1200, 12);\nconst annual: PensionPayment = annualPayment(14400, 2026);",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this part at the end of src/type-checks.ts. The two values use the injections.",
+          "es": "Agrega esta parte al final de src/type-checks.ts. Los dos valores usan las inyecciones."
+        }
+      },
+      {
+        "text": "\n\n// @ts-expect-error an unknown tag is not a PensionPayment.\nconst unknownTag: PensionPayment = { kind: 'weekly', amount: 300 };\n\n// @ts-expect-error the monthly alternative needs months.\nconst missingMonths: PensionPayment = { kind: 'monthly', amount: 1200 };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this part. Both lines are expected compile failures.",
+          "es": "Agrega esta parte. Las dos líneas son fallos de compilación esperados."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error the annual alternative has no months field.\nconst wrongField: PensionPayment = { kind: 'annual', amount: 14400, months: 12 };",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this part. The annual record does not have months.",
+          "es": "Agrega esta parte. El registro anual no tiene months."
+        }
+      },
+      {
+        "text": "\n\nfunction missingCase(payment: PensionPayment): string {\n  switch (payment.kind) {\n    case 'monthly':\n      return 'monthly';\n    default:\n      // @ts-expect-error the annual alternative is not handled.\n      const unreachable: never = payment;\n      return unreachable;\n  }\n}\n\nvoid [monthly, annual, missingCase];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this last part. The missing annual case is an expected compile failure.",
+          "es": "Agrega esta última parte. El caso annual ausente es un fallo de compilación esperado."
+        }
+      },
+      {
+        "text": "import {\n  annualPayment,\n  defaultState,\n  describePayment,\n  describePensionState,\n  isPensionState,\n  monthlyPayment,\n  parsePensionPayment,\n  parsePensionState,\n  totalPaid,\n} from '../dist/sums.js';",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Replace the import block for ../dist/sums.js at the top of test/sums.test.js with this block. It adds the new functions.",
+          "es": "Reemplaza el bloque import de ../dist/sums.js al inicio de test/sums.test.js por este bloque. Añade las funciones nuevas."
+        }
+      },
+      {
+        "text": "\n\ntest('the monthly injection builds the monthly alternative', () => {\n  const payment = monthlyPayment(1200, 12);\n  assert.equal(payment.kind, 'monthly');\n  assert.equal(payment.amount, 1200);\n  assert.equal(payment.months, 12);\n});",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this part at the end of test/sums.test.js. The test covers the first injection.",
+          "es": "Agrega esta parte al final de test/sums.test.js. La prueba cubre la primera inyección."
+        }
+      },
+      {
+        "text": "\n\ntest('the annual injection builds the annual alternative', () => {\n  const payment = annualPayment(14400, 2026);\n  assert.equal(payment.kind, 'annual');\n  assert.equal(payment.amount, 14400);\n  assert.equal(payment.year, 2026);\n});\n\ntest('the eliminator matches the monthly alternative', () => {\n  assert.equal(describePayment(monthlyPayment(1200, 12)), '1200 each month for 12 months');\n});",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this part. The two tests cover the second injection and the first case.",
+          "es": "Agrega esta parte. Las dos pruebas cubren la segunda inyección y el primer caso."
+        }
+      },
+      {
+        "text": "\n\ntest('the eliminator matches the annual alternative', () => {\n  assert.equal(describePayment(annualPayment(14400, 2026)), '14400 in 2026');\n});\n\ntest('totalPaid multiplies a monthly payment', () => {\n  assert.equal(totalPaid(monthlyPayment(1200, 12)), 14400);\n});\n\ntest('totalPaid reads an annual payment', () => {\n  assert.equal(totalPaid(annualPayment(14400, 2026)), 14400);\n});",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this part. These tests cover the second case and both totals.",
+          "es": "Agrega esta parte. Estas pruebas cubren el segundo caso y los dos totales."
+        }
+      },
+      {
+        "text": "\n\ntest('the parser returns the monthly alternative', () => {\n  const payment = parsePensionPayment('{\"kind\":\"monthly\",\"amount\":1200,\"months\":12}');\n  assert.equal(payment.kind, 'monthly');\n  if (payment.kind === 'monthly') assert.equal(payment.months, 12);\n});",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this part. A valid monthly JSON text returns the monthly alternative.",
+          "es": "Agrega esta parte. Un texto JSON mensual válido devuelve la alternativa mensual."
+        }
+      },
+      {
+        "text": "\n\ntest('the parser rejects an unknown tag', () => {\n  assert.throws(\n    () => parsePensionPayment('{\"kind\":\"weekly\",\"amount\":300}'),\n    /invalid payment/,\n  );\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append this last part. An unknown tag throws before use.",
+          "es": "Agrega esta última parte. Una etiqueta desconocida lanza un error antes de usarla."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks both files and writes nothing. The nine // @ts-expect-error lines are expected errors; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los dos archivos y no escribe nada. Las nueve líneas // @ts-expect-error son errores esperados; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/sums.js and dist/type-checks.js. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/sums.js y dist/type-checks.js. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/sums.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 15 passing tests and exits with code 0. Seven tests come from lesson 11.1 and eight are new.",
+          "es": "Informa 15 pruebas aprobadas y termina con el código 0. Siete pruebas vienen de la lección 11.1 y ocho son nuevas."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The eight code steps from MonthlyPayment to the parser close make the new part of src/sums.ts. The next step replaces the import in src/type-checks.ts; the four steps after it append the new checks. The next step replaces the import in test/sums.test.js; the five steps after it append the new tests. Keep each file in order.",
+        "es": "Los ocho pasos de código desde MonthlyPayment hasta el cierre del analizador forman la parte nueva de src/sums.ts. El paso siguiente reemplaza el import de src/type-checks.ts; los cuatro pasos posteriores agregan las comprobaciones nuevas. El paso siguiente reemplaza el import de test/sums.test.js; los cinco pasos posteriores agregan las pruebas nuevas. Mantén cada archivo en orden."
+      },
+      {
+        "en": "The four new // @ts-expect-error lines are expected compile failures: an unknown tag, a missing months field, a months field on the annual record, and a missing annual case. tsc fails if one of these errors disappears.",
+        "es": "Las cuatro líneas nuevas // @ts-expect-error son fallos de compilación esperados: una etiqueta desconocida, un campo months ausente, un campo months en el registro anual y un caso anual ausente. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test file imports dist/sums.js once, with every function that it uses. Run npx tsc after each change to src/sums.ts, or the tests check an old build.",
+        "es": "El archivo de prueba importa dist/sums.js una vez, con cada función que usa. Ejecuta npx tsc después de cada cambio en src/sums.ts, o las pruebas comprueban una compilación antigua."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. Fifteen tests pass: seven from lesson 11.1 and eight new. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. Quince pruebas pasan: siete de la lección 11.1 y ocho nuevas. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The pension payments and dates are fictional teaching conventions. The type is erased at runtime; the tag property remains, but no runtime check comes from the type. parsePensionPayment validates the JSON text and the payload types, not the business rules.",
+        "es": "Los pagos de pensión y las fechas son convenciones ficticias de enseñanza. El tipo se borra en ejecución; la propiedad de etiqueta permanece, pero ningún control en ejecución viene del tipo. parsePensionPayment valida el texto JSON y los tipos de la carga útil, no las reglas de negocio."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M11.L2.P1",
+      "question": {
+        "en": "For sets A = { 'monthly', 'annual' } and B = { 'one-off' }, what is |A + B|? Name the two injections and state what the eliminator does for maps f: A → D and g: B → D.",
+        "es": "Para los conjuntos A = { 'monthly', 'annual' } y B = { 'one-off' }, ¿cuánto vale |A + B|? Nombra las dos inyecciones y di qué hace el eliminador para los mapas f: A → D y g: B → D."
+      },
+      "answer": {
+        "en": "|A + B| = 2 + 1 = 3. The injections are ιl: A → A + B and ιr: B → A + B; each tags its side. For f and g, the eliminator is the unique map [f, g]: A + B → D with [f, g] ∘ ιl = f and [f, g] ∘ ιr = g.",
+        "es": "|A + B| = 2 + 1 = 3. Las inyecciones son ιl: A → A + B e ιr: B → A + B; cada una etiqueta su lado. Para f y g, el eliminador es el único mapa [f, g]: A + B → D con [f, g] ∘ ιl = f y [f, g] ∘ ιr = g."
+      }
+    },
+    {
+      "id": "M11.L2.P2",
+      "question": {
+        "en": "Why is `{ amount: number } | { amount: number }` not a discriminated union? What does a literal tag add, and what does the tag not prove at runtime?",
+        "es": "¿Por qué `{ amount: number } | { amount: number }` no es una unión discriminada? ¿Qué añade una etiqueta literal y qué no demuestra la etiqueta en ejecución?"
+      },
+      "answer": {
+        "en": "The two alternatives have the same shape, so the union adds no information and no value says which side it came from. A literal tag gives each alternative a different kind value and a different payload, so switch can narrow. The tag does not validate external data; the parser must check the runtime value.",
+        "es": "Las dos alternativas tienen la misma forma, así que la unión no añade información y ningún valor dice de qué lado viene. Una etiqueta literal da a cada alternativa un valor kind distinto y una carga útil distinta, así que switch puede estrechar. La etiqueta no valida datos externos; el analizador debe comprobar el valor en ejecución."
+      }
+    },
+    {
+      "id": "M11.L2.P3",
+      "question": {
+        "en": "Write `PensionPayment` with a monthly alternative (`kind: 'monthly'`, `amount`, `months`) and an annual alternative (`kind: 'annual'`, `amount`, `year`). Write one valid monthly value with `monthlyPayment`, one invalid value with an unknown tag, and a `switch` that handles both tags with a `never` default. What does the `never` check prove, and what does it not prove?",
+        "es": "Escribe `PensionPayment` con una alternativa mensual (`kind: 'monthly'`, `amount`, `months`) y una anual (`kind: 'annual'`, `amount`, `year`). Escribe un valor mensual válido con `monthlyPayment`, un valor inválido con una etiqueta desconocida y un `switch` que maneje las dos etiquetas con un `default` de tipo `never`. ¿Qué demuestra la comprobación con `never` y qué no demuestra?"
+      },
+      "answer": {
+        "en": "`type PensionPayment = { readonly kind: 'monthly'; amount: number; months: number } | { readonly kind: 'annual'; amount: number; year: number };` `const valid = monthlyPayment(1200, 12);` `const invalid: PensionPayment = { kind: 'weekly', amount: 300 };` fails with TS2322. The switch: `case 'monthly': return payment.months; case 'annual': return payment.year; default: { const unreachable: never = payment; return unreachable; }`. The `never` check proves that every tag in the declared union has a case. It does not prove that a runtime value has a known tag or a valid payload; the parser checks that.",
+        "es": "`type PensionPayment = { readonly kind: 'monthly'; amount: number; months: number } | { readonly kind: 'annual'; amount: number; year: number };` `const valid = monthlyPayment(1200, 12);` `const invalid: PensionPayment = { kind: 'weekly', amount: 300 };` falla con TS2322. El switch: `case 'monthly': return payment.months; case 'annual': return payment.year; default: { const unreachable: never = payment; return unreachable; }`. La comprobación con `never` demuestra que cada etiqueta de la unión declarada tiene un caso. No demuestra que un valor en ejecución tenga una etiqueta conocida o una carga útil válida; el analizador lo comprueba."
+      }
+    }
+  ]
+}

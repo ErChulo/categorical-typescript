@@ -1052,6 +1052,91 @@
         "apps/web/src/content/lessons/m10.l2.json"
       ],
       "disposition": "Separate-agent reviews on 2026-12-13 found 8 defects: an unknown feature id in both lessons, an overbroad extra-field claim, a missing plan, one Spanish question, a JSON.parse comment, an explicit-undefined test gap and two Spanish word fixes. All were fixed; the recheck passed. Six tests passed."
+    },
+    {
+      "contentId": "M11.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Literal types and tags",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M10.L2"
+      ],
+      "sourceRefs": [
+        "SRC-TS-LITERAL-TYPES",
+        "SRC-TS-SATISFIES"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "npx tsc --noEmit; npx tsc; node --test test/sums.test.js (7 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without the directives: TS2322 twice, TS2820, TS2353, TS2540; the fixture exits 0 with them"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m11.l1.json"
+      ],
+      "disposition": "One separate-agent audit on 2026-12-13 found and fixed a false annotation sentence, a premature switch claim, the M10.1/M10.2 attribution and a mixed 11.2 check. Post-fix tsc --noEmit 0 and seven tests pass. Agent review, not human; no Spanish certification."
+    },
+    {
+      "contentId": "M11.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Coproducts and discriminated unions",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M11.L1"
+      ],
+      "sourceRefs": [
+        "SRC-CT4P-COPRODUCTS",
+        "SRC-TS-NARROWING",
+        "SRC-TS-LITERAL-TYPES"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "npx tsc --noEmit; npx tsc; node --test test/sums.test.js (15 pass: 7 from 11.1, 8 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without the four new directives: TS2322 (unknown tag), TS2322 (missing months), TS2353 (months on annual), TS2322 (never)"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m11.l2.json"
+      ],
+      "disposition": "One separate-agent audit on 2026-12-13 fixed a missing never definition, an unnamed iota, a misleading adaptation note, a missing union-bar restatement, a redundant switch fixture and stale acceptance rows. Post-fix tsc --noEmit 0; 15 tests pass. Agent review, not human."
     }
   ]
 }
