@@ -1,6 +1,6 @@
 # OI-049 module block plan
 
-Status: plan, 2026-12-12; M09, M10 and M11 sections added 2026-12-13. This file chooses the next
+Status: plan, 2026-12-12; M09, M10, M11 and M12 sections added 2026-12-13. This file chooses the next
 modules and the work each one needs before its first lesson. It is not lesson content and it does
 not claim a review.
 
@@ -603,7 +603,235 @@ source cards. The three new records add two TypeScript source records, one arXiv
 snapshots; the existing category PDF is reused. Snapshot files rise from 66 to 68, source snapshots
 from 55 to 57, TypeScript records from 11 to 13 and arXiv records from 1 to 2.
 
-## 9. Work order
+## 9. M12: Initial and terminal objects
+
+Phase D, baseline topic 16. Two lessons.
+
+Status 2026-12-13: plan only. No M12 lesson, source record or curriculum lesson entry exists yet.
+This section fixes the lesson split, the source records and the work before lesson 12.1. It is not a
+review. The module summary already says "Unit as terminal, never as initial, and the difference
+between a type and a runtime event."
+
+| Lesson | Title | Concept |
+|---|---|---|
+| M12.L1 | Initial and terminal objects | `C-INITIAL-TERMINAL` |
+| M12.L2 | Never, void and unit | `C-NEVER-UNIT` |
+
+Module prerequisite: M11. Concept prerequisite: `C-LITERAL-TAGS`, reviewed in M11.L1. M12.L1 needs
+M11.L1, and M12.L2 needs M12.L1. `C-INITIAL-TERMINAL` is assessed with `M12.L1.P3`;
+`C-NEVER-UNIT` is assessed with `M12.L2.P3`.
+
+The shared preflight in section 2 applies to both lessons.
+
+### Concept order
+
+The registry already lists the two concepts in teaching order:
+`C-INITIAL-TERMINAL` needs `C-LITERAL-TAGS`, and `C-NEVER-UNIT` needs `C-INITIAL-TERMINAL`. No
+registry edit is needed. Run the registry check before the first lesson.
+
+### Access before a learner can take M12
+
+The chapter route unlocks a module only when M11 is PASSED. M05 to M07 have no content, M08.L2 is
+missing, and no module can pass in the browser until an assessment path exists (OI-026). Until
+then, review both lessons through `/en/preview/M12.L1`, `/es/preview/M12.L1`,
+`/en/preview/M12.L2` and `/es/preview/M12.L2`. The chapter route stays locked. This does not block
+writing the lessons.
+
+### What each lesson teaches
+
+M12.L1:
+
+- an initial object `0`: exactly one map from it to every object; in Set, the empty set, and the
+  empty function is the only map from it;
+- a terminal object `1`: exactly one map from every object to it; in Set, any singleton, and the
+  constant map is the only map to it; all initial objects are isomorphic, and all terminal objects
+  are isomorphic;
+- the finite cardinalities: `|0| = 0`, `|1| = 1`, `|0 → A| = 1`, `|A → 1| = 1`, `|A → 0| = 0`
+  when `A` has a value, and `|1 → A| = |A|`; a finite literal union such as
+  `'monthly' | 'annual'` has two values, so it is neither `0` nor `1`, which connects the
+  cardinalities to M11.L1;
+- the type-algebra identities `A × 1 ≅ A` and `A + 0 ≅ A`, using the product from M10 and the sum
+  from M11;
+- TypeScript: `never` is the empty type and the bottom type, `undefined` is a one-value type under
+  `strictNullChecks`, and a course `type Unit = undefined` names the terminal type;
+  `absurd<T>(_value: never): T` is an empty function, and `toUnit<A>(_value: A): Unit` is the
+  constant function;
+- the mathematical property and the TypeScript representation stay separate: the compiler checks
+  assignability, not that there is exactly one function; functions are compared by their results,
+  and `any` is excluded from the model;
+- a fictional pension example with an impossible pension state (a `never` value) and a fixed
+  acknowledgement (a `Unit` value), without introducing `Option`.
+
+M12.L2:
+
+- `never` has no values, is assignable to every type, and no type other than `never` is assignable
+  to it; `T | never` is `T`; a function with return type `never` must not return normally: it
+  throws, loops, or returns another `never` expression;
+- `void` is a return-type marker for a function that returns no useful value; a function that
+  reaches its end without a `return` produces `undefined` at runtime; `void` and `undefined` are
+  different types; a literal function annotated `(): void` must not return a value, while a
+  contextual `() => void` callback may return a value that is ignored;
+- a unit type has exactly one value; `undefined` and `null` are one-value types under
+  `strictNullChecks`, and they are distinct; under `strictNullChecks` both are assignable to `any`
+  and `unknown`, and `undefined` is also assignable to `void`; without `strictNullChecks` both are
+  assignable to almost every type, but not to `never`, so the compiler does not model the
+  null/undefined distinction;
+- `undefined` as unit is a representation choice: a missing property also reads as `undefined`, so
+  the type alone does not say why; a tag, or the Option type in M38, keeps absence and unit apart;
+- a type is not a runtime event: `never` has no runtime value, `void` is erased, and `undefined`
+  and `null` are values; a `never` check is compile-time, and a missing JSON property or a function
+  without `return` produces `undefined` at runtime;
+- a fictional payment failure and acknowledgement, extending `pension-lab` from M11.
+
+Both lessons use `pension-lab` from M11. The delta is `src/units.ts` and `test/units.test.js`; the
+tests import the emitted files, as lesson 11.2 does. No new package and no new dependency.
+
+### Sources to retrieve
+
+| Record | Page and section | Claim |
+|---|---|---|
+| `SRC-CT4P-INITIAL` | Ahrens and Wullaert, *Category Theory for Programming*, arXiv:2209.01259v2, section 5.1 "Initial Objects" | An object is initial when there is exactly one morphism from it to every object. |
+| `SRC-CT4P-TERMINAL` | Same paper, section 5.2 "Terminal Objects" | An object is terminal when there is exactly one morphism to it from every object. |
+| `SRC-TS-NEVER` | TypeScript 2.0 release notes, "The never type" | `never` is the type of values that never occur; it is assignable to every type, and no other type is assignable to it. |
+| `SRC-TS-NULL-UNDEFINED` | TypeScript 2.0 release notes, "Null- and undefined-aware types" | `null` and `undefined` are special types with those values; under `strictNullChecks` they are distinct and not assignable to other types, except that both are assignable to `any` and `unknown`, and `undefined` is also assignable to `void`. |
+| `SRC-TS-VOID` | TypeScript Handbook, "More on Functions", section "void" | `void` is the return type of a function that does not return a value; a function with no return produces `undefined` in JavaScript, but `void` and `undefined` are not the same type. |
+| `SRC-MDN-UNDEFINED` | MDN, `undefined`, section "Description" | `undefined` is a primitive value; an unassigned variable and a function that returns no value produce it. |
+
+Four records are new before lesson 12.1: the two category-theory records and the two TypeScript 2.0
+records. They stay unused until lesson 12.1 cites them, so `check:counts` reports them as unused
+and the counts block as stale until that lesson lands. Two more join lesson 12.2: the `void`
+record and the MDN `undefined` record, with the same rule. Run `npm run report:counts` after each
+lesson to refresh the block.
+
+Store these bytes unchanged and record their hashes:
+
+- `sources/snapshots/ct4p-products.pdf` already holds sections 5.1 and 5.2; reuse it and its hash.
+- `sources/snapshots/typescript-2-0-release-notes.html` from
+  `https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html`;
+- `sources/snapshots/typescript-functions.html` from
+  `https://www.typescriptlang.org/docs/handbook/2/functions.html`;
+- `sources/snapshots/mdn-undefined.html` from
+  `https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined`.
+
+No new licence is needed. The TypeScript pages reuse `CC-BY-4.0-TS`; the MDN page reuses
+`CC-BY-SA-2.5`; the PDF reuses `CC-BY-SA-4.0`.
+
+Use the shared fields in section 2, with these fixed values:
+
+- `SRC-CT4P-INITIAL`: arXiv, version `arXiv:2209.01259v2, 2026-03-05`, URL
+  `https://arxiv.org/pdf/2209.01259`, retrieved `2026-12-13`, `via` `official-site`, method that
+  reuses the stored PDF unchanged, attribution from `SRC-CT4P-PRODUCTS`, concepts `initial-object`
+  and `universal-property`, section `5.1 Initial Objects`, anchor `S5.1`, excerpt "We say that an
+  object of a category C is initial if it has a unique morphism to any object in the category:";
+- `SRC-CT4P-TERMINAL`: same fields, section `5.2 Terminal Objects`, anchor `S5.2`, concepts
+  `terminal-object` and `universal-property`, excerpt "Let C be a category. An object B ∈ C0 is
+  terminal (or final) if there is exactly one morphism to B from any object A ∈ C0.";
+- `SRC-TS-NEVER`: Microsoft, title `TypeScript 2.0`, version `TypeScript 2.0 release notes`, URL
+  `https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#the-never-type`,
+  section `The never type`, anchor `the-never-type`, snapshot
+  `sources/snapshots/typescript-2-0-release-notes.html`, retrieved `2026-12-13`, `via`
+  `official-site`, method `curl -L --compressed; the HTML response is stored unchanged`, concepts
+  `never` and `bottom-type`, excerpt "The `never` type represents the type of values that never
+  occur.", licence `CC-BY-4.0-TS`, and the Microsoft attribution already used by
+  `SRC-TS-LITERAL-TYPES`;
+- `SRC-TS-NULL-UNDEFINED`: same page, section `Null- and undefined-aware types`, anchor
+  `null--and-undefined-aware-types`, concepts `null`, `undefined` and `strict-null-checks`,
+  excerpt "TypeScript has two special types, Null and Undefined, that have the values `null` and
+  `undefined` respectively.";
+- `SRC-TS-VOID`: Microsoft, title `More on Functions`, version `TypeScript 7.0.2 documentation`,
+  URL `https://www.typescriptlang.org/docs/handbook/2/functions.html#void`, section `void`, anchor
+  `void`, snapshot `sources/snapshots/typescript-functions.html`, retrieved `2026-12-13`, `via`
+  `official-site`, same method and attribution, concepts `void` and `return-type`, excerpt "`void`
+  represents the return value of functions which don't return a value.";
+- `SRC-MDN-UNDEFINED`: Mozilla, title `undefined`, version `MDN Web Docs, retrieved 2026-12-13`,
+  URL `https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined`,
+  section `Description`, anchor `Description`, snapshot `sources/snapshots/mdn-undefined.html`,
+  retrieved `2026-12-13`, `via` `official-site`, same method, concepts `undefined` and
+  `runtime-value`, licence `CC-BY-SA-2.5`, attribution from `SRC-MDN-JSON-PARSE`, excerpt "A
+  variable that has not been assigned a value is of type `undefined`."
+
+Use the first sentence of each section as the excerpt and set `revision` to `null`. The two
+TypeScript 2.0 records share one snapshot and one document group. TypeScript 2.0 predates
+`unknown`, and its text says `null` and `undefined` are assignable only to themselves and `any`.
+Under the pinned TypeScript 7.0.2 both are also assignable to `unknown`, and in non-strict mode
+they are assignable to almost every type but not to `never`. The record's claim and the lesson
+state the current rule; they do not copy the 2016 absolute. This is an adaptation, not a quotation.
+
+### Verification before the text
+
+Build the examples in a scratch `pension-lab` from M11 and record the exact output:
+
+- `npx tsc --noEmit` with the M03 `tsconfig.json` and a compile-only fixture: `never` assigns to
+  `string` and `number`, `// @ts-expect-error` rejects a string assigned to `never`, `undefined`
+  assigns to a `Unit` alias and to `void`, `null` does not assign to `undefined`, and a literal
+  `(): void` function that returns a number is an error while a contextual `() => void` callback
+  that returns a number is accepted;
+- `npx tsc`, then `node --test test/units.test.js`;
+- at least eight runtime tests: `toUnit` returns `undefined` for a value, `absurd` throws,
+  `noReturn` returns `undefined`, `null` and `undefined` stay distinct, a missing JSON property
+  reads as `undefined`, a payment failure throws, an acknowledgement returns `undefined`, and a
+  `void` logger returns `undefined`;
+- every source locator and hash through `npm run validate:provenance` after the records are added.
+
+Every code block must compile under TypeScript 7.0.2. The pension payment is fictional and
+labelled (R-A03). Do not claim a browser type check: the page has no TypeScript compiler (OI-035).
+
+### Before lesson 12.1
+
+1. Confirm the concept registry: `C-INITIAL-TERMINAL` and `C-NEVER-UNIT` are planned for M12 with
+   the prerequisites above. No edit is expected; run the registry tests.
+2. Add `M12.L1` and `M12.L2` to `curriculum.ts` with `authored: false`. The curriculum page then
+   counts two lessons and none written, and the module page names both as planned. The authored
+   list in `curriculum.test.ts` does not change until a lesson file exists.
+3. Add `SRC-CT4P-INITIAL`, `SRC-CT4P-TERMINAL`, `SRC-TS-NEVER` and `SRC-TS-NULL-UNDEFINED` with
+   their snapshots and hashes; run provenance. Do not add the `void` or MDN records yet; they
+   belong to 12.2.
+4. Add `src/units.ts` and `test/units.test.js`, and extend `src/type-checks.ts`, in the scratch
+   `pension-lab`; run the compile-only and runtime checks above, then record the exact output and
+   the version pins.
+5. Write `m12.l1.json` in both languages, set `M12.L1` to `authored: true`, add its four source
+   refs and its editorial row, and run the four checks plus `check:bank` and `check:counts`.
+6. Before 12.2, add `SRC-TS-VOID` and `SRC-MDN-UNDEFINED`, extend `src/units.ts` and
+   `test/units.test.js`, then write 12.2 with its four source refs. The suite gains a bilingual
+   M12.L2 preview test.
+
+### Assessment and review
+
+- Three objectives per lesson, and three practice items per lesson.
+- One practice item per concept is the assessment: `C-INITIAL-TERMINAL` in M12.L1.P3 and
+  `C-NEVER-UNIT` in M12.L2.P3. M12.L2.P3 asks the learner to classify `0`, `1`, `null`,
+  `undefined`, `void` and `never`.
+- No exercise is planned. The chapter route is locked, and the preview route cannot show the
+  interactive editor, so the practice items carry the assessed work.
+- Review both languages with separate agents, fix every material defect, then recheck. The
+  reviewers are agents, not people, and share this conversation.
+- Add editorial rows and set them to `reviewed` only after the reviews pass.
+- M12.L1 and M12.L2 are planned to supply the distinct explanations for `0`, `1`, `null`,
+  `undefined`, `void` and `never` that G27.05 asks for. G27.06 and G28.14 gain the 0 and 1
+  cardinalities and the identities `A × 1 ≅ A` and `A + 0 ≅ A`, but they stay PARTIAL: general
+  isomorphisms are M14, and the dimension algebra is M22.
+- G27.13 gains another universal-property example but stays PARTIAL until M14. G27.14 gains the
+  `strictNullChecks`, no-`any` and compile-time versus runtime assumptions but stays PARTIAL: no
+  lesson collects every assumption in one place.
+- M12 does not introduce `Option` or `Result`. The registry has no Option concept for M12, and
+  M38 owns G26.06, G27.09 and G27.10.
+- Add a bilingual M12.L2 preview test, like the M10.L2 and M11.L2 tests.
+- Update `curriculum.ts` with the two lesson entries, `curriculum.test.ts`, the coverage table,
+  README, provenance, the counts block, the acceptance-gate evidence, OI-049 and the editorial
+  audit.
+- Update the hand-copied counts: `sources.test.ts` (67 records and 45 document groups),
+  `countsBlock.test.ts`, the 77-card count in `tests/e2e/smoke.spec.ts`, and the 33-test count in
+  the browser-test documents.
+
+After both lessons, expect 67 sources, 10 licences, 84 references, 18 lessons, 30 reviewed
+inventory rows, 23 reviewed and 68 planned concepts, 34 modules without content, 45 document
+groups and 77 source cards. The six new records add three TypeScript records, one MDN record and
+two arXiv records; three new snapshots are stored and the existing category PDF is reused.
+Snapshot files rise from 68 to 71, source snapshots from 57 to 60, TypeScript records from 13 to
+16, MDN records from 2 to 3 and arXiv records from 2 to 4. The browser suite rises from 32 to 33
+tests (14 smoke and 19 responsive).
+
+## 10. Work order
 
 1. M02 sources and licences. Done 2026-12-12: the records and the licence records, hashes
    checked.
@@ -644,8 +872,11 @@ the licence evidence files. Separate-agent reviews passed after the fixes.
     narrowing and literal-types records, the ten-step derivation, the `never` check and eight new
     runtime tests. A separate-agent audit ran; every material defect is fixed and the post-fix
     checks pass.
+14. Plan M12. Planned 2026-12-13: section 9 gives two lessons, six new source records, the staged
+    pre-work before lesson 12.1 and a bilingual M12.L2 browser test. No M12 lesson text or source
+    record is added by this plan.
 
-## 10. Done when
+## 11. Done when
 
 A module is done for this block when:
 
@@ -659,14 +890,15 @@ A module is done for this block when:
 
 A green build alone is not done. It proves the schema, not the teaching.
 
-## 11. Limits
+## 12. Limits
 
 - No human editor has reviewed the lessons. The record says so.
 - No browser compiler exists (OI-035), so TypeScript checks run on Node, not in the page.
 - The npm documentation is at 11.21.3; the environment pins 11.19.1.
 - A source record with no lesson reference is not content. Every M02 record now has a lesson
   reference.
-- M09 and M10 are written. Both modules have two lessons in both languages with three practice
-  items each and cited records; all four editorial rows are reviewed. M11 lessons 11.1 and 11.2 are
-  written. The chapter route stays locked until M05 to M08 have content and the assessment path
-  exists; the preview routes can show the written lessons. M12 is next after M11.
+- M09, M10 and M11 are written. Each module has two lessons in both languages with three
+  practice items each and cited records; all six editorial rows are reviewed. M12 is planned in
+  section 9 and has no lesson text. The chapter route stays locked until M05 to M08 have content
+  and the assessment path exists; the preview routes can show the written lessons. M13 is next
+  after M12.
