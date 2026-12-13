@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 50 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(50);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(50);
+  it('holds the 54 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(54);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(54);
   });
 
   it('resolves every licence id', () => {
@@ -54,7 +54,9 @@ describe('sources panel data', () => {
       ['git-status', 'Git manual (git-scm.com), retrieved 2026-12-12'],
       ['git-add', 'Git manual (git-scm.com), retrieved 2026-12-12'],
       ['Assert', 'Node.js v26.15.0 documentation'],
+      ['Narrowing', 'TypeScript 7.0.2 documentation'],
+      ['forall x: Calgary', 'Fall 2025 (2026-10-22 bb86fe9)'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(50);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(54);
   });
 });

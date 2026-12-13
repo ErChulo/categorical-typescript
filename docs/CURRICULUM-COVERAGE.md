@@ -107,7 +107,7 @@ All 85 baseline IDs are assigned. None are dropped.
 | M06 | Values, types, sets | C | 08 | stub |
 | M07 | Morphisms | C | 09 | stub |
 | M08 | Identity and composition | C | 10, 11 | authored (lesson 8.1) |
-| M09 | Logic and predicates | C | 12, 13 | stub |
+| M09 | Logic and predicates | C | 12, 13 | authored (lessons 9.1 and 9.2) |
 | M10 | Products | D | 14 | stub |
 | M11 | Sums | D | 15, 23 | stub |
 | M12 | Initial and terminal objects | D | 16 | stub |
@@ -204,7 +204,7 @@ Every exercise and test cell is empty, so G24.02 is not met: the matrix is a pla
 |---|---|---|---|---|---|---|---|
 | 1 | Directed graphs and typed arrows | Dependencies, inputs, outputs, function signatures | M01 informal, M07 typed arrows | 1.1 (rewrite), M07 | none | none | 1.1 authored without a diagram; M07 stub |
 | 2 | Paths, identity and composition diagrams | Pipelines, identity functions, associativity | M08 | M08 | none | none | stub |
-| 3 | Predicate trees, decision diagrams, tables | Boolean expressions, guards, branching, exhaustive cases | M09 | M09 | none | none | stub |
+| 3 | Predicate trees, decision diagrams, tables | Boolean expressions, guards, branching, exhaustive cases | M09 | M09 | none | none | 9.1 and 9.2 authored without a visual |
 | 4 | Product and projection diagrams | Records, tuples, projections, pairing | M10 | M10 | none | none | stub |
 | 5 | Coproduct and injection diagrams | Discriminated unions, injections, exhaustive elimination | M11 | M11 | none | none | stub |
 | 6 | Commutative diagrams | Equality of parallel composites, reconciliation | M08 informal, M34 formal | M08, M34 | none | none | stub |

@@ -745,6 +745,61 @@ share this conversation, so the review is not human or blind. No Spanish certifi
 The four checks passed after the review fixes: typecheck 0; test 0 (450 core, 69 web);
 validate:content 0 (22 editorial rows, 22 reviewed); build 0 (50 sources, 60 references).
 
+## M09.L1 review (2026-12-13)
+
+Two separate agents reviewed lesson 9.1: one for English and technical accuracy, one for Spanish
+and bilingual parity. Both used `skills/categorical-pedagogy/SKILL.md` v1.0 and its
+`references/editorial-checklist.md`, the lesson objectives and sourceRefs, and a fresh command run.
+The first round found three material defects: IC14 named `example.notes` instead of
+`example.steps`; a note said four test-file fragments when there are five; and a sentence about a
+wrong `||` rule claimed a recorded test failure. All were fixed. A third separate agent rechecked
+the fixes and found one more material defect: practice 3 used `p = false, q = false`, which does
+not disprove `!(p || q) = !p || !q`. The counterexample is `p = true, q = false`; the answer was
+fixed. The final recheck passed both languages and the technical claims.
+
+`tsc --noEmit` with the pinned compiler exited 0, and `tsc` then `node --test` produced six passing
+tests; the wrong De Morgan test failed with `true !== false`. A Node command printed the rows for
+`&&`, `||` and `!` and reported true for both De Morgan pairs on all rows. At the L1 review, the four checks passed:
+typecheck 0; test 0 (450 core, 69 web); validate:content 0 (23 editorial rows, 23 reviewed);
+build 0 (54 sources, 64 references). The inventory row is `reviewed` with
+`reviewerType: "separate-agent"`, three passing review fields and three checks. The reviewers are
+agents, not people, and they share this conversation, so the review is not human or blind. No
+Spanish certification is claimed.
+
+The lesson preview opened in both languages on 2026-12-13. The top, worked example, practice and
+sources rendered; the third Spanish answer expanded to `p = true, q = false`; no page error
+appeared; `scrollWidth` minus `innerWidth` was -10 in each language. The Playwright smoke suite was
+not run during the L1 review. The later 30-test suite on 2026-12-13 covers the M09.L2 preview;
+the L1 preview browsing stays manual.
+
+## M09.L2 review (2026-12-13)
+
+Two separate agents reviewed lesson 9.2: one for English and technical accuracy, one for Spanish
+and bilingual parity. Both used the skill and the editorial checklist. The English review found six
+defects: the predicate input type was described as the quantifier domain; the text named `all` and
+`any` instead of the defined `allMeetRule` and `anyMeetRule`; and three IC evidence paths named text
+that was not there. The Spanish review found six: a typo, an unclear assertion, two imprecise
+runtime terms and three ambiguous assessment sentences. All were fixed in both languages. A third
+separate agent rechecked the fixes and passed.
+
+The exact 15-step example was extracted and run in a scratch project with the lesson 9.1 logic:
+`tsc --noEmit` exited 0, `tsc` then `node --test test/predicates.test.js` produced seven passing
+tests, the longest step is 342 characters, and the source references resolve. At the L2 review, the
+four checks passed: typecheck 0; test 0 (450 core, 69 web); validate:content 0 (24 editorial rows,
+24 reviewed); build 0 (54 sources, 66 references). Provenance: 54 sources, 12 lessons, 66
+references, 0 unused. The preview rendered in both languages; the Spanish practice answer opened
+correctly, no page error appeared, and `scrollWidth` minus `innerWidth` was -10 in each language.
+The full Playwright suite was run on 2026-12-13 after the missing Chromium system libraries were
+extracted into a temporary directory: all 30 Chromium tests passed, including a new English and
+Spanish M09.L2 preview test and the M09.L2 route in the 10-route responsive matrix.
+
+A later final audit found one factual conflict: the empty-array result was described as a standard
+empty first-order domain, but the book requires a non-empty domain. The lesson now calls the empty
+array a TypeScript loop boundary, P2 asks for the distinction, and the quantifier reference names
+the non-empty domain. The exact code was recompiled and the seven tests pass; the content checks
+were rerun. A separate final semantic recheck then passed the corrected boundary text, the
+bilingual meaning and the reuse of `canRetire`. No Spanish certification is claimed.
+
 ## Open
 
 - The modules outside the authored set have no content and no editorial row: OI-049.

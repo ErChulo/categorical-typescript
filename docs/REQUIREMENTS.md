@@ -34,7 +34,7 @@ names a count only when the number is part of the criterion, such as the 1,025 e
 |---|---|---|---|
 | R-B01 | 85 baseline modules covered, crosswalk maintained | §4 | MET: `docs/CURRICULUM-COVERAGE.md` maps 01-85 |
 | R-B02 | Prerequisite graph: unique IDs, acyclic, no missing edges | §4, §13 G04 | MET: checked by `validateCurriculum` and a test |
-| R-B03 | Chapter template: ID, prerequisites, concepts, objectives, theory, diagram, math-to-code, worked example, laboratory, exercises, rubric, error review, glossary | §2 | PARTIAL: template documented; lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3, 4.1, 4.2 and 8.1 use the schema, but diagrams, math-to-code steps and rubrics are missing |
+| R-B03 | Chapter template: ID, prerequisites, concepts, objectives, theory, diagram, math-to-code, worked example, laboratory, exercises, rubric, error review, glossary | §2 | PARTIAL: template documented; lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3, 4.1, 4.2, 8.1, 9.1 and 9.2 use the schema, but diagrams, math-to-code steps and rubrics are missing |
 | R-B04 | Exercise progression recognition to synthesis, 3 retry variants | §2 | PARTIAL: the engine allows exactly 3 variants and refuses a reuse; no exercise bank has the variants yet |
 | R-B05 | No new concept assessed before it is taught | §2, §13 G04 | PARTIAL: graph check only, editorial review pending |
 | R-B06 | Seven applied domains, pension priority | §3 | PARTIAL: modules assigned, content pending |
@@ -132,7 +132,7 @@ Source: `docs/amendments/AMD-002.md`. AMD-003 changes how G22.03 and G22.04 are 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
 | R-J01 | Official TypeScript material retrieved and inspected during development, with acquisition evidence | §2, G22.01 | NOT STARTED |
-| R-J02 | Ancillary topics use the listed official sources; mathematics and domains use primary literature | §2 | PARTIAL: the shell lessons cite the GNU Bash and Coreutils manuals; module 02 has Node.js and npm records that lessons 2.1 and 2.2 cite; module 03 has TypeScript and Node.js records that lessons 3.1 to 3.3 cite; module 04 has TypeScript, Node.js and Git records that lessons 4.1 and 4.2 cite; no mathematics or domain source is recorded yet |
+| R-J02 | Ancillary topics use the listed official sources; mathematics and domains use primary literature | §2 | PARTIAL: the shell lessons cite the GNU Bash and Coreutils manuals; module 02 has Node.js and npm records that lessons 2.1 and 2.2 cite; module 03 has TypeScript and Node.js records that lessons 3.1 to 3.3 cite; module 04 has TypeScript, Node.js and Git records that lessons 4.1 and 4.2 cite; module 09 has forall x: Calgary and TypeScript records that lessons 9.1 and 9.2 cite |
 | R-J03 | Versioned source manifest: source ID, publisher, title, URL, section, date, version, revision, SHA-256, method, licence, anchors and supported concepts | §3, G22.02 | MET: `sources/manifest.json` holds every field for every record; `npm run validate:provenance` checks them |
 | R-J04 | Lawful local snapshots; no fabricated record, hash, quotation or permission; unavailable or conflicting sources reported and the content blocked | §3, G22.11 | PARTIAL: the snapshot folder holds the source snapshots, the licence evidence files and the GitHub API licence record, with real hashes; `docs/CURRENT-STATE.md` gives the counts. `www.gnu.org` did not answer from this machine, so those pages came from the archive and say so. No blocked source exists yet |
 | R-J05 | The ten-step authoring pipeline, in order, for every chapter, lesson, example, question, hint, solution and grading rule | §4 | NOT STARTED |
@@ -237,7 +237,7 @@ checks read.
 |---|---|---|---|
 | R-O01 | A machine-readable concept registry holds the required fields for every concept | §8, G27.01 | PARTIAL: registry version 2 covers every curriculum module, with reviewed and planned concepts; the manual review is pending |
 | R-O02 | Every prerequisite id exists, the mandatory graph is acyclic, and every concept follows its prerequisites | §8, G27.02 | PARTIAL: the module graph and the concept graph validator pass their tests; planned concepts have no lesson rank until they are authored |
-| R-O03 | Set theory and logic precede the categorical constructions that use them | §3.1, §2, G27.03 | NOT STARTED: M09 (logic) is a stub and runs after M07 and M08 |
+| R-O03 | Set theory and logic precede the categorical constructions that use them | §3.1, §2, G27.03 | PARTIAL: M09.L1 teaches propositions, truth tables and De Morgan; M09.L2 teaches predicates, quantifiers and guards |
 | R-O04 | TypeScript syntax and semantics are taught before an exercise uses them | §3.2, G27.04 | NOT STARTED |
 | R-O05 | 0, 1, null, undefined, void and never have distinct explanations and examples | §3.4, G27.05 | NOT STARTED |
 | R-O06 | Products, coproducts, cardinality and type isomorphisms are explained with finite examples | §3.3, G27.06 | NOT STARTED: M10, M11 and M14 are stubs |
@@ -467,7 +467,7 @@ them.
 | R-V08 | Diagrams, captions, code and prose agree; dynamic media keep accessible equivalents | §3, G34.08 | PARTIAL: the caption now matches the step states and passed the final review; the visual has tests and static text alternatives; no microvideo exists |
 | R-V09 | Hints and feedback explain errors without revealing answers early | §3, §4, G34.09 | PARTIAL: hints exist and the pass checked them; no check enforces the rule |
 | R-V10 | Sources, licences and fictional-domain labels stay accurate and traceable | §3, G34.10 | PARTIAL: every source record has a licence and a hash, the provenance checks pass, and fixtures are labelled fictional; no published domain formula exists to label |
-| R-V11 | Changed executable examples and assessment oracles pass applicable verification | §4, G34.11 | NOT VERIFIED: no compiler or oracle run covers the lesson examples |
+| R-V11 | Changed executable examples and assessment oracles pass applicable verification | §4, G34.11 | PARTIAL: the exact M09.L1 and M09.L2 examples compiled with TypeScript 7.0.2, and the seven M09.L2 tests pass; no automated check executes lesson code (OI-035) |
 | R-V12 | Existing IDs, progress and optional-material status are preserved or migrated correctly | §4, G34.12 | PARTIAL: ids and answers are unchanged and progress schema 3 migrates with tests; no certificate or historical eligibility exists |
 | R-V13 | Manual editorial review leaves no unresolved material defect, with reviewer type and scope recorded | §4, G34.13 | MET: separate-agent reviews on 2026-12-12 passed every learner-facing item with no material defect, and the reviewer type and scope are recorded; the reviewers are agents, not human editors |
 | R-V14 | No runtime AI dependency, paid service or unauthorized architectural change is added | §2, G34.14 | MET: no LLM, provider SDK, key or paid service exists; the skill is seven Markdown files |

@@ -44,26 +44,28 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs 29 Chromium tests. `tests/e2e/responsive.spec.ts` holds the 15-size
-viewport matrix (nine routes at each size), the language and theme check at three widths, the
+`npm run test:e2e` runs 30 Chromium tests. `tests/e2e/responsive.spec.ts` holds the 15-size
+viewport matrix (ten routes at each size), the language and theme check at three widths, the
 orientation check, the panel-control check and the panel-resize check. The panel test also checks
 that Tab and Shift+Tab stay in focus mode, both wrap edges, and the restored focus after Escape.
 The resize test drags the separator, reloads to read the saved split, checks both 288 px limits by
-keyboard and pointer, and checks that the handle is hidden at 390 px. `tests/e2e/smoke.spec.ts` holds ten smoke tests: the dashboard and
+keyboard and pointer, and checks that the handle is hidden at 390 px. `tests/e2e/smoke.spec.ts` holds eleven smoke tests: the dashboard and
 its seven routes, both module 01 lessons and the references of lesson 1.1, a failed exercise
 check, the documented answer, the language switch with a kept draft, an export/import round trip,
 the composition preview with its steps and reduced-motion controls, a check that the preview
-writes nothing to local storage, session storage or IndexedDB, the optional Excel route with the core count unchanged, and the wide-workspace and phone-width layout measurements. Ten plus
-19 gives 29. The `browser` job in
+writes nothing to local storage, session storage or IndexedDB, the bilingual M09.L2 preview with
+its quantifier boundary, the optional Excel route with the core count unchanged, and the
+wide-workspace and phone-width layout measurements. Eleven plus 19 gives 30. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system
 libraries by default. On 2026-12-11 the 29 tests also ran here (29 passed) after the Ubuntu noble
-libraries and fonts were extracted into a temporary directory; that workaround is not committed. Run
-48816263074 passed all three
+libraries and fonts were extracted into a temporary directory; that workaround is not committed. On
+2026-12-13 the 30 tests ran here (30 passed), including the new M09.L2 test.
+Run 48816263074 passed all three
 jobs with the 29 tests (browser job 51.4 seconds). Run 48816759783 passed after the docs commit
-(browser job 45.0 seconds). Run 48841150608 passed all three jobs on 2026-12-11. The layout evidence
-is in `docs/RESPONSIVE-LAYOUT-AUDIT.md`.
+(browser job 45.0 seconds). Run 48841150608 passed all three jobs on 2026-12-11. Those CI runs
+predate the M09 test. The layout evidence is in `docs/RESPONSIVE-LAYOUT-AUDIT.md`.
 
 `npm run report:bank` writes `docs/EXERCISE-BANK-REPORT.md` from
 `apps/web/src/content/exercise-bank.json`. It counts verified items toward targets, reports draft and

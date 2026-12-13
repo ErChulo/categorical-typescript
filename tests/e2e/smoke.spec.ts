@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Ten browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
+ * Eleven browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
  * so IndexedDB and localStorage are empty and no draft leaks from another test.
  */
 
@@ -42,11 +42,11 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
   // The card reads "Start module 01" or "Continue where you stopped" when progress exists.
   await expect(page.getByRole('heading', { name: 'Modules passed' })).toBeVisible();
 
-  // The Sources panel reads the local manifest: 50 records, grouped by document.
+  // The Sources panel reads the local manifest: 54 records, grouped by document.
   // The page is opened by URL because the topbar nav moves into the drawer below 1000 px.
   await page.goto('/en/sources');
   await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
-  await expect(page.locator('li.source-card')).toHaveCount(58); // 50 sources and 8 licences
+  await expect(page.locator('li.source-card')).toHaveCount(63); // 54 sources and 9 licences
   await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeVisible();
 });
 
@@ -195,6 +195,46 @@ test('the preview stores no progress', async ({ page }) => {
   expect(stored.local).toEqual([]);
   expect(stored.session).toEqual([]);
   expect(stored.databases).toEqual([]);
+});
+
+test('lesson 09.2 preview shows the quantifier boundary in both languages', async ({ page }) => {
+  await page.goto('/en/preview/M09.L2');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'M09.L2 Predicates, quantifiers and guards' }),
+  ).toBeVisible();
+  await expect(page.locator('ol.practice > li')).toHaveCount(3);
+  await expect(page.locator('.source-ref-list > li')).toHaveCount(2);
+  await expect(page.locator('.warn-text')).toHaveCount(0);
+
+  const second = page.locator('ol.practice > li').nth(1);
+  await expect(second.locator('p').first()).toContainText(
+    'Is the empty array a first-order domain in the cited book?',
+  );
+  await second.locator('summary').click();
+  await expect(second.locator('details > p')).toContainText('programming boundary');
+  await expect(second.locator('details > p')).toContainText('at least one member');
+  await expect(second.locator('details > p')).toContainText(
+    'does not define a quantifier over an empty domain',
+  );
+
+  await page.goto('/es/preview/M09.L2');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'M09.L2 Predicados, cuantificadores y guardas' }),
+  ).toBeVisible();
+  await expect(page.locator('ol.practice > li')).toHaveCount(3);
+  await expect(page.locator('.source-ref-list > li')).toHaveCount(2);
+  await expect(page.locator('.warn-text')).toHaveCount(0);
+
+  const secondSpanish = page.locator('ol.practice > li').nth(1);
+  await expect(secondSpanish.locator('p').first()).toContainText(
+    '¿El arreglo vacío es un dominio de primer orden en el libro citado?',
+  );
+  await secondSpanish.locator('summary').click();
+  await expect(secondSpanish.locator('details > p')).toContainText('límite de programación');
+  await expect(secondSpanish.locator('details > p')).toContainText('al menos un miembro');
+  await expect(secondSpanish.locator('details > p')).toContainText(
+    'no define un cuantificador sobre un dominio vacío',
+  );
 });
 
 /** Read the stored progress text from IndexedDB, the same copy the app loads. */

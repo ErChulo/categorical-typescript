@@ -29,6 +29,7 @@ const ROUTES = [
   '/en/curriculum',
   '/en/chapter/M01',
   '/en/preview/M08.L1',
+  '/en/preview/M09.L2',
   '/en/excel',
   '/en/excel/XL04',
   '/en/workbench',

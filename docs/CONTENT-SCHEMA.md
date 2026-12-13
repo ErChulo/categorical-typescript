@@ -135,7 +135,7 @@ The contract is the AMD-007 §7 checklist. Every element is one of two states:
 
 A `pending` or `blocked` lesson may plan an element. A `verified` lesson may not: the schema rejects
 a planned element at `instructionalContract.ICxx`. The draft lessons mark most elements
-`planned`; lesson 8.1 presents IC01–IC13 and IC15–IC16.
+`planned`; lessons 8.1, 9.1 and 9.2 present all but one.
 
 ## Concepts (version 5)
 
@@ -175,8 +175,7 @@ gate (AMD-002 §5). The grading rules exist, but no graded assessment is publish
 can pass a module.
 
 Lessons 1.1 and 1.2 are `EX-002` drafts with GNU manual references. Lessons 2.1 to 3.3 are
-`EX-002` drafts with Node.js, npm and TypeScript references. Lesson 8.1 is an `EX-003` and `EX-004`
-draft with one reference. Every lesson is `pending`.
+`EX-002` drafts with Node.js, npm and TypeScript references. Lesson 8.1 is an `EX-003` and `EX-004` draft with one reference. Lessons 9.1 and 9.2 are `EX-003` and `EX-004` drafts with six references in total. Every lesson is `pending`.
 
 ## Cross-checks
 

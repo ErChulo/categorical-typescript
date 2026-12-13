@@ -123,6 +123,7 @@ export function loadCourseCounts(root) {
     nodeSources: publisherTotal('OpenJS Foundation'),
     gitSources: publisherTotal('Git project'),
     wikimediaSources: publisherTotal('Wikimedia Foundation'),
+    calgarySources: publisherTotal('University of Calgary'),
     snapshotFiles: snapshotFiles.length,
     sourceSnapshots,
     licenceEvidence,
@@ -213,7 +214,8 @@ export function loadCourseCounts(root) {
     facts.typeScriptSources +
     facts.nodeSources +
     facts.gitSources +
-    facts.wikimediaSources;
+    facts.wikimediaSources +
+    facts.calgarySources;
   if (publisherSum !== facts.sources) {
     failures.push(
       `The publisher rows add up to ${publisherSum}, but the manifest holds ${facts.sources} records.`,

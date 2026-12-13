@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 5,
+  "id": "M09.L2",
+  "moduleId": "M09",
+  "title": { "en": "Predicates, quantifiers and guards", "es": "Predicados, cuantificadores y guardas" },
+  "concepts": ["C-PREDICATES-GUARDS"],
+  "instructionalContract": {
+    "IC01": { "status": "present", "evidence": "sections.0 presents the population need and defines a predicate from a value to a truth value" },
+    "IC02": { "status": "present", "evidence": "prerequisites.modules: M08; prerequisites.lessons: M09.L1" },
+    "IC03": { "status": "present", "evidence": "sections.0 to sections.3" },
+    "IC04": { "status": "present", "evidence": "sections.0 defines a predicate as a function to a truth value; sections.1 defines for all and there exists over a finite domain" },
+    "IC05": { "status": "present", "evidence": "sections.0 to sections.2 explain predicate, domain, for all, there exists, union, discriminant, type guard and type predicate" },
+    "IC06": { "status": "planned" },
+    "IC07": { "status": "present", "evidence": "example.steps TypeScript" },
+    "IC08": { "status": "present", "evidence": "sections.0 and sections.2 explain the type aliases, union and literal status; sections.1 explains the for...of loop; sections.2 explains the type predicate return type" },
+    "IC09": { "status": "present", "evidence": "example.steps and sections.1" },
+    "IC10": { "status": "present", "evidence": "practice M09.L2.P2 on the empty-array boundary and the book's non-empty domain, and M09.L2.P3 on a missing field; sections.3" },
+    "IC11": { "status": "present", "evidence": "sections.3 names the finite domain, the empty-array boundary, the book's non-empty first-order domain and the type predicate's trust; example.notes.4 names the fictional 0 for an open case" },
+    "IC12": { "status": "present", "evidence": "example.steps" },
+    "IC13": { "status": "present", "evidence": "practice M09.L2.P1 to M09.L2.P3" },
+    "IC14": { "status": "present", "evidence": "example.steps records tsc, seven passing tests and the last test's runtime gap" },
+    "IC15": { "status": "present", "evidence": "sections.3 connects M09.L1 to M10 and the later data shapes" },
+    "IC16": { "status": "present", "evidence": "provenance.sourceRefs" }
+  },
+  "prerequisites": { "modules": ["M08"], "lessons": ["M09.L1"] },
+  "version": {
+    "minimum": "7.0.2",
+    "features": ["annotations", "literal-types", "union-types", "discriminated-unions"],
+    "compilerOptions": ["strict"],
+    "runtime": { "node": ">=22.11.0", "browser": "ES2022" },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": ["EX-003", "EX-004"],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-LOGIC-QUANTIFIERS",
+        "locator": "Building blocks of FOL",
+        "supportedClaim": "A predicate combines with a name to make a sentence, and a quantifier ranges over a non-empty domain."
+      },
+      {
+        "sourceId": "SRC-TS-NARROWING",
+        "locator": "Narrowing",
+        "supportedClaim": "A type guard narrows a union in the branch it guards, and a type predicate takes the form parameter is Type."
+      }
+    ],
+    "adaptationDescription": "The predicate, quantifier and type-guard claims are adapted from forall x: Calgary chapter 23 and the TypeScript Narrowing page. The book writes quantifiers for a general domain; this lesson uses a finite array and a course-written loop. The pension cases, the type predicate, the tests and the 0 for an open case are written for this course and are fictional teaching conventions. The book requires a non-empty first-order domain; the empty-array result is a TypeScript loop boundary, not a quantifier domain. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define a predicate as a function from a value to a Boolean, and apply one to a member.",
+      "es": "Definir un predicado como una función de un valor a un booleano y aplicarlo a un miembro."
+    },
+    {
+      "en": "Read the allMeetRule loop and the anyMeetRule loop over a finite array as for all and there exists, and explain why an empty array is a programming boundary, not a first-order domain.",
+      "es": "Leer el bucle allMeetRule y el bucle anyMeetRule sobre un arreglo finito como para todo y existe, y explicar por qué un arreglo vacío es un límite de programación, no un dominio de primer orden."
+    },
+    {
+      "en": "Use a type predicate to narrow a union, and state what the guard does not prove.",
+      "es": "Usar un predicado de tipo para estrechar una unión y decir qué no demuestra la guarda."
+    }
+  ],
+  "sections": [
+    {
+      "heading": { "en": "One member, then a population", "es": "Un miembro y luego una población" },
+      "paragraphs": [
+        {
+          "en": "Lesson 9.1 answered a yes-or-no question for one member. A pension system must answer the same question for a list of members. A predicate is a function from a value to a truth value. isAdult(age) is a predicate: it takes a number and returns true or false. A proposition has no parameter; a predicate waits for a value.",
+          "es": "La lección 9.1 respondió una pregunta de sí o no para un miembro. Un sistema de pensiones debe responder la misma pregunta para una lista de miembros. Un predicado es una función de un valor a un valor de verdad. isAdult(age) es un predicado: recibe un número y devuelve true o false. Una proposición no tiene parámetro; un predicado espera un valor."
+        },
+        {
+          "en": "meetsRule(member) takes a Member object and returns a boolean. The object has age and contributionYears. The rule is the fictional rule from 9.1: age at least 65 and contribution years at least 30. The function returns one truth value for each member. meetsRule wraps canRetire from 9.1, so the fictional rule has one owner. Its input type is Member. The array you pass to allMeetRule or anyMeetRule is the finite domain for the quantifier.",
+          "es": "meetsRule(member) recibe un objeto Member y devuelve un boolean. El objeto tiene age y contributionYears. La regla es la regla ficticia de 9.1: edad de 65 años o más y 30 años de cotización o más. La función devuelve un valor de verdad para cada miembro. meetsRule envuelve canRetire de 9.1, así que la regla ficticia tiene un solo dueño. Su tipo de entrada es Member. El arreglo que pasas a allMeetRule o anyMeetRule es el dominio finito del cuantificador."
+        },
+        {
+          "en": "A type alias names the shape: type Member = { age: number; contributionYears: number }. The compiler checks that every call gives both fields. The type does not check that a value is a real member, or that the rule is pension law.",
+          "es": "Un alias de tipo nombra la forma: type Member = { age: number; contributionYears: number }. El compilador comprueba que cada llamada da los dos campos. El tipo no comprueba que un valor sea un miembro real ni que la regla sea derecho de pensiones."
+        }
+      ]
+    },
+    {
+      "heading": { "en": "For all and there exists", "es": "Para todo y existe" },
+      "paragraphs": [
+        {
+          "en": "First-order logic (FOL) is the logic of predicates and quantifiers. Mathematics writes two quantifiers. For all x in D, P(x) means P is true for every value in the domain D. There exists x in D such that P(x) means at least one value makes P true. The domain must be stated and non-empty; a quantifier without a domain is incomplete.",
+          "es": "La lógica de primer orden (FOL) es la lógica de predicados y cuantificadores. Las matemáticas escriben dos cuantificadores. Para todo x en D, P(x) significa que P es verdadero para cada valor del dominio D. Existe x en D tal que P(x) significa que al menos un valor hace P verdadero. El dominio debe declararse y no estar vacío; un cuantificador sin dominio está incompleto."
+        },
+        {
+          "en": "allMeetRule(members) returns true only when every member passes. It stops at the first failure and returns false. The loop for (const member of members) runs the body once for each member. anyMeetRule(members) returns true when at least one member passes. It stops at the first success and returns false when none pass. Both loops read the finite array; they do not prove the rule for people outside the array.",
+          "es": "allMeetRule(members) devuelve true solo cuando cada miembro cumple. Se detiene en el primer fallo y devuelve false. El bucle for (const member of members) ejecuta el cuerpo una vez por cada miembro. anyMeetRule(members) devuelve true cuando al menos un miembro cumple. Se detiene en el primer éxito y devuelve false cuando ninguno cumple. Los dos bucles leen el arreglo finito; no demuestran la regla para personas fuera del arreglo."
+        },
+        {
+          "en": "An empty array is a programming boundary. allMeetRule([]) is true: no member fails. anyMeetRule([]) is false: no member passes. The loops give these results by construction. The book requires a first-order domain to have at least one member, so this boundary does not define a quantifier over an empty first-order domain. Test the loop result, and keep the two ideas apart.",
+          "es": "Un arreglo vacío es un límite de programación. allMeetRule([]) es true: ningún miembro falla. anyMeetRule([]) es false: ningún miembro cumple. Los bucles dan esos resultados por construcción. El libro exige que un dominio de primer orden tenga al menos un miembro, así que este límite no define un cuantificador sobre un dominio vacío de primer orden. Prueba el resultado del bucle y mantén las dos ideas separadas."
+        },
+        {
+          "en": "allMeetRule and anyMeetRule are course functions, not TypeScript keywords. Their loops make the quantifier explicit. forall x combines a predicate with a name to make a sentence, and a quantifier ranges over a domain. A non-empty array is a finite domain for the quantifier; the array limits the claim.",
+          "es": "allMeetRule y anyMeetRule son funciones del curso, no palabras clave de TypeScript. Los bucles hacen explícito el cuantificador. forall x combina un predicado con un nombre para formar una oración, y un cuantificador recorre un dominio. Un arreglo no vacío es un dominio finito para el cuantificador; el arreglo limita la afirmación."
+        }
+      ]
+    },
+    {
+      "heading": { "en": "Narrow a union with a type predicate", "es": "Estrechar una unión con un predicado de tipo" },
+      "paragraphs": [
+        {
+          "en": "A pension case can be paid or open. The type PensionCase is a union of PaidCase and OpenCase. A paid case has status: \"paid\" and monthlyAmount. An open case has status: \"active\" or \"deferred\", age and contribution years. A literal type such as \"paid\" names one exact string. The status field is the discriminant: it tells the two shapes apart.",
+          "es": "Un caso de pensión puede estar pagado o abierto. El tipo PensionCase es una unión de PaidCase y OpenCase. Un caso pagado tiene status: \"paid\" y monthlyAmount. Un caso abierto tiene status: \"active\" o \"deferred\", edad y años de cotización. Un tipo literal como \"paid\" nombra una cadena exacta. El campo status es el discriminante: separa las dos formas."
+        },
+        {
+          "en": "isPaid(pensionCase): pensionCase is PaidCase is a type predicate. The return type pensionCase is PaidCase tells the compiler: when this function returns true, the argument is a PaidCase. The function body checks pensionCase.status === \"paid\" at runtime. The predicate is the bridge between the runtime check and the static type.",
+          "es": "isPaid(pensionCase): pensionCase is PaidCase es un predicado de tipo. El tipo de retorno pensionCase is PaidCase dice al compilador: cuando esta función devuelve true, el argumento es un PaidCase. El cuerpo comprueba pensionCase.status === \"paid\" en tiempo de ejecución. El predicado une la comprobación de ejecución con el tipo estático."
+        },
+        {
+          "en": "Inside if (isPaid(pensionCase)), the compiler narrows pensionCase to PaidCase, so monthlyAmount is available. In the other branch, monthlyAmount is not available. A type assertion as PaidCase does not perform a runtime check; it only tells the compiler to trust you.",
+          "es": "Dentro de if (isPaid(pensionCase)), el compilador estrecha pensionCase a PaidCase, así que monthlyAmount está disponible. En la otra rama, monthlyAmount no está disponible. Una aserción de tipo (as PaidCase) no hace una comprobación de ejecución; solo dice al compilador que confíe en ti."
+        },
+        {
+          "en": "TypeScript also narrows with typeof value === \"string\", \"monthlyAmount\" in pensionCase, and value instanceof Date. Each guard tests a different runtime fact. Use the guard that matches the fact you need. A type predicate is a promise by your function, not a proof by the compiler.",
+          "es": "TypeScript también estrecha con typeof value === \"string\", \"monthlyAmount\" in pensionCase y value instanceof Date. Cada guarda comprueba un hecho distinto en tiempo de ejecución. Usa la guarda que corresponda al hecho que necesitas. Un predicado de tipo es una promesa de tu función, no una prueba del compilador."
+        },
+        {
+          "en": "The guard checks a runtime shape, not a business rule. status === \"paid\" does not prove that the amount is correct, that the member is eligible, or that the payment is legal. It only selects the paid branch. The business rule needs its own test and review.",
+          "es": "La guarda comprueba la forma de los datos en tiempo de ejecución, no una regla de negocio. status === \"paid\" no demuestra que el importe sea correcto, que el miembro cumpla los requisitos ni que el pago sea legal. Solo selecciona la rama pagada. La regla de negocio necesita su propia prueba y revisión."
+        }
+      ]
+    },
+    {
+      "heading": { "en": "What the guard does not prove", "es": "Qué no demuestra la guarda" },
+      "paragraphs": [
+        {
+          "en": "The type predicate trusts the fields it checks. isPaid checks only status. If untrusted data has status: \"paid\" but no monthlyAmount, isPaid returns true, and monthlyIncome reads undefined at runtime even though its return type is number. The compiler cannot see the missing field because the predicate claimed a PaidCase.",
+          "es": "El predicado de tipo confía en los campos que comprueba. isPaid comprueba solo status. Si un dato no confiable tiene status: \"paid\" pero no tiene monthlyAmount, isPaid devuelve true y monthlyIncome lee undefined en ejecución, aunque su tipo de retorno sea number. El compilador no ve el campo ausente porque el predicado afirmó un PaidCase."
+        },
+        {
+          "en": "This is not a defect in narrowing. It is the contract: a type predicate is a claim by the programmer. To make the guard safe for untrusted input, check every field it relies on, or validate the data before you call it. A type annotation does not validate runtime data.",
+          "es": "Esto no es un defecto del estrechamiento. Es el contrato: un predicado de tipo es una afirmación del programador. Para que la guarda sea segura con datos no confiables, comprueba cada campo que usa o valida el dato antes de llamarla. Una anotación de tipo no valida datos en ejecución."
+        },
+        {
+          "en": "The finite loops have limits too. They test the members in the array, not all people. The empty array makes the loops return true and false, but it is not a first-order domain: the book requires at least one member. A passing test set is evidence for those inputs, not a proof of the business rule. State the domain and the test data.",
+          "es": "Los bucles finitos también tienen límites. Prueban los miembros del arreglo, no a todas las personas. El arreglo vacío hace que los bucles devuelvan true y false, pero no es un dominio de primer orden: el libro exige al menos un miembro. Un conjunto de pruebas que pasa es evidencia para esas entradas, no una prueba de la regla de negocio. Declara el dominio y los datos de prueba."
+        },
+        {
+          "en": "Lesson 9.1 supplied propositions and Boolean expressions. This lesson adds predicates, quantifiers and guards. M10 uses records and products; the Member and PaidCase shapes are small examples of records. The type predicate is useful again when you model optional or alternative data. The guard does not replace the rule: keep the runtime check, the type predicate and the business test separate.",
+          "es": "La lección 9.1 aportó proposiciones y expresiones booleanas. Esta lección añade predicados, cuantificadores y guardas. M10 usa registros y productos; las formas Member y PaidCase son ejemplos pequeños de registros. El predicado de tipo es útil de nuevo cuando modelas datos opcionales o alternativos. La guarda no sustituye a la regla: mantén separadas la comprobación de ejecución, el predicado de tipo y la prueba de negocio."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 9.1. Add src/predicates.ts and test/predicates.test.js. Compile, then run seven tests. The rule and the pension cases are fictional.",
+      "es": "Abre pension-lab de la lección 9.1. Agrega src/predicates.ts y test/predicates.test.js. Compila y ejecuta siete pruebas. La regla y los casos de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": { "en": "Enters the project from lesson 9.1.", "es": "Entra en el proyecto de la lección 9.1." }
+      },
+      {
+        "text": "import { canRetire } from './logic.js';\n\nexport type Member = {\n  age: number;\n  contributionYears: number;\n};\n\nexport type PaidCase = {\n  status: \"paid\";\n  monthlyAmount: number;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": { "en": "Save this as the start of src/predicates.ts.", "es": "Guarda esto como el inicio de src/predicates.ts." }
+      },
+      {
+        "text": "export type OpenCase = {\n  status: \"active\" | \"deferred\";\n  age: number;\n  contributionYears: number;\n};\n\nexport type PensionCase = PaidCase | OpenCase;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": { "en": "Append this part. The status field is the discriminant.", "es": "Agrega esta parte. El campo status es el discriminante." }
+      },
+      {
+        "text": "export function isAdult(age: number): boolean {\n  return age >= 18;\n}\n\nexport function meetsRule(member: Member): boolean {\n  return canRetire(member.age, member.contributionYears);\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": { "en": "Append this part. A predicate returns one boolean.", "es": "Agrega esta parte. Un predicado devuelve un boolean." }
+      },
+      {
+        "text": "export function allMeetRule(members: Member[]): boolean {\n  for (const member of members) {\n    if (!meetsRule(member)) return false;\n  }\n  return true;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": { "en": "Append this part. The loop returns false at the first failure.", "es": "Agrega esta parte. El bucle devuelve false en el primer fallo." }
+      },
+      {
+        "text": "export function anyMeetRule(members: Member[]): boolean {\n  for (const member of members) {\n    if (meetsRule(member)) return true;\n  }\n  return false;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": { "en": "Append this part. The loop returns true at the first success.", "es": "Agrega esta parte. El bucle devuelve true en el primer éxito." }
+      },
+      {
+        "text": "export function isPaid(pensionCase: PensionCase): pensionCase is PaidCase {\n  return pensionCase.status === \"paid\";\n}\n\nexport function monthlyIncome(pensionCase: PensionCase): number {\n  if (isPaid(pensionCase)) {\n    return pensionCase.monthlyAmount;\n  }\n  return 0;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": { "en": "Append this last part. The type predicate narrows the paid branch.", "es": "Agrega esta última parte. El predicado de tipo estrecha la rama pagada." }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  allMeetRule,\n  anyMeetRule,\n  isAdult,\n  isPaid,\n  meetsRule,\n  monthlyIncome,\n} from '../dist/predicates.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": { "en": "Save this as the start of test/predicates.test.js.", "es": "Guarda esto como el inicio de test/predicates.test.js." }
+      },
+      {
+        "text": "const retired = { age: 66, contributionYears: 35 };\nconst young = { age: 64, contributionYears: 35 };\nconst short = { age: 66, contributionYears: 29 };\n\ntest('a predicate returns one boolean', () => {\n  assert.equal(isAdult(17), false);\n  assert.equal(isAdult(18), true);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": { "en": "Append this part. One predicate gives one truth value for each input.", "es": "Agrega esta parte. Un predicado da un valor de verdad para cada entrada." }
+      },
+      {
+        "text": "test('allMeetRule needs every member', () => {\n  assert.equal(allMeetRule([retired, { age: 66, contributionYears: 30 }]), true);\n  assert.equal(allMeetRule([retired, young]), false);\n});\n\ntest('anyMeetRule needs one member', () => {\n  assert.equal(anyMeetRule([young, retired]), true);\n  assert.equal(anyMeetRule([young, short]), false);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": { "en": "Append this part. One failure refutes for all; one success proves there exists.", "es": "Agrega esta parte. Un fallo refuta la afirmación «para todo»; un éxito demuestra la afirmación «existe»." }
+      },
+      {
+        "text": "test('the empty array is a loop boundary', () => {\n  assert.equal(allMeetRule([]), true);\n  assert.equal(anyMeetRule([]), false);\n});\n\ntest('the same predicate works alone and in a loop', () => {\n  assert.equal(meetsRule(retired), true);\n  assert.equal(allMeetRule([retired]), true);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": { "en": "Append this part. The empty array is a programming boundary, not a first-order domain.", "es": "Agrega esta parte. El arreglo vacío es un límite de programación, no un dominio de primer orden." }
+      },
+      {
+        "text": "test('the type predicate narrows a paid case', () => {\n  const paid = { status: 'paid', monthlyAmount: 1200 };\n  const open = { status: 'active', age: 64, contributionYears: 35 };\n  assert.equal(isPaid(paid), true);\n  assert.equal(isPaid(open), false);\n  assert.equal(monthlyIncome(paid), 1200);\n  assert.equal(monthlyIncome(open), 0);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": { "en": "Append this part. The paid branch has monthlyAmount; the open branch returns 0.", "es": "Agrega esta parte. La rama pagada tiene monthlyAmount; la rama abierta devuelve 0." }
+      },
+      {
+        "text": "test('the guard trusts the tag, not the missing field', () => {\n  const incomplete = { status: 'paid' };\n  assert.equal(isPaid(incomplete), true);\n  assert.equal(monthlyIncome(incomplete), undefined);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": { "en": "Append this last part. It records the runtime gap in the type predicate.", "es": "Agrega esta última parte. Registra la brecha en tiempo de ejecución del predicado de tipo." }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": { "en": "Writes dist/predicates.js. A clean run prints nothing and exits with code 0.", "es": "Escribe dist/predicates.js. Una ejecución limpia no imprime nada y termina con el código 0." }
+      },
+      {
+        "text": "node --test test/predicates.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": { "en": "Reports seven passing tests and exits with code 0.", "es": "Informa siete pruebas aprobadas y termina con el código 0." }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The six code steps from the import to monthlyIncome make one file. Save them as src/predicates.ts in order.",
+        "es": "Los seis pasos de código desde el import hasta monthlyIncome forman un solo archivo. Guárdalos como src/predicates.ts en orden."
+      },
+      {
+        "en": "The six test steps make one file. Save them as test/predicates.test.js in order.",
+        "es": "Los seis pasos de prueba forman un solo archivo. Guárdalos como test/predicates.test.js en orden."
+      },
+      {
+        "en": "The test imports dist/predicates.js. Run npx tsc after each change to src/predicates.ts, or the test checks an old build.",
+        "es": "La prueba importa dist/predicates.js. Ejecuta npx tsc después de cada cambio en src/predicates.ts, o la prueba comprueba una compilación antigua."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. Seven tests pass.",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. Siete pruebas pasan."
+      },
+      {
+        "en": "The rule and the 0 for an open case are fictional teaching conventions, not pension law. The last test passes because it records the gap: the guard checks the tag, not the missing amount.",
+        "es": "La regla y el 0 para un caso abierto son convenciones ficticias de enseñanza, no derecho de pensiones. La última prueba pasa porque registra la brecha en tiempo de ejecución: la guarda comprueba la etiqueta, no el importe ausente."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M09.L2.P1",
+      "question": {
+        "en": "The array is [{ age: 66, contributionYears: 35 }, { age: 64, contributionYears: 35 }, { age: 66, contributionYears: 29 }]. What do allMeetRule and anyMeetRule return, and why?",
+        "es": "El arreglo es [{ age: 66, contributionYears: 35 }, { age: 64, contributionYears: 35 }, { age: 66, contributionYears: 29 }]. ¿Qué devuelven allMeetRule y anyMeetRule, y por qué?"
+      },
+      "answer": {
+        "en": "allMeetRule returns false: two members fail. anyMeetRule returns true: the first member passes. One failure refutes the for-all claim; one success proves the there-exists claim.",
+        "es": "allMeetRule devuelve false: dos miembros fallan. anyMeetRule devuelve true: el primer miembro cumple. Un fallo refuta la afirmación «para todo»; un éxito demuestra la afirmación «existe»."
+      }
+    },
+    {
+      "id": "M09.L2.P2",
+      "question": {
+        "en": "What do allMeetRule([]) and anyMeetRule([]) return? Is the empty array a first-order domain in the cited book?",
+        "es": "¿Qué devuelven allMeetRule([]) y anyMeetRule([])? ¿El arreglo vacío es un dominio de primer orden en el libro citado?"
+      },
+      "answer": {
+        "en": "true and false: no member fails and no member passes. The empty array is a programming boundary. The book requires a first-order domain to have at least one member, so the loop result does not define a quantifier over an empty domain.",
+        "es": "true y false: ningún miembro falla y ningún miembro cumple. El arreglo vacío es un límite de programación. El libro exige que un dominio de primer orden tenga al menos un miembro, así que el resultado del bucle no define un cuantificador sobre un dominio vacío."
+      }
+    },
+    {
+      "id": "M09.L2.P3",
+      "question": {
+        "en": "An untrusted record has status: \"paid\" but no monthlyAmount. isPaid returns true. What does monthlyIncome return, and what does this show about the type predicate?",
+        "es": "Un registro no confiable tiene status: \"paid\" pero no tiene monthlyAmount. isPaid devuelve true. ¿Qué devuelve monthlyIncome y qué muestra esto sobre el predicado de tipo?"
+      },
+      "answer": {
+        "en": "monthlyIncome reads the missing property and returns undefined at runtime, although its declared type is number. isPaid checks only the tag. A type predicate is a programmer's claim; it does not validate every field. Check every field or validate the data before the call.",
+        "es": "monthlyIncome lee la propiedad ausente y devuelve undefined en ejecución, aunque su tipo declarado sea number. isPaid comprueba solo la etiqueta. Un predicado de tipo es una afirmación del programador; no valida todos los campos. Comprueba cada campo o valida el dato antes de la llamada."
+      }
+    }
+  ]
+}

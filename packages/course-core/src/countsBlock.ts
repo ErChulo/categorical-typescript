@@ -49,6 +49,7 @@ export interface CountsFacts {
   readonly nodeSources: number;
   readonly gitSources: number;
   readonly wikimediaSources: number;
+  readonly calgarySources: number;
   readonly snapshotFiles: number;
   readonly sourceSnapshots: number;
   readonly licenceEvidence: number;
@@ -122,6 +123,7 @@ export function renderCountsBlock(facts: CountsFacts): string {
       ['OpenJS Foundation (Node.js)', facts.nodeSources],
       ['Git project (manual pages)', facts.gitSources],
       ['Wikimedia Foundation', facts.wikimediaSources],
+      ['University of Calgary (forall x: Calgary)', facts.calgarySources],
     ]),
     '',
     '## Module evidence',

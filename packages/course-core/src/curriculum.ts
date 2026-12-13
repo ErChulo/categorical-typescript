@@ -262,6 +262,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Truth tables, De Morgan, quantifiers over finite data, and type guards as logic in the type system.',
       es: 'Tablas de verdad, De Morgan, cuantificadores sobre datos finitos y guardas de tipo como lógica en el sistema de tipos.',
     },
+    lessons: [
+      {
+        id: 'M09.L1',
+        authored: true,
+        title: { en: 'Propositions and Boolean expressions', es: 'Proposiciones y expresiones booleanas' },
+      },
+      {
+        id: 'M09.L2',
+        authored: true,
+        title: { en: 'Predicates, quantifiers and guards', es: 'Predicados, cuantificadores y guardas' },
+      },
+    ],
   },
   {
     id: 'M10',

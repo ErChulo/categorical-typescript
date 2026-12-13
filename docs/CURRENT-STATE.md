@@ -13,29 +13,30 @@ disagree with each other. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Curriculum modules | 43 |
-| Modules with no content | 38 |
-| Authored lessons | 10 |
-| Source references in lessons | 60 |
+| Modules with no content | 37 |
+| Authored lessons | 12 |
+| Source references in lessons | 66 |
 
 ## Source records
 
 | Measure | Value |
 | --- | ---: |
-| Source records | 50 |
-| Licences | 8 |
-| Snapshot files | 56 |
-| Source snapshots | 47 |
-| Licence evidence files | 8 |
+| Source records | 54 |
+| Licences | 9 |
+| Snapshot files | 61 |
+| Source snapshots | 51 |
+| Licence evidence files | 9 |
 | GitHub API licence records | 1 |
 
 | Publisher | Source records |
 | --- | ---: |
 | Free Software Foundation (GNU manuals) | 16 |
 | npm, Inc. | 11 |
-| Microsoft (TypeScript) | 9 |
+| Microsoft (TypeScript) | 10 |
 | OpenJS Foundation (Node.js) | 8 |
 | Git project (manual pages) | 5 |
 | Wikimedia Foundation | 1 |
+| University of Calgary (forall x: Calgary) | 3 |
 
 ## Module evidence
 
@@ -54,14 +55,14 @@ disagree with each other. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Rows | 22 |
-| Reviewed | 22 |
+| Rows | 24 |
+| Reviewed | 24 |
 | Blocked | 0 |
 | Not reviewed | 0 |
 
 | Kind | Rows |
 | --- | ---: |
-| Lessons | 10 |
+| Lessons | 12 |
 | Glossary terms | 8 |
 | Interface dictionaries | 2 |
 | Excel track | 1 |
@@ -71,8 +72,8 @@ disagree with each other. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Reviewed concepts | 15 |
-| Planned concepts | 76 |
+| Reviewed concepts | 17 |
+| Planned concepts | 74 |
 | Modules with a concept record | 43 |
 
 ## Provenance classes
@@ -80,7 +81,7 @@ disagree with each other. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Lessons classified `EX-002` | 9 |
-| Lessons classified `EX-003` or `EX-004` | 1 |
+| Lessons classified `EX-003` or `EX-004` | 3 |
 | References in lesson 1.1 | 9 |
 <!-- counts:end -->
 

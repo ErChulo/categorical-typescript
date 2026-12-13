@@ -8,23 +8,23 @@ import {
 } from './countsBlock';
 
 const facts: CountsFacts = {
-  sources: 50,
-  licences: 8,
-  references: 60,
-  lessons: 10,
+  sources: 54,
+  licences: 9,
+  references: 66,
+  lessons: 12,
   modules: 43,
-  emptyModules: 38,
-  inventoryEntries: 22,
-  reviewedEntries: 22,
+  emptyModules: 37,
+  inventoryEntries: 24,
+  reviewedEntries: 24,
   blockedEntries: 0,
   notReviewedEntries: 0,
-  inventoryLesson: 10,
+  inventoryLesson: 12,
   inventoryGlossary: 8,
   inventoryUi: 2,
   inventoryExcel: 1,
   inventoryCaption: 1,
-  reviewedConcepts: 15,
-  plannedConcepts: 76,
+  reviewedConcepts: 17,
+  plannedConcepts: 74,
   conceptModules: 43,
   m01l1References: 9,
   m02Sources: 13,
@@ -42,16 +42,17 @@ const facts: CountsFacts = {
   m04Licences: 4,
   gnuSources: 16,
   npmSources: 11,
-  typeScriptSources: 8,
+  typeScriptSources: 10,
   nodeSources: 8,
   gitSources: 5,
   wikimediaSources: 1,
-  snapshotFiles: 56,
-  sourceSnapshots: 47,
-  licenceEvidence: 8,
+  calgarySources: 3,
+  snapshotFiles: 61,
+  sourceSnapshots: 51,
+  licenceEvidence: 9,
   apiLicenceRecords: 1,
   ex002Lessons: 9,
-  ex003Lessons: 1,
+  ex003Lessons: 3,
 };
 
 const document = `# Current state
@@ -126,12 +127,15 @@ describe('renderCountsBlock', () => {
     const block = renderCountsBlock(facts);
 
     expect(block).toContain('| Curriculum modules | 43 |');
-    expect(block).toContain('| Modules with no content | 38 |');
-    expect(block).toContain('| Source records | 50 |');
-    expect(block).toContain('| Reviewed concepts | 15 |');
-    expect(block).toContain('| Planned concepts | 76 |');
+    expect(block).toContain('| Modules with no content | 37 |');
+    expect(block).toContain('| Source records | 54 |');
+    expect(block).toContain('| Reviewed concepts | 17 |');
+    expect(block).toContain('| Planned concepts | 74 |');
+    expect(block).toContain('| Reviewed | 24 |');
+    expect(block).toContain('| Not reviewed | 0 |');
     expect(block).toContain('| Captions | 1 |');
     expect(block).toContain('| Git project (manual pages) | 5 |');
+    expect(block).toContain('| University of Calgary (forall x: Calgary) | 3 |');
     expect(block).toContain('| Module 04 | 12 | 11 | 4 |');
   });
 

@@ -1,7 +1,7 @@
 # Responsive layout audit — AMD-010-R1
 
-Date: 2026-12-11. Scope: G18 and G30 refinement, RL01 to RL16. This report covers Increment 3 of the
-responsive work. It records only checks that ran and files that exist.
+Date: 2026-12-11, updated 2026-12-13. Scope: G18 and G30 refinement, RL01 to RL16. This report
+covers Increment 3 of the responsive work. It records only checks that ran and files that exist.
 
 ## Revision and environment
 
@@ -21,13 +21,13 @@ is temporary and is not part of the repository. GitHub Actions installs the libr
 ## Method
 
 `tests/e2e/responsive.spec.ts` holds the matrix. One test runs for each of 15 viewport sizes. Each
-test loads nine routes in English at the default theme, waits for `#main`, and fails when
+test loads ten routes in English at the default theme, waits for `#main`, and fails when
 `document.documentElement.scrollWidth - window.innerWidth` is more than 1 CSS pixel. Below 1000 px it
 also checks that the menu button is visible; at 1000 px and above it checks that the top navigation is
 visible.
 
-Routes: dashboard, curriculum, chapter M01, preview M08.L1, Excel index, Excel XL04, workbench,
-sources and settings.
+Routes: dashboard, curriculum, chapter M01, preview M08.L1, preview M09.L2, Excel index, Excel XL04,
+workbench, sources and settings.
 
 | ID | Viewport (CSS px) | Name | Result |
 |---|---|---:|---|
@@ -49,7 +49,7 @@ sources and settings.
 
 Two more tests cover language and theme at 1920, 1024 and 390 px, and an orientation change. Two
 more cover the panel controls and the panel resize, so the file has 19 tests. The suite also keeps
-the ten smoke tests in `tests/e2e/smoke.spec.ts`, for 29 in total.
+the eleven smoke tests in `tests/e2e/smoke.spec.ts`, for 30 in total.
 
 Command:
 
@@ -59,7 +59,11 @@ export FONTCONFIG_FILE=/tmp/fonts.conf
 npx playwright test --reporter=line
 ```
 
-Result: `29 passed (1.4m)`, exit 0, on 2026-12-11.
+Result (2026-12-11): `29 passed (1.4m)`, exit 0.
+
+Update 2026-12-13: the suite has 30 tests and the matrix has ten routes, after `preview/M09.L2` was
+added. The 30 tests passed on Chromium 160.0.8195.19 with Node 24.22.1, using the same temporary
+library extraction. The 29-test result above is the earlier run.
 
 ### Failure found and fixed during this increment
 
@@ -121,9 +125,9 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 |---|---|---|---|
 | RL01 | PARTIAL | Browser test checks the lab is wider than 1200 px; 1920 and 2560 measured at 1712 px | Only the preview route measures width |
 | RL02 | PARTIAL | `--prose: 68ch`; preview reading column about 685 px at 1920 | Other routes not measured |
-| RL03 | PARTIAL | 15 viewport sizes × 9 routes pass in Chromium | Functional depth beyond overflow and navigation is not covered |
+| RL03 | PARTIAL | 15 viewport sizes × 10 routes pass in Chromium | Functional depth beyond overflow and navigation is not covered |
 | RL04 | PARTIAL | Orientation test at 820 × 1180 → 1180 × 820 keeps step 3 and the values | One route; no virtual keyboard or safe-area check |
-| RL05 | PASS | All 15 sizes × 9 routes: page overflow at or below 1 px | Chromium only |
+| RL05 | PASS | All 15 sizes × 10 routes: page overflow at or below 1 px | Chromium only |
 | RL06 | PARTIAL | Menu button visible below 1000 px, top navigation above; no page overflow with the header | Drawer overlap and short-height header not tested |
 | RL07 | PASS | Expand, collapse, focus and restore controls, a 288 px minimum, pointer drag, arrow-key resize, Home and End limits, and a saved split; a browser test covers each | The minimum is enforced for a two-column container of 900 px or more |
 | RL08 | PARTIAL | Fixed `viewBox` scales the SVG; orientation test keeps the same values | Diagram resize itself is not measured |
@@ -134,7 +138,7 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 | RL13 | NOT VERIFIED | Both themes render | No contrast measurement (OI-010) |
 | RL14 | PARTIAL | One preview test with reduced motion | One route only |
 | RL15 | NOT VERIFIED | Hosted build used here | Offline build not compared |
-| RL16 | PASS | Typecheck, 376 unit tests, content validation and build pass; 29 browser tests pass locally and in CI run 48816263074 (51.4 s) | Chromium only |
+| RL16 | PASS | Typecheck, 519 unit tests, content validation and build pass; 30 browser tests pass locally on 2026-12-13; the 29-test suite passed in CI run 48816263074 (51.4 s) | Chromium only |
 
 ## Not verified
 
@@ -145,7 +149,7 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 - Colour contrast in both themes (OI-010).
 - The offline build layout against the hosted build.
 - Long translated strings beyond the two dictionaries, and the permission-banner case.
-- The 15 sizes cover nine routes in English at the default theme. Other routes and states are not in
+- The 15 sizes cover ten routes in English at the default theme. Other routes and states are not in
   the matrix.
 
 ## Screenshots

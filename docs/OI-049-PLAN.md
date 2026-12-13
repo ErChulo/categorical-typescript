@@ -1,7 +1,8 @@
 # OI-049 module block plan
 
-Status: plan, 2026-12-12. This file chooses the next three modules and the work each one needs
-before its first lesson. It is not lesson content and it does not claim a review.
+Status: plan, 2026-12-12; M09 section added 2026-12-13. This file chooses the next three modules
+and the work each one needs before its first lesson. It is not lesson content and it does not claim
+a review.
 
 ## 1. Decision
 
@@ -200,7 +201,147 @@ Checks before the text:
 - run every Git command in a scratch repository and record `git status` and `git log`;
 - keep the failing case and the fix in the lesson, not only the passing case.
 
-## 6. Work order
+## 6. M09: Logic and predicates
+
+Phase C, baseline topics 12 and 13. Two lessons.
+
+Status 2026-12-13: lessons 9.1 and 9.2 are written. This section fixes the lesson split, the
+sources and the work before lesson 9.1. It is not a review. Both lessons are in the curriculum and
+cite the stored records; both editorial rows are reviewed.
+
+| Lesson | Title | Concept |
+|---|---|---|
+| M09.L1 | Propositions and Boolean expressions | `C-PROPOSITIONS` |
+| M09.L2 | Predicates, quantifiers and guards | `C-PREDICATES-GUARDS` |
+
+Module prerequisite: M08. Concept prerequisite: `C-IDENTITY-LAW`, reviewed in M08.L1. Lesson
+prerequisites: M09.L1 needs M08.L1, and M09.L2 needs M09.L1. `C-PROPOSITIONS` is reviewed in
+M09.L1 with `M09.L1.P1`; `C-PREDICATES-GUARDS` is reviewed in M09.L2 with `M09.L2.P3`. Both
+lessons are written.
+
+The shared preflight in section 2 applies to both lessons.
+
+### Access before a learner can take M09
+
+The chapter route unlocks a module only when the prerequisite module is PASSED. M05 to M07 have no
+content, M08.L2 is missing, and no module can pass in the browser until an assessment path exists
+(OI-026). Until then, review both lessons through `/en/preview/M09.L1`, `/es/preview/M09.L1`,
+`/en/preview/M09.L2` and `/es/preview/M09.L2`. The chapter route stays locked. This does not block
+writing the lessons.
+
+### What each lesson teaches
+
+M09.L1:
+
+- a proposition has a truth value, and `true` and `false` are the only values;
+- `&&`, `||` and `!` in a TypeScript condition, with the truth table for each;
+- De Morgan: `!(p && q)` is `!p || !q`, and `!(p || q)` is `!p && !q`;
+- a fictional pension rule with two conditions, and the difference between a Boolean type and a
+  correct rule.
+
+M09.L2:
+
+- a predicate is a function from a value to a Boolean, such as `isAdult(age)`;
+- course-written `allMeetRule` and `anyMeetRule` loops over a finite array read as "for all" and
+  "there exists"; forallx supplies the quantifier meaning, and the loops are the course's code;
+- a user-defined type predicate, `pet is Fish`, and narrowing with `typeof`, `in` and `instanceof`;
+- what narrowing proves and does not prove: the guard checks a runtime shape, not a business rule.
+
+Both lessons use `pension-lab` from M04. The delta is `src/logic.ts`, `src/predicates.ts`,
+`test/logic.test.js` and `test/predicates.test.js`; the tests import the emitted files, as lesson
+4.2 does. No new package and no new dependency.
+
+### Sources to retrieve
+
+| Record | Page and section | Claim |
+|---|---|---|
+| `SRC-TS-NARROWING` | TypeScript Handbook, page "Narrowing" (the sections "typeof type guards", "Truthiness narrowing", "The in operator narrowing", "instanceof narrowing", "Using type predicates") | A type guard narrows a union in the branch it guards, and a type predicate takes the form `parameter is Type`. |
+| `SRC-LOGIC-TRUTH-TABLES` | forall x: Calgary, chapter 9, "Characteristic truth tables" | Each connective has a truth table fixed by the truth value of its parts. |
+| `SRC-LOGIC-DE-MORGAN` | forall x: Calgary, chapter 19, section 19.5, "De Morgan Rules" | The four De Morgan laws relate a negated conjunction or disjunction to its parts. |
+| `SRC-LOGIC-QUANTIFIERS` | forall x: Calgary, chapter 23, "Building blocks of FOL" (sections 23.3 "Predicates", 23.4 "Quantifiers" and 23.5 "Domains") | Predicates combine with names to make a sentence, and the quantifiers range over a non-empty domain. |
+
+Each record has one locator: the page or chapter heading. The named subsections are the evidence
+for the claim; they are not separate records.
+
+The book is *forall x: Calgary*, Fall 2025 edition (revision bb86fe9, 2026-10-22), by P. D. Magnus,
+Tim Button, Robert Trueman and Richard Zach, with contributions by J. Robert Loftis and Aaron
+Thomas-Bolduc. Its Preface states: "The resulting text is licensed under a Creative Commons
+Attribution 4.0 license."
+
+URLs:
+
+- TypeScript Narrowing: `https://www.typescriptlang.org/docs/handbook/2/narrowing.html`
+- forall x chapter 9: `https://forallx.openlogicproject.org/html/Ch9.html`
+- forall x chapter 19: `https://forallx.openlogicproject.org/html/Ch19.html`
+- forall x chapter 23: `https://forallx.openlogicproject.org/html/Ch23.html`
+
+Licences:
+
+- the TypeScript page reuses `CC-BY-4.0-TS`, already stored;
+- the book needs a publisher record, `CC-BY-4.0-FORALLX`, with the stored Preface as evidence;
+  `sources/snapshots/license-cc-by-4.0.html` holds the legal code.
+
+Store the TypeScript page, the three chapter HTML files and the Preface unchanged, then record each
+source with its own hash. All three chapter records use the title *forall x: Calgary* and the same
+edition, so they share one document group in the Sources panel.
+
+Chapter 19 states the De Morgan laws as proof rules. The lesson uses the truth-table form, so its
+adaptation note must say that. The book writes the connectives as ¬, ∧ and ∨; the lesson maps them
+to `!`, `&&` and `||`, which is also the course's adaptation. The book does not mention TypeScript;
+every TypeScript example is the course's own.
+
+### Verification before the text
+
+Run these in the scratch `pension-lab` and record the exact output:
+
+- `npx tsc --noEmit` with the M03 `tsconfig.json`;
+- `npx tsc`, then `node --test`, for the new logic and predicate tests;
+- one Node command that prints the truth table for `&&`, `||` and `!`, and both De Morgan pairs;
+- one failing case: a wrong De Morgan rewrite, and the test that catches it.
+
+Every code block must compile under TypeScript 7.0.2. The pension rule is fictional and labelled
+(R-A03). Do not claim a browser type check: the page has no TypeScript compiler (OI-035).
+
+### Assessment and review
+
+- Three objectives per lesson, and three practice items per lesson.
+- One practice item per concept is the assessment: `C-PROPOSITIONS` in M09.L1.P1 and
+  `C-PREDICATES-GUARDS` in M09.L2.P3. Both concepts are reviewed.
+- No exercise is planned, as in M08.L1. The chapter route is locked, and the preview route cannot
+  show the interactive editor, so the practice items carry the assessed work.
+- Both editorial rows are reviewed.
+- Review both languages with a separate agent, fix every material defect, then review again. The
+  reviewer is an agent, not a person, and shares this conversation.
+- Update `curriculum.ts` with the two lesson entries, `curriculum.test.ts`, the coverage table,
+  README, the provenance and current-state counts, the acceptance-gate evidence, OI-049 and the
+  editorial audit.
+- Update the hand-copied counts: `sources.test.ts` (54 records and 36 document groups),
+  `countsBlock.test.ts`, and the 58-card count in `tests/e2e/smoke.spec.ts` (63 with the four
+  records and one licence).
+
+### Before the first lesson
+
+1. Add the `CC-BY-4.0-FORALLX` licence record and the Preface snapshot. Done 2026-12-13.
+2. Add the four source records with snapshots and hashes. Confirm each locator on the stored page.
+   Done 2026-12-13: `sources:fetch` and `validate:provenance` pass; all four are now cited by
+   lesson 9.1.
+3. Add `M09.L1` and `M09.L2` to the curriculum with their titles and `authored: false`, then set
+   `authored: true` in the lesson commit. Done: both lessons are authored.
+4. Keep each concept `planned` until its assessed practice item exists. `C-PROPOSITIONS` is
+   reviewed with `M09.L1.P1`; `C-PREDICATES-GUARDS` is reviewed with `M09.L2.P3`.
+5. Add the project files and run the verification commands. L1 added `src/logic.ts` and
+   `test/logic.test.js`; 9.2 added `src/predicates.ts` and `test/predicates.test.js`.
+6. Prepare the editorial rows, then write the lessons. Both rows are reviewed after separate-agent
+   rounds and a post-fix recheck.
+7. Apply the rest of the shared preflight: every IC01–IC16 element present or planned, the version
+   metadata and both languages.
+
+The four checks, `npm run check:bank` and the browser suite are the gates after the text, not before
+it. All four M09 records are cited: lesson 9.1 cites four and lesson 9.2 cites two. The counts block
+now shows 54 sources, 9 licences, 66 references, 12 lessons, 24 reviewed inventory rows and 17
+reviewed concepts.
+
+## 7. Work order
 
 1. M02 sources and licences. Done 2026-12-12: the records and the licence records, hashes
    checked.
@@ -210,9 +351,19 @@ Checks before the text:
 the licence evidence files. Separate-agent reviews passed after the fixes.
 4. M04 sources and GPL-2.0 evidence, then lessons L1 and L2, then the review. Done 2026-12-12: the
    records, the two lessons and the passing post-fix reviews.
-5. Plan M09 as the fourth module.
+5. Plan M09 as the fourth module. Done 2026-12-13: section 6 gives the two lessons, the four
+   source records, the publisher licence and the preflight before lesson 9.1.
+6. M09 sources and licence evidence. Done 2026-12-13: the `CC-BY-4.0-FORALLX` record, the Preface
+   snapshot and the four source records with hashes. All four are cited by lesson 9.1.
+7. M09 lesson 9.1. Written 2026-12-13: both languages, three practice items, four cited records,
+   the curriculum entry and the counts. Three separate-agent reviews ran; every finding is fixed
+   and the final recheck passed.
+8. M09 lesson 9.2. Written 2026-12-13: both languages, three practice items, the quantifier and
+   narrowing records, seven tested predicates and a reviewed editorial row. Two separate-agent
+   reviews, a post-fix recheck and a final semantic recheck passed. The full Playwright suite then
+   passed 30 tests, including a new M09.L2 test.
 
-## 7. Done when
+## 8. Done when
 
 A module is done for this block when:
 
@@ -226,10 +377,13 @@ A module is done for this block when:
 
 A green build alone is not done. It proves the schema, not the teaching.
 
-## 8. Limits
+## 9. Limits
 
 - No human editor has reviewed the lessons. The record says so.
 - No browser compiler exists (OI-035), so TypeScript checks run on Node, not in the page.
 - The npm documentation is at 11.21.3; the environment pins 11.19.1.
 - A source record with no lesson reference is not content. Every M02 record now has a lesson
   reference.
+- M09 is written. Both lessons are in both languages with three practice items each and the cited
+  records; both editorial rows are reviewed. The chapter route stays locked until M05 to M08 have
+  content and the assessment path exists; the preview route can show both lessons.

@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 5,
+  "id": "M09.L1",
+  "moduleId": "M09",
+  "title": { "en": "Propositions and Boolean expressions", "es": "Proposiciones y expresiones booleanas" },
+  "concepts": ["C-PROPOSITIONS"],
+  "instructionalContract": {
+    "IC01": { "status": "present", "evidence": "sections.0 names the cost of a rule that compiles but is wrong" },
+    "IC02": { "status": "present", "evidence": "prerequisites.modules: M08; prerequisites.lessons: M08.L1" },
+    "IC03": { "status": "present", "evidence": "sections.0 to sections.3" },
+    "IC04": { "status": "present", "evidence": "the truth tables in sections.1 and the De Morgan equalities" },
+    "IC05": { "status": "present", "evidence": "sections.1 explains proposition, boolean, &&, ||, ! and the mapping from ∧, ∨, ¬" },
+    "IC06": { "status": "planned" },
+    "IC07": { "status": "present", "evidence": "example.steps TypeScript" },
+    "IC08": { "status": "present", "evidence": "sections.1 and sections.2 explain the operators and the comparisons" },
+    "IC09": { "status": "present", "evidence": "example.steps and practice" },
+    "IC10": { "status": "present", "evidence": "the wrong De Morgan rewrite and the wrong || rule in sections.2 and sections.3" },
+    "IC11": { "status": "present", "evidence": "sections.2 and sections.3 name the domain, NaN and what the tests do not prove" },
+    "IC12": { "status": "present", "evidence": "example.steps" },
+    "IC13": { "status": "present", "evidence": "practice M09.L1.P1 to M09.L1.P3" },
+    "IC14": { "status": "present", "evidence": "example.steps records the compile, six passing tests and the failing wrong rewrite" },
+    "IC15": { "status": "present", "evidence": "sections.3 connects M08.L1 to lesson 9.2" },
+    "IC16": { "status": "present", "evidence": "provenance.sourceRefs" }
+  },
+  "prerequisites": { "modules": ["M08"], "lessons": ["M08.L1"] },
+  "version": {
+    "minimum": "7.0.2",
+    "features": ["annotations"],
+    "compilerOptions": ["strict"],
+    "runtime": { "node": ">=22.11.0", "browser": "ES2022" },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": ["EX-003", "EX-004"],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-LOGIC-TRUTH-TABLES",
+        "locator": "Characteristic truth tables",
+        "supportedClaim": "The truth value of a compound sentence is fixed by the truth values of its parts; the tables give the rows for negation, conjunction and disjunction."
+      },
+      {
+        "sourceId": "SRC-LOGIC-DE-MORGAN",
+        "locator": "19.5 De Morgan Rules",
+        "supportedClaim": "The four De Morgan rules relate a negated conjunction or disjunction to its negated parts."
+      },
+      {
+        "sourceId": "SRC-TS-NARROWING",
+        "locator": "Narrowing",
+        "supportedClaim": "A type guard narrows a union in the branch it guards, and a type predicate takes the form parameter is Type."
+      },
+      {
+        "sourceId": "SRC-LOGIC-QUANTIFIERS",
+        "locator": "Building blocks of FOL",
+        "supportedClaim": "A predicate combines with a name to make a sentence, and a quantifier ranges over a domain."
+      }
+    ],
+    "adaptationDescription": "The truth tables and the four De Morgan rules are adapted from forall x: Calgary, chapter 9 and section 19.5. The book states De Morgan as proof rules; this lesson uses truth tables, and it maps ¬, ∧ and ∨ to !, && and ||. The TypeScript code, the fictional pension rule, the tests and the short preview of predicates and narrowing are written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "State what a proposition is, and read &&, || and ! with their truth tables.",
+      "es": "Decir qué es una proposición y leer &&, || y ! con sus tablas de verdad."
+    },
+    {
+      "en": "Apply De Morgan to rewrite a negated condition and test both forms.",
+      "es": "Aplicar De Morgan para reescribir una condición negada y probar ambas formas."
+    },
+    {
+      "en": "Separate a Boolean type from a correct fictional pension rule.",
+      "es": "Separar un tipo booleano de una regla ficticia de pensión correcta."
+    }
+  ],
+  "sections": [
+    {
+      "heading": { "en": "A rule can compile and still be wrong", "es": "Una regla puede compilar y aun así ser incorrecta" },
+      "paragraphs": [
+        {
+          "en": "A pension rule answers a yes-or-no question: does this member meet the retirement condition? A proposition is a sentence that is either true or false, not both. For one member the answer is one truth value.",
+          "es": "Una regla de pensión responde una pregunta de sí o no: ¿este miembro cumple la condición de jubilación? Una proposición es una oración que es verdadera o falsa, no ambas. Para un miembro, la respuesta es un solo valor de verdad."
+        },
+        {
+          "en": "TypeScript gives that answer the type boolean. The type has exactly two values: true and false. The compiler checks that a function returns a boolean. It does not check that the rule is the rule the pension plan needs.",
+          "es": "TypeScript da a esa respuesta el tipo boolean. El tipo tiene exactamente dos valores: true y false. El compilador comprueba que una función devuelve un boolean. No comprueba que la regla sea la regla que necesita el plan de pensiones."
+        },
+        {
+          "en": "This lesson uses a fictional rule: a member can retire at age 65 or older with 30 or more contribution years. The rule is not pension law. It has two conditions, and the word that joins them changes the result.",
+          "es": "Esta lección usa una regla ficticia: un miembro puede jubilarse con 65 años o más y 30 años de cotización o más. La regla no es derecho de pensiones. Tiene dos condiciones, y la palabra que las une cambia el resultado."
+        }
+      ]
+    },
+    {
+      "heading": { "en": "Three connectives and their truth tables", "es": "Tres conectores y sus tablas de verdad" },
+      "paragraphs": [
+        {
+          "en": "Let p and q be propositions. The connective && means and. p && q is true only when p and q are both true. The connective || means or, and it includes both: p || q is true when at least one of p and q is true. The connective ! means not. !p is true exactly when p is false.",
+          "es": "Sean p y q proposiciones. El conector && significa y. p && q es verdadero solo cuando p y q son verdaderos. El conector || significa o, e incluye ambos: p || q es verdadero cuando al menos uno de p y q es verdadero. El conector ! significa no. !p es verdadero exactamente cuando p es falso."
+        },
+        {
+          "en": "A truth table lists every row. For p && q the four rows are: true and true give true; true and false give false; false and true give false; false and false give false. For p || q the rows are true, true, true, false. For !p the rows are false and true.",
+          "es": "Una tabla de verdad enumera todas las filas. Para p && q las cuatro filas son: verdadero y verdadero dan verdadero; verdadero y falso dan falso; falso y verdadero dan falso; falso y falso dan falso. Para p || q las filas son verdadero, verdadero, verdadero, falso. Para !p las filas son falso y verdadero."
+        },
+        {
+          "en": "forall x writes the same connectives as ∧, ∨ and ¬. This course writes them as &&, || and !. The mapping is the course's adaptation. The book gives the truth value of each compound sentence from the truth values of its parts.",
+          "es": "forall x escribe los mismos conectores como ∧, ∨ y ¬. Este curso los escribe como &&, || y !. La correspondencia es una adaptación del curso. El libro da el valor de verdad de cada oración compuesta a partir de los valores de verdad de sus partes."
+        },
+        {
+          "en": "De Morgan has four rules. ¬(A ∧ B) is equivalent to ¬A ∨ ¬B, and the reverse. ¬(A ∨ B) is equivalent to ¬A ∧ ¬B, and the reverse. In TypeScript the two equalities are !(p && q) === (!p || !q) and !(p || q) === (!p && !q). Each equality covers all four rows. Use parentheses when you mix the three connectives.",
+          "es": "De Morgan tiene cuatro reglas. ¬(A ∧ B) equivale a ¬A ∨ ¬B, y al revés. ¬(A ∨ B) equivale a ¬A ∧ ¬B, y al revés. En TypeScript las dos igualdades son !(p && q) === (!p || !q) y !(p || q) === (!p && !q). Cada igualdad cubre las cuatro filas. Usa paréntesis cuando mezcles los tres conectores."
+        }
+      ]
+    },
+    {
+      "heading": { "en": "A Boolean type is not a correct rule", "es": "Un tipo booleano no es una regla correcta" },
+      "paragraphs": [
+        {
+          "en": "The rule age >= 65 && contributionYears >= 30 returns a boolean. The rule age >= 65 || contributionYears >= 30 also returns a boolean. Both compile. The second rule admits a 64-year-old with 35 contribution years; the first rejects that member. The type cannot tell you which rule the plan needs.",
+          "es": "La regla age >= 65 && contributionYears >= 30 devuelve un boolean. La regla age >= 65 || contributionYears >= 30 también devuelve un boolean. Las dos compilan. La segunda regla admite a una persona de 64 años con 35 años de cotización; la primera la rechaza. El tipo no puede decir qué regla necesita el plan."
+        },
+        {
+          "en": "The negated rule is age < 65 || contributionYears < 30. De Morgan says it is the negation of the conjunction when age and contribution years are finite whole numbers. NaN is outside this domain: the four relational comparisons in the rule are false for NaN, so the rewrite would not hold for it.",
+          "es": "La regla negada es age < 65 || contributionYears < 30. De Morgan dice que es la negación de la conjunción cuando la edad y los años de cotización son números enteros finitos. NaN está fuera de este dominio: las cuatro comparaciones de orden de la regla son falsas para NaN, así que la reescritura no se cumpliría para NaN."
+        },
+        {
+          "en": "State the domain and the convention. A real pension rule also needs a date, a rounding rule and a legal review. This lesson checks only the Boolean structure and one fictional rule.",
+          "es": "Declara el dominio y la convención. Una regla real de pensión también necesita una fecha, una regla de redondeo y una revisión legal. Esta lección comprueba solo la estructura booleana y una regla ficticia."
+        }
+      ]
+    },
+    {
+      "heading": { "en": "What the tests show, and the next step", "es": "Qué muestran las pruebas y el paso siguiente" },
+      "paragraphs": [
+        {
+          "en": "The test file checks six things: the three truth tables, both De Morgan equalities on four rows, the four pension cases, and the negated rule against !canRetire. The run reports six passing tests.",
+          "es": "El archivo de prueba comprueba seis cosas: las tres tablas de verdad, las dos igualdades de De Morgan en cuatro filas, los cuatro casos de pensión y la regla negada frente a !canRetire. La ejecución informa seis pruebas aprobadas."
+        },
+        {
+          "en": "A wrong De Morgan rewrite is !(p && q) written as !p && !q. It fails on the row p = true, q = false: the left side is true and the right side is false. The test prints true !== false and exits with code 1. A wrong pension rule with || would have the same type and return true for 64/35.",
+          "es": "Una reescritura incorrecta de De Morgan es !(p && q) escrita como !p && !q. Falla en la fila p = true, q = false: el lado izquierdo es verdadero y el derecho es falso. La prueba imprime true !== false y termina con el código 1. Una regla de pensión incorrecta con || tendría el mismo tipo y devolvería true para 64/35."
+        },
+        {
+          "en": "The tests prove the Boolean structure for the listed rows and inputs. They do not prove the rule for every person, the legal rule, or the arithmetic of a benefit.",
+          "es": "Las pruebas demuestran la estructura booleana para las filas y entradas indicadas. No demuestran la regla para todas las personas, la regla legal ni la aritmética de una prestación."
+        },
+        {
+          "en": "A predicate is a sentence with a place for a value, such as isAdult(age). It returns a boolean for each input. Lesson 9.2 uses predicates over a finite array, the quantifier words for all and there exists, and a type predicate that narrows a union. This lesson supplies the Boolean expressions those tools use. It does not teach the quantifier loop or narrowing; 9.2 does.",
+          "es": "Un predicado es una oración con un lugar para un valor, como isAdult(age). Devuelve un boolean para cada entrada. La lección 9.2 usa predicados sobre un arreglo finito, las palabras cuantificadoras para todo y existe, y un predicado de tipo que estrecha una unión. Esta lección aporta las expresiones booleanas que usan esas herramientas. No enseña el bucle cuantificador ni el estrechamiento; lo hace 9.2."
+        },
+        {
+          "en": "M08.L1 showed identity and composition. A proposition is the smallest decision; a predicate is a function that produces one.",
+          "es": "M08.L1 mostró identidad y composición. Una proposición es la decisión más pequeña; un predicado es una función que produce una."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Use pension-lab from lesson 4.2. Add src/logic.ts and test/logic.test.js. Compile, run the six tests, then run one wrong De Morgan assertion to see the failure. The rule is fictional.",
+      "es": "Usa pension-lab de la lección 4.2. Agrega src/logic.ts y test/logic.test.js. Compila, ejecuta las seis pruebas y después ejecuta una aserción incorrecta de De Morgan para ver el fallo. La regla es ficticia."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": { "en": "Enters the project from lesson 4.2.", "es": "Entra en el proyecto de la lección 4.2." }
+      },
+      {
+        "text": "export function canRetire(age: number, contributionYears: number): boolean {\n  const oldEnough = age >= 65;\n  const longEnough = contributionYears >= 30;\n  return oldEnough && longEnough;\n}\n\nexport function cannotRetire(age: number, contributionYears: number): boolean {\n  const tooYoung = age < 65;\n  const shortService = contributionYears < 30;\n  return tooYoung || shortService;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": { "en": "Save this as src/logic.ts. The rule is fictional.", "es": "Guarda esto como src/logic.ts. La regla es ficticia." }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { canRetire, cannotRetire } from '../dist/logic.js';\n\ntest('and follows its truth table', () => {\n  assert.equal(true && true, true);\n  assert.equal(true && false, false);\n  assert.equal(false && true, false);\n  assert.equal(false && false, false);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": { "en": "Save this as the start of test/logic.test.js.", "es": "Guarda esto como el inicio de test/logic.test.js." }
+      },
+      {
+        "text": "test('or follows its truth table', () => {\n  assert.equal(true || true, true);\n  assert.equal(true || false, true);\n  assert.equal(false || true, true);\n  assert.equal(false || false, false);\n});\n\ntest('not flips the value', () => {\n  assert.equal(!true, false);\n  assert.equal(!false, true);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": { "en": "Append this part to test/logic.test.js.", "es": "Agrega esta parte a test/logic.test.js." }
+      },
+      {
+        "text": "test('De Morgan holds for every pair', () => {\n  for (const p of [true, false]) {\n    for (const q of [true, false]) {\n      assert.equal(!(p && q), !p || !q);\n      assert.equal(!(p || q), !p && !q);\n    }\n  }\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": { "en": "Append this part to test/logic.test.js.", "es": "Agrega esta parte a test/logic.test.js." }
+      },
+      {
+        "text": "test('the fictional pension rule needs both conditions', () => {\n  assert.equal(canRetire(66, 35), true);\n  assert.equal(canRetire(66, 29), false);\n  assert.equal(canRetire(64, 35), false);\n  assert.equal(canRetire(64, 29), false);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": { "en": "Append this part to test/logic.test.js.", "es": "Agrega esta parte a test/logic.test.js." }
+      },
+      {
+        "text": "test('the negated rule agrees with De Morgan', () => {\n  for (const [age, years] of [[66, 35], [66, 29], [64, 35], [64, 29]]) {\n    assert.equal(cannotRetire(age, years), !canRetire(age, years));\n  }\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": { "en": "Append this last part to test/logic.test.js.", "es": "Agrega esta última parte a test/logic.test.js." }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\n\ntest('a wrong De Morgan rewrite fails on one row', () => {\n  assert.equal(!(true && false), !true && !false);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": { "en": "Save this as test/wrong.test.js. It is only for the failure demonstration.", "es": "Guarda esto como test/wrong.test.js. Es solo para la demostración del fallo." }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": { "en": "Writes dist/logic.js. A clean run prints nothing and exits with code 0.", "es": "Escribe dist/logic.js. Una ejecución limpia no imprime nada y termina con el código 0." }
+      },
+      {
+        "text": "node --test test/logic.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": { "en": "Reports six passing tests and exits with code 0.", "es": "Informa seis pruebas aprobadas y termina con el código 0." }
+      },
+      {
+        "text": "node --test test/wrong.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": { "en": "Fails with true !== false and exits with code 1. The wrong rewrite is caught.", "es": "Falla con true !== false y termina con el código 1. La reescritura incorrecta queda detectada." }
+      },
+      {
+        "text": "rm test/wrong.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": { "en": "Removes the demonstration file.", "es": "Elimina el archivo de demostración." }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The recorded run used Node.js 24.22.1 and TypeScript 7.0.2. The test times differ on each machine.",
+        "es": "La ejecución registrada usó Node.js 24.22.1 y TypeScript 7.0.2. Los tiempos de las pruebas cambian en cada máquina."
+      },
+      {
+        "en": "The five code steps from the start of test/logic.test.js to its last part make one test file. Append them in order. The next code step is the separate wrong-test file.",
+        "es": "Los cinco pasos de código desde el inicio de test/logic.test.js hasta su última parte forman un solo archivo de prueba. Agrégalos en orden. El siguiente paso de código es el archivo separado de prueba incorrecta."
+      },
+      {
+        "en": "The rule is fictional. It is not pension law. The domain is finite whole years; NaN is outside it.",
+        "es": "La regla es ficticia. No es derecho de pensiones. El dominio son años enteros finitos; NaN está fuera de él."
+      },
+      {
+        "en": "The test imports dist/logic.js. Run npx tsc after you change src/logic.ts, or the test checks an old build.",
+        "es": "La prueba importa dist/logic.js. Ejecuta npx tsc después de cambiar src/logic.ts, o la prueba comprueba una compilación antigua."
+      },
+      {
+        "en": "A test proves only the cases it runs. It does not prove the rule for every person.",
+        "es": "Una prueba demuestra solo los casos que ejecuta. No demuestra la regla para todas las personas."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M09.L1.P1",
+      "question": {
+        "en": "A member is 64 years old and has 35 contribution years. The rule is age >= 65 && contributionYears >= 30. What does canRetire return, and what does the result show about the rule with ||?",
+        "es": "Un miembro tiene 64 años y 35 años de cotización. La regla es age >= 65 && contributionYears >= 30. ¿Qué devuelve canRetire y qué muestra el resultado sobre la regla con ||?"
+      },
+      "answer": {
+        "en": "false. The member is not old enough. The rule with || returns true, because the member has 35 years. Both return a boolean, so the type does not choose the rule.",
+        "es": "false. El miembro no tiene la edad suficiente. La regla con || devuelve true, porque el miembro tiene 35 años. Las dos devuelven un boolean, así que el tipo no elige la regla."
+      }
+    },
+    {
+      "id": "M09.L1.P2",
+      "question": {
+        "en": "Apply De Morgan to !(age >= 65 && contributionYears >= 30) for finite whole years. Which expression is equivalent, and how do you check it?",
+        "es": "Aplica De Morgan a !(age >= 65 && contributionYears >= 30) para años enteros finitos. ¿Qué expresión es equivalente y cómo la compruebas?"
+      },
+      "answer": {
+        "en": "age < 65 || contributionYears < 30. Negate each comparison and change && to ||. The test checks the four cases and compares the result with !canRetire.",
+        "es": "age < 65 || contributionYears < 30. Niega cada comparación y cambia && por ||. La prueba comprueba los cuatro casos y compara el resultado con !canRetire."
+      }
+    },
+    {
+      "id": "M09.L1.P3",
+      "question": {
+        "en": "A learner rewrites !(p || q) as !p || !q. Which row disproves the rewrite, and what is the correct form?",
+        "es": "Un estudiante reescribe !(p || q) como !p || !q. ¿Qué fila refuta la reescritura y cuál es la forma correcta?"
+      },
+      "answer": {
+        "en": "p = true, q = false. The left side is false and the right side is true. The correct form is !p && !q.",
+        "es": "p = true, q = false. El lado izquierdo es falso y el derecho es verdadero. La forma correcta es !p && !q."
+      }
+    }
+  ]
+}

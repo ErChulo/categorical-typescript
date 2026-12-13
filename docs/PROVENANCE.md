@@ -1,8 +1,9 @@
 # Provenance
 
-Status: phase 3, P2. Source records exist for lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3, 4.1, 4.2 and 8.1.
-Every record is cited by a lesson. `docs/CURRENT-STATE.md` gives the record, reference and page
-counts. The weekly monitor re-checks the snapshot hashes and the records.
+Status: phase 3, P2. Source records exist for lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3, 4.1, 4.2,
+8.1, 9.1 and 9.2. Every record is cited by a lesson; lesson 9.1 cites all four M09 records, and
+lesson 9.2 cites the narrowing and quantifier records. `docs/CURRENT-STATE.md` gives the record,
+reference and page counts. The weekly monitor re-checks the snapshot hashes and the records.
 
 Every instructional item must name a source record before it is written (AMD-002). This document
 describes the files, the checks and the limits.
@@ -129,10 +130,22 @@ Run 48644803703 (2026-12-10) passed both steps.
   test runner page records v26.15.0. The commands ran on Node 24.22.1, Git 2.43.0 and TypeScript
   7.0.2.
 
+## Retrieval on 2026-12-13 for module 09
+
+- The TypeScript Narrowing page and the forallx chapters 9, 19 and 23 came from their official
+  sites directly. No archive copy was needed.
+- The forallx Preface is the CC BY 4.0 grant. The legal code is the existing
+  `sources/snapshots/license-cc-by-4.0.html`.
+- The four records use the page or chapter heading as the locator: `Narrowing`, `Characteristic
+  truth tables`, `19.5 De Morgan Rules` and `Building blocks of FOL`.
+- Lesson 9.1 cites all four records; lesson 9.2 uses the narrowing and quantifier records in full.
+
 ## Limits
 
 - The check proves that a reference resolves and that the bytes did not change. It does not prove
   that the source is the best one for the claim. That is a review decision.
+- Both M09 lessons are written. The narrowing and quantifier records support the preview in 9.1
+  and the full treatment in 9.2.
 - The PowerShell equivalents named in lessons 1.1 and 1.2 have no source record yet (OI-025).
 - Every lesson has a separate-agent editorial review. No human editor or translator
   reviewed any lesson. `reviewStatus` stays `draft`.
@@ -150,5 +163,7 @@ Run 48644803703 (2026-12-10) passed both steps.
 1. Pick the official page and the exact section.
 2. Retrieve it, store it in `sources/snapshots/`, and add a record to `sources/manifest.json`.
 3. Run `npm run sources:fetch -- --write` to record the hash.
-4. Add the reference to the lesson with a `supportedClaim`.
+4. Add the reference to the lesson with a `supportedClaim`. A source may be stored before its
+   lesson; until a lesson cites it, `check:counts` reports it as unused and the counts block stays
+   at the cited total.
 5. Run `npm run validate:provenance`.
