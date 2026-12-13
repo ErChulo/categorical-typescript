@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Eleven browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
+ * Twelve browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
  * so IndexedDB and localStorage are empty and no draft leaks from another test.
  */
 
@@ -42,11 +42,11 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
   // The card reads "Start module 01" or "Continue where you stopped" when progress exists.
   await expect(page.getByRole('heading', { name: 'Modules passed' })).toBeVisible();
 
-  // The Sources panel reads the local manifest: 54 records, grouped by document.
+  // The Sources panel reads the local manifest: 58 records, grouped by document.
   // The page is opened by URL because the topbar nav moves into the drawer below 1000 px.
   await page.goto('/en/sources');
   await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
-  await expect(page.locator('li.source-card')).toHaveCount(63); // 54 sources and 9 licences
+  await expect(page.locator('li.source-card')).toHaveCount(68); // 58 sources and 10 licences
   await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeVisible();
 });
 
@@ -235,6 +235,46 @@ test('lesson 09.2 preview shows the quantifier boundary in both languages', asyn
   await expect(secondSpanish.locator('details > p')).toContainText(
     'no define un cuantificador sobre un dominio vacío',
   );
+});
+
+test('lesson 10.2 preview shows optional and readonly records in both languages', async ({ page }) => {
+  await page.goto('/en/preview/M10.L2');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'M10.L2 Optional and readonly records' }),
+  ).toBeVisible();
+  await expect(page.locator('ol.example-steps > li')).toHaveCount(17);
+  await expect(page.locator('ol.practice > li')).toHaveCount(3);
+  await expect(page.locator('.source-ref-list > li')).toHaveCount(3);
+  await expect(page.locator('.warn-text')).toHaveCount(0);
+  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(1);
+
+  const third = page.locator('ol.practice > li').nth(2);
+  await expect(third.locator('p').first()).toContainText('What does JSON.stringify');
+  await third.locator('summary').click();
+  await expect(third.locator('details > p')).toContainText('{"id":"C1"}');
+  await expect(third.locator('details > p')).toContainText('Validate the id, member and optional date');
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+  ).toBe(true);
+
+  await page.goto('/es/preview/M10.L2');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'M10.L2 Registros opcionales y de solo lectura' }),
+  ).toBeVisible();
+  await expect(page.locator('ol.example-steps > li')).toHaveCount(17);
+  await expect(page.locator('ol.practice > li')).toHaveCount(3);
+  await expect(page.locator('.source-ref-list > li')).toHaveCount(3);
+  await expect(page.locator('.warn-text')).toHaveCount(0);
+  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(1);
+
+  const thirdSpanish = page.locator('ol.practice > li').nth(2);
+  await expect(thirdSpanish.locator('p').first()).toContainText('¿Qué devuelve JSON.stringify');
+  await thirdSpanish.locator('summary').click();
+  await expect(thirdSpanish.locator('details > p')).toContainText('Devuelve {"id":"C1"}');
+  await expect(thirdSpanish.locator('details > p')).toContainText('Valida el id');
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+  ).toBe(true);
 });
 
 /** Read the stored progress text from IndexedDB, the same copy the app loads. */

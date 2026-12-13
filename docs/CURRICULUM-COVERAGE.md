@@ -108,7 +108,7 @@ All 85 baseline IDs are assigned. None are dropped.
 | M07 | Morphisms | C | 09 | stub |
 | M08 | Identity and composition | C | 10, 11 | authored (lesson 8.1) |
 | M09 | Logic and predicates | C | 12, 13 | authored (lessons 9.1 and 9.2) |
-| M10 | Products | D | 14 | stub |
+| M10 | Products | D | 14 | authored (lessons 10.1 and 10.2) |
 | M11 | Sums | D | 15, 23 | stub |
 | M12 | Initial and terminal objects | D | 16 | stub |
 | M13 | Exponential objects | D | 17 | stub |
@@ -151,9 +151,9 @@ All 85 baseline IDs are assigned. None are dropped.
 | Destructuring, spread, closures, rest and default parameters | M05 | stub |
 | Iterators and generators, collections | M05 | stub |
 | Dates, JSON, regex, numeric behaviour | M05 | stub |
-| Arrays and objects, references and copying | M05, M10 | stub |
+| Arrays and objects, references and copying | M05, M10 | M05 stub; M10 lesson 10.1 contrasts arrays with tuples; references and copying are not taught |
 | any, unknown, void, null, undefined, never | M06, M12 | stub |
-| Optional properties, readonly, tuples, variadic tuples | M10 | stub |
+| Optional properties, readonly, tuples, variadic tuples | M10 | Optional properties and readonly in 10.2; tuples in 10.1; variadic tuples are not taught |
 | Classes, access modifiers, abstract classes, static members | M42 | stub |
 | Decorators and version-dependent semantics | M42 | stub |
 | Namespaces, ambient declarations, declaration files | M42, M43 | stub |
@@ -205,7 +205,7 @@ Every exercise and test cell is empty, so G24.02 is not met: the matrix is a pla
 | 1 | Directed graphs and typed arrows | Dependencies, inputs, outputs, function signatures | M01 informal, M07 typed arrows | 1.1 (rewrite), M07 | none | none | 1.1 authored without a diagram; M07 stub |
 | 2 | Paths, identity and composition diagrams | Pipelines, identity functions, associativity | M08 | M08 | none | none | stub |
 | 3 | Predicate trees, decision diagrams, tables | Boolean expressions, guards, branching, exhaustive cases | M09 | M09 | none | none | 9.1 and 9.2 authored without a visual |
-| 4 | Product and projection diagrams | Records, tuples, projections, pairing | M10 | M10 | none | none | stub |
+| 4 | Product and projection diagrams | Records, tuples, projections, pairing | M10 | M10 | none | none | 10.1 and 10.2 authored without a diagram |
 | 5 | Coproduct and injection diagrams | Discriminated unions, injections, exhaustive elimination | M11 | M11 | none | none | stub |
 | 6 | Commutative diagrams | Equality of parallel composites, reconciliation | M08 informal, M34 formal | M08, M34 | none | none | stub |
 | 7 | Wire and string diagrams | Sequential and parallel composition, typed ports | M08 informal, M14 typed ports | M08, M14 | none | none | stub |

@@ -5,7 +5,7 @@ in this tree: a same-agent second pass on 2026-12-11 and a separate-agent review
 Neither is human review.
 
 The sections below record the first review rounds. `docs/CURRENT-STATE.md` gives the inventory
-row count; the M02 review, the M03 review and the M04 review are at the end of this file.
+row count; the M02, M03, M04, M09 and M10 reviews are at the end of this file.
 
 Baseline inspected on 2026-12-11: lessons `M01.L1`, `M01.L2` and `M08.L1`; the eight glossary terms;
 the English and Spanish interface dictionaries; the Excel track; the composition visual caption.
@@ -799,6 +799,35 @@ array a TypeScript loop boundary, P2 asks for the distinction, and the quantifie
 the non-empty domain. The exact code was recompiled and the seven tests pass; the content checks
 were rerun. A separate final semantic recheck then passed the corrected boundary text, the
 bilingual meaning and the reuse of `canRetire`. No Spanish certification is claimed.
+
+## M10 review (2026-12-13)
+
+Two separate agents reviewed lessons 10.1 and 10.2: one for English and technical accuracy, one
+for Spanish and bilingual parity. Both used the skill and the editorial checklist. The English
+review found three defects: both lessons omitted `unknown` from `version.features`; the extra-field
+sentence was too broad because a fresh object literal is rejected by the excess-property check; and
+the M10 plan section was missing. The Spanish review found five: one question asked how to read
+`row.note` instead of asking for its type; the `JSON.parse` comment named the wrong return type; the
+JSON test did not use an explicit `undefined`; the Spanish open-date comment was unclear; and one
+Spanish sentence was unnatural. All eight were fixed in both languages. The post-fix recheck
+passed, including the extra-field distinction and the `namedAge` compile fixture.
+
+The exact examples were extracted from the lesson JSON: 16 steps in 10.1 and 17 in 10.2, with a
+longest step of 400 characters. Each lesson includes an expected failure under
+`// @ts-expect-error`, so `tsc` would fail if the readonly write or the excess-property error
+disappeared. `tsc --noEmit` exited 0, `tsc` then `node --test` produced five product tests and six
+record tests, 11 passing in total. `npm run validate:provenance` passed with
+58 sources, 14 lessons, 71 references and 0 unused records.
+
+At the M10 review, the checks passed: typecheck 0; test 0 (450 core, 69 web); validate:content 0
+(26 editorial rows, 26 reviewed); build 0 (58 sources, 71 references); and check:bank 0. All four
+preview pages rendered in the Cloud browser: 10.1 and 10.2 in English and Spanish, with 16 or 17
+steps, three practice items and the source list. The first Spanish answer opened. Horizontal
+overflow was -10 px on each page. The Sources panel showed 68 cards (58 records and 10 licences).
+The full Playwright suite then passed 31 tests, including the new bilingual M10.L2 preview test. The
+inventory rows record `reviewerType: "separate-agent"`, three passing review fields and three
+checks. The reviewers are agents, not people, and share this conversation, so the review is not
+human or blind. No Spanish certification is claimed.
 
 ## Open
 

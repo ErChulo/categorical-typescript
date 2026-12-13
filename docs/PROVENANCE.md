@@ -1,9 +1,11 @@
 # Provenance
 
 Status: phase 3, P2. Source records exist for lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3, 4.1, 4.2,
-8.1, 9.1 and 9.2. Every record is cited by a lesson; lesson 9.1 cites all four M09 records, and
-lesson 9.2 cites the narrowing and quantifier records. `docs/CURRENT-STATE.md` gives the record,
-reference and page counts. The weekly monitor re-checks the snapshot hashes and the records.
+8.1, 9.1, 9.2, 10.1 and 10.2. Every record is cited by a lesson; lesson 9.1 cites all four M09
+records, lesson 9.2 cites the narrowing and quantifier records, lesson 10.1 cites the category-theory
+and Object Types records, and lesson 10.2 cites Object Types and both MDN JSON records.
+`docs/CURRENT-STATE.md` gives the record, reference and page counts. The weekly monitor re-checks
+the snapshot hashes and the records.
 
 Every instructional item must name a source record before it is written (AMD-002). This document
 describes the files, the checks and the limits.
@@ -54,7 +56,10 @@ text. Both manuals are under the GNU Free Documentation License 1.3, which permi
 notice. The evidence is `sources/snapshots/license-gfdl-1.3.html`. The Node.js website pages use
 the MIT License (`sources/snapshots/license-mit.txt`). The npm documentation uses CC BY 4.0: the
 legal code is `sources/snapshots/license-cc-by-4.0.html`, and the grant in the documentation README
-is `sources/snapshots/npm-docs-license-grant.txt`.
+is `sources/snapshots/npm-docs-license-grant.txt`. The TypeScript page reuses `CC-BY-4.0-TS` and its
+stored website licence. The category-theory PDF uses CC BY-SA 4.0, with the legal code at
+`sources/snapshots/license-cc-by-sa-4.0.html`. The two MDN pages use CC BY-SA 2.5, with the legal
+code at `sources/snapshots/license-cc-by-sa-2.5.html`.
 
 ## How a lesson reference resolves
 
@@ -130,6 +135,18 @@ Run 48644803703 (2026-12-10) passed both steps.
   test runner page records v26.15.0. The commands ran on Node 24.22.1, Git 2.43.0 and TypeScript
   7.0.2.
 
+## Retrieval on 2026-12-13 for module 10
+
+- The category-theory PDF came from arXiv, and the Object Types page came from
+  `www.typescriptlang.org`; both answered directly. The two MDN pages came from
+  `developer.mozilla.org` directly. No archive copy was needed.
+- The category-theory PDF is *Category Theory for Programming* by Benedikt Ahrens and Kobe Wullaert,
+  arXiv:2209.01259v2, section 5.3. The MDN pages are `JSON.stringify()` and `JSON.parse()`.
+- The TypeScript page reuses the `CC-BY-4.0-TS` record. The new `CC-BY-SA-4.0` and `CC-BY-SA-2.5`
+  licence evidence files are stored with their hashes.
+- Lesson 10.1 cites the category-theory and Object Types records; lesson 10.2 cites Object Types
+  and both MDN records. Every locator resolves through `npm run validate:provenance`.
+
 ## Retrieval on 2026-12-13 for module 09
 
 - The TypeScript Narrowing page and the forallx chapters 9, 19 and 23 came from their official
@@ -145,7 +162,8 @@ Run 48644803703 (2026-12-10) passed both steps.
 - The check proves that a reference resolves and that the bytes did not change. It does not prove
   that the source is the best one for the claim. That is a review decision.
 - Both M09 lessons are written. The narrowing and quantifier records support the preview in 9.1
-  and the full treatment in 9.2.
+  and the full treatment in 9.2. The M10 records support the product definition, the Object Types
+  rules and the JSON omission and parsing claims; the pension records and tests are fictional.
 - The PowerShell equivalents named in lessons 1.1 and 1.2 have no source record yet (OI-025).
 - Every lesson has a separate-agent editorial review. No human editor or translator
   reviewed any lesson. `reviewStatus` stays `draft`.

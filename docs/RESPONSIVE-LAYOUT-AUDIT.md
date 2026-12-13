@@ -49,7 +49,7 @@ workbench, sources and settings.
 
 Two more tests cover language and theme at 1920, 1024 and 390 px, and an orientation change. Two
 more cover the panel controls and the panel resize, so the file has 19 tests. The suite also keeps
-the eleven smoke tests in `tests/e2e/smoke.spec.ts`, for 30 in total.
+the twelve smoke tests in `tests/e2e/smoke.spec.ts`, for 31 in total.
 
 Command:
 
@@ -61,8 +61,8 @@ npx playwright test --reporter=line
 
 Result (2026-12-11): `29 passed (1.4m)`, exit 0.
 
-Update 2026-12-13: the suite has 30 tests and the matrix has ten routes, after `preview/M09.L2` was
-added. The 30 tests passed on Chromium 160.0.8195.19 with Node 24.22.1, using the same temporary
+Update 2026-12-13: the suite has 31 tests and the matrix has ten routes, after `preview/M09.L2` was
+added. The 31 tests passed on Chromium 160.0.8195.19 with Node 24.22.1, using the same temporary
 library extraction. The 29-test result above is the earlier run.
 
 ### Failure found and fixed during this increment
@@ -138,7 +138,7 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 | RL13 | NOT VERIFIED | Both themes render | No contrast measurement (OI-010) |
 | RL14 | PARTIAL | One preview test with reduced motion | One route only |
 | RL15 | NOT VERIFIED | Hosted build used here | Offline build not compared |
-| RL16 | PASS | Typecheck, 519 unit tests, content validation and build pass; 30 browser tests pass locally on 2026-12-13; the 29-test suite passed in CI run 48816263074 (51.4 s) | Chromium only |
+| RL16 | PASS | Typecheck, 519 unit tests, content validation and build pass; 31 browser tests pass locally on 2026-12-13; the 29-test suite passed in CI run 48816263074 (51.4 s) | Chromium only |
 
 ## Not verified
 

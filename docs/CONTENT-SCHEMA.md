@@ -135,7 +135,7 @@ The contract is the AMD-007 §7 checklist. Every element is one of two states:
 
 A `pending` or `blocked` lesson may plan an element. A `verified` lesson may not: the schema rejects
 a planned element at `instructionalContract.ICxx`. The draft lessons mark most elements
-`planned`; lessons 8.1, 9.1 and 9.2 present all but one.
+`planned`; lessons 8.1, 9.1, 9.2, 10.1 and 10.2 present all but one.
 
 ## Concepts (version 5)
 
@@ -175,7 +175,8 @@ gate (AMD-002 §5). The grading rules exist, but no graded assessment is publish
 can pass a module.
 
 Lessons 1.1 and 1.2 are `EX-002` drafts with GNU manual references. Lessons 2.1 to 3.3 are
-`EX-002` drafts with Node.js, npm and TypeScript references. Lesson 8.1 is an `EX-003` and `EX-004` draft with one reference. Lessons 9.1 and 9.2 are `EX-003` and `EX-004` drafts with six references in total. Every lesson is `pending`.
+`EX-002` drafts with Node.js, npm and TypeScript references. Lessons 4.1 and 4.2 are `EX-002`
+drafts with TypeScript, Node.js and Git references. Lesson 8.1 is an `EX-003` and `EX-004` draft with one reference. Lessons 9.1 and 9.2 are `EX-003` and `EX-004` drafts with six references in total. Lessons 10.1 and 10.2 are `EX-003` and `EX-004` drafts with five references in total. Every lesson is `pending`.
 
 ## Cross-checks
 
@@ -220,10 +221,11 @@ production build too, so a broken course never shows a blank page.
 
 - Prose quality, reading level and translation accuracy. These are editorial reviews.
 - That a command in a worked example is safe or correct on the learner's machine.
-- That a source reference resolves to a real manifest record. The manifest and that check arrive in
-  phase 3 (OI-018, OI-019).
-- That TypeScript code in an example compiles. No example has code yet. When one does, it needs a
-  compile check under the declared configuration (`AGENTS.md`).
+- That a lesson's code runs in the browser. The page has no TypeScript compiler (OI-035); the
+  authored examples were compiled on the Node side during review.
+- That an example's expected failure stays a failure without the `// @ts-expect-error` directive.
+  The directive makes `tsc` fail if the expected error disappears, but no separate negative fixture
+  runner exists.
 
 ## How to add a lesson
 

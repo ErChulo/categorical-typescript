@@ -282,9 +282,21 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'types',
     title: { en: 'Products', es: 'Productos' },
     summary: {
-      en: 'Records, tuples and arrays as products, with projections and a JSON round trip.',
-      es: 'Registros, tuplas y arreglos como productos, con proyecciones y un viaje de ida y vuelta por JSON.',
+      en: 'Records and tuples as products, plus optional and readonly records; a regular array is not a fixed binary product.',
+      es: 'Registros y tuplas como productos, más registros opcionales y de solo lectura; un arreglo regular no es un producto binario fijo.',
     },
+    lessons: [
+      {
+        id: 'M10.L1',
+        authored: true,
+        title: { en: 'Products, records and tuples', es: 'Productos, registros y tuplas' },
+      },
+      {
+        id: 'M10.L2',
+        authored: true,
+        title: { en: 'Optional and readonly records', es: 'Registros opcionales y de solo lectura' },
+      },
+    ],
   },
   {
     id: 'M11',

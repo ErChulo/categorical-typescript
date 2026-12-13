@@ -8,23 +8,23 @@ import {
 } from './countsBlock';
 
 const facts: CountsFacts = {
-  sources: 54,
-  licences: 9,
-  references: 66,
-  lessons: 12,
+  sources: 58,
+  licences: 10,
+  references: 71,
+  lessons: 14,
   modules: 43,
-  emptyModules: 37,
-  inventoryEntries: 24,
-  reviewedEntries: 24,
+  emptyModules: 36,
+  inventoryEntries: 26,
+  reviewedEntries: 26,
   blockedEntries: 0,
   notReviewedEntries: 0,
-  inventoryLesson: 12,
+  inventoryLesson: 14,
   inventoryGlossary: 8,
   inventoryUi: 2,
   inventoryExcel: 1,
   inventoryCaption: 1,
-  reviewedConcepts: 17,
-  plannedConcepts: 74,
+  reviewedConcepts: 19,
+  plannedConcepts: 72,
   conceptModules: 43,
   m01l1References: 9,
   m02Sources: 13,
@@ -42,17 +42,19 @@ const facts: CountsFacts = {
   m04Licences: 4,
   gnuSources: 16,
   npmSources: 11,
-  typeScriptSources: 10,
+  typeScriptSources: 11,
   nodeSources: 8,
   gitSources: 5,
   wikimediaSources: 1,
   calgarySources: 3,
-  snapshotFiles: 61,
-  sourceSnapshots: 51,
-  licenceEvidence: 9,
+  arxivSources: 1,
+  mozillaSources: 2,
+  snapshotFiles: 66,
+  sourceSnapshots: 55,
+  licenceEvidence: 10,
   apiLicenceRecords: 1,
   ex002Lessons: 9,
-  ex003Lessons: 3,
+  ex003Lessons: 5,
 };
 
 const document = `# Current state
@@ -127,15 +129,17 @@ describe('renderCountsBlock', () => {
     const block = renderCountsBlock(facts);
 
     expect(block).toContain('| Curriculum modules | 43 |');
-    expect(block).toContain('| Modules with no content | 37 |');
-    expect(block).toContain('| Source records | 54 |');
-    expect(block).toContain('| Reviewed concepts | 17 |');
-    expect(block).toContain('| Planned concepts | 74 |');
-    expect(block).toContain('| Reviewed | 24 |');
+    expect(block).toContain('| Modules with no content | 36 |');
+    expect(block).toContain('| Source records | 58 |');
+    expect(block).toContain('| Reviewed concepts | 19 |');
+    expect(block).toContain('| Planned concepts | 72 |');
+    expect(block).toContain('| Reviewed | 26 |');
     expect(block).toContain('| Not reviewed | 0 |');
     expect(block).toContain('| Captions | 1 |');
     expect(block).toContain('| Git project (manual pages) | 5 |');
     expect(block).toContain('| University of Calgary (forall x: Calgary) | 3 |');
+    expect(block).toContain('| Mozilla (MDN) | 2 |');
+    expect(block).toContain('| arXiv | 1 |');
     expect(block).toContain('| Module 04 | 12 | 11 | 4 |');
   });
 

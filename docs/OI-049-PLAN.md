@@ -1,8 +1,8 @@
 # OI-049 module block plan
 
-Status: plan, 2026-12-12; M09 section added 2026-12-13. This file chooses the next three modules
-and the work each one needs before its first lesson. It is not lesson content and it does not claim
-a review.
+Status: plan, 2026-12-12; M09 and M10 sections added 2026-12-13. This file chooses the next
+modules and the work each one needs before its first lesson. It is not lesson content and it does
+not claim a review.
 
 ## 1. Decision
 
@@ -337,11 +337,101 @@ Every code block must compile under TypeScript 7.0.2. The pension rule is fictio
    metadata and both languages.
 
 The four checks, `npm run check:bank` and the browser suite are the gates after the text, not before
-it. All four M09 records are cited: lesson 9.1 cites four and lesson 9.2 cites two. The counts block
-now shows 54 sources, 9 licences, 66 references, 12 lessons, 24 reviewed inventory rows and 17
-reviewed concepts.
+it. All four M09 records are cited: lesson 9.1 cites four and lesson 9.2 cites two. At the end of
+M09, the counts block showed 54 sources, 9 licences, 66 references, 12 lessons, 24 reviewed
+inventory rows and 17 reviewed concepts.
 
-## 7. Work order
+## 7. M10: Products and optional records
+
+Phase D, baseline topic 14. Two lessons.
+
+Status 2026-12-13: lessons 10.1 and 10.2 are written. This section fixes the lesson split, the
+sources and the work before lesson 10.1. It is not a review. Both lessons are in the curriculum
+and cite the stored records; both editorial rows are reviewed.
+
+| Lesson | Title | Concept |
+|---|---|---|
+| M10.L1 | Products, records and tuples | `C-PRODUCTS` |
+| M10.L2 | Optional and readonly records | `C-OPTIONAL-RECORDS` |
+
+Module prerequisite: M09. Concept prerequisite: `C-PREDICATES-GUARDS`, reviewed in M09.L2.
+Lesson prerequisites: M10.L1 needs M09.L2, and M10.L2 needs M10.L1. `C-PRODUCTS` is reviewed in
+M10.L1 with `M10.L1.P3`; `C-OPTIONAL-RECORDS` is reviewed in M10.L2 with `M10.L2.P3`. Both
+lessons are written.
+
+The shared preflight in section 2 applies to both lessons.
+
+### Access before a learner can take M10
+
+The chapter route unlocks a module only when M09 is PASSED. M05 to M07 have no content, M08.L2 is
+missing, and no module can pass in the browser until an assessment path exists (OI-026). Until
+then, review both lessons through `/en/preview/M10.L1`, `/es/preview/M10.L1`,
+`/en/preview/M10.L2` and `/es/preview/M10.L2`. The chapter route stays locked. This does not block
+writing the lessons.
+
+### What each lesson teaches
+
+M10.L1:
+
+- a binary product `A × B`, its two projections, pairing and the universal property;
+- records and fixed-length tuples as products, with projections and destructuring;
+- why `number[]` is not a fixed binary product and why extra fields are allowed by structural typing;
+- a fictional pension record whose rule still has one owner.
+
+M10.L2:
+
+- an optional property, `endDate?: string`, and its `string | undefined` read type;
+- `readonly` as a compile-time restriction, not a runtime freeze, and a new record instead of a write;
+- JSON omission of `undefined`, parsing, and validation before use;
+- a fictional contribution record with six passing tests.
+
+### Sources to retrieve
+
+| Record | Page and section | Claim |
+|---|---|---|
+| `SRC-CT4P-PRODUCTS` | Ahrens and Wullaert, *Category Theory for Programming*, arXiv:2209.01259v2, section 5.3 "(Binary) Products" | A product is an object with two projections; every pair of maps into its factors factors through it by exactly one map. |
+| `SRC-TS-OBJECT-TYPES` | TypeScript Handbook, page "Object Types" (sections "Optional Properties", "readonly Properties" and "Tuple Types") | Object properties can be optional or readonly; a tuple type knows its length and the type at each position. |
+| `SRC-MDN-JSON-STRINGIFY` | MDN, `JSON.stringify()`, section "Description" | `undefined` values are omitted from objects and become `null` in arrays during JSON serialization. |
+| `SRC-MDN-JSON-PARSE` | MDN, `JSON.parse()`, section "Description" | `JSON.parse` constructs a JavaScript value from JSON text. |
+
+Licences: `CC-BY-SA-4.0` for the category-theory PDF; `CC-BY-4.0-TS` for the TypeScript page;
+`CC-BY-SA-2.5` for the MDN pages. The new `CC-BY-SA-2.5` licence has a stored legal-code snapshot.
+The PDF, TypeScript page and two MDN pages are stored unchanged with their hashes.
+
+### Verification before the text
+
+Run these in a scratch `pension-lab` and record the exact output:
+
+- `npx tsc --noEmit` with the M03 `tsconfig.json`;
+- `npx tsc`, then `node --test test/products.test.js test/records.test.js`;
+- the five product tests and the six optional-record tests, eleven in total;
+- every source locator and hash through `npm run validate:provenance`.
+
+Every code block must compile under TypeScript 7.0.2. The pension rule and records are fictional
+and labelled (R-A03). Do not claim a browser type check: the page has no TypeScript compiler
+(OI-035).
+
+### Assessment and review
+
+- Three objectives per lesson, and three practice items per lesson.
+- One practice item per concept is the assessment: `C-PRODUCTS` in M10.L1.P3 and
+  `C-OPTIONAL-RECORDS` in M10.L2.P3. Both concepts are reviewed.
+- No exercise is planned. The chapter route is locked, and the preview route cannot show the
+  interactive editor, so the practice items carry the assessed work.
+- Both editorial rows are reviewed.
+- Review both languages with separate agents, fix every material defect, then recheck. The
+  reviewers are agents, not people, and share this conversation.
+- Update `curriculum.ts` with the two lesson entries, `curriculum.test.ts`, the coverage table,
+  README, the provenance and current-state counts, the acceptance-gate evidence, OI-049 and the
+  editorial audit.
+- Update the hand-copied counts: `sources.test.ts` (58 records and 40 document groups),
+  `countsBlock.test.ts`, and the 68-card count in `tests/e2e/smoke.spec.ts`.
+
+After M10, the counts block shows 58 sources, 10 licences, 71 references, 14 lessons, 26 reviewed
+inventory rows, 19 reviewed and 72 planned concepts in 43 modules, and 36 modules with no content.
+The Sources panel has 40 document groups.
+
+## 8. Work order
 
 1. M02 sources and licences. Done 2026-12-12: the records and the licence records, hashes
    checked.
@@ -362,8 +452,12 @@ the licence evidence files. Separate-agent reviews passed after the fixes.
    narrowing records, seven tested predicates and a reviewed editorial row. Two separate-agent
    reviews, a post-fix recheck and a final semantic recheck passed. The full Playwright suite then
    passed 30 tests, including a new M09.L2 test.
+9. M10 sources and lessons 10.1 and 10.2. Written 2026-12-13: four source records, the
+   `CC-BY-SA-2.5` licence, two lessons in both languages, five product tests and six optional-record
+   tests. The English/technical and Spanish/parity reviews ran; their material defects are fixed
+   and the post-fix recheck passed.
 
-## 8. Done when
+## 9. Done when
 
 A module is done for this block when:
 
@@ -377,13 +471,14 @@ A module is done for this block when:
 
 A green build alone is not done. It proves the schema, not the teaching.
 
-## 9. Limits
+## 10. Limits
 
 - No human editor has reviewed the lessons. The record says so.
 - No browser compiler exists (OI-035), so TypeScript checks run on Node, not in the page.
 - The npm documentation is at 11.21.3; the environment pins 11.19.1.
 - A source record with no lesson reference is not content. Every M02 record now has a lesson
   reference.
-- M09 is written. Both lessons are in both languages with three practice items each and the cited
-  records; both editorial rows are reviewed. The chapter route stays locked until M05 to M08 have
-  content and the assessment path exists; the preview route can show both lessons.
+- M09 and M10 are written. Both modules have two lessons in both languages with three practice
+  items each and cited records; all four editorial rows are reviewed. The chapter route stays
+  locked until M05 to M08 have content and the assessment path exists; the preview routes can show
+  the lessons. M11 is next.
