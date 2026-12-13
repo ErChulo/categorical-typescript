@@ -56,7 +56,7 @@ the composition preview with its steps and reduced-motion controls, a check that
 writes nothing to local storage, session storage or IndexedDB, the bilingual M09.L2 preview with
 its quantifier boundary, the bilingual M10.L2 preview with its expected readonly failure, the
 optional Excel route with the core count unchanged, and the
-wide-workspace and phone-width layout measurements. Eleven plus 19 gives 30. The `browser` job in
+wide-workspace and phone-width layout measurements. Twelve plus 19 gives 31. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system

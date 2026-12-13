@@ -61,8 +61,8 @@ npx playwright test --reporter=line
 
 Result (2026-12-11): `29 passed (1.4m)`, exit 0.
 
-Update 2026-12-13: the suite has 31 tests and the matrix has ten routes, after `preview/M09.L2` was
-added. The 31 tests passed on Chromium 160.0.8195.19 with Node 24.22.1, using the same temporary
+Update 2026-12-13: the suite has 31 tests and the matrix has ten routes. The M09.L2 matrix route and
+the M10.L2 smoke test were added. The 31 tests passed on Chromium 160.0.8195.19 with Node 24.22.1, using the same temporary
 library extraction. The 29-test result above is the earlier run.
 
 ### Failure found and fixed during this increment
