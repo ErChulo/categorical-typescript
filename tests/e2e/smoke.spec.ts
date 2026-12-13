@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Twelve browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
+ * Thirteen browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
  * so IndexedDB and localStorage are empty and no draft leaks from another test.
  */
 
@@ -272,6 +272,50 @@ test('lesson 10.2 preview shows optional and readonly records in both languages'
   await thirdSpanish.locator('summary').click();
   await expect(thirdSpanish.locator('details > p')).toContainText('Devuelve {"id":"C1"}');
   await expect(thirdSpanish.locator('details > p')).toContainText('Valida el id');
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+  ).toBe(true);
+});
+
+test('lesson 11.2 preview shows coproducts and discriminated unions in both languages', async ({ page }) => {
+  await page.goto('/en/preview/M11.L2');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'M11.L2 Coproducts and discriminated unions' }),
+  ).toBeVisible();
+  await expect(page.locator('ol.example-steps > li')).toHaveCount(23);
+  await expect(page.locator('ol.practice > li')).toHaveCount(3);
+  await expect(page.locator('.source-ref-list > li')).toHaveCount(3);
+  await expect(page.locator('.warn-text')).toHaveCount(0);
+  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(3);
+
+  const third = page.locator('ol.practice > li').nth(2);
+  await expect(third.locator('p').first()).toContainText('with a monthly alternative');
+  await third.locator('summary').click();
+  await expect(third.locator('details > p')).toContainText('fails with TS2322');
+  await expect(third.locator('details > p')).toContainText(
+    'every tag in the declared union has a case',
+  );
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+  ).toBe(true);
+
+  await page.goto('/es/preview/M11.L2');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'M11.L2 Coproductos y uniones discriminadas' }),
+  ).toBeVisible();
+  await expect(page.locator('ol.example-steps > li')).toHaveCount(23);
+  await expect(page.locator('ol.practice > li')).toHaveCount(3);
+  await expect(page.locator('.source-ref-list > li')).toHaveCount(3);
+  await expect(page.locator('.warn-text')).toHaveCount(0);
+  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(3);
+
+  const thirdSpanish = page.locator('ol.practice > li').nth(2);
+  await expect(thirdSpanish.locator('p').first()).toContainText('con una alternativa mensual');
+  await thirdSpanish.locator('summary').click();
+  await expect(thirdSpanish.locator('details > p')).toContainText('falla con TS2322');
+  await expect(thirdSpanish.locator('details > p')).toContainText(
+    'cada etiqueta de la unión declarada tiene un caso',
+  );
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
   ).toBe(true);

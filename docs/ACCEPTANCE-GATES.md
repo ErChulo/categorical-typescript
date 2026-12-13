@@ -296,7 +296,7 @@ requires under G18 and G30. A row is `PASS` only with a run or an inspectable ar
 | RL13 | Dark and light themes keep accessible contrast | Both themes render and pass the overflow check | NOT VERIFIED: no measured contrast (OI-010) |
 | RL14 | Reduced-motion alternatives remain functional | Reduced motion is implemented and has one preview browser test | PARTIAL: one route only |
 | RL15 | Hosted and offline layouts are equivalent | The audit used the hosted build | NOT VERIFIED: no offline comparison |
-| RL16 | Existing regression tests pass without weaker criteria | The four checks pass; 31 browser tests pass locally on 2026-12-13; the 29-test suite passed in CI run 48816263074 (51.4 s) | PASS: Chromium only |
+| RL16 | Existing regression tests pass without weaker criteria | The four checks pass; 32 browser tests pass locally on 2026-12-13; the 29-test suite passed in CI run 48816263074 (51.4 s) | PASS: Chromium only |
 
 ## G31 — Functional Excel and TypeScript casting (AMD-011)
 

@@ -896,7 +896,8 @@ the new lines produce TS2322 for the unknown tag, TS2322 for the missing `months
 exited 0, and `node --test test/sums.test.js` produced 15 passing tests: seven from lesson 11.1 and
 eight new. `npm run validate:provenance` passed with 61 sources, 16 lessons, 76 references and 0
 unused records. The audit opened both previews, the first practice answer opened, and there was no
-horizontal overflow. The four checks passed: typecheck 0; test 0 (450 core, 69 web);
+horizontal overflow. The full Playwright suite then passed 32 tests, including the new bilingual
+M11.L2 preview test. The four checks passed: typecheck 0; test 0 (450 core, 69 web);
 validate:content 0 (28 editorial rows, 28 reviewed); build 0. `check:bank` and `check:counts`
 passed, and the counts block shows 61 sources, 76 references, 16 lessons, 28 reviewed rows, 21
 reviewed and 70 planned concepts, and 35 modules with no content. The inventory row is `reviewed`
