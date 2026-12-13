@@ -183,6 +183,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Read compiler errors, debug a running program, write the first test, and keep small Git commits.',
       es: 'Lee errores del compilador, depura un programa en ejecución, escribe la primera prueba y mantiene commits pequeños en Git.',
     },
+    lessons: [
+      {
+        id: 'M04.L1',
+        authored: true,
+        title: { en: 'Read a diagnostic and debug', es: 'Leer un diagnóstico y depurar' },
+      },
+      {
+        id: 'M04.L2',
+        authored: true,
+        title: { en: 'A first test and a small commit', es: 'Una primera prueba y un commit pequeño' },
+      },
+    ],
   },
   {
     id: 'M05',

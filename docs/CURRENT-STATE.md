@@ -13,27 +13,28 @@ disagree with each other. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Curriculum modules | 43 |
-| Modules with no content | 39 |
-| Authored lessons | 8 |
-| Source references in lessons | 48 |
+| Modules with no content | 38 |
+| Authored lessons | 10 |
+| Source references in lessons | 60 |
 
 ## Source records
 
 | Measure | Value |
 | --- | ---: |
-| Source records | 40 |
-| Licences | 7 |
-| Snapshot files | 46 |
-| Source snapshots | 38 |
-| Licence evidence files | 7 |
+| Source records | 50 |
+| Licences | 8 |
+| Snapshot files | 56 |
+| Source snapshots | 47 |
+| Licence evidence files | 8 |
 | GitHub API licence records | 1 |
 
 | Publisher | Source records |
 | --- | ---: |
 | Free Software Foundation (GNU manuals) | 16 |
 | npm, Inc. | 11 |
-| Microsoft (TypeScript) | 8 |
-| OpenJS Foundation (Node.js) | 4 |
+| Microsoft (TypeScript) | 9 |
+| OpenJS Foundation (Node.js) | 8 |
+| Git project (manual pages) | 5 |
 | Wikimedia Foundation | 1 |
 
 ## Module evidence
@@ -42,6 +43,7 @@ disagree with each other. Do not edit the block by hand.
 | --- | ---: | ---: | ---: |
 | Module 02 | 13 | 11 | 2 |
 | Module 03 | 10 | 10 | 2 |
+| Module 04 | 12 | 11 | 4 |
 
 | Module 03 records by publisher | Records | Pages |
 | --- | ---: | ---: |
@@ -52,14 +54,14 @@ disagree with each other. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Rows | 20 |
-| Reviewed | 20 |
+| Rows | 22 |
+| Reviewed | 22 |
 | Blocked | 0 |
 | Not reviewed | 0 |
 
 | Kind | Rows |
 | --- | ---: |
-| Lessons | 8 |
+| Lessons | 10 |
 | Glossary terms | 8 |
 | Interface dictionaries | 2 |
 | Excel track | 1 |
@@ -69,15 +71,15 @@ disagree with each other. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Reviewed concepts | 13 |
-| Planned concepts | 78 |
+| Reviewed concepts | 15 |
+| Planned concepts | 76 |
 | Modules with a concept record | 43 |
 
 ## Provenance classes
 
 | Measure | Value |
 | --- | ---: |
-| Lessons classified `EX-002` | 7 |
+| Lessons classified `EX-002` | 9 |
 | Lessons classified `EX-003` or `EX-004` | 1 |
 | References in lesson 1.1 | 9 |
 <!-- counts:end -->

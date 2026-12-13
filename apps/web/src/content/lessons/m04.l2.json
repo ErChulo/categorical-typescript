@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 5,
+  "id": "M04.L2",
+  "moduleId": "M04",
+  "title": {
+    "en": "A first test and a small commit",
+    "es": "Una primera prueba y un commit pequeño"
+  },
+  "concepts": ["C-GIT-VERIFICATION"],
+  "instructionalContract": {
+    "IC01": { "status": "present", "evidence": "sections.0 names the wrong value that a type check cannot catch" },
+    "IC02": { "status": "present", "evidence": "prerequisites: module M04 and lesson M04.L1" },
+    "IC03": { "status": "present", "evidence": "sections.0 to sections.4" },
+    "IC04": { "status": "planned" },
+    "IC05": { "status": "present", "evidence": "test file, exit code, working tree, index and HEAD in sections.1 and sections.2" },
+    "IC06": { "status": "planned" },
+    "IC07": { "status": "present", "evidence": "the rate.ts function and the test file in example.steps" },
+    "IC08": { "status": "present", "evidence": "node --test, assert.equal, git add, git diff, git commit and git log in sections.1 to sections.3 and example.steps" },
+    "IC09": { "status": "present", "evidence": "the passing test and the two commits in example.steps" },
+    "IC10": { "status": "present", "evidence": "the failing assertion in sections.3 and example.steps" },
+    "IC11": { "status": "present", "evidence": "sections.4 names what one test and one commit do not prove" },
+    "IC12": { "status": "present", "evidence": "example.steps" },
+    "IC13": { "status": "present", "evidence": "practice and exercise M04.L2.E1" },
+    "IC14": { "status": "planned" },
+    "IC15": { "status": "present", "evidence": "example.intro uses the project from lesson 4.1, and sections.4 names module M05" },
+    "IC16": { "status": "present", "evidence": "provenance.sourceRefs" }
+  },
+  "prerequisites": {
+    "modules": ["M04"],
+    "lessons": ["M04.L1"]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [],
+    "compilerOptions": ["strict", "target", "module", "moduleResolution", "sourceMap", "outDir", "rootDir"],
+    "runtime": { "node": ">=22.11.0", "browser": "ES2022" },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": ["EX-002"],
+    "origin": "documented-rule-adaptation",
+    "domain": null,
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-NODE-TEST",
+        "locator": "Running tests from the command line",
+        "supportedClaim": "node --test runs the files that match the test patterns, such as the files that end in .test.js."
+      },
+      {
+        "sourceId": "SRC-NODE-TEST-EXIT",
+        "locator": "Test runner",
+        "supportedClaim": "A failed test sets the process exit code to 1."
+      },
+      {
+        "sourceId": "SRC-NODE-ASSERT",
+        "locator": "assert.equal(actual, expected[, message])",
+        "supportedClaim": "In strict assertion mode, assert.equal is an alias of assert.strictEqual."
+      },
+      {
+        "sourceId": "SRC-GIT-ADD",
+        "locator": "DESCRIPTION",
+        "supportedClaim": "git add adds the contents of new or changed files to the index."
+      },
+      {
+        "sourceId": "SRC-GIT-COMMIT",
+        "locator": "DESCRIPTION",
+        "supportedClaim": "git commit records the current contents of the index with a log message."
+      },
+      {
+        "sourceId": "SRC-GIT-STATUS",
+        "locator": "DESCRIPTION",
+        "supportedClaim": "git status shows the differences between HEAD, the index and the working tree, and the untracked files."
+      },
+      {
+        "sourceId": "SRC-GIT-DIFF",
+        "locator": "DESCRIPTION",
+        "supportedClaim": "git diff shows changes between the working tree and the index or a tree."
+      },
+      {
+        "sourceId": "SRC-GIT-LOG",
+        "locator": "DESCRIPTION",
+        "supportedClaim": "git log lists the commits in reverse chronological order."
+      }
+    ],
+    "adaptationDescription": "Written for this course from the Node.js test runner and Git manual pages. The commands ran in a scratch pension-lab with Node.js 24.22.1, Git 2.43.0 and TypeScript 7.0.2. The test is JavaScript and imports the emitted dist/rate.js, so the lesson checks the bytes that Node.js runs. Failure output is shortened and folder paths are shortened.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Write one test with node:test and read its pass or fail report.",
+      "es": "Escribir una prueba con node:test y leer su informe de resultado."
+    },
+    {
+      "en": "Use git status, git diff, git add, git commit and git log to record one small change.",
+      "es": "Usar git status, git diff, git add, git commit y git log para registrar un cambio pequeño."
+    },
+    {
+      "en": "Say what one test and one commit prove, and what they do not prove.",
+      "es": "Decir qué demuestran una prueba y un commit, y qué no demuestran."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A test answers the question the type check cannot",
+        "es": "Una prueba responde la pregunta que la comprobación de tipos no responde"
+      },
+      "paragraphs": [
+        {
+          "en": "The type check says that the types agree. It does not say that a value is right.",
+          "es": "La comprobación de tipos dice que los tipos coinciden. No dice que un valor sea correcto."
+        },
+        {
+          "en": "A test runs the program with known inputs and checks the result. The first test calls rate(21) and expects 42.",
+          "es": "Una prueba ejecuta el programa con entradas conocidas y comprueba el resultado. La primera prueba llama a rate(21) y espera 42."
+        },
+        {
+          "en": "A failing test is useful. It names the expected value, the actual value and the line.",
+          "es": "Una prueba que falla es útil. Nombra el valor esperado, el valor real y la línea."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "One test file, one command",
+        "es": "Un archivo de prueba, un comando"
+      },
+      "paragraphs": [
+        {
+          "en": "Node.js includes a test runner. node --test finds files that match the test patterns, such as the files that end in .test.js.",
+          "es": "Node.js incluye un ejecutor de pruebas. node --test encuentra los archivos que coinciden con los patrones de prueba, como los archivos que terminan en .test.js."
+        },
+        {
+          "en": "The test file imports test from node:test and assert from node:assert/strict. In strict assertion mode, assert.equal is an alias of assert.strictEqual, so the comparison is strict.",
+          "es": "El archivo de prueba importa test de node:test y assert de node:assert/strict. En el modo de aserción estricta, assert.equal es un alias de assert.strictEqual, así que la comparación es estricta."
+        },
+        {
+          "en": "This test is JavaScript and imports dist/rate.js. It checks the file that Node.js runs, so run npx tsc first.",
+          "es": "Esta prueba es JavaScript e importa dist/rate.js. Comprueba el archivo que ejecuta Node.js, así que ejecuta npx tsc primero."
+        },
+        {
+          "en": "The recorded passing run exits with code 0 and reports one passing test. The recorded failing run exits with code 1 and prints the expected and actual values.",
+          "es": "La ejecución registrada que pasa termina con el código 0 e informa una prueba aprobada. La ejecución registrada que falla termina con el código 1 e imprime los valores esperado y real."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Git holds a checkpoint",
+        "es": "Git guarda un punto de control"
+      },
+      "paragraphs": [
+        {
+          "en": "Git records the state of a folder. The working tree is the folder with your files. The index is the list for the next commit. HEAD names the current commit.",
+          "es": "Git registra el estado de una carpeta. El árbol de trabajo es la carpeta con tus archivos. El índice es la lista para el próximo commit. HEAD nombra el commit actual."
+        },
+        {
+          "en": "git status shows what changed. git add adds the contents of new or changed files to the index. git diff shows a change that is not in the index. git commit records the index with a message. git log lists the commits.",
+          "es": "git status muestra qué cambió. git add agrega el contenido de los archivos nuevos o modificados al índice. git diff muestra un cambio que no está en el índice. git commit registra el índice con un mensaje. git log enumera los commits."
+        },
+        {
+          "en": "A small commit holds one idea and a message that names it. A large commit is hard to review.",
+          "es": "Un commit pequeño contiene una idea y un mensaje que la nombra. Un commit grande es difícil de revisar."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Read the diff before you commit",
+        "es": "Lee el diff antes de hacer el commit"
+      },
+      "paragraphs": [
+        {
+          "en": "The example records the project, then adds a test that passes in a second commit. Then it changes x * 2 to x + 2. git diff shows one removed line and one added line.",
+          "es": "El ejemplo registra el proyecto y después agrega una prueba que pasa en un segundo commit. Después cambia x * 2 por x + 2. git diff muestra una línea eliminada y una línea agregada."
+        },
+        {
+          "en": "The types still agree, so npx tsc terminates without errors. node --test fails with 23 !== 42. The test caught the wrong value.",
+          "es": "Los tipos siguen coincidiendo, así que npx tsc termina sin errores. node --test falla con 23 !== 42. La prueba detectó el valor incorrecto."
+        },
+        {
+          "en": "After the fix, git diff prints nothing. The working tree matches the last commit. There is nothing new to commit.",
+          "es": "Después de la corrección, git diff no imprime nada. El árbol de trabajo coincide con el último commit. No hay nada nuevo para el commit."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What a test and a commit do not prove",
+        "es": "Lo que una prueba y un commit no demuestran"
+      },
+      "paragraphs": [
+        {
+          "en": "One test is one example. It does not prove the function for every number.",
+          "es": "Una prueba es un ejemplo. No demuestra la función para todos los números."
+        },
+        {
+          "en": "A commit records the content and a message. It does not prove that the code is correct.",
+          "es": "Un commit registra el contenido y un mensaje. No demuestra que el código sea correcto."
+        },
+        {
+          "en": "The repository in this lesson is local. A commit is not a backup until it is on another machine.",
+          "es": "El repositorio de esta lección es local. Un commit no es una copia de seguridad hasta que está en otra máquina."
+        },
+        {
+          "en": "Module M05 starts with equality and coercion. The tests and the commits in this lesson are the checkpoint you return to.",
+          "es": "El módulo M05 empieza con igualdad y coerción. Las pruebas y los commits de esta lección son el punto de control al que vuelves."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Start in the folder that contains pension-lab. Use the project from lesson 4.1. Record the current project in Git first. Then write one test, record the test in a second small commit, break rate and read the failure.",
+      "es": "Empieza en la carpeta que contiene pension-lab. Usa el proyecto de la lección 4.1. Registra primero el proyecto actual en Git. Después escribe una prueba, registra la prueba en un segundo commit pequeño, rompe rate y lee el fallo."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 4.1.",
+          "es": "Entra en el proyecto de la lección 4.1."
+        }
+      },
+      {
+        "text": "git init -b main",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Starts a repository on branch main.",
+          "es": "Inicia un repositorio en la rama main."
+        }
+      },
+      {
+        "text": "git config user.name \"Pension Lab\"",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Sets a fictional name for this repository. Use your own value when you make your own repository.",
+          "es": "Fija un nombre ficticio para este repositorio. Usa tu propio valor cuando crees tu propio repositorio."
+        }
+      },
+      {
+        "text": "git config user.email \"learner@example.com\"",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Sets a fictional address for this repository. Use your own value when you make your own repository.",
+          "es": "Fija una dirección ficticia para este repositorio. Usa tu propio valor cuando crees tu propio repositorio."
+        }
+      },
+      {
+        "text": "printf 'node_modules\\ndist\\n' > .gitignore",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Keeps the installed packages and the build output out of the history.",
+          "es": "Mantiene los paquetes instalados y la salida de compilación fuera del historial."
+        }
+      },
+      {
+        "text": "git status --short",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Shows the new files and folders with ??.",
+          "es": "Muestra los archivos y carpetas nuevos con ??."
+        }
+      },
+      {
+        "text": "git add .gitignore package.json package-lock.json tsconfig.json src/crash.ts src/main.ts src/rate.ts",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Adds the project files to the index.",
+          "es": "Agrega los archivos del proyecto al índice."
+        }
+      },
+      {
+        "text": "git status --short",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Shows A for each staged file.",
+          "es": "Muestra A para cada archivo preparado."
+        }
+      },
+      {
+        "text": "git commit -m \"Start pension-lab\"",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Records the project files in the first commit.",
+          "es": "Registra los archivos del proyecto en el primer commit."
+        }
+      },
+      {
+        "text": "git log --oneline",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Lists the commits.",
+          "es": "Enumera los commits."
+        }
+      },
+      {
+        "text": "mkdir -p test",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Creates the test folder.",
+          "es": "Crea la carpeta de pruebas."
+        }
+      },
+      {
+        "text": "printf \"import { test } from 'node:test';\\nimport assert from 'node:assert/strict';\\nimport { rate } from '../dist/rate.js';\\n\\ntest('doubles the value', () => {\\n  assert.equal(rate(21), 42);\\n});\\n\" > test/rate.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes one test. It imports the emitted file.",
+          "es": "Escribe una prueba. Importa el archivo emitido."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/rate.js. Run the build before the test.",
+          "es": "Escribe dist/rate.js. Ejecuta la compilación antes de la prueba."
+        }
+      },
+      {
+        "text": "node --test",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports one passing test. The exit code is 0.",
+          "es": "Informa una prueba aprobada. El código de salida es 0."
+        }
+      },
+      {
+        "text": "git status --short",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Shows the new test folder with ??.",
+          "es": "Muestra la carpeta de pruebas nueva con ??."
+        }
+      },
+      {
+        "text": "git add test/rate.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Adds the test file to the index.",
+          "es": "Agrega el archivo de prueba al índice."
+        }
+      },
+      {
+        "text": "git commit -m \"Add the first test for rate\"",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Records the test in a second small commit.",
+          "es": "Registra la prueba en un segundo commit pequeño."
+        }
+      },
+      {
+        "text": "git log --oneline",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Lists both commits.",
+          "es": "Enumera los dos commits."
+        }
+      },
+      {
+        "text": "printf 'export function rate(x: number): number {\\n  return x + 2;\\n}\\n' > src/rate.ts",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Makes a small mistake on purpose.",
+          "es": "Comete un error pequeño a propósito."
+        }
+      },
+      {
+        "text": "git diff",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Shows one removed line and one added line.",
+          "es": "Muestra una línea eliminada y una línea agregada."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "The types still agree.",
+          "es": "Los tipos siguen coincidiendo."
+        }
+      },
+      {
+        "text": "node --test",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Fails with 23 !== 42. The exit code is 1.",
+          "es": "Falla con 23 !== 42. El código de salida es 1."
+        }
+      },
+      {
+        "text": "printf 'export function rate(x: number): number {\\n  return x * 2;\\n}\\n' > src/rate.ts",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Restores the tested line.",
+          "es": "Restaura la línea probada."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Rebuilds dist/rate.js from the fixed source.",
+          "es": "Vuelve a compilar dist/rate.js desde el código corregido."
+        }
+      },
+      {
+        "text": "node --test",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports one passing test again. The exit code is 0.",
+          "es": "Informa otra vez una prueba aprobada. El código de salida es 0."
+        }
+      },
+      {
+        "text": "git diff",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Prints nothing. The working tree matches the last commit.",
+          "es": "No imprime nada. El árbol de trabajo coincide con el último commit."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The commit hash and the test times differ on each machine. Read the subjects and the numbers, not the hash.",
+        "es": "El hash del commit y los tiempos de las pruebas cambian en cada máquina. Lee los asuntos y los números, no el hash."
+      },
+      {
+        "en": "The test imports dist/rate.js. Run npx tsc after you change a source file, or the test checks an old build.",
+        "es": "La prueba importa dist/rate.js. Ejecuta npx tsc después de cambiar un archivo fuente, o la prueba comprueba una compilación antigua."
+      },
+      {
+        "en": "The lesson uses a fictional name and address for this repository. Use these values in the exercise. When you make your own repository, use your own name and address.",
+        "es": "La lección usa un nombre y una dirección ficticios para este repositorio. Usa estos valores en el ejercicio. Cuando crees tu propio repositorio, usa tu propio nombre y dirección."
+      },
+      {
+        "en": "The repository is local. A commit is not a backup until it is on another machine.",
+        "es": "El repositorio es local. Un commit no es una copia de seguridad hasta que está en otra máquina."
+      },
+      {
+        "en": "The recorded output is from Node.js 24.22.1, Git 2.43.0 and TypeScript 7.0.2. Folder paths are shortened in the text.",
+        "es": "La salida registrada es de Node.js 24.22.1, Git 2.43.0 y TypeScript 7.0.2. Las rutas de carpetas se acortan en el texto."
+      }
+    ]
+  },
+  "exercise": {
+    "id": "M04.L2.E1",
+    "prompt": {
+      "en": "In pension-lab, start a Git repository on main. Set the fictional Git name and address from the example, and write the example .gitignore. Record the project with the message Start pension-lab. Create the test folder, write test/rate.test.js from the example, build the project and run the test. Stage the test file and commit it with the message Add the first test for rate. Show the log. Use the example commands or an accepted equivalent. One command per line.",
+      "es": "En pension-lab, inicia un repositorio Git en main. Fija el nombre y la dirección ficticios de Git del ejemplo y escribe el .gitignore del ejemplo. Registra el proyecto con el mensaje Start pension-lab. Crea la carpeta de pruebas, escribe test/rate.test.js del ejemplo, compila el proyecto y ejecuta la prueba. Prepara el archivo de prueba y regístralo con el mensaje Add the first test for rate. Muestra el historial. Usa los comandos del ejemplo o un equivalente aceptado. Un comando por línea."
+    },
+    "starter": "# one command per line\n",
+    "language": "bash",
+    "kind": "command",
+    "grading": {
+      "steps": [
+        {
+          "accepts": ["git init -b main"]
+        },
+        {
+          "accepts": ["git config user.name \"Pension Lab\""]
+        },
+        {
+          "accepts": ["git config user.email \"learner@example.com\""]
+        },
+        {
+          "accepts": ["printf 'node_modules\\ndist\\n' > .gitignore"]
+        },
+        {
+          "accepts": [
+            "git add .gitignore package.json package-lock.json tsconfig.json src/crash.ts src/main.ts src/rate.ts",
+            "git add ."
+          ]
+        },
+        {
+          "accepts": ["git commit -m \"Start pension-lab\""]
+        },
+        {
+          "accepts": ["mkdir -p test"]
+        },
+        {
+          "accepts": ["printf \"import { test } from 'node:test';\\nimport assert from 'node:assert/strict';\\nimport { rate } from '../dist/rate.js';\\n\\ntest('doubles the value', () => {\\n  assert.equal(rate(21), 42);\\n});\\n\" > test/rate.test.js"]
+        },
+        {
+          "accepts": ["npx tsc"]
+        },
+        {
+          "accepts": ["node --test"]
+        },
+        {
+          "accepts": ["git add test/rate.test.js"]
+        },
+        {
+          "accepts": ["git commit -m \"Add the first test for rate\""]
+        },
+        {
+          "accepts": ["git log --oneline"]
+        }
+      ]
+    }
+  },
+  "practice": [
+    {
+      "id": "M04.L2.P1",
+      "question": {
+        "en": "The test prints 23 !== 42 and exits with code 1. Which number came from the code?",
+        "es": "La prueba imprime 23 !== 42 y termina con el código 1. ¿Qué número vino del código?"
+      },
+      "answer": {
+        "en": "23. It is the actual value. The 42 is the expected value in assert.equal.",
+        "es": "23. Es el valor real. El 42 es el valor esperado en assert.equal."
+      }
+    },
+    {
+      "id": "M04.L2.P2",
+      "question": {
+        "en": "git status shows a file in the index and in the working tree. What is the index?",
+        "es": "git status muestra un archivo en el índice y en el árbol de trabajo. ¿Qué es el índice?"
+      },
+      "answer": {
+        "en": "The list of changes that the next commit will include. git add adds file contents to it.",
+        "es": "La lista de cambios que incluirá el próximo commit. git add agrega el contenido de los archivos al índice."
+      }
+    },
+    {
+      "id": "M04.L2.P3",
+      "question": {
+        "en": "After the fix, git diff prints nothing and node --test passes. Does that prove rate is correct for every number? What does it prove?",
+        "es": "Después de la corrección, git diff no imprime nada y node --test pasa. ¿Eso demuestra que rate es correcto para todos los números? ¿Qué demuestra?"
+      },
+      "answer": {
+        "en": "No. It proves that this example passes and that the working tree matches the last commit. It does not prove other inputs or that the commit is correct.",
+        "es": "No. Demuestra que este ejemplo pasa y que el árbol de trabajo coincide con el último commit. No demuestra otras entradas ni que el commit sea correcto."
+      }
+    }
+  ]
+}

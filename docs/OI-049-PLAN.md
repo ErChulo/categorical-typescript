@@ -170,6 +170,11 @@ Checks before the text:
 
 Phase A, baseline topic 07. Two lessons.
 
+Status 2026-12-12: the source records, the GPL-2.0 evidence files and lessons 4.1 and 4.2 are
+written. The commands ran in a scratch project. Separate-agent reviews ran; every material defect
+is fixed, and the post-fix verification passed. The reviewer type is `separate-agent`, not a
+person.
+
 | Lesson | Title | Concept |
 |---|---|---|
 | M04.L1 | Read a diagnostic and debug | `C-DIAGNOSTICS` |
@@ -181,7 +186,9 @@ Sources to retrieve and record:
   `https://www.typescriptlang.org/docs/handbook/2/understanding-errors.html`
 - Node.js, Debugging Node.js: `https://nodejs.org/en/learn/getting-started/debugging`
 - Node.js test runner: `https://nodejs.org/api/test.html`
-- Git manual: `git-commit`, `git-log`, `git-diff` and `git-status` on `https://git-scm.com/docs/`
+- Git manual: `git-commit`, `git-log`, `git-diff`, `git-status` and `git-add` on `https://git-scm.com/docs/`
+- The review added `SRC-NODE-TEST-EXIT`, `SRC-NODE-ASSERT` and `SRC-GIT-ADD` because the lessons
+  use the exit code, the assertion and the add command. Each has a stored snapshot and a hash.
 
 Licences: the Node API and Learn pages reuse the MIT records from M02 and M03. The Git manual is
 GPL-2.0; the `git/git` `COPYING` file states version 2, so add a `GPL-2.0` licence record and store
@@ -201,7 +208,8 @@ Checks before the text:
    found is fixed; the final review is recorded in `docs/PEDAGOGICAL-EDITORIAL-AUDIT.md`.
 3. M03 sources and licence evidence, and lessons L1 to L3. Written 2026-12-12: the records and
 the licence evidence files. Separate-agent reviews passed after the fixes.
-4. M04 sources and GPL-2.0 evidence, then lessons L1 and L2, then the review.
+4. M04 sources and GPL-2.0 evidence, then lessons L1 and L2, then the review. Done 2026-12-12: the
+   records, the two lessons and the passing post-fix reviews.
 5. Plan M09 as the fourth module.
 
 ## 7. Done when

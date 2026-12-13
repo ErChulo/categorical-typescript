@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 40 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(40);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(40);
+  it('holds the 50 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(50);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(50);
   });
 
   it('resolves every licence id', () => {
@@ -45,7 +45,16 @@ describe('sources panel data', () => {
       ['Modules: Packages', 'Node.js v26.15.0 documentation'],
       ['noEmit', 'TypeScript 7.0.2 documentation'],
       ['Command-line API', 'Node.js v26.15.0 documentation'],
+      ['Understanding Errors', 'TypeScript 7.0.2 documentation'],
+      ['Debugging Node.js', 'Node.js Learn, retrieved 2026-12-12'],
+      ['Test runner', 'Node.js v26.15.0 documentation'],
+      ['git-commit', 'Git manual (git-scm.com), retrieved 2026-12-12'],
+      ['git-log', 'Git manual (git-scm.com), retrieved 2026-12-12'],
+      ['git-diff', 'Git manual (git-scm.com), retrieved 2026-12-12'],
+      ['git-status', 'Git manual (git-scm.com), retrieved 2026-12-12'],
+      ['git-add', 'Git manual (git-scm.com), retrieved 2026-12-12'],
+      ['Assert', 'Node.js v26.15.0 documentation'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(40);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(50);
   });
 });

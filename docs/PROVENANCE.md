@@ -1,6 +1,6 @@
 # Provenance
 
-Status: phase 3, P2. Source records exist for lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3 and 8.1.
+Status: phase 3, P2. Source records exist for lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3, 4.1, 4.2 and 8.1.
 Every record is cited by a lesson. `docs/CURRENT-STATE.md` gives the record, reference and page
 counts. The weekly monitor re-checks the snapshot hashes and the records.
 
@@ -118,6 +118,16 @@ Run 48644803703 (2026-12-10) passed both steps.
   licence text.
 - The Node.js API page records v26.15.0. The environment runs Node 24.22.1; the module format rules
   used in lesson 3.3 were run on that version.
+
+## Retrieval on 2026-12-12 for module 04
+
+- The module 04 records came from `www.typescriptlang.org`, `nodejs.org` and `git-scm.com` directly.
+  No archive copy was needed. The five Git manual pages are separate records.
+- The Git project `COPYING` file is the GPL-2.0 evidence. The Git manual pages use that licence. The
+  pages do not show one fixed version number, so the record names the retrieval date.
+- The TypeScript page and the Node.js Learn and API pages reuse the module 03 licence records. The
+  test runner page records v26.15.0. The commands ran on Node 24.22.1, Git 2.43.0 and TypeScript
+  7.0.2.
 
 ## Limits
 

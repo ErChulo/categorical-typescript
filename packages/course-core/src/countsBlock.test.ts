@@ -8,23 +8,23 @@ import {
 } from './countsBlock';
 
 const facts: CountsFacts = {
-  sources: 40,
-  licences: 7,
-  references: 48,
-  lessons: 8,
+  sources: 50,
+  licences: 8,
+  references: 60,
+  lessons: 10,
   modules: 43,
-  emptyModules: 39,
-  inventoryEntries: 20,
-  reviewedEntries: 20,
+  emptyModules: 38,
+  inventoryEntries: 22,
+  reviewedEntries: 22,
   blockedEntries: 0,
   notReviewedEntries: 0,
-  inventoryLesson: 8,
+  inventoryLesson: 10,
   inventoryGlossary: 8,
   inventoryUi: 2,
   inventoryExcel: 1,
   inventoryCaption: 1,
-  reviewedConcepts: 13,
-  plannedConcepts: 78,
+  reviewedConcepts: 15,
+  plannedConcepts: 76,
   conceptModules: 43,
   m01l1References: 9,
   m02Sources: 13,
@@ -37,16 +37,20 @@ const facts: CountsFacts = {
   m03TypeScriptPages: 8,
   m03Node: 2,
   m03NodePages: 2,
+  m04Sources: 12,
+  m04Pages: 11,
+  m04Licences: 4,
   gnuSources: 16,
   npmSources: 11,
   typeScriptSources: 8,
-  nodeSources: 4,
+  nodeSources: 8,
+  gitSources: 5,
   wikimediaSources: 1,
-  snapshotFiles: 46,
-  sourceSnapshots: 38,
-  licenceEvidence: 7,
+  snapshotFiles: 56,
+  sourceSnapshots: 47,
+  licenceEvidence: 8,
   apiLicenceRecords: 1,
-  ex002Lessons: 7,
+  ex002Lessons: 9,
   ex003Lessons: 1,
 };
 
@@ -122,11 +126,13 @@ describe('renderCountsBlock', () => {
     const block = renderCountsBlock(facts);
 
     expect(block).toContain('| Curriculum modules | 43 |');
-    expect(block).toContain('| Modules with no content | 39 |');
-    expect(block).toContain('| Source records | 40 |');
-    expect(block).toContain('| Reviewed concepts | 13 |');
-    expect(block).toContain('| Planned concepts | 78 |');
+    expect(block).toContain('| Modules with no content | 38 |');
+    expect(block).toContain('| Source records | 50 |');
+    expect(block).toContain('| Reviewed concepts | 15 |');
+    expect(block).toContain('| Planned concepts | 76 |');
     expect(block).toContain('| Captions | 1 |');
+    expect(block).toContain('| Git project (manual pages) | 5 |');
+    expect(block).toContain('| Module 04 | 12 | 11 | 4 |');
   });
 
   it('uses the page facts, not the record counts, in the module rows', () => {

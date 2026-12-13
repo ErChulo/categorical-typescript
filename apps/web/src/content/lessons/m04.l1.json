@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 5,
+  "id": "M04.L1",
+  "moduleId": "M04",
+  "title": {
+    "en": "Read a diagnostic and debug",
+    "es": "Leer un diagnóstico y depurar"
+  },
+  "concepts": ["C-DIAGNOSTICS"],
+  "instructionalContract": {
+    "IC01": { "status": "present", "evidence": "sections.0 names the cost of a guess after a failure" },
+    "IC02": { "status": "present", "evidence": "prerequisites: module M03 and lesson M03.L3" },
+    "IC03": { "status": "present", "evidence": "sections.0 to sections.4" },
+    "IC04": { "status": "planned" },
+    "IC05": { "status": "present", "evidence": "TS2322, src/rate.ts(2,3) and the first stack frame in sections.1 and sections.2" },
+    "IC06": { "status": "planned" },
+    "IC07": { "status": "present", "evidence": "the rate.ts and crash.ts blocks in example.steps" },
+    "IC08": { "status": "present", "evidence": "--noEmit, --enable-source-maps and --inspect in sections.1 and sections.2 and example.steps" },
+    "IC09": { "status": "present", "evidence": "the fixed rate.ts and the clean check in example.steps" },
+    "IC10": { "status": "present", "evidence": "the TS2322 diagnostic and the runtime stack in sections.1 and sections.2" },
+    "IC11": { "status": "present", "evidence": "sections.3 names what a diagnostic and a stack do not prove" },
+    "IC12": { "status": "present", "evidence": "example.steps" },
+    "IC13": { "status": "present", "evidence": "practice and exercise M04.L1.E1" },
+    "IC14": { "status": "planned" },
+    "IC15": { "status": "present", "evidence": "example.intro uses the project from lesson 3.3, and sections.4 names the next lesson" },
+    "IC16": { "status": "present", "evidence": "provenance.sourceRefs" }
+  },
+  "prerequisites": {
+    "modules": ["M03"],
+    "lessons": ["M03.L3"]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [],
+    "compilerOptions": ["strict", "target", "module", "moduleResolution", "sourceMap", "outDir", "rootDir"],
+    "runtime": { "node": ">=22.11.0", "browser": "ES2022" },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": ["EX-002"],
+    "origin": "documented-rule-adaptation",
+    "domain": null,
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-UNDERSTANDING-ERRORS",
+        "locator": "Error Elaborations",
+        "supportedClaim": "TypeScript explains an error with a leading message and sub-messages that answer why the types disagree."
+      },
+      {
+        "sourceId": "SRC-TS-NOEMIT",
+        "locator": "noEmit",
+        "supportedClaim": "tsc --noEmit checks the types and writes no compiler output."
+      },
+      {
+        "sourceId": "SRC-NODE-DEBUGGING",
+        "locator": "Enable Inspector",
+        "supportedClaim": "node --inspect starts a process that listens for a debugging client on 127.0.0.1:9229."
+      },
+      {
+        "sourceId": "SRC-NODE-CLI",
+        "locator": "--enable-source-maps",
+        "supportedClaim": "Node.js makes a best effort to report stack frames relative to the original source file with --enable-source-maps."
+      }
+    ],
+    "adaptationDescription": "Written for this course from the TypeScript 7.0.2 and Node.js documentation. The commands ran in a scratch pension-lab with the pinned compiler and Node.js 24.22.1. The folder path is shortened in the recorded output. The lesson teaches one compiler diagnostic and one runtime stack; it does not claim a debugger session.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Read the four parts of a TypeScript diagnostic.",
+      "es": "Leer las cuatro partes de un diagnóstico de TypeScript."
+    },
+    {
+      "en": "Find the failing line in a compiler error or a stack trace.",
+      "es": "Encontrar la línea que falla en un error del compilador o en una pila de llamadas."
+    },
+    {
+      "en": "Run a type check and a process with the debugger channel, and say what each one proves.",
+      "es": "Ejecutar una comprobación de tipos y un proceso con el canal del depurador, y decir qué demuestra cada uno."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A failure is easier when it names the place",
+        "es": "Un fallo es más fácil cuando nombra el lugar"
+      },
+      "paragraphs": [
+        {
+          "en": "A program can fail in two ways in this project. The compiler can reject the source before it runs. Node.js can stop while it runs the program.",
+          "es": "Un programa puede fallar de dos maneras en este proyecto. El compilador puede rechazar el código antes de ejecutarlo. Node.js puede detenerse mientras ejecuta el programa."
+        },
+        {
+          "en": "Both reports name a file, a line and a column. Read those parts before you change any code.",
+          "es": "Los dos informes nombran un archivo, una línea y una columna. Lee esas partes antes de cambiar el código."
+        },
+        {
+          "en": "A guess wastes time. A report names the place, so your first change can be small.",
+          "es": "Una suposición hace perder tiempo. Un informe nombra el lugar, así que tu primer cambio puede ser pequeño."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A compiler diagnostic has four parts",
+        "es": "Un diagnóstico del compilador tiene cuatro partes"
+      },
+      "paragraphs": [
+        {
+          "en": "Run npx tsc --noEmit in pension-lab. The tsconfig.json from lesson 3.2 is still there.",
+          "es": "Ejecuta npx tsc --noEmit en pension-lab. El archivo tsconfig.json de la lección 3.2 sigue allí."
+        },
+        {
+          "en": "The example writes return \"x\" + x; in a function that returns number. The check prints src/rate.ts(2,3): error TS2322: Type 'string' is not assignable to type 'number'.",
+          "es": "El ejemplo escribe return \"x\" + x; en una función que devuelve number. La comprobación imprime src/rate.ts(2,3): error TS2322: Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "en": "The report has four parts. src/rate.ts is the file. (2,3) is the line and the column. TS2322 is the rule. The text explains why the types disagree.",
+          "es": "El informe tiene cuatro partes. src/rate.ts es el archivo. (2,3) es la línea y la columna. TS2322 es la regla. El texto explica por qué los tipos no coinciden."
+        },
+        {
+          "en": "The code TS2322 names the rule. The text can change between compiler versions. Search the code when the text is not clear.",
+          "es": "El código TS2322 nombra la regla. El texto puede cambiar entre versiones del compilador. Busca el código cuando el texto no esté claro."
+        },
+        {
+          "en": "Fix the value and run the same command. A clean check prints nothing and exits with code 0. No output means no diagnostic. It does not prove that the program is correct.",
+          "es": "Corrige el valor y ejecuta el mismo comando. Una comprobación limpia no imprime nada y termina con el código 0. Sin salida significa que no hay diagnóstico. No demuestra que el programa sea correcto."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A stack trace names the call path",
+        "es": "Una pila de llamadas nombra el camino"
+      },
+      "paragraphs": [
+        {
+          "en": "A runtime error is different. The type check can pass and Node.js can still stop. The crash.ts module from lesson 3.2 throws an Error.",
+          "es": "Un error de ejecución es diferente. La comprobación de tipos puede pasar y Node.js puede detenerse igualmente. El módulo crash.ts de la lección 3.2 lanza un Error."
+        },
+        {
+          "en": "Run npx tsc, then node --enable-source-maps dist/crash.js. The report starts with the file, the source line and the throw. The first frame names src/crash.ts:2. The next frame names the call at src/crash.ts:4.",
+          "es": "Ejecuta npx tsc y después node --enable-source-maps dist/crash.js. El informe empieza con el archivo, la línea del código y el throw. El primer marco nombra src/crash.ts:2. El marco siguiente nombra la llamada en src/crash.ts:4."
+        },
+        {
+          "en": "Read the first frame. It is the place where the error started. The frames below it show how the program arrived.",
+          "es": "Lee el primer marco. Es el lugar donde empezó el error. Los marcos de abajo muestran cómo llegó el programa."
+        },
+        {
+          "en": "The --enable-source-maps option uses the .js.map files from lesson 3.2. Without it, Node.js names the emitted dist/crash.js line.",
+          "es": "La opción --enable-source-maps usa los archivos .js.map de la lección 3.2. Sin ella, Node.js nombra la línea emitida dist/crash.js."
+        },
+        {
+          "en": "To open a debugger channel, start Node.js with --inspect. The process listens on 127.0.0.1:9229 and prints a WebSocket URL. The last part of the URL changes on each run. Use the local host and the port to find the channel.",
+          "es": "Para abrir un canal de depuración, inicia Node.js con --inspect. El proceso escucha en 127.0.0.1:9229 e imprime una URL WebSocket. La última parte de la URL cambia en cada ejecución. Usa el host local y el puerto para encontrar el canal."
+        },
+        {
+          "en": "A debugger client, such as the one in an editor, attaches to that URL. The Node.js page lists several clients.",
+          "es": "Un cliente de depuración, como el de un editor, se conecta a esa URL. La página de Node.js enumera varios clientes."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What a diagnostic does not prove",
+        "es": "Lo que un diagnóstico no demuestra"
+      },
+      "paragraphs": [
+        {
+          "en": "A clean type check does not prove a value. rate(21) can still return a wrong number when the operator is wrong.",
+          "es": "Una comprobación de tipos limpia no demuestra un valor. rate(21) puede devolver un número incorrecto cuando el operador es incorrecto."
+        },
+        {
+          "en": "A stack trace names the place where the program stopped. It does not name the cause of a wrong value.",
+          "es": "Una pila de llamadas nombra el lugar donde se detuvo el programa. No nombra la causa de un valor incorrecto."
+        },
+        {
+          "en": "A compiler message can be long. Read the first line, then the code frame. The sub-messages explain why the types disagree.",
+          "es": "Un mensaje del compilador puede ser largo. Lee la primera línea y después el fragmento de código. Los submensajes explican por qué los tipos no coinciden."
+        },
+        {
+          "en": "The output in this lesson comes from Node.js 24.22.1 and TypeScript 7.0.2. Another version can print other line numbers or other text.",
+          "es": "La salida de esta lección viene de Node.js 24.22.1 y TypeScript 7.0.2. Otra versión puede imprimir otros números de línea u otro texto."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The next step is a test",
+        "es": "El paso siguiente es una prueba"
+      },
+      "paragraphs": [
+        {
+          "en": "A type check catches a type error. A test catches a wrong result. The next lesson writes a test for rate and records the change in Git.",
+          "es": "Una comprobación de tipos detecta un error de tipos. Una prueba detecta un resultado incorrecto. La lección siguiente escribe una prueba para rate y registra el cambio en Git."
+        },
+        {
+          "en": "Keep this order: type check, run, test. Each step answers a different question.",
+          "es": "Mantén este orden: comprobación de tipos, ejecución, prueba. Cada paso responde una pregunta diferente."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Start in the folder that contains pension-lab. Use the project from lesson 3.3. Lesson 3.3 ended with CommonJS. Set the package type back to module. Then read one type error, fix it, and read one runtime error.",
+      "es": "Empieza en la carpeta que contiene pension-lab. Usa el proyecto de la lección 3.3. La lección 3.3 terminó con CommonJS. Vuelve a poner el tipo de paquete en module. Después lee un error de tipos, corrígelo y lee un error de ejecución."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 3.3.",
+          "es": "Entra en el proyecto de la lección 3.3."
+        }
+      },
+      {
+        "text": "npm pkg set type=module",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Returns the package to ES modules. Lesson 3.3 ended with CommonJS.",
+          "es": "Devuelve el paquete a módulos ES. La lección 3.3 terminó con CommonJS."
+        }
+      },
+      {
+        "text": "printf 'export function rate(x: number): number {\\n  return \"x\" + x;\\n}\\n' > src/rate.ts",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes a function with a type error on purpose.",
+          "es": "Escribe una función con un error de tipos a propósito."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Prints src/rate.ts(2,3): error TS2322. The exit code is 1.",
+          "es": "Imprime src/rate.ts(2,3): error TS2322. El código de salida es 1."
+        }
+      },
+      {
+        "text": "printf 'export function rate(x: number): number {\\n  return x * 2;\\n}\\n' > src/rate.ts",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Replaces the string with a number.",
+          "es": "Reemplaza la cadena por un número."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Prints nothing. The exit code is 0.",
+          "es": "No imprime nada. El código de salida es 0."
+        }
+      },
+      {
+        "text": "printf 'export function fail(): never {\\n  throw new Error(\"boom\");\\n}\\nfail();\\n' > src/crash.ts",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes the module from lesson 3.2 again.",
+          "es": "Escribe otra vez el módulo de la lección 3.2."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/crash.js and its source map.",
+          "es": "Escribe dist/crash.js y su mapa de código."
+        }
+      },
+      {
+        "text": "node --enable-source-maps dist/crash.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Stops with the error. The first frame names src/crash.ts:2.",
+          "es": "Se detiene con el error. El primer marco nombra src/crash.ts:2."
+        }
+      },
+      {
+        "text": "node --inspect -e \"console.log('debug channel open')\"",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Prints the debugger address and runs a short program. The last part of the URL changes on each run.",
+          "es": "Imprime la dirección del depurador y ejecuta un programa corto. La última parte de la URL cambia en cada ejecución."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The crash command stops with exit code 1 on purpose. The error is the output you read.",
+        "es": "El comando de fallo se detiene con el código de salida 1 a propósito. El error es la salida que lees."
+      },
+      {
+        "en": "The --inspect example opens a local channel and then runs a short program. The last part of the URL changes on each run. Do not expose the debug port to a network.",
+        "es": "El ejemplo con --inspect abre un canal local y después ejecuta un programa corto. La última parte de la URL cambia en cada ejecución. No expongas el puerto del depurador a una red."
+      },
+      {
+        "en": "The recorded output is from Node.js 24.22.1 and TypeScript 7.0.2. The folder path is shortened in the text.",
+        "es": "La salida registrada es de Node.js 24.22.1 y TypeScript 7.0.2. La ruta de la carpeta se acorta en el texto."
+      },
+      {
+        "en": "A clean tsc run prints nothing. Silence means no diagnostic, not a correct program.",
+        "es": "Una ejecución limpia de tsc no imprime nada. El silencio significa que no hay diagnóstico, no que el programa sea correcto."
+      }
+    ]
+  },
+  "exercise": {
+    "id": "M04.L1.E1",
+    "prompt": {
+      "en": "In pension-lab, set the package type to module. Write the rate.ts with the type error from the example and run the type check. Fix rate.ts to return x * 2. Then write crash.ts, compile the project, run the output with source maps, and start a short process with the debugger channel. Copy the lines for these steps from the example. One command per line.",
+      "es": "En pension-lab, pon el tipo de paquete en module. Escribe el rate.ts con el error de tipos del ejemplo y ejecuta la comprobación de tipos. Corrige rate.ts para que devuelva x * 2. Después escribe crash.ts, compila el proyecto, ejecuta la salida con mapas de código e inicia un proceso corto con el canal del depurador. Copia las líneas de estos pasos del ejemplo. Un comando por línea."
+    },
+    "starter": "# one command per line\n",
+    "language": "bash",
+    "kind": "command",
+    "grading": {
+      "steps": [
+        {
+          "accepts": ["npm pkg set type=module"]
+        },
+        {
+          "accepts": ["printf 'export function rate(x: number): number {\\n  return \"x\" + x;\\n}\\n' > src/rate.ts"]
+        },
+        {
+          "accepts": ["npx tsc --noEmit"]
+        },
+        {
+          "accepts": ["printf 'export function rate(x: number): number {\\n  return x * 2;\\n}\\n' > src/rate.ts"]
+        },
+        {
+          "accepts": ["printf 'export function fail(): never {\\n  throw new Error(\"boom\");\\n}\\nfail();\\n' > src/crash.ts"]
+        },
+        {
+          "accepts": ["npx tsc"]
+        },
+        {
+          "accepts": ["node --enable-source-maps dist/crash.js"]
+        },
+        {
+          "accepts": ["node --inspect -e \"console.log('debug channel open')\""]
+        }
+      ]
+    }
+  },
+  "practice": [
+    {
+      "id": "M04.L1.P1",
+      "question": {
+        "en": "The check prints src/rate.ts(2,3): error TS2322. Which part names the rule?",
+        "es": "La comprobación imprime src/rate.ts(2,3): error TS2322. ¿Qué parte nombra la regla?"
+      },
+      "answer": {
+        "en": "TS2322. The file comes first, then the line and column, then the rule code, then the message.",
+        "es": "TS2322. Primero viene el archivo, después la línea y la columna, después el código de la regla y al final el mensaje."
+      }
+    },
+    {
+      "id": "M04.L1.P2",
+      "question": {
+        "en": "A stack starts at src/crash.ts:2 and the next frame is src/crash.ts:4. Where did the error start?",
+        "es": "Una pila empieza en src/crash.ts:2 y el marco siguiente es src/crash.ts:4. ¿Dónde empezó el error?"
+      },
+      "answer": {
+        "en": "At line 2, where the throw runs. Line 4 called fail. The first frame is the start.",
+        "es": "En la línea 2, donde se ejecuta el throw. La línea 4 llamó a fail. El primer marco es el inicio."
+      }
+    },
+    {
+      "id": "M04.L1.P3",
+      "question": {
+        "en": "npx tsc --noEmit exits with code 0. Does that prove that rate(21) returns 42?",
+        "es": "npx tsc --noEmit termina con el código 0. ¿Eso demuestra que rate(21) devuelve 42?"
+      },
+      "answer": {
+        "en": "No. It proves only that the types agree. A wrong operator can still return a wrong number.",
+        "es": "No. Solo demuestra que los tipos coinciden. Un operador incorrecto puede devolver igualmente un número incorrecto."
+      }
+    },
+    {
+      "id": "M04.L1.P4",
+      "question": {
+        "en": "node --inspect prints a WebSocket URL. What does the URL open, and does it prove that the program is correct?",
+        "es": "node --inspect imprime una URL WebSocket. ¿Qué abre la URL y demuestra que el programa es correcto?"
+      },
+      "answer": {
+        "en": "It opens a channel for a debugger client on the local host. It does not prove that the program is correct; it lets a client pause and inspect the program.",
+        "es": "Abre un canal para un cliente de depuración en el host local. No demuestra que el programa sea correcto; permite que un cliente haga una pausa e inspeccione el programa."
+      }
+    }
+  ]
+}

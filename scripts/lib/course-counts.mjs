@@ -40,6 +40,7 @@ export function loadCourseCounts(root) {
   ];
   const m02 = idsFor('M02');
   const m03 = idsFor('M03');
+  const m04 = idsFor('M04');
   const licenceCount = (ids) =>
     new Set(ids.map((id) => sourceById.get(id)?.license).filter((value) => value !== undefined))
       .size;
@@ -113,10 +114,14 @@ export function loadCourseCounts(root) {
     m03TypeScriptPages: snapshotCount(m03TypeScriptIds),
     m03Node: publisherCount(m03, 'OpenJS Foundation'),
     m03NodePages: snapshotCount(m03NodeIds),
+    m04Sources: m04.length,
+    m04Pages: snapshotCount(m04),
+    m04Licences: licenceCount(m04),
     gnuSources: publisherTotal('Free Software Foundation'),
     npmSources: publisherTotal('npm, Inc.'),
     typeScriptSources: publisherTotal('Microsoft'),
     nodeSources: publisherTotal('OpenJS Foundation'),
+    gitSources: publisherTotal('Git project'),
     wikimediaSources: publisherTotal('Wikimedia Foundation'),
     snapshotFiles: snapshotFiles.length,
     sourceSnapshots,
@@ -207,6 +212,7 @@ export function loadCourseCounts(root) {
     facts.npmSources +
     facts.typeScriptSources +
     facts.nodeSources +
+    facts.gitSources +
     facts.wikimediaSources;
   if (publisherSum !== facts.sources) {
     failures.push(
@@ -224,6 +230,7 @@ export function formatFacts(facts) {
     `${facts.lessons} lessons, ${facts.inventoryEntries} inventory rows (${facts.reviewedEntries} reviewed), ` +
     `${facts.reviewedConcepts} reviewed and ${facts.plannedConcepts} planned concepts in ${facts.modules} modules.\n` +
     `Module 03: ${facts.m03Sources} records (${facts.m03TypeScript} TypeScript, ${facts.m03Node} Node.js) ` +
-    `on ${facts.m03Pages} pages. Module 02: ${facts.m02Sources} records on ${facts.m02Pages} pages.`
+    `on ${facts.m03Pages} pages. Module 04: ${facts.m04Sources} records on ${facts.m04Pages} pages. ` +
+    `Module 02: ${facts.m02Sources} records on ${facts.m02Pages} pages.`
   );
 }

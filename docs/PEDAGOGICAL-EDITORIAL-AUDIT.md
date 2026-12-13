@@ -5,7 +5,7 @@ in this tree: a same-agent second pass on 2026-12-11 and a separate-agent review
 Neither is human review.
 
 The sections below record the first review rounds. `docs/CURRENT-STATE.md` gives the inventory
-row count; the M02 review and the M03 review are at the end of this file.
+row count; the M02 review, the M03 review and the M04 review are at the end of this file.
 
 Baseline inspected on 2026-12-11: lessons `M01.L1`, `M01.L2` and `M08.L1`; the eight glossary terms;
 the English and Spanish interface dictionaries; the Excel track; the composition visual caption.
@@ -710,6 +710,40 @@ on this host because `libglib-2.0.so.0` is missing.
 
 The four checks passed after the review fixes: typecheck 0; test 0 (431 core, 69 web);
 validate:content 0 (20 editorial rows, 20 reviewed); build 0 (40 sources, 48 references).
+
+## M04 review (2026-12-12)
+
+Two separate agents reviewed lessons 4.1 and 4.2, one agent per lesson and both languages. The
+review used `skills/categorical-pedagogy/SKILL.md` v1.0 and its
+`references/editorial-checklist.md`, the lesson objectives and sourceRefs, and a fresh command run.
+
+Lesson 4.1 failed its first round with six material defects: an exercise prompt that asked for two
+identical check lines that the grading cannot accept, an objective with no assessed item, IC15
+evidence that named the wrong section, an unsourced stability claim, a source-map claim stronger
+than its record, and a Spanish word error. All were fixed. The post-fix verifier passed English,
+Spanish and technical accuracy with no material defect.
+
+Lesson 4.2 failed its first round with nine material defects: no step to create the test folder, a
+commit that left `package-lock.json` and `src/main.ts` untracked, one commit with two ideas, an
+unassessed objective, a Git identity note that contradicted the exercise, exit-code and assertion
+claims outside their cited sections, no record for `git add`, and a non-verbatim excerpt. All were
+fixed. The post-fix verifier passed English and Spanish and found two technical defects (IC15
+evidence and the identity note); both were fixed, and a second verification passed all four
+points.
+
+| Lesson | First round | Fixed | Post-fix verification |
+|---|---|---|---|
+| 4.1 | 6 material defects | prompt and grading, P4 and inspect step, IC15, stability claim, source-map claim, Spanish word | PASS both languages and technical accuracy |
+| 4.2 | 9 material defects | test folder step, tracked lockfile and main.ts, two small commits, P3, identity note, exit-code and assert records, git add record, excerpt | PASS after the two-point re-check |
+
+The review added `SRC-TS-UNDERSTANDING-ERRORS`, `SRC-NODE-DEBUGGING`, `SRC-NODE-TEST`,
+`SRC-NODE-TEST-EXIT`, `SRC-NODE-ASSERT`, `SRC-GIT-COMMIT`, `SRC-GIT-LOG`, `SRC-GIT-DIFF`,
+`SRC-GIT-STATUS` and `SRC-GIT-ADD`, plus the GPL-2.0 evidence. Both inventory rows are `reviewed`;
+four practice items are in 4.1 and three in 4.2. The reviewers are agents, not people, and they
+share this conversation, so the review is not human or blind. No Spanish certification is claimed.
+
+The four checks passed after the review fixes: typecheck 0; test 0 (450 core, 69 web);
+validate:content 0 (22 editorial rows, 22 reviewed); build 0 (50 sources, 60 references).
 
 ## Open
 

@@ -11,7 +11,7 @@ finishes with a working actuarial software project.
 
 **P0 to P2.** This repository holds the baseline documents, the application shell with bilingual
 routing and persistence, the curriculum graph, and lesson content as versioned JSON. Course content
-for every module is not written yet. Modules 01, 02, 03 and 08 are authored chapters; they are
+for every module is not written yet. Modules 01, 02, 03, 04 and 08 are authored chapters; they are
 vertical slices, not a finished course.
 
 Fourteen mandatory owner amendments are now part of the plan, AMD-001 to AMD-014. The first ten

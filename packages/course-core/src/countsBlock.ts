@@ -40,10 +40,14 @@ export interface CountsFacts {
   readonly m03TypeScriptPages: number;
   readonly m03Node: number;
   readonly m03NodePages: number;
+  readonly m04Sources: number;
+  readonly m04Pages: number;
+  readonly m04Licences: number;
   readonly gnuSources: number;
   readonly npmSources: number;
   readonly typeScriptSources: number;
   readonly nodeSources: number;
+  readonly gitSources: number;
   readonly wikimediaSources: number;
   readonly snapshotFiles: number;
   readonly sourceSnapshots: number;
@@ -116,6 +120,7 @@ export function renderCountsBlock(facts: CountsFacts): string {
       ['npm, Inc.', facts.npmSources],
       ['Microsoft (TypeScript)', facts.typeScriptSources],
       ['OpenJS Foundation (Node.js)', facts.nodeSources],
+      ['Git project (manual pages)', facts.gitSources],
       ['Wikimedia Foundation', facts.wikimediaSources],
     ]),
     '',
@@ -127,6 +132,7 @@ export function renderCountsBlock(facts: CountsFacts): string {
       [
         ['Module 02', facts.m02Sources, facts.m02Pages, facts.m02Licences],
         ['Module 03', facts.m03Sources, facts.m03Pages, facts.m03Licences],
+        ['Module 04', facts.m04Sources, facts.m04Pages, facts.m04Licences],
       ],
     ),
     '',
