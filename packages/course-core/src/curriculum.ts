@@ -362,7 +362,7 @@ const moduleSeeds: readonly ModuleSeed[] = [
       },
       {
         id: 'M13.L2',
-        authored: false,
+        authored: true,
         title: { en: 'Currying and partial application', es: 'Currificación y aplicación parcial' },
       },
     ],

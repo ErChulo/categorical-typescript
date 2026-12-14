@@ -849,11 +849,11 @@ tests (14 smoke and 19 responsive).
 
 Phase D, baseline topic 17. Two lessons.
 
-Status 2026-12-14: lesson 13.1 is written in both languages. The pre-work added `M13.L1` and
-`M13.L2` to `curriculum.ts` and stored `SRC-CTFP-EXPONENTIALS` and `SRC-TS-FUNCTION-TYPES`.
-Lesson 13.1 cites both records, `C-EXPONENTIALS` is reviewed with `M13.L1.P3`, and its editorial
-row is reviewed. Lesson 13.2 and `SRC-CTFP-CURRYING` follow. This section fixes the lesson split,
-the sources and the work before each lesson.
+Status 2026-12-14: both lessons are written in both languages. The pre-work added `M13.L1` and
+`M13.L2` to `curriculum.ts` and stored `SRC-CTFP-EXPONENTIALS` and `SRC-TS-FUNCTION-TYPES`;
+lesson 13.2 added `SRC-CTFP-CURRYING`. Lesson 13.1 cites the first two records, and lesson 13.2
+cites the currying and function-type records. `C-EXPONENTIALS` is reviewed with `M13.L1.P3`, and
+`C-CURRYING` with `M13.L2.P3`; both editorial rows are reviewed.
 
 | Lesson | Title | Concept |
 |---|---|---|
@@ -862,8 +862,8 @@ the sources and the work before each lesson.
 
 Module prerequisite: M12. Concept prerequisite: `C-NEVER-UNIT`, reviewed in M12.L2. M13.L1 needs
 M12.L2; M13.L2 needs M13.L1. `C-EXPONENTIALS` is assessed with `M13.L1.P3`; `C-CURRYING` with
-`M13.L2.P3`. No registry edit is needed; the registry lists both planned concepts for M13. Run the
-registry tests before the first lesson.
+`M13.L2.P3`. No registry edit was needed; the registry listed both planned concepts for M13. The
+registry tests pass; both concepts are now reviewed.
 
 The shared preflight in section 2 applies.
 
@@ -925,8 +925,7 @@ claims.
 | `SRC-CTFP-CURRYING` | Same book, section 9.2 "Currying" | A function `(A × B) → C` corresponds to `A → (B → C)`; currying and uncurrying are inverse. |
 | `SRC-TS-FUNCTION-TYPES` | TypeScript, "More on Functions", section "Function Type Expressions" | A function type expression describes the parameter and return types of a function value. |
 
-Three records are new. Add `SRC-CTFP-EXPONENTIALS` and `SRC-TS-FUNCTION-TYPES` before lesson 13.1;
-add `SRC-CTFP-CURRYING` before lesson 13.2. M13.L1 cites `SRC-CTFP-EXPONENTIALS` and
+All three records are stored and cited. M13.L1 cites `SRC-CTFP-EXPONENTIALS` and
 `SRC-TS-FUNCTION-TYPES`; M13.L2 cites `SRC-CTFP-CURRYING` and `SRC-TS-FUNCTION-TYPES`. That is
 four references in total. The TypeScript record reuses the stored typescript-functions.html; the
 two book records share one new PDF and one document group.
@@ -989,8 +988,10 @@ Every code block must compile under TypeScript 7.0.2. The pension rule is fictio
    cited records and the editorial row. The four checks and `check:bank` pass after the review; the
    separate-agent audit corrected the citation from 9.3 to 9.1 and added the M14 connection.
 6. Before 13.2, add `SRC-CTFP-CURRYING`, extend the scratch currying tests, write `m13.l2.json`
-   with its source refs and editorial row, and add a bilingual M13.L2 preview test. The suite
-   becomes 34 tests (15 smoke and 19 responsive).
+   with its source refs and editorial row, and add a bilingual M13.L2 preview test. Done
+   2026-12-14: the currying record and the stored PDF are in place; the scratch has six passing
+   tests; 13.2 cites both records; the preview test is in `tests/e2e/smoke.spec.ts`. The file
+   defines 34 tests (15 smoke and 19 responsive); on 2026-12-14 all 34 passed.
 
 ### Assessment and review
 
@@ -1007,9 +1008,10 @@ Every code block must compile under TypeScript 7.0.2. The pension rule is fictio
   G27.13 as MET.
 - Update `curriculum.ts`, `curriculum.test.ts`, the coverage table, README, provenance, the counts
   block, the acceptance-gate evidence, OI-049 and the editorial audit.
-- After both lessons, expect 70 sources, 10 licences, 88 references, 20 lessons, 32 reviewed
+- After both lessons, the tree has 70 sources, 10 licences, 88 references, 20 lessons, 32 reviewed
   inventory rows, 25 reviewed and 66 planned concepts, 33 modules without content, 46 document
-  groups, 80 source cards and 34 browser tests. The new PDF already raised snapshot files from 71
+  groups, 80 source cards and 34 browser tests (15 smoke and 19 responsive). The 34-test browser
+  suite passed on 2026-12-14 (34 passed, 1.6m), including the M13.L2 preview and the 80-card count. The new PDF already raised snapshot files from 71
   to 72 and source snapshots from 60 to 61 during pre-work; the TypeScript record raised Microsoft
   records from 16 to 17. All three stay there. The new book adds two records in one document
   group. No new licence is added.
@@ -1098,6 +1100,17 @@ the licence evidence files. Separate-agent reviews passed after the fixes.
     and fixed the IC05 and IC15 evidence. The four checks pass: typecheck 0; test 0 (450 core, 69
     web); validate:content 0 (69 sources, 86 references, 19 lessons, 31 rows, 31 reviewed); build 0.
     `check:bank` passes. Lesson 13.2 is next.
+21. M13 lesson 13.2. Written 2026-12-14: both languages, three objectives, four sections, 16
+    example steps, six tests, three practice items and the two cited records. The curriculum,
+    concept registry, coverage, README, provenance, gates, OI-049 and counts are updated. The
+    scratch run used TypeScript 7.0.2 and Node.js 24.22.1: `tsc --noEmit` 0, `tsc` 0 and six tests
+    pass; without the directive the salary line is TS2345. The bilingual M13.L2 preview test is in
+    `tests/e2e/smoke.spec.ts`; the file defines 34 tests, and the last full run passed 33. The
+    separate-agent audit fixed the IC05 wording and the two Spanish count mismatches. The four
+    checks pass: typecheck 0; test 0 (450 core, 69 web); validate:content 0 (70 sources, 88
+    references, 20 lessons, 32 rows, 32 reviewed); build 0. `check:bank` and `check:counts` pass.
+    The 34-test browser suite passed on 2026-12-14 (34 passed, 1.6m), including the M13.L2 preview
+    test and the 80-card source count. M13 is complete.
 
 ## 12. Done when
 
@@ -1122,6 +1135,7 @@ A green build alone is not done. It proves the schema, not the teaching.
   reference.
 - M09, M10 and M11 are written. Each module has two lessons in both languages with three
   practice items each and cited records; all six editorial rows are reviewed. M12 lessons 12.1
-  and 12.2 are written; 12.2 is reviewed. M13 lesson 13.1 is written and 13.2 is planned. The
-  chapter route stays locked until M05 to M08 have content and the assessment path exists; the
-  preview routes can show the written lessons.
+  and 12.2 are written; 12.2 is reviewed. M13 lessons 13.1 and 13.2 are written; both rows are
+  reviewed. The 34-test browser suite passed on 2026-12-14. The chapter route
+  stays locked until M05 to M08 have content and the assessment path exists; the preview routes
+  can show the written lessons.

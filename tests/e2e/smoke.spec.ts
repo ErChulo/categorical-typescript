@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Fourteen browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
+ * Fifteen browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
  * so IndexedDB and localStorage are empty and no draft leaks from another test.
  */
 
@@ -42,11 +42,11 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
   // The card reads "Start module 01" or "Continue where you stopped" when progress exists.
   await expect(page.getByRole('heading', { name: 'Modules passed' })).toBeVisible();
 
-  // The Sources panel reads the local manifest: 69 records, grouped by document.
+  // The Sources panel reads the local manifest: 70 records, grouped by document.
   // The page is opened by URL because the topbar nav moves into the drawer below 1000 px.
   await page.goto('/en/sources');
   await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
-  await expect(page.locator('li.source-card')).toHaveCount(79); // 69 sources and 10 licences
+  await expect(page.locator('li.source-card')).toHaveCount(80); // 70 sources and 10 licences
   await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeVisible();
 });
 
@@ -356,6 +356,44 @@ test('lesson 12.2 preview distinguishes never, void and unit in both languages',
   await thirdSpanish.locator('summary').click();
   await expect(thirdSpanish.locator('details > p')).toContainText('objeto inicial');
   await expect(thirdSpanish.locator('details > p')).toContainText('propiedad JSON faltante');
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+  ).toBe(true);
+});
+
+test('lesson 13.2 preview shows currying in both languages', async ({ page }) => {
+  await page.goto('/en/preview/M13.L2');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'M13.L2 Currying and partial application' }),
+  ).toBeVisible();
+  await expect(page.locator('ol.example-steps > li')).toHaveCount(16);
+  await expect(page.locator('ol.practice > li')).toHaveCount(3);
+  await expect(page.locator('.source-ref-list > li')).toHaveCount(2);
+  await expect(page.locator('.warn-text')).toHaveCount(0);
+  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(1);
+
+  const third = page.locator('ol.practice > li').nth(2);
+  await expect(third.locator('p').first()).toContainText('Write generic');
+  await third.locator('summary').click();
+  await expect(third.locator('details > p')).toContainText('uncurry(curry(g))');
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+  ).toBe(true);
+
+  await page.goto('/es/preview/M13.L2');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'M13.L2 Currificación y aplicación parcial' }),
+  ).toBeVisible();
+  await expect(page.locator('ol.example-steps > li')).toHaveCount(16);
+  await expect(page.locator('ol.practice > li')).toHaveCount(3);
+  await expect(page.locator('.source-ref-list > li')).toHaveCount(2);
+  await expect(page.locator('.warn-text')).toHaveCount(0);
+  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(1);
+
+  const thirdSpanish = page.locator('ol.practice > li').nth(2);
+  await expect(thirdSpanish.locator('p').first()).toContainText('Escribe');
+  await thirdSpanish.locator('summary').click();
+  await expect(thirdSpanish.locator('details > p')).toContainText('uncurry(curry(g))');
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
   ).toBe(true);

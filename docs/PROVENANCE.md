@@ -206,6 +206,13 @@ Run 48644803703 (2026-12-10) passed both steps.
   Participant and PaymentRule types, the pension rule, the functions and the six tests are the
   course's own; they are not in the book. The audit corrected the first locator from 9.3 to 9.1
   after checking the stored PDF: 9.3 names the exponential, but 9.1 states the factorization.
+- Lesson 13.2 cites `SRC-CTFP-CURRYING` for `9.2 Currying` and `SRC-TS-FUNCTION-TYPES` for
+  `Function Type Expressions`. Section 9.2 states the one-to-one correspondence between
+  functions of two variables and functions of one variable returning functions, and names the
+  curried and uncurried versions. The record was added 2026-12-14 from the stored PDF, not
+  fetched again; the locator resolves through `npm run validate:provenance`.
+- The Plan type, the contribution rule, the curry and uncurry functions and the six tests are the
+  course's own; they are not in the book or the handbook.
 
 ## Limits
 

@@ -49,7 +49,7 @@ workbench, sources and settings.
 
 Two more tests cover language and theme at 1920, 1024 and 390 px, and an orientation change. Two
 more cover the panel controls and the panel resize, so the file has 19 tests. The suite also keeps
-the fourteen smoke tests in `tests/e2e/smoke.spec.ts`, for 33 in total.
+the fifteen smoke tests in `tests/e2e/smoke.spec.ts`, for 34 in total.
 
 Command:
 
@@ -61,9 +61,9 @@ npx playwright test --reporter=line
 
 Result (2026-12-11): `29 passed (1.4m)`, exit 0.
 
-Update 2026-12-13: the suite has 33 tests and the matrix has ten routes. The M09.L2 matrix route
+Update 2026-12-13: the suite had 33 tests and the matrix has ten routes. The M09.L2 matrix route
 and the M10.L2, M11.L2 and M12.L2 smoke tests were added. The 32 tests passed on Chromium 160.0.8195.19 with Node 24.22.1, using the same temporary
-library extraction, before the M12.L2 test. On 2026-12-13 the 33 tests passed (33 passed, 1.1m) with the same extraction, including the M12.L2 preview test and the 77-card source count. The 29-test result above is the earlier run.
+library extraction, before the M12.L2 test. On 2026-12-13 the 33 tests passed (33 passed, 1.1m) with the same extraction, including the M12.L2 preview test and the 77-card source count. The 29-test result above is the earlier run. Update 2026-12-14: the file defines 34 tests after the M13.L2 preview test, and the source count is 80 cards. On 2026-12-14 the 34 tests passed (34 passed, 1.6m) with the same extraction, including the M13.L2 preview test and the 80-card source count.
 
 ### Failure found and fixed during this increment
 
@@ -138,7 +138,7 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 | RL13 | NOT VERIFIED | Both themes render | No contrast measurement (OI-010) |
 | RL14 | PARTIAL | One preview test with reduced motion | One route only |
 | RL15 | NOT VERIFIED | Hosted build used here | Offline build not compared |
-| RL16 | PASS | Typecheck, 519 unit tests, content validation and build pass; 33 browser tests pass locally on 2026-12-13, including the M12.L2 preview and 77 cards; the 29-test suite passed in CI run 48816263074 (51.4 s) | Chromium only |
+| RL16 | PASS | Typecheck, 519 unit tests, content validation and build pass; the 33 existing browser tests passed locally on 2026-12-13, including the M12.L2 preview and 77 cards; the 34 tests passed locally on 2026-12-14 (34 passed, 1.6m), including the M13.L2 preview and 80 cards; the 29-test suite passed in CI run 48816263074 (51.4 s) | Chromium only |
 
 ## Not verified
 

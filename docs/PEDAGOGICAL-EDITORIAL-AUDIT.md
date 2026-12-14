@@ -1030,6 +1030,44 @@ and 33 modules with no content. The inventory row is `reviewed` with
 agent, not a person, and shares this conversation; the review is not human or blind. No Spanish
 certification is claimed.
 
+## M13.L2 review (2026-12-14)
+
+One separate agent audited lesson 13.2. It used `skills/categorical-pedagogy/SKILL.md` v1.0, the
+editorial checklist, the two source records and the exact example steps. The scope was English,
+Spanish, mathematical and TypeScript accuracy, provenance, the assessment item, the counts and the
+review record. It found these material defects:
+
+1. IC05 said the lesson explains the product and the exponential. It uses `A × B` and `C^B` from
+   lesson 13.1; the evidence now says that.
+2. The Spanish example note said "Los cuatro pasos de prueba" where the example has six. Both
+   languages now say six.
+3. The Spanish section 4 said "las dos aplicaciones parciales". One partial-application rule is
+   tested on two salaries; both languages now say that.
+
+The audit checked the 16 steps against the scratch files: the concatenation matches
+`src/currying.ts`, `src/type-checks.ts` and `test/currying.test.js` byte for byte. The scratch run
+used TypeScript 7.0.2 and Node.js 24.22.1. `tsc --noEmit` exited 0, `tsc` exited 0, and
+`node --test test/currying.test.js` produced six passing tests. Without the directive, the salary
+line produced TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.
+
+The currying locator was checked against the stored PDF. Section 9.2 states the one-to-one
+correspondence between functions of two variables and functions of one variable returning
+functions, and names the curried and uncurried versions. The manifest excerpt matches the page.
+
+The bilingual preview test is in `tests/e2e/smoke.spec.ts`. On 2026-12-14 all 34 tests passed here
+(34 passed, 1.6m) with Chromium 160.0.8195.19 and the Ubuntu noble libraries extracted into a
+temporary prefix. The run includes the M13.L2 test and the 80-card source count. The test checks
+the rendered DOM, the source cards and horizontal overflow in both languages; no screenshot was
+taken.
+
+The four checks pass after the fixes: typecheck 0; test 0 (450 core, 69 web); validate:content 0
+(32 editorial rows, 32 reviewed); build 0. `check:bank` and `check:counts` pass. The counts block
+shows 70 sources, 88 references, 20 lessons, 32 reviewed rows, 25 reviewed and 66 planned concepts,
+and 33 modules with no content. The inventory row is `reviewed` with
+`reviewerType: "separate-agent"`, three passing review fields and three checks. The reviewer is one
+agent, not a person, and shares this conversation; the review is not human or blind. No Spanish
+certification is claimed.
+
 ## Open
 
 - The modules outside the authored set have no content and no editorial row: OI-049.
