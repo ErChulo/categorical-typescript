@@ -1,6 +1,6 @@
 # OI-049 module block plan
 
-Status: plan, 2026-12-12; M09 to M13 sections added 2026-12-13. This file chooses the next
+Status: plan, 2026-12-12; M09 to M13 sections added 2026-12-13; M14 section added 2026-12-14. This file chooses the next
 modules and the work each one needs before its first lesson. It is not lesson content and it does
 not claim a review.
 
@@ -1016,7 +1016,189 @@ Every code block must compile under TypeScript 7.0.2. The pension rule is fictio
   records from 16 to 17. All three stay there. The new book adds two records in one document
   group. No new licence is added.
 
-## 11. Work order
+## 11. M14: Universal properties and isomorphisms
+
+Phase D, baseline topics 18 and 19. Two lessons.
+
+Status 2026-12-14: plan only. No lesson text, source record, curriculum entry or editorial row is
+added. This section fixes the lesson split, the sources, the pre-work, the browser test and the
+reviews.
+
+| Lesson | Title | Concept |
+|---|---|---|
+| M14.L1 | Cartesian closed categories | `C-UNIVERSAL-PROPERTIES` |
+| M14.L2 | Isomorphisms and equivalent representations | `C-ISOMORPHISMS` |
+
+Module prerequisite: M13. Concept prerequisite: `C-CURRYING`, reviewed in M13.L2. M14.L1 needs
+M13.L2; M14.L2 needs M14.L1. `C-UNIVERSAL-PROPERTIES` is assessed with `M14.L1.P3`;
+`C-ISOMORPHISMS` with `M14.L2.P3`. The registry already lists both concepts as planned for M14, so
+no new concept id is needed. The pre-work adds both lesson entries with `authored: false`.
+
+The shared preflight in section 2 applies.
+
+### Access before a learner can take M14
+
+The chapter route unlocks a module only when M13 is PASSED. M05 to M07 have no content, M08.L2 is
+missing, and no module can pass in the browser until an assessment path exists (OI-026). Until
+then, review both lessons through `/en/preview/M14.L1`, `/es/preview/M14.L1`,
+`/en/preview/M14.L2` and `/es/preview/M14.L2`. The chapter route stays locked. This does not block
+writing the lessons.
+
+### What each lesson teaches
+
+M14.L1:
+
+- a Cartesian closed category has a terminal object, a binary product for every pair of objects
+  and an exponential for every pair; `Set` is one example, and the definition lists structure, not
+  a new type;
+- evaluation `eval: B^A × A → B`, with `eval(f, a) = f(a)`, and the universal property: for every
+  `g: C × A → B` there is exactly one `h: C → B^A` with `eval ∘ (h × id_A) = g`; this repeats the
+  property from 13.1 in the general setting;
+- the simply typed lambda calculus model: objects are types, morphisms are functions, pairing and
+  projection are the product structure, and abstraction and application are the exponential
+  structure; `curry` is the abstraction rule;
+- TypeScript: function types, function-typed parameters and functions that return functions; the
+  compiler checks types, not totality, purity or the equations; `any`, side effects and non-total
+  functions stay outside the model;
+- a bicartesian closed category adds the initial object, coproducts and distributivity. This
+  connects M11 and M12, and it does not claim that TypeScript is a category;
+- a fictional quote rule over a rate band and a salary; `eval` after `curry` returns the rule, and
+  `curry` after `eval` returns the configured function. The rule is the course's own.
+
+M14.L2:
+
+- an isomorphism is a pair of morphisms `f: A → B` and `g: B → A` with `g ∘ f = id_A` and
+  `f ∘ g = id_B`; it is not a property of one function, and `A ≅ B` names the pair;
+- type algebra as isomorphisms: `A^0 ≅ 1`, `A^1 ≅ A`, `1^A ≅ 1`, `A^(B + C) ≅ A^B × A^C`,
+  `(A^B)^C ≅ A^(B × C)` and `(A × B)^C ≅ A^C × B^C`, each with its two maps and both round trips;
+- the product and sum identities `A × 1 ≅ A` and `A + 0 ≅ A` from M12, now stated as isomorphisms
+  with explicit converters;
+- TypeScript: `readonly [Plan, Unit]` and `Plan`, `Either<Plan, Never>` and `Plan`, and
+  `(rate: Rate) => readonly [A, B]` and `readonly [(rate: Rate) => A, (rate: Rate) => B]`, with
+  explicit `to` and `from` functions and round-trip tests; structural typing does not prove an
+  isomorphism, and M15 studies assignability;
+- the compiler checks the types and the invalid lines; it does not prove a round trip for every
+  input. The tests check samples, and the algebraic proof covers all inputs;
+- the finite counts agree on both sides of each identity, so the lesson can check its arithmetic
+  on small sets before it writes the converters.
+
+Both lessons use `pension-lab` from M13. The delta is `src/ccc.ts`, `src/isomorphisms.ts`,
+`test/ccc.test.js` and `test/isomorphisms.test.js`; the tests import the emitted files. No new
+package and no new dependency.
+
+### Sources to retrieve
+
+Two records are new. Both reuse `sources/snapshots/ctfp.pdf`, its SHA-256 and `CC-BY-SA-4.0`.
+Do not fetch the PDF again and do not add a new licence.
+
+| Record | Section | Claim |
+|---|---|---|
+| `SRC-CTFP-CCC` | *Category Theory for Programmers*, section 9.4 "Cartesian Closed Categories" | A Cartesian closed category contains the terminal object, a product of any pair of objects and an exponential for any pair of objects. |
+| `SRC-CTFP-EXPONENTIAL-ALGEBRA` | Same book, section 9.5 "Exponentials and Algebraic Data Types" | The basic algebraic identities for zero, one, sums, products and exponentials hold as isomorphisms in any bicartesian closed category. |
+
+M14.L1 cites `SRC-CTFP-CCC`, `SRC-CTFP-EXPONENTIALS` for `eval` and the universal property, and
+`SRC-TS-FUNCTION-TYPES` for the function type. M14.L2 cites `SRC-CTFP-EXPONENTIAL-ALGEBRA`,
+`SRC-CTFP-CCC` and `SRC-TS-FUNCTION-TYPES`. That is six references and two new records. The two
+book records share one document group, so the total stays 46.
+
+Reused records:
+
+| Record | Locator | Claim |
+|---|---|---|
+| `SRC-CTFP-EXPONENTIALS` | Section 9.1 "Universal Construction" | The evaluation map and the universal factorization of a function object. |
+| `SRC-TS-FUNCTION-TYPES` | "Function Type Expressions" | A function type expression describes the parameter and return types of a function value. |
+
+The book is *Category Theory for Programmers*, by Bartosz Milewski, compiled by Igal Tabachnik,
+version February 14, 2020. Section 9.4 states the three requirements and the simply typed lambda
+calculus model. Section 9.5 lists the identities in 9.5.1 to 9.5.6 and says that equality becomes
+isomorphism. Use the publisher `Bartosz Milewski`, the existing URL and snapshot, retrieved
+`2026-12-13`, and the sentence or list that states each claim as the excerpt. Concepts for 9.4 are
+`cartesian-closed-category`, `terminal-object`, `products` and `exponentials`; concepts for 9.5 are
+`isomorphisms`, `type-algebra` and `exponentials`. The records rejoin `CC-BY-SA-4.0`.
+
+Run `npm run validate:provenance` after each record. An unused record is reported until its lesson
+cites it, as with `SRC-CTFP-CURRYING` before lesson 13.2. That report is expected, and it is not a
+reason to cite a record in a lesson that does not use it.
+
+### Verification before the text
+
+Build the examples in a scratch `pension-lab` from M13 and record the exact output:
+
+- `npx tsc --noEmit` with the M03 `tsconfig.json` and a compile-only fixture: `eval` after `curry`
+  keeps the rule, a function to `Unit` type-checks, and a wrong argument to the quote rule is an
+  expected error;
+- `npx tsc`, then `node --test test/ccc.test.js test/isomorphisms.test.js`;
+- at least six runtime tests for 14.1: both directions of the evaluation equation on two inputs, a
+  function to the terminal object, and a curried quote rule;
+- at least eight runtime tests for 14.2: both round trips for `A × 1 ≅ A`, `A + 0 ≅ A`,
+  `(A × B)^C ≅ A^C × B^C` and `(A^B)^C ≅ A^(B × C)` (curry and uncurry), with at least two inputs
+  where the type allows it;
+- a compile-only fixture for 14.2: a converter that returns `number` where `Plan` is required gives
+  TS2322; the M14.L2 preview test checks one `@ts-expect-error`;
+- every source locator and hash through `npm run validate:provenance` after the records are added.
+
+Every code block must compile under TypeScript 7.0.2. The quote rule is fictional and labelled
+(R-A03). Do not claim a browser type check: the page has no TypeScript compiler (OI-035).
+
+### Before lesson 14.1
+
+1. Confirm the concept registry: `C-UNIVERSAL-PROPERTIES` needs `C-CURRYING`, and
+   `C-ISOMORPHISMS` needs `C-UNIVERSAL-PROPERTIES`. The registry lists both as planned for M14; the
+   tests pass. Change neither concept at plan time.
+2. Add `M14.L1` and `M14.L2` to `curriculum.ts` with `authored: false`, and add nothing to the
+   authored list in `curriculum.test.ts` until each file exists.
+3. Add `SRC-CTFP-CCC` and `SRC-CTFP-EXPONENTIAL-ALGEBRA` with the shared `ctfp.pdf` snapshot and
+   hash; run provenance. Both records stay unused until their lessons cite them.
+4. Build `src/ccc.ts` and its tests in the scratch `pension-lab`; run the compile-only and runtime
+   checks, then record the output and pins.
+5. Write `m14.l1.json` in both languages, set `M14.L1` to `authored: true`, add `M14.L1` to the
+   authored list, move `C-UNIVERSAL-PROPERTIES` to reviewed with `M14.L1.P3`, add its editorial
+   row, and run the four checks plus `check:bank` and `check:counts`.
+6. Run one separate-agent audit. Fix every material defect, set the row to `reviewed`, add the
+   audit section, update G27.06, G27.13 and G27.15, and rerun the four checks.
+
+### Before lesson 14.2
+
+1. Build `src/isomorphisms.ts` and its tests; run the compile-only and runtime checks.
+2. Write `m14.l2.json` in both languages, set `M14.L2` to `authored: true`, add `M14.L2` to the
+   authored list, move `C-ISOMORPHISMS` to reviewed with `M14.L2.P3`, and add its editorial row.
+3. Add one bilingual M14.L2 preview test to `tests/e2e/smoke.spec.ts` after the M13.L2 test. Raise
+   the source-card count in the dashboard test from 80 to 82. The test checks the level-1 heading
+   in both languages, the exact example step count that 14.2 fixes during authoring (planned 14 to 16), three practice items, three source
+   references, one `@ts-expect-error`, no `.warn-text`, no horizontal overflow, and the opened
+   answer of practice 3.
+4. Update the curriculum, concept registry, coverage, README, provenance, gates, requirements,
+   OI-049 and counts. Run `report:counts` and the four checks.
+5. Run the full browser suite. It becomes 35 tests: 16 smoke and 19 responsive. Do not weaken the
+   M13.L2 or M14.L2 assertions to make it pass.
+6. Run one separate-agent audit. Fix every material defect, set the row to `reviewed`, add the
+   audit section, update G27.15, and rerun the four checks and the full suite.
+
+### Assessment and review
+
+- Three objectives per lesson, and three practice items per lesson.
+- One practice item per concept is the assessment: `C-UNIVERSAL-PROPERTIES` in M14.L1.P3 and
+  `C-ISOMORPHISMS` in M14.L2.P3.
+- No exercise is planned. The chapter route is locked, and the preview route cannot show the
+  interactive editor, so the practice items carry the assessed work.
+- Review both languages with separate agents, fix every material defect, then recheck. The
+  reviewers are agents, not people, and share this conversation.
+- Add the editorial rows with each lesson and set them to `reviewed` only after the reviews pass.
+  At plan time there are no M14 rows.
+- M14 supplies the general universal property and the isomorphism evidence for G27.06 and G27.13.
+  Both gates stay PARTIAL until the lessons pass review; the dimension algebra is M22.
+
+### After both lessons
+
+The tree has 72 sources, 10 licences, 94 references, 22 lessons, 34 editorial rows, 27 reviewed and
+64 planned concepts, 32 modules without content, 46 document groups, 82 source cards and 35
+browser tests (16 smoke and 19 responsive). The rows are 32 reviewed before the M14 reviews, 33
+after the 14.1 audit and 34 after both audits.
+
+Snapshot files stay at 72 and source snapshots at 61; Milewski records rise from 2 to 4; Microsoft
+stays at 17. No new licence is added.
+
+## 12. Work order
 
 1. M02 sources and licences. Done 2026-12-12: the records and the licence records, hashes
    checked.
@@ -1105,14 +1287,17 @@ the licence evidence files. Separate-agent reviews passed after the fixes.
     concept registry, coverage, README, provenance, gates, OI-049 and counts are updated. The
     scratch run used TypeScript 7.0.2 and Node.js 24.22.1: `tsc --noEmit` 0, `tsc` 0 and six tests
     pass; without the directive the salary line is TS2345. The bilingual M13.L2 preview test is in
-    `tests/e2e/smoke.spec.ts`; the file defines 34 tests, and the last full run passed 33. The
+    `tests/e2e/smoke.spec.ts`; the file defines 34 tests, and all 34 passed on 2026-12-14. The
     separate-agent audit fixed the IC05 wording and the two Spanish count mismatches. The four
     checks pass: typecheck 0; test 0 (450 core, 69 web); validate:content 0 (70 sources, 88
     references, 20 lessons, 32 rows, 32 reviewed); build 0. `check:bank` and `check:counts` pass.
     The 34-test browser suite passed on 2026-12-14 (34 passed, 1.6m), including the M13.L2 preview
     test and the 80-card source count. M13 is complete.
+22. Plan M14. Planned 2026-12-14: section 11 gives two lessons, two new CTFP records, the
+    bilingual M14.L2 preview test, the two editorial rows and the pre-work. No M14 lesson text,
+    source record, curriculum entry or editorial row is added by this plan.
 
-## 12. Done when
+## 13. Done when
 
 A module is done for this block when:
 
@@ -1126,7 +1311,7 @@ A module is done for this block when:
 
 A green build alone is not done. It proves the schema, not the teaching.
 
-## 13. Limits
+## 14. Limits
 
 - No human editor has reviewed the lessons. The record says so.
 - No browser compiler exists (OI-035), so TypeScript checks run on Node, not in the page.
@@ -1136,6 +1321,7 @@ A green build alone is not done. It proves the schema, not the teaching.
 - M09, M10 and M11 are written. Each module has two lessons in both languages with three
   practice items each and cited records; all six editorial rows are reviewed. M12 lessons 12.1
   and 12.2 are written; 12.2 is reviewed. M13 lessons 13.1 and 13.2 are written; both rows are
-  reviewed. The 34-test browser suite passed on 2026-12-14. The chapter route
+  reviewed. M14 is planned in section 11; it has no lesson text, source record, curriculum entry or
+  editorial row. The 34-test browser suite passed on 2026-12-14. The chapter route
   stays locked until M05 to M08 have content and the assessment path exists; the preview routes
   can show the written lessons.
