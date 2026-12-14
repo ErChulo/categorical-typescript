@@ -1,12 +1,14 @@
 # Provenance
 
 Status: phase 3, P2. Source records exist for lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3, 4.1, 4.2,
-8.1, 9.1, 9.2, 10.1, 10.2, 11.1, 11.2 and 12.1. Every record is cited by a lesson; lesson 9.1 cites
+8.1, 9.1, 9.2, 10.1, 10.2, 11.1, 11.2, 12.1, 12.2, 13.1 and 13.2. Every record is cited by a lesson; lesson 9.1 cites
 all four M09 records, lesson 9.2 cites the narrowing and quantifier records, lesson 10.1 cites the
 category-theory and Object Types records, lesson 10.2 cites Object Types and both MDN JSON records,
 lesson 11.1 cites the Everyday Types and TypeScript 4.9 records, lesson 11.2 cites the coproduct,
-narrowing and literal-types records, and lesson 12.1 cites the initial-object, terminal-object,
-never and null/undefined records.
+narrowing and literal-types records, lesson 12.1 cites the initial-object, terminal-object,
+never and null/undefined records, lesson 12.2 cites the void, undefined, never and null/undefined
+records, lesson 13.1 cites the exponential and function-type records, and lesson 13.2 cites the
+currying and function-type records.
 `docs/CURRENT-STATE.md` gives the record, reference and page counts. The weekly monitor re-checks
 the snapshot hashes and the records.
 

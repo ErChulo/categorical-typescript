@@ -135,7 +135,7 @@ The contract is the AMD-007 §7 checklist. Every element is one of two states:
 
 A `pending` or `blocked` lesson may plan an element. A `verified` lesson may not: the schema rejects
 a planned element at `instructionalContract.ICxx`. The draft lessons mark most elements
-`planned`; lessons 8.1, 9.1, 9.2, 10.1, 10.2, 11.1, 11.2, 12.1 and 12.2 present all but one.
+`planned`; lessons 8.1, 9.1, 9.2, 10.1, 10.2, 11.1, 11.2, 12.1, 12.2, 13.1 and 13.2 present all but one.
 
 ## Concepts (version 5)
 
