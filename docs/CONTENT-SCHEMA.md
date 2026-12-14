@@ -176,7 +176,7 @@ can pass a module.
 
 Lessons 1.1 and 1.2 are `EX-002` drafts with GNU manual references. Lessons 2.1 to 3.3 are
 `EX-002` drafts with Node.js, npm and TypeScript references. Lessons 4.1 and 4.2 are `EX-002`
-drafts with TypeScript, Node.js and Git references. Lesson 8.1 is an `EX-003` and `EX-004` draft with one reference. Lessons 9.1 and 9.2 are `EX-003` and `EX-004` drafts with six references in total. Lessons 10.1 and 10.2 are `EX-003` and `EX-004` drafts with five references in total. Lessons 11.1 and 11.2 are `EX-003` and `EX-004` drafts with five references in total. Lesson 12.1 is an `EX-003` and `EX-004` draft with four references. Lesson 12.2 is an `EX-003` and `EX-004` draft with four references. Lesson 13.1 is an `EX-003` and `EX-004` draft with two references. Lesson 13.2 is an `EX-003` and `EX-004` draft with two references. Every lesson is `pending`.
+drafts with TypeScript, Node.js and Git references. Lesson 8.1 is an `EX-003` and `EX-004` draft with one reference. Lessons 9.1 and 9.2 are `EX-003` and `EX-004` drafts with six references in total. Lessons 10.1 and 10.2 are `EX-003` and `EX-004` drafts with five references in total. Lessons 11.1 and 11.2 are `EX-003` and `EX-004` drafts with five references in total. Lesson 12.1 is an `EX-003` and `EX-004` draft with four references. Lesson 12.2 is an `EX-003` and `EX-004` draft with four references. Lesson 13.1 is an `EX-003` and `EX-004` draft with two references. Lesson 13.2 is an `EX-003` and `EX-004` draft with two references. Lesson 14.1 is an `EX-003` and `EX-004` draft with three references. Every lesson is `pending`.
 
 ## Cross-checks
 

@@ -1068,6 +1068,42 @@ and 33 modules with no content. The inventory row is `reviewed` with
 agent, not a person, and shares this conversation; the review is not human or blind. No Spanish
 certification is claimed.
 
+## M14.L1 review (2026-12-14)
+
+One separate agent audited lesson 14.1. It used `skills/categorical-pedagogy/SKILL.md` v1.0, the
+editorial checklist, the three source records and the exact example steps. The scope was English,
+Spanish, mathematical and TypeScript accuracy, provenance, the assessment item, the counts and the
+review record. It found three material defects:
+
+1. The cumulative `src/type-checks.ts` already imports `curry` from `./currying.js`. The new import
+   copied it, so following the lesson gave TS2300 twice. `src/ccc.ts` now re-exports `curry` and
+   `uncurry`, the type-check block keeps the M13 import, and its names use the `ccc` prefix. The
+   scratch now holds the M13 currying module and the cumulative block.
+2. The second test said "eval then curry" but did curry then eval. It is now "partial application
+   then eval keeps the band".
+3. IC15 said section 1 connected M13, but no section named it. Section 1 now names lesson 13.2.
+
+The audit also checked the 14 steps against the scratch files. The `src/ccc.ts` steps and the
+`test/ccc.test.js` steps match byte for byte. The type-check steps match the M13-prefixed
+cumulative file: the new import is first, the ccc block follows the existing import, and the M13
+block is unchanged. The scratch run used TypeScript 7.0.2 and Node.js 24.22.1. `tsc --noEmit`
+exited 0, `tsc` exited 0, and `node --test test/ccc.test.js` produced six passing tests. Without
+the M14 directive, the salary line produced TS2345: Argument of type 'string' is not assignable
+to parameter of type 'number'.
+
+The audit loaded both previews. They show 14 steps, 3 practice items and 3 source references, with
+one expected error, no warning and no horizontal overflow. No screenshot was taken.
+
+The checks after the fixes: typecheck 0; test 0 (450 core, 69 web); build 0; the web lesson schema
+check 0 (12 tests); `check:editorial` 0. `validate:content` and `check:counts` stay red on the
+unused `SRC-CTFP-EXPONENTIAL-ALGEBRA` record and the stale generated block; `report:counts` writes
+nothing until lesson 14.2 cites that record. The counts are 72 sources, 91 references, 21 lessons,
+33 editorial rows (33 reviewed), 26 reviewed and 65 planned concepts, 32 modules without content,
+82 source cards and 34 browser tests. The inventory row is `reviewed` with
+`reviewerType: "separate-agent"`, three passing review fields and three checks. The reviewer is one
+agent, not a person, and shares this conversation; the review is not human or blind. No Spanish
+certification is claimed.
+
 ## Open
 
 - The modules outside the authored set have no content and no editorial row: OI-049.

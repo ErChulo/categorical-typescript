@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 70 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(70);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(70);
+  it('holds the 72 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(72);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(72);
   });
 
   it('resolves every licence id', () => {
@@ -67,6 +67,6 @@ describe('sources panel data', () => {
       ['undefined', 'MDN Web Docs, retrieved 2026-12-13'],
       ['Category Theory for Programmers', 'February 14, 2020'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(70);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(72);
   });
 });

@@ -56,7 +56,7 @@ the composition preview with its steps and reduced-motion controls, a check that
 writes nothing to local storage, session storage or IndexedDB, the bilingual M09.L2 preview with
 its quantifier boundary, the bilingual M10.L2 preview with its expected readonly failure, the bilingual M11.L2 preview with its coproduct and exhaustiveness checks, the bilingual M12.L2
 preview with its never, void and unit classification, the bilingual M13.L2 preview with its curry and uncurry round trips, the optional Excel route with the core count unchanged, and the
-wide-workspace and phone-width layout measurements. Fifteen plus 19 gives 34. On 2026-12-14 the 34 tests passed here (34 passed, 1.6m), including the M13.L2 preview test and the 80-card source count, with the temporary Chromium library extraction. The `browser` job in
+wide-workspace and phone-width layout measurements. Fifteen plus 19 gives 34. On 2026-12-14 the 34 tests passed here (34 passed, 1.6m), including the M13.L2 preview test and the 80-card source count, with the temporary Chromium library extraction. The M14 pre-work raises the source count to 82; the next full run checks 82. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system

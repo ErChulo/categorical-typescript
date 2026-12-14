@@ -377,6 +377,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Existence and uniqueness stated precisely, then used to prove two representations are the same.',
       es: 'Existencia y unicidad dichas con precisión, y luego usadas para probar que dos representaciones son la misma.',
     },
+    lessons: [
+      {
+        id: 'M14.L1',
+        authored: true,
+        title: { en: 'Cartesian closed categories', es: 'Categorías cerradas cartesianas' },
+      },
+      {
+        id: 'M14.L2',
+        authored: false,
+        title: { en: 'Isomorphisms and equivalent representations', es: 'Isomorfismos y representaciones equivalentes' },
+      },
+    ],
   },
   {
     id: 'M15',

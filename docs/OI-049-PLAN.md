@@ -1020,9 +1020,12 @@ Every code block must compile under TypeScript 7.0.2. The pension rule is fictio
 
 Phase D, baseline topics 18 and 19. Two lessons.
 
-Status 2026-12-14: plan only. No lesson text, source record, curriculum entry or editorial row is
-added. This section fixes the lesson split, the sources, the pre-work, the browser test and the
-reviews.
+Status 2026-12-14: lesson 14.1 is written in both languages. `M14.L2` is in `curriculum.ts` with
+`authored: false`; `SRC-CTFP-CCC` and `SRC-CTFP-EXPONENTIAL-ALGEBRA` are stored. Lesson 14.1
+cites `SRC-CTFP-CCC`, `SRC-CTFP-EXPONENTIALS` and `SRC-TS-FUNCTION-TYPES`, and
+`C-UNIVERSAL-PROPERTIES` is reviewed with `M14.L1.P3`, and its editorial row is reviewed.
+`SRC-CTFP-EXPONENTIAL-ALGEBRA` stays unused until 14.2, so the count check stays red through
+14.1. This section fixes the lesson split, the sources, the browser test and the reviews.
 
 | Lesson | Title | Concept |
 |---|---|---|
@@ -1032,7 +1035,7 @@ reviews.
 Module prerequisite: M13. Concept prerequisite: `C-CURRYING`, reviewed in M13.L2. M14.L1 needs
 M13.L2; M14.L2 needs M14.L1. `C-UNIVERSAL-PROPERTIES` is assessed with `M14.L1.P3`;
 `C-ISOMORPHISMS` with `M14.L2.P3`. The registry already lists both concepts as planned for M14, so
-no new concept id is needed. The pre-work adds both lesson entries with `authored: false`.
+no new concept id is needed. The pre-work added both lesson entries with `authored: false`.
 
 The shared preflight in section 2 applies.
 
@@ -1144,26 +1147,38 @@ Every code block must compile under TypeScript 7.0.2. The quote rule is fictiona
 
 1. Confirm the concept registry: `C-UNIVERSAL-PROPERTIES` needs `C-CURRYING`, and
    `C-ISOMORPHISMS` needs `C-UNIVERSAL-PROPERTIES`. The registry lists both as planned for M14; the
-   tests pass. Change neither concept at plan time.
+   tests pass. Change neither concept at plan time. Done 2026-12-14: `C-UNIVERSAL-PROPERTIES` moved
+   to reviewed with 14.1; `C-ISOMORPHISMS` is still planned.
 2. Add `M14.L1` and `M14.L2` to `curriculum.ts` with `authored: false`, and add nothing to the
-   authored list in `curriculum.test.ts` until each file exists.
+   authored list in `curriculum.test.ts` until each file exists. Done 2026-12-14: both entries are
+   in place; `M14.L1` is authored now, and `M14.L2` remains false.
 3. Add `SRC-CTFP-CCC` and `SRC-CTFP-EXPONENTIAL-ALGEBRA` with the shared `ctfp.pdf` snapshot and
-   hash; run provenance. Both records stay unused until their lessons cite them.
+   hash; run provenance. Both records stay unused until their lessons cite them. Done 2026-12-14:
+   both records are stored; provenance reports 72 sources and two unused records. The count check
+   reports the same two records and does not rewrite the block until 14.2 cites the algebra record.
 4. Build `src/ccc.ts` and its tests in the scratch `pension-lab`; run the compile-only and runtime
-   checks, then record the output and pins.
+   checks, then record the output and pins. Done 2026-12-14: `tsc --noEmit` 0, `tsc` 0 and six
+   tests pass; without the directive the salary line is TS2345.
 5. Write `m14.l1.json` in both languages, set `M14.L1` to `authored: true`, add `M14.L1` to the
    authored list, move `C-UNIVERSAL-PROPERTIES` to reviewed with `M14.L1.P3`, add its editorial
-   row, and run the four checks plus `check:bank` and `check:counts`.
+   row. Run typecheck, test and build, and `check:bank`; `validate:content` and `check:counts`
+   remain red because the algebra record is still unused. Done 2026-12-14: both languages, three
+   objectives, four sections, 14 example steps, six tests, three practice items and the three
+   cited records. Typecheck, test, build and `check:bank` pass; the count checks stay red on the
+   unused algebra record and the stale block.
 6. Run one separate-agent audit. Fix every material defect, set the row to `reviewed`, add the
-   audit section, update G27.06, G27.13 and G27.15, and rerun the four checks.
+   audit section, and update G27.06, G27.13 and G27.15. Rerun typecheck, test and build; the count
+   checks remain red until 14.2. Done 2026-12-14: the audit fixed the cumulative `curry` import,
+   renamed the second test and added the M13 link. The row is reviewed; typecheck, test, build and
+   `check:editorial` pass.
 
 ### Before lesson 14.2
 
 1. Build `src/isomorphisms.ts` and its tests; run the compile-only and runtime checks.
 2. Write `m14.l2.json` in both languages, set `M14.L2` to `authored: true`, add `M14.L2` to the
    authored list, move `C-ISOMORPHISMS` to reviewed with `M14.L2.P3`, and add its editorial row.
-3. Add one bilingual M14.L2 preview test to `tests/e2e/smoke.spec.ts` after the M13.L2 test. Raise
-   the source-card count in the dashboard test from 80 to 82. The test checks the level-1 heading
+3. Add one bilingual M14.L2 preview test to `tests/e2e/smoke.spec.ts` after the M13.L2 test. The
+   source-card count is 82 after the pre-work; keep it. The test checks the level-1 heading
    in both languages, the exact example step count that 14.2 fixes during authoring (planned 14 to 16), three practice items, three source
    references, one `@ts-expect-error`, no `.warn-text`, no horizontal overflow, and the opened
    answer of practice 3.
@@ -1184,7 +1199,7 @@ Every code block must compile under TypeScript 7.0.2. The quote rule is fictiona
 - Review both languages with separate agents, fix every material defect, then recheck. The
   reviewers are agents, not people, and share this conversation.
 - Add the editorial rows with each lesson and set them to `reviewed` only after the reviews pass.
-  At plan time there are no M14 rows.
+  The M14.L1 row exists; the M14.L2 row comes with lesson 14.2.
 - M14 supplies the general universal property and the isomorphism evidence for G27.06 and G27.13.
   Both gates stay PARTIAL until the lessons pass review; the dimension algebra is M22.
 
@@ -1296,6 +1311,24 @@ the licence evidence files. Separate-agent reviews passed after the fixes.
 22. Plan M14. Planned 2026-12-14: section 11 gives two lessons, two new CTFP records, the
     bilingual M14.L2 preview test, the two editorial rows and the pre-work. No M14 lesson text,
     source record, curriculum entry or editorial row is added by this plan.
+23. M14 pre-work. Done 2026-12-14: `M14.L1` and `M14.L2` are in `curriculum.ts` with `authored:
+    false`; `SRC-CTFP-CCC` and `SRC-CTFP-EXPONENTIAL-ALGEBRA` are stored on the shared `ctfp.pdf`
+    snapshot. Provenance passes with 72 sources and reports the two records unused until lessons
+    14.1 and 14.2 cite them. Typecheck 0, test 0 (450 core, 69 web) and build 0 pass.
+    `validate:content` stops at `check:counts`, which rejects the unused algebra record and the
+    stale block; `report:counts` writes nothing until 14.2 cites that record. After 14.1, the block
+    stays stale and `validate:content` remains red. This is the expected state through 14.1, and
+    no check is weakened.
+24. M14 lesson 14.1. Written 2026-12-14: both languages, three objectives, four sections, 14
+    example steps, six tests, three practice items and the three cited records. The curriculum,
+    concept registry, coverage, README, provenance, gates, requirements, OI-049 and editorial row
+    are updated. The scratch used TypeScript 7.0.2 and Node.js 24.22.1: `tsc --noEmit` 0, `tsc` 0
+    and six tests pass; without the directive the salary line is TS2345. Typecheck, test, build
+    and `check:bank` pass. `validate:content` and `check:counts` stay red on the unused algebra
+    record and the stale block; `report:counts` writes nothing until 14.2. The separate-agent audit
+    fixed the cumulative `curry` import, renamed the second test and added the M13 link. The
+    editorial row is reviewed. Typecheck, test, build and `check:editorial` pass; the count checks
+    stay red on the unused algebra record and the stale block.
 
 ## 13. Done when
 
@@ -1321,7 +1354,8 @@ A green build alone is not done. It proves the schema, not the teaching.
 - M09, M10 and M11 are written. Each module has two lessons in both languages with three
   practice items each and cited records; all six editorial rows are reviewed. M12 lessons 12.1
   and 12.2 are written; 12.2 is reviewed. M13 lessons 13.1 and 13.2 are written; both rows are
-  reviewed. M14 is planned in section 11; it has no lesson text, source record, curriculum entry or
-  editorial row. The 34-test browser suite passed on 2026-12-14. The chapter route
+  reviewed. M14.L1 is written and reviewed; 14.2 is planned. The algebra record is unused until
+  14.2 cites it.
+  The 34-test browser suite passed on 2026-12-14. The chapter route
   stays locked until M05 to M08 have content and the assessment path exists; the preview routes
   can show the written lessons.

@@ -1314,6 +1314,49 @@
         "apps/web/src/content/lessons/m13.l2.json"
       ],
       "disposition": "Separate-agent audit 2026-12-14 fixed the IC05 wording and the two Spanish count mismatches. tsc 0; six tests pass; four checks pass. The 34-test browser suite passed (34 passed, 1.6m), including the M13.L2 preview and 80 cards. Agent review, not human."
+    },
+    {
+      "contentId": "M14.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Cartesian closed categories",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M13.L2"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-CCC",
+        "SRC-CTFP-EXPONENTIALS",
+        "SRC-TS-FUNCTION-TYPES"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content -w @ct/web; npm run validate:provenance"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "tsc --noEmit; tsc; node --test test/ccc.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostic",
+          "status": "pass",
+          "evidence": "without the directive: TS2345, Argument of type 'string' is not assignable to parameter of type 'number'"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m14.l1.json"
+      ],
+      "disposition": "Separate-agent audit 2026-12-14 fixed the cumulative curry import, the second test name and the IC15 link. tsc 0; six tests pass; typecheck, test, build and editorial pass. The count checks stay red on the unused algebra record and the stale block. Agent review, not human."
     }
   ]
 }

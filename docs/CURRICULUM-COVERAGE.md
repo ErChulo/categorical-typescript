@@ -112,7 +112,7 @@ All 85 baseline IDs are assigned. None are dropped.
 | M11 | Sums | D | 15, 23 | authored (lessons 11.1 and 11.2) |
 | M12 | Initial and terminal objects | D | 16 | authored (lessons 12.1 and 12.2) |
 | M13 | Exponential objects | D | 17 | authored (lessons 13.1 and 13.2) |
-| M14 | Universal properties and isomorphisms | D | 18, 19 | planned (lessons 14.1 and 14.2) |
+| M14 | Universal properties and isomorphisms | D | 18, 19 | authored (lesson 14.1; 14.2 planned) |
 | M15 | Structural typing, inference, narrowing | E | 20, 21, 22 | stub |
 | M16 | Unions, intersections, interfaces | E | 24, 25 | stub |
 | M17 | Generics | E | 26 | stub |
