@@ -42,11 +42,11 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
   // The card reads "Start module 01" or "Continue where you stopped" when progress exists.
   await expect(page.getByRole('heading', { name: 'Modules passed' })).toBeVisible();
 
-  // The Sources panel reads the local manifest: 67 records, grouped by document.
+  // The Sources panel reads the local manifest: 69 records, grouped by document.
   // The page is opened by URL because the topbar nav moves into the drawer below 1000 px.
   await page.goto('/en/sources');
   await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
-  await expect(page.locator('li.source-card')).toHaveCount(77); // 67 sources and 10 licences
+  await expect(page.locator('li.source-card')).toHaveCount(79); // 69 sources and 10 licences
   await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeVisible();
 });
 

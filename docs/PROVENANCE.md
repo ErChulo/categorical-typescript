@@ -191,6 +191,22 @@ Run 48644803703 (2026-12-10) passed both steps.
   four locators resolve through `npm run validate:provenance`.
 - The `void` record reuses `CC-BY-4.0-TS`; the MDN record reuses `CC-BY-SA-2.5`.
 
+## Retrieval on 2026-12-13 for module 13
+
+- The Milewski book came from its official S3 URL and is stored unchanged as
+  `sources/snapshots/ctfp.pdf`. The TypeScript record reuses the stored
+  `sources/snapshots/typescript-functions.html`.
+- Lesson 13.1 cites `SRC-CTFP-EXPONENTIALS` for `9.1 Universal Construction` and
+  `SRC-TS-FUNCTION-TYPES` for `Function Type Expressions`. Both locators resolve through
+  `npm run validate:provenance`. Section 9.1 defines the function object and states `eval` and the
+  universal factorization; section 9.3 names the same object the exponential.
+- The book record reuses `CC-BY-SA-4.0`; the TypeScript record reuses `CC-BY-4.0-TS`. No new
+  licence is added.
+- The book section states the evaluation map and the universal property. The Set examples, the
+  Participant and PaymentRule types, the pension rule, the functions and the six tests are the
+  course's own; they are not in the book. The audit corrected the first locator from 9.3 to 9.1
+  after checking the stored PDF: 9.3 names the exponential, but 9.1 states the factorization.
+
 ## Limits
 
 - The check proves that a reference resolves and that the bytes did not change. It does not prove

@@ -126,6 +126,7 @@ export function loadCourseCounts(root) {
     calgarySources: publisherTotal('University of Calgary'),
     arxivSources: publisherTotal('arXiv'),
     mozillaSources: publisherTotal('Mozilla'),
+    milewskiSources: publisherTotal('Bartosz Milewski'),
     snapshotFiles: snapshotFiles.length,
     sourceSnapshots,
     licenceEvidence,
@@ -219,7 +220,8 @@ export function loadCourseCounts(root) {
     facts.wikimediaSources +
     facts.calgarySources +
     facts.arxivSources +
-    facts.mozillaSources;
+    facts.mozillaSources +
+    facts.milewskiSources;
   if (publisherSum !== facts.sources) {
     failures.push(
       `The publisher rows add up to ${publisherSum}, but the manifest holds ${facts.sources} records.`,

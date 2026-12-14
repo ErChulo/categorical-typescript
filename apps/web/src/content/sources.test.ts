@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 67 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(67);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(67);
+  it('holds the 69 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(69);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(69);
   });
 
   it('resolves every licence id', () => {
@@ -65,7 +65,8 @@ describe('sources panel data', () => {
       ['TypeScript 2.0', 'TypeScript 2.0 release notes'],
       ['More on Functions', 'TypeScript 7.0.2 documentation'],
       ['undefined', 'MDN Web Docs, retrieved 2026-12-13'],
+      ['Category Theory for Programmers', 'February 14, 2020'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(67);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(69);
   });
 });

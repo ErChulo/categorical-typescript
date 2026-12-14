@@ -52,6 +52,7 @@ export interface CountsFacts {
   readonly calgarySources: number;
   readonly arxivSources: number;
   readonly mozillaSources: number;
+  readonly milewskiSources: number;
   readonly snapshotFiles: number;
   readonly sourceSnapshots: number;
   readonly licenceEvidence: number;
@@ -128,6 +129,7 @@ export function renderCountsBlock(facts: CountsFacts): string {
       ['University of Calgary (forall x: Calgary)', facts.calgarySources],
       ['Mozilla (MDN)', facts.mozillaSources],
       ['arXiv', facts.arxivSources],
+      ['Bartosz Milewski', facts.milewskiSources],
     ]),
     '',
     '## Module evidence',

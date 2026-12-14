@@ -992,6 +992,44 @@ and 34 modules with no content. The inventory row is `reviewed` with
 `pass` (the 33-test suite). The reviewer is one agent, not a person, and shares this
 conversation; the review is not human or blind. No Spanish certification is claimed.
 
+## M13.L1 review (2026-12-14)
+
+One separate agent audited lesson 13.1. It used `skills/categorical-pedagogy/SKILL.md` v1.0, the
+editorial checklist, the two source records and the exact example steps. The scope was English,
+Spanish, mathematical and TypeScript accuracy, provenance, the assessment item, the counts and the
+review record. It found these material defects:
+
+1. The CTFP record cited section 9.3, but the stored PDF states `eval` and the universal
+   factorization in section 9.1. Section 9.3 names the exponential and counts finite function
+   spaces. The manifest record, the lesson locator and adaptation note, the plan and
+   `docs/PROVENANCE.md` now say 9.1.
+2. IC15 named M14, but no section mentioned it. Section 3 now names M14, and the evidence says
+   sections.0 and .2 connect M12, section 1 connects M13.L2, and section 3 adds M14.
+3. `|A → Unit| = 1` called the unique map "the constant function" in every case. When `A` is
+   `Never`, the unique map is the empty function. Both languages now say so.
+4. IC05 said the lesson explains `0` and `1`. It uses the counts from M12. The evidence now says
+   that.
+5. The plan and the open item said the checks follow the review. They ran after the fixes, and the
+   editorial row, this section and G27.15 record the result.
+
+The audit also checked the 16 steps against the scratch files: the concatenation matches
+`src/exponentials.ts`, `src/type-checks.ts` and `test/exponentials.test.js` byte for byte. The scratch run used TypeScript 7.0.2 and
+Node.js 24.22.1. `tsc --noEmit` exited 0, `tsc` exited 0, and
+`node --test test/exponentials.test.js` produced six passing tests. Without the directive, the
+wrong return produced TS2322: Type 'string' is not assignable to type 'number'.
+
+The cloud browser could not open the lesson: the `agent37.app` host asked for sign-in and the
+`freebuff.site` host reported "Preview unavailable" or a missing page. No browser render,
+screenshot or layout check was made. This review does not claim one.
+
+The four checks pass after the fixes: typecheck 0; test 0 (450 core, 69 web); validate:content 0
+(31 editorial rows, 31 reviewed); build 0. `check:bank` and `check:counts` pass. The counts block
+shows 69 sources, 86 references, 19 lessons, 31 reviewed rows, 24 reviewed and 67 planned concepts,
+and 33 modules with no content. The inventory row is `reviewed` with
+`reviewerType: "separate-agent"`, three passing review fields and three checks. The reviewer is one
+agent, not a person, and shares this conversation; the review is not human or blind. No Spanish
+certification is claimed.
+
 ## Open
 
 - The modules outside the authored set have no content and no editorial row: OI-049.

@@ -13,18 +13,18 @@ disagree with each other. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Curriculum modules | 43 |
-| Modules with no content | 34 |
-| Authored lessons | 18 |
-| Source references in lessons | 84 |
+| Modules with no content | 33 |
+| Authored lessons | 19 |
+| Source references in lessons | 86 |
 
 ## Source records
 
 | Measure | Value |
 | --- | ---: |
-| Source records | 67 |
+| Source records | 69 |
 | Licences | 10 |
-| Snapshot files | 71 |
-| Source snapshots | 60 |
+| Snapshot files | 72 |
+| Source snapshots | 61 |
 | Licence evidence files | 10 |
 | GitHub API licence records | 1 |
 
@@ -32,13 +32,14 @@ disagree with each other. Do not edit the block by hand.
 | --- | ---: |
 | Free Software Foundation (GNU manuals) | 16 |
 | npm, Inc. | 11 |
-| Microsoft (TypeScript) | 16 |
+| Microsoft (TypeScript) | 17 |
 | OpenJS Foundation (Node.js) | 8 |
 | Git project (manual pages) | 5 |
 | Wikimedia Foundation | 1 |
 | University of Calgary (forall x: Calgary) | 3 |
 | Mozilla (MDN) | 3 |
 | arXiv | 4 |
+| Bartosz Milewski | 1 |
 
 ## Module evidence
 
@@ -57,14 +58,14 @@ disagree with each other. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Rows | 30 |
-| Reviewed | 30 |
+| Rows | 31 |
+| Reviewed | 31 |
 | Blocked | 0 |
 | Not reviewed | 0 |
 
 | Kind | Rows |
 | --- | ---: |
-| Lessons | 18 |
+| Lessons | 19 |
 | Glossary terms | 8 |
 | Interface dictionaries | 2 |
 | Excel track | 1 |
@@ -74,8 +75,8 @@ disagree with each other. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Reviewed concepts | 23 |
-| Planned concepts | 68 |
+| Reviewed concepts | 24 |
+| Planned concepts | 67 |
 | Modules with a concept record | 43 |
 
 ## Provenance classes
@@ -83,7 +84,7 @@ disagree with each other. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Lessons classified `EX-002` | 9 |
-| Lessons classified `EX-003` or `EX-004` | 9 |
+| Lessons classified `EX-003` or `EX-004` | 10 |
 | References in lesson 1.1 | 9 |
 <!-- counts:end -->
 

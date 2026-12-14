@@ -49,6 +49,7 @@ const facts: CountsFacts = {
   calgarySources: 3,
   arxivSources: 1,
   mozillaSources: 2,
+  milewskiSources: 0,
   snapshotFiles: 66,
   sourceSnapshots: 55,
   licenceEvidence: 10,
@@ -140,6 +141,7 @@ describe('renderCountsBlock', () => {
     expect(block).toContain('| University of Calgary (forall x: Calgary) | 3 |');
     expect(block).toContain('| Mozilla (MDN) | 2 |');
     expect(block).toContain('| arXiv | 1 |');
+    expect(block).toContain('| Bartosz Milewski | 0 |');
     expect(block).toContain('| Module 04 | 12 | 11 | 4 |');
   });
 

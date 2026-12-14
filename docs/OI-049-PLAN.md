@@ -849,10 +849,11 @@ tests (14 smoke and 19 responsive).
 
 Phase D, baseline topic 17. Two lessons.
 
-Status 2026-12-13: planned only. No M13 lesson, source record, curriculum entry or editorial row is
-added by this plan. This section fixes the lesson split, the sources and the work before lesson
-13.1. The module summary already says "A function type is an exponential. Currying and partial
-application make that visible."
+Status 2026-12-14: lesson 13.1 is written in both languages. The pre-work added `M13.L1` and
+`M13.L2` to `curriculum.ts` and stored `SRC-CTFP-EXPONENTIALS` and `SRC-TS-FUNCTION-TYPES`.
+Lesson 13.1 cites both records, `C-EXPONENTIALS` is reviewed with `M13.L1.P3`, and its editorial
+row is reviewed. Lesson 13.2 and `SRC-CTFP-CURRYING` follow. This section fixes the lesson split,
+the sources and the work before each lesson.
 
 | Lesson | Title | Concept |
 |---|---|---|
@@ -882,10 +883,12 @@ M13.L1:
   functions from `A` to `B`, written `B^A`;
 - evaluation `eval: B^A × A → B`, with `eval(f, a) = f(a)`;
 - the universal property: for every `g: C × A → B` there is exactly one
-  `curry(g): C → B^A` with `eval ∘ (curry(g) × id_A) = g`; a commuting diagram states it;
+  `curry(g): C → B^A` with `eval ∘ (curry(g) × id_A) = g`; the equation states it in words,
+  and the visual diagram is IC06, still planned;
 - finite cardinality `|B^A| = |B|^|A|`; examples: `Bool → Bool` has four functions,
-  `Unit → A` has one, `A → Unit` has one, `Never → A` has one, and `A → Never` has none when `A`
-  has a value; these connect to M12;
+  `A → Unit` has one, `Never → A` has one, `Unit → A` has `|A|`, and `A → Never` has none when
+  `A` has a value; these connect to M12. The plan first said `Unit → A` has one; that was wrong,
+  and lesson 13.1 uses the derived count `|A|`, as lesson 12.1 states;
 - TypeScript: function type expressions such as `(participant: Participant) => number`, a type
   alias, parameter and return types, and assignability; a function type is an object type, and the
   compiler does not prove totality or mathematical correctness;
@@ -918,7 +921,7 @@ claims.
 
 | Record | Page and section | Claim |
 |---|---|---|
-| `SRC-CTFP-EXPONENTIALS` | *Category Theory for Programmers*, chapter 9, section 9.3 "Exponentials" | A function object `B^A` has an evaluation map and the universal factorization from every `C × A → B`. |
+| `SRC-CTFP-EXPONENTIALS` | *Category Theory for Programmers*, chapter 9, section 9.1 "Universal Construction" | A function object `a ⇒ b` has an evaluation map `eval: (a ⇒ b) × a → b`, and every `g: z × a → b` factors through it by exactly one `h: z → (a ⇒ b)`. |
 | `SRC-CTFP-CURRYING` | Same book, section 9.2 "Currying" | A function `(A × B) → C` corresponds to `A → (B → C)`; currying and uncurrying are inverse. |
 | `SRC-TS-FUNCTION-TYPES` | TypeScript, "More on Functions", section "Function Type Expressions" | A function type expression describes the parameter and return types of a function value. |
 
@@ -929,8 +932,10 @@ four references in total. The TypeScript record reuses the stored typescript-fun
 two book records share one new PDF and one document group.
 
 The book is *Category Theory for Programmers*, by Bartosz Milewski, compiled by Igal Tabachnik,
-version February 14, 2020, licensed CC BY-SA 4.0. Its table of contents lists 9.2 Currying, 9.3
-Exponentials and 9.5.5 Exponentials of Exponentials. Store
+version February 14, 2020, licensed CC BY-SA 4.0. Its table of contents lists 9.1 Universal
+Construction, 9.2 Currying, 9.3 Exponentials and 9.5.5 Exponentials of Exponentials. Section 9.1
+constructs the function object and states `eval` and the universal factorization; section 9.3
+names the same object the exponential and counts finite function spaces. Store
 `https://s3.amazonaws.com/milewski-ctfp-pdf/category-theory-for-programmers.pdf` unchanged as
 `sources/snapshots/ctfp.pdf`, record its SHA-256, and reuse the existing `CC-BY-SA-4.0` licence
 record. Do not add a new licence.
@@ -967,16 +972,22 @@ Every code block must compile under TypeScript 7.0.2. The pension rule is fictio
 ### Before lesson 13.1
 
 1. Confirm the concept registry: `C-EXPONENTIALS` needs `C-NEVER-UNIT`, and `C-CURRYING` needs
-   `C-EXPONENTIALS`. No edit is expected; run the registry tests.
-2. Add `M13.L1` and `M13.L2` to `curriculum.ts` with `authored: false`. The curriculum page then
-   counts two lessons and none written; the authored list in `curriculum.test.ts` changes only
-   when a lesson file exists.
+   `C-EXPONENTIALS`. Done 2026-12-13: the registry lists both; the tests pass. `C-EXPONENTIALS`
+   moved to reviewed with `M13.L1.P3` when 13.1 landed.
+2. Add `M13.L1` and `M13.L2` to `curriculum.ts` with `authored: false`. Done 2026-12-13: both
+   entries are in place; `M13.L1` is authored now that its file exists.
 3. Add `SRC-CTFP-EXPONENTIALS` and `SRC-TS-FUNCTION-TYPES` with the new PDF snapshot and the
-   reused TypeScript snapshot; run provenance. Do not add the currying record yet.
-4. Add `src/exponentials.ts`, `src/currying.ts` and their tests in the scratch `pension-lab`; run
-   the compile-only and runtime checks, then record the output and pins.
+   reused TypeScript snapshot; run provenance. Done 2026-12-13: both are stored; 13.1 cites them,
+   so neither record is unused.
+4. Add `src/exponentials.ts` and its tests in the scratch `pension-lab`; run the compile-only and
+   runtime checks, then record the output and pins. Done 2026-12-14: `tsc --noEmit` 0, `tsc` 0,
+   six tests pass; without the directive the wrong return is TS2322. The currying file and its
+   tests join 13.2.
 5. Write `m13.l1.json` in both languages, set `M13.L1` to `authored: true`, add its source refs and
-   editorial row, and run the four checks plus `check:bank` and `check:counts`.
+   editorial row, and run the four checks plus `check:bank` and `check:counts`. Done 2026-12-14:
+   both languages, three objectives, 16 example steps, six tests, three practice items, the two
+   cited records and the editorial row. The four checks and `check:bank` pass after the review; the
+   separate-agent audit corrected the citation from 9.3 to 9.1 and added the M14 connection.
 6. Before 13.2, add `SRC-CTFP-CURRYING`, extend the scratch currying tests, write `m13.l2.json`
    with its source refs and editorial row, and add a bilingual M13.L2 preview test. The suite
    becomes 34 tests (15 smoke and 19 responsive).
@@ -998,9 +1009,10 @@ Every code block must compile under TypeScript 7.0.2. The pension rule is fictio
   block, the acceptance-gate evidence, OI-049 and the editorial audit.
 - After both lessons, expect 70 sources, 10 licences, 88 references, 20 lessons, 32 reviewed
   inventory rows, 25 reviewed and 66 planned concepts, 33 modules without content, 46 document
-  groups, 80 source cards and 34 browser tests. Snapshot files rise from 71 to 72, source
-  snapshots from 60 to 61, TypeScript records from 16 to 17, and the new book adds two records in
-  one document group. No new licence is added.
+  groups, 80 source cards and 34 browser tests. The new PDF already raised snapshot files from 71
+  to 72 and source snapshots from 60 to 61 during pre-work; the TypeScript record raised Microsoft
+  records from 16 to 17. All three stay there. The new book adds two records in one document
+  group. No new licence is added.
 
 ## 11. Work order
 
@@ -1073,6 +1085,19 @@ the licence evidence files. Separate-agent reviews passed after the fixes.
 18. Plan M13. Planned 2026-12-13: section 10 gives two lessons, three new source records, the
     book source and the staged pre-work. No M13 lesson text, source record, curriculum entry or
     editorial row is added by this plan.
+19. M13 pre-work. Done 2026-12-13: `M13.L1` and `M13.L2` are in `curriculum.ts`;
+    `SRC-CTFP-EXPONENTIALS` and `SRC-TS-FUNCTION-TYPES` are stored with the new `ctfp.pdf`
+    snapshot and the reused TypeScript snapshot. Provenance passed with the two records unused
+    until lesson 13.1 cited them. The currying record stays staged for lesson 13.2.
+20. M13 lesson 13.1. Written 2026-12-14: both languages, three objectives, four sections, 16
+    example steps, six tests, three practice items and the two cited records. The curriculum,
+    concept registry, coverage, README, provenance, gates, OI-049 and counts are updated. The
+    scratch run used TypeScript 7.0.2 and Node.js 24.22.1: `tsc --noEmit` 0, `tsc` 0 and six tests
+    pass; without the directive the wrong return is TS2322. The separate-agent audit corrected the
+    CTFP citation from 9.3 to 9.1 (the stored PDF puts `eval` and the universal property in 9.1)
+    and fixed the IC05 and IC15 evidence. The four checks pass: typecheck 0; test 0 (450 core, 69
+    web); validate:content 0 (69 sources, 86 references, 19 lessons, 31 rows, 31 reviewed); build 0.
+    `check:bank` passes. Lesson 13.2 is next.
 
 ## 12. Done when
 
@@ -1097,6 +1122,6 @@ A green build alone is not done. It proves the schema, not the teaching.
   reference.
 - M09, M10 and M11 are written. Each module has two lessons in both languages with three
   practice items each and cited records; all six editorial rows are reviewed. M12 lessons 12.1
-  and 12.2 are written; 12.2 is reviewed. The chapter route stays locked until M05 to M08 have
-  content and the assessment path exists; the preview routes can show the written lessons. M13 is
-  planned in section 10; its lessons are not written.
+  and 12.2 are written; 12.2 is reviewed. M13 lesson 13.1 is written and 13.2 is planned. The
+  chapter route stays locked until M05 to M08 have content and the assessment path exists; the
+  preview routes can show the written lessons.

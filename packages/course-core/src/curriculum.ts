@@ -354,6 +354,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'A function type is an exponential. Currying and partial application make that visible.',
       es: 'Un tipo de función es un exponencial. El currying y la aplicación parcial lo hacen visible.',
     },
+    lessons: [
+      {
+        id: 'M13.L1',
+        authored: true,
+        title: { en: 'Function types and exponential objects', es: 'Tipos de función y objetos exponenciales' },
+      },
+      {
+        id: 'M13.L2',
+        authored: false,
+        title: { en: 'Currying and partial application', es: 'Currificación y aplicación parcial' },
+      },
+    ],
   },
   {
     id: 'M14',
