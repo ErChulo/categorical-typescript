@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Fifteen browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
+ * Sixteen browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
  * so IndexedDB and localStorage are empty and no draft leaks from another test.
  */
 
@@ -394,6 +394,44 @@ test('lesson 13.2 preview shows currying in both languages', async ({ page }) =>
   await expect(thirdSpanish.locator('p').first()).toContainText('Escribe');
   await thirdSpanish.locator('summary').click();
   await expect(thirdSpanish.locator('details > p')).toContainText('uncurry(curry(g))');
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+  ).toBe(true);
+});
+
+test('lesson 14.2 preview shows isomorphisms in both languages', async ({ page }) => {
+  await page.goto('/en/preview/M14.L2');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'M14.L2 Isomorphisms and equivalent representations' }),
+  ).toBeVisible();
+  await expect(page.locator('ol.example-steps > li')).toHaveCount(18);
+  await expect(page.locator('ol.practice > li')).toHaveCount(3);
+  await expect(page.locator('.source-ref-list > li')).toHaveCount(3);
+  await expect(page.locator('.warn-text')).toHaveCount(0);
+  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(1);
+
+  const third = page.locator('ol.practice > li').nth(2);
+  await expect(third.locator('p').first()).toContainText('Write generic');
+  await third.locator('summary').click();
+  await expect(third.locator('details > p')).toContainText('from(to(f))');
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+  ).toBe(true);
+
+  await page.goto('/es/preview/M14.L2');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'M14.L2 Isomorfismos y representaciones equivalentes' }),
+  ).toBeVisible();
+  await expect(page.locator('ol.example-steps > li')).toHaveCount(18);
+  await expect(page.locator('ol.practice > li')).toHaveCount(3);
+  await expect(page.locator('.source-ref-list > li')).toHaveCount(3);
+  await expect(page.locator('.warn-text')).toHaveCount(0);
+  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(1);
+
+  const thirdSpanish = page.locator('ol.practice > li').nth(2);
+  await expect(thirdSpanish.locator('p').first()).toContainText('Escribe funciones genéricas');
+  await thirdSpanish.locator('summary').click();
+  await expect(thirdSpanish.locator('details > p')).toContainText('from(to(f))');
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
   ).toBe(true);

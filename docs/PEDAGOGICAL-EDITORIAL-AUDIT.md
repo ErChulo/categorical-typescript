@@ -1104,6 +1104,51 @@ nothing until lesson 14.2 cites that record. The counts are 72 sources, 91 refer
 agent, not a person, and shares this conversation; the review is not human or blind. No Spanish
 certification is claimed.
 
+## M14.L2 review (2026-12-14)
+
+One separate agent audited lesson 14.2 against the plan, the editorial checklist, the three source
+records and the exact example steps. The scope was English, Spanish, mathematical and TypeScript
+accuracy, provenance, the assessment items, the counts and the review record. It found these
+material defects:
+
+1. P1 said `curry` turns `(b: B, c: C) => A` into `(c: C) => (b: B) => A`. `curry` preserves the
+   argument order; it turns the pair into `(b) => (c) => A`. The answer now names `toCurried` and
+   `fromCurried`, says that `curry` preserves order, and says that the converters swap the pair to
+   match `(A^B)^C`. The source was corrected: `toCurried` sends `f: B × C → A` to
+   `c ↦ (b ↦ f(b, c))`, and `fromCurried` goes back.
+2. The finite-count paragraph covered only four of the six identities. It now gives `|A × 1| = 2`,
+   `|A + 0| = 2`, `|A^0| = 1`, `|A^1| = 2` and `|1^A| = 1` as well as the product, sum and
+   exponential counts.
+3. IC15 named the wrong sections. Section 0 now connects lesson 14.1, section 1 uses the M12
+   identities and names lesson 13.2, and section 3 adds M15.
+4. `fromProductFunction` was imported into the compile fixture but not used. The import is gone.
+5. The forced 16-step example split declarations and tests in the middle. The example now has 18
+   steps at logical boundaries; every step is at most 398 characters.
+6. The `tsc --noEmit` comment said three TypeScript files; the cumulative project has four.
+7. The current-state docs still said 34 browser tests. They now say 35 and record the full run.
+
+The audit also checked the 18 steps against the scratch files. The four `src/isomorphisms.ts`
+steps, the two compile-check steps, and the seven test steps match byte for byte. The scratch used
+TypeScript 7.0.2 and Node.js 24.22.1. `tsc --noEmit` exited 0, `tsc` exited 0, and
+`node --test test/ccc.test.js test/isomorphisms.test.js` produced 14 passing tests, 8 of them new.
+Without the M14.L2 directive, the converter line produced TS2322: Type 'number' is not assignable
+to type 'Plan'.
+
+The preview browser loaded both languages. They show 18 steps, 3 practice items and 3 source
+references, with one expected error, no warning and no horizontal overflow (`scrollWidth -
+innerWidth = -10`). On 2026-12-15 the full 35-test Playwright suite passed here (35 passed,
+1.7m) with a temporary Chromium library and font extraction, including the M14.L2 preview test
+and the 82-card count. No test assertion changed.
+
+The checks after the fixes: typecheck 0; test 0 (450 core, 69 web); build 0; the web lesson schema
+check 0 (12 tests); `check:editorial` 0; `validate:provenance` 0 with 72 sources, 22 lessons, 94
+references and 0 unused records. `report:counts` writes the block after the row changes to
+`reviewed`. The counts are 72 sources, 94 references, 22 lessons, 34 editorial rows (34 reviewed),
+27 reviewed and 64 planned concepts, 32 modules without content, 82 source cards and 35 browser
+tests. The inventory row is `reviewed` with `reviewerType: "separate-agent"`, three passing review
+fields and four checks. The reviewer is one agent, not a person, and shares this conversation;
+the review is not human or blind. No Spanish certification is claimed.
+
 ## Open
 
 - The modules outside the authored set have no content and no editorial row: OI-049.

@@ -1,17 +1,16 @@
 # Provenance
 
 Status: phase 3, P2. Source records exist for lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3, 4.1, 4.2,
-8.1, 9.1, 9.2, 10.1, 10.2, 11.1, 11.2, 12.1, 12.2, 13.1, 13.2 and 14.1. Every record for a
-written lesson is cited by a lesson; `SRC-CTFP-EXPONENTIAL-ALGEBRA` is stored for lesson 14.2 and
-is not cited yet. Lesson 9.1 cites
+8.1, 9.1, 9.2, 10.1, 10.2, 11.1, 11.2, 12.1, 12.2, 13.1, 13.2, 14.1 and 14.2. Every record for
+a written lesson is cited by a lesson. Lesson 9.1 cites
 all four M09 records, lesson 9.2 cites the narrowing and quantifier records, lesson 10.1 cites the
 category-theory and Object Types records, lesson 10.2 cites Object Types and both MDN JSON records,
 lesson 11.1 cites the Everyday Types and TypeScript 4.9 records, lesson 11.2 cites the coproduct,
 narrowing and literal-types records, lesson 12.1 cites the initial-object, terminal-object,
 never and null/undefined records, lesson 12.2 cites the void, undefined, never and null/undefined
 records, lesson 13.1 cites the exponential and function-type records, lesson 13.2 cites the
-currying and function-type records, and lesson 14.1 cites the CCC, exponential and function-type
-records.
+currying and function-type records, lesson 14.1 cites the CCC, exponential and function-type
+records, and lesson 14.2 cites the algebra, CCC and function-type records.
 `docs/CURRENT-STATE.md` gives the record, reference and page counts. The weekly monitor re-checks
 the snapshot hashes and the records.
 
@@ -225,9 +224,9 @@ Run 48644803703 (2026-12-10) passed both steps.
   SHA-256. The PDF was not fetched again, and no new licence is added.
 - Section 9.4 states the three requirements for a Cartesian closed category. Section 9.5 states
   that the basic algebraic identities hold as isomorphisms in a bicartesian closed category.
-- Lesson 14.1 cites the CCC record; lesson 14.2 will cite the algebra record.
-  `npm run validate:provenance` reports the algebra record unused. That report is expected. The
-  count check also stops until 14.2 cites it, so `validate:content` stays red through 14.1.
+- Lesson 14.1 cites the CCC record; lesson 14.2 cites the algebra record. Every stored record is
+  now cited, so `npm run validate:provenance` reports no unused record and the count check can
+  write the block again.
 
 ## Limits
 

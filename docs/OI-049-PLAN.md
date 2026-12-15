@@ -1020,12 +1020,15 @@ Every code block must compile under TypeScript 7.0.2. The pension rule is fictio
 
 Phase D, baseline topics 18 and 19. Two lessons.
 
-Status 2026-12-14: lesson 14.1 is written in both languages. `M14.L2` is in `curriculum.ts` with
-`authored: false`; `SRC-CTFP-CCC` and `SRC-CTFP-EXPONENTIAL-ALGEBRA` are stored. Lesson 14.1
-cites `SRC-CTFP-CCC`, `SRC-CTFP-EXPONENTIALS` and `SRC-TS-FUNCTION-TYPES`, and
-`C-UNIVERSAL-PROPERTIES` is reviewed with `M14.L1.P3`, and its editorial row is reviewed.
-`SRC-CTFP-EXPONENTIAL-ALGEBRA` stays unused until 14.2, so the count check stays red through
-14.1. This section fixes the lesson split, the sources, the browser test and the reviews.
+Status 2026-12-14: lessons 14.1 and 14.2 are written in both languages. `M14.L1` and `M14.L2`
+are in `curriculum.ts` with `authored: true`; `SRC-CTFP-CCC` and
+`SRC-CTFP-EXPONENTIAL-ALGEBRA` are stored. Lesson 14.1 cites `SRC-CTFP-CCC`,
+`SRC-CTFP-EXPONENTIALS` and `SRC-TS-FUNCTION-TYPES`, and `C-UNIVERSAL-PROPERTIES` is reviewed
+with `M14.L1.P3`; its editorial row is reviewed. Lesson 14.2 cites
+`SRC-CTFP-EXPONENTIAL-ALGEBRA`, `SRC-CTFP-CCC` and `SRC-TS-FUNCTION-TYPES`, and
+`C-ISOMORPHISMS` is reviewed with `M14.L2.P3`. The algebra record is cited, so the count check
+can write the block again. Both editorial rows are reviewed after separate-agent audits.
+This section fixes the lesson split, the sources, the browser test and the reviews.
 
 | Lesson | Title | Concept |
 |---|---|---|
@@ -1174,20 +1177,30 @@ Every code block must compile under TypeScript 7.0.2. The quote rule is fictiona
 
 ### Before lesson 14.2
 
-1. Build `src/isomorphisms.ts` and its tests; run the compile-only and runtime checks.
+1. Build `src/isomorphisms.ts` and its tests; run the compile-only and runtime checks. Done
+   2026-12-14: four code steps and eight round-trip tests. `tsc --noEmit` 0, `tsc` 0 and 14
+   cumulative tests pass; without the directive the converter line is TS2322.
 2. Write `m14.l2.json` in both languages, set `M14.L2` to `authored: true`, add `M14.L2` to the
    authored list, move `C-ISOMORPHISMS` to reviewed with `M14.L2.P3`, and add its editorial row.
+   Done 2026-12-14: 3 objectives, 4 sections, 18 example steps, 8 tests, 3 practice items and 3
+   cited records. The curriculum and concept registry are updated; the row is added.
 3. Add one bilingual M14.L2 preview test to `tests/e2e/smoke.spec.ts` after the M13.L2 test. The
-   source-card count is 82 after the pre-work; keep it. The test checks the level-1 heading
-   in both languages, the exact example step count that 14.2 fixes during authoring (planned 14 to 16), three practice items, three source
-   references, one `@ts-expect-error`, no `.warn-text`, no horizontal overflow, and the opened
-   answer of practice 3.
+   source-card count is 82; keep it. Done 2026-12-14: the test checks the level-1 heading in both
+   languages, 18 example steps, 3 practice items, 3 source references, one `@ts-expect-error`, no
+   `.warn-text`, no horizontal overflow, and the opened answer of practice 3. The preview browser
+   passed the same checks. On 2026-12-15 the full 35-test suite passed here (35 passed, 1.7m) with
+   the temporary Chromium library and font extraction.
 4. Update the curriculum, concept registry, coverage, README, provenance, gates, requirements,
-   OI-049 and counts. Run `report:counts` and the four checks.
+   OI-049 and counts. Run `report:counts` and the four checks. The docs are updated; counts run
+   after the audit sets the row to `reviewed`.
 5. Run the full browser suite. It becomes 35 tests: 16 smoke and 19 responsive. Do not weaken the
-   M13.L2 or M14.L2 assertions to make it pass.
+   M13.L2 or M14.L2 assertions to make it pass. Done 2026-12-15: all 35 passed (35 passed, 1.7m),
+   including the M14.L2 preview test and the 82-card count. No assertion changed. CI installs the
+   system libraries and runs all 35.
 6. Run one separate-agent audit. Fix every material defect, set the row to `reviewed`, add the
-   audit section, update G27.15, and rerun the four checks and the full suite.
+   audit section, update G27.15, and rerun the four checks and the full suite. Done 2026-12-14: the
+   audit fixed P1's curry order, the step boundaries, the unused import, the missing finite counts
+   and the IC15 evidence. The row is reviewed; the full 35-test suite passed on 2026-12-15.
 
 ### Assessment and review
 
@@ -1199,16 +1212,17 @@ Every code block must compile under TypeScript 7.0.2. The quote rule is fictiona
 - Review both languages with separate agents, fix every material defect, then recheck. The
   reviewers are agents, not people, and share this conversation.
 - Add the editorial rows with each lesson and set them to `reviewed` only after the reviews pass.
-  The M14.L1 row exists; the M14.L2 row comes with lesson 14.2.
+  Both M14 rows are reviewed after their audits.
 - M14 supplies the general universal property and the isomorphism evidence for G27.06 and G27.13.
-  Both gates stay PARTIAL until the lessons pass review; the dimension algebra is M22.
+  Both gates are MET with M14.L2; the dimension algebra is M22.
 
 ### After both lessons
 
 The tree has 72 sources, 10 licences, 94 references, 22 lessons, 34 editorial rows, 27 reviewed and
 64 planned concepts, 32 modules without content, 46 document groups, 82 source cards and 35
 browser tests (16 smoke and 19 responsive). The rows are 32 reviewed before the M14 reviews, 33
-after the 14.1 audit and 34 after both audits.
+after the 14.1 audit and 34 after both audits. These counts are achieved on 2026-12-14; the last
+row is set after the 14.2 audit.
 
 Snapshot files stay at 72 and source snapshots at 61; Milewski records rise from 2 to 4; Microsoft
 stays at 17. No new licence is added.
@@ -1329,6 +1343,16 @@ the licence evidence files. Separate-agent reviews passed after the fixes.
     fixed the cumulative `curry` import, renamed the second test and added the M13 link. The
     editorial row is reviewed. Typecheck, test, build and `check:editorial` pass; the count checks
     stay red on the unused algebra record and the stale block.
+25. M14 lesson 14.2. Written 2026-12-14: both languages, three objectives, four sections, 18
+    example steps, eight tests, three practice items and the three cited records. The scratch used
+    TypeScript 7.0.2 and Node.js 24.22.1: `tsc --noEmit` 0, `tsc` 0 and 14 cumulative tests pass;
+    without the directive the converter line is TS2322. The preview browser checked both languages:
+    18 steps, 3 practice items, 3 source references, one expected error, no warning and no
+    overflow. On 2026-12-15 all 35 browser tests passed here (35 passed, 1.7m), including the M14.L2
+    preview and 82 cards; no assertion changed. The audit fixed P1's curry order, the step boundaries,
+    the unused import, the missing finite counts and the IC15 evidence; the row is reviewed. Counts are
+    72 sources, 94 references, 22 lessons, 34 rows (34 reviewed), 27 reviewed and 64 planned
+    concepts, 32 modules without content, 82 source cards and 35 browser tests.
 
 ## 13. Done when
 
@@ -1354,8 +1378,8 @@ A green build alone is not done. It proves the schema, not the teaching.
 - M09, M10 and M11 are written. Each module has two lessons in both languages with three
   practice items each and cited records; all six editorial rows are reviewed. M12 lessons 12.1
   and 12.2 are written; 12.2 is reviewed. M13 lessons 13.1 and 13.2 are written; both rows are
-  reviewed. M14.L1 is written and reviewed; 14.2 is planned. The algebra record is unused until
-  14.2 cites it.
-  The 34-test browser suite passed on 2026-12-14. The chapter route
+  reviewed. M14 lessons 14.1 and 14.2 are written; both rows are reviewed. The algebra record is
+  cited. The file defines 35 browser tests; all 35 passed on 2026-12-15, including the M14.L2
+  preview and 82 cards. The chapter route
   stays locked until M05 to M08 have content and the assessment path exists; the preview routes
   can show the written lessons.

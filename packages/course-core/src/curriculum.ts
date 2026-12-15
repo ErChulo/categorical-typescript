@@ -385,7 +385,7 @@ const moduleSeeds: readonly ModuleSeed[] = [
       },
       {
         id: 'M14.L2',
-        authored: false,
+        authored: true,
         title: { en: 'Isomorphisms and equivalent representations', es: 'Isomorfismos y representaciones equivalentes' },
       },
     ],

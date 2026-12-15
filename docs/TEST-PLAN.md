@@ -44,19 +44,19 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs 34 Chromium tests. `tests/e2e/responsive.spec.ts` holds the 15-size
+`npm run test:e2e` runs 35 Chromium tests. `tests/e2e/responsive.spec.ts` holds the 15-size
 viewport matrix (ten routes at each size), the language and theme check at three widths, the
 orientation check, the panel-control check and the panel-resize check. The panel test also checks
 that Tab and Shift+Tab stay in focus mode, both wrap edges, and the restored focus after Escape.
 The resize test drags the separator, reloads to read the saved split, checks both 288 px limits by
-keyboard and pointer, and checks that the handle is hidden at 390 px. `tests/e2e/smoke.spec.ts` holds fifteen smoke tests: the dashboard and
+keyboard and pointer, and checks that the handle is hidden at 390 px. `tests/e2e/smoke.spec.ts` holds sixteen smoke tests: the dashboard and
 its seven routes, both module 01 lessons and the references of lesson 1.1, a failed exercise
 check, the documented answer, the language switch with a kept draft, an export/import round trip,
 the composition preview with its steps and reduced-motion controls, a check that the preview
 writes nothing to local storage, session storage or IndexedDB, the bilingual M09.L2 preview with
 its quantifier boundary, the bilingual M10.L2 preview with its expected readonly failure, the bilingual M11.L2 preview with its coproduct and exhaustiveness checks, the bilingual M12.L2
-preview with its never, void and unit classification, the bilingual M13.L2 preview with its curry and uncurry round trips, the optional Excel route with the core count unchanged, and the
-wide-workspace and phone-width layout measurements. Fifteen plus 19 gives 34. On 2026-12-14 the 34 tests passed here (34 passed, 1.6m), including the M13.L2 preview test and the 80-card source count, with the temporary Chromium library extraction. The M14 pre-work raises the source count to 82; the next full run checks 82. The `browser` job in
+preview with its never, void and unit classification, the bilingual M13.L2 preview with its curry and uncurry round trips, the bilingual M14.L2 preview with its eight identity tests and expected TS2322, the optional Excel route with the core count unchanged, and the
+wide-workspace and phone-width layout measurements. Sixteen plus 19 gives 35. On 2026-12-14 the 34-test suite passed here (34 passed, 1.6m), including the M13.L2 preview test and the 80-card source count, with the temporary Chromium library extraction. The M14.L2 preview test raises the file to 35 tests and the source count to 82 cards. On 2026-12-15 all 35 passed here (35 passed, 1.7m) with a temporary Chromium library and font extraction, including the M14.L2 preview and the 82-card count; no assertion changed. CI installs the system libraries and runs all 35. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system

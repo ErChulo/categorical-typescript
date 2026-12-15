@@ -1357,6 +1357,54 @@
         "apps/web/src/content/lessons/m14.l1.json"
       ],
       "disposition": "Separate-agent audit 2026-12-14 fixed the cumulative curry import, the second test name and the IC15 link. tsc 0; six tests pass; typecheck, test, build and editorial pass. The count checks stay red on the unused algebra record and the stale block. Agent review, not human."
+    },
+    {
+      "contentId": "M14.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Isomorphisms and equivalent representations",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M14.L1"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-EXPONENTIAL-ALGEBRA",
+        "SRC-CTFP-CCC",
+        "SRC-TS-FUNCTION-TYPES"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content -w @ct/web; npm run validate:provenance"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "tsc --noEmit; tsc; node --test test/ccc.test.js test/isomorphisms.test.js (14 pass, 8 new)"
+        },
+        {
+          "name": "expected diagnostic",
+          "status": "pass",
+          "evidence": "without the directive: TS2322, Type 'number' is not assignable to type 'Plan'"
+        },
+        {
+          "name": "full browser suite",
+          "status": "pass",
+          "evidence": "npx playwright test: 35 passed (1.7m), including the M14.L2 preview and 82 cards"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m14.l2.json"
+      ],
+      "disposition": "Separate-agent audit 2026-12-14 fixed P1's curry order, step boundaries, unused import, finite counts and IC15. tsc 0; 14 tests pass; all 35 browser tests pass on 2026-12-15, including M14.L2 and 82 cards. Agent review, not human."
     }
   ]
 }
