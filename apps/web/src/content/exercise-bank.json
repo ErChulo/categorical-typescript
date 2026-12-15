@@ -271,6 +271,270 @@
           "es": "Evalúa ambas direcciones en c = 3 y c = -5."
         }
       ]
+    },
+    {
+      "id": "B-MA02-0007",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-EXPONENTIALS",
+          "SRC-TS-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M13.L1",
+      "conceptIds": [
+        "C-EXPONENTIALS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Let `A = {a, b}` and `B = {0, 1}`. How many functions are in `B^A`? Give all result pairs. Write `eval` for one of them, state the universal property in one sentence, and say what `eval ∘ (curry(g) × id_A) = g` means for a map `g: C × A → B`.",
+        "es": "Sean `A = {a, b}` y `B = {0, 1}`. ¿Cuántas funciones hay en `B^A`? Da todos los pares de resultados. Escribe `eval` para una de ellas, enuncia la propiedad universal en una frase y di qué significa `eval ∘ (curry(g) × id_A) = g` para un mapa `g: C × A → B`."
+      },
+      "solution": {
+        "en": "`|B^A| = 2^2 = 4`. A function on two inputs is fixed by its two results, so the four pairs are `(0, 0)`, `(0, 1)`, `(1, 0)` and `(1, 1)`. For the first, `eval(f, a) = f(a)`, so `eval(f, a) = 0` and `eval(f, b) = 0`. The universal property: for every `g: C × A → B` there is exactly one `curry(g): C → B^A` such that `eval ∘ (curry(g) × id_A) = g`. The equation says the two paths from `C × A` to `B` agree: applying `curry(g)` to `c` and then evaluating at `a` gives `g(c, a)`.",
+        "es": "`|B^A| = 2^2 = 4`. Una función sobre dos entradas queda fijada por sus dos resultados, así que los cuatro pares son `(0, 0)`, `(0, 1)`, `(1, 0)` y `(1, 1)`. Para la primera, `eval(f, a) = f(a)`, así que `eval(f, a) = 0` y `eval(f, b) = 0`. La propiedad universal: para cada `g: C × A → B` existe exactamente un `curry(g): C → B^A` tal que `eval ∘ (curry(g) × id_A) = g`. La ecuación dice que los dos caminos de `C × A` a `B` coinciden: aplicar `curry(g)` a `c` y luego evaluar en `a` da `g(c, a)`."
+      },
+      "rubric": {
+        "en": "A complete answer gives the count, lists all result pairs, defines eval for one function, states the universal property and explains that both paths agree.",
+        "es": "Una respuesta completa da el conteo, enumera todos los pares de resultados, define eval para una función, enuncia la propiedad universal y explica que ambos caminos coinciden."
+      },
+      "fixtures": [
+        "M13-EXP-COUNT-4"
+      ],
+      "hints": [
+        {
+          "en": "Count the results for each input, then choose one function for eval.",
+          "es": "Cuenta los resultados para cada entrada y luego elige una función para eval."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0008",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-EXPONENTIALS",
+          "SRC-TS-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M13.L1",
+      "conceptIds": [
+        "C-EXPONENTIALS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`type PaymentRule = (participant: Participant) => number`. Why does `const wrong: PaymentRule = (participant) => participant.plan` fail? Why does `const returning: (threshold: number) => PaymentRule = (t) => (p) => p.age` compile? What do these lines show, and what do they not prove?",
+        "es": "`type PaymentRule = (participant: Participant) => number`. ¿Por qué falla `const wrong: PaymentRule = (participant) => participant.plan`? ¿Por qué compila `const returning: (threshold: number) => PaymentRule = (t) => (p) => p.age`? ¿Qué muestran estas líneas y qué no demuestran?"
+      },
+      "solution": {
+        "en": "The first line fails with TS2322 because `participant.plan` has type `'basic' | 'plus'`, which is a string and not a number. The second compiles because `returning` is a function from a number to a function from a `Participant` to a number, and that shape is exactly `(threshold: number) => PaymentRule`. The lines show that a function type is an object type: it can be a return type, and its values are checked by assignability. They do not prove that the functions are total, pure or equal on every input. The compiler checks types; the universal property is a mathematical statement about all maps.",
+        "es": "La primera línea falla con TS2322 porque `participant.plan` tiene tipo `'basic' | 'plus'`, que es una cadena y no un número. La segunda compila porque `returning` es una función de un número a una función de un `Participant` a un número, y esa forma es exactamente `(threshold: number) => PaymentRule`. Las líneas muestran que un tipo de función es un tipo de objeto: puede ser un tipo de retorno, y sus valores se comprueban por asignabilidad. No demuestran que las funciones sean totales, puras o iguales en cada entrada. El compilador comprueba tipos; la propiedad universal es una afirmación matemática sobre todos los mapas."
+      },
+      "rubric": {
+        "en": "A complete answer names TS2322, explains the string return type, explains the curried return type, and says assignability does not prove totality, purity or equality.",
+        "es": "Una respuesta completa nombra TS2322, explica el tipo de retorno de cadena, explica el tipo de retorno currificado y dice que la asignabilidad no demuestra totalidad, pureza ni igualdad."
+      },
+      "fixtures": [
+        "M13-PAYMENT-TS2322"
+      ],
+      "hints": [
+        {
+          "en": "Read the return type of the rule and compare it with the returned expression.",
+          "es": "Lee el tipo de retorno de la regla y compáralo con la expresión devuelta."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0009",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-EXPONENTIALS",
+          "SRC-TS-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M13.L1",
+      "conceptIds": [
+        "C-EXPONENTIALS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Write `type PaymentRule = (participant: Participant) => number`, `type RulePair = readonly [PaymentRule, Participant]`, `evalRule(pair: RulePair): number` and `constantRule(amount: number): PaymentRule`. A type `A` has 3 values and a type `B` has 2. Give `|B^A|`. State the universal property and one thing the compiler does not check.",
+        "es": "Escribe `type PaymentRule = (participant: Participant) => number`, `type RulePair = readonly [PaymentRule, Participant]`, `evalRule(pair: RulePair): number` y `constantRule(amount: number): PaymentRule`. Un tipo `A` tiene 3 valores y un tipo `B` tiene 2. Da `|B^A|`. Enuncia la propiedad universal y una cosa que el compilador no comprueba."
+      },
+      "solution": {
+        "en": "`type PaymentRule = (participant: Participant) => number;` `type RulePair = readonly [PaymentRule, Participant];` `function evalRule(pair: RulePair): number { const [rule, participant] = pair; return rule(participant); }` `function constantRule(amount: number): PaymentRule { return () => amount; }` `|B^A| = 2^3 = 8`. The universal property: for every `g: C × A → B` there is exactly one `curry(g): C → B^A` with `eval ∘ (curry(g) × id_A) = g`. The compiler checks that `evalRule` and `constantRule` have the declared types. It does not prove that a function is total, that `constantRule` covers every possible rule, or that two functions agree on every input.",
+        "es": "`type PaymentRule = (participant: Participant) => number;` `type RulePair = readonly [PaymentRule, Participant];` `function evalRule(pair: RulePair): number { const [rule, participant] = pair; return rule(participant); }` `function constantRule(amount: number): PaymentRule { return () => amount; }` `|B^A| = 2^3 = 8`. La propiedad universal: para cada `g: C × A → B` existe exactamente un `curry(g): C → B^A` con `eval ∘ (curry(g) × id_A) = g`. El compilador comprueba que `evalRule` y `constantRule` tienen los tipos declarados. No demuestra que una función sea total, que `constantRule` cubra cada regla posible, ni que dos funciones coincidan en cada entrada."
+      },
+      "rubric": {
+        "en": "A complete answer writes the four typed definitions, counts the functions, states the universal property and names one compiler limit.",
+        "es": "Una respuesta completa escribe las cuatro definiciones tipadas, cuenta las funciones, enuncia la propiedad universal y nombra un límite del compilador."
+      },
+      "fixtures": [
+        "M13-PAYMENT-COUNT-8"
+      ],
+      "hints": [
+        {
+          "en": "Use the definition of evalRule with the pair destructured.",
+          "es": "Usa la definición de evalRule con el par desestructurado."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0010",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-CURRYING",
+          "SRC-TS-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M13.L2",
+      "conceptIds": [
+        "C-CURRYING"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Let `A = {basic, plus}`, `B = {1000, 2000}` and `C` have 3 values. Give `|C^(A × B)|` and `|(C^B)^A|`. State what `curry(g)` does for `g: A × B → C`, and what `uncurry` does to `curry(g)`.",
+        "es": "Sean `A = {basic, plus}`, `B = {1000, 2000}` y `C` con 3 valores. Da `|C^(A × B)|` y `|(C^B)^A|`. Enuncia qué hace `curry(g)` para `g: A × B → C`, y qué hace `uncurry` con `curry(g)`."
+      },
+      "solution": {
+        "en": "`|C^(A × B)| = 3^(2·2) = 3^4 = 81`. `|(C^B)^A| = (3^2)^2 = 9^2 = 81`. `curry(g)` sends each plan to the function that sends each salary to `g(plan, salary)`. `uncurry` sends that function back to the two-argument map: `uncurry(curry(g))(a, b) = curry(g)(a)(b) = g(a, b)`. The two counts agree because the two function types are in bijection.",
+        "es": "`|C^(A × B)| = 3^(2·2) = 3^4 = 81`. `|(C^B)^A| = (3^2)^2 = 9^2 = 81`. `curry(g)` envía cada plan a la función que envía cada salario a `g(plan, salary)`. `uncurry` envía esa función de vuelta al mapa de dos argumentos: `uncurry(curry(g))(a, b) = curry(g)(a)(b) = g(a, b)`. Los dos conteos coinciden porque los dos tipos de función están en biyección."
+      },
+      "rubric": {
+        "en": "A complete answer gives both counts, explains curry and uncurry, and says the function types are in bijection.",
+        "es": "Una respuesta completa da ambos conteos, explica curry y uncurry y dice que los tipos de función están en biyección."
+      },
+      "fixtures": [
+        "M13-CURRY-COUNT-81"
+      ],
+      "hints": [
+        {
+          "en": "Count the pairs of inputs before applying the exponent.",
+          "es": "Cuenta los pares de entradas antes de aplicar el exponente."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0011",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-CURRYING",
+          "SRC-TS-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M13.L2",
+      "conceptIds": [
+        "C-CURRYING"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A contribution rule pays 5% of `salary` for `basic` and 8% for `plus`. Why does `const curried: (plan: Plan) => (salary: number) => number = (plan) => (salary) => contribution(plan, salary)` compile? Why does the same line with `(salary: string)` fail? What does the compiler check, and what can it not prove about `uncurry(curry(contribution))`?",
+        "es": "Una regla de contribución paga el 5% del salario para `basic` y el 8% para `plus`. ¿Por qué compila `const curried: (plan: Plan) => (salary: number) => number = (plan) => (salary) => contribution(plan, salary)`? ¿Por qué falla la misma línea con `(salary: string)`? ¿Qué comprueba el compilador y qué no puede demostrar sobre `uncurry(curry(contribution))`?"
+      },
+      "solution": {
+        "en": "The first line compiles because the outer function accepts a `Plan` and returns a function that accepts a `number` and returns a `number`. The second fails with TS2345: a function that requires a `string` cannot be used where a function that accepts any `number` is expected. The compiler checks the parameter and return types at each call. It cannot prove that `uncurry(curry(contribution))` gives the same result as `contribution` for every input; that equality follows from the definitions and function extensionality.",
+        "es": "La primera línea compila porque la función externa acepta un `Plan` y devuelve una función que acepta un `number` y devuelve un `number`. La segunda falla con TS2345: una función que exige una `string` no se puede usar donde se espera una función que acepta cualquier `number`. El compilador comprueba los tipos de parámetro y de retorno en cada llamada. No puede demostrar que `uncurry(curry(contribution))` dé el mismo resultado que `contribution` para cada entrada; esa igualdad se sigue de las definiciones y de la extensionalidad de funciones."
+      },
+      "rubric": {
+        "en": "A complete answer explains both lines, names TS2345, says the compiler checks parameter and return types, and says it does not prove the round-trip equality for every input.",
+        "es": "Una respuesta completa explica ambas líneas, nombra TS2345, dice que el compilador comprueba tipos de parámetro y de retorno y dice que no demuestra la igualdad de ida y vuelta para cada entrada."
+      },
+      "fixtures": [
+        "M13-CURRY-TS2345"
+      ],
+      "hints": [
+        {
+          "en": "Compare the parameter types of the expected function and the supplied function.",
+          "es": "Compara los tipos de parámetro de la función esperada y la función suministrada."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0012",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-CURRYING",
+          "SRC-TS-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M13.L2",
+      "conceptIds": [
+        "C-CURRYING"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Write generic `curry<A, B, C>` and `uncurry<A, B, C>`. A contribution rule pays 5% of `salary` for `basic` and 8% for `plus`. Apply `curry` to that two-argument `contribution` rule and call the result with `'basic'` and `2000`. State both round-trip equalities and one thing the compiler does not check.",
+        "es": "Escribe `curry<A, B, C>` y `uncurry<A, B, C>` genéricos. Una regla de contribución paga el 5% del salario para `basic` y el 8% para `plus`. Aplica `curry` a esa regla `contribution` de dos argumentos y llama al resultado con `'basic'` y `2000`. Enuncia las dos igualdades de ida y vuelta y una cosa que el compilador no comprueba."
+      },
+      "solution": {
+        "en": "`function curry<A, B, C>(fn: (a: A, b: B) => C): (a: A) => (b: B) => C { return (a) => (b) => fn(a, b); }` `function uncurry<A, B, C>(fn: (a: A) => (b: B) => C): (a: A, b: B) => C { return (a, b) => fn(a)(b); }` `const basic = curry(contribution)('basic'); basic(2000)` returns `100` because `basic` pays 5% of `2000`. `uncurry(curry(g)) = g` and `curry(uncurry(h)) = h`. The compiler checks the types of both functions and the call; it does not prove that a function is total or pure, or that the two round trips agree on every input.",
+        "es": "`function curry<A, B, C>(fn: (a: A, b: B) => C): (a: A) => (b: B) => C { return (a) => (b) => fn(a, b); }` `function uncurry<A, B, C>(fn: (a: A) => (b: B) => C): (a: A, b: B) => C { return (a, b) => fn(a)(b); }` `const basic = curry(contribution)('basic'); basic(2000)` devuelve `100` porque `basic` paga el 5% de `2000`. `uncurry(curry(g)) = g` y `curry(uncurry(h)) = h`. El compilador comprueba los tipos de ambas funciones y de la llamada; no demuestra que una función sea total o pura, ni que las dos idas y vueltas coincidan en cada entrada."
+      },
+      "rubric": {
+        "en": "A complete answer writes generic curry and uncurry, evaluates the application, states both round-trip equalities and names one compiler limit.",
+        "es": "Una respuesta completa escribe curry y uncurry genéricos, evalúa la aplicación, enuncia ambas igualdades de ida y vuelta y nombra un límite del compilador."
+      },
+      "fixtures": [
+        "M13-CURRY-BASIC-100"
+      ],
+      "hints": [
+        {
+          "en": "Apply curry step by step: plan first, then salary.",
+          "es": "Aplica curry paso a paso: primero el plan, luego el salario."
+        }
+      ]
     }
   ]
 }

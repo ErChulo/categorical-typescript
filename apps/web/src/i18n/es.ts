@@ -166,7 +166,7 @@ export const es: Dictionary = {
   'assessment.leadBank':
     'Cinco partes, 20 puntos cada una. Cada parte tiene una rúbrica revisada y respuestas exactas breves. Marca los criterios que cumple tu respuesta; el motor suma los puntos y comprueba las respuestas exactas.',
   'assessment.reviewedNotice':
-    'Esta es la evaluación piloto de M14 revisada por agentes. Tú mismo marcas tu respuesta con la rúbrica revisada; el motor comprueba las respuestas exactas, la puntuación, la evidencia y el límite de intentos, no tu prosa. Las respuestas de referencia aparecen después de un intento.',
+    'Esta es una evaluación revisada por agentes ({module}). Tú mismo marcas tu respuesta con la rúbrica revisada; el motor comprueba las respuestas exactas, la puntuación, la evidencia y el límite de intentos, no tu prosa. Las respuestas de referencia aparecen después de un intento.',
   'assessment.factCheckLegend': 'Respuestas exactas',
   'assessment.factCheckRule':
     'El motor comprueba estas respuestas breves. Una respuesta vacía o incorrecta es un error crítico e impide aprobar, aunque estén marcados todos los criterios de la rúbrica.',
@@ -176,7 +176,7 @@ export const es: Dictionary = {
   'assessment.referenceLead':
     'Compara tu respuesta después de un intento. Las respuestas de referencia no son un segundo calificador.',
   'assessment.referenceAnswer': 'Respuesta de referencia:',
-  'assessment.modulePassed': 'El módulo M14 está aprobado. El módulo siguiente está disponible.',
+  'assessment.modulePassed': 'El módulo {module} está aprobado. El módulo siguiente está disponible.',
   'assessment.pendingPass':
     'El intento aprobó, pero el módulo aún no está aprobado. Completa todas las lecciones escritas y el prerrequisito.',
   'assessment.evidenceRule': 'Un intento con una parte sin evidencia no puede aprobarse.',

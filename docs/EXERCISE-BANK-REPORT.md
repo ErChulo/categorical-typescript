@@ -8,11 +8,11 @@ count targets, examples, hints or variants as items.
 
 | Measure | Target | Actual | Met |
 |---|---:|---:|---|
-| Verified exercises (counted) | 1025 | 6 | no |
+| Verified exercises (counted) | 1025 | 12 | no |
 | Pure mechanics | 580 | 0 | no |
-| Mathematical, categorical, applied | 445 | 6 | no |
+| Mathematical, categorical, applied | 445 | 12 | no |
 | Draft or blocked items (not counted) | — | 0 | — |
-| All authored items | — | 6 | — |
+| All authored items | — | 12 | — |
 
 Only verified items count toward G29. A draft or blocked item cannot close a gap or meet a floor.
 
@@ -41,7 +41,7 @@ Only verified items count toward G29. A draft or blocked item cannot close a gap
 | TS19 | Compiler configuration and diagnostics | 25 | 0 | 25 |
 | TS20 | Testing, debugging and refactoring | 35 | 0 | 35 |
 | MA01 | Dimensional and semantic reasoning | 60 | 0 | 60 |
-| MA02 | Type algebra, set theory and logical reasoning | 80 | 6 | 74 |
+| MA02 | Type algebra, set theory and logical reasoning | 80 | 12 | 68 |
 | MA03 | Mathematical models into TypeScript | 80 | 0 | 80 |
 | MA04 | Categorical equations, laws and diagrams | 60 | 0 | 60 |
 | MA05 | Lifting and computational contexts | 60 | 0 | 60 |
@@ -65,8 +65,8 @@ Only verified items count toward G29. A draft or blocked item cannot close a gap
 | Level | Actual |
 |---|---:|
 | L1 | 0 |
-| L2 | 2 |
-| L3 | 4 |
+| L2 | 4 |
+| L3 | 8 |
 | L4 | 0 |
 | L5 | 0 |
 | L6 | 0 |
@@ -98,7 +98,7 @@ floor. Current result: level floor not met; applied L5–L6 not met.
 - TS19: 25 more
 - TS20: 35 more
 - MA01: 60 more
-- MA02: 74 more
+- MA02: 68 more
 - MA03: 80 more
 - MA04: 60 more
 - MA05: 60 more

@@ -164,7 +164,7 @@ export const en = {
   'assessment.leadBank':
     'Five parts, 20 points each. Each part has a reviewed rubric and short exact answers. Check the criteria your answer meets; the engine adds the points and checks the exact answers.',
   'assessment.reviewedNotice':
-    'This is the agent-reviewed M14 assessment pilot. You mark your own answer against the reviewed rubric; the engine checks the exact answers, the score, evidence and attempt limit, not your prose. Reference answers appear after an attempt.',
+    'This is an agent-reviewed assessment ({module}). You mark your own answer against the reviewed rubric; the engine checks the exact answers, the score, evidence and attempt limit, not your prose. Reference answers appear after an attempt.',
   'assessment.factCheckLegend': 'Exact answers',
   'assessment.factCheckRule':
     'The engine checks these short answers. A blank or wrong answer is a critical error and blocks a pass, even when every rubric box is checked.',
@@ -174,7 +174,7 @@ export const en = {
   'assessment.referenceLead':
     'Compare your answer after an attempt. The reference answers are not a second grader.',
   'assessment.referenceAnswer': 'Reference answer:',
-  'assessment.modulePassed': 'Module M14 is passed. The next module is available.',
+  'assessment.modulePassed': 'Module {module} is passed. The next module is available.',
   'assessment.pendingPass':
     'The attempt passed, but the module is not passed yet. Complete every written lesson and the prerequisite.',
   'assessment.evidenceRule': 'An attempt with a part that has no evidence cannot pass.',

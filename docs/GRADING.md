@@ -70,9 +70,9 @@ below it, a critical error at full score, blank evidence, hints, malformed attem
 attempts, a reused variant, an attempt after a pass, the next variant and the summary.
 `assessment.test.ts` covers the five-part schema, a four-part rejection, a missing exact-answer
 check, checked-criteria scoring, a full 100, normalized exact answers and the critical error that
-blocks a 100-point checklist with a wrong answer. `content.test.ts` validates the real M14
-definition, a wrong blueprint count, a rubric total other than 20, a duplicate check id and the ten
-M14 exact answers. `progress.test.ts` covers the module pass: lessons first, a missing
+blocks a 100-point checklist with a wrong answer. `content.test.ts` validates the real M13 and M14
+definitions, a wrong blueprint count, a rubric total other than 20, a duplicate check id and the ten
+exact answers for each assessment. `progress.test.ts` covers the module pass: lessons first, a missing
 prerequisite refused, a failed attempt refused, a passed attempt reaching PASSED, and the first
 pass time kept. It also covers stored attempts, the order, the version 1 migration and the
 rejection of a malformed attempt on import.
@@ -88,9 +88,9 @@ text caps and that three full attempts fit inside one record.
 and one column for each mark. The engine still decides the status, and a part with no answer
 returns `MISSING_EVIDENCE`.
 
-M14 uses the agent-reviewed pilot instead. `apps/web/src/content/assessments.json` maps its five
-parts to six verified bank items. Each part has four criteria of five points and two short
-exact-answer checks for the deterministic facts. The form shows the part prompt, the exact-answer
+M13 and M14 use the agent-reviewed assessments instead. `apps/web/src/content/assessments.json`
+maps each module's five parts to six verified bank items (twelve items in total). Each part has
+four criteria of five points and two short exact-answer checks for the deterministic facts. The form shows the part prompt, the exact-answer
 questions and a checked list of criteria. `rubricScore` adds the checked points, so a part scores
 0 to 20 and the attempt scores 0 to 100. `factCheckErrors` compares each normalized short answer
 with its accepted forms; a blank or wrong answer is a critical error. A learner who checks every
@@ -100,7 +100,8 @@ does. The assessment page adds one critical error per blank or wrong answer befo
 `submitAttempt`. The learner compares the answer with the bank reference answers after a stored
 attempt. The engine does not read the checklist or prove that a marked criterion is true; the
 prose is still self-marked, while the ten exact answers are checked independently. A module pass
-in this pilot needs the reviewed rubric, the ten exact answers, the evidence and the attempt limit.
+with a reviewed assessment needs the reviewed rubric, the ten exact answers, the evidence and the
+attempt limit.
 The review was done by agents on 2026-12-15; it is not a human editorial pass or Spanish
 certification.
 
@@ -119,24 +120,28 @@ attempt, a reused variant and an attempt after a pass are refused in the browser
 appended with `addAttempt`, and the record uses schema 3. A version 1 file is migrated on import.
 
 After a passed attempt, `submitAttempt` calls `markModulePassed` only when a reviewed assessment
-exists. M14 is the only such module. The call also needs M13 passed and both M14 lessons complete;
-otherwise the attempt is stored and the module stays in progress. `markLesson` then re-evaluates a
-stored passing attempt when the last lesson arrives, so a learner who passes before the lessons is
-not stranded. The provider refuses an attempt while the module is LOCKED, and the page hides the
-form and the reference answers. The M14 lessons remain drafts because IC06 is planned; the reviewed
-assessment is the pass gate, and the page shows the attempt as a pass only when `markModulePassed`
-returns a record. No other module can become PASSED yet.
+exists. M13 and M14 are the only such modules. M13 needs M12 passed and both M13 lessons complete;
+M14 needs M13 passed and both M14 lessons complete; otherwise the attempt is stored and the module
+stays in progress. `markLesson` then re-evaluates a stored passing attempt when the last lesson
+arrives, so a learner who passes before the lessons is not stranded. The provider refuses an
+attempt while the module is LOCKED, and the page hides the form and the reference answers. The M13
+and M14 lessons remain drafts because IC06 is planned; the reviewed assessments are the pass
+gates, and the page shows the attempt as a pass only when `markModulePassed` returns a record. No
+other module can become PASSED yet.
 
 ## Not built
 
-- The bank has six verified M14 items, not the 1,025-item target. It has no mechanics items and no
-  critical-error catalogue beyond the M14 exact-answer checks (OI-026, OI-040).
-- No automatic grader reads prose. The ten M14 exact answers are checked; the rubric criteria are
-  self-marked.
+- The bank has twelve verified M13 and M14 items, not the 1,025-item target. It has no mechanics
+  items and no critical-error catalogue beyond the M13 and M14 exact-answer checks (OI-026,
+  OI-040).
+- No automatic grader reads prose. The twenty exact answers across M13 and M14 are checked; the
+  rubric criteria are self-marked.
 - Stored attempts keep the critical-error lines and part scores, not the typed exact answers.
 - No bilingual reason strings. The engine returns English reasons; the screen shows them under an
   English label and translates the status itself.
-- No reviewed assessment for M01 to M13 or M15 to M43, so only M14 can pass in the browser.
-- No human review or Spanish certification. The bank and assessment were reviewed by agents.
+- No reviewed assessment for M01 to M12 or M15 to M43, so only M13 and M14 can pass in the
+  browser.
+- No human review or Spanish certification. The bank and assessments were reviewed by agents.
 - No validation evidence that a bank reference solution runs or compiles, so R-J06 stays partial.
-  The `fixtures` fields are identifiers such as `M14-EVAL-TS2345`; no fixture is executable yet.
+  The `fixtures` fields are identifiers such as `M14-EVAL-TS2345` or `M13-CURRY-COUNT-81`; no
+  fixture is executable yet.

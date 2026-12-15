@@ -335,6 +335,341 @@
           ]
         }
       ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M13",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M13-PILOT",
+        "version": 1,
+        "count": 6,
+        "objectives": ["C-EXPONENTIALS", "C-CURRYING"],
+        "difficulties": [2, 3],
+        "codes": ["MA02"]
+      },
+      "parts": [
+        {
+          "id": "exp-counts",
+          "title": {
+            "en": "Exponential counts and evaluation",
+            "es": "Conteos exponenciales y evaluación"
+          },
+          "prompt": {
+            "en": "Let `A = {a, b}` and `B = {0, 1}`. Give all result pairs in `B^A` and the size `|B^A|`. Write `eval` for one function, state the exponential universal property for a map `g: C × A → B`, say what the equation means, and name one fact the compiler does not prove.",
+            "es": "Sean `A = {a, b}` y `B = {0, 1}`. Da todos los pares de resultados en `B^A` y el tamaño `|B^A|`. Escribe `eval` para una función, enuncia la propiedad universal exponencial para un mapa `g: C × A → B`, di qué significa la ecuación y nombra un hecho que el compilador no demuestra."
+          },
+          "bankItemIds": ["B-MA02-0007"],
+          "rubric": [
+            {
+              "id": "pairs",
+              "points": 5,
+              "text": {
+                "en": "Gives the correct count and lists all result pairs.",
+                "es": "Da el conteo correcto y enumera todos los pares de resultados."
+              }
+            },
+            {
+              "id": "eval",
+              "points": 5,
+              "text": {
+                "en": "Writes an eval function and shows how it applies a rule to an input.",
+                "es": "Escribe una función eval y muestra cómo aplica una regla a una entrada."
+              }
+            },
+            {
+              "id": "universal",
+              "points": 5,
+              "text": {
+                "en": "States the unique factor curry(g) and the universal-property equation.",
+                "es": "Enuncia el factor único curry(g) y la ecuación de la propiedad universal."
+              }
+            },
+            {
+              "id": "limit",
+              "points": 5,
+              "text": {
+                "en": "Explains that both paths agree for every input and names a fact the compiler does not prove.",
+                "es": "Explica que ambos caminos coinciden para cada entrada y nombra un hecho que el compilador no demuestra."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "exponential-count",
+              "prompt": {
+                "en": "For `A = {a, b}` and `B = {0, 1}`, give `|B^A|` as a number.",
+                "es": "Para `A = {a, b}` y `B = {0, 1}`, da `|B^A|` como número."
+              },
+              "answers": ["4", "four", "cuatro"]
+            },
+            {
+              "id": "eval-value",
+              "prompt": {
+                "en": "Let `f(a) = 0` and `f(b) = 1`. Give `eval(f, b)`.",
+                "es": "Sean `f(a) = 0` y `f(b) = 1`. Da `eval(f, b)`."
+              },
+              "answers": ["1"]
+            }
+          ]
+        },
+        {
+          "id": "payment-rule-types",
+          "title": {
+            "en": "Payment rules and types",
+            "es": "Reglas de pago y tipos"
+          },
+          "prompt": {
+            "en": "For `type PaymentRule = (participant: Participant) => number`, explain why `const wrong: PaymentRule = (participant) => participant.plan` fails and why `const returning: (threshold: number) => PaymentRule = (t) => (p) => p.age` compiles. Write `PaymentRule`, `RulePair`, `evalRule` and `constantRule`. When a type `A` has 3 values and a type `B` has 2, give `|B^A|`, state the universal property, and name a fact the compiler does not prove.",
+            "es": "Para `type PaymentRule = (participant: Participant) => number`, explica por qué falla `const wrong: PaymentRule = (participant) => participant.plan` y por qué compila `const returning: (threshold: number) => PaymentRule = (t) => (p) => p.age`. Escribe `PaymentRule`, `RulePair`, `evalRule` y `constantRule`. Cuando un tipo `A` tiene 3 valores y un tipo `B` tiene 2, da `|B^A|`, enuncia la propiedad universal y nombra un hecho que el compilador no demuestra."
+          },
+          "bankItemIds": ["B-MA02-0008", "B-MA02-0009"],
+          "rubric": [
+            {
+              "id": "wrong-line",
+              "points": 5,
+              "text": {
+                "en": "Explains that the rule returns a plan string where the declared rule type needs a number.",
+                "es": "Explica que la regla devuelve una cadena de plan donde el tipo de regla declarado necesita un número."
+              }
+            },
+            {
+              "id": "returning-line",
+              "points": 5,
+              "text": {
+                "en": "Explains why a function that returns a function fits the curried function type.",
+                "es": "Explica por qué una función que devuelve una función encaja con el tipo de función currificado."
+              }
+            },
+            {
+              "id": "typed-definitions",
+              "points": 5,
+              "text": {
+                "en": "Writes PaymentRule, RulePair, evalRule and constantRule with the requested types.",
+                "es": "Escribe PaymentRule, RulePair, evalRule y constantRule con los tipos pedidos."
+              }
+            },
+            {
+              "id": "count-and-property",
+              "points": 5,
+              "text": {
+                "en": "Gives the size of the function set from the counts of A and B, states the universal property and names a compiler limit.",
+                "es": "Da el tamaño del conjunto de funciones a partir de los conteos de A y B, enuncia la propiedad universal y nombra un límite del compilador."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "assignment-code",
+              "prompt": {
+                "en": "Give the TypeScript error code for `const wrong: PaymentRule = (participant) => participant.plan`.",
+                "es": "Da el código de error de TypeScript para `const wrong: PaymentRule = (participant) => participant.plan`."
+              },
+              "answers": ["TS2322"]
+            },
+            {
+              "id": "rule-count",
+              "prompt": {
+                "en": "When `A` has 3 values and `B` has 2, give `|B^A|` as a number.",
+                "es": "Cuando `A` tiene 3 valores y `B` tiene 2, da `|B^A|` como número."
+              },
+              "answers": ["8", "eight", "ocho"]
+            }
+          ]
+        },
+        {
+          "id": "curry-counts",
+          "title": {
+            "en": "Currying counts",
+            "es": "Conteos de currificación"
+          },
+          "prompt": {
+            "en": "Let `A = {basic, plus}`, `B = {1000, 2000}` and `C` have 3 values. Give `|C^(A × B)|` and `|(C^B)^A|`. State what `curry(g)` does for `g: A × B → C`, what `uncurry` does to `curry(g)`, and why the counts agree.",
+            "es": "Sean `A = {basic, plus}`, `B = {1000, 2000}` y `C` con 3 valores. Da `|C^(A × B)|` y `|(C^B)^A|`. Enuncia qué hace `curry(g)` para `g: A × B → C`, qué hace `uncurry` con `curry(g)` y por qué coinciden los conteos."
+          },
+          "bankItemIds": ["B-MA02-0010"],
+          "rubric": [
+            {
+              "id": "curry-action",
+              "points": 5,
+              "text": {
+                "en": "Says curry sends each plan to a function from salary to the result.",
+                "es": "Dice que curry envía cada plan a una función del salario al resultado."
+              }
+            },
+            {
+              "id": "uncurry-action",
+              "points": 5,
+              "text": {
+                "en": "Says uncurry sends the curried function back to the two-argument map.",
+                "es": "Dice que uncurry envía la función currificada de vuelta al mapa de dos argumentos."
+              }
+            },
+            {
+              "id": "product-count",
+              "points": 5,
+              "text": {
+                "en": "Computes the count of maps from plan and salary pairs to the result.",
+                "es": "Calcula el conteo de mapas desde pares de plan y salario hasta el resultado."
+              }
+            },
+            {
+              "id": "exponential-count",
+              "points": 5,
+              "text": {
+                "en": "Computes the count of functions from plans to functions from salaries to the result, and says the two types are in bijection.",
+                "es": "Calcula el conteo de funciones de planes a funciones de salarios al resultado y dice que los dos tipos están en biyección."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "curry-product-count",
+              "prompt": {
+                "en": "With `A = {basic, plus}`, `B = {1000, 2000}` and `C` of size 3, give `|C^(A × B)|`.",
+                "es": "Con `A = {basic, plus}`, `B = {1000, 2000}` y `C` de tamaño 3, da `|C^(A × B)|`."
+              },
+              "answers": ["81"]
+            },
+            {
+              "id": "curry-exponential-count",
+              "prompt": {
+                "en": "For the same A, B and C, give `|(C^B)^A|`.",
+                "es": "Para los mismos A, B y C, da `|(C^B)^A|`."
+              },
+              "answers": ["81"]
+            }
+          ]
+        },
+        {
+          "id": "curried-payment-rule",
+          "title": {
+            "en": "Curried payment rule",
+            "es": "Regla de pago currificada"
+          },
+          "prompt": {
+            "en": "The contribution rule is `contribution('basic', salary) = 5% of salary` and `contribution('plus', salary) = 8% of salary`. Explain why `const curried: (plan: Plan) => (salary: number) => number = (plan) => (salary) => contribution(plan, salary)` compiles and why the same line with `(salary: string)` fails. Say what the compiler checks and what it cannot prove about `uncurry(curry(contribution))`.",
+            "es": "La regla de contribución es `contribution('basic', salary) = 5% del salario` y `contribution('plus', salary) = 8% del salario`. Explica por qué compila `const curried: (plan: Plan) => (salary: number) => number = (plan) => (salary) => contribution(plan, salary)` y por qué falla la misma línea con `(salary: string)`. Di qué comprueba el compilador y qué no puede demostrar sobre `uncurry(curry(contribution))`."
+          },
+          "bankItemIds": ["B-MA02-0011"],
+          "rubric": [
+            {
+              "id": "curried-line",
+              "points": 5,
+              "text": {
+                "en": "Explains why the curried assignment with a number salary parameter compiles.",
+                "es": "Explica por qué compila la asignación currificada con un parámetro de salario numérico."
+              }
+            },
+            {
+              "id": "string-line",
+              "points": 5,
+              "text": {
+                "en": "Explains that a string parameter cannot be used where a number parameter is expected.",
+                "es": "Explica que un parámetro de cadena no se puede usar donde se espera un parámetro numérico."
+              }
+            },
+            {
+              "id": "compiler-checks",
+              "points": 5,
+              "text": {
+                "en": "Says the compiler checks parameter and return types at each call.",
+                "es": "Dice que el compilador comprueba los tipos de parámetro y de retorno en cada llamada."
+              }
+            },
+            {
+              "id": "roundtrip-limit",
+              "points": 5,
+              "text": {
+                "en": "Names the round-trip equality and says the compiler cannot prove it for every input.",
+                "es": "Nombra la igualdad de ida y vuelta y dice que el compilador no puede demostrarla para cada entrada."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "salary-code",
+              "prompt": {
+                "en": "Give the TypeScript error code for the same curried assignment with `(salary: string)`.",
+                "es": "Da el código de error de TypeScript para la misma asignación currificada con `(salary: string)`."
+              },
+              "answers": ["TS2345"]
+            },
+            {
+              "id": "roundtrip-plus",
+              "prompt": {
+                "en": "With the contribution rule above, give `uncurry(curry(contribution))('plus', 2000)`.",
+                "es": "Con la regla de contribución anterior, da `uncurry(curry(contribution))('plus', 2000)`."
+              },
+              "answers": ["160"]
+            }
+          ]
+        },
+        {
+          "id": "curry-uncurry",
+          "title": {
+            "en": "Curry, uncurry and round trips",
+            "es": "Curry, uncurry e idas y vueltas"
+          },
+          "prompt": {
+            "en": "Write generic `curry<A, B, C>` and `uncurry<A, B, C>`. Apply `curry` to the contribution rule (`basic` 5% of salary, `plus` 8% of salary) and evaluate the result for one plan and salary. State both round-trip equalities and one thing the compiler does not check.",
+            "es": "Escribe `curry<A, B, C>` y `uncurry<A, B, C>` genéricos. Aplica `curry` a la regla de contribución (`basic` 5% del salario, `plus` 8% del salario) y evalúa el resultado para un plan y un salario. Enuncia las dos igualdades de ida y vuelta y una cosa que el compilador no comprueba."
+          },
+          "bankItemIds": ["B-MA02-0012"],
+          "rubric": [
+            {
+              "id": "curry-code",
+              "points": 5,
+              "text": {
+                "en": "Writes a generic curry that returns nested functions calling the original two-argument rule.",
+                "es": "Escribe un curry genérico que devuelve funciones anidadas que llaman a la regla original de dos argumentos."
+              }
+            },
+            {
+              "id": "uncurry-code",
+              "points": 5,
+              "text": {
+                "en": "Writes a generic uncurry that calls the curried function in order.",
+                "es": "Escribe un uncurry genérico que llama a la función currificada en orden."
+              }
+            },
+            {
+              "id": "application-and-roundtrip",
+              "points": 5,
+              "text": {
+                "en": "Applies curry to the contribution rule, evaluates it for a plan and salary, and states both round-trip equalities.",
+                "es": "Aplica curry a la regla de contribución, la evalúa para un plan y un salario y enuncia ambas igualdades de ida y vuelta."
+              }
+            },
+            {
+              "id": "compiler-limit",
+              "points": 5,
+              "text": {
+                "en": "Names a property of functions the compiler does not prove.",
+                "es": "Nombra una propiedad de las funciones que el compilador no demuestra."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "basic-contribution",
+              "prompt": {
+                "en": "With the contribution rule above, give `curry(contribution)('basic')(2000)`.",
+                "es": "Con la regla de contribución anterior, da `curry(contribution)('basic')(2000)`."
+              },
+              "answers": ["100"]
+            },
+            {
+              "id": "plus-contribution",
+              "prompt": {
+                "en": "With the contribution rule above, give `curry(contribution)('plus')(2500)`.",
+                "es": "Con la regla de contribución anterior, da `curry(contribution)('plus')(2500)`."
+              },
+              "answers": ["200"]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

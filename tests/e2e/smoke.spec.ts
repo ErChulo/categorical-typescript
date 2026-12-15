@@ -496,6 +496,173 @@ test('the Excel track opens and leaves the core progress unchanged', async ({ pa
   expect(after).toBe(before);
 });
 
+test('the reviewed M13 assessment records a module pass end to end', async ({ page }) => {
+  // A locked module must not show the form or reveal reference answers.
+  await page.goto('/en/assessment/M13');
+  await expect(page.getByText('This module is locked. Pass M12 first.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Submit attempt' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
+
+  // M13 is reachable only after M12 passes, so seed that one prerequisite. Wait for the
+  // dashboard's first save, or that save can overwrite the seed and lock M13 again.
+  await page.goto('/en/dashboard');
+  await expect.poll(async () => readStoredProgress(page)).not.toBeNull();
+  await page.evaluate(async (now) => {
+    const record = {
+      schemaVersion: 3,
+      courseRevision: '2026.1',
+      language: 'en',
+      theme: 'light',
+      modules: { M12: { lessonsCompleted: [], passedAt: now, attempts: [] } },
+      activeRunId: null,
+      runs: [],
+      chapterCycles: [],
+      runAttempts: [],
+      capstones: {},
+      createdAt: now,
+      updatedAt: now,
+    };
+    await new Promise<void>((resolve, reject) => {
+      const open = indexedDB.open('categorical-typescript', 3);
+      open.onupgradeneeded = () => {
+        for (const store of ['progress', 'workbench', 'code']) {
+          if (!open.result.objectStoreNames.contains(store)) open.result.createObjectStore(store);
+        }
+      };
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const db = open.result;
+        const transaction = db.transaction('progress', 'readwrite');
+        transaction.objectStore('progress').put(JSON.stringify(record), 'ct.progress.v1');
+        transaction.oncomplete = () => { db.close(); resolve(); };
+        transaction.onerror = () => reject(transaction.error);
+      };
+    });
+  }, NOW);
+  const seeded = JSON.parse((await readStoredProgress(page)) ?? '{}') as {
+    modules: { M12: { passedAt: string | null } };
+  };
+  expect(seeded.modules.M12.passedAt).toBe(NOW);
+
+  await page.goto('/en/chapter/M13');
+  await expect(page.getByRole('heading', { level: 1, name: /M13 Exponential objects/ })).toBeVisible();
+  await expect(page.locator('.banner-warn')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
+  await expect(page.getByRole('button', { name: 'Mark lesson complete' })).toHaveCount(1);
+
+  const fillAttempt = async (facts: readonly string[]): Promise<void> => {
+    const evidence = page.locator('ol.assessment-parts textarea');
+    for (let index = 0; index < await evidence.count(); index += 1) {
+      await evidence.nth(index).fill('The exponential object and the curried rule, in both directions.');
+    }
+    const criteria = page.locator('.rubric-check input');
+    for (let index = 0; index < await criteria.count(); index += 1) {
+      await criteria.nth(index).check();
+    }
+    const factInputs = page.locator('.fact-check-input');
+    expect(await factInputs.count()).toBe(facts.length);
+    for (let index = 0; index < facts.length; index += 1) {
+      await factInputs.nth(index).fill(facts[index] ?? '');
+    }
+  };
+
+  await page.goto('/en/assessment/M13');
+  await expect(page.getByText('This is an agent-reviewed assessment (M13).')).toBeVisible();
+  await expect(page.locator('ol.assessment-parts > li')).toHaveCount(5);
+  await expect(page.locator('.rubric-check input')).toHaveCount(20);
+  await expect(page.locator('.fact-check-input')).toHaveCount(10);
+  await expect(page.getByRole('group', { name: 'Exact answers' })).toHaveCount(5);
+  await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
+
+  // Every rubric box checked is not enough: a wrong or blank exact answer is a critical error.
+  await fillAttempt(['0', '', '', '', '', '', '', '', '', '']);
+  await expect(page.getByText('This part scores 20 of 20.')).toHaveCount(5);
+  await page.getByRole('button', { name: 'Submit attempt' }).click();
+  await expect(page.locator('.attempt-result')).toContainText('Critical error');
+  await expect(page.locator('.attempt-result')).toContainText('Score: 100 of 100.');
+  await expect(page.locator('.attempt-result')).toContainText(
+    'Part exp-counts, check exponential-count: wrong answer.',
+  );
+  await expect(page.locator('.attempt-result')).toContainText(
+    'Part exp-counts, check eval-value: no answer.',
+  );
+  await expect(page.getByText(/The attempt passed, but the module is not passed yet/)).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Reference answers' })).toBeVisible();
+  await expect.poll(async () => {
+    const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as {
+      modules: {
+        M13: { passedAt: string | null; attempts: readonly { passed: boolean; status: string }[] };
+      };
+    };
+    return [
+      stored.modules.M13.passedAt,
+      stored.modules.M13.attempts.length,
+      stored.modules.M13.attempts[0]?.status,
+      stored.modules.M13.attempts[0]?.passed,
+    ];
+  }).toEqual([null, 1, 'CRITICAL_ERROR', false]);
+
+  // The retry with the exact answers passes, pending the last lesson.
+  await page.waitForTimeout(1100);
+  await fillAttempt([
+    '4',
+    '1',
+    'TS2322',
+    '8',
+    '81',
+    '81',
+    'TS2345',
+    '160',
+    '100',
+    '200',
+  ]);
+  await expect(page.getByText('This part scores 20 of 20.')).toHaveCount(5);
+  await page.getByRole('button', { name: 'Submit attempt' }).click();
+  await expect(page.getByText(/The attempt passed, but the module is not passed yet/)).toBeVisible();
+  await expect.poll(async () => {
+    const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as {
+      modules: { M13: { passedAt: string | null; attempts: readonly unknown[] } };
+    };
+    return [stored.modules.M13.passedAt, stored.modules.M13.attempts.length];
+  }).toEqual([null, 2]);
+
+  // The pass must reconcile when the last lesson arrives, not strand the learner.
+  await page.goto('/en/chapter/M13');
+  await page.getByRole('button', { name: 'Mark lesson complete' }).click();
+  await expect(page.locator('.lesson-actions')).toContainText(['Lesson complete', 'Lesson complete']);
+  await expect.poll(async () => {
+    const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as {
+      modules: { M13: { passedAt: string | null } };
+    };
+    return stored.modules.M13.passedAt;
+  }).not.toBeNull();
+
+  await page.goto('/en/assessment/M13');
+  await expect(page.getByText('Module M13 is passed. The next module is available.')).toBeVisible();
+  await expect(page.locator('.reference-answer')).toHaveCount(5);
+  await expect(page.locator('.attempt-list')).toContainText('100');
+
+  const stored = await readStoredProgress(page);
+  expect(stored).not.toBeNull();
+  const record = JSON.parse(stored ?? '{}') as {
+    modules: {
+      M13: { passedAt: string | null; attempts: readonly { passed: boolean; status: string }[] };
+    };
+  };
+  expect(record.modules.M13.passedAt).not.toBeNull();
+  expect(record.modules.M13.attempts).toHaveLength(2);
+  expect(record.modules.M13.attempts.map((attempt) => attempt.status)).toEqual([
+    'CRITICAL_ERROR',
+    'PASSED',
+  ]);
+  expect(record.modules.M13.attempts.map((attempt) => attempt.passed)).toEqual([false, true]);
+
+  // Passing M13 must unlock the M14 assessment.
+  await page.goto('/en/assessment/M14');
+  await expect(page.getByText('This module is locked. Pass M13 first.')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
+});
+
 test('the reviewed M14 assessment records a module pass end to end', async ({ page }) => {
   // A locked module must not show the form or reveal reference answers.
   await page.goto('/en/assessment/M14');
@@ -567,7 +734,7 @@ test('the reviewed M14 assessment records a module pass end to end', async ({ pa
   };
 
   await page.goto('/en/assessment/M14');
-  await expect(page.getByText('This is the agent-reviewed M14 assessment pilot.')).toBeVisible();
+  await expect(page.getByText('This is an agent-reviewed assessment (M14).')).toBeVisible();
   await expect(page.locator('ol.assessment-parts > li')).toHaveCount(5);
   await expect(page.locator('.rubric-check input')).toHaveCount(20);
   await expect(page.locator('.fact-check-input')).toHaveCount(10);

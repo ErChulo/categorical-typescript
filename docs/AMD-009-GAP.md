@@ -4,14 +4,14 @@ Baseline: AMD-009 revision 1.0, gate G29. This file records what exists, what is
 blocks each subgate. It claims no pass. The gate rows live in `docs/ACCEPTANCE-GATES.md`, and the
 requirements are R-Q01 to R-Q21 in `docs/REQUIREMENTS.md`.
 
-Inspected on 2026-12-11 at commit `f69411a`, with these changes in the working tree.
+Inspected on 2026-12-15 at commit `e4c3173`, with these changes in the working tree.
 
 ## Summary
 
-- The tree has 22 authored lessons, a small practice set, one checked exercise and a six-item
-  M14 pilot in the exercise bank.
+- The tree has 22 authored lessons, a small practice set, one checked exercise and a twelve-item
+  M13 and M14 pilot in the exercise bank.
 - `exerciseBank.ts` defines the bank item schema, validator, counting report and target gaps.
-  The bank holds six verified M14 items with stable ids `B-MA02-0001` to `0006`.
+  The bank holds twelve verified M13 and M14 items with stable ids `B-MA02-0001` to `0012`.
 - The lesson schema holds practice items and one exercise per lesson. It still has no primary group,
   difficulty level, reference solution, fixture set or review status; those live in the bank schema.
 - The assessment screen grades practice attempts and keeps attempt history with a three-attempt
@@ -20,21 +20,21 @@ Inspected on 2026-12-11 at commit `f69411a`, with these changes in the working t
   outcomes and executable MA06/MA07 artifacts are blocked (OI-006, OI-035, ADR 0014).
 - The bank report checks duplicates, group minima, domain minima and the L1–L6 floors. Code and
   near-duplicate adjudication, a coverage matrix and a manual review register are still missing.
-- 0 of 21 subgates are met. 8 are `PARTIAL`: G29.02 (group minima checked; 6 MA02 items), G29.03
-  (reviewed concepts have practice; most do not), G29.04 (bank schema, validator and report; 6 MA02
+- 0 of 21 subgates are met. 8 are `PARTIAL`: G29.02 (group minima checked; 12 MA02 items), G29.03
+  (reviewed concepts have practice; most do not), G29.04 (bank schema, validator and report; 12 MA02
   items), G29.15 (grading accepts listed alternatives), G29.16 (attempt history and the attempt
   limit), G29.17 (module-level prerequisite tests), G29.18 (both dictionaries, both shell lessons
-  and six bilingual M14 items) and G29.19 (progress export/import and the offline build).
+  and twelve bilingual M13 and M14 items) and G29.19 (progress export/import and the offline build).
 
 ## Subgate by subgate
 
 | Subgate | Exists | Missing | Next step or blocker |
 |---|---|---|---|
-| G29.01 | Six verified M14 items, a small practice set and one checked exercise per lesson | 1,019 more verified exercises, 580 mechanics and 439 mathematical or applied | Bank schema, then authoring waves |
-| G29.02 | `npm run report:bank` checks all 27 group minima against verified counts; MA02 has 6 of 80 | Items in every group | Authoring waves |
+| G29.01 | Twelve verified M13 and M14 items, a small practice set and one checked exercise per lesson | 1,013 more verified exercises, 580 mechanics and 433 mathematical or applied | Bank schema, then authoring waves |
+| G29.02 | `npm run report:bank` checks all 27 group minima against verified counts; MA02 has 12 of 80 | Items in every group | Authoring waves |
 | G29.03 | 11 reviewed concepts name assessed items; the registry covers 43 modules | Practice for the 80 planned concepts, and level coverage for major constructions | Authoring waves |
-| G29.04 | `exerciseBank.ts` item schema, validator and `npm run report:bank`; six verified M14 items with group, level, domain and concept metadata | Items in every group | Authoring waves |
-| G29.05 | `docs/EXERCISE-BANK-REPORT.md` shows six items: L2 has 2 and L3 has 4. The L1 floor and the applied L5–L6 floor fail | Verified items across L1–L6 | Authoring waves |
+| G29.04 | `exerciseBank.ts` item schema, validator and `npm run report:bank`; twelve verified M13 and M14 items with group, level, domain and concept metadata | Items in every group | Authoring waves |
+| G29.05 | `docs/EXERCISE-BANK-REPORT.md` shows twelve items: L2 has 4 and L3 has 8. The L1 floor and the applied L5–L6 floor fail | Verified items across L1–L6 | Authoring waves |
 | G29.06 | Duplicate id and normalised duplicate prompt checks, with tests | Code and near-duplicate detection, and manual adjudication | Duplicate register and tooling |
 | G29.07 | Nothing | Official-source derivation and pinned-compiler evidence for mechanics | Provenance records, then fixtures |
 | G29.08 | Nothing | Imperative, functional and advanced practice, with compile and runtime split | Mechanics authoring |
@@ -43,11 +43,11 @@ Inspected on 2026-12-11 at commit `f69411a`, with these changes in the working t
 | G29.11 | Nothing | Foundational exercises with reference solutions | Authoring in M11, M12 and M16 |
 | G29.12 | Nothing | Dimensional exercises with counterexamples and conventions | Authoring after AMD-008 content |
 | G29.13 | Nothing | Exercises on the five relations | Authoring in M06, M10 and M14 |
-| G29.14 | The six M14 items have bilingual reference solutions and fixture identifiers; no fixture is executable and no item check runs | Item checks that execute the solutions, expected failures and numeric fixtures | Authoring waves, then executable fixtures |
-| G29.15 | The exercise check accepts listed alternatives; the M14 assessment uses a checked five-point rubric per criterion and 10 engine-checked exact answers, and a blank or wrong answer is a critical error; prose stays self-marked | Alternative-solution grading for prose and an indeterminate result | Grading extension |
+| G29.14 | The twelve M13 and M14 items have bilingual reference solutions and fixture identifiers; no fixture is executable and no item check runs | Item checks that execute the solutions, expected failures and numeric fixtures | Authoring waves, then executable fixtures |
+| G29.15 | The exercise check accepts listed alternatives; the M13 and M14 assessments each use a checked five-point rubric per criterion and 10 engine-checked exact answers, and a blank or wrong answer is a critical error; prose stays self-marked | Alternative-solution grading for prose and an indeterminate result | Grading extension |
 | G29.16 | Attempt history and a three-attempt limit | Bank practice, hints and review scheduling | Practice interface |
 | G29.17 | Module-level prerequisite tests | A check that every exercise uses only introduced concepts | Registry links to exercises |
-| G29.18 | Both dictionaries, both shell lessons and six bilingual M14 bank items | Bilingual grading reasons and bilingual items in every group | Authoring, checked per exercise |
+| G29.18 | Both dictionaries, both shell lessons and twelve bilingual M13 and M14 bank items | Bilingual grading reasons and bilingual items in every group | Authoring, checked per exercise |
 | G29.19 | Progress export/import and the offline build | Project persistence and execution in the restricted environments | Blocked by OI-006 and OI-035 |
 | G29.20 | Nothing | The manual audit and the duplicate register | Editorial pass after the bank exists |
 | G29.21 | The four checks pass | Passing results for G01–G28 | Grows with each later phase |
@@ -56,10 +56,10 @@ Inspected on 2026-12-11 at commit `f69411a`, with these changes in the working t
 
 1. Define the exercise bank schema and its validator: ids, group, level, domain, concepts,
    prerequisites, provenance, rubric, solution, fixtures and review status. **Done; the bank has
-   six M14 items.**
+   twelve M13 and M14 items.**
 2. Inventory the existing practice items and the checked exercise. Count them only after they meet
-   the schema and the source rules. **The six M14 practice items are inventoried; the other
-   authored lessons are not.**
+   the schema and the source rules. **The twelve M13 and M14 practice items are inventoried; the
+   other authored lessons are not.**
 3. Add the concept registry (AMD-007), so every exercise can name its concepts. **Done for all 43
    modules.**
 4. Author a pilot band per group, then the full minima in prerequisite order.

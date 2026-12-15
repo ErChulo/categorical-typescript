@@ -16,7 +16,7 @@ tests.
 | Storage adapter | `apps/web/src/storage/progressStore.test.ts` | IndexedDB round trip, one-time `localStorage` migration, fallback to `localStorage`, fallback to memory, downgrade when IndexedDB will not open, corrupted record rejected and kept, mirror for the pre-React readers, a refused save over the import limit, clear, write order |
 | Content schema | `packages/course-core/src/content.test.ts` | version 5 accepted, version 4 migrated, version 2 migrated, an unknown version rejected, missing Spanish rejected, unknown key rejected, the sixteen IC elements enforced, concept ids checked, authored mismatch and missing content reported |
 | Exercise bank | `packages/course-core/src/exerciseBank.test.ts` | schema groups and codes, the non-empty fixture-id rule, required rubric, duplicate id and prompt, unknown lesson, concept and variant, counting and target gaps |
-| Assessment pilot | `packages/course-core/src/assessment.ts`, `apps/web/src/content/content.test.ts` | five reviewed parts, four five-point criteria per part, the six bank items used once, schema rejection, and a full checklist score of 100 |
+| Reviewed assessments | `packages/course-core/src/assessment.ts`, `apps/web/src/content/content.test.ts` | two reviewed assessments (M13 and M14), five parts each, four five-point criteria per part, six bank items per module used once, schema rejection, exact-answer checks and a full checklist score of 100 |
 | Content files | `apps/web/src/content/content.test.ts` | every file parses, the set agrees with the curriculum, a broken file maps to its file and field, module 01 lessons 1.1 and 1.2 load |
 | Seeded randomness | `packages/course-core/src/random.test.ts` | fixed xorshift32 vectors, the zero-seed replacement, stable seed hashing and a bounded float |
 | Exercise selection | `packages/course-core/src/selector.test.ts` | blueprint rules, verified/concept/difficulty/code filters, duplicate ids, objective coverage, no repeat, the three novelty tiers (unseen, unattempted variant, least recently seen), same inputs give the same set, and each explicit failure |
@@ -45,19 +45,19 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs 36 Chromium tests. `tests/e2e/responsive.spec.ts` holds the 15-size
+`npm run test:e2e` runs 37 Chromium tests. `tests/e2e/responsive.spec.ts` holds the 15-size
 viewport matrix (ten routes at each size), the language and theme check at three widths, the
 orientation check, the panel-control check and the panel-resize check. The panel test also checks
 that Tab and Shift+Tab stay in focus mode, both wrap edges, and the restored focus after Escape.
 The resize test drags the separator, reloads to read the saved split, checks both 288 px limits by
-keyboard and pointer, and checks that the handle is hidden at 390 px. `tests/e2e/smoke.spec.ts` holds seventeen smoke tests: the dashboard and
+keyboard and pointer, and checks that the handle is hidden at 390 px. `tests/e2e/smoke.spec.ts` holds eighteen smoke tests: the dashboard and
 its seven routes, both module 01 lessons and the references of lesson 1.1, a failed exercise
 check, the documented answer, the language switch with a kept draft, an export/import round trip,
 the composition preview with its steps and reduced-motion controls, a check that the preview
 writes nothing to local storage, session storage or IndexedDB, the bilingual M09.L2 preview with
 its quantifier boundary, the bilingual M10.L2 preview with its expected readonly failure, the bilingual M11.L2 preview with its coproduct and exhaustiveness checks, the bilingual M12.L2
-preview with its never, void and unit classification, the bilingual M13.L2 preview with its curry and uncurry round trips, the bilingual M14.L2 preview with its eight identity tests and expected TS2322, the optional Excel route with the core count unchanged, a seeded M14 path that checks the locked page, completes one lesson, checks all 20 rubric criteria and submits a 100/100 attempt with a wrong and a blank exact answer to get `CRITICAL_ERROR`, retries with the ten exact answers to get a pending pass, completes the last lesson and reads the reconciled `passedAt`, and the
-wide-workspace and phone-width layout measurements. Seventeen plus 19 gives 36. On 2026-12-14 the 34-test suite passed here (34 passed, 1.6m), including the M13.L2 preview test and the 80-card source count, with the temporary Chromium library extraction. The M14.L2 preview test raised the file to 35 tests and the source count to 82 cards. On 2026-12-15 all 35 passed here (35 passed, 1.7m) with a temporary Chromium library and font extraction, including the M14.L2 preview and the 82-card count; no assertion changed. The M14 assessment test raises the suite to 36; on 2026-12-15 all 36 passed here (36 passed, 1.1m) with the temporary Chromium library and font extraction, including the exact-answer critical error, the retry pass and the reconciled `passedAt`. CI installs the system libraries and runs all 36. The `browser` job in
+preview with its never, void and unit classification, the bilingual M13.L2 preview with its curry and uncurry round trips, the bilingual M14.L2 preview with its eight identity tests and expected TS2322, the optional Excel route with the core count unchanged, a seeded M13 path that checks the locked page, completes one lesson, checks all 20 rubric criteria and submits a 100/100 attempt with a wrong and a blank exact answer to get `CRITICAL_ERROR`, retries with the ten exact answers to get a pending pass, completes the last lesson, reads the reconciled `passedAt` and confirms M13 unlocks M14, a seeded M14 path that checks the locked page, completes one lesson, checks all 20 rubric criteria and submits a 100/100 attempt with a wrong and a blank exact answer to get `CRITICAL_ERROR`, retries with the ten exact answers to get a pending pass, completes the last lesson and reads the reconciled `passedAt`, and the
+wide-workspace and phone-width layout measurements. Eighteen plus 19 gives 37. On 2026-12-14 the 34-test suite passed here (34 passed, 1.6m), including the M13.L2 preview test and the 80-card source count, with the temporary Chromium library extraction. The M14.L2 preview test raised the file to 35 tests and the source count to 82 cards. On 2026-12-15 all 35 passed here (35 passed, 1.7m) with a temporary Chromium library and font extraction, including the M14.L2 preview and the 82-card count; no assertion changed. The M14 assessment test raises the suite to 36; on 2026-12-15 all 36 passed here (36 passed, 1.1m) with the temporary Chromium library and font extraction, including the exact-answer critical error, the retry pass and the reconciled `passedAt`. The M13 assessment test raises the suite to 37; on 2026-12-15 all 37 passed here (37 passed, 1.7m) with the temporary Chromium library and font extraction, including the M13 and M14 exact-answer critical errors, retry passes, reconciled `passedAt` values and the M13 unlock of M14. CI installs the system libraries and runs all 37. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system
@@ -70,8 +70,9 @@ predate the M09 test. The layout evidence is in `docs/RESPONSIVE-LAYOUT-AUDIT.md
 
 `npm run report:bank` writes `docs/EXERCISE-BANK-REPORT.md` from
 `apps/web/src/content/exercise-bank.json`. It counts verified items toward targets, reports draft and
-blocked items separately, and names every group and domain gap. The six verified M14 items put 2 at
-L2 and 4 at L3; the L1 and applied L5–L6 floors still fail, so the report shows 6 of 1,025.
+blocked items separately, and names every group and domain gap. The twelve verified M13 and M14
+items put 4 at L2 and 8 at L3; the L1 and applied L5–L6 floors still fail, so the report shows 12
+of 1,025.
 
 `npm run check:editorial` validates `docs/editorial-inventory.json` against the lesson files and
 fails when a lesson has no row, a row is malformed, or a reviewed row has no evidence. It runs inside

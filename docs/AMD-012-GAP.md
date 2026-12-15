@@ -4,7 +4,7 @@ Baseline: AMD-012 revision 1.0, gate G32. This file records what exists, what is
 blocks each subgate. It claims no pass. The gate rows live in `docs/ACCEPTANCE-GATES.md`, and the
 requirements are R-T01 to R-T21 in `docs/REQUIREMENTS.md`.
 
-Inspected on 2026-12-11, with this change in the working tree.
+Inspected on 2026-12-15 at commit `e4c3173`, with these changes in the working tree.
 
 ## Summary
 
@@ -20,14 +20,14 @@ Inspected on 2026-12-11, with this change in the working tree.
   the six required capstones passed, no unresolved critical error. The Excel track is not read.
 - Progress schema 3 adds course runs, the active run, archived runs and capstone passes, with a
   migration from version 2.
-- The bank holds six verified M14 items. The reviewed M14 page grades them directly, and
-  `markModulePassed` is called after a passed attempt; a seeded E2E path passes M14. The selector
-  has no real assignment yet, and no capstone can pass in the browser.
+- The bank holds twelve verified M13 and M14 items. The reviewed M13 and M14 pages grade them
+  directly, and `markModulePassed` is called after a passed attempt; seeded E2E paths pass M13 and
+  M14. The selector has no real assignment yet, and no capstone can pass in the browser.
 - No learner interface uses the selector. There is no run history, no assignment persistence in the
-  browser, no attempt ID in the grading flow, no reset or restart action and no end-to-end test.
+  browser, no attempt ID in the grading flow, and no reset or restart action; the two browser paths
+  cover assessment retry and module pass only.
 - Subgate status: no `PASS`. G32.02, G32.04, G32.05, G32.06, G32.08, G32.09, G32.16, G32.18,
-  G32.19 and G32.21 are `PARTIAL`; G32.07 and G32.20 are `NOT VERIFIED`; the rest are
-  `NOT STARTED`.
+  G32.19, G32.20 and G32.21 are `PARTIAL`; G32.07 is `NOT VERIFIED`; the rest are `NOT STARTED`.
 
 ## Subgate by subgate
 
@@ -37,7 +37,7 @@ Inspected on 2026-12-11, with this change in the working tree.
 | G32.02 | `random.ts` with documented constants and test vectors; `selector.test.ts` proves identical input gives identical output | A check across Node and the browser runtime | Add the browser side when the selector reaches the page |
 | G32.03 | The progress record survives reload | Any stored assignment, so there is nothing to restore | Persist assignments with the run |
 | G32.04 | Eligibility filter: verified status, prerequisites against mastery, difficulty strata and objective coverage | Domain, environment and language fields in the bank item schema | Extend the bank schema, then the filter |
-| G32.05 | Blueprint check covers count, the permitted difficulty levels, objective coverage and no repeat, with tests; it has no per-stratum minimum | A selector assignment in `AssessmentPage`; the M14 page uses its reviewed parts directly, and the bank has six items | Wire the selector to reviewed blueprints, then author with the bank |
+| G32.05 | Blueprint check covers count, the permitted difficulty levels, objective coverage and no repeat, with tests; it has no per-stratum minimum | A selector assignment in `AssessmentPage`; the M13 and M14 pages use their reviewed parts directly, and the bank has twelve items | Wire the selector to reviewed blueprints, then author with the bank |
 | G32.06 | Bank validator and `check:bank` unchanged; the selector skips every non-verified item | Authored items; a seeded instance counter that shows inflation is impossible | Author the bank (OI-026), then add the counter test |
 | G32.07 | None | Templates, parameter sets, oracles, boundary cases and validation evidence | Author templates under AMD-009 |
 | G32.08 | Full novelty order with tests: unseen, then an unattempted variant of an attempted family, then least recently seen; no repeat inside one assignment | Run records for the seen and attempted lists: the selector takes both as inputs, and nothing in the app writes them | Persist exposure and attempted ids with the run |
@@ -52,5 +52,5 @@ Inspected on 2026-12-11, with this change in the working tree.
 | G32.17 | None | Authored variants and an editorial equivalence review | Author and review (OI-026) |
 | G32.18 | The offline single-file build exists and needs no network | The lifecycle to test offline | Test after the actions exist |
 | G32.19 | The Excel track stays outside `COURSE_MODULES`; `completion.ts` does not read it and a test covers that | An end-to-end assertion on core totals | Add with the completion work |
-| G32.20 | None | The representative course path, retry, resume, reset and restart in a browser test | Blocked by content and by the missing actions |
+| G32.20 | Two seeded browser tests pass M13 and M14: each checks the locked page, completes one lesson, checks all 20 rubric criteria, submits a 100/100 attempt with wrong and blank exact answers for `CRITICAL_ERROR`, retries with ten exact answers for a pending pass, completes the last lesson and reads the reconciled `passedAt`; the M13 pass unlocks M14 | Resume, reset, restart, selector assignments and full curriculum coverage | Add assignment persistence and the missing run actions |
 | G32.21 | `npm run typecheck`, `npm test`, `npm run validate:content` and `npm run build` pass | The existing gates are not all passing | Continue the gate work |

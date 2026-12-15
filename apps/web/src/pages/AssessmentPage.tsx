@@ -22,7 +22,7 @@ import { useProgress } from '../state/ProgressContext.tsx';
 import { PassingPolicy } from '../components/PassingPolicy.tsx';
 import { getAssessment, getBankItem } from '../content/index.ts';
 
-/** The fallback self-marked assessment. M14 replaces it with a bank-backed rubric. */
+/** The fallback self-marked assessment. Reviewed modules replace it with a bank-backed rubric. */
 const PARTS = ['explain', 'inputs', 'steps', 'check', 'failure'] as const;
 const MARKS = [0, 10, 20] as const;
 
@@ -154,7 +154,7 @@ export function AssessmentPage() {
 
       <p className="banner" role="note">
         {assessment?.status === 'reviewed'
-          ? t('assessment.reviewedNotice')
+          ? t('assessment.reviewedNotice', { module: module.id })
           : t('assessment.draftNotice')}
       </p>
 
@@ -266,7 +266,7 @@ export function AssessmentPage() {
 
       {state === 'PASSED' ? (
         <p className="banner" role="status">
-          {assessment === undefined ? t('assessment.practicePass') : t('assessment.modulePassed')}
+          {assessment === undefined ? t('assessment.practicePass') : t('assessment.modulePassed', { module: module.id })}
         </p>
       ) : state === 'LOCKED' ? null : summary.passed ? (
         <p className="banner" role="status">

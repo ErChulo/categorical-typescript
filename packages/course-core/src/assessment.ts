@@ -1,5 +1,5 @@
 /**
- * One reviewed assessment definition for the M14 pilot (AMD-009, AMD-012, R-J14).
+ * Reviewed assessment definitions for the M13 and M14 assessments (AMD-009, AMD-012, R-J14).
  *
  * An assessment has five parts. Each part names one or more verified bank items, a rubric whose
  * points add up to 20 and short exact-answer checks for deterministic facts. The bank item holds
@@ -66,7 +66,7 @@ const partSchema = z
 const definitionSchema = z
   .object({
     version: z.literal(ASSESSMENT_SCHEMA_VERSION),
-    moduleId: z.string().regex(/^M\d{2}$/, 'Module id must look like M14.'),
+    moduleId: z.string().regex(/^M\d{2}$/, 'Module id must have the form MNN.'),
     status: z.enum(['draft', 'reviewed', 'blocked']),
     blueprint: blueprintSchema,
     parts: z.array(partSchema).length(ASSESSMENT_PARTS_COUNT),

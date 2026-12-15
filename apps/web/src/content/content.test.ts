@@ -178,17 +178,21 @@ describe('concept registry', () => {
 });
 
 describe('exercise bank file', () => {
-  it('parses six verified M14 items, not the targets', () => {
+  it('parses twelve verified M13 and M14 items, not the targets', () => {
     const parsed = parseExerciseBank(bankJson);
     expect(parsed.ok ? [] : parsed.errors).toEqual([]);
     if (!parsed.ok) throw new Error('the bank must parse');
     const report = evaluateExerciseBank(parsed.items);
-    expect(report.counts.total).toBe(6);
-    expect(report.counts.other).toBe(6);
+    expect(report.counts.total).toBe(12);
+    expect(report.counts.other).toBe(12);
     expect(report.counts.draft).toBe(0);
     expect(report.met.total).toBe(false);
     expect(parsed.items.every((item) => item.provenance.reviewStatus === 'verified')).toBe(true);
     expect(parsed.items.every((item) => item.rubric.en !== '' && item.solution.es !== '')).toBe(true);
+    expect([...new Set(parsed.items.map((item) => item.lessonId.slice(0, 3)))].sort()).toEqual([
+      'M13',
+      'M14',
+    ]);
   });
 });
 
@@ -208,7 +212,7 @@ describe('M14 assessment pilot', () => {
   };
 
   it('has five parts, twenty criteria and all six bank items', () => {
-    expect(ASSESSMENTS.size).toBe(1);
+    expect(ASSESSMENTS.size).toBe(2);
     expect(assessment?.status).toBe('reviewed');
     expect(assessment?.parts).toHaveLength(5);
     expect(assessment?.parts.flatMap((part) => part.rubric)).toHaveLength(20);
@@ -216,7 +220,7 @@ describe('M14 assessment pilot', () => {
     expect(assessment?.parts.every((part) => part.checks.length === 2)).toBe(true);
     expect(new Set(assessment?.parts.flatMap((part) => part.bankItemIds)).size).toBe(6);
     expect(assessment?.blueprint.count).toBe(6);
-    expect(BANK_ITEMS.size).toBe(6);
+    expect(BANK_ITEMS.size).toBe(12);
   });
 
   it('validates against the curriculum, concepts and bank', () => {
@@ -365,6 +369,118 @@ describe('M14 assessment pilot', () => {
       hintsUsed: 0,
       scores,
       criticalErrors: factCheckErrors(assessment.parts, { ...exactAnswers, 'first-count': '0' }),
+    });
+    expect(result.ok && result.attempt.score).toBe(100);
+    expect(result.ok && result.attempt.status).toBe('CRITICAL_ERROR');
+    expect(result.ok && result.attempt.passed).toBe(false);
+  });
+});
+
+describe('M13 reviewed assessment', () => {
+  const assessment = getAssessment('M13');
+  const exactAnswers: Readonly<Record<string, string>> = {
+    'exponential-count': '4',
+    'eval-value': '1',
+    'assignment-code': 'TS2322',
+    'rule-count': '8',
+    'curry-product-count': '81',
+    'curry-exponential-count': '81',
+    'salary-code': 'TS2345',
+    'roundtrip-plus': '160',
+    'basic-contribution': '100',
+    'plus-contribution': '200',
+  };
+
+  it('has five parts, twenty criteria and all six M13 bank items', () => {
+    expect(assessment?.status).toBe('reviewed');
+    expect(assessment?.parts).toHaveLength(5);
+    expect(assessment?.parts.flatMap((part) => part.rubric)).toHaveLength(20);
+    expect(assessment?.parts.flatMap((part) => part.checks)).toHaveLength(10);
+    expect(assessment?.parts.every((part) => part.checks.length === 2)).toBe(true);
+    expect(
+      [...new Set(assessment?.parts.flatMap((part) => part.bankItemIds))].sort(),
+    ).toEqual([
+      'B-MA02-0007',
+      'B-MA02-0008',
+      'B-MA02-0009',
+      'B-MA02-0010',
+      'B-MA02-0011',
+      'B-MA02-0012',
+    ]);
+    expect(assessment?.blueprint.count).toBe(6);
+    expect(assessment?.blueprint.objectives).toEqual(['C-EXPONENTIALS', 'C-CURRYING']);
+  });
+
+  it('scores every checked criterion at 100 and a missed criterion below the pass mark', () => {
+    if (assessment === undefined) throw new Error('the M13 assessment must exist');
+    const all = Object.fromEntries(
+      assessment.parts.map((part) => [part.id, part.rubric.map((criterion) => criterion.id)]),
+    );
+    expect(assessmentScore(assessment.parts, all)).toBe(100);
+
+    const missed = Object.fromEntries(
+      assessment.parts.map((part) => [
+        part.id,
+        part.rubric.slice(0, 3).map((criterion) => criterion.id),
+      ]),
+    );
+    expect(assessmentScore(assessment.parts, missed)).toBe(75);
+  });
+
+  it('does not print a part exact answer in that part rubric before an attempt', () => {
+    if (assessment === undefined) throw new Error('the M13 assessment must exist');
+    const leaks = assessment.parts.flatMap((part) => {
+      const answers = part.checks.flatMap((check) => check.answers.map(normalizeFactAnswer));
+      const texts = part.rubric
+        .flatMap((criterion) => [criterion.text.en, criterion.text.es])
+        .map(normalizeFactAnswer);
+      return answers
+        .filter((answer) => texts.some((text) => text.includes(answer)))
+        .map((answer) => `${part.id}: ${answer}`);
+    });
+    expect(leaks).toEqual([]);
+  });
+
+  it('pins ten exact answers to the deterministic facts', () => {
+    if (assessment === undefined) throw new Error('the M13 assessment must exist');
+    expect(factCheckErrors(assessment.parts, exactAnswers)).toEqual([]);
+    expect(gradeFactChecks(assessment.parts, exactAnswers).every((result) => result.correct)).toBe(
+      true,
+    );
+    for (const [count, rule] of [
+      ['four', 'eight'],
+      ['cuatro', 'ocho'],
+    ] as const) {
+      expect(
+        factCheckErrors(assessment.parts, {
+          ...exactAnswers,
+          'exponential-count': count,
+          'rule-count': rule,
+        }),
+      ).toEqual([]);
+    }
+    expect(
+      factCheckErrors(assessment.parts, { ...exactAnswers, 'roundtrip-plus': '200' }),
+    ).toEqual(['Part curried-payment-rule, check roundtrip-plus: wrong answer.']);
+  });
+
+  it('cannot pass a 100-point checklist with a wrong exact answer', () => {
+    if (assessment === undefined) throw new Error('the M13 assessment must exist');
+    const checked = Object.fromEntries(
+      assessment.parts.map((part) => [part.id, part.rubric.map((criterion) => criterion.id)]),
+    );
+    const scores = assessment.parts.map((part) => ({
+      part: part.id,
+      points: rubricScore(part, checked[part.id] ?? []),
+      evidence: 'Work shown.',
+    }));
+    const result = gradeAttempt({
+      assessmentId: 'M13',
+      at: '2026-12-15T00:00:00.000Z',
+      variant: 1,
+      hintsUsed: 0,
+      scores,
+      criticalErrors: factCheckErrors(assessment.parts, { ...exactAnswers, 'exponential-count': '0' }),
     });
     expect(result.ok && result.attempt.score).toBe(100);
     expect(result.ok && result.attempt.status).toBe('CRITICAL_ERROR');
