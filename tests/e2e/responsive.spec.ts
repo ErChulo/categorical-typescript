@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { seedPreviewProgress } from './preview.ts';
 
 /**
  * The responsive matrix from AMD-010-R1 §11. Each test loads the main routes at one viewport and
@@ -45,6 +46,7 @@ async function pageOverflow(page: Page): Promise<number> {
 for (const vp of VIEWPORTS) {
   test(`${vp.id} ${vp.name} keeps every route inside the viewport`, async ({ page }) => {
     await page.setViewportSize({ width: vp.width, height: vp.height });
+    await seedPreviewProgress(page, ['M07', 'M08']);
 
     await page.goto('/en/dashboard');
     await expect(page.locator('#main')).toBeVisible();
@@ -82,6 +84,7 @@ test('both languages and themes stay inside three key widths', async ({ page }) 
 
 test('an orientation change keeps the step and the values', async ({ page }) => {
   await page.setViewportSize({ width: 820, height: 1180 });
+  await seedPreviewProgress(page, ['M07']);
   await page.goto('/en/preview/M08.L1');
   const trace = page.locator('.composition-trace');
   await page.getByRole('button', { name: 'Next' }).click();
@@ -96,6 +99,7 @@ test('an orientation change keeps the step and the values', async ({ page }) => 
 
 test('the panels resize by pointer and keyboard and keep a minimum size', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
+  await seedPreviewProgress(page, ['M07']);
   await page.goto('/en/preview/M08.L1');
   const handle = page.getByRole('separator', { name: 'Resize panels' });
   await expect(handle).toBeVisible();
@@ -172,6 +176,7 @@ test('the panels resize by pointer and keyboard and keep a minimum size', async 
 
 test('the panel expands, saves the choice and enters focus mode', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
+  await seedPreviewProgress(page, ['M07']);
   await page.goto('/en/preview/M08.L1');
   const lab = page.locator('.composition-lab');
   await expect(lab).toBeVisible();

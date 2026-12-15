@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { CAPSTONES, COURSE_MODULES, PHASE_TITLES, COURSE_REVISION } from './curriculum.ts';
+import {
+  CAPSTONES,
+  COURSE_MODULES,
+  COURSE_REVISION,
+  PHASE_TITLES,
+  PILOT_ENTRY_MODULE_ID,
+} from './curriculum.ts';
 import { BASELINE_IDS, validateCurriculum } from './validation.ts';
 
 describe('curriculum data', () => {
@@ -27,11 +33,13 @@ describe('curriculum data', () => {
     expect(ids.at(-1)).toBe('M43');
   });
 
-  it('starts with no prerequisite and chains after that', () => {
+  it('chains prerequisites and restarts at the reviewed pilot entry M13', () => {
     expect(COURSE_MODULES[0]?.prerequisites).toEqual([]);
     COURSE_MODULES.slice(1).forEach((module, index) => {
-      expect(module.prerequisites).toEqual([COURSE_MODULES[index]?.id]);
+      const expected = module.id === PILOT_ENTRY_MODULE_ID ? [] : [COURSE_MODULES[index]?.id];
+      expect(module.prerequisites).toEqual(expected);
     });
+    expect(PILOT_ENTRY_MODULE_ID).toBe('M13');
   });
 
   it('has bilingual titles and summaries', () => {

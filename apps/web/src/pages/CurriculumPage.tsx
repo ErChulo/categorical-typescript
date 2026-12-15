@@ -65,22 +65,9 @@ export function CurriculumPage() {
                       <div className="module-actions">
                         <StatusBadge state={state} />
                         {locked ? (
-                          <>
-                            <span className="small muted">
-                              {t('curriculum.lockedHint', { module: prerequisite ?? '?' })}
-                            </span>
-                            {(() => {
-                              const written = module.lessons.find((lesson) => lesson.authored);
-                              return written === undefined ? null : (
-                                <Link
-                                  className="button button-small button-ghost"
-                                  to={`/${lang}/preview/${written.id}`}
-                                >
-                                  {t('preview.open')}
-                                </Link>
-                              );
-                            })()}
-                          </>
+                          <span className="small muted">
+                            {t('curriculum.lockedHint', { module: prerequisite ?? '?' })}
+                          </span>
                         ) : (
                           <Link className="button button-small" to={`/${lang}/chapter/${module.id}`}>
                             {lang === 'es' ? 'Abrir' : 'Open'}

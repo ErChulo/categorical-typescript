@@ -48,6 +48,15 @@ describe('PassingPolicy', () => {
     expect(html).toContain('0 of 6');
   });
 
+  it('calls it a completion checklist and says certificates are not issued', () => {
+    const html = render(EMPTY, 'en');
+    expect(html).toContain('Course completion checklist');
+    expect(html).toContain('Certificates are not issued in this revision.');
+    expect(html).not.toContain('Before the certificate');
+    expect(html).toContain('not needed for course completion');
+    expect(html).not.toContain('not needed for the certificate');
+  });
+
   it('summarises the outstanding work by count', () => {
     const html = render(EMPTY, 'en');
     expect(html).toContain('Some mandatory work is still outstanding.');
@@ -73,5 +82,8 @@ describe('PassingPolicy', () => {
     expect(html).toContain('al menos 90 de 100 puntos');
     expect(html).toContain('Pendiente');
     expect(html).toContain('Extensión de Excel');
+    expect(html).toContain('Lista de finalización del curso');
+    expect(html).toContain('Esta revisión no emite certificados.');
+    expect(html).not.toContain('Antes del certificado');
   });
 });

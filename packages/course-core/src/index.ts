@@ -12,6 +12,7 @@ export * from './exerciseBank.ts';
 export * from './curriculum.ts';
 export * from './excel.ts';
 export * from './grading.ts';
+export * from './importValidation.ts';
 export * from './policy.ts';
 export * from './progress.ts';
 export * from './random.ts';

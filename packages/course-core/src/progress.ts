@@ -28,7 +28,7 @@ export type ProgressState = (typeof PROGRESS_STATES)[number];
 
 export interface ModuleProgress {
   readonly lessonsCompleted: readonly string[];
-  /** Set only when assessment evidence exists. No such engine yet. */
+  /** Set only when a reviewed assessment passed with complete lessons and prerequisites. */
   readonly passedAt: string | null;
   /** Graded attempts, oldest first. Kept by every progress change. */
   readonly attempts: readonly Attempt[];
@@ -114,6 +114,38 @@ export function addAttempt(
 }
 
 /**
+ * The only place that decides a module state from only the module map. Read-only callers
+ * outside the progress provider, such as the preview gate, use this form.
+ */
+export function deriveModuleStatusFromMap(
+  modules: Readonly<Record<string, ModuleProgress>>,
+  module: CourseModule,
+  allModules: readonly CourseModule[] = [],
+): ProgressState {
+  const own = modules[module.id];
+  const byId = new Map(allModules.map((item) => [item.id, item] as const));
+  const visiting = new Set<string>();
+
+  const passed = (id: string): boolean => {
+    if (modules[id]?.passedAt == null) return false;
+    const definition = byId.get(id);
+    if (definition === undefined) return true;
+    if (visiting.has(id)) return false;
+    visiting.add(id);
+    const chainPassed = definition.prerequisites.every((prerequisiteId) => passed(prerequisiteId));
+    visiting.delete(id);
+    return chainPassed;
+  };
+
+  const prerequisitesPassed = module.prerequisites.every((id) => passed(id));
+  if (!prerequisitesPassed) return 'LOCKED';
+  if (own?.passedAt != null) return 'PASSED';
+
+  if ((own?.lessonsCompleted.length ?? 0) > 0) return 'IN_PROGRESS';
+  return 'AVAILABLE';
+}
+
+/**
  * The only place that decides a module state.
  * A pass needs assessment evidence, so nothing becomes PASSED by finishing lessons.
  */
@@ -122,18 +154,7 @@ export function deriveModuleStatus(
   module: CourseModule,
   allModules: readonly CourseModule[],
 ): ProgressState {
-  const own = moduleRecord(record, module.id);
-  if (own.passedAt !== null) return 'PASSED';
-
-  const byId = new Map(allModules.map((item) => [item.id, item] as const));
-  const prerequisitesPassed = module.prerequisites.every((id) => {
-    const progress = record.modules[id];
-    return progress !== undefined && progress.passedAt !== null;
-  });
-  if (!prerequisitesPassed) return 'LOCKED';
-
-  if (own.lessonsCompleted.length > 0) return 'IN_PROGRESS';
-  return 'AVAILABLE';
+  return deriveModuleStatusFromMap(record.modules, module, allModules);
 }
 
 export function authoredLessons(module: CourseModule): readonly string[] {

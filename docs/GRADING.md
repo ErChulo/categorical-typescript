@@ -69,10 +69,12 @@ still checks prerequisites first and still never lowers a state.
 below it, a critical error at full score, blank evidence, hints, malformed attempts, the three
 attempts, a reused variant, an attempt after a pass, the next variant and the summary.
 `assessment.test.ts` covers the five-part schema, a four-part rejection, a missing exact-answer
-check, checked-criteria scoring, a full 100, normalized exact answers and the critical error that
-blocks a 100-point checklist with a wrong answer. `content.test.ts` validates the real M13 and M14
-definitions, a wrong blueprint count, a rubric total other than 20, a duplicate check id and the ten
-exact answers for each assessment. `progress.test.ts` covers the module pass: lessons first, a missing
+check, exact-answer scoring (20 per part only when every check in the part is correct), normalized
+exact answers and the critical error that blocks a pass with a wrong answer. `content.test.ts`
+validates the real M13 and M14 definitions, a wrong blueprint count, a rubric total other than 20,
+a duplicate check id, the ten exact answers and the 0-or-20 reviewed part score for each
+assessment. `importValidation.test.ts` covers accepted records and rejects forged or inconsistent
+revision, module, lesson, attempt, pass, capstone and run data. `progress.test.ts` covers the module pass: lessons first, a missing
 prerequisite refused, a failed attempt refused, a passed attempt reaching PASSED, and the first
 pass time kept. It also covers stored attempts, the order, the version 1 migration and the
 rejection of a malformed attempt on import.
@@ -90,20 +92,21 @@ returns `MISSING_EVIDENCE`.
 
 M13 and M14 use the agent-reviewed assessments instead. `apps/web/src/content/assessments.json`
 maps each module's five parts to six verified bank items (twelve items in total). Each part has
-four criteria of five points and two short exact-answer checks for the deterministic facts. The form shows the part prompt, the exact-answer
-questions and a checked list of criteria. `rubricScore` adds the checked points, so a part scores
-0 to 20 and the attempt scores 0 to 100. `factCheckErrors` compares each normalized short answer
-with its accepted forms; a blank or wrong answer is a critical error. A learner who checks every
-rubric box with a wrong or blank exact answer therefore gets `CRITICAL_ERROR` at 100 of 100 and
-does not pass. The rubric text does not print the exact answers; it says what a complete answer
-does. The assessment page adds one critical error per blank or wrong answer before it calls
-`submitAttempt`. The learner compares the answer with the bank reference answers after a stored
-attempt. The engine does not read the checklist or prove that a marked criterion is true; the
-prose is still self-marked, while the ten exact answers are checked independently. A module pass
-with a reviewed assessment needs the reviewed rubric, the ten exact answers, the evidence and the
-attempt limit.
-The review was done by agents on 2026-12-15; it is not a human editorial pass or Spanish
-certification.
+four self-check criteria of five points and two short exact-answer checks for the deterministic
+facts. The form shows the part prompt, the exact-answer questions, the evidence field and a
+self-check list of criteria. `gradeReviewedAssessment` gives a part 20 points only when both
+exact answers in that part are correct and 0 otherwise; the attempt score is the sum, 0 to 100.
+The rubric criteria are a self-check guide: ticking them adds no points, and the engine never
+reads the checklist. `factCheckErrors` compares each normalized short answer with its accepted
+forms; a blank or wrong answer is a critical error and makes its part score 0. A learner who
+checks every rubric box with a wrong or blank exact answer therefore gets `CRITICAL_ERROR` at 80
+or less and does not pass. The rubric text does not print the exact answers; it says what a
+complete answer does. The assessment page builds one critical error per blank or wrong answer
+before it calls `submitAttempt`. Reference answers are hidden until no retry remains: they appear
+only when `nextVariant(history)` is null, after a pass or after all three attempts are used. A
+module pass with a reviewed assessment needs all ten exact answers correct, non-blank evidence
+for all five parts and an attempt within the limit. The engine does not grade prose. The review
+was done by agents on 2026-12-15; it is not a human editorial pass or Spanish certification.
 
 A module in the LOCKED state does not show the form and cannot store an attempt. A submit within
 one second of the last accepted one is ignored, so a double click cannot use up a retry.
@@ -120,14 +123,38 @@ attempt, a reused variant and an attempt after a pass are refused in the browser
 appended with `addAttempt`, and the record uses schema 3. A version 1 file is migrated on import.
 
 After a passed attempt, `submitAttempt` calls `markModulePassed` only when a reviewed assessment
-exists. M13 and M14 are the only such modules. M13 needs M12 passed and both M13 lessons complete;
-M14 needs M13 passed and both M14 lessons complete; otherwise the attempt is stored and the module
-stays in progress. `markLesson` then re-evaluates a stored passing attempt when the last lesson
-arrives, so a learner who passes before the lessons is not stranded. The provider refuses an
-attempt while the module is LOCKED, and the page hides the form and the reference answers. The M13
-and M14 lessons remain drafts because IC06 is planned; the reviewed assessments are the pass
-gates, and the page shows the attempt as a pass only when `markModulePassed` returns a record. No
-other module can become PASSED yet.
+exists. M13 and M14 are the only such modules. M13 has no module prerequisite: it is the entry
+point of the reviewed pilot because M01 to M12 have no reviewed assessment. M13 needs both M13
+lessons complete; M14 needs M13 passed and both M14 lessons complete; otherwise the attempt is
+stored and the module stays in progress. `markLesson` then re-evaluates a stored passing attempt
+when the last lesson arrives, so a learner who passes before the lessons is not stranded. The
+provider refuses an attempt while the module is LOCKED, and the page hides the form and the
+reference answers until no retry remains. The M13 and M14 lessons remain drafts because IC06 is
+planned; the reviewed assessments are the pass gates, and the page shows the attempt as a pass
+only when `markModulePassed` returns a record. No other module can become PASSED yet. Fresh
+learner progress reaches M13 and its assessment from the dashboard start card; the M14 browser
+test passes M13 through the interface first.
+
+## Import validation
+
+`validateImportedProgress` in `packages/course-core/src/importValidation.ts` runs in Settings
+before an imported record replaces the current one. After the strict Zod parse, it rejects a wrong
+course revision; unknown modules or lessons; duplicate or non-authored lessons; attempts whose
+part total disagrees with the stored score or whose status and `passed` flag disagree with their
+evidence, critical errors and score; reused, out-of-order, locked or after-pass attempts;
+reviewed attempts with wrong part ids, part points other than 0 or 20, a full score with critical
+errors or a zero part with no critical error; a `passedAt` without a reviewed assessment, a
+passing attempt, all authored lessons and passed prerequisites; a reviewed pass with complete
+lessons and prerequisites but no `passedAt`; unknown, empty or badly dated capstones; and invalid
+or inconsistent run, cycle and run-attempt records, including unknown chapters or assessment ids,
+cycle ids that do not match their chapter and number, assignments with an unknown bank item, an
+item outside the reviewed assessment bank, the wrong blueprint id or version, or an assignment
+chosen after its attempt started. Attempt validation rebuilds the graded outcome with
+`gradeAttempt`: it checks the reasons and status, requires variants in 1, 2, 3 order, and for a
+reviewed assessment requires each critical error to name a real part and check in assessment
+order, with no error on a full part and at least one error on each zero-point part. M13 has no
+module prerequisite, so an imported M13 pass needs its reviewed evidence and lessons; an imported
+M14 pass is rejected without a valid M13 pass because M01 to M12 have no reviewed assessment.
 
 ## Not built
 
@@ -135,12 +162,14 @@ other module can become PASSED yet.
   items and no critical-error catalogue beyond the M13 and M14 exact-answer checks (OI-026,
   OI-040).
 - No automatic grader reads prose. The twenty exact answers across M13 and M14 are checked; the
-  rubric criteria are self-marked.
+  rubric criteria are a self-check guide and carry no points.
 - Stored attempts keep the critical-error lines and part scores, not the typed exact answers.
 - No bilingual reason strings. The engine returns English reasons; the screen shows them under an
   English label and translates the status itself.
-- No reviewed assessment for M01 to M12 or M15 to M43, so only M13 and M14 can pass in the
-  browser.
+- No reviewed assessment for M01 to M12 or M15 to M43. Only M13 and M14 have reviewed pass gates;
+  M13 is the pilot entry with no module prerequisite, and M14 requires M13 passed.
+- The static app bundles reference answers and accepts local storage edits; hiding them until no
+  retry remains and validating imports catch casual errors, not a determined reader.
 - No human review or Spanish certification. The bank and assessments were reviewed by agents.
 - No validation evidence that a bank reference solution runs or compiles, so R-J06 stays partial.
   The `fixtures` fields are identifiers such as `M14-EVAL-TS2345` or `M13-CURRY-COUNT-81`; no

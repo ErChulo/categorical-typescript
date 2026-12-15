@@ -44,7 +44,7 @@ Inspected on 2026-12-15 at commit `e4c3173`, with these changes in the working t
 | G29.12 | Nothing | Dimensional exercises with counterexamples and conventions | Authoring after AMD-008 content |
 | G29.13 | Nothing | Exercises on the five relations | Authoring in M06, M10 and M14 |
 | G29.14 | The twelve M13 and M14 items have bilingual reference solutions and fixture identifiers; no fixture is executable and no item check runs | Item checks that execute the solutions, expected failures and numeric fixtures | Authoring waves, then executable fixtures |
-| G29.15 | The exercise check accepts listed alternatives; the M13 and M14 assessments each use a checked five-point rubric per criterion and 10 engine-checked exact answers, and a blank or wrong answer is a critical error; prose stays self-marked | Alternative-solution grading for prose and an indeterminate result | Grading extension |
+| G29.15 | The exercise check accepts listed alternatives; the M13 and M14 assessments each use a self-check five-point rubric per criterion that adds no points and 10 engine-checked exact answers; a part scores 20 only when both exact answers are correct, and a blank or wrong answer is a critical error; prose is not graded | Alternative-solution grading for prose and an indeterminate result | Grading extension |
 | G29.16 | Attempt history and a three-attempt limit | Bank practice, hints and review scheduling | Practice interface |
 | G29.17 | Module-level prerequisite tests | A check that every exercise uses only introduced concepts | Registry links to exercises |
 | G29.18 | Both dictionaries, both shell lessons and twelve bilingual M13 and M14 bank items | Bilingual grading reasons and bilingual items in every group | Authoring, checked per exercise |

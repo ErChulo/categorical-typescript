@@ -96,16 +96,22 @@ disagree with each other. Do not edit the block by hand.
 | Reviewed assessments | 2 (M13, M14) |
 | Rubric criteria in the M13 and M14 assessments | 40 (4 per part, 5 points each) |
 | Exact-answer checks in the M13 and M14 assessments | 20 (2 per part) |
-| Chromium browser tests | 37 |
+| Chromium browser tests | 40 |
 
 The twelve items come from the M13 and M14 practice questions and carry bilingual prompts, hints,
 reference solutions, rubrics, fixture identifiers and `EX-003` provenance. M13 and M14 are the
-only agent-reviewed assessments, so only M13 and M14 can pass. Each assessment has five parts,
-20 self-marked rubric criteria and ten short exact-answer checks run by the engine; a blank
-or wrong answer is a critical error and blocks a pass, even at 100 rubric points. The engine does
-not read the prose. M13 can pass after M12 and both M13 lessons; M14 can pass after M13 and both
-M14 lessons. The twelve items are not a pass on G29.01 or G29.05: the bank still has no mechanics
-items and no L1, L4, L5 or L6 items. No human reviewer or Spanish certification is claimed.
+only agent-reviewed assessments and the only pass gates the app calls. Each assessment has five
+parts, 20 self-check rubric criteria and ten short exact-answer checks run by the engine. The
+checklist adds no points: each part scores 20 only when both exact answers are correct, and a
+blank or wrong answer is a critical error that blocks a pass. The engine does not read the prose.
+Reference answers appear only after a pass or three attempts, preview routes are blocked for
+locked lessons, and import validation rejects forged or inconsistent records. M13 is the entry
+point of the reviewed pilot with no module prerequisite because M01 to M12 have no reviewed
+assessment; both M13 lessons are required. M14 requires M13 passed and both M14 lessons. Fresh
+learner progress reaches the reviewed M13 assessment from the dashboard start card; the M14
+browser flow passes M13 first. The
+twelve items are not a pass on G29.01 or G29.05: the bank still has no mechanics items and no L1,
+L4, L5 or L6 items. No human reviewer or Spanish certification is claimed.
 
 ## Where each number comes from
 

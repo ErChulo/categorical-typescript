@@ -2,9 +2,10 @@
  * Curriculum graph data. Pure data, no browser imports, no clock reads.
  *
  * Source: docs/CURRICULUM-COVERAGE.md (crosswalk of the 85 baseline modules).
- * Prerequisites are a straight chain for now: module N needs module N-1.
- * Later content may add cross-links when an exercise needs one, and
- * validateCurriculum rejects a cycle.
+ * Prerequisites are a straight chain, except that M13 starts the reviewed pilot band with no
+ * module prerequisite because M01 to M12 have no reviewed assessment. M14 still requires M13.
+ * Later content may add cross-links when an exercise needs one, and validateCurriculum rejects
+ * a cycle.
  */
 
 export type PhaseId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
@@ -711,14 +712,19 @@ const moduleSeeds: readonly ModuleSeed[] = [
   },
 ];
 
-/** Prerequisites form a chain: module N needs module N-1. */
+/** M13 starts the reviewed pilot; M01 to M12 have no reviewed assessment, so M13 has no gate. */
+export const PILOT_ENTRY_MODULE_ID = 'M13';
+
+/** Prerequisites form a chain, restarted at the reviewed pilot entry M13. */
 export const COURSE_MODULES: readonly CourseModule[] = moduleSeeds.map((seed, index) => {
   const previous = index === 0 ? undefined : moduleSeeds[index - 1];
+  const prerequisites =
+    previous === undefined || seed.id === PILOT_ENTRY_MODULE_ID ? [] : [previous.id];
   return {
     id: seed.id,
     phase: seed.phase,
     baseline: seed.baseline,
-    prerequisites: previous === undefined ? [] : [previous.id],
+    prerequisites,
     title: seed.title,
     summary: seed.summary,
     domain: seed.domain,

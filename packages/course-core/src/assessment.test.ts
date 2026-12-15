@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
-  assessmentScore,
   factCheckErrors,
   gradeFactChecks,
+  gradeReviewedAssessment,
   parseAssessmentRegistry,
-  rubricScore,
   type AssessmentPart,
 } from './assessment.ts';
 import { gradeAttempt } from './grading.ts';
@@ -80,23 +79,55 @@ describe('assessment registry', () => {
   });
 });
 
-describe('rubric scoring', () => {
-  it('adds only the checked criteria', () => {
-    const first = part(1);
-    expect(rubricScore(first, ['criterion-1', 'criterion-3'])).toBe(10);
-    expect(rubricScore(first, new Set(['criterion-4']))).toBe(5);
-    expect(rubricScore(first, ['unknown'])).toBe(0);
+const rightAnswers = (parts: readonly AssessmentPart[]): Record<string, string> =>
+  Object.fromEntries(
+    parts.flatMap((item) =>
+      item.checks.map((check, index) => [check.id, index === 0 ? '15,625' : '100']),
+    ),
+  );
+
+describe('reviewed scoring', () => {
+  it('gives each part 20 points only when every exact answer in it is correct', () => {
+    const parts = Array.from({ length: 5 }, (_, index) => part(index + 1));
+    const answers = rightAnswers(parts);
+    const allRight = gradeReviewedAssessment(parts, answers);
+    expect(allRight.score).toBe(100);
+    expect(allRight.scores.map((item) => item.points)).toEqual([20, 20, 20, 20, 20]);
+    expect(allRight.criticalErrors).toEqual([]);
+
+    const oneWrong = gradeReviewedAssessment(parts, { ...answers, 'check-2-a': '0' });
+    expect(oneWrong.score).toBe(80);
+    expect(oneWrong.scores.map((item) => item.points)).toEqual([20, 0, 20, 20, 20]);
+    expect(oneWrong.criticalErrors).toEqual([
+      'Part part-2, check check-2-a: wrong answer.',
+    ]);
+
+    const oneBlank = gradeReviewedAssessment(parts, { ...answers, 'check-4-b': '' });
+    expect(oneBlank.score).toBe(80);
+    expect(oneBlank.scores[3]).toMatchObject({ points: 0, correctChecks: 1, totalChecks: 2 });
+    expect(oneBlank.criticalErrors).toEqual(['Part part-4, check check-4-b: no answer.']);
   });
 
-  it('scores five full parts at 100 and a missed criterion at 95', () => {
+  it('scores a wrong answer below the pass mark even when all rubric points exist', () => {
     const parts = Array.from({ length: 5 }, (_, index) => part(index + 1));
-    const all = Object.fromEntries(
-      parts.map((item) => [item.id, item.rubric.map((entry) => entry.id)]),
-    );
-    expect(assessmentScore(parts, all)).toBe(100);
-    expect(
-      assessmentScore(parts, { ...all, 'part-1': ['criterion-1', 'criterion-2', 'criterion-3'] }),
-    ).toBe(95);
+    const answers = rightAnswers(parts);
+    const grade = gradeReviewedAssessment(parts, { ...answers, 'check-1-a': '0' });
+    const scores = grade.scores.map((item) => ({
+      part: item.part,
+      points: item.points,
+      evidence: 'Work shown.',
+    }));
+    const result = gradeAttempt({
+      assessmentId: 'M14',
+      at: '2026-12-15T00:00:00.000Z',
+      variant: 1,
+      hintsUsed: 0,
+      scores,
+      criticalErrors: grade.criticalErrors,
+    });
+    expect(result.ok && result.attempt.score).toBe(80);
+    expect(result.ok && result.attempt.status).toBe('CRITICAL_ERROR');
+    expect(result.ok && result.attempt.passed).toBe(false);
   });
 });
 
@@ -121,38 +152,41 @@ describe('exact-answer checks', () => {
     ]);
   });
 
-  it('blocks a 100-point checklist when an exact answer is wrong', () => {
+  it('blocks a pass when an exact answer is wrong or blank', () => {
     const parts = Array.from({ length: 5 }, (_, index) => part(index + 1));
-    const all = Object.fromEntries(
-      parts.map((item) => [item.id, item.rubric.map((entry) => entry.id)]),
-    );
-    const scores = parts.map((item) => ({
-      part: item.id,
-      points: rubricScore(item, all[item.id] ?? []),
-      evidence: 'Work shown.',
-    }));
-    const right = Object.fromEntries(
-      parts.flatMap((item) =>
-        item.checks.map((check, index) => [check.id, index === 0 ? '15,625' : '100']),
-      ),
-    );
+    const right = rightAnswers(parts);
+    const scoresFor = (grade: ReturnType<typeof gradeReviewedAssessment>) =>
+      grade.scores.map((item) => ({
+        part: item.part,
+        points: item.points,
+        evidence: 'Work shown.',
+      }));
     const base = {
       assessmentId: 'M14',
       at: '2026-12-15T00:00:00.000Z',
       variant: 1 as const,
       hintsUsed: 0,
-      scores,
     };
-    const passed = gradeAttempt({ ...base, criticalErrors: factCheckErrors(parts, right) });
+    const rightGrade = gradeReviewedAssessment(parts, right);
+    const passed = gradeAttempt({
+      ...base,
+      scores: scoresFor(rightGrade),
+      criticalErrors: rightGrade.criticalErrors,
+    });
     expect(passed.ok && passed.attempt.score).toBe(100);
     expect(passed.ok && passed.attempt.status).toBe('PASSED');
 
+    const blockedGrade = gradeReviewedAssessment(parts, { ...right, 'check-1-a': '0' });
     const blocked = gradeAttempt({
       ...base,
-      criticalErrors: factCheckErrors(parts, { ...right, 'check-1-a': '0' }),
+      scores: scoresFor(blockedGrade),
+      criticalErrors: blockedGrade.criticalErrors,
     });
-    expect(blocked.ok && blocked.attempt.score).toBe(100);
+    expect(blocked.ok && blocked.attempt.score).toBe(80);
     expect(blocked.ok && blocked.attempt.status).toBe('CRITICAL_ERROR');
     expect(blocked.ok && blocked.attempt.passed).toBe(false);
+    expect(factCheckErrors(parts, { ...right, 'check-1-b': '' })).toEqual([
+      'Part part-1, check check-1-b: no answer.',
+    ]);
   });
 });

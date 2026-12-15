@@ -84,10 +84,18 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
 
 - Progress is stored in IndexedDB, with `localStorage` and memory fallbacks. Export/import keeps it
   portable. See ADR 0006.
-- The assessment screen grades and stores practice attempts, but no module can pass while every
-  published item is a draft (R-J14). The TypeScript laboratory and the five later workbench stages
-  do not exist yet.
+- The assessment screen grades and stores attempts. The reviewed assessments for modules 13 and
+  14 can pass their module when the required written lessons are complete. M13 starts the reviewed
+  pilot with no module prerequisite because M01 to M12 have no reviewed assessment; M14 still
+  requires M13 to pass. Each reviewed part earns 20 points only when both exact answers are
+  correct; the rubric is a self-check guide and adds no points. Draft assessments record practice
+  attempts only and cannot unlock a module (R-J14). Reference answers appear only after a pass or
+  three attempts. Progress import rejects forged or inconsistent records: it checks the course
+  revision, module and lesson ids, attempt scores and statuses, pass evidence, prerequisites,
+  capstones and run records. Certificates are not built in this revision. Fresh learner progress
+  reaches the M13 pilot from the dashboard start card; M14 unlocks after an M13 pass. The TypeScript
+  laboratory and the five later workbench stages do not exist yet.
 - Module 01 has two authored lessons (1.1 and 1.2), module 02 has lessons 2.1 and 2.2, module 03 has lessons 3.1 to 3.3, module 08 has lesson 8.1, module 09 has lessons 9.1 and 9.2, module 10 has lessons 10.1 and 10.2, module 11 has lessons 11.1 and 11.2, module 12 has lessons 12.1 and 12.2, and module 13 has lessons 13.1 and 13.2, and module 14 has lessons 14.1 and 14.2. The other lessons are listed and marked as not authored. Later content stays on hold (OI-014) because AMD-002 needs a source record before the text.
-- A labelled preview at `/:lang/preview/:lessonId` opens one authored lesson without unlocking its module, and stores no progress. The curriculum links to it from each locked module card that has a written lesson.
+- A labelled preview at `/:lang/preview/:lessonId` opens one authored lesson only when its module is unlocked, and stores no progress. A locked lesson shows a locked message instead of lesson content, and locked module cards do not link to the preview.
 - The lessons are pending drafts. `docs/CURRENT-STATE.md` gives the lesson, reference, source and concept counts. The provenance pipeline exists: `npm run validate:provenance` runs before every build, the monitor job re-checks the snapshots, and the Sources panel lists each reference in both languages.
 - All domain content is fictional. This is an educational product, not a certified actuarial system.

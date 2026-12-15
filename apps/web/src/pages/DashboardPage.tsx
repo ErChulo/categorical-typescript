@@ -1,5 +1,11 @@
 import { Link } from 'react-router-dom';
-import { CAPSTONES, COURSE_MODULES, courseProgress, deriveModuleStatus } from '@ct/course-core';
+import {
+  CAPSTONES,
+  COURSE_MODULES,
+  PILOT_ENTRY_MODULE_ID,
+  courseProgress,
+  deriveModuleStatus,
+} from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
@@ -11,6 +17,9 @@ export function DashboardPage() {
   const progress = courseProgress(record, COURSE_MODULES);
   const next =
     COURSE_MODULES.find((module) => deriveModuleStatus(record, module, COURSE_MODULES) === 'IN_PROGRESS') ??
+    (progress.passed === 0
+      ? COURSE_MODULES.find((module) => module.id === PILOT_ENTRY_MODULE_ID)
+      : undefined) ??
     COURSE_MODULES.find((module) => deriveModuleStatus(record, module, COURSE_MODULES) === 'AVAILABLE');
 
   return (
@@ -35,7 +44,11 @@ export function DashboardPage() {
 
       {next !== undefined && (
         <section>
-          <h2>{progress.passed === 0 && next.id === 'M01' ? t('dash.start') : t('dash.continue')}</h2>
+          <h2>
+            {progress.passed === 0 && next.id === PILOT_ENTRY_MODULE_ID
+              ? t('dash.startPilot')
+              : t('dash.continue')}
+          </h2>
           <div className="row-gap">
             <h3 className="module-title" style={{ margin: 0 }}>
               <span className="mono muted">{next.id}</span> {pick(next.title)}

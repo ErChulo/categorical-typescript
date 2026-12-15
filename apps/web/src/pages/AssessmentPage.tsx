@@ -8,10 +8,9 @@ import {
   MAX_SCORE,
   VARIANTS,
   deriveModuleStatus,
-  factCheckErrors,
+  gradeReviewedAssessment,
   lessonProgress,
   nextVariant,
-  rubricScore,
   summarizeAttempts,
   type AttemptInput,
   type GradingStatus,
@@ -70,6 +69,8 @@ export function AssessmentPage() {
   const variant = nextVariant(history);
   const lessons = lessonProgress(record, module);
   const last = history.at(-1);
+  const reviewedGrade =
+    assessment === undefined ? null : gradeReviewedAssessment(assessment.parts, factAnswers);
 
   function setPart(index: number, text: string): void {
     setEvidence((current) => current.map((item, at) => (at === index ? text : item)));
@@ -93,17 +94,12 @@ export function AssessmentPage() {
     setFactAnswers((current) => ({ ...current, [checkId]: text }));
   }
 
-  function scoreFor(partId: string, index: number): number {
-    const part = assessment?.parts.find((item) => item.id === partId);
-    return part === undefined
-      ? (marks[index] ?? 0)
-      : rubricScore(part, checkedCriteria[partId] ?? []);
-  }
-
   function submit(): void {
     if (variant === null) return;
     const at = Date.now();
     if (at - lastSubmit.current < 1000) return;
+    const grade =
+      assessment === undefined ? null : gradeReviewedAssessment(assessment.parts, factAnswers);
     const scores =
       assessment === undefined
         ? PARTS.map((part, index) => ({
@@ -113,7 +109,7 @@ export function AssessmentPage() {
           }))
         : assessment.parts.map((part, index) => ({
             part: part.id,
-            points: rubricScore(part, checkedCriteria[part.id] ?? []),
+            points: grade?.scores[index]?.points ?? 0,
             evidence: evidence[index] ?? '',
           }));
     const input: AttemptInput = {
@@ -122,8 +118,7 @@ export function AssessmentPage() {
       variant,
       hintsUsed: hints,
       scores,
-      criticalErrors:
-        assessment === undefined ? [] : factCheckErrors(assessment.parts, factAnswers),
+      criticalErrors: grade?.criticalErrors ?? [],
     };
     const outcome = submitAttempt(module.id, input);
     if (!outcome.ok) {
@@ -241,7 +236,6 @@ export function AssessmentPage() {
                 <tr>
                   <th scope="col">{t('assessment.rubricPart')}</th>
                   <th scope="col">{t('assessment.rubricCriterion')}</th>
-                  <th scope="col">{t('assessment.rubricPoints')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -254,7 +248,6 @@ export function AssessmentPage() {
                         </th>
                       )}
                       <td>{pick(criterion.text)}</td>
-                      <td className="mono">{criterion.points}</td>
                     </tr>
                   )),
                 )}
@@ -371,13 +364,12 @@ export function AssessmentPage() {
                               onChange={() => toggleCriterion(part.id, criterion.id)}
                             />
                             <span>{pick(criterion.text)}</span>
-                            <span className="mono">{criterion.points}</span>
                           </label>
                         ))}
                       </fieldset>
                       <p className="small muted">
                         {t('assessment.partScore', {
-                          score: scoreFor(part.id, index),
+                          score: reviewedGrade?.scores[index]?.points ?? 0,
                         })}
                       </p>
                     </li>
@@ -411,7 +403,10 @@ export function AssessmentPage() {
         </section>
       )}
 
-      {last !== undefined && assessment !== undefined && state !== 'LOCKED' && (
+      {last !== undefined &&
+        assessment !== undefined &&
+        variant === null &&
+        state !== 'LOCKED' && (
         <section>
           <h2>{t('assessment.referenceTitle')}</h2>
           <p className="small muted">{t('assessment.referenceLead')}</p>

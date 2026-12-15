@@ -224,10 +224,8 @@ The shared preflight in section 2 applies to both lessons.
 ### Access before a learner can take M09
 
 The chapter route unlocks a module only when the prerequisite module is PASSED. M05 to M07 have no
-content, M08.L2 is missing, and no module can pass in the browser until an assessment path exists
-(OI-026). Until then, review both lessons through `/en/preview/M09.L1`, `/es/preview/M09.L1`,
-`/en/preview/M09.L2` and `/es/preview/M09.L2`. The chapter route stays locked. This does not block
-writing the lessons.
+content, M08.L2 is missing, and M09 has no reviewed assessment (OI-026). The chapter route and the
+preview routes stay locked. This does not block writing the lessons.
 
 ### What each lesson teaches
 
@@ -364,10 +362,8 @@ The shared preflight in section 2 applies to both lessons.
 ### Access before a learner can take M10
 
 The chapter route unlocks a module only when M09 is PASSED. M05 to M07 have no content, M08.L2 is
-missing, and no module can pass in the browser until an assessment path exists (OI-026). Until
-then, review both lessons through `/en/preview/M10.L1`, `/es/preview/M10.L1`,
-`/en/preview/M10.L2` and `/es/preview/M10.L2`. The chapter route stays locked. This does not block
-writing the lessons.
+missing, and M10 has no reviewed assessment (OI-026). The chapter route and the preview routes
+stay locked. This does not block writing the lessons.
 
 ### What each lesson teaches
 
@@ -467,10 +463,8 @@ This keeps `C-OPTIONAL-RECORDS` on the path and leaves `C-INITIAL-TERMINAL`, whi
 ### Access before a learner can take M11
 
 The chapter route unlocks a module only when M10 is PASSED. M05 to M07 have no content, M08.L2 is
-missing, and no module can pass in the browser until an assessment path exists (OI-026). Until
-then, review both lessons through `/en/preview/M11.L1`, `/es/preview/M11.L1`,
-`/en/preview/M11.L2` and `/es/preview/M11.L2`. The chapter route stays locked. This does not block
-writing the lessons.
+missing, and M11 has no reviewed assessment (OI-026). The chapter route and the preview routes
+stay locked. This does not block writing the lessons.
 
 ### What each lesson teaches
 
@@ -635,10 +629,8 @@ registry edit is needed. Run the registry check before the first lesson.
 ### Access before a learner can take M12
 
 The chapter route unlocks a module only when M11 is PASSED. M05 to M07 have no content, M08.L2 is
-missing, and no module can pass in the browser until an assessment path exists (OI-026). Until
-then, review both lessons through `/en/preview/M12.L1`, `/es/preview/M12.L1`,
-`/en/preview/M12.L2` and `/es/preview/M12.L2`. The chapter route stays locked. This does not block
-writing the lessons.
+missing, and M12 has no reviewed assessment (OI-026). The chapter route and the preview routes
+stay locked. This does not block writing the lessons.
 
 ### What each lesson teaches
 
@@ -860,20 +852,23 @@ cites the currying and function-type records. `C-EXPONENTIALS` is reviewed with 
 | M13.L1 | Function types and exponential objects | `C-EXPONENTIALS` |
 | M13.L2 | Currying and partial application | `C-CURRYING` |
 
-Module prerequisite: M12. Concept prerequisite: `C-NEVER-UNIT`, reviewed in M12.L2. M13.L1 needs
-M12.L2; M13.L2 needs M13.L1. `C-EXPONENTIALS` is assessed with `M13.L1.P3`; `C-CURRYING` with
-`M13.L2.P3`. No registry edit was needed; the registry listed both planned concepts for M13. The
-registry tests pass; both concepts are now reviewed.
+Module prerequisite: none; M13 is the entry point of the reviewed pilot because M01 to M12 have no
+reviewed assessment. The lesson metadata has no M12 prerequisite; `M13.L1` recalls M12.L2 as
+background, and `M13.L2` needs `M13.L1`. Concept prerequisite: `C-NEVER-UNIT`, reviewed in
+M12.L2, stays in the concept registry as the teaching order. `C-EXPONENTIALS` is assessed with
+`M13.L1.P3`; `C-CURRYING` with `M13.L2.P3`. No registry edit was needed; the registry listed both
+planned concepts for M13. The registry tests pass; both concepts are now reviewed.
 
 The shared preflight in section 2 applies.
 
 ### Access before a learner can take M13
 
-The chapter route unlocks a module only when M12 is PASSED. M05 to M07 have no content, M08.L2 is
-missing, and no module can pass in the browser until an assessment path exists (OI-026). Until
-then, review both lessons through `/en/preview/M13.L1`, `/es/preview/M13.L1`,
-`/en/preview/M13.L2` and `/es/preview/M13.L2`. The chapter route stays locked. This does not block
-writing the lessons.
+M13 is the entry point of the reviewed pilot and has no module prerequisite, because M01 to M12
+have no reviewed assessment. On fresh progress the dashboard start card opens `/en/chapter/M13`;
+the learner completes both M13 lessons, follows the chapter assessment link to
+`/en/assessment/M13`, and passing it unlocks M14. The preview routes for M13 are also open without
+progress. M12 and earlier remain locked because M05 to M07 have no content and no
+module before M13 has a reviewed assessment (OI-026).
 
 ### What each lesson teaches
 
@@ -1044,11 +1039,9 @@ The shared preflight in section 2 applies.
 
 ### Access before a learner can take M14
 
-The chapter route unlocks a module only when M13 is PASSED. M05 to M07 have no content, M08.L2 is
-missing, and no module can pass in the browser until an assessment path exists (OI-026). Until
-then, review both lessons through `/en/preview/M14.L1`, `/es/preview/M14.L1`,
-`/en/preview/M14.L2` and `/es/preview/M14.L2`. The chapter route stays locked. This does not block
-writing the lessons.
+M14 unlocks only when M13 is PASSED, and its preview routes stay locked until then. A fresh
+learner reaches M14 by completing both M13 lessons and passing the reviewed M13 assessment; M14
+has its own reviewed assessment and requires both M14 lessons to pass.
 
 ### What each lesson teaches
 

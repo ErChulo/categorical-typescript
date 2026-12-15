@@ -79,6 +79,11 @@ domain, source references, review state). The loader also checks the minimum ver
 3. A module with some lessons complete is `IN_PROGRESS`.
 4. Otherwise it is `AVAILABLE`.
 
+M13 is the reviewed pilot entry (`PILOT_ENTRY_MODULE_ID`): it has no module prerequisite because
+M01 to M12 have no reviewed assessment, while M14 still requires M13. Its lesson metadata has no
+M12 prerequisite; M13.L1 recalls M12.L2 as background, and the concept registry keeps
+`C-NEVER-UNIT` before `C-EXPONENTIALS` in teaching order.
+
 Each module record also holds the attempt history (schema 2). `/:lang/assessment/:moduleId` grades one
 attempt with the pure rules and appends it; a version 1 record is migrated on load or import.
 Progress never lowers a state. Progress is read from IndexedDB when the browser provides it. The

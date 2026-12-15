@@ -3,9 +3,9 @@
  *
  * An assessment has five parts. Each part names one or more verified bank items, a rubric whose
  * points add up to 20 and short exact-answer checks for deterministic facts. The bank item holds
- * the reference answer; the rubric holds the marking criteria. This module validates the shape
- * and the links, computes a score from checked criteria, and compares exact answers. It does not
- * write questions, grade prose or read storage.
+ * the reference answer; the rubric holds self-check criteria. This module validates the shape
+ * and the links, scores a reviewed part only from its exact-answer checks, and compares those
+ * answers. It does not write questions, grade prose or read storage.
  */
 
 import { z } from 'zod';
@@ -221,26 +221,6 @@ export function validateAssessments(
   return problems;
 }
 
-/** Sum the checked criteria. The caller decides which ids are checked. */
-export function rubricScore(
-  part: AssessmentPart,
-  checked: ReadonlySet<string> | readonly string[],
-): number {
-  const selected = checked instanceof Set ? checked : new Set(checked);
-  return part.rubric.reduce(
-    (sum, criterion) => sum + (selected.has(criterion.id) ? criterion.points : 0),
-    0,
-  );
-}
-
-/** Total score across the five parts, 0 to 100. */
-export function assessmentScore(
-  parts: readonly AssessmentPart[],
-  checkedByPart: Readonly<Record<string, readonly string[]>>,
-): number {
-  return parts.reduce((sum, part) => sum + rubricScore(part, checkedByPart[part.id] ?? []), 0);
-}
-
 /** Fold case, outer space and repeated space so a short answer compares as text. */
 export function normalizeFactAnswer(value: string): string {
   return value.trim().toLocaleLowerCase('en').replace(/\s+/g, ' ');
@@ -269,17 +249,65 @@ export function gradeFactChecks(
   return results;
 }
 
+function criticalErrorLines(checks: readonly FactCheckResult[]): string[] {
+  return checks
+    .filter((result) => !result.correct)
+    .map((result) =>
+      `Part ${result.partId}, check ${result.checkId}: ${result.blank ? 'no answer' : 'wrong answer'}.`,
+    );
+}
+
 /**
  * Critical-error lines for every blank or wrong exact answer. Passing these to `gradeAttempt`
- * blocks a pass even when the rubric boxes total 100.
+ * blocks a pass.
  */
 export function factCheckErrors(
   parts: readonly AssessmentPart[],
   responses: Readonly<Record<string, string>>,
 ): string[] {
-  return gradeFactChecks(parts, responses)
-    .filter((result) => !result.correct)
-    .map((result) =>
-      `Part ${result.partId}, check ${result.checkId}: ${result.blank ? 'no answer' : 'wrong answer'}.`,
-    );
+  return criticalErrorLines(gradeFactChecks(parts, responses));
+}
+
+export interface ReviewedPartGrade {
+  readonly part: string;
+  /** 20 only when every exact-answer check in the part is correct; otherwise 0. */
+  readonly points: number;
+  readonly correctChecks: number;
+  readonly totalChecks: number;
+}
+
+export interface ReviewedAssessmentGrade {
+  readonly scores: readonly ReviewedPartGrade[];
+  readonly criticalErrors: readonly string[];
+  /** Sum of the part scores, 0 to 100. */
+  readonly score: number;
+  readonly correctChecks: number;
+  readonly totalChecks: number;
+}
+
+/**
+ * Grade a reviewed assessment from its exact-answer checks only. A part scores 20 points only
+ * when every check in that part is correct; otherwise it scores 0. Rubric checkboxes are a
+ * self-check guide and never add points. A blank or wrong check also yields a critical error.
+ */
+export function gradeReviewedAssessment(
+  parts: readonly AssessmentPart[],
+  responses: Readonly<Record<string, string>>,
+): ReviewedAssessmentGrade {
+  const checks = gradeFactChecks(parts, responses);
+  const scores = parts.map((part): ReviewedPartGrade => {
+    const own = checks.filter((result) => result.partId === part.id);
+    const correctChecks = own.filter((result) => result.correct).length;
+    const totalChecks = own.length;
+    const points = totalChecks > 0 && correctChecks === totalChecks ? RUBRIC_POINTS : 0;
+    return { part: part.id, points, correctChecks, totalChecks };
+  });
+  const criticalErrors = criticalErrorLines(checks);
+  return {
+    scores,
+    criticalErrors,
+    score: scores.reduce((sum, part) => sum + part.points, 0),
+    correctChecks: checks.filter((result) => result.correct).length,
+    totalChecks: checks.length,
+  };
 }

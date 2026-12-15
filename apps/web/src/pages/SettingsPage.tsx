@@ -1,10 +1,18 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { PROGRESS_SCHEMA_VERSION, parseAppImport } from '@ct/course-core';
+import {
+  CAPSTONES,
+  COURSE_MODULES,
+  COURSE_REVISION,
+  PROGRESS_SCHEMA_VERSION,
+  parseAppImport,
+  validateImportedProgress,
+} from '@ct/course-core';
 import { useI18n, type Lang } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { useCode } from '../state/CodeContext.tsx';
 import { downloadExport } from '../storage/exportFile.ts';
+import { ASSESSMENTS, BANK_ITEMS } from '../content/index.ts';
 import { VersionPanel } from '../components/VersionPanel.tsx';
 
 export function SettingsPage() {
@@ -25,11 +33,26 @@ export function SettingsPage() {
     if (file === undefined) return;
     const text = await file.text();
     const result = parseAppImport(text);
-    if (result.ok) {
-      importRecord(result.progress);
-      replaceAll(result.code);
+    if (!result.ok) {
+      setMessage(result.error);
+      if (fileInput.current !== null) fileInput.current.value = '';
+      return;
     }
-    setMessage(result.ok ? t('settings.imported') : result.error);
+    const checked = validateImportedProgress(result.progress, {
+      modules: COURSE_MODULES,
+      assessments: [...ASSESSMENTS.values()],
+      capstones: CAPSTONES,
+      courseRevision: COURSE_REVISION,
+      bankItemIds: [...BANK_ITEMS.keys()],
+    });
+    if (!checked.ok) {
+      setMessage(checked.error);
+      if (fileInput.current !== null) fileInput.current.value = '';
+      return;
+    }
+    importRecord(checked.record);
+    replaceAll(result.code);
+    setMessage(t('settings.imported'));
     if (fileInput.current !== null) fileInput.current.value = '';
   };
 

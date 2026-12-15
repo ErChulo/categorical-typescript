@@ -272,6 +272,30 @@ export function createProgressStore(environment: StorageEnvironment): ProgressSt
 
 const store = createProgressStore(detectEnvironment());
 
+/**
+ * Read the localStorage mirror synchronously without opening or writing IndexedDB.
+ * The preview gate uses this so viewing any preview route writes no storage. A missing or
+ * invalid mirror returns null, and the caller treats modules as not passed.
+ */
+export function readProgressMirror(): ProgressRecord | null {
+  let local: Storage | null = null;
+  try {
+    local = typeof localStorage === 'undefined' ? null : localStorage;
+  } catch {
+    local = null;
+  }
+  if (local === null) return null;
+  let raw: string | null = null;
+  try {
+    raw = local.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+  if (raw === null) return null;
+  const parsed = parseProgressText(raw);
+  return parsed.ok ? parsed.record : null;
+}
+
 export function loadProgress(): Promise<LoadOutcome> {
   return store.load();
 }

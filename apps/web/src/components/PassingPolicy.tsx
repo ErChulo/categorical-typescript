@@ -83,6 +83,8 @@ export function PassingPolicy({ record }: { record: ProgressRecord }) {
         ))}
       </ul>
 
+      <p className="small muted">{t('policy.check.note')}</p>
+
       <Link className="small" to={`/${lang}/curriculum`}>
         {t('policy.check.link')}
       </Link>

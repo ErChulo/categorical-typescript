@@ -21,8 +21,10 @@ Inspected on 2026-12-15 at commit `e4c3173`, with these changes in the working t
 - Progress schema 3 adds course runs, the active run, archived runs and capstone passes, with a
   migration from version 2.
 - The bank holds twelve verified M13 and M14 items. The reviewed M13 and M14 pages grade them
-  directly, and `markModulePassed` is called after a passed attempt; seeded E2E paths pass M13 and
-  M14. The selector has no real assignment yet, and no capstone can pass in the browser.
+  directly, and `markModulePassed` is called after a passed attempt. M13 is the reviewed pilot
+  entry with no module prerequisite, so the fresh E2E M13 path reaches the assessment with no
+  seed; the M14 path checks the lock, passes M13 through the interface, then passes M14. The selector has no real assignment yet, and
+  no capstone can pass in the browser.
 - No learner interface uses the selector. There is no run history, no assignment persistence in the
   browser, no attempt ID in the grading flow, and no reset or restart action; the two browser paths
   cover assessment retry and module pass only.
@@ -52,5 +54,5 @@ Inspected on 2026-12-15 at commit `e4c3173`, with these changes in the working t
 | G32.17 | None | Authored variants and an editorial equivalence review | Author and review (OI-026) |
 | G32.18 | The offline single-file build exists and needs no network | The lifecycle to test offline | Test after the actions exist |
 | G32.19 | The Excel track stays outside `COURSE_MODULES`; `completion.ts` does not read it and a test covers that | An end-to-end assertion on core totals | Add with the completion work |
-| G32.20 | Two seeded browser tests pass M13 and M14: each checks the locked page, completes one lesson, checks all 20 rubric criteria, submits a 100/100 attempt with wrong and blank exact answers for `CRITICAL_ERROR`, retries with ten exact answers for a pending pass, completes the last lesson and reads the reconciled `passedAt`; the M13 pass unlocks M14 | Resume, reset, restart, selector assignments and full curriculum coverage | Add assignment persistence and the missing run actions |
+| G32.20 | A fresh browser test passes M13 with no seed: it follows the dashboard start card and chapter assessment link, checks the open form, completes one lesson, checks all 20 self-check boxes, submits wrong and blank exact answers for 0/100 `CRITICAL_ERROR` with reference answers hidden, retries with ten exact answers for 20/20 parts and a pending pass, completes the last lesson and reads the reconciled `passedAt`; the M13 pass unlocks M14. A second test checks the locked M14 page, passes M13 through the interface, then passes M14 the same way. A third fresh M13 test checks three attempts expose reference answers only after the third, and a forged-import test confirms current progress stays unchanged | Resume, reset, restart, selector assignments and full curriculum coverage | Add assignment persistence and the missing run actions |
 | G32.21 | `npm run typecheck`, `npm test`, `npm run validate:content` and `npm run build` pass | The existing gates are not all passing | Continue the gate work |

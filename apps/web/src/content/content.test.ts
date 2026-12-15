@@ -1,17 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CAPSTONES,
   COURSE_MODULES,
+  COURSE_REVISION,
   INSTRUCTIONAL_ELEMENTS,
-  assessmentScore,
+  createEmptyRecord,
   evaluateExerciseBank,
   factCheckErrors,
   gradeAttempt,
   gradeFactChecks,
+  gradeReviewedAssessment,
   normalizeFactAnswer,
   parseAssessmentRegistry,
   parseConceptRegistry,
   parseExerciseBank,
-  rubricScore,
+  progressImportProblems,
   validateAssessments,
   validateConceptRegistry,
 } from '@ct/course-core';
@@ -86,8 +89,15 @@ describe('lesson content files', () => {
     expect(CONTENT_PROBLEMS).toEqual([]);
   });
 
-  it('loads exactly the lessons that the curriculum marks as authored', () => {
+  it('loads exactly the authored lessons and rejects unrelated module prerequisites', () => {
     expect([...LESSONS.keys()].sort()).toEqual(authoredLessonIds().sort());
+    for (const lesson of LESSONS.values()) {
+      const module = COURSE_MODULES.find((item) => item.id === lesson.moduleId);
+      if (module === undefined) throw new Error(`the module for ${lesson.id} must exist`);
+      for (const prerequisite of lesson.prerequisites.modules) {
+        expect([lesson.moduleId, ...module.prerequisites]).toContain(prerequisite);
+      }
+    }
   });
 
   it('keeps the feature inventory on the release target version', () => {
@@ -285,6 +295,57 @@ const REVIEWED_ASSESSMENT_CASES: readonly ReviewedAssessmentCase[] = [
   },
 ];
 
+describe('reviewed pilot import contract', () => {
+  it('accepts a fresh M13 pass and rejects M14 without a valid M13 pass', () => {
+    const NOW = '2026-12-15T00:00:00.000Z';
+    const context = {
+      modules: COURSE_MODULES,
+      assessments: [...ASSESSMENTS.values()],
+      capstones: CAPSTONES,
+      courseRevision: COURSE_REVISION,
+      bankItemIds: [...BANK_ITEMS.keys()],
+    } as const;
+    const attemptFor = (moduleId: 'M13' | 'M14') => {
+      const assessment = getAssessment(moduleId);
+      const testCase = REVIEWED_ASSESSMENT_CASES.find((item) => item.moduleId === moduleId);
+      if (assessment === undefined || testCase === undefined) {
+        throw new Error(`the ${moduleId} assessment case must exist`);
+      }
+      const grade = gradeReviewedAssessment(assessment.parts, testCase.exactAnswers);
+      const result = gradeAttempt({
+        assessmentId: moduleId,
+        at: NOW,
+        variant: 1,
+        hintsUsed: 0,
+        scores: assessment.parts.map((part, index) => ({
+          part: part.id,
+          points: grade.scores[index]?.points ?? 0,
+          evidence: 'Work shown.',
+        })),
+        criticalErrors: grade.criticalErrors,
+      });
+      if (!result.ok) throw new Error(result.error);
+      return result.attempt;
+    };
+    const base = createEmptyRecord(COURSE_REVISION, NOW, 'en', 'light');
+    const recordFor = (moduleId: 'M13' | 'M14') => ({
+      ...base,
+      modules: {
+        [moduleId]: {
+          lessonsCompleted: [`${moduleId}.L1`, `${moduleId}.L2`],
+          passedAt: NOW,
+          attempts: [attemptFor(moduleId)],
+        },
+      },
+    });
+    expect(progressImportProblems(recordFor('M13'), context)).toEqual([]);
+
+    const m14Problems = progressImportProblems(recordFor('M14'), context);
+    expect(m14Problems).toContain('M14 has attempts while a prerequisite is not passed.');
+    expect(m14Problems).toContain('M14 is marked passed but needs prerequisites passed: M13.');
+  });
+});
+
 describe('reviewed assessment registry', () => {
   it('registers two assessments and twelve bank items', () => {
     expect(ASSESSMENTS.size).toBe(2);
@@ -375,20 +436,20 @@ for (const testCase of REVIEWED_ASSESSMENT_CASES) {
       ).toBe(true);
     });
 
-    it('scores every checked criterion at 100 and a missed criterion below the pass mark', () => {
+    it('scores a part at 20 only when both exact answers are correct', () => {
       const current = requireAssessment();
-      const all = Object.fromEntries(
-        current.parts.map((part) => [part.id, part.rubric.map((criterion) => criterion.id)]),
-      );
-      expect(assessmentScore(current.parts, all)).toBe(100);
+      const full = gradeReviewedAssessment(current.parts, testCase.exactAnswers);
+      expect(full.score).toBe(100);
+      expect(full.scores.every((part) => part.points === 20)).toBe(true);
+      expect(full.criticalErrors).toEqual([]);
 
-      const missed = Object.fromEntries(
-        current.parts.map((part) => [
-          part.id,
-          part.rubric.slice(0, 3).map((criterion) => criterion.id),
-        ]),
-      );
-      expect(assessmentScore(current.parts, missed)).toBe(75);
+      const wrong = gradeReviewedAssessment(current.parts, {
+        ...testCase.exactAnswers,
+        [testCase.wrongAnswer.key]: testCase.wrongAnswer.value,
+      });
+      expect(wrong.score).toBe(80);
+      expect(wrong.scores.filter((part) => part.points === 0)).toHaveLength(1);
+      expect(wrong.criticalErrors).toEqual([testCase.wrongAnswer.error]);
     });
 
     it('does not print a part exact answer in that part rubric before an attempt', () => {
@@ -424,14 +485,15 @@ for (const testCase of REVIEWED_ASSESSMENT_CASES) {
       ).toEqual([testCase.wrongAnswer.error]);
     });
 
-    it('cannot pass a 100-point checklist with a wrong exact answer', () => {
+    it('cannot pass with a wrong exact answer even when every rubric box is checked', () => {
       const current = requireAssessment();
-      const checked = Object.fromEntries(
-        current.parts.map((part) => [part.id, part.rubric.map((criterion) => criterion.id)]),
-      );
-      const scores = current.parts.map((part) => ({
+      const grade = gradeReviewedAssessment(current.parts, {
+        ...testCase.exactAnswers,
+        ...testCase.blockedExactAnswer,
+      });
+      const scores = current.parts.map((part, index) => ({
         part: part.id,
-        points: rubricScore(part, checked[part.id] ?? []),
+        points: grade.scores[index]?.points ?? 0,
         evidence: 'Work shown.',
       }));
       const result = gradeAttempt({
@@ -440,12 +502,9 @@ for (const testCase of REVIEWED_ASSESSMENT_CASES) {
         variant: 1,
         hintsUsed: 0,
         scores,
-        criticalErrors: factCheckErrors(current.parts, {
-          ...testCase.exactAnswers,
-          ...testCase.blockedExactAnswer,
-        }),
+        criticalErrors: grade.criticalErrors,
       });
-      expect(result.ok && result.attempt.score).toBe(100);
+      expect(result.ok && result.attempt.score).toBe(80);
       expect(result.ok && result.attempt.status).toBe('CRITICAL_ERROR');
       expect(result.ok && result.attempt.passed).toBe(false);
     });

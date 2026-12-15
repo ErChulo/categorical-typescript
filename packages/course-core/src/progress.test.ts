@@ -30,6 +30,43 @@ describe('progress rules', () => {
     expect(deriveModuleStatus(record, m02, modules)).toBe('LOCKED');
   });
 
+  it('opens the reviewed M13 pilot from fresh progress and keeps M14 gated by M13', () => {
+    const record = empty();
+    const m12 = modules.find((module) => module.id === 'M12')!;
+    const m13 = modules.find((module) => module.id === 'M13')!;
+    const m14 = modules.find((module) => module.id === 'M14')!;
+    expect(m12.prerequisites).toEqual(['M11']);
+    expect(m13.prerequisites).toEqual([]);
+    expect(m14.prerequisites).toEqual(['M13']);
+    expect(deriveModuleStatus(record, m12, modules)).toBe('LOCKED');
+    expect(deriveModuleStatus(record, m13, modules)).toBe('AVAILABLE');
+    expect(deriveModuleStatus(record, m14, modules)).toBe('LOCKED');
+
+    let withLessons = record;
+    for (const lessonId of ['M13.L1', 'M13.L2']) {
+      const result = markLessonComplete(withLessons, m13, lessonId, NOW);
+      if (!result.ok) throw new Error(result.error);
+      withLessons = result.record;
+    }
+    const graded = gradeAttempt({
+      assessmentId: 'M13',
+      at: NOW,
+      variant: 1,
+      hintsUsed: 0,
+      scores: ['p0', 'p1', 'p2', 'p3', 'p4'].map((part) => ({
+        part,
+        points: 20,
+        evidence: 'Derived.',
+      })),
+      criticalErrors: [],
+    });
+    if (!graded.ok) throw new Error(graded.error);
+    const passed = markModulePassed(withLessons, m13, graded.attempt, NOW);
+    if (!passed.ok) throw new Error(passed.error);
+    expect(deriveModuleStatus(passed.record, m13, modules)).toBe('PASSED');
+    expect(deriveModuleStatus(passed.record, m14, modules)).toBe('AVAILABLE');
+  });
+
   it('marks a module in progress after one lesson', () => {
     const result = markLessonComplete(empty(), m01, 'M01.L1', NOW);
     expect(result.ok).toBe(true);
@@ -49,6 +86,33 @@ describe('progress rules', () => {
     const result = markLessonComplete(empty(), m01, 'M01.L1', NOW);
     if (!result.ok) throw new Error('expected ok');
     expect(deriveModuleStatus(result.record, m02, modules)).toBe('LOCKED');
+  });
+
+  it('locks a module when a pass stamp lacks its prerequisite chain', () => {
+    const ownPass = (modulePassedAt: string): { lessonsCompleted: string[]; passedAt: string; attempts: [] } => ({
+      lessonsCompleted: [],
+      passedAt: NOW,
+      attempts: [],
+    });
+    expect(
+      deriveModuleStatus(
+        { ...empty(), modules: { M02: ownPass(NOW) } },
+        m02,
+        modules,
+      ),
+    ).toBe('LOCKED');
+    const forged = {
+      ...empty(),
+      modules: { M02: ownPass(NOW), M03: ownPass(NOW) },
+    };
+    expect(deriveModuleStatus(forged, modules[2]!, modules)).toBe('LOCKED');
+    expect(
+      deriveModuleStatus(
+        { ...forged, modules: { ...forged.modules, M01: ownPass(NOW) } },
+        modules[2]!,
+        modules,
+      ),
+    ).toBe('PASSED');
   });
 
   it('does not record a lesson twice', () => {

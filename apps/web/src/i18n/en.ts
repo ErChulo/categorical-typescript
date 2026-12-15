@@ -27,10 +27,10 @@ export const en = {
   'dash.progress': 'Modules passed',
   'dash.progressValue': '{passed} of {total}',
   'dash.continue': 'Continue where you stopped',
-  'dash.start': 'Start module 01',
+  'dash.startPilot': 'Start the reviewed pilot',
   'dash.notice.title': 'What this revision can and cannot do',
   'dash.notice.body':
-    'No module can pass yet. The assessment screen runs the grading rules and keeps every attempt, but a draft assessment cannot unlock a module. Lessons can be marked complete and the state is kept.',
+    'The reviewed assessments for modules 13 and 14 can pass their module when the required written lessons are complete. M13 starts the reviewed pilot without a module prerequisite; M14 requires M13. Draft assessments record practice attempts only and cannot unlock a module. Lessons can be marked complete and progress is kept.',
   'dash.capstones': 'Capstones',
   'dash.capstonesBody':
     'Six pension projects are required. Six domain projects are optional, and they never block completion.',
@@ -53,10 +53,11 @@ export const en = {
   'chapter.exampleStep': '1 step',
   'chapter.practice': 'Practice',
   'chapter.showAnswer': 'Show answer',
-  'preview.open': 'Preview lesson',
   'preview.banner': 'Preview. This page does not store progress.',
   'preview.note': 'Review the explanation and the steps. Nothing here unlocks the module or counts as work.',
   'preview.back': 'Back to the curriculum',
+  'preview.lockedTitle': 'Lesson preview locked',
+  'preview.locked': 'This lesson is locked. Pass {module} first.',
   'visual.input': 'Input value',
   'visual.previous': 'Previous',
   'visual.next': 'Next',
@@ -162,24 +163,24 @@ export const en = {
   'assessment.lead':
     'Five parts, 20 points each. You mark your own answers against the rubric. The engine applies the pass mark, the evidence rule and the three-variant limit.',
   'assessment.leadBank':
-    'Five parts, 20 points each. Each part has a reviewed rubric and short exact answers. Check the criteria your answer meets; the engine adds the points and checks the exact answers.',
+    'Five parts, 20 points each. Each part earns 20 points only when both exact answers are correct. The rubric is a self-check guide and adds no points; the engine checks the exact answers, evidence, score and attempt limit.',
   'assessment.reviewedNotice':
-    'This is an agent-reviewed assessment ({module}). You mark your own answer against the reviewed rubric; the engine checks the exact answers, the score, evidence and attempt limit, not your prose. Reference answers appear after an attempt.',
+    'This is an agent-reviewed assessment ({module}). The engine scores the exact answers and checks evidence, score consistency and the attempt limit; it does not grade your prose. The rubric checklist is a self-check guide, not a scored part. Reference answers appear only after a pass or three attempts.',
   'assessment.factCheckLegend': 'Exact answers',
   'assessment.factCheckRule':
-    'The engine checks these short answers. A blank or wrong answer is a critical error and blocks a pass, even when every rubric box is checked.',
-  'assessment.rubricCheck': 'Criteria met',
+    'The engine checks these short answers. Each part earns 20 points only when both exact answers are correct. A blank or wrong answer is a critical error and blocks a pass.',
+  'assessment.rubricCheck': 'Self-check (not scored)',
   'assessment.partScore': 'This part scores {score} of 20.',
   'assessment.referenceTitle': 'Reference answers',
   'assessment.referenceLead':
-    'Compare your answer after an attempt. The reference answers are not a second grader.',
+    'These answers appear only after a pass or three attempts. Compare your work with them; they are not a second grader.',
   'assessment.referenceAnswer': 'Reference answer:',
   'assessment.modulePassed': 'Module {module} is passed. The next module is available.',
   'assessment.pendingPass':
     'The attempt passed, but the module is not passed yet. Complete every written lesson and the prerequisite.',
   'assessment.evidenceRule': 'An attempt with a part that has no evidence cannot pass.',
   'assessment.draftNotice':
-    'This is a practice assessment. The written lessons are drafts, and a draft cannot unlock a module (R-J14). The attempt is still graded and stored.',
+    'This is a practice assessment. It records practice attempts and cannot unlock a module (R-J14). The attempt is still graded and stored.',
   'assessment.locked': 'This module is locked. Pass {module} first.',
   'assessment.lessonsLabel': 'Lessons complete',
   'assessment.variantLabel': 'Attempt',
@@ -189,7 +190,7 @@ export const en = {
   'assessment.score': 'Score: {score} of {max}.',
   'assessment.engineNote': 'Engine note (English):',
   'assessment.practicePass':
-    'You passed this practice assessment. No further attempt is allowed. The module stays in progress until a reviewed assessment exists.',
+    'You passed this practice assessment. No further attempt is allowed. This assessment cannot pass the module.',
   'assessment.noAttempts': 'No attempts left. The limit is {max}.',
   'assessment.formTitle': 'Attempt {variant} of {max}',
   'assessment.part.explain': 'Explain the rule in your own words',
@@ -242,10 +243,10 @@ export const en = {
   'assessment.status.CRITICAL_ERROR': 'Critical error',
   'assessment.status.MISSING_EVIDENCE': 'Missing evidence',
   'assessment.entry.body':
-    'Five parts, 20 points each. You mark your own work against the rubric. The engine applies the pass mark and the retry limit, and stores the attempt.',
+    'Each assessment has five parts of 20 points. The engine applies the pass mark and the retry limit, and stores the attempt.',
   'assessment.entry.none': 'No attempts yet.',
   'assessment.entry.count': 'Attempts so far: {count}.',
-  'assessment.entry.passed': 'A practice attempt passed.',
+  'assessment.entry.passed': 'An attempt passed.',
   'assessment.entry.action': 'Open the assessment',
 
   'excel.title': 'Excel Casting',
@@ -407,10 +408,11 @@ export const en = {
     'Resolve every critical error. A score of {threshold} or more does not override a critical error.',
   'policy.rule.evidence': 'Give verification evidence for every required capstone.',
   'policy.rule.excel':
-    'The optional Excel extension is ungraded and is not needed for the certificate.',
-  'policy.check.title': 'Before the certificate',
+    'The optional Excel extension is ungraded and is not needed for course completion.',
+  'policy.check.title': 'Course completion checklist',
   'policy.check.eligible': 'Every mandatory item is met.',
   'policy.check.pending': 'Some mandatory work is still outstanding.',
+  'policy.check.note': 'Certificates are not issued in this revision.',
   'policy.check.link': 'Open the curriculum',
   'policy.met': 'Met',
   'policy.outstanding': 'Outstanding',

@@ -29,10 +29,10 @@ export const es: Dictionary = {
   'dash.progress': 'Módulos aprobados',
   'dash.progressValue': '{passed} de {total}',
   'dash.continue': 'Continúa donde lo dejaste',
-  'dash.start': 'Empezar el módulo 01',
+  'dash.startPilot': 'Empezar el piloto revisado',
   'dash.notice.title': 'Lo que esta revisión puede y no puede hacer',
   'dash.notice.body':
-    'Ningún módulo puede aprobarse todavía. La pantalla de evaluación aplica las reglas y guarda cada intento, pero una evaluación en borrador no abre un módulo. Las lecciones se pueden marcar como completas y el estado se conserva.',
+    'Las evaluaciones revisadas de los módulos 13 y 14 pueden aprobar su módulo cuando las lecciones escritas requeridas están completas. M13 inicia el piloto revisado sin prerrequisito de módulo; M14 requiere M13. Las evaluaciones en borrador solo guardan intentos de práctica y no abren un módulo. Las lecciones se pueden marcar como completas y el progreso se conserva.',
   'dash.capstones': 'Proyectos finales',
   'dash.capstonesBody':
     'Seis proyectos de pensión son obligatorios. Seis proyectos de dominio son opcionales y nunca bloquean la finalización del curso.',
@@ -55,10 +55,11 @@ export const es: Dictionary = {
   'chapter.exampleStep': '1 paso',
   'chapter.practice': 'Práctica',
   'chapter.showAnswer': 'Ver respuesta',
-  'preview.open': 'Ver lección',
   'preview.banner': 'Vista previa. Esta página no guarda progreso.',
   'preview.note': 'Revisa la explicación y los pasos. Nada aquí abre el módulo ni cuenta como trabajo.',
   'preview.back': 'Volver al plan de estudios',
+  'preview.lockedTitle': 'Vista previa de lección bloqueada',
+  'preview.locked': 'Esta lección está bloqueada. Aprueba {module} primero.',
   'visual.input': 'Valor de entrada',
   'visual.previous': 'Anterior',
   'visual.next': 'Siguiente',
@@ -164,24 +165,24 @@ export const es: Dictionary = {
   'assessment.lead':
     'Cinco partes, 20 puntos cada una. Tú mismo marcas tus respuestas con la rúbrica. El motor aplica la nota de aprobado, la regla de evidencia y el límite de tres variantes.',
   'assessment.leadBank':
-    'Cinco partes, 20 puntos cada una. Cada parte tiene una rúbrica revisada y respuestas exactas breves. Marca los criterios que cumple tu respuesta; el motor suma los puntos y comprueba las respuestas exactas.',
+    'Cinco partes, 20 puntos cada una. Cada parte suma 20 puntos solo cuando sus dos respuestas exactas son correctas. La rúbrica es una guía de autoevaluación y no añade puntos; el motor comprueba las respuestas exactas, la evidencia, la puntuación y el límite de intentos.',
   'assessment.reviewedNotice':
-    'Esta es una evaluación revisada por agentes ({module}). Tú mismo marcas tu respuesta con la rúbrica revisada; el motor comprueba las respuestas exactas, la puntuación, la evidencia y el límite de intentos, no tu prosa. Las respuestas de referencia aparecen después de un intento.',
+    'Esta es una evaluación revisada por agentes ({module}). El motor califica las respuestas exactas y comprueba la evidencia, la coherencia de la puntuación y el límite de intentos; no califica tu prosa. La lista de la rúbrica es una guía de autoevaluación, no una parte puntuada. Las respuestas de referencia aparecen solo tras aprobar o agotar los tres intentos.',
   'assessment.factCheckLegend': 'Respuestas exactas',
   'assessment.factCheckRule':
-    'El motor comprueba estas respuestas breves. Una respuesta vacía o incorrecta es un error crítico e impide aprobar, aunque estén marcados todos los criterios de la rúbrica.',
-  'assessment.rubricCheck': 'Criterios cumplidos',
+    'El motor comprueba estas respuestas breves. Cada parte suma 20 puntos solo cuando sus dos respuestas exactas son correctas. Una respuesta vacía o incorrecta es un error crítico e impide aprobar.',
+  'assessment.rubricCheck': 'Autoevaluación (no puntúa)',
   'assessment.partScore': 'Esta parte suma {score} de 20.',
   'assessment.referenceTitle': 'Respuestas de referencia',
   'assessment.referenceLead':
-    'Compara tu respuesta después de un intento. Las respuestas de referencia no son un segundo calificador.',
+    'Estas respuestas aparecen solo tras aprobar o agotar los tres intentos. Compara tu trabajo con ellas; no son un segundo calificador.',
   'assessment.referenceAnswer': 'Respuesta de referencia:',
   'assessment.modulePassed': 'El módulo {module} está aprobado. El módulo siguiente está disponible.',
   'assessment.pendingPass':
     'El intento aprobó, pero el módulo aún no está aprobado. Completa todas las lecciones escritas y el prerrequisito.',
   'assessment.evidenceRule': 'Un intento con una parte sin evidencia no puede aprobarse.',
   'assessment.draftNotice':
-    'Esto es una evaluación de práctica. Las lecciones escritas son borradores, y un borrador no abre un módulo (R-J14). El intento se califica y se guarda igual.',
+    'Esto es una evaluación de práctica. Guarda intentos de práctica y no puede abrir un módulo (R-J14). El intento se califica y se guarda igual.',
   'assessment.locked': 'Este módulo está bloqueado. Aprueba {module} primero.',
   'assessment.lessonsLabel': 'Lecciones completas',
   'assessment.variantLabel': 'Intento',
@@ -191,7 +192,7 @@ export const es: Dictionary = {
   'assessment.score': 'Puntuación: {score} de {max}.',
   'assessment.engineNote': 'Nota del motor (inglés):',
   'assessment.practicePass':
-    'Aprobaste esta evaluación de práctica. No se permite otro intento. El módulo sigue en curso hasta que exista una evaluación revisada.',
+    'Aprobaste esta evaluación de práctica. No se permite otro intento. Esta evaluación no puede aprobar el módulo.',
   'assessment.noAttempts': 'No quedan intentos. El límite es {max}.',
   'assessment.formTitle': 'Intento {variant} de {max}',
   'assessment.part.explain': 'Explica la regla con tus palabras',
@@ -248,10 +249,10 @@ export const es: Dictionary = {
   'assessment.status.CRITICAL_ERROR': 'Error crítico',
   'assessment.status.MISSING_EVIDENCE': 'Falta evidencia',
   'assessment.entry.body':
-    'Cinco partes, 20 puntos cada una. Tú mismo marcas tu trabajo con la rúbrica. El motor aplica la nota de aprobado y el límite de intentos, y guarda el intento.',
+    'Cada evaluación tiene cinco partes de 20 puntos. El motor aplica la nota de aprobado y el límite de intentos, y guarda el intento.',
   'assessment.entry.none': 'Aún no hay intentos.',
   'assessment.entry.count': 'Intentos hasta ahora: {count}.',
-  'assessment.entry.passed': 'Un intento de práctica aprobó.',
+  'assessment.entry.passed': 'Un intento aprobó.',
   'assessment.entry.action': 'Abrir la evaluación',
 
   'excel.title': 'Traducción a Excel',
@@ -413,10 +414,11 @@ export const es: Dictionary = {
     'Resuelve todos los errores críticos. Una puntuación de {threshold} o más no anula un error crítico.',
   'policy.rule.evidence': 'Da evidencia de verificación de cada proyecto final obligatorio.',
   'policy.rule.excel':
-    'La extensión opcional de Excel no se califica y no hace falta para el certificado.',
-  'policy.check.title': 'Antes del certificado',
+    'La extensión opcional de Excel no se califica y no hace falta para completar el curso.',
+  'policy.check.title': 'Lista de finalización del curso',
   'policy.check.eligible': 'Todos los requisitos obligatorios están cumplidos.',
   'policy.check.pending': 'Todavía queda trabajo obligatorio pendiente.',
+  'policy.check.note': 'Esta revisión no emite certificados.',
   'policy.check.link': 'Abrir el plan de estudios',
   'policy.met': 'Cumplido',
   'policy.outstanding': 'Pendiente',

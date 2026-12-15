@@ -1,6 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import type { ModuleProgress, ProgressRecord } from '@ct/course-core';
+import { seedPreviewProgress } from './preview.ts';
 
 /**
  * Browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
@@ -41,8 +42,17 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
     'Sources',
     'Settings',
   ]);
-  // The card reads "Start module 01" or "Continue where you stopped" when progress exists.
+  // The fresh card starts the reviewed pilot: M13, not the unassessed M01.
   await expect(page.getByRole('heading', { name: 'Modules passed' })).toBeVisible();
+  await expect(
+    page.getByText('The reviewed assessments for modules 13 and 14 can pass their module'),
+  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Start the reviewed pilot' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'M13 →' })).toBeVisible();
+  await expect(page.getByText('No module can pass yet.')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Course completion checklist' })).toBeVisible();
+  await expect(page.getByText('Certificates are not issued in this revision.')).toBeVisible();
+  await expect(page.getByText('Before the certificate')).toHaveCount(0);
 
   // The Sources panel reads the local manifest: 72 records, grouped by document.
   // The page is opened by URL because the topbar nav moves into the drawer below 1000 px.
@@ -148,11 +158,8 @@ test('the export file brings the draft back on import', async ({ page }, testInf
 });
 
 test('the composition preview steps and respects reduced motion', async ({ page }) => {
-  await page.goto('/en/curriculum');
-  // More than one locked module now has a written lesson, so click the M08 link itself.
-  const card = page.locator('li', { has: page.getByRole('heading', { name: /M08/ }) });
-  await card.getByRole('link', { name: 'Preview lesson' }).click();
-  await expect(page).toHaveURL(/\/en\/preview\/M08\.L1$/);
+  await seedPreviewProgress(page, ['M07']);
+  await page.goto('/en/preview/M08.L1');
   await expect(page.getByRole('status').filter({ hasText: /^Preview\./ })).toBeVisible();
 
   const trace = page.locator('.composition-trace');
@@ -183,23 +190,80 @@ test('the composition preview steps and respects reduced motion', async ({ page 
   await expect(trace).toHaveText('Step 2: f sends 5 to 10.');
 });
 
-test('the preview stores no progress', async ({ page }) => {
-  await page.goto('/en/preview/M08.L1');
-  await expect(page.locator('.composition-lab')).toBeVisible();
-  await page.getByRole('button', { name: 'Next' }).click();
-  await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 5 to 10.');
+test('locked lesson previews are blocked and store no progress', async ({ page }) => {
+  for (const lang of ['en', 'es'] as const) {
+    await page.goto(`/${lang}/preview/M08.L1`);
+    const heading = lang === 'en' ? 'Lesson preview locked' : 'Vista previa de lección bloqueada';
+    const message =
+      lang === 'en'
+        ? 'This lesson is locked. Pass M07 first.'
+        : 'Esta lección está bloqueada. Aprueba M07 primero.';
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+    await expect(page.getByRole('status')).toHaveText(message);
+    await expect(page.locator('.composition-lab')).toHaveCount(0);
+    await expect(page.locator('.lesson-body')).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 1, name: /M08\.L1/ })).toHaveCount(0);
+  }
 
   const stored = await page.evaluate(async () => ({
     local: Object.keys(localStorage),
     session: Object.keys(sessionStorage),
     databases: (await indexedDB.databases()).map((database) => database.name ?? ''),
   }));
-  expect(stored.local).toEqual([]);
+  expect(stored).toEqual({ local: [], session: [], databases: [] });
+
+  await page.goto('/en/curriculum');
+  const card = page.locator('li', { has: page.getByRole('heading', { name: /M08/ }) });
+  await expect(card.getByRole('link', { name: 'Preview lesson' })).toHaveCount(0);
+  await expect(card.getByText('Locked until M07 is passed.')).toBeVisible();
+
+  // A forged mirror that marks M08 passed without M07 must not unlock M09.
+  await page.addInitScript((at: string) => {
+    const record = {
+      schemaVersion: 3,
+      courseRevision: '2026.1',
+      language: 'en',
+      theme: 'light',
+      modules: { M08: { lessonsCompleted: [], passedAt: at, attempts: [] } },
+      activeRunId: null,
+      runs: [],
+      chapterCycles: [],
+      runAttempts: [],
+      capstones: {},
+      createdAt: at,
+      updatedAt: at,
+    };
+    localStorage.setItem('ct.progress.v1', JSON.stringify(record));
+  }, '2026-12-15T00:00:00.000Z');
+  await page.goto('/en/preview/M09.L2');
+  await expect(page.getByRole('heading', { level: 1, name: 'Lesson preview locked' })).toBeVisible();
+  await expect(page.locator('.lesson-body')).toHaveCount(0);
+});
+
+test('the preview stores no progress', async ({ page }) => {
+  await seedPreviewProgress(page, ['M07']);
+  await page.goto('/en/preview/M08.L1');
+  await expect(page.locator('.composition-lab')).toBeVisible();
+  const before = await page.evaluate(() => ({
+    local: localStorage.getItem('ct.progress.v1'),
+    session: Object.keys(sessionStorage),
+  }));
+  expect(before.local).not.toBeNull();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 5 to 10.');
+
+  const stored = await page.evaluate(async () => ({
+    local: localStorage.getItem('ct.progress.v1'),
+    session: Object.keys(sessionStorage),
+    databases: (await indexedDB.databases()).map((database) => database.name ?? ''),
+  }));
+  expect(stored.local).toBe(before.local);
   expect(stored.session).toEqual([]);
   expect(stored.databases).toEqual([]);
 });
 
 test('lesson 09.2 preview shows the quantifier boundary in both languages', async ({ page }) => {
+  await seedPreviewProgress(page, ['M08']);
   await page.goto('/en/preview/M09.L2');
   await expect(
     page.getByRole('heading', { level: 1, name: 'M09.L2 Predicates, quantifiers and guards' }),
@@ -240,6 +304,7 @@ test('lesson 09.2 preview shows the quantifier boundary in both languages', asyn
 });
 
 test('lesson 10.2 preview shows optional and readonly records in both languages', async ({ page }) => {
+  await seedPreviewProgress(page, ['M09']);
   await page.goto('/en/preview/M10.L2');
   await expect(
     page.getByRole('heading', { level: 1, name: 'M10.L2 Optional and readonly records' }),
@@ -280,6 +345,7 @@ test('lesson 10.2 preview shows optional and readonly records in both languages'
 });
 
 test('lesson 11.2 preview shows coproducts and discriminated unions in both languages', async ({ page }) => {
+  await seedPreviewProgress(page, ['M10']);
   await page.goto('/en/preview/M11.L2');
   await expect(
     page.getByRole('heading', { level: 1, name: 'M11.L2 Coproducts and discriminated unions' }),
@@ -324,6 +390,7 @@ test('lesson 11.2 preview shows coproducts and discriminated unions in both lang
 });
 
 test('lesson 12.2 preview distinguishes never, void and unit in both languages', async ({ page }) => {
+  await seedPreviewProgress(page, ['M11']);
   await page.goto('/en/preview/M12.L2');
   await expect(
     page.getByRole('heading', { level: 1, name: 'M12.L2 Never, void and unit' }),
@@ -402,6 +469,7 @@ test('lesson 13.2 preview shows currying in both languages', async ({ page }) =>
 });
 
 test('lesson 14.2 preview shows isomorphisms in both languages', async ({ page }) => {
+  await seedPreviewProgress(page, ['M13']);
   await page.goto('/en/preview/M14.L2');
   await expect(
     page.getByRole('heading', { level: 1, name: 'M14.L2 Isomorphisms and equivalent representations' }),
@@ -476,52 +544,6 @@ async function readStoredModule(page: Page, moduleId: string): Promise<ModulePro
   return stored.modules?.[moduleId] ?? null;
 }
 
-/** Wait for the dashboard's first save, then seed one passed module into IndexedDB. */
-async function seedPassedModule(page: Page, moduleId: string, now: string): Promise<void> {
-  await page.goto('/en/dashboard');
-  await expect.poll(async () => readStoredProgress(page)).not.toBeNull();
-  await page.evaluate(
-    async ({ id, at }: { id: string; at: string }) => {
-      const record: ProgressRecord = {
-        schemaVersion: 3,
-        courseRevision: '2026.1',
-        language: 'en',
-        theme: 'light',
-        modules: { [id]: { lessonsCompleted: [], passedAt: at, attempts: [] } },
-        activeRunId: null,
-        runs: [],
-        chapterCycles: [],
-        runAttempts: [],
-        capstones: {},
-        createdAt: at,
-        updatedAt: at,
-      };
-      await new Promise<void>((resolve, reject) => {
-        const open = indexedDB.open('categorical-typescript', 3);
-        open.onupgradeneeded = () => {
-          for (const store of ['progress', 'workbench', 'code']) {
-            if (!open.result.objectStoreNames.contains(store)) open.result.createObjectStore(store);
-          }
-        };
-        open.onerror = () => reject(open.error);
-        open.onsuccess = () => {
-          const db = open.result;
-          const transaction = db.transaction('progress', 'readwrite');
-          transaction.objectStore('progress').put(JSON.stringify(record), 'ct.progress.v1');
-          transaction.oncomplete = () => {
-            db.close();
-            resolve();
-          };
-          transaction.onerror = () => reject(transaction.error);
-        };
-      });
-    },
-    { id: moduleId, at: now },
-  );
-  const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
-  expect(stored.modules?.[moduleId]?.passedAt).toBe(now);
-}
-
 /** Fill the evidence, check every rubric box and fill the exact-answer inputs. */
 async function fillAssessmentAttempt(
   page: Page,
@@ -545,7 +567,7 @@ async function fillAssessmentAttempt(
 
 interface ReviewedAssessmentScenario {
   moduleId: string;
-  prerequisiteId: string;
+  prerequisiteId: string | null;
   nextModuleId: string | null;
   chapterHeading: RegExp;
   evidenceText: string;
@@ -559,7 +581,7 @@ const CRITICAL_ERROR_FACTS = ['0', '', '', '', '', '', '', '', '', ''] as const;
 const REVIEWED_ASSESSMENT_SCENARIOS: readonly ReviewedAssessmentScenario[] = [
   {
     moduleId: 'M13',
-    prerequisiteId: 'M12',
+    prerequisiteId: null,
     nextModuleId: 'M14',
     chapterHeading: /M13 Exponential objects/,
     evidenceText: 'The exponential object and the curried rule, in both directions.',
@@ -578,6 +600,90 @@ const REVIEWED_ASSESSMENT_SCENARIOS: readonly ReviewedAssessmentScenario[] = [
     blankAnswerError: 'Part ccc-counts, check second-count: no answer.',
   },
 ];
+
+const M13_SCENARIO = REVIEWED_ASSESSMENT_SCENARIOS.find((scenario) => scenario.moduleId === 'M13');
+if (M13_SCENARIO === undefined) throw new Error('the M13 scenario must exist');
+
+/** Complete both lessons and pass a reviewed module through the interface, with no seed. */
+async function passReviewedModule(page: Page, scenario: ReviewedAssessmentScenario): Promise<void> {
+  await page.goto(`/en/chapter/${scenario.moduleId}`);
+  await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
+  await expect(page.getByRole('button', { name: 'Mark lesson complete' })).toHaveCount(1);
+  await page.getByRole('button', { name: 'Mark lesson complete' }).click();
+  await expect(page.locator('.lesson-actions')).toContainText(['Lesson complete', 'Lesson complete']);
+  await page.goto(`/en/assessment/${scenario.moduleId}`);
+  await fillAssessmentAttempt(page, scenario.goodFacts, scenario.evidenceText);
+  await page.getByRole('button', { name: 'Submit attempt' }).click();
+  await expect
+    .poll(async () => (await readStoredModule(page, scenario.moduleId))?.passedAt ?? null)
+    .not.toBeNull();
+}
+
+test('the fresh M13 assessment hides reference answers until all three attempts are used', async ({ page }) => {
+  await page.goto('/en/assessment/M13');
+  await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
+
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    if (attempt > 0) await page.waitForTimeout(1100);
+    await fillAssessmentAttempt(page, CRITICAL_ERROR_FACTS, 'Attempt with wrong exact answers.');
+    await expect(page.getByText('This part scores 0 of 20.')).toHaveCount(5);
+    await page.getByRole('button', { name: 'Submit attempt' }).click();
+    if (attempt < 2) {
+      await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
+      await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
+    } else {
+      await expect(page.getByRole('heading', { name: 'Reference answers' })).toBeVisible();
+      await expect(page.locator('.reference-answer')).toHaveCount(5);
+      await expect(page.getByText('No attempts left. The limit is 3.')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Submit attempt' })).toHaveCount(0);
+    }
+  }
+  await expect
+    .poll(async () => (await readStoredModule(page, 'M13'))?.attempts.length ?? 0)
+    .toBe(3);
+});
+
+test('import rejects forged progress and leaves the current record unchanged', async ({ page }, testInfo) => {
+  await page.goto('/en/dashboard');
+  await expect.poll(async () => readStoredProgress(page)).not.toBeNull();
+  const original = JSON.parse((await readStoredProgress(page)) ?? '{}') as ProgressRecord;
+  const forged: ProgressRecord = {
+    ...original,
+    modules: {
+      ...original.modules,
+      M01: { lessonsCompleted: [], passedAt: NOW, attempts: [] },
+    },
+  };
+  const exportPath = testInfo.outputPath('forged-progress.json');
+  await writeFile(
+    exportPath,
+    JSON.stringify({
+      format: 'categorical-typescript-export',
+      formatVersion: 1,
+      progress: forged,
+      code: { schemaVersion: 1, drafts: [] },
+    }),
+    'utf8',
+  );
+
+  await page.goto('/en/settings');
+  await page.setInputFiles('input[type=file]', exportPath);
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Progress file rejected' }),
+  ).toBeVisible();
+  await expect(page.getByText('no reviewed assessment')).toBeVisible();
+  await expect(page.getByText('Progress imported.')).toHaveCount(0);
+
+  await page.goto('/en/dashboard');
+  const modulesPassed = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Modules passed' }),
+  });
+  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 43');
+  const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as ProgressRecord;
+  expect(stored.modules['M01']?.passedAt ?? null).toBeNull();
+  expect(stored.updatedAt).toBe(original.updatedAt);
+});
 
 test('the Excel track opens and leaves the core progress unchanged', async ({ page }) => {
   await page.goto('/en/dashboard');
@@ -610,14 +716,27 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
   const { moduleId, prerequisiteId } = scenario;
 
   test(`the reviewed ${moduleId} assessment records a module pass end to end`, async ({ page }) => {
-    // A locked module must not show the form or reveal reference answers.
-    await page.goto(`/en/assessment/${moduleId}`);
-    await expect(page.getByText(`This module is locked. Pass ${prerequisiteId} first.`)).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Submit attempt' })).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
+    if (prerequisiteId === null) {
+      // M13 is the reviewed pilot entry: the dashboard and chapter both link to its assessment.
+      await page.goto('/en/dashboard');
+      await page.getByRole('link', { name: 'M13 →' }).click();
+      await expect(page).toHaveURL(/\/en\/chapter\/M13$/);
+      await expect(page.locator('.banner-warn')).toHaveCount(0);
+      await page.getByRole('link', { name: 'Open the assessment' }).click();
+      await expect(page).toHaveURL(/\/en\/assessment\/M13$/);
+      await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
+      await expect(page.getByText(/This module is locked\./)).toHaveCount(0);
+      await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
+    } else {
+      // A locked module must not show the form or reveal reference answers.
+      await page.goto(`/en/assessment/${moduleId}`);
+      await expect(page.getByText(`This module is locked. Pass ${prerequisiteId} first.`)).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Submit attempt' })).toHaveCount(0);
+      await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
 
-    // The module is reachable only after its prerequisite passes, so seed that one module.
-    await seedPassedModule(page, prerequisiteId, NOW);
+      // M14 still requires M13 to pass, so pass the real M13 pilot through the interface.
+      await passReviewedModule(page, M13_SCENARIO);
+    }
 
     await page.goto(`/en/chapter/${moduleId}`);
     await expect(
@@ -631,22 +750,26 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
     await expect(
       page.getByText(`This is an agent-reviewed assessment (${moduleId}).`),
     ).toBeVisible();
+    await expect(
+      page.getByText(/Reference answers appear only after a pass or three attempts\./),
+    ).toBeVisible();
     await expect(page.locator('ol.assessment-parts > li')).toHaveCount(5);
     await expect(page.locator('.rubric-check input')).toHaveCount(20);
     await expect(page.locator('.fact-check-input')).toHaveCount(10);
     await expect(page.getByRole('group', { name: 'Exact answers' })).toHaveCount(5);
     await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
 
-    // Every rubric box checked is not enough: a wrong or blank exact answer is a critical error.
+    // Every rubric box checked adds no points: a wrong or blank exact answer gives 0 and a critical error.
     await fillAssessmentAttempt(page, CRITICAL_ERROR_FACTS, scenario.evidenceText);
-    await expect(page.getByText('This part scores 20 of 20.')).toHaveCount(5);
+    await expect(page.getByText('This part scores 0 of 20.')).toHaveCount(5);
+    await expect(page.getByText('This part scores 20 of 20.')).toHaveCount(0);
     await page.getByRole('button', { name: 'Submit attempt' }).click();
     await expect(page.locator('.attempt-result')).toContainText('Critical error');
-    await expect(page.locator('.attempt-result')).toContainText('Score: 100 of 100.');
+    await expect(page.locator('.attempt-result')).toContainText('Score: 0 of 100.');
     await expect(page.locator('.attempt-result')).toContainText(scenario.wrongAnswerError);
     await expect(page.locator('.attempt-result')).toContainText(scenario.blankAnswerError);
     await expect(page.getByText(/The attempt passed, but the module is not passed yet/)).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'Reference answers' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
     await expect.poll(async () => {
       const storedModule = await readStoredModule(page, moduleId);
       return [
@@ -657,12 +780,14 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
       ];
     }).toEqual([null, 1, 'CRITICAL_ERROR', false]);
 
-    // The retry with the exact answers passes, pending the last lesson.
+    // The retry with the exact answers passes, pending the last lesson. No retries remain, so
+    // the reference answers appear now.
     await page.waitForTimeout(1100);
     await fillAssessmentAttempt(page, scenario.goodFacts, scenario.evidenceText);
     await expect(page.getByText('This part scores 20 of 20.')).toHaveCount(5);
     await page.getByRole('button', { name: 'Submit attempt' }).click();
     await expect(page.getByText(/The attempt passed, but the module is not passed yet/)).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Reference answers' })).toBeVisible();
     await expect.poll(async () => {
       const storedModule = await readStoredModule(page, moduleId);
       return [storedModule?.passedAt ?? null, storedModule?.attempts.length ?? 0];
@@ -706,6 +831,7 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
 
 test('the lesson workspace uses a wide screen and stays inside a phone', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
+  await seedPreviewProgress(page, ['M07']);
   await page.goto('/en/preview/M08.L1');
   await expect(page.locator('.composition-lab')).toBeVisible();
 
