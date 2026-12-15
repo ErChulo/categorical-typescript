@@ -195,6 +195,15 @@ export function markModulePassed(
   now: string,
 ): ProgressUpdate {
   const own = moduleRecord(record, module.id);
+  const missingPrerequisites = module.prerequisites.filter(
+    (id) => record.modules[id]?.passedAt == null,
+  );
+  if (missingPrerequisites.length > 0) {
+    return {
+      ok: false,
+      error: `Module ${module.id} needs these prerequisites passed first: ${missingPrerequisites.join(', ')}.`,
+    };
+  }
   const missing = authoredLessons(module).filter((id) => !own.lessonsCompleted.includes(id));
   if (missing.length > 0) {
     return { ok: false, error: `Module ${module.id} needs these lessons first: ${missing.join(', ')}.` };

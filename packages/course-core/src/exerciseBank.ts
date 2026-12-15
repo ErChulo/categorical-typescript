@@ -82,6 +82,8 @@ const itemSchema = z
     difficulty: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.literal(6)]),
     prompt: localizedTextSchema,
     solution: localizedTextSchema,
+    /** One sentence that says what a complete answer contains. The assessment rubric expands it. */
+    rubric: localizedTextSchema,
     /** Fixture ids that must pass for the reference solution. Empty on a draft. */
     fixtures: z.array(nonBlank.max(80)),
     hints: z.array(localizedTextSchema),

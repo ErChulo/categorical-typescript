@@ -163,6 +163,22 @@ export const es: Dictionary = {
   'assessment.back': 'Volver al capítulo',
   'assessment.lead':
     'Cinco partes, 20 puntos cada una. Tú mismo marcas tus respuestas con la rúbrica. El motor aplica la nota de aprobado, la regla de evidencia y el límite de tres variantes.',
+  'assessment.leadBank':
+    'Cinco partes, 20 puntos cada una. Cada parte tiene una rúbrica revisada y respuestas exactas breves. Marca los criterios que cumple tu respuesta; el motor suma los puntos y comprueba las respuestas exactas.',
+  'assessment.reviewedNotice':
+    'Esta es la evaluación piloto de M14 revisada por agentes. Tú mismo marcas tu respuesta con la rúbrica revisada; el motor comprueba las respuestas exactas, la puntuación, la evidencia y el límite de intentos, no tu prosa. Las respuestas de referencia aparecen después de un intento.',
+  'assessment.factCheckLegend': 'Respuestas exactas',
+  'assessment.factCheckRule':
+    'El motor comprueba estas respuestas breves. Una respuesta vacía o incorrecta es un error crítico e impide aprobar, aunque estén marcados todos los criterios de la rúbrica.',
+  'assessment.rubricCheck': 'Criterios cumplidos',
+  'assessment.partScore': 'Esta parte suma {score} de 20.',
+  'assessment.referenceTitle': 'Respuestas de referencia',
+  'assessment.referenceLead':
+    'Compara tu respuesta después de un intento. Las respuestas de referencia no son un segundo calificador.',
+  'assessment.referenceAnswer': 'Respuesta de referencia:',
+  'assessment.modulePassed': 'El módulo M14 está aprobado. El módulo siguiente está disponible.',
+  'assessment.pendingPass':
+    'El intento aprobó, pero el módulo aún no está aprobado. Completa todas las lecciones escritas y el prerrequisito.',
   'assessment.evidenceRule': 'Un intento con una parte sin evidencia no puede aprobarse.',
   'assessment.draftNotice':
     'Esto es una evaluación de práctica. Las lecciones escritas son borradores, y un borrador no abre un módulo (R-J14). El intento se califica y se guarda igual.',
@@ -192,6 +208,8 @@ export const es: Dictionary = {
   'assessment.rubricLead':
     'Las cinco partes se marcan igual. Lee la fila antes de elegir los puntos.',
   'assessment.rubricPart': 'Parte',
+  'assessment.rubricCriterion': 'Criterio',
+  'assessment.rubricPoints': 'Puntos',
   'assessment.rubric20': '20 puntos — completa',
   'assessment.rubric10': '10 puntos — parcial',
   'assessment.rubric0': '0 puntos — falta',
@@ -220,7 +238,7 @@ export const es: Dictionary = {
   'assessment.rubric.failure.0': 'Sin respuesta, o un caso que no puede fallar.',
   'assessment.hints': 'Pistas usadas',
   'assessment.criticalNote':
-    'Aún no existe un catálogo de errores críticos, así que este intento no lista ninguno. El motor sigue bloqueando el aprobado cuando hay uno.',
+    'Una respuesta exacta vacía o incorrecta se registra como error crítico. Aún no existe otro catálogo de errores críticos.',
   'assessment.submit': 'Enviar intento',
   'assessment.history': 'Historial de intentos',
   'assessment.none': 'Aún no hay intentos.',

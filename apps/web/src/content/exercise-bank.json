@@ -1,4 +1,276 @@
 {
   "version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "B-MA02-0001",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-EXPONENTIAL-ALGEBRA",
+          "SRC-CTFP-CCC",
+          "SRC-TS-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M14.L1",
+      "conceptIds": [
+        "C-UNIVERSAL-PROPERTIES"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Name the three requirements for a Cartesian closed category. Let `A` have 2 values, `B` have 3 and `C` have 5. Give `|C^(A × B)|` and `|(C^B)^A|`, and say why the two counts agree.",
+        "es": "Nombra los tres requisitos de una categoría cerrada cartesiana. Sean `A` con 2 valores, `B` con 3 y `C` con 5. Da `|C^(A × B)|` y `|(C^B)^A|`, y di por qué los dos conteos coinciden."
+      },
+      "solution": {
+        "en": "The requirements are a terminal object, a product for every pair of objects and an exponential for every pair. `|C^(A × B)| = 5^(2·3) = 5^6 = 15625`. `|(C^B)^A| = (5^3)^2 = 125^2 = 15625`. Both sides count the total functions from a pair to a value in `C`; the currying bijection pairs each such function with a function that returns a function.",
+        "es": "Los requisitos son un objeto terminal, un producto para cada par de objetos y un exponencial para cada par. `|C^(A × B)| = 5^(2·3) = 5^6 = 15625`. `|(C^B)^A| = (5^3)^2 = 125^2 = 15625`. Ambos lados cuentan las funciones totales de un par a un valor en `C`; la biyección de currificación empareja cada función así con una función que devuelve una función."
+      },
+      "rubric": {
+        "en": "A complete answer names the terminal object, binary products and exponentials, gives 15625 for both counts, and says both count total functions.",
+        "es": "Una respuesta completa nombra el objeto terminal, los productos binarios y los exponenciales, da 15625 para ambos conteos y dice que ambos cuentan funciones totales."
+      },
+      "fixtures": [
+        "M14-CCC-COUNT-15625"
+      ],
+      "hints": [
+        {
+          "en": "Name the three structures before you count.",
+          "es": "Nombra las tres estructuras antes de contar."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0002",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-EXPONENTIALS",
+          "SRC-CTFP-CCC",
+          "SRC-TS-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M14.L1",
+      "conceptIds": [
+        "C-UNIVERSAL-PROPERTIES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Why does `evalFunction([curried('basic'), 2000])` compile? Why does `curried('basic')('2000')` fail? What does the compiler not prove about the universal equation?",
+        "es": "¿Por qué compila `evalFunction([curried('basic'), 2000])`? ¿Por qué falla `curried('basic')('2000')`? ¿Qué no demuestra el compilador sobre la ecuación universal?"
+      },
+      "solution": {
+        "en": "The pair has the type `readonly [(salary: number) => number, number]`, so `evalFunction` returns a `number`. The second call passes a string where a number is required, so it fails with TS2345. The compiler checks the tuple, the function types, the generics and the call. It does not prove `eval ∘ (curry(g) × id) = g` for every input, and it does not prove that a function is total or pure.",
+        "es": "El par tiene el tipo `readonly [(salary: number) => number, number]`, así que `evalFunction` devuelve un `number`. La segunda llamada pasa una cadena donde se requiere un número, así que falla con TS2345. El compilador comprueba la tupla, los tipos de función, los genéricos y la llamada. No demuestra `eval ∘ (curry(g) × id) = g` para cada entrada, ni que una función sea total o pura."
+      },
+      "rubric": {
+        "en": "A complete answer gives the tuple type and the number result, names TS2345 for the string call, states the universal equation, and says the compiler does not prove it.",
+        "es": "Una respuesta completa da el tipo de la tupla y el resultado number, nombra TS2345 para la llamada con string, enuncia la ecuación universal y dice que el compilador no la demuestra."
+      },
+      "fixtures": [
+        "M14-EVAL-TS2345"
+      ],
+      "hints": [
+        {
+          "en": "Read the tuple type before the call.",
+          "es": "Lee el tipo de tupla antes de la llamada."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0003",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-EXPONENTIALS",
+          "SRC-CTFP-CCC",
+          "SRC-TS-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M14.L1",
+      "conceptIds": [
+        "C-UNIVERSAL-PROPERTIES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Write generic `evalFunction` and use `curry` from lesson 13.2. Apply `curry` to `quote` and call the result with `'basic'` and `2000`. State the universal equation and one thing TypeScript does not check.",
+        "es": "Escribe `evalFunction` genérico y usa `curry` de la lección 13.2. Aplica `curry` a `quote` y llama al resultado con `'basic'` y `2000`. Enuncia la ecuación universal y una cosa que TypeScript no comprueba."
+      },
+      "solution": {
+        "en": "`const evalFunction = <A, B>([fn, a]: readonly [(a: A) => B, A]): B => fn(a);` `evalFunction([curry(quote)('basic'), 2000])` returns `100`. The universal equation is `eval ∘ (curry(g) × id_A) = g`. TypeScript checks the types of the tuple and the call; it does not prove the equation for every input, or that `quote` is total and pure.",
+        "es": "`const evalFunction = <A, B>([fn, a]: readonly [(a: A) => B, A]): B => fn(a);` `evalFunction([curry(quote)('basic'), 2000])` devuelve `100`. La ecuación universal es `eval ∘ (curry(g) × id_A) = g`. TypeScript comprueba los tipos de la tupla y de la llamada; no demuestra la ecuación para cada entrada, ni que `quote` sea total y pura."
+      },
+      "rubric": {
+        "en": "A complete answer defines evalFunction and applies curry to quote, the call returns 100, and it states the universal equation and the compiler limits.",
+        "es": "Una respuesta completa define evalFunction y aplica curry a quote, la llamada devuelve 100, y enuncia la ecuación universal y los límites del compilador."
+      },
+      "fixtures": [
+        "M14-EVAL-PRODUCT-100"
+      ],
+      "hints": [
+        {
+          "en": "Write evalFunction before you apply curry.",
+          "es": "Escribe evalFunction antes de aplicar curry."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0004",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-EXPONENTIAL-ALGEBRA",
+          "SRC-CTFP-CCC",
+          "SRC-TS-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M14.L2",
+      "conceptIds": [
+        "C-ISOMORPHISMS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Define an isomorphism. Let `A` have 2 values, `B` have 3 and `C` have 2. Give `|(A^B)^C|` and `|A^(B × C)|`. Name the two maps between the function types and say why the counts agree.",
+        "es": "Define un isomorfismo. Sean `A` con 2 valores, `B` con 3 y `C` con 2. Da `|(A^B)^C|` y `|A^(B × C)|`. Nombra los dos mapas entre los tipos de función y di por qué los conteos coinciden."
+      },
+      "solution": {
+        "en": "An isomorphism is a pair `f: A → B` and `g: B → A` with `g ∘ f = id_A` and `f ∘ g = id_B`. `|(A^B)^C| = (2^3)^2 = 8^2 = 64`. `|A^(B × C)| = 2^(3·2) = 2^6 = 64`. The maps are `toCurried` and `fromCurried`: `toCurried` turns `(b: B, c: C) => A` into `(c: C) => (b: B) => A`, and `fromCurried` goes back. `curry` alone preserves the argument order; the converters swap the pair to match `(A^B)^C`. Both sides count the total functions from a pair `(b, c)` to a value in `A`; the bijection pairs each such function with a function that returns a function.",
+        "es": "Un isomorfismo es un par `f: A → B` y `g: B → A` con `g ∘ f = id_A` y `f ∘ g = id_B`. `|(A^B)^C| = (2^3)^2 = 8^2 = 64`. `|A^(B × C)| = 2^(3·2) = 2^6 = 64`. Los mapas son `toCurried` y `fromCurried`: `toCurried` convierte `(b: B, c: C) => A` en `(c: C) => (b: B) => A`, y `fromCurried` vuelve. `curry` por sí sola conserva el orden de los argumentos; los conversores intercambian el par para coincidir con `(A^B)^C`. Ambos lados cuentan las funciones totales de un par `(b, c)` a un valor en `A`; la biyección empareja cada función así con una función que devuelve una función."
+      },
+      "rubric": {
+        "en": "A complete answer defines an isomorphism as a pair with both equations, gives 64 for both counts, and names toCurried and fromCurried with the swapped pair.",
+        "es": "Una respuesta completa define un isomorfismo como un par con ambas ecuaciones, da 64 para ambos conteos y nombra toCurried y fromCurried con el par intercambiado."
+      },
+      "fixtures": [
+        "M14-ISO-COUNT-64"
+      ],
+      "hints": [
+        {
+          "en": "An isomorphism is a pair, not one function.",
+          "es": "Un isomorfismo es un par, no una función."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0005",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-EXPONENTIAL-ALGEBRA",
+          "SRC-CTFP-CCC",
+          "SRC-TS-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M14.L2",
+      "conceptIds": [
+        "C-ISOMORPHISMS",
+        "C-UNIVERSAL-PROPERTIES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Write the two maps for `A × 1 ≅ A` and the two maps for `A + 0 ≅ A`. Why can no value fill the `right` branch of `Either<A, Never>`? What does the compiler check, and what does it not prove?",
+        "es": "Escribe los dos mapas para `A × 1 ≅ A` y los dos mapas para `A + 0 ≅ A`. ¿Por qué ningún valor puede llenar la rama `right` de `Either<A, Never>`? ¿Qué comprueba el compilador y qué no demuestra?"
+      },
+      "solution": {
+        "en": "For `A × 1`, `toUnitPair(a) = [a, undefined]` and `fromUnitPair([a, u]) = a`. For `A + 0`, `toEither(a) = { tag: 'left', value: a }` and `fromEither(e) = e.value`. The `right` branch has `value: Never`, and `Never` has no values, so the branch cannot be built. The compiler checks the tuple, the union, the converters and the assignments. It does not prove both round trips for every input, or that a function is total or pure; the tests check samples.",
+        "es": "Para `A × 1`, `toUnitPair(a) = [a, undefined]` y `fromUnitPair([a, u]) = a`. Para `A + 0`, `toEither(a) = { tag: 'left', value: a }` y `fromEither(e) = e.value`. La rama `right` tiene `value: Never`, y `Never` no tiene valores, así que la rama no se puede construir. El compilador comprueba la tupla, la unión, los conversores y las asignaciones. No demuestra ambas idas y vueltas para cada entrada, ni que una función sea total o pura; las pruebas comprueban muestras."
+      },
+      "rubric": {
+        "en": "A complete answer gives both maps for A × 1 and A + 0, says Never has no values, and states what the compiler does not prove.",
+        "es": "Una respuesta completa da ambos mapas para A × 1 y A + 0, dice que Never no tiene valores y enuncia lo que el compilador no demuestra."
+      },
+      "fixtures": [
+        "M14-ISO-ROUNDTRIP"
+      ],
+      "hints": [
+        {
+          "en": "Check the Never branch before you write the maps.",
+          "es": "Revisa la rama Never antes de escribir los mapas."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0006",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-EXPONENTIAL-ALGEBRA",
+          "SRC-CTFP-CCC",
+          "SRC-TS-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M14.L2",
+      "conceptIds": [
+        "C-ISOMORPHISMS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Write generic `to` and `from` functions for `(A × B)^C ≅ A^C × B^C`. State both round-trip equations. Use `number` for `C`, `Plan` for `A` and `number` for `B`, and check both directions on two inputs. Say one thing TypeScript does not prove.",
+        "es": "Escribe funciones genéricas `to` y `from` para `(A × B)^C ≅ A^C × B^C`. Enuncia ambas ecuaciones de ida y vuelta. Usa `number` para `C`, `Plan` para `A` y `number` para `B`, y comprueba ambas direcciones en dos entradas. Di una cosa que TypeScript no demuestra."
+      },
+      "solution": {
+        "en": "`const to = <A, B, C>(fn: (c: C) => readonly [A, B]): readonly [(c: C) => A, (c: C) => B] => [(c) => fn(c)[0], (c) => fn(c)[1]];` `const from = <A, B, C>([left, right]: readonly [(c: C) => A, (c: C) => B]): ((c: C) => readonly [A, B]) => (c) => [left(c), right(c)];` The equations are `from(to(f)) = f` and `to(from(pair)) = pair`, compared on every input. On `C = number`, `A = Plan`, `B = number`, define `const f = (c: number): readonly [Plan, number] => [c > 0 ? 'basic' : 'plus', c];` and `const pair: readonly [(c: number) => Plan, (c: number) => number] = [(c) => (c > 0 ? 'basic' : 'plus'), (c) => c];`. `const rebuilt = from(to(f));` gives `rebuilt(3) = ['basic', 3]` and `rebuilt(-5) = ['plus', -5]`. `const back = to(from(pair));` gives `[back[0](3), back[1](3)] = ['basic', 3]` and `[back[0](-5), back[1](-5)] = ['plus', -5]`. TypeScript checks the declared function types and the tuples. It does not prove the equations for every input, or that the functions are total and pure.",
+        "es": "`const to = <A, B, C>(fn: (c: C) => readonly [A, B]): readonly [(c: C) => A, (c: C) => B] => [(c) => fn(c)[0], (c) => fn(c)[1]];` `const from = <A, B, C>([left, right]: readonly [(c: C) => A, (c: C) => B]): ((c: C) => readonly [A, B]) => (c) => [left(c), right(c)];` Las ecuaciones son `from(to(f)) = f` y `to(from(pair)) = pair`, comparadas en cada entrada. Con `C = number`, `A = Plan`, `B = number`, define `const f = (c: number): readonly [Plan, number] => [c > 0 ? 'basic' : 'plus', c];` y `const pair: readonly [(c: number) => Plan, (c: number) => number] = [(c) => (c > 0 ? 'basic' : 'plus'), (c) => c];`. `const rebuilt = from(to(f));` da `rebuilt(3) = ['basic', 3]` y `rebuilt(-5) = ['plus', -5]`. `const back = to(from(pair));` da `[back[0](3), back[1](3)] = ['basic', 3]` y `[back[0](-5), back[1](-5)] = ['plus', -5]`. TypeScript comprueba los tipos de función declarados y las tuplas. No demuestra las ecuaciones para cada entrada, ni que las funciones sean totales y puras."
+      },
+      "rubric": {
+        "en": "A complete answer gives generic to and from, states both round-trip equations, and reports the four results at c = 3 and c = -5.",
+        "es": "Una respuesta completa da to y from genéricas, enuncia ambas ecuaciones de ida y vuelta e informa los cuatro resultados en c = 3 y c = -5."
+      },
+      "fixtures": [
+        "M14-EXP-FOUR-OUTPUTS"
+      ],
+      "hints": [
+        {
+          "en": "Evaluate both directions at c = 3 and c = -5.",
+          "es": "Evalúa ambas direcciones en c = 3 y c = -5."
+        }
+      ]
+    }
+  ]
 }

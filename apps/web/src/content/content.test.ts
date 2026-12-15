@@ -2,21 +2,33 @@ import { describe, expect, it } from 'vitest';
 import {
   COURSE_MODULES,
   INSTRUCTIONAL_ELEMENTS,
+  assessmentScore,
   evaluateExerciseBank,
+  factCheckErrors,
+  gradeAttempt,
+  gradeFactChecks,
+  normalizeFactAnswer,
+  parseAssessmentRegistry,
   parseConceptRegistry,
   parseExerciseBank,
+  rubricScore,
+  validateAssessments,
   validateConceptRegistry,
 } from '@ct/course-core';
 import manifestJson from '../../../../version.json';
 import featuresJson from '../../../../docs/typescript-features.json';
+import assessmentsJson from './assessments.json';
 import bankJson from './exercise-bank.json';
 import conceptsJson from './concepts.json';
 import {
+  ASSESSMENTS,
+  BANK_ITEMS,
   CONTENT_PROBLEMS,
   FEATURE_IDS,
   LESSONS,
   collectContent,
   conceptProblems,
+  getAssessment,
   getLesson,
 } from './index.ts';
 
@@ -166,12 +178,196 @@ describe('concept registry', () => {
 });
 
 describe('exercise bank file', () => {
-  it('parses and counts zero items, not the targets', () => {
+  it('parses six verified M14 items, not the targets', () => {
     const parsed = parseExerciseBank(bankJson);
     expect(parsed.ok ? [] : parsed.errors).toEqual([]);
     if (!parsed.ok) throw new Error('the bank must parse');
     const report = evaluateExerciseBank(parsed.items);
-    expect(report.counts.total).toBe(0);
+    expect(report.counts.total).toBe(6);
+    expect(report.counts.other).toBe(6);
+    expect(report.counts.draft).toBe(0);
     expect(report.met.total).toBe(false);
+    expect(parsed.items.every((item) => item.provenance.reviewStatus === 'verified')).toBe(true);
+    expect(parsed.items.every((item) => item.rubric.en !== '' && item.solution.es !== '')).toBe(true);
+  });
+});
+
+describe('M14 assessment pilot', () => {
+  const assessment = getAssessment('M14');
+  const exactAnswers: Readonly<Record<string, string>> = {
+    'first-count': '15625',
+    'second-count': '15,625',
+    'eval-result': '100',
+    'compiler-code': 'TS2345',
+    'curried-count': '64',
+    'product-count': '64',
+    'never-values': '0',
+    'unit-value': 'undefined',
+    'at-three': 'basic',
+    'at-minus-five': 'plus',
+  };
+
+  it('has five parts, twenty criteria and all six bank items', () => {
+    expect(ASSESSMENTS.size).toBe(1);
+    expect(assessment?.status).toBe('reviewed');
+    expect(assessment?.parts).toHaveLength(5);
+    expect(assessment?.parts.flatMap((part) => part.rubric)).toHaveLength(20);
+    expect(assessment?.parts.flatMap((part) => part.checks)).toHaveLength(10);
+    expect(assessment?.parts.every((part) => part.checks.length === 2)).toBe(true);
+    expect(new Set(assessment?.parts.flatMap((part) => part.bankItemIds)).size).toBe(6);
+    expect(assessment?.blueprint.count).toBe(6);
+    expect(BANK_ITEMS.size).toBe(6);
+  });
+
+  it('validates against the curriculum, concepts and bank', () => {
+    const parsed = parseAssessmentRegistry(assessmentsJson);
+    if (!parsed.ok) throw new Error(parsed.errors.map((error) => error.message).join(' '));
+    const concepts = parseConceptRegistry(conceptsJson);
+    if (!concepts.ok) throw new Error('the concept registry must parse');
+    expect(
+      validateAssessments(parsed.assessments, {
+        modules: COURSE_MODULES,
+        lessonIds: COURSE_MODULES.flatMap((module) => module.lessons.map((lesson) => lesson.id)),
+        conceptIds: concepts.concepts.map((concept) => concept.id),
+        bankItems: [...BANK_ITEMS.values()],
+      }),
+    ).toEqual([]);
+  });
+
+  it('rejects a blueprint count that disagrees with the bank items used', () => {
+    if (assessment === undefined) throw new Error('the M14 assessment must exist');
+    const concepts = parseConceptRegistry(conceptsJson);
+    if (!concepts.ok) throw new Error('the concept registry must parse');
+    const context = {
+      modules: COURSE_MODULES,
+      lessonIds: COURSE_MODULES.flatMap((module) => module.lessons.map((lesson) => lesson.id)),
+      conceptIds: concepts.concepts.map((concept) => concept.id),
+      bankItems: [...BANK_ITEMS.values()],
+    };
+    const broken = { ...assessment, blueprint: { ...assessment.blueprint, count: 7 } };
+    expect(validateAssessments([broken], context).some((problem) => problem.includes('asks for 7 items'))).toBe(
+      true,
+    );
+  });
+
+  it('rejects a rubric whose points do not total 20', () => {
+    if (assessment === undefined) throw new Error('the M14 assessment must exist');
+    const concepts = parseConceptRegistry(conceptsJson);
+    if (!concepts.ok) throw new Error('the concept registry must parse');
+    const context = {
+      modules: COURSE_MODULES,
+      lessonIds: COURSE_MODULES.flatMap((module) => module.lessons.map((lesson) => lesson.id)),
+      conceptIds: concepts.concepts.map((concept) => concept.id),
+      bankItems: [...BANK_ITEMS.values()],
+    };
+    const broken = {
+      ...assessment,
+      parts: assessment.parts.map((part, index) =>
+        index === 0
+          ? {
+              ...part,
+              rubric: part.rubric.map((criterion, at) =>
+                at === 0 ? { ...criterion, points: 4 } : criterion,
+              ),
+            }
+          : part,
+      ),
+    };
+    expect(validateAssessments([broken], context).some((problem) => problem.includes('rubric totals 19'))).toBe(
+      true,
+    );
+  });
+
+  it('rejects a duplicate exact-answer check id', () => {
+    if (assessment === undefined) throw new Error('the M14 assessment must exist');
+    const concepts = parseConceptRegistry(conceptsJson);
+    if (!concepts.ok) throw new Error('the concept registry must parse');
+    const context = {
+      modules: COURSE_MODULES,
+      lessonIds: COURSE_MODULES.flatMap((module) => module.lessons.map((lesson) => lesson.id)),
+      conceptIds: concepts.concepts.map((concept) => concept.id),
+      bankItems: [...BANK_ITEMS.values()],
+    };
+    const duplicate = assessment.parts[0]!.checks[0]!.id;
+    const broken = {
+      ...assessment,
+      parts: assessment.parts.map((part, index) =>
+        index === 1
+          ? {
+              ...part,
+              checks: part.checks.map((check, at) =>
+                at === 0 ? { ...check, id: duplicate } : check,
+              ),
+            }
+          : part,
+      ),
+    };
+    expect(
+      validateAssessments([broken], context).some((problem) => problem.includes('is listed twice')),
+    ).toBe(true);
+  });
+
+  it('scores every checked criterion at 100 and a missed criterion below the pass mark', () => {
+    if (assessment === undefined) throw new Error('the M14 assessment must exist');
+    const all = Object.fromEntries(
+      assessment.parts.map((part) => [part.id, part.rubric.map((criterion) => criterion.id)]),
+    );
+    expect(assessmentScore(assessment.parts, all)).toBe(100);
+
+    const missed = Object.fromEntries(
+      assessment.parts.map((part) => [
+        part.id,
+        part.rubric.slice(0, 3).map((criterion) => criterion.id),
+      ]),
+    );
+    expect(assessmentScore(assessment.parts, missed)).toBe(75);
+  });
+
+  it('does not print a part exact answer in that part rubric before an attempt', () => {
+    if (assessment === undefined) throw new Error('the M14 assessment must exist');
+    const leaks = assessment.parts.flatMap((part) => {
+      const answers = part.checks.flatMap((check) => check.answers.map(normalizeFactAnswer));
+      const texts = part.rubric
+        .flatMap((criterion) => [criterion.text.en, criterion.text.es])
+        .map(normalizeFactAnswer);
+      return answers
+        .filter((answer) => texts.some((text) => text.includes(answer)))
+        .map((answer) => `${part.id}: ${answer}`);
+    });
+    expect(leaks).toEqual([]);
+  });
+
+  it('pins ten exact answers to the deterministic facts', () => {
+    if (assessment === undefined) throw new Error('the M14 assessment must exist');
+    expect(factCheckErrors(assessment.parts, exactAnswers)).toEqual([]);
+    expect(gradeFactChecks(assessment.parts, exactAnswers).every((result) => result.correct)).toBe(
+      true,
+    );
+    expect(
+      factCheckErrors(assessment.parts, { ...exactAnswers, 'at-minus-five': 'basic' }),
+    ).toEqual(['Part product-exponential, check at-minus-five: wrong answer.']);
+  });
+
+  it('cannot pass a 100-point checklist with a wrong exact answer', () => {
+    if (assessment === undefined) throw new Error('the M14 assessment must exist');
+    const checked = Object.fromEntries(
+      assessment.parts.map((part) => [part.id, part.rubric.map((criterion) => criterion.id)]),
+    );
+    const scores = assessment.parts.map((part) => ({
+      part: part.id,
+      points: rubricScore(part, checked[part.id] ?? []),
+      evidence: 'Work shown.',
+    }));
+    const result = gradeAttempt({
+      assessmentId: 'M14',
+      at: '2026-12-15T00:00:00.000Z',
+      variant: 1,
+      hintsUsed: 0,
+      scores,
+      criticalErrors: factCheckErrors(assessment.parts, { ...exactAnswers, 'first-count': '0' }),
+    });
+    expect(result.ok && result.attempt.score).toBe(100);
+    expect(result.ok && result.attempt.status).toBe('CRITICAL_ERROR');
+    expect(result.ok && result.attempt.passed).toBe(false);
   });
 });

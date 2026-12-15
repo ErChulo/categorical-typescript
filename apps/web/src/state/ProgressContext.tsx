@@ -13,7 +13,9 @@ import {
   addAttempt,
   attemptsFor,
   createEmptyRecord,
+  deriveModuleStatus,
   markLessonComplete,
+  markModulePassed,
   recordAttempt,
   resetLessonProgress,
   withLanguage,
@@ -25,6 +27,7 @@ import {
   type ProgressRecord,
   type Theme,
 } from '@ct/course-core';
+import { getAssessment } from '../content/index.ts';
 import { clearProgress, loadProgress, saveProgress, type StorageKind } from '../storage/progressStore.ts';
 
 interface ProgressApi {
@@ -105,9 +108,19 @@ export function ProgressProvider({
   const markLesson = useCallback((moduleId: string, lessonId: string) => {
     const module = COURSE_MODULES.find((item) => item.id === moduleId);
     if (module === undefined) return;
+    const at = now();
     setRecord((current) => {
-      const result = markLessonComplete(current, module, lessonId, now());
-      return result.ok ? result.record : current;
+      const result = markLessonComplete(current, module, lessonId, at);
+      if (!result.ok) return current;
+      if (getAssessment(moduleId)?.status !== 'reviewed') return result.record;
+      // A pass before the last lesson must not strand the learner. Reconcile the stored
+      // passing attempt once the lessons and prerequisites are complete.
+      const passing = [...attemptsFor(result.record, moduleId)]
+        .reverse()
+        .find((attempt) => attempt.passed && attempt.assessmentId === moduleId);
+      if (passing === undefined) return result.record;
+      const passed = markModulePassed(result.record, module, passing, at);
+      return passed.ok ? passed.record : result.record;
     });
   }, []);
 
@@ -118,16 +131,27 @@ export function ProgressProvider({
 
   /**
    * Grade one attempt and keep it. The history blocks a fourth attempt, a reused variant and
-   * any attempt after a pass. A pass here does not unlock the module: every published item is
-   * still a draft, and a draft cannot count toward a mastery gate (R-J14).
+   * any attempt after a pass. A reviewed assessment can then pass the module through the one
+   * core gate; a missing lesson or prerequisite leaves the module in progress.
    */
   const submitAttempt = useCallback(
     (moduleId: string, input: AttemptInput): GradeOutcome => {
       const module = COURSE_MODULES.find((item) => item.id === moduleId);
       if (module === undefined) return { ok: false, error: `Unknown module ${moduleId}.` };
+      if (deriveModuleStatus(record, module, COURSE_MODULES) === 'LOCKED') {
+        return { ok: false, error: `Module ${moduleId} is locked.` };
+      }
       const outcome = recordAttempt(input, attemptsFor(record, moduleId));
       if (!outcome.ok) return outcome;
-      setRecord((current) => addAttempt(current, moduleId, outcome.attempt, now()));
+      const at = now();
+      setRecord((current) => {
+        const withAttempt = addAttempt(current, moduleId, outcome.attempt, at);
+        if (!outcome.attempt.passed || getAssessment(moduleId)?.status !== 'reviewed') {
+          return withAttempt;
+        }
+        const passed = markModulePassed(withAttempt, module, outcome.attempt, at);
+        return passed.ok ? passed.record : withAttempt;
+      });
       return outcome;
     },
     [record],

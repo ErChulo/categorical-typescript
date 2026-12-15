@@ -20,8 +20,9 @@ Inspected on 2026-12-11, with this change in the working tree.
   the six required capstones passed, no unresolved critical error. The Excel track is not read.
 - Progress schema 3 adds course runs, the active run, archived runs and capstone passes, with a
   migration from version 2.
-- The bank holds 0 verified items, so the selector has no real supply. The app grades no bank item,
-  and `markModulePassed` is called only by tests, so no module or capstone can pass in the browser.
+- The bank holds six verified M14 items. The reviewed M14 page grades them directly, and
+  `markModulePassed` is called after a passed attempt; a seeded E2E path passes M14. The selector
+  has no real assignment yet, and no capstone can pass in the browser.
 - No learner interface uses the selector. There is no run history, no assignment persistence in the
   browser, no attempt ID in the grading flow, no reset or restart action and no end-to-end test.
 - Subgate status: no `PASS`. G32.02, G32.04, G32.05, G32.06, G32.08, G32.09, G32.16, G32.18,
@@ -36,7 +37,7 @@ Inspected on 2026-12-11, with this change in the working tree.
 | G32.02 | `random.ts` with documented constants and test vectors; `selector.test.ts` proves identical input gives identical output | A check across Node and the browser runtime | Add the browser side when the selector reaches the page |
 | G32.03 | The progress record survives reload | Any stored assignment, so there is nothing to restore | Persist assignments with the run |
 | G32.04 | Eligibility filter: verified status, prerequisites against mastery, difficulty strata and objective coverage | Domain, environment and language fields in the bank item schema | Extend the bank schema, then the filter |
-| G32.05 | Blueprint check covers count, the permitted difficulty levels, objective coverage and no repeat, with tests; it has no per-stratum minimum | Any real blueprint or link to `AssessmentPage`; the bank is empty | Author blueprints with the bank |
+| G32.05 | Blueprint check covers count, the permitted difficulty levels, objective coverage and no repeat, with tests; it has no per-stratum minimum | A selector assignment in `AssessmentPage`; the M14 page uses its reviewed parts directly, and the bank has six items | Wire the selector to reviewed blueprints, then author with the bank |
 | G32.06 | Bank validator and `check:bank` unchanged; the selector skips every non-verified item | Authored items; a seeded instance counter that shows inflation is impossible | Author the bank (OI-026), then add the counter test |
 | G32.07 | None | Templates, parameter sets, oracles, boundary cases and validation evidence | Author templates under AMD-009 |
 | G32.08 | Full novelty order with tests: unseen, then an unattempted variant of an attempted family, then least recently seen; no repeat inside one assignment | Run records for the seen and attempted lists: the selector takes both as inputs, and nothing in the app writes them | Persist exposure and attempted ids with the run |

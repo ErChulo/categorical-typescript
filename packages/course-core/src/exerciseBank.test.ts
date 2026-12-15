@@ -21,6 +21,7 @@ const item = (patch: Partial<BankItem> = {}): BankItem => ({
   difficulty: 1,
   prompt: { en: 'Name the type of x.', es: 'Nombra el tipo de x.' },
   solution: { en: 'number', es: 'number' },
+  rubric: { en: 'A complete answer names the type.', es: 'Una respuesta completa nombra el tipo.' },
   fixtures: ['FX-001'],
   hints: [],
   provenance: {

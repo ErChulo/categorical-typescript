@@ -153,6 +153,29 @@ describe('module pass', () => {
     if (!result.ok) expect(result.error).toContain('M01.L1');
   });
 
+  it('refuses a pass while a prerequisite is unpassed', () => {
+    const first = markLessonComplete(empty(), m02, 'M02.L1', NOW);
+    if (!first.ok) throw new Error('expected ok');
+    const second = markLessonComplete(first.record, m02, 'M02.L2', NOW);
+    if (!second.ok) throw new Error('expected ok');
+    const attempt = gradeAttempt({
+      assessmentId: 'M02',
+      at: NOW,
+      variant: 1,
+      hintsUsed: 0,
+      scores: [0, 1, 2, 3, 4].map((index) => ({
+        part: `p${index}`,
+        points: 20,
+        evidence: 'Derived.',
+      })),
+      criticalErrors: [],
+    });
+    if (!attempt.ok) throw new Error(attempt.error);
+    const result = markModulePassed(second.record, m02, attempt.attempt, NOW);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toContain('M01');
+  });
+
   it('refuses a failed attempt', () => {
     const first = markLessonComplete(empty(), m01, 'M01.L1', NOW);
     if (!first.ok) throw new Error('expected ok');

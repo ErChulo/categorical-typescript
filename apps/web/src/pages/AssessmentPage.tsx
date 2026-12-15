@@ -2,13 +2,16 @@ import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   COURSE_MODULES,
+  FACT_ANSWER_MAX_LENGTH,
   MAX_ATTEMPTS,
   MAX_EVIDENCE_LENGTH,
   MAX_SCORE,
   VARIANTS,
   deriveModuleStatus,
+  factCheckErrors,
   lessonProgress,
   nextVariant,
+  rubricScore,
   summarizeAttempts,
   type AttemptInput,
   type GradingStatus,
@@ -17,8 +20,9 @@ import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { PassingPolicy } from '../components/PassingPolicy.tsx';
+import { getAssessment, getBankItem } from '../content/index.ts';
 
-/** Stable part ids. The engine does not name the parts; the assessment does. */
+/** The fallback self-marked assessment. M14 replaces it with a bank-backed rubric. */
 const PARTS = ['explain', 'inputs', 'steps', 'check', 'failure'] as const;
 const MARKS = [0, 10, 20] as const;
 
@@ -35,6 +39,10 @@ export function AssessmentPage() {
   const { record, attempts, submitAttempt } = useProgress();
   const [evidence, setEvidence] = useState<readonly string[]>(['', '', '', '', '']);
   const [marks, setMarks] = useState<readonly number[]>([0, 0, 0, 0, 0]);
+  const [checkedCriteria, setCheckedCriteria] = useState<
+    Readonly<Record<string, readonly string[]>>
+  >({});
+  const [factAnswers, setFactAnswers] = useState<Readonly<Record<string, string>>>({});
   const [hints, setHints] = useState(0);
   const [error, setError] = useState<string | null>(null);
   // A double click must not store a second attempt, because it would use up a variant.
@@ -55,6 +63,7 @@ export function AssessmentPage() {
   }
 
   const module = found;
+  const assessment = getAssessment(module.id);
   const state = deriveModuleStatus(record, module, COURSE_MODULES);
   const history = attempts(module.id);
   const summary = summarizeAttempts(history);
@@ -70,21 +79,51 @@ export function AssessmentPage() {
     setMarks((current) => current.map((item, at) => (at === index ? points : item)));
   }
 
+  function toggleCriterion(partId: string, criterionId: string): void {
+    setCheckedCriteria((current) => {
+      const selected = current[partId] ?? [];
+      const next = selected.includes(criterionId)
+        ? selected.filter((id) => id !== criterionId)
+        : [...selected, criterionId];
+      return { ...current, [partId]: next };
+    });
+  }
+
+  function setFactAnswer(checkId: string, text: string): void {
+    setFactAnswers((current) => ({ ...current, [checkId]: text }));
+  }
+
+  function scoreFor(partId: string, index: number): number {
+    const part = assessment?.parts.find((item) => item.id === partId);
+    return part === undefined
+      ? (marks[index] ?? 0)
+      : rubricScore(part, checkedCriteria[partId] ?? []);
+  }
+
   function submit(): void {
     if (variant === null) return;
     const at = Date.now();
     if (at - lastSubmit.current < 1000) return;
+    const scores =
+      assessment === undefined
+        ? PARTS.map((part, index) => ({
+            part,
+            points: marks[index] ?? 0,
+            evidence: evidence[index] ?? '',
+          }))
+        : assessment.parts.map((part, index) => ({
+            part: part.id,
+            points: rubricScore(part, checkedCriteria[part.id] ?? []),
+            evidence: evidence[index] ?? '',
+          }));
     const input: AttemptInput = {
       assessmentId: module.id,
       at: new Date().toISOString(),
       variant,
       hintsUsed: hints,
-      scores: PARTS.map((part, index) => ({
-        part,
-        points: marks[index] ?? 0,
-        evidence: evidence[index] ?? '',
-      })),
-      criticalErrors: [],
+      scores,
+      criticalErrors:
+        assessment === undefined ? [] : factCheckErrors(assessment.parts, factAnswers),
     };
     const outcome = submitAttempt(module.id, input);
     if (!outcome.ok) {
@@ -95,6 +134,8 @@ export function AssessmentPage() {
     setError(null);
     setEvidence(['', '', '', '', '']);
     setMarks([0, 0, 0, 0, 0]);
+    setCheckedCriteria({});
+    setFactAnswers({});
     setHints(0);
   }
 
@@ -112,7 +153,9 @@ export function AssessmentPage() {
       </header>
 
       <p className="banner" role="note">
-        {t('assessment.draftNotice')}
+        {assessment?.status === 'reviewed'
+          ? t('assessment.reviewedNotice')
+          : t('assessment.draftNotice')}
       </p>
 
       <PassingPolicy record={record} />
@@ -166,37 +209,68 @@ export function AssessmentPage() {
 
       <section>
         <h2>{t('assessment.rubricTitle')}</h2>
-        <p className="small muted">{t('assessment.rubricLead')}</p>
+        <p className="small muted">
+          {assessment === undefined ? t('assessment.rubricLead') : t('assessment.leadBank')}
+        </p>
         <p className="small muted">{t('assessment.evidenceRule')}</p>
         <div className="table-scroll">
-          <table className="table rubric-table">
-            <thead>
-              <tr>
-                <th scope="col">{t('assessment.rubricPart')}</th>
-                <th scope="col">{t('assessment.rubric20')}</th>
-                <th scope="col">{t('assessment.rubric10')}</th>
-                <th scope="col">{t('assessment.rubric0')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {PARTS.map((part) => (
-                <tr key={part}>
-                  <th scope="row">
-                    {t(`assessment.part.${part}` as MessageKey)}
-                  </th>
-                  <td>{t(`assessment.rubric.${part}.20` as MessageKey)}</td>
-                  <td>{t(`assessment.rubric.${part}.10` as MessageKey)}</td>
-                  <td>{t(`assessment.rubric.${part}.0` as MessageKey)}</td>
+          {assessment === undefined ? (
+            <table className="table rubric-table">
+              <thead>
+                <tr>
+                  <th scope="col">{t('assessment.rubricPart')}</th>
+                  <th scope="col">{t('assessment.rubric20')}</th>
+                  <th scope="col">{t('assessment.rubric10')}</th>
+                  <th scope="col">{t('assessment.rubric0')}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {PARTS.map((part) => (
+                  <tr key={part}>
+                    <th scope="row">{t(`assessment.part.${part}` as MessageKey)}</th>
+                    <td>{t(`assessment.rubric.${part}.20` as MessageKey)}</td>
+                    <td>{t(`assessment.rubric.${part}.10` as MessageKey)}</td>
+                    <td>{t(`assessment.rubric.${part}.0` as MessageKey)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <table className="table rubric-table">
+              <thead>
+                <tr>
+                  <th scope="col">{t('assessment.rubricPart')}</th>
+                  <th scope="col">{t('assessment.rubricCriterion')}</th>
+                  <th scope="col">{t('assessment.rubricPoints')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {assessment.parts.flatMap((part) =>
+                  part.rubric.map((criterion, index) => (
+                    <tr key={`${part.id}-${criterion.id}`}>
+                      {index === 0 && (
+                        <th scope="row" rowSpan={part.rubric.length}>
+                          {pick(part.title)}
+                        </th>
+                      )}
+                      <td>{pick(criterion.text)}</td>
+                      <td className="mono">{criterion.points}</td>
+                    </tr>
+                  )),
+                )}
+              </tbody>
+            </table>
+          )}
         </div>
       </section>
 
-      {state === 'LOCKED' ? null : summary.passed ? (
+      {state === 'PASSED' ? (
         <p className="banner" role="status">
-          {t('assessment.practicePass')}
+          {assessment === undefined ? t('assessment.practicePass') : t('assessment.modulePassed')}
+        </p>
+      ) : state === 'LOCKED' ? null : summary.passed ? (
+        <p className="banner" role="status">
+          {assessment === undefined ? t('assessment.practicePass') : t('assessment.pendingPass')}
         </p>
       ) : variant === null ? (
         <p className="banner banner-warn" role="status">
@@ -205,45 +279,110 @@ export function AssessmentPage() {
       ) : (
         <section>
           <h2>{t('assessment.formTitle', { variant, max: MAX_ATTEMPTS })}</h2>
-          <p className="muted">{t('assessment.lead')}</p>
+          <p className="muted">
+            {assessment === undefined ? t('assessment.lead') : t('assessment.leadBank')}
+          </p>
+          {assessment !== undefined && (
+            <p className="small muted">{t('assessment.factCheckRule')}</p>
+          )}
 
           <ol className="assessment-parts">
-            {PARTS.map((part, index) => {
-              const title = t(`assessment.part.${part}` as MessageKey);
-              return (
-                <li key={part} className="assessment-part">
-                  <h3>
-                    {index + 1}. {title}
-                  </h3>
-                  <label className="form-field">
-                    <span>{t('assessment.evidence')}</span>
-                    <textarea
-                      className="textarea"
-                      rows={3}
-                      maxLength={MAX_EVIDENCE_LENGTH}
-                      aria-label={`${title}: ${t('assessment.evidence')}`}
-                      value={evidence[index] ?? ''}
-                      onChange={(event) => setPart(index, event.target.value)}
-                    />
-                  </label>
-                  <label className="form-field form-field-inline">
-                    <span>{t('assessment.mark')}</span>
-                    <select
-                      className="select"
-                      aria-label={`${title}: ${t('assessment.mark')}`}
-                      value={marks[index] ?? 0}
-                      onChange={(event) => setMark(index, Number(event.target.value))}
-                    >
-                      {MARKS.map((points) => (
-                        <option key={points} value={points}>
-                          {t(`assessment.mark.${points}` as MessageKey, { points })}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                </li>
-              );
-            })}
+            {assessment === undefined
+              ? PARTS.map((part, index) => {
+                  const title = t(`assessment.part.${part}` as MessageKey);
+                  return (
+                    <li key={part} className="assessment-part">
+                      <h3>
+                        {index + 1}. {title}
+                      </h3>
+                      <label className="form-field">
+                        <span>{t('assessment.evidence')}</span>
+                        <textarea
+                          className="textarea"
+                          rows={3}
+                          maxLength={MAX_EVIDENCE_LENGTH}
+                          aria-label={`${title}: ${t('assessment.evidence')}`}
+                          value={evidence[index] ?? ''}
+                          onChange={(event) => setPart(index, event.target.value)}
+                        />
+                      </label>
+                      <label className="form-field form-field-inline">
+                        <span>{t('assessment.mark')}</span>
+                        <select
+                          className="select"
+                          aria-label={`${title}: ${t('assessment.mark')}`}
+                          value={marks[index] ?? 0}
+                          onChange={(event) => setMark(index, Number(event.target.value))}
+                        >
+                          {MARKS.map((points) => (
+                            <option key={points} value={points}>
+                              {t(`assessment.mark.${points}` as MessageKey, { points })}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    </li>
+                  );
+                })
+              : assessment.parts.map((part, index) => {
+                  const title = pick(part.title);
+                  const selected = checkedCriteria[part.id] ?? [];
+                  return (
+                    <li key={part.id} className="assessment-part">
+                      <h3>
+                        {index + 1}. {title}
+                      </h3>
+                      <p>{pick(part.prompt)}</p>
+                      <fieldset className="fact-checks">
+                        <legend>{t('assessment.factCheckLegend')}</legend>
+                        {part.checks.map((check) => (
+                          <label className="form-field" key={check.id}>
+                            <span>{pick(check.prompt)}</span>
+                            <input
+                              className="input fact-check-input"
+                              type="text"
+                              autoComplete="off"
+                              spellCheck={false}
+                              maxLength={FACT_ANSWER_MAX_LENGTH}
+                              value={factAnswers[check.id] ?? ''}
+                              onChange={(event) => setFactAnswer(check.id, event.target.value)}
+                            />
+                          </label>
+                        ))}
+                      </fieldset>
+                      <label className="form-field">
+                        <span>{t('assessment.evidence')}</span>
+                        <textarea
+                          className="textarea"
+                          rows={4}
+                          maxLength={MAX_EVIDENCE_LENGTH}
+                          aria-label={`${title}: ${t('assessment.evidence')}`}
+                          value={evidence[index] ?? ''}
+                          onChange={(event) => setPart(index, event.target.value)}
+                        />
+                      </label>
+                      <fieldset className="rubric-checks">
+                        <legend>{t('assessment.rubricCheck')}</legend>
+                        {part.rubric.map((criterion) => (
+                          <label className="rubric-check" key={criterion.id}>
+                            <input
+                              type="checkbox"
+                              checked={selected.includes(criterion.id)}
+                              onChange={() => toggleCriterion(part.id, criterion.id)}
+                            />
+                            <span>{pick(criterion.text)}</span>
+                            <span className="mono">{criterion.points}</span>
+                          </label>
+                        ))}
+                      </fieldset>
+                      <p className="small muted">
+                        {t('assessment.partScore', {
+                          score: scoreFor(part.id, index),
+                        })}
+                      </p>
+                    </li>
+                  );
+                })}
           </ol>
 
           <label className="form-field form-field-inline">
@@ -269,6 +408,34 @@ export function AssessmentPage() {
           <button type="button" className="button" onClick={submit}>
             {t('assessment.submit')}
           </button>
+        </section>
+      )}
+
+      {last !== undefined && assessment !== undefined && state !== 'LOCKED' && (
+        <section>
+          <h2>{t('assessment.referenceTitle')}</h2>
+          <p className="small muted">{t('assessment.referenceLead')}</p>
+          <div className="stack">
+            {assessment.parts.map((part) => (
+              <details className="reference-answer" key={part.id}>
+                <summary>{pick(part.title)}</summary>
+                {part.bankItemIds.map((bankItemId) => {
+                  const item = getBankItem(bankItemId);
+                  if (item === undefined) return null;
+                  return (
+                    <div className="stack" key={bankItemId}>
+                      <p className="mono small muted">{bankItemId}</p>
+                      <p>{pick(item.prompt)}</p>
+                      <p>
+                        <strong>{t('assessment.referenceAnswer')}</strong> {pick(item.solution)}
+                      </p>
+                      <p className="small muted">{pick(item.rubric)}</p>
+                    </div>
+                  );
+                })}
+              </details>
+            ))}
+          </div>
         </section>
       )}
 

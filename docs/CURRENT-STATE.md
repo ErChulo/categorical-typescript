@@ -88,6 +88,24 @@ disagree with each other. Do not edit the block by hand.
 | References in lesson 1.1 | 9 |
 <!-- counts:end -->
 
+## Assessment pilot
+
+| Measure | Value |
+| --- | ---: |
+| Verified exercise-bank items | 6 (MA02) |
+| Reviewed assessments | 1 (M14) |
+| Rubric criteria in the M14 assessment | 20 (4 per part, 5 points each) |
+| Exact-answer checks in the M14 assessment | 10 (2 per part) |
+| Chromium browser tests | 36 |
+
+The six items come from the M14 practice questions and carry bilingual prompts, hints, reference
+solutions, rubrics, fixture identifiers and `EX-003` provenance. The M14 assessment is the only
+agent-reviewed assessment, so only M14 can pass. The 20 rubric criteria are self-marked. Ten short
+exact-answer checks are checked by the engine; a blank or wrong answer is a critical error and
+blocks a pass, even at 100 rubric points. The engine does not read the prose. The six items are not
+a pass on G29.01 or G29.05: the bank still has no mechanics items and no L1, L4, L5 or L6 items.
+No human reviewer or Spanish certification is claimed.
+
 ## Where each number comes from
 
 | Number | Source |

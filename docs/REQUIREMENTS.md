@@ -35,7 +35,7 @@ names a count only when the number is part of the criterion, such as the 1,025 e
 | R-B01 | 85 baseline modules covered, crosswalk maintained | §4 | MET: `docs/CURRICULUM-COVERAGE.md` maps 01-85 |
 | R-B02 | Prerequisite graph: unique IDs, acyclic, no missing edges | §4, §13 G04 | MET: checked by `validateCurriculum` and a test |
 | R-B03 | Chapter template: ID, prerequisites, concepts, objectives, theory, diagram, math-to-code, worked example, laboratory, exercises, rubric, error review, glossary | §2 | PARTIAL: template documented; lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3, 4.1, 4.2, 8.1, 9.1 and 9.2 use the schema, but diagrams, math-to-code steps and rubrics are missing |
-| R-B04 | Exercise progression recognition to synthesis, 3 retry variants | §2 | PARTIAL: the engine allows exactly 3 variants and refuses a reuse; no exercise bank has the variants yet |
+| R-B04 | Exercise progression recognition to synthesis, 3 retry variants | §2 | PARTIAL: the engine allows exactly 3 variants and refuses a reuse; the M14 pilot has six verified items and no bank variants |
 | R-B05 | No new concept assessed before it is taught | §2, §13 G04 | PARTIAL: graph check only, editorial review pending |
 | R-B06 | Seven applied domains, pension priority | §3 | PARTIAL: modules assigned, content pending |
 
@@ -136,7 +136,7 @@ Source: `docs/amendments/AMD-002.md`. AMD-003 changes how G22.03 and G22.04 are 
 | R-J03 | Versioned source manifest: source ID, publisher, title, URL, section, date, version, revision, SHA-256, method, licence, anchors and supported concepts | §3, G22.02 | MET: `sources/manifest.json` holds every field for every record; `npm run validate:provenance` checks them |
 | R-J04 | Lawful local snapshots; no fabricated record, hash, quotation or permission; unavailable or conflicting sources reported and the content blocked | §3, G22.11 | PARTIAL: the snapshot folder holds the source snapshots, the licence evidence files and the GitHub API licence record, with real hashes; `docs/CURRENT-STATE.md` gives the counts. `www.gnu.org` did not answer from this machine, so those pages came from the archive and say so. No blocked source exists yet |
 | R-J05 | The ten-step authoring pipeline, in order, for every chapter, lesson, example, question, hint, solution and grading rule | §4 | NOT STARTED |
-| R-J06 | Provenance on every published item: classification, origin, source references, target version, reference solution, validation tests and review status | §5, G22.03, G22.04 | PARTIAL: class, origin, target version, review state and resolving references exist; reference solution and validation test ids arrive with the grading phase |
+| R-J06 | Provenance on every published item: classification, origin, source references, target version, reference solution, validation tests and review status | §5, G22.03, G22.04 | PARTIAL: the six M14 bank items carry class, origin, target version, reviewed state, resolving references, a reference solution and fixtures; no item records executable validation tests |
 | R-J07 | No citations attached after the fact; 100% of published items carry provenance | §4, §9 | NOT STARTED |
 | R-J08 | The pinned compiler is the evidence: semantic diagnostics, positive and negative assertions, intended diagnostic for each expected failure | §6, G22.06, G22.07 | NOT STARTED |
 | R-J09 | Answers, distractors, numerical values and diagrams validated independently | §6 | NOT STARTED |
@@ -144,7 +144,7 @@ Source: `docs/amendments/AMD-002.md`. AMD-003 changes how G22.03 and G22.04 are 
 | R-J11 | Sources / Fuentes panel per lesson and exercise: publisher, title, section, version, official link; adapted material labelled | §7, G22.10 | MET: every lesson ends with a Sources for this lesson list. Each reference shows the claim, the publisher, the document, the section, the edition, a link to the record in `/:lang/sources` and the official page. The adaptation note is labelled and shown. The exercise uses its lesson's references: the schema gives an exercise no provenance of its own |
 | R-J12 | Offline source index and permitted excerpts, no network at run time, parity in both languages | §3, §7, G22.10 | MET: `/:lang/sources` and the lesson lists read the local manifest; the short excerpts, the licence name and the attribution ship in the bundle, so the page makes no request. Both languages label the index, and the English source text is marked as English. The snapshot bytes stay in the repository and the page names their path |
 | R-J13 | A new stable TypeScript version triggers corpus comparison, bilingual updates and full revalidation, with no automatic publish | §8, G22.12 | PARTIAL: the monitor detects the release, `source-update.yml` and `npm run sources:update` write the eight-step checklist, and `docs/SOURCE-UPDATE.md` gives the steps and the evidence to record. No run exists, so the corpus comparison and the later steps have never been done |
-| R-J14 | Draft and blocked items cannot count toward a mastery gate; answers are not revealed early | §5, G22.09 | PARTIAL: every lesson file records `reviewStatus`, and nothing in the app calls `markModulePassed`, so no draft counts and the screen labels a pass a practice pass (ADR 0007). The pass function does not read the review status itself |
+| R-J14 | Draft and blocked items cannot count toward a mastery gate; answers are not revealed early | §5, G22.09 | PARTIAL: the app calls `markModulePassed` only for the reviewed M14 assessment, and bank reference answers appear only after a stored attempt. The M14 lessons remain drafts because IC06 is planned; the reviewed assessment is the pass gate. The pass function does not read the review status itself |
 
 ## K. Exercise classification (AMD-003, gate G23)
 
@@ -290,9 +290,9 @@ runtime, and it does not force the learner to finish every item.
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
 | R-Q01 | At least 1,025 distinct verified exercises exist: 580 TypeScript mechanics and 445 mathematical, categorical and applied | §2, G29.01 | NOT STARTED: the lessons carry a small practice set; no verified bank |
-| R-Q02 | Every TS01–TS20 and MA01–MA07 minimum is met without double counting | §2, G29.02 | PARTIAL: the bank report checks all 27 minima; the bank is empty |
+| R-Q02 | Every TS01–TS20 and MA01–MA07 minimum is met without double counting | §2, G29.02 | PARTIAL: the bank report checks all 27 minima; MA02 has 6 of 80 and the other groups have 0 |
 | R-Q03 | Every required concept has practice and assessment, and major constructions cover the applicable levels | §3, §4, G29.03 | PARTIAL: reviewed concepts have assessed items; planned concepts do not |
-| R-Q04 | Primary group, classification, prerequisite and difficulty metadata are complete and valid | §3, §7, G29.04 | PARTIAL: `exerciseBank.ts` holds the schema, validator and counting report; the bank is empty |
+| R-Q04 | Primary group, classification, prerequisite and difficulty metadata are complete and valid | §3, §7, G29.04 | PARTIAL: `exerciseBank.ts` holds the schema, validator and counting report; six M14 items validate with group, level, domain and concept metadata, and the other groups have no item |
 | R-Q05 | Each bank has at least 5% per level, 40% at L3–L6, and the mathematical bank has 25% at L5–L6 | §4, G29.05 | NOT STARTED |
 | R-Q06 | Translations, parameter-only variants, trivial fragments and duplicates do not inflate counts | §3, G29.06 | PARTIAL: duplicate ids and normalised duplicate prompts are rejected; code and near-duplicate review is manual |
 | R-Q07 | TypeScript mechanics come from official sources and pass pinned-compiler checks | §2.1, G29.07 | NOT STARTED |
@@ -304,9 +304,9 @@ runtime, and it does not force the learner to finish every item.
 | R-Q13 | Value equality, type isomorphism, assignability, morphism equality and diagram commutativity are distinguished and assessed | §6.4, G29.13 | NOT STARTED |
 | R-Q14 | Reference solutions, expected compiler failures, runtime outcomes and numeric fixtures pass their checks | §7, G29.14 | NOT STARTED |
 | R-Q15 | Grading accepts supported alternatives and reports an indeterminate result honestly | §7, G29.15 | PARTIAL: the exercise check accepts listed alternatives; the written assessment is self-marked and has no indeterminate result |
-| R-Q16 | Extra practice, hints, independent attempts and cumulative review work under the existing mastery rules | §4, §8, G29.16 | PARTIAL: attempt history and a three-attempt limit exist; no bank, hint sequence or review schedule |
+| R-Q16 | Extra practice, hints, independent attempts and cumulative review work under the existing mastery rules | §4, §8, G29.16 | PARTIAL: attempt history and a three-attempt limit exist, and the six M14 bank items carry hints; no practice filter, hint sequence or review schedule |
 | R-Q17 | Prerequisite gates stop an exercise from using an unintroduced concept or syntax | §4, G29.17 | PARTIAL: module-level prerequisite tests only |
-| R-Q18 | English and Spanish prompts, feedback, solutions and grading have semantic parity | §3, §7, G29.18 | PARTIAL: both dictionaries and both shell lessons; no exercise bank |
+| R-Q18 | English and Spanish prompts, feedback, solutions and grading have semantic parity | §3, §7, G29.18 | PARTIAL: both dictionaries, both shell lessons and the six M14 bank items carry English and Spanish prompts and solutions; no bilingual grading reasons, and no other module has bank items |
 | R-Q19 | Persistence, export/import, migration, offline use and the restricted environments pass | §8, G29.19 | PARTIAL: progress export/import and the offline build pass; execution is blocked (OI-006, OI-035) |
 | R-Q20 | A manual instructional audit and duplicate adjudication leave no known material defect | §9, G29.20 | NOT STARTED |
 | R-Q21 | All gates G01–G28 and the regression tests pass without weakened criteria | §10, G29.21 | PARTIAL: the four checks pass; G01–G28 are not all passing |
@@ -383,18 +383,19 @@ blocked until the owner runs the artifacts in a declared target.
 
 ## T. Controlled exercise randomization (AMD-012, gate G32)
 
-Source: `docs/amendments/AMD-012.md`. The bank holds 0 of 1,025 verified items, so a real graded
-selection cannot run yet. The pure selector, the deterministic PRNG and the course-run records exist
-and have tests. No interface action stores an assignment.
+Source: `docs/amendments/AMD-012.md`. The bank holds 6 of 1,025 verified items, so a real selector
+assignment cannot run yet. The M14 assessment grades its own reviewed set of six items. The pure
+selector, the deterministic PRNG and the course-run records exist and have tests. No interface
+action stores an assignment.
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
 | R-T01 | Fixed examples stay stable; new-run and new-attempt triggers follow the lifecycle table | §2, G32.01 | PARTIAL: `courseRun.ts` holds the run, chapter-cycle, attempt and assignment records with tests; no interface action starts or retries a run |
 | R-T02 | Identical versioned inputs produce identical assignments and parameter values | §3, §5, G32.02 | PARTIAL: `random.ts` has a documented PRNG with test vectors, and the selector test shows the same inputs give the same ids; no cross-runtime or versioned selector manifest |
 | R-T03 | Refresh, navigation, closure, language, theme and orientation keep active assignments and drafts | §2, G32.03 | NOT STARTED: no assignment is written to storage |
-| R-T04 | The selector enforces prerequisites, verified status, objectives, difficulty, domain and environment | §5, G32.04 | PARTIAL: `selector.ts` filters on verified status, permitted concepts, difficulty strata and required codes, with tests; the bank holds 0 items |
-| R-T05 | Complete assessment sets satisfy the versioned blueprint and the grading and critical-error rules | §5, §6, G32.05 | PARTIAL: the selector checks the blueprint count, the permitted difficulty levels, objective coverage and no repeat with fixture sets; it has no per-stratum minimum, and no graded bank item exists |
-| R-T06 | Authored bank minima and provenance stay valid; generated instances do not inflate counts | §4, G32.06 | PARTIAL: `npm run check:bank` passes in CI and the report counts authored items only; the bank holds 0 of 1,025 items |
+| R-T04 | The selector enforces prerequisites, verified status, objectives, difficulty, domain and environment | §5, G32.04 | PARTIAL: `selector.ts` filters on verified status, permitted concepts, difficulty strata and required codes, with tests; the bank holds six verified M14 items, but the assessment page uses its reviewed parts directly and no real selector assignment runs |
+| R-T05 | Complete assessment sets satisfy the versioned blueprint and the grading and critical-error rules | §5, §6, G32.05 | PARTIAL: the selector checks the blueprint count, the permitted difficulty levels, objective coverage and no repeat with fixture sets; it has no per-stratum minimum. The M14 assessment grades six bank items but is a fixed reviewed set, not a selector assignment |
+| R-T06 | Authored bank minima and provenance stay valid; generated instances do not inflate counts | §4, G32.06 | PARTIAL: `npm run check:bank` passes in CI and the report counts authored items only; the bank holds 6 of 1,025 items |
 | R-T07 | Template constraints, boundary cases, reference solutions and an independent oracle pass | §4, G32.07 | NOT STARTED: no template, parameter domain, oracle or boundary fixture exists |
 | R-T08 | Selection avoids within-attempt duplication and prefers novelty across retries and runs | §5, G32.08 | PARTIAL: the selector test proves one assignment never repeats an id and the novelty order (unseen, unattempted variant of an attempted family, least recently seen) with a fixture bank; no run stores the seen or attempted lists yet |
 | R-T09 | Exhausted, invalid or insufficient banks give bounded, explicit recovery or blocking behavior | §5, G32.09 | PARTIAL: the selector returns an explicit `insufficient-bank` result with a test; the interface shows no message yet |
@@ -408,7 +409,7 @@ and have tests. No interface action stores an assignment.
 | R-T17 | Manual review establishes reasonable content and difficulty equivalence across graded variants | §6, G32.17 | NOT VERIFIED: no graded variant exists to review |
 | R-T18 | Hosted and offline builds support the same lifecycle without mandatory network, Workers, WASM or an LLM | §5, §9, G32.18 | NOT STARTED: both builds work, and neither carries the run lifecycle |
 | R-T19 | AMD-011 stays optional and ungraded; randomization does not affect its separation from core mastery | §4, G32.19 | PARTIAL: `EXCEL_MODULES` stays outside `COURSE_MODULES` and `CAPSTONES`, and no selector input includes Excel; no end-to-end assertion |
-| R-T20 | End-to-end tests complete a path, retry, resume, reset and restart with reproducible evidence | §11, G32.20 | NOT STARTED: no module can pass in the app |
+| R-T20 | End-to-end tests complete a path, retry, resume, reset and restart with reproducible evidence | §11, G32.20 | PARTIAL: one browser test seeds M13, completes one M14 lesson, checks all 20 criteria and submits a 100/100 attempt with a wrong and a blank exact answer to get `CRITICAL_ERROR`, retries with the ten exact answers for a pending pass, completes the last lesson and reads the reconciled `passedAt`. Resume, reset and restart have no end-to-end path |
 | R-T21 | All existing mandatory gates and regression tests pass without weakened criteria | §10, G32.21 | PARTIAL: the four checks pass; G01–G31 are not all passing |
 
 ## U. Certificate of completion (AMD-013, gate G33)

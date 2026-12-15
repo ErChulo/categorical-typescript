@@ -11,19 +11,29 @@
 import featuresJson from '../../../../docs/typescript-features.json';
 import {
   COURSE_MODULES,
+  parseAssessmentRegistry,
   parseConceptRegistry,
+  parseExerciseBank,
   parseLessonContent,
+  validateAssessments,
+  validateExerciseBank,
   validateLessonSet,
+  type AssessmentDefinition,
+  type BankItem,
   type ConceptParseResult,
   type ContentIssueCode,
   type CourseModule,
   type LessonContent,
 } from '@ct/course-core';
+import assessmentsJson from './assessments.json';
+import bankJson from './exercise-bank.json';
 import conceptsJson from './concepts.json';
 import { VERSION } from '../version.ts';
 
 const LESSON_DIR = 'apps/web/src/content/lessons';
 const CONCEPTS_FILE = 'apps/web/src/content/concepts.json';
+const BANK_FILE = 'apps/web/src/content/exercise-bank.json';
+const ASSESSMENTS_FILE = 'apps/web/src/content/assessments.json';
 
 const inventory = featuresJson as { readonly features: readonly { readonly id: string }[] };
 
@@ -114,10 +124,63 @@ const collected = collectContent(
   conceptRegistry.ok ? conceptRegistry.concepts : [],
 );
 
+const lessonIds = COURSE_MODULES.flatMap((module) => module.lessons.map((lesson) => lesson.id));
+const conceptIds = conceptRegistry.ok ? conceptRegistry.concepts.map((concept) => concept.id) : [];
+
+const bankParsed = parseExerciseBank(bankJson);
+const bankProblems: ContentProblem[] = bankParsed.ok
+  ? validateExerciseBank(bankParsed.items, { lessonIds, conceptIds }).map((issue) => ({
+      file: BANK_FILE,
+      message: `${issue.itemId}: ${issue.message}`,
+      code: 'SCHEMA',
+    }))
+  : bankParsed.errors.map((error) => ({
+      file: BANK_FILE,
+      field: error.field,
+      message: error.message,
+      code: 'SCHEMA',
+    }));
+const bankItems = bankParsed.ok ? bankParsed.items : [];
+
+const assessmentParsed = parseAssessmentRegistry(assessmentsJson);
+const assessmentProblems: ContentProblem[] = assessmentParsed.ok
+  ? validateAssessments(assessmentParsed.assessments, {
+      modules: COURSE_MODULES,
+      lessonIds,
+      conceptIds,
+      bankItems,
+    }).map((message) => ({ file: ASSESSMENTS_FILE, message, code: 'SCHEMA' }))
+  : assessmentParsed.errors.map((error) => ({
+      file: ASSESSMENTS_FILE,
+      field: error.field,
+      message: error.message,
+      code: 'SCHEMA',
+    }));
+
 export const CONTENT_PROBLEMS: readonly ContentProblem[] = [
   ...collected.problems,
   ...conceptProblems(conceptRegistry),
+  ...bankProblems,
+  ...assessmentProblems,
 ];
+
+export const BANK_ITEMS: ReadonlyMap<string, BankItem> = new Map(
+  bankItems.map((item) => [item.id, item] as const),
+);
+
+export function getBankItem(id?: string): BankItem | undefined {
+  return id === undefined ? undefined : BANK_ITEMS.get(id);
+}
+
+export const ASSESSMENTS: ReadonlyMap<string, AssessmentDefinition> = new Map(
+  (assessmentParsed.ok ? assessmentParsed.assessments : []).map(
+    (assessment) => [assessment.moduleId, assessment] as const,
+  ),
+);
+
+export function getAssessment(moduleId?: string): AssessmentDefinition | undefined {
+  return moduleId === undefined ? undefined : ASSESSMENTS.get(moduleId);
+}
 
 export const LESSONS: ReadonlyMap<string, LessonContent> = new Map(
   collected.lessons.map((lesson) => [lesson.id, lesson] as const),

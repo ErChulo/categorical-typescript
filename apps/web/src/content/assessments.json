@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "assessments": [
+    {
+      "version": 1,
+      "moduleId": "M14",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M14-PILOT",
+        "version": 1,
+        "count": 6,
+        "objectives": ["C-UNIVERSAL-PROPERTIES", "C-ISOMORPHISMS"],
+        "difficulties": [2, 3],
+        "codes": ["MA02"]
+      },
+      "parts": [
+        {
+          "id": "ccc-counts",
+          "title": {
+            "en": "CCC requirements and counts",
+            "es": "Requisitos de una CCC y conteos"
+          },
+          "prompt": {
+            "en": "Name the three requirements for a Cartesian closed category. Let `A` have 2 values, `B` have 3 and `C` have 5. Give `|C^(A × B)|` and `|(C^B)^A|`, and say why the two counts agree.",
+            "es": "Nombra los tres requisitos de una categoría cerrada cartesiana. Sean `A` con 2 valores, `B` con 3 y `C` con 5. Da `|C^(A × B)|` y `|(C^B)^A|`, y di por qué los dos conteos coinciden."
+          },
+          "bankItemIds": ["B-MA02-0001"],
+          "rubric": [
+            {
+              "id": "structures",
+              "points": 5,
+              "text": {
+                "en": "Names a terminal object, a binary product and an exponential.",
+                "es": "Nombra un objeto terminal, un producto binario y un exponencial."
+              }
+            },
+            {
+              "id": "first-count",
+              "points": 5,
+              "text": {
+                "en": "Computes `|C^(A × B)|` correctly from the given values.",
+                "es": "Calcula `|C^(A × B)|` correctamente con los valores dados."
+              }
+            },
+            {
+              "id": "second-count",
+              "points": 5,
+              "text": {
+                "en": "Computes `|(C^B)^A|` correctly from the given values.",
+                "es": "Calcula `|(C^B)^A|` correctamente con los valores dados."
+              }
+            },
+            {
+              "id": "agreement",
+              "points": 5,
+              "text": {
+                "en": "Says both sides count total functions from a pair to `C`.",
+                "es": "Dice que ambos lados cuentan funciones totales de un par a `C`."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "first-count",
+              "prompt": {
+                "en": "Give `|C^(A × B)|` for these values.",
+                "es": "Da `|C^(A × B)|` para estos valores."
+              },
+              "answers": ["15625", "15,625", "15 625"]
+            },
+            {
+              "id": "second-count",
+              "prompt": {
+                "en": "Give `|(C^B)^A|` for these values.",
+                "es": "Da `|(C^B)^A|` para estos valores."
+              },
+              "answers": ["15625", "15,625", "15 625"]
+            }
+          ]
+        },
+        {
+          "id": "eval-universal",
+          "title": {
+            "en": "Eval and the universal property",
+            "es": "Eval y la propiedad universal"
+          },
+          "prompt": {
+            "en": "Use `evalFunction` on `[curried('basic'), 2000]` and explain the result. Then write the generic `evalFunction`, apply `curry` to `quote`, call the result with `'basic'` and `2000`, state the universal equation, and name one thing TypeScript does not prove.",
+            "es": "Usa `evalFunction` en `[curried('basic'), 2000]` y explica el resultado. Luego escribe `evalFunction` genérica, aplica `curry` a `quote`, llama al resultado con `'basic'` y `2000`, enuncia la ecuación universal y nombra una cosa que TypeScript no demuestra."
+          },
+          "bankItemIds": ["B-MA02-0002", "B-MA02-0003"],
+          "rubric": [
+            {
+              "id": "tuple-result",
+              "points": 5,
+              "text": {
+                "en": "Gives the tuple type `readonly [(salary: number) => number, number]` and says the call returns a number.",
+                "es": "Da el tipo de tupla `readonly [(salary: number) => number, number]` y dice que la llamada devuelve un número."
+              }
+            },
+            {
+              "id": "string-error",
+              "points": 5,
+              "text": {
+                "en": "Says `curried('basic')('2000')` fails and names the TypeScript error code.",
+                "es": "Dice que `curried('basic')('2000')` falla y nombra el código de error de TypeScript."
+              }
+            },
+            {
+              "id": "eval-curry",
+              "points": 5,
+              "text": {
+                "en": "Writes `evalFunction` and applies it to `[curry(quote)('basic'), 2000]`.",
+                "es": "Escribe `evalFunction` y la aplica a `[curry(quote)('basic'), 2000]`."
+              }
+            },
+            {
+              "id": "universal-limit",
+              "points": 5,
+              "text": {
+                "en": "States `eval ∘ (curry(g) × id_A) = g` and says the compiler does not prove it for every input, or prove totality or purity.",
+                "es": "Enuncia `eval ∘ (curry(g) × id_A) = g` y dice que el compilador no lo demuestra para cada entrada, ni demuestra totalidad o pureza."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "eval-result",
+              "prompt": {
+                "en": "What number does `evalFunction([curried('basic'), 2000])` return?",
+                "es": "¿Qué número devuelve `evalFunction([curried('basic'), 2000])`?"
+              },
+              "answers": ["100"]
+            },
+            {
+              "id": "compiler-code",
+              "prompt": {
+                "en": "Which TypeScript error code does `curried('basic')('2000')` give?",
+                "es": "¿Qué código de error de TypeScript da `curried('basic')('2000')`?"
+              },
+              "answers": ["TS2345"]
+            }
+          ]
+        },
+        {
+          "id": "isomorphism-currying",
+          "title": {
+            "en": "Isomorphisms and currying",
+            "es": "Isomorfismos y currificación"
+          },
+          "prompt": {
+            "en": "Define an isomorphism. Let `A` have 2 values, `B` have 3 and `C` have 2. Give `|(A^B)^C|` and `|A^(B × C)|`. Name the two maps between the function types and say why the counts agree.",
+            "es": "Define un isomorfismo. Sean `A` con 2 valores, `B` con 3 y `C` con 2. Da `|(A^B)^C|` y `|A^(B × C)|`. Nombra los dos mapas entre los tipos de función y di por qué los conteos coinciden."
+          },
+          "bankItemIds": ["B-MA02-0004"],
+          "rubric": [
+            {
+              "id": "pair-equations",
+              "points": 5,
+              "text": {
+                "en": "Defines an isomorphism as a pair `f` and `g` with `g ∘ f = id_A` and `f ∘ g = id_B`.",
+                "es": "Define un isomorfismo como un par `f` y `g` con `g ∘ f = id_A` y `f ∘ g = id_B`."
+              }
+            },
+            {
+              "id": "counts",
+              "points": 5,
+              "text": {
+                "en": "Gives the correct count for both `|(A^B)^C|` and `|A^(B × C)|`.",
+                "es": "Da el conteo correcto para `|(A^B)^C|` y `|A^(B × C)|`."
+              }
+            },
+            {
+              "id": "maps-order",
+              "points": 5,
+              "text": {
+                "en": "Names `toCurried` and `fromCurried`, and says the converters swap the pair while `curry` preserves order.",
+                "es": "Nombra `toCurried` y `fromCurried`, y dice que los conversores intercambian el par mientras `curry` conserva el orden."
+              }
+            },
+            {
+              "id": "total-functions",
+              "points": 5,
+              "text": {
+                "en": "Says both sides count total functions from a pair to `A`, with a bijection between the two forms.",
+                "es": "Dice que ambos lados cuentan funciones totales de un par a `A`, con una biyección entre las dos formas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "curried-count",
+              "prompt": {
+                "en": "Give `|(A^B)^C|` for these values.",
+                "es": "Da `|(A^B)^C|` para estos valores."
+              },
+              "answers": ["64"]
+            },
+            {
+              "id": "product-count",
+              "prompt": {
+                "en": "Give `|A^(B × C)|` for these values.",
+                "es": "Da `|A^(B × C)|` para estos valores."
+              },
+              "answers": ["64"]
+            }
+          ]
+        },
+        {
+          "id": "product-sum",
+          "title": {
+            "en": "Product and sum isomorphisms",
+            "es": "Isomorfismos de producto y suma"
+          },
+          "prompt": {
+            "en": "Write the two maps for `A × 1 ≅ A` and the two maps for `A + 0 ≅ A`. Why can no value fill the `right` branch of `Either<A, Never>`? What does the compiler check, and what does it not prove?",
+            "es": "Escribe los dos mapas para `A × 1 ≅ A` y los dos mapas para `A + 0 ≅ A`. ¿Por qué ningún valor puede llenar la rama `right` de `Either<A, Never>`? ¿Qué comprueba el compilador y qué no demuestra?"
+          },
+          "bankItemIds": ["B-MA02-0005"],
+          "rubric": [
+            {
+              "id": "unit-pair",
+              "points": 5,
+              "text": {
+                "en": "Gives both maps for `A × 1` and states the round trip.",
+                "es": "Da ambos mapas para `A × 1` y enuncia la ida y vuelta."
+              }
+            },
+            {
+              "id": "either-maps",
+              "points": 5,
+              "text": {
+                "en": "Gives `toEither(a) = { tag: 'left', value: a }` and `fromEither(e) = e.value`.",
+                "es": "Da `toEither(a) = { tag: 'left', value: a }` y `fromEither(e) = e.value`."
+              }
+            },
+            {
+              "id": "never-branch",
+              "points": 5,
+              "text": {
+                "en": "Explains why the `right` branch of `Either<A, Never>` cannot be built.",
+                "es": "Explica por qué la rama `right` de `Either<A, Never>` no se puede construir."
+              }
+            },
+            {
+              "id": "compiler-limit",
+              "points": 5,
+              "text": {
+                "en": "Says the compiler checks the types and samples, not both round trips for every input, totality or purity.",
+                "es": "Dice que el compilador comprueba los tipos y las muestras, no ambas idas y vueltas para cada entrada, la totalidad o la pureza."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "never-values",
+              "prompt": {
+                "en": "How many values does `Never` have?",
+                "es": "¿Cuántos valores tiene `Never`?"
+              },
+              "answers": ["0", "zero", "cero"]
+            },
+            {
+              "id": "unit-value",
+              "prompt": {
+                "en": "Which value fills the second slot of `toUnitPair(a)`?",
+                "es": "¿Qué valor ocupa la segunda posición de `toUnitPair(a)`?"
+              },
+              "answers": ["undefined"]
+            }
+          ]
+        },
+        {
+          "id": "product-exponential",
+          "title": {
+            "en": "Product-exponential converters",
+            "es": "Conversores producto-exponencial"
+          },
+          "prompt": {
+            "en": "Write generic `to` and `from` functions for `(A × B)^C ≅ A^C × B^C`. State both round-trip equations. Use `number` for `C`, `Plan` for `A` and `number` for `B`. With `f(c) = [c > 0 ? 'basic' : 'plus', c]`, check both directions on `c = 3` and `c = -5`. Say one thing TypeScript does not prove.",
+            "es": "Escribe funciones genéricas `to` y `from` para `(A × B)^C ≅ A^C × B^C`. Enuncia ambas ecuaciones de ida y vuelta. Usa `number` para `C`, `Plan` para `A` y `number` para `B`. Con `f(c) = [c > 0 ? 'basic' : 'plus', c]`, comprueba ambas direcciones en `c = 3` y `c = -5`. Di una cosa que TypeScript no demuestra."
+          },
+          "bankItemIds": ["B-MA02-0006"],
+          "rubric": [
+            {
+              "id": "generic-functions",
+              "points": 5,
+              "text": {
+                "en": "Writes generic `to` and `from` with the declared tuple and function types.",
+                "es": "Escribe `to` y `from` genéricas con los tipos de tupla y función declarados."
+              }
+            },
+            {
+              "id": "equations",
+              "points": 5,
+              "text": {
+                "en": "States `from(to(f)) = f` and `to(from(pair)) = pair`.",
+                "es": "Enuncia `from(to(f)) = f` y `to(from(pair)) = pair`."
+              }
+            },
+            {
+              "id": "four-results",
+              "points": 5,
+              "text": {
+                "en": "Reports the four results at `c = 3` and `c = -5` in both directions.",
+                "es": "Informa los cuatro resultados en `c = 3` y `c = -5`, en ambas direcciones."
+              }
+            },
+            {
+              "id": "typescript-limit",
+              "points": 5,
+              "text": {
+                "en": "Says TypeScript checks the declared types and tuples, not the equations for every input, totality or purity.",
+                "es": "Dice que TypeScript comprueba los tipos y las tuplas declaradas, no las ecuaciones para cada entrada, la totalidad o la pureza."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "at-three",
+              "prompt": {
+                "en": "For that `f`, give the `Plan` value of `from(to(f))(3)`.",
+                "es": "Para esa `f`, da el valor de tipo `Plan` de `from(to(f))(3)`."
+              },
+              "answers": ["basic"]
+            },
+            {
+              "id": "at-minus-five",
+              "prompt": {
+                "en": "For that `f`, give the `Plan` value of `from(to(f))(-5)`.",
+                "es": "Para esa `f`, da el valor de tipo `Plan` de `from(to(f))(-5)`."
+              },
+              "answers": ["plus"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

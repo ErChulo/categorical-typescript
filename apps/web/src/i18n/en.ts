@@ -161,6 +161,22 @@ export const en = {
   'assessment.back': 'Back to the chapter',
   'assessment.lead':
     'Five parts, 20 points each. You mark your own answers against the rubric. The engine applies the pass mark, the evidence rule and the three-variant limit.',
+  'assessment.leadBank':
+    'Five parts, 20 points each. Each part has a reviewed rubric and short exact answers. Check the criteria your answer meets; the engine adds the points and checks the exact answers.',
+  'assessment.reviewedNotice':
+    'This is the agent-reviewed M14 assessment pilot. You mark your own answer against the reviewed rubric; the engine checks the exact answers, the score, evidence and attempt limit, not your prose. Reference answers appear after an attempt.',
+  'assessment.factCheckLegend': 'Exact answers',
+  'assessment.factCheckRule':
+    'The engine checks these short answers. A blank or wrong answer is a critical error and blocks a pass, even when every rubric box is checked.',
+  'assessment.rubricCheck': 'Criteria met',
+  'assessment.partScore': 'This part scores {score} of 20.',
+  'assessment.referenceTitle': 'Reference answers',
+  'assessment.referenceLead':
+    'Compare your answer after an attempt. The reference answers are not a second grader.',
+  'assessment.referenceAnswer': 'Reference answer:',
+  'assessment.modulePassed': 'Module M14 is passed. The next module is available.',
+  'assessment.pendingPass':
+    'The attempt passed, but the module is not passed yet. Complete every written lesson and the prerequisite.',
   'assessment.evidenceRule': 'An attempt with a part that has no evidence cannot pass.',
   'assessment.draftNotice':
     'This is a practice assessment. The written lessons are drafts, and a draft cannot unlock a module (R-J14). The attempt is still graded and stored.',
@@ -190,6 +206,8 @@ export const en = {
   'assessment.rubricLead':
     'The five parts are marked the same way. Read the row before you choose the points.',
   'assessment.rubricPart': 'Part',
+  'assessment.rubricCriterion': 'Criterion',
+  'assessment.rubricPoints': 'Points',
   'assessment.rubric20': '20 points — complete',
   'assessment.rubric10': '10 points — partial',
   'assessment.rubric0': '0 points — missing',
@@ -214,7 +232,7 @@ export const en = {
   'assessment.rubric.failure.0': 'No answer, or a case that cannot fail.',
   'assessment.hints': 'Hints used',
   'assessment.criticalNote':
-    'No critical-error catalogue exists yet, so this attempt lists none. The engine still blocks a pass when one is listed.',
+    'A blank or wrong exact answer is listed as a critical error. No other critical-error catalogue exists yet.',
   'assessment.submit': 'Submit attempt',
   'assessment.history': 'Attempt history',
   'assessment.none': 'No attempts yet.',
