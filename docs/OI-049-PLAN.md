@@ -866,7 +866,8 @@ The shared preflight in section 2 applies.
 M13 is the entry point of the reviewed pilot and has no module prerequisite, because M01 to M12
 have no reviewed assessment. On fresh progress the dashboard start card opens `/en/chapter/M13`;
 the learner completes both M13 lessons, follows the chapter assessment link to
-`/en/assessment/M13`, and passing it unlocks M14. The preview routes for M13 are also open without
+`/en/assessment/M13`, and passing it unlocks M14. After the pass the dashboard next card shows
+M14 under "Continue where you stopped". The preview routes for M13 are also open without
 progress. M12 and earlier remain locked because M05 to M07 have no content and no
 module before M13 has a reviewed assessment (OI-026).
 

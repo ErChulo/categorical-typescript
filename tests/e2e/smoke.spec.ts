@@ -829,6 +829,30 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
   });
 }
 
+test('the dashboard continues to M14 after an M13 pass', async ({ page }) => {
+  // Prior M01 lesson work must not pull the post-pass dashboard back to M01.
+  await page.goto('/en/chapter/M01');
+  await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
+  await expect(page.getByRole('button', { name: 'Mark lesson complete' })).toHaveCount(1);
+
+  await passReviewedModule(page, M13_SCENARIO);
+  await page.goto('/en/dashboard');
+
+  const progressSection = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Modules passed' }),
+  });
+  await expect(progressSection.locator('p.mono')).toHaveText('1 of 43');
+  await expect(page.getByRole('heading', { name: 'Start the reviewed pilot' })).toHaveCount(0);
+
+  const nextSection = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Continue where you stopped' }),
+  });
+  await expect(nextSection.getByRole('heading', { level: 3 })).toContainText('M14');
+  await expect(nextSection.getByRole('link', { name: 'M01 →' })).toHaveCount(0);
+  await nextSection.getByRole('link', { name: 'M14 →' }).click();
+  await expect(page).toHaveURL(/\/en\/chapter\/M14$/);
+});
+
 test('the lesson workspace uses a wide screen and stays inside a phone', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
   await seedPreviewProgress(page, ['M07']);

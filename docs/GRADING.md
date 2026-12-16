@@ -132,8 +132,9 @@ provider refuses an attempt while the module is LOCKED, and the page hides the f
 reference answers until no retry remains. The M13 and M14 lessons remain drafts because IC06 is
 planned; the reviewed assessments are the pass gates, and the page shows the attempt as a pass
 only when `markModulePassed` returns a record. No other module can become PASSED yet. Fresh
-learner progress reaches M13 and its assessment from the dashboard start card; the M14 browser
-test passes M13 through the interface first.
+learner progress reaches M13 and its assessment from the dashboard start card; after an M13 pass,
+the dashboard next card leads to M14, and a browser test checks it. The M14 browser test passes M13
+through the interface first.
 
 ## Import validation
 

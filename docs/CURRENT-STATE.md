@@ -108,8 +108,8 @@ Reference answers appear only after a pass or three attempts, preview routes are
 locked lessons, and import validation rejects forged or inconsistent records. M13 is the entry
 point of the reviewed pilot with no module prerequisite because M01 to M12 have no reviewed
 assessment; both M13 lessons are required. M14 requires M13 passed and both M14 lessons. Fresh
-learner progress reaches the reviewed M13 assessment from the dashboard start card; the M14
-browser flow passes M13 first. The
+learner progress reaches the reviewed M13 assessment from the dashboard start card; after an M13
+pass, the dashboard next card leads to M14. The M14 browser flow passes M13 first. The
 twelve items are not a pass on G29.01 or G29.05: the bank still has no mechanics items and no L1,
 L4, L5 or L6 items. No human reviewer or Spanish certification is claimed.
 

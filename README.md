@@ -93,8 +93,8 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
   three attempts. Progress import rejects forged or inconsistent records: it checks the course
   revision, module and lesson ids, attempt scores and statuses, pass evidence, prerequisites,
   capstones and run records. Certificates are not built in this revision. Fresh learner progress
-  reaches the M13 pilot from the dashboard start card; M14 unlocks after an M13 pass. The TypeScript
-  laboratory and the five later workbench stages do not exist yet.
+  reaches the M13 pilot from the dashboard start card; after an M13 pass, the dashboard next card
+  continues to M14. The TypeScript laboratory and the five later workbench stages do not exist yet.
 - Module 01 has two authored lessons (1.1 and 1.2), module 02 has lessons 2.1 and 2.2, module 03 has lessons 3.1 to 3.3, module 08 has lesson 8.1, module 09 has lessons 9.1 and 9.2, module 10 has lessons 10.1 and 10.2, module 11 has lessons 11.1 and 11.2, module 12 has lessons 12.1 and 12.2, and module 13 has lessons 13.1 and 13.2, and module 14 has lessons 14.1 and 14.2. The other lessons are listed and marked as not authored. Later content stays on hold (OI-014) because AMD-002 needs a source record before the text.
 - A labelled preview at `/:lang/preview/:lessonId` opens one authored lesson only when its module is unlocked, and stores no progress. A locked lesson shows a locked message instead of lesson content, and locked module cards do not link to the preview.
 - The lessons are pending drafts. `docs/CURRENT-STATE.md` gives the lesson, reference, source and concept counts. The provenance pipeline exists: `npm run validate:provenance` runs before every build, the monitor job re-checks the snapshots, and the Sources panel lists each reference in both languages.

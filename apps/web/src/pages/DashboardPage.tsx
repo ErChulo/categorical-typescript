@@ -15,12 +15,10 @@ export function DashboardPage() {
   const { t, lang, pick } = useI18n();
   const { record } = useProgress();
   const progress = courseProgress(record, COURSE_MODULES);
-  const next =
-    COURSE_MODULES.find((module) => deriveModuleStatus(record, module, COURSE_MODULES) === 'IN_PROGRESS') ??
-    (progress.passed === 0
-      ? COURSE_MODULES.find((module) => module.id === PILOT_ENTRY_MODULE_ID)
-      : undefined) ??
-    COURSE_MODULES.find((module) => deriveModuleStatus(record, module, COURSE_MODULES) === 'AVAILABLE');
+  const next = COURSE_MODULES.filter((module) => {
+    const state = deriveModuleStatus(record, module, COURSE_MODULES);
+    return state === 'IN_PROGRESS' || state === 'AVAILABLE';
+  }).at(-1);
 
   return (
     <div className="stack">
