@@ -4,7 +4,14 @@
  * Export and import stay the durability guarantee.
  */
 
-import { MAX_IMPORT_BYTES, parseProgressText, type ProgressRecord } from '@ct/course-core';
+import {
+  MAX_IMPORT_BYTES,
+  parseProgressText,
+  validateImportedProgress,
+  type ProgressImportContext,
+  type ProgressRecord,
+} from '@ct/course-core';
+import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import {
   PROGRESS_KEY,
   PROGRESS_STORE,
@@ -18,6 +25,22 @@ import {
 export type { StorageEnvironment, StorageKind };
 
 export const STORAGE_KEY = PROGRESS_KEY;
+
+type StoredParseResult =
+  | { readonly ok: true; readonly record: ProgressRecord }
+  | { readonly ok: false; readonly error: string };
+
+/** Shape parse plus the same integrity rules used for import and progression. */
+function parseStored(text: string, context: ProgressImportContext): StoredParseResult {
+  const parsed = parseProgressText(text);
+  if (!parsed.ok) return parsed;
+  const checked = validateImportedProgress(parsed.record, context);
+  if (!checked.ok) {
+    const reason = checked.error.replace(/^Progress file rejected: /, '');
+    return { ok: false, error: `Progress record failed its integrity check: ${reason}` };
+  }
+  return { ok: true, record: checked.record };
+}
 
 export interface LoadOutcome {
   readonly record: ProgressRecord | null;
@@ -73,7 +96,16 @@ function mirrorWrite(local: Storage | null, text: string): void {
   }
 }
 
-export function createProgressStore(environment: StorageEnvironment): ProgressStore {
+export interface ProgressStoreOptions {
+  /** The content context used to validate stored records; tests can supply reviewed fixtures. */
+  readonly context?: ProgressImportContext;
+}
+
+export function createProgressStore(
+  environment: StorageEnvironment,
+  options: ProgressStoreOptions = {},
+): ProgressStore {
+  const validationContext = options.context ?? PROGRESS_VALIDATION_CONTEXT;
   const local = usableLocalStorage(environment.local);
   const database =
     environment.idbFactory === null ? null : createDatabase(environment.idbFactory);
@@ -162,7 +194,7 @@ export function createProgressStore(environment: StorageEnvironment): ProgressSt
       // the IndexedDB write succeeds, so a failed upgrade never loses the record.
       const legacy = readLegacy(local);
       if (legacy !== null) {
-        const parsed = parseProgressText(legacy);
+        const parsed = parseStored(legacy, validationContext);
         if (!parsed.ok) {
           return {
             record: null,
@@ -190,11 +222,11 @@ export function createProgressStore(environment: StorageEnvironment): ProgressSt
       };
     }
 
-    const parsed = parseProgressText(raw);
+    const parsed = parseStored(raw, validationContext);
     if (!parsed.ok) {
       // The mirror usually holds the last good copy. Use it rather than start over.
       const copy = current.kind === 'indexeddb' ? readLegacy(local) : null;
-      const fallback = copy === null || copy === raw ? null : parseProgressText(copy);
+      const fallback = copy === null || copy === raw ? null : parseStored(copy, validationContext);
       if (fallback !== null && fallback.ok) {
         return {
           record: fallback.record,
@@ -235,6 +267,15 @@ export function createProgressStore(environment: StorageEnvironment): ProgressSt
         ok: false,
         kind: current.kind,
         error: `Progress is too large to save: ${text.length.toLocaleString('en-US')} characters, over the ${MAX_IMPORT_BYTES.toLocaleString('en-US')} limit. Export the record, then remove old attempts.`,
+      };
+    }
+    const checked = validateImportedProgress(record, validationContext);
+    if (!checked.ok) {
+      const reason = checked.error.replace(/^Progress file rejected:?\s*/, '');
+      return {
+        ok: false,
+        kind: current.kind,
+        error: `Progress was not saved: ${reason}`,
       };
     }
     return enqueue(async () => {
@@ -292,7 +333,7 @@ export function readProgressMirror(): ProgressRecord | null {
     return null;
   }
   if (raw === null) return null;
-  const parsed = parseProgressText(raw);
+  const parsed = parseStored(raw, PROGRESS_VALIDATION_CONTEXT);
   return parsed.ok ? parsed.record : null;
 }
 

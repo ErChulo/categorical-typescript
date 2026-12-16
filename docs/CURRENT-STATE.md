@@ -96,7 +96,7 @@ disagree with each other. Do not edit the block by hand.
 | Reviewed assessments | 2 (M13, M14) |
 | Rubric criteria in the M13 and M14 assessments | 40 (4 per part, 5 points each) |
 | Exact-answer checks in the M13 and M14 assessments | 20 (2 per part) |
-| Chromium browser tests | 40 |
+| Chromium browser tests | 42 |
 
 The twelve items come from the M13 and M14 practice questions and carry bilingual prompts, hints,
 reference solutions, rubrics, fixture identifiers and `EX-003` provenance. M13 and M14 are the
@@ -104,14 +104,56 @@ only agent-reviewed assessments and the only pass gates the app calls. Each asse
 parts, 20 self-check rubric criteria and ten short exact-answer checks run by the engine. The
 checklist adds no points: each part scores 20 only when both exact answers are correct, and a
 blank or wrong answer is a critical error that blocks a pass. The engine does not read the prose.
-Reference answers appear only after a pass or three attempts, preview routes are blocked for
-locked lessons, and import validation rejects forged or inconsistent records. M13 is the entry
+Reference answers are gated by `referenceAnswersUnlocked`, which requires a valid record, a
+reviewed assessment, passed prerequisites and no retry left; locked preview routes read a
+validated mirror, so forged pass stamps do not open them. Import, storage load, migration,
+fallback, mirror read and save share `validateImportedProgress` (strict shape and semantic
+validation), and the gated core mutations (module and capstone attempts, lessons, module passes,
+runs, cycles, run attempts, archives and capstone passes) enforce the same preconditions and
+validation before they write progress.
+The provider and cross-entry tests call the core functions, `submitAttempt`, `importRecord`,
+storage load and save, the mirror and the reference-answer gate directly. The static
+client bundles answers and cannot stop a determined user from extracting them or hand-building
+a fully consistent forged record; no tamper-proof guarantee is claimed. M13 is the entry
 point of the reviewed pilot with no module prerequisite because M01 to M12 have no reviewed
 assessment; both M13 lessons are required. M14 requires M13 passed and both M14 lessons. Fresh
-learner progress reaches the reviewed M13 assessment from the dashboard start card; after an M13
-pass, the dashboard next card leads to M14. The M14 browser flow passes M13 first. The
+learner progress reaches the reviewed M13 lessons from the dashboard start card; the next card
+links to the next incomplete written lesson, or to the assessment when all written lessons are
+done in a reviewed module. It skips empty modules such as M15 after M14 passes and shows a clear
+state when no written module remains. The M14 browser flow passes M13 first. The
 twelve items are not a pass on G29.01 or G29.05: the bank still has no mechanics items and no L1,
 L4, L5 or L6 items. No human reviewer or Spanish certification is claimed.
+
+## Capstone workspace
+
+`/:lang/capstone/:capstoneId` opens a capstone workspace when its prerequisites are passed. C01
+opens after the reviewed pilot modules M13 and M14 pass; C02 to C06 chain after C01, and optional
+D01 to D06 open after the same M13 and M14 passes. A locked capstone renders no editor, notes
+field or submit control. An open workspace uses CodeMirror for TypeScript source and stores source
+and evidence notes as `C01.PROJECT` and `C01.NOTES` drafts in the existing code store; reload and
+export preserve them. Run is disabled because this build has no browser TypeScript compiler or
+execution sandbox (ADR 0014, OI-006, OI-035).
+
+All 12 capstones are unreviewed: the app registers no capstone assessment (`CAPSTONE_ASSESSMENTS`
+is empty), and no project brief or acceptance criteria is authored. Capstones use the same
+reviewed-assessment and attempt-history model as modules. Progress schema 4 stores each
+capstone's nullable `passedAt`, evidence and up to three graded attempts; version 3 records
+migrate with an empty attempt list and the gate rejects their old passes. `capstoneGateProblems`
+in `packages/course-core/src/capstone.ts` is the one shared gate read by `markCapstonePassed`,
+`progressImportProblems` and storage/import validation: a pass requires a reviewed
+`CapstoneAssessmentDefinition`, a stored passing capstone attempt for that capstone, passed
+prerequisites, a pass date not before the record, the prerequisite passes or the passing attempt,
+and non-blank evidence within the raw 2000-character limit (whitespace padding cannot bypass
+it). `addCapstoneAttempt` stores attempts only for a reviewed capstone assessment with passed
+prerequisites, and copied module attempts or wrong part sets fail validation.
+`ProgressProvider.submitCapstone` calls `markCapstonePassed` with the real content context and
+has no separate prerequisite check. The provider submits evidence only and does not call
+`addCapstoneAttempt`; no screen path records a capstone attempt yet. A submit attempt in the open workspace is refused with
+`Capstone C01 has no reviewed capstone assessment.` and writes no progress; forged capstone
+passes fail storage and import validation. Course completion remains unreachable (OI-041). The
+Chromium suite adds three tests for locked and open access, draft persistence across reload,
+refused submission, forged storage and import rejection, and an open D01 workspace on a 390 px
+viewport whose submission is refused; the C01 flow stays covered.
 
 ## Where each number comes from
 

@@ -1,9 +1,6 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  CAPSTONES,
-  COURSE_MODULES,
-  COURSE_REVISION,
   PROGRESS_SCHEMA_VERSION,
   parseAppImport,
   validateImportedProgress,
@@ -12,7 +9,7 @@ import { useI18n, type Lang } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { useCode } from '../state/CodeContext.tsx';
 import { downloadExport } from '../storage/exportFile.ts';
-import { ASSESSMENTS, BANK_ITEMS } from '../content/index.ts';
+import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import { VersionPanel } from '../components/VersionPanel.tsx';
 
 export function SettingsPage() {
@@ -38,13 +35,7 @@ export function SettingsPage() {
       if (fileInput.current !== null) fileInput.current.value = '';
       return;
     }
-    const checked = validateImportedProgress(result.progress, {
-      modules: COURSE_MODULES,
-      assessments: [...ASSESSMENTS.values()],
-      capstones: CAPSTONES,
-      courseRevision: COURSE_REVISION,
-      bankItemIds: [...BANK_ITEMS.keys()],
-    });
+    const checked = validateImportedProgress(result.progress, PROGRESS_VALIDATION_CONTEXT);
     if (!checked.ok) {
       setMessage(checked.error);
       if (fileInput.current !== null) fileInput.current.value = '';

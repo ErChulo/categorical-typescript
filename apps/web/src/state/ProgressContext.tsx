@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -14,10 +15,13 @@ import {
   attemptsFor,
   createEmptyRecord,
   deriveModuleStatus,
+  markCapstonePassed,
   markLessonComplete,
   markModulePassed,
   recordAttempt,
   resetLessonProgress,
+  reviewedAttemptInput,
+  validateImportedProgress,
   withLanguage,
   withTheme,
   type Attempt,
@@ -28,7 +32,12 @@ import {
   type Theme,
 } from '@ct/course-core';
 import { getAssessment } from '../content/index.ts';
+import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import { clearProgress, loadProgress, saveProgress, type StorageKind } from '../storage/progressStore.ts';
+
+export type CapstoneOutcome =
+  | { readonly ok: true; readonly record: ProgressRecord }
+  | { readonly ok: false; readonly error: string };
 
 interface ProgressApi {
   readonly record: ProgressRecord;
@@ -38,11 +47,17 @@ interface ProgressApi {
   readonly notice: string | null;
   markLesson: (moduleId: string, lessonId: string) => void;
   attempts: (moduleId: string) => readonly Attempt[];
-  submitAttempt: (moduleId: string, input: AttemptInput) => GradeOutcome;
+  submitAttempt: (
+    moduleId: string,
+    input: AttemptInput,
+    responses?: Readonly<Record<string, string>>,
+  ) => GradeOutcome;
+  /** Submit capstone evidence through the validated core gate; never writes a pass directly. */
+  submitCapstone: (capstoneId: string, evidence: string) => CapstoneOutcome;
   setLanguage: (language: Language) => void;
   setTheme: (theme: Theme) => void;
   reset: () => void;
-  /** Replace the whole record, after an import file passed its schema. */
+  /** Replace the whole record, after an import file passed shape and integrity validation. */
   importRecord: (record: ProgressRecord) => void;
   clearNotice: () => void;
 }
@@ -68,6 +83,7 @@ export function ProgressProvider({
   const [record, setRecord] = useState<ProgressRecord>(
     () => freshRecord(initialLanguage, initialTheme),
   );
+  const recordRef = useRef(record);
   const [durable, setDurable] = useState(true);
   const [storageKind, setStorageKind] = useState<StorageKind>('memory');
   const [warning, setWarning] = useState<string | null>(null);
@@ -78,7 +94,10 @@ export function ProgressProvider({
     let cancelled = false;
     void loadProgress().then((outcome) => {
       if (cancelled) return;
-      if (outcome.record !== null) setRecord(outcome.record);
+      if (outcome.record !== null) {
+        recordRef.current = outcome.record;
+        setRecord(outcome.record);
+      }
       setDurable(outcome.durable);
       setStorageKind(outcome.kind);
       setWarning(outcome.warning);
@@ -109,19 +128,23 @@ export function ProgressProvider({
     const module = COURSE_MODULES.find((item) => item.id === moduleId);
     if (module === undefined) return;
     const at = now();
-    setRecord((current) => {
-      const result = markLessonComplete(current, module, lessonId, at);
-      if (!result.ok) return current;
-      if (getAssessment(moduleId)?.status !== 'reviewed') return result.record;
+    const current = recordRef.current;
+    const result = markLessonComplete(current, module, lessonId, at, PROGRESS_VALIDATION_CONTEXT);
+    if (!result.ok) return;
+    let next = result.record;
+    if (getAssessment(moduleId)?.status === 'reviewed') {
       // A pass before the last lesson must not strand the learner. Reconcile the stored
       // passing attempt once the lessons and prerequisites are complete.
-      const passing = [...attemptsFor(result.record, moduleId)]
+      const passing = [...attemptsFor(next, moduleId)]
         .reverse()
         .find((attempt) => attempt.passed && attempt.assessmentId === moduleId);
-      if (passing === undefined) return result.record;
-      const passed = markModulePassed(result.record, module, passing, at);
-      return passed.ok ? passed.record : result.record;
-    });
+      if (passing !== undefined) {
+        const passed = markModulePassed(next, module, passing, at, PROGRESS_VALIDATION_CONTEXT);
+        if (passed.ok) next = passed.record;
+      }
+    }
+    recordRef.current = next;
+    setRecord(next);
   }, []);
 
   const attempts = useCallback(
@@ -135,44 +158,106 @@ export function ProgressProvider({
    * core gate; a missing lesson or prerequisite leaves the module in progress.
    */
   const submitAttempt = useCallback(
-    (moduleId: string, input: AttemptInput): GradeOutcome => {
+    (
+      moduleId: string,
+      input: AttemptInput,
+      responses?: Readonly<Record<string, string>>,
+    ): GradeOutcome => {
+      const current = recordRef.current;
       const module = COURSE_MODULES.find((item) => item.id === moduleId);
       if (module === undefined) return { ok: false, error: `Unknown module ${moduleId}.` };
-      if (deriveModuleStatus(record, module, COURSE_MODULES) === 'LOCKED') {
+      if (deriveModuleStatus(current, module, COURSE_MODULES) === 'LOCKED') {
         return { ok: false, error: `Module ${moduleId} is locked.` };
       }
-      const outcome = recordAttempt(input, attemptsFor(record, moduleId));
+      const assessment = getAssessment(moduleId);
+      let gradedInput = input;
+      if (assessment?.status === 'reviewed') {
+        if (responses === undefined) {
+          return {
+            ok: false,
+            error: `The reviewed ${moduleId} assessment needs its exact answers.`,
+          };
+        }
+        // Recompute the reviewed score and critical errors here, so a caller cannot send
+        // self-awarded part scores that bypass the exact-answer checks.
+        gradedInput = reviewedAttemptInput(assessment, input, responses);
+      }
+      const outcome = recordAttempt(gradedInput, attemptsFor(current, moduleId));
       if (!outcome.ok) return outcome;
       const at = now();
-      setRecord((current) => {
-        const withAttempt = addAttempt(current, moduleId, outcome.attempt, at);
-        if (!outcome.attempt.passed || getAssessment(moduleId)?.status !== 'reviewed') {
-          return withAttempt;
-        }
-        const passed = markModulePassed(withAttempt, module, outcome.attempt, at);
-        return passed.ok ? passed.record : withAttempt;
-      });
+      const added = addAttempt(
+        current,
+        moduleId,
+        outcome.attempt,
+        at,
+        PROGRESS_VALIDATION_CONTEXT,
+      );
+      if (!added.ok) return { ok: false, error: added.error };
+      let next = added.record;
+      if (outcome.attempt.passed && assessment?.status === 'reviewed') {
+        const passed = markModulePassed(
+          next,
+          module,
+          outcome.attempt,
+          at,
+          PROGRESS_VALIDATION_CONTEXT,
+        );
+        if (passed.ok) next = passed.record;
+      }
+      recordRef.current = next;
+      setRecord(next);
       return outcome;
     },
-    [record],
+    [],
+  );
+
+  /**
+   * Submit one capstone pass request. The provider delegates to `markCapstonePassed`; the core
+   * capstone gate owns the capstone lookup, prerequisites, assessment, attempt history,
+   * chronology, evidence and record checks. A blocked request writes nothing.
+   */
+  const submitCapstone = useCallback(
+    (capstoneId: string, evidence: string): CapstoneOutcome => {
+      const result = markCapstonePassed(
+        recordRef.current,
+        capstoneId,
+        evidence,
+        now(),
+        PROGRESS_VALIDATION_CONTEXT,
+      );
+      if (!result.ok) return result;
+      recordRef.current = result.record;
+      setRecord(result.record);
+      return { ok: true, record: result.record };
+    },
+    [],
   );
 
   const changeLanguage = useCallback((language: Language) => {
-    setRecord((current) => withLanguage(current, language));
+    const next = withLanguage(recordRef.current, language);
+    recordRef.current = next;
+    setRecord(next);
   }, []);
 
   const changeTheme = useCallback((theme: Theme) => {
-    setRecord((current) => withTheme(current, theme));
+    const next = withTheme(recordRef.current, theme);
+    recordRef.current = next;
+    setRecord(next);
   }, []);
 
   const reset = useCallback(() => {
     void clearProgress();
-    setRecord((current) => resetLessonProgress(current, now()));
+    const next = resetLessonProgress(recordRef.current, now());
+    recordRef.current = next;
+    setRecord(next);
     setNotice(null);
   }, []);
 
   const importRecord = useCallback((next: ProgressRecord) => {
-    setRecord(next);
+    const checked = validateImportedProgress(next, PROGRESS_VALIDATION_CONTEXT);
+    if (!checked.ok) return;
+    recordRef.current = checked.record;
+    setRecord(checked.record);
   }, []);
 
   const clearNotice = useCallback(() => setNotice(null), []);
@@ -187,6 +272,7 @@ export function ProgressProvider({
       markLesson,
       attempts,
       submitAttempt,
+      submitCapstone,
       setLanguage: changeLanguage,
       setTheme: changeTheme,
       reset,
@@ -203,6 +289,7 @@ export function ProgressProvider({
       markLesson,
       attempts,
       submitAttempt,
+      submitCapstone,
       changeLanguage,
       changeTheme,
       reset,

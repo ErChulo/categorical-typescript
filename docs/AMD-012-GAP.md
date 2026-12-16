@@ -4,7 +4,7 @@ Baseline: AMD-012 revision 1.0, gate G32. This file records what exists, what is
 blocks each subgate. It claims no pass. The gate rows live in `docs/ACCEPTANCE-GATES.md`, and the
 requirements are R-T01 to R-T21 in `docs/REQUIREMENTS.md`.
 
-Inspected on 2026-12-15 at commit `e4c3173`, with these changes in the working tree.
+Inspected on 2026-12-16 at commit `dbee5ff`, with these changes in the working tree.
 
 ## Summary
 
@@ -18,8 +18,7 @@ Inspected on 2026-12-15 at commit `e4c3173`, with these changes in the working t
   snapshot schema, with validation and a stored version for each reference.
 - `packages/course-core/src/completion.ts` holds one completion predicate: all 43 modules passed,
   the six required capstones passed, no unresolved critical error. The Excel track is not read.
-- Progress schema 3 adds course runs, the active run, archived runs and capstone passes, with a
-  migration from version 2.
+- Progress schema 4 adds course runs, the active run, archived runs, and capstone attempt history and pass evidence, with migrations from versions 1, 2 and 3. One shared capstone gate requires a reviewed capstone assessment and a stored passing capstone attempt; the app registers no capstone assessment, so no capstone can pass in the browser.
 - The bank holds twelve verified M13 and M14 items. The reviewed M13 and M14 pages grade them
   directly, and `markModulePassed` is called after a passed attempt. M13 is the reviewed pilot
   entry with no module prerequisite, so the fresh E2E M13 path reaches the assessment with no
@@ -50,9 +49,9 @@ Inspected on 2026-12-15 at commit `e4c3173`, with these changes in the working t
 | G32.13 | None | Cancellation, double-click, concurrent-tab and interrupted-write tests | Add after the actions exist |
 | G32.14 | A `practice` purpose in the selector | A weak-concept policy and the additional-practice action | Define the policy, then the action |
 | G32.15 | Bank prompts are bilingual data; item ids are language-neutral | Any assignment shown in the interface | Add the bilingual check with the page |
-| G32.16 | Schema validation and a version 2 to version 3 migration, with tests | Certificates and assignments in the export file; import of a run | Extend `parseAppImport` in the storage step |
+| G32.16 | Strict schema validation and migrations from versions 1, 2 and 3 to version 4, with tests; synthetic capstone attempts and passes round-trip through serialization and export/import | Certificates and assignments in the export file; import of a run; a real reviewed capstone attempt | Extend `parseAppImport` in the storage step |
 | G32.17 | None | Authored variants and an editorial equivalence review | Author and review (OI-026) |
 | G32.18 | The offline single-file build exists and needs no network | The lifecycle to test offline | Test after the actions exist |
 | G32.19 | The Excel track stays outside `COURSE_MODULES`; `completion.ts` does not read it and a test covers that | An end-to-end assertion on core totals | Add with the completion work |
-| G32.20 | A fresh browser test passes M13 with no seed: it follows the dashboard start card and chapter assessment link, checks the open form, completes one lesson, checks all 20 self-check boxes, submits wrong and blank exact answers for 0/100 `CRITICAL_ERROR` with reference answers hidden, retries with ten exact answers for 20/20 parts and a pending pass, completes the last lesson and reads the reconciled `passedAt`; the M13 pass unlocks M14. A second test checks the locked M14 page, passes M13 through the interface, then passes M14 the same way. A third fresh M13 test checks three attempts expose reference answers only after the third, a forged-import test confirms current progress stays unchanged, and a post-pass dashboard test checks that "Continue where you stopped" shows M14 and opens the M14 chapter | Resume, reset, restart, selector assignments and full curriculum coverage | Add assignment persistence and the missing run actions |
+| G32.20 | A fresh browser test passes M13 with no seed: it follows the dashboard start card and chapter assessment link, checks the open form, completes one lesson, checks all 20 self-check boxes, submits wrong and blank exact answers for 0/100 `CRITICAL_ERROR` with reference answers hidden, retries with ten exact answers for 20/20 parts and a pending pass, completes the last lesson and reads the reconciled `passedAt`; the M13 pass unlocks M14. A second test checks the locked M14 page, passes M13 through the interface, then passes M14 the same way. A third fresh M13 test checks three attempts expose reference answers only after the third, a forged-import test confirms current progress stays unchanged, and dashboard tests check the next incomplete lesson link, the assessment link when all written lessons in a reviewed module are done, the empty M15 skip after an M14 pass and the clear state when no written module remains | Resume, reset, restart, selector assignments and full curriculum coverage | Add assignment persistence and the missing run actions |
 | G32.21 | `npm run typecheck`, `npm test`, `npm run validate:content` and `npm run build` pass | The existing gates are not all passing | Continue the gate work |

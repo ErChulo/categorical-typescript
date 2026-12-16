@@ -5,7 +5,6 @@ import {
   COURSE_MODULES,
   COURSE_REVISION,
   createEmptyRecord,
-  markCapstonePassed,
   requiredCapstones,
   type ProgressRecord,
 } from '@ct/course-core';
@@ -29,13 +28,13 @@ function completeRecord(): ProgressRecord {
   for (const module of COURSE_MODULES) {
     modules[module.id] = { lessonsCompleted: [], passedAt: NOW, attempts: [] };
   }
-  let record: ProgressRecord = { ...EMPTY, modules };
-  for (const capstone of requiredCapstones()) {
-    const result = markCapstonePassed(record, capstone, 'Reviewed.', NOW);
-    if (!result.ok) throw new Error(result.error);
-    record = result.record;
-  }
-  return record;
+  const capstones = Object.fromEntries(
+    requiredCapstones().map((capstone) => [
+      capstone.id,
+      { passedAt: NOW, evidence: 'Reviewed.', attempts: [] },
+    ]),
+  );
+  return { ...EMPTY, modules, capstones };
 }
 
 describe('PassingPolicy', () => {

@@ -50,6 +50,12 @@ const CLAIMS = [
     fact: 'modules',
   },
   {
+    file: 'PRODUCT.md',
+    label: 'authored draft lessons',
+    pattern: /(\d+) draft lessons across modules/,
+    fact: 'lessons',
+  },
+  {
     file: 'docs/OPEN-ITEMS.md',
     label: 'modules with no content',
     pattern: /(\d+) of (\d+) modules have no content/, group: 1, fact: 'emptyModules',

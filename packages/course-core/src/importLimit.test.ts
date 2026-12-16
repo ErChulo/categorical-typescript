@@ -119,7 +119,7 @@ function fullRun(): ProgressRecord {
   }));
 
   return {
-    schemaVersion: 3,
+    schemaVersion: 4,
     courseRevision: COURSE_REVISION,
     language: 'en',
     theme: 'dark',
@@ -129,12 +129,36 @@ function fullRun(): ProgressRecord {
     chapterCycles,
     runAttempts,
     capstones: {
-      C01: { passedAt: NOW, evidence: 'Accepted against the stated criteria.' },
-      C02: { passedAt: NOW, evidence: 'Accepted against the stated criteria.' },
-      C03: { passedAt: NOW, evidence: 'Accepted against the stated criteria.' },
-      C04: { passedAt: NOW, evidence: 'Accepted against the stated criteria.' },
-      C05: { passedAt: NOW, evidence: 'Accepted against the stated criteria.' },
-      C06: { passedAt: NOW, evidence: 'Accepted against the stated criteria.' },
+      C01: {
+        passedAt: NOW,
+        evidence: 'Accepted against the stated criteria.',
+        attempts: [gradedAttempt('C01', 1, true)],
+      },
+      C02: {
+        passedAt: NOW,
+        evidence: 'Accepted against the stated criteria.',
+        attempts: [gradedAttempt('C02', 1, true)],
+      },
+      C03: {
+        passedAt: NOW,
+        evidence: 'Accepted against the stated criteria.',
+        attempts: [gradedAttempt('C03', 1, true)],
+      },
+      C04: {
+        passedAt: NOW,
+        evidence: 'Accepted against the stated criteria.',
+        attempts: [gradedAttempt('C04', 1, true)],
+      },
+      C05: {
+        passedAt: NOW,
+        evidence: 'Accepted against the stated criteria.',
+        attempts: [gradedAttempt('C05', 1, true)],
+      },
+      C06: {
+        passedAt: NOW,
+        evidence: 'Accepted against the stated criteria.',
+        attempts: [gradedAttempt('C06', 1, true)],
+      },
     },
     createdAt: NOW,
     updatedAt: NOW,
@@ -168,7 +192,7 @@ function cappedRun(): ProgressRecord {
   );
 
   return {
-    schemaVersion: 3,
+    schemaVersion: 4,
     courseRevision: COURSE_REVISION,
     language: 'es',
     theme: 'light',

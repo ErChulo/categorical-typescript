@@ -28,12 +28,19 @@ export const en = {
   'dash.progressValue': '{passed} of {total}',
   'dash.continue': 'Continue where you stopped',
   'dash.startPilot': 'Start the reviewed pilot',
+  'dash.lessonNext': 'Next incomplete lesson: {lesson}.',
+  'dash.assessmentNext': 'All written lessons are complete. Take the assessment next.',
+  'dash.openAssessment': '{module} assessment →',
+  'dash.noWrittenTitle': 'No written module remains',
+  'dash.noWrittenBody':
+    'You completed every written lesson and every reviewed assessment in this revision. New modules will appear here when they are written and reviewed.',
+  'dash.openCurriculum': 'View the curriculum',
   'dash.notice.title': 'What this revision can and cannot do',
   'dash.notice.body':
     'The reviewed assessments for modules 13 and 14 can pass their module when the required written lessons are complete. M13 starts the reviewed pilot without a module prerequisite; M14 requires M13. Draft assessments record practice attempts only and cannot unlock a module. Lessons can be marked complete and progress is kept.',
   'dash.capstones': 'Capstones',
   'dash.capstonesBody':
-    'Six pension projects are required. Six domain projects are optional, and they never block completion.',
+    'Six pension projects are required and six domain projects are optional. A capstone opens when its prerequisites pass. Project assessments are not reviewed in this build, so a draft can be saved but no pass can be recorded yet.',
 
   'curriculum.title': 'Curriculum',
   'curriculum.lead': '43 modules in eight phases, then twelve capstones. A module opens when its prerequisite is passed.',
@@ -46,6 +53,39 @@ export const en = {
   'curriculum.lockedHint': 'Locked until {module} is passed.',
   'curriculum.baseline': 'Baseline modules',
   'curriculum.emptyLessons': 'No lessons yet for this module.',
+  'curriculum.capstones': 'Capstones',
+
+  'capstone.title': 'Capstone workspace',
+  'capstone.back': 'Back to the curriculum',
+  'capstone.required': 'Required',
+  'capstone.optional': 'Optional',
+  'capstone.prerequisites': 'Prerequisites',
+  'capstone.review': 'Review state',
+  'capstone.status.draft': 'Review pending',
+  'capstone.status.reviewed': 'Reviewed',
+  'capstone.status.blocked': 'Blocked',
+  'capstone.open': 'Open workspace',
+  'capstone.locked': 'This capstone is locked. Pass these prerequisites first: {prerequisites}.',
+  'capstone.lockedHint': 'Locked until these prerequisites pass: {prerequisites}.',
+  'capstone.passed': 'Capstone {capstone} is passed.',
+  'capstone.draftNotice':
+    'This capstone has no authored project brief or reviewed assessment in this build. You can draft and save work, but no pass can be recorded yet.',
+  'capstone.reviewedNotice':
+    'This capstone is marked reviewed. The progress record and prerequisites are validated; no TypeScript execution runs in this browser build.',
+  'capstone.runtimeNotice':
+    'TypeScript does not run in this browser build: there is no browser compiler or execution sandbox (ADR 0014, OI-006, OI-035). Run your code in your own terminal or editor.',
+  'capstone.workspace': 'Project workspace',
+  'capstone.workspaceLead':
+    'Write your TypeScript project here. The draft is stored in this browser and the progress export includes it.',
+  'capstone.codeLabel': 'TypeScript source',
+  'capstone.notesLabel': 'Evidence and notes',
+  'capstone.notesHint': 'This text is the evidence submitted with the capstone. Limit: {max} characters.',
+  'capstone.run': 'Run TypeScript',
+  'capstone.runUnavailable': 'Unavailable in this build.',
+  'capstone.submit': 'Submit capstone',
+  'capstone.submitBlocked': 'The pass was not recorded.',
+  'capstone.tooLong':
+    'This project draft is longer than the {max} character limit and was not saved.',
 
   'chapter.objectives': 'Learning objectives',
   'chapter.example': 'Worked example',

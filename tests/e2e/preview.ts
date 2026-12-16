@@ -1,54 +1,66 @@
 import type { Page } from '@playwright/test';
-import { PILOT_ENTRY_MODULE_ID } from '@ct/course-core';
+import { gradeAttempt, type Attempt } from '@ct/course-core';
 
 export const PREVIEW_NOW = '2026-12-15T00:00:00.000Z';
 export const PROGRESS_KEY = 'ct.progress.v1';
-const PILOT_ENTRY_NUMBER = Number(PILOT_ENTRY_MODULE_ID.slice(1));
+
+const M13_PARTS = [
+  'exp-counts',
+  'payment-rule-types',
+  'curry-counts',
+  'curried-payment-rule',
+  'curry-uncurry',
+] as const;
+
+/** A valid reviewed M13 pass, built with the same pure grading rule the app uses. */
+function reviewedPilotAttempt(): Attempt {
+  const graded = gradeAttempt({
+    assessmentId: 'M13',
+    at: PREVIEW_NOW,
+    variant: 1,
+    hintsUsed: 0,
+    scores: M13_PARTS.map((part) => ({
+      part,
+      points: 20,
+      evidence: 'Reviewed assessment evidence.',
+    })),
+    criticalErrors: [],
+  });
+  if (!graded.ok) throw new Error(graded.error);
+  return graded.attempt;
+}
 
 /**
- * Write only the localStorage progress mirror before each preview document loads. Preview
- * routes read this mirror and never open IndexedDB, so this unlocks a module without storing
- * any progress or database. M01 to M12 are a chain, so every earlier module gets a pass stamp;
- * the preview gate checks the whole chain and stops at the reviewed pilot entry M13. The seeded
- * record is shape-valid.
+ * Write only a valid localStorage progress mirror before each preview document loads.
+ * Preview routes read this mirror and never open IndexedDB, so this unlocks M14 (whose only
+ * prerequisite is the reviewed pilot M13) without writing progress or creating a database.
+ * The record carries M13's complete lessons and its reviewed passing attempt, so it passes
+ * the same integrity validation as a stored or imported record.
  */
-export async function seedPreviewProgress(
-  page: Page,
-  passedModules: readonly string[],
-): Promise<void> {
+export async function seedPreviewProgress(page: Page): Promise<void> {
+  const attempt = reviewedPilotAttempt();
   await page.addInitScript(
     ({
-      ids,
       at,
       key,
-      pilotEntryNumber,
+      pilotAttempt,
     }: {
-      ids: readonly string[];
       at: string;
       key: string;
-      pilotEntryNumber: number;
+      pilotAttempt: Attempt;
     }) => {
-      const passed = new Set<string>();
-      for (const id of ids) {
-        passed.add(id);
-        const match = /^M(\d{2})$/.exec(id);
-        if (match !== null) {
-          let number = Number(match[1]);
-          while (number > 1 && number !== pilotEntryNumber) {
-            number -= 1;
-            passed.add(`M${String(number).padStart(2, '0')}`);
-          }
-        }
-      }
-      const modules = Object.fromEntries(
-        [...passed].map((id) => [id, { lessonsCompleted: [], passedAt: at, attempts: [] }]),
-      );
       const record = {
         schemaVersion: 3,
         courseRevision: '2026.1',
         language: 'en',
         theme: 'light',
-        modules,
+        modules: {
+          M13: {
+            lessonsCompleted: ['M13.L1', 'M13.L2'],
+            passedAt: at,
+            attempts: [pilotAttempt],
+          },
+        },
         activeRunId: null,
         runs: [],
         chapterCycles: [],
@@ -59,6 +71,6 @@ export async function seedPreviewProgress(
       };
       localStorage.setItem(key, JSON.stringify(record));
     },
-    { ids: [...passedModules], at: PREVIEW_NOW, key: PROGRESS_KEY, pilotEntryNumber: PILOT_ENTRY_NUMBER },
+    { at: PREVIEW_NOW, key: PROGRESS_KEY, pilotAttempt: attempt },
   );
 }

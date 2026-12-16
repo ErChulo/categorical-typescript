@@ -4,7 +4,12 @@ import {
   gradeFactChecks,
   gradeReviewedAssessment,
   parseAssessmentRegistry,
+  parseCapstoneAssessmentRegistry,
+  reviewedAttemptInput,
+  validateCapstoneAssessments,
   type AssessmentPart,
+  type CapstoneAssessmentDefinition,
+  type CapstoneAssessmentPart,
 } from './assessment.ts';
 import { gradeAttempt } from './grading.ts';
 
@@ -79,6 +84,118 @@ describe('assessment registry', () => {
   });
 });
 
+function capstonePart(index: number): CapstoneAssessmentPart {
+  return {
+    id: `cap-part-${index}`,
+    title: { en: `Capstone part ${index}`, es: `Parte ${index} del capstone` },
+    prompt: { en: 'Explain the design.', es: 'Explica el diseño.' },
+    rubric: [criterion(1), criterion(2), criterion(3), criterion(4)],
+    checks: [
+      { id: `cap-check-${index}-a`, prompt: text, answers: ['yes'] },
+      { id: `cap-check-${index}-b`, prompt: text, answers: ['no'] },
+    ],
+  };
+}
+
+function capstoneDefinition(): CapstoneAssessmentDefinition {
+  return {
+    version: 1,
+    capstoneId: 'C01',
+    status: 'reviewed',
+    parts: [1, 2, 3, 4, 5].map(capstonePart),
+  };
+}
+
+describe('capstone assessment registry', () => {
+  it('accepts an empty registry and a reviewed five-part capstone definition', () => {
+    expect(parseCapstoneAssessmentRegistry({ version: 1, assessments: [] })).toEqual({
+      ok: true,
+      assessments: [],
+    });
+    const parsed = parseCapstoneAssessmentRegistry({
+      version: 1,
+      assessments: [capstoneDefinition()],
+    });
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) {
+      expect(validateCapstoneAssessments(parsed.assessments, [{ id: 'C01' }])).toEqual([]);
+    }
+  });
+
+  it('rejects malformed capstone definitions', () => {
+    const valid = capstoneDefinition();
+    const fourParts = { ...valid, parts: valid.parts.slice(0, 4) };
+    const parsed = parseCapstoneAssessmentRegistry({ version: 1, assessments: [fourParts] });
+    expect(parsed.ok).toBe(false);
+    if (!parsed.ok) {
+      expect(parsed.errors.some((error) => error.field === 'assessments.0.parts')).toBe(true);
+    }
+    expect(
+      parseCapstoneAssessmentRegistry({
+        version: 1,
+        assessments: [{ ...valid, capstoneId: 'M01' }],
+      }).ok,
+    ).toBe(false);
+    expect(
+      parseCapstoneAssessmentRegistry({
+        version: 1,
+        assessments: [{ ...valid, status: 'published' }],
+      }).ok,
+    ).toBe(false);
+    expect(
+      parseCapstoneAssessmentRegistry({
+        version: 1,
+        assessments: [
+          { ...valid, parts: valid.parts.map((part) => ({ ...part, bankItemIds: ['B-MA02-0001'] })) },
+        ],
+      }).ok,
+    ).toBe(false);
+  });
+
+  it('enforces five parts, membership, uniqueness and rubric totals directly', () => {
+    const valid = capstoneDefinition();
+    const fourParts = { ...valid, parts: valid.parts.slice(0, 4) } as unknown as CapstoneAssessmentDefinition;
+    expect(validateCapstoneAssessments([fourParts], [{ id: 'C01' }])).toContain(
+      'C01: expected 5 parts, found 4.',
+    );
+    expect(validateCapstoneAssessments([valid], [{ id: 'C99' }])).toContain(
+      'C01 is not a curriculum capstone.',
+    );
+    expect(validateCapstoneAssessments([valid, valid], [{ id: 'C01' }])).toContain(
+      'C01 has more than one capstone assessment.',
+    );
+    const duplicatePart = {
+      ...valid,
+      parts: [valid.parts[0]!, valid.parts[0]!, ...valid.parts.slice(2)],
+    };
+    expect(validateCapstoneAssessments([duplicatePart], [{ id: 'C01' }])).toContain(
+      'C01/cap-part-1: part cap-part-1 is listed twice.',
+    );
+    const duplicateCheck = {
+      ...valid,
+      parts: valid.parts.map((part, index) =>
+        index === 1
+          ? { ...part, checks: [valid.parts[0]!.checks[0]!, part.checks[1]!] }
+          : part,
+      ),
+    };
+    expect(validateCapstoneAssessments([duplicateCheck], [{ id: 'C01' }])).toContain(
+      'C01/cap-part-2: check cap-check-1-a is listed twice.',
+    );
+    const badRubric = {
+      ...valid,
+      parts: valid.parts.map((part, index) =>
+        index === 0
+          ? { ...part, rubric: part.rubric.map((item, i) => (i === 0 ? { ...item, points: 4 } : item)) }
+          : part,
+      ),
+    };
+    expect(validateCapstoneAssessments([badRubric], [{ id: 'C01' }])).toContain(
+      'C01/cap-part-1: the rubric totals 19, not 20.',
+    );
+  });
+});
+
 const rightAnswers = (parts: readonly AssessmentPart[]): Record<string, string> =>
   Object.fromEntries(
     parts.flatMap((item) =>
@@ -106,6 +223,43 @@ describe('reviewed scoring', () => {
     expect(oneBlank.score).toBe(80);
     expect(oneBlank.scores[3]).toMatchObject({ points: 0, correctChecks: 1, totalChecks: 2 });
     expect(oneBlank.criticalErrors).toEqual(['Part part-4, check check-4-b: no answer.']);
+  });
+
+  it('recomputes reviewed scores from exact answers and ignores self-awarded points', () => {
+    const parsed = parseAssessmentRegistry(registry());
+    if (!parsed.ok) throw new Error('fixture assessment did not parse');
+    const current = parsed.assessments[0]!;
+    const selfAwarded = {
+      assessmentId: 'M14',
+      at: '2026-12-15T00:00:00.000Z',
+      variant: 1 as const,
+      hintsUsed: 0,
+      scores: current.parts.map((item) => ({
+        part: item.id,
+        points: 20,
+        evidence: `Evidence for ${item.id}.`,
+      })),
+      criticalErrors: [] as string[],
+    };
+    const answers = rightAnswers(current.parts);
+    const rebuilt = reviewedAttemptInput(current, selfAwarded, {
+      ...answers,
+      'check-1-a': '0',
+    });
+    expect(rebuilt.scores.map((item) => item.points)).toEqual([0, 20, 20, 20, 20]);
+    expect(rebuilt.criticalErrors).toEqual(['Part part-1, check check-1-a: wrong answer.']);
+    const graded = gradeAttempt(rebuilt);
+    expect(graded.ok && graded.attempt.score).toBe(80);
+    expect(graded.ok && graded.attempt.passed).toBe(false);
+    expect(graded.ok && graded.attempt.status).toBe('CRITICAL_ERROR');
+
+    const tamperedEvidence = reviewedAttemptInput(
+      current,
+      { ...selfAwarded, scores: selfAwarded.scores.map((item) => ({ ...item, part: 'fake' })) },
+      answers,
+    );
+    const missing = gradeAttempt(tamperedEvidence);
+    expect(missing.ok && missing.attempt.status).toBe('MISSING_EVIDENCE');
   });
 
   it('scores a wrong answer below the pass mark even when all rubric points exist', () => {

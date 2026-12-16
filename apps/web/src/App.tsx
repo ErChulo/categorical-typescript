@@ -23,10 +23,20 @@ import { GlossaryPage } from './pages/GlossaryPage.tsx';
 import { SourcesPage } from './pages/SourcesPage.tsx';
 import { SettingsPage } from './pages/SettingsPage.tsx';
 import { AssessmentPage } from './pages/AssessmentPage.tsx';
+import { CapstonePage } from './pages/CapstonePage.tsx';
 import { ExcelPage } from './pages/ExcelPage.tsx';
 import { ExcelLessonPage } from './pages/ExcelLessonPage.tsx';
 
 const isLang = (value: string | undefined): value is Lang => value === 'en' || value === 'es';
+
+/** Start each route at the top unless the URL names an element in the page. */
+function RouteScroll() {
+  const location = useLocation();
+  useEffect(() => {
+    if (location.hash === '') window.scrollTo(0, 0);
+  }, [location.pathname, location.hash]);
+  return null;
+}
 
 /** Keeps the stored record in step with the URL language. Progress itself does not move. */
 function LangSync({ lang }: { lang: Lang }) {
@@ -111,6 +121,7 @@ function LangShell() {
       <ProgressProvider initialLanguage={lang} initialTheme="light">
         <CodeProvider>
           <LangSync lang={lang} />
+          <RouteScroll />
         <Layout>
           <Routes>
             <Route index element={<Navigate to="dashboard" replace />} />
@@ -118,6 +129,7 @@ function LangShell() {
             <Route path="curriculum" element={<CurriculumPage />} />
             <Route path="chapter/:moduleId" element={<ChapterPage />} />
             <Route path="assessment/:moduleId" element={<AssessmentPage />} />
+            <Route path="capstone/:capstoneId" element={<CapstonePage />} />
             <Route path="workbench" element={<WorkbenchPage />} />
             <Route path="excel" element={<ExcelPage />} />
             <Route path="excel/:moduleId" element={<ExcelLessonPage />} />

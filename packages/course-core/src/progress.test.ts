@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { COURSE_MODULES, COURSE_REVISION } from './curriculum.ts';
+import { gradeReviewedAssessment, type AssessmentDefinition } from './assessment.ts';
+import { CAPSTONES, COURSE_MODULES, COURSE_REVISION, type LocalizedText } from './curriculum.ts';
+import { gradeAttempt, type Attempt, type Variant } from './grading.ts';
+import type { ProgressImportContext } from './importValidation.ts';
 import {
   PROGRESS_SCHEMA_VERSION,
   addAttempt,
@@ -10,147 +13,63 @@ import {
   lessonProgress,
   markLessonComplete,
   markModulePassed,
+  nextModuleStep,
   resetLessonProgress,
   withLanguage,
+  type ProgressRecord,
 } from './progress.ts';
-import { gradeAttempt, type Attempt, type Variant } from './grading.ts';
 import { MAX_IMPORT_BYTES, parseProgressText, serializeProgress } from './schema.ts';
 
 const NOW = '2026-12-09T10:00:00.000Z';
 const modules = COURSE_MODULES;
-const m01 = modules[0]!;
-const m02 = modules[1]!;
+const m01 = modules.find((module) => module.id === 'M01')!;
+const m02 = modules.find((module) => module.id === 'M02')!;
+const m13 = modules.find((module) => module.id === 'M13')!;
+const m14 = modules.find((module) => module.id === 'M14')!;
+
+const TEXT: LocalizedText = { en: 'Text.', es: 'Texto.' };
+const PART_IDS = ['p0', 'p1', 'p2', 'p3', 'p4'] as const;
+
+function reviewedAssessment(moduleId: string): AssessmentDefinition {
+  return {
+    version: 1,
+    moduleId,
+    status: 'reviewed',
+    blueprint: {
+      id: `${moduleId.toLowerCase()}-test`,
+      version: 1,
+      count: 1,
+      objectives: ['C-TEST'],
+      difficulties: [2],
+      codes: ['MA02'],
+    },
+    parts: PART_IDS.map((partId) => ({
+      id: partId,
+      title: TEXT,
+      prompt: TEXT,
+      bankItemIds: ['B-MA02-0001'],
+      rubric: [1, 2, 3, 4].map((index) => ({
+        id: `criterion-${index}`,
+        points: 5,
+        text: TEXT,
+      })),
+      checks: [{ id: `${partId}-a`, prompt: TEXT, answers: ['1'] }],
+    })),
+  };
+}
+
+const baseContext: ProgressImportContext = {
+  modules,
+  assessments: [reviewedAssessment('M13'), reviewedAssessment('M14')],
+  capstones: CAPSTONES,
+  capstoneAssessments: [],
+  courseRevision: COURSE_REVISION,
+  bankItemIds: ['B-MA02-0001'],
+};
 
 const empty = () => createEmptyRecord(COURSE_REVISION, NOW);
 
-describe('progress rules', () => {
-  it('starts with the first module available and the rest locked', () => {
-    const record = empty();
-    expect(deriveModuleStatus(record, m01, modules)).toBe('AVAILABLE');
-    expect(deriveModuleStatus(record, m02, modules)).toBe('LOCKED');
-  });
-
-  it('opens the reviewed M13 pilot from fresh progress and keeps M14 gated by M13', () => {
-    const record = empty();
-    const m12 = modules.find((module) => module.id === 'M12')!;
-    const m13 = modules.find((module) => module.id === 'M13')!;
-    const m14 = modules.find((module) => module.id === 'M14')!;
-    expect(m12.prerequisites).toEqual(['M11']);
-    expect(m13.prerequisites).toEqual([]);
-    expect(m14.prerequisites).toEqual(['M13']);
-    expect(deriveModuleStatus(record, m12, modules)).toBe('LOCKED');
-    expect(deriveModuleStatus(record, m13, modules)).toBe('AVAILABLE');
-    expect(deriveModuleStatus(record, m14, modules)).toBe('LOCKED');
-
-    let withLessons = record;
-    for (const lessonId of ['M13.L1', 'M13.L2']) {
-      const result = markLessonComplete(withLessons, m13, lessonId, NOW);
-      if (!result.ok) throw new Error(result.error);
-      withLessons = result.record;
-    }
-    const graded = gradeAttempt({
-      assessmentId: 'M13',
-      at: NOW,
-      variant: 1,
-      hintsUsed: 0,
-      scores: ['p0', 'p1', 'p2', 'p3', 'p4'].map((part) => ({
-        part,
-        points: 20,
-        evidence: 'Derived.',
-      })),
-      criticalErrors: [],
-    });
-    if (!graded.ok) throw new Error(graded.error);
-    const passed = markModulePassed(withLessons, m13, graded.attempt, NOW);
-    if (!passed.ok) throw new Error(passed.error);
-    expect(deriveModuleStatus(passed.record, m13, modules)).toBe('PASSED');
-    expect(deriveModuleStatus(passed.record, m14, modules)).toBe('AVAILABLE');
-  });
-
-  it('marks a module in progress after one lesson', () => {
-    const result = markLessonComplete(empty(), m01, 'M01.L1', NOW);
-    expect(result.ok).toBe(true);
-    if (!result.ok) return;
-    expect(deriveModuleStatus(result.record, m01, modules)).toBe('IN_PROGRESS');
-    expect(lessonProgress(result.record, m01)).toEqual({ done: 1, required: 2, ratio: 0.5 });
-  });
-
-  it('never reaches PASSED without assessment evidence', () => {
-    const result = markLessonComplete(empty(), m01, 'M01.L1', NOW);
-    if (!result.ok) throw new Error('expected ok');
-    expect(deriveModuleStatus(result.record, m01, modules)).not.toBe('PASSED');
-    expect(courseProgress(result.record, modules).passed).toBe(0);
-  });
-
-  it('keeps a module locked while its prerequisite is unpassed', () => {
-    const result = markLessonComplete(empty(), m01, 'M01.L1', NOW);
-    if (!result.ok) throw new Error('expected ok');
-    expect(deriveModuleStatus(result.record, m02, modules)).toBe('LOCKED');
-  });
-
-  it('locks a module when a pass stamp lacks its prerequisite chain', () => {
-    const ownPass = (modulePassedAt: string): { lessonsCompleted: string[]; passedAt: string; attempts: [] } => ({
-      lessonsCompleted: [],
-      passedAt: NOW,
-      attempts: [],
-    });
-    expect(
-      deriveModuleStatus(
-        { ...empty(), modules: { M02: ownPass(NOW) } },
-        m02,
-        modules,
-      ),
-    ).toBe('LOCKED');
-    const forged = {
-      ...empty(),
-      modules: { M02: ownPass(NOW), M03: ownPass(NOW) },
-    };
-    expect(deriveModuleStatus(forged, modules[2]!, modules)).toBe('LOCKED');
-    expect(
-      deriveModuleStatus(
-        { ...forged, modules: { ...forged.modules, M01: ownPass(NOW) } },
-        modules[2]!,
-        modules,
-      ),
-    ).toBe('PASSED');
-  });
-
-  it('does not record a lesson twice', () => {
-    const first = markLessonComplete(empty(), m01, 'M01.L1', NOW);
-    if (!first.ok) throw new Error('expected ok');
-    const second = markLessonComplete(first.record, m01, 'M01.L1', NOW);
-    if (!second.ok) throw new Error('expected ok');
-    expect(second.record.modules['M01']?.lessonsCompleted).toEqual(['M01.L1']);
-  });
-
-  it('rejects an unknown module lesson', () => {
-    const result = markLessonComplete(empty(), m01, 'M01.L99', NOW);
-    expect(result).toEqual({ ok: false, error: 'Unknown lesson M01.L99 in module M01.' });
-  });
-
-  it('rejects a lesson that has no content', () => {
-    const result = markLessonComplete(empty(), m01, 'M01.L3', NOW);
-    expect(result.ok).toBe(false);
-  });
-
-  it('keeps progress when the language changes', () => {
-    const first = markLessonComplete(empty(), m01, 'M01.L1', NOW);
-    if (!first.ok) throw new Error('expected ok');
-    const switched = withLanguage(first.record, 'es');
-    expect(switched.language).toBe('es');
-    expect(switched.modules['M01']?.lessonsCompleted).toEqual(['M01.L1']);
-  });
-
-  it('resets lessons but keeps the record shape', () => {
-    const first = markLessonComplete(empty(), m01, 'M01.L1', NOW);
-    if (!first.ok) throw new Error('expected ok');
-    const cleared = resetLessonProgress(first.record, NOW);
-    expect(cleared.modules).toEqual({});
-    expect(cleared.schemaVersion).toBe(PROGRESS_SCHEMA_VERSION);
-  });
-});
-
-const attemptAt = (variant: Variant, points = 20): Attempt => {
+const attemptAt = (variant: Variant, points = 10): Attempt => {
   const result = gradeAttempt({
     assessmentId: 'M01',
     at: NOW,
@@ -167,122 +86,439 @@ const attemptAt = (variant: Variant, points = 20): Attempt => {
   return result.attempt;
 };
 
-const passedAttempt = (): Attempt => {
+function reviewedAttempt(
+  moduleId: string,
+  options: { variant?: Variant; correct?: boolean } = {},
+): Attempt {
+  const assessment = baseContext.assessments.find((item) => item.moduleId === moduleId);
+  if (assessment === undefined) throw new Error(`missing fixture assessment ${moduleId}`);
+  const responses = Object.fromEntries(
+    assessment.parts.flatMap((part) =>
+      part.checks.map((check) => [
+        check.id,
+        options.correct === false ? 'wrong' : (check.answers[0] ?? ''),
+      ]),
+    ),
+  );
+  const grade = gradeReviewedAssessment(assessment.parts, responses);
   const result = gradeAttempt({
-    assessmentId: 'M01',
+    assessmentId: moduleId,
     at: NOW,
-    variant: 1,
+    variant: options.variant ?? 1,
     hintsUsed: 0,
-    scores: [0, 1, 2, 3, 4].map((index) => ({ part: `p${index}`, points: 20, evidence: 'Derived.' })),
-    criticalErrors: [],
+    scores: assessment.parts.map((part, index) => ({
+      part: part.id,
+      points: grade.scores[index]?.points ?? 0,
+      evidence: `Evidence for ${part.id}.`,
+    })),
+    criticalErrors: grade.criticalErrors,
   });
   if (!result.ok) throw new Error(result.error);
   return result.attempt;
+}
+
+function completeLessons(
+  record: ProgressRecord,
+  module: (typeof modules)[number],
+  context: ProgressImportContext = baseContext,
+): ProgressRecord {
+  let next = record;
+  for (const lesson of module.lessons.filter((item) => item.authored)) {
+    const completed = markLessonComplete(next, module, lesson.id, NOW, context);
+    if (!completed.ok) throw new Error(completed.error);
+    next = completed.record;
+  }
+  return next;
+}
+
+function addAttemptTo(
+  record: ProgressRecord,
+  moduleId: string,
+  attempt: Attempt,
+  context: ProgressImportContext = baseContext,
+  at = NOW,
+): ProgressRecord {
+  const added = addAttempt(record, moduleId, attempt, at, context);
+  if (!added.ok) throw new Error(added.error);
+  return added.record;
+}
+
+const passModule = (
+  record: ProgressRecord,
+  moduleId: string,
+  context: ProgressImportContext = baseContext,
+): ProgressRecord => {
+  const module = modules.find((item) => item.id === moduleId);
+  if (module === undefined) throw new Error(`missing module ${moduleId}`);
+  const attempt = reviewedAttempt(moduleId);
+  const withAttempt = addAttemptTo(completeLessons(record, module, context), moduleId, attempt, context);
+  const passed = markModulePassed(withAttempt, module, attempt, NOW, context);
+  if (!passed.ok) throw new Error(passed.error);
+  return passed.record;
 };
+
+describe('progress rules', () => {
+  it('starts with the first module available and the rest locked', () => {
+    const record = empty();
+    expect(deriveModuleStatus(record, m01, modules)).toBe('AVAILABLE');
+    expect(deriveModuleStatus(record, m02, modules)).toBe('LOCKED');
+  });
+
+  it('opens the reviewed M13 pilot from fresh progress and keeps M14 gated by M13', () => {
+    const record = empty();
+    const m12 = modules.find((module) => module.id === 'M12')!;
+    expect(m12.prerequisites).toEqual(['M11']);
+    expect(m13.prerequisites).toEqual([]);
+    expect(m14.prerequisites).toEqual(['M13']);
+    expect(deriveModuleStatus(record, m12, modules)).toBe('LOCKED');
+    expect(deriveModuleStatus(record, m13, modules)).toBe('AVAILABLE');
+    expect(deriveModuleStatus(record, m14, modules)).toBe('LOCKED');
+
+    const attempt = reviewedAttempt('M13');
+    const withLessons = completeLessons(record, m13);
+    const withAttempt = addAttemptTo(withLessons, 'M13', attempt);
+    const passed = markModulePassed(withAttempt, m13, attempt, NOW, baseContext);
+    if (!passed.ok) throw new Error(passed.error);
+    expect(deriveModuleStatus(passed.record, m13, modules)).toBe('PASSED');
+    expect(deriveModuleStatus(passed.record, m14, modules)).toBe('AVAILABLE');
+  });
+
+  it('marks a module in progress after one lesson', () => {
+    const result = markLessonComplete(empty(), m01, 'M01.L1', NOW, baseContext);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(deriveModuleStatus(result.record, m01, modules)).toBe('IN_PROGRESS');
+    expect(lessonProgress(result.record, m01)).toEqual({ done: 1, required: 2, ratio: 0.5 });
+  });
+
+  it('never reaches PASSED without assessment evidence', () => {
+    const result = markLessonComplete(empty(), m01, 'M01.L1', NOW, baseContext);
+    if (!result.ok) throw new Error('expected ok');
+    expect(deriveModuleStatus(result.record, m01, modules)).not.toBe('PASSED');
+    expect(courseProgress(result.record, modules).passed).toBe(0);
+  });
+
+  it('keeps a module locked while its prerequisite is unpassed and refuses locked lesson work', () => {
+    const result = markLessonComplete(empty(), m01, 'M01.L1', NOW, baseContext);
+    if (!result.ok) throw new Error('expected ok');
+    expect(deriveModuleStatus(result.record, m02, modules)).toBe('LOCKED');
+
+    const locked = markLessonComplete(empty(), m02, 'M02.L1', NOW, baseContext);
+    expect(locked.ok).toBe(false);
+    if (!locked.ok) expect(locked.error).toContain('prerequisite is not passed');
+  });
+
+  it('locks a module when a pass stamp lacks its prerequisite chain', () => {
+    const ownPass = (): { lessonsCompleted: string[]; passedAt: string; attempts: [] } => ({
+      lessonsCompleted: [],
+      passedAt: NOW,
+      attempts: [],
+    });
+    expect(
+      deriveModuleStatus(
+        { ...empty(), modules: { M02: ownPass() } },
+        m02,
+        modules,
+      ),
+    ).toBe('LOCKED');
+    const forged = {
+      ...empty(),
+      modules: { M02: ownPass(), M03: ownPass() },
+    };
+    expect(deriveModuleStatus(forged, modules[2]!, modules)).toBe('LOCKED');
+    expect(
+      deriveModuleStatus(
+        { ...forged, modules: { ...forged.modules, M01: ownPass() } },
+        modules[2]!,
+        modules,
+      ),
+    ).toBe('PASSED');
+  });
+
+  it('does not record a lesson twice', () => {
+    const first = markLessonComplete(empty(), m01, 'M01.L1', NOW, baseContext);
+    if (!first.ok) throw new Error('expected ok');
+    const second = markLessonComplete(first.record, m01, 'M01.L1', NOW, baseContext);
+    if (!second.ok) throw new Error('expected ok');
+    expect(second.record.modules['M01']?.lessonsCompleted).toEqual(['M01.L1']);
+  });
+
+  it('rejects an unknown module lesson', () => {
+    const result = markLessonComplete(empty(), m01, 'M01.L99', NOW, baseContext);
+    expect(result).toEqual({ ok: false, error: 'Unknown lesson M01.L99 in module M01.' });
+  });
+
+  it('rejects a lesson that has no content', () => {
+    const result = markLessonComplete(empty(), m01, 'M01.L3', NOW, baseContext);
+    expect(result.ok).toBe(false);
+  });
+
+  it('keeps progress when the language changes', () => {
+    const first = markLessonComplete(empty(), m01, 'M01.L1', NOW, baseContext);
+    if (!first.ok) throw new Error('expected ok');
+    const switched = withLanguage(first.record, 'es');
+    expect(switched.language).toBe('es');
+    expect(switched.modules['M01']?.lessonsCompleted).toEqual(['M01.L1']);
+  });
+
+  it('resets lessons but keeps the record shape', () => {
+    const first = markLessonComplete(empty(), m01, 'M01.L1', NOW, baseContext);
+    if (!first.ok) throw new Error('expected ok');
+    const cleared = resetLessonProgress(first.record, NOW);
+    expect(cleared.modules).toEqual({});
+    expect(cleared.schemaVersion).toBe(PROGRESS_SCHEMA_VERSION);
+  });
+});
+
+describe('next module step', () => {
+  const reviewed = ['M13', 'M14'];
+
+  it('starts the reviewed pilot at its first written lesson', () => {
+    const step = nextModuleStep(empty(), modules, reviewed);
+    expect(step?.module.id).toBe('M13');
+    expect(step?.state).toBe('AVAILABLE');
+    expect(step?.lessonId).toBe('M13.L1');
+  });
+
+  it('chooses M14 over completed M01 lessons and links to its first lesson', () => {
+    let record = empty();
+    for (const lessonId of ['M01.L1', 'M01.L2']) {
+      const completed = markLessonComplete(record, m01, lessonId, NOW, baseContext);
+      if (!completed.ok) throw new Error(completed.error);
+      record = completed.record;
+    }
+    record = passModule(record, 'M13');
+    const step = nextModuleStep(record, modules, reviewed);
+    expect(step?.module.id).toBe('M14');
+    expect(step?.state).toBe('AVAILABLE');
+    expect(step?.lessonId).toBe('M14.L1');
+  });
+
+  it('points to the assessment when every written lesson in the module is complete', () => {
+    const record = completeLessons(empty(), m13);
+    const step = nextModuleStep(record, modules, reviewed);
+    expect(step?.module.id).toBe('M13');
+    expect(step?.state).toBe('IN_PROGRESS');
+    expect(step?.lessonId).toBeNull();
+  });
+
+  it('skips the empty M15 after M14 and falls back to the next written lesson', () => {
+    let record = passModule(passModule(empty(), 'M13'), 'M14');
+    let step = nextModuleStep(record, modules, reviewed);
+    expect(step?.module.id).toBe('M01');
+    expect(step?.lessonId).toBe('M01.L1');
+
+    const completed = markLessonComplete(record, m01, 'M01.L1', NOW, baseContext);
+    if (!completed.ok) throw new Error(completed.error);
+    record = completed.record;
+    step = nextModuleStep(record, modules, reviewed);
+    expect(step?.module.id).toBe('M01');
+    expect(step?.lessonId).toBe('M01.L2');
+  });
+
+  it('returns null when no written module remains', () => {
+    let record = passModule(passModule(empty(), 'M13'), 'M14');
+    for (const lessonId of ['M01.L1', 'M01.L2']) {
+      const completed = markLessonComplete(record, m01, lessonId, NOW, baseContext);
+      if (!completed.ok) throw new Error(completed.error);
+      record = completed.record;
+    }
+    expect(nextModuleStep(record, modules, reviewed)).toBeNull();
+  });
+});
 
 describe('attempt history', () => {
   it('stores attempts in order and keeps the record immutable', () => {
-    const first = addAttempt(empty(), 'M01', attemptAt(1), NOW);
-    expect(attemptsFor(first, 'M01')).toHaveLength(1);
+    const first = addAttempt(empty(), 'M01', attemptAt(1), NOW, baseContext);
+    if (!first.ok) throw new Error(first.error);
+    expect(attemptsFor(first.record, 'M01')).toHaveLength(1);
 
     const later = '2026-12-09T11:00:00.000Z';
-    const second = addAttempt(first, 'M01', attemptAt(2, 10), later);
-    expect(attemptsFor(second, 'M01').map((attempt) => attempt.variant)).toEqual([1, 2]);
-    expect(attemptsFor(first, 'M01')).toHaveLength(1);
-    expect(second.updatedAt).toBe(later);
+    const second = addAttempt(first.record, 'M01', attemptAt(2, 10), later, baseContext);
+    if (!second.ok) throw new Error(second.error);
+    expect(attemptsFor(second.record, 'M01').map((attempt) => attempt.variant)).toEqual([1, 2]);
+    expect(attemptsFor(first.record, 'M01')).toHaveLength(1);
+    expect(second.record.updatedAt).toBe(later);
   });
 
   it('returns no attempts for an unknown module', () => {
     expect(attemptsFor(empty(), 'M99')).toEqual([]);
   });
 
-  it('keeps attempts when a module passes', () => {
-    const first = markLessonComplete(empty(), m01, 'M01.L1', NOW);
-    if (!first.ok) throw new Error('expected ok');
-    const second = markLessonComplete(first.record, m01, 'M01.L2', NOW);
-    if (!second.ok) throw new Error('expected ok');
-    const stored = addAttempt(second.record, m01.id, passedAttempt(), NOW);
+  it('refuses a reused variant, an attempt after a pass and a locked-module attempt', () => {
+    const first = addAttempt(empty(), 'M01', attemptAt(1), NOW, baseContext);
+    if (!first.ok) throw new Error(first.error);
+    const reused = addAttempt(first.record, 'M01', attemptAt(1), NOW, baseContext);
+    expect(reused.ok).toBe(false);
+    if (!reused.ok) expect(reused.error).toContain('variant 1, not 2');
 
-    const result = markModulePassed(stored, m01, passedAttempt(), NOW);
+    const passedPractice = addAttempt(empty(), 'M01', attemptAt(1, 20), NOW, baseContext);
+    if (!passedPractice.ok) throw new Error(passedPractice.error);
+    const afterPass = addAttempt(passedPractice.record, 'M01', attemptAt(2, 10), NOW, baseContext);
+    expect(afterPass.ok).toBe(false);
+    if (!afterPass.ok) expect(afterPass.error).toContain('after a passing attempt');
+
+    const lockedOutcome = gradeAttempt({
+      assessmentId: 'M02',
+      at: NOW,
+      variant: 1,
+      hintsUsed: 0,
+      scores: PART_IDS.map((part) => ({ part, points: 10, evidence: 'Derived.' })),
+      criticalErrors: [],
+    });
+    if (!lockedOutcome.ok) throw new Error(lockedOutcome.error);
+    const locked = addAttempt(empty(), 'M02', lockedOutcome.attempt, NOW, baseContext);
+    expect(locked.ok).toBe(false);
+    if (!locked.ok) expect(locked.error).toContain('prerequisite is not passed');
+  });
+
+  it('keeps attempts when a module passes', () => {
+    const attempt = reviewedAttempt('M13');
+    const withAttempt = addAttemptTo(completeLessons(empty(), m13), 'M13', attempt);
+    const result = markModulePassed(withAttempt, m13, attempt, NOW, baseContext);
     if (!result.ok) throw new Error(result.error);
-    expect(result.record.modules['M01']?.passedAt).toBe(NOW);
-    expect(attemptsFor(result.record, 'M01')).toHaveLength(1);
+    expect(result.record.modules['M13']?.passedAt).toBe(NOW);
+    expect(attemptsFor(result.record, 'M13')).toHaveLength(1);
   });
 });
 
 describe('module pass', () => {
   it('refuses a pass before the authored lessons are complete', () => {
-    const result = markModulePassed(empty(), m01, passedAttempt(), NOW);
+    const attempt = reviewedAttempt('M13');
+    const withAttempt = addAttemptTo(empty(), 'M13', attempt);
+    const result = markModulePassed(withAttempt, m13, attempt, NOW, baseContext);
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error).toContain('M01.L1');
+    if (!result.ok) expect(result.error).toContain('M13.L1');
   });
 
-  it('refuses a pass while a prerequisite is unpassed', () => {
-    const first = markLessonComplete(empty(), m02, 'M02.L1', NOW);
-    if (!first.ok) throw new Error('expected ok');
-    const second = markLessonComplete(first.record, m02, 'M02.L2', NOW);
-    if (!second.ok) throw new Error('expected ok');
-    const attempt = gradeAttempt({
-      assessmentId: 'M02',
+  it('refuses a pass while a prerequisite is unpassed, even in a tampered record', () => {
+    const attempt = reviewedAttempt('M14');
+    const tampered: ProgressRecord = {
+      ...empty(),
+      modules: {
+        M14: {
+          lessonsCompleted: ['M14.L1', 'M14.L2'],
+          passedAt: null,
+          attempts: [attempt],
+        },
+      },
+    };
+    const result = markModulePassed(tampered, m14, attempt, NOW, baseContext);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toContain('M13');
+  });
+
+  it('refuses a pass on a module without a reviewed assessment', () => {
+    const attempt = attemptAt(1, 20);
+    const record = addAttemptTo(completeLessons(empty(), m01), 'M01', attempt);
+    const result = markModulePassed(record, m01, attempt, NOW, baseContext);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toContain('no reviewed assessment');
+  });
+
+  it('refuses a pass when the assessment is draft or blocked', () => {
+    const attempt = reviewedAttempt('M13');
+    const record = addAttemptTo(completeLessons(empty(), m13), 'M13', attempt);
+    for (const status of ['draft', 'blocked'] as const) {
+      const context: ProgressImportContext = {
+        ...baseContext,
+        assessments: [{ ...reviewedAssessment('M13'), status }],
+      };
+      const result = markModulePassed(record, m13, attempt, NOW, context);
+      expect(result.ok).toBe(false);
+      if (!result.ok) expect(result.error).toContain('no reviewed assessment');
+    }
+  });
+
+  it('refuses a failed attempt', () => {
+    const failed = reviewedAttempt('M13', { correct: false });
+    const record = addAttemptTo(completeLessons(empty(), m13), 'M13', failed);
+    const result = markModulePassed(record, m13, failed, NOW, baseContext);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toContain('did not pass');
+    expect(deriveModuleStatus(record, m13, modules)).toBe('IN_PROGRESS');
+  });
+
+  it('refuses an invented attempt that is not in the stored history', () => {
+    const record = completeLessons(empty(), m13);
+    const attempt = reviewedAttempt('M13');
+    const result = markModulePassed(record, m13, attempt, NOW, baseContext);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toContain('not in the stored history');
+  });
+
+  it('refuses a stored reviewed attempt with self-awarded part points', () => {
+    const graded = gradeAttempt({
+      assessmentId: 'M13',
       at: NOW,
       variant: 1,
       hintsUsed: 0,
-      scores: [0, 1, 2, 3, 4].map((index) => ({
-        part: `p${index}`,
-        points: 20,
+      scores: PART_IDS.map((part, index) => ({
+        part,
+        points: index === 0 ? 10 : 20,
         evidence: 'Derived.',
       })),
       criticalErrors: [],
     });
-    if (!attempt.ok) throw new Error(attempt.error);
-    const result = markModulePassed(second.record, m02, attempt.attempt, NOW);
+    if (!graded.ok) throw new Error(graded.error);
+    const tampered: ProgressRecord = {
+      ...empty(),
+      modules: {
+        M13: {
+          lessonsCompleted: ['M13.L1', 'M13.L2'],
+          passedAt: null,
+          attempts: [graded.attempt],
+        },
+      },
+    };
+    const result = markModulePassed(tampered, m13, graded.attempt, NOW, baseContext);
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error).toContain('M01');
+    if (!result.ok) expect(result.error).toContain('value other than 0 or 20');
   });
 
-  it('refuses a failed attempt', () => {
-    const first = markLessonComplete(empty(), m01, 'M01.L1', NOW);
-    if (!first.ok) throw new Error('expected ok');
-    const second = markLessonComplete(first.record, m01, 'M01.L2', NOW);
-    if (!second.ok) throw new Error('expected ok');
-
-    const failed = gradeAttempt({
-      assessmentId: 'M01',
-      at: NOW,
-      variant: 1,
-      hintsUsed: 0,
-      scores: [0, 1, 2, 3, 4].map((index) => ({ part: `p${index}`, points: 10, evidence: 'Derived.' })),
-      criticalErrors: [],
-    });
-    if (!failed.ok) throw new Error('expected a graded attempt');
-    expect(markModulePassed(second.record, m01, failed.attempt, NOW).ok).toBe(false);
-    expect(deriveModuleStatus(second.record, m01, modules)).toBe('IN_PROGRESS');
-  });
-
-  it('passes the module with complete lessons and a passed attempt', () => {
-    const first = markLessonComplete(empty(), m01, 'M01.L1', NOW);
-    if (!first.ok) throw new Error('expected ok');
-    const second = markLessonComplete(first.record, m01, 'M01.L2', NOW);
-    if (!second.ok) throw new Error('expected ok');
-
-    const result = markModulePassed(second.record, m01, passedAttempt(), NOW);
+  it('passes the module with complete lessons and a valid reviewed attempt', () => {
+    const attempt = reviewedAttempt('M13');
+    const record = addAttemptTo(completeLessons(empty(), m13), 'M13', attempt);
+    const result = markModulePassed(record, m13, attempt, NOW, baseContext);
     if (!result.ok) throw new Error(result.error);
-    expect(result.record.modules['M01']?.passedAt).toBe(NOW);
-    expect(deriveModuleStatus(result.record, m01, modules)).toBe('PASSED');
-    expect(deriveModuleStatus(result.record, m02, modules)).toBe('AVAILABLE');
+    expect(result.record.modules['M13']?.passedAt).toBe(NOW);
+    expect(deriveModuleStatus(result.record, m13, modules)).toBe('PASSED');
+    expect(deriveModuleStatus(result.record, m14, modules)).toBe('AVAILABLE');
     expect(courseProgress(result.record, modules).passed).toBe(1);
   });
 
   it('keeps the first pass time', () => {
-    const first = markLessonComplete(empty(), m01, 'M01.L1', NOW);
-    if (!first.ok) throw new Error('expected ok');
-    const second = markLessonComplete(first.record, m01, 'M01.L2', NOW);
-    if (!second.ok) throw new Error('expected ok');
-    const passed = markModulePassed(second.record, m01, passedAttempt(), NOW);
+    const attempt = reviewedAttempt('M13');
+    const record = addAttemptTo(completeLessons(empty(), m13), 'M13', attempt);
+    const passed = markModulePassed(record, m13, attempt, NOW, baseContext);
     if (!passed.ok) throw new Error(passed.error);
-    const later = markModulePassed(passed.record, m01, passedAttempt(), '2027-01-01T00:00:00.000Z');
+    const later = markModulePassed(
+      passed.record,
+      m13,
+      attempt,
+      '2027-01-01T00:00:00.000Z',
+      baseContext,
+    );
     if (!later.ok) throw new Error(later.error);
-    expect(later.record.modules['M01']?.passedAt).toBe(NOW);
+    expect(later.record.modules['M13']?.passedAt).toBe(NOW);
+  });
+
+  it('refuses shape-invalid candidate records in write functions', () => {
+    const shapeBad = { ...empty(), language: 'fr' } as unknown as ProgressRecord;
+    const lesson = markLessonComplete(shapeBad, m01, 'M01.L1', NOW, baseContext);
+    expect(lesson.ok).toBe(false);
+    if (!lesson.ok) expect(lesson.error).toContain('Invalid progress record at language');
+
+    const attempt = reviewedAttempt('M13');
+    const added = addAttempt(shapeBad, 'M13', attempt, NOW, baseContext);
+    expect(added.ok).toBe(false);
+    if (!added.ok) expect(added.error).toContain('Invalid progress record at language');
+
+    const pending = addAttemptTo(completeLessons(empty(), m13), 'M13', attempt);
+    const badPending = { ...pending, language: 'fr' } as unknown as ProgressRecord;
+    const passed = markModulePassed(badPending, m13, attempt, NOW, baseContext);
+    expect(passed.ok).toBe(false);
+    if (!passed.ok) expect(passed.error).toContain('Invalid progress record at language');
   });
 });
 
@@ -352,21 +588,20 @@ describe('progress schema', () => {
   });
 
   it('round trips a record with two attempts', () => {
-    const record = addAttempt(
-      addAttempt(empty(), 'M01', attemptAt(1), NOW),
-      'M01',
-      attemptAt(2, 10),
-      NOW,
-    );
+    const first = addAttempt(empty(), 'M01', attemptAt(1), NOW, baseContext);
+    if (!first.ok) throw new Error(first.error);
+    const second = addAttempt(first.record, 'M01', attemptAt(2, 10), NOW, baseContext);
+    if (!second.ok) throw new Error(second.error);
 
-    const parsed = parseProgressText(serializeProgress(record));
+    const parsed = parseProgressText(serializeProgress(second.record));
     expect(parsed.ok).toBe(true);
-    if (parsed.ok) expect(parsed.record).toEqual(record);
+    if (parsed.ok) expect(parsed.record).toEqual(second.record);
   });
 
   it('rejects a stored attempt with six parts', () => {
-    const stored = addAttempt(empty(), 'M01', attemptAt(1), NOW);
-    const tampered = JSON.parse(serializeProgress(stored)) as {
+    const added = addAttempt(empty(), 'M01', attemptAt(1), NOW, baseContext);
+    if (!added.ok) throw new Error(added.error);
+    const tampered = JSON.parse(serializeProgress(added.record)) as {
       modules: { M01: { attempts: { scores: unknown[] }[] } };
     };
     tampered.modules.M01.attempts[0]!.scores = [0, 1, 2, 3, 4, 5].map((index) => ({
@@ -381,8 +616,9 @@ describe('progress schema', () => {
   });
 
   it('rejects a stored attempt with an unknown variant', () => {
-    const stored = addAttempt(empty(), 'M01', attemptAt(1), NOW);
-    const tampered = JSON.parse(serializeProgress(stored)) as {
+    const added = addAttempt(empty(), 'M01', attemptAt(1), NOW, baseContext);
+    if (!added.ok) throw new Error(added.error);
+    const tampered = JSON.parse(serializeProgress(added.record)) as {
       modules: { M01: { attempts: { variant: number }[] } };
     };
     tampered.modules.M01.attempts[0]!.variant = 4;

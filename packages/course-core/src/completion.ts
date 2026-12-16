@@ -11,10 +11,16 @@
  * Pure: no browser, no storage, no clock. The caller passes the time.
  */
 
-import { CAPSTONES, type Capstone, type CourseModule } from './curriculum.ts';
+import {
+  CAPSTONES,
+  CAPSTONE_EVIDENCE_MAX,
+  type Capstone,
+  type CourseModule,
+} from './curriculum.ts';
+import { capstoneMissingPrerequisites } from './capstone.ts';
 import type { ProgressRecord } from './progress.ts';
 
-export const CAPSTONE_EVIDENCE_MAX = 2000;
+export { CAPSTONE_EVIDENCE_MAX, capstoneMissingPrerequisites };
 
 export interface UnresolvedCriticalError {
   readonly moduleId: string;
@@ -31,8 +37,9 @@ export interface CompletionState {
 
 /**
  * Critical errors that no later pass clears. An attempt with a critical error stays unresolved
- * until a passing attempt for the same module follows it. Capstone evidence has no
- * critical-error field yet, so a capstone cannot carry one.
+ * until a passing attempt for the same module follows it. Capstone attempts also carry critical
+ * errors, but the capstone gate requires a passing capstone attempt with no later attempt, so
+ * a passed capstone cannot leave an unresolved capstone critical error.
  */
 export function unresolvedCriticalErrors(
   record: ProgressRecord,
@@ -96,39 +103,4 @@ export function courseComplete(
   capstones: readonly Capstone[] = CAPSTONES,
 ): boolean {
   return completionState(record, modules, capstones).complete;
-}
-
-export type CapstoneResult =
-  | { readonly ok: true; readonly record: ProgressRecord }
-  | { readonly ok: false; readonly error: string };
-
-/**
- * Store a capstone pass once. The evidence is required: a project that nobody checked is not a
- * pass. The first pass time is kept, so a later call changes nothing.
- */
-export function markCapstonePassed(
-  record: ProgressRecord,
-  capstone: Capstone,
-  evidence: string,
-  now: string,
-): CapstoneResult {
-  if (record.capstones[capstone.id]?.passedAt != null) return { ok: true, record };
-
-  const text = evidence.trim();
-  if (text === '') return { ok: false, error: `Capstone ${capstone.id} needs evidence of the pass.` };
-  if (text.length > CAPSTONE_EVIDENCE_MAX) {
-    return {
-      ok: false,
-      error: `Capstone ${capstone.id} evidence has more than ${CAPSTONE_EVIDENCE_MAX} characters.`,
-    };
-  }
-
-  return {
-    ok: true,
-    record: {
-      ...record,
-      capstones: { ...record.capstones, [capstone.id]: { passedAt: now, evidence: text } },
-      updatedAt: now,
-    },
-  };
 }

@@ -1,10 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { gradeReviewedAssessment, type AssessmentDefinition } from './assessment.ts';
+import {
+  gradeReviewedAssessment,
+  type AssessmentDefinition,
+  type CapstoneAssessmentDefinition,
+} from './assessment.ts';
 import { makeCycleId } from './courseRun.ts';
-import { CAPSTONES, type CourseModule, type LocalizedText } from './curriculum.ts';
+import {
+  CAPSTONES,
+  CAPSTONE_EVIDENCE_MAX,
+  type CourseModule,
+  type LocalizedText,
+} from './curriculum.ts';
 import { gradeAttempt, type Attempt } from './grading.ts';
 import { createEmptyRecord, type ProgressRecord } from './progress.ts';
-import { progressImportProblems, validateImportedProgress } from './importValidation.ts';
+import {
+  progressImportProblems,
+  referenceAnswersUnlocked,
+  validateImportedProgress,
+} from './importValidation.ts';
 
 const NOW = '2026-12-15T10:00:00.000Z';
 const REVISION = 'rev-test';
@@ -84,6 +97,7 @@ const CONTEXT = {
   modules: MODULES,
   assessments: [M01, M02],
   capstones: CAPSTONES,
+  capstoneAssessments: [],
   courseRevision: REVISION,
   bankItemIds: ['B-MA02-0001', 'B-MA02-0002'],
 } as const;
@@ -91,6 +105,41 @@ const CONTEXT = {
 const empty = (): ProgressRecord => createEmptyRecord(REVISION, NOW, 'en', 'light');
 const problems = (record: ProgressRecord): string[] =>
   progressImportProblems(record, CONTEXT);
+
+const CAPSTONE_ASSESSMENT: CapstoneAssessmentDefinition = {
+  version: 1,
+  capstoneId: 'C01',
+  status: 'reviewed',
+  parts: [1, 2, 3, 4, 5].map((index) => ({
+    id: `cap-part-${index}`,
+    title: TEXT,
+    prompt: TEXT,
+    rubric: [1, 2, 3, 4].map((criterionIndex) => ({
+      id: `criterion-${criterionIndex}`,
+      points: 5,
+      text: TEXT,
+    })),
+    checks: [
+      { id: `cap-part-${index}-a`, prompt: TEXT, answers: ['1'] },
+      { id: `cap-part-${index}-b`, prompt: TEXT, answers: ['2'] },
+    ],
+  })),
+};
+
+const reviewedC01 = (prerequisites: readonly string[]) => ({
+  ...CAPSTONES.find((capstone) => capstone.id === 'C01')!,
+  prerequisites,
+});
+const reviewedCapstoneContext = (
+  prerequisites: readonly string[],
+  assessments: readonly CapstoneAssessmentDefinition[] = [CAPSTONE_ASSESSMENT],
+) => ({
+  ...CONTEXT,
+  capstones: CAPSTONES.map((capstone) =>
+    capstone.id === 'C01' ? reviewedC01(prerequisites) : capstone,
+  ),
+  capstoneAssessments: assessments,
+});
 
 const correctResponses = (current: AssessmentDefinition): Record<string, string> =>
   Object.fromEntries(
@@ -119,6 +168,43 @@ function reviewedAttempt(
       part: item.id,
       points: grade.scores[index]?.points ?? 0,
       evidence: `Evidence for ${item.id}.`,
+    })),
+    criticalErrors: grade.criticalErrors,
+  });
+  if (!outcome.ok) throw new Error(outcome.error);
+  return outcome.attempt;
+}
+
+function capstoneAttempt(
+  options: {
+    readonly correct?: boolean;
+    readonly variant?: 1 | 2 | 3;
+    readonly at?: string;
+    readonly assessmentId?: string;
+    readonly assessment?: CapstoneAssessmentDefinition;
+  } = {},
+): Attempt {
+  const current = options.assessment ?? CAPSTONE_ASSESSMENT;
+  const responses = Object.fromEntries(
+    current.parts.flatMap((part, partIndex) =>
+      part.checks.map((check, checkIndex) => [
+        check.id,
+        options.correct === false && partIndex === 0 && checkIndex === 0
+          ? 'wrong'
+          : (check.answers[0] ?? ''),
+      ]),
+    ),
+  );
+  const grade = gradeReviewedAssessment(current.parts, responses);
+  const outcome = gradeAttempt({
+    assessmentId: options.assessmentId ?? current.capstoneId,
+    at: options.at ?? NOW,
+    variant: options.variant ?? 1,
+    hintsUsed: 0,
+    scores: current.parts.map((part, index) => ({
+      part: part.id,
+      points: grade.scores[index]?.points ?? 0,
+      evidence: `Capstone evidence for ${part.id}.`,
     })),
     criticalErrors: grade.criticalErrors,
   });
@@ -278,6 +364,104 @@ describe('progress import validation', () => {
         },
       }).join(' '),
     ).toContain('lists lesson M01.L1 twice');
+  });
+
+  it('rejects completed lessons while a prerequisite is not passed', () => {
+    expect(
+      problems({
+        ...empty(),
+        modules: {
+          M02: { lessonsCompleted: ['M02.L1'], passedAt: null, attempts: [] },
+        },
+      }).join(' '),
+    ).toContain('M02 lists completed lessons while a prerequisite is not passed');
+  });
+
+  it('rejects a pass when its assessment is draft or blocked', () => {
+    for (const status of ['draft', 'blocked'] as const) {
+      const draftContext = {
+        ...CONTEXT,
+        assessments: [{ ...M01, status }],
+      };
+      const result = validateImportedProgress(passM01(), draftContext);
+      expect(result.ok).toBe(false);
+      if (!result.ok) expect(result.error).toContain('no reviewed assessment');
+    }
+  });
+
+  it('keeps reference answers locked for invalid, locked or unfinished records', () => {
+    const wrongOne = reviewedAttempt(M01, 'M01', { variant: 1, wrong: true });
+    const oneAttempt: ProgressRecord = {
+      ...empty(),
+      modules: {
+        M01: { lessonsCompleted: ['M01.L1'], passedAt: null, attempts: [wrongOne] },
+      },
+    };
+    expect(problems(oneAttempt)).toEqual([]);
+    expect(referenceAnswersUnlocked(oneAttempt, MODULES[0]!, M01, CONTEXT)).toBe(false);
+
+    const exhausted: ProgressRecord = {
+      ...empty(),
+      modules: {
+        M01: {
+          lessonsCompleted: ['M01.L1'],
+          passedAt: null,
+          attempts: [
+            reviewedAttempt(M01, 'M01', { variant: 1, wrong: true }),
+            reviewedAttempt(M01, 'M01', { variant: 2, wrong: true }),
+            reviewedAttempt(M01, 'M01', { variant: 3, wrong: true }),
+          ],
+        },
+      },
+    };
+    expect(problems(exhausted)).toEqual([]);
+    expect(referenceAnswersUnlocked(exhausted, MODULES[0]!, M01, CONTEXT)).toBe(true);
+    expect(
+      referenceAnswersUnlocked(
+        { ...exhausted, language: 'fr' } as unknown as ProgressRecord,
+        MODULES[0]!,
+        M01,
+        CONTEXT,
+      ),
+    ).toBe(false);
+    expect(
+      referenceAnswersUnlocked(
+        { ...exhausted, injected: true } as unknown as ProgressRecord,
+        MODULES[0]!,
+        M01,
+        CONTEXT,
+      ),
+    ).toBe(false);
+    expect(referenceAnswersUnlocked(exhausted, MODULES[0]!, undefined, CONTEXT)).toBe(false);
+    expect(
+      referenceAnswersUnlocked(exhausted, MODULES[0]!, { ...M01, status: 'draft' }, CONTEXT),
+    ).toBe(false);
+
+    const passed = passM01();
+    expect(referenceAnswersUnlocked(passed, MODULES[0]!, M01, CONTEXT)).toBe(true);
+    expect(referenceAnswersUnlocked(passM01(), MODULES[1]!, M02, CONTEXT)).toBe(false);
+    const forged: ProgressRecord = {
+      ...empty(),
+      modules: {
+        M01: {
+          lessonsCompleted: ['M01.L1'],
+          passedAt: null,
+          attempts: [{ ...wrongOne, passed: true, status: 'PASSED' }],
+        },
+      },
+    };
+    expect(referenceAnswersUnlocked(forged, MODULES[0]!, M01, CONTEXT)).toBe(false);
+  });
+
+  it('rejects an imported record with an invalid shape before semantics', () => {
+    const badLanguage = { ...empty(), language: 'fr' } as unknown as ProgressRecord;
+    const badShape = validateImportedProgress(badLanguage, CONTEXT);
+    expect(badShape.ok).toBe(false);
+    if (!badShape.ok) expect(badShape.error).toContain('Progress file rejected at language');
+
+    const extra = { ...empty(), injected: true } as unknown as ProgressRecord;
+    const extraResult = validateImportedProgress(extra, CONTEXT);
+    expect(extraResult.ok).toBe(false);
   });
 
   it('rejects a pass on a module without a reviewed assessment', () => {
@@ -626,6 +810,36 @@ describe('progress import validation', () => {
         ],
       }).join(' '),
     ).toContain('started before its cycle');
+    const archivedLate = {
+      ...base,
+      activeRunId: null,
+      runs: [{ ...base.runs[0]!, archivedAt: NOW }],
+    };
+    expect(problems(archivedLate).join(' ')).toContain('started after its run was archived');
+    expect(validateImportedProgress(archivedLate, CONTEXT).ok).toBe(false);
+    const archivedTooSoon = {
+      ...base,
+      activeRunId: null,
+      runs: [
+        {
+          ...base.runs[0]!,
+          completedAt: '2026-12-15T10:05:00.000Z',
+          archivedAt: NOW,
+        },
+      ],
+    };
+    expect(problems(archivedTooSoon).join(' ')).toContain('was archived before it completed');
+    const archivedAfterCompletion = {
+      ...archivedLate,
+      runs: [
+        {
+          ...archivedLate.runs[0]!,
+          completedAt: '2026-12-15T10:00:00.000Z',
+          archivedAt: NOW,
+        },
+      ],
+    };
+    expect(problems(archivedAfterCompletion).join(' ')).not.toContain('archived before');
   });
 
   it('rejects invalid capstones and run state', () => {
@@ -633,28 +847,204 @@ describe('progress import validation', () => {
       'Run record: Active run RUN-0001 is not in the run list',
     );
     expect(
-      problems({
-        ...empty(),
-        capstones: { X99: { passedAt: NOW, evidence: 'Reviewed.' } },
-      }),
+      progressImportProblems(
+        {
+          ...empty(),
+          capstones: { X99: { passedAt: NOW, evidence: 'Reviewed.', attempts: [] } },
+        },
+        CONTEXT,
+      ),
     ).toContain('Unknown capstone X99.');
-    expect(
-      problems({
+
+    const noReview = progressImportProblems(
+      {
         ...empty(),
-        capstones: { C01: { passedAt: NOW, evidence: '   ' } },
-      }),
-    ).toContain('Capstone C01 has no evidence.');
-    expect(
-      problems({
+        capstones: { C01: { passedAt: NOW, evidence: 'Reviewed.', attempts: [] } },
+      },
+      CONTEXT,
+    );
+    expect(noReview).toContain('Capstone C01 has no reviewed capstone assessment.');
+    expect(noReview).toContain('Capstone C01 needs these prerequisites passed first: M13, M14.');
+    expect(noReview).toContain('Capstone C01 is marked passed without a passing capstone attempt.');
+
+    const invalidDate = progressImportProblems(
+      {
         ...empty(),
-        capstones: { C01: { passedAt: 'not a date', evidence: 'Reviewed.' } },
-      }),
-    ).toContain('Capstone C01 has an invalid pass date.');
-    expect(
-      problems({
+        capstones: {
+          C01: {
+            passedAt: 'not a date',
+            evidence: 'Reviewed.',
+            attempts: [capstoneAttempt({ at: '2026-12-15T09:50:00.000Z' })],
+          },
+        },
+      },
+      reviewedCapstoneContext([]),
+    );
+    expect(invalidDate).toContain('Capstone C01 has an invalid pass date.');
+
+    const missingPrerequisites = progressImportProblems(
+      {
         ...empty(),
-        capstones: { C01: { passedAt: NOW, evidence: 'Reviewed.' } },
-      }),
-    ).toEqual([]);
+        capstones: {
+          C01: {
+            passedAt: NOW,
+            evidence: 'Reviewed.',
+            attempts: [capstoneAttempt({ at: '2026-12-15T09:50:00.000Z' })],
+          },
+        },
+      },
+      reviewedCapstoneContext(CAPSTONES.find((capstone) => capstone.id === 'C01')!.prerequisites),
+    );
+    expect(missingPrerequisites).toContain(
+      'Capstone C01 needs these prerequisites passed first: M13, M14.',
+    );
+    expect(missingPrerequisites).not.toContain('Capstone C01 has no reviewed capstone assessment.');
+  });
+
+  it('accepts a reviewed capstone pass only with a passing capstone attempt', () => {
+    const pass: ProgressRecord = {
+      ...empty(),
+      capstones: {
+        C01: {
+          passedAt: NOW,
+          evidence: 'Reviewed.',
+          attempts: [capstoneAttempt({ at: '2026-12-15T09:50:00.000Z' })],
+        },
+      },
+    };
+    const context = reviewedCapstoneContext([]);
+    expect(progressImportProblems(pass, context)).toEqual([]);
+    expect(validateImportedProgress(pass, context)).toEqual({ ok: true, record: pass });
+
+    const noAttempt: ProgressRecord = {
+      ...empty(),
+      capstones: { C01: { passedAt: NOW, evidence: 'Reviewed.', attempts: [] } },
+    };
+    expect(progressImportProblems(noAttempt, context).join(' ')).toContain(
+      'Capstone C01 is marked passed without a passing capstone attempt.',
+    );
+    expect(validateImportedProgress(noAttempt, context).ok).toBe(false);
+
+    const failing: ProgressRecord = {
+      ...empty(),
+      capstones: {
+        C01: {
+          passedAt: NOW,
+          evidence: 'Reviewed.',
+          attempts: [capstoneAttempt({ correct: false, at: '2026-12-15T09:50:00.000Z' })],
+        },
+      },
+    };
+    expect(progressImportProblems(failing, context).join(' ')).toContain(
+      'Capstone C01 is marked passed without a passing capstone attempt.',
+    );
+    expect(validateImportedProgress(failing, context).ok).toBe(false);
+
+    for (const status of ['draft', 'blocked'] as const) {
+      const unreviewed = reviewedCapstoneContext([], [{ ...CAPSTONE_ASSESSMENT, status }]);
+      expect(progressImportProblems(pass, unreviewed).join(' ')).toContain(
+        'Capstone C01 has no reviewed capstone assessment.',
+      );
+      expect(validateImportedProgress(pass, unreviewed).ok).toBe(false);
+    }
+  });
+
+  it('rejects capstone pass dates before the attempt or a prerequisite pass', () => {
+    const context = reviewedCapstoneContext([]);
+    const beforeAttempt: ProgressRecord = {
+      ...empty(),
+      createdAt: '2026-12-15T09:00:00.000Z',
+      updatedAt: NOW,
+      capstones: {
+        C01: {
+          passedAt: '2026-12-15T09:40:00.000Z',
+          evidence: 'Reviewed.',
+          attempts: [capstoneAttempt({ at: '2026-12-15T09:50:00.000Z' })],
+        },
+      },
+    };
+    expect(progressImportProblems(beforeAttempt, context).join(' ')).toContain(
+      'Capstone C01 has a pass date before its passing capstone attempt.',
+    );
+    expect(validateImportedProgress(beforeAttempt, context).ok).toBe(false);
+
+    const prerequisiteContext = reviewedCapstoneContext(['M01']);
+    const beforePrerequisite: ProgressRecord = {
+      ...empty(),
+      modules: {
+        M01: {
+          lessonsCompleted: ['M01.L1', 'M01.L2'],
+          passedAt: '2026-12-15T10:05:00.000Z',
+          attempts: [reviewedAttempt(M01, 'M01', { at: '2026-12-15T10:04:00.000Z' })],
+        },
+      },
+      capstones: {
+        C01: {
+          passedAt: '2026-12-15T10:01:00.000Z',
+          evidence: 'Reviewed.',
+          attempts: [capstoneAttempt({ at: '2026-12-15T10:06:00.000Z' })],
+        },
+      },
+    };
+    const text = progressImportProblems(beforePrerequisite, prerequisiteContext).join(' ');
+    expect(text).toContain('Capstone C01 was passed before prerequisite M01.');
+    expect(text).toContain('Capstone C01 has a pass date before its passing capstone attempt.');
+    expect(validateImportedProgress(beforePrerequisite, prerequisiteContext).ok).toBe(false);
+  });
+
+  it('rejects copied module evidence in a capstone attempt history', () => {
+    const context = reviewedCapstoneContext([]);
+    const moduleAttempt = reviewedAttempt(M01, 'M01', { at: '2026-12-15T09:50:00.000Z' });
+    const copied: ProgressRecord = {
+      ...empty(),
+      capstones: {
+        C01: { passedAt: NOW, evidence: 'Copied.', attempts: [moduleAttempt] },
+      },
+    };
+    expect(progressImportProblems(copied, context).join(' ')).toContain(
+      'C01.attempts.0 belongs to M01, not C01.',
+    );
+    expect(validateImportedProgress(copied, context).ok).toBe(false);
+
+    const relabeled: ProgressRecord = {
+      ...empty(),
+      capstones: {
+        C01: {
+          passedAt: NOW,
+          evidence: 'Copied.',
+          attempts: [{ ...moduleAttempt, assessmentId: 'C01' }],
+        },
+      },
+    };
+    expect(progressImportProblems(relabeled, context).join(' ')).toContain(
+      'does not score the five parts of the reviewed C01 capstone assessment',
+    );
+    expect(validateImportedProgress(relabeled, context).ok).toBe(false);
+  });
+
+  it('rejects blank, oversized or padded capstone evidence', () => {
+    const context = reviewedCapstoneContext([]);
+    const entry = (evidence: string): ProgressRecord => ({
+      ...empty(),
+      capstones: {
+        C01: {
+          passedAt: NOW,
+          evidence,
+          attempts: [capstoneAttempt({ at: '2026-12-15T09:50:00.000Z' })],
+        },
+      },
+    });
+    expect(progressImportProblems(entry('   '), context)).toContain('Capstone C01 has no evidence.');
+
+    const tooLong = 'x'.repeat(CAPSTONE_EVIDENCE_MAX + 1);
+    expect(progressImportProblems(entry(tooLong), context).join(' ')).toContain(
+      `Capstone C01 evidence has more than ${CAPSTONE_EVIDENCE_MAX} characters.`,
+    );
+    expect(validateImportedProgress(entry(tooLong), context).ok).toBe(false);
+    const padded = ` ${'x'.repeat(CAPSTONE_EVIDENCE_MAX)} `;
+    expect(progressImportProblems(entry(padded), context).join(' ')).toContain(
+      `Capstone C01 evidence has more than ${CAPSTONE_EVIDENCE_MAX} characters.`,
+    );
+    expect(validateImportedProgress(entry(padded), context).ok).toBe(false);
   });
 });

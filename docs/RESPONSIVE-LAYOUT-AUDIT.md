@@ -21,13 +21,13 @@ is temporary and is not part of the repository. GitHub Actions installs the libr
 ## Method
 
 `tests/e2e/responsive.spec.ts` holds the matrix. One test runs for each of 15 viewport sizes. Each
-test loads eleven routes in English at the default theme, waits for `#main`, and fails when
+test loads twelve routes in English at the default theme, waits for `#main`, and fails when
 `document.documentElement.scrollWidth - window.innerWidth` is more than 1 CSS pixel. Below 1000 px it
 also checks that the menu button is visible; at 1000 px and above it checks that the top navigation is
 visible.
 
-Routes: dashboard, curriculum, chapter M01, preview M08.L1, preview M09.L2, Excel index, Excel XL04,
-workbench, glossary, sources and settings.
+Routes: dashboard, curriculum, chapter M01, capstone C01, preview M08.L1, preview M09.L2, Excel
+index, Excel XL04, workbench, glossary, sources and settings.
 
 | ID | Viewport (CSS px) | Name | Result |
 |---|---|---:|---|
@@ -47,10 +47,13 @@ workbench, glossary, sources and settings.
 | VP14 | 568 × 320 | Small mobile landscape | PASS |
 | VP15 | 320 × 568 | Small mobile portrait | PASS |
 
-Two more tests cover language and theme at 1920, 1024 and 390 px, and an orientation change. Two
-more cover the panel controls and the panel resize, so the file has 19 tests. The smoke file now
-holds 22 tests in `tests/e2e/smoke.spec.ts`, for 41 in total. The preview routes in the matrix and
-panel tests seed unlocked prerequisite chains in the localStorage mirror; M13 previews need no seed because M13 is the reviewed pilot entry.
+Two more tests cover language and theme at 1920, 1024 and 390 px, and an orientation change, so
+the file has 17 tests. The smoke file holds 25 tests in `tests/e2e/smoke.spec.ts`, for 42 in total.
+The composition panel controls and resize logic moved to the jsdom
+`CompositionLab.interaction.test.tsx` because the former browser panel tests used a forged M08
+preview pass. The matrix preview routes stay locked, and the orientation test opens M14.L2 with a
+valid reviewed M13 pass in the localStorage mirror; M13 previews need no seed because M13 is the
+reviewed pilot entry.
 
 Command:
 
@@ -64,7 +67,7 @@ Result (2026-12-11): `29 passed (1.4m)`, exit 0.
 
 Update 2026-12-13: the suite had 33 tests and the matrix has ten routes. The M09.L2 matrix route
 and the M10.L2, M11.L2 and M12.L2 smoke tests were added. The 32 tests passed on Chromium 160.0.8195.19 with Node 24.22.1, using the same temporary
-library extraction, before the M12.L2 test. On 2026-12-13 the 33 tests passed (33 passed, 1.1m) with the same extraction, including the M12.L2 preview test and the 77-card source count. The 29-test result above is the earlier run. Update 2026-12-14: the file defines 34 tests after the M13.L2 preview test, and the source count is 80 cards. On 2026-12-14 the 34 tests passed (34 passed, 1.6m) with the same extraction, including the M13.L2 preview test and the 80-card source count. The file now defines 35 tests after the M14.L2 preview test; on 2026-12-15 all 35 passed here (35 passed, 1.7m) with a temporary Chromium library and font extraction, including the M14.L2 preview and 82 cards. The M14 assessment test adds a 36th browser test; on 2026-12-15 all 36 passed here (36 passed, 1.1m) with the same extraction, including the exact-answer critical error and retry pass. The M13 assessment test adds a 37th browser test; on 2026-12-15 all 37 passed here (37 passed, 1.7m) with the same extraction, including the M13 and M14 exact-answer critical errors, retry passes and the M13 unlock of M14. The honesty-fix change adds three smoke tests (locked preview gate, exhausted-attempt reference answers and forged-import rejection); on 2026-12-15 all 40 passed here (40 passed, 2.1m) with the same temporary Chromium library and font extraction. The post-pass dashboard test raises the suite to 41; on 2026-12-15 all 41 passed here (41 passed, 1.9m) with the same temporary Chromium library and font extraction, including the M14 next card after an M13 pass.
+library extraction, before the M12.L2 test. On 2026-12-13 the 33 tests passed (33 passed, 1.1m) with the same extraction, including the M12.L2 preview test and the 77-card source count. The 29-test result above is the earlier run. Update 2026-12-14: the file defines 34 tests after the M13.L2 preview test, and the source count is 80 cards. On 2026-12-14 the 34 tests passed (34 passed, 1.6m) with the same extraction, including the M13.L2 preview test and the 80-card source count. The file now defines 35 tests after the M14.L2 preview test; on 2026-12-15 all 35 passed here (35 passed, 1.7m) with a temporary Chromium library and font extraction, including the M14.L2 preview and 82 cards. The M14 assessment test adds a 36th browser test; on 2026-12-15 all 36 passed here (36 passed, 1.1m) with the same extraction, including the exact-answer critical error and retry pass. The M13 assessment test adds a 37th browser test; on 2026-12-15 all 37 passed here (37 passed, 1.7m) with the same extraction, including the M13 and M14 exact-answer critical errors, retry passes and the M13 unlock of M14. The honesty-fix change adds three smoke tests (locked preview gate, exhausted-attempt reference answers and forged-import rejection); on 2026-12-15 all 40 passed here (40 passed, 2.1m) with the same temporary Chromium library and font extraction. The post-pass dashboard test raises the suite to 41; on 2026-12-15 all 41 passed here (41 passed, 1.9m) with the same temporary Chromium library and font extraction, including the M14 next card after an M13 pass. The next-step dashboard change adds two smoke tests for the assessment link and the clear end state, and updates the next-lesson checks. On 2026-12-16 all 43 passed here (43 passed, 2.3m) with the same temporary Chromium library and font extraction, including landing checks for the M13, M14 and M01.L2 lesson links and the assessment heading. The capstone pass-gate change updates the capstone expectations and adds the small-screen D01 workspace refusal test; the suite has 42 tests (25 smoke plus 17 responsive), and all 42 passed here on 2026-12-16.
 
 ### Failure found and fixed during this increment
 
@@ -114,23 +117,24 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 - Tab and Shift+Tab stay inside the dialog. The last control wraps to the first, and the first wraps
   back to the last. On close, focus returns to the control that opened focus mode.
 - The preference holds layout only. It stores no progress and no learner work.
-- The browser tests check the saved value after a reload, the dialog role, the locked body, 25 Tab
-  presses, 25 Shift+Tab presses, both wrap edges, Escape, the restored focus, and the reset. They
-  also drag the handle, check the saved split after a reload, check both 288 px limits, check that a
-  shrink to 1000 px clamps the display without changing the stored split, check that 1920 px
-  restores the panel width, and check that the handle is hidden at 390 px.
+- The jsdom `CompositionLab.interaction.test.tsx` tests check the steps, reset and Play, reduced
+  motion, the expanded choice in `ct.layout.v1`, the focus dialog role, Escape, the restored
+  default and keyboard resize with the 288 px display clamp. The earlier Chromium composition
+  panel tests used a forged M08 preview pass; that seed now fails integrity validation, so the
+  M08 preview stays locked and those browser panel tests were removed. The current browser suite
+  checks the M14 preview layout at wide and phone widths and the locked M08/M09 routes.
 
 ## Criterion status
 
 | ID | Status | Evidence | Remaining gap |
 |---|---|---|---|
-| RL01 | PARTIAL | Browser test checks the lab is wider than 1200 px; 1920 and 2560 measured at 1712 px | Only the preview route measures width |
+| RL01 | PARTIAL | The composition lab width was measured at 1712 px at 1920 and 2560 before M08 previews became locked; appearance checks for the locked M08 preview are historical | Composition width cannot be browser-tested through a locked preview |
 | RL02 | PARTIAL | `--prose: 68ch`; preview reading column about 685 px at 1920 | Other routes not measured |
-| RL03 | PARTIAL | 15 viewport sizes × 10 routes pass in Chromium | Functional depth beyond overflow and navigation is not covered |
+| RL03 | PARTIAL | 15 viewport sizes × 12 routes pass in Chromium | Functional depth beyond overflow and navigation is not covered |
 | RL04 | PARTIAL | Orientation test at 820 × 1180 → 1180 × 820 keeps step 3 and the values | One route; no virtual keyboard or safe-area check |
-| RL05 | PASS | All 15 sizes × 10 routes: page overflow at or below 1 px | Chromium only |
+| RL05 | PASS | All 15 sizes × 12 routes: page overflow at or below 1 px | Chromium only |
 | RL06 | PARTIAL | Menu button visible below 1000 px, top navigation above; no page overflow with the header | Drawer overlap and short-height header not tested |
-| RL07 | PASS | Expand, collapse, focus and restore controls, a 288 px minimum, pointer drag, arrow-key resize, Home and End limits, and a saved split; a browser test covers each | The minimum is enforced for a two-column container of 900 px or more |
+| RL07 | PARTIAL | Expand, collapse, focus and restore controls, a 288 px minimum, pointer drag, arrow-key resize, Home and End limits, and a saved split; jsdom interaction tests cover the controls, keyboard resize and saved split | Browser panel tests were removed because they used a forged M08 preview pass; the minimum is enforced for a two-column container of 900 px or more |
 | RL08 | PARTIAL | Fixed `viewBox` scales the SVG; orientation test keeps the same values | Diagram resize itself is not measured |
 | RL09 | PARTIAL | Step state and values survive the orientation change | Editor draft and assessment state across a resize are not tested |
 | RL10 | PARTIAL | Step state is pure and survives the resize | Play animation across a resize is not tested |
@@ -139,7 +143,7 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 | RL13 | NOT VERIFIED | Both themes render | No contrast measurement (OI-010) |
 | RL14 | PARTIAL | One preview test with reduced motion | One route only |
 | RL15 | NOT VERIFIED | Hosted build used here | Offline build not compared |
-| RL16 | PASS | Typecheck, 562 unit tests, content validation and build pass; the 33 existing browser tests passed locally on 2026-12-13, including the M12.L2 preview and 77 cards; the 34 tests passed locally on 2026-12-14 (34 passed, 1.6m), including the M13.L2 preview and 80 cards; all 35 passed locally on 2026-12-15 (35 passed, 1.7m) with a temporary Chromium library and font extraction, including the M14.L2 preview and 82 cards; all 36 passed locally on 2026-12-15 (36 passed, 1.1m), including the M14 exact-answer critical error and retry pass; all 37 passed locally on 2026-12-15 (37 passed, 1.7m), including the M13 and M14 exact-answer critical errors, retry passes and the M13 unlock of M14; all 40 passed locally on 2026-12-15 (40 passed, 2.1m), including the locked preview gate, exhausted-attempt reference answers and forged-import rejection; all 40 passed again locally on 2026-12-15 (40 passed, 2.1m) with the dashboard start card, the fresh M13 path and the M14 path through a real M13 pass; all 41 passed locally on 2026-12-15 (41 passed, 1.9m) with the dashboard next card leading to M14 after an M13 pass; the 29-test suite passed in CI run 48816263074 (51.4 s) | Chromium only |
+| RL16 | PASS | Typecheck, 625 unit tests (515 core, 110 web), content validation and build pass; all 42 Chromium tests passed locally on 2026-12-16 (42 passed, 2.7m), including the capstone workspace C01 flow, the small-screen D01 refusal and forged capstone storage/import rejection | Chromium only |
 
 ## Not verified
 
@@ -150,7 +154,7 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 - Colour contrast in both themes (OI-010).
 - The offline build layout against the hosted build.
 - Long translated strings beyond the two dictionaries, and the permission-banner case.
-- The 15 sizes cover eleven routes in English at the default theme. Other routes and states are not in
+- The 15 sizes cover twelve routes in English at the default theme. Other routes and states are not in
   the matrix.
 
 ## Screenshots

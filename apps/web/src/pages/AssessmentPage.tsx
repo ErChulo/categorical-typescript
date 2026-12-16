@@ -11,6 +11,7 @@ import {
   gradeReviewedAssessment,
   lessonProgress,
   nextVariant,
+  referenceAnswersUnlocked,
   summarizeAttempts,
   type AttemptInput,
   type GradingStatus,
@@ -20,6 +21,7 @@ import type { MessageKey } from '../i18n/en.ts';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { PassingPolicy } from '../components/PassingPolicy.tsx';
 import { getAssessment, getBankItem } from '../content/index.ts';
+import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 
 /** The fallback self-marked assessment. Reviewed modules replace it with a bank-backed rubric. */
 const PARTS = ['explain', 'inputs', 'steps', 'check', 'failure'] as const;
@@ -71,6 +73,12 @@ export function AssessmentPage() {
   const last = history.at(-1);
   const reviewedGrade =
     assessment === undefined ? null : gradeReviewedAssessment(assessment.parts, factAnswers);
+  const referencesUnlocked = referenceAnswersUnlocked(
+    record,
+    module,
+    assessment,
+    PROGRESS_VALIDATION_CONTEXT,
+  );
 
   function setPart(index: number, text: string): void {
     setEvidence((current) => current.map((item, at) => (at === index ? text : item)));
@@ -120,7 +128,11 @@ export function AssessmentPage() {
       scores,
       criticalErrors: grade?.criticalErrors ?? [],
     };
-    const outcome = submitAttempt(module.id, input);
+    const outcome = submitAttempt(
+      module.id,
+      input,
+      assessment === undefined ? undefined : factAnswers,
+    );
     if (!outcome.ok) {
       setError(outcome.error);
       return;
@@ -403,10 +415,7 @@ export function AssessmentPage() {
         </section>
       )}
 
-      {last !== undefined &&
-        assessment !== undefined &&
-        variant === null &&
-        state !== 'LOCKED' && (
+      {referencesUnlocked && last !== undefined && assessment !== undefined && (
         <section>
           <h2>{t('assessment.referenceTitle')}</h2>
           <p className="small muted">{t('assessment.referenceLead')}</p>

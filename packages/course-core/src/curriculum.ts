@@ -56,6 +56,8 @@ export interface Capstone {
   readonly required: boolean;
   /** Baseline module numbers this capstone completes. Baseline 85 lives here. */
   readonly baseline: readonly string[];
+  /** Module or capstone ids that must be passed before the workspace opens. */
+  readonly prerequisites: readonly string[];
 }
 
 export const PHASE_TITLES: Readonly<Record<PhaseId, LocalizedText>> = {
@@ -732,19 +734,35 @@ export const COURSE_MODULES: readonly CourseModule[] = moduleSeeds.map((seed, in
   };
 });
 
+/**
+ * C01 is the pilot capstone entry: it opens after the two reviewed pilot modules (M13, M14),
+ * because M01 to M12 and M15 to M43 have no reviewed assessments. The required capstones chain
+ * after C01. The optional projects open after the same reviewed pilot modules.
+ *
+ * No capstone assessment has been authored or reviewed. A capstone assessment must be a real
+ * reviewed definition in `assessment.ts` before its project can record a pass.
+ */
 export const CAPSTONES: readonly Capstone[] = [
-  { id: 'C01', title: { en: 'Pension eligibility and vesting engine', es: 'Motor de elegibilidad y consolidación de pensión' }, domain: 'pensions', required: true, baseline: ['85'] },
-  { id: 'C02', title: { en: 'Actuarial equivalence library', es: 'Biblioteca de equivalencia actuarial' }, domain: 'pensions', required: true, baseline: [] },
-  { id: 'C03', title: { en: 'Participant data validation and reconciliation', es: 'Validación y conciliación de datos de participantes' }, domain: 'pensions', required: true, baseline: [] },
-  { id: 'C04', title: { en: 'DB pension valuation engine', es: 'Motor de valoración de pensión de beneficio definido' }, domain: 'pensions', required: true, baseline: [] },
-  { id: 'C05', title: { en: 'Configurable business-rule engine', es: 'Motor configurable de reglas de negocio' }, domain: 'pensions', required: true, baseline: [] },
-  { id: 'C06', title: { en: 'Complete offline actuarial SPA', es: 'Aplicación actuarial sin conexión' }, domain: 'pensions', required: true, baseline: [] },
-  { id: 'D01', title: { en: 'Claims and reserve pipeline', es: 'Flujo de siniestros y reservas' }, domain: 'insurance', required: false, baseline: [] },
-  { id: 'D02', title: { en: 'Bond cash-flow and duration engine', es: 'Motor de flujos de bonos y duración' }, domain: 'finance', required: false, baseline: [] },
-  { id: 'D03', title: { en: 'Double-entry ledger balancing', es: 'Cuadre de libro diario por partida doble' }, domain: 'accounting', required: false, baseline: [] },
-  { id: 'D04', title: { en: 'Seeded simulation and regression', es: 'Simulación con semilla y regresión' }, domain: 'statistics', required: false, baseline: [] },
-  { id: 'D05', title: { en: 'Relational integrity engine', es: 'Motor de integridad relacional' }, domain: 'databases', required: false, baseline: [] },
-  { id: 'D06', title: { en: 'Dimensional mechanics and thermodynamics', es: 'Mecánica dimensional y termodinámica' }, domain: 'physics', required: false, baseline: [] },
+  { id: 'C01', title: { en: 'Pension eligibility and vesting engine', es: 'Motor de elegibilidad y consolidación de pensión' }, domain: 'pensions', required: true, baseline: ['85'], prerequisites: ['M13', 'M14'] },
+  { id: 'C02', title: { en: 'Actuarial equivalence library', es: 'Biblioteca de equivalencia actuarial' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C01'] },
+  { id: 'C03', title: { en: 'Participant data validation and reconciliation', es: 'Validación y conciliación de datos de participantes' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C02'] },
+  { id: 'C04', title: { en: 'DB pension valuation engine', es: 'Motor de valoración de pensión de beneficio definido' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C03'] },
+  { id: 'C05', title: { en: 'Configurable business-rule engine', es: 'Motor configurable de reglas de negocio' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C04'] },
+  { id: 'C06', title: { en: 'Complete offline actuarial SPA', es: 'Aplicación actuarial sin conexión' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C05'] },
+  { id: 'D01', title: { en: 'Claims and reserve pipeline', es: 'Flujo de siniestros y reservas' }, domain: 'insurance', required: false, baseline: [], prerequisites: ['M13', 'M14'] },
+  { id: 'D02', title: { en: 'Bond cash-flow and duration engine', es: 'Motor de flujos de bonos y duración' }, domain: 'finance', required: false, baseline: [], prerequisites: ['M13', 'M14'] },
+  { id: 'D03', title: { en: 'Double-entry ledger balancing', es: 'Cuadre de libro diario por partida doble' }, domain: 'accounting', required: false, baseline: [], prerequisites: ['M13', 'M14'] },
+  { id: 'D04', title: { en: 'Seeded simulation and regression', es: 'Simulación con semilla y regresión' }, domain: 'statistics', required: false, baseline: [], prerequisites: ['M13', 'M14'] },
+  { id: 'D05', title: { en: 'Relational integrity engine', es: 'Motor de integridad relacional' }, domain: 'databases', required: false, baseline: [], prerequisites: ['M13', 'M14'] },
+  { id: 'D06', title: { en: 'Dimensional mechanics and thermodynamics', es: 'Mecánica dimensional y termodinámica' }, domain: 'physics', required: false, baseline: [], prerequisites: ['M13', 'M14'] },
 ];
+
+/** Maximum length of the written evidence stored with a capstone pass. */
+export const CAPSTONE_EVIDENCE_MAX = 2000;
+
+/** Ids of the lessons in one module that have a written body. */
+export function authoredLessons(module: CourseModule): readonly string[] {
+  return module.lessons.filter((lesson) => lesson.authored).map((lesson) => lesson.id);
+}
 
 export const COURSE_REVISION = '2026.1';

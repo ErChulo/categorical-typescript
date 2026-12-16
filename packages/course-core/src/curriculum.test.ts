@@ -57,6 +57,28 @@ describe('curriculum data', () => {
     expect(CAPSTONES.filter((item) => item.required)).toHaveLength(6);
   });
 
+  it('opens the pilot capstone after M13 and M14 and leaves every capstone review-pending', () => {
+    const c01 = CAPSTONES.find((capstone) => capstone.id === 'C01');
+    expect(c01?.prerequisites).toEqual(['M13', 'M14']);
+    const required = CAPSTONES.filter((capstone) => capstone.required);
+    expect(required.map((capstone) => capstone.id)).toEqual([
+      'C01',
+      'C02',
+      'C03',
+      'C04',
+      'C05',
+      'C06',
+    ]);
+    expect(required.slice(1).map((capstone) => capstone.prerequisites)).toEqual([
+      ['C01'],
+      ['C02'],
+      ['C03'],
+      ['C04'],
+      ['C05'],
+    ]);
+    expect(CAPSTONES.every((capstone) => !('status' in capstone))).toBe(true);
+  });
+
   it('pins a course revision', () => {
     expect(COURSE_REVISION).toMatch(/^\d{4}\.\d+$/);
   });

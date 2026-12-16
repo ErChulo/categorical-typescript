@@ -6,8 +6,10 @@
  * migrates on read: every module gains an empty `attempts` list and nothing else changes.
  *
  * Schema version 3 adds course runs with their seeds, chapter cycles, run attempts with their
- * assignment snapshots, and capstone passes (AMD-012, AMD-013). A version 1 or version 2 file
- * migrates on read with empty run records, so older progress still loads.
+ * assignment snapshots, and capstone passes (AMD-012, AMD-013). Schema version 4 adds capstone
+ * attempt history and nullable capstone passes; a version 1, 2 or 3 file migrates on read, so
+ * older progress still loads. A legacy capstone pass migrates with no attempts and is then
+ * rejected by the capstone gate, so a forged old pass never becomes a valid pass.
  */
 
 import { z } from 'zod';
@@ -24,9 +26,10 @@ import {
   MAX_CYCLES,
   MAX_RUN_ATTEMPTS,
 } from './courseRun.ts';
-import { CAPSTONE_EVIDENCE_MAX } from './completion.ts';
-import { PROGRESS_SCHEMA_VERSION, type ProgressRecord } from './progress.ts';
+import { CAPSTONE_EVIDENCE_MAX } from './curriculum.ts';
+import type { ProgressRecord } from './progress.ts';
 
+export const PROGRESS_SCHEMA_VERSION = 4;
 export const MAX_IMPORT_BYTES = 1_000_000;
 /** The engine allows three attempts, so a record with a fourth is not a record this app writes. */
 export const MAX_ATTEMPTS_PER_MODULE = MAX_ATTEMPTS;
@@ -72,8 +75,9 @@ const moduleProgressSchema = z
 
 const capstoneProgressSchema = z
   .object({
-    passedAt: z.string().min(1).max(40),
-    evidence: z.string().min(1).max(CAPSTONE_EVIDENCE_MAX),
+    passedAt: z.string().min(1).max(40).nullable(),
+    evidence: z.string().max(CAPSTONE_EVIDENCE_MAX),
+    attempts: z.array(attemptSchema).max(MAX_ATTEMPTS_PER_MODULE),
   })
   .strict();
 
@@ -105,6 +109,33 @@ const versionTwoRecordSchema = z
     language: z.enum(['en', 'es']),
     theme: z.enum(['dark', 'light']),
     modules: z.record(z.string().min(1).max(16), moduleProgressSchema),
+    createdAt: z.string().min(1).max(40),
+    updatedAt: z.string().min(1).max(40),
+  })
+  .strict();
+
+const versionThreeCapstoneProgressSchema = z
+  .object({
+    passedAt: z.string().min(1).max(40),
+    evidence: z.string().min(1).max(CAPSTONE_EVIDENCE_MAX),
+  })
+  .strict();
+
+const versionThreeRecordSchema = z
+  .object({
+    schemaVersion: z.literal(3),
+    courseRevision: z.string().min(1).max(32),
+    language: z.enum(['en', 'es']),
+    theme: z.enum(['dark', 'light']),
+    modules: z.record(z.string().min(1).max(16), moduleProgressSchema),
+    activeRunId: z.string().min(1).max(32).nullable(),
+    runs: z.array(courseRunSchema).max(MAX_RUNS),
+    chapterCycles: z.array(chapterCycleSchema).max(MAX_CYCLES),
+    runAttempts: z.array(runAttemptSchema).max(MAX_RUN_ATTEMPTS),
+    capstones: z.record(
+      z.string().regex(/^[A-Z]\d{2}$/),
+      versionThreeCapstoneProgressSchema,
+    ),
     createdAt: z.string().min(1).max(40),
     updatedAt: z.string().min(1).max(40),
   })
@@ -195,6 +226,23 @@ export function parseProgressText(text: string): ParseResult {
         ...parsed.data,
         schemaVersion: PROGRESS_SCHEMA_VERSION,
         ...emptyRunRecord(),
+      },
+    };
+  }
+
+  if (version === 3) {
+    const parsed = versionThreeRecordSchema.safeParse(raw);
+    if (!parsed.success) return rejected(parsed.error);
+    const capstones: Record<string, ProgressRecord['capstones'][string]> = {};
+    for (const [capstoneId, entry] of Object.entries(parsed.data.capstones)) {
+      capstones[capstoneId] = { passedAt: entry.passedAt, evidence: entry.evidence, attempts: [] };
+    }
+    return {
+      ok: true,
+      record: {
+        ...parsed.data,
+        schemaVersion: PROGRESS_SCHEMA_VERSION,
+        capstones,
       },
     };
   }

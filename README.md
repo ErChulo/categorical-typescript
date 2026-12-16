@@ -3,16 +3,17 @@
 *From Natural Language to Executable Code through Category Theory*
 *Del lenguaje natural al código ejecutable mediante la teoría de categorías*
 
-A bilingual (English / Spanish) static web application. It teaches TypeScript, functional
-programming, type theory and applied category theory. The learner starts at the terminal and
-finishes with a working actuarial software project.
+A bilingual (English / Spanish) static web application for learning TypeScript, functional
+programming, type theory and applied category theory. The full path is designed to start at the
+terminal and finish with a working actuarial software project. This build is an early slice; see
+Status for what exists today.
 
 ## Status
 
 **P0 to P2.** This repository holds the baseline documents, the application shell with bilingual
 routing and persistence, the curriculum graph, and lesson content as versioned JSON. Course content
-for every module is not written yet. Modules 01, 02, 03, 04, 08, 09, 10, 11, 12, 13 and 14 are authored chapters; they are
-vertical slices, not a finished course.
+for every module is not written yet. Some modules have authored draft chapters; they are
+vertical slices, not a finished course. `docs/CURRENT-STATE.md` gives the current counts.
 
 Fourteen mandatory owner amendments are now part of the plan, AMD-001 to AMD-014. The first ten
 are gates G21 to G30; AMD-011 to AMD-014 add gates G31 to G34. See `docs/amendments/` and
@@ -88,14 +89,42 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
   14 can pass their module when the required written lessons are complete. M13 starts the reviewed
   pilot with no module prerequisite because M01 to M12 have no reviewed assessment; M14 still
   requires M13 to pass. Each reviewed part earns 20 points only when both exact answers are
-  correct; the rubric is a self-check guide and adds no points. Draft assessments record practice
+  correct; the rubric is a self-check guide and adds no points.   Draft assessments record practice
   attempts only and cannot unlock a module (R-J14). Reference answers appear only after a pass or
-  three attempts. Progress import rejects forged or inconsistent records: it checks the course
-  revision, module and lesson ids, attempt scores and statuses, pass evidence, prerequisites,
-  capstones and run records. Certificates are not built in this revision. Fresh learner progress
-  reaches the M13 pilot from the dashboard start card; after an M13 pass, the dashboard next card
-  continues to M14. The TypeScript laboratory and the five later workbench stages do not exist yet.
-- Module 01 has two authored lessons (1.1 and 1.2), module 02 has lessons 2.1 and 2.2, module 03 has lessons 3.1 to 3.3, module 08 has lesson 8.1, module 09 has lessons 9.1 and 9.2, module 10 has lessons 10.1 and 10.2, module 11 has lessons 11.1 and 11.2, module 12 has lessons 12.1 and 12.2, and module 13 has lessons 13.1 and 13.2, and module 14 has lessons 14.1 and 14.2. The other lessons are listed and marked as not authored. Later content stays on hold (OI-014) because AMD-002 needs a source record before the text.
+  three attempts. Progress import, storage load, fallback mirror reads and saves reject forged or
+  inconsistent records with the same strict shape and semantic validation: course revision,
+  module and lesson ids, attempt scores and statuses, reviewed pass evidence, prerequisites,
+  capstone attempt history and passes, and run records. The gated core mutations (`addAttempt`,
+  `addCapstoneAttempt`, `markLessonComplete`, `markModulePassed`, `addRun`, `addChapterCycle`,
+  `addRunAttempt`, `replaceRun` and `markCapstonePassed`) enforce the same preconditions and
+  shape-and-semantic validation before writing progress. Reference answers and preview routes require a record that passes the
+  same validation and the gate conditions. This
+  is a local-first static build that bundles answers and runs all checks in the browser: it stops
+  casual tampering and invalid states, but it cannot prevent a user who controls the client from
+  reading bundled answers or building a fully consistent forged record. No backend or
+  tamper-proof guarantee is claimed. Certificates are not built in this revision. Fresh learner progress
+  reaches the M13 pilot from the dashboard start card. The dashboard next card links to the next
+  incomplete written lesson, or to the assessment when all written lessons are done in a reviewed
+  module. It skips empty modules such as M15 after M14 passes, and shows a clear state when no
+  written module remains. Capstone workspaces exist at `/:lang/capstone/:capstoneId`. C01 opens
+  after M13 and M14 pass; C02 to C06 chain after C01, and the optional projects share the pilot
+  prerequisite. The workspace stores TypeScript source and evidence notes in the existing code
+  draft store (reload and export preserve them), leaves Run disabled because there is no browser
+  TypeScript compiler or execution sandbox (ADR 0014, OI-006, OI-035), and submits only through
+  `ProgressProvider.submitCapstone`, which calls `markCapstonePassed` and the one shared
+  `capstoneGateProblems` gate without duplicating prerequisite checks. The provider submits
+  evidence only and does not call `addCapstoneAttempt`; no screen path records a capstone attempt
+  yet. Progress schema 4 stores
+  capstone attempt history and pass evidence; a pass requires a reviewed capstone assessment
+  definition, a stored passing capstone attempt for that capstone, passed prerequisites, a pass
+  date not before the record, the prerequisite passes or the attempt, and non-blank evidence
+  within the raw 2000-character limit (whitespace padding cannot bypass it). All 12 capstones
+  remain unreviewed because the app registers no capstone assessment (`CAPSTONE_ASSESSMENTS` is
+  empty) and no brief exists, so a submission is refused with `Capstone C01 has no reviewed
+  capstone assessment.` and no capstone pass can be recorded yet; course completion and
+  certificates remain unreachable (OI-041). The TypeScript laboratory and
+  the five later workbench stages do not exist yet.
+- The lesson files under `apps/web/src/content/lessons/` are the source of truth for authored lessons, and `packages/course-core/src/curriculum.ts` marks each lesson as authored or not. The other lessons are listed and marked as not authored. `docs/CURRENT-STATE.md` gives the current counts. Later content stays on hold (OI-014) because AMD-002 needs a source record before the text.
 - A labelled preview at `/:lang/preview/:lessonId` opens one authored lesson only when its module is unlocked, and stores no progress. A locked lesson shows a locked message instead of lesson content, and locked module cards do not link to the preview.
 - The lessons are pending drafts. `docs/CURRENT-STATE.md` gives the lesson, reference, source and concept counts. The provenance pipeline exists: `npm run validate:provenance` runs before every build, the monitor job re-checks the snapshots, and the Sources panel lists each reference in both languages.
 - All domain content is fictional. This is an educational product, not a certified actuarial system.

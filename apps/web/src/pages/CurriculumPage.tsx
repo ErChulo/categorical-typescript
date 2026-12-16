@@ -10,6 +10,7 @@ import {
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
+import { CapstoneList } from '../components/CapstoneList.tsx';
 
 const PHASES: readonly PhaseId[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
@@ -82,6 +83,11 @@ export function CurriculumPage() {
           </section>
         );
       })}
+
+      <section className="phase">
+        <h2 className="phase-title">{t('curriculum.capstones')}</h2>
+        <CapstoneList />
+      </section>
     </div>
   );
 }

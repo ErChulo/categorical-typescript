@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CourseModule } from './curriculum.ts';
+import type { Capstone, CourseModule } from './curriculum.ts';
 import { BASELINE_IDS, validateCurriculum, type IssueCode } from './validation.ts';
 
 const baseModule = (id: string, baseline: readonly string[], prerequisites: string[]): CourseModule => ({
@@ -18,8 +18,19 @@ const fullBaseline = (): CourseModule[] => [
   baseModule('M02', BASELINE_IDS.slice(43), ['M01']),
 ];
 
+const baseCapstone = (id: string, prerequisites: readonly string[]): Capstone => ({
+  id,
+  title: { en: id, es: id },
+  domain: 'pensions',
+  required: true,
+  baseline: [],
+  prerequisites,
+});
+
 const codes = (modules: readonly CourseModule[]): IssueCode[] =>
   validateCurriculum(modules).map((issue) => issue.code);
+const capstoneCodes = (capstones: readonly Capstone[]): IssueCode[] =>
+  validateCurriculum(fullBaseline(), capstones).map((issue) => issue.code);
 
 describe('validateCurriculum', () => {
   it('accepts a valid graph', () => {
@@ -68,6 +79,24 @@ describe('validateCurriculum', () => {
       baseModule('M01', BASELINE_IDS.slice(43), []),
     ];
     expect(codes(modules)).toContain('DUPLICATE_ID');
+  });
+
+  it('accepts a capstone graph with module and capstone prerequisites', () => {
+    expect(
+      capstoneCodes([baseCapstone('C01', ['M01']), baseCapstone('C02', ['C01'])]),
+    ).toEqual([]);
+  });
+
+  it('rejects a missing, self or cyclic capstone prerequisite', () => {
+    expect(capstoneCodes([baseCapstone('C01', ['M99'])])).toContain(
+      'CAPSTONE_MISSING_PREREQUISITE',
+    );
+    expect(capstoneCodes([baseCapstone('C01', ['C01'])])).toContain(
+      'CAPSTONE_SELF_PREREQUISITE',
+    );
+    expect(
+      capstoneCodes([baseCapstone('C01', ['C02']), baseCapstone('C02', ['C01'])]),
+    ).toContain('CAPSTONE_CYCLE');
   });
 
   it('knows all 85 baseline numbers', () => {

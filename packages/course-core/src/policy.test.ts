@@ -12,7 +12,7 @@ import {
   POINTS_PER_PART,
   gradeAttempt,
 } from './grading.ts';
-import { courseComplete, markCapstonePassed, requiredCapstones } from './completion.ts';
+import { courseComplete, requiredCapstones } from './completion.ts';
 import { createEmptyRecord, type ProgressRecord } from './progress.ts';
 import { eligibility, passingPolicy } from './policy.ts';
 
@@ -28,13 +28,13 @@ function passModules(record: ProgressRecord): ProgressRecord {
 }
 
 function passAllCapstones(record: ProgressRecord): ProgressRecord {
-  let current = record;
-  for (const capstone of requiredCapstones()) {
-    const result = markCapstonePassed(current, capstone, 'Reviewed against the criteria.', NOW);
-    if (!result.ok) throw new Error(result.error);
-    current = result.record;
-  }
-  return current;
+  const capstones = Object.fromEntries(
+    requiredCapstones().map((capstone) => [
+      capstone.id,
+      { passedAt: NOW, evidence: 'Reviewed against the criteria.', attempts: [] },
+    ]),
+  );
+  return { ...record, capstones };
 }
 
 describe('passing policy', () => {
@@ -162,7 +162,7 @@ describe('eligibility checklist', () => {
   it('marks an existing capstone pass without evidence as outstanding verification', () => {
     const record: ProgressRecord = {
       ...EMPTY,
-      capstones: { C01: { passedAt: NOW, evidence: '   ' } },
+      capstones: { C01: { passedAt: NOW, evidence: '   ', attempts: [] } },
     };
     expect(eligibility(record).items.find((item) => item.id === 'verification')?.outstanding).toEqual([
       'C01',

@@ -2,6 +2,8 @@ export * from './content.ts';
 export * from './code.ts';
 export * from './completion.ts';
 export * from './assessment.ts';
+export * from './attemptValidation.ts';
+export * from './capstone.ts';
 export * from './concepts.ts';
 export * from './composition.ts';
 export * from './compiler.ts';

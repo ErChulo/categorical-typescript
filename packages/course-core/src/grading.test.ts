@@ -16,10 +16,19 @@ import {
   type PartScore,
   type Variant,
 } from './grading.ts';
+import { COURSE_MODULES } from './curriculum.ts';
 import { addAttempt, createEmptyRecord } from './progress.ts';
 import { MAX_IMPORT_BYTES } from './schema.ts';
 
 const AT = '2026-12-10T10:00:00.000Z';
+const PROGRESS_CONTEXT = {
+  modules: COURSE_MODULES,
+  assessments: [],
+  capstones: [],
+  capstoneAssessments: [],
+  courseRevision: 'rev-1',
+  bankItemIds: [],
+} as const;
 
 const parts = (points: readonly number[], evidence = 'Answer with a derivation.'): PartScore[] =>
   points.map((value, index) => ({ part: `p${index + 1}`, points: value, evidence }));
@@ -148,13 +157,15 @@ describe('gradeAttempt', () => {
     );
   });
 
-  it('keeps three full attempts inside the record limit', () => {
+  it('keeps three full-evidence attempts inside the record limit', () => {
     const attempt = grade({
-      scores: parts([20, 20, 20, 20, 20], 'x'.repeat(MAX_EVIDENCE_LENGTH)),
+      scores: parts([10, 10, 10, 10, 10], 'x'.repeat(MAX_EVIDENCE_LENGTH)),
     });
     let record = createEmptyRecord('rev-1', AT);
     for (const variant of VARIANTS) {
-      record = addAttempt(record, 'M01', { ...attempt, variant }, AT);
+      const added = addAttempt(record, 'M01', { ...attempt, variant }, AT, PROGRESS_CONTEXT);
+      if (!added.ok) throw new Error(added.error);
+      record = added.record;
     }
     expect(JSON.stringify(record).length).toBeLessThan(MAX_IMPORT_BYTES);
   });

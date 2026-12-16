@@ -23,13 +23,16 @@ terminal and ends with a working actuarial software project.
 
 Success: the learner completes the modules, passes the module assessments (90/100, no critical
 error) and builds the capstone projects. Nothing reaches PASSED without assessment evidence.
+This is the product goal. The current build is an early slice; Capabilities and Constraints lists
+what exists today.
 
 ## Positioning
 
 A single bilingual path that ties type-level thinking and category theory to pension and insurance
-code, with every claim traced to an official source. The neighbour products either teach category
-theory with no domain, or teach the domain with untyped code. This one refuses both, and it keeps
-the learner's data local: no account, no LLM, no telemetry, works offline.
+code, with citations tied to versioned source records and local snapshots. The neighbour products
+either teach category theory with no domain, or teach the domain with untyped code. This one
+refuses both, and it keeps the learner's data local: no account, no LLM, no telemetry, works
+offline.
 
 ## Operating Context
 
@@ -41,8 +44,8 @@ the learner's data local: no account, no LLM, no telemetry, works offline.
 - Modules unlock in a prerequisite chain. Lessons can be marked complete before an assessment
   runs; a module cannot pass without a graded attempt.
 - The course is self-study. No instructor sets the pace and no group reports exist.
-- The owner specification is SPEC-v1. Three owner amendments (AMD-001, AMD-002, AMD-003) take
-  precedence over it where they conflict.
+- The owner specification is SPEC-v1. Owner amendments AMD-001 to AMD-014 take precedence over
+  it where they conflict.
 
 ## Capabilities and Constraints
 
@@ -50,23 +53,56 @@ the learner's data local: no account, no LLM, no telemetry, works offline.
   domain projects.
 - Seven approved application domains only: defined-benefit pensions, insurance, finance,
   accounting, statistical analysis, database theory, physics.
-- English and Spanish carry equal meaning in content, navigation and settings.
+- English and Spanish are required to carry equal meaning in content, navigation and settings.
+  The shell, settings and authored lessons are bilingual; full content parity awaits the remaining
+  modules.
 - All domain data is synthetic and all business rules are fictional and labelled. The product is
   not a certified actuarial system and must not claim to be.
 - No backend, no LLM, no API key, no provider SDK, no telemetry, no runtime CDN.
 - Lesson bodies are versioned JSON in a strict schema, checked at build time and at app start.
-- TypeScript is pinned to an exact version. A version manifest, a feature inventory and an upgrade
-  procedure are required (G21) and not built yet.
+- TypeScript is pinned to 7.0.2. A version manifest, feature inventory, bilingual version panel,
+  version consistency check and documented upgrade procedure exist (AMD-001, gate G21). The
+  browser compiler and per-exercise version overrides are not built (OI-006, OI-035).
 - Content must be source-grounded (G22) and each exercise classified (G23). The provenance
-  pipeline exists, so lesson 1.3 and later content stay on hold (OI-014) until each claim has a
-  source record.
-- Published content: module 01 lessons 1.1 and 1.2, module 02 lessons 2.1 and 2.2, module 03 lessons
-  3.1 to 3.3, and module 08 lesson 8.1. The assessment screen stores practice
-  attempts but cannot unlock a module while the items are drafts. The workbench stores a
-  requirement and annotations. No TypeScript laboratory, execution sandbox, diagram editor or
-  typed requirements model.
+  pipeline exists with versioned source records, local snapshots and lesson references. Later
+  unpublished content stays on hold (OI-014) until each claim has a source record.
+- Authored content: 22 draft lessons across modules 01, 02, 03, 04, 08, 09, 10, 11, 12, 13 and 14.
+  All authored lessons are pending drafts, not published. Modules 13 and 14 have the only
+  reviewed assessments and module pass gates. M13 is the pilot entry with no module prerequisite;
+  M14 requires M13 passed. Each reviewed module also requires its authored lessons complete.
+  Draft assessments record practice attempts only and cannot unlock a module (R-J14). Reference
+  answers appear only after a pass or three attempts. No human review or Spanish certification
+  is claimed. The workbench stores a requirement and annotations. No TypeScript laboratory,
+  execution sandbox, diagram editor or typed requirements model exists yet.
+- A capstone workspace is reachable at `/:lang/capstone/:capstoneId`. The pilot entry C01 opens
+  after the reviewed pilot modules M13 and M14 pass; the five later required capstones chain
+  after C01, and the optional domain projects open after the same reviewed pilot modules. The
+  workspace stores TypeScript source and evidence notes as drafts in the existing code store, so
+  reload and export preserve them. Every capstone is unreviewed: the app registers no capstone
+  assessment (`CAPSTONE_ASSESSMENTS` is empty), and no project brief or acceptance criteria is
+  authored. Capstones use the same reviewed-assessment and attempt-history model as modules:
+  progress schema 4 stores a capstone attempt history and pass evidence, and one shared core gate
+  (`capstoneGateProblems`) is read by the pass transition, import validation and storage. A pass
+  requires a reviewed `CapstoneAssessmentDefinition`, a stored passing capstone attempt for that
+  capstone, passed prerequisites, a pass date not before the record, the prerequisite passes or
+  the passing attempt, and non-blank evidence within the raw 2000-character schema limit;
+  whitespace padding cannot bypass the limit, and copied module attempts or wrong part sets fail.
+  `ProgressProvider.submitCapstone` calls `markCapstonePassed` and does not duplicate the
+  prerequisite check. It submits evidence only and does not record an attempt; no screen path
+  calls `addCapstoneAttempt` yet. TypeScript cannot run in the browser build (OI-006, OI-035), so Run is
+  disabled. A submit attempt shows the blocker (`Capstone C01 has no reviewed capstone
+  assessment.`) and records no pass; course completion cannot be reached in the app yet (OI-041).
+  Certificates are not built.
 - Progress storage is IndexedDB, with a `localStorage` fallback and memory as the last resort
-  (ADR 0006).
+  (ADR 0006). The gated core mutations (attempts, lessons, module passes, runs, cycles, run
+  attempts, archives and capstone attempts and passes), import, export/import round trips,
+  storage load and save, fallback mirror reads, preview gating and reference-answer unlock share
+  strict shape and semantic validation and reject forged or inconsistent records. Progress
+  schema 4 migrates version 3 capstone passes with an empty attempt list, which the shared gate
+  rejects, and migrates versions 1 and 2 to empty capstones. The static client bundles answers and runs every check
+  in the browser: it stops invalid states and casual tampering, but it cannot stop a user who
+  controls the client from reading bundled answers or building a fully consistent forged record.
+  No backend or tamper-proof guarantee is claimed.
 - No gate passes in full; `docs/ACCEPTANCE-GATES.md` gives each subgate.
 
 ## Brand Commitments
@@ -95,6 +131,10 @@ current counts.
    as law or as a certified calculation.
 4. The product works offline, keeps data local, and never hides a failure behind a blank screen.
 5. Bilingual parity is a requirement of the content model, not a translation pass at the end.
+6. Progress is earned. Reviewed assessment evidence, complete authored lessons and passed
+   prerequisites gate a module pass. Reference answers and previews stay locked until their
+   conditions hold. Local checks reject forged or inconsistent records, and the product states
+   their client-side limits plainly.
 
 ## Accessibility & Inclusion
 

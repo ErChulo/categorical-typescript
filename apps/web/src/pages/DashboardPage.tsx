@@ -1,24 +1,26 @@
 import { Link } from 'react-router-dom';
 import {
-  CAPSTONES,
   COURSE_MODULES,
   PILOT_ENTRY_MODULE_ID,
   courseProgress,
-  deriveModuleStatus,
+  nextModuleStep,
 } from '@ct/course-core';
+import { ASSESSMENTS } from '../content/index.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
 import { PassingPolicy } from '../components/PassingPolicy.tsx';
+import { CapstoneList } from '../components/CapstoneList.tsx';
+
+const REVIEWED_MODULE_IDS: readonly string[] = [...ASSESSMENTS.values()]
+  .filter((assessment) => assessment.status === 'reviewed')
+  .map((assessment) => assessment.moduleId);
 
 export function DashboardPage() {
   const { t, lang, pick } = useI18n();
   const { record } = useProgress();
   const progress = courseProgress(record, COURSE_MODULES);
-  const next = COURSE_MODULES.filter((module) => {
-    const state = deriveModuleStatus(record, module, COURSE_MODULES);
-    return state === 'IN_PROGRESS' || state === 'AVAILABLE';
-  }).at(-1);
+  const next = nextModuleStep(record, COURSE_MODULES, REVIEWED_MODULE_IDS);
 
   return (
     <div className="stack">
@@ -40,22 +42,46 @@ export function DashboardPage() {
 
       <PassingPolicy record={record} />
 
-      {next !== undefined && (
+      {next !== null ? (
         <section>
           <h2>
-            {progress.passed === 0 && next.id === PILOT_ENTRY_MODULE_ID
+            {progress.passed === 0 &&
+            next.module.id === PILOT_ENTRY_MODULE_ID &&
+            next.state === 'AVAILABLE'
               ? t('dash.startPilot')
               : t('dash.continue')}
           </h2>
           <div className="row-gap">
             <h3 className="module-title" style={{ margin: 0 }}>
-              <span className="mono muted">{next.id}</span> {pick(next.title)}
+              <span className="mono muted">{next.module.id}</span> {pick(next.module.title)}
             </h3>
-            <StatusBadge state={deriveModuleStatus(record, next, COURSE_MODULES)} />
+            <StatusBadge state={next.state} />
           </div>
-          <p>{pick(next.summary)}</p>
-          <Link className="button" to={`/${lang}/chapter/${next.id}`}>
-            {next.id} →
+          <p>{pick(next.module.summary)}</p>
+          <p className="small muted">
+            {next.lessonId === null
+              ? t('dash.assessmentNext')
+              : t('dash.lessonNext', { lesson: next.lessonId })}
+          </p>
+          <Link
+            className="button"
+            to={
+              next.lessonId === null
+                ? `/${lang}/assessment/${next.module.id}`
+                : `/${lang}/chapter/${next.module.id}#lesson-${next.lessonId}`
+            }
+          >
+            {next.lessonId === null
+              ? t('dash.openAssessment', { module: next.module.id })
+              : `${next.lessonId} →`}
+          </Link>
+        </section>
+      ) : (
+        <section>
+          <h2>{t('dash.noWrittenTitle')}</h2>
+          <p>{t('dash.noWrittenBody')}</p>
+          <Link className="button button-ghost" to={`/${lang}/curriculum`}>
+            {t('dash.openCurriculum')}
           </Link>
         </section>
       )}
@@ -63,16 +89,7 @@ export function DashboardPage() {
       <section>
         <h2>{t('dash.capstones')}</h2>
         <p className="muted">{t('dash.capstonesBody')}</p>
-        <ul className="plain-list">
-          {CAPSTONES.map((capstone) => (
-            <li key={capstone.id}>
-              <span className="mono muted">{capstone.id}</span> {pick(capstone.title)}
-              {capstone.required ? (
-                <span className="tag">{lang === 'es' ? 'obligatorio' : 'required'}</span>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+        <CapstoneList />
       </section>
     </div>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import {
   COURSE_MODULES,
   PHASE_TITLES,
@@ -16,6 +16,7 @@ import { StatusBadge } from '../components/StatusBadge.tsx';
 
 export function ChapterPage() {
   const { moduleId } = useParams();
+  const location = useLocation();
   const { t, lang, pick } = useI18n();
   const { record, markLesson } = useProgress();
   const [keptOpen, setKeptOpen] = useState<ReadonlySet<string>>(new Set());
@@ -53,6 +54,24 @@ export function ChapterPage() {
       window.cancelAnimationFrame(frame);
     };
   }, [moduleId]);
+
+  // A dashboard or shared link names a lesson in the hash; open and show it after render.
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (!id.startsWith('lesson-')) return;
+    const target = document.getElementById(id);
+    if (!(target instanceof HTMLDetailsElement)) return;
+    const lessonId = id.slice('lesson-'.length);
+    setKeptOpen((previous) => {
+      if (previous.has(lessonId)) return previous;
+      const next = new Set(previous);
+      next.add(lessonId);
+      return next;
+    });
+    setActiveLesson(lessonId);
+    target.open = true;
+    target.scrollIntoView({ block: 'start' });
+  }, [location.hash, moduleId]);
 
   const module = COURSE_MODULES.find((item) => item.id === moduleId);
 

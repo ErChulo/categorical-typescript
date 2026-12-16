@@ -4,14 +4,22 @@ import {
   COURSE_REVISION,
   PROGRESS_SCHEMA_VERSION,
   addAttempt,
+  addCapstoneAttempt,
   createEmptyRecord,
   gradeAttempt,
+  gradeReviewedAssessment,
+  markCapstonePassed,
   withLanguage,
+  type Attempt,
+  type CapstoneAssessmentDefinition,
+  type ProgressImportContext,
   type ProgressRecord,
 } from '@ct/course-core';
+import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import {
   STORAGE_KEY,
   createProgressStore,
+  readProgressMirror,
   type StorageEnvironment,
 } from './progressStore.ts';
 import { OPEN_TIMEOUT_MS, PROGRESS_STORE } from './idb.ts';
@@ -21,6 +29,24 @@ const NOW = '2026-12-10T09:00:00.000Z';
 
 const record = (language: 'en' | 'es' = 'en'): ProgressRecord =>
   createEmptyRecord(COURSE_REVISION, NOW, language);
+
+function withAttempt(current: ProgressRecord, moduleId: string, attempt: Attempt): ProgressRecord {
+  const added = addAttempt(current, moduleId, attempt, NOW, PROGRESS_VALIDATION_CONTEXT);
+  if (!added.ok) throw new Error(added.error);
+  return added.record;
+}
+
+/** A hand-edited record with a pass stamp but no stored assessment evidence. */
+const forgedPass = (): ProgressRecord => ({
+  ...record(),
+  modules: {
+    M13: {
+      lessonsCompleted: ['M13.L1', 'M13.L2'],
+      passedAt: NOW,
+      attempts: [],
+    },
+  },
+});
 
 function fakeLocal(initial: Record<string, string> = {}): {
   storage: Storage;
@@ -116,7 +142,7 @@ describe('progress storage', () => {
       criticalErrors: [],
     });
     if (!graded.ok) throw new Error(graded.error);
-    const saved = addAttempt(record(), 'M01', graded.attempt, NOW);
+    const saved = withAttempt(record(), 'M01', graded.attempt);
     const environment: StorageEnvironment = { idbFactory: fakeIndexedDb().factory, local: null };
 
     await createProgressStore(environment).save(saved);
@@ -124,6 +150,92 @@ describe('progress storage', () => {
 
     expect(loaded.record?.modules['M01']?.attempts).toHaveLength(1);
     expect(loaded.record?.modules['M01']?.attempts[0]?.score).toBe(90);
+  });
+
+  it('round-trips a reviewed capstone attempt and pass through IndexedDB and localStorage', async () => {
+    const capstoneAssessment: CapstoneAssessmentDefinition = {
+      version: 1,
+      capstoneId: 'C01',
+      status: 'reviewed',
+      parts: [1, 2, 3, 4, 5].map((index) => ({
+        id: `cap-part-${index}`,
+        title: { en: `Capstone part ${index}`, es: `Parte ${index}` },
+        prompt: { en: 'Explain the design.', es: 'Explica el diseño.' },
+        rubric: [1, 2, 3, 4].map((criterion) => ({
+          id: `criterion-${criterion}`,
+          points: 5,
+          text: { en: 'Criterion', es: 'Criterio' },
+        })),
+        checks: [
+          {
+            id: `cap-check-${index}`,
+            prompt: { en: 'State the result.', es: 'Indica el resultado.' },
+            answers: ['yes'],
+          },
+        ],
+      })),
+    };
+    const context: ProgressImportContext = {
+      ...PROGRESS_VALIDATION_CONTEXT,
+      capstones: PROGRESS_VALIDATION_CONTEXT.capstones.map((item) =>
+        item.id === 'C01' ? { ...item, prerequisites: [] } : item,
+      ),
+      capstoneAssessments: [capstoneAssessment],
+    };
+    const grade = gradeReviewedAssessment(
+      capstoneAssessment.parts,
+      Object.fromEntries(
+        capstoneAssessment.parts.map((part) => [part.checks[0]!.id, part.checks[0]!.answers[0] ?? '']),
+      ),
+    );
+    const graded = gradeAttempt({
+      assessmentId: 'C01',
+      at: NOW,
+      variant: 1,
+      hintsUsed: 0,
+      scores: capstoneAssessment.parts.map((part, index) => ({
+        part: part.id,
+        points: grade.scores[index]?.points ?? 0,
+        evidence: 'Capstone work shown.',
+      })),
+      criticalErrors: grade.criticalErrors,
+    });
+    if (!graded.ok) throw new Error(graded.error);
+    const pending = addCapstoneAttempt(record(), 'C01', graded.attempt, NOW, context);
+    if (!pending.ok) throw new Error(pending.error);
+    const passed = markCapstonePassed(
+      pending.record,
+      'C01',
+      'Stored capstone evidence.',
+      NOW,
+      context,
+    );
+    if (!passed.ok) throw new Error(passed.error);
+
+    const idb = fakeIndexedDb();
+    const environment: StorageEnvironment = { idbFactory: idb.factory, local: null };
+    const refused = await createProgressStore(environment, { context }).save(pending.record);
+    expect(refused.ok).toBe(false);
+    expect(refused.error ?? '').toContain(
+      'Capstone C01 has a passing capstone attempt but no pass record.',
+    );
+    expect((await createProgressStore(environment, { context }).load()).record).toBeNull();
+    const written = await createProgressStore(environment, { context }).save(passed.record);
+    expect(written).toEqual({ ok: true, kind: 'indexeddb' });
+    const loaded = await createProgressStore(environment, { context }).load();
+    expect(loaded.warning).toBeNull();
+    expect(loaded.record).toEqual(passed.record);
+    expect(loaded.record?.capstones['C01']?.attempts).toHaveLength(1);
+    expect(loaded.record?.capstones['C01']?.attempts[0]?.passed).toBe(true);
+    expect(loaded.record?.capstones['C01']?.evidence).toBe('Stored capstone evidence.');
+    expect((await createProgressStore(environment).save(passed.record)).ok).toBe(false);
+
+    const local = fakeLocal();
+    const localEnvironment: StorageEnvironment = { idbFactory: null, local: local.storage };
+    await createProgressStore(localEnvironment, { context }).save(passed.record);
+    const loadedLocal = await createProgressStore(localEnvironment, { context }).load();
+    expect(loadedLocal.record).toEqual(passed.record);
+    expect(local.data.get(STORAGE_KEY)).toContain('Stored capstone evidence.');
   });
 
   it('falls back to localStorage when IndexedDB is missing', async () => {
@@ -170,6 +282,86 @@ describe('progress storage', () => {
     expect(loaded.record).toBeNull();
     expect(loaded.warning).toContain('Stored progress was discarded.');
     expect(idb.entries(PROGRESS_STORE).get(STORAGE_KEY)).toBe('not json');
+  });
+
+  it('rejects a hand-edited stored pass without its assessment evidence', async () => {
+    const idb = fakeIndexedDb();
+    const text = JSON.stringify(forgedPass());
+    idb.entries(PROGRESS_STORE).set(STORAGE_KEY, text);
+
+    const loaded = await createProgressStore({ idbFactory: idb.factory, local: null }).load();
+    expect(loaded.record).toBeNull();
+    expect(loaded.warning).toContain('Stored progress was discarded.');
+    expect(loaded.warning).toContain('without a passing attempt');
+    expect(idb.entries(PROGRESS_STORE).get(STORAGE_KEY)).toBe(text);
+  });
+
+  it('rejects a hand-edited pass in the localStorage fallback', async () => {
+    const local = fakeLocal({ [STORAGE_KEY]: JSON.stringify(forgedPass()) });
+
+    const loaded = await createProgressStore({ idbFactory: null, local: local.storage }).load();
+    expect(loaded.record).toBeNull();
+    expect(loaded.warning).toContain('without a passing attempt');
+  });
+
+  it('falls back to a valid mirror when the IndexedDB record has a forged pass', async () => {
+    const idb = fakeIndexedDb();
+    idb.entries(PROGRESS_STORE).set(STORAGE_KEY, JSON.stringify(forgedPass()));
+    const local = fakeLocal({ [STORAGE_KEY]: JSON.stringify(record('es')) });
+
+    const loaded = await createProgressStore({
+      idbFactory: idb.factory,
+      local: local.storage,
+    }).load();
+
+    expect(loaded.record?.language).toBe('es');
+    expect(loaded.warning).toContain('The last saved copy was used.');
+    expect(loaded.warning).toContain('without a passing attempt');
+  });
+
+  it('refuses to save a hand-edited pass and keeps the stored copy', async () => {
+    const idb = fakeIndexedDb();
+    const store = createProgressStore({ idbFactory: idb.factory, local: null });
+    await store.save(record('es'));
+
+    const refused = await store.save(forgedPass());
+    expect(refused.ok).toBe(false);
+    expect(refused.error).toContain('Progress was not saved:');
+    expect(refused.error).toContain('without a passing attempt');
+
+    const loaded = await store.load();
+    expect(loaded.record?.language).toBe('es');
+    expect(loaded.record?.modules).toEqual({});
+  });
+
+  it('refuses to save a record that fails the shape check', async () => {
+    const idb = fakeIndexedDb();
+    const store = createProgressStore({ idbFactory: idb.factory, local: null });
+    await store.save(record('es'));
+    const badShape = { ...record(), language: 'fr', extra: true } as unknown as ProgressRecord;
+
+    const refused = await store.save(badShape);
+    expect(refused.ok).toBe(false);
+    expect(refused.error).toContain('Progress was not saved:');
+    expect((await store.load()).record?.language).toBe('es');
+  });
+
+  it('keeps a forged pass out of the preview mirror and accepts a valid mirror', () => {
+    const valid = fakeLocal({ [STORAGE_KEY]: JSON.stringify(record('es')) });
+    vi.stubGlobal('localStorage', valid.storage);
+    try {
+      expect(readProgressMirror()?.language).toBe('es');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+
+    const forged = fakeLocal({ [STORAGE_KEY]: JSON.stringify(forgedPass()) });
+    vi.stubGlobal('localStorage', forged.storage);
+    try {
+      expect(readProgressMirror()).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('falls back when the database open never answers', async () => {
@@ -250,7 +442,7 @@ describe('progress storage', () => {
       criticalErrors: [],
     });
     if (!graded.ok) throw new Error(graded.error);
-    const big = addAttempt(record(), 'M01', graded.attempt, NOW);
+    const big = withAttempt(record(), 'M01', graded.attempt);
 
     const store = createProgressStore({ idbFactory: idb.factory, local: small });
     const written = await store.save(big);
@@ -267,26 +459,29 @@ describe('progress storage', () => {
     const store = createProgressStore({ idbFactory: idb.factory, local: null });
     await store.save(record('es'));
 
-    // 43 modules with three full attempts each exceed 1 MB of evidence text.
-    let huge = record();
-    for (const moduleId of COURSE_MODULES.map((module) => module.id)) {
-      for (const variant of [1, 2, 3] as const) {
-        const graded = gradeAttempt({
-          assessmentId: moduleId,
-          at: NOW,
-          variant,
-          hintsUsed: 0,
-          scores: [0, 1, 2, 3, 4].map((index) => ({
-            part: `p${index}`,
-            points: 20,
-            evidence: 'x'.repeat(2000),
-          })),
-          criticalErrors: [],
+    // 43 modules with three full-evidence attempts each exceed 1 MB of evidence text.
+    const modules = Object.fromEntries(
+      COURSE_MODULES.map((module) => {
+        const attempts = ([1, 2, 3] as const).map((variant) => {
+          const graded = gradeAttempt({
+            assessmentId: module.id,
+            at: NOW,
+            variant,
+            hintsUsed: 0,
+            scores: [0, 1, 2, 3, 4].map((index) => ({
+              part: `p${index}`,
+              points: 20,
+              evidence: 'x'.repeat(2000),
+            })),
+            criticalErrors: [],
+          });
+          if (!graded.ok) throw new Error(graded.error);
+          return graded.attempt;
         });
-        if (!graded.ok) throw new Error(graded.error);
-        huge = addAttempt(huge, moduleId, graded.attempt, NOW);
-      }
-    }
+        return [module.id, { lessonsCompleted: [], passedAt: null, attempts }] as const;
+      }),
+    );
+    const huge: ProgressRecord = { ...record(), modules };
 
     const refused = await store.save(huge);
     expect(refused.ok).toBe(false);

@@ -273,7 +273,7 @@ export function validateRunState(state: {
     if (!parsed.success) problems.push(`Run ${run.id}: ${parsed.error.issues[0]?.message ?? 'invalid shape'}.`);
     if (runIds.has(run.id)) problems.push(`Run ${run.id} is listed twice.`);
     runIds.add(run.id);
-    if (run.archivedAt !== null && run.completedAt !== null && run.archivedAt < run.startedAt) {
+    if (run.archivedAt !== null && run.archivedAt < run.startedAt) {
       problems.push(`Run ${run.id} was archived before it started.`);
     }
   }

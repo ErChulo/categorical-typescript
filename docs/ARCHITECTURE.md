@@ -79,6 +79,25 @@ domain, source references, review state). The loader also checks the minimum ver
 3. A module with some lessons complete is `IN_PROGRESS`.
 4. Otherwise it is `AVAILABLE`.
 
+The pure read does not repeat the write checks: records enter the app only through validation on
+import, load, migration, fallback and mirror read, and `save` refuses an invalid record.
+`markModulePassed` takes the content context and enforces the same gate in core: reviewed
+assessment, matching passing attempt in stored history, complete authored lessons, passed
+prerequisites and full candidate validation. `addAttempt` and `markLessonComplete` also take the
+context and validate the candidate before writing; `addAttempt` allows a valid reviewed passing
+attempt to wait for the remaining lessons, and only `markModulePassed` writes a pass. The run,
+cycle, run-attempt and archive transitions, and `markCapstonePassed`, take the context and apply
+the same `validateImportedProgress` shape and semantic check. A capstone pass goes through the
+one shared `capstoneGateProblems` gate in `capstone.ts`: the context needs a reviewed
+`CapstoneAssessmentDefinition`, the capstone record needs a stored passing capstone attempt in
+its attempt history, every prerequisite module or capstone must be passed, the pass date must
+not be before the record, a prerequisite pass or the passing attempt, and evidence must be
+non-blank within the raw 2000-character schema limit. `addCapstoneAttempt` stores attempts only
+for a reviewed capstone assessment with passed prerequisites. `ProgressProvider.submitCapstone`
+calls `markCapstonePassed` without a second prerequisite check. The provider submits evidence
+only and does not call `addCapstoneAttempt`; no screen path records a capstone attempt yet. All 12 capstones are unreviewed
+because `CAPSTONE_ASSESSMENTS` is empty, so no capstone pass can be recorded yet.
+
 M13 is the reviewed pilot entry (`PILOT_ENTRY_MODULE_ID`): it has no module prerequisite because
 M01 to M12 have no reviewed assessment, while M14 still requires M13. Its lesson metadata has no
 M12 prerequisite; M13.L1 recalls M12.L2 as background, and the concept registry keeps
@@ -90,10 +109,19 @@ Progress never lowers a state. Progress is read from IndexedDB when the browser 
 adapter probes `localStorage` with a real write, falls back to `localStorage`, and then to memory
 with a visible warning. The first load copies a record left by the `localStorage` era into
 IndexedDB. The record loads before the first save, writes are serialized, and every write mirrors
-the JSON into the old key for the two readers that run before React. See ADR 0006.
+the JSON into the old key for the two readers that run before React. Every load path and `save`
+call `validateImportedProgress`, which checks the Zod shape and `progressImportProblems` with the
+real content context; a failing record is discarded with a warning, a fallback mirror is used
+only when it is valid, and a save that fails validation is refused without replacing the stored
+copy. `readProgressMirror` validates
+before the preview gate, so a hand-edited pass cannot unlock a preview. These checks run in the
+client: the static build bundles reference answers and cannot prove a record against a user who
+controls the browser. See ADR 0006.
 
-Schema 3 adds course runs, chapter cycles, run attempts with their assignment snapshots, and
-capstone passes (AMD-012, AMD-013). The import limit is 1,000,000 characters. The same text goes
+Schema 4 adds course runs, chapter cycles, run attempts with their assignment snapshots, and
+capstone attempt history and pass evidence (AMD-012, AMD-013). Version 3 migrates its old
+capstone passes to empty attempt lists, which the shared gate rejects; versions 1 and 2 migrate
+to empty capstones. The import limit is 1,000,000 characters. The same text goes
 into the `localStorage` mirror, which shares a fixed budget: browsers allow 5 MiB of local storage
 per origin (MDN), and a measured Chromium build accepted 5,242,880 UTF-16 code units in keys and
 values together. The limit is therefore under a quarter of that budget. A full course run (43
@@ -106,8 +134,10 @@ guarantee.
 ## Routing
 
 `/` redirects to `/en/`. Every route carries the language segment: `/:lang/dashboard`,
-`/:lang/curriculum`, `/:lang/chapter/:moduleId`, `/:lang/assessment/:moduleId`, `/:lang/workbench`,
-`/:lang/glossary`, `/:lang/sources`, `/:lang/settings`.
+`/:lang/curriculum`, `/:lang/chapter/:moduleId`, `/:lang/assessment/:moduleId`,
+`/:lang/capstone/:capstoneId`, `/:lang/workbench`, `/:lang/glossary`, `/:lang/sources`,
+`/:lang/settings`. The capstone workspace opens only when its prerequisites pass and stores
+`C01.PROJECT` and `C01.NOTES` drafts in the existing code store.
 
 The router is `HashRouter` when the page is opened from `file:`, and `BrowserRouter` otherwise.
 This makes the offline single-file build work without a server.
@@ -115,6 +145,10 @@ This makes the offline single-file build work without a server.
 ## Not built yet
 
 TypeScript laboratory, diagram editor, the five later workbench stages, the prompt engine and the
-execution sandbox. The workbench stores a requirement and its annotations in the `workbench`
+execution sandbox. Capstone briefs and reviewed capstone assessments are also not built; the
+progress schema and shared gate support capstone attempt history and passes, but the app
+registers no capstone assessment and cannot store a reviewed capstone attempt, so all capstones
+are unreviewed and cannot pass. The workbench stores
+a requirement and its annotations in the `workbench`
 store; the grading rules exist in `packages/course-core/src/grading.ts`
 (see `docs/GRADING.md`), but no screen runs them. See `docs/OPEN-ITEMS.md`.

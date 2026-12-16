@@ -26,12 +26,14 @@ import conceptsJson from './concepts.json';
 import {
   ASSESSMENTS,
   BANK_ITEMS,
+  CAPSTONE_ASSESSMENTS,
   CONTENT_PROBLEMS,
   FEATURE_IDS,
   LESSONS,
   collectContent,
   conceptProblems,
   getAssessment,
+  getCapstoneAssessment,
   getLesson,
 } from './index.ts';
 
@@ -302,6 +304,7 @@ describe('reviewed pilot import contract', () => {
       modules: COURSE_MODULES,
       assessments: [...ASSESSMENTS.values()],
       capstones: CAPSTONES,
+      capstoneAssessments: [...CAPSTONE_ASSESSMENTS.values()],
       courseRevision: COURSE_REVISION,
       bankItemIds: [...BANK_ITEMS.keys()],
     } as const;
@@ -350,6 +353,13 @@ describe('reviewed assessment registry', () => {
   it('registers two assessments and twelve bank items', () => {
     expect(ASSESSMENTS.size).toBe(2);
     expect(BANK_ITEMS.size).toBe(12);
+  });
+
+  it('has no capstone assessment, so every capstone stays unreviewed', () => {
+    expect(CAPSTONE_ASSESSMENTS.size).toBe(0);
+    for (const capstone of CAPSTONES) {
+      expect(getCapstoneAssessment(capstone.id)).toBeUndefined();
+    }
   });
 
   it('validates against the curriculum, concepts and bank', () => {

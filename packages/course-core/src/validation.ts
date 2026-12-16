@@ -14,7 +14,10 @@ export type IssueCode =
   | 'BASELINE_DUPLICATE'
   | 'BASELINE_UNKNOWN'
   | 'EMPTY_TITLE'
-  | 'DUPLICATE_LESSON_ID';
+  | 'DUPLICATE_LESSON_ID'
+  | 'CAPSTONE_MISSING_PREREQUISITE'
+  | 'CAPSTONE_SELF_PREREQUISITE'
+  | 'CAPSTONE_CYCLE';
 
 export interface Issue {
   readonly code: IssueCode;
@@ -116,6 +119,58 @@ export function validateCurriculum(
     capstoneIds.add(capstone.id);
   }
 
+  for (const capstone of capstones) {
+    for (const prerequisite of capstone.prerequisites) {
+      if (prerequisite === capstone.id) {
+        issues.push({
+          code: 'CAPSTONE_SELF_PREREQUISITE',
+          subject: capstone.id,
+          detail: 'A capstone cannot require itself.',
+        });
+      } else if (!byId.has(prerequisite) && !capstoneIds.has(prerequisite)) {
+        issues.push({
+          code: 'CAPSTONE_MISSING_PREREQUISITE',
+          subject: capstone.id,
+          detail: `Unknown prerequisite ${prerequisite}.`,
+        });
+      }
+    }
+  }
+
+  issues.push(...findCapstoneCycles(capstones));
+
+  return issues;
+}
+
+/** Depth-first search for cycles. A visited node on the current path closes a cycle. */
+function findCapstoneCycles(capstones: readonly Capstone[]): readonly Issue[] {
+  const byId = new Map(capstones.map((capstone) => [capstone.id, capstone] as const));
+  const finished = new Set<string>();
+  const onPath = new Set<string>();
+  const issues: Issue[] = [];
+
+  const visit = (id: string): void => {
+    if (finished.has(id)) return;
+    if (onPath.has(id)) {
+      issues.push({
+        code: 'CAPSTONE_CYCLE',
+        subject: id,
+        detail: 'Capstone prerequisite chain returns to this capstone.',
+      });
+      return;
+    }
+    onPath.add(id);
+    const capstone = byId.get(id);
+    if (capstone !== undefined) {
+      for (const prerequisite of capstone.prerequisites) {
+        if (byId.has(prerequisite)) visit(prerequisite);
+      }
+    }
+    onPath.delete(id);
+    finished.add(id);
+  };
+
+  for (const capstone of capstones) visit(capstone.id);
   return issues;
 }
 

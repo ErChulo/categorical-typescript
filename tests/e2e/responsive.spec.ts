@@ -29,6 +29,7 @@ const ROUTES = [
   '/en/dashboard',
   '/en/curriculum',
   '/en/chapter/M01',
+  '/en/capstone/C01',
   '/en/preview/M08.L1',
   '/en/preview/M09.L2',
   '/en/excel',
@@ -46,7 +47,7 @@ async function pageOverflow(page: Page): Promise<number> {
 for (const vp of VIEWPORTS) {
   test(`${vp.id} ${vp.name} keeps every route inside the viewport`, async ({ page }) => {
     await page.setViewportSize({ width: vp.width, height: vp.height });
-    await seedPreviewProgress(page, ['M07', 'M08']);
+    await seedPreviewProgress(page);
 
     await page.goto('/en/dashboard');
     await expect(page.locator('#main')).toBeVisible();
@@ -82,152 +83,16 @@ test('both languages and themes stay inside three key widths', async ({ page }) 
   }
 });
 
-test('an orientation change keeps the step and the values', async ({ page }) => {
+test('an orientation change keeps the preview lesson visible', async ({ page }) => {
   await page.setViewportSize({ width: 820, height: 1180 });
-  await seedPreviewProgress(page, ['M07']);
-  await page.goto('/en/preview/M08.L1');
-  const trace = page.locator('.composition-trace');
-  await page.getByRole('button', { name: 'Next' }).click();
-  await page.getByRole('button', { name: 'Next' }).click();
-  await expect(trace).toHaveText('Step 3: g sends 10 to 20. The composition gives 20.');
+  await seedPreviewProgress(page);
+  await page.goto('/en/preview/M14.L2');
+  const heading = page.getByRole('heading', { level: 1, name: /M14\.L2/ });
+  await expect(heading).toBeVisible();
+  await expect(page.locator('.lesson-body')).toBeVisible();
 
   await page.setViewportSize({ width: 1180, height: 820 });
-  await expect(trace).toHaveText('Step 3: g sends 10 to 20. The composition gives 20.');
-  await expect(page.locator('.composition-node-value')).toHaveText(['5', '10', '20']);
+  await expect(heading).toBeVisible();
+  await expect(page.locator('.lesson-body')).toBeVisible();
   expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
-});
-
-test('the panels resize by pointer and keyboard and keep a minimum size', async ({ page }) => {
-  await page.setViewportSize({ width: 1920, height: 1080 });
-  await seedPreviewProgress(page, ['M07']);
-  await page.goto('/en/preview/M08.L1');
-  const handle = page.getByRole('separator', { name: 'Resize panels' });
-  await expect(handle).toBeVisible();
-  await handle.scrollIntoViewIfNeeded();
-
-  const figureWidth = (): Promise<number> =>
-    page.locator('.composition-figure').evaluate((node) => node.getBoundingClientRect().width);
-  const sideWidth = (): Promise<number> =>
-    page.locator('.composition-side').evaluate((node) => node.getBoundingClientRect().width);
-
-  const initial = await figureWidth();
-  const box = await handle.boundingBox();
-  if (box === null) throw new Error('the resize handle has no box');
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(box.x - 200, box.y + box.height / 2, { steps: 8 });
-  await page.mouse.up();
-
-  const narrower = await figureWidth();
-  expect(narrower).toBeLessThan(initial - 100);
-  const saved = await page.evaluate(() => localStorage.getItem('ct.layout.v1'));
-  expect(saved).toContain('"split"');
-
-  await page.reload();
-  await expect(handle).toBeVisible();
-  await handle.scrollIntoViewIfNeeded();
-  const afterReload = await figureWidth();
-  expect(Math.abs(afterReload - narrower)).toBeLessThanOrEqual(8);
-
-  await page.getByRole('separator', { name: 'Resize panels' }).focus();
-  await page.keyboard.press('Home');
-  const leftMinimum = await figureWidth();
-  expect(leftMinimum).toBeGreaterThanOrEqual(280);
-  expect(leftMinimum).toBeLessThanOrEqual(304);
-
-  await page.keyboard.press('End');
-  expect(await figureWidth()).toBeGreaterThan(initial);
-  expect(await sideWidth()).toBeGreaterThanOrEqual(280);
-  expect(await sideWidth()).toBeLessThanOrEqual(304);
-
-  await page.keyboard.press('Home');
-  await page.keyboard.press('ArrowRight');
-  const afterArrow = await figureWidth();
-  expect(afterArrow).toBeGreaterThan(leftMinimum + 20);
-
-  // A drag past the left edge stops at the minimum, not at zero.
-  const beforeDrag = await handle.boundingBox();
-  if (beforeDrag === null) throw new Error('the resize handle has no box');
-  await page.mouse.move(beforeDrag.x + beforeDrag.width / 2, beforeDrag.y + beforeDrag.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(2, beforeDrag.y + beforeDrag.height / 2, { steps: 6 });
-  await page.mouse.up();
-  const afterDrag = await figureWidth();
-  expect(afterDrag).toBeGreaterThanOrEqual(280);
-  expect(afterDrag).toBeLessThanOrEqual(304);
-
-  // A narrow screen clamps the display only. The saved split stays as the learner left it.
-  await page.getByRole('separator', { name: 'Resize panels' }).focus();
-  await page.keyboard.press('End');
-  const wideFigure = await figureWidth();
-  const storedWide = await page.evaluate(() => localStorage.getItem('ct.layout.v1'));
-
-  await page.setViewportSize({ width: 1000, height: 900 });
-  await expect(handle).toBeVisible();
-  await expect.poll(sideWidth).toBeGreaterThanOrEqual(280);
-  expect(await page.evaluate(() => localStorage.getItem('ct.layout.v1'))).toBe(storedWide);
-
-  await page.setViewportSize({ width: 1920, height: 1080 });
-  await expect.poll(async () => Math.abs((await figureWidth()) - wideFigure)).toBeLessThan(6);
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByRole('separator', { name: 'Resize panels' })).toBeHidden();
-});
-
-test('the panel expands, saves the choice and enters focus mode', async ({ page }) => {
-  await page.setViewportSize({ width: 1920, height: 1080 });
-  await seedPreviewProgress(page, ['M07']);
-  await page.goto('/en/preview/M08.L1');
-  const lab = page.locator('.composition-lab');
-  await expect(lab).toBeVisible();
-
-  const diagramBefore = await page
-    .locator('.composition-diagram')
-    .evaluate((node) => node.getBoundingClientRect().width);
-  await page.getByRole('button', { name: 'Expand panel' }).click();
-  await expect(lab).toHaveClass(/is-expanded/);
-  const diagramAfter = await page
-    .locator('.composition-diagram')
-    .evaluate((node) => node.getBoundingClientRect().width);
-  expect(diagramAfter).toBeGreaterThan(diagramBefore);
-  const saved = await page.evaluate(() => localStorage.getItem('ct.layout.v1'));
-  expect(saved).toContain('"expanded":true');
-
-  await page.reload();
-  await expect(page.getByRole('button', { name: 'Collapse panel' })).toBeVisible();
-
-  await page.getByRole('button', { name: 'Focus mode' }).click();
-  await expect(lab).toHaveAttribute('role', 'dialog');
-  await expect(page.getByRole('button', { name: 'Exit focus mode' })).toBeVisible();
-  expect(await page.evaluate(() => document.body.style.overflow)).toBe('hidden');
-
-  // Tab and Shift+Tab must stay inside the dialog.
-  const focusInside = (): Promise<boolean> =>
-    page.evaluate(() => document.querySelector('.composition-lab')?.contains(document.activeElement) ?? false);
-  for (let index = 0; index < 25; index += 1) {
-    await page.keyboard.press('Tab');
-    expect(await focusInside()).toBe(true);
-  }
-  for (let index = 0; index < 25; index += 1) {
-    await page.keyboard.press('Shift+Tab');
-    expect(await focusInside()).toBe(true);
-  }
-
-  // The last control is the resize separator; both edges wrap.
-  await page.getByRole('separator', { name: 'Resize panels' }).focus();
-  await page.keyboard.press('Tab');
-  expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe('Collapse panel');
-  await page.keyboard.press('Shift+Tab');
-  expect(await page.evaluate(() => document.activeElement?.getAttribute('aria-label'))).toBe(
-    'Resize panels',
-  );
-
-  await page.keyboard.press('Escape');
-  await expect(lab).not.toHaveAttribute('role', 'dialog');
-  await expect(page.getByRole('button', { name: 'Focus mode' })).toBeFocused();
-
-  await page.getByRole('button', { name: 'Restore default' }).click();
-  await page.reload();
-  await expect(page.getByRole('button', { name: 'Expand panel' })).toBeVisible();
-  expect(await page.evaluate(() => localStorage.getItem('ct.layout.v1'))).toBeNull();
 });

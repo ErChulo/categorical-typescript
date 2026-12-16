@@ -4,33 +4,33 @@ Baseline: AMD-013 revision 1.1, gate G33. This file records what exists, what is
 blocks each subgate. It claims no pass. The gate rows live in `docs/ACCEPTANCE-GATES.md`, and the
 requirements are R-U01 to R-U26 in `docs/REQUIREMENTS.md`.
 
-Inspected on 2026-12-11, with this change in the working tree.
+Inspected on 2026-12-16, with this change in the working tree.
 
 ## Summary
 
 - `packages/course-core/src/completion.ts` holds the one completion predicate. It needs all 43
   modules passed, the six required capstones passed and no unresolved critical error, and it does
   not read the Excel track. Tests cover a complete record, each missing part and the Excel case.
-- Progress schema 3 stores capstone passes, course runs and archived runs. A test covers the
-  migration from version 2.
-- Nothing else exists. There is no passing policy or eligibility checklist on a screen, no
-  certificate record, no name dialog, no preview, no print view, no ID generation, no storage or
-  export of a certificate, no direct PDF or PNG download, no `api/` folder, no artwork file and no
-  email sending. Revision 1.1 adds the passing policy (G33.21, G33.22) and the two direct exports
-  (G33.23 to G33.26); both are unbuilt.
+- Progress schema 4 stores capstone attempt history and pass evidence, course runs and archived runs, with migrations from versions 1, 2 and 3. The one shared capstone gate requires a reviewed capstone assessment and a stored passing capstone attempt; the app registers no capstone assessment, so no capstone can pass yet.
+- No certificate exists. There is no certificate record, no name dialog, no preview, no print view,
+  no ID generation, no storage or export of a certificate, no direct PDF or PNG download, no
+  `api/` folder, no artwork file and no email sending. Revision 1.1 adds the passing policy
+  (G33.21, G33.22), whose block and checklist appear in English and Spanish on the assessment
+  page and dashboard, and the two direct exports (G33.23 to G33.26), which are unbuilt.
 - `vercel.json` exists and rewrites every path to `index.html`, so an `/api` path needs an explicit
   exclusion before any endpoint ships.
-- No module or capstone can pass in the browser, because `markModulePassed` is called only by
-  tests and no capstone evidence exists. The predicate is therefore correct but cannot be reached
-  by a learner today.
-- Subgate status: no `PASS`. G33.01, G33.04, G33.17 and G33.18 are `PARTIAL`; the other 22 rows,
-  including G33.21 to G33.26, are `NOT STARTED`.
+- Capstone workspaces exist and `submitCapstone` calls `markCapstonePassed`; the provider submits
+  evidence only and no screen path records a capstone attempt. No capstone is reviewed and no
+  project brief or acceptance criteria exists, so no capstone pass can be recorded. The predicate
+  is therefore correct but completion cannot be reached by a learner today.
+- Subgate status: no `PASS`. G33.01, G33.04, G33.18, G33.20, G33.21 and G33.22 are `PARTIAL`;
+  G33.16 is `BLOCKED`; the other 19 rows are `NOT STARTED`.
 
 ## Subgate by subgate
 
 | Subgate | Exists | Missing | Next step or blocker |
 |---|---|---|---|
-| G33.01 | `courseComplete` in `completion.ts`, with the critical-error rule: an error clears only on a later pass for the same module, and tests cover both cases | A UI path that opens issuance only on completion; capstone evidence in the app | Wire the predicate at the completion event |
+| G33.01 | `courseComplete` in `completion.ts`, with the critical-error rule: an error clears only on a later pass for the same module, and tests cover both cases; capstone workspaces and the shared capstone gate exist, but all 12 capstones are unreviewed so no pass can be recorded | A UI path that opens issuance only on completion; reviewed capstone projects and attempts | Wire the predicate at the completion event |
 | G33.02 | None | The three-field dialog, first-completion trigger, dismissal and resume | Build after the artwork and predicate wiring |
 | G33.03 | None | Name rules: Unicode letters, spaces, apostrophes, hyphens, trimming, control-character rejection, length caps, escaping | Add a pure validator with tests |
 | G33.04 | `completion.ts` ignores the Excel track; a test covers it | An end-to-end check | Add with the issuance flow |

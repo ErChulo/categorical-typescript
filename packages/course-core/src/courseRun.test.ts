@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COURSE_REVISION } from './curriculum.ts';
+import { CAPSTONES, COURSE_MODULES, COURSE_REVISION } from './curriculum.ts';
 import {
   archiveRun,
   completeRun,
@@ -27,6 +27,14 @@ import {
 
 const NOW = '2026-12-11T10:00:00.000Z';
 const SEED = '00112233445566778899aabbccddeeff';
+const CONTEXT = {
+  modules: COURSE_MODULES,
+  assessments: [],
+  capstones: CAPSTONES,
+  capstoneAssessments: [],
+  courseRevision: COURSE_REVISION,
+  bankItemIds: ['B-TS01-0001', 'B-TS01-0002'],
+} as const;
 
 const run = (): CourseRun => {
   const result = startRun({ id: makeRunId(1), seed: SEED, courseRevision: COURSE_REVISION, at: NOW });
@@ -184,31 +192,84 @@ describe('course run records', () => {
 
 describe('progress record with runs', () => {
   it('stores a run, a cycle and an attempt, and refuses a second copy', () => {
-    const first = addRun(createEmptyRecord(COURSE_REVISION, NOW), run(), NOW);
+    const first = addRun(createEmptyRecord(COURSE_REVISION, NOW), run(), NOW, CONTEXT);
     if (!first.ok) throw new Error(first.error);
     expect(first.record.activeRunId).toBe('RUN-0001');
-    expect(addRun(first.record, run(), NOW).ok).toBe(false);
+    expect(addRun(first.record, run(), NOW, CONTEXT).ok).toBe(false);
 
-    const withCycle = addChapterCycle(first.record, cycle(), NOW);
+    const withCycle = addChapterCycle(first.record, cycle(), NOW, CONTEXT);
     if (!withCycle.ok) throw new Error(withCycle.error);
-    expect(addChapterCycle(withCycle.record, cycle(), NOW).ok).toBe(false);
+    expect(addChapterCycle(withCycle.record, cycle(), NOW, CONTEXT).ok).toBe(false);
 
-    const withAttempt = addRunAttempt(withCycle.record, attempt(), NOW);
+    const withAttempt = addRunAttempt(withCycle.record, attempt(), NOW, CONTEXT);
     if (!withAttempt.ok) throw new Error(withAttempt.error);
-    expect(addRunAttempt(withAttempt.record, attempt(), NOW).ok).toBe(false);
+    expect(addRunAttempt(withAttempt.record, attempt(), NOW, CONTEXT).ok).toBe(false);
     expect(withAttempt.record.runAttempts).toHaveLength(1);
   });
 
   it('archives a run and clears the active run', () => {
-    const started = addRun(createEmptyRecord(COURSE_REVISION, NOW), run(), NOW);
+    const started = addRun(createEmptyRecord(COURSE_REVISION, NOW), run(), NOW, CONTEXT);
     if (!started.ok) throw new Error(started.error);
-    const archived = replaceRun(started.record, archiveRun(run(), NOW), NOW);
+    const archived = replaceRun(started.record, archiveRun(run(), NOW), NOW, CONTEXT);
     if (!archived.ok) throw new Error(archived.error);
     expect(archived.record.activeRunId).toBeNull();
     expect(archived.record.runs[0]?.archivedAt).toBe(NOW);
-    const restored = replaceRun(archived.record, run(), NOW);
+    const restored = replaceRun(archived.record, run(), NOW, CONTEXT);
     if (!restored.ok) throw new Error(restored.error);
     expect(restored.record.activeRunId).toBe('RUN-0001');
-    expect(replaceRun(started.record, { ...run(), id: 'RUN-0009' }, NOW).ok).toBe(false);
+    expect(replaceRun(started.record, { ...run(), id: 'RUN-0009' }, NOW, CONTEXT).ok).toBe(false);
+  });
+
+  it('refuses an attempt started after its run was archived', () => {
+    const started = addRun(createEmptyRecord(COURSE_REVISION, NOW), run(), NOW, CONTEXT);
+    if (!started.ok) throw new Error(started.error);
+    const withCycle = addChapterCycle(started.record, cycle(), NOW, CONTEXT);
+    if (!withCycle.ok) throw new Error(withCycle.error);
+    const archived = replaceRun(withCycle.record, archiveRun(run(), NOW), NOW, CONTEXT);
+    if (!archived.ok) throw new Error(archived.error);
+    const late: RunAttempt = {
+      ...attempt(),
+      startedAt: '2026-12-11T10:01:00.000Z',
+      assignment: assignment({ chosenAt: NOW }),
+    };
+    const result = addRunAttempt(archived.record, late, NOW, CONTEXT);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toContain('started after its run was archived');
+  });
+
+  it('refuses invalid run, cycle and attempt transitions', () => {
+    const empty = createEmptyRecord(COURSE_REVISION, NOW);
+    expect(addRun(empty, { ...run(), seed: 'bad' }, NOW, CONTEXT).ok).toBe(false);
+    expect(addRun(empty, { ...run(), courseRevision: 'other' }, NOW, CONTEXT).ok).toBe(false);
+    expect(addRun(empty, { ...run(), startedAt: 'not-a-date' }, NOW, CONTEXT).ok).toBe(false);
+
+    const started = addRun(empty, run(), NOW, CONTEXT);
+    if (!started.ok) throw new Error(started.error);
+    expect(
+      addChapterCycle(started.record, { ...cycle(), chapterId: 'M99' }, NOW, CONTEXT).ok,
+    ).toBe(false);
+    expect(
+      addChapterCycle(started.record, { ...cycle(), cycle: -1 }, NOW, CONTEXT).ok,
+    ).toBe(false);
+    expect(
+      addChapterCycle(started.record, { ...cycle(), startedAt: 'not-a-date' }, NOW, CONTEXT).ok,
+    ).toBe(false);
+
+    const withCycle = addChapterCycle(started.record, cycle(), NOW, CONTEXT);
+    if (!withCycle.ok) throw new Error(withCycle.error);
+    expect(
+      addRunAttempt(withCycle.record, { ...attempt(), assessmentId: 'M99' }, NOW, CONTEXT).ok,
+    ).toBe(false);
+    expect(
+      addRunAttempt(
+        withCycle.record,
+        { ...attempt(), assignment: { ...assignment(), itemIds: [] } },
+        NOW,
+        CONTEXT,
+      ).ok,
+    ).toBe(false);
+    expect(
+      replaceRun(started.record, { ...run(), seed: 'bad' }, NOW, CONTEXT).ok,
+    ).toBe(false);
   });
 });

@@ -10,6 +10,7 @@
 
 import { z } from 'zod';
 import type { BankItem } from './exerciseBank.ts';
+import type { AttemptInput } from './grading.ts';
 import { blueprintProblems, type AssessmentBlueprint } from './selector.ts';
 import type { CourseModule } from './curriculum.ts';
 
@@ -52,14 +53,21 @@ const checkSchema = z
   })
   .strict();
 
+const partId = (example: string) =>
+  z.string().regex(idPattern, `Part id must look like ${example}.`);
+
+const partFields = {
+  title: localizedText,
+  prompt: localizedText,
+  rubric: z.array(criterionSchema).min(3).max(6),
+  checks: z.array(checkSchema).min(1).max(4),
+};
+
 const partSchema = z
   .object({
-    id: z.string().regex(idPattern, 'Part id must look like ccc-counts.'),
-    title: localizedText,
-    prompt: localizedText,
+    id: partId('ccc-counts'),
+    ...partFields,
     bankItemIds: z.array(z.string().regex(bankIdPattern)).min(1),
-    rubric: z.array(criterionSchema).min(3).max(6),
-    checks: z.array(checkSchema).min(1).max(4),
   })
   .strict();
 
@@ -104,6 +112,121 @@ export function parseAssessmentRegistry(raw: unknown): AssessmentParseResult {
       message: issue.message,
     })),
   };
+}
+
+export const CAPSTONE_ASSESSMENT_SCHEMA_VERSION = 1;
+
+const capstonePartSchema = z
+  .object({
+    id: partId('domain-counts'),
+    ...partFields,
+  })
+  .strict();
+
+const capstoneDefinitionSchema = z
+  .object({
+    version: z.literal(CAPSTONE_ASSESSMENT_SCHEMA_VERSION),
+    capstoneId: z.string().regex(/^[CD]\d{2}$/, 'Capstone id must have the form C01 or D01.'),
+    status: z.enum(['draft', 'reviewed', 'blocked']),
+    parts: z.array(capstonePartSchema).length(ASSESSMENT_PARTS_COUNT),
+  })
+  .strict();
+
+export const capstoneAssessmentRegistrySchema = z
+  .object({
+    version: z.literal(CAPSTONE_ASSESSMENT_SCHEMA_VERSION),
+    assessments: z.array(capstoneDefinitionSchema),
+  })
+  .strict();
+
+export type CapstoneAssessmentDefinition = z.infer<typeof capstoneDefinitionSchema>;
+export type CapstoneAssessmentPart = z.infer<typeof capstonePartSchema>;
+
+export type CapstoneAssessmentParseResult =
+  | { readonly ok: true; readonly assessments: readonly CapstoneAssessmentDefinition[] }
+  | { readonly ok: false; readonly errors: readonly AssessmentParseError[] };
+
+export function parseCapstoneAssessmentRegistry(raw: unknown): CapstoneAssessmentParseResult {
+  const parsed = capstoneAssessmentRegistrySchema.safeParse(raw);
+  if (parsed.success) return { ok: true, assessments: parsed.data.assessments };
+  return {
+    ok: false,
+    errors: parsed.error.issues.map((issue) => ({
+      field: issue.path.length === 0 ? 'root' : issue.path.join('.'),
+      message: issue.message,
+    })),
+  };
+}
+
+/** Shared rubric and check rules for one assessment part. */
+function partContentProblems(
+  prefix: string,
+  part: {
+    readonly rubric: readonly RubricCriterion[];
+    readonly checks: readonly AssessmentCheck[];
+  },
+  checkIds: Set<string>,
+): string[] {
+  const problems: string[] = [];
+  const criterionIds = new Set<string>();
+  let total = 0;
+  for (const criterion of part.rubric) {
+    if (criterionIds.has(criterion.id)) {
+      problems.push(`${prefix}: criterion ${criterion.id} is listed twice.`);
+    }
+    criterionIds.add(criterion.id);
+    total += criterion.points;
+  }
+  if (total !== RUBRIC_POINTS) {
+    problems.push(`${prefix}: the rubric totals ${total}, not ${RUBRIC_POINTS}.`);
+  }
+  for (const check of part.checks) {
+    if (checkIds.has(check.id)) {
+      problems.push(`${prefix}: check ${check.id} is listed twice.`);
+    }
+    checkIds.add(check.id);
+    const accepted = check.answers.map(normalizeFactAnswer);
+    if (new Set(accepted).size !== accepted.length) {
+      problems.push(`${prefix}: check ${check.id} lists an answer twice.`);
+    }
+  }
+  return problems;
+}
+
+/** Every problem that stops a capstone assessment from being used, or an empty list. */
+export function validateCapstoneAssessments(
+  assessments: readonly CapstoneAssessmentDefinition[],
+  capstones: readonly { readonly id: string }[],
+): string[] {
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  for (const assessment of assessments) {
+    if (seen.has(assessment.capstoneId)) {
+      problems.push(`${assessment.capstoneId} has more than one capstone assessment.`);
+    }
+    seen.add(assessment.capstoneId);
+    if (!capstones.some((capstone) => capstone.id === assessment.capstoneId)) {
+      problems.push(`${assessment.capstoneId} is not a curriculum capstone.`);
+      continue;
+    }
+    if (assessment.parts.length !== ASSESSMENT_PARTS_COUNT) {
+      problems.push(
+        `${assessment.capstoneId}: expected ${ASSESSMENT_PARTS_COUNT} parts, found ${assessment.parts.length}.`,
+      );
+    }
+
+    const partIds = new Set<string>();
+    const checkIds = new Set<string>();
+    for (const part of assessment.parts) {
+      const prefix = `${assessment.capstoneId}/${part.id}`;
+      if (partIds.has(part.id)) {
+        problems.push(`${prefix}: part ${part.id} is listed twice.`);
+      }
+      partIds.add(part.id);
+      problems.push(...partContentProblems(prefix, part, checkIds));
+    }
+  }
+  return problems;
 }
 
 export interface AssessmentContext {
@@ -151,29 +274,9 @@ export function validateAssessments(
       if (partIds.has(part.id)) problems.push(`${assessment.moduleId}: part ${part.id} is listed twice.`);
       partIds.add(part.id);
 
-      const criterionIds = new Set<string>();
-      let total = 0;
-      for (const criterion of part.rubric) {
-        if (criterionIds.has(criterion.id)) {
-          problems.push(`${assessment.moduleId}/${part.id}: criterion ${criterion.id} is listed twice.`);
-        }
-        criterionIds.add(criterion.id);
-        total += criterion.points;
-      }
-      if (total !== RUBRIC_POINTS) {
-        problems.push(`${assessment.moduleId}/${part.id}: the rubric totals ${total}, not ${RUBRIC_POINTS}.`);
-      }
-
-      for (const check of part.checks) {
-        if (checkIds.has(check.id)) {
-          problems.push(`${assessment.moduleId}/${part.id}: check ${check.id} is listed twice.`);
-        }
-        checkIds.add(check.id);
-        const accepted = check.answers.map(normalizeFactAnswer);
-        if (new Set(accepted).size !== accepted.length) {
-          problems.push(`${assessment.moduleId}/${part.id}: check ${check.id} lists an answer twice.`);
-        }
-      }
+      problems.push(
+        ...partContentProblems(`${assessment.moduleId}/${part.id}`, part, checkIds),
+      );
 
       for (const bankItemId of part.bankItemIds) {
         const item = context.bankItems.find((candidate) => candidate.id === bankItemId);
@@ -233,9 +336,14 @@ export interface FactCheckResult {
   readonly blank: boolean;
 }
 
+export interface GradedPart {
+  readonly id: string;
+  readonly checks: readonly AssessmentCheck[];
+}
+
 /** Check every exact-answer question against its accepted answers, in assessment order. */
 export function gradeFactChecks(
-  parts: readonly AssessmentPart[],
+  parts: readonly GradedPart[],
   responses: Readonly<Record<string, string>>,
 ): FactCheckResult[] {
   const results: FactCheckResult[] = [];
@@ -262,7 +370,7 @@ function criticalErrorLines(checks: readonly FactCheckResult[]): string[] {
  * blocks a pass.
  */
 export function factCheckErrors(
-  parts: readonly AssessmentPart[],
+  parts: readonly GradedPart[],
   responses: Readonly<Record<string, string>>,
 ): string[] {
   return criticalErrorLines(gradeFactChecks(parts, responses));
@@ -291,7 +399,7 @@ export interface ReviewedAssessmentGrade {
  * self-check guide and never add points. A blank or wrong check also yields a critical error.
  */
 export function gradeReviewedAssessment(
-  parts: readonly AssessmentPart[],
+  parts: readonly GradedPart[],
   responses: Readonly<Record<string, string>>,
 ): ReviewedAssessmentGrade {
   const checks = gradeFactChecks(parts, responses);
@@ -309,5 +417,28 @@ export function gradeReviewedAssessment(
     score: scores.reduce((sum, part) => sum + part.points, 0),
     correctChecks: checks.filter((result) => result.correct).length,
     totalChecks: checks.length,
+  };
+}
+
+/**
+ * Replace any caller-supplied reviewed scores and critical errors with a fresh grade from the
+ * exact answers. Evidence stays with its part id; unknown or missing evidence stays empty so
+ * the missing-evidence rule still blocks a pass.
+ */
+export function reviewedAttemptInput(
+  assessment: { readonly parts: readonly GradedPart[] },
+  input: AttemptInput,
+  responses: Readonly<Record<string, string>>,
+): AttemptInput {
+  const grade = gradeReviewedAssessment(assessment.parts, responses);
+  const evidence = new Map(input.scores.map((score) => [score.part, score.evidence] as const));
+  return {
+    ...input,
+    scores: assessment.parts.map((part, index) => ({
+      part: part.id,
+      points: grade.scores[index]?.points ?? 0,
+      evidence: evidence.get(part.id) ?? '',
+    })),
+    criticalErrors: grade.criticalErrors,
   };
 }

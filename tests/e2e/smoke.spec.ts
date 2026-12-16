@@ -27,6 +27,30 @@ async function openChapter(page: Page): Promise<void> {
   await expect(page.locator('.exercise-editor .cm-content')).toBeVisible();
 }
 
+/** Write a shape-valid record whose only content is a fabricated pass stamp. */
+async function seedForgedPass(page: Page, moduleId: string): Promise<void> {
+  await page.addInitScript(
+    ({ id, at }: { id: string; at: string }) => {
+      const record = {
+        schemaVersion: 3,
+        courseRevision: '2026.1',
+        language: 'en',
+        theme: 'light',
+        modules: { [id]: { lessonsCompleted: [], passedAt: at, attempts: [] } },
+        activeRunId: null,
+        runs: [],
+        chapterCycles: [],
+        runAttempts: [],
+        capstones: {},
+        createdAt: at,
+        updatedAt: at,
+      };
+      localStorage.setItem('ct.progress.v1', JSON.stringify(record));
+    },
+    { id: moduleId, at: NOW },
+  );
+}
+
 test('the dashboard loads in English and gives the main routes', async ({ page }) => {
   await page.goto('/en/dashboard');
 
@@ -48,7 +72,10 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
     page.getByText('The reviewed assessments for modules 13 and 14 can pass their module'),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Start the reviewed pilot' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'M13 →' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'M13.L1 →' })).toHaveAttribute(
+    'href',
+    '/en/chapter/M13#lesson-M13.L1',
+  );
   await expect(page.getByText('No module can pass yet.')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Course completion checklist' })).toBeVisible();
   await expect(page.getByText('Certificates are not issued in this revision.')).toBeVisible();
@@ -157,37 +184,16 @@ test('the export file brings the draft back on import', async ({ page }, testInf
   expect(restored).not.toContain('replacement');
 });
 
-test('the composition preview steps and respects reduced motion', async ({ page }) => {
-  await seedPreviewProgress(page, ['M07']);
+test('a forged M07 pass does not unlock the M08 composition preview', async ({ page }) => {
+  await seedForgedPass(page, 'M07');
   await page.goto('/en/preview/M08.L1');
-  await expect(page.getByRole('status').filter({ hasText: /^Preview\./ })).toBeVisible();
-
-  const trace = page.locator('.composition-trace');
-  await expect(page.locator('.composition-lab')).toBeVisible();
-  await expect(trace).toHaveText('Step 1: the value 5 waits at A.');
-
-  await page.getByRole('button', { name: 'Next' }).click();
-  await expect(trace).toHaveText('Step 2: f sends 5 to 10.');
-  await page.getByRole('button', { name: 'Next' }).click();
-  await expect(trace).toHaveText('Step 3: g sends 10 to 20. The composition gives 20.');
-  await expect(page.locator('.composition-node-value')).toHaveText(['5', '10', '20']);
-
-  // The preview shows the same body as the lesson: the worked example and the sources.
-  await expect(page.getByRole('heading', { name: 'Worked example' })).toBeVisible();
-  await expect(page.getByText('Sources for this lesson')).toBeVisible();
-  await expect(page.locator('.composition-code li.is-active')).toHaveCount(3);
-
-  await page.getByRole('button', { name: 'Reset' }).click();
-  await expect(trace).toHaveText('Step 1: the value 5 waits at A.');
-  await page.getByRole('button', { name: 'Play' }).click();
-  await expect(trace).toHaveText('Step 2: f sends 5 to 10.');
-
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.reload();
-  await expect(page.getByText('Motion is off')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Play' })).toBeDisabled();
-  await page.getByRole('button', { name: 'Next' }).click();
-  await expect(trace).toHaveText('Step 2: f sends 5 to 10.');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Lesson preview locked' }),
+  ).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText('This lesson is locked. Pass M07 first.');
+  await expect(page.locator('.composition-lab')).toHaveCount(0);
+  await expect(page.locator('.lesson-body')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1, name: /M08\.L1/ })).toHaveCount(0);
 });
 
 test('locked lesson previews are blocked and store no progress', async ({ page }) => {
@@ -240,17 +246,57 @@ test('locked lesson previews are blocked and store no progress', async ({ page }
   await expect(page.locator('.lesson-body')).toHaveCount(0);
 });
 
+test('hand-edited storage cannot unlock M14 or reveal reference answers', async ({ page }) => {
+  await page.addInitScript((now: string) => {
+    const forged = {
+      schemaVersion: 3,
+      courseRevision: '2026.1',
+      language: 'en',
+      theme: 'light',
+      modules: {
+        M13: { lessonsCompleted: ['M13.L1', 'M13.L2'], passedAt: now, attempts: [] },
+        M14: { lessonsCompleted: ['M14.L1', 'M14.L2'], passedAt: now, attempts: [] },
+      },
+      activeRunId: null,
+      runs: [],
+      chapterCycles: [],
+      runAttempts: [],
+      capstones: {},
+      createdAt: now,
+      updatedAt: now,
+    };
+    localStorage.setItem('ct.progress.v1', JSON.stringify(forged));
+  }, '2026-12-16T00:00:00.000Z');
+
+  await page.goto('/en/assessment/M14');
+  await expect(page.getByText('This module is locked. Pass M13 first.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Submit attempt' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
+  await expect(page.getByText(/Stored progress was discarded/)).toBeVisible();
+
+  await page.goto('/en/preview/M14.L2');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Lesson preview locked' }),
+  ).toBeVisible();
+  await expect(page.locator('.lesson-body')).toHaveCount(0);
+
+  await page.goto('/en/dashboard');
+  const modulesPassed = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Modules passed' }),
+  });
+  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 43');
+});
+
 test('the preview stores no progress', async ({ page }) => {
-  await seedPreviewProgress(page, ['M07']);
-  await page.goto('/en/preview/M08.L1');
-  await expect(page.locator('.composition-lab')).toBeVisible();
+  await seedPreviewProgress(page);
+  await page.goto('/en/preview/M14.L2');
+  await expect(page.locator('.lesson-body')).toBeVisible();
   const before = await page.evaluate(() => ({
     local: localStorage.getItem('ct.progress.v1'),
     session: Object.keys(sessionStorage),
   }));
   expect(before.local).not.toBeNull();
-  await page.getByRole('button', { name: 'Next' }).click();
-  await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 5 to 10.');
+  await page.getByRole('heading', { level: 1, name: /M14\.L2/ }).scrollIntoViewIfNeeded();
 
   const stored = await page.evaluate(async () => ({
     local: localStorage.getItem('ct.progress.v1'),
@@ -262,172 +308,47 @@ test('the preview stores no progress', async ({ page }) => {
   expect(stored.databases).toEqual([]);
 });
 
-test('lesson 09.2 preview shows the quantifier boundary in both languages', async ({ page }) => {
-  await seedPreviewProgress(page, ['M08']);
-  await page.goto('/en/preview/M09.L2');
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'M09.L2 Predicates, quantifiers and guards' }),
-  ).toBeVisible();
-  await expect(page.locator('ol.practice > li')).toHaveCount(3);
-  await expect(page.locator('.source-ref-list > li')).toHaveCount(2);
-  await expect(page.locator('.warn-text')).toHaveCount(0);
-
-  const second = page.locator('ol.practice > li').nth(1);
-  await expect(second.locator('p').first()).toContainText(
-    'Is the empty array a first-order domain in the cited book?',
-  );
-  await second.locator('summary').click();
-  await expect(second.locator('details > p')).toContainText('programming boundary');
-  await expect(second.locator('details > p')).toContainText('at least one member');
-  await expect(second.locator('details > p')).toContainText(
-    'does not define a quantifier over an empty domain',
-  );
-
-  await page.goto('/es/preview/M09.L2');
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'M09.L2 Predicados, cuantificadores y guardas' }),
-  ).toBeVisible();
-  await expect(page.locator('ol.practice > li')).toHaveCount(3);
-  await expect(page.locator('.source-ref-list > li')).toHaveCount(2);
-  await expect(page.locator('.warn-text')).toHaveCount(0);
-
-  const secondSpanish = page.locator('ol.practice > li').nth(1);
-  await expect(secondSpanish.locator('p').first()).toContainText(
-    '¿El arreglo vacío es un dominio de primer orden en el libro citado?',
-  );
-  await secondSpanish.locator('summary').click();
-  await expect(secondSpanish.locator('details > p')).toContainText('límite de programación');
-  await expect(secondSpanish.locator('details > p')).toContainText('al menos un miembro');
-  await expect(secondSpanish.locator('details > p')).toContainText(
-    'no define un cuantificador sobre un dominio vacío',
-  );
-});
-
-test('lesson 10.2 preview shows optional and readonly records in both languages', async ({ page }) => {
-  await seedPreviewProgress(page, ['M09']);
-  await page.goto('/en/preview/M10.L2');
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'M10.L2 Optional and readonly records' }),
-  ).toBeVisible();
-  await expect(page.locator('ol.example-steps > li')).toHaveCount(17);
-  await expect(page.locator('ol.practice > li')).toHaveCount(3);
-  await expect(page.locator('.source-ref-list > li')).toHaveCount(3);
-  await expect(page.locator('.warn-text')).toHaveCount(0);
-  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(1);
-
-  const third = page.locator('ol.practice > li').nth(2);
-  await expect(third.locator('p').first()).toContainText('What does JSON.stringify');
-  await third.locator('summary').click();
-  await expect(third.locator('details > p')).toContainText('{"id":"C1"}');
-  await expect(third.locator('details > p')).toContainText('Validate the id, member and optional date');
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
-  ).toBe(true);
-
-  await page.goto('/es/preview/M10.L2');
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'M10.L2 Registros opcionales y de solo lectura' }),
-  ).toBeVisible();
-  await expect(page.locator('ol.example-steps > li')).toHaveCount(17);
-  await expect(page.locator('ol.practice > li')).toHaveCount(3);
-  await expect(page.locator('.source-ref-list > li')).toHaveCount(3);
-  await expect(page.locator('.warn-text')).toHaveCount(0);
-  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(1);
-
-  const thirdSpanish = page.locator('ol.practice > li').nth(2);
-  await expect(thirdSpanish.locator('p').first()).toContainText('¿Qué devuelve JSON.stringify');
-  await thirdSpanish.locator('summary').click();
-  await expect(thirdSpanish.locator('details > p')).toContainText('Devuelve {"id":"C1"}');
-  await expect(thirdSpanish.locator('details > p')).toContainText('Valida el id');
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
-  ).toBe(true);
-});
-
-test('lesson 11.2 preview shows coproducts and discriminated unions in both languages', async ({ page }) => {
-  await seedPreviewProgress(page, ['M10']);
-  await page.goto('/en/preview/M11.L2');
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'M11.L2 Coproducts and discriminated unions' }),
-  ).toBeVisible();
-  await expect(page.locator('ol.example-steps > li')).toHaveCount(23);
-  await expect(page.locator('ol.practice > li')).toHaveCount(3);
-  await expect(page.locator('.source-ref-list > li')).toHaveCount(3);
-  await expect(page.locator('.warn-text')).toHaveCount(0);
-  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(3);
-
-  const third = page.locator('ol.practice > li').nth(2);
-  await expect(third.locator('p').first()).toContainText('with a monthly alternative');
-  await third.locator('summary').click();
-  await expect(third.locator('details > p')).toContainText('fails with TS2322');
-  await expect(third.locator('details > p')).toContainText(
-    'every tag in the declared union has a case',
-  );
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
-  ).toBe(true);
-
-  await page.goto('/es/preview/M11.L2');
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'M11.L2 Coproductos y uniones discriminadas' }),
-  ).toBeVisible();
-  await expect(page.locator('ol.example-steps > li')).toHaveCount(23);
-  await expect(page.locator('ol.practice > li')).toHaveCount(3);
-  await expect(page.locator('.source-ref-list > li')).toHaveCount(3);
-  await expect(page.locator('.warn-text')).toHaveCount(0);
-  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(3);
-
-  const thirdSpanish = page.locator('ol.practice > li').nth(2);
-  await expect(thirdSpanish.locator('p').first()).toContainText('con una alternativa mensual');
-  await thirdSpanish.locator('summary').click();
-  await expect(thirdSpanish.locator('details > p')).toContainText('falla con TS2322');
-  await expect(thirdSpanish.locator('details > p')).toContainText(
-    'cada etiqueta de la unión declarada tiene un caso',
-  );
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
-  ).toBe(true);
-});
-
-test('lesson 12.2 preview distinguishes never, void and unit in both languages', async ({ page }) => {
-  await seedPreviewProgress(page, ['M11']);
-  await page.goto('/en/preview/M12.L2');
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'M12.L2 Never, void and unit' }),
-  ).toBeVisible();
-  await expect(page.locator('ol.example-steps > li')).toHaveCount(14);
-  await expect(page.locator('ol.practice > li')).toHaveCount(3);
-  await expect(page.locator('.source-ref-list > li')).toHaveCount(4);
-  await expect(page.locator('.warn-text')).toHaveCount(0);
-  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(1);
-
-  const third = page.locator('ol.practice > li').nth(2);
-  await expect(third.locator('p').first()).toContainText('Classify');
-  await third.locator('summary').click();
-  await expect(third.locator('details > p')).toContainText('initial object');
-  await expect(third.locator('details > p')).toContainText('missing JSON property');
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
-  ).toBe(true);
-
-  await page.goto('/es/preview/M12.L2');
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'M12.L2 Never, void y unidad' }),
-  ).toBeVisible();
-  await expect(page.locator('ol.example-steps > li')).toHaveCount(14);
-  await expect(page.locator('ol.practice > li')).toHaveCount(3);
-  await expect(page.locator('.source-ref-list > li')).toHaveCount(4);
-  await expect(page.locator('.warn-text')).toHaveCount(0);
-  await expect(page.locator('.example-code').filter({ hasText: '@ts-expect-error' })).toHaveCount(1);
-
-  const thirdSpanish = page.locator('ol.practice > li').nth(2);
-  await expect(thirdSpanish.locator('p').first()).toContainText('Clasifica');
-  await thirdSpanish.locator('summary').click();
-  await expect(thirdSpanish.locator('details > p')).toContainText('objeto inicial');
-  await expect(thirdSpanish.locator('details > p')).toContainText('propiedad JSON faltante');
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
-  ).toBe(true);
+test('forged pass stamps do not unlock later lesson previews', async ({ page }) => {
+  const cases = [
+    { target: 'M09.L2', prerequisite: 'M08' },
+    { target: 'M10.L2', prerequisite: 'M09' },
+    { target: 'M11.L2', prerequisite: 'M10' },
+    { target: 'M12.L2', prerequisite: 'M11' },
+  ] as const;
+  await page.goto('/en/preview/M13.L1');
+  for (const item of cases) {
+    await page.evaluate(
+      ({ prerequisite, at }: { prerequisite: string; at: string }) => {
+        const record = {
+          schemaVersion: 3,
+          courseRevision: '2026.1',
+          language: 'en',
+          theme: 'light',
+          modules: {
+            [prerequisite]: { lessonsCompleted: [], passedAt: at, attempts: [] },
+          },
+          activeRunId: null,
+          runs: [],
+          chapterCycles: [],
+          runAttempts: [],
+          capstones: {},
+          createdAt: at,
+          updatedAt: at,
+        };
+        localStorage.setItem('ct.progress.v1', JSON.stringify(record));
+      },
+      { prerequisite: item.prerequisite, at: NOW },
+    );
+    await page.goto(`/en/preview/${item.target}`);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Lesson preview locked' }),
+    ).toBeVisible();
+    await expect(page.getByRole('status')).toHaveText(
+      `This lesson is locked. Pass ${item.prerequisite} first.`,
+    );
+    await expect(page.locator('.lesson-body')).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 1, name: new RegExp(item.target) })).toHaveCount(0);
+  }
 });
 
 test('lesson 13.2 preview shows currying in both languages', async ({ page }) => {
@@ -469,7 +390,7 @@ test('lesson 13.2 preview shows currying in both languages', async ({ page }) =>
 });
 
 test('lesson 14.2 preview shows isomorphisms in both languages', async ({ page }) => {
-  await seedPreviewProgress(page, ['M13']);
+  await seedPreviewProgress(page);
   await page.goto('/en/preview/M14.L2');
   await expect(
     page.getByRole('heading', { level: 1, name: 'M14.L2 Isomorphisms and equivalent representations' }),
@@ -551,6 +472,7 @@ async function fillAssessmentAttempt(
   evidenceText: string,
 ): Promise<void> {
   const evidence = page.locator('ol.assessment-parts textarea');
+  await expect(evidence).toHaveCount(5);
   for (let index = 0; index < await evidence.count(); index += 1) {
     await evidence.nth(index).fill(evidenceText);
   }
@@ -603,6 +525,15 @@ const REVIEWED_ASSESSMENT_SCENARIOS: readonly ReviewedAssessmentScenario[] = [
 
 const M13_SCENARIO = REVIEWED_ASSESSMENT_SCENARIOS.find((scenario) => scenario.moduleId === 'M13');
 if (M13_SCENARIO === undefined) throw new Error('the M13 scenario must exist');
+const M14_SCENARIO = REVIEWED_ASSESSMENT_SCENARIOS.find((scenario) => scenario.moduleId === 'M14');
+if (M14_SCENARIO === undefined) throw new Error('the M14 scenario must exist');
+
+/** The linked lesson opens and its summary lands inside the viewport. */
+async function expectLessonInView(page: Page, lessonId: string): Promise<void> {
+  const lesson = page.locator(`details[data-lesson-anchor="${lessonId}"]`);
+  await expect(lesson).toHaveAttribute('open', '');
+  await expect(lesson.locator('.lesson-summary')).toBeInViewport({ ratio: 1 });
+}
 
 /** Complete both lessons and pass a reviewed module through the interface, with no seed. */
 async function passReviewedModule(page: Page, scenario: ReviewedAssessmentScenario): Promise<void> {
@@ -612,7 +543,13 @@ async function passReviewedModule(page: Page, scenario: ReviewedAssessmentScenar
   await page.getByRole('button', { name: 'Mark lesson complete' }).click();
   await expect(page.locator('.lesson-actions')).toContainText(['Lesson complete', 'Lesson complete']);
   await page.goto(`/en/assessment/${scenario.moduleId}`);
+  await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
   await fillAssessmentAttempt(page, scenario.goodFacts, scenario.evidenceText);
+  await expect(page.getByText('This part scores 20 of 20.')).toHaveCount(5);
+  const textareas = page.locator('ol.assessment-parts textarea');
+  for (let index = 0; index < (await textareas.count()); index += 1) {
+    await expect(textareas.nth(index)).toHaveValue(scenario.evidenceText);
+  }
   await page.getByRole('button', { name: 'Submit attempt' }).click();
   await expect
     .poll(async () => (await readStoredModule(page, scenario.moduleId))?.passedAt ?? null)
@@ -717,13 +654,16 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
 
   test(`the reviewed ${moduleId} assessment records a module pass end to end`, async ({ page }) => {
     if (prerequisiteId === null) {
-      // M13 is the reviewed pilot entry: the dashboard and chapter both link to its assessment.
+      // M13 is the reviewed pilot entry: the dashboard links to its first lesson, then the
+      // chapter links to its assessment.
       await page.goto('/en/dashboard');
-      await page.getByRole('link', { name: 'M13 →' }).click();
-      await expect(page).toHaveURL(/\/en\/chapter\/M13$/);
+      await page.getByRole('link', { name: 'M13.L1 →' }).click();
+      await expect(page).toHaveURL(/\/en\/chapter\/M13#lesson-M13\.L1$/);
       await expect(page.locator('.banner-warn')).toHaveCount(0);
+      await expectLessonInView(page, 'M13.L1');
       await page.getByRole('link', { name: 'Open the assessment' }).click();
       await expect(page).toHaveURL(/\/en\/assessment\/M13$/);
+      await expect(page.getByRole('heading', { level: 1, name: 'Assessment' })).toBeInViewport({ ratio: 1 });
       await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
       await expect(page.getByText(/This module is locked\./)).toHaveCount(0);
       await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
@@ -848,39 +788,307 @@ test('the dashboard continues to M14 after an M13 pass', async ({ page }) => {
     has: page.getByRole('heading', { name: 'Continue where you stopped' }),
   });
   await expect(nextSection.getByRole('heading', { level: 3 })).toContainText('M14');
-  await expect(nextSection.getByRole('link', { name: 'M01 →' })).toHaveCount(0);
-  await nextSection.getByRole('link', { name: 'M14 →' }).click();
-  await expect(page).toHaveURL(/\/en\/chapter\/M14$/);
+  await expect(nextSection).toContainText('Next incomplete lesson: M14.L1.');
+  await expect(nextSection.getByRole('link', { name: /^M01/ })).toHaveCount(0);
+  await nextSection.getByRole('link', { name: 'M14.L1 →' }).click();
+  await expect(page).toHaveURL(/\/en\/chapter\/M14#lesson-M14\.L1$/);
+  await expectLessonInView(page, 'M14.L1');
 });
 
-test('the lesson workspace uses a wide screen and stays inside a phone', async ({ page }) => {
+test('the dashboard links to the assessment when all M13 lessons are done', async ({ page }) => {
+  await page.goto('/en/chapter/M13');
+  await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
+  await expect(page.getByRole('button', { name: 'Mark lesson complete' })).toHaveCount(1);
+  await page.getByRole('button', { name: 'Mark lesson complete' }).click();
+  await expect(page.locator('.lesson-actions')).toContainText(['Lesson complete', 'Lesson complete']);
+
+  await page.goto('/en/dashboard');
+  const nextSection = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Continue where you stopped' }),
+  });
+  await expect(nextSection.getByRole('heading', { level: 3 })).toContainText('M13');
+  await expect(nextSection).toContainText(
+    'All written lessons are complete. Take the assessment next.',
+  );
+  const assessmentLink = nextSection.getByRole('link', { name: 'M13 assessment →' });
+  await expect(assessmentLink).toBeVisible();
+  await assessmentLink.click();
+  await expect(page).toHaveURL(/\/en\/assessment\/M13$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Assessment' })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('heading', { name: 'Assessment' })).toBeVisible();
+});
+
+test('the dashboard skips the empty M15 after M14 and shows when no written module remains', async ({ page }) => {
+  // Finish only M01.L1 before the reviewed passes, so the fallback points to a later lesson.
+  await page.goto('/en/chapter/M01');
+  await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
+  await expect(page.getByRole('button', { name: 'Mark lesson complete' })).toHaveCount(1);
+  await passReviewedModule(page, M13_SCENARIO);
+  await passReviewedModule(page, M14_SCENARIO);
+
+  await page.goto('/en/dashboard');
+  const nextSection = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Continue where you stopped' }),
+  });
+  await expect(nextSection.getByRole('heading', { level: 3 })).toContainText('M01');
+  await expect(nextSection.getByRole('link', { name: 'M01.L2 →' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /M15/ })).toHaveCount(0);
+  await nextSection.getByRole('link', { name: 'M01.L2 →' }).click();
+  await expect(page).toHaveURL(/\/en\/chapter\/M01#lesson-M01\.L2$/);
+  await expectLessonInView(page, 'M01.L2');
+
+  // Finish the last remaining written lesson.
+  await page.getByRole('button', { name: 'Mark lesson complete' }).click();
+  await expect(page.locator('.lesson-actions')).toContainText(['Lesson complete', 'Lesson complete']);
+
+  await page.goto('/en/dashboard');
+  await expect(page.getByRole('heading', { name: 'No written module remains' })).toBeVisible();
+  await expect(
+    page.getByText(
+      'You completed every written lesson and every reviewed assessment in this revision.',
+    ),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: /M15/ })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Continue where you stopped' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'View the curriculum' }).click();
+  await expect(page).toHaveURL(/\/en\/curriculum$/);
+});
+
+test('the capstone workspace is locked, opens after the pilot, saves work and refuses a pass', async ({ page }, testInfo) => {
+  await page.goto('/en/capstone/C01');
+  await expect(
+    page.getByRole('heading', { level: 1, name: /C01 Pension eligibility and vesting engine/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+  ).toBeVisible();
+  await expect(page.locator('.capstone-editor')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Submit capstone' })).toHaveCount(0);
+
+  await page.goto('/en/dashboard');
+  const capstoneSection = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Capstones' }),
+  });
+  const c01Card = capstoneSection.locator('li', {
+    has: page.getByRole('heading', { name: /C01/ }),
+  });
+  await expect(
+    c01Card.getByText('Locked until these prerequisites pass: M13, M14.'),
+  ).toBeVisible();
+  await expect(capstoneSection.getByRole('link', { name: 'Open workspace' })).toHaveCount(0);
+
+  // Pass the reviewed pilot through the interface: M13 first, then M14.
+  await passReviewedModule(page, M13_SCENARIO);
+  await passReviewedModule(page, M14_SCENARIO);
+
+  await page.goto('/en/dashboard');
+  const openLink = capstoneSection.getByRole('link', { name: 'Open workspace' }).first();
+  await expect(openLink).toHaveAttribute('href', '/en/capstone/C01');
+  await openLink.click();
+  await expect(page).toHaveURL(/\/en\/capstone\/C01$/);
+  await expect(
+    page.getByRole('heading', { level: 1, name: /C01 Pension eligibility and vesting engine/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      'This capstone has no authored project brief or reviewed assessment in this build.',
+    ),
+  ).toBeVisible();
+  await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Run TypeScript' })).toBeDisabled();
+
+  const workspaceSection = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Project workspace' }),
+  });
+  const editor = page.locator('.capstone-editor .cm-content');
+  await expect(editor).toBeVisible();
+  await editor.click();
+  await page.keyboard.insertText(
+    'type Candidate = { age: number };\nconst eligible = (c: Candidate): boolean => c.age >= 65;',
+  );
+  await expect(
+    workspaceSection.getByRole('status').filter({ hasText: /^Saved$/ }),
+  ).toBeVisible();
+
+  const evidenceText = 'Local tests pass; no browser execution.';
+  await page.getByLabel('Evidence and notes').fill(evidenceText);
+  await page.waitForTimeout(1000);
+
+  // Reload must keep both drafts.
+  await page.reload();
+  await expect(page.locator('.capstone-editor .cm-content')).toContainText('type Candidate');
+  await expect(page.locator('.capstone-editor .cm-content')).toContainText('c.age >= 65');
+  await expect(page.getByLabel('Evidence and notes')).toHaveValue(evidenceText);
+
+  // A submission is checked by the core gate and cannot record a pass while the capstone is
+  // review-pending. The record keeps no capstone pass.
+  await page.getByRole('button', { name: 'Submit capstone' }).click();
+  const blocked = page.getByRole('alert');
+  await expect(blocked).toContainText('The pass was not recorded.');
+  await expect(blocked).toContainText('Capstone C01 has no reviewed capstone assessment.');
+  await expect
+    .poll(async () => {
+      const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+      return stored.capstones?.['C01'] ?? null;
+    })
+    .toBeNull();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Submit capstone' })).toBeVisible();
+  await expect(page.getByText('Capstone C01 is passed.')).toHaveCount(0);
+
+  // A hand-built record that adds a C01 pass fails import validation and leaves the record.
+  const currentText = await readStoredProgress(page);
+  if (currentText === null) throw new Error('stored progress is missing');
+  const current = JSON.parse(currentText) as ProgressRecord;
+  // A date after the record and its prerequisites, so the reviewed capstone gate is what fails.
+  const forgedAt = new Date(Date.parse(current.createdAt) + 86_400_000).toISOString();
+  const forged: ProgressRecord = {
+    ...current,
+    capstones: {
+      ...current.capstones,
+      C01: { passedAt: forgedAt, evidence: 'Forged capstone pass.', attempts: [] },
+    },
+  };
+  const forgedPath = testInfo.outputPath('forged-capstone-progress.json');
+  await writeFile(
+    forgedPath,
+    JSON.stringify({
+      format: 'categorical-typescript-export',
+      formatVersion: 1,
+      progress: forged,
+      code: { schemaVersion: 1, drafts: [] },
+    }),
+    'utf8',
+  );
+  await page.goto('/en/settings');
+  await page.setInputFiles('input[type=file]', forgedPath);
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Progress file rejected' }),
+  ).toBeVisible();
+  await expect(page.getByText('no reviewed capstone assessment')).toBeVisible();
+  await expect(page.getByText('Progress imported.')).toHaveCount(0);
+
+  await page.goto('/en/capstone/C01');
+  await expect(page.getByRole('button', { name: 'Submit capstone' })).toBeVisible();
+  await expect(page.getByText('Capstone C01 is passed.')).toHaveCount(0);
+  await expect
+    .poll(async () => {
+      const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+      return stored.capstones?.['C01'] ?? null;
+    })
+    .toBeNull();
+});
+
+test('a forged capstone pass in browser storage cannot open the workspace', async ({ page }) => {
+  await page.addInitScript(
+    ({ at, key }: { at: string; key: string }) => {
+      const record = {
+        schemaVersion: 4,
+        courseRevision: '2026.1',
+        language: 'en',
+        theme: 'light',
+        modules: {},
+        activeRunId: null,
+        runs: [],
+        chapterCycles: [],
+        runAttempts: [],
+        capstones: { C01: { passedAt: at, evidence: 'Forged capstone pass.', attempts: [] } },
+        createdAt: at,
+        updatedAt: at,
+      };
+      localStorage.setItem(key, JSON.stringify(record));
+    },
+    { at: NOW, key: 'ct.progress.v1' },
+  );
+  await page.goto('/en/capstone/C01');
+  await expect(
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+  ).toBeVisible();
+  await expect(page.locator('.capstone-editor')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Submit capstone' })).toHaveCount(0);
+  await expect(page.getByText('Capstone C01 is passed.')).toHaveCount(0);
+  await expect(page.getByText(/Stored progress was discarded/)).toBeVisible();
+  await expect.poll(async () => (await readStoredProgress(page)) !== null).toBe(true);
+  const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+  expect(stored.capstones?.['C01'] ?? null).toBeNull();
+});
+
+test('the open capstone workspace fits a small screen and refuses a D01 pass', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await passReviewedModule(page, M13_SCENARIO);
+  await passReviewedModule(page, M14_SCENARIO);
+
+  await page.goto('/en/capstone/D01');
+  await expect(
+    page.getByRole('heading', { level: 1, name: /D01 Claims and reserve pipeline/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      'This capstone has no authored project brief or reviewed assessment in this build.',
+    ),
+  ).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Run TypeScript' })).toBeDisabled();
+
+  const workspaceSection = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Project workspace' }),
+  });
+  const editor = page.locator('.capstone-editor .cm-content');
+  await expect(editor).toBeVisible();
+  await editor.click();
+  await page.keyboard.insertText(
+    'type Claim = { reserve: number };\nconst totalReserve = (claims: readonly Claim[]): number =>\n  claims.reduce((sum, claim) => sum + claim.reserve, 0);',
+  );
+  await expect(
+    workspaceSection.getByRole('status').filter({ hasText: /^Saved$/ }),
+  ).toBeVisible();
+
+  const evidenceText = 'Local tests pass; D01 cannot be passed yet.';
+  await page.getByLabel('Evidence and notes').fill(evidenceText);
+  await page.waitForTimeout(1000);
+  await page.reload();
+  await expect(page.locator('.capstone-editor .cm-content')).toContainText('totalReserve');
+  await expect(page.getByLabel('Evidence and notes')).toHaveValue(evidenceText);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+  ).toBeLessThanOrEqual(1);
+
+  await page.getByRole('button', { name: 'Submit capstone' }).click();
+  const blocked = page.getByRole('alert');
+  await expect(blocked).toContainText('The pass was not recorded.');
+  await expect(blocked).toContainText('Capstone D01 has no reviewed capstone assessment.');
+  await expect
+    .poll(async () => {
+      const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+      return stored.capstones?.['D01'] ?? null;
+    })
+    .toBeNull();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+  ).toBeLessThanOrEqual(1);
+});
+
+test('the lesson preview uses a wide screen and stays inside a phone', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
-  await seedPreviewProgress(page, ['M07']);
-  await page.goto('/en/preview/M08.L1');
-  await expect(page.locator('.composition-lab')).toBeVisible();
+  await seedPreviewProgress(page);
+  await page.goto('/en/preview/M14.L2');
+  await expect(page.locator('.lesson-body')).toBeVisible();
 
   const wide = await page.evaluate(() => {
-    const lab = document.querySelector('.composition-lab');
+    const body = document.querySelector('.lesson-body');
     const prose = document.querySelector('.lesson-body > .lesson-section');
-    const stage = document.querySelector('.composition-stage');
     return {
       viewport: window.innerWidth,
       scroll: document.documentElement.scrollWidth,
-      lab: lab === null ? 0 : lab.getBoundingClientRect().width,
+      body: body === null ? 0 : body.getBoundingClientRect().width,
       prose: prose === null ? 0 : prose.getBoundingClientRect().width,
-      columns: stage === null ? '' : getComputedStyle(stage).gridTemplateColumns,
     };
   });
-  expect(wide.lab).toBeGreaterThan(1200);
+  expect(wide.body).toBeGreaterThan(0);
   expect(wide.prose).toBeLessThan(900);
   expect(wide.scroll).toBeLessThanOrEqual(wide.viewport + 1);
-  const tracks = wide.columns.split(' ');
-  expect(tracks).toHaveLength(3);
-  expect(Math.round(Number.parseFloat(tracks[1] ?? '0'))).toBe(12);
-  expect(Number.parseFloat(tracks[0] ?? '0')).toBeGreaterThan(Number.parseFloat(tracks[2] ?? '0'));
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /M14\.L2/ })).toBeVisible();
   const narrow = await page.evaluate(() => ({
     viewport: window.innerWidth,
     scroll: document.documentElement.scrollWidth,

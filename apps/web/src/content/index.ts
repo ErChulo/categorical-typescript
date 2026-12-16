@@ -10,16 +10,20 @@
 
 import featuresJson from '../../../../docs/typescript-features.json';
 import {
+  CAPSTONES,
   COURSE_MODULES,
   parseAssessmentRegistry,
+  parseCapstoneAssessmentRegistry,
   parseConceptRegistry,
   parseExerciseBank,
   parseLessonContent,
   validateAssessments,
+  validateCapstoneAssessments,
   validateExerciseBank,
   validateLessonSet,
   type AssessmentDefinition,
   type BankItem,
+  type CapstoneAssessmentDefinition,
   type ConceptParseResult,
   type ContentIssueCode,
   type CourseModule,
@@ -27,6 +31,7 @@ import {
 } from '@ct/course-core';
 import assessmentsJson from './assessments.json';
 import bankJson from './exercise-bank.json';
+import capstoneAssessmentsJson from './capstone-assessments.json';
 import conceptsJson from './concepts.json';
 import { VERSION } from '../version.ts';
 
@@ -34,6 +39,7 @@ const LESSON_DIR = 'apps/web/src/content/lessons';
 const CONCEPTS_FILE = 'apps/web/src/content/concepts.json';
 const BANK_FILE = 'apps/web/src/content/exercise-bank.json';
 const ASSESSMENTS_FILE = 'apps/web/src/content/assessments.json';
+const CAPSTONE_ASSESSMENTS_FILE = 'apps/web/src/content/capstone-assessments.json';
 
 const inventory = featuresJson as { readonly features: readonly { readonly id: string }[] };
 
@@ -157,11 +163,26 @@ const assessmentProblems: ContentProblem[] = assessmentParsed.ok
       code: 'SCHEMA',
     }));
 
+const capstoneAssessmentParsed = parseCapstoneAssessmentRegistry(capstoneAssessmentsJson);
+const capstoneAssessmentProblems: ContentProblem[] = capstoneAssessmentParsed.ok
+  ? validateCapstoneAssessments(capstoneAssessmentParsed.assessments, CAPSTONES).map((message) => ({
+      file: CAPSTONE_ASSESSMENTS_FILE,
+      message,
+      code: 'SCHEMA',
+    }))
+  : capstoneAssessmentParsed.errors.map((error) => ({
+      file: CAPSTONE_ASSESSMENTS_FILE,
+      field: error.field,
+      message: error.message,
+      code: 'SCHEMA',
+    }));
+
 export const CONTENT_PROBLEMS: readonly ContentProblem[] = [
   ...collected.problems,
   ...conceptProblems(conceptRegistry),
   ...bankProblems,
   ...assessmentProblems,
+  ...capstoneAssessmentProblems,
 ];
 
 export const BANK_ITEMS: ReadonlyMap<string, BankItem> = new Map(
@@ -180,6 +201,24 @@ export const ASSESSMENTS: ReadonlyMap<string, AssessmentDefinition> = new Map(
 
 export function getAssessment(moduleId?: string): AssessmentDefinition | undefined {
   return moduleId === undefined ? undefined : ASSESSMENTS.get(moduleId);
+}
+
+/**
+ * Capstone assessment definitions. This build has none: no capstone project brief, acceptance
+ * criteria, reviewer or assessment is authored. `capstone-assessments.json` is an empty registry
+ * that still passes the strict schema and curriculum validator, so every capstone stays
+ * unreviewed and the capstone gate refuses a pass.
+ */
+export const CAPSTONE_ASSESSMENTS: ReadonlyMap<string, CapstoneAssessmentDefinition> = new Map(
+  (capstoneAssessmentParsed.ok ? capstoneAssessmentParsed.assessments : []).map(
+    (assessment) => [assessment.capstoneId, assessment] as const,
+  ),
+);
+
+export function getCapstoneAssessment(
+  capstoneId?: string,
+): CapstoneAssessmentDefinition | undefined {
+  return capstoneId === undefined ? undefined : CAPSTONE_ASSESSMENTS.get(capstoneId);
 }
 
 export const LESSONS: ReadonlyMap<string, LessonContent> = new Map(

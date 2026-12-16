@@ -68,14 +68,52 @@ describe('code drafts', () => {
     expect(result.ok).toBe(false);
   });
 
+  it('accepts capstone project code and notes drafts', () => {
+    const set = {
+      ...emptyCodeDrafts(),
+      drafts: [
+        draftFor('C01.PROJECT', 'type Candidate = { age: number };', 'typescript', 'code', NOW),
+        draftFor('C01.NOTES', 'Ran the local tests.', 'text', 'output', NOW),
+      ],
+    };
+    const result = parseCodeDrafts(set);
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(findCodeDraft(result.set, 'C01.PROJECT')?.text).toContain('Candidate');
+  });
+
+  it('rejects a capstone draft with the wrong pair or over its limit', () => {
+    expect(
+      parseCodeDrafts({
+        ...emptyCodeDrafts(),
+        drafts: [draftFor('C01.PROJECT', 'x', 'text', 'output', NOW)],
+      }).ok,
+    ).toBe(false);
+    expect(
+      parseCodeDrafts({
+        ...emptyCodeDrafts(),
+        drafts: [draftFor('C01.NOTES', 'x'.repeat(2001), 'text', 'output', NOW)],
+      }).ok,
+    ).toBe(false);
+    expect(
+      parseCodeDrafts({
+        ...emptyCodeDrafts(),
+        drafts: [draftFor('M01.L2.E1', 'x'.repeat(4001), 'bash', 'command', NOW)],
+      }).ok,
+    ).toBe(false);
+  });
+
   it('reports broken JSON with a clear message', () => {
     expect(parseCodeDraftsText('{')).toEqual({ ok: false, error: 'Stored code is not valid JSON.' });
   });
 });
 
 describe('export file', () => {
-  it('round-trips progress and drafts', () => {
-    const code = upsertCodeDraft(emptyCodeDrafts(), draft());
+  it('round-trips progress and drafts, including a capstone project', () => {
+    let code = upsertCodeDraft(emptyCodeDrafts(), draft());
+    code = upsertCodeDraft(
+      code,
+      draftFor('C01.PROJECT', 'const n: number = 1;', 'typescript', 'code', NOW),
+    );
     const text = JSON.stringify(buildExport(record(), code));
     const parsed = parseAppImport(text);
 

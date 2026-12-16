@@ -20,19 +20,25 @@ import {
   type BlockLanguage,
 } from './content.ts';
 import type { ProgressRecord } from './progress.ts';
+import { CAPSTONE_EVIDENCE_MAX } from './curriculum.ts';
 import { parseProgressText } from './schema.ts';
 
 export const CODE_SCHEMA_VERSION = 1;
 export const EXPORT_FORMAT = 'categorical-typescript-export';
 export const EXPORT_FORMAT_VERSION = 1;
-/** One draft is small; 4000 characters matches one lesson block. */
+/** One exercise draft is small; 4000 characters matches one lesson block. */
 export const MAX_DRAFT_LENGTH = 4000;
+/** A capstone project draft can hold a larger source file. */
+export const MAX_CAPSTONE_PROJECT_LENGTH = 20_000;
 const MAX_DRAFTS = 200;
+const EXERCISE_ID = /^M\d{2}\.L[1-9]\d?\.E[1-9]\d?$/;
+const CAPSTONE_DRAFT_ID = /^([CD]\d{2})\.(PROJECT|NOTES)$/;
+const DRAFT_ID = /^(?:M\d{2}\.L[1-9]\d?\.E[1-9]\d?|[CD]\d{2}\.(?:PROJECT|NOTES))$/;
 
 const draftSchema = z
   .object({
-    id: z.string().regex(/^M\d{2}\.L[1-9]\d?\.E[1-9]\d?$/, 'Draft id must look like M01.L2.E1.'),
-    text: z.string().max(MAX_DRAFT_LENGTH),
+    id: z.string().regex(DRAFT_ID, 'Draft id must look like M01.L2.E1 or C01.PROJECT.'),
+    text: z.string().max(MAX_CAPSTONE_PROJECT_LENGTH),
     language: z.enum(BLOCK_LANGUAGES),
     kind: z.enum(BLOCK_KINDS),
     updatedAt: z.string().min(1).max(40),
@@ -41,6 +47,35 @@ const draftSchema = z
   .superRefine((value, ctx) => {
     if (!isAllowedBlockPair(value.language, value.kind)) {
       ctx.addIssue({ code: 'custom', path: ['language'], message: 'The language and the kind do not match.' });
+      return;
+    }
+    const capstone = CAPSTONE_DRAFT_ID.exec(value.id);
+    if (capstone !== null) {
+      const part = capstone[2];
+      const expectedLanguage = part === 'PROJECT' ? 'typescript' : 'text';
+      const expectedKind = part === 'PROJECT' ? 'code' : 'output';
+      if (value.language !== expectedLanguage || value.kind !== expectedKind) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['language'],
+          message: `A capstone ${part} draft uses ${expectedLanguage}/${expectedKind}.`,
+        });
+      }
+      if (part === 'NOTES' && value.text.length > CAPSTONE_EVIDENCE_MAX) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['text'],
+          message: `A capstone NOTES draft holds at most ${CAPSTONE_EVIDENCE_MAX} characters.`,
+        });
+      }
+      return;
+    }
+    if (EXERCISE_ID.test(value.id) && value.text.length > MAX_DRAFT_LENGTH) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['text'],
+        message: `An exercise draft holds at most ${MAX_DRAFT_LENGTH} characters.`,
+      });
     }
   });
 

@@ -30,12 +30,19 @@ export const es: Dictionary = {
   'dash.progressValue': '{passed} de {total}',
   'dash.continue': 'Continúa donde lo dejaste',
   'dash.startPilot': 'Empezar el piloto revisado',
+  'dash.lessonNext': 'Siguiente lección incompleta: {lesson}.',
+  'dash.assessmentNext': 'Todas las lecciones escritas están completas. Sigue con la evaluación.',
+  'dash.openAssessment': 'Evaluación {module} →',
+  'dash.noWrittenTitle': 'No queda ningún módulo escrito',
+  'dash.noWrittenBody':
+    'Completaste todas las lecciones escritas y todas las evaluaciones revisadas de esta revisión. Los módulos nuevos aparecerán aquí cuando estén escritos y revisados.',
+  'dash.openCurriculum': 'Ver el plan de estudios',
   'dash.notice.title': 'Lo que esta revisión puede y no puede hacer',
   'dash.notice.body':
     'Las evaluaciones revisadas de los módulos 13 y 14 pueden aprobar su módulo cuando las lecciones escritas requeridas están completas. M13 inicia el piloto revisado sin prerrequisito de módulo; M14 requiere M13. Las evaluaciones en borrador solo guardan intentos de práctica y no abren un módulo. Las lecciones se pueden marcar como completas y el progreso se conserva.',
   'dash.capstones': 'Proyectos finales',
   'dash.capstonesBody':
-    'Seis proyectos de pensión son obligatorios. Seis proyectos de dominio son opcionales y nunca bloquean la finalización del curso.',
+    'Seis proyectos de pensión son obligatorios y seis proyectos de dominio son opcionales. Un proyecto final se abre cuando sus requisitos previos están aprobados. Las evaluaciones de proyecto no están revisadas en esta versión, así que se puede guardar un borrador pero aún no se puede registrar una aprobación.',
 
   'curriculum.title': 'Plan de estudios',
   'curriculum.lead': '43 módulos en ocho fases y luego doce proyectos finales. Un módulo se abre cuando su requisito previo está aprobado.',
@@ -48,6 +55,39 @@ export const es: Dictionary = {
   'curriculum.lockedHint': 'Bloqueado hasta aprobar {module}.',
   'curriculum.baseline': 'Módulos base',
   'curriculum.emptyLessons': 'Aún no hay lecciones para este módulo.',
+  'curriculum.capstones': 'Proyectos finales',
+
+  'capstone.title': 'Espacio de proyecto final',
+  'capstone.back': 'Volver al plan de estudios',
+  'capstone.required': 'Obligatorio',
+  'capstone.optional': 'Opcional',
+  'capstone.prerequisites': 'Requisitos previos',
+  'capstone.review': 'Estado de revisión',
+  'capstone.status.draft': 'Revisión pendiente',
+  'capstone.status.reviewed': 'Revisado',
+  'capstone.status.blocked': 'Bloqueado',
+  'capstone.open': 'Abrir espacio',
+  'capstone.locked': 'Este proyecto final está bloqueado. Aprueba primero estos requisitos: {prerequisites}.',
+  'capstone.lockedHint': 'Bloqueado hasta aprobar estos requisitos: {prerequisites}.',
+  'capstone.passed': 'El proyecto final {capstone} está aprobado.',
+  'capstone.draftNotice':
+    'Este proyecto final no tiene enunciado escrito ni evaluación revisada en esta versión. Puedes redactar y guardar tu trabajo, pero aún no se puede registrar una aprobación.',
+  'capstone.reviewedNotice':
+    'Este proyecto final está marcado como revisado. Se validan el registro de progreso y los requisitos; en esta versión no se ejecuta TypeScript en el navegador.',
+  'capstone.runtimeNotice':
+    'TypeScript no se ejecuta en esta versión del navegador: no hay compilador ni entorno aislado de ejecución (ADR 0014, OI-006, OI-035). Ejecuta tu código en tu propia terminal o editor.',
+  'capstone.workspace': 'Espacio del proyecto',
+  'capstone.workspaceLead':
+    'Escribe aquí tu proyecto de TypeScript. El borrador se guarda en este navegador y la exportación del progreso lo incluye.',
+  'capstone.codeLabel': 'Código TypeScript',
+  'capstone.notesLabel': 'Evidencia y notas',
+  'capstone.notesHint': 'Este texto es la evidencia que se envía con el proyecto final. Límite: {max} caracteres.',
+  'capstone.run': 'Ejecutar TypeScript',
+  'capstone.runUnavailable': 'No disponible en esta versión.',
+  'capstone.submit': 'Enviar proyecto final',
+  'capstone.submitBlocked': 'No se registró la aprobación.',
+  'capstone.tooLong':
+    'Este borrador del proyecto supera el límite de {max} caracteres y no se guardó.',
 
   'chapter.objectives': 'Objetivos de aprendizaje',
   'chapter.example': 'Ejemplo resuelto',
