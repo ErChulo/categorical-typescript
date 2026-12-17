@@ -19,10 +19,12 @@ Inspected on 2026-12-16, with this change in the working tree.
   page and dashboard, and the two direct exports (G33.23 to G33.26), which are unbuilt.
 - `vercel.json` exists and rewrites every path to `index.html`, so an `/api` path needs an explicit
   exclusion before any endpoint ships.
-- Capstone workspaces exist and `submitCapstone` calls `markCapstonePassed`; the provider submits
-  evidence only and no screen path records a capstone attempt. No capstone is reviewed and no
-  project brief or acceptance criteria exists, so no capstone pass can be recorded. The predicate
-  is therefore correct but completion cannot be reached by a learner today.
+- Capstone workspaces exist, and `submitCapstoneAttempt` recomputes reviewed exact answers, records
+  attempts through `addCapstoneAttempt`, and passes a passing attempt with evidence through
+  `markCapstonePassed` in the same step; the reviewed five-part form and attempt history are
+  covered with a test-only reviewed C01 definition. No capstone is reviewed and no project brief
+  or acceptance criteria exists, so no real capstone attempt or pass can be recorded. The
+  predicate is therefore correct but completion cannot be reached by a learner today.
 - Subgate status: no `PASS`. G33.01, G33.04, G33.18, G33.20, G33.21 and G33.22 are `PARTIAL`;
   G33.16 is `BLOCKED`; the other 19 rows are `NOT STARTED`.
 
@@ -30,7 +32,7 @@ Inspected on 2026-12-16, with this change in the working tree.
 
 | Subgate | Exists | Missing | Next step or blocker |
 |---|---|---|---|
-| G33.01 | `courseComplete` in `completion.ts`, with the critical-error rule: an error clears only on a later pass for the same module, and tests cover both cases; capstone workspaces and the shared capstone gate exist, but all 12 capstones are unreviewed so no pass can be recorded | A UI path that opens issuance only on completion; reviewed capstone projects and attempts | Wire the predicate at the completion event |
+| G33.01 | `courseComplete` in `completion.ts`, with the critical-error rule: an error clears only on a later pass for the same module, and tests cover both cases; capstone workspaces, the shared capstone gate and a reviewed-attempt screen path exist (covered with a test-only reviewed C01 definition), but all 12 capstones are unreviewed so no real attempt or pass can be recorded | A UI path that opens issuance only on completion; reviewed capstone briefs, acceptance criteria and assessments | Wire the predicate at the completion event |
 | G33.02 | None | The three-field dialog, first-completion trigger, dismissal and resume | Build after the artwork and predicate wiring |
 | G33.03 | None | Name rules: Unicode letters, spaces, apostrophes, hyphens, trimming, control-character rejection, length caps, escaping | Add a pure validator with tests |
 | G33.04 | `completion.ts` ignores the Excel track; a test covers it | An end-to-end check | Add with the issuance flow |

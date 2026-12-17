@@ -110,19 +110,27 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
   after M13 and M14 pass; C02 to C06 chain after C01, and the optional projects share the pilot
   prerequisite. The workspace stores TypeScript source and evidence notes in the existing code
   draft store (reload and export preserve them), leaves Run disabled because there is no browser
-  TypeScript compiler or execution sandbox (ADR 0014, OI-006, OI-035), and submits only through
-  `ProgressProvider.submitCapstone`, which calls `markCapstonePassed` and the one shared
-  `capstoneGateProblems` gate without duplicating prerequisite checks. The provider submits
-  evidence only and does not call `addCapstoneAttempt`; no screen path records a capstone attempt
-  yet. Progress schema 4 stores
+  TypeScript compiler or execution sandbox (ADR 0014, OI-006, OI-035). A reviewed attempt is
+  submitted through `ProgressProvider.submitCapstoneAttempt`, which recomputes reviewed exact
+  answers, records the attempt through `addCapstoneAttempt`, and when the attempt passes calls
+  `markCapstonePassed` with the evidence in the same step; both core calls use the one shared
+  `capstoneGateProblems` gate without duplicating prerequisite checks. If the pass gate refuses
+  the evidence, no attempt or pass is stored. When no capstone assessment is reviewed, the
+  screen keeps the evidence-only `submitCapstone` path, which delegates to `markCapstonePassed`.
+  Progress schema 4 stores
   capstone attempt history and pass evidence; a pass requires a reviewed capstone assessment
   definition, a stored passing capstone attempt for that capstone, passed prerequisites, a pass
   date not before the record, the prerequisite passes or the attempt, and non-blank evidence
   within the raw 2000-character limit (whitespace padding cannot bypass it). All 12 capstones
   remain unreviewed because the app registers no capstone assessment (`CAPSTONE_ASSESSMENTS` is
   empty) and no brief exists, so a submission is refused with `Capstone C01 has no reviewed
-  capstone assessment.` and no capstone pass can be recorded yet; course completion and
-  certificates remain unreachable (OI-041). The TypeScript laboratory and
+  capstone assessment.` and no capstone attempt or pass can be recorded yet. `AssessmentPage` and
+  `CapstonePage` share one reviewed five-part form and attempt history (`ReviewedAttempt.tsx`),
+  which grades exact answers only on submit and shows no part score, running total or criterion
+  credit before an attempt is stored. The shared form and capstone path are covered with a
+  test-only reviewed C01 definition in `CapstonePage.test.tsx` and the real M13 assessment in
+  `AssessmentPage.test.tsx`; course completion and certificates remain unreachable (OI-041).
+  The TypeScript laboratory and
   the five later workbench stages do not exist yet.
 - The lesson files under `apps/web/src/content/lessons/` are the source of truth for authored lessons, and `packages/course-core/src/curriculum.ts` marks each lesson as authored or not. The other lessons are listed and marked as not authored. `docs/CURRENT-STATE.md` gives the current counts. Later content stays on hold (OI-014) because AMD-002 needs a source record before the text.
 - A labelled preview at `/:lang/preview/:lessonId` opens one authored lesson only when its module is unlocked, and stores no progress. A locked lesson shows a locked message instead of lesson content, and locked module cards do not link to the preview.

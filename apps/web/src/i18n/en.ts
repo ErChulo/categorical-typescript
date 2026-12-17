@@ -84,6 +84,15 @@ export const en = {
   'capstone.runUnavailable': 'Unavailable in this build.',
   'capstone.submit': 'Submit capstone',
   'capstone.submitBlocked': 'The pass was not recorded.',
+  'capstone.assessmentTitle': 'Capstone assessment',
+  'capstone.assessmentLead':
+    'Five parts, 20 points each. Each part earns 20 points only when every exact answer in that part is correct. The rubric is a self-check guide and adds no points. The engine checks the exact answers, evidence, score and attempt limit.',
+  'capstone.assessmentRule':
+    'The engine checks these short answers. Each part earns 20 points only when every exact answer in it is correct. A blank or wrong answer is a critical error and blocks a pass. Every part needs a non-blank evidence answer, and all five parts need 20 points to pass.',
+  'capstone.passEvidenceRule':
+    'A pass needs a non-blank evidence answer in all five parts and non-blank evidence notes here. If the notes are blank, the passing attempt is not recorded.',
+  'capstone.submitAttempt': 'Submit capstone attempt',
+  'capstone.attemptBlocked': 'The attempt was not recorded.',
   'capstone.tooLong':
     'This project draft is longer than the {max} character limit and was not saved.',
 
@@ -208,9 +217,8 @@ export const en = {
     'This is an agent-reviewed assessment ({module}). The engine scores the exact answers and checks evidence, score consistency and the attempt limit; it does not grade your prose. The rubric checklist is a self-check guide, not a scored part. Reference answers appear only after a pass or three attempts.',
   'assessment.factCheckLegend': 'Exact answers',
   'assessment.factCheckRule':
-    'The engine checks these short answers. Each part earns 20 points only when both exact answers are correct. A blank or wrong answer is a critical error and blocks a pass.',
+    'The engine checks these short answers. Each part earns 20 points only when both exact answers are correct. A blank or wrong answer is a critical error and blocks a pass. Every part needs a non-blank evidence answer, and all five parts need 20 points to pass.',
   'assessment.rubricCheck': 'Self-check (not scored)',
-  'assessment.partScore': 'This part scores {score} of 20.',
   'assessment.referenceTitle': 'Reference answers',
   'assessment.referenceLead':
     'These answers appear only after a pass or three attempts. Compare your work with them; they are not a second grader.',

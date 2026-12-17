@@ -545,7 +545,7 @@ async function passReviewedModule(page: Page, scenario: ReviewedAssessmentScenar
   await page.goto(`/en/assessment/${scenario.moduleId}`);
   await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
   await fillAssessmentAttempt(page, scenario.goodFacts, scenario.evidenceText);
-  await expect(page.getByText('This part scores 20 of 20.')).toHaveCount(5);
+  await expect(page.getByText(/This part scores/)).toHaveCount(0);
   const textareas = page.locator('ol.assessment-parts textarea');
   for (let index = 0; index < (await textareas.count()); index += 1) {
     await expect(textareas.nth(index)).toHaveValue(scenario.evidenceText);
@@ -564,7 +564,7 @@ test('the fresh M13 assessment hides reference answers until all three attempts 
   for (let attempt = 0; attempt < 3; attempt += 1) {
     if (attempt > 0) await page.waitForTimeout(1100);
     await fillAssessmentAttempt(page, CRITICAL_ERROR_FACTS, 'Attempt with wrong exact answers.');
-    await expect(page.getByText('This part scores 0 of 20.')).toHaveCount(5);
+    await expect(page.getByText(/This part scores/)).toHaveCount(0);
     await page.getByRole('button', { name: 'Submit attempt' }).click();
     if (attempt < 2) {
       await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
@@ -701,8 +701,7 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
 
     // Every rubric box checked adds no points: a wrong or blank exact answer gives 0 and a critical error.
     await fillAssessmentAttempt(page, CRITICAL_ERROR_FACTS, scenario.evidenceText);
-    await expect(page.getByText('This part scores 0 of 20.')).toHaveCount(5);
-    await expect(page.getByText('This part scores 20 of 20.')).toHaveCount(0);
+    await expect(page.getByText(/This part scores/)).toHaveCount(0);
     await page.getByRole('button', { name: 'Submit attempt' }).click();
     await expect(page.locator('.attempt-result')).toContainText('Critical error');
     await expect(page.locator('.attempt-result')).toContainText('Score: 0 of 100.');
@@ -724,8 +723,9 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
     // the reference answers appear now.
     await page.waitForTimeout(1100);
     await fillAssessmentAttempt(page, scenario.goodFacts, scenario.evidenceText);
-    await expect(page.getByText('This part scores 20 of 20.')).toHaveCount(5);
+    await expect(page.getByText(/This part scores/)).toHaveCount(0);
     await page.getByRole('button', { name: 'Submit attempt' }).click();
+    await expect(page.locator('.attempt-result')).toContainText('Score: 100 of 100.');
     await expect(page.getByText(/The attempt passed, but the module is not passed yet/)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Reference answers' })).toBeVisible();
     await expect.poll(async () => {

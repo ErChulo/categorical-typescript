@@ -16,6 +16,8 @@ tests.
 | Workbench storage | `apps/web/src/storage/workbenchStore.test.ts` | IndexedDB round trip, corrupted project rejected and kept, localStorage fallback, memory reported as non-durable, clear |
 | Storage adapter | `apps/web/src/storage/progressStore.test.ts` | IndexedDB round trip, a reviewed test-context capstone attempt/pass round trip through IndexedDB and the `localStorage` fallback while the default context rejects it on save, one-time `localStorage` migration, fallback to `localStorage`, fallback to memory, downgrade when IndexedDB will not open, corrupted record rejected and kept, hand-edited pass rejected on load, fallback and save, shape-bad record refused on save, save keeps the previous copy, preview mirror validates the record, mirror for the pre-React readers, a refused save over the import limit, clear, write order |
 | Provider entry points | `apps/web/src/state/ProgressContext.test.tsx` | reviewed submission without exact answers refused, self-awarded scores recomputed to zero with a critical error for wrong answers, an out-of-order attempt rejected by stored validation returns an error, locked-module attempt refused, `submitCapstone` delegates to the core gate without a second prerequisite check and refuses a locked capstone, an unknown capstone and an unreviewed capstone with valid pilot prerequisites without changing the record, and direct `importRecord` calls reject forged and shape-bad records without changing the current record |
+| Capstone attempt screen and provider | `apps/web/src/pages/CapstonePage.test.tsx` | test-only reviewed C01 definition through the mocked content registry: provider recomputes exact answers, records a failing attempt, passes on variant 2 after a failing variant 1, refuses a reused variant and a locked, unknown or unreviewed capstone, leaves a passing attempt unrecorded when notes are blank, passes with notes, and commits the unreviewed delegation through `submitCapstone` to state and `recordRef`; the screen records a failed attempt, shows its history and advances the variant, keeps a passing attempt out when notes are blank, passes once notes exist, records a passing second variant, ignores a double submit within one second, shows the exhausted three-attempt state with no form, renders the Spanish rule and evidence copy, and renders no part score before submission, with the real M13 and M14 pilots and the shared gate |
+| Shared reviewed attempt screen | `apps/web/src/pages/AssessmentPage.test.tsx` | real reviewed M13 assessment through the shared `ReviewedAttempt.tsx` form: no part score, total or criterion credit is rendered before submission, the stored result card and history show the score afterward, the attempt is stored once, a double submit within one second stores at most one attempt, and the Spanish rule and evidence warning render without a pre-submit score |
 | Integrity entry points | `apps/web/src/integrity.entrypoints.test.tsx` | direct calls with invalid, forged and hand-edited records: lesson and attempt gates, module and capstone gates including a test-only reviewed capstone that needs valid M13 and M14 passes and `addCapstoneAttempt` history, blank evidence refused, capstone attempt/pass serialization and export/import round trip, forged capstone storage and v3 migration rejection, dangling, invalid and archived-run transitions, reference-answer lock including shape-bad exhausted records, `validateImportedProgress` shape and semantics, storage load/save/mirror, preview status from the mirror, provider lesson marking, reviewed re-grade, duplicate and fourth-attempt refusal, forged capstone import rejection, and import revalidation |
 | Content schema | `packages/course-core/src/content.test.ts` | version 5 accepted, version 4 migrated, version 2 migrated, an unknown version rejected, missing Spanish rejected, unknown key rejected, the sixteen IC elements enforced, concept ids checked, authored mismatch and missing content reported |
 | Exercise bank | `packages/course-core/src/exerciseBank.test.ts` | schema groups and codes, the non-empty fixture-id rule, required rubric, duplicate id and prompt, unknown lesson, concept and variant, counting and target gaps |
@@ -74,6 +76,8 @@ with `Capstone C01 has no reviewed capstone assessment.` and no stored pass, a f
 import rejected, a forged C01 pass in browser storage discarded with no workspace opened, and an
 open D01 workspace at a 390 px small-screen viewport that authors and reloads source and notes,
 checks no horizontal overflow, disables Run, sees the D01 refusal reason and stores no pass.
+The reviewed M13/M14 assessment browser tests also fill the shared form and confirm no part
+score is rendered before submit; the stored result card and history show the score afterward.
 CI installs the system libraries and runs all 42. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
@@ -83,7 +87,11 @@ libraries and fonts were extracted into a temporary directory; that workaround i
 Run 48816263074 passed all three
 jobs with the 29 tests (browser job 51.4 seconds). Run 48816759783 passed after the docs commit
 (browser job 45.0 seconds). Run 48841150608 passed all three jobs on 2026-12-11. Those CI runs
-predate the M09 test. The layout evidence is in `docs/RESPONSIVE-LAYOUT-AUDIT.md`.
+predate the M09 test. On 2026-12-17 the 42 tests passed here (42 passed, 2.1m) with the
+shared reviewed-attempt form and capstone attempt screen path; the shared reviewed-attempt jsdom tests are in
+`apps/web/src/pages/CapstonePage.test.tsx` (eleven tests) and
+`apps/web/src/pages/AssessmentPage.test.tsx` (three tests). The layout evidence is in
+`docs/RESPONSIVE-LAYOUT-AUDIT.md`.
 
 `npm run report:bank` writes `docs/EXERCISE-BANK-REPORT.md` from
 `apps/web/src/content/exercise-bank.json`. It counts verified items toward targets, reports draft and

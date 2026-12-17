@@ -2,24 +2,26 @@ import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   COURSE_MODULES,
-  FACT_ANSWER_MAX_LENGTH,
   MAX_ATTEMPTS,
   MAX_EVIDENCE_LENGTH,
   MAX_SCORE,
   VARIANTS,
   deriveModuleStatus,
-  gradeReviewedAssessment,
   lessonProgress,
   nextVariant,
   referenceAnswersUnlocked,
   summarizeAttempts,
   type AttemptInput,
-  type GradingStatus,
 } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { PassingPolicy } from '../components/PassingPolicy.tsx';
+import {
+  AttemptHistory,
+  AttemptResultCard,
+  ReviewedAttemptForm,
+} from '../components/ReviewedAttempt.tsx';
 import { getAssessment, getBankItem } from '../content/index.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 
@@ -27,23 +29,12 @@ import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 const PARTS = ['explain', 'inputs', 'steps', 'check', 'failure'] as const;
 const MARKS = [0, 10, 20] as const;
 
-const STATUS_KEY: Record<GradingStatus, MessageKey> = {
-  PASSED: 'assessment.status.PASSED',
-  BELOW_THRESHOLD: 'assessment.status.BELOW_THRESHOLD',
-  CRITICAL_ERROR: 'assessment.status.CRITICAL_ERROR',
-  MISSING_EVIDENCE: 'assessment.status.MISSING_EVIDENCE',
-};
-
 export function AssessmentPage() {
   const { moduleId } = useParams();
   const { t, lang, pick } = useI18n();
   const { record, attempts, submitAttempt } = useProgress();
   const [evidence, setEvidence] = useState<readonly string[]>(['', '', '', '', '']);
   const [marks, setMarks] = useState<readonly number[]>([0, 0, 0, 0, 0]);
-  const [checkedCriteria, setCheckedCriteria] = useState<
-    Readonly<Record<string, readonly string[]>>
-  >({});
-  const [factAnswers, setFactAnswers] = useState<Readonly<Record<string, string>>>({});
   const [hints, setHints] = useState(0);
   const [error, setError] = useState<string | null>(null);
   // A double click must not store a second attempt, because it would use up a variant.
@@ -71,8 +62,6 @@ export function AssessmentPage() {
   const variant = nextVariant(history);
   const lessons = lessonProgress(record, module);
   const last = history.at(-1);
-  const reviewedGrade =
-    assessment === undefined ? null : gradeReviewedAssessment(assessment.parts, factAnswers);
   const referencesUnlocked = referenceAnswersUnlocked(
     record,
     module,
@@ -88,51 +77,24 @@ export function AssessmentPage() {
     setMarks((current) => current.map((item, at) => (at === index ? points : item)));
   }
 
-  function toggleCriterion(partId: string, criterionId: string): void {
-    setCheckedCriteria((current) => {
-      const selected = current[partId] ?? [];
-      const next = selected.includes(criterionId)
-        ? selected.filter((id) => id !== criterionId)
-        : [...selected, criterionId];
-      return { ...current, [partId]: next };
-    });
-  }
-
-  function setFactAnswer(checkId: string, text: string): void {
-    setFactAnswers((current) => ({ ...current, [checkId]: text }));
-  }
-
+  /** Submit the fallback self-marked practice assessment when no reviewed assessment exists. */
   function submit(): void {
-    if (variant === null) return;
+    if (variant === null || assessment !== undefined) return;
     const at = Date.now();
     if (at - lastSubmit.current < 1000) return;
-    const grade =
-      assessment === undefined ? null : gradeReviewedAssessment(assessment.parts, factAnswers);
-    const scores =
-      assessment === undefined
-        ? PARTS.map((part, index) => ({
-            part,
-            points: marks[index] ?? 0,
-            evidence: evidence[index] ?? '',
-          }))
-        : assessment.parts.map((part, index) => ({
-            part: part.id,
-            points: grade?.scores[index]?.points ?? 0,
-            evidence: evidence[index] ?? '',
-          }));
     const input: AttemptInput = {
       assessmentId: module.id,
       at: new Date().toISOString(),
       variant,
       hintsUsed: hints,
-      scores,
-      criticalErrors: grade?.criticalErrors ?? [],
+      scores: PARTS.map((part, index) => ({
+        part,
+        points: marks[index] ?? 0,
+        evidence: evidence[index] ?? '',
+      })),
+      criticalErrors: [],
     };
-    const outcome = submitAttempt(
-      module.id,
-      input,
-      assessment === undefined ? undefined : factAnswers,
-    );
+    const outcome = submitAttempt(module.id, input);
     if (!outcome.ok) {
       setError(outcome.error);
       return;
@@ -141,8 +103,6 @@ export function AssessmentPage() {
     setError(null);
     setEvidence(['', '', '', '', '']);
     setMarks([0, 0, 0, 0, 0]);
-    setCheckedCriteria({});
-    setFactAnswers({});
     setHints(0);
   }
 
@@ -196,23 +156,7 @@ export function AssessmentPage() {
         <p className="small warn-text">{t('assessment.lessonsFirst')}</p>
       )}
 
-      {last !== undefined && (
-        <section className={`attempt-result attempt-${last.status.toLowerCase()}`}>
-          <h2>{t('assessment.lastAttempt')}</h2>
-          <p>
-            <strong>{t(STATUS_KEY[last.status])}</strong>{' '}
-            {t('assessment.score', { score: last.score, max: last.maxScore })}
-          </p>
-          <p className="small muted">
-            {last.reasons.map((reason) => (
-              <span key={reason} className="block">
-                {reason}
-              </span>
-            ))}
-          </p>
-          <p className="small muted">{t('assessment.engineNote')}</p>
-        </section>
-      )}
+      {last !== undefined && <AttemptResultCard attempt={last} />}
 
       <section>
         <h2>{t('assessment.rubricTitle')}</h2>
@@ -281,112 +225,61 @@ export function AssessmentPage() {
         <p className="banner banner-warn" role="status">
           {t('assessment.noAttempts', { max: MAX_ATTEMPTS })}
         </p>
+      ) : assessment !== undefined ? (
+        <ReviewedAttemptForm
+          assessmentId={module.id}
+          parts={assessment.parts}
+          variant={variant}
+          title={t('assessment.formTitle', { variant, max: MAX_ATTEMPTS })}
+          lead={t('assessment.leadBank')}
+          rule={t('assessment.factCheckRule')}
+          submitLabel={t('assessment.submit')}
+          errorPrefix={t('assessment.engineNote')}
+          errorClassName="warn-text small"
+          onSubmit={(input, responses) => submitAttempt(module.id, input, responses)}
+        />
       ) : (
         <section>
           <h2>{t('assessment.formTitle', { variant, max: MAX_ATTEMPTS })}</h2>
-          <p className="muted">
-            {assessment === undefined ? t('assessment.lead') : t('assessment.leadBank')}
-          </p>
-          {assessment !== undefined && (
-            <p className="small muted">{t('assessment.factCheckRule')}</p>
-          )}
+          <p className="muted">{t('assessment.lead')}</p>
 
           <ol className="assessment-parts">
-            {assessment === undefined
-              ? PARTS.map((part, index) => {
-                  const title = t(`assessment.part.${part}` as MessageKey);
-                  return (
-                    <li key={part} className="assessment-part">
-                      <h3>
-                        {index + 1}. {title}
-                      </h3>
-                      <label className="form-field">
-                        <span>{t('assessment.evidence')}</span>
-                        <textarea
-                          className="textarea"
-                          rows={3}
-                          maxLength={MAX_EVIDENCE_LENGTH}
-                          aria-label={`${title}: ${t('assessment.evidence')}`}
-                          value={evidence[index] ?? ''}
-                          onChange={(event) => setPart(index, event.target.value)}
-                        />
-                      </label>
-                      <label className="form-field form-field-inline">
-                        <span>{t('assessment.mark')}</span>
-                        <select
-                          className="select"
-                          aria-label={`${title}: ${t('assessment.mark')}`}
-                          value={marks[index] ?? 0}
-                          onChange={(event) => setMark(index, Number(event.target.value))}
-                        >
-                          {MARKS.map((points) => (
-                            <option key={points} value={points}>
-                              {t(`assessment.mark.${points}` as MessageKey, { points })}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                    </li>
-                  );
-                })
-              : assessment.parts.map((part, index) => {
-                  const title = pick(part.title);
-                  const selected = checkedCriteria[part.id] ?? [];
-                  return (
-                    <li key={part.id} className="assessment-part">
-                      <h3>
-                        {index + 1}. {title}
-                      </h3>
-                      <p>{pick(part.prompt)}</p>
-                      <fieldset className="fact-checks">
-                        <legend>{t('assessment.factCheckLegend')}</legend>
-                        {part.checks.map((check) => (
-                          <label className="form-field" key={check.id}>
-                            <span>{pick(check.prompt)}</span>
-                            <input
-                              className="input fact-check-input"
-                              type="text"
-                              autoComplete="off"
-                              spellCheck={false}
-                              maxLength={FACT_ANSWER_MAX_LENGTH}
-                              value={factAnswers[check.id] ?? ''}
-                              onChange={(event) => setFactAnswer(check.id, event.target.value)}
-                            />
-                          </label>
-                        ))}
-                      </fieldset>
-                      <label className="form-field">
-                        <span>{t('assessment.evidence')}</span>
-                        <textarea
-                          className="textarea"
-                          rows={4}
-                          maxLength={MAX_EVIDENCE_LENGTH}
-                          aria-label={`${title}: ${t('assessment.evidence')}`}
-                          value={evidence[index] ?? ''}
-                          onChange={(event) => setPart(index, event.target.value)}
-                        />
-                      </label>
-                      <fieldset className="rubric-checks">
-                        <legend>{t('assessment.rubricCheck')}</legend>
-                        {part.rubric.map((criterion) => (
-                          <label className="rubric-check" key={criterion.id}>
-                            <input
-                              type="checkbox"
-                              checked={selected.includes(criterion.id)}
-                              onChange={() => toggleCriterion(part.id, criterion.id)}
-                            />
-                            <span>{pick(criterion.text)}</span>
-                          </label>
-                        ))}
-                      </fieldset>
-                      <p className="small muted">
-                        {t('assessment.partScore', {
-                          score: reviewedGrade?.scores[index]?.points ?? 0,
-                        })}
-                      </p>
-                    </li>
-                  );
-                })}
+            {PARTS.map((part, index) => {
+              const title = t(`assessment.part.${part}` as MessageKey);
+              return (
+                <li key={part} className="assessment-part">
+                  <h3>
+                    {index + 1}. {title}
+                  </h3>
+                  <label className="form-field">
+                    <span>{t('assessment.evidence')}</span>
+                    <textarea
+                      className="textarea"
+                      rows={3}
+                      maxLength={MAX_EVIDENCE_LENGTH}
+                      aria-label={`${title}: ${t('assessment.evidence')}`}
+                      value={evidence[index] ?? ''}
+                      onChange={(event) => setPart(index, event.target.value)}
+                    />
+                  </label>
+                  <label className="form-field form-field-inline">
+                    <span>{t('assessment.mark')}</span>
+                    <select
+                      className="select"
+                      aria-label={`${title}: ${t('assessment.mark')}`}
+                      value={marks[index] ?? 0}
+                      onChange={(event) => setMark(index, Number(event.target.value))}
+                    >
+                      {MARKS.map((points) => (
+                        <option key={points} value={points}>
+                          {t(`assessment.mark.${points}` as MessageKey, { points })}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </li>
+              );
+            })}
           </ol>
 
           <label className="form-field form-field-inline">
@@ -443,30 +336,7 @@ export function AssessmentPage() {
         </section>
       )}
 
-      <section>
-        <h2>{t('assessment.history')}</h2>
-        {history.length === 0 ? (
-          <p className="muted">{t('assessment.none')}</p>
-        ) : (
-          <ol className="attempt-list">
-            {history.map((attempt) => (
-              <li key={`${attempt.variant}-${attempt.at}`}>
-                <span className="mono">{attempt.at.slice(0, 16).replace('T', ' ')}</span>{' '}
-                <span>
-                  {t('assessment.attemptLine', {
-                    variant: attempt.variant,
-                    score: attempt.score,
-                    max: attempt.maxScore,
-                  })}
-                </span>{' '}
-                <span className={`tag ${attempt.passed ? 'tag-ok' : 'tag-warn'}`}>
-                  {t(STATUS_KEY[attempt.status])}
-                </span>
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
+      <AttemptHistory history={history} />
     </div>
   );
 }

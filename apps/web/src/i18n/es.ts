@@ -86,6 +86,15 @@ export const es: Dictionary = {
   'capstone.runUnavailable': 'No disponible en esta versión.',
   'capstone.submit': 'Enviar proyecto final',
   'capstone.submitBlocked': 'No se registró la aprobación.',
+  'capstone.assessmentTitle': 'Evaluación del proyecto final',
+  'capstone.assessmentLead':
+    'Cinco partes de 20 puntos cada una. Cada parte obtiene 20 puntos solo cuando todas sus respuestas exactas son correctas. La rúbrica es una guía de autocomprobación y no suma puntos. El motor revisa las respuestas exactas, la evidencia, la puntuación y el límite de intentos.',
+  'capstone.assessmentRule':
+    'El motor revisa estas respuestas cortas. Cada parte obtiene 20 puntos solo cuando todas las respuestas exactas de esa parte son correctas. Una respuesta en blanco o incorrecta es un error crítico y bloquea la aprobación. Cada parte necesita una respuesta de evidencia no vacía y las cinco partes necesitan 20 puntos para aprobar.',
+  'capstone.passEvidenceRule':
+    'Para aprobar se necesita una respuesta de evidencia no vacía en las cinco partes y notas de evidencia no vacías aquí. Si las notas están vacías, no se registra el intento aprobado.',
+  'capstone.submitAttempt': 'Enviar intento del proyecto final',
+  'capstone.attemptBlocked': 'No se registró el intento.',
   'capstone.tooLong':
     'Este borrador del proyecto supera el límite de {max} caracteres y no se guardó.',
 
@@ -210,9 +219,8 @@ export const es: Dictionary = {
     'Esta es una evaluación revisada por agentes ({module}). El motor califica las respuestas exactas y comprueba la evidencia, la coherencia de la puntuación y el límite de intentos; no califica tu prosa. La lista de la rúbrica es una guía de autoevaluación, no una parte puntuada. Las respuestas de referencia aparecen solo tras aprobar o agotar los tres intentos.',
   'assessment.factCheckLegend': 'Respuestas exactas',
   'assessment.factCheckRule':
-    'El motor comprueba estas respuestas breves. Cada parte suma 20 puntos solo cuando sus dos respuestas exactas son correctas. Una respuesta vacía o incorrecta es un error crítico e impide aprobar.',
+    'El motor comprueba estas respuestas breves. Cada parte suma 20 puntos solo cuando sus dos respuestas exactas son correctas. Una respuesta vacía o incorrecta es un error crítico e impide aprobar. Cada parte necesita una respuesta de evidencia no vacía y las cinco partes necesitan 20 puntos para aprobar.',
   'assessment.rubricCheck': 'Autoevaluación (no puntúa)',
-  'assessment.partScore': 'Esta parte suma {score} de 20.',
   'assessment.referenceTitle': 'Respuestas de referencia',
   'assessment.referenceLead':
     'Estas respuestas aparecen solo tras aprobar o agotar los tres intentos. Compara tu trabajo con ellas; no son un segundo calificador.',

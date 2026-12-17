@@ -93,10 +93,19 @@ one shared `capstoneGateProblems` gate in `capstone.ts`: the context needs a rev
 its attempt history, every prerequisite module or capstone must be passed, the pass date must
 not be before the record, a prerequisite pass or the passing attempt, and evidence must be
 non-blank within the raw 2000-character schema limit. `addCapstoneAttempt` stores attempts only
-for a reviewed capstone assessment with passed prerequisites. `ProgressProvider.submitCapstone`
-calls `markCapstonePassed` without a second prerequisite check. The provider submits evidence
-only and does not call `addCapstoneAttempt`; no screen path records a capstone attempt yet. All 12 capstones are unreviewed
-because `CAPSTONE_ASSESSMENTS` is empty, so no capstone pass can be recorded yet.
+for a reviewed capstone assessment with passed prerequisites. `ProgressProvider.submitCapstoneAttempt`
+recomputes reviewed exact answers with `reviewedAttemptInput`, records the attempt through
+`addCapstoneAttempt`, and, when it passes, calls `markCapstonePassed` with the evidence in the
+same operation; a refused pass gate leaves the record unchanged. A capstone with no reviewed
+assessment delegates to `submitCapstone`, so the gate owns the refusal and every capstone write
+commits through one helper that updates state and the record reference. `AssessmentPage` and
+`CapstonePage` share one reviewed-attempt implementation in
+`apps/web/src/components/ReviewedAttempt.tsx`: the five-part form, submission grading, status
+keys, last-attempt result card and attempt history. The form grades exact answers only when the
+learner submits and renders no part score, running total or criterion credit before the provider
+stores the attempt. `CapstonePage` renders that form only when a reviewed capstone assessment
+exists. All 12 capstones are unreviewed because `CAPSTONE_ASSESSMENTS` is empty, so no real
+capstone attempt or pass can be recorded yet.
 
 M13 is the reviewed pilot entry (`PILOT_ENTRY_MODULE_ID`): it has no module prerequisite because
 M01 to M12 have no reviewed assessment, while M14 still requires M13. Its lesson metadata has no
@@ -146,9 +155,9 @@ This makes the offline single-file build work without a server.
 
 TypeScript laboratory, diagram editor, the five later workbench stages, the prompt engine and the
 execution sandbox. Capstone briefs and reviewed capstone assessments are also not built; the
-progress schema and shared gate support capstone attempt history and passes, but the app
-registers no capstone assessment and cannot store a reviewed capstone attempt, so all capstones
-are unreviewed and cannot pass. The workbench stores
+progress schema, shared gate and reviewed-attempt screen path support capstone attempt history
+and passes, but the app registers no capstone assessment and cannot store a real reviewed
+capstone attempt, so all capstones are unreviewed and cannot pass. The workbench stores
 a requirement and its annotations in the `workbench`
 store; the grading rules exist in `packages/course-core/src/grading.ts`
 (see `docs/GRADING.md`), but no screen runs them. See `docs/OPEN-ITEMS.md`.

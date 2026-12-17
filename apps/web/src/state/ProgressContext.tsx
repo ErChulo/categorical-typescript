@@ -12,7 +12,9 @@ import {
   COURSE_MODULES,
   COURSE_REVISION,
   addAttempt,
+  addCapstoneAttempt,
   attemptsFor,
+  capstoneAttemptsFor,
   createEmptyRecord,
   deriveModuleStatus,
   markCapstonePassed,
@@ -31,7 +33,7 @@ import {
   type ProgressRecord,
   type Theme,
 } from '@ct/course-core';
-import { getAssessment } from '../content/index.ts';
+import { getAssessment, getCapstoneAssessment } from '../content/index.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import { clearProgress, loadProgress, saveProgress, type StorageKind } from '../storage/progressStore.ts';
 
@@ -54,6 +56,19 @@ interface ProgressApi {
   ) => GradeOutcome;
   /** Submit capstone evidence through the validated core gate; never writes a pass directly. */
   submitCapstone: (capstoneId: string, evidence: string) => CapstoneOutcome;
+  /** Stored capstone attempt history, oldest first. */
+  capstoneAttempts: (capstoneId: string) => readonly Attempt[];
+  /**
+   * Record one capstone attempt through grading and the shared capstone gate. Reviewed exact
+   * answers are recomputed here; a passing attempt also records its pass and evidence in the
+   * same step. A blocked request writes nothing.
+   */
+  submitCapstoneAttempt: (
+    capstoneId: string,
+    input: AttemptInput,
+    responses: Readonly<Record<string, string>> | undefined,
+    evidence: string,
+  ) => CapstoneOutcome;
   setLanguage: (language: Language) => void;
   setTheme: (theme: Theme) => void;
   reset: () => void;
@@ -89,6 +104,13 @@ export function ProgressProvider({
   const [warning, setWarning] = useState<string | null>(null);
   const [writeWarning, setWriteWarning] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+
+  /** The one commit path for capstone outcomes: update the ref and React state together. */
+  const commitCapstoneRecord = useCallback((next: ProgressRecord): CapstoneOutcome => {
+    recordRef.current = next;
+    setRecord(next);
+    return { ok: true, record: next };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -226,11 +248,69 @@ export function ProgressProvider({
         PROGRESS_VALIDATION_CONTEXT,
       );
       if (!result.ok) return result;
-      recordRef.current = result.record;
-      setRecord(result.record);
-      return { ok: true, record: result.record };
+      return commitCapstoneRecord(result.record);
     },
-    [],
+    [commitCapstoneRecord],
+  );
+
+  const capstoneAttempts = useCallback(
+    (capstoneId: string): readonly Attempt[] => capstoneAttemptsFor(record, capstoneId),
+    [record],
+  );
+
+  /**
+   * Grade one reviewed capstone attempt and record it through the shared capstone gate. Exact
+   * answers are recomputed here, so a caller cannot send self-awarded scores or skip a critical
+   * error. `addCapstoneAttempt` validates the attempt history; a passing attempt then calls
+   * `markCapstonePassed` with the evidence, and the record changes only when both gates accept
+   * the candidate. A capstone without a reviewed assessment delegates to the evidence-only gate
+   * so the refusal message stays in the core. A blocked request writes nothing.
+   */
+  const submitCapstoneAttempt = useCallback(
+    (
+      capstoneId: string,
+      input: AttemptInput,
+      responses: Readonly<Record<string, string>> | undefined,
+      evidence: string,
+    ): CapstoneOutcome => {
+      const current = recordRef.current;
+      const assessment = getCapstoneAssessment(capstoneId);
+      if (assessment?.status !== 'reviewed') {
+        return submitCapstone(capstoneId, evidence);
+      }
+      if (responses === undefined) {
+        return {
+          ok: false,
+          error: `The reviewed ${capstoneId} assessment needs its exact answers.`,
+        };
+      }
+      const gradedInput = reviewedAttemptInput(assessment, input, responses);
+      const outcome = recordAttempt(gradedInput, capstoneAttemptsFor(current, capstoneId));
+      if (!outcome.ok) return { ok: false, error: outcome.error };
+      const at = now();
+      const added = addCapstoneAttempt(
+        current,
+        capstoneId,
+        outcome.attempt,
+        at,
+        PROGRESS_VALIDATION_CONTEXT,
+      );
+      if (!added.ok) return { ok: false, error: added.error };
+      let next = added.record;
+      if (outcome.attempt.passed) {
+        const passed = markCapstonePassed(
+          next,
+          capstoneId,
+          evidence,
+          at,
+          PROGRESS_VALIDATION_CONTEXT,
+        );
+        if (!passed.ok) return { ok: false, error: passed.error };
+        next = passed.record;
+      }
+      return commitCapstoneRecord(next);
+    },
+    [commitCapstoneRecord, submitCapstone],
   );
 
   const changeLanguage = useCallback((language: Language) => {
@@ -273,6 +353,8 @@ export function ProgressProvider({
       attempts,
       submitAttempt,
       submitCapstone,
+      capstoneAttempts,
+      submitCapstoneAttempt,
       setLanguage: changeLanguage,
       setTheme: changeTheme,
       reset,
@@ -290,6 +372,8 @@ export function ProgressProvider({
       attempts,
       submitAttempt,
       submitCapstone,
+      capstoneAttempts,
+      submitCapstoneAttempt,
       changeLanguage,
       changeTheme,
       reset,

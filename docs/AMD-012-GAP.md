@@ -49,7 +49,7 @@ Inspected on 2026-12-16 at commit `dbee5ff`, with these changes in the working t
 | G32.13 | None | Cancellation, double-click, concurrent-tab and interrupted-write tests | Add after the actions exist |
 | G32.14 | A `practice` purpose in the selector | A weak-concept policy and the additional-practice action | Define the policy, then the action |
 | G32.15 | Bank prompts are bilingual data; item ids are language-neutral | Any assignment shown in the interface | Add the bilingual check with the page |
-| G32.16 | Strict schema validation and migrations from versions 1, 2 and 3 to version 4, with tests; synthetic capstone attempts and passes round-trip through serialization and export/import | Certificates and assignments in the export file; import of a run; a real reviewed capstone attempt | Extend `parseAppImport` in the storage step |
+| G32.16 | Strict schema validation and migrations from versions 1, 2 and 3 to version 4, with tests; synthetic capstone attempts and passes round-trip through serialization and export/import | Certificates and assignments in the export file; import of a run; a real reviewed capstone assessment (the attempt screen path is covered only with a test-only reviewed C01 definition) | Extend `parseAppImport` in the storage step |
 | G32.17 | None | Authored variants and an editorial equivalence review | Author and review (OI-026) |
 | G32.18 | The offline single-file build exists and needs no network | The lifecycle to test offline | Test after the actions exist |
 | G32.19 | The Excel track stays outside `COURSE_MODULES`; `completion.ts` does not read it and a test covers that | An end-to-end assertion on core totals | Add with the completion work |

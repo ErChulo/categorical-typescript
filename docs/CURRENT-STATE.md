@@ -146,14 +146,25 @@ prerequisites, a pass date not before the record, the prerequisite passes or the
 and non-blank evidence within the raw 2000-character limit (whitespace padding cannot bypass
 it). `addCapstoneAttempt` stores attempts only for a reviewed capstone assessment with passed
 prerequisites, and copied module attempts or wrong part sets fail validation.
-`ProgressProvider.submitCapstone` calls `markCapstonePassed` with the real content context and
-has no separate prerequisite check. The provider submits evidence only and does not call
-`addCapstoneAttempt`; no screen path records a capstone attempt yet. A submit attempt in the open workspace is refused with
-`Capstone C01 has no reviewed capstone assessment.` and writes no progress; forged capstone
-passes fail storage and import validation. Course completion remains unreachable (OI-041). The
-Chromium suite adds three tests for locked and open access, draft persistence across reload,
-refused submission, forged storage and import rejection, and an open D01 workspace on a 390 px
-viewport whose submission is refused; the C01 flow stays covered.
+`ProgressProvider.submitCapstoneAttempt` recomputes reviewed exact answers with
+`reviewedAttemptInput`, records the attempt through `addCapstoneAttempt`, and when the attempt
+passes calls `markCapstonePassed` with the evidence in the same operation; both core calls read
+the shared gate, and a refused pass gate leaves the record unchanged. The evidence-only
+`submitCapstone` path still calls `markCapstonePassed` for a capstone with no reviewed assessment;
+the unreviewed branch of `submitCapstoneAttempt` delegates to it, and both branches commit through
+one helper that updates state and the record ref. `AssessmentPage` and `CapstonePage` share
+`components/ReviewedAttempt.tsx` for the five-part form, submission grading, status keys,
+last-attempt result card and attempt history; the form renders no part score, running total or
+criterion credit before an attempt is stored. `CapstonePage` shows that form and history only when
+a reviewed `CapstoneAssessmentDefinition` exists; the shipped registry is empty, so a submit
+attempt in the open workspace is refused with `Capstone C01 has no reviewed capstone assessment.`
+and no attempt or pass is written. Eleven jsdom tests in `CapstonePage.test.tsx` (test-only
+reviewed C01) and three in `AssessmentPage.test.tsx` (real M13) cover the shared reviewed path;
+forged capstone passes fail storage and import validation. Course completion remains unreachable
+(OI-041). The Chromium suite adds three tests
+for locked and open access, draft persistence across reload, refused submission, forged storage
+and import rejection, and an open D01 workspace on a 390 px viewport whose submission is refused;
+the C01 flow stays covered.
 
 ## Where each number comes from
 

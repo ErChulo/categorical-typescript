@@ -135,7 +135,20 @@ stored-order validation rejects returns an error, a locked module refuses an att
 `submitCapstone` delegates to the core gate without a second prerequisite check and refuses a
 locked capstone, an unknown capstone and an unreviewed capstone with valid pilot prerequisites
 without changing the record, and `importRecord` rejects forged or shape-bad records without
-changing the current record. `integrity.entrypoints.test.tsx` calls
+changing the current record. `CapstonePage.test.tsx` uses a test-only reviewed C01 definition
+through the mocked content registry: the provider recomputes exact answers, records a failing
+attempt, passes on variant 2 after a failing variant 1, refuses a reused variant and a locked,
+unknown or unreviewed capstone, leaves a passing attempt unrecorded when notes are blank, passes
+with notes, and commits the unreviewed delegation through `submitCapstone` to state and
+`recordRef`; the screen records a failed attempt, shows its history and advances the variant,
+keeps a passing attempt out when notes are blank, passes only after notes are filled, records a
+passing second variant, ignores a double submit within one second, shows the exhausted
+three-attempt state with no form, renders the Spanish rule and evidence warning, and renders no
+part score before submission. `AssessmentPage.test.tsx` renders the real reviewed M13 form,
+proves no part score, total or criterion credit appears before submission, checks the stored
+result and history afterward, proves the shared double-submit guard stores at most one attempt,
+and checks the Spanish rule and evidence warning without a pre-submit score.
+`integrity.entrypoints.test.tsx` calls
 the core mutations, capstones, run transitions, storage hydration and save, preview mirror
 reads and preview status, the reference-answer gate and the provider lesson, reviewed-attempt,
 attempt-limit and import entry points with invalid, forged and hand-edited records. It also shows a test-only reviewed capstone passing only with valid reviewed M13 and M14 passes
@@ -179,6 +192,13 @@ caller cannot send self-awarded part scores. If `addAttempt` rejects the graded 
 provider returns that error and keeps the current record. `ProgressProvider.importRecord`
 validates the record again with `validateImportedProgress` before it replaces the current record.
 
+`AssessmentPage` and `CapstonePage` share one reviewed-attempt implementation in
+`apps/web/src/components/ReviewedAttempt.tsx`: the five-part form, submission grading, status
+keys, last-attempt result card and attempt history. The form computes the grade only inside its
+submit handler and renders no part score, running total or criterion credit before the provider
+stores an attempt. Part scores and reasons appear only in the stored-attempt result card and
+history, so candidate exact answers cannot be probed without spending a variant.
+
 ## Text limits
 
 One part may carry 2000 characters of evidence, and one critical error may carry 500 characters.
@@ -192,8 +212,15 @@ locked module, unknown lesson or unauthored lesson does not change the record.
 `ProgressProvider.submitAttempt` calls `recordAttempt` with the stored history, so a fourth
 attempt, a reused variant and an attempt after a pass are refused in the browser. The module
 attempt is appended with `addAttempt`, the record uses schema 4, and capstone attempts use the
-same attempt shape through `addCapstoneAttempt`. No screen path calls `addCapstoneAttempt` yet
-because all capstones are unreviewed and Run is disabled. A version 1, 2 or 3 file is migrated on
+same attempt shape through `addCapstoneAttempt`. `ProgressProvider.submitCapstoneAttempt`
+recomputes reviewed exact answers with `reviewedAttemptInput`, records the attempt through
+`addCapstoneAttempt`, and when the attempt passes calls `markCapstonePassed` with the evidence in
+the same operation; a refused pass gate leaves the record unchanged, so a passing attempt cannot
+wait in storage. A capstone with no reviewed assessment delegates to `submitCapstone`, which
+calls `markCapstonePassed` and returns the shared gate message; both branches commit through one
+helper that updates state and the record ref. `CapstonePage` renders the shared reviewed
+assessment form only when a reviewed `CapstoneAssessmentDefinition` exists; none is registered,
+so all capstones are unreviewed and Run is disabled. A version 1, 2 or 3 file is migrated on
 import; the version 3 migration
 adds an empty capstone attempt list, which the gate rejects for an old capstone pass.
 
@@ -229,17 +256,28 @@ the existing code store, so a reload and the progress export preserve them. The 
 disabled because the browser has no TypeScript compiler or execution sandbox (ADR 0014, OI-006,
 OI-035).
 
-The submit button calls `ProgressProvider.submitCapstone`, which delegates to `markCapstonePassed`
-with the capstone id and the real content context. The provider does not duplicate capstone lookup
-or prerequisite checks: the core shared gate owns prerequisites, review status, attempt history,
-chronology and evidence limits. The provider submits evidence only and does not call
-`addCapstoneAttempt`; no screen path records a capstone attempt, so a future reviewed assessment
-also needs an attempt-recording path before the workspace can pass. Progress schema 4 stores a capstone's nullable
+When a reviewed capstone assessment exists, the page uses the shared `ReviewedAttempt.tsx` form
+and history with its five parts, exact-answer checks, part evidence, self-check rubric, variant
+and best score. The form shows no part score, running total or criterion credit before an
+attempt is stored; scores and reasons appear only in the stored-attempt result card and history.
+The submit button calls `ProgressProvider.submitCapstoneAttempt`, which recomputes the reviewed
+score and critical errors from the exact answers with `reviewedAttemptInput`, grades with
+`recordAttempt`, appends the attempt through `addCapstoneAttempt`, and when the attempt passes
+calls `markCapstonePassed` with the evidence in the same operation. The provider does not
+duplicate capstone lookup or prerequisite checks: the core shared gate owns prerequisites,
+review status, attempt history, chronology and evidence limits. If the pass gate refuses the
+evidence, no attempt or pass is written, and a submit within one second of the last accepted
+attempt is ignored. The open workspace with no reviewed assessment keeps the evidence-only
+`submitCapstone` button, which calls `markCapstonePassed`; the shared gate returns the refusal.
+Progress schema 4 stores a capstone's nullable
 `passedAt`, evidence and up to three graded attempts; version 3 records migrate with an empty
 attempt list and fail the gate. `addCapstoneAttempt` records capstone attempts only when a
 reviewed capstone assessment exists and prerequisites pass. All 12 capstones are unreviewed
 because `CAPSTONE_ASSESSMENTS` is empty, so an open-workspace submission for C01 returns
-`Capstone C01 has no reviewed capstone assessment.` without changing progress. A forged pass in
+`Capstone C01 has no reviewed capstone assessment.` without changing progress, and no real
+capstone attempt can be recorded. The shared form, reviewed capstone path and provider path are
+covered by `CapstonePage.test.tsx` with a test-only reviewed C01 definition and by
+`AssessmentPage.test.tsx` with the real M13 assessment. A forged pass in
 browser storage is discarded on load, and a forged exported record is rejected on import. No
 capstone pass is recorded in this build, so course completion remains unreachable (OI-041).
 
@@ -286,12 +324,13 @@ M14 pass is rejected without a valid M13 pass because M01 to M12 have no reviewe
   English label and translates the status itself.
 - No reviewed assessment for M01 to M12 or M15 to M43. Only M13 and M14 have reviewed pass gates;
   M13 is the pilot entry with no module prerequisite, and M14 requires M13 passed.
-- The capstone workspace, schema 4 capstone attempt/pass fields and shared gate exist, and drafts
-  persist, but all capstones are unreviewed. No capstone project brief, acceptance criteria or
-  reviewed capstone assessment exists (`CAPSTONE_ASSESSMENTS` is empty), so no real capstone
-  attempt history can be recorded, and the browser cannot execute TypeScript (OI-006, OI-035,
-  OI-041). A capstone pass cannot be recorded in this build, so completion cannot be reached in
-  the app yet.
+- The capstone workspace, schema 4 capstone attempt/pass fields, shared gate and reviewed-attempt
+  screen path exist, and drafts persist, but all capstones are unreviewed. No capstone project
+  brief, acceptance criteria or reviewed capstone assessment exists (`CAPSTONE_ASSESSMENTS` is
+  empty), so no real capstone attempt history can be recorded even though the screen and
+  `ProgressProvider.submitCapstoneAttempt` are covered with a test-only reviewed C01 definition;
+  the browser also cannot execute TypeScript (OI-006, OI-035, OI-041). A capstone pass cannot be
+  recorded in this build, so completion cannot be reached in the app yet.
 - The static app bundles reference answers and runs every check in the learner's browser. It
   rejects forged imports, malformed or semantically invalid stored records, unearned module pass
   stamps, capstone records that fail validation, and locked preview or reference-answer access

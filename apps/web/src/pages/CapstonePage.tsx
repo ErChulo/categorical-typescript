@@ -7,8 +7,12 @@ import { javascript } from '@codemirror/lang-javascript';
 import {
   CAPSTONES,
   CAPSTONE_EVIDENCE_MAX,
+  MAX_ATTEMPTS,
   MAX_CAPSTONE_PROJECT_LENGTH,
+  MAX_SCORE,
   capstoneMissingPrerequisites,
+  nextVariant,
+  summarizeAttempts,
   type Capstone,
 } from '@ct/course-core';
 import { getCapstoneAssessment } from '../content/index.ts';
@@ -16,7 +20,11 @@ import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { useCode } from '../state/CodeContext.tsx';
 import { codeHighlight } from '../highlight/theme.ts';
-import { StatusBadge } from '../components/StatusBadge.tsx';
+import {
+  AttemptHistory,
+  AttemptResultCard,
+  ReviewedAttemptForm,
+} from '../components/ReviewedAttempt.tsx';
 
 const SAVE_DELAY_MS = 600;
 
@@ -92,24 +100,20 @@ export function CapstonePage() {
 }
 
 function CapstoneWorkspace({ capstone }: { capstone: Capstone }) {
-  const { submitCapstone } = useProgress();
   const code = useCode();
 
   // Wait for the draft store before mounting the editor, so a reload starts from the saved source.
   if (!code.ready) return <p className="loading">…</p>;
-  return <LoadedCapstoneWorkspace capstone={capstone} submitCapstone={submitCapstone} />;
+  return <LoadedCapstoneWorkspace capstone={capstone} />;
 }
 
-function LoadedCapstoneWorkspace({
-  capstone,
-  submitCapstone,
-}: {
-  capstone: Capstone;
-  submitCapstone: ReturnType<typeof useProgress>['submitCapstone'];
-}) {
-  const { t } = useI18n();
+function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
+  const { t, pick } = useI18n();
+  const { submitCapstone, submitCapstoneAttempt, capstoneAttempts } = useProgress();
   const { draft, save } = useCode();
-  const reviewed = getCapstoneAssessment(capstone.id)?.status === 'reviewed';
+  const assessment = getCapstoneAssessment(capstone.id);
+  const reviewedAssessment = assessment?.status === 'reviewed' ? assessment : null;
+  const reviewed = reviewedAssessment !== null;
   const projectId = `${capstone.id}.PROJECT`;
   const notesId = `${capstone.id}.NOTES`;
   const host = useRef<HTMLDivElement>(null);
@@ -123,6 +127,11 @@ function LoadedCapstoneWorkspace({
   const [notes, setNotes] = useState(latestNotes.current);
   const [notesStatus, setNotesStatus] = useState<'saved' | 'saving'>('saved');
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const history = capstoneAttempts(capstone.id);
+  const summary = summarizeAttempts(history);
+  const variant = nextVariant(history);
+  const last = history.at(-1);
+
   const saveCode = (text: string): void => {
     if (text.length > MAX_CAPSTONE_PROJECT_LENGTH) {
       setCodeStatus('toolong');
@@ -261,17 +270,68 @@ function LoadedCapstoneWorkspace({
             {notesStatus === 'saved' ? t('exercise.saved') : t('exercise.saving')}
           </span>
         </p>
-        {submitError !== null && (
-          <p className="banner banner-warn" role="alert">
-            {t('capstone.submitBlocked')} {submitError}
-          </p>
+        {reviewed ? (
+          <p className="small muted">{t('capstone.passEvidenceRule')}</p>
+        ) : (
+          <>
+            {submitError !== null && (
+              <p className="banner banner-warn" role="alert">
+                {t('capstone.submitBlocked')} {submitError}
+              </p>
+            )}
+            <div className="row-gap exercise-actions">
+              <button type="button" className="button" onClick={submit}>
+                {t('capstone.submit')}
+              </button>
+            </div>
+          </>
         )}
-        <div className="row-gap exercise-actions">
-          <button type="button" className="button" onClick={submit}>
-            {t('capstone.submit')}
-          </button>
-        </div>
       </section>
+
+      {reviewedAssessment !== null && (
+        <section>
+          <h2>{t('capstone.assessmentTitle')}</h2>
+          <p className="muted">{t('capstone.assessmentLead')}</p>
+          <dl className="facts">
+            <div>
+              <dt>{t('assessment.variantLabel')}</dt>
+              <dd className="mono">{variant === null ? '—' : `${variant}/${MAX_ATTEMPTS}`}</dd>
+            </div>
+            <div>
+              <dt>{t('assessment.bestLabel')}</dt>
+              <dd className="mono">
+                {summary.bestScore}/{MAX_SCORE}
+              </dd>
+            </div>
+          </dl>
+
+          {last !== undefined && <AttemptResultCard attempt={last} headingLevel="h3" />}
+
+          {variant === null ? (
+            <p className="banner banner-warn" role="status">
+              {t('assessment.noAttempts', { max: MAX_ATTEMPTS })}
+            </p>
+          ) : (
+            <ReviewedAttemptForm
+              assessmentId={capstone.id}
+              parts={reviewedAssessment.parts}
+              variant={variant}
+              title={t('assessment.formTitle', { variant, max: MAX_ATTEMPTS })}
+              rule={t('capstone.assessmentRule')}
+              submitLabel={t('capstone.submitAttempt')}
+              errorPrefix={t('capstone.attemptBlocked')}
+              errorClassName="banner banner-warn"
+              headingLevel="h3"
+              actionWrapperClassName="row-gap exercise-actions"
+              onSubmit={(input, responses) =>
+                submitCapstoneAttempt(capstone.id, input, responses, latestNotes.current)
+              }
+            />
+          )}
+
+          <AttemptHistory history={history} headingLevel="h3" />
+        </section>
+      )}
     </>
   );
 }

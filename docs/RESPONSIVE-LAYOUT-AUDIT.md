@@ -143,7 +143,7 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 | RL13 | NOT VERIFIED | Both themes render | No contrast measurement (OI-010) |
 | RL14 | PARTIAL | One preview test with reduced motion | One route only |
 | RL15 | NOT VERIFIED | Hosted build used here | Offline build not compared |
-| RL16 | PASS | Typecheck, 625 unit tests (515 core, 110 web), content validation and build pass; all 42 Chromium tests passed locally on 2026-12-16 (42 passed, 2.7m), including the capstone workspace C01 flow, the small-screen D01 refusal and forged capstone storage/import rejection | Chromium only |
+| RL16 | PASS | Typecheck, 639 unit tests (515 core, 124 web), content validation and build pass; all 42 Chromium tests passed locally on 2026-12-17, including the reviewed M13/M14 assessment flows, the capstone workspace C01 flow, the small-screen D01 refusal and forged capstone storage/import rejection | Chromium only |
 
 ## Not verified
 

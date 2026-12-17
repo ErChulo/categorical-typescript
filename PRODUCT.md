@@ -87,12 +87,21 @@ offline.
   capstone, passed prerequisites, a pass date not before the record, the prerequisite passes or
   the passing attempt, and non-blank evidence within the raw 2000-character schema limit;
   whitespace padding cannot bypass the limit, and copied module attempts or wrong part sets fail.
-  `ProgressProvider.submitCapstone` calls `markCapstonePassed` and does not duplicate the
-  prerequisite check. It submits evidence only and does not record an attempt; no screen path
-  calls `addCapstoneAttempt` yet. TypeScript cannot run in the browser build (OI-006, OI-035), so Run is
-  disabled. A submit attempt shows the blocker (`Capstone C01 has no reviewed capstone
-  assessment.`) and records no pass; course completion cannot be reached in the app yet (OI-041).
-  Certificates are not built.
+  `ProgressProvider.submitCapstoneAttempt` recomputes reviewed exact answers, records the attempt
+  with `addCapstoneAttempt`, and when the attempt passes calls `markCapstonePassed` with the
+  evidence in the same step; if the pass gate refuses, no attempt or pass is stored. The
+  unreviewed branch delegates to `submitCapstone`, and every capstone write commits through one
+  helper that updates state and the record reference. `AssessmentPage` and `CapstonePage` share
+  one reviewed five-part form and attempt history (`ReviewedAttempt.tsx`), which grades only on
+  submit and renders no part score or credit before an attempt is stored. `CapstonePage` shows
+  that form only when a reviewed `CapstoneAssessmentDefinition` exists; a capstone with no
+  reviewed assessment keeps the evidence-only `submitCapstone` path, which calls
+  `markCapstonePassed` without a second prerequisite check. All 12 capstones remain unreviewed,
+  so a submit attempt shows the blocker (`Capstone C01 has no reviewed capstone assessment.`)
+  and records no attempt or pass. The shared form is covered with a test-only reviewed C01
+  definition in `CapstonePage.test.tsx` and the real M13 assessment in `AssessmentPage.test.tsx`.
+  TypeScript cannot run in the browser build (OI-006, OI-035), so Run is disabled. Course
+  completion cannot be reached in the app yet (OI-041). Certificates are not built.
 - Progress storage is IndexedDB, with a `localStorage` fallback and memory as the last resort
   (ADR 0006). The gated core mutations (attempts, lessons, module passes, runs, cycles, run
   attempts, archives and capstone attempts and passes), import, export/import round trips,
