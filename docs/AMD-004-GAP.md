@@ -5,13 +5,18 @@ blocks each subgate. It claims no pass. The gate rows live in `docs/ACCEPTANCE-G
 requirements are R-L01 to R-L14 in `docs/REQUIREMENTS.md`.
 
 Inspected on 2026-12-10 at commit `8fce8b4`.
+Updated 2026-12-17: the Chromium Playwright suite now includes three tests in
+`tests/e2e/workbench.spec.ts` for a populated predicate card at 1440, 390 and 320 px widths
+(long identifiers at all three widths; touch taps, 44 px controls and alert wrapping at 390
+and 320 px).
 
 ## Summary
 
 - 43 course modules and 12 capstones are listed; 2 lessons are authored, both about the shell.
-- The requirements workbench stores two of seven stages: the requirement text and its annotations.
-- The core holds the canonical diagram IR for six model kinds, with 36 fixture tests. There is no
-  diagram editor, no browser compiler and no browser test suite yet.
+- At the 2026-12-10 baseline the requirements workbench stored two of seven stages: the
+  requirement text and its annotations.
+- The core holds the canonical diagram IR for six model kinds, with 36 fixture tests. There was
+  no diagram editor or browser compiler, and the Playwright suite did not exist.
 - 2 of 14 subgates have evidence: G24.03 (the fixtures pass) and G24.13 (the four checks pass).
   Every other subgate is `NOT VERIFIED`.
 - Every approved decision is recorded: ADR 0008 (IR), 0009 (rendering), 0010 (generation limits),
@@ -24,7 +29,7 @@ Inspected on 2026-12-10 at commit `8fce8b4`.
 | G24.01 | Lessons 1.1 and 1.2 (`apps/web/src/content/lessons/`), text and commands only | A diagram in lesson 1.1, a graded visual exercise, a worked spec-to-code example | D02 rewrite of 1.1; needs the schema extension (ADR 0012) and a source record for the diagram claim (AMD-002) |
 | G24.02 | `docs/CURRICULUM-COVERAGE.md` section 9 lists the 15 techniques and the module for each | Lesson, exercise and test for each technique | Author content module by module; the matrix is a plan, not evidence |
 | G24.03 | `packages/course-core/src/diagram.ts`: versioned IR for typed graph, commutative diagram, string diagram, entity relationship, state machine and functor. `diagram.test.ts` has 36 fixtures | Natural-transformation and adjunction documents, which arrive with M24 and M30; no editor draws the IR yet | Add each model kind with its fixtures when its module is written |
-| G24.04 | `apps/web/src/pages/WorkbenchPage.tsx` edits text and annotations; `styling` has both themes | Graph editor, keyboard editing, undo/redo, accessible text view, browser tests | ADR 0009 (React Flow plus SVG), then Playwright (OI-031) |
+| G24.04 | `WorkbenchPage.tsx` edits text and annotations; `tests/e2e/workbench.spec.ts` has three Chromium tests for a populated predicate card at 1440, 390 and 320 px widths; styling has both themes | Graph editor, keyboard editing, undo/redo, accessible text view and browser tests for the diagram editor | ADR 0009 (React Flow plus SVG), then editor tests and Playwright coverage for the diagram editor (OI-031) |
 | G24.05 | `docs/TYPESCRIPT-VERSIONS.md` pins the compiler; `npm run verify:version` guards the pin | Compiler in the browser (OI-006), IR-to-TypeScript generator, compile fixtures | OI-006 before the generation phase (D03) |
 | G24.06 | `staleAnnotations` links a term to the two requirement texts, with a test | Diagram, code and test links, and an end-to-end fixture | Follows the IR and the generator |
 | G24.07 | `packages/course-core/src/grading.ts` grades five written parts with a self-mark | Structural grading, equivalence rules, an explicit indeterminate result | Follows the IR |

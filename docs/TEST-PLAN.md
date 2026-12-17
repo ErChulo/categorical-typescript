@@ -50,12 +50,25 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs 42 Chromium tests. `tests/e2e/responsive.spec.ts` holds the 15-size
+`npm run test:e2e` runs 45 Chromium tests. `tests/e2e/responsive.spec.ts` holds the 15-size
 viewport matrix (twelve routes at each size, including the locked capstone route), the language
 and theme check at three widths, and the orientation check on a valid M14 preview. M08 and M09
 are locked in the matrix, so their routes check the locked page stays inside the viewport;
 M14.L2 is unlocked by a valid reviewed M13 pass in the localStorage mirror, with no fabricated
-pass stamps. The composition panel controls and resize logic moved to
+pass stamps.
+
+`tests/e2e/workbench.spec.ts` holds three tests for a populated workbench predicate card: one
+desktop test at 1440 × 900 px and two touch-mobile tests at 390 × 844 px and 320 × 568 px. The
+tests seed a valid project with long valid terms and 48-character predicate and field names.
+They check the rendered card text and preview, no element outside the viewport, no page or card
+horizontal overflow, and no clipped long identifier. The desktop test enters sample values 60
+and 59 and expects `Result: true` then `Result: false`. The mobile tests require a coarse pointer,
+check every visible `.button`, `.input` and `.select` control in the predicate stage is at least
+44 px wide and high (with a 0.5 px tolerance for subpixel rounding), tap the two sample inputs and enter 60 and `currently active` to reach
+`Result: true`, then choose a second predicate term, enter the existing 48-character predicate
+name, tap Add predicate and check that the duplicate-name alert stays inside the viewport.
+
+The composition panel controls and resize logic moved to
 `CompositionLab.interaction.test.tsx` (four jsdom tests): steps, reset, Play, reduced motion,
 expand and restore, focus dialog with Escape, keyboard resize and the 288 px display clamp. The
 browser panel tests that used a forged M08 preview were removed because that preview must stay
@@ -78,7 +91,7 @@ open D01 workspace at a 390 px small-screen viewport that authors and reloads so
 checks no horizontal overflow, disables Run, sees the D01 refusal reason and stores no pass.
 The reviewed M13/M14 assessment browser tests also fill the shared form and confirm no part
 score is rendered before submit; the stored result card and history show the score afterward.
-CI installs the system libraries and runs all 42. The `browser` job in
+CI installs the system libraries and runs all 45. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system
@@ -87,8 +100,9 @@ libraries and fonts were extracted into a temporary directory; that workaround i
 Run 48816263074 passed all three
 jobs with the 29 tests (browser job 51.4 seconds). Run 48816759783 passed after the docs commit
 (browser job 45.0 seconds). Run 48841150608 passed all three jobs on 2026-12-11. Those CI runs
-predate the M09 test. On 2026-12-17 the 42 tests passed here (42 passed, 2.1m) with the
-shared reviewed-attempt form and capstone attempt screen path; the shared reviewed-attempt jsdom tests are in
+predate the M09 test. On 2026-12-17 all 45 tests passed here (45 passed, 2.9m) with the
+shared reviewed-attempt form, the capstone attempt screen path and the populated-workbench spec;
+the shared reviewed-attempt jsdom tests are in
 `apps/web/src/pages/CapstonePage.test.tsx` (eleven tests) and
 `apps/web/src/pages/AssessmentPage.test.tsx` (three tests). The layout evidence is in
 `docs/RESPONSIVE-LAYOUT-AUDIT.md`.

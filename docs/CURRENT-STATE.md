@@ -96,7 +96,7 @@ disagree with each other. Do not edit the block by hand.
 | Reviewed assessments | 2 (M13, M14) |
 | Rubric criteria in the M13 and M14 assessments | 40 (4 per part, 5 points each) |
 | Exact-answer checks in the M13 and M14 assessments | 20 (2 per part) |
-| Chromium browser tests | 42 |
+| Chromium browser tests | 45 |
 
 The twelve items come from the M13 and M14 practice questions and carry bilingual prompts, hints,
 reference solutions, rubrics, fixture identifiers and `EX-003` provenance. M13 and M14 are the
@@ -123,6 +123,14 @@ done in a reviewed module. It skips empty modules such as M15 after M14 passes a
 state when no written module remains. The M14 browser flow passes M13 first. The
 twelve items are not a pass on G29.01 or G29.05: the bank still has no mechanics items and no L1,
 L4, L5 or L6 items. No human reviewer or Spanish certification is claimed.
+
+The Chromium browser suite has 45 tests: 25 smoke tests in `tests/e2e/smoke.spec.ts`, 17
+responsive tests in `tests/e2e/responsive.spec.ts`, and 3 populated-workbench tests in
+`tests/e2e/workbench.spec.ts`. The workbench spec covers a populated predicate card at 1440,
+390 and 320 px widths, with long identifiers at all three widths and touch taps, 44 px controls
+and alert wrapping at 390 and 320 px.
+All 45 passed locally on 2026-12-17 (45 passed, 2.9m) in Chromium with temporary browser
+libraries and fonts.
 
 ## Capstone workspace
 
@@ -161,10 +169,9 @@ attempt in the open workspace is refused with `Capstone C01 has no reviewed caps
 and no attempt or pass is written. Eleven jsdom tests in `CapstonePage.test.tsx` (test-only
 reviewed C01) and three in `AssessmentPage.test.tsx` (real M13) cover the shared reviewed path;
 forged capstone passes fail storage and import validation. Course completion remains unreachable
-(OI-041). The Chromium suite adds three tests
-for locked and open access, draft persistence across reload, refused submission, forged storage
-and import rejection, and an open D01 workspace on a 390 px viewport whose submission is refused;
-the C01 flow stays covered.
+(OI-041). The Chromium suite adds three capstone tests for locked and open access, draft
+persistence across reload, refused submission, forged storage and import rejection, and an open
+D01 workspace on a 390 px viewport whose submission is refused; the C01 flow stays covered.
 
 ## Where each number comes from
 
@@ -175,6 +182,7 @@ the C01 flow stays covered.
 | Source records, publishers, licences, snapshots, page counts | `sources/manifest.json` and `sources/snapshots/` |
 | Inventory rows, kinds and review states | `docs/editorial-inventory.json` |
 | Reviewed and planned concepts | `apps/web/src/content/concepts.json` |
+| Chromium browser tests | `tests/e2e/responsive.spec.ts`, `tests/e2e/smoke.spec.ts` and `tests/e2e/workbench.spec.ts` |
 
 ## Limits
 

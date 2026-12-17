@@ -1,6 +1,6 @@
 # Responsive layout audit — AMD-010-R1
 
-Date: 2026-12-11, updated 2026-12-15. Scope: G18 and G30 refinement, RL01 to RL16. This report
+Date: 2026-12-11, updated 2026-12-17. Scope: G18 and G30 refinement, RL01 to RL16. This report
 covers Increment 3 of the responsive work. It records only checks that ran and files that exist.
 
 ## Revision and environment
@@ -48,7 +48,11 @@ index, Excel XL04, workbench, glossary, sources and settings.
 | VP15 | 320 × 568 | Small mobile portrait | PASS |
 
 Two more tests cover language and theme at 1920, 1024 and 390 px, and an orientation change, so
-the file has 17 tests. The smoke file holds 25 tests in `tests/e2e/smoke.spec.ts`, for 42 in total.
+the file has 17 tests. The smoke file holds 25 tests in `tests/e2e/smoke.spec.ts`, and the
+workbench file holds 3 tests in `tests/e2e/workbench.spec.ts`, for 45 in total. The workbench
+tests cover a populated predicate card at 1440, 390 and 320 px widths: long identifiers at all
+three widths; touch taps, 44 px minimum control width and height (0.5 px rounding tolerance),
+and alert wrapping at the two mobile widths.
 The composition panel controls and resize logic moved to the jsdom
 `CompositionLab.interaction.test.tsx` because the former browser panel tests used a forged M08
 preview pass. The matrix preview routes stay locked, and the orientation test opens M14.L2 with a
@@ -67,7 +71,7 @@ Result (2026-12-11): `29 passed (1.4m)`, exit 0.
 
 Update 2026-12-13: the suite had 33 tests and the matrix has ten routes. The M09.L2 matrix route
 and the M10.L2, M11.L2 and M12.L2 smoke tests were added. The 32 tests passed on Chromium 160.0.8195.19 with Node 24.22.1, using the same temporary
-library extraction, before the M12.L2 test. On 2026-12-13 the 33 tests passed (33 passed, 1.1m) with the same extraction, including the M12.L2 preview test and the 77-card source count. The 29-test result above is the earlier run. Update 2026-12-14: the file defines 34 tests after the M13.L2 preview test, and the source count is 80 cards. On 2026-12-14 the 34 tests passed (34 passed, 1.6m) with the same extraction, including the M13.L2 preview test and the 80-card source count. The file now defines 35 tests after the M14.L2 preview test; on 2026-12-15 all 35 passed here (35 passed, 1.7m) with a temporary Chromium library and font extraction, including the M14.L2 preview and 82 cards. The M14 assessment test adds a 36th browser test; on 2026-12-15 all 36 passed here (36 passed, 1.1m) with the same extraction, including the exact-answer critical error and retry pass. The M13 assessment test adds a 37th browser test; on 2026-12-15 all 37 passed here (37 passed, 1.7m) with the same extraction, including the M13 and M14 exact-answer critical errors, retry passes and the M13 unlock of M14. The honesty-fix change adds three smoke tests (locked preview gate, exhausted-attempt reference answers and forged-import rejection); on 2026-12-15 all 40 passed here (40 passed, 2.1m) with the same temporary Chromium library and font extraction. The post-pass dashboard test raises the suite to 41; on 2026-12-15 all 41 passed here (41 passed, 1.9m) with the same temporary Chromium library and font extraction, including the M14 next card after an M13 pass. The next-step dashboard change adds two smoke tests for the assessment link and the clear end state, and updates the next-lesson checks. On 2026-12-16 all 43 passed here (43 passed, 2.3m) with the same temporary Chromium library and font extraction, including landing checks for the M13, M14 and M01.L2 lesson links and the assessment heading. The capstone pass-gate change updates the capstone expectations and adds the small-screen D01 workspace refusal test; the suite has 42 tests (25 smoke plus 17 responsive), and all 42 passed here on 2026-12-16.
+library extraction, before the M12.L2 test. On 2026-12-13 the 33 tests passed (33 passed, 1.1m) with the same extraction, including the M12.L2 preview test and the 77-card source count. The 29-test result above is the earlier run. Update 2026-12-14: the file defines 34 tests after the M13.L2 preview test, and the source count is 80 cards. On 2026-12-14 the 34 tests passed (34 passed, 1.6m) with the same extraction, including the M13.L2 preview test and the 80-card source count. The file now defines 35 tests after the M14.L2 preview test; on 2026-12-15 all 35 passed here (35 passed, 1.7m) with a temporary Chromium library and font extraction, including the M14.L2 preview and 82 cards. The M14 assessment test adds a 36th browser test; on 2026-12-15 all 36 passed here (36 passed, 1.1m) with the same extraction, including the exact-answer critical error and retry pass. The M13 assessment test adds a 37th browser test; on 2026-12-15 all 37 passed here (37 passed, 1.7m) with the same extraction, including the M13 and M14 exact-answer critical errors, retry passes and the M13 unlock of M14. The honesty-fix change adds three smoke tests (locked preview gate, exhausted-attempt reference answers and forged-import rejection); on 2026-12-15 all 40 passed here (40 passed, 2.1m) with the same temporary Chromium library and font extraction. The post-pass dashboard test raises the suite to 41; on 2026-12-15 all 41 passed here (41 passed, 1.9m) with the same temporary Chromium library and font extraction, including the M14 next card after an M13 pass. The next-step dashboard change adds two smoke tests for the assessment link and the clear end state, and updates the next-lesson checks. On 2026-12-16 all 43 passed here (43 passed, 2.3m) with the same temporary Chromium library and font extraction, including landing checks for the M13, M14 and M01.L2 lesson links and the assessment heading. The capstone pass-gate change updates the capstone expectations and adds the small-screen D01 workspace refusal test. The populated-workbench spec adds three tests in `tests/e2e/workbench.spec.ts` at 1440, 390 and 320 px widths; on 2026-12-17 all 45 passed here (45 passed, 2.9m) with the temporary Chromium library and font extraction.
 
 ### Failure found and fixed during this increment
 
@@ -138,17 +142,17 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 | RL08 | PARTIAL | Fixed `viewBox` scales the SVG; orientation test keeps the same values | Diagram resize itself is not measured |
 | RL09 | PARTIAL | Step state and values survive the orientation change | Editor draft and assessment state across a resize are not tested |
 | RL10 | PARTIAL | Step state is pure and survives the resize | Play animation across a resize is not tested |
-| RL11 | PARTIAL | Buttons and the separator are keyboard reachable; Escape closes focus mode; Tab and Shift+Tab stay in the dialog; the arrow keys resize the panels | No touch emulation, no screen-reader pass |
-| RL12 | PARTIAL | English and Spanish at 1920, 1024 and 390, light and dark, no overflow | Not all 15 sizes, no clipped-text scan |
+| RL11 | PARTIAL | Buttons and the separator are keyboard reachable; Escape closes focus mode; Tab and Shift+Tab stay in the dialog; the arrow keys resize the panels; touch taps are tested in `tests/e2e/workbench.spec.ts` | Touch emulation covers only the workbench predicate stage; no touch test for the composition panel and no screen-reader pass |
+| RL12 | PARTIAL | English and Spanish at 1920, 1024 and 390, light and dark, no overflow; the workbench spec checks unclipped long identifiers in English at 1440, 390 and 320 px and the duplicate-name alert at 390 and 320 px | Not all 15 sizes; clipped-text scan covers only the workbench predicate stage |
 | RL13 | NOT VERIFIED | Both themes render | No contrast measurement (OI-010) |
 | RL14 | PARTIAL | One preview test with reduced motion | One route only |
 | RL15 | NOT VERIFIED | Hosted build used here | Offline build not compared |
-| RL16 | PASS | Typecheck, 639 unit tests (515 core, 124 web), content validation and build pass; all 42 Chromium tests passed locally on 2026-12-17, including the reviewed M13/M14 assessment flows, the capstone workspace C01 flow, the small-screen D01 refusal and forged capstone storage/import rejection | Chromium only |
+| RL16 | PASS | Typecheck, 666 unit tests (538 core, 128 web), content validation and build pass; all 45 Chromium tests passed locally on 2026-12-17 (45 passed, 2.9m), including the reviewed M13/M14 assessment flows, the capstone workspace C01 flow, the small-screen D01 refusal, forged capstone storage/import rejection and three populated-workbench tests in `tests/e2e/workbench.spec.ts` at 1440, 390 and 320 px widths (long identifiers at all three widths; touch taps, 44 px controls and alert wrapping at 390 and 320 px) | Chromium only |
 
 ## Not verified
 
 - Firefox and WebKit (OI-031).
-- Physical phones and tablets, touch input, virtual keyboards and safe areas.
+- Physical phones and tablets, touch input beyond the workbench predicate stage, virtual keyboards and safe areas.
 - Screen readers and a full keyboard-only pass.
 - 200% browser zoom and text-only zoom.
 - Colour contrast in both themes (OI-010).

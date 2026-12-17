@@ -167,6 +167,9 @@ and one-level AND/OR conditions, supports `contains` on strings, evaluates one s
 shows an uncompiled TypeScript preview in the page. A Node test fixture compiles the generated
 guards with the pinned TypeScript 7.0.2 compiler and runs the emitted JavaScript for every type,
 operator and combinator. The validator refuses to remove an annotation that a predicate reads.
-Nested groups, whole-condition negation and linked value annotations are not built. The grading rules in
+Nested groups, whole-condition negation and linked value annotations are not built. The populated
+predicate stage has three Chromium tests in `tests/e2e/workbench.spec.ts` at 1440, 390 and 320 px
+widths, covering long identifiers at all three widths and touch taps, 44 px control dimensions
+and alert wrapping at 390 and 320 px. The grading rules in
 `packages/course-core/src/grading.ts` are used by the assessment screen (see `docs/GRADING.md`).
 See `docs/OPEN-ITEMS.md`.

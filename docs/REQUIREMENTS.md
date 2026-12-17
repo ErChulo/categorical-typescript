@@ -172,7 +172,7 @@ Source: `docs/amendments/AMD-004.md`.
 | R-L01 | The first module carries a graded visual modeling exercise and a worked specification-to-code example at its prerequisite level | §2, §3, G24.01 | NOT STARTED: lessons 1.1 and 1.2 carry no diagram, and module 01 teaches the shell only |
 | R-L02 | A coverage matrix maps every required visual technique to lessons, prerequisites, exercises and tests | §3, G24.02 | NOT STARTED: `docs/CURRICULUM-COVERAGE.md` maps modules, not visual techniques |
 | R-L03 | Graph, category and string-diagram semantics pass positive and negative fixtures: incompatible ports, unauthorised crossings, implicit merges | §4, G24.03 | MET: `packages/course-core/src/diagram.ts` with 36 fixtures in `diagram.test.ts`; a type mismatch, an unauthorised crossing, an implicit merge, an implicit copy and a broken equation each fail |
-| R-L04 | Visual construction, editing, keyboard control and an accessible text alternative pass browser tests | §5, G24.04 | NOT STARTED: the workbench has the requirement, annotation and predicate stages only (R-G02) |
+| R-L04 | Visual construction, editing, keyboard control and an accessible text alternative pass browser tests | §5, G24.04 | PARTIAL: the workbench has the requirement, annotation and predicate stages (R-G02); `tests/e2e/workbench.spec.ts` has three Chromium tests for a populated predicate card at 1440, 390 and 320 px widths, covering long identifiers at all three widths and touch taps, 44 px controls and alert wrapping at 390 and 320 px. No diagram editor, keyboard-control browser test or accessible-text browser test exists |
 | R-L05 | Supported IR-to-TypeScript transformations compile with the pinned compiler and pass behaviour tests; unsupported cases fail explicitly | §6, G24.05 | NOT STARTED: no compiler in the browser (OI-006), no IR |
 | R-L06 | Traceability runs from requirement to diagram to code to test in executable end-to-end fixtures | §2, §5, G24.06 | NOT STARTED: an annotation is marked stale when its term disappears and predicates cite annotations, but no diagram, code or test link exists |
 | R-L07 | Grading accepts supported equivalent layouts and rejects semantic defects; indeterminate equivalence is reported as indeterminate | §7, G24.07 | NOT STARTED: grading covers five written parts, not diagram structure |
@@ -198,7 +198,7 @@ approach, the exercise editor and the lesson schema; see ADR 0011 and ADR 0012.
 | R-M05 | English and Spanish behave the same; keywords and commands are never translated | §2.7, G25.05 | NOT STARTED: no highlight label or surface exists |
 | R-M06 | Copy and export keep the original executable text, whitespace and line breaks | §2.6, G25.06 | PARTIAL: the copy button reads the stored command, so the bytes are exact; no export test covers code |
 | R-M07 | Offline browser tests pass with network, Web Workers and WebAssembly disabled | §2.8, G25.07 | NOT STARTED |
-| R-M08 | Existing curriculum, editor, grading and diagram-workbench regression tests pass | §4, G25.08 | NOT STARTED: no editor or workbench test exists |
+| R-M08 | Existing curriculum, editor, grading and diagram-workbench regression tests pass | §4, G25.08 | PARTIAL: the editor has four jsdom tests and the draft store has three; `tests/e2e/workbench.spec.ts` has three Chromium tests for a populated predicate card at 1440, 390 and 320 px widths (long identifiers at all three widths; touch taps, 44 px controls and alert wrapping at 390 and 320 px); grading has no dedicated browser test |
 
 ## N. Engineering motivation and instructional continuity (AMD-006, gate G26)
 
@@ -344,8 +344,8 @@ cheapest adequate representation wins: static SVG first, then interactive SVG, t
 | R-R24 | Layout preferences persist locally, with a keyboard alternative to resizing | RL07 | NOT STARTED |
 | R-R25 | Diagram semantics and animation state survive a layout change | RL08, RL10 | PARTIAL: the composition state is pure; no resize test |
 | R-R26 | Code, learner work and the selected view survive a viewport or orientation change | RL09 | PARTIAL: state lives in React and IndexedDB; no resize test |
-| R-R27 | Touch and keyboard interactions remain functional at every mode | RL11 | NOT STARTED |
-| R-R28 | English and Spanish layouts remain usable without clipping | RL12 | NOT STARTED |
+| R-R27 | Touch and keyboard interactions remain functional at every mode | RL11 | PARTIAL: touch taps are tested for the workbench predicate stage in `tests/e2e/workbench.spec.ts`; the composition panel buttons and separator are keyboard reachable in jsdom, but have no touch test, and there is no screen-reader pass |
+| R-R28 | English and Spanish layouts remain usable without clipping | RL12 | PARTIAL: English and Spanish pass the overflow check at 1920, 1024 and 390 px in light and dark; `tests/e2e/workbench.spec.ts` checks unclipped long identifiers in English at 1440, 390 and 320 px and the duplicate-name alert at 390 and 320 px; not all 15 sizes are covered, and the clipped-text scan covers only the workbench predicate stage |
 | R-R29 | Dark and light themes keep measured accessible contrast | RL13 | NOT STARTED (OI-010) |
 | R-R30 | Reduced-motion alternatives keep working at every layout mode | RL14 | PARTIAL: one route and one browser test |
 | R-R31 | Hosted and offline builds keep equivalent layout functionality | RL15 | NOT STARTED |
