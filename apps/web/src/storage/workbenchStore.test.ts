@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  WORKBENCH_SCHEMA_VERSION,
   createWorkbenchProject,
   setRequirement,
   setTitle,
@@ -64,6 +65,28 @@ describe('workbench storage', () => {
     expect(loaded.project).toBeNull();
     expect(loaded.warning).toContain('The stored workbench project was discarded.');
     expect(idb.entries(WORKBENCH_STORE).get(WORKBENCH_KEY)).toBe('{"schemaVersion":1}');
+  });
+
+  it('migrates a stored version 1 project with an empty predicate list', async () => {
+    const idb = fakeIndexedDb();
+    const legacy = {
+      schemaVersion: 1,
+      id: 'WB-1',
+      title: 'Vesting rule',
+      requirement: { en: 'A participant vests after five years.', es: '' },
+      annotations: [{ id: 'AN-01', term: 'vests', role: 'predicate', note: '' }],
+      updatedAt: NOW,
+    };
+    idb.entries(WORKBENCH_STORE).set(WORKBENCH_KEY, JSON.stringify(legacy));
+
+    const loaded = await createWorkbenchStore({ idbFactory: idb.factory, local: null }).load();
+
+    expect(loaded.warning).toBeNull();
+    expect(loaded.project).toEqual({
+      ...legacy,
+      schemaVersion: WORKBENCH_SCHEMA_VERSION,
+      predicates: [],
+    });
   });
 
   it('falls back to localStorage when IndexedDB is missing', async () => {

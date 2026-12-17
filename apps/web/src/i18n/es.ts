@@ -171,10 +171,11 @@ export const es: Dictionary = {
 
   'workbench.title': 'Mesa de requisitos',
   'workbench.lead':
-    'Un espacio aparte: pega una regla de negocio y marca sus términos. Las etapas siguientes aún no están construidas. No depende de los bloqueos del curso.',
+    'Un espacio aparte: pega una regla de negocio, marca sus términos y convierte los términos de predicado en condiciones tipadas. Las etapas posteriores aún no están construidas. No depende de los bloqueos del curso.',
   'workbench.status':
-    'Estado en esta revisión: el requisito y las anotaciones se guardan en este navegador. Las etapas siguientes no están construidas.',
-  'workbench.draftNotice': 'Tu borrador se guarda solo en este navegador. La exportación aún no está construida.',
+    'Estado en esta revisión: el requisito, las anotaciones y los predicados se guardan en este navegador. Las etapas de modelo, tipos, código y pruebas no están construidas.',
+  'workbench.draftNotice':
+    'Tu borrador se guarda solo en este navegador, incluidos sus predicados. La exportación aún no está construida.',
   'workbench.projectTitle': 'Título del proyecto',
   'workbench.requirement.en': 'Requisito (inglés)',
   'workbench.requirement.es': 'Requisito (español)',
@@ -208,6 +209,62 @@ export const es: Dictionary = {
   'workbench.role.value': 'Valor',
   'workbench.role.predicate': 'Predicado',
   'workbench.role.rule': 'Regla',
+  'workbench.predicates.lead':
+    'Convierte un término anotado como predicado o regla en una condición tipada. Esta etapa admite un nivel de Y/O sobre comparaciones; no están construidos los grupos anidados, la negación de una condición completa ni la vinculación a anotaciones de valor. Las etapas posteriores de modelo, tipos, código y pruebas no están construidas.',
+  'workbench.predicates.needPredicate':
+    'Anota primero un término con el rol Predicado o Regla.',
+  'workbench.predicates.needAttribute':
+    'Anota primero los atributos que leen los predicados.',
+  'workbench.predicates.allAttributesUsed':
+    'Todas las anotaciones de atributo ya son entradas de este predicado.',
+  'workbench.predicates.pickPredicate': 'Término de predicado o regla',
+  'workbench.predicates.pickPredicateOption': 'Elige un término',
+  'workbench.predicates.functionName': 'Nombre en TypeScript',
+  'workbench.predicates.add': 'Añadir predicado',
+  'workbench.predicates.nameHint':
+    'Usa camelCase con minúscula inicial, por ejemplo isEligible. La sugerencia se puede editar.',
+  'workbench.predicates.empty': 'Aún no hay predicados.',
+  'workbench.predicates.remove': 'Quitar predicado',
+  'workbench.predicates.inputs': 'Entradas',
+  'workbench.predicates.noInputs':
+    'Aún no hay entradas. Añade los valores de atributo que lee la condición.',
+  'workbench.predicates.inputTerm': 'Término de atributo',
+  'workbench.predicates.pickAttribute': 'Elige un atributo',
+  'workbench.predicates.fieldName': 'Nombre del campo',
+  'workbench.predicates.valueType': 'Tipo del valor',
+  'workbench.predicates.addInput': 'Añadir entrada',
+  'workbench.predicates.removeInput': 'Quitar entrada',
+  'workbench.predicates.unused': 'Ninguna condición la lee',
+  'workbench.predicates.inputCascade':
+    'Quitar una entrada también quita todas las condiciones que la leen.',
+  'workbench.predicates.conditions': 'Condiciones',
+  'workbench.predicates.needInput': 'Añade una entrada antes de añadir una condición.',
+  'workbench.predicates.noConditions': 'Aún no hay condiciones.',
+  'workbench.predicates.conditionInput': 'Entrada',
+  'workbench.predicates.pickInput': 'Elige una entrada',
+  'workbench.predicates.operator': 'Operador',
+  'workbench.predicates.value': 'Valor',
+  'workbench.predicates.pickValue': 'Elige un valor',
+  'workbench.predicates.addCondition': 'Añadir condición',
+  'workbench.predicates.removeCondition': 'Quitar condición',
+  'workbench.predicates.combine': 'Combinar',
+  'workbench.predicates.all': 'Todas las condiciones (Y)',
+  'workbench.predicates.any': 'Cualquier condición (O)',
+  'workbench.predicates.caseTitle': 'Caso de ejemplo',
+  'workbench.predicates.incomplete':
+    'Añade al menos una entrada y una condición para evaluar y previsualizar este predicado.',
+  'workbench.predicates.missingInput':
+    'Escribe un valor para cada entrada que lee una condición.',
+  'workbench.predicates.invalidInput':
+    'El valor no coincide con el tipo de la entrada:',
+  'workbench.predicates.caseResult': 'Resultado',
+  'workbench.predicates.caseNote':
+    'Estos valores prueban un caso. No se guardan y no demuestran la regla para todas las entradas.',
+  'workbench.predicates.previewTitle': 'Vista previa de TypeScript',
+  'workbench.predicates.staleAnnotation':
+    'Anotación obsoleta: revisa los predicados que la leen.',
+  'workbench.predicates.previewNote':
+    'Solo es una vista previa del borrador: el navegador no compila TypeScript (ADR 0014).',
 
   'assessment.title': 'Evaluación',
   'assessment.back': 'Volver al capítulo',

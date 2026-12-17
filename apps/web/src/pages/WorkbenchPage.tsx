@@ -14,6 +14,7 @@ import {
   type AnnotationRole,
   type WorkbenchProject,
 } from '@ct/course-core';
+import { WorkbenchPredicates } from '../components/WorkbenchPredicates.tsx';
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 import { clearWorkbench, loadWorkbench, saveWorkbench } from '../storage/workbenchStore.ts';
@@ -21,7 +22,7 @@ import { clearWorkbench, loadWorkbench, saveWorkbench } from '../storage/workben
 const STAGES = [
   { key: 'requirement', state: 'now' },
   { key: 'annotation', state: 'now' },
-  { key: 'logic', state: 'soon' },
+  { key: 'logic', state: 'now' },
   { key: 'model', state: 'soon' },
   { key: 'types', state: 'soon' },
   { key: 'code', state: 'soon' },
@@ -56,6 +57,7 @@ export function WorkbenchPage() {
   const [role, setRole] = useState<AnnotationRole>('entity');
   const [note, setNote] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
+  const [annotationError, setAnnotationError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -134,6 +136,7 @@ export function WorkbenchPage() {
     setTerm('');
     setNote('');
     setFormError(null);
+    setAnnotationError(null);
   }
 
   return (
@@ -275,7 +278,15 @@ export function WorkbenchPage() {
                     <button
                       type="button"
                       className="button button-ghost button-small"
-                      onClick={() => setProject(removeAnnotation(project, annotation.id, stamp()))}
+                      onClick={() => {
+                        const result = removeAnnotation(project, annotation.id, stamp());
+                        if (!result.ok) {
+                          setAnnotationError(result.error);
+                          return;
+                        }
+                        setAnnotationError(null);
+                        setProject(result.project);
+                      }}
                     >
                       {t('workbench.remove')}
                     </button>
@@ -287,6 +298,12 @@ export function WorkbenchPage() {
           </ul>
         )}
 
+        {annotationError !== null && (
+          <p className="small warn-text" role="alert">
+            {annotationError}
+          </p>
+        )}
+
         <p className="small muted" role="status">
           {status === 'saved'
             ? t('workbench.saved')
@@ -294,6 +311,11 @@ export function WorkbenchPage() {
               ? t('workbench.saving')
               : t('workbench.draftNotice')}
         </p>
+      </section>
+
+      <section className="workbench-predicates">
+        <h2>{t('workbench.stage.logic')}</h2>
+        <WorkbenchPredicates project={project} onChange={setProject} />
       </section>
 
       <section>

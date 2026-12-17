@@ -169,10 +169,11 @@ export const en = {
 
   'workbench.title': 'Requirements workbench',
   'workbench.lead':
-    'A separate workspace: paste a business rule and mark its terms. The later stages are not built yet. It is not gated by the course.',
+    'A separate workspace: paste a business rule, mark its terms, and turn predicate terms into typed conditions. The later stages are not built yet. It is not gated by the course.',
   'workbench.status':
-    'Status in this revision: the requirement and the annotations are stored in this browser. The later stages are not built.',
-  'workbench.draftNotice': 'Your draft is stored in this browser only. Export is not built yet.',
+    'Status in this revision: the requirement, the annotations and the predicates are stored in this browser. The model, type, code and test stages are not built.',
+  'workbench.draftNotice':
+    'Your draft is stored in this browser only, including its predicates. Export is not built yet.',
   'workbench.projectTitle': 'Project title',
   'workbench.requirement.en': 'Requirement (English)',
   'workbench.requirement.es': 'Requirement (Spanish)',
@@ -206,6 +207,62 @@ export const en = {
   'workbench.role.value': 'Value',
   'workbench.role.predicate': 'Predicate',
   'workbench.role.rule': 'Rule',
+  'workbench.predicates.lead':
+    'Turn a term annotated as a predicate or rule into a typed condition. This stage supports one level of AND/OR over comparisons; nested groups, whole-condition negation and links to value annotations are not built. The later model, type, code and test stages are not built.',
+  'workbench.predicates.needPredicate':
+    'Annotate a term with the Predicate or Rule role first.',
+  'workbench.predicates.needAttribute':
+    'Annotate the attribute terms that predicates read first.',
+  'workbench.predicates.allAttributesUsed':
+    'Every attribute annotation is already an input of this predicate.',
+  'workbench.predicates.pickPredicate': 'Predicate or rule term',
+  'workbench.predicates.pickPredicateOption': 'Choose a term',
+  'workbench.predicates.functionName': 'TypeScript name',
+  'workbench.predicates.add': 'Add predicate',
+  'workbench.predicates.nameHint':
+    'Use lower camel case, for example isEligible. The suggestion can be edited.',
+  'workbench.predicates.empty': 'No predicates yet.',
+  'workbench.predicates.remove': 'Remove predicate',
+  'workbench.predicates.inputs': 'Inputs',
+  'workbench.predicates.noInputs':
+    'No inputs yet. Add the attribute values the condition reads.',
+  'workbench.predicates.inputTerm': 'Attribute term',
+  'workbench.predicates.pickAttribute': 'Choose an attribute',
+  'workbench.predicates.fieldName': 'Field name',
+  'workbench.predicates.valueType': 'Value type',
+  'workbench.predicates.addInput': 'Add input',
+  'workbench.predicates.removeInput': 'Remove input',
+  'workbench.predicates.unused': 'Read by no condition',
+  'workbench.predicates.inputCascade':
+    'Removing an input also removes every condition that reads it.',
+  'workbench.predicates.conditions': 'Conditions',
+  'workbench.predicates.needInput': 'Add an input before adding a condition.',
+  'workbench.predicates.noConditions': 'No conditions yet.',
+  'workbench.predicates.conditionInput': 'Input',
+  'workbench.predicates.pickInput': 'Choose an input',
+  'workbench.predicates.operator': 'Operator',
+  'workbench.predicates.value': 'Value',
+  'workbench.predicates.pickValue': 'Choose a value',
+  'workbench.predicates.addCondition': 'Add condition',
+  'workbench.predicates.removeCondition': 'Remove condition',
+  'workbench.predicates.combine': 'Combine',
+  'workbench.predicates.all': 'All conditions (AND)',
+  'workbench.predicates.any': 'Any condition (OR)',
+  'workbench.predicates.caseTitle': 'Sample case',
+  'workbench.predicates.incomplete':
+    'Add at least one input and one condition to evaluate and preview this predicate.',
+  'workbench.predicates.missingInput':
+    'Enter a value for each input that a condition reads.',
+  'workbench.predicates.invalidInput':
+    'The value does not match the input type:',
+  'workbench.predicates.caseResult': 'Result',
+  'workbench.predicates.caseNote':
+    'These values test one case. They are not stored and do not prove the rule for all inputs.',
+  'workbench.predicates.previewTitle': 'TypeScript preview',
+  'workbench.predicates.staleAnnotation':
+    'Stale annotation: review the predicates that read it.',
+  'workbench.predicates.previewNote':
+    'Draft preview only: the browser does not compile TypeScript (ADR 0014).',
 
   'assessment.title': 'Assessment',
   'assessment.back': 'Back to the chapter',
