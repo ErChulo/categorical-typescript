@@ -153,11 +153,20 @@ This makes the offline single-file build work without a server.
 
 ## Not built yet
 
-TypeScript laboratory, diagram editor, the five later workbench stages, the prompt engine and the
-execution sandbox. Capstone briefs and reviewed capstone assessments are also not built; the
-progress schema, shared gate and reviewed-attempt screen path support capstone attempt history
-and passes, but the app registers no capstone assessment and cannot store a real reviewed
-capstone attempt, so all capstones are unreviewed and cannot pass. The workbench stores
-a requirement and its annotations in the `workbench`
-store; the grading rules exist in `packages/course-core/src/grading.ts`
-(see `docs/GRADING.md`), but no screen runs them. See `docs/OPEN-ITEMS.md`.
+TypeScript laboratory, diagram editor, the four later workbench stages (model, types, code and
+tests), the prompt engine and the execution sandbox. Capstone briefs and reviewed capstone
+assessments are also not built; the progress schema, shared gate and reviewed-attempt screen
+path support capstone attempt history and passes, but the app registers no capstone assessment
+and cannot store a real reviewed capstone attempt, so all capstones are unreviewed and cannot
+pass. The workbench stores a requirement, its annotations and typed predicates in the
+`workbench` store (schema 2 migrates schema 1). One shared validator (`validateWorkbenchProject`)
+owns every project rule. Every mutator, `parseWorkbenchText`, `projectProblems` and the predicate
+preview generator calls it, so an accepted edit always reloads; update mutators pass their target
+predicate id so the validator also rejects a missing target. The predicate stage checks typed inputs
+and one-level AND/OR conditions, supports `contains` on strings, evaluates one sample case and
+shows an uncompiled TypeScript preview in the page. A Node test fixture compiles the generated
+guards with the pinned TypeScript 7.0.2 compiler and runs the emitted JavaScript for every type,
+operator and combinator. The validator refuses to remove an annotation that a predicate reads.
+Nested groups, whole-condition negation and linked value annotations are not built. The grading rules in
+`packages/course-core/src/grading.ts` are used by the assessment screen (see `docs/GRADING.md`).
+See `docs/OPEN-ITEMS.md`.
