@@ -11,10 +11,10 @@ Declared support for this revision. Anything not listed is untested.
 | React | 19.x | tested |
 | Vite | 7.x | tested |
 | Operating system | Linux (cloud VM) | tested |
-| Browser for manual checks | Chromium via Playwright | tested for render only |
-| Hosted target | Vercel static | configuration present, not deployed |
+| Browsers | Chromium and Firefox via Playwright in this VM | 54 tests each passed on 2026-12-18; WebKit could not start in this VM |
+| Hosted targets | Vercel static and GitHub Pages | deployed from `a2fb888` and verified live on 2026-12-18 |
 | Offline artifact | single `index.html` | built, opened from `file:` |
-| Mobile layout | 360 px width | not yet reviewed on a device |
+| Mobile layout | 320, 360 and 390 px viewports | browser checks pass; not yet reviewed on a physical device |
 
 ## Not supported
 
