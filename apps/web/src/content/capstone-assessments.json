@@ -685,6 +685,348 @@
           ]
         }
       ]
+    },
+    {
+      "version": 1,
+      "capstoneId": "C03",
+      "status": "reviewed",
+      "parts": [
+        {
+          "id": "validation-boundary",
+          "title": {
+            "en": "Validation result types and single-record parsing",
+            "es": "Tipos de resultado de validación y análisis de un registro"
+          },
+          "prompt": {
+            "en": "The Larkspur plan receives participant records from two offices as untrusted data. Define `Participant`, `Status`, `ValidationCode`, `ValidationIssue` and `ValidationResult<A>` with the readonly fields and literal unions from the brief. Write `parseParticipant(raw: unknown)` to reject non-objects, check the known fields in the fixed order, append sorted unknown-key issues, normalize ids and return all issues without a partial participant. Explain why callers must match the result before using a participant. For the malformed single-record example in the brief, derive the number of issues and the code of the first issue.",
+            "es": "El plan Larkspur recibe registros de participantes de dos oficinas como datos no confiables. Define `Participant`, `Status`, `ValidationCode`, `ValidationIssue` y `ValidationResult<A>` con los campos de solo lectura y las uniones literales del enunciado. Escribe `parseParticipant(raw: unknown)` para rechazar valores que no son objetos, revisar los campos conocidos en el orden fijo, agregar los problemas de claves desconocidas ordenados, normalizar los identificadores y devolver todos los problemas sin un participante parcial. Explica por qué quien llama debe hacer coincidir el resultado antes de usar un participante. Para el ejemplo de registro individual mal formado del enunciado, deriva el número de problemas y el código del primer problema."
+          },
+          "rubric": [
+            {
+              "id": "p1-readonly-types",
+              "points": 5,
+              "text": {
+                "en": "Defines `Participant`, `Status`, `ValidationCode`, `ValidationIssue` and `ValidationResult` with readonly fields, literal unions and tagged result sums, explains the product and sum parts, and uses no `any`.",
+                "es": "Define `Participant`, `Status`, `ValidationCode`, `ValidationIssue` y `ValidationResult` con campos de solo lectura, uniones literales y sumas de resultado etiquetadas, explica las partes de producto y de suma y no usa `any`."
+              }
+            },
+            {
+              "id": "p1-strict-parser",
+              "points": 5,
+              "text": {
+                "en": "`parseParticipant` rejects non-objects with path `$` and code `not-object`, checks the known fields in the stated order, applies the issue precedence, normalizes ids and returns no partially valid participant on failure.",
+                "es": "`parseParticipant` rechaza valores que no son objetos con ruta `$` y código `not-object`, revisa los campos conocidos en el orden indicado, aplica la precedencia de problemas, normaliza identificadores y no devuelve un participante parcialmente válido al fallar."
+              }
+            },
+            {
+              "id": "p1-unknown-keys",
+              "points": 5,
+              "text": {
+                "en": "Reports unknown own keys after the known fields in ascending JavaScript string order with each key as its path, keeps the input unmodified and never constructs a participant from a failed parse.",
+                "es": "Informa las claves propias desconocidas después de los campos conocidos en orden ascendente de cadenas de JavaScript con cada clave como ruta, mantiene la entrada sin modificar y nunca construye un participante a partir de un análisis fallido."
+              }
+            },
+            {
+              "id": "p1-boundary-tests",
+              "points": 5,
+              "text": {
+                "en": "Tests valid records, non-objects, bounds, wrong types, invalid ids, unknown keys and the malformed example; derives the issue count and first code in the evidence instead of guessing.",
+                "es": "Prueba registros válidos, valores que no son objetos, límites, tipos incorrectos, identificadores inválidos, claves desconocidas y el ejemplo mal formado; deriva el conteo de problemas y el primer código en la evidencia en vez de adivinar."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c03-parse-issue-count",
+              "prompt": {
+                "en": "How many validation issues does `parseParticipant` return for the malformed single-record example in the brief? Give the number with digits only.",
+                "es": "¿Cuántos problemas de validación devuelve `parseParticipant` para el ejemplo de registro individual mal formado del enunciado? Da el número solo con dígitos."
+              },
+              "answers": [
+                "5"
+              ]
+            },
+            {
+              "id": "c03-first-error-code",
+              "prompt": {
+                "en": "What is the `code` of the first validation issue for that example? Give the literal code only.",
+                "es": "¿Cuál es el `code` del primer problema de validación de ese ejemplo? Da solo el código literal."
+              },
+              "answers": [
+                "invalid-id"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "normalization-and-batch",
+          "title": {
+            "en": "Normalization, batch accumulation and duplicate IDs",
+            "es": "Normalización, acumulación por lotes e identificadores duplicados"
+          },
+          "prompt": {
+            "en": "Extend validation to batches. Explain the canonical `participantId` normalization and construct `Participant` values only from valid input. Write `parseParticipants(raw: unknown)` to process elements in input order, prefix every issue path with its element index, accumulate issues from all elements, flag a later otherwise-valid record whose canonical id repeats an earlier valid id with `duplicate-id`, and return the valid list only when no issues exist. Use the sample batch in the brief to derive the canonical id of its first element and the total issue count.",
+            "es": "Extiende la validación a lotes. Explica la normalización canónica de `participantId` y construye valores `Participant` solo a partir de entrada válida. Escribe `parseParticipants(raw: unknown)` para procesar los elementos en orden de entrada, anteponer el índice del elemento a cada ruta de problema, acumular problemas de todos los elementos, marcar con `duplicate-id` un registro posterior que por lo demás es válido cuyo identificador canónico repite uno válido anterior y devolver la lista válida solo cuando no existen problemas. Usa el lote de ejemplo del enunciado para derivar el identificador canónico de su primer elemento y el número total de problemas."
+          },
+          "rubric": [
+            {
+              "id": "p2-normalization",
+              "points": 5,
+              "text": {
+                "en": "Trims surrounding whitespace and uppercases letters before matching the canonical id pattern; blank or malformed ids fail validation rather than being repaired silently.",
+                "es": "Recorta los espacios de los extremos y pasa las letras a mayúsculas antes de comprobar el patrón canónico del identificador; los identificadores en blanco o mal formados fallan la validación en vez de repararse en silencio."
+              }
+            },
+            {
+              "id": "p2-batch-errors",
+              "points": 5,
+              "text": {
+                "en": "`parseParticipants` rejects non-arrays with `not-array`, parses elements in index order, prefixes issue paths with the element index, accumulates all issues and returns no partial list on failure.",
+                "es": "`parseParticipants` rechaza valores que no son arreglos con `not-array`, analiza los elementos en orden de índice, antepone el índice del elemento a las rutas de problemas, acumula todos los problemas y no devuelve una lista parcial al fallar."
+              }
+            },
+            {
+              "id": "p2-duplicates",
+              "points": 5,
+              "text": {
+                "en": "Flags only a later otherwise-valid record whose canonical id repeated an earlier valid id, at its id path with `duplicate-id`; keeps the earlier record and handles empty input.",
+                "es": "Marca solo un registro posterior que por lo demás es válido cuyo identificador canónico repitió uno válido anterior, en su ruta de identificador con `duplicate-id`; conserva el registro anterior y maneja la entrada vacía."
+              }
+            },
+            {
+              "id": "p2-batch-tests",
+              "points": 5,
+              "text": {
+                "en": "Tests empty arrays, valid batches, non-arrays, indexed paths, mixed invalid and duplicate elements, input-order preservation and the sample batch derivation; does not mutate inputs.",
+                "es": "Prueba arreglos vacíos, lotes válidos, valores que no son arreglos, rutas con índice, elementos inválidos y duplicados mezclados, conservación del orden de entrada y la derivación del lote de ejemplo; no modifica las entradas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c03-normalized-id",
+              "prompt": {
+                "en": "What canonical `participantId` does `parseParticipants` assign to the first element of the sample batch in the brief? Give the canonical identifier as text, with no quotes.",
+                "es": "¿Qué `participantId` canónico asigna `parseParticipants` al primer elemento del lote de ejemplo del enunciado? Da el identificador canónico como texto, sin comillas."
+              },
+              "answers": [
+                "LK-007"
+              ]
+            },
+            {
+              "id": "c03-batch-issue-count",
+              "prompt": {
+                "en": "How many validation issues does `parseParticipants` return for that sample batch? Give the number with digits only.",
+                "es": "¿Cuántos problemas de validación devuelve `parseParticipants` para ese lote de ejemplo? Da el número solo con dígitos."
+              },
+              "answers": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reconciliation-tags",
+          "title": {
+            "en": "Reconciliation sum and exhaustive matching",
+            "es": "Suma de conciliación y coincidencia exhaustiva"
+          },
+          "prompt": {
+            "en": "Define the `Reconciliation` tagged sum with `MatchedEntry`, `ConflictEntry`, `RosterOnlyEntry`, `PayrollOnlyEntry` and `ConflictField` from the brief. Write `reconcile(roster, payroll)` to emit one entry per sorted canonical id, compare `ageYears`, `serviceMonths`, `status` and `annualUnits` in canonical order, and record both complete participants in a conflict without choosing a side. Write `matchReconciliation<A>(entry, cases)` with an exhaustive `switch` over all four tags and `assertNever`. For `LK-003` in the sample arrays, derive how many fields differ and list them in canonical order.",
+            "es": "Define la suma etiquetada `Reconciliation` con `MatchedEntry`, `ConflictEntry`, `RosterOnlyEntry`, `PayrollOnlyEntry` y `ConflictField` del enunciado. Escribe `reconcile(roster, payroll)` para emitir una entrada por cada identificador canónico ordenado, comparar `ageYears`, `serviceMonths`, `status` y `annualUnits` en orden canónico y registrar ambos participantes completos en un conflicto sin elegir un lado. Escribe `matchReconciliation<A>(entry, cases)` con un `switch` exhaustivo sobre las cuatro etiquetas y `assertNever`. Para `LK-003` en los arreglos de ejemplo, deriva cuántos campos difieren y enuméralos en orden canónico."
+          },
+          "rubric": [
+            {
+              "id": "p3-entry-types",
+              "points": 5,
+              "text": {
+                "en": "Defines the four reconciliation entry types and `ConflictField` with readonly fields, exact tags and literal conflict fields; uses no `any`.",
+                "es": "Define los cuatro tipos de entrada de conciliación y `ConflictField` con campos de solo lectura, etiquetas exactas y campos de conflicto literales; no usa `any`."
+              }
+            },
+            {
+              "id": "p3-reconcile-rules",
+              "points": 5,
+              "text": {
+                "en": "`reconcile` builds the sorted union of ids, emits exactly one entry per id, compares all four comparable fields in canonical order, includes both full participants in a conflict and keeps single-source entries.",
+                "es": "`reconcile` construye la unión ordenada de identificadores, emite exactamente una entrada por identificador, compara los cuatro campos comparables en orden canónico, incluye ambos participantes completos en un conflicto y conserva las entradas de una sola fuente."
+              }
+            },
+            {
+              "id": "p3-exhaustive-match",
+              "points": 5,
+              "text": {
+                "en": "`matchReconciliation` uses the declared generic handler object, switches over every tag, passes the narrowed entry to the matching handler and uses `assertNever`; a missing handler or new tag fails to compile without unchecked cast or silent fallback.",
+                "es": "`matchReconciliation` usa el objeto genérico de manejadores declarado, recorre cada etiqueta con `switch`, pasa la entrada estrechada al manejador correspondiente y usa `assertNever`; un manejador faltante o una etiqueta nueva falla al compilar sin conversiones sin comprobar ni valor por defecto silencioso."
+              }
+            },
+            {
+              "id": "p3-reconcile-tests",
+              "points": 5,
+              "text": {
+                "en": "Tests cover all four tags and handlers, sorted output, input-order independence, conflict fields for the sample pair, both conflict participants and no mutation.",
+                "es": "Prueba las cuatro etiquetas y manejadores, la salida ordenada, la independencia del orden de entrada, los campos en conflicto del par de ejemplo, ambos participantes del conflicto y la ausencia de modificación."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c03-conflict-field-count",
+              "prompt": {
+                "en": "For `LK-003` in the sample roster and payroll arrays in the brief, how many fields differ? Give the number with digits only.",
+                "es": "Para `LK-003` en los arreglos de roster y nómina de ejemplo del enunciado, ¿cuántos campos difieren? Da el número solo con dígitos."
+              },
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "id": "c03-conflict-fields",
+              "prompt": {
+                "en": "For that same conflict, list the differing field names in canonical order, separated by commas with no spaces.",
+                "es": "Para ese mismo conflicto, enumera los nombres de los campos que difieren en orden canónico, separados por comas sin espacios."
+              },
+              "answers": [
+                "status,annualUnits"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reconcile-partition",
+          "title": {
+            "en": "Reconciliation partition and counts",
+            "es": "Partición de conciliación y conteos"
+          },
+          "prompt": {
+            "en": "Reconcile the sample validated roster and payroll arrays in the brief by canonical id. Determine how many entries the result contains and how many entries are `matched`, and explain how the sorted union of ids partitions the records into four outcomes without comparing array positions. Show that reversing either input array produces the same sorted entries and no mutation.",
+            "es": "Concilia los arreglos de roster y nómina validados de ejemplo del enunciado por identificador canónico. Determina cuántas entradas contiene el resultado y cuántas entradas son `matched`, y explica cómo la unión ordenada de identificadores parte los registros en cuatro resultados sin comparar posiciones del arreglo. Muestra que invertir cualquiera de los arreglos de entrada produce las mismas entradas ordenadas y ninguna modificación."
+          },
+          "rubric": [
+            {
+              "id": "p4-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the full sorted reconciliation of the sample arrays, including every tag and participant id, and reports the total entry count and matched count in the evidence.",
+                "es": "Deriva la conciliación ordenada completa de los arreglos de ejemplo, incluidas todas las etiquetas e identificadores de participantes, e informa el conteo total de entradas y el conteo de coincidencias en la evidencia."
+              }
+            },
+            {
+              "id": "p4-partition-logic",
+              "points": 5,
+              "text": {
+                "en": "Explains that reconciliation groups by canonical id, not array position, and that each id in the sorted union produces exactly one of the four outcomes.",
+                "es": "Explica que la conciliación agrupa por identificador canónico, no por posición en el arreglo, y que cada identificador de la unión ordenada produce exactamente uno de los cuatro resultados."
+              }
+            },
+            {
+              "id": "p4-order-and-purity",
+              "points": 5,
+              "text": {
+                "en": "Keeps the result deterministic when input order changes, sorts entries ascending by id and never mutates the input arrays.",
+                "es": "Mantiene el resultado determinista cuando cambia el orden de entrada, ordena las entradas de forma ascendente por identificador y nunca modifica los arreglos de entrada."
+              }
+            },
+            {
+              "id": "p4-partition-tests",
+              "points": 5,
+              "text": {
+                "en": "Tests the sample partition, order invariance, all four tags and count derivations, with no claim that conflicts were resolved.",
+                "es": "Prueba la partición de ejemplo, la invariancia al orden, las cuatro etiquetas y las derivaciones de conteos, sin afirmar que se resolvieron conflictos."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c03-entry-count",
+              "prompt": {
+                "en": "How many entries does `reconcile` return for the sample roster and payroll arrays in the brief? Give the number with digits only.",
+                "es": "¿Cuántas entradas devuelve `reconcile` para los arreglos de roster y nómina de ejemplo del enunciado? Da el número solo con dígitos."
+              },
+              "answers": [
+                "6"
+              ]
+            },
+            {
+              "id": "c03-matched-count",
+              "prompt": {
+                "en": "How many entries in that sample reconciliation have tag `matched`? Give the number with digits only.",
+                "es": "¿Cuántas entradas de esa conciliación de ejemplo tienen la etiqueta `matched`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "summary-and-verification",
+          "title": {
+            "en": "Summary totals, verification and limits",
+            "es": "Totales de resumen, verificación y límites"
+          },
+          "prompt": {
+            "en": "Write `summarizeReconciliation(entries)` using `matchReconciliation` to traverse every entry and return counts for all four tags, `total` and `confirmedAnnualUnits`. Count `matched` annual units once, include units for `roster-only` and `payroll-only`, and exclude `conflict`. For the sample arrays, derive `confirmedAnnualUnits` and the number of conflict entries. Record the actual `npx tsc --noEmit` and test commands and results in your notes, and state the fictional-data, validation-boundary and no-browser-execution limits.",
+            "es": "Escribe `summarizeReconciliation(entries)` usando `matchReconciliation` para recorrer cada entrada y devolver conteos de las cuatro etiquetas, `total` y `confirmedAnnualUnits`. Cuenta las unidades anuales de `matched` una vez, incluye las unidades de `roster-only` y `payroll-only` y excluye `conflict`. Para los arreglos de ejemplo, deriva `confirmedAnnualUnits` y el número de entradas en conflicto. Registra los comandos reales `npx tsc --noEmit` y de pruebas y sus resultados en tus notas, e indica los límites de datos ficticios, frontera de validación y ausencia de ejecución en el navegador."
+          },
+          "rubric": [
+            {
+              "id": "p5-summary-type",
+              "points": 5,
+              "text": {
+                "en": "Defines `ReconciliationSummary` with readonly counts, `total` and `confirmedAnnualUnits`, and computes each field from the reconciliation entries.",
+                "es": "Define `ReconciliationSummary` con conteos de solo lectura, `total` y `confirmedAnnualUnits`, y calcula cada campo a partir de las entradas de conciliación."
+              }
+            },
+            {
+              "id": "p5-summary-traversal",
+              "points": 5,
+              "text": {
+                "en": "Uses `matchReconciliation` exhaustively to traverse every tag, counts matched, conflicts, roster-only and payroll-only entries, and sets `total` to the number of entries.",
+                "es": "Usa `matchReconciliation` de forma exhaustiva para recorrer cada etiqueta, cuenta las entradas matched, conflict, roster-only y payroll-only y fija `total` al número de entradas."
+              }
+            },
+            {
+              "id": "p5-confirmed-units",
+              "points": 5,
+              "text": {
+                "en": "Counts matched annual units once, includes single-source units, excludes conflicts from confirmed units, keeps inputs unchanged and derives the sample summary values in the evidence.",
+                "es": "Cuenta las unidades anuales de matched una vez, incluye las unidades de una sola fuente, excluye los conflictos de las unidades confirmadas, mantiene las entradas sin modificar y deriva los valores de resumen de ejemplo en la evidencia."
+              }
+            },
+            {
+              "id": "p5-verification-limits",
+              "points": 5,
+              "text": {
+                "en": "Records actual commands and observed results, states that compiler checks and sample tests do not prove totality or purity for every input, labels all data fictional and respects the stated limits and the notes size cap.",
+                "es": "Registra comandos reales y resultados observados, indica que las comprobaciones del compilador y las pruebas de ejemplo no demuestran totalidad ni pureza para toda entrada, etiqueta todos los datos como ficticios y respeta los límites indicados y el tope de tamaño de las notas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c03-confirmed-units",
+              "prompt": {
+                "en": "Using the summary rule in the brief, what is `confirmedAnnualUnits` for the sample reconciliation? Give the number with digits only.",
+                "es": "Con la regla de resumen del enunciado, ¿cuál es `confirmedAnnualUnits` para la conciliación de ejemplo? Da el número solo con dígitos."
+              },
+              "answers": [
+                "1080"
+              ]
+            },
+            {
+              "id": "c03-conflict-count",
+              "prompt": {
+                "en": "How many conflict entries does the sample reconciliation contain? Give the number with digits only.",
+                "es": "¿Cuántas entradas en conflicto contiene la conciliación de ejemplo? Da el número solo con dígitos."
+              },
+              "answers": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -77,9 +77,10 @@ Pass after fixes, with no known material defect in the pilot. Fixes made during 
 - C02 is fictional: its bases, weights, streams and rules are synthetic course rules, not
   actuarial, mortality, discount, legal, tax or plan-administration rules, and no real plan or
   table is cited.
-- C01 and C02 are the only reviewed capstone pilots. The other 10 capstones (required C03 to
-  C06 and optional D01 to D06) remain review-pending without briefs or assessments (OI-041),
-  so course completion remains unreachable until all six required capstones are reviewed.
-- C02 was registered after the accessibility contrast audit in `docs/A11Y-AUDIT.md`; neither
-  reviewed C01 nor C02 workspace was part of that audit. Physical devices and screen readers
-  were not tested.
+- At the time of this review C01 and C02 were the only reviewed capstone pilots. C03 was
+  reviewed later under ADR 0017; the other 9 capstones (required C04 to C06 and optional D01 to
+  D06) remain review-pending without briefs or assessments (OI-041), so course completion
+  remains unreachable until all six required capstones are reviewed.
+- C02 was registered after the accessibility contrast audit in `docs/A11Y-AUDIT.md`; none of
+  the reviewed C01, C02 or C03 workspaces was part of that audit. Physical devices and screen
+  readers were not tested.

@@ -6,6 +6,22 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- **C03 reviewed capstone pilot (ADR 0017, OI-041).** C03, the fictional Larkspur participant
+  data validation and reconciliation library, is the third reviewed capstone with matching
+  English and Spanish briefs and acceptance criteria in `docs/capstones/`, an owner-delegated
+  author review record (not separate-agent or human review, and not Spanish certification),
+  and a reviewed five-part assessment (20 rubric criteria, 10 exact-answer checks) in
+  `apps/web/src/content/capstone-assessments.json`. `docs/capstones/C03-review.md` records
+  the scope and limits. Reference tests in
+  `packages/course-core/src/capstoneC03Reference.test.ts` derive all ten answers. The C03
+  workspace opens after C02, shows the checks-only notice, saves source and notes drafts,
+  records a failed variant 1 attempt from a wrong exact answer and passes variant 2 with exact
+  answers and notes; blank notes leave no attempt or pass. The combined C01/C02/C03 smoke test
+  covers locking, opening, drafts, blank-notes refusal, wrong-answer rejection, pass and reload
+  persistence on Chromium (28.7s) and WebKit (36.8s); the full Chromium suite passed on the
+  C01/C02/C03 tree (54 passed, 4.3m). Unit tests: 730 (587 core, 143 web);
+  Chromium browser tests: 54. The other nine capstones stay review-pending; C04 to C06 are still
+  required for completion.
 - **C02 reviewed capstone pilot (ADR 0016, OI-041).** C02, the fictional Larkspur
   actuarial-equivalence library, is the second reviewed capstone with matching English and
   Spanish briefs and acceptance criteria in `docs/capstones/`, an owner-delegated author review

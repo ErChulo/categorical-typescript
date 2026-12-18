@@ -103,12 +103,12 @@ commits through one helper that updates state and the record reference. `Assessm
 `apps/web/src/components/ReviewedAttempt.tsx`: the five-part form, submission grading, status
 keys, last-attempt result card and attempt history. The form grades exact answers only when the
 learner submits and renders no part score, running total or criterion credit before the provider
-stores the attempt. `CapstonePage` renders that form when a reviewed capstone assessment exists. C01 and C02 are
-the reviewed capstone pilots (ADR 0015, ADR 0016): their bilingual briefs and acceptance
-criteria are in `docs/capstones/`, both five-part assessments are in `CAPSTONE_ASSESSMENTS`,
-and the checks-only gate records real attempts and a pass from exact answers, part evidence and
-notes without compiling or running project source. The other 10 capstones stay review-pending
-with no assessment.
+stores the attempt. `CapstonePage` renders that form when a reviewed capstone assessment exists. C01, C02 and C03 are
+the reviewed capstone pilots (ADR 0015, ADR 0016, ADR 0017): their bilingual briefs and
+acceptance criteria are in `docs/capstones/`, all three five-part assessments are in
+`CAPSTONE_ASSESSMENTS`, and the checks-only gate records real attempts and a pass from exact
+answers, part evidence and notes without compiling or running project source. The other 9
+capstones stay review-pending with no assessment.
 
 M13 is the reviewed pilot entry (`PILOT_ENTRY_MODULE_ID`): it has no module prerequisite because
 M01 to M12 have no reviewed assessment, while M14 still requires M13. Its lesson metadata has no
@@ -181,8 +181,8 @@ This makes the offline single-file build work without a server.
 ## Not built yet
 
 TypeScript laboratory, diagram editor, the four later workbench stages (model, types, code and
-tests), the prompt engine and the execution sandbox. C01 and C02 are reviewed checks-only capstone pilots with bilingual briefs in
-`docs/capstones/` and five-part assessments in the registry; the other 10 capstones have no
+tests), the prompt engine and the execution sandbox. C01, C02 and C03 are reviewed checks-only capstone pilots with bilingual briefs in
+`docs/capstones/` and five-part assessments in the registry; the other 9 capstones have no
 brief or reviewed assessment. The progress schema, shared gate and reviewed-attempt screen path store capstone
 attempt history and passes, and the browser does not compile or run learner TypeScript source
 (ADR 0014, OI-006, OI-035). The workbench stores a requirement, its annotations and typed predicates in the
