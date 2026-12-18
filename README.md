@@ -34,7 +34,7 @@ npm test               # run the core unit tests
 npm run test:e2e       # Playwright browser tests; first run: npx playwright install --with-deps chromium
 npm run validate:content   # curriculum graph, lesson files, editorial inventory, doc versions, counts
 npm run check:docs         # fail when a current-state doc disagrees with version.json
-npm run check:counts       # fail when the generated counts block or an inline claim is stale
+npm run check:counts       # fail when a generated count, inline count or browser test count is stale
 npm run report:counts      # write the generated block in docs/CURRENT-STATE.md
 npm run build          # hosted static build -> apps/web/dist
 npm run build:offline  # single self-contained HTML file -> apps/web/dist-offline
@@ -117,7 +117,7 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
   `capstoneGateProblems` gate without duplicating prerequisite checks. If the pass gate refuses
   the evidence, no attempt or pass is stored. When no capstone assessment is reviewed, the
   screen keeps the evidence-only `submitCapstone` path, which delegates to `markCapstonePassed`.
-  Progress schema 4 stores
+  Progress schema 6 stores
   capstone attempt history and pass evidence; a pass requires a reviewed capstone assessment
   definition, a stored passing capstone attempt for that capstone, passed prerequisites, a pass
   date not before the record, the prerequisite passes or the attempt, and non-blank evidence

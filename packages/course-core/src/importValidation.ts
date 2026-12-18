@@ -13,7 +13,12 @@ import type { AssessmentDefinition, CapstoneAssessmentDefinition } from './asses
 import { attemptHistoryProblems, validDate } from './attemptValidation.ts';
 import { capstoneGateProblems } from './capstone.ts';
 import { makeCycleId, validateRunState } from './courseRun.ts';
-import { authoredLessons, type Capstone, type CourseModule } from './curriculum.ts';
+import {
+  authoredLessons,
+  chapterResetScope,
+  type Capstone,
+  type CourseModule,
+} from './curriculum.ts';
 import { nextVariant } from './grading.ts';
 import type { ModuleProgress, ProgressRecord } from './progress.ts';
 import { PROGRESS_SCHEMA_VERSION, progressRecordSchema } from './schema.ts';
@@ -181,6 +186,140 @@ export function progressImportProblems(
         { allowPendingPass: options.allowPendingPass === true },
       ),
     );
+  }
+
+  // Archived entries are history: they need no current prerequisites, but every lesson,
+  // attempt, pass and evidence must match the authored course and assessment rules.
+  for (const entry of record.archived) {
+    if (!validDate(entry.at)) {
+      problems.push('An archived progress entry has an invalid date.');
+    } else if (
+      validDate(record.createdAt) &&
+      Date.parse(entry.at) < Date.parse(record.createdAt)
+    ) {
+      problems.push('An archived progress entry is dated before the record was created.');
+    }
+    if (entry.kind === 'chapter-reset') {
+      if (!modules.has(entry.chapterId)) {
+        problems.push(`Archived progress names unknown chapter ${entry.chapterId}.`);
+      }
+    } else {
+      const run = record.runs.find((item) => item.id === entry.runId);
+      if (run === undefined) {
+        problems.push(`Archived progress names unknown run ${entry.runId}.`);
+      } else if (run.archivedAt === null) {
+        problems.push(`Archived progress names run ${entry.runId}, which is not archived.`);
+      }
+    }
+    const resetChapter =
+      entry.kind === 'chapter-reset' && modules.has(entry.chapterId) ? entry.chapterId : null;
+    const resetScope =
+      resetChapter === null
+        ? null
+        : chapterResetScope(context.modules, context.capstones, resetChapter);
+    const scopedModules = new Set(resetScope?.modules ?? []);
+    const scopedCapstones = new Set(resetScope?.capstones ?? []);
+    for (const moduleId of Object.keys(entry.modules).sort()) {
+      const progress = entry.modules[moduleId]!;
+      const module = modules.get(moduleId);
+      if (module === undefined) {
+        problems.push(`Archived progress names unknown module ${moduleId}.`);
+        continue;
+      }
+      if (resetChapter !== null && !scopedModules.has(moduleId)) {
+        problems.push(
+          `Archived progress for chapter ${resetChapter} includes module ${moduleId}, which is outside that chapter's reset scope.`,
+        );
+      }
+      const authored = new Set(authoredLessons(module));
+      const completed = new Set<string>();
+      for (const lessonId of progress.lessonsCompleted) {
+        if (completed.has(lessonId)) {
+          problems.push(`Archived ${moduleId} lists lesson ${lessonId} twice.`);
+        }
+        completed.add(lessonId);
+        if (!authored.has(lessonId)) {
+          problems.push(
+            `Archived ${moduleId} lists ${lessonId}, which is not an authored lesson of that module.`,
+          );
+        }
+      }
+      attemptHistoryProblems(moduleId, progress.attempts, assessments.get(moduleId), problems, 'module');
+      if (progress.passedAt !== null) {
+        if (!validDate(progress.passedAt)) {
+          problems.push(`Archived ${moduleId} has an invalid pass date.`);
+        }
+        if (assessments.get(moduleId)?.status !== 'reviewed') {
+          problems.push(`Archived ${moduleId} is marked passed, but it has no reviewed assessment.`);
+        }
+        const passing = progress.attempts.filter((attempt) => attempt.passed);
+        if (passing.length === 0) {
+          problems.push(`Archived ${moduleId} is marked passed without a passing attempt.`);
+        } else {
+          const lastPass = passing[passing.length - 1]!;
+          if (
+            validDate(lastPass.at) &&
+            validDate(progress.passedAt) &&
+            Date.parse(progress.passedAt) < Date.parse(lastPass.at)
+          ) {
+            problems.push(`Archived ${moduleId} has a pass date before its passing attempt.`);
+          }
+        }
+        const missing = [...authored].filter((lessonId) => !completed.has(lessonId));
+        if (missing.length > 0) {
+          problems.push(
+            `Archived ${moduleId} is marked passed but is missing lessons: ${missing.join(', ')}.`,
+          );
+        }
+      }
+    }
+    for (const capstoneId of Object.keys(entry.capstones).sort()) {
+      const progress = entry.capstones[capstoneId]!;
+      if (!capstones.has(capstoneId)) {
+        problems.push(`Archived progress names unknown capstone ${capstoneId}.`);
+        continue;
+      }
+      if (resetChapter !== null && !scopedCapstones.has(capstoneId)) {
+        problems.push(
+          `Archived progress for chapter ${resetChapter} includes capstone ${capstoneId}, which is outside that chapter's reset scope.`,
+        );
+      }
+      attemptHistoryProblems(
+        capstoneId,
+        progress.attempts,
+        capstoneAssessments.get(capstoneId),
+        problems,
+        'capstone',
+      );
+      if (progress.passedAt !== null) {
+        if (!validDate(progress.passedAt)) {
+          problems.push(`Archived capstone ${capstoneId} has an invalid pass date.`);
+        }
+        if (capstoneAssessments.get(capstoneId)?.status !== 'reviewed') {
+          problems.push(
+            `Archived capstone ${capstoneId} is marked passed, but it has no reviewed capstone assessment.`,
+          );
+        }
+        const passing = progress.attempts.filter((attempt) => attempt.passed);
+        if (passing.length === 0) {
+          problems.push(`Archived capstone ${capstoneId} is marked passed without a passing attempt.`);
+        } else {
+          const lastPass = passing[passing.length - 1]!;
+          if (
+            validDate(lastPass.at) &&
+            validDate(progress.passedAt) &&
+            Date.parse(progress.passedAt) < Date.parse(lastPass.at)
+          ) {
+            problems.push(
+              `Archived capstone ${capstoneId} has a pass date before its passing attempt.`,
+            );
+          }
+        }
+        if (progress.evidence.trim() === '') {
+          problems.push(`Archived capstone ${capstoneId} is marked passed without evidence.`);
+        }
+      }
+    }
   }
 
   for (const problem of validateRunState({

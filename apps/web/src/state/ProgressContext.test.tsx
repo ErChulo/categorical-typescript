@@ -221,6 +221,77 @@ describe('ProgressProvider entry points', () => {
     expect(latest?.record).toBe(afterImport);
   });
 
+  it('starts a run on first load, keeps it on resume, and restarts with history', async () => {
+    await renderProvider();
+    const api = latest;
+    if (api === null) throw new Error('missing ProgressProvider API.');
+    expect(api.record.activeRunId).toBe('RUN-0001');
+    expect(api.record.runs).toHaveLength(1);
+    expect(api.record.runs[0]?.seed).toMatch(/^[0-9a-f]{32}$/);
+
+    const before = api.record;
+    const at = new Date().toISOString();
+    const passed = passReviewedModule(before, 'M13', at);
+    await act(async () => {
+      api.importRecord(passed);
+    });
+    expect(latest?.record.modules['M13']?.passedAt).toBe(at);
+
+    let restarted: unknown;
+    await act(async () => {
+      restarted = latest?.restartCourse();
+    });
+    expect(restarted).toMatchObject({ ok: true });
+    const next = latest?.record;
+    expect(next?.activeRunId).toBe('RUN-0002');
+    expect(next?.runs.map((run) => run.id)).toEqual(['RUN-0001', 'RUN-0002']);
+    expect(next?.runs[0]?.archivedAt).not.toBeNull();
+    expect(next?.runs[1]?.seed).toMatch(/^[0-9a-f]{32}$/);
+    expect(next?.modules).toEqual({});
+    expect(next?.archived).toHaveLength(1);
+    expect(next?.archived[0]).toMatchObject({
+      kind: 'course-restart',
+      chapterId: null,
+      runId: 'RUN-0001',
+    });
+    expect(next?.archived[0]?.modules['M13']?.passedAt).toBe(at);
+  });
+
+  it('resets a chapter through the provider and clears dependent progress', async () => {
+    await renderProvider();
+    const api = latest;
+    if (api === null) throw new Error('missing ProgressProvider API.');
+    const at = new Date().toISOString();
+    const unlocked = passReviewedModule(passReviewedModule(api.record, 'M13', at), 'M14', at);
+    await act(async () => {
+      api.importRecord(unlocked);
+    });
+    expect(latest?.record.modules['M14']?.passedAt).toBe(at);
+
+    let result: unknown;
+    await act(async () => {
+      result = latest?.resetChapter('M13');
+    });
+    expect(result).toMatchObject({ ok: true });
+    const next = latest?.record;
+    expect(next?.modules['M13']).toBeUndefined();
+    expect(next?.modules['M14']).toBeUndefined();
+    expect(next?.chapterCycles).toHaveLength(1);
+    expect(next?.chapterCycles[0]).toMatchObject({ chapterId: 'M13', cycle: 1, resetAt: null });
+    expect(next?.archived[0]).toMatchObject({
+      kind: 'chapter-reset',
+      chapterId: 'M13',
+      runId: null,
+    });
+    expect(next?.archived[0]?.modules['M13']).toBeDefined();
+
+    let unknown: unknown;
+    await act(async () => {
+      unknown = latest?.resetChapter('M99');
+    });
+    expect(unknown).toMatchObject({ ok: false });
+  });
+
   it('re-validates records passed straight to importRecord', async () => {
     await renderProvider();
     const api = latest;

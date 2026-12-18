@@ -33,7 +33,7 @@ passed in as an argument. This keeps the rules testable in Node and reusable by 
 - `Attempt` — one graded assessment attempt: five part scores, critical errors, hints, variant
   (1 to 3), status and score.
 - `ProgressRecord` — schema version, course revision, language, theme, per-module lesson
-  completion, timestamps.
+  completion, run and cycle records, capstone progress, archived progress, timestamps.
 - `CurriculumGraph` — modules plus an index, built once, validated at startup.
 - `DiagramDocument` — the canonical visual IR (AMD-004, ADR 0008): a versioned union of typed
   graph, commutative diagram, string diagram, entity relationship, state machine and functor.
@@ -127,10 +127,11 @@ before the preview gate, so a hand-edited pass cannot unlock a preview. These ch
 client: the static build bundles reference answers and cannot prove a record against a user who
 controls the browser. See ADR 0006.
 
-Schema 4 adds course runs, chapter cycles, run attempts with their assignment snapshots, and
-capstone attempt history and pass evidence (AMD-012, AMD-013). Version 3 migrates its old
-capstone passes to empty attempt lists, which the shared gate rejects; versions 1 and 2 migrate
-to empty capstones. The import limit is 1,000,000 characters. The same text goes
+Schema 5 adds archived module and capstone progress for chapter resets and course restarts.
+Schema 4 added course runs, chapter cycles, run attempts with their assignment snapshots, and
+capstone attempt history and pass evidence (AMD-012, AMD-013). Version 4 migrates with an empty
+archive; version 3 migrates its old capstone passes to empty attempt lists, which the shared gate
+rejects; versions 1 and 2 migrate to empty capstones. The import limit is 1,000,000 characters. The same text goes
 into the `localStorage` mirror, which shares a fixed budget: browsers allow 5 MiB of local storage
 per origin (MDN), and a measured Chromium build accepted 5,242,880 UTF-16 code units in keys and
 values together. The limit is therefore under a quarter of that budget. A full course run (43
@@ -139,6 +140,29 @@ under an eighth of it. A save over the limit is refused: the store writes nothin
 earlier copy, and returns a message that the app shows in its banner. A mirror write that hits the
 quota is caught, IndexedDB stays the source of truth, and the export file stays the durability
 guarantee.
+
+Runs start in the browser on first load: `ProgressProvider` makes a seed from 16 bytes of
+`crypto.getRandomValues` and calls `ensureCourseRun`, which stores the next `RUN-` id; a reload
+resumes the open run. Settings calls `restartCourseRun`, which archives the active run and
+current module and capstone progress, closes open chapter cycles with the archived run, and
+starts the next run with a new seed. The chapter page calls `resetChapterProgress`, which closes
+the open chapter cycle, starts the next, archives and clears the chapter and every transitive
+dependent returned by `chapterResetScope`, and shows a result notice; derived status re-evaluates
+and dependent modules show as locked while their archived attempts and passes stay in the
+record. Both actions ask for confirmation, show the scope, and move focus to the confirm button;
+Escape or Cancel changes nothing and returns focus to the trigger. A successful chapter reset
+removes the trigger and moves focus to its result notice; a successful restart returns focus to
+its trigger. Archived progress keeps at most two entries and drops the oldest when a new archive is recorded; both transitions validate the
+candidate and refuse a record over the 1 MB import limit. Archived entries store an explicit
+chapter id for chapter resets or run id for course restarts; version 5 records migrate by
+deriving those ids once from the stored cycle or run, using archived module ownership when
+chapter timestamps collide and rejecting missing or ambiguous matches. Validation checks that
+chapter-reset archived modules and capstones lie inside the named chapter's reset scope. The
+dashboard run history lists runs
+with their dates and shows archived progress entries newest first, including the reset or
+restart time, the explicit chapter or archived run id, and the archived module passes,
+completed lessons, attempts, capstone passes, evidence and attempt scores; links read those
+stored ids, not timestamps. Selector assignment persistence and additional practice are not built yet.
 
 ## Routing
 

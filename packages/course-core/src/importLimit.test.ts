@@ -20,7 +20,13 @@ import {
   type CourseRun,
   type RunAttempt,
 } from './courseRun.ts';
-import { MAX_IMPORT_BYTES, parseProgressText, serializeProgress } from './schema.ts';
+import {
+  MAX_ARCHIVED_PROGRESS,
+  MAX_IMPORT_BYTES,
+  PROGRESS_SCHEMA_VERSION,
+  parseProgressText,
+  serializeProgress,
+} from './schema.ts';
 import type { Attempt } from './grading.ts';
 import type { ModuleProgress, ProgressRecord } from './progress.ts';
 
@@ -119,7 +125,7 @@ function fullRun(): ProgressRecord {
   }));
 
   return {
-    schemaVersion: 4,
+    schemaVersion: PROGRESS_SCHEMA_VERSION,
     courseRevision: COURSE_REVISION,
     language: 'en',
     theme: 'dark',
@@ -128,6 +134,7 @@ function fullRun(): ProgressRecord {
     runs,
     chapterCycles,
     runAttempts,
+    archived: [],
     capstones: {
       C01: {
         passedAt: NOW,
@@ -192,7 +199,7 @@ function cappedRun(): ProgressRecord {
   );
 
   return {
-    schemaVersion: 4,
+    schemaVersion: PROGRESS_SCHEMA_VERSION,
     courseRevision: COURSE_REVISION,
     language: 'es',
     theme: 'light',
@@ -201,6 +208,7 @@ function cappedRun(): ProgressRecord {
     runs,
     chapterCycles,
     runAttempts,
+    archived: [],
     capstones: {},
     createdAt: NOW,
     updatedAt: NOW,
@@ -249,5 +257,23 @@ describe('the import limit holds a full run record', () => {
     const ids = record.runAttempts.map((attempt) => attempt.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(parseProgressText(serializeProgress(record)).ok).toBe(true);
+  });
+
+  it('holds one full archived entry beside a full run and shows why transitions check the limit', () => {
+    const record = fullRun();
+    const archive = {
+      kind: 'course-restart' as const,
+      at: NOW,
+      chapterId: null,
+      runId: makeRunId(1),
+      modules: record.modules,
+      capstones: record.capstones,
+    };
+    const one = serializeProgress({ ...record, archived: [archive] }).length;
+    const two = serializeProgress({ ...record, archived: [archive, archive] }).length;
+    expect(MAX_ARCHIVED_PROGRESS).toBe(2);
+    expect(one).toBeLessThan(MAX_IMPORT_BYTES);
+    expect(two).toBeGreaterThan(MAX_IMPORT_BYTES);
+    expect(parseProgressText(serializeProgress({ ...record, archived: [archive] })).ok).toBe(true);
   });
 });

@@ -204,14 +204,18 @@ history, so candidate exact answers cannot be probed without spending a variant.
 One part may carry 2000 characters of evidence, and one critical error may carry 500 characters.
 The engine rejects a longer value, the answer box has the same limit, and the import schema uses
 the same numbers. Capstone pass evidence has the same 2000-character schema limit and the shared
-gate checks the raw length before trimming, so whitespace padding cannot slip past it. Three attempts of five full parts therefore stay well below the 1 MB record
-limit: a record the app writes always loads again.
+gate checks the raw length before trimming, so whitespace padding cannot slip past it. A full
+course of 43 modules with three graded attempts at a realistic 400-character evidence paragraph
+per part measured 533,492 characters. A record with the longest allowed evidence can exceed the
+1 MB limit; the store refuses it and keeps the earlier copy. Reset and restart also refuse a
+candidate record over the limit, so the app does not write a record that it cannot load again.
+Archived progress keeps at most two entries and drops the oldest when a new archive is recorded. Chapter-reset entries carry their chapter id and course-restart entries carry the archived run id; run history links read those stored ids, not timestamps, and version 5 archives derive the ids once during migration, resolving colliding cycle timestamps by archived module ownership and failing on a missing or ambiguous match. A chapter-reset archive must hold only modules and capstones inside that chapter's reset scope.
 
 `ProgressProvider.markLesson` calls `markLessonComplete` with the real content context, so a
 locked module, unknown lesson or unauthored lesson does not change the record.
 `ProgressProvider.submitAttempt` calls `recordAttempt` with the stored history, so a fourth
 attempt, a reused variant and an attempt after a pass are refused in the browser. The module
-attempt is appended with `addAttempt`, the record uses schema 4, and capstone attempts use the
+attempt is appended with `addAttempt`, the record uses schema 6, and capstone attempts use the
 same attempt shape through `addCapstoneAttempt`. `ProgressProvider.submitCapstoneAttempt`
 recomputes reviewed exact answers with `reviewedAttemptInput`, records the attempt through
 `addCapstoneAttempt`, and when the attempt passes calls `markCapstonePassed` with the evidence in
@@ -220,9 +224,9 @@ wait in storage. A capstone with no reviewed assessment delegates to `submitCaps
 calls `markCapstonePassed` and returns the shared gate message; both branches commit through one
 helper that updates state and the record ref. `CapstonePage` renders the shared reviewed
 assessment form only when a reviewed `CapstoneAssessmentDefinition` exists; none is registered,
-so all capstones are unreviewed and Run is disabled. A version 1, 2 or 3 file is migrated on
-import; the version 3 migration
-adds an empty capstone attempt list, which the gate rejects for an old capstone pass.
+so all capstones are unreviewed and Run is disabled. A version 1, 2, 3 or 4 file is migrated on
+import; version 4 adds an empty archive, and the version 3 migration adds an empty capstone
+attempt list, which the gate rejects for an old capstone pass.
 
 After a passed attempt, `submitAttempt` calls `markModulePassed`, which itself requires a reviewed
 assessment in the content context, a matching passing attempt in the stored history, complete
@@ -269,7 +273,7 @@ review status, attempt history, chronology and evidence limits. If the pass gate
 evidence, no attempt or pass is written, and a submit within one second of the last accepted
 attempt is ignored. The open workspace with no reviewed assessment keeps the evidence-only
 `submitCapstone` button, which calls `markCapstonePassed`; the shared gate returns the refusal.
-Progress schema 4 stores a capstone's nullable
+Progress schema 6 stores a capstone's nullable
 `passedAt`, evidence and up to three graded attempts; version 3 records migrate with an empty
 attempt list and fail the gate. `addCapstoneAttempt` records capstone attempts only when a
 reviewed capstone assessment exists and prerequisites pass. All 12 capstones are unreviewed
@@ -324,7 +328,7 @@ M14 pass is rejected without a valid M13 pass because M01 to M12 have no reviewe
   English label and translates the status itself.
 - No reviewed assessment for M01 to M12 or M15 to M43. Only M13 and M14 have reviewed pass gates;
   M13 is the pilot entry with no module prerequisite, and M14 requires M13 passed.
-- The capstone workspace, schema 4 capstone attempt/pass fields, shared gate and reviewed-attempt
+- The capstone workspace, schema 6 capstone attempt/pass fields, shared gate and reviewed-attempt
   screen path exist, and drafts persist, but all capstones are unreviewed. No capstone project
   brief, acceptance criteria or reviewed capstone assessment exists (`CAPSTONE_ASSESSMENTS` is
   empty), so no real capstone attempt history can be recorded even though the screen and

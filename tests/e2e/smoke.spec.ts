@@ -1067,6 +1067,184 @@ test('the open capstone workspace fits a small screen and refuses a D01 pass', a
   ).toBeLessThanOrEqual(1);
 });
 
+test('Settings restart checks cancel, Escape, focus and archived history', async ({ page }) => {
+  await page.goto('/en/chapter/M01');
+  await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
+  await expect(page.locator('.lesson-actions')).toContainText(['Lesson complete']);
+  await expect.poll(async () => (await readStoredModule(page, 'M01'))?.lessonsCompleted ?? []).toEqual([
+    'M01.L1',
+  ]);
+
+  await page.goto('/en/settings');
+  const restart = page.getByRole('button', { name: 'Restart course', exact: true });
+  const confirm = page.getByRole('button', { name: 'Yes, restart course', exact: true });
+  const cancel = page.getByRole('button', { name: 'Cancel', exact: true });
+  const prompt = page.getByText(
+    'Archive run RUN-0001 and start a new run? Module progress and passes reset to zero.',
+    { exact: true },
+  );
+  const notice = page.getByText('New run RUN-0002 started.', { exact: true });
+
+  await restart.click();
+  await expect(prompt).toBeVisible();
+  await expect(confirm).toBeFocused();
+  await cancel.click();
+  await expect(prompt).toHaveCount(0);
+  await expect(restart).toBeFocused();
+  await expect(notice).toHaveCount(0);
+  await expect.poll(async () => {
+    const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+    return [stored.activeRunId, stored.runs?.length ?? 0, stored.archived?.length ?? 0];
+  }).toEqual(['RUN-0001', 1, 0]);
+
+  await restart.click();
+  await expect(confirm).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(prompt).toHaveCount(0);
+  await expect(restart).toBeFocused();
+  await expect(notice).toHaveCount(0);
+  await expect.poll(async () => {
+    const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+    return [stored.activeRunId, stored.modules?.['M01']?.lessonsCompleted ?? []];
+  }).toEqual(['RUN-0001', ['M01.L1']]);
+
+  await restart.click();
+  await expect(confirm).toBeFocused();
+  await confirm.click();
+  await expect(notice).toBeVisible();
+  await expect(restart).toBeFocused();
+  await expect.poll(async () => {
+    const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+    return {
+      activeRunId: stored.activeRunId,
+      runIds: stored.runs?.map((run) => run.id) ?? [],
+      archived: stored.archived?.map((entry) => ({
+        kind: entry.kind,
+        chapterId: entry.chapterId,
+        runId: entry.runId,
+        lessons: entry.modules['M01']?.lessonsCompleted ?? [],
+      })) ?? [],
+      currentModules: Object.keys(stored.modules ?? {}),
+    };
+  }).toEqual({
+    activeRunId: 'RUN-0002',
+    runIds: ['RUN-0001', 'RUN-0002'],
+    archived: [
+      { kind: 'course-restart', chapterId: null, runId: 'RUN-0001', lessons: ['M01.L1'] },
+    ],
+    currentModules: [],
+  });
+
+  await page.goto('/en/dashboard');
+  const history = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Course runs' }),
+  });
+  await expect(history.getByRole('heading', { name: 'Archived progress' })).toBeVisible();
+  await expect(history.getByRole('heading', { name: 'Course restart' })).toBeVisible();
+  await expect(history).toContainText('RUN-0001');
+  await expect(history).toContainText('RUN-0002');
+  await expect(history).toContainText('Run RUN-0001');
+  await expect(history).toContainText('M01');
+  await expect(history).toContainText('Lessons complete: M01.L1');
+  await expect(history).toContainText('No attempts');
+
+  await page.reload();
+  await expect(
+    page
+      .locator('section', { has: page.getByRole('heading', { name: 'Course runs' }) })
+      .getByRole('heading', { name: 'Course restart' }),
+  ).toBeVisible();
+});
+
+test('chapter reset checks cancel, Escape, focus and archived history', async ({ page }) => {
+  await page.goto('/en/chapter/M01');
+  await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
+  await expect(page.getByRole('button', { name: 'Mark lesson complete' })).toHaveCount(1);
+
+  const reset = page.getByRole('button', { name: 'Reset chapter', exact: true });
+  const confirm = page.getByRole('button', { name: 'Yes, reset chapter', exact: true });
+  const cancel = page.getByRole('button', { name: 'Cancel', exact: true });
+  const prompt = page.getByText('Reset M01 and start a new cycle?', { exact: true });
+  const scope = page.getByText(
+    'This also clears current progress for: M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12.',
+    { exact: true },
+  );
+  const notice = page.getByText('M01 was reset. A new cycle started.', { exact: true });
+
+  await expect(reset).toBeVisible();
+  await reset.click();
+  await expect(prompt).toBeVisible();
+  await expect(scope).toBeVisible();
+  await expect(confirm).toBeFocused();
+  await cancel.click();
+  await expect(prompt).toHaveCount(0);
+  await expect(reset).toBeFocused();
+  await expect(notice).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Mark lesson complete' })).toHaveCount(1);
+  await expect.poll(async () => {
+    const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+    return [stored.modules?.['M01']?.lessonsCompleted ?? [], stored.archived?.length ?? 0];
+  }).toEqual([['M01.L1'], 0]);
+
+  await reset.click();
+  await expect(confirm).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(prompt).toHaveCount(0);
+  await expect(reset).toBeFocused();
+  await expect(notice).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Mark lesson complete' })).toHaveCount(1);
+
+  await reset.click();
+  await expect(confirm).toBeFocused();
+  await confirm.click();
+  await expect(notice).toBeVisible();
+  await expect(notice).toBeFocused();
+  await expect(reset).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Mark lesson complete' })).toHaveCount(2);
+  await expect.poll(async () => {
+    const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+    return {
+      activeRunId: stored.activeRunId,
+      currentModules: Object.keys(stored.modules ?? {}),
+      cycles: stored.chapterCycles?.map((cycle) => ({
+        id: cycle.id,
+        resetAt: cycle.resetAt !== null,
+      })) ?? [],
+      archived: stored.archived?.map((entry) => ({
+        kind: entry.kind,
+        chapterId: entry.chapterId,
+        runId: entry.runId,
+        lessons: entry.modules['M01']?.lessonsCompleted ?? [],
+      })) ?? [],
+    };
+  }).toEqual({
+    activeRunId: 'RUN-0001',
+    currentModules: [],
+    cycles: [{ id: 'CYC-M01-001', resetAt: false }],
+    archived: [
+      { kind: 'chapter-reset', chapterId: 'M01', runId: null, lessons: ['M01.L1'] },
+    ],
+  });
+
+  await page.goto('/en/dashboard');
+  const history = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Course runs' }),
+  });
+  await expect(history.getByRole('heading', { name: 'Archived progress' })).toBeVisible();
+  await expect(history.getByRole('heading', { name: 'Chapter reset' })).toBeVisible();
+  await expect(history).toContainText('Chapter: M01');
+  await expect(history).toContainText('M01');
+  await expect(history).toContainText('Lessons complete: M01.L1');
+  await expect(history).toContainText('No attempts');
+
+  await page.reload();
+  await expect(
+    page
+      .locator('section', { has: page.getByRole('heading', { name: 'Course runs' }) })
+      .getByRole('heading', { name: 'Chapter reset' }),
+  ).toBeVisible();
+});
+
 test('the lesson preview uses a wide screen and stays inside a phone', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
   await seedPreviewProgress(page);

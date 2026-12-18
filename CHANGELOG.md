@@ -6,6 +6,32 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- Run lifecycle controls (OI-039, AMD-012). Progress schema 6 adds explicit chapter and run ids
+  to the `archived` history list for chapter resets and course restarts; schema 5 added the
+  list, and version 5 records migrate by deriving each archive id once from its stored chapter
+  cycle or archived run; archived module ownership resolves colliding chapter timestamps, and a
+  missing or ambiguous match fails migration. On first load the app starts a course run with a seed from
+  `crypto.getRandomValues` and a stored `RUN-` id; a reload resumes that run. Settings has a
+  confirmed **Restart course** action that archives the active run and closes open chapter
+  cycles with it, and clears current module and capstone progress while keeping run history,
+  closed cycles, language, theme and code drafts. The chapter page has a confirmed **Reset
+  chapter** action that closes the open cycle, starts the next one, archives and clears the
+  chapter and every dependent module and capstone listed in the confirmation, and shows a
+  result notice that takes focus when the trigger is removed. The dashboard run history lists
+  runs with dates and shows archived progress entries newest first, with the reset or restart
+  time, the explicit chapter or run id, and the archived module passes, completed lessons
+  and attempts and capstone passes, evidence and attempts. Run history links read these stored
+  ids, not timestamps. Archived entries are validated for authored lessons, attempt history,
+  reviewed assessments, pass dates, evidence and their chapter or run id; a chapter reset entry
+  must hold only modules and capstones inside that chapter's reset scope; chapter reset and
+  course restart both need an active run, and a course restart archive names an archived run;
+  at most two entries are kept, the oldest is dropped when a new archive is recorded, and reset
+  and restart refuse a candidate record over the 1 MB import limit. Confirmations move focus to the confirm button;
+  Escape or Cancel returns focus to the trigger, and a successful restart returns focus to its
+  trigger. `ensureCourseRun`, `restartCourseRun`, `resetChapterProgress` and
+  `chapterResetScope` live in `@ct/course-core`; versions 1 to 5 migrate to schema 6. Core
+  suites: 562. Web suites: 135. Chromium tests cover cancel, Escape, focus, result messages
+  and archived history for restart and chapter reset.
 - AMD-014, the pedagogical writing amendment, and gate G34. The editorial skill is installed at
   `skills/categorical-pedagogy/` (SKILL.md v1.0 and six references) and registered in `AGENTS.md`;
   the amendment, 15 G34 rows, 15 R-V requirements and the gap matrix name every obligation.

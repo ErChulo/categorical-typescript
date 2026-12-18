@@ -7,9 +7,13 @@
  *
  * Schema version 3 adds course runs with their seeds, chapter cycles, run attempts with their
  * assignment snapshots, and capstone passes (AMD-012, AMD-013). Schema version 4 adds capstone
- * attempt history and nullable capstone passes; a version 1, 2 or 3 file migrates on read, so
- * older progress still loads. A legacy capstone pass migrates with no attempts and is then
- * rejected by the capstone gate, so a forged old pass never becomes a valid pass.
+ * attempt history and nullable capstone passes; schema version 5 adds archived module and
+ * capstone progress for chapter resets and course restarts; schema version 6 adds explicit
+ * chapter and run ids to archived progress entries. A version 1, 2, 3, 4 or 5 file migrates on
+ * read, so older progress still loads. A version 5 archive derives its chapter or run id from
+ * the stored cycle or run dates once; later links read the explicit id. A legacy capstone pass
+ * migrates with no attempts and is then rejected by the capstone gate, so a forged old pass
+ * never becomes a valid pass.
  */
 
 import { z } from 'zod';
@@ -27,10 +31,12 @@ import {
   MAX_RUN_ATTEMPTS,
 } from './courseRun.ts';
 import { CAPSTONE_EVIDENCE_MAX } from './curriculum.ts';
-import type { ProgressRecord } from './progress.ts';
+import type { ArchivedProgress, ProgressRecord } from './progress.ts';
 
-export const PROGRESS_SCHEMA_VERSION = 4;
+export const PROGRESS_SCHEMA_VERSION = 6;
 export const MAX_IMPORT_BYTES = 1_000_000;
+/** Archived progress entries kept for chapter resets and course restarts. */
+export const MAX_ARCHIVED_PROGRESS = 2;
 /** The engine allows three attempts, so a record with a fourth is not a record this app writes. */
 export const MAX_ATTEMPTS_PER_MODULE = MAX_ATTEMPTS;
 
@@ -89,6 +95,65 @@ const runRecordShape = {
   capstones: z.record(z.string().regex(/^[A-Z]\d{2}$/), capstoneProgressSchema),
 } as const;
 
+const archivedProgressShape = {
+  at: z.string().min(1).max(40),
+  modules: z.record(z.string().min(1).max(16), moduleProgressSchema),
+  capstones: z.record(z.string().regex(/^[A-Z]\d{2}$/), capstoneProgressSchema),
+} as const;
+
+const archivedProgressSchema = z.discriminatedUnion('kind', [
+  z
+    .object({
+      kind: z.literal('chapter-reset'),
+      chapterId: z.string().min(1).max(16),
+      runId: z.null(),
+      ...archivedProgressShape,
+    })
+    .strict(),
+  z
+    .object({
+      kind: z.literal('course-restart'),
+      chapterId: z.null(),
+      runId: z.string().min(1).max(32),
+      ...archivedProgressShape,
+    })
+    .strict(),
+]);
+
+const versionFiveArchivedProgressSchema = z
+  .object({
+    kind: z.enum(['chapter-reset', 'course-restart']),
+    ...archivedProgressShape,
+  })
+  .strict();
+
+const versionFourRecordSchema = z
+  .object({
+    schemaVersion: z.literal(4),
+    courseRevision: z.string().min(1).max(32),
+    language: z.enum(['en', 'es']),
+    theme: z.enum(['dark', 'light']),
+    modules: z.record(z.string().min(1).max(16), moduleProgressSchema),
+    ...runRecordShape,
+    createdAt: z.string().min(1).max(40),
+    updatedAt: z.string().min(1).max(40),
+  })
+  .strict();
+
+const versionFiveRecordSchema = z
+  .object({
+    schemaVersion: z.literal(5),
+    courseRevision: z.string().min(1).max(32),
+    language: z.enum(['en', 'es']),
+    theme: z.enum(['dark', 'light']),
+    modules: z.record(z.string().min(1).max(16), moduleProgressSchema),
+    ...runRecordShape,
+    archived: z.array(versionFiveArchivedProgressSchema).max(MAX_ARCHIVED_PROGRESS),
+    createdAt: z.string().min(1).max(40),
+    updatedAt: z.string().min(1).max(40),
+  })
+  .strict();
+
 export const progressRecordSchema = z
   .object({
     schemaVersion: z.literal(PROGRESS_SCHEMA_VERSION),
@@ -97,6 +162,7 @@ export const progressRecordSchema = z
     theme: z.enum(['dark', 'light']),
     modules: z.record(z.string().min(1).max(16), moduleProgressSchema),
     ...runRecordShape,
+    archived: z.array(archivedProgressSchema).max(MAX_ARCHIVED_PROGRESS),
     createdAt: z.string().min(1).max(40),
     updatedAt: z.string().min(1).max(40),
   })
@@ -176,12 +242,53 @@ function readVersion(raw: unknown): unknown {
   return (raw as { schemaVersion?: unknown }).schemaVersion;
 }
 
-/** Fields a record from before version 3 did not have. */
+function migratedChapterId(
+  cycles: readonly {
+    readonly chapterId: string;
+    readonly startedAt: string;
+    readonly resetAt: string | null;
+  }[],
+  modules: Readonly<Record<string, unknown>>,
+  at: string,
+): string | null {
+  const candidates = [
+    ...new Set(
+      cycles
+        .filter((cycle) => cycle.resetAt === at || cycle.startedAt === at)
+        .map((cycle) => cycle.chapterId),
+    ),
+  ];
+  if (candidates.length === 1) return candidates[0] ?? null;
+  if (candidates.length > 1) {
+    const withModules = candidates.filter((id) =>
+      Object.prototype.hasOwnProperty.call(modules, id),
+    );
+    if (withModules.length === 1) return withModules[0] ?? null;
+  }
+  return null;
+}
+
+function migratedRunId(
+  runs: readonly { readonly id: string; readonly archivedAt: string | null }[],
+  at: string,
+): string | null {
+  const matches = runs.filter((run) => run.archivedAt === at);
+  return matches.length === 1 ? (matches[0]?.id ?? null) : null;
+}
+
+/** Fields a record from before version 3 did not have, including the version 5 archive. */
 function emptyRunRecord(): Pick<
   ProgressRecord,
-  'activeRunId' | 'runs' | 'chapterCycles' | 'runAttempts' | 'capstones'
+  'activeRunId' | 'runs' | 'chapterCycles' | 'runAttempts' | 'capstones' | 'archived'
 > {
-  return { activeRunId: null, runs: [], chapterCycles: [], runAttempts: [], capstones: {} };
+  return {
+    activeRunId: null,
+    runs: [],
+    chapterCycles: [],
+    runAttempts: [],
+    capstones: {},
+    archived: [],
+  };
 }
 
 export function parseProgressText(text: string): ParseResult {
@@ -243,6 +350,55 @@ export function parseProgressText(text: string): ParseResult {
         ...parsed.data,
         schemaVersion: PROGRESS_SCHEMA_VERSION,
         capstones,
+        archived: [],
+      },
+    };
+  }
+
+  if (version === 4) {
+    const parsed = versionFourRecordSchema.safeParse(raw);
+    if (!parsed.success) return rejected(parsed.error);
+    return {
+      ok: true,
+      record: {
+        ...parsed.data,
+        schemaVersion: PROGRESS_SCHEMA_VERSION,
+        archived: [],
+      },
+    };
+  }
+
+  if (version === 5) {
+    const parsed = versionFiveRecordSchema.safeParse(raw);
+    if (!parsed.success) return rejected(parsed.error);
+    const archived: ArchivedProgress[] = [];
+    for (const [index, entry] of parsed.data.archived.entries()) {
+      if (entry.kind === 'chapter-reset') {
+        const chapterId = migratedChapterId(parsed.data.chapterCycles, entry.modules, entry.at);
+        if (chapterId === null) {
+          return {
+            ok: false,
+            error: `Progress file rejected at archived.${index}: cannot match this chapter reset to one chapter.`,
+          };
+        }
+        archived.push({ ...entry, kind: 'chapter-reset', chapterId, runId: null });
+      } else {
+        const runId = migratedRunId(parsed.data.runs, entry.at);
+        if (runId === null) {
+          return {
+            ok: false,
+            error: `Progress file rejected at archived.${index}: cannot match this course restart to one run.`,
+          };
+        }
+        archived.push({ ...entry, kind: 'course-restart', chapterId: null, runId });
+      }
+    }
+    return {
+      ok: true,
+      record: {
+        ...parsed.data,
+        schemaVersion: PROGRESS_SCHEMA_VERSION,
+        archived,
       },
     };
   }

@@ -11,7 +11,7 @@ Inspected on 2026-12-16, with this change in the working tree.
 - `packages/course-core/src/completion.ts` holds the one completion predicate. It needs all 43
   modules passed, the six required capstones passed and no unresolved critical error, and it does
   not read the Excel track. Tests cover a complete record, each missing part and the Excel case.
-- Progress schema 4 stores capstone attempt history and pass evidence, course runs and archived runs, with migrations from versions 1, 2 and 3. The one shared capstone gate requires a reviewed capstone assessment and a stored passing capstone attempt; the app registers no capstone assessment, so no capstone can pass yet.
+- Progress schema 6 stores capstone attempt history and pass evidence, course runs, archived runs and archived progress from chapter resets and course restarts, with migrations from versions 1 to 5; version 5 archived entries gain explicit chapter and run ids during migration. The one shared capstone gate requires a reviewed capstone assessment and a stored passing capstone attempt; the app registers no capstone assessment, so no capstone can pass yet.
 - No certificate exists. There is no certificate record, no name dialog, no preview, no print view,
   no ID generation, no storage or export of a certificate, no direct PDF or PNG download, no
   `api/` folder, no artwork file and no email sending. Revision 1.1 adds the passing policy

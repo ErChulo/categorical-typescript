@@ -765,4 +765,53 @@ export function authoredLessons(module: CourseModule): readonly string[] {
   return module.lessons.filter((lesson) => lesson.authored).map((lesson) => lesson.id);
 }
 
+/**
+ * Every module and capstone whose current mastery depends on one chapter. The chapter itself is
+ * included. A chapter reset archives and clears exactly this set (AMD-012 §8, G32.11).
+ */
+export function chapterResetScope(
+  modules: readonly CourseModule[],
+  capstones: readonly Capstone[],
+  chapterId: string,
+): { readonly modules: readonly string[]; readonly capstones: readonly string[] } {
+  const affectedModules = new Set<string>([chapterId]);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const module of modules) {
+      if (
+        !affectedModules.has(module.id) &&
+        module.prerequisites.some((id) => affectedModules.has(id))
+      ) {
+        affectedModules.add(module.id);
+        changed = true;
+      }
+    }
+  }
+
+  const affectedCapstones = new Set<string>();
+  changed = true;
+  while (changed) {
+    changed = false;
+    for (const capstone of capstones) {
+      if (
+        !affectedCapstones.has(capstone.id) &&
+        capstone.prerequisites.some(
+          (id) => affectedModules.has(id) || affectedCapstones.has(id),
+        )
+      ) {
+        affectedCapstones.add(capstone.id);
+        changed = true;
+      }
+    }
+  }
+
+  return {
+    modules: modules.filter((module) => affectedModules.has(module.id)).map((module) => module.id),
+    capstones: capstones
+      .filter((capstone) => affectedCapstones.has(capstone.id))
+      .map((capstone) => capstone.id),
+  };
+}
+
 export const COURSE_REVISION = '2026.1';

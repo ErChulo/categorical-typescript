@@ -4,8 +4,9 @@ Status: the block below is generated. The other current-state documents send the
 so a changed lesson, source, licence or concept updates one file.
 
 Run `npm run report:counts` to write the block again. `npm run check:counts` fails when the block
-disagrees with the tree, when an inline claim disagrees with the tree, and when the data files
-disagree with each other. Do not edit the block by hand.
+disagrees with the tree, when an inline claim disagrees with the tree, when the data files
+disagree with each other, and when a documented Chromium test count disagrees with the Playwright
+test list. Do not edit the block by hand.
 
 <!-- counts:start -->
 ## Content
@@ -96,7 +97,7 @@ disagree with each other. Do not edit the block by hand.
 | Reviewed assessments | 2 (M13, M14) |
 | Rubric criteria in the M13 and M14 assessments | 40 (4 per part, 5 points each) |
 | Exact-answer checks in the M13 and M14 assessments | 20 (2 per part) |
-| Chromium browser tests | 45 |
+| Chromium browser tests | 47 |
 
 The twelve items come from the M13 and M14 practice questions and carry bilingual prompts, hints,
 reference solutions, rubrics, fixture identifiers and `EX-003` provenance. M13 and M14 are the
@@ -124,13 +125,16 @@ state when no written module remains. The M14 browser flow passes M13 first. The
 twelve items are not a pass on G29.01 or G29.05: the bank still has no mechanics items and no L1,
 L4, L5 or L6 items. No human reviewer or Spanish certification is claimed.
 
-The Chromium browser suite has 45 tests: 25 smoke tests in `tests/e2e/smoke.spec.ts`, 17
+The Chromium browser suite has 47 tests: 27 smoke tests in `tests/e2e/smoke.spec.ts`, 17
 responsive tests in `tests/e2e/responsive.spec.ts`, and 3 populated-workbench tests in
-`tests/e2e/workbench.spec.ts`. The workbench spec covers a populated predicate card at 1440,
+`tests/e2e/workbench.spec.ts`. The smoke file includes two run lifecycle tests: Settings restart
+and chapter reset each check cancel, Escape, focus, the result message, the stored archive fields
+and the archived progress shown in the dashboard run history after reload. The chapter reset
+test also checks the dependent scope and focus on the result notice. The workbench spec covers a populated predicate card at 1440,
 390 and 320 px widths, with long identifiers at all three widths and touch taps, 44 px controls
 and alert wrapping at 390 and 320 px.
 All 45 passed locally on 2026-12-17 (45 passed, 2.9m) in Chromium with temporary browser
-libraries and fonts.
+libraries and fonts; all 47 passed locally on 2026-12-18 (47 passed, 2.7m), including the two run lifecycle tests.
 
 ## Capstone workspace
 
@@ -144,7 +148,7 @@ execution sandbox (ADR 0014, OI-006, OI-035).
 
 All 12 capstones are unreviewed: the app registers no capstone assessment (`CAPSTONE_ASSESSMENTS`
 is empty), and no project brief or acceptance criteria is authored. Capstones use the same
-reviewed-assessment and attempt-history model as modules. Progress schema 4 stores each
+reviewed-assessment and attempt-history model as modules. Progress schema 6 stores each
 capstone's nullable `passedAt`, evidence and up to three graded attempts; version 3 records
 migrate with an empty attempt list and the gate rejects their old passes. `capstoneGateProblems`
 in `packages/course-core/src/capstone.ts` is the one shared gate read by `markCapstonePassed`,

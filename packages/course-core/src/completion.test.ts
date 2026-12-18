@@ -34,7 +34,7 @@ import {
   markModulePassed,
   type ProgressRecord,
 } from './progress.ts';
-import { parseProgressText, serializeProgress } from './schema.ts';
+import { PROGRESS_SCHEMA_VERSION, parseProgressText, serializeProgress } from './schema.ts';
 
 const NOW = '2026-12-11T10:00:00.000Z';
 const MODULE_AT = '2026-12-11T10:02:00.000Z';
@@ -631,7 +631,8 @@ describe('progress schema with runs and capstones', () => {
     const parsed = parseProgressText(text);
     expect(parsed.ok).toBe(true);
     if (!parsed.ok) return;
-    expect(parsed.record.schemaVersion).toBe(4);
+    expect(parsed.record.schemaVersion).toBe(PROGRESS_SCHEMA_VERSION);
+    expect(parsed.record.archived).toEqual([]);
     expect(parsed.record.runs).toEqual([]);
     expect(parsed.record.activeRunId).toBeNull();
     expect(parsed.record.runAttempts).toEqual([]);
@@ -653,7 +654,8 @@ describe('progress schema with runs and capstones', () => {
     if (!parsed.ok) return;
     expect(parsed.record.modules['M01']?.attempts).toEqual([]);
     expect(parsed.record.runs).toEqual([]);
-    expect(parsed.record.schemaVersion).toBe(4);
+    expect(parsed.record.schemaVersion).toBe(PROGRESS_SCHEMA_VERSION);
+    expect(parsed.record.archived).toEqual([]);
   });
 
   it('migrates a version 3 capstone pass without inventing attempts, so the gate rejects it', () => {
@@ -674,7 +676,8 @@ describe('progress schema with runs and capstones', () => {
     const parsed = parseProgressText(text);
     expect(parsed.ok).toBe(true);
     if (!parsed.ok) return;
-    expect(parsed.record.schemaVersion).toBe(4);
+    expect(parsed.record.schemaVersion).toBe(PROGRESS_SCHEMA_VERSION);
+    expect(parsed.record.archived).toEqual([]);
     expect(parsed.record.capstones['C01']).toEqual({
       passedAt: NOW,
       evidence: 'Legacy forged pass.',

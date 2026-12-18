@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   PROGRESS_SCHEMA_VERSION,
@@ -14,12 +14,64 @@ import { VersionPanel } from '../components/VersionPanel.tsx';
 
 export function SettingsPage() {
   const { t, lang } = useI18n();
-  const { record, durable, storageKind, importRecord, reset, setLanguage, setTheme } = useProgress();
+  const { record, durable, storageKind, importRecord, restartCourse, setLanguage, setTheme } =
+    useProgress();
   const { drafts, replaceAll } = useCode();
   const navigate = useNavigate();
   const fileInput = useRef<HTMLInputElement>(null);
+  const restartBusy = useRef(false);
+  const restartTrigger = useRef<HTMLButtonElement>(null);
+  const restartConfirm = useRef<HTMLButtonElement>(null);
+  const focusReturn = useRef(false);
   const [message, setMessage] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
+  const [restartNotice, setRestartNotice] = useState<{
+    readonly text: string;
+    readonly error: boolean;
+  } | null>(null);
+
+  useEffect(() => {
+    if (confirming) {
+      restartConfirm.current?.focus();
+      focusReturn.current = true;
+      return;
+    }
+    if (!focusReturn.current) return;
+    focusReturn.current = false;
+    restartTrigger.current?.focus();
+  }, [confirming]);
+
+  useEffect(() => {
+    if (!confirming) return;
+    const onKey = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') setConfirming(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [confirming]);
+
+  const cancelRestart = (): void => {
+    setConfirming(false);
+  };
+
+  const confirmRestart = (): void => {
+    if (restartBusy.current) return;
+    restartBusy.current = true;
+    queueMicrotask(() => {
+      restartBusy.current = false;
+    });
+    const result = restartCourse();
+    setConfirming(false);
+    if (result.ok) {
+      setMessage(null);
+      setRestartNotice({
+        text: t('settings.restarted', { run: result.record.activeRunId ?? '' }),
+        error: false,
+      });
+    } else {
+      setRestartNotice({ text: result.error, error: true });
+    }
+  };
 
   const switchLanguage = (next: Lang): void => {
     setLanguage(next);
@@ -159,29 +211,47 @@ export function SettingsPage() {
       <VersionPanel />
 
       <section className="settings-section danger-zone">
-        <h2>{t('settings.reset')}</h2>
+        <h2>{t('settings.restart')}</h2>
+        <p className="muted">{t('settings.restartBody')}</p>
         {confirming ? (
           <div className="row-gap">
-            <p className="warn-text">{t('settings.resetConfirm')}</p>
+            <p className="warn-text">
+              {record.activeRunId === null
+                ? t('settings.restartConfirmNoRun')
+                : t('settings.restartConfirm', { run: record.activeRunId })}
+            </p>
             <button
+              ref={restartConfirm}
               type="button"
               className="button button-danger"
-              onClick={() => {
-                reset();
-                setConfirming(false);
-                setMessage(null);
-              }}
+              onClick={confirmRestart}
             >
-              {t('settings.resetYes')}
+              {t('settings.restartYes')}
             </button>
-            <button type="button" className="button button-ghost" onClick={() => setConfirming(false)}>
-              {t('settings.resetNo')}
+            <button type="button" className="button button-ghost" onClick={cancelRestart}>
+              {t('settings.restartNo')}
             </button>
           </div>
         ) : (
-          <button type="button" className="button button-ghost" onClick={() => setConfirming(true)}>
-            {t('settings.reset')}
+          <button
+            ref={restartTrigger}
+            type="button"
+            className="button button-ghost"
+            onClick={() => {
+              setRestartNotice(null);
+              setConfirming(true);
+            }}
+          >
+            {t('settings.restart')}
           </button>
+        )}
+        {restartNotice !== null && (
+          <p
+            className={restartNotice.error ? 'warn-text small' : 'small muted'}
+            role={restartNotice.error ? 'alert' : 'status'}
+          >
+            {restartNotice.text}
+          </p>
         )}
       </section>
     </div>

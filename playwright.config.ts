@@ -5,7 +5,8 @@ import { defineConfig, devices } from '@playwright/test';
  *
  * These tests are not part of the four checks: they need a browser binary and a dev server. Run
  * them with `npm run test:e2e`, after `npx playwright install chromium`. The port is 3100 so a
- * preview server on 3000 never clashes with a run.
+ * preview server on 3000 never clashes with a run. `npm run check:counts` lists the tests without
+ * a browser and checks the documented Chromium test count.
  */
 export default defineConfig({
   testDir: './tests/e2e',

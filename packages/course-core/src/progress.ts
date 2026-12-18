@@ -3,8 +3,25 @@
  * The caller passes the current time as an ISO string.
  */
 
-import type { ChapterCycle, CourseRun, RunAttempt } from './courseRun.ts';
-import { authoredLessons, type CourseModule } from './curriculum.ts';
+import {
+  MAX_RUNS,
+  archiveRun,
+  nextCycleNumber,
+  nextRunId,
+  resetChapterCycle,
+  startChapterCycle,
+  startRun,
+  type ChapterCycle,
+  type CourseRun,
+  type RunAttempt,
+  type RunResult,
+} from './courseRun.ts';
+import {
+  authoredLessons,
+  chapterResetScope,
+  type Capstone,
+  type CourseModule,
+} from './curriculum.ts';
 import type { Attempt } from './grading.ts';
 import {
   progressMutationError,
@@ -12,12 +29,19 @@ import {
   type ProgressImportContext,
   type ProgressValidationOptions,
 } from './importValidation.ts';
-import { PROGRESS_SCHEMA_VERSION } from './schema.ts';
+import {
+  MAX_ARCHIVED_PROGRESS,
+  MAX_IMPORT_BYTES,
+  PROGRESS_SCHEMA_VERSION,
+  serializeProgress,
+} from './schema.ts';
 
 /**
- * Version 4 adds capstone attempt history and nullable capstone passes. A capstone pass needs a
- * reviewed capstone assessment and a stored passing capstone attempt; version 3 added course
- * runs, chapter cycles, run attempts and capstone passes (AMD-012, AMD-013).
+ * Version 6 adds explicit chapter and run ids to archived progress entries. Version 5 added
+ * archived module and capstone progress for chapter resets and course restarts. Version 4 added
+ * capstone attempt history and nullable capstone passes. A capstone pass needs a reviewed
+ * capstone assessment and a stored passing capstone attempt; version 3 added course runs,
+ * chapter cycles, run attempts and capstone passes (AMD-012, AMD-013).
  */
 export { PROGRESS_SCHEMA_VERSION, authoredLessons };
 
@@ -50,6 +74,26 @@ export interface CapstoneProgress {
   readonly attempts: readonly Attempt[];
 }
 
+interface ArchivedProgressBase {
+  readonly at: string;
+  readonly modules: Readonly<Record<string, ModuleProgress>>;
+  readonly capstones: Readonly<Record<string, CapstoneProgress>>;
+}
+
+export type ArchivedProgress =
+  | (ArchivedProgressBase & {
+      /** Why the progress left current mastery. */
+      readonly kind: 'chapter-reset';
+      readonly chapterId: string;
+      readonly runId: null;
+    })
+  | (ArchivedProgressBase & {
+      /** Why the progress left current mastery. */
+      readonly kind: 'course-restart';
+      readonly chapterId: null;
+      readonly runId: string;
+    });
+
 export interface ProgressRecord {
   readonly schemaVersion: number;
   readonly courseRevision: string;
@@ -63,6 +107,8 @@ export interface ProgressRecord {
   readonly runAttempts: readonly RunAttempt[];
   /** Required capstone passes, checked by `courseComplete`. */
   readonly capstones: Readonly<Record<string, CapstoneProgress>>;
+  /** Historical progress kept when a chapter reset or a course restart clears current mastery. */
+  readonly archived: readonly ArchivedProgress[];
   readonly createdAt: string;
   readonly updatedAt: string;
 }
@@ -88,6 +134,7 @@ export function createEmptyRecord(
     chapterCycles: [],
     runAttempts: [],
     capstones: {},
+    archived: [],
     createdAt: now,
     updatedAt: now,
   };
@@ -105,6 +152,19 @@ function validatedCandidate(
   const checked = validateImportedProgress(candidate, context, options);
   if (!checked.ok) return { ok: false, error: progressMutationError(checked.error) };
   return { ok: true, record: checked.record };
+}
+
+/** A validated candidate that can still load and save: at most the 1 MB import limit. */
+function sizedCandidate(candidate: ProgressRecord, context: ProgressImportContext): ProgressUpdate {
+  const checked = validatedCandidate(candidate, context);
+  if (!checked.ok) return checked;
+  if (serializeProgress(checked.record).length > MAX_IMPORT_BYTES) {
+    return {
+      ok: false,
+      error: 'The updated progress record would exceed the 1 MB import limit. Export it first.',
+    };
+  }
+  return checked;
 }
 
 /** The stored attempt history for one module, oldest first. */
@@ -503,6 +563,188 @@ export function replaceRun(
     updatedAt: now,
   };
   return validatedCandidate(candidate, context);
+}
+
+function pickEntries<T>(
+  source: Readonly<Record<string, T>>,
+  ids: readonly string[],
+): Record<string, T> {
+  const picked: Record<string, T> = {};
+  for (const id of ids) {
+    const value = source[id];
+    if (value !== undefined) picked[id] = value;
+  }
+  return picked;
+}
+
+function omitEntries<T>(
+  source: Readonly<Record<string, T>>,
+  ids: readonly string[],
+): Record<string, T> {
+  const dropped = new Set(ids);
+  const kept: Record<string, T> = {};
+  for (const [id, value] of Object.entries(source)) {
+    if (!dropped.has(id)) kept[id] = value;
+  }
+  return kept;
+}
+
+/** One shared run-creation step for first start and restart. */
+function nextRun(
+  current: ProgressRecord,
+  input: { readonly seed: string; readonly at: string },
+): RunResult<CourseRun> {
+  if (current.runs.length >= MAX_RUNS) {
+    return { ok: false, error: `A record holds at most ${MAX_RUNS} runs.` };
+  }
+  return startRun({
+    id: nextRunId(current.runs),
+    seed: input.seed,
+    courseRevision: current.courseRevision,
+    at: input.at,
+  });
+}
+
+/**
+ * Make sure the record has an active run. An open active run is returned unchanged, so opening
+ * or refreshing the app resumes it (AMD-012 §2). With no active run, a new run takes the next
+ * free id and the caller's seed. The candidate is validated before it is returned.
+ */
+export function ensureCourseRun(
+  record: ProgressRecord,
+  input: { readonly seed: string; readonly at: string },
+  context: ProgressImportContext,
+): ProgressUpdate {
+  const checked = validateImportedProgress(record, context);
+  if (!checked.ok) return { ok: false, error: progressMutationError(checked.error) };
+  const current = checked.record;
+  if (current.activeRunId !== null) return { ok: true, record: current };
+  const started = nextRun(current, input);
+  if (!started.ok) return { ok: false, error: started.error };
+  const candidate: ProgressRecord = {
+    ...current,
+    runs: [...current.runs, started.value],
+    activeRunId: started.value.id,
+    updatedAt: input.at,
+  };
+  return validatedCandidate(candidate, context);
+}
+
+/**
+ * Restart the course (AMD-012 §2, §8, G32.12). The active run is archived, a new run takes the
+ * next id and the caller's seed, and current module and capstone progress is archived before it
+ * is cleared. Run history, chapter cycles, run attempts, language and theme stay. Code drafts and
+ * projects live in a separate store and are not touched.
+ */
+export function restartCourseRun(
+  record: ProgressRecord,
+  input: { readonly seed: string; readonly at: string },
+  context: ProgressImportContext,
+): ProgressUpdate {
+  const checked = validateImportedProgress(record, context);
+  if (!checked.ok) return { ok: false, error: progressMutationError(checked.error) };
+  const current = checked.record;
+  const active = current.runs.find((run) => run.id === current.activeRunId);
+  if (active === undefined) {
+    return { ok: false, error: 'A course restart needs an active course run.' };
+  }
+  const started = nextRun(current, input);
+  if (!started.ok) return { ok: false, error: started.error };
+
+  const archivedRuns = current.runs.map((run) =>
+    run.id === active.id ? archiveRun(run, input.at) : run,
+  );
+  // The old run is closed; its open chapter cycles close with it.
+  const cycles = current.chapterCycles.map((cycle) =>
+    cycle.resetAt === null ? resetChapterCycle(cycle, input.at) : cycle,
+  );
+  const hasProgress =
+    Object.keys(current.modules).length > 0 || Object.keys(current.capstones).length > 0;
+  const archived = hasProgress
+    ? [
+        ...current.archived,
+        {
+          kind: 'course-restart' as const,
+          at: input.at,
+          chapterId: null,
+          runId: active.id,
+          modules: current.modules,
+          capstones: current.capstones,
+        },
+      ].slice(-MAX_ARCHIVED_PROGRESS)
+    : current.archived;
+  const candidate: ProgressRecord = {
+    ...current,
+    runs: [...archivedRuns, started.value],
+    activeRunId: started.value.id,
+    chapterCycles: cycles,
+    modules: {},
+    capstones: {},
+    archived,
+    updatedAt: input.at,
+  };
+  return sizedCandidate(candidate, context);
+}
+
+/**
+ * Reset one chapter (AMD-012 §2, §8, G32.11). The open cycle for the chapter is closed and a new
+ * cycle starts. Current progress for the chapter and every module and capstone that depends on
+ * it is archived and cleared; unrelated progress stays. History, drafts and preferences stay.
+ * The confirmation and scope display stay in the interface; this function performs the write.
+ */
+export function resetChapterProgress(
+  record: ProgressRecord,
+  chapterId: string,
+  input: { readonly at: string },
+  context: ProgressImportContext,
+): ProgressUpdate {
+  if (!context.modules.some((module) => module.id === chapterId)) {
+    return { ok: false, error: `Unknown chapter ${chapterId}.` };
+  }
+  const checked = validateImportedProgress(record, context);
+  if (!checked.ok) return { ok: false, error: progressMutationError(checked.error) };
+  const current = checked.record;
+  if (current.activeRunId === null) {
+    return { ok: false, error: 'A chapter reset needs an active course run.' };
+  }
+
+  const nextNumber = nextCycleNumber(current.chapterCycles, chapterId);
+  const started = startChapterCycle({ chapterId, cycle: nextNumber, at: input.at });
+  if (!started.ok) return { ok: false, error: started.error };
+  const cycles = current.chapterCycles.map((cycle) =>
+    cycle.chapterId === chapterId && cycle.resetAt === null
+      ? resetChapterCycle(cycle, input.at)
+      : cycle,
+  );
+
+  const scope = chapterResetScope(context.modules, context.capstones, chapterId);
+  const archivedModules = pickEntries(current.modules, scope.modules);
+  const archivedCapstones = pickEntries(current.capstones, scope.capstones);
+  const hasArchived =
+    Object.keys(archivedModules).length > 0 || Object.keys(archivedCapstones).length > 0;
+  const archived = hasArchived
+    ? [
+        ...current.archived,
+        {
+          kind: 'chapter-reset' as const,
+          at: input.at,
+          chapterId,
+          runId: null,
+          modules: archivedModules,
+          capstones: archivedCapstones,
+        },
+      ].slice(-MAX_ARCHIVED_PROGRESS)
+    : current.archived;
+
+  const candidate: ProgressRecord = {
+    ...current,
+    modules: omitEntries(current.modules, scope.modules),
+    capstones: omitEntries(current.capstones, scope.capstones),
+    chapterCycles: [...cycles, started.value],
+    archived,
+    updatedAt: input.at,
+  };
+  return sizedCandidate(candidate, context);
 }
 
 export function withLanguage(record: ProgressRecord, language: Language): ProgressRecord {

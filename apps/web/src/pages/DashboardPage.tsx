@@ -11,6 +11,7 @@ import { useProgress } from '../state/ProgressContext.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
 import { PassingPolicy } from '../components/PassingPolicy.tsx';
 import { CapstoneList } from '../components/CapstoneList.tsx';
+import { RunHistory } from '../components/RunHistory.tsx';
 
 const REVIEWED_MODULE_IDS: readonly string[] = [...ASSESSMENTS.values()]
   .filter((assessment) => assessment.status === 'reviewed')
@@ -38,6 +39,15 @@ export function DashboardPage() {
           <div className="meter-fill" style={{ width: `${Math.round(progress.ratio * 100)}%` }} />
         </div>
         <p className="muted small">{t('dash.notice.body')}</p>
+      </section>
+
+      <section>
+        <h2>{t('dash.runsTitle')}</h2>
+        <RunHistory record={record} />
+        <p className="small muted">{t('dash.runsBody')}</p>
+        <Link className="button button-ghost" to={`/${lang}/settings`}>
+          {t('dash.openSettings')}
+        </Link>
       </section>
 
       <PassingPolicy record={record} />

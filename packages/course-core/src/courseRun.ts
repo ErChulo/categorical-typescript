@@ -146,6 +146,25 @@ export function isRunSeed(value: string): boolean {
   return RUN_SEED_PATTERN.test(value);
 }
 
+/** The next unused run id, one more than the highest stored run number. */
+export function nextRunId(runs: readonly CourseRun[]): string {
+  let highest = 0;
+  for (const run of runs) {
+    const match = /^RUN-(\d+)$/.exec(run.id);
+    if (match !== null) highest = Math.max(highest, Number(match[1]));
+  }
+  return makeRunId(highest + 1);
+}
+
+/** The next cycle number for one chapter in the stored cycle history. */
+export function nextCycleNumber(cycles: readonly ChapterCycle[], chapterId: string): number {
+  let highest = 0;
+  for (const cycle of cycles) {
+    if (cycle.chapterId === chapterId) highest = Math.max(highest, cycle.cycle);
+  }
+  return highest + 1;
+}
+
 export function startRun(input: {
   readonly id: string;
   readonly seed: string;

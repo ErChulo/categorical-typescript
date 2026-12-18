@@ -15,7 +15,7 @@ tests.
 | Workbench model | `packages/course-core/src/workbench.test.ts` | title and text caps, annotation add and remove, duplicate refused, stale per language, strict parse |
 | Workbench storage | `apps/web/src/storage/workbenchStore.test.ts` | IndexedDB round trip, corrupted project rejected and kept, localStorage fallback, memory reported as non-durable, clear |
 | Storage adapter | `apps/web/src/storage/progressStore.test.ts` | IndexedDB round trip, a reviewed test-context capstone attempt/pass round trip through IndexedDB and the `localStorage` fallback while the default context rejects it on save, one-time `localStorage` migration, fallback to `localStorage`, fallback to memory, downgrade when IndexedDB will not open, corrupted record rejected and kept, hand-edited pass rejected on load, fallback and save, shape-bad record refused on save, save keeps the previous copy, preview mirror validates the record, mirror for the pre-React readers, a refused save over the import limit, clear, write order |
-| Provider entry points | `apps/web/src/state/ProgressContext.test.tsx` | reviewed submission without exact answers refused, self-awarded scores recomputed to zero with a critical error for wrong answers, an out-of-order attempt rejected by stored validation returns an error, locked-module attempt refused, `submitCapstone` delegates to the core gate without a second prerequisite check and refuses a locked capstone, an unknown capstone and an unreviewed capstone with valid pilot prerequisites without changing the record, and direct `importRecord` calls reject forged and shape-bad records without changing the current record |
+| Provider entry points | `apps/web/src/state/ProgressContext.test.tsx` | reviewed submission without exact answers refused, self-awarded scores recomputed to zero with a critical error for wrong answers, an out-of-order attempt rejected by stored validation returns an error, locked-module attempt refused, `submitCapstone` delegates to the core gate without a second prerequisite check and refuses a locked capstone, an unknown capstone and an unreviewed capstone with valid pilot prerequisites without changing the record, and direct `importRecord` calls reject forged and shape-bad records without changing the current record; the provider auto-starts and resumes a run on load, restarts the course with a new run and archives progress, and resets a chapter while keeping unrelated progress |
 | Capstone attempt screen and provider | `apps/web/src/pages/CapstonePage.test.tsx` | test-only reviewed C01 definition through the mocked content registry: provider recomputes exact answers, records a failing attempt, passes on variant 2 after a failing variant 1, refuses a reused variant and a locked, unknown or unreviewed capstone, leaves a passing attempt unrecorded when notes are blank, passes with notes, and commits the unreviewed delegation through `submitCapstone` to state and `recordRef`; the screen records a failed attempt, shows its history and advances the variant, keeps a passing attempt out when notes are blank, passes once notes exist, records a passing second variant, ignores a double submit within one second, shows the exhausted three-attempt state with no form, renders the Spanish rule and evidence copy, and renders no part score before submission, with the real M13 and M14 pilots and the shared gate |
 | Shared reviewed attempt screen | `apps/web/src/pages/AssessmentPage.test.tsx` | real reviewed M13 assessment through the shared `ReviewedAttempt.tsx` form: no part score, total or criterion credit is rendered before submission, the stored result card and history show the score afterward, the attempt is stored once, a double submit within one second stores at most one attempt, and the Spanish rule and evidence warning render without a pre-submit score |
 | Integrity entry points | `apps/web/src/integrity.entrypoints.test.tsx` | direct calls with invalid, forged and hand-edited records: lesson and attempt gates, module and capstone gates including a test-only reviewed capstone that needs valid M13 and M14 passes and `addCapstoneAttempt` history, blank evidence refused, capstone attempt/pass serialization and export/import round trip, forged capstone storage and v3 migration rejection, dangling, invalid and archived-run transitions, reference-answer lock including shape-bad exhausted records, `validateImportedProgress` shape and semantics, storage load/save/mirror, preview status from the mirror, provider lesson marking, reviewed re-grade, duplicate and fourth-attempt refusal, forged capstone import rejection, and import revalidation |
@@ -26,8 +26,11 @@ tests.
 | Seeded randomness | `packages/course-core/src/random.test.ts` | fixed xorshift32 vectors, the zero-seed replacement, stable seed hashing and a bounded float |
 | Exercise selection | `packages/course-core/src/selector.test.ts` | blueprint rules, verified/concept/difficulty/code filters, duplicate ids, objective coverage, no repeat, the three novelty tiers (unseen, unattempted variant, least recently seen), same inputs give the same set, and each explicit failure |
 | Course runs | `packages/course-core/src/courseRun.test.ts` | seed and id validation, run completion and archive once, cycle reset, refused attempts, one submission time, semantic run-state problems, stored run, cycle and attempt records, direct refusals of invalid run, cycle, attempt and archive transitions, and a run attempt started after its run was archived refused |
+| Run lifecycle | `packages/course-core/src/runLifecycle.test.ts` | first run start and resume, invalid seed refused, chapter reset scope, restart archives run and progress and closes open chapter cycles, chapter reset archives dependent modules and capstone passes, second reset, archive retention keeps the newest two entries and drops the oldest on a third reset or restart, forged archived module and capstone passes without reviewed assessments rejected, refusals for unknown chapter and missing active run for chapter reset and course restart, archived progress rejects unknown module or capstone, non-authored lesson ids, unknown chapter ids, unknown run ids, non-archived run ids and modules or capstones outside a chapter-reset scope, a version 4 record migrates with an empty archive, a version 5 record migrates with explicit archived chapter and run ids, colliding version 5 chapter resets at one timestamp migrate by archived module ownership, and a version 5 archive with no matching or ambiguous cycle or run fails migration |
 | Completion | `packages/course-core/src/completion.test.ts` | every module plus the six required capstones, unresolved critical errors, optional projects and Excel ignored; the shared capstone gate directly refuses a reviewed capstone with no passing attempt or only a failing attempt, a pass before its passing attempt or a prerequisite pass, copied module evidence, blank/oversized/whitespace-padded evidence, a missing reviewed capstone assessment and an invalid or shape-bad candidate record; a synthetic reviewed capstone passes only with a stored passing capstone attempt added through `addCapstoneAttempt`; version 2/1 migrations, version 3 capstone pass migration to empty attempts rejected by the gate, and schema 4 run/capstone attempt/pass round trips |
-| Import limit | `packages/course-core/src/importLimit.test.ts` | a full run of 129 graded attempts with 20-item assignments fits and loads, and the largest schema-allowed run record also fits |
+| Run controls | `apps/web/src/pages/RunControls.test.tsx` | Settings restart and chapter reset show a confirmation and the dependent scope, move focus to the confirm button, return focus on Escape or Cancel, leave the record unchanged until confirm, ignore a same-tick duplicate confirm click, show the result notice after a chapter reset, return focus to the restart trigger after confirm, and move focus to the reset result notice when the trigger is removed |
+| Run history | `apps/web/src/components/RunHistory.test.tsx` | the dashboard run history lists runs newest first and shows chapter-reset and course-restart archives with the explicit chapter or run id, modules, completed lessons, capstone evidence, attempt scores and localized labels; links read the stored ids even when cycle and run timestamps differ |
+| Import limit | `packages/course-core/src/importLimit.test.ts` | a full run of 129 graded attempts with 20-item assignments fits and loads, the largest schema-allowed run record fits, and one full archived entry beside a full run fits while two exceed the 1 MB limit |
 | Passing policy | `packages/course-core/src/policy.test.ts` | the displayed numbers come from the grading constants, 89 fails and 90 passes, the checklist names outstanding work and ignores optional capstones |
 | Policy screen | `apps/web/src/components/PassingPolicy.test.tsx` | the rules and checklist render in English and Spanish, with met and outstanding states, the right counts, and a count summary instead of ids |
 | Editorial inventory | `packages/course-core/src/editorial.test.ts`, `scripts/check-editorial.mjs` | strict entry shape, a duplicate id, a lesson with no row, a reviewed row without a reviewer, a pass without evidence, and coverage of the lesson files; evidence paths must exist |
@@ -37,7 +40,7 @@ tests.
 1. Open `/` and confirm the redirect to `/en/dashboard`.
 2. Mark lessons 1.1 and 1.2 complete, reload, confirm the state is kept.
 3. Switch to `/es/...`, confirm the same progress and Spanish labels, no clipped text.
-4. Export progress, reset, import the file, confirm the state returns.
+4. Export progress, restart the course from Settings after checking Cancel and Escape, import the file, confirm the state returns. Confirm another restart and inspect the archived progress in the dashboard run history. Complete M13.L1, then reset chapter M13 after checking Cancel and Escape: M13 and its dependents clear, unrelated progress stays, the result notice takes focus, and the archived M13 result appears in the dashboard run history.
 4a. Complete both lessons of module 01, open the assessment, submit with one blank answer: status
    `Missing evidence`. Submit five complete parts at 20 points: a practice pass, no extra attempt,
    and the history survives a reload.
@@ -50,12 +53,14 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs 45 Chromium tests. `tests/e2e/responsive.spec.ts` holds the 15-size
-viewport matrix (twelve routes at each size, including the locked capstone route), the language
-and theme check at three widths, and the orientation check on a valid M14 preview. M08 and M09
-are locked in the matrix, so their routes check the locked page stays inside the viewport;
-M14.L2 is unlocked by a valid reviewed M13 pass in the localStorage mirror, with no fabricated
-pass stamps.
+`npm run test:e2e` runs 47 Chromium tests. `npm run check:counts` lists the same tests with
+`playwright test --list --reporter=json` and fails when a documented Chromium total or per-spec
+count disagrees with the real test list; it needs no browser binary. `tests/e2e/responsive.spec.ts`
+holds the 15-size viewport matrix (twelve routes at each size, including the locked capstone
+route), the language and theme check at three widths, and the orientation check on a valid M14
+preview. M08 and M09 are locked in the matrix, so their routes check the locked page stays inside
+the viewport; M14.L2 is unlocked by a valid reviewed M13 pass in the localStorage mirror, with no
+fabricated pass stamps.
 
 `tests/e2e/workbench.spec.ts` holds three tests for a populated workbench predicate card: one
 desktop test at 1440 × 900 px and two touch-mobile tests at 390 × 844 px and 320 × 568 px. The
@@ -74,7 +79,7 @@ expand and restore, focus dialog with Escape, keyboard resize and the 288 px dis
 browser panel tests that used a forged M08 preview were removed because that preview must stay
 locked until M07 can be passed through a reviewed assessment.
 
-`tests/e2e/smoke.spec.ts` holds twenty-five smoke tests: the dashboard and its seven routes,
+`tests/e2e/smoke.spec.ts` holds twenty-seven smoke tests: the dashboard and its seven routes,
 both module 01 lessons and the references of lesson 1.1, a failed exercise check, the documented
 answer, the language switch with a kept draft, an export/import round trip, forged imports
 rejected with the current record unchanged, locked preview routes and forged pass stamps
@@ -91,7 +96,13 @@ open D01 workspace at a 390 px small-screen viewport that authors and reloads so
 checks no horizontal overflow, disables Run, sees the D01 refusal reason and stores no pass.
 The reviewed M13/M14 assessment browser tests also fill the shared form and confirm no part
 score is rendered before submit; the stored result card and history show the score afterward.
-CI installs the system libraries and runs all 45. The `browser` job in
+Two run lifecycle tests cover Settings restart and chapter reset: each opens the confirmation,
+checks that focus moves to the confirm button, cancels and presses Escape while checking that
+focus returns to the trigger and the stored record stays unchanged, confirms, checks the result
+message, then checks the stored archive and the archived progress shown in the dashboard run
+history across a reload. The chapter reset test also checks the dependent scope text and that
+the result notice takes focus when the reset trigger is removed.
+CI installs the system libraries and runs all 47 Chromium tests. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system
@@ -102,6 +113,7 @@ jobs with the 29 tests (browser job 51.4 seconds). Run 48816759783 passed after 
 (browser job 45.0 seconds). Run 48841150608 passed all three jobs on 2026-12-11. Those CI runs
 predate the M09 test. On 2026-12-17 all 45 tests passed here (45 passed, 2.9m) with the
 shared reviewed-attempt form, the capstone attempt screen path and the populated-workbench spec;
+on 2026-12-18 all 47 tests passed here (47 passed, 2.7m), including the two new run lifecycle tests;
 the shared reviewed-attempt jsdom tests are in
 `apps/web/src/pages/CapstonePage.test.tsx` (eleven tests) and
 `apps/web/src/pages/AssessmentPage.test.tsx` (three tests). The layout evidence is in

@@ -17,11 +17,13 @@ import {
   capstoneAttemptsFor,
   createEmptyRecord,
   deriveModuleStatus,
+  ensureCourseRun,
   markCapstonePassed,
   markLessonComplete,
   markModulePassed,
   recordAttempt,
-  resetLessonProgress,
+  resetChapterProgress,
+  restartCourseRun,
   reviewedAttemptInput,
   validateImportedProgress,
   withLanguage,
@@ -35,9 +37,9 @@ import {
 } from '@ct/course-core';
 import { getAssessment, getCapstoneAssessment } from '../content/index.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
-import { clearProgress, loadProgress, saveProgress, type StorageKind } from '../storage/progressStore.ts';
+import { loadProgress, saveProgress, type StorageKind } from '../storage/progressStore.ts';
 
-export type CapstoneOutcome =
+export type ProgressOutcome =
   | { readonly ok: true; readonly record: ProgressRecord }
   | { readonly ok: false; readonly error: string };
 
@@ -55,7 +57,7 @@ interface ProgressApi {
     responses?: Readonly<Record<string, string>>,
   ) => GradeOutcome;
   /** Submit capstone evidence through the validated core gate; never writes a pass directly. */
-  submitCapstone: (capstoneId: string, evidence: string) => CapstoneOutcome;
+  submitCapstone: (capstoneId: string, evidence: string) => ProgressOutcome;
   /** Stored capstone attempt history, oldest first. */
   capstoneAttempts: (capstoneId: string) => readonly Attempt[];
   /**
@@ -68,10 +70,13 @@ interface ProgressApi {
     input: AttemptInput,
     responses: Readonly<Record<string, string>> | undefined,
     evidence: string,
-  ) => CapstoneOutcome;
+  ) => ProgressOutcome;
   setLanguage: (language: Language) => void;
   setTheme: (theme: Theme) => void;
-  reset: () => void;
+  /** Archive the active run, start a new run and clear current module and capstone progress. */
+  restartCourse: () => ProgressOutcome;
+  /** Start a new chapter cycle and archive and clear the chapter and its dependent mastery. */
+  resetChapter: (chapterId: string) => ProgressOutcome;
   /** Replace the whole record, after an import file passed shape and integrity validation. */
   importRecord: (record: ProgressRecord) => void;
   clearNotice: () => void;
@@ -80,6 +85,15 @@ interface ProgressApi {
 const ProgressContext = createContext<ProgressApi | null>(null);
 
 const now = (): string => new Date().toISOString();
+
+/** 32 lowercase hex characters from the browser's secure random source, or null when missing. */
+function freshSeed(): string | null {
+  const source = globalThis.crypto;
+  if (source === undefined || typeof source.getRandomValues !== 'function') return null;
+  const bytes = new Uint8Array(16);
+  source.getRandomValues(bytes);
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
 
 function freshRecord(language: Language, theme: Theme): ProgressRecord {
   return createEmptyRecord(COURSE_REVISION, now(), language, theme);
@@ -105,8 +119,8 @@ export function ProgressProvider({
   const [writeWarning, setWriteWarning] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
-  /** The one commit path for capstone outcomes: update the ref and React state together. */
-  const commitCapstoneRecord = useCallback((next: ProgressRecord): CapstoneOutcome => {
+  /** The one commit path for record transitions: update the ref and React state together. */
+  const commitRecord = useCallback((next: ProgressRecord): ProgressOutcome => {
     recordRef.current = next;
     setRecord(next);
     return { ok: true, record: next };
@@ -116,9 +130,22 @@ export function ProgressProvider({
     let cancelled = false;
     void loadProgress().then((outcome) => {
       if (cancelled) return;
-      if (outcome.record !== null) {
-        recordRef.current = outcome.record;
-        setRecord(outcome.record);
+      // A first course start creates the run; an existing open run is resumed unchanged.
+      let loaded = outcome.record ?? recordRef.current;
+      if (loaded.activeRunId === null) {
+        const seed = freshSeed();
+        if (seed !== null) {
+          const ensured = ensureCourseRun(
+            loaded,
+            { seed, at: now() },
+            PROGRESS_VALIDATION_CONTEXT,
+          );
+          if (ensured.ok) loaded = ensured.record;
+        }
+      }
+      if (outcome.record !== null || loaded !== recordRef.current) {
+        recordRef.current = loaded;
+        setRecord(loaded);
       }
       setDurable(outcome.durable);
       setStorageKind(outcome.kind);
@@ -239,7 +266,7 @@ export function ProgressProvider({
    * chronology, evidence and record checks. A blocked request writes nothing.
    */
   const submitCapstone = useCallback(
-    (capstoneId: string, evidence: string): CapstoneOutcome => {
+    (capstoneId: string, evidence: string): ProgressOutcome => {
       const result = markCapstonePassed(
         recordRef.current,
         capstoneId,
@@ -248,9 +275,9 @@ export function ProgressProvider({
         PROGRESS_VALIDATION_CONTEXT,
       );
       if (!result.ok) return result;
-      return commitCapstoneRecord(result.record);
+      return commitRecord(result.record);
     },
-    [commitCapstoneRecord],
+    [commitRecord],
   );
 
   const capstoneAttempts = useCallback(
@@ -272,7 +299,7 @@ export function ProgressProvider({
       input: AttemptInput,
       responses: Readonly<Record<string, string>> | undefined,
       evidence: string,
-    ): CapstoneOutcome => {
+    ): ProgressOutcome => {
       const current = recordRef.current;
       const assessment = getCapstoneAssessment(capstoneId);
       if (assessment?.status !== 'reviewed') {
@@ -308,9 +335,9 @@ export function ProgressProvider({
         if (!passed.ok) return { ok: false, error: passed.error };
         next = passed.record;
       }
-      return commitCapstoneRecord(next);
+      return commitRecord(next);
     },
-    [commitCapstoneRecord, submitCapstone],
+    [commitRecord, submitCapstone],
   );
 
   const changeLanguage = useCallback((language: Language) => {
@@ -325,13 +352,33 @@ export function ProgressProvider({
     setRecord(next);
   }, []);
 
-  const reset = useCallback(() => {
-    void clearProgress();
-    const next = resetLessonProgress(recordRef.current, now());
-    recordRef.current = next;
-    setRecord(next);
-    setNotice(null);
-  }, []);
+  const restartCourse = useCallback((): ProgressOutcome => {
+    const seed = freshSeed();
+    if (seed === null) {
+      return { ok: false, error: 'Secure randomness is not available in this browser.' };
+    }
+    const result = restartCourseRun(
+      recordRef.current,
+      { seed, at: now() },
+      PROGRESS_VALIDATION_CONTEXT,
+    );
+    if (!result.ok) return result;
+    return commitRecord(result.record);
+  }, [commitRecord]);
+
+  const resetChapter = useCallback(
+    (chapterId: string): ProgressOutcome => {
+      const result = resetChapterProgress(
+        recordRef.current,
+        chapterId,
+        { at: now() },
+        PROGRESS_VALIDATION_CONTEXT,
+      );
+      if (!result.ok) return result;
+      return commitRecord(result.record);
+    },
+    [commitRecord],
+  );
 
   const importRecord = useCallback((next: ProgressRecord) => {
     const checked = validateImportedProgress(next, PROGRESS_VALIDATION_CONTEXT);
@@ -357,7 +404,8 @@ export function ProgressProvider({
       submitCapstoneAttempt,
       setLanguage: changeLanguage,
       setTheme: changeTheme,
-      reset,
+      restartCourse,
+      resetChapter,
       importRecord,
       clearNotice,
     }),
@@ -376,7 +424,8 @@ export function ProgressProvider({
       submitCapstoneAttempt,
       changeLanguage,
       changeTheme,
-      reset,
+      restartCourse,
+      resetChapter,
       importRecord,
       clearNotice,
     ],

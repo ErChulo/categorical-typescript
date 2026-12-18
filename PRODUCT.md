@@ -81,7 +81,7 @@ offline.
   reload and export preserve them. Every capstone is unreviewed: the app registers no capstone
   assessment (`CAPSTONE_ASSESSMENTS` is empty), and no project brief or acceptance criteria is
   authored. Capstones use the same reviewed-assessment and attempt-history model as modules:
-  progress schema 4 stores a capstone attempt history and pass evidence, and one shared core gate
+  progress schema 6 stores a capstone attempt history and pass evidence, and one shared core gate
   (`capstoneGateProblems`) is read by the pass transition, import validation and storage. A pass
   requires a reviewed `CapstoneAssessmentDefinition`, a stored passing capstone attempt for that
   capstone, passed prerequisites, a pass date not before the record, the prerequisite passes or
@@ -107,11 +107,19 @@ offline.
   attempts, archives and capstone attempts and passes), import, export/import round trips,
   storage load and save, fallback mirror reads, preview gating and reference-answer unlock share
   strict shape and semantic validation and reject forged or inconsistent records. Progress
-  schema 4 migrates version 3 capstone passes with an empty attempt list, which the shared gate
-  rejects, and migrates versions 1 and 2 to empty capstones. The static client bundles answers and runs every check
+  schema 6 adds explicit chapter and run ids to archived entries and migrates version 5 records by
+  deriving each id once from its stored chapter cycle or archived run; colliding chapter cycle
+  timestamps resolve by archived module ownership, and a missing or ambiguous match fails
+  migration. Version 4 records migrate with an empty archive, version 3 capstone passes migrate
+  with an empty attempt list that the shared gate rejects, and versions 1 and 2 migrate to
+  empty capstones. Archived chapter ids, archived run ids, non-archived run ids and chapter-reset
+  module and capstone scope are validated. The static client bundles answers and runs every check
   in the browser: it stops invalid states and casual tampering, but it cannot stop a user who
   controls the client from reading bundled answers or building a fully consistent forged record.
-  No backend or tamper-proof guarantee is claimed.
+  No backend or tamper-proof guarantee is claimed. The dashboard run history shows archived
+  progress from chapter resets and course restarts with the explicit chapter or run id,
+  module passes, completed lessons, attempts, capstone evidence and attempt scores; links use
+  those stored ids, not timestamps.
 - No gate passes in full; `docs/ACCEPTANCE-GATES.md` gives each subgate.
 
 ## Brand Commitments
