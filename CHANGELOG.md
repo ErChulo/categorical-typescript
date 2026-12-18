@@ -6,6 +6,23 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- **C05 reviewed capstone pilot (ADR 0019, OI-041).** C05, the fictional Larkspur configurable
+  business-rule engine, is the fifth reviewed capstone with matching English and Spanish briefs
+  and acceptance criteria in `docs/capstones/`, an owner-delegated author review record (not
+  separate-agent or human review, and not Spanish certification), and a reviewed five-part
+  assessment (20 rubric criteria, 10 exact-answer checks) in
+  `apps/web/src/content/capstone-assessments.json`. `docs/capstones/C05-review.md` records the
+  scope and limits. Reference tests in
+  `packages/course-core/src/capstoneC05Reference.test.ts` derive all ten answers. The C05
+  workspace opens after C04, shows the checks-only notice, saves source and notes drafts, records
+  a failed variant 1 attempt from a wrong exact answer and passes variant 2 with exact answers
+  and notes; blank notes leave no attempt or pass. The combined C01/C02/C03/C04/C05 smoke test
+  covers C06 locked until C05, C05 locked until C04, opening after prerequisites, drafts,
+  blank-notes refusal, wrong-answer rejection, pass, reload persistence and C06 opening after
+  the C05 pass on Chromium (46.2s) and WebKit (53.6s); the full Chromium suite passed on the
+  C01/C02/C03/C04/C05 tree (54 passed, 5.0m). Unit tests: 744 (601 core, 143 web);
+  Chromium browser tests: 54. The other seven capstones stay review-pending; C06 is still
+  required for completion.
 - **C04 reviewed capstone pilot (ADR 0018, OI-041).** C04, the fictional Larkspur defined-benefit
   valuation engine, is the fourth reviewed capstone with matching English and Spanish briefs and
   acceptance criteria in `docs/capstones/`, an owner-delegated author review record (not

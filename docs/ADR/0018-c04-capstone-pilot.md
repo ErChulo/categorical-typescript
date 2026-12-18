@@ -52,5 +52,5 @@ matching English and Spanish briefs, reference tests, browser coverage and updat
   persistence on Chromium (44.4s) and WebKit (56.9s); the full Chromium suite passed on the
   C01/C02/C03/C04 tree (54 passed, 5.1m).
 - Browser compilation and isolated execution remain governed by ADR 0014 and OI-006/OI-007.
-- OI-041 stays open for the eight unreviewed capstones (required C05 to C06 and optional D01 to
-  D06); its C04 blocker is resolved.
+- OI-041 stays open for the seven unreviewed capstones (C05 was reviewed later under ADR 0019;
+  required C06 and optional D01 to D06); its C04 blocker is resolved.

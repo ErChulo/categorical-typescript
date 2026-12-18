@@ -1369,6 +1369,348 @@
           ]
         }
       ]
+    },
+    {
+      "version": 1,
+      "capstoneId": "C05",
+      "status": "reviewed",
+      "parts": [
+        {
+          "id": "rule-model-and-configuration",
+          "title": {
+            "en": "Rule model, sample configuration and invariants",
+            "es": "Modelo de reglas, configuración de ejemplo e invariantes"
+          },
+          "prompt": {
+            "en": "The fictional Larkspur plan office needs a pure rules engine that treats rules as data and never uses `eval`, `new Function` or generated code. Define `RetirementTag`, `NumericField`, `CaseFacts`, `Condition`, `ReviewReason`, the four effect types, `RuleEffect`, `Rule`, `RuleSet`, `SAMPLE_CASE` and `SAMPLE_RULES` with the readonly fields, literal unions, tagged sums and invariants from the brief. Explain why case facts and rule sets are trusted configuration and how the rule model keeps every condition and effect variant explicit. Count the rules in `SAMPLE_RULES` and the enabled rules in `SAMPLE_RULES`.",
+            "es": "La oficina ficticia del plan Larkspur necesita un motor de reglas puro que trate las reglas como datos y nunca use `eval`, `new Function` ni código generado. Define `RetirementTag`, `NumericField`, `CaseFacts`, `Condition`, `ReviewReason`, los cuatro tipos de efecto, `RuleEffect`, `Rule`, `RuleSet`, `SAMPLE_CASE` y `SAMPLE_RULES` con los campos de solo lectura, las uniones literales, las sumas etiquetadas y los invariantes del enunciado. Explica por qué los hechos del caso y los conjuntos de reglas son configuración confiable y cómo el modelo de reglas mantiene explícita cada variante de condición y de efecto. Cuenta las reglas en `SAMPLE_RULES` y las reglas habilitadas en `SAMPLE_RULES`."
+          },
+          "rubric": [
+            {
+              "id": "p1-readonly-types",
+              "points": 5,
+              "text": {
+                "en": "Defines `RetirementTag`, `NumericField`, `CaseFacts`, `Condition`, `ReviewReason`, the four effect types, `RuleEffect`, `Rule` and `RuleSet` with readonly fields, literal unions and tagged sums, uses no `any` and no unchecked type assertion, and keeps every condition and effect variant explicit.",
+                "es": "Define `RetirementTag`, `NumericField`, `CaseFacts`, `Condition`, `ReviewReason`, los cuatro tipos de efecto, `RuleEffect`, `Rule` y `RuleSet` con campos de solo lectura, uniones literales y sumas etiquetadas, no usa `any` ni aserciones de tipo sin comprobar y mantiene explícita cada variante de condición y de efecto."
+              }
+            },
+            {
+              "id": "p1-sample-rule-set",
+              "points": 5,
+              "text": {
+                "en": "Defines `SAMPLE_CASE` and `SAMPLE_RULES` exactly as the brief states, including each condition, effect, priority, enabled flag and the fictional rule-set identifier, and explains the unique identifier and non-negative integer invariants.",
+                "es": "Define `SAMPLE_CASE` y `SAMPLE_RULES` exactamente como indica el enunciado, incluidos cada condición, efecto, prioridad, indicador de habilitación y el identificador ficticio del conjunto de reglas, y explica los invariantes de identificador único y de entero no negativo."
+              }
+            },
+            {
+              "id": "p1-trusted-boundary",
+              "points": 5,
+              "text": {
+                "en": "Explains that case facts come trusted from C04 (mapping `participantId` to `caseId` and the C04 outcome tags and units, with `dependentCount` as an extra synthetic fixture field) and rule sets are trusted configuration, that the engine does not validate, normalize or repair configuration, and that rules are data interpreted without `eval`, `new Function`, generated source or dynamic property paths.",
+                "es": "Explica que los hechos del caso vienen confiables de C04 (asignando `participantId` a `caseId` y las etiquetas y unidades del resultado de C04, con `dependentCount` como campo sintético adicional del caso de prueba) y que los conjuntos de reglas son configuración confiable, que el motor no valida, normaliza ni repara la configuración, y que las reglas son datos interpretados sin `eval`, `new Function`, código generado ni rutas de propiedades dinámicas."
+              }
+            },
+            {
+              "id": "p1-count-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the total rule count and the enabled rule count from the sample rule table, shows which rule is disabled and does not claim runtime validation of untrusted input.",
+                "es": "Deriva el conteo total de reglas y el conteo de reglas habilitadas de la tabla de reglas de ejemplo, muestra qué regla está deshabilitada y no afirma validación en tiempo de ejecución de entradas no confiables."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c05-rule-count",
+              "prompt": {
+                "en": "How many rules are in `SAMPLE_RULES`? Give the number with digits only.",
+                "es": "¿Cuántas reglas hay en `SAMPLE_RULES`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "9"
+              ]
+            },
+            {
+              "id": "c05-enabled-rule-count",
+              "prompt": {
+                "en": "How many rules in `SAMPLE_RULES` have `enabled` set to `true`? Give the number with digits only.",
+                "es": "¿Cuántas reglas en `SAMPLE_RULES` tienen `enabled` en `true`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "condition-evaluation",
+          "title": {
+            "en": "Condition evaluation and exact boundaries",
+            "es": "Evaluación de condiciones y límites exactos"
+          },
+          "prompt": {
+            "en": "Write `matches(condition, facts)` with an exhaustive `switch` over `tag-is`, `at-least`, `at-most`, `all`, `any` and `not`, a default `assertNever`, inclusive numeric boundaries, exact tag matching and empty-combinator identities. Explain how the function handles nested conditions without comparing tags or text as numbers. For `SAMPLE_CASE`, evaluate every rule condition in `SAMPLE_RULES`, including disabled rules, and derive how many conditions match and the lowest priority among matching rules.",
+            "es": "Escribe `matches(condition, facts)` con un `switch` exhaustivo sobre `tag-is`, `at-least`, `at-most`, `all`, `any` y `not`, un `assertNever` predeterminado, límites numéricos inclusivos, coincidencia exacta de etiquetas e identidades de combinadores vacíos. Explica cómo la función maneja condiciones anidadas sin comparar etiquetas ni texto como números. Para `SAMPLE_CASE`, evalúa cada condición de regla en `SAMPLE_RULES`, incluidas las reglas deshabilitadas, y deriva cuántas condiciones coinciden y la prioridad más baja entre las reglas coincidentes."
+          },
+          "rubric": [
+            {
+              "id": "p2-exhaustive-switch",
+              "points": 5,
+              "text": {
+                "en": "Uses one exhaustive `switch` over all six condition kinds with a default branch `assertNever(value: never): never`, passes each narrowed variant correctly, and uses no unchecked cast or silent fallback.",
+                "es": "Usa un `switch` exhaustivo sobre los seis tipos de condición con una rama predeterminada `assertNever(value: never): never`, pasa correctamente cada variante estrechada y no usa conversiones sin comprobar ni ramas alternativas silenciosas."
+              }
+            },
+            {
+              "id": "p2-boundaries-and-tags",
+              "points": 5,
+              "text": {
+                "en": "Implements `tag-is` as exact equality, `at-least` and `at-most` as inclusive integer comparisons on the named numeric field, and reads only the declared numeric fields without mutating the condition or facts.",
+                "es": "Implementa `tag-is` como igualdad exacta, `at-least` y `at-most` como comparaciones enteras inclusivas sobre el campo numérico indicado, y lee solo los campos numéricos declarados sin modificar la condición ni los hechos."
+              }
+            },
+            {
+              "id": "p2-combinators",
+              "points": 5,
+              "text": {
+                "en": "Implements `all` with every-child semantics and empty `all` true, `any` with some-child semantics and empty `any` false, and `not` as child negation, including nested combinators.",
+                "es": "Implementa `all` con semántica de todos los hijos y `all` vacío verdadero, `any` con semántica de al menos un hijo y `any` vacío falso, y `not` como negación del hijo, incluidos combinadores anidados."
+              }
+            },
+            {
+              "id": "p2-sample-condition-evaluation",
+              "points": 5,
+              "text": {
+                "en": "Evaluates every sample rule condition for `SAMPLE_CASE`, including the disabled rule, derives the count of matching conditions and the smallest matching priority, and records the reasoning in the evidence.",
+                "es": "Evalúa cada condición de regla de ejemplo para `SAMPLE_CASE`, incluida la regla deshabilitada, deriva el conteo de condiciones coincidentes y la prioridad más pequeña que coincide, y registra el razonamiento en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c05-condition-match-count",
+              "prompt": {
+                "en": "For `SAMPLE_CASE`, how many rules in `SAMPLE_RULES` have a `when` condition that matches, including disabled rules? Give the number with digits only.",
+                "es": "Para `SAMPLE_CASE`, ¿cuántas reglas en `SAMPLE_RULES` tienen una condición `when` que coincide, incluidas las reglas deshabilitadas? Da el número solo con dígitos."
+              },
+              "answers": [
+                "6"
+              ]
+            },
+            {
+              "id": "c05-matching-min-priority",
+              "prompt": {
+                "en": "Among the rules whose condition matches `SAMPLE_CASE`, including disabled rules, what is the smallest `priority` value? Give the number with digits only.",
+                "es": "Entre las reglas cuya condición coincide con `SAMPLE_CASE`, incluidas las reglas deshabilitadas, ¿cuál es el valor más pequeño de `priority`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rule-selection-and-priority",
+          "title": {
+            "en": "Rule selection, priority and identifier tie-break",
+            "es": "Selección de reglas, prioridad y desempate por identificador"
+          },
+          "prompt": {
+            "en": "Write `selectRules(ruleSet, facts)` to keep only enabled rules whose conditions match, sort by ascending numeric `priority`, and break equal priorities by ascending `id` in default JavaScript string order. Explain why the result does not depend on the input array order and why disabled rules can never run. For `SAMPLE_CASE`, derive the enabled matching rule identifiers in execution order and the execution order of the rules that share a priority.",
+            "es": "Escribe `selectRules(ruleSet, facts)` para conservar solo las reglas habilitadas cuyas condiciones coinciden, ordenar por `priority` numérica ascendente y desempatar prioridades iguales por `id` ascendente en el orden de texto predeterminado de JavaScript. Explica por qué el resultado no depende del orden del arreglo de entrada y por qué las reglas deshabilitadas nunca pueden ejecutarse. Para `SAMPLE_CASE`, deriva los identificadores de reglas habilitadas coincidentes en orden de ejecución y el orden de ejecución de las reglas que comparten una prioridad."
+          },
+          "rubric": [
+            {
+              "id": "p3-enabled-filter",
+              "points": 5,
+              "text": {
+                "en": "Filters to rules whose `enabled` flag is true and whose condition matches, excludes disabled rules even when their condition matches, and does not validate, deduplicate, repair or mutate the rule set or facts.",
+                "es": "Filtra a las reglas cuyo indicador `enabled` es verdadero y cuya condición coincide, excluye las reglas deshabilitadas aunque su condición coincida, y no valida, deduplica, repara ni modifica el conjunto de reglas ni los hechos."
+              }
+            },
+            {
+              "id": "p3-priority-sort",
+              "points": 5,
+              "text": {
+                "en": "Sorts selected rules by ascending numeric priority so a smaller priority executes earlier, uses a deterministic comparator and returns an empty list when no rule is selected.",
+                "es": "Ordena las reglas seleccionadas por prioridad numérica ascendente para que una prioridad menor se ejecute antes, usa un comparador determinista y devuelve una lista vacía cuando no se selecciona ninguna regla."
+              }
+            },
+            {
+              "id": "p3-id-tie-break",
+              "points": 5,
+              "text": {
+                "en": "Breaks equal priorities by ascending identifier in default JavaScript UTF-16 string order without locale-dependent comparison, and returns the same identifiers for reversed input order.",
+                "es": "Desempata prioridades iguales por identificador ascendente en el orden de texto UTF-16 predeterminado de JavaScript sin comparación dependiente de la configuración regional, y devuelve los mismos identificadores con el orden de entrada invertido."
+              }
+            },
+            {
+              "id": "p3-sample-selection",
+              "points": 5,
+              "text": {
+                "en": "Derives the enabled matching rule identifiers in execution order and the tie order of the rules that share a priority for `SAMPLE_CASE`, and records both derivations in the evidence.",
+                "es": "Deriva los identificadores de reglas habilitadas coincidentes en orden de ejecución y el orden de desempate de las reglas que comparten una prioridad para `SAMPLE_CASE`, y registra ambas derivaciones en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c05-selected-rule-ids",
+              "prompt": {
+                "en": "For `SAMPLE_CASE`, list the enabled matching rule identifiers in execution order, separated by commas with no spaces.",
+                "es": "Para `SAMPLE_CASE`, enumera los identificadores de reglas habilitadas coincidentes en orden de ejecución, separados por comas sin espacios."
+              },
+              "answers": [
+                "R02,R04,R05,R06,R07"
+              ]
+            },
+            {
+              "id": "c05-priority-40-order",
+              "prompt": {
+                "en": "For `SAMPLE_CASE`, list the identifiers of the two matched enabled rules with priority 40 in execution order, separated by commas with no spaces.",
+                "es": "Para `SAMPLE_CASE`, enumera los identificadores de las dos reglas habilitadas coincidentes con prioridad 40 en orden de ejecución, separados por comas sin espacios."
+              },
+              "answers": [
+                "R05,R06"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "effects-and-exact-floors",
+          "title": {
+            "en": "Effects, exhaustive handlers and exact integer floors",
+            "es": "Efectos, manejadores exhaustivos y suelos enteros exactos"
+          },
+          "prompt": {
+            "en": "Define `AddUnitsEffect`, `CapUnitsEffect`, `ScalePermilleEffect`, `FlagReviewEffect`, `matchEffect` and `applyEffect`. Explain how `matchEffect` uses an exhaustive `switch` with `assertNever` and passes the narrowed effect to each handler. State the exact rule for add, cap, scale with one integer floor division by 1000, and flag-review unchanged units. For `SAMPLE_CASE`, derive the units after the first selected rule scales them and after the next rule adds units.",
+            "es": "Define `AddUnitsEffect`, `CapUnitsEffect`, `ScalePermilleEffect`, `FlagReviewEffect`, `matchEffect` y `applyEffect`. Explica cómo `matchEffect` usa un `switch` exhaustivo con `assertNever` y pasa el efecto estrechado a cada manejador. Indica la regla exacta para suma, tope, escala con una división entera hacia abajo por 1000 y `flag-review` sin cambiar unidades. Para `SAMPLE_CASE`, deriva las unidades después de que la primera regla seleccionada las escala y después de que la siguiente regla suma unidades."
+          },
+          "rubric": [
+            {
+              "id": "p4-exhaustive-effect-handlers",
+              "points": 5,
+              "text": {
+                "en": "Defines the four effect types and `RuleEffect` as a discriminated union, writes `matchEffect` with the declared generic handlers, an exhaustive `switch` over all four kinds with `assertNever`, narrowed handler arguments and no unchecked cast or silent fallback.",
+                "es": "Define los cuatro tipos de efecto y `RuleEffect` como unión discriminada, escribe `matchEffect` con los manejadores genéricos declarados, un `switch` exhaustivo sobre los cuatro tipos con `assertNever`, argumentos de manejador estrechados y sin conversiones sin comprobar ni ramas alternativas silenciosas."
+              }
+            },
+            {
+              "id": "p4-exact-apply-effect",
+              "points": 5,
+              "text": {
+                "en": "Implements `applyEffect` for add, cap, scale with one integer floor division by 1000 and flag-review unchanged units; returns non-negative integers, uses no hidden rounding and does not mutate arguments.",
+                "es": "Implementa `applyEffect` para suma, tope, escala con una división entera hacia abajo por 1000 y `flag-review` sin cambiar unidades; devuelve enteros no negativos, no usa redondeo oculto y no modifica los argumentos."
+              }
+            },
+            {
+              "id": "p4-floor-and-trace",
+              "points": 5,
+              "text": {
+                "en": "Derives the exact scale floor and the following add result from the sample rules, shows the intermediate arithmetic and explains why the floor loses the fractional part.",
+                "es": "Deriva el suelo exacto de la escala y el resultado de la suma siguiente a partir de las reglas de ejemplo, muestra la aritmética intermedia y explica por qué el suelo pierde la parte fraccionaria."
+              }
+            },
+            {
+              "id": "p4-effect-tests",
+              "points": 5,
+              "text": {
+                "en": "Tests every effect variant and handler, cap above and below the current units, scaling with an exact result, a non-exact result that floors and a boundary permille, and confirms flag-review leaves units unchanged.",
+                "es": "Prueba cada variante y manejador de efecto, tope por encima y por debajo de las unidades actuales, escala con resultado exacto, un resultado no exacto que aplica suelo y una permille de frontera, y confirma que `flag-review` deja las unidades sin cambios."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c05-scaled-units",
+              "prompt": {
+                "en": "For `SAMPLE_CASE`, what are the units after the first selected rule applies its effect? Give the number with digits only.",
+                "es": "Para `SAMPLE_CASE`, ¿cuáles son las unidades después de que la primera regla seleccionada aplica su efecto? Da el número solo con dígitos."
+              },
+              "answers": [
+                "232"
+              ]
+            },
+            {
+              "id": "c05-after-add-units",
+              "prompt": {
+                "en": "After the next selected rule adds its amount, what are the units for `SAMPLE_CASE`? Give the number with digits only.",
+                "es": "Después de que la siguiente regla seleccionada suma su cantidad, ¿cuáles son las unidades para `SAMPLE_CASE`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "262"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "run-trace-and-verification",
+          "title": {
+            "en": "Deterministic run trace, review reasons and verification",
+            "es": "Traza determinista de ejecución, motivos de revisión y verificación"
+          },
+          "prompt": {
+            "en": "Define `RuleDecision`, `RuleRun` and `runRules(ruleSet, facts)`. Explain how the engine selects rules, starts from `facts.annualUnits`, applies each effect in order, records before and after units for every decision, collects `reviewReasons` in decision order and computes `finalUnits`. For `SAMPLE_CASE`, count the decisions in the run and derive the final units after every selected rule, including the flag-review effect and the final cap. Explain the deterministic and purity checks for repeated calls, frozen inputs and reversed rule order.",
+            "es": "Define `RuleDecision`, `RuleRun` y `runRules(ruleSet, facts)`. Explica cómo el motor selecciona reglas, empieza en `facts.annualUnits`, aplica cada efecto en orden, registra las unidades antes y después de cada decisión, reúne `reviewReasons` en orden de decisiones y calcula `finalUnits`. Para `SAMPLE_CASE`, cuenta las decisiones de la ejecución y deriva las unidades finales después de cada regla seleccionada, incluidos el efecto `flag-review` y el tope final. Explica las comprobaciones de determinismo y pureza para llamadas repetidas, entradas congeladas y orden invertido de reglas."
+          },
+          "rubric": [
+            {
+              "id": "p5-run-structure",
+              "points": 5,
+              "text": {
+                "en": "Defines `RuleDecision` and `RuleRun` with readonly fields, uses `selectRules` inside `runRules`, starts at `facts.annualUnits`, applies each selected effect in order and records rule identifier, priority, effect, before units and after units.",
+                "es": "Define `RuleDecision` y `RuleRun` con campos de solo lectura, usa `selectRules` dentro de `runRules`, empieza en `facts.annualUnits`, aplica cada efecto seleccionado en orden y registra el identificador de regla, la prioridad, el efecto, las unidades antes y las unidades después."
+              }
+            },
+            {
+              "id": "p5-review-reasons-and-empty",
+              "points": 5,
+              "text": {
+                "en": "Collects one review reason per flag-review decision in decision order, keeps duplicate reasons, computes `finalUnits` from the last after-units, and returns empty decisions and reasons with unchanged units when no rule is selected.",
+                "es": "Reúne un motivo de revisión por cada decisión `flag-review` en orden de decisiones, conserva motivos duplicados, calcula `finalUnits` a partir de las últimas unidades después y devuelve decisiones y motivos vacíos con unidades sin cambios cuando no se selecciona ninguna regla."
+              }
+            },
+            {
+              "id": "p5-purity-and-determinism",
+              "points": 5,
+              "text": {
+                "en": "Uses exhaustive effect handling with `assertNever`, does not mutate rules or facts, returns equal runs for repeated frozen inputs and reversed rule order, and uses no `eval`, `new Function`, generated code, browser, storage, network, clock or random API.",
+                "es": "Usa manejo exhaustivo de efectos con `assertNever`, no modifica reglas ni hechos, devuelve ejecuciones iguales con entradas congeladas repetidas y orden invertido de reglas, y no usa `eval`, `new Function`, código generado, navegador, almacenamiento, red, reloj ni aleatoriedad."
+              }
+            },
+            {
+              "id": "p5-verification-evidence",
+              "points": 5,
+              "text": {
+                "en": "Records files, actual compiler and test commands with exit statuses, design decisions, all sample derivations, final units and review reasons in the evidence within the notes limit, labels all data and rules fictional with source and date, states the browser limits and stays inside C05 scope.",
+                "es": "Registra archivos, comandos reales del compilador y de prueba con códigos de salida, decisiones de diseño, todas las derivaciones de ejemplo, unidades finales y motivos de revisión en la evidencia dentro del límite de notas, etiqueta todos los datos y reglas como ficticios con fuente y fecha, indica los límites del navegador y se mantiene dentro del alcance de C05."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c05-decision-count",
+              "prompt": {
+                "en": "How many decisions does `runRules(SAMPLE_RULES, SAMPLE_CASE)` return? Give the number with digits only.",
+                "es": "¿Cuántas decisiones devuelve `runRules(SAMPLE_RULES, SAMPLE_CASE)`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "5"
+              ]
+            },
+            {
+              "id": "c05-final-units",
+              "prompt": {
+                "en": "What is `finalUnits` for `runRules(SAMPLE_RULES, SAMPLE_CASE)`? Give the number with digits only.",
+                "es": "¿Cuál es `finalUnits` para `runRules(SAMPLE_RULES, SAMPLE_CASE)`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "250"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

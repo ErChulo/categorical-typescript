@@ -92,13 +92,13 @@ Pass after fixes, with no known material defect in the pilot. Fixes made during 
   weights and valuation units are synthetic Larkspur course rules, not actuarial, pension,
   mortality, interest, discount, inflation, funding, accounting, legal, tax or
   plan-administration rules, and no real plan, table, statute or rule is cited.
-- At the time of this review C01, C02, C03 and C04 are the only reviewed capstone pilots. The
-  other 8 capstones (required C05 to C06 and optional D01 to D06) remain review-pending without
-  briefs or assessments (OI-041), so course completion remains unreachable until all six
-  required capstones are reviewed.
+- At the time of this review C01, C02, C03 and C04 were the only reviewed capstone pilots. C05
+  was reviewed later under ADR 0019; the other 7 capstones (required C06 and optional D01 to
+  D06) remain review-pending without briefs or assessments (OI-041), so course completion
+  remains unreachable until all six required capstones are reviewed.
 - C04 was registered after the accessibility contrast audit in `docs/A11Y-AUDIT.md`; none of
-  the reviewed C01, C02, C03 or C04 workspaces was part of that audit. Physical devices and
-  screen readers were not tested.
+  the reviewed C01, C02, C03, C04 or C05 workspaces was part of that audit. Physical devices
+  and screen readers were not tested.
 - The full Firefox and WebKit suites predate C04 registration and were not rerun for this
   change; the focused C01/C02/C03/C04 smoke test passed on Chromium (44.4s) and WebKit (56.9s)
   and the full Chromium suite passed (54 passed, 5.1m).

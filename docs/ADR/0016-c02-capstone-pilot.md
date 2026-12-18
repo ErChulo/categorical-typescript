@@ -47,6 +47,6 @@ review decisions are delegated to the agent.
   draft persistence, blank-notes refusal, a wrong-answer critical error, a passing variant 2
   attempt and reload persistence on Chromium and WebKit.
 - Browser compilation and isolated execution remain governed by ADR 0014 and OI-006/OI-007.
-- OI-041 stays open for the eight capstones not yet reviewed (C03 and C04 were reviewed later
-  under ADR 0017 and ADR 0018; required C05 to C06 and optional D01 to D06); its C02 blocker
-  is resolved.
+- OI-041 stays open for the seven capstones not yet reviewed (C03, C04 and C05 were reviewed
+  later under ADR 0017, ADR 0018 and ADR 0019; required C06 and optional D01 to D06); its C02
+  blocker is resolved.
