@@ -97,7 +97,7 @@ test list. Do not edit the block by hand.
 | Reviewed assessments | 2 (M13, M14) |
 | Rubric criteria in the M13 and M14 assessments | 40 (4 per part, 5 points each) |
 | Exact-answer checks in the M13 and M14 assessments | 20 (2 per part) |
-| Chromium browser tests | 47 |
+| Chromium browser tests | 48 |
 
 The twelve items come from the M13 and M14 practice questions and carry bilingual prompts, hints,
 reference solutions, rubrics, fixture identifiers and `EX-003` provenance. M13 and M14 are the
@@ -125,16 +125,19 @@ state when no written module remains. The M14 browser flow passes M13 first. The
 twelve items are not a pass on G29.01 or G29.05: the bank still has no mechanics items and no L1,
 L4, L5 or L6 items. No human reviewer or Spanish certification is claimed.
 
-The Chromium browser suite has 47 tests: 27 smoke tests in `tests/e2e/smoke.spec.ts`, 17
+The Chromium browser suite has 48 tests: 28 smoke tests in `tests/e2e/smoke.spec.ts`, 17
 responsive tests in `tests/e2e/responsive.spec.ts`, and 3 populated-workbench tests in
 `tests/e2e/workbench.spec.ts`. The smoke file includes two run lifecycle tests: Settings restart
 and chapter reset each check cancel, Escape, focus, the result message, the stored archive fields
 and the archived progress shown in the dashboard run history after reload. The chapter reset
-test also checks the dependent scope and focus on the result notice. The workbench spec covers a populated predicate card at 1440,
+test also checks the dependent scope and focus on the result notice. A mobile run-history
+test checks that every date in the active-run summary, run lines and archive timestamp stays on
+one line at 390 px and 320 px in English and Spanish, with no page overflow. The workbench spec covers a populated predicate card at 1440,
 390 and 320 px widths, with long identifiers at all three widths and touch taps, 44 px controls
 and alert wrapping at 390 and 320 px.
 All 45 passed locally on 2026-12-17 (45 passed, 2.9m) in Chromium with temporary browser
-libraries and fonts; all 47 passed locally on 2026-12-18 (47 passed, 2.7m), including the two run lifecycle tests.
+libraries and fonts; all 47 passed locally on 2026-12-18 (47 passed, 2.7m), including the two run lifecycle tests;
+all 48 passed locally on 2026-12-18 (48 passed, 2.9m), including the mobile run-history date-line test.
 
 ## Capstone workspace
 

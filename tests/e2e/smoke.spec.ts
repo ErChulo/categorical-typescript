@@ -1,5 +1,5 @@
 import { writeFile } from 'node:fs/promises';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import type { ModuleProgress, ProgressRecord } from '@ct/course-core';
 import { seedPreviewProgress } from './preview.ts';
 
@@ -20,6 +20,37 @@ async function setEditorText(page: Page, text: string): Promise<void> {
   // `insertText` writes the exact bytes, including newlines, without interpreting keys.
   await page.keyboard.insertText(text);
   await expect(page.getByRole('status').filter({ hasText: /^Saved$/ })).toBeVisible();
+}
+
+/** For every date in a region, count the line boxes the date text occupies. */
+async function dateLineCounts(region: Locator): Promise<{ date: string; lines: number }[]> {
+  return region.evaluate((root) => {
+    const text = root.textContent ?? '';
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes: { node: Text; start: number; end: number }[] = [];
+    let offset = 0;
+    for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+      const value = node.textContent ?? '';
+      nodes.push({ node: node as Text, start: offset, end: offset + value.length });
+      offset += value.length;
+    }
+    return [...text.matchAll(/\d{4}-\d{2}-\d{2}/g)].map((match) => {
+      const start = match.index ?? 0;
+      const end = start + match[0].length;
+      const from = nodes.find((part) => start >= part.start && start < part.end);
+      const to = nodes.find((part) => end > part.start && end <= part.end);
+      if (from === undefined || to === undefined) return { date: match[0], lines: 0 };
+      const range = document.createRange();
+      range.setStart(from.node, start - from.start);
+      range.setEnd(to.node, end - to.start);
+      const tops = new Set(
+        [...range.getClientRects()]
+          .filter((rect) => rect.width > 0 && rect.height > 0)
+          .map((rect) => Math.round(rect.top)),
+      );
+      return { date: match[0], lines: tops.size };
+    });
+  });
 }
 
 async function openChapter(page: Page): Promise<void> {
@@ -1243,6 +1274,52 @@ test('chapter reset checks cancel, Escape, focus and archived history', async ({
       .locator('section', { has: page.getByRole('heading', { name: 'Course runs' }) })
       .getByRole('heading', { name: 'Chapter reset' }),
   ).toBeVisible();
+});
+
+test('run history keeps every date on one line at mobile width in both languages', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/es/chapter/M01');
+  await page.getByRole('button', { name: 'Marcar lección como completa' }).first().click();
+  await expect(page.getByRole('button', { name: 'Marcar lección como completa' })).toHaveCount(1);
+
+  await page.goto('/es/settings');
+  await page.getByRole('button', { name: 'Reiniciar el curso', exact: true }).click();
+  await page.getByRole('button', { name: 'Sí, reiniciar el curso', exact: true }).click();
+  await expect(page.getByText('Empezó la ejecución nueva RUN-0002.', { exact: true })).toBeVisible();
+
+  const headings = { es: 'Ejecuciones del curso', en: 'Course runs' } as const;
+  const archivedLines = {
+    es: /^RUN-0001 iniciada el \d{4}-\d{2}-\d{2}, archivada el \d{4}-\d{2}-\d{2}$/,
+    en: /^RUN-0001 started \d{4}-\d{2}-\d{2}, archived \d{4}-\d{2}-\d{2}$/,
+  } as const;
+  for (const lang of ['es', 'en'] as const) {
+    await page.goto(`/${lang}/dashboard`);
+    const history = page.locator('section', {
+      has: page.getByRole('heading', { name: headings[lang] }),
+    });
+    const lines = history.locator('.plain-list li');
+    await expect(lines).toHaveCount(2);
+    await expect(lines.filter({ hasText: 'RUN-0001' })).toHaveText(archivedLines[lang]);
+    await expect(lines.filter({ hasText: 'RUN-0002' })).toContainText(
+      lang === 'es' ? 'activa' : 'active',
+    );
+    await expect(history.locator('.archive-entry')).toHaveCount(1);
+
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(history).toBeVisible();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+        `${lang} page overflow at ${width} px`,
+      ).toBeLessThanOrEqual(1);
+      const dates = await dateLineCounts(history);
+      expect(dates, `${lang} dates at ${width} px`).toHaveLength(5);
+      expect(
+        dates.every((entry) => entry.lines === 1),
+        `${lang} split dates at ${width} px: ${JSON.stringify(dates)}`,
+      ).toBe(true);
+    }
+  }
 });
 
 test('the lesson preview uses a wide screen and stays inside a phone', async ({ page }) => {

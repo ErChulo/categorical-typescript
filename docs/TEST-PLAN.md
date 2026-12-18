@@ -53,7 +53,7 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs 47 Chromium tests. `npm run check:counts` lists the same tests with
+`npm run test:e2e` runs 48 Chromium tests. `npm run check:counts` lists the same tests with
 `playwright test --list --reporter=json` and fails when a documented Chromium total or per-spec
 count disagrees with the real test list; it needs no browser binary. `tests/e2e/responsive.spec.ts`
 holds the 15-size viewport matrix (twelve routes at each size, including the locked capstone
@@ -79,7 +79,7 @@ expand and restore, focus dialog with Escape, keyboard resize and the 288 px dis
 browser panel tests that used a forged M08 preview were removed because that preview must stay
 locked until M07 can be passed through a reviewed assessment.
 
-`tests/e2e/smoke.spec.ts` holds twenty-seven smoke tests: the dashboard and its seven routes,
+`tests/e2e/smoke.spec.ts` holds twenty-eight smoke tests: the dashboard and its seven routes,
 both module 01 lessons and the references of lesson 1.1, a failed exercise check, the documented
 answer, the language switch with a kept draft, an export/import round trip, forged imports
 rejected with the current record unchanged, locked preview routes and forged pass stamps
@@ -101,8 +101,11 @@ checks that focus moves to the confirm button, cancels and presses Escape while 
 focus returns to the trigger and the stored record stays unchanged, confirms, checks the result
 message, then checks the stored archive and the archived progress shown in the dashboard run
 history across a reload. The chapter reset test also checks the dependent scope text and that
-the result notice takes focus when the reset trigger is removed.
-CI installs the system libraries and runs all 47 Chromium tests. The `browser` job in
+the result notice takes focus when the reset trigger is removed. A separate mobile
+run-history check restarts the course after a completed lesson, then checks the run history at
+390 px and 320 px in English and Spanish: every date in the active-run summary, run lines and
+archive timestamp stays on one line and the page has no horizontal overflow.
+CI installs the system libraries and runs all 48 Chromium tests. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system
@@ -114,6 +117,7 @@ jobs with the 29 tests (browser job 51.4 seconds). Run 48816759783 passed after 
 predate the M09 test. On 2026-12-17 all 45 tests passed here (45 passed, 2.9m) with the
 shared reviewed-attempt form, the capstone attempt screen path and the populated-workbench spec;
 on 2026-12-18 all 47 tests passed here (47 passed, 2.7m), including the two new run lifecycle tests;
+on 2026-12-18 all 48 tests passed here (48 passed, 2.9m), including the mobile run-history date-line test;
 the shared reviewed-attempt jsdom tests are in
 `apps/web/src/pages/CapstonePage.test.tsx` (eleven tests) and
 `apps/web/src/pages/AssessmentPage.test.tsx` (three tests). The layout evidence is in

@@ -31,7 +31,8 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   trigger. `ensureCourseRun`, `restartCourseRun`, `resetChapterProgress` and
   `chapterResetScope` live in `@ct/course-core`; versions 1 to 5 migrate to schema 6. Core
   suites: 562. Web suites: 135. Chromium tests cover cancel, Escape, focus, result messages
-  and archived history for restart and chapter reset.
+  and archived history for restart and chapter reset, and a mobile check keeps every run-history
+  date on one line in both languages.
 - AMD-014, the pedagogical writing amendment, and gate G34. The editorial skill is installed at
   `skills/categorical-pedagogy/` (SKILL.md v1.0 and six references) and registered in `AGENTS.md`;
   the amendment, 15 G34 rows, 15 R-V requirements and the gap matrix name every obligation.
@@ -363,6 +364,12 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Fixed
 
+- Run history dates stay on one line at narrow widths. At mobile widths, the Spanish archived run
+  line broke `2026-12-18` across two lines and the active-run summary split its date at 320 px;
+  every run-history date and timestamp now sits in a no-wrap span. A Chromium test checks every
+  date in the run-history section at 390 px and 320 px in English and Spanish, and checks that
+  the page has no horizontal overflow. The suite now has 48 Chromium tests: 28 smoke, 17
+  responsive and 3 workbench.
 - Gate evidence caught up with the pin. G21.02 of `docs/ACCEPTANCE-GATES.md` cited
   `typescript: "5.9.3"` after the tree moved to 7.0.2. Neighbouring rows had the same drift:
   G21.07 said schema v2 (now v3), G21.08 said 11 features (now 12), G21.14 said a 420 kB offline

@@ -7,7 +7,7 @@ requirements are R-M01 to R-M08 in `docs/REQUIREMENTS.md`.
 Inspected on 2026-12-10 at commit `8fce8b4`.
 Updated 2026-12-18: the syntax highlighter, editor, draft store and populated-workbench Chromium
 tests now exist. `tests/e2e/workbench.spec.ts` has three tests for a populated predicate card at
-1440, 390 and 320 px widths; all 47 Chromium tests and 697 unit tests pass. The baseline rows
+1440, 390 and 320 px widths; all 48 Chromium tests and 697 unit tests pass. The baseline rows
 below stay as inspected on 2026-12-10 unless a later increment updated them.
 
 ## Summary

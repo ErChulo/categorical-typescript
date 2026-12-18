@@ -22,6 +22,15 @@ function shortStamp(at: string): string {
   return at.slice(0, 16).replace('T', ' ');
 }
 
+function shortDate(at: string): string {
+  return at.slice(0, 10);
+}
+
+/** Keep a run-history date or timestamp on one line when its text wraps. */
+function RunDate({ value }: { value: string }) {
+  return <span className="run-date">{value}</span>;
+}
+
 function ArchivedAttempts({ attempts }: { attempts: readonly Attempt[] }) {
   const { t } = useI18n();
   if (attempts.length === 0) {
@@ -37,7 +46,7 @@ function ArchivedAttempts({ attempts }: { attempts: readonly Attempt[] }) {
       <ul className="archive-attempts">
         {attempts.map((attempt) => (
           <li key={`${attempt.variant}-${attempt.at}`} className="small muted">
-            <span className="mono">{shortStamp(attempt.at)}</span>{' '}
+            <span className="mono run-date">{shortStamp(attempt.at)}</span>{' '}
             {t('assessment.attemptLine', {
               variant: attempt.variant,
               score: attempt.score,
@@ -64,9 +73,13 @@ function ArchivedModule({ id, progress }: { id: string; progress: ModuleProgress
       </p>
       <p className="archive-summary small muted">
         <span>
-          {progress.passedAt === null
-            ? t('dash.archiveNoPass')
-            : t('dash.archivePassed', { at: shortStamp(progress.passedAt) })}
+          {progress.passedAt === null ? (
+            t('dash.archiveNoPass')
+          ) : (
+            <>
+              {t('dash.archivePassedLabel')} <RunDate value={shortStamp(progress.passedAt)} />
+            </>
+          )}
         </span>
         <span>
           {progress.lessonsCompleted.length === 0
@@ -91,9 +104,13 @@ function ArchivedCapstone({ id, progress }: { id: string; progress: CapstoneProg
         {definition === undefined ? null : ` ${pick(definition.title)}`}
       </p>
       <p className="small muted archive-line">
-        {progress.passedAt === null
-          ? t('dash.archiveNoPass')
-          : t('dash.archivePassed', { at: shortStamp(progress.passedAt) })}
+        {progress.passedAt === null ? (
+          t('dash.archiveNoPass')
+        ) : (
+          <>
+            {t('dash.archivePassedLabel')} <RunDate value={shortStamp(progress.passedAt)} />
+          </>
+        )}
       </p>
       {progress.evidence.trim() !== '' && (
         <p className="small archive-evidence">
@@ -127,7 +144,9 @@ function ArchiveEntry({ entry, index }: { entry: ArchivedProgress; index: number
       <div className="archive-entry-head">
         <h4>{kindLabel}</h4>
         <p className="small muted archive-meta">
-          <span>{t('dash.archiveAt', { at: shortStamp(entry.at) })}</span>
+          <span>
+            {t('dash.archiveAtLabel')} <RunDate value={shortStamp(entry.at)} />
+          </span>
           <span>{subjectLabel}</span>
         </p>
       </div>
@@ -182,26 +201,30 @@ export function RunHistory({ record }: { record: ProgressRecord }) {
         <>
           {activeRun !== undefined && (
             <p className="small muted">
-              {t('dash.runActive', {
-                id: activeRun.id,
-                started: activeRun.startedAt.slice(0, 10),
-              })}
+              {t('dash.runActiveLead', { id: activeRun.id })}{' '}
+              <RunDate value={shortDate(activeRun.startedAt)} />.
             </p>
           )}
           <ul className="plain-list">
-            {runs.map((run) => (
-              <li key={run.id} className="small">
-                <span className="mono">{run.id}</span>{' '}
-                {run.id === record.activeRunId
-                  ? t('dash.runLineActive', { started: run.startedAt.slice(0, 10) })
-                  : run.archivedAt !== null
-                    ? t('dash.runLineArchived', {
-                        started: run.startedAt.slice(0, 10),
-                        archived: run.archivedAt.slice(0, 10),
-                      })
-                    : t('dash.runLineOpen', { started: run.startedAt.slice(0, 10) })}
-              </li>
-            ))}
+            {runs.map((run) => {
+              const started = shortDate(run.startedAt);
+              const archived = run.archivedAt === null ? null : shortDate(run.archivedAt);
+              return (
+                <li key={run.id} className="small">
+                  <span className="mono">{run.id}</span>{' '}
+                  {t('dash.runLineStarted')} <RunDate value={started} />
+                  {run.id === record.activeRunId ? (
+                    t('dash.runLineActiveSuffix')
+                  ) : archived !== null ? (
+                    <>
+                      {t('dash.runLineArchivedSuffix')} <RunDate value={archived} />
+                    </>
+                  ) : (
+                    t('dash.runLineOpenSuffix')
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </>
       )}
