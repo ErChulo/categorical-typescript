@@ -6,16 +6,27 @@
 import {
   MAX_RUNS,
   archiveRun,
+  makeRunAttemptId,
   nextCycleNumber,
   nextRunId,
   resetChapterCycle,
   startChapterCycle,
+  startAttempt,
   startRun,
+  submitAttempt as submitStoredAttempt,
   type ChapterCycle,
   type CourseRun,
   type RunAttempt,
+  type RunPurpose,
   type RunResult,
 } from './courseRun.ts';
+import {
+  selectAssignment,
+  toAssignmentSnapshot,
+  type AssessmentBlueprint,
+  type SelectableItem,
+  type SelectionFailure,
+} from './selector.ts';
 import {
   authoredLessons,
   chapterResetScope,
@@ -116,6 +127,42 @@ export interface ProgressRecord {
 export type ProgressUpdate =
   | { readonly ok: true; readonly record: ProgressRecord }
   | { readonly ok: false; readonly error: string };
+
+export type OpenRunAttemptErrorCode =
+  | SelectionFailure
+  | 'invalid-record'
+  | 'no-active-run'
+  | 'no-assessment'
+  | 'locked-module';
+
+export interface OpenRunAttemptRequest {
+  readonly assessmentId: string;
+  readonly purpose: RunPurpose;
+  readonly blueprint: AssessmentBlueprint;
+  readonly items: readonly SelectableItem[];
+  readonly bankVersion: number;
+  readonly mastery: readonly string[];
+  readonly at: string;
+  /** Practice only: draw a new set even when an open practice attempt exists. */
+  readonly fresh?: boolean;
+}
+
+export type OpenRunAttemptResult =
+  | {
+      readonly ok: true;
+      readonly record: ProgressRecord;
+      readonly attempt: RunAttempt;
+      /** True when the open attempt was restored unchanged instead of drawing a new set. */
+      readonly reused: boolean;
+    }
+  | {
+      readonly ok: false;
+      readonly error: string;
+      readonly code: OpenRunAttemptErrorCode;
+      readonly detail?: string;
+      readonly eligible?: number;
+      readonly missingObjectives?: readonly string[];
+    };
 
 export function createEmptyRecord(
   courseRevision: string,
@@ -544,6 +591,178 @@ export function addRunAttempt(
     updatedAt: now,
   };
   return validatedCandidate(candidate, context);
+}
+
+/**
+ * Open the selector assignment for one reviewed assessment or practice attempt
+ * (AMD-012 §2, §3, §5, §8; G32.01, G32.03, G32.08, G32.09, G32.10, G32.14).
+ *
+ * An open assessment attempt is restored unchanged, so a reload resumes the same items. A
+ * practice set is restored too unless `fresh` is true. A new attempt draws from the stored run
+ * seed, the open chapter cycle, the next attempt id, the mastery snapshot, the seen items and
+ * the submitted items. The drawn snapshot is stored before the attempt is shown. If the bank
+ * cannot meet the blueprint, nothing is written and the exact failure is returned.
+ */
+export function openRunAttempt(
+  record: ProgressRecord,
+  request: OpenRunAttemptRequest,
+  context: ProgressImportContext,
+): OpenRunAttemptResult {
+  const checked = validateImportedProgress(record, context);
+  if (!checked.ok) {
+    return {
+      ok: false,
+      code: 'invalid-record',
+      error: progressMutationError(checked.error),
+      detail: checked.error,
+    };
+  }
+  const current = checked.record;
+  const run = current.runs.find((item) => item.id === current.activeRunId);
+  if (run === undefined || run.archivedAt !== null) {
+    return { ok: false, code: 'no-active-run', error: 'An assignment needs an active course run.' };
+  }
+  const module = context.modules.find((item) => item.id === request.assessmentId);
+  if (module === undefined) {
+    return {
+      ok: false,
+      code: 'no-assessment',
+      error: `Module ${request.assessmentId} is not in the curriculum.`,
+    };
+  }
+  if (deriveModuleStatus(current, module, context.modules) === 'LOCKED') {
+    return {
+      ok: false,
+      code: 'locked-module',
+      error: `Module ${request.assessmentId} is locked.`,
+    };
+  }
+  const assessment = context.assessments.find(
+    (item) => item.moduleId === request.assessmentId && item.status === 'reviewed',
+  );
+  if (assessment === undefined) {
+    return {
+      ok: false,
+      code: 'no-assessment',
+      error: `Module ${request.assessmentId} has no reviewed assessment.`,
+    };
+  }
+
+  let base = current;
+  let cycle = [...current.chapterCycles]
+    .reverse()
+    .find((item) => item.chapterId === request.assessmentId && item.resetAt === null);
+  if (cycle === undefined) {
+    const startedCycle = startChapterCycle({
+      chapterId: request.assessmentId,
+      cycle: nextCycleNumber(current.chapterCycles, request.assessmentId),
+      at: request.at,
+    });
+    if (!startedCycle.ok) {
+      return { ok: false, code: 'invalid-record', error: startedCycle.error };
+    }
+    const withCycle = addChapterCycle(current, startedCycle.value, request.at, context);
+    if (!withCycle.ok) {
+      return { ok: false, code: 'invalid-record', error: withCycle.error };
+    }
+    base = withCycle.record;
+    cycle = startedCycle.value;
+  }
+
+  const matching = base.runAttempts.filter(
+    (item) =>
+      item.runId === run.id &&
+      item.cycleId === cycle.id &&
+      item.assessmentId === request.assessmentId &&
+      item.purpose === request.purpose &&
+      item.assignment.blueprintId === request.blueprint.id,
+  );
+  const open = [...matching].reverse().find((item) => item.submittedAt === null);
+  if (open !== undefined && !(request.purpose === 'practice' && request.fresh === true)) {
+    return { ok: true, record: base, attempt: open, reused: true };
+  }
+
+  const attemptNumber = matching.reduce((highest, item) => Math.max(highest, item.attemptNumber), 0) + 1;
+  const attemptId = makeRunAttemptId(
+    request.assessmentId,
+    cycle.cycle,
+    request.purpose,
+    attemptNumber,
+  );
+  const exposure = current.runAttempts.flatMap((item) => item.assignment.itemIds);
+  const attempted = current.runAttempts
+    .filter((item) => item.submittedAt !== null)
+    .flatMap((item) => item.assignment.itemIds);
+  const selection = selectAssignment({
+    items: request.items,
+    runSeed: run.seed,
+    chapterId: request.assessmentId,
+    cycleId: cycle.id,
+    attemptId,
+    purpose: request.purpose,
+    blueprint: request.blueprint,
+    mastery: request.mastery,
+    exposure,
+    attempted,
+    bankVersion: request.bankVersion,
+  });
+  if (!selection.ok) {
+    return {
+      ok: false,
+      code: selection.code,
+      error: selection.detail,
+      detail: selection.detail,
+      eligible: selection.eligible,
+      missingObjectives: selection.missingObjectives,
+    };
+  }
+  const started = startAttempt({
+    id: attemptId,
+    run,
+    cycle,
+    assessmentId: request.assessmentId,
+    purpose: request.purpose,
+    attemptNumber,
+    assignment: toAssignmentSnapshot(selection.selection, request.at),
+    at: request.at,
+  });
+  if (!started.ok) {
+    return { ok: false, code: 'invalid-record', error: started.error };
+  }
+  const added = addRunAttempt(base, started.value, request.at, context);
+  if (!added.ok) {
+    return { ok: false, code: 'invalid-record', error: added.error };
+  }
+  return { ok: true, record: added.record, attempt: started.value, reused: false };
+}
+
+/**
+ * Close one open run attempt when its graded submission is stored. The first submission time is
+ * kept. This is idempotent for an already closed attempt. A pending reviewed pass is allowed
+ * because module-pass reconciliation may happen in the next step.
+ */
+export function closeRunAttempt(
+  record: ProgressRecord,
+  attemptId: string,
+  at: string,
+  context: ProgressImportContext,
+): ProgressUpdate {
+  const checked = validateImportedProgress(record, context, { allowPendingPass: true });
+  if (!checked.ok) return { ok: false, error: progressMutationError(checked.error) };
+  const current = checked.record;
+  const existing = current.runAttempts.find((item) => item.id === attemptId);
+  if (existing === undefined) {
+    return { ok: false, error: `Attempt ${attemptId} is not stored.` };
+  }
+  if (existing.submittedAt !== null) return { ok: true, record: current };
+  const candidate: ProgressRecord = {
+    ...current,
+    runAttempts: current.runAttempts.map((item) =>
+      item.id === attemptId ? submitStoredAttempt(item, at) : item,
+    ),
+    updatedAt: at,
+  };
+  return sizedCandidate(candidate, context);
 }
 
 /** Replace one stored run, for example to archive it. */

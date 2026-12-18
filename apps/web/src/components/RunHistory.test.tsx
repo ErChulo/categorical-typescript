@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   COURSE_MODULES,
@@ -15,6 +16,11 @@ import {
 } from '@ct/course-core';
 import { I18nProvider } from '../i18n/index.tsx';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
+import {
+  formatLocalDate,
+  formatLocalDateTime,
+  formatLocalTimeZone,
+} from '../format/date.ts';
 import { RunHistory } from './RunHistory.tsx';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -34,9 +40,11 @@ let root: Root;
 function renderHistory(record: ProgressRecord, lang: 'en' | 'es' = 'en'): void {
   act(() => {
     root.render(
-      <I18nProvider lang={lang}>
-        <RunHistory record={record} />
-      </I18nProvider>,
+      <MemoryRouter>
+        <I18nProvider lang={lang}>
+          <RunHistory record={record} />
+        </I18nProvider>
+      </MemoryRouter>,
     );
   });
 }
@@ -110,6 +118,16 @@ describe('run history archived progress', () => {
     expect(entries[1]?.textContent).toContain('Chapter: M01');
     expect(entries[1]?.textContent).toContain('M01');
     expect(entries[1]?.textContent).toContain('Lessons complete: M01.L1');
+
+    const runLine = container.querySelector('#run-RUN-0001');
+    expect(runLine?.textContent).toContain(
+      `started ${formatLocalDate(T1, 'en')}, archived ${formatLocalDate(T5, 'en')}`,
+    );
+    expect(entries[0]?.querySelector('a.archive-link')?.getAttribute('href')).toBe('#run-RUN-0001');
+    expect(entries[0]?.querySelector('a.archive-link')?.textContent).toBe('RUN-0001');
+    expect(entries[0]?.textContent).toContain(formatLocalDateTime(T5, 'en'));
+    const zone = formatLocalTimeZone(new Date().toISOString(), 'en');
+    expect(container.querySelector('.run-zone-note')?.textContent).toContain(`(${zone})`);
   });
 
   it('links archived entries by their explicit chapter and run ids, not timestamps', () => {
@@ -193,6 +211,36 @@ describe('run history archived progress', () => {
     expect(entries[0]?.textContent).not.toContain('Run RUN-0002');
     expect(entries[1]?.textContent).toContain('Chapter: M01');
     expect(entries[1]?.textContent).not.toContain('Chapter: M02');
+    const chapterLink = entries[1]?.querySelector('a.archive-link');
+    expect(chapterLink?.getAttribute('href')).toBe('/en/chapter/M01');
+    expect(chapterLink?.textContent).toBe('M01');
+    expect(container.querySelectorAll('#run-RUN-0001')).toHaveLength(1);
+    expect(entries[0]?.textContent).toContain(formatLocalDateTime(T3, 'en'));
+  });
+
+  it('explains an earlier restart that had no module or capstone progress to archive', () => {
+    const empty = createEmptyRecord(COURSE_REVISION, T0, 'en', 'light');
+    const started = ensureCourseRun(empty, { seed: SEED_A, at: T1 }, PROGRESS_VALIDATION_CONTEXT);
+    if (!started.ok) throw new Error(started.error);
+    const restarted = restartCourseRun(
+      started.record,
+      { seed: SEED_B, at: T2 },
+      PROGRESS_VALIDATION_CONTEXT,
+    );
+    if (!restarted.ok) throw new Error(restarted.error);
+    expect(restarted.record.runs).toHaveLength(2);
+    expect(restarted.record.archived).toHaveLength(0);
+
+    renderHistory(restarted.record);
+    expect(container.textContent).toContain(
+      'There is no archived progress because the earlier restart had no module or capstone results to save.',
+    );
+    expect(container.textContent).not.toContain('No archived progress yet.');
+
+    renderHistory(restarted.record, 'es');
+    expect(container.textContent).toContain(
+      'No hay progreso archivado porque el reinicio anterior no tenía resultados de módulos ni proyectos finales que guardar.',
+    );
   });
 
   it('shows archived capstone evidence and attempt results in Spanish', () => {
@@ -237,7 +285,16 @@ describe('run history archived progress', () => {
     );
     expect(container.textContent).toContain('Proyectos finales');
     expect(container.textContent).not.toContain('Módulos');
-    expect(container.textContent).toContain('Aprobado el 2026-01-01 00:03');
+    expect(container.textContent).toContain(
+      `Aprobado el ${formatLocalDateTime(T3, 'es')}`,
+    );
+    expect(container.textContent).toContain(formatLocalDateTime(T2, 'es'));
+    expect(container.querySelector('.run-zone-note')?.textContent).toMatch(
+      /zona horaria de este dispositivo \(.+\)/,
+    );
+    const chapterLink = container.querySelector('.archive-entry a.archive-link');
+    expect(chapterLink?.getAttribute('href')).toBe('/es/chapter/M13');
+    expect(chapterLink?.textContent).toBe('M13');
     expect(container.textContent).toContain('Evidencia: Aceptado según los criterios.');
     expect(container.textContent).toContain('1 intento');
     expect(container.textContent).toContain('Variante 1: 100 de 100');

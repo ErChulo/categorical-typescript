@@ -57,7 +57,13 @@ export const es: Dictionary = {
   'dash.archiveChapterReset': 'Reinicio de capítulo',
   'dash.archiveCourseRestart': 'Reinicio del curso',
   'dash.archiveRun': 'Ejecución {run}',
+  'dash.archiveRunPrefix': 'Ejecución',
   'dash.archiveChapter': 'Capítulo: {chapter}',
+  'dash.archiveChapterPrefix': 'Capítulo:',
+  'dash.runTimeZone':
+    'Las fechas y horas de este historial usan la zona horaria de este dispositivo ({zone}).',
+  'dash.archiveNoneAfterRestart':
+    'No hay progreso archivado porque el reinicio anterior no tenía resultados de módulos ni proyectos finales que guardar. Aparece una entrada de archivo cuando un reinicio o un reinicio de capítulo guarda resultados de módulos o proyectos finales.',
   'dash.archiveModules': 'Módulos',
   'dash.archiveCapstones': 'Proyectos finales',
   'dash.archiveEmpty': 'No se guardó progreso de módulos ni proyectos finales en esta entrada.',
@@ -201,7 +207,9 @@ export const es: Dictionary = {
   'chapter.resetBody':
     'Empieza un nuevo ciclo de estudio de {module}. Las lecciones, los intentos y la aprobación actuales de este capítulo se archivan y se borran.',
   'chapter.resetConfirm': '¿Reiniciar {module} y empezar un ciclo nuevo?',
-  'chapter.resetScope': 'Esto también borra el progreso actual de: {list}.',
+  'chapter.resetScope': 'Esto también borra el progreso actual de {count} capítulos o proyectos finales dependientes:',
+  'chapter.resetScopeOne': 'Esto también borra el progreso actual de 1 capítulo o proyecto final dependiente:',
+  'chapter.resetScopeShow': 'Ver elementos afectados ({count})',
   'chapter.resetScopeNone': 'Ningún otro módulo o proyecto final depende de este capítulo.',
   'chapter.resetAction': 'Reiniciar capítulo',
   'chapter.resetYes': 'Sí, reiniciar capítulo',
@@ -398,6 +406,33 @@ export const es: Dictionary = {
   'assessment.entry.count': 'Intentos hasta ahora: {count}.',
   'assessment.entry.passed': 'Un intento aprobó.',
   'assessment.entry.action': 'Abrir la evaluación',
+  'assessment.assignmentNote':
+    'Asignación: {count} ítems verificados seleccionados con la semilla de la ejecución: {items}.',
+  'assessment.assignmentFailed': 'No se pudo sortear la asignación del intento.',
+  'assessment.assignment.missingObjectives': 'Objetivos sin cubrir: {objectives}.',
+  'assessment.assignment.eligible': 'Ítems elegibles: {eligible}.',
+  'assessment.assignment.insufficientBank':
+    'El banco verificado no tiene suficientes ítems elegibles para este intento.',
+  'assessment.assignment.blueprintUnmet':
+    'El banco verificado no tiene un ítem elegible para cada objetivo.',
+  'assessment.assignment.invalidSeed': 'La ejecución activa no tiene una semilla válida.',
+  'assessment.assignment.invalidBlueprint': 'El plano revisado no es válido.',
+  'assessment.assignment.invalidBank':
+    'Los datos del banco verificado no son válidos para este intento.',
+  'assessment.assignment.noActiveRun': 'Una asignación necesita una ejecución del curso activa.',
+  'assessment.assignment.noAssessment': 'Este módulo no tiene una evaluación revisada.',
+  'assessment.assignment.lockedModule': 'Este módulo está bloqueado. Aprueba primero el prerrequisito.',
+  'assessment.assignment.invalidRecord':
+    'El registro de progreso guardado no pasó la validación.',
+  'assessment.assignment.unknown': 'No se pudo sortear la asignación.',
+  'assessment.practiceTitle': 'Práctica adicional',
+  'assessment.practiceLead':
+    'Las series de práctica se enfocan en conceptos donde una parte anterior no obtuvo todos los puntos. La práctica no cambia las notas ni abre módulos.',
+  'assessment.practiceAction': 'Sortear serie de práctica',
+  'assessment.practiceNew': 'Sortear otra serie de práctica',
+  'assessment.practiceFailed': 'No se pudo sortear la serie de práctica.',
+  'assessment.practiceSetNote':
+    'Serie de práctica de {count} ítems verificados. Las respuestas no se guardan ni cambian tus notas.',
 
   'excel.title': 'Traducción a Excel',
   'excel.lead':
@@ -506,6 +541,19 @@ export const es: Dictionary = {
   'settings.restarted': 'Empezó la ejecución nueva {run}.',
   'settings.imported': 'Progreso importado.',
   'settings.exported': 'Archivo de progreso descargado.',
+  'recovery.title': 'El progreso guardado necesita atención',
+  'recovery.body':
+    'El registro de progreso guardado no pasó la validación. Sigue en este navegador y no se sobrescribió. Descarga primero la copia rechazada y luego empieza de nuevo. Más tarde puedes importar un archivo de exportación válido desde Ajustes.',
+  'recovery.detailLabel': 'Detalle de validación',
+  'recovery.download': 'Descargar copia rechazada',
+  'recovery.downloaded':
+    'Copia rechazada descargada. Puedes empezar de nuevo ahora o descargarla otra vez.',
+  'recovery.startFresh': 'Empezar con progreso nuevo',
+  'recovery.confirmBody':
+    'Esto borra la copia rechazada de este navegador y empieza una ejecución nueva. Las copias descargadas siguen en tu dispositivo.',
+  'recovery.confirm': 'Sí, empezar con progreso nuevo',
+  'recovery.cancel': 'Cancelar',
+  'recovery.working': 'Empezando con progreso nuevo…',
   'settings.storageIndexedDb': 'El progreso se guarda en este navegador (IndexedDB).',
   'settings.storageLocal':
     'IndexedDB no está disponible. El progreso se guarda en el almacenamiento local de este navegador.',
@@ -513,6 +561,7 @@ export const es: Dictionary = {
     'Este navegador rechazó el almacenamiento. El progreso vive solo en memoria. Exporta antes de cerrar la página.',
   'settings.revision': 'Revisión del curso',
   'settings.schema': 'Esquema de progreso',
+  'settings.lastUpdate': 'Última actualización',
 
   'version.section': 'Versiones',
   'version.lead':

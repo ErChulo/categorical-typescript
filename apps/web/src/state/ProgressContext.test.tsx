@@ -322,4 +322,132 @@ describe('ProgressProvider entry points', () => {
     });
     expect(latest?.record).toBe(before);
   });
+
+  it('opens selector assessments and practice sets through the provider', async () => {
+    await renderProvider();
+    const api = latest;
+    if (api === null) throw new Error('missing ProgressProvider API.');
+
+    let opened: unknown;
+    await act(async () => {
+      opened = api.openAssignment('M13', 'assessment');
+    });
+    const first = opened as {
+      ok: true;
+      reused: boolean;
+      attempt: { id: string; assignment: { itemIds: readonly string[]; blueprintId: string } };
+    };
+    expect(first).toMatchObject({
+      ok: true,
+      reused: false,
+      attempt: {
+        id: 'ATT-M13-001-01',
+        assignment: { blueprintId: 'M13-PILOT', blueprintVersion: 1 },
+      },
+    });
+    expect(first.attempt.assignment.itemIds).toHaveLength(6);
+    expect(latest?.record.runAttempts).toHaveLength(1);
+    expect(latest?.record.chapterCycles).toEqual([
+      expect.objectContaining({ id: 'CYC-M13-001', chapterId: 'M13', cycle: 1, resetAt: null }),
+    ]);
+
+    let reused: unknown;
+    await act(async () => {
+      reused = api.openAssignment('M13', 'assessment');
+    });
+    expect(reused).toMatchObject({ ok: true, reused: true, attempt: { id: first.attempt.id } });
+    expect(latest?.record.runAttempts).toHaveLength(1);
+
+    let practice: unknown;
+    await act(async () => {
+      practice = api.openAssignment('M13', 'practice', { fresh: true });
+    });
+    expect(practice).toMatchObject({
+      ok: true,
+      reused: false,
+      attempt: {
+        id: 'ATT-M13-001-P01',
+        purpose: 'practice',
+        assignment: { blueprintId: 'M13-PILOT-practice', blueprintVersion: 1 },
+      },
+    });
+    const practiceAttempt = (practice as { attempt: { assignment: { itemIds: readonly string[] } } })
+      .attempt;
+    expect(practiceAttempt.assignment.itemIds).toHaveLength(3);
+    expect(latest?.record.modules['M13']?.attempts ?? []).toHaveLength(0);
+    expect(latest?.record.modules['M13']?.passedAt ?? null).toBeNull();
+    expect(latest?.record.runAttempts).toHaveLength(2);
+
+    let practiceAgain: unknown;
+    await act(async () => {
+      practiceAgain = api.openAssignment('M13', 'practice', { fresh: true });
+    });
+    expect(practiceAgain).toMatchObject({ ok: true, attempt: { id: 'ATT-M13-001-P02' } });
+    expect(latest?.record.runAttempts).toHaveLength(3);
+
+    let locked: unknown;
+    await act(async () => {
+      locked = api.openAssignment('M14', 'assessment');
+    });
+    expect(locked).toMatchObject({ ok: false, code: 'locked-module' });
+    let unknownModule: unknown;
+    await act(async () => {
+      unknownModule = api.openAssignment('M99', 'assessment');
+    });
+    expect(unknownModule).toMatchObject({ ok: false, code: 'no-assessment' });
+  });
+
+  it('records a passing reviewed attempt and closes its open selector attempt', async () => {
+    await renderProvider();
+    const api = latest;
+    if (api === null) throw new Error('missing ProgressProvider API.');
+    const assessment = PROGRESS_VALIDATION_CONTEXT.assessments.find(
+      (item) => item.moduleId === 'M13',
+    );
+    if (assessment === undefined) throw new Error('missing M13 assessment.');
+    const answers = Object.fromEntries(
+      assessment.parts.flatMap((part) =>
+        part.checks.map((check) => [check.id, check.answers[0] ?? '']),
+      ),
+    );
+
+    await act(async () => {
+      api.markLesson('M13', 'M13.L1');
+    });
+    await act(async () => {
+      api.markLesson('M13', 'M13.L2');
+    });
+    let opened: unknown;
+    await act(async () => {
+      opened = api.openAssignment('M13', 'assessment');
+    });
+    const openedAttempt = opened as { ok: true; attempt: { id: string } };
+    expect(openedAttempt).toMatchObject({ ok: true, attempt: { id: 'ATT-M13-001-01' } });
+
+    let outcome: unknown;
+    await act(async () => {
+      outcome = api.submitAttempt(
+        'M13',
+        {
+          assessmentId: 'M13',
+          at: new Date().toISOString(),
+          variant: 1,
+          hintsUsed: 0,
+          scores: M13_PARTS.map((part) => ({
+            part,
+            points: 20,
+            evidence: 'Reviewed evidence.',
+          })),
+          criticalErrors: [],
+        },
+        answers,
+      );
+    });
+    expect(outcome).toMatchObject({ ok: true, attempt: { passed: true } });
+    expect(latest?.record.modules['M13']?.passedAt ?? null).not.toBeNull();
+    const runAttempts = latest?.record.runAttempts ?? [];
+    expect(runAttempts).toHaveLength(1);
+    expect(runAttempts[0]).toMatchObject({ id: 'ATT-M13-001-01', purpose: 'assessment' });
+    expect(runAttempts[0]?.submittedAt ?? null).not.toBeNull();
+  });
 });

@@ -64,7 +64,7 @@ describe('buildSourceUpdateReport', () => {
     expect(report.markdown).toContain('no corpus to compare');
   });
 
-  it('finds a TypeScript record by title or publisher', () => {
+  it('finds TypeScript records by id prefix, title, publisher or version', () => {
     const report = buildSourceUpdateReport({
       ...input,
       sources: [
@@ -76,10 +76,36 @@ describe('buildSourceUpdateReport', () => {
           version: '7.1',
           concepts: ['typescript'],
         },
+        {
+          id: 'SRC-TS-STRICT',
+          title: 'strict',
+          publisher: 'Microsoft',
+          version: 'TypeScript 7.0.2 documentation',
+          concepts: ['strict'],
+        },
+        {
+          id: 'SRC-TS-FUNCTIONS',
+          title: 'Handbook',
+          publisher: 'Other',
+          version: 'Edition 1',
+          concepts: ['functions'],
+        },
+        {
+          id: 'SRC-NODE-TEST',
+          title: 'Test runner',
+          publisher: 'OpenJS Foundation',
+          version: 'Node.js v26.15.0 documentation',
+          concepts: ['test-runner'],
+        },
       ],
     });
     expect(report.needsCorpusRecord).toBe(false);
-    expect(report.typescriptSources).toEqual(['SRC-TS-NOTES']);
+    expect(report.typescriptSources).toEqual([
+      'SRC-TS-NOTES',
+      'SRC-TS-STRICT',
+      'SRC-TS-FUNCTIONS',
+    ]);
+    expect(report.markdown).toContain('The manifest names 3: SRC-TS-NOTES, SRC-TS-STRICT, SRC-TS-FUNCTIONS.');
   });
 
   it('carries every step, each unticked', () => {

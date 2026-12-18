@@ -787,6 +787,21 @@ describe('progress import validation', () => {
         ],
       }).join(' '),
     ).toContain('assignment blueprint does not match M01');
+    const practice = {
+      ...attempt,
+      id: 'ATT-M01-001-P01',
+      purpose: 'practice' as const,
+      assignment: { ...attempt.assignment, blueprintId: `${M01.blueprint.id}-practice` },
+    };
+    expect(problems({ ...base, runAttempts: [...base.runAttempts, practice] })).toEqual([]);
+    expect(
+      problems({
+        ...base,
+        runAttempts: [
+          { ...practice, assignment: { ...practice.assignment, blueprintId: M01.blueprint.id } },
+        ],
+      }).join(' '),
+    ).toContain('assignment blueprint does not match M01');
     expect(
       problems({
         ...base,

@@ -97,7 +97,7 @@ test list. Do not edit the block by hand.
 | Reviewed assessments | 2 (M13, M14) |
 | Rubric criteria in the M13 and M14 assessments | 40 (4 per part, 5 points each) |
 | Exact-answer checks in the M13 and M14 assessments | 20 (2 per part) |
-| Chromium browser tests | 48 |
+| Chromium browser tests | 54 |
 
 The twelve items come from the M13 and M14 practice questions and carry bilingual prompts, hints,
 reference solutions, rubrics, fixture identifiers and `EX-003` provenance. M13 and M14 are the
@@ -125,19 +125,31 @@ state when no written module remains. The M14 browser flow passes M13 first. The
 twelve items are not a pass on G29.01 or G29.05: the bank still has no mechanics items and no L1,
 L4, L5 or L6 items. No human reviewer or Spanish certification is claimed.
 
-The Chromium browser suite has 48 tests: 28 smoke tests in `tests/e2e/smoke.spec.ts`, 17
-responsive tests in `tests/e2e/responsive.spec.ts`, and 3 populated-workbench tests in
-`tests/e2e/workbench.spec.ts`. The smoke file includes two run lifecycle tests: Settings restart
-and chapter reset each check cancel, Escape, focus, the result message, the stored archive fields
-and the archived progress shown in the dashboard run history after reload. The chapter reset
-test also checks the dependent scope and focus on the result notice. A mobile run-history
-test checks that every date in the active-run summary, run lines and archive timestamp stays on
-one line at 390 px and 320 px in English and Spanish, with no page overflow. The workbench spec covers a populated predicate card at 1440,
-390 and 320 px widths, with long identifiers at all three widths and touch taps, 44 px controls
-and alert wrapping at 390 and 320 px.
+The Chromium browser suite has 54 tests: 29 smoke tests in `tests/e2e/smoke.spec.ts`, 17
+tests in `tests/e2e/responsive.spec.ts`, 3 tests in `tests/e2e/workbench.spec.ts`, 2 tests in
+`tests/e2e/a11y.spec.ts` and 3 tests in `tests/e2e/text-fit.spec.ts`. The smoke file includes two
+run lifecycle tests: Settings restart and chapter reset each check cancel, Escape, focus, the
+result message, the stored archive fields and the archived progress shown in the dashboard run
+history after reload. The chapter reset test also checks the dependent scope count, its
+collapsible list and focus on the result notice. A mobile run-history test checks that every date
+in the active-run summary, run lines and archive timestamp stays on one line at 390 px and
+320 px in English and Spanish, with no page overflow; run-history unit tests cover local time
+with a zone label, linked chapter ids and run anchors, compact reset scope and the empty-restart
+explanation. A smoke test covers the stored M13 selector assignment, its restore on reload and
+two non-graded practice sets. The accessibility spec checks WCAG AA text contrast in both themes
+and languages, landmarks, names, headings, ids, skip links and 24 px mobile controls. The
+text-fit spec checks visible text and controls at 320 px and 390 px in both languages on twelve
+routes, plus the M13 practice set and run history. The workbench spec covers a populated
+predicate card at 1440, 390 and 320 px widths, with long identifiers at all three widths and
+touch taps, 44 px controls and alert wrapping at 390 and 320 px.
 All 45 passed locally on 2026-12-17 (45 passed, 2.9m) in Chromium with temporary browser
 libraries and fonts; all 47 passed locally on 2026-12-18 (47 passed, 2.7m), including the two run lifecycle tests;
-all 48 passed locally on 2026-12-18 (48 passed, 2.9m), including the mobile run-history date-line test.
+the earlier 48-test suite passed locally on 2026-12-18 (48 passed, 2.9m), including the mobile
+run-history date-line test. The final 54-test Chromium suite passed locally on 2026-12-18
+(54 passed, 4.4m). The separate Firefox project in `playwright.cross-browser.config.ts` also
+passed all 54 tests in this VM (54 passed, 8.1m) with temporary libraries/fonts and
+`MOZ_DISABLE_CONTENT_SANDBOX=1`; `docs/CROSS-BROWSER.md` records the environment, results and
+the WebKit blocker in this VM.
 
 ## Capstone workspace
 
@@ -174,7 +186,7 @@ criterion credit before an attempt is stored. `CapstonePage` shows that form and
 a reviewed `CapstoneAssessmentDefinition` exists; the shipped registry is empty, so a submit
 attempt in the open workspace is refused with `Capstone C01 has no reviewed capstone assessment.`
 and no attempt or pass is written. Eleven jsdom tests in `CapstonePage.test.tsx` (test-only
-reviewed C01) and three in `AssessmentPage.test.tsx` (real M13) cover the shared reviewed path;
+reviewed C01) and five in `AssessmentPage.test.tsx` (real M13) cover the shared reviewed path;
 forged capstone passes fail storage and import validation. Course completion remains unreachable
 (OI-041). The Chromium suite adds three capstone tests for locked and open access, draft
 persistence across reload, refused submission, forged storage and import rejection, and an open
@@ -189,7 +201,7 @@ D01 workspace on a 390 px viewport whose submission is refused; the C01 flow sta
 | Source records, publishers, licences, snapshots, page counts | `sources/manifest.json` and `sources/snapshots/` |
 | Inventory rows, kinds and review states | `docs/editorial-inventory.json` |
 | Reviewed and planned concepts | `apps/web/src/content/concepts.json` |
-| Chromium browser tests | `tests/e2e/responsive.spec.ts`, `tests/e2e/smoke.spec.ts` and `tests/e2e/workbench.spec.ts` |
+| Chromium browser tests | `tests/e2e/a11y.spec.ts`, `tests/e2e/responsive.spec.ts`, `tests/e2e/smoke.spec.ts`, `tests/e2e/text-fit.spec.ts` and `tests/e2e/workbench.spec.ts` |
 
 ## Limits
 

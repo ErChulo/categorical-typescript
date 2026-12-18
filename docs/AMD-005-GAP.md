@@ -7,7 +7,7 @@ requirements are R-M01 to R-M08 in `docs/REQUIREMENTS.md`.
 Inspected on 2026-12-10 at commit `8fce8b4`.
 Updated 2026-12-18: the syntax highlighter, editor, draft store and populated-workbench Chromium
 tests now exist. `tests/e2e/workbench.spec.ts` has three tests for a populated predicate card at
-1440, 390 and 320 px widths; all 48 Chromium tests and 697 unit tests pass. The baseline rows
+1440, 390 and 320 px widths; all 54 Chromium tests and 708 unit tests pass. The baseline rows
 below stay as inspected on 2026-12-10 unless a later increment updated them.
 
 ## Summary
@@ -49,7 +49,7 @@ with `json` or `jsonc`; everything else is `text`.
 | G25.05 | Both languages exist for every UI string | Labels for the editor and its feedback in both dictionaries, and a test that keywords are never translated | Phase 3 |
 | G25.06 | The copy button copies `step.text` with no transformation | A test that a copy and an export carry the exact bytes, including trailing spaces and blank lines | Phase 3 |
 | G25.07 | The offline build runs today and inlines every asset | An offline test with the network off, and with Workers and WebAssembly disabled, over a page with highlighting and the editor | Needs Playwright (OI-031) and a bundle measurement (OI-030) |
-| G25.08 | Unit tests: 697 (562 core, 135 web); editor has four jsdom tests and draft store three; `tests/e2e/workbench.spec.ts` has three Chromium tests for a populated predicate card | Diagram-model regression tests and a dedicated grading browser test | Add diagram-workbench coverage and grading browser tests |
+| G25.08 | Unit tests: 708 (566 core, 142 web); editor has six jsdom tests and draft store three; `tests/e2e/workbench.spec.ts` has three Chromium tests for a populated predicate card | Diagram-model regression tests and a dedicated grading browser test | Add diagram-workbench coverage and grading browser tests |
 
 ## JSONC cases to test (D02)
 

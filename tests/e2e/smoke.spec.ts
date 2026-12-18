@@ -1,4 +1,4 @@
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import type { ModuleProgress, ProgressRecord } from '@ct/course-core';
 import { seedPreviewProgress } from './preview.ts';
@@ -300,10 +300,33 @@ test('hand-edited storage cannot unlock M14 or reveal reference answers', async 
   }, '2026-12-16T00:00:00.000Z');
 
   await page.goto('/en/assessment/M14');
+  await expect(page.getByRole('heading', { name: 'Stored progress needs attention' })).toBeVisible();
+  await expect(page.getByRole('alert')).toContainText('Validation detail:');
+  await expect(page.getByRole('button', { name: 'Submit attempt' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
+  const rawBefore = await page.evaluate(() => localStorage.getItem('ct.progress.v1'));
+  expect(rawBefore).toContain('"passedAt"');
+
+  // The rejected copy stays intact until the learner downloads it and confirms a fresh start.
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download rejected copy' }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/^categorical-typescript-rejected-progress-.*\.txt$/);
+  const rejectedPath = await download.path();
+  if (rejectedPath === null) throw new Error('rejected progress download has no path');
+  expect(await readFile(rejectedPath, 'utf8')).toContain('M14');
+  await expect(page.getByRole('status')).toContainText('Rejected copy downloaded');
+  expect(await page.evaluate(() => localStorage.getItem('ct.progress.v1'))).toBe(rawBefore);
+
+  await page.getByRole('button', { name: 'Start fresh progress' }).click();
+  await page.getByRole('button', { name: 'Yes, start fresh progress' }).click();
+  await expect.poll(async () => (await readStoredProgress(page)) !== null).toBe(true);
+  await expect(page.getByRole('heading', { name: 'Stored progress needs attention' })).toHaveCount(0);
+
+  await page.goto('/en/assessment/M14');
   await expect(page.getByText('This module is locked. Pass M13 first.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Submit attempt' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
-  await expect(page.getByText(/Stored progress was discarded/)).toBeVisible();
 
   await page.goto('/en/preview/M14.L2');
   await expect(
@@ -610,6 +633,71 @@ test('the fresh M13 assessment hides reference answers until all three attempts 
   await expect
     .poll(async () => (await readStoredModule(page, 'M13'))?.attempts.length ?? 0)
     .toBe(3);
+});
+
+test('the M13 assessment stores its selector assignment, restores it and draws non-graded practice sets', async ({
+  page,
+}) => {
+  await page.goto('/en/assessment/M13');
+  await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
+  const assignmentNote = page.getByText(/Assignment: 6 verified items selected from the run seed:/);
+  await expect(assignmentNote).toBeVisible();
+  const storedAttempts = async () => {
+    const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+    return (stored.runAttempts ?? []).map((attempt) => ({
+      id: attempt.id,
+      purpose: attempt.purpose,
+      submittedAt: attempt.submittedAt,
+      blueprintId: attempt.assignment.blueprintId,
+      count: attempt.assignment.itemIds.length,
+    }));
+  };
+  await expect.poll(storedAttempts).toEqual([
+    {
+      id: 'ATT-M13-001-01',
+      purpose: 'assessment',
+      submittedAt: null,
+      blueprintId: 'M13-PILOT',
+      count: 6,
+    },
+  ]);
+
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
+  await expect(assignmentNote).toBeVisible();
+  await expect.poll(async () => (await storedAttempts()).length).toBe(1);
+
+  await page.getByRole('button', { name: 'Draw practice set' }).click();
+  await expect(page.locator('.practice-item')).toHaveCount(3);
+  await expect(
+    page.getByText(
+      'Practice set of 3 verified items. Answers are not stored and do not change your grades.',
+    ),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Draw another practice set' }).click();
+  await expect
+    .poll(async () =>
+      (await storedAttempts())
+        .filter((attempt) => attempt.purpose === 'practice')
+        .map((attempt) => ({ ...attempt, submittedAt: attempt.submittedAt === null ? null : 'closed' })),
+    )
+    .toEqual([
+      {
+        id: 'ATT-M13-001-P01',
+        purpose: 'practice',
+        submittedAt: null,
+        blueprintId: 'M13-PILOT-practice',
+        count: 3,
+      },
+      {
+        id: 'ATT-M13-001-P02',
+        purpose: 'practice',
+        submittedAt: null,
+        blueprintId: 'M13-PILOT-practice',
+        count: 3,
+      },
+    ]);
+  expect(await readStoredModule(page, 'M13')).toBeNull();
 });
 
 test('import rejects forged progress and leaves the current record unchanged', async ({ page }, testInfo) => {
@@ -1032,16 +1120,28 @@ test('a forged capstone pass in browser storage cannot open the workspace', asyn
     { at: NOW, key: 'ct.progress.v1' },
   );
   await page.goto('/en/capstone/C01');
+  await expect(page.getByRole('heading', { name: 'Stored progress needs attention' })).toBeVisible();
+  await expect(page.getByRole('alert')).toContainText('Validation detail:');
+  await expect(page.locator('.capstone-editor')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Submit capstone' })).toHaveCount(0);
+  await expect(page.getByText('Capstone C01 is passed.')).toHaveCount(0);
+  const rawBefore = await page.evaluate(() => localStorage.getItem('ct.progress.v1'));
+  expect(rawBefore).toContain('Forged capstone pass.');
+
+  await page.getByRole('button', { name: 'Start fresh progress' }).click();
+  await page.getByRole('button', { name: 'Yes, start fresh progress' }).click();
+  await expect.poll(async () => (await readStoredProgress(page)) !== null).toBe(true);
+  await expect(page.getByRole('heading', { name: 'Stored progress needs attention' })).toHaveCount(0);
+  const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+  expect(stored.capstones?.['C01'] ?? null).toBeNull();
+
+  await page.goto('/en/capstone/C01');
   await expect(
     page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone' })).toHaveCount(0);
   await expect(page.getByText('Capstone C01 is passed.')).toHaveCount(0);
-  await expect(page.getByText(/Stored progress was discarded/)).toBeVisible();
-  await expect.poll(async () => (await readStoredProgress(page)) !== null).toBe(true);
-  const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
-  expect(stored.capstones?.['C01'] ?? null).toBeNull();
 });
 
 test('the open capstone workspace fits a small screen and refuses a D01 pass', async ({ page }) => {
@@ -1197,16 +1297,23 @@ test('chapter reset checks cancel, Escape, focus and archived history', async ({
   const cancel = page.getByRole('button', { name: 'Cancel', exact: true });
   const prompt = page.getByText('Reset M01 and start a new cycle?', { exact: true });
   const scope = page.getByText(
-    'This also clears current progress for: M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12.',
+    'This also clears current progress for 11 dependent chapters or capstones:',
     { exact: true },
   );
+  const scopeSummary = page.getByText('Show affected items (11)', { exact: true });
   const notice = page.getByText('M01 was reset. A new cycle started.', { exact: true });
 
   await expect(reset).toBeVisible();
   await reset.click();
   await expect(prompt).toBeVisible();
   await expect(scope).toBeVisible();
+  await expect(scopeSummary).toBeVisible();
+  await expect(page.locator('.reset-scope-list')).toBeHidden();
   await expect(confirm).toBeFocused();
+  await scopeSummary.click();
+  await expect(page.locator('.reset-scope-list')).toBeVisible();
+  await expect(page.locator('.reset-scope-list')).toContainText('M02');
+  await expect(page.locator('.reset-scope-list')).toContainText('M12');
   await cancel.click();
   await expect(prompt).toHaveCount(0);
   await expect(reset).toBeFocused();

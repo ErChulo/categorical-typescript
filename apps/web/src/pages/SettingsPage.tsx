@@ -11,6 +11,7 @@ import { useCode } from '../state/CodeContext.tsx';
 import { downloadExport } from '../storage/exportFile.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import { VersionPanel } from '../components/VersionPanel.tsx';
+import { formatLocalDateTime } from '../format/date.ts';
 
 export function SettingsPage() {
   const { t, lang } = useI18n();
@@ -173,6 +174,7 @@ export function SettingsPage() {
             type="file"
             accept="application/json,.json"
             className="sr-only"
+            aria-label={t('settings.import')}
             onChange={(event) => {
               void onFile(event.target.files?.[0]);
             }}
@@ -202,8 +204,8 @@ export function SettingsPage() {
             <dd className="mono">v{PROGRESS_SCHEMA_VERSION}</dd>
           </div>
           <div>
-            <dt>{lang === 'es' ? 'Última actualización' : 'Last update'}</dt>
-            <dd className="mono">{record.updatedAt.slice(0, 19).replace('T', ' ')}</dd>
+            <dt>{t('settings.lastUpdate')}</dt>
+            <dd className="mono">{formatLocalDateTime(record.updatedAt, lang)}</dd>
           </div>
         </dl>
       </section>

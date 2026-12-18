@@ -6,6 +6,26 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- Selector-backed assignments and practice sets (OI-039, OI-040), rejected progress recovery
+  (OI-027), run-history and reset details, accessibility fixes (OI-010), mobile text-fit checks
+  (OI-038) and the source-update detector fix (OI-028). A reviewed M13 or M14 assessment stores
+  one open selector assignment before the form, reuses it on reload and closes it on submit;
+  practice sets P01 and P02 draw three verified items and stay non-graded. A stored progress
+  record rejected by validation blocks the app when no valid fallback copy exists, stays in
+  storage and downloads as a raw `.txt` copy before an explicit confirmation clears it and starts
+  fresh; when a valid localStorage mirror exists, the app keeps using that copy with a warning
+  and the next save replaces the rejected primary copy.
+  Run history shows local dates and timestamps with a zone label, chapter and run anchors, a
+  compact chapter-reset scope list, reset-scope counts and an empty-restart explanation.
+  Contrast tokens, pressed and danger buttons, the preview section heading level and the Settings
+  import file label pass the automated accessibility audit. The source-update report matches
+  all 17 TypeScript manifest records by id prefix, title, publisher or version. Tests cover
+  local-date formatting, recovery, assignments, practice sets, run history and reset scope.
+  Core suites: 566. Web suites: 142. Chromium tests: 54 (29 smoke, 17 responsive, 3 workbench,
+  2 accessibility, 3 text-fit). Firefox and WebKit projects live in
+  `playwright.cross-browser.config.ts`; on 2026-12-18 Chromium and Firefox each passed all 54
+  tests in this VM (4.4m and 8.1m), and `docs/CROSS-BROWSER.md` records the Firefox environment
+  and the WebKit blocker in this VM.
 - Run lifecycle controls (OI-039, AMD-012). Progress schema 6 adds explicit chapter and run ids
   to the `archived` history list for chapter resets and course restarts; schema 5 added the
   list, and version 5 records migrate by deriving each archive id once from its stored chapter

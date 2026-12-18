@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   COURSE_MODULES,
@@ -12,6 +12,7 @@ import {
   referenceAnswersUnlocked,
   summarizeAttempts,
   type AttemptInput,
+  type OpenRunAttemptResult,
 } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
@@ -28,19 +29,71 @@ import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 /** The fallback self-marked assessment. Reviewed modules replace it with a bank-backed rubric. */
 const PARTS = ['explain', 'inputs', 'steps', 'check', 'failure'] as const;
 const MARKS = [0, 10, 20] as const;
+type AssignmentFailure = Extract<OpenRunAttemptResult, { readonly ok: false }>;
+
+const ASSIGNMENT_FAILURE_KEYS: Readonly<Record<string, MessageKey>> = {
+  'insufficient-bank': 'assessment.assignment.insufficientBank',
+  'blueprint-unmet': 'assessment.assignment.blueprintUnmet',
+  'invalid-seed': 'assessment.assignment.invalidSeed',
+  'invalid-blueprint': 'assessment.assignment.invalidBlueprint',
+  'invalid-bank': 'assessment.assignment.invalidBank',
+  'no-active-run': 'assessment.assignment.noActiveRun',
+  'no-assessment': 'assessment.assignment.noAssessment',
+  'locked-module': 'assessment.assignment.lockedModule',
+  'invalid-record': 'assessment.assignment.invalidRecord',
+};
 
 export function AssessmentPage() {
   const { moduleId } = useParams();
   const { t, lang, pick } = useI18n();
-  const { record, attempts, submitAttempt } = useProgress();
+  const { record, attempts, submitAttempt, openAssignment } = useProgress();
   const [evidence, setEvidence] = useState<readonly string[]>(['', '', '', '', '']);
   const [marks, setMarks] = useState<readonly number[]>([0, 0, 0, 0, 0]);
   const [hints, setHints] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [assignmentId, setAssignmentId] = useState<string | null>(null);
+  const [assignmentError, setAssignmentError] = useState<AssignmentFailure | null>(null);
+  const [practiceError, setPracticeError] = useState<AssignmentFailure | null>(null);
   // A double click must not store a second attempt, because it would use up a variant.
   const lastSubmit = useRef(0);
 
   const found = COURSE_MODULES.find((item) => item.id === moduleId);
+  const assessmentForAssignment = found === undefined ? undefined : getAssessment(found.id);
+  const stateForAssignment =
+    found === undefined ? 'LOCKED' : deriveModuleStatus(record, found, COURSE_MODULES);
+  const variantForAssignment =
+    found === undefined ? null : nextVariant(record.modules[found.id]?.attempts ?? []);
+
+  // Draw and store the assignment before the reviewed form is shown. A reload restores the
+  // same open attempt; after a submitted failure the next variant opens a new assignment.
+  useEffect(() => {
+    if (found === undefined) return;
+    if (
+      assessmentForAssignment?.status !== 'reviewed' ||
+      stateForAssignment === 'LOCKED' ||
+      stateForAssignment === 'PASSED' ||
+      variantForAssignment === null
+    ) {
+      setAssignmentId(null);
+      setAssignmentError(null);
+      return;
+    }
+    const result = openAssignment(found.id, 'assessment');
+    if (result.ok) {
+      setAssignmentId(result.attempt.id);
+      setAssignmentError(null);
+    } else {
+      setAssignmentId(null);
+      setAssignmentError(result);
+    }
+  }, [
+    assessmentForAssignment,
+    found,
+    openAssignment,
+    record.activeRunId,
+    stateForAssignment,
+    variantForAssignment,
+  ]);
 
   if (found === undefined) {
     return (
@@ -68,6 +121,55 @@ export function AssessmentPage() {
     assessment,
     PROGRESS_VALIDATION_CONTEXT,
   );
+  const assignment =
+    assignmentId === null
+      ? null
+      : (record.runAttempts.find((attempt) => attempt.id === assignmentId) ?? null);
+  const openCycle = record.chapterCycles.find(
+    (cycle) => cycle.chapterId === module.id && cycle.resetAt === null,
+  );
+  const latestPractice =
+    [...record.runAttempts]
+      .reverse()
+      .find(
+        (attempt) =>
+          attempt.runId === record.activeRunId &&
+          attempt.assessmentId === module.id &&
+          attempt.purpose === 'practice' &&
+          attempt.submittedAt === null &&
+          (openCycle === undefined || attempt.cycleId === openCycle.id),
+      ) ?? null;
+  const practiceItems =
+    latestPractice === null
+      ? []
+      : latestPractice.assignment.itemIds.flatMap((id) => {
+          const item = getBankItem(id);
+          return item === undefined ? [] : [{ id, item }];
+        });
+
+  function describeFailure(failure: AssignmentFailure): string {
+    const key = ASSIGNMENT_FAILURE_KEYS[failure.code] ?? 'assessment.assignment.unknown';
+    const base = `${t('assessment.assignmentFailed')} ${t(key)}`;
+    if (failure.code === 'insufficient-bank' && failure.eligible !== undefined) {
+      return `${base} ${t('assessment.assignment.eligible', { eligible: failure.eligible })}`;
+    }
+    if (
+      failure.code === 'blueprint-unmet' &&
+      failure.missingObjectives !== undefined &&
+      failure.missingObjectives.length > 0
+    ) {
+      return `${base} ${t('assessment.assignment.missingObjectives', {
+        objectives: failure.missingObjectives.join(', '),
+      })}`;
+    }
+    return base;
+  }
+
+  function drawPractice(): void {
+    const result = openAssignment(module.id, 'practice', { fresh: true });
+    if (result.ok) setPracticeError(null);
+    else setPracticeError(result);
+  }
 
   function setPart(index: number, text: string): void {
     setEvidence((current) => current.map((item, at) => (at === index ? text : item)));
@@ -126,6 +228,15 @@ export function AssessmentPage() {
       </p>
 
       <PassingPolicy record={record} />
+
+      {assessment?.status === 'reviewed' && assignment !== null && assignment.submittedAt === null && (
+        <p className="small muted">
+          {t('assessment.assignmentNote', {
+            count: assignment.assignment.itemIds.length,
+            items: assignment.assignment.itemIds.join(', '),
+          })}
+        </p>
+      )}
 
       {state === 'LOCKED' && (
         <p className="banner banner-warn">
@@ -226,18 +337,26 @@ export function AssessmentPage() {
           {t('assessment.noAttempts', { max: MAX_ATTEMPTS })}
         </p>
       ) : assessment !== undefined ? (
-        <ReviewedAttemptForm
-          assessmentId={module.id}
-          parts={assessment.parts}
-          variant={variant}
-          title={t('assessment.formTitle', { variant, max: MAX_ATTEMPTS })}
-          lead={t('assessment.leadBank')}
-          rule={t('assessment.factCheckRule')}
-          submitLabel={t('assessment.submit')}
-          errorPrefix={t('assessment.engineNote')}
-          errorClassName="warn-text small"
-          onSubmit={(input, responses) => submitAttempt(module.id, input, responses)}
-        />
+        assignmentError !== null ? (
+          <p className="banner banner-warn" role="alert">
+            {describeFailure(assignmentError)}
+          </p>
+        ) : assignment === null ? (
+          <p className="loading">…</p>
+        ) : (
+          <ReviewedAttemptForm
+            assessmentId={module.id}
+            parts={assessment.parts}
+            variant={variant}
+            title={t('assessment.formTitle', { variant, max: MAX_ATTEMPTS })}
+            lead={t('assessment.leadBank')}
+            rule={t('assessment.factCheckRule')}
+            submitLabel={t('assessment.submit')}
+            errorPrefix={t('assessment.engineNote')}
+            errorClassName="warn-text small"
+            onSubmit={(input, responses) => submitAttempt(module.id, input, responses)}
+          />
+        )
       ) : (
         <section>
           <h2>{t('assessment.formTitle', { variant, max: MAX_ATTEMPTS })}</h2>
@@ -337,6 +456,45 @@ export function AssessmentPage() {
       )}
 
       <AttemptHistory history={history} />
+
+      {assessment?.status === 'reviewed' && state !== 'LOCKED' && (
+        <section>
+          <h2>{t('assessment.practiceTitle')}</h2>
+          <p className="small muted">{t('assessment.practiceLead')}</p>
+          <div className="row-gap">
+            <button type="button" className="button button-ghost" onClick={drawPractice}>
+              {latestPractice === null
+                ? t('assessment.practiceAction')
+                : t('assessment.practiceNew')}
+            </button>
+          </div>
+          {practiceError !== null && (
+            <p className="banner banner-warn" role="alert">
+              {t('assessment.practiceFailed')} {describeFailure(practiceError)}
+            </p>
+          )}
+          {latestPractice !== null && practiceItems.length > 0 && (
+            <>
+              <p className="small muted">
+                {t('assessment.practiceSetNote', { count: practiceItems.length })}
+              </p>
+              <ol className="practice-items">
+                {practiceItems.map(({ id, item }) => (
+                  <li key={id} className="practice-item">
+                    <p className="mono small muted">{id}</p>
+                    <p>{pick(item.prompt)}</p>
+                    <p className="small muted">{pick(item.rubric)}</p>
+                    <details>
+                      <summary>{t('assessment.referenceAnswer')}</summary>
+                      <p>{pick(item.solution)}</p>
+                    </details>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+        </section>
+      )}
     </div>
   );
 }

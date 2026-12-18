@@ -352,11 +352,29 @@ export function ChapterPage() {
               {confirmingReset ? (
                 <div className="row-gap">
                   <p className="warn-text">{t('chapter.resetConfirm', { module: module.id })}</p>
-                  <p className="small">
-                    {resetDependents.length === 0
-                      ? t('chapter.resetScopeNone')
-                      : t('chapter.resetScope', { list: resetDependents.join(', ') })}
-                  </p>
+                  {resetDependents.length === 0 ? (
+                    <p className="small">{t('chapter.resetScopeNone')}</p>
+                  ) : (
+                    <div className="reset-scope">
+                      <p className="small">
+                        {resetDependents.length === 1
+                          ? t('chapter.resetScopeOne')
+                          : t('chapter.resetScope', { count: resetDependents.length })}
+                      </p>
+                      <details>
+                        <summary>
+                          {t('chapter.resetScopeShow', { count: resetDependents.length })}
+                        </summary>
+                        <ul className="reset-scope-list">
+                          {resetDependents.map((id) => (
+                            <li key={id} className="mono">
+                              {id}
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    </div>
+                  )}
                   <button
                     ref={resetConfirm}
                     type="button"

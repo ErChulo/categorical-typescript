@@ -11,8 +11,16 @@ import { WorkedExample } from './WorkedExample.tsx';
  * One lesson body, shared by the chapter and the preview. The caller owns the frame:
  * the chapter adds completion and the next lesson, the preview adds its warning.
  */
-export function LessonBody({ content }: { content: LessonContent }) {
+export function LessonBody({
+  content,
+  sectionLevel = 3,
+}: {
+  content: LessonContent;
+  /** Section headings sit under the lesson h2 in a chapter and under the h1 in the preview. */
+  sectionLevel?: 2 | 3;
+}) {
   const { t, lang, pick } = useI18n();
+  const SectionHeading = sectionLevel === 2 ? 'h2' : 'h3';
   const stepCount = content.example.steps.length;
   // The terminal note is true only for shell commands; code examples do not run in a terminal.
   const runsInTerminal = content.example.steps.every((step) => step.language === 'bash');
@@ -20,7 +28,7 @@ export function LessonBody({ content }: { content: LessonContent }) {
   return (
     <>
       <section className="lesson-section">
-        <h3>{t('chapter.objectives')}</h3>
+        <SectionHeading>{t('chapter.objectives')}</SectionHeading>
         <ul>
           {content.objectives.map((objective, index) => (
             <li key={index}>{pick(objective)}</li>
@@ -30,7 +38,7 @@ export function LessonBody({ content }: { content: LessonContent }) {
 
       {content.sections.map((section, sectionIndex) => (
         <section className="lesson-section" key={sectionIndex}>
-          <h3>{pick(section.heading)}</h3>
+          <SectionHeading>{pick(section.heading)}</SectionHeading>
           {section.paragraphs.map((paragraph, index) => (
             <p key={index}>{pick(paragraph)}</p>
           ))}
@@ -62,7 +70,7 @@ export function LessonBody({ content }: { content: LessonContent }) {
       />
 
       <section className="lesson-section">
-        <h3>{t('chapter.practice')}</h3>
+        <SectionHeading>{t('chapter.practice')}</SectionHeading>
         <ol className="practice">
           {content.practice.map((item, index) => (
             <li key={index}>
@@ -91,7 +99,7 @@ export function LessonBody({ content }: { content: LessonContent }) {
 
       {content.provenance.sourceRefs.length > 0 && (
         <section className="lesson-section lesson-sources">
-          <h3>{t('chapter.sources')}</h3>
+          <SectionHeading>{t('chapter.sources')}</SectionHeading>
           <p className="small muted">{t('chapter.sourcesNote')}</p>
           <ul className="source-ref-list">
             {resolveSourceRefs(content.provenance.sourceRefs, SOURCE_SOURCES).map(

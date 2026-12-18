@@ -70,7 +70,7 @@ export function PreviewPage() {
       </header>
 
       <div className="lesson-body">
-        <LessonBody content={content} />
+        <LessonBody content={content} sectionLevel={2} />
       </div>
     </article>
   );

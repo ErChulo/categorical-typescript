@@ -71,8 +71,10 @@ offline.
   reviewed assessments and module pass gates. M13 is the pilot entry with no module prerequisite;
   M14 requires M13 passed. Each reviewed module also requires its authored lessons complete.
   Draft assessments record practice attempts only and cannot unlock a module (R-J14). Reference
-  answers appear only after a pass or three attempts. No human review or Spanish certification
-  is claimed. The workbench stores a requirement and annotations. No TypeScript laboratory,
+  answers appear only after a pass or three attempts. Each reviewed M13/M14 assessment opens one
+  stored selector assignment (six verified bank items) before the form, reuses it on reload and
+  closes it on submit; practice sets draw three verified non-graded items and store no grades.
+  No human review or Spanish certification is claimed. The workbench stores a requirement and annotations. No TypeScript laboratory,
   execution sandbox, diagram editor or typed requirements model exists yet.
 - A capstone workspace is reachable at `/:lang/capstone/:capstoneId`. The pilot entry C01 opens
   after the reviewed pilot modules M13 and M14 pass; the five later required capstones chain
@@ -157,5 +159,8 @@ current counts.
 
 Keyboard focus is visible, every control has a label, and status is never shown by colour alone
 (R-C04). Dark and light themes must meet contrast requirements, and reduced motion is respected
-(R-C03). Spanish text must not clip at any supported width (R-C05). The full accessibility audit
-(G18) is open.
+(R-C03). Spanish text must not clip at any supported width (R-C05). Automated WCAG AA contrast and DOM
+checks pass in Chromium and Firefox (`tests/e2e/a11y.spec.ts`, `docs/A11Y-AUDIT.md`,
+`docs/CROSS-BROWSER.md`), and mobile text-fit checks cover 320 px and 390 px in both languages
+(`tests/e2e/text-fit.spec.ts`). The full audit (G18) remains open pending a physical
+screen-reader pass.

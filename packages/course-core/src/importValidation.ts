@@ -449,8 +449,12 @@ export function progressImportProblems(
     let assessmentItems: Set<string> | undefined;
     if (assessment !== undefined) {
       assessmentItems = new Set(assessment.parts.flatMap((part) => part.bankItemIds));
+      const expectedBlueprintId =
+        attempt.purpose === 'practice'
+          ? `${assessment.blueprint.id}-practice`
+          : assessment.blueprint.id;
       if (
-        attempt.assignment.blueprintId !== assessment.blueprint.id ||
+        attempt.assignment.blueprintId !== expectedBlueprintId ||
         attempt.assignment.blueprintVersion !== assessment.blueprint.version
       ) {
         problems.push(

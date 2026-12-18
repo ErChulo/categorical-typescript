@@ -53,7 +53,7 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs 48 Chromium tests. `npm run check:counts` lists the same tests with
+`npm run test:e2e` runs 54 Chromium tests. `npm run check:counts` lists the same tests with
 `playwright test --list --reporter=json` and fails when a documented Chromium total or per-spec
 count disagrees with the real test list; it needs no browser binary. `tests/e2e/responsive.spec.ts`
 holds the 15-size viewport matrix (twelve routes at each size, including the locked capstone
@@ -61,6 +61,12 @@ route), the language and theme check at three widths, and the orientation check 
 preview. M08 and M09 are locked in the matrix, so their routes check the locked page stays inside
 the viewport; M14.L2 is unlocked by a valid reviewed M13 pass in the localStorage mirror, with no
 fabricated pass stamps.
+
+`tests/e2e/a11y.spec.ts` holds two tests: text contrast meets WCAG AA in both themes and
+languages, and pages have valid landmarks, names, headings, ids and skip links while mobile
+controls are at least 24 px. `tests/e2e/text-fit.spec.ts` holds three tests: visible text and
+controls fit at 320 px and 390 px in English and Spanish on twelve routes, and the M13
+assignment, practice set and run history fit at 320 px.
 
 `tests/e2e/workbench.spec.ts` holds three tests for a populated workbench predicate card: one
 desktop test at 1440 × 900 px and two touch-mobile tests at 390 × 844 px and 320 × 568 px. The
@@ -79,7 +85,8 @@ expand and restore, focus dialog with Escape, keyboard resize and the 288 px dis
 browser panel tests that used a forged M08 preview were removed because that preview must stay
 locked until M07 can be passed through a reviewed assessment.
 
-`tests/e2e/smoke.spec.ts` holds twenty-eight smoke tests: the dashboard and its seven routes,
+`tests/e2e/smoke.spec.ts` holds twenty-nine smoke tests: the dashboard and its seven routes,
+the stored M13 selector assignment with reload reuse and two non-graded practice sets,
 both module 01 lessons and the references of lesson 1.1, a failed exercise check, the documented
 answer, the language switch with a kept draft, an export/import round trip, forged imports
 rejected with the current record unchanged, locked preview routes and forged pass stamps
@@ -100,12 +107,13 @@ Two run lifecycle tests cover Settings restart and chapter reset: each opens the
 checks that focus moves to the confirm button, cancels and presses Escape while checking that
 focus returns to the trigger and the stored record stays unchanged, confirms, checks the result
 message, then checks the stored archive and the archived progress shown in the dashboard run
-history across a reload. The chapter reset test also checks the dependent scope text and that
-the result notice takes focus when the reset trigger is removed. A separate mobile
+history across a reload. The chapter reset test also checks the compact dependent scope summary, opens its
+collapsible list of affected items, and checks that the result notice takes focus when the reset
+trigger is removed. A separate mobile
 run-history check restarts the course after a completed lesson, then checks the run history at
 390 px and 320 px in English and Spanish: every date in the active-run summary, run lines and
 archive timestamp stays on one line and the page has no horizontal overflow.
-CI installs the system libraries and runs all 48 Chromium tests. The `browser` job in
+CI installs the system libraries and runs all 54 Chromium tests. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system
@@ -117,11 +125,17 @@ jobs with the 29 tests (browser job 51.4 seconds). Run 48816759783 passed after 
 predate the M09 test. On 2026-12-17 all 45 tests passed here (45 passed, 2.9m) with the
 shared reviewed-attempt form, the capstone attempt screen path and the populated-workbench spec;
 on 2026-12-18 all 47 tests passed here (47 passed, 2.7m), including the two new run lifecycle tests;
-on 2026-12-18 all 48 tests passed here (48 passed, 2.9m), including the mobile run-history date-line test;
-the shared reviewed-attempt jsdom tests are in
-`apps/web/src/pages/CapstonePage.test.tsx` (eleven tests) and
-`apps/web/src/pages/AssessmentPage.test.tsx` (three tests). The layout evidence is in
-`docs/RESPONSIVE-LAYOUT-AUDIT.md`.
+on 2026-12-18 the earlier 48-test suite passed here (48 passed, 2.9m), including the mobile
+run-history date-line test; the final 54-test Chromium suite passed here on 2026-12-18
+(54 passed, 4.4m) after the selector assignment, recovery, accessibility, text-fit and
+run-history work. The full Firefox project passed all 54 tests here on 2026-12-18 (54 passed,
+8.1m) with temporary libraries/fonts and the VM font-sandbox workaround recorded in
+`docs/CROSS-BROWSER.md`. The shared
+reviewed-attempt jsdom tests are in `apps/web/src/pages/CapstonePage.test.tsx` (eleven tests) and
+`apps/web/src/pages/AssessmentPage.test.tsx` (five tests). The accessibility audit is
+`tests/e2e/a11y.spec.ts` with `docs/A11Y-AUDIT.md`; mobile text-fit checks are in
+`tests/e2e/text-fit.spec.ts`; Firefox and WebKit projects and results are in
+`docs/CROSS-BROWSER.md`. The layout evidence is in `docs/RESPONSIVE-LAYOUT-AUDIT.md`.
 
 `npm run report:bank` writes `docs/EXERCISE-BANK-REPORT.md` from
 `apps/web/src/content/exercise-bank.json`. It counts verified items toward targets, reports draft and
@@ -148,6 +162,6 @@ file was put back, the page reloaded to the dashboard, and the four checks passe
 ## Planned, not present
 
 Type assertion tests with expected diagnostics (positive and negative), property tests for laws,
-Firefox and WebKit browser runs, adversarial sandbox tests, offline request audit, contrast audit
-(OI-031, OI-010). AMD-013 revision 1.1 adds the passing-policy display, the eligibility checklist
+a WebKit browser run on a supported host, adversarial sandbox tests, offline request audit and
+the physical screen-reader pass (OI-031, OI-010). AMD-013 revision 1.1 adds the passing-policy display, the eligibility checklist
 and the direct PDF and PNG exports; none is built, so no test exists yet.

@@ -206,4 +206,85 @@ describe('AssessmentPage reviewed attempt form', () => {
     expect(findButton('Enviar intento')).toBeDefined();
     expect(container.querySelector('.attempt-result')).toBeNull();
   });
+
+  it('stores a selector assignment before the form and opens a new one for the retry', async () => {
+    await renderAssessmentPage();
+    const first = latest!.record.runAttempts[0];
+    if (first === undefined) throw new Error('the assessment assignment was not stored');
+    expect(first).toMatchObject({
+      id: 'ATT-M13-001-01',
+      runId: 'RUN-0001',
+      purpose: 'assessment',
+      attemptNumber: 1,
+      submittedAt: null,
+      assignment: { blueprintId: 'M13-PILOT', blueprintVersion: 1, bankVersion: 1 },
+    });
+    expect(first.assignment.itemIds).toHaveLength(6);
+    expect(container.textContent).toContain('Assignment: 6 verified items selected from the run seed:');
+    expect(container.textContent).toContain(first.assignment.itemIds.join(', '));
+
+    for (const input of factInputs()) setTextValue(input, 'wrong');
+    fillPartEvidence();
+    await act(async () => {
+      button('Submit attempt').click();
+    });
+    const second = await waitFor(
+      () => latest!.record.runAttempts.find((attempt) => attempt.attemptNumber === 2) ?? null,
+      'the retry assignment',
+    );
+    expect(latest!.record.runAttempts[0]).toMatchObject({
+      id: first.id,
+      submittedAt: expect.any(String),
+    });
+    expect(second).toMatchObject({
+      id: 'ATT-M13-001-02',
+      purpose: 'assessment',
+      attemptNumber: 2,
+      submittedAt: null,
+    });
+    expect(second.assignment.itemIds).toHaveLength(6);
+    expect(container.textContent).toContain(second.assignment.itemIds.join(', '));
+    expect(latest!.record.modules['M13']?.attempts).toHaveLength(1);
+  });
+
+  it('draws practice sets without storing a graded attempt or changing mastery', async () => {
+    await renderAssessmentPage();
+    await act(async () => {
+      button('Draw practice set').click();
+    });
+    const firstPractice = await waitFor(
+      () => latest!.record.runAttempts.find((attempt) => attempt.purpose === 'practice') ?? null,
+      'the first practice set',
+    );
+    expect(firstPractice).toMatchObject({
+      id: 'ATT-M13-001-P01',
+      purpose: 'practice',
+      attemptNumber: 1,
+      assignment: { blueprintId: 'M13-PILOT-practice', blueprintVersion: 1 },
+    });
+    expect(firstPractice.assignment.itemIds).toHaveLength(3);
+    expect(latest!.record.modules['M13']?.attempts ?? []).toHaveLength(0);
+    expect(latest!.record.modules['M13']?.passedAt ?? null).toBeNull();
+    expect(container.querySelectorAll('.practice-item')).toHaveLength(3);
+    expect(container.textContent).toContain('Practice set of 3 verified items.');
+
+    await act(async () => {
+      button('Draw another practice set').click();
+    });
+    const secondPractice = await waitFor(
+      () =>
+        latest!.record.runAttempts.find(
+          (attempt) => attempt.purpose === 'practice' && attempt.id !== firstPractice.id,
+        ) ?? null,
+      'the second practice set',
+    );
+    expect(secondPractice).toMatchObject({
+      id: 'ATT-M13-001-P02',
+      attemptNumber: 2,
+    });
+    expect(secondPractice.assignment.itemIds).toHaveLength(3);
+    expect(latest!.record.runAttempts.filter((attempt) => attempt.purpose === 'practice')).toHaveLength(2);
+    expect(latest!.record.modules['M13']?.attempts ?? []).toHaveLength(0);
+    expect(container.querySelectorAll('.practice-item')).toHaveLength(3);
+  });
 });

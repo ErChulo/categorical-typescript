@@ -6,6 +6,7 @@ import {
   isRunSeed,
   makeAttemptId,
   makeCycleId,
+  makeRunAttemptId,
   makeRunId,
   resetChapterCycle,
   startAttempt,
@@ -86,6 +87,8 @@ describe('course run records', () => {
     expect(makeRunId(7)).toBe('RUN-0007');
     expect(makeCycleId('M09', 3)).toBe('CYC-M09-003');
     expect(makeAttemptId('M09', 3, 2)).toBe('ATT-M09-003-02');
+    expect(makeRunAttemptId('M13', 1, 'assessment', 2)).toBe('ATT-M13-001-02');
+    expect(makeRunAttemptId('M13', 1, 'practice', 2)).toBe('ATT-M13-001-P02');
   });
 
   it('starts a run open and completes or archives it once', () => {

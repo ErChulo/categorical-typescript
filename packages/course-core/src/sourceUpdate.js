@@ -105,7 +105,10 @@ export function sourceUpdateSteps(nextVersion) {
  * @returns {boolean}
  */
 const isTypeScriptSource = (source) =>
-  /typescript/i.test(source.title) || /typescript/i.test(source.publisher);
+  /^SRC-TS-/i.test(source.id) ||
+  /typescript/i.test(source.title) ||
+  /typescript/i.test(source.publisher) ||
+  /typescript/i.test(source.version);
 
 /**
  * @param {SourceUpdateInput} input

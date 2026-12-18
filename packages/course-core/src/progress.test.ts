@@ -7,17 +7,21 @@ import {
   PROGRESS_SCHEMA_VERSION,
   addAttempt,
   attemptsFor,
+  closeRunAttempt,
   courseProgress,
   createEmptyRecord,
   deriveModuleStatus,
+  ensureCourseRun,
   lessonProgress,
   markLessonComplete,
   markModulePassed,
   nextModuleStep,
+  openRunAttempt,
   resetLessonProgress,
   withLanguage,
   type ProgressRecord,
 } from './progress.ts';
+import type { SelectableItem } from './selector.ts';
 import { MAX_IMPORT_BYTES, parseProgressText, serializeProgress } from './schema.ts';
 
 const NOW = '2026-12-09T10:00:00.000Z';
@@ -156,6 +160,216 @@ const passModule = (
   if (!passed.ok) throw new Error(passed.error);
   return passed.record;
 };
+
+const RUN_SEED = '00112233445566778899aabbccddeeff';
+const RUN_AT = '2026-12-09T10:00:30.000Z';
+const ASSESSMENT_AT = '2026-12-09T10:01:00.000Z';
+const RUN_ITEMS: readonly SelectableItem[] = [
+  {
+    id: 'B-MA02-0001',
+    code: 'MA02',
+    difficulty: 2,
+    conceptIds: ['C-TEST'],
+    status: 'verified',
+  },
+];
+
+function activeRunRecord(): ProgressRecord {
+  const started = ensureCourseRun(empty(), { seed: RUN_SEED, at: RUN_AT }, baseContext);
+  if (!started.ok) throw new Error(started.error);
+  return started.record;
+}
+
+function m13Blueprint() {
+  const assessment = baseContext.assessments.find((item) => item.moduleId === 'M13');
+  if (assessment === undefined) throw new Error('missing M13 fixture assessment');
+  return assessment.blueprint;
+}
+
+function openM13(
+  record: ProgressRecord,
+  over: {
+    blueprint?: ReturnType<typeof m13Blueprint>;
+    items?: readonly SelectableItem[];
+    mastery?: readonly string[];
+    purpose?: 'assessment' | 'practice';
+    fresh?: boolean;
+    at?: string;
+  } = {},
+) {
+  return openRunAttempt(
+    record,
+    {
+      assessmentId: 'M13',
+      purpose: over.purpose ?? 'assessment',
+      blueprint: over.blueprint ?? m13Blueprint(),
+      items: over.items ?? RUN_ITEMS,
+      bankVersion: 1,
+      mastery: over.mastery ?? ['C-TEST'],
+      at: over.at ?? ASSESSMENT_AT,
+      ...(over.fresh === true ? { fresh: true } : {}),
+    },
+    baseContext,
+  );
+}
+
+describe('run assignments', () => {
+  it('draws and stores an assessment assignment, then restores it unchanged', () => {
+    const base = activeRunRecord();
+    const opened = openM13(base);
+    if (!opened.ok) throw new Error(opened.error);
+    expect(opened.reused).toBe(false);
+    expect(opened.attempt).toMatchObject({
+      id: 'ATT-M13-001-01',
+      runId: 'RUN-0001',
+      chapterId: 'M13',
+      cycleId: 'CYC-M13-001',
+      purpose: 'assessment',
+      attemptNumber: 1,
+      submittedAt: null,
+      assignment: {
+        selectorVersion: 1,
+        blueprintId: 'm13-test',
+        blueprintVersion: 1,
+        bankVersion: 1,
+        itemIds: ['B-MA02-0001'],
+        chosenAt: ASSESSMENT_AT,
+      },
+    });
+    expect(opened.record.chapterCycles).toEqual([
+      { id: 'CYC-M13-001', chapterId: 'M13', cycle: 1, startedAt: ASSESSMENT_AT, resetAt: null },
+    ]);
+    expect(opened.record.runAttempts).toHaveLength(1);
+
+    const restored = openM13(opened.record, { at: '2026-12-09T10:05:00.000Z' });
+    if (!restored.ok) throw new Error(restored.error);
+    expect(restored.reused).toBe(true);
+    expect(restored.attempt.id).toBe('ATT-M13-001-01');
+    expect(restored.attempt.assignment).toEqual(opened.attempt.assignment);
+    expect(restored.record.runAttempts).toHaveLength(1);
+  });
+
+  it('closes an attempt once and draws a different distinct attempt next time', () => {
+    const opened = openM13(activeRunRecord());
+    if (!opened.ok) throw new Error(opened.error);
+    const closed = closeRunAttempt(
+      opened.record,
+      opened.attempt.id,
+      '2026-12-09T10:02:00.000Z',
+      baseContext,
+    );
+    if (!closed.ok) throw new Error(closed.error);
+    expect(closed.record.runAttempts[0]?.submittedAt).toBe('2026-12-09T10:02:00.000Z');
+    const again = closeRunAttempt(
+      closed.record,
+      opened.attempt.id,
+      '2026-12-09T10:03:00.000Z',
+      baseContext,
+    );
+    if (!again.ok) throw new Error(again.error);
+    expect(again.record.runAttempts[0]?.submittedAt).toBe('2026-12-09T10:02:00.000Z');
+
+    const second = openM13(closed.record, { at: '2026-12-09T10:04:00.000Z' });
+    if (!second.ok) throw new Error(second.error);
+    expect(second.reused).toBe(false);
+    expect(second.attempt.id).toBe('ATT-M13-001-02');
+    expect(second.attempt.attemptNumber).toBe(2);
+    expect(second.record.runAttempts).toHaveLength(2);
+    expect(closeRunAttempt(second.record, 'ATT-MISSING', ASSESSMENT_AT, baseContext).ok).toBe(false);
+  });
+
+  it('draws a fresh practice set without touching grades or mastery', () => {
+    const base = activeRunRecord();
+    const practiceBlueprint = { ...m13Blueprint(), id: 'm13-test-practice' };
+    const first = openM13(base, { purpose: 'practice', blueprint: practiceBlueprint });
+    if (!first.ok) throw new Error(first.error);
+    expect(first.attempt).toMatchObject({
+      id: 'ATT-M13-001-P01',
+      purpose: 'practice',
+      attemptNumber: 1,
+    });
+    expect(first.record.modules).toEqual({});
+    expect(first.record.capstones).toEqual({});
+
+    const reused = openM13(first.record, { purpose: 'practice', blueprint: practiceBlueprint });
+    if (!reused.ok) throw new Error(reused.error);
+    expect(reused.reused).toBe(true);
+    expect(reused.attempt.id).toBe('ATT-M13-001-P01');
+
+    const fresh = openM13(first.record, {
+      purpose: 'practice',
+      blueprint: practiceBlueprint,
+      fresh: true,
+      at: '2026-12-09T10:04:00.000Z',
+    });
+    if (!fresh.ok) throw new Error(fresh.error);
+    expect(fresh.reused).toBe(false);
+    expect(fresh.attempt.id).toBe('ATT-M13-001-P02');
+    expect(fresh.attempt.attemptNumber).toBe(2);
+    expect(fresh.record.modules).toEqual({});
+    expect(fresh.record.runAttempts).toHaveLength(2);
+  });
+
+  it('returns explicit failures and writes nothing when the bank cannot meet the blueprint', () => {
+    const base = activeRunRecord();
+    const none = openM13(base, { mastery: [] });
+    expect(none).toMatchObject({ ok: false, code: 'insufficient-bank', eligible: 0 });
+    expect(base.runAttempts).toEqual([]);
+    expect(base.chapterCycles).toEqual([]);
+
+    const twoItems: readonly SelectableItem[] = [
+      ...RUN_ITEMS,
+      { ...RUN_ITEMS[0]!, id: 'B-MA02-0002' },
+    ];
+    const unmet = openM13(base, {
+      items: twoItems,
+      blueprint: {
+        ...m13Blueprint(),
+        count: 2,
+        objectives: ['C-TEST', 'C-UNKNOWN'],
+      },
+    });
+    expect(unmet).toMatchObject({
+      ok: false,
+      code: 'blueprint-unmet',
+      missingObjectives: ['C-UNKNOWN'],
+      eligible: 2,
+    });
+    expect(base.runAttempts).toEqual([]);
+
+    const draft = openM13(base, { items: [{ ...RUN_ITEMS[0]!, status: 'draft' }] });
+    expect(draft).toMatchObject({ ok: false, code: 'insufficient-bank', eligible: 0 });
+    const noRun = openRunAttempt(
+      empty(),
+      {
+        assessmentId: 'M13',
+        purpose: 'assessment',
+        blueprint: m13Blueprint(),
+        items: RUN_ITEMS,
+        bankVersion: 1,
+        mastery: ['C-TEST'],
+        at: ASSESSMENT_AT,
+      },
+      baseContext,
+    );
+    expect(noRun).toMatchObject({ ok: false, code: 'no-active-run' });
+
+    const locked = openRunAttempt(
+      activeRunRecord(),
+      {
+        assessmentId: 'M14',
+        purpose: 'assessment',
+        blueprint: m13Blueprint(),
+        items: RUN_ITEMS,
+        bankVersion: 1,
+        mastery: ['C-TEST'],
+        at: ASSESSMENT_AT,
+      },
+      baseContext,
+    );
+    expect(locked).toMatchObject({ ok: false, code: 'locked-module' });
+  });
+});
 
 describe('progress rules', () => {
   it('starts with the first module available and the rest locked', () => {

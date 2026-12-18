@@ -13,7 +13,7 @@
   --header-h: 3.5rem;
   --shell-max: 90rem;
   --workspace-max: 112rem;
-  --prose: 68ch;
+  --prose: min(68ch, 52rem);
   --max: var(--shell-max);
   --measure: var(--prose);
   --radius: 2px;
@@ -33,27 +33,30 @@
   --accent: #3178c6;
   --accent-strong: #235a97;
   --accent-soft: #e6f2fb;
+  --accent-on-soft: #235a97;
   --accent-contrast: #ffffff;
   --header-bg: #3178c6;
   --header-text: #ffffff;
   --ok: #1f6b3d;
   --warn: #8a4b00;
   --danger: #c63131;
+  --danger-bg: #c63131;
+  --danger-bg-hover: #a3241b;
   --code-bg: #f7f7f7;
   --code-border: #d8d8d8;
   --marker: #235a97;
   --tok-keyword: #0550ae;
   --tok-string: #a31515;
-  --tok-number: #098658;
+  --tok-number: #087a4e;
   --tok-atom: #0550ae;
   --tok-comment: #5d6d5d;
   --tok-punctuation: #4b4b4b;
   --tok-operator: #4b4b4b;
   --tok-function: #795e26;
-  --tok-type: #267f99;
+  --tok-type: #1c6b80;
   --tok-property: #001080;
   --tok-variable: #001080;
-  --tok-standard: #267f99;
+  --tok-standard: #1c6b80;
   --tok-invalid: #c63131;
 }
 
@@ -69,12 +72,15 @@
   --accent: #719af4;
   --accent-strong: #4b9edd;
   --accent-soft: #273f52;
+  --accent-on-soft: #8ab7ff;
   --accent-contrast: #ffffff;
   --header-bg: #235a97;
   --header-text: #ffffff;
   --ok: #7ec699;
   --warn: #f0a35e;
   --danger: #e2726a;
+  --danger-bg: #a3241b;
+  --danger-bg-hover: #7f1b14;
   --code-bg: #262626;
   --code-border: #3e3e3e;
   --marker: #719af4;
@@ -271,9 +277,12 @@ pre,
 
 .topbar-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem;
   margin-left: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .topbar-link {
@@ -523,19 +532,19 @@ pre,
 
 .button-ghost[aria-pressed='true'] {
   border-color: var(--accent);
-  color: var(--accent-strong);
+  color: var(--accent-on-soft);
   background: var(--accent-soft);
 }
 
 .button-danger {
-  background: var(--danger);
-  border-color: var(--danger);
+  background: var(--danger-bg);
+  border-color: var(--danger-bg);
   color: #ffffff;
 }
 
 .button-danger:hover {
-  background: #a3241b;
-  border-color: #a3241b;
+  background: var(--danger-bg-hover);
+  border-color: var(--danger-bg-hover);
 }
 
 .button-small {
@@ -580,12 +589,14 @@ pre,
 
 .tag {
   display: inline-block;
+  max-width: 100%;
   padding: 0.05rem 0.4rem;
   border: 1px solid var(--border);
   border-radius: 2px;
   font-size: 0.75rem;
   color: var(--muted);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .tag-ok {
@@ -670,16 +681,20 @@ pre,
 
 .rail-list li {
   margin: 0;
+  min-width: 0;
   border-bottom: 1px solid var(--border);
 }
 
 .rail-link {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 0.15rem;
   padding: 0.6rem 0.75rem;
   border-left: 3px solid transparent;
   color: var(--text);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .rail-link .tag {
@@ -1161,12 +1176,19 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .practice {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.85rem;
   max-width: var(--measure);
 }
 
 .practice li {
   margin: 0;
+  min-width: 0;
+}
+
+.practice p,
+.practice details {
+  overflow-wrap: anywhere;
 }
 
 .practice p {
@@ -1180,6 +1202,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   font-size: 0.9rem;
   padding: 0.2rem 0;
   width: fit-content;
+  max-width: 100%;
 }
 
 .practice details > summary::-webkit-details-marker {
@@ -1338,11 +1361,15 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
   gap: 1rem;
   margin: 1.25rem 0 0;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
+}
+
+.facts > div {
+  min-width: 0;
 }
 
 .facts dt {
@@ -1354,6 +1381,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .facts dd {
   margin: 0.15rem 0 0;
+  overflow-wrap: anywhere;
 }
 
 .settings-section {
@@ -1545,6 +1573,22 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 /* Responsive */
 
+@media (max-width: 1120px) {
+  .topbar {
+    gap: 0.25rem 0.75rem;
+  }
+
+  .topbar-nav {
+    margin-left: 0;
+    gap: 0.1rem;
+  }
+
+  .topbar-link {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.9rem;
+  }
+}
+
 @media (max-width: 1000px) {
   .topbar-nav {
     display: none;
@@ -1672,12 +1716,16 @@ details[open] > .lesson-summary .lesson-toggle::before {
 /* Forms and attempt lists: workbench and assessment (phase 6). */
 .form-field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.35rem;
+  min-width: 0;
   margin: 0.9rem 0;
 }
 
 .form-field > span {
   font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .form-field-inline {
@@ -1699,6 +1747,8 @@ details[open] > .lesson-summary .lesson-toggle::before {
 .select,
 .textarea {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   padding: 0.45rem 0.55rem;
   border: 1px solid var(--control-edge);
   border-radius: var(--radius);
@@ -1730,7 +1780,9 @@ details[open] > .lesson-summary .lesson-toggle::before {
   padding: 0;
   margin: 1rem 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
+  min-width: 0;
 }
 
 .annotation,
@@ -1852,11 +1904,17 @@ details[open] > .lesson-summary .lesson-toggle::before {
   margin-top: 0.25rem;
 }
 
+.assessment-part {
+  min-width: 0;
+}
+
 .assessment-part h3 {
   margin-top: 0;
 }
 
 .table-scroll {
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
 }
 
@@ -1880,7 +1938,10 @@ details[open] > .lesson-summary .lesson-toggle::before {
   padding: 0;
   margin: 0.75rem 0 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.4rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .rubric-checks legend,
@@ -1957,6 +2018,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .archive-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   margin: 0.75rem 0 1rem;
   padding: 0;
@@ -1965,6 +2027,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 }
 
 .archive-entry {
+  min-width: 0;
   margin: 0;
   padding: 0.85rem 1rem;
   border: 1px solid var(--border);
@@ -2011,6 +2074,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .archive-items {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.55rem;
   margin: 0;
   padding: 0;
@@ -2045,6 +2109,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .archive-attempts {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.2rem;
   margin: 0.3rem 0 0;
   padding: 0;
@@ -2063,6 +2128,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .source-document > h2 {
   margin-bottom: 0.25rem;
+  overflow-wrap: anywhere;
 }
 
 .source-list {
@@ -2079,6 +2145,8 @@ details[open] > .lesson-summary .lesson-toggle::before {
   border-radius: var(--radius);
   background: var(--bg-subtle);
   scroll-margin-top: calc(var(--header-h) + 1rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .source-card:target {
@@ -2353,4 +2421,76 @@ details[open] > .lesson-summary .lesson-toggle::before {
 .composition-controls button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+/* Rejected progress recovery screen and selector practice set (OI-027, AMD-012). */
+.recovery-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: var(--bg);
+  color: var(--text);
+}
+.recovery-card {
+  width: min(100%, 42rem);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+}
+.practice-items {
+  margin: 1rem 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  min-width: 0;
+}
+.practice-item {
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+  overflow-wrap: anywhere;
+}
+
+/* Run-history links, anchors and compact chapter-reset scope. */
+.run-line {
+  scroll-margin-top: 5rem;
+}
+.run-zone-note {
+  margin: 0.35rem 0 0;
+}
+.archive-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.reset-scope {
+  margin: 0.35rem 0;
+}
+.reset-scope summary {
+  cursor: pointer;
+  width: fit-content;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.reset-scope-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: none;
+}
+.reset-scope-list li {
+  margin: 0;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+  font-size: 0.85rem;
 }

@@ -49,6 +49,11 @@ export interface LoadOutcome {
   /** Set when a stored record was rejected. The stored text is not deleted. */
   readonly warning: string | null;
   readonly kind: StorageKind;
+  /**
+   * Raw text of a rejected stored record, kept so the learner can export it before a fresh
+   * record replaces it. Null when no stored text was rejected.
+   */
+  readonly rejectedText: string | null;
 }
 
 export interface WriteOutcome {
@@ -201,6 +206,7 @@ export function createProgressStore(
             durable: true,
             warning: `Stored progress was discarded. ${parsed.error}`,
             kind: current.kind,
+            rejectedText: legacy,
           };
         }
         const written = await current.write(legacy).catch(() => false);
@@ -209,6 +215,7 @@ export function createProgressStore(
           durable: written && current.kind !== 'memory',
           warning: null,
           kind: current.kind,
+          rejectedText: null,
         };
       }
     }
@@ -219,6 +226,7 @@ export function createProgressStore(
         durable: current.kind !== 'memory',
         warning: null,
         kind: current.kind,
+        rejectedText: null,
       };
     }
 
@@ -233,6 +241,7 @@ export function createProgressStore(
           durable: true,
           warning: `Stored progress was discarded. The last saved copy was used. ${parsed.error}`,
           kind: current.kind,
+          rejectedText: raw,
         };
       }
       return {
@@ -240,11 +249,18 @@ export function createProgressStore(
         durable: current.kind !== 'memory',
         warning: `Stored progress was discarded. ${parsed.error}`,
         kind: current.kind,
+        rejectedText: raw,
       };
     }
 
     if (current.kind === 'indexeddb') mirrorWrite(local, raw);
-    return { record: parsed.record, durable: true, warning: null, kind: current.kind };
+    return {
+      record: parsed.record,
+      durable: true,
+      warning: null,
+      kind: current.kind,
+      rejectedText: null,
+    };
   }
 
   let queue: Promise<unknown> = Promise.resolve();
@@ -349,14 +365,31 @@ export function clearProgress(): Promise<WriteOutcome> {
   return store.clear();
 }
 
-export function downloadProgress(record: ProgressRecord): void {
-  const blob = new Blob([`${JSON.stringify(record, null, 2)}\n`], { type: 'application/json' });
+function downloadText(filename: string, text: string, type: string): void {
+  const blob = new Blob([text], { type });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `categorical-typescript-progress-${record.updatedAt.slice(0, 10)}.json`;
+  link.download = filename;
   document.body.appendChild(link);
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
+}
+
+export function downloadProgress(record: ProgressRecord): void {
+  downloadText(
+    `categorical-typescript-progress-${record.updatedAt.slice(0, 10)}.json`,
+    `${JSON.stringify(record, null, 2)}\n`,
+    'application/json',
+  );
+}
+
+/** Download the raw text of a rejected stored record before fresh progress replaces it. */
+export function downloadRejectedProgress(text: string): void {
+  downloadText(
+    `categorical-typescript-rejected-progress-${new Date().toISOString().slice(0, 10)}.txt`,
+    text,
+    'text/plain',
+  );
 }

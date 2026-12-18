@@ -171,6 +171,8 @@ afterEach(() => {
 describe('run controls in the interface', () => {
   it('restarts the course only after confirmation and shows the new run', async () => {
     await renderPage('/en/settings', '/:lang/settings', <SettingsPage />);
+    expect(container.textContent).toContain('Last update');
+    expect(container.textContent).toMatch(/\d{4}-\d{2}-\d{2} \d{2}:\d{2} \S+/);
     await click('Restart course');
     expect(container.textContent).toContain('Archive run RUN-0001 and start a new run?');
     expect(document.activeElement).toBe(button('Yes, restart course'));
@@ -201,8 +203,17 @@ describe('run controls in the interface', () => {
     await waitFor(() => findButton('Reset chapter'), 'the chapter reset button');
     await click('Reset chapter');
     expect(container.textContent).toContain('Reset M13 and start a new cycle?');
-    expect(container.textContent).toContain('This also clears current progress for:');
-    expect(container.textContent).toContain('M14');
+    expect(container.textContent).toContain(
+      'This also clears current progress for 42 dependent chapters or capstones:',
+    );
+    const scope = container.querySelector<HTMLDetailsElement>('.reset-scope details');
+    expect(scope).not.toBeNull();
+    expect(scope?.open).toBe(false);
+    expect(scope?.querySelector('summary')?.textContent).toBe('Show affected items (42)');
+    const items = Array.from(scope?.querySelectorAll('.reset-scope-list li') ?? []);
+    expect(items).toHaveLength(42);
+    expect(items[0]?.textContent).toBe('M14');
+    expect(items.at(-1)?.textContent).toBe('D06');
     expect(document.activeElement).toBe(button('Yes, reset chapter'));
     await act(async () => {
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));

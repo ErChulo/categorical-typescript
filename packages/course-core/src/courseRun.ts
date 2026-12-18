@@ -142,6 +142,20 @@ export function makeAttemptId(chapterId: string, cycle: number, attemptNumber: n
   return `ATT-${chapterId}-${String(cycle).padStart(3, '0')}-${String(attemptNumber).padStart(2, '0')}`;
 }
 
+/**
+ * A run-attempt id. Practice attempts carry a P prefix so an assessment and a practice set in
+ * the same cycle can both start at attempt number 1 without sharing an id.
+ */
+export function makeRunAttemptId(
+  chapterId: string,
+  cycle: number,
+  purpose: RunPurpose,
+  attemptNumber: number,
+): string {
+  if (purpose === 'assessment') return makeAttemptId(chapterId, cycle, attemptNumber);
+  return `ATT-${chapterId}-${String(cycle).padStart(3, '0')}-P${String(attemptNumber).padStart(2, '0')}`;
+}
+
 export function isRunSeed(value: string): boolean {
   return RUN_SEED_PATTERN.test(value);
 }

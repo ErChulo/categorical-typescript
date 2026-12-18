@@ -47,9 +47,9 @@ index, Excel XL04, workbench, glossary, sources and settings.
 | VP14 | 568 × 320 | Small mobile landscape | PASS |
 | VP15 | 320 × 568 | Small mobile portrait | PASS |
 
-Two more tests cover language and theme at 1920, 1024 and 390 px, and an orientation change, so `tests/e2e/responsive.spec.ts` has 17 tests. The smoke file holds 28 tests in
-`tests/e2e/smoke.spec.ts`, including two run lifecycle tests for restart and chapter reset and a mobile check that keeps every run-history date on one line in both languages, and the workbench file holds 3 tests in `tests/e2e/workbench.spec.ts`,
-for 48 Chromium tests in total. The workbench
+Two more tests cover language and theme at 1920, 1024 and 390 px, and an orientation change, so `tests/e2e/responsive.spec.ts` has 17 tests. The smoke file holds 29 tests in
+`tests/e2e/smoke.spec.ts`, including two run lifecycle tests for restart and chapter reset, a mobile check that keeps every run-history date on one line in both languages and a stored selector-assignment and practice-set check, the workbench file holds 3 tests in `tests/e2e/workbench.spec.ts`, the accessibility file holds 2 tests in `tests/e2e/a11y.spec.ts` and the mobile text-fit file holds 3 tests in `tests/e2e/text-fit.spec.ts`,
+for 54 Chromium tests in total. The text-fit checks keep visible text and controls inside their boxes and the viewport at 320 px and 390 px in both languages. The cross-browser projects and their environment are in `docs/CROSS-BROWSER.md`; the grid and wrapping rules in `apps/web/src/styles.css` keep long content inside narrow columns. The workbench
 tests cover a populated predicate card at 1440, 390 and 320 px widths: long identifiers at all
 three widths; touch taps, 44 px minimum control width and height (0.5 px rounding tolerance),
 and alert wrapping at the two mobile widths.
@@ -136,26 +136,26 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 | RL02 | PARTIAL | `--prose: 68ch`; preview reading column about 685 px at 1920 | Other routes not measured |
 | RL03 | PARTIAL | 15 viewport sizes × 12 routes pass in Chromium | Functional depth beyond overflow and navigation is not covered |
 | RL04 | PARTIAL | Orientation test at 820 × 1180 → 1180 × 820 keeps step 3 and the values | One route; no virtual keyboard or safe-area check |
-| RL05 | PASS | All 15 sizes × 12 routes: page overflow at or below 1 px | Chromium only |
+| RL05 | PASS | All 15 sizes × 12 routes: page overflow at or below 1 px | Chromium and Firefox in this VM; no physical device |
 | RL06 | PARTIAL | Menu button visible below 1000 px, top navigation above; no page overflow with the header | Drawer overlap and short-height header not tested |
 | RL07 | PARTIAL | Expand, collapse, focus and restore controls, a 288 px minimum, pointer drag, arrow-key resize, Home and End limits, and a saved split; jsdom interaction tests cover the controls, keyboard resize and saved split | Browser panel tests were removed because they used a forged M08 preview pass; the minimum is enforced for a two-column container of 900 px or more |
 | RL08 | PARTIAL | Fixed `viewBox` scales the SVG; orientation test keeps the same values | Diagram resize itself is not measured |
 | RL09 | PARTIAL | Step state and values survive the orientation change | Editor draft and assessment state across a resize are not tested |
 | RL10 | PARTIAL | Step state is pure and survives the resize | Play animation across a resize is not tested |
 | RL11 | PARTIAL | Buttons and the separator are keyboard reachable; Escape closes focus mode; Tab and Shift+Tab stay in the dialog; the arrow keys resize the panels; touch taps are tested in `tests/e2e/workbench.spec.ts` | Touch emulation covers only the workbench predicate stage; no touch test for the composition panel and no screen-reader pass |
-| RL12 | PARTIAL | English and Spanish at 1920, 1024 and 390, light and dark, no overflow; the workbench spec checks unclipped long identifiers in English at 1440, 390 and 320 px and the duplicate-name alert at 390 and 320 px | Not all 15 sizes; clipped-text scan covers only the workbench predicate stage |
-| RL13 | NOT VERIFIED | Both themes render | No contrast measurement (OI-010) |
+| RL12 | PASS | English and Spanish at 1920, 1024 and 390, light and dark, no overflow; the workbench spec checks unclipped long identifiers at 1440, 390 and 320 px and the duplicate-name alert at 390 and 320 px; `tests/e2e/text-fit.spec.ts` checks visible text and controls at 320 and 390 px in both languages on twelve routes plus the M13 assignment, practice set and run history at 320 px | Automated Chromium and Firefox runs; not all 15 sizes; no physical device |
+| RL13 | PARTIAL | Both themes render; `tests/e2e/a11y.spec.ts` measures WCAG AA text contrast in both themes and languages | Physical screen-reader pass and hover/focus/non-text contrast open (OI-010) |
 | RL14 | PARTIAL | One preview test with reduced motion | One route only |
 | RL15 | NOT VERIFIED | Hosted build used here | Offline build not compared |
-| RL16 | PASS | Typecheck, 697 unit tests (562 core, 135 web), content validation and build pass; all 48 Chromium tests passed locally on 2026-12-18 (48 passed, 2.9m), including the reviewed M13/M14 assessment flows, the capstone workspace C01 flow, the small-screen D01 refusal, forged capstone storage/import rejection, a mobile run-history check that keeps every run-history date on one line at 390 px and 320 px in both languages, three populated-workbench tests in `tests/e2e/workbench.spec.ts` at 1440, 390 and 320 px widths (long identifiers at all three widths; touch taps, 44 px controls and alert wrapping at 390 and 320 px), and the Settings restart and chapter reset tests checking cancel, Escape, focus, result messages and archived history | Chromium only |
+| RL16 | PASS | Typecheck, 708 unit tests (566 core, 142 web), content validation and build pass; all 54 Chromium tests passed locally on 2026-12-18, including the reviewed M13/M14 assessment flows, the stored selector assignment and practice sets, the capstone workspace C01 flow, the small-screen D01 refusal, forged capstone storage/import rejection, the mobile run-history date-line check, compact reset scope, archive links, local-zone timestamps, three populated-workbench tests in `tests/e2e/workbench.spec.ts`, two accessibility audit tests in `tests/e2e/a11y.spec.ts`, three mobile text-fit tests in `tests/e2e/text-fit.spec.ts` and the Settings restart and chapter reset tests checking cancel, Escape, focus, result messages and archived history | Chromium 54/54 (4.4m) and Firefox 54/54 (8.1m) in this VM on 2026-12-18; WebKit blocked in this VM (OI-031) |
 
 ## Not verified
 
-- Firefox and WebKit (OI-031).
+- WebKit (OI-031); Firefox is automated in the VM (see `docs/CROSS-BROWSER.md`), not checked on physical Firefox devices.
 - Physical phones and tablets, touch input beyond the workbench predicate stage, virtual keyboards and safe areas.
 - Screen readers and a full keyboard-only pass.
 - 200% browser zoom and text-only zoom.
-- Colour contrast in both themes (OI-010).
+- Physical screen-reader pass and non-text contrast (OI-010).
 - The offline build layout against the hosted build.
 - Long translated strings beyond the two dictionaries, and the permission-banner case.
 - The 15 sizes cover twelve routes in English at the default theme. Other routes and states are not in

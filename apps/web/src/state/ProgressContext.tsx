@@ -11,16 +11,19 @@ import {
 import {
   COURSE_MODULES,
   COURSE_REVISION,
+  EXERCISE_BANK_VERSION,
   addAttempt,
   addCapstoneAttempt,
   attemptsFor,
   capstoneAttemptsFor,
+  closeRunAttempt,
   createEmptyRecord,
   deriveModuleStatus,
   ensureCourseRun,
   markCapstonePassed,
   markLessonComplete,
   markModulePassed,
+  openRunAttempt,
   recordAttempt,
   resetChapterProgress,
   restartCourseRun,
@@ -28,16 +31,28 @@ import {
   validateImportedProgress,
   withLanguage,
   withTheme,
+  type AssessmentBlueprint,
+  type AssessmentDefinition,
   type Attempt,
   type AttemptInput,
   type GradeOutcome,
   type Language,
+  type OpenRunAttemptResult,
   type ProgressRecord,
+  type RunPurpose,
+  type SelectableItem,
   type Theme,
 } from '@ct/course-core';
-import { getAssessment, getCapstoneAssessment } from '../content/index.ts';
+import { getAssessment, getBankItem, getCapstoneAssessment, getLesson } from '../content/index.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
-import { loadProgress, saveProgress, type StorageKind } from '../storage/progressStore.ts';
+import {
+  clearProgress,
+  downloadRejectedProgress,
+  loadProgress,
+  saveProgress,
+  type StorageKind,
+} from '../storage/progressStore.ts';
+import { ProgressRecovery } from '../components/ProgressRecovery.tsx';
 
 export type ProgressOutcome =
   | { readonly ok: true; readonly record: ProgressRecord }
@@ -79,6 +94,12 @@ interface ProgressApi {
   resetChapter: (chapterId: string) => ProgressOutcome;
   /** Replace the whole record, after an import file passed shape and integrity validation. */
   importRecord: (record: ProgressRecord) => void;
+  /** Draw or restore the stored selector assignment for a reviewed assessment or practice set. */
+  openAssignment: (
+    moduleId: string,
+    purpose: RunPurpose,
+    options?: { readonly fresh?: boolean },
+  ) => OpenRunAttemptResult;
   clearNotice: () => void;
 }
 
@@ -97,6 +118,65 @@ function freshSeed(): string | null {
 
 function freshRecord(language: Language, theme: Theme): ProgressRecord {
   return createEmptyRecord(COURSE_REVISION, now(), language, theme);
+}
+
+/**
+ * Concept ids the learner can currently meet: concepts from the authored lessons of every
+ * unlocked module. The reviewed pilot has no prerequisite, so its lesson concepts are eligible
+ * when the fresh assessment opens before the lessons are marked complete.
+ */
+function masterySnapshot(record: ProgressRecord): string[] {
+  const concepts = new Set<string>();
+  for (const module of COURSE_MODULES) {
+    if (deriveModuleStatus(record, module, COURSE_MODULES) === 'LOCKED') continue;
+    for (const lesson of module.lessons) {
+      if (!lesson.authored) continue;
+      const content = getLesson(lesson.id);
+      if (content === undefined) continue;
+      for (const conceptId of content.concepts) concepts.add(conceptId);
+    }
+  }
+  return [...concepts].sort();
+}
+
+/**
+ * Additional practice targets weak concepts from earlier graded attempts: a concept is weak when
+ * an attempt scored less than 20 on a part whose bank items cover that concept. With no weak
+ * concept it uses every blueprint objective. The practice blueprint keeps the reviewed blueprint
+ * version, difficulties and codes, uses a `-practice` id and draws at most three items.
+ */
+function practiceBlueprint(
+  assessment: AssessmentDefinition,
+  record: ProgressRecord,
+): AssessmentBlueprint {
+  const weak = new Set<string>();
+  for (const attempt of record.modules[assessment.moduleId]?.attempts ?? []) {
+    for (const score of attempt.scores) {
+      if (score.points >= 20) continue;
+      const part = assessment.parts.find((item) => item.id === score.part);
+      if (part === undefined) continue;
+      for (const bankItemId of part.bankItemIds) {
+        const item = getBankItem(bankItemId);
+        if (item === undefined) continue;
+        for (const conceptId of item.conceptIds) {
+          if (assessment.blueprint.objectives.includes(conceptId)) weak.add(conceptId);
+        }
+      }
+    }
+  }
+  const objectives =
+    weak.size > 0
+      ? assessment.blueprint.objectives.filter((conceptId) => weak.has(conceptId))
+      : [...assessment.blueprint.objectives];
+  const count = Math.min(assessment.blueprint.count, Math.max(objectives.length, 3));
+  return {
+    id: `${assessment.blueprint.id}-practice`,
+    version: assessment.blueprint.version,
+    count,
+    objectives,
+    difficulties: [...assessment.blueprint.difficulties],
+    codes: [...assessment.blueprint.codes],
+  };
 }
 
 export function ProgressProvider({
@@ -118,6 +198,10 @@ export function ProgressProvider({
   const [warning, setWarning] = useState<string | null>(null);
   const [writeWarning, setWriteWarning] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [recovery, setRecovery] = useState<{ readonly warning: string; readonly text: string } | null>(
+    null,
+  );
+  const [recoveryBusy, setRecoveryBusy] = useState(false);
 
   /** The one commit path for record transitions: update the ref and React state together. */
   const commitRecord = useCallback((next: ProgressRecord): ProgressOutcome => {
@@ -130,6 +214,16 @@ export function ProgressProvider({
     let cancelled = false;
     void loadProgress().then((outcome) => {
       if (cancelled) return;
+      if (outcome.record === null && outcome.rejectedText !== null) {
+        // Keep the rejected text in place and block saves until the learner exports it or
+        // explicitly starts fresh. Nothing is overwritten on load.
+        setRecovery({ warning: outcome.warning ?? 'Stored progress was discarded.', text: outcome.rejectedText });
+        setWarning(outcome.warning);
+        setDurable(outcome.durable);
+        setStorageKind(outcome.kind);
+        setReady(false);
+        return;
+      }
       // A first course start creates the run; an existing open run is resumed unchanged.
       let loaded = outcome.record ?? recordRef.current;
       if (loaded.activeRunId === null) {
@@ -243,6 +337,9 @@ export function ProgressProvider({
       );
       if (!added.ok) return { ok: false, error: added.error };
       let next = added.record;
+      // Record the module pass first: a passing attempt with complete lessons needs its pass
+      // record before strict validation accepts the closed run attempt. If lessons or
+      // prerequisites are incomplete, the passing attempt stays pending and closes as such.
       if (outcome.attempt.passed && assessment?.status === 'reviewed') {
         const passed = markModulePassed(
           next,
@@ -252,6 +349,28 @@ export function ProgressProvider({
           PROGRESS_VALIDATION_CONTEXT,
         );
         if (passed.ok) next = passed.record;
+      }
+      if (current.activeRunId !== null) {
+        const openCycle = current.chapterCycles.find(
+          (cycle) => cycle.chapterId === moduleId && cycle.resetAt === null,
+        );
+        if (openCycle !== undefined) {
+          const openAttempt = [...current.runAttempts]
+            .reverse()
+            .find(
+              (item) =>
+                item.runId === current.activeRunId &&
+                item.cycleId === openCycle.id &&
+                item.assessmentId === moduleId &&
+                item.purpose === 'assessment' &&
+                item.submittedAt === null,
+            );
+          if (openAttempt !== undefined) {
+            const closed = closeRunAttempt(next, openAttempt.id, at, PROGRESS_VALIDATION_CONTEXT);
+            if (!closed.ok) return { ok: false, error: closed.error };
+            next = closed.record;
+          }
+        }
       }
       recordRef.current = next;
       setRecord(next);
@@ -387,6 +506,82 @@ export function ProgressProvider({
     setRecord(checked.record);
   }, []);
 
+  const openAssignment = useCallback(
+    (
+      moduleId: string,
+      purpose: RunPurpose,
+      options: { readonly fresh?: boolean } = {},
+    ): OpenRunAttemptResult => {
+      const current = recordRef.current;
+      const assessment = getAssessment(moduleId);
+      if (assessment?.status !== 'reviewed') {
+        return {
+          ok: false,
+          code: 'no-assessment',
+          error: `Module ${moduleId} has no reviewed assessment.`,
+        };
+      }
+      const items = [...new Set(assessment.parts.flatMap((part) => part.bankItemIds))]
+        .map((bankItemId) => getBankItem(bankItemId))
+        .filter((item): item is NonNullable<typeof item> => item !== undefined)
+        .map(
+          (item): SelectableItem => ({
+            id: item.id,
+            code: item.code,
+            difficulty: item.difficulty,
+            conceptIds: item.conceptIds,
+            status: item.provenance.reviewStatus,
+            ...(item.variantOf === undefined ? {} : { variantOf: item.variantOf }),
+          }),
+        );
+      const blueprint =
+        purpose === 'practice' ? practiceBlueprint(assessment, current) : assessment.blueprint;
+      const result = openRunAttempt(
+        current,
+        {
+          assessmentId: moduleId,
+          purpose,
+          blueprint,
+          items,
+          bankVersion: EXERCISE_BANK_VERSION,
+          mastery: masterySnapshot(current),
+          at: now(),
+          ...(options.fresh === true ? { fresh: true } : {}),
+        },
+        PROGRESS_VALIDATION_CONTEXT,
+      );
+      if (!result.ok || result.reused) return result;
+      commitRecord(result.record);
+      return result;
+    },
+    [commitRecord],
+  );
+
+  const startFreshAfterRejection = useCallback((): void => {
+    setRecoveryBusy(true);
+    void clearProgress().then((cleared) => {
+      let loaded = freshRecord(recordRef.current.language, recordRef.current.theme);
+      const seed = freshSeed();
+      if (seed !== null) {
+        const ensured = ensureCourseRun(
+          loaded,
+          { seed, at: now() },
+          PROGRESS_VALIDATION_CONTEXT,
+        );
+        if (ensured.ok) loaded = ensured.record;
+      }
+      recordRef.current = loaded;
+      setRecord(loaded);
+      setWarning(
+        cleared.ok ? null : 'The rejected copy could not be fully removed from every storage area.',
+      );
+      setWriteWarning(null);
+      setRecovery(null);
+      setRecoveryBusy(false);
+      setReady(true);
+    });
+  }, []);
+
   const clearNotice = useCallback(() => setNotice(null), []);
 
   const value = useMemo<ProgressApi>(
@@ -407,6 +602,7 @@ export function ProgressProvider({
       restartCourse,
       resetChapter,
       importRecord,
+      openAssignment,
       clearNotice,
     }),
     [
@@ -427,9 +623,21 @@ export function ProgressProvider({
       restartCourse,
       resetChapter,
       importRecord,
+      openAssignment,
       clearNotice,
     ],
   );
+
+  if (recovery !== null) {
+    return (
+      <ProgressRecovery
+        warning={recovery.warning}
+        busy={recoveryBusy}
+        onDownload={() => downloadRejectedProgress(recovery.text)}
+        onStartFresh={startFreshAfterRejection}
+      />
+    );
+  }
 
   if (!ready) return <p className="loading">…</p>;
 

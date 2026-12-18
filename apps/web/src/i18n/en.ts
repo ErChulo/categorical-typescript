@@ -58,7 +58,13 @@ export const en = {
   'dash.archiveChapterReset': 'Chapter reset',
   'dash.archiveCourseRestart': 'Course restart',
   'dash.archiveRun': 'Run {run}',
+  'dash.archiveRunPrefix': 'Run',
   'dash.archiveChapter': 'Chapter: {chapter}',
+  'dash.archiveChapterPrefix': 'Chapter:',
+  'dash.runTimeZone':
+    'Dates and times in this history use this device\'s time zone ({zone}).',
+  'dash.archiveNoneAfterRestart':
+    'There is no archived progress because the earlier restart had no module or capstone results to save. An archive entry appears after a restart or chapter reset saves module or capstone results.',
   'dash.archiveModules': 'Modules',
   'dash.archiveCapstones': 'Capstones',
   'dash.archiveEmpty': 'No module or capstone progress was stored with this entry.',
@@ -199,7 +205,9 @@ export const en = {
   'chapter.resetBody':
     'Start a new study cycle for {module}. Current lessons, attempts and pass for this chapter are archived and cleared.',
   'chapter.resetConfirm': 'Reset {module} and start a new cycle?',
-  'chapter.resetScope': 'This also clears current progress for: {list}.',
+  'chapter.resetScope': 'This also clears current progress for {count} dependent chapters or capstones:',
+  'chapter.resetScopeOne': 'This also clears current progress for 1 dependent chapter or capstone:',
+  'chapter.resetScopeShow': 'Show affected items ({count})',
   'chapter.resetScopeNone': 'No other module or capstone depends on this chapter.',
   'chapter.resetAction': 'Reset chapter',
   'chapter.resetYes': 'Yes, reset chapter',
@@ -392,6 +400,31 @@ export const en = {
   'assessment.entry.count': 'Attempts so far: {count}.',
   'assessment.entry.passed': 'An attempt passed.',
   'assessment.entry.action': 'Open the assessment',
+  'assessment.assignmentNote':
+    'Assignment: {count} verified items selected from the run seed: {items}.',
+  'assessment.assignmentFailed': 'No attempt assignment could be drawn.',
+  'assessment.assignment.missingObjectives': 'Missing objectives: {objectives}.',
+  'assessment.assignment.eligible': 'Eligible items: {eligible}.',
+  'assessment.assignment.insufficientBank':
+    'The verified bank does not hold enough eligible items for this attempt.',
+  'assessment.assignment.blueprintUnmet':
+    'The verified bank has no eligible item for every objective.',
+  'assessment.assignment.invalidSeed': 'The active run has no valid seed.',
+  'assessment.assignment.invalidBlueprint': 'The reviewed blueprint is not valid.',
+  'assessment.assignment.invalidBank': 'The verified bank data is not valid for this attempt.',
+  'assessment.assignment.noActiveRun': 'An assignment needs an active course run.',
+  'assessment.assignment.noAssessment': 'This module has no reviewed assessment.',
+  'assessment.assignment.lockedModule': 'This module is locked. Pass the prerequisite first.',
+  'assessment.assignment.invalidRecord': 'The stored progress record did not pass validation.',
+  'assessment.assignment.unknown': 'The assignment could not be drawn.',
+  'assessment.practiceTitle': 'Additional practice',
+  'assessment.practiceLead':
+    'Practice sets target concepts where an earlier part did not earn full marks. Practice does not change grades and does not unlock modules.',
+  'assessment.practiceAction': 'Draw practice set',
+  'assessment.practiceNew': 'Draw another practice set',
+  'assessment.practiceFailed': 'No practice set could be drawn.',
+  'assessment.practiceSetNote':
+    'Practice set of {count} verified items. Answers are not stored and do not change your grades.',
 
   'excel.title': 'Excel Casting',
   'excel.lead':
@@ -500,6 +533,19 @@ export const en = {
   'settings.restarted': 'New run {run} started.',
   'settings.imported': 'Progress imported.',
   'settings.exported': 'Progress file downloaded.',
+  'recovery.title': 'Stored progress needs attention',
+  'recovery.body':
+    'The saved progress record failed validation. It is still in this browser and has not been overwritten. Download the rejected copy first, then start fresh. You can import a valid export file from Settings later.',
+  'recovery.detailLabel': 'Validation detail',
+  'recovery.download': 'Download rejected copy',
+  'recovery.downloaded':
+    'Rejected copy downloaded. You can start fresh now, or download it again.',
+  'recovery.startFresh': 'Start fresh progress',
+  'recovery.confirmBody':
+    'This removes the rejected copy from this browser and starts a new run. Downloaded copies stay on your device.',
+  'recovery.confirm': 'Yes, start fresh progress',
+  'recovery.cancel': 'Cancel',
+  'recovery.working': 'Starting fresh progress…',
   'settings.storageIndexedDb': 'Progress is saved in this browser (IndexedDB).',
   'settings.storageLocal':
     'IndexedDB is not available. Progress is saved in this browser\u2019s local storage.',
@@ -507,6 +553,7 @@ export const en = {
     'This browser refused storage. Progress lives in memory only. Export before you close the page.',
   'settings.revision': 'Course revision',
   'settings.schema': 'Progress schema',
+  'settings.lastUpdate': 'Last update',
 
   'version.section': 'Versions',
   'version.lead':

@@ -281,6 +281,7 @@ describe('progress storage', () => {
     const loaded = await createProgressStore({ idbFactory: idb.factory, local: null }).load();
     expect(loaded.record).toBeNull();
     expect(loaded.warning).toContain('Stored progress was discarded.');
+    expect(loaded.rejectedText).toBe('not json');
     expect(idb.entries(PROGRESS_STORE).get(STORAGE_KEY)).toBe('not json');
   });
 
@@ -293,6 +294,7 @@ describe('progress storage', () => {
     expect(loaded.record).toBeNull();
     expect(loaded.warning).toContain('Stored progress was discarded.');
     expect(loaded.warning).toContain('without a passing attempt');
+    expect(loaded.rejectedText).toBe(text);
     expect(idb.entries(PROGRESS_STORE).get(STORAGE_KEY)).toBe(text);
   });
 
@@ -305,18 +307,27 @@ describe('progress storage', () => {
   });
 
   it('falls back to a valid mirror when the IndexedDB record has a forged pass', async () => {
+    const forged = JSON.stringify(forgedPass());
     const idb = fakeIndexedDb();
-    idb.entries(PROGRESS_STORE).set(STORAGE_KEY, JSON.stringify(forgedPass()));
+    idb.entries(PROGRESS_STORE).set(STORAGE_KEY, forged);
     const local = fakeLocal({ [STORAGE_KEY]: JSON.stringify(record('es')) });
-
-    const loaded = await createProgressStore({
+    const store = createProgressStore({
       idbFactory: idb.factory,
       local: local.storage,
-    }).load();
+    });
+
+    const loaded = await store.load();
 
     expect(loaded.record?.language).toBe('es');
     expect(loaded.warning).toContain('The last saved copy was used.');
     expect(loaded.warning).toContain('without a passing attempt');
+    // The rejected primary copy is kept in memory for this load only; the next valid save
+    // replaces it in IndexedDB, as documented for the mirror fallback in OI-027.
+    expect(loaded.rejectedText).toBe(forged);
+    expect((await store.save(loaded.record!)).ok).toBe(true);
+    const reloaded = await store.load();
+    expect(reloaded.record?.language).toBe('es');
+    expect(reloaded.rejectedText).toBeNull();
   });
 
   it('refuses to save a hand-edited pass and keeps the stored copy', async () => {
