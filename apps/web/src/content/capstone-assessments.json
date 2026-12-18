@@ -1711,6 +1711,348 @@
           ]
         }
       ]
+    },
+    {
+      "version": 1,
+      "capstoneId": "C06",
+      "status": "reviewed",
+      "parts": [
+        {
+          "id": "application-shell-and-workbench-model",
+          "title": {
+            "en": "Workbench model, trusted rows and sample invariants",
+            "es": "Modelo de mesa de trabajo, filas confiables e invariantes de muestra"
+          },
+          "prompt": {
+            "en": "The fictional Larkspur plan office needs a local-first offline actuarial workbench that treats validated C04 valuation rows and C05 rule-run results as trusted case rows without recomputing them. Define the readonly workbench types, literal unions, required API and `SAMPLE_WORKSPACE` from the brief, and explain the functional-core and imperative-shell split, the workspace invariants, the import bounds, the review reason rules and why C06 does not validate raw participant or rule inputs. For `SAMPLE_WORKSPACE`, derive the number of case rows and the total number of review-reason entries across the workspace. Explain why the sample is fictional and which limits apply.",
+            "es": "La oficina ficticia del plan Larkspur necesita una mesa de trabajo actuarial local-first sin conexión que trate filas de valoración validadas de C04 y resultados de ejecución de reglas de C05 como filas de casos confiables sin recalcularlas. Define los tipos readonly de la mesa de trabajo, las uniones literales, la API requerida y `SAMPLE_WORKSPACE` del enunciado, y explica la separación entre núcleo funcional y shell imperativo, los invariantes del espacio de trabajo, los límites de importación, las reglas de motivos de revisión y por qué C06 no valida entradas crudas de participantes o reglas. Para `SAMPLE_WORKSPACE`, deriva la cantidad de filas de casos y la cantidad total de entradas de motivos de revisión en el espacio de trabajo. Explica por qué la muestra es ficticia y qué límites aplican."
+          },
+          "rubric": [
+            {
+              "id": "p1-model-and-api",
+              "points": 5,
+              "text": {
+                "en": "Defines the required workbench types, literal unions, action union, import result union and public API with readonly fields and the declared signatures, without `any`, unchecked type assertion or unexpected suppressed errors, and keeps the pure core free of React, browser, storage, network, clock and random imports.",
+                "es": "Define los tipos requeridos de la mesa de trabajo, uniones literales, unión de acciones, unión de resultado de importación y API pública con campos readonly y las firmas declaradas, sin `any`, conversiones de tipo no comprobadas ni errores suprimidos inesperados, y mantiene el núcleo puro libre de importaciones de React, navegador, almacenamiento, red, reloj y aleatoriedad."
+              }
+            },
+            {
+              "id": "p1-trusted-scope",
+              "points": 5,
+              "text": {
+                "en": "Treats validated C04 outcome units and C05 rule results as trusted case rows, does not recompute valuations or rules in C06, reads fields instead of hardcoding Larkspur sample values, and keeps the workbench inside C06 scope.",
+                "es": "Trata las unidades de resultado validadas de C04 y los resultados de reglas de C05 como filas de casos confiables, no recalcula valoraciones ni reglas en C06, lee campos en vez de fijar valores de muestra de Larkspur y mantiene la mesa de trabajo dentro del alcance de C06."
+              }
+            },
+            {
+              "id": "p1-sample-invariants",
+              "points": 5,
+              "text": {
+                "en": "`SAMPLE_WORKSPACE` matches the brief exactly and obeys every invariant for format, version, workspace id, basis, filter, stored case order, unique canonical case ids, retirement tags, integer bounds, review reasons, selected case and cleared review ids.",
+                "es": "`SAMPLE_WORKSPACE` coincide exactamente con el enunciado y cumple cada invariante de formato, versión, id de espacio de trabajo, base, filtro, orden guardado de casos, ids de caso canónicos únicos, etiquetas de retiro, límites enteros, motivos de revisión, caso seleccionado e ids de revisiones limpiadas."
+              }
+            },
+            {
+              "id": "p1-sample-derivation-and-evidence",
+              "points": 5,
+              "text": {
+                "en": "Derives the case row count and total review-reason entry count from `SAMPLE_WORKSPACE` with row-level reasoning, labels all data and rules fictional with source and date, and records files, design decisions, actual compiler and test commands with exit statuses and limits in the evidence within the notes limit.",
+                "es": "Deriva la cantidad de filas de casos y la cantidad total de entradas de motivos de revisión de `SAMPLE_WORKSPACE` con razonamiento por fila, etiqueta todos los datos y reglas como ficticios con fuente y fecha, y registra archivos, decisiones de diseño, comandos reales del compilador y de prueba con códigos de salida y límites en la evidencia dentro del límite de notas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c06-case-count",
+              "prompt": {
+                "en": "How many case rows does `SAMPLE_WORKSPACE` contain? Give the number with digits only.",
+                "es": "¿Cuántas filas de casos contiene `SAMPLE_WORKSPACE`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "6"
+              ]
+            },
+            {
+              "id": "c06-review-reason-count",
+              "prompt": {
+                "en": "Across all rows of `SAMPLE_WORKSPACE`, how many review-reason entries are there in total, including repeats? Give the number with digits only.",
+                "es": "En todas las filas de `SAMPLE_WORKSPACE`, ¿cuántas entradas de motivos de revisión hay en total, incluidas las repetidas? Da el número solo con dígitos."
+              },
+              "answers": [
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state-reducer-and-selection",
+          "title": {
+            "en": "Reducer, filters, selection repair and view model",
+            "es": "Reducer, filtros, reparación de selección y modelo de vista"
+          },
+          "prompt": {
+            "en": "Write `isVisible`, `visibleCases`, `caseStatus`, `statusCounts`, `viewWorkbench` and `reduceWorkspace` for the Larkspur workbench using exhaustive switches with `assertNever`, immutable updates and deterministic order. Explain the exact rules for each filter, review status, selection repair when clearing a review under the review filter, restoring a review, hidden or unknown selections, empty-state selection and repeated calls with frozen inputs. For `SAMPLE_WORKSPACE`, derive the visible case identifiers under the review filter in stored order and the selected case identifier after dispatching clear-review for the initially selected review case under that filter. Also derive the review-filter visible final units and the empty state after all open reviews are cleared.",
+            "es": "Escribe `isVisible`, `visibleCases`, `caseStatus`, `statusCounts`, `viewWorkbench` y `reduceWorkspace` para la mesa de trabajo Larkspur usando switches exhaustivos con `assertNever`, actualizaciones inmutables y orden determinista. Explica las reglas exactas de cada filtro, estado de revisión, reparación de selección al limpiar una revisión bajo el filtro de revisión, restaurar una revisión, selecciones ocultas o desconocidas, selección en estado vacío y llamadas repetidas con entradas congeladas. Para `SAMPLE_WORKSPACE`, deriva los identificadores de casos visibles bajo el filtro de revisión en orden guardado y el identificador de caso seleccionado después de despachar clear-review para el caso de revisión seleccionado inicialmente bajo ese filtro. Deriva también las unidades finales visibles del filtro de revisión y el estado vacío después de limpiar todas las revisiones abiertas."
+          },
+          "rubric": [
+            {
+              "id": "p2-exhaustive-and-pure",
+              "points": 5,
+              "text": {
+                "en": "Uses exhaustive `switch` branches with `assertNever` for every filter value and action kind, with no unchecked cast or silent fallback; returns new values for changes, returns the same state for no-ops, never mutates or reorders inputs and returns equal results for frozen repeated inputs.",
+                "es": "Usa ramas `switch` exhaustivas con `assertNever` para cada valor de filtro y tipo de acción, sin conversiones no comprobadas ni respaldos silenciosos; devuelve valores nuevos ante cambios, devuelve el mismo estado ante no-ops, nunca muta ni reordena entradas y devuelve resultados iguales con entradas congeladas repetidas."
+              }
+            },
+            {
+              "id": "p2-filter-and-view",
+              "points": 5,
+              "text": {
+                "en": "Implements all filter rules, stored-order visible cases, status classification, whole-workspace counts, open review count, visible final units, visible-only selected id and all empty states exactly as stated, including empty workspaces.",
+                "es": "Implementa todas las reglas de filtro, casos visibles en orden guardado, clasificación de estado, conteos de todo el espacio de trabajo, cantidad de revisiones abiertas, unidades finales visibles, id seleccionado solo si es visible y todos los estados vacíos exactamente como se indica, incluidos espacios de trabajo vacíos."
+              }
+            },
+            {
+              "id": "p2-action-semantics",
+              "points": 5,
+              "text": {
+                "en": "Implements every action kind exactly: basis and filter updates, first-visible selection repair for non-null hidden selections, selection of only existing visible cases, clear-review append and first-visible repair only under the review filter, restore-review order-preserving removal and unchanged state on no-ops.",
+                "es": "Implementa cada tipo de acción exactamente: actualizaciones de base y filtro, reparación de selección al primer visible para selecciones ocultas no nulas, selección solo de casos visibles existentes, agregado en clear-review y reparación al primer visible solo bajo el filtro de revisión, eliminación en restore-review conservando orden y estado sin cambios ante no-ops."
+              }
+            },
+            {
+              "id": "p2-sample-derivations",
+              "points": 5,
+              "text": {
+                "en": "Derives the review-filter visible identifiers in stored order, the next selected identifier after clearing the initially selected review case, the review-filter visible final units and the all-cleared review empty-state literal from the sample, with arithmetic and reasoning recorded in the evidence.",
+                "es": "Deriva los identificadores visibles del filtro de revisión en orden guardado, el siguiente identificador seleccionado tras limpiar el caso de revisión seleccionado inicialmente, las unidades finales visibles del filtro de revisión y el literal de estado vacío de revisión tras limpiar todo a partir de la muestra, con aritmética y razonamiento registrados en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c06-review-filter-ids",
+              "prompt": {
+                "en": "Under the review filter with no cleared reviews, list the visible case identifiers for `SAMPLE_WORKSPACE` in stored order, separated by commas with no spaces.",
+                "es": "Bajo el filtro de revisión sin revisiones limpiadas, enumera los identificadores de casos visibles para `SAMPLE_WORKSPACE` en orden guardado, separados por comas sin espacios."
+              },
+              "answers": [
+                "LK-102,LK-105,LK-106"
+              ]
+            },
+            {
+              "id": "c06-next-selection-after-clear",
+              "prompt": {
+                "en": "Under the review filter with the initial selected case active, what is `selectedCaseId` after dispatching clear-review for that selected case? Give the identifier only.",
+                "es": "Bajo el filtro de revisión con el caso seleccionado inicial activo, ¿cuál es `selectedCaseId` después de despachar clear-review para ese caso seleccionado? Da solo el identificador."
+              },
+              "answers": [
+                "LK-105"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "versioned-import-migration-and-export",
+          "title": {
+            "en": "Strict import validation, migration and canonical export",
+            "es": "Validación estricta de importación, migración y exportación canónica"
+          },
+          "prompt": {
+            "en": "Write the import types, `parseWorkspaceImport` and `serializeWorkspace` for the Larkspur workbench. Explain the header stop, validation field order, issue paths and codes, plain-object checks, case row checks, reference checks for selected and cleared cases, extra-key ordering, version 1 migration defaults and version 2 behavior, and how canonical serialization fixes key order, stays compact and round-trips. For `RAW_INVALID_IMPORT`, derive the total issue count and the issue order; for `RAW_V1_IMPORT`, derive the migrated case count. Record all derivations in the evidence.",
+            "es": "Escribe los tipos de importación, `parseWorkspaceImport` y `serializeWorkspace` para la mesa de trabajo Larkspur. Explica la parada de encabezado, el orden de campos de validación, las rutas y códigos de problemas, las comprobaciones de objeto plano, las comprobaciones de filas de caso, las comprobaciones de referencia para casos seleccionados y limpiados, el orden de claves extra, los valores por defecto de la migración de versión 1 y el comportamiento de versión 2, y cómo la serialización canónica fija el orden de claves, permanece compacta y hace ida y vuelta. Para `RAW_INVALID_IMPORT`, deriva la cantidad total de problemas y el orden de problemas; para `RAW_V1_IMPORT`, deriva la cantidad de casos migrados. Registra todas las derivaciones en la evidencia."
+          },
+          "rubric": [
+            {
+              "id": "p3-header-and-accumulation",
+              "points": 5,
+              "text": {
+                "en": "Rejects non-plain-object input, validates the format and version header with the exact stop behavior, never throws for bad input, accumulates every independent issue in the stated field order with sorted extra keys, and returns no partial workspace on failure.",
+                "es": "Rechaza entradas que no son objetos planos, valida el encabezado de formato y versión con la parada exacta, nunca lanza por entrada inválida, acumula cada problema independiente en el orden de campos indicado con claves extra ordenadas y no devuelve espacio de trabajo parcial al fallar."
+              }
+            },
+            {
+              "id": "p3-row-and-reference-checks",
+              "points": 5,
+              "text": {
+                "en": "Validates scalar fields, types, integer bounds, options, canonical case ids, duplicate ids, extra case keys, review reason arrays, selected-case existence and cleared-review ids including duplicate, unknown, invalid-id and no-review cases exactly as specified in both language implementations.",
+                "es": "Valida campos escalares, tipos, límites enteros, opciones, ids de caso canónicos, ids duplicados, claves extra de caso, arreglos de motivos de revisión, existencia del caso seleccionado e ids de revisiones limpiadas incluidos casos duplicados, desconocidos, de id inválido y sin revisión exactamente como se especifica en ambas implementaciones de idioma."
+              }
+            },
+            {
+              "id": "p3-migration",
+              "points": 5,
+              "text": {
+                "en": "Migrates version 1 documents to version 2 with the all filter and empty cleared ids, reports `migratedFrom: 1`, returns `migratedFrom: null` for version 2, rejects unsupported versions and derives the migrated case count for the version 1 fixture.",
+                "es": "Migra documentos de versión 1 a versión 2 con el filtro de todos y los ids limpiados vacíos, informa `migratedFrom: 1`, devuelve `migratedFrom: null` para versión 2, rechaza versiones no soportadas y deriva la cantidad de casos migrados del fixture de versión 1."
+              }
+            },
+            {
+              "id": "p3-export-and-evidence",
+              "points": 5,
+              "text": {
+                "en": "Serializes compact JSON in the fixed top-level and case key order, preserves array order, excludes derived fields, is deterministic and round-trips through the parser; derives the invalid issue count and order with arithmetic and records the export length derivation and limits in the evidence.",
+                "es": "Serializa JSON compacto en el orden fijo de claves de nivel superior y de caso, conserva el orden de arreglos, excluye campos derivados, es determinista y hace ida y vuelta mediante el analizador; deriva la cantidad y el orden de problemas inválidos con aritmética y registra la derivación de la longitud de exportación y los límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c06-invalid-issue-count",
+              "prompt": {
+                "en": "How many issues does `parseWorkspaceImport(RAW_INVALID_IMPORT)` return? Give the number with digits only.",
+                "es": "¿Cuántos problemas devuelve `parseWorkspaceImport(RAW_INVALID_IMPORT)`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "7"
+              ]
+            },
+            {
+              "id": "c06-migrated-case-count",
+              "prompt": {
+                "en": "How many cases are in the workspace produced by migrating `RAW_V1_IMPORT`? Give the number with digits only.",
+                "es": "¿Cuántos casos hay en el espacio de trabajo producido al migrar `RAW_V1_IMPORT`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "accessible-bilingual-workbench-ui",
+          "title": {
+            "en": "Accessible bilingual UI, persistence and failure handling",
+            "es": "Interfaz bilingüe accesible, persistencia y manejo de fallos"
+          },
+          "prompt": {
+            "en": "Describe and implement the Larkspur workbench SPA shell: summary, basis selector, filters, case list, detail panel, review controls, import and export, save state, and the full English and Spanish dictionaries. Explain the keyboard and assistive-access requirements, focus behavior, live regions, non-colour status, reduced motion, layouts at 320 px and 390 px, and persistence through IndexedDB, localStorage and memory with warnings, write failures and rejected stored data recovery. For `SAMPLE_WORKSPACE` under the review filter, derive `visibleFinalUnits` and the `emptyState` literal after every case with an open review is cleared. Record the derivations and test results in the evidence.",
+            "es": "Describe e implementa el shell SPA de la mesa de trabajo Larkspur: resumen, selector de base, filtros, lista de casos, panel de detalle, controles de revisión, importación y exportación, estado de guardado y los diccionarios completos de inglés y español. Explica los requisitos de teclado y tecnología de asistencia, comportamiento del foco, regiones vivas, estado no basado solo en color, movimiento reducido, diseños a 320 px y 390 px, y persistencia mediante IndexedDB, localStorage y memoria con advertencias, fallos de escritura y recuperación de datos almacenados rechazados. Para `SAMPLE_WORKSPACE` bajo el filtro de revisión, deriva `visibleFinalUnits` y el literal de `emptyState` después de limpiar cada caso con revisión abierta. Registra las derivaciones y los resultados de prueba en la evidencia."
+          },
+          "rubric": [
+            {
+              "id": "p4-ui-capabilities",
+              "points": 5,
+              "text": {
+                "en": "Provides the required summary, basis selector, filters, stored-order case list, selected detail panel, review clear and restore actions, import/export and save status through the reducer and view model, with visible error and empty states and no recomputation of trusted rows.",
+                "es": "Provee el resumen, selector de base, filtros, lista de casos en orden guardado, panel de detalle seleccionado, acciones de limpiar y restaurar revisión, importación/exportación y estado de guardado requeridos mediante el reducer y el modelo de vista, con estados de error y vacío visibles y sin recálculo de filas confiables."
+              }
+            },
+            {
+              "id": "p4-accessibility",
+              "points": 5,
+              "text": {
+                "en": "Uses semantic landmarks and headings, a skip link, labelled controls, logical tab order, no keyboard trap, visible focus, adequate target sizes, status and alert live regions, accessible names for rows and controls, no colour-only meaning and reduced-motion respect, and keeps focus predictable after actions.",
+                "es": "Usa regiones semánticas y encabezados, enlace de salto, controles etiquetados, orden lógico de tabulación, sin trampa de teclado, foco visible, tamaños de objetivo adecuados, regiones vivas de estado y alerta, nombres accesibles para filas y controles, sin significado solo por color y respeto de movimiento reducido, y mantiene el foco predecible tras las acciones."
+              }
+            },
+            {
+              "id": "p4-bilingual-responsive",
+              "points": 5,
+              "text": {
+                "en": "Provides complete English and Spanish copy with equal meaning for every label, status, empty state, validation message and fictional notice; the language switch preserves workspace state and persists; Spanish wraps with no page overflow or clipped controls at narrow and mobile widths.",
+                "es": "Provee textos completos en inglés y español con igual significado para cada etiqueta, estado, estado vacío, mensaje de validación y aviso ficticio; el cambio de idioma conserva el estado del espacio de trabajo y persiste; el español se ajusta sin desbordamiento de página ni controles recortados en anchos estrechos y móviles."
+              }
+            },
+            {
+              "id": "p4-storage-and-evidence",
+              "points": 5,
+              "text": {
+                "en": "Persists canonical workspaces and language through IndexedDB, localStorage and memory fallback in order, reports fallbacks and write failures, never silently overwrites rejected stored data, keeps the workspace unchanged after a failed import, restores state on reload, and derives the review-filter visible final units and all-cleared review empty-state literal with test results in the evidence.",
+                "es": "Persiste espacios de trabajo canónicos e idioma mediante IndexedDB, localStorage y respaldo en memoria en orden, informa respaldos y fallos de escritura, nunca sobrescribe en silencio datos almacenados rechazados, mantiene el espacio de trabajo sin cambios tras una importación fallida, restaura el estado al recargar y deriva las unidades finales visibles del filtro de revisión y el literal de estado vacío de revisión tras limpiar todo con resultados de prueba en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c06-review-visible-units",
+              "prompt": {
+                "en": "For `SAMPLE_WORKSPACE` under the review filter with no cleared reviews, what is `visibleFinalUnits`? Give the number with digits only.",
+                "es": "Para `SAMPLE_WORKSPACE` bajo el filtro de revisión sin revisiones limpiadas, ¿cuál es `visibleFinalUnits`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "500"
+              ]
+            },
+            {
+              "id": "c06-empty-state-value",
+              "prompt": {
+                "en": "For `SAMPLE_WORKSPACE` under the review filter, after clearing every case that had an open review, what is `emptyState`? Give the exact literal value only.",
+                "es": "Para `SAMPLE_WORKSPACE` bajo el filtro de revisión, después de limpiar cada caso que tenía revisión abierta, ¿cuál es `emptyState`? Da solo el valor literal exacto."
+              },
+              "answers": [
+                "no-review-matches"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "offline-persistence-build-and-verification",
+          "title": {
+            "en": "Offline builds, determinism and verification evidence",
+            "es": "Compilaciones sin conexión, determinismo y evidencia de verificación"
+          },
+          "prompt": {
+            "en": "Explain and verify the Larkspur workbench build and delivery: strict TypeScript, pure core boundaries, hosted static build, single-file offline build opened from file:, disabled-network behavior, local bundling, prohibited runtime dependencies and deterministic test coverage. For `SAMPLE_WORKSPACE`, derive the total `finalUnits` across all case rows and the length of `serializeWorkspace(SAMPLE_WORKSPACE)` in UTF-16 code units. Record files, actual commands with exit statuses, design decisions, all sample derivations, test coverage and limits in the notes within the allowed length.",
+            "es": "Explica y verifica la compilación y entrega de la mesa de trabajo Larkspur: TypeScript estricto, fronteras del núcleo puro, compilación estática alojada, compilación sin conexión de archivo único abierta desde file:, comportamiento con red desactivada, empaquetado local, dependencias de tiempo de ejecución prohibidas y cobertura de pruebas deterministas. Para `SAMPLE_WORKSPACE`, deriva el total de `finalUnits` en todas las filas de casos y la longitud de `serializeWorkspace(SAMPLE_WORKSPACE)` en unidades de código UTF-16. Registra archivos, comandos reales con códigos de salida, decisiones de diseño, todas las derivaciones de muestra, cobertura de pruebas y límites en las notas dentro de la longitud permitida."
+          },
+          "rubric": [
+            {
+              "id": "p5-offline-build",
+              "points": 5,
+              "text": {
+                "en": "Provides working hosted static and single-file offline builds with local scripts, styles, fonts and assets; the offline file opens from file: with network disabled, makes no runtime requests and uses no CDN, external font, telemetry, backend, LLM, API key, runtime service worker dependency, Worker, WebAssembly, eval or new Function.",
+                "es": "Provee compilaciones funcionales estática alojada y sin conexión de archivo único con scripts, estilos, fuentes y recursos locales; el archivo sin conexión se abre desde file: con la red desactivada, no hace peticiones en tiempo de ejecución y no usa CDN, fuentes externas, telemetría, backend, LLM, clave de API, dependencia de service worker en tiempo de ejecución, Worker, WebAssembly, eval ni new Function."
+              }
+            },
+            {
+              "id": "p5-strict-boundaries",
+              "points": 5,
+              "text": {
+                "en": "Passes strict TypeScript with the pinned compiler, uses no `any`, unchecked type assertion or unexpected suppressed error, parses unknown storage and import values before use, and keeps the pure core free of React, browser, storage, network, clock and random calls.",
+                "es": "Pasa TypeScript estricto con el compilador fijado, no usa `any`, conversiones de tipo no comprobadas ni errores suprimidos inesperados, analiza valores desconocidos de almacenamiento e importación antes de usarlos y mantiene el núcleo puro libre de React, navegador, almacenamiento, red, reloj y llamadas aleatorias."
+              }
+            },
+            {
+              "id": "p5-test-coverage",
+              "points": 5,
+              "text": {
+                "en": "Tests cover model invariants, all reducer actions and filters, every import issue and validation order, migration, round trip, view model, serialization, keyboard and bilingual UI flows, mobile widths, storage fallbacks and failures and both builds; browser flows are exercised and actual commands and results are recorded.",
+                "es": "Las pruebas cubren invariantes del modelo, todas las acciones y filtros del reducer, cada problema de importación y orden de validación, migración, ida y vuelta, modelo de vista, serialización, flujos de interfaz por teclado y bilingües, anchos móviles, respaldos y fallos de almacenamiento y ambas compilaciones; los flujos de navegador se ejercitan y se registran comandos y resultados reales."
+              }
+            },
+            {
+              "id": "p5-derivations-and-limits",
+              "points": 5,
+              "text": {
+                "en": "Derives the total final units and canonical export length with intermediate arithmetic; the required API compiles; evidence lists files, commands, exit statuses, design decisions, all derivations and limits within the notes limit; labels data and rules fictional with source and date and claims no compilation, execution, review, screen-reader, device or Spanish certification by the browser.",
+                "es": "Deriva el total de unidades finales y la longitud de exportación canónica con aritmética intermedia; la API requerida compila; la evidencia enumera archivos, comandos, códigos de salida, decisiones de diseño, todas las derivaciones y límites dentro del límite de notas; etiqueta datos y reglas como ficticios con fuente y fecha y no afirma compilación, ejecución, revisión, lector de pantalla, dispositivo ni certificación de español por el navegador."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c06-total-final-units",
+              "prompt": {
+                "en": "For all case rows in `SAMPLE_WORKSPACE`, what is the total of `finalUnits`? Give the number with digits only.",
+                "es": "Para todas las filas de casos en `SAMPLE_WORKSPACE`, ¿cuál es el total de `finalUnits`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "1120"
+              ]
+            },
+            {
+              "id": "c06-export-char-count",
+              "prompt": {
+                "en": "How many UTF-16 code units long is `serializeWorkspace(SAMPLE_WORKSPACE)`? Give the number with digits only.",
+                "es": "¿Cuántas unidades de código UTF-16 de longitud tiene `serializeWorkspace(SAMPLE_WORKSPACE)`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "980"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

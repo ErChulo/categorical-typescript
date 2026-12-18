@@ -95,13 +95,14 @@ Pass after fixes, with no known material defect in the pilot. Fixes made during 
   claims, underwriting, billing, tax, legal, accounting or plan-administration rules, and no
   real plan, policy, table, statute or rule is cited. Rules are data only and use no `eval`,
   `new Function` or generated code.
-- At the time of this review C01, C02, C03, C04 and C05 are the only reviewed capstone pilots.
-  The other 7 capstones (required C06 and optional D01 to D06) remain review-pending without
-  briefs or assessments (OI-041), so course completion remains unreachable until all six
-  required capstones are reviewed.
+- At the time of this review C01, C02, C03, C04 and C05 were the only reviewed capstone pilots;
+  C06 was reviewed later under ADR 0020. The six optional domain capstones D01 to D06 remain
+  review-pending without briefs or assessments (OI-041). Course completion remains unreachable
+  because modules other than M13 and M14 have no reviewed assessment and cannot pass (OI-026,
+  OI-041).
 - C05 was registered after the accessibility contrast audit in `docs/A11Y-AUDIT.md`; none of
-  the reviewed C01, C02, C03, C04 or C05 workspaces was part of that audit. Physical devices
-  and screen readers were not tested.
+  the reviewed C01 through C06 workspaces was part of that audit. Physical devices and screen
+  readers were not tested.
 - The full Firefox and WebKit suites predate C05 registration and were not rerun for this
   change; the focused C01/C02/C03/C04/C05 smoke test passed on Chromium (46.2s) and WebKit
   (53.6s) and the full Chromium suite passed (54 passed, 5.0m).

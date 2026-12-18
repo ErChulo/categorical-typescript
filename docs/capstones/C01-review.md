@@ -55,6 +55,7 @@ Pass after fixes, with no known material defect in the pilot. Fixes made during 
 - No browser TypeScript compiler or execution sandbox exists (ADR 0014); project source and
   tests are not executed by the app.
 - At the time of this review the other 11 capstones remained review-pending without briefs or
-  assessments (OI-041); C02, C03, C04 and C05 were reviewed later under ADR 0016, ADR 0017,
-  ADR 0018 and ADR 0019, and the other 7 remain review-pending. Course completion remains unreachable until all six required capstones are
-  reviewed.
+  assessments (OI-041); C02, C03, C04, C05 and C06 were reviewed later under ADR 0016, ADR 0017,
+  ADR 0018, ADR 0019 and ADR 0020, and the six optional domain capstones D01 to D06 remain
+  review-pending. Course completion remains unreachable because modules other than M13 and M14
+  have no reviewed assessment and cannot pass (OI-026, OI-041).

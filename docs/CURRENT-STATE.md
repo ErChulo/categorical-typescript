@@ -159,7 +159,9 @@ passed, 4.3m); after C04 registration the combined C01/C02/C03/C04 smoke test pa
 (44.4s) and WebKit (56.9s), and the full Chromium suite passed on the C01/C02/C03/C04 tree (54
 passed, 5.1m); after C05 registration the combined C01/C02/C03/C04/C05 smoke test passed on Chromium
 (46.2s) and WebKit (53.6s), and the full Chromium suite passed on the C01/C02/C03/C04/C05
-tree (54 passed, 5.0m).
+tree (54 passed, 5.0m); after C06 registration the combined C01 through C06 smoke test passed on
+Chromium (55.0s) and WebKit (1.1m), and the full Chromium suite passed on the
+C01/C02/C03/C04/C05/C06 tree (54 passed, 5.9m).
 
 ## Capstone workspace
 
@@ -173,21 +175,22 @@ TypeScript source and stores source and evidence notes as `<capstoneId>.PROJECT`
 disabled because this build has no browser TypeScript compiler or execution sandbox (ADR 0014,
 OI-006, OI-035).
 
-C01, C02, C03, C04 and C05 are the reviewed capstone pilots (ADR 0015, ADR 0016, ADR 0017,
-ADR 0018 and ADR 0019, registered 2026-12-18).
+C01, C02, C03, C04, C05 and C06 are the reviewed capstone pilots (ADR 0015, ADR 0016, ADR 0017,
+ADR 0018, ADR 0019 and ADR 0020, registered 2026-12-18).
 `docs/capstones/` holds matching English and Spanish project briefs, acceptance criteria and
 owner-delegated author review records (not separate-agent or human review, and not Spanish
 certification). `CAPSTONE_ASSESSMENTS` in `apps/web/src/content/capstone-assessments.json` holds
-all five five-part assessments, each with 20 self-check rubric criteria and 10 exact-answer
+all six five-part assessments, each with 20 self-check rubric criteria and 10 exact-answer
 checks; `packages/course-core/src/capstoneC01Reference.test.ts`,
 `packages/course-core/src/capstoneC02Reference.test.ts`,
 `packages/course-core/src/capstoneC03Reference.test.ts`,
-`packages/course-core/src/capstoneC04Reference.test.ts` and
-`packages/course-core/src/capstoneC05Reference.test.ts` each derive all 10 reference answers
-with 7 passing tests. All five pilots use a checks-only gate: the browser checks exact answers,
+`packages/course-core/src/capstoneC04Reference.test.ts`,
+`packages/course-core/src/capstoneC05Reference.test.ts` and
+`packages/course-core/src/capstoneC06Reference.test.ts` each derive all 10 reference answers
+with 7 passing tests. All six pilots use a checks-only gate: the browser checks exact answers,
 five part evidence fields and non-blank notes, and does not compile or run the learner's
 TypeScript project; the briefs and page tell learners to run `npx tsc --noEmit` and their own
-tests and record the results in notes. A passing attempt with notes records the C01, C02, C03, C04 or C05 pass;
+tests and record the results in notes. A passing attempt with notes records the C01, C02, C03, C04, C05 or C06 pass;
 blank notes leave no attempt or pass. Progress schema 6 stores each capstone's nullable
 `passedAt`, evidence and up to three graded attempts; version 3 records migrate with an empty
 attempt list and the gate rejects their old passes. `capstoneGateProblems` in
@@ -208,19 +211,20 @@ commit through one helper that updates state and the record ref. `AssessmentPage
 `CapstonePage` share `components/ReviewedAttempt.tsx` for the five-part form, submission
 grading, status keys, last-attempt result card and attempt history; the form renders no part
 score, running total or criterion credit before an attempt is stored. `CapstonePage` shows
-that form and history when a reviewed `CapstoneAssessmentDefinition` exists; the 7 other
-capstones have no assessment, stay review-pending, and refuse a pass with
+that form and history when a reviewed `CapstoneAssessmentDefinition` exists; the 6 optional
+domain capstones (D01 to D06) have no assessment, stay review-pending, and refuse a pass with
 `Capstone D01 has no reviewed capstone assessment.` (or the matching capstone id). Eleven
 jsdom tests in `CapstonePage.test.tsx` (test-only reviewed C01) and five in
 `AssessmentPage.test.tsx` (real M13) cover the shared reviewed path; content tests validate the
-real C01, C02, C03, C04 and C05 registry and its fifty verified answers; forged capstone passes fail
-storage and import validation. Course completion remains unreachable because required capstone
-C06 is review-pending (OI-041). The Chromium and WebKit suites include three capstone
-tests for locked and open access, the reviewed C01/C02/C03/C04/C05 checks-only flows (C06 locked
-until C05, C02 locked until C01, C03 locked until C02, C04 locked until C03, C05 locked until
-C04, C01, C02, C03, C04 and C05 draft persistence, C05 pass opening C06, forged import
-rejection for C01, five-part forms, blank-notes refusal, wrong-answer critical errors, passing
-variant 2 attempts and reload persistence), forged
+real C01 through C06 registry and its sixty verified answers; forged capstone passes fail
+storage and import validation. Course completion remains unreachable because modules other than
+M13 and M14 have no reviewed assessment and cannot pass (OI-026, OI-041); the six optional
+domain capstones remain review-pending. The Chromium and WebKit suites include three capstone
+tests for locked and open access, the reviewed C01 through C06 checks-only flows (C01 locked
+until M13 and M14, C02 locked until C01, C03 locked until C02, C04 locked until C03, C05 locked
+until C04, C06 locked until C05, draft persistence for C01 through C06, the C05 pass opening
+C06, the C06 pass, forged import rejection for C01, five-part forms, blank-notes refusal,
+wrong-answer critical errors, passing variant 2 attempts and reload persistence), forged
 storage rejection, and an open D01 workspace on a 390 px viewport whose submission is refused.
 
 ## Where each number comes from

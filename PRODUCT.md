@@ -82,12 +82,12 @@ offline.
   projects open after the same reviewed pilot modules. The
   workspace stores TypeScript source and evidence notes as `<id>.PROJECT` and `<id>.NOTES`
   drafts in the existing code store, so reload and export preserve them. `CapstonePage` opens
-  the reviewed C01, C02, C03, C04 and C05 pilots after their prerequisites. C01, C02, C03, C04
-  and C05 are the only reviewed capstone projects (ADR 0015, ADR 0016, ADR 0017, ADR 0018,
-  ADR 0019): `docs/capstones/` holds matching English and Spanish
-  briefs, acceptance criteria and owner-delegated author review records (not separate-agent or
-  human review, and not Spanish certification); `CAPSTONE_ASSESSMENTS` holds all five five-part
-  assessments with 20 self-check rubric criteria and 10 exact-answer checks each. The pilots
+  the reviewed C01 through C06 pilots after their prerequisites. C01 through C06 are the six
+  reviewed capstone projects (ADR 0015, ADR 0016, ADR 0017, ADR 0018, ADR 0019, ADR 0020):
+  `docs/capstones/` holds matching English and Spanish briefs, acceptance criteria and
+  owner-delegated author review records (not separate-agent or human review, and not Spanish
+  certification); `CAPSTONE_ASSESSMENTS` holds all six five-part assessments with 20 self-check
+  rubric criteria and 10 exact-answer checks each. The pilots
   use a checks-only gate: the browser checks the exact answers, five part evidence fields and
   notes, and does not compile or run the learner's TypeScript project; the briefs and page tell
   learners to run `npx tsc --noEmit` and their own tests and record the results in notes.
@@ -105,12 +105,13 @@ offline.
   `markCapstonePassed` without a second prerequisite check. `AssessmentPage` and
   `CapstonePage` share one reviewed five-part form and attempt history
   (`ReviewedAttempt.tsx`), which grades only on submit and renders no part score or credit before
-  an attempt is stored. The other 7 capstones (required C06 and optional D01 to D06) stay
-  review-pending with no briefs or assessments, so an attempt there shows the refusal
-  (`Capstone D01 has no reviewed capstone assessment.`, or the matching capstone id) and stores
-  nothing. TypeScript cannot run in the browser build (OI-006, OI-035), so Run is disabled.
-  Course completion cannot be reached in the app yet because required capstone C06 remains
-  unreviewed (OI-041). Certificates are not built.
+  an attempt is stored. The other 6 capstones (optional D01 to D06) stay review-pending with no
+  briefs or assessments, so an attempt there shows the refusal (`Capstone D01 has no reviewed
+  capstone assessment.`, or the matching capstone id) and stores nothing. TypeScript cannot run
+  in the browser build (OI-006, OI-035), so Run is disabled. Course completion cannot be reached
+  in the app yet because modules other than M13 and M14 have no reviewed assessment and cannot
+  pass, even though all six required capstone pilots are reviewed (OI-026, OI-041). Certificates
+  are not built.
 - Progress storage is IndexedDB, with a `localStorage` fallback and memory as the last resort
   (ADR 0006). The gated core mutations (attempts, lessons, module passes, runs, cycles, run
   attempts, archives and capstone attempts and passes), import, export/import round trips,

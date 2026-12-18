@@ -740,8 +740,9 @@ export const COURSE_MODULES: readonly CourseModule[] = moduleSeeds.map((seed, in
  * opens after C02, C04 opens after C03, C05 opens after C04 and C06 chains after C05.
  * The optional projects open after the same reviewed pilot modules.
  *
- * Only C01, C02, C03, C04 and C05 have reviewed pilot assessments in `apps/web/src/content/capstone-assessments.json`
- * (ADR 0015, ADR 0016, ADR 0017, ADR 0018 and ADR 0019). Every capstone needs a reviewed definition in
+ * Only C01 through C06 have reviewed pilot assessments in `apps/web/src/content/capstone-assessments.json`
+ * (ADR 0015, ADR 0016, ADR 0017, ADR 0018, ADR 0019 and ADR 0020). The six optional domain
+ * capstones D01 to D06 remain review-pending. Every capstone needs a reviewed definition in
  * `assessment.ts` before its project can record a pass.
  */
 export const CAPSTONES: readonly Capstone[] = [

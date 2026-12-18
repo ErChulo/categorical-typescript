@@ -115,22 +115,23 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
   prerequisite. The workspace stores TypeScript source and evidence
   notes in the existing code draft store (reload and export preserve them), leaves Run disabled
   because there is no browser TypeScript compiler or execution sandbox (ADR 0014, OI-006,
-  OI-035). C01, C02, C03, C04 and C05 are the reviewed capstone pilots (ADR 0015, ADR 0016,
-  ADR 0017, ADR 0018, ADR 0019): `docs/capstones/` holds bilingual briefs, acceptance criteria
-  and review records, and the registry holds five five-part assessments with 20 self-check rubric criteria and 10
-  exact-answer checks each. The
+  OI-035). C01, C02, C03, C04, C05 and C06 are the reviewed capstone pilots (ADR 0015, ADR 0016,
+  ADR 0017, ADR 0018, ADR 0019, ADR 0020): `docs/capstones/` holds bilingual briefs, acceptance
+  criteria and review records, and the registry holds six five-part assessments with 20
+  self-check rubric criteria and 10 exact-answer checks each. The
   checks-only gate checks exact answers, five part evidence fields and notes; it does not
   compile or run project source, and learners run `npx tsc --noEmit` and their own tests in
   their own terminal. A passing attempt with notes records the pass through
   `ProgressProvider.submitCapstoneAttempt` and the shared `capstoneGateProblems` gate in one
-  step; blank notes leave no attempt or pass. The other 7 capstones remain review-pending with
-  no brief or assessment, so a submit attempt there is refused with
+  step; blank notes leave no attempt or pass. The other 6 optional domain capstones remain
+  review-pending with no brief or assessment, so a submit attempt there is refused with
   `Capstone <id> has no reviewed capstone assessment.`. Progress schema 6 stores capstone
   attempt history and pass evidence. `AssessmentPage` and `CapstonePage` share the reviewed
   five-part form and attempt history (`ReviewedAttempt.tsx`), which shows no part score before
-  storage. Course completion remains unreachable because required capstone C06 is
-  unreviewed (OI-041); certificates are not built. The TypeScript laboratory and the five later
-  workbench stages do not exist yet.
+  storage. Course completion remains unreachable because modules other than M13 and M14 have no
+  reviewed assessment and cannot pass, even though all six required capstone pilots are
+  reviewed (OI-026, OI-041); certificates are not built. The TypeScript laboratory and the five
+  later workbench stages do not exist yet.
 - The lesson files under `apps/web/src/content/lessons/` are the source of truth for authored lessons, and `packages/course-core/src/curriculum.ts` marks each lesson as authored or not. The other lessons are listed and marked as not authored. `docs/CURRENT-STATE.md` gives the current counts. Later content stays on hold (OI-014) because AMD-002 needs a source record before the text.
 - A labelled preview at `/:lang/preview/:lessonId` opens one authored lesson only when its module is unlocked, and stores no progress. A locked lesson shows a locked message instead of lesson content, and locked module cards do not link to the preview.
 - The lessons are pending drafts. `docs/CURRENT-STATE.md` gives the lesson, reference, source and concept counts. The provenance pipeline exists: `npm run validate:provenance` runs before every build, the monitor job re-checks the snapshots, and the Sources panel lists each reference in both languages.

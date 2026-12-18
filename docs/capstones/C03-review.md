@@ -89,12 +89,13 @@ Pass after fixes, with no known material defect in the pilot. Fixes made during 
   rules are synthetic Larkspur course rules, not participant-registry, payroll, pension,
   privacy, identity, legal or plan-administration rules, and no real plan, table or rule is
   cited.
-- At the time of this review C01, C02 and C03 were the only reviewed capstone pilots. C04 and
-  C05 were reviewed later under ADR 0018 and ADR 0019; the other 7 capstones (required C06 and
-  optional D01 to D06) remain review-pending without briefs or assessments (OI-041), so course
-  completion remains unreachable until all six required capstones are reviewed.
+- At the time of this review C01, C02 and C03 were the only reviewed capstone pilots. C04, C05
+  and C06 were reviewed later under ADR 0018, ADR 0019 and ADR 0020; the six optional domain
+  capstones D01 to D06 remain review-pending without briefs or assessments (OI-041). Course
+  completion remains unreachable because modules other than M13 and M14 have no reviewed
+  assessment and cannot pass (OI-026, OI-041).
 - C03 was registered after the accessibility contrast audit in `docs/A11Y-AUDIT.md`; none of
-  the reviewed C01, C02, C03, C04 or C05 workspaces was part of that audit. Physical devices
-  and screen readers were not tested.
+  the reviewed C01 through C06 workspaces was part of that audit. Physical devices and screen
+  readers were not tested.
 - The full Firefox and WebKit suites predate C03 registration and were not rerun for this
   change.
