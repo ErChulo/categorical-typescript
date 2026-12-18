@@ -85,10 +85,11 @@ measures raw `evidence.length`; `addCapstoneAttempt` stores attempts only for a 
 assessment with passed prerequisites, and copied module attempts or wrong part sets fail
 validation. A pending passing attempt is valid only inside the pass transition: import and save
 reject a capstone with a passing attempt but no `passedAt`, so callers must complete both
-transitions before persisting. C01 is the only reviewed capstone pilot (ADR 0015): the app registers its five-part
-assessment, the bilingual briefs and review record are in `docs/capstones/`, and a checks-only
-gate checks exact answers, evidence and notes without compiling or running project source. The
-other 11 capstones stay review-pending, so completion cannot be reached yet (OI-041). The pure
+transitions before persisting. C01 and C02 are the reviewed capstone pilots (ADR 0015, ADR 0016): the app registers both
+five-part assessments, the bilingual briefs and review records are in `docs/capstones/`, and a
+checks-only gate checks exact answers, evidence and notes without compiling or running project
+source. The other 10 capstones stay review-pending, so completion cannot be reached yet
+(OI-041). The pure
 state machine still checks prerequisites first and never lowers a state; records from storage or
 import are validated before the app uses them.
 
@@ -105,7 +106,8 @@ definition parse, malformed or four-part definitions fail, and the direct valida
 parts, capstone membership, unique parts and checks, and rubric totals. `content.test.ts`
 validates the real M13 and M14 definitions, a wrong blueprint count, a rubric total other than 20,
 a duplicate check id, the ten exact answers and the 0-or-20 reviewed part score for each
-assessment. `importValidation.test.ts` covers accepted records and rejects forged or inconsistent
+assessment. Content tests also validate the real C01 and C02 capstone registries and their twenty
+verified answers. `importValidation.test.ts` covers accepted records and rejects forged or inconsistent
 revision, module, lesson, attempt, pass, capstone and run data. `progress.test.ts` covers the module pass: lessons first, a missing
 prerequisite refused, a failed attempt refused, an invented attempt refused, a pass with no
 reviewed assessment refused, a draft or blocked assessment refused, a stored reviewed attempt
@@ -123,8 +125,8 @@ capstone pass migrates to an empty attempt list that the gate rejects.
 synthetic reviewed pass only with a passing attempt history and ordered prerequisites, covers
 capstone attempt/pass schema round trips, rejects an attempt after its run was archived and a
 run archived before completion, and keeps reference answers locked for forged and shape-bad
-records. `code.test.ts` covers the `C01.PROJECT` and
-`C01.NOTES` draft schema and limits. `progressStore.test.ts` proves an attempt survives a save and a load, a reviewed test-context
+records. `code.test.ts` covers the capstone `.PROJECT` and `.NOTES` draft schema and limits
+(tested as `C01.PROJECT` and `C01.NOTES`). `progressStore.test.ts` proves an attempt survives a save and a load, a reviewed test-context
 capstone attempt and pass round-trip through IndexedDB and the `localStorage` fallback while the
 default context rejects that record on save, a rejected IndexedDB text falls back to the last
 valid copy, a hand-edited pass is rejected on load, fallback and save, a shape-bad record is
@@ -223,8 +225,8 @@ the same operation; a refused pass gate leaves the record unchanged, so a passin
 wait in storage. A capstone with no reviewed assessment delegates to `submitCapstone`, which
 calls `markCapstonePassed` and returns the shared gate message; both branches commit through one
 helper that updates state and the record ref. `CapstonePage` renders the shared reviewed
-assessment form only when a reviewed `CapstoneAssessmentDefinition` exists; C01 is the only
-reviewed pilot, the other 11 capstones stay review-pending, and Run is disabled. A version 1, 2, 3 or 4 file is migrated on
+assessment form only when a reviewed `CapstoneAssessmentDefinition` exists; C01 and C02 are the
+reviewed pilots, the other 10 capstones stay review-pending, and Run is disabled. A version 1, 2, 3 or 4 file is migrated on
 import; version 4 adds an empty archive, and the version 3 migration adds an empty capstone
 attempt list, which the gate rejects for an old capstone pass.
 
@@ -253,10 +255,10 @@ browser tests cover these cases. The M14 browser test passes M13 through the int
 ## Capstone workspace
 
 `/:lang/capstone/:capstoneId` opens a capstone workspace only after the capstone's prerequisites
-pass. C01 opens after M13 and M14 pass; C02 to C06 chain after C01; optional D01 to D06 open after
-M13 and M14. A locked capstone renders no editor, notes field or submit control. The open
-workspace stores TypeScript source and evidence notes as `C01.PROJECT` and `C01.NOTES` drafts in
-the existing code store, so a reload and the progress export preserve them. The Run button is
+pass. C01 opens after M13 and M14 pass; C02 opens after C01; C03 to C06 chain after C02; optional
+D01 to D06 open after M13 and M14. A locked capstone renders no editor, notes field or submit control. The open
+workspace stores TypeScript source and evidence notes as `<capstoneId>.PROJECT` and
+`<capstoneId>.NOTES` drafts in the existing code store, so a reload and the progress export preserve them. The Run button is
 disabled because the browser has no TypeScript compiler or execution sandbox (ADR 0014, OI-006,
 OI-035).
 
@@ -276,16 +278,16 @@ attempt is ignored. The open workspace with no reviewed assessment keeps the evi
 Progress schema 6 stores a capstone's nullable
 `passedAt`, evidence and up to three graded attempts; version 3 records migrate with an empty
 attempt list and fail the gate. `addCapstoneAttempt` records capstone attempts only when a
-reviewed capstone assessment exists and prerequisites pass. C01 is the reviewed checks-only pilot (ADR 0015): its workspace records failed attempts and a
-pass with exact answers and notes, blank notes leave no attempt or pass, and the other 11
-capstones stay review-pending with no assessment, so an open-workspace submission for D01
-returns `Capstone D01 has no reviewed capstone assessment.` without changing progress. The
-shared form, reviewed C01 flow and provider path are covered by `CapstonePage.test.tsx` with a
-test-only reviewed C01 definition, by content tests for the shipped C01 registry and reference
-answers, and by Chromium and WebKit smoke tests; `AssessmentPage.test.tsx` covers the real M13
-assessment. A forged pass in browser storage is discarded on load, and a forged exported record
-is rejected on import. Required capstones C02 to C06 remain review-pending, so course completion
-remains unreachable (OI-041).
+reviewed capstone assessment exists and prerequisites pass. C01 and C02 are the reviewed checks-only pilots (ADR 0015, ADR 0016): their workspaces record
+failed attempts and a pass with exact answers and notes, blank notes leave no attempt or pass,
+and the other 10 capstones stay review-pending with no assessment, so an open-workspace
+submission for D01 returns `Capstone D01 has no reviewed capstone assessment.` without changing
+progress. The shared form, reviewed C01/C02 flows and provider path are covered by
+`CapstonePage.test.tsx` with a test-only reviewed C01 definition, by content tests for the
+shipped C01 and C02 registries and reference answers, and by Chromium and WebKit smoke tests;
+`AssessmentPage.test.tsx` covers the real M13 assessment. A forged pass in browser storage is
+discarded on load, and a forged exported record is rejected on import. Required capstones C03
+to C06 remain review-pending, so course completion remains unreachable (OI-041).
 
 ## Import validation
 
@@ -331,20 +333,20 @@ M14 pass is rejected without a valid M13 pass because M01 to M12 have no reviewe
 - No reviewed assessment for M01 to M12 or M15 to M43. Only M13 and M14 have reviewed pass gates;
   M13 is the pilot entry with no module prerequisite, and M14 requires M13 passed.
 - The capstone workspace, schema 6 capstone attempt/pass fields, shared gate and reviewed-attempt
-  screen path exist, and drafts persist. C01 is the only reviewed capstone pilot (ADR 0015):
-  bilingual briefs, acceptance criteria and an owner-delegated author review record are in
-  `docs/capstones/`, and `CAPSTONE_ASSESSMENTS` holds its five-part assessment. The checks-only
-  gate records real C01 attempts and a pass from exact answers, part evidence and notes without
-  compiling or running project source. The other 11 capstones have no brief or reviewed
-  assessment and stay review-pending. The browser also cannot execute TypeScript (OI-006,
-  OI-035, OI-041), and completion cannot be reached because required capstones C02 to C06 are
-  unreviewed.
+  screen path exist, and drafts persist. C01 and C02 are the reviewed capstone pilots (ADR 0015,
+  ADR 0016): bilingual briefs, acceptance criteria and owner-delegated author review records are
+  in `docs/capstones/`, and `CAPSTONE_ASSESSMENTS` holds both five-part assessments. The
+  checks-only gate records real C01 and C02 attempts and passes from exact answers, part
+  evidence and notes without compiling or running project source. The other 10 capstones have
+  no brief or reviewed assessment and stay review-pending. The browser also cannot execute
+  TypeScript (OI-006, OI-035, OI-041), and completion cannot be reached because required
+  capstones C03 to C06 are unreviewed.
 - The static app bundles reference answers and runs every check in the learner's browser. It
   rejects forged imports, malformed or semantically invalid stored records, unearned module pass
   stamps, capstone records that fail validation, and locked preview or reference-answer access
-  through the app's routes. C01 is a reviewed checks-only pilot, but there is no independent project-source
-  verification (ADR 0014, OI-006, OI-035); the other 11 capstones stay review-pending, and
-  completion cannot be reached (OI-041). It does not stop a determined
+  through the app's routes. C01 and C02 are reviewed checks-only pilots, but there is no independent
+  project-source verification (ADR 0014, OI-006, OI-035); the other 10 capstones stay
+  review-pending, and completion cannot be reached (OI-041). It does not stop a determined
   user from reading bundled answers or
   hand-building a fully consistent record that satisfies the same content rules. No backend, signed evidence or tamper-proof guarantee
   is claimed.

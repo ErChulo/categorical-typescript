@@ -54,5 +54,7 @@ Pass after fixes, with no known material defect in the pilot. Fixes made during 
 - No separate-agent review, human review or Spanish certification is claimed.
 - No browser TypeScript compiler or execution sandbox exists (ADR 0014); project source and
   tests are not executed by the app.
-- The other 11 capstones remain review-pending without briefs or assessments (OI-041), so
-  course completion remains unreachable until all six required capstones are reviewed.
+- At the time of this review the other 11 capstones remained review-pending without briefs or
+  assessments (OI-041); C02 was reviewed later under ADR 0016, and the other 10 remain
+  review-pending. Course completion remains unreachable until all six required capstones are
+  reviewed.

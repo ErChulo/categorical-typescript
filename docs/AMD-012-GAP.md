@@ -18,7 +18,7 @@ Inspected on 2026-12-16 at commit `dbee5ff`; run lifecycle notes updated 2026-12
   snapshot schema, with validation and a stored version for each reference.
 - `packages/course-core/src/completion.ts` holds one completion predicate: all 43 modules passed,
   the six required capstones passed, no unresolved critical error. The Excel track is not read.
-- Progress schema 6 adds explicit chapter and run ids to archived module and capstone progress for chapter resets and course restarts. Schema 5 added the archive list, and schema 4 added course runs, the active run, archived runs, and capstone attempt history and pass evidence, with migrations from versions 1 to 5 (version 4 migrates with an empty archive and version 5 derives explicit ids once from stored cycles and runs). One shared capstone gate requires a reviewed capstone assessment and a stored passing capstone attempt; C01 is the only reviewed capstone pilot (ADR 0015), so its attempts and pass can be recorded while the other 11 capstones stay review-pending.
+- Progress schema 6 adds explicit chapter and run ids to archived module and capstone progress for chapter resets and course restarts. Schema 5 added the archive list, and schema 4 added course runs, the active run, archived runs, and capstone attempt history and pass evidence, with migrations from versions 1 to 5 (version 4 migrates with an empty archive and version 5 derives explicit ids once from stored cycles and runs). One shared capstone gate requires a reviewed capstone assessment and a stored passing capstone attempt; C01 and C02 are reviewed capstone pilots (ADR 0015, ADR 0016), so their attempts and passes can be recorded while the other 10 capstones stay review-pending.
 - The bank holds twelve verified M13 and M14 items. The reviewed M13 and M14 pages grade them
   directly, and `markModulePassed` is called after a passed attempt. M13 is the reviewed pilot
   entry with no module prerequisite, so the fresh E2E M13 path reaches the assessment with no
@@ -48,8 +48,8 @@ Inspected on 2026-12-16 at commit `dbee5ff`; run lifecycle notes updated 2026-12
   restore and two practice sets; jsdom and core tests cover draw, close, reuse, failures and
   practice blueprint import validation. The reviewed form still grades its fixed parts rather
   than the drawn items. There is no concurrent-tab conflict detection and no per-run grouping of
-  assessment outcomes, assignment outcomes or artifact links. C01 is a reviewed checks-only pilot;
-  the other 11 capstones have no reviewed assessment. Archived progress shows stored attempts and
+  assessment outcomes, assignment outcomes or artifact links. C01 and C02 are reviewed checks-only pilots;
+  the other 10 capstones have no reviewed assessment. Archived progress shows stored attempts and
   capstone evidence. The browser paths cover assessment
   retry, module pass, course restart and chapter reset.
 - Subgate status: no `PASS`. G32.01 to G32.06, G32.08 to G32.16, G32.18 to G32.21 are

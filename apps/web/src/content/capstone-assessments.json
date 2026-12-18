@@ -343,6 +343,348 @@
           ]
         }
       ]
+    },
+    {
+      "version": 1,
+      "capstoneId": "C02",
+      "status": "reviewed",
+      "parts": [
+        {
+          "id": "basis-and-values",
+          "title": {
+            "en": "Synthetic bases and stream values",
+            "es": "Bases sintéticas y valores de flujos"
+          },
+          "prompt": {
+            "en": "The Larkspur plan office compares four-year payment schedules with spreadsheets that hide their weights. Define `BasisName`, `Basis`, `Stream`, `BASIS_A` and `BASIS_B` with the exact readonly weights from the brief. Write `valueUnits(basis, stream)` as an exact integer weighted sum with no floating point or rounding, and `equivalent(basis, first, second)` that compares values under the given basis. Explain why a stream can be equivalent to another under one basis and not under the other. Show the value of `[100, 200, 300, 400]` under both bases and show that equivalence is reflexive, symmetric and transitive.",
+            "es": "La oficina ficticia del plan Larkspur compara calendarios de pago de cuatro años con hojas de cálculo que ocultan sus pesos. Define `BasisName`, `Basis`, `Stream`, `BASIS_A` y `BASIS_B` con los pesos exactos de solo lectura del enunciado. Escribe `valueUnits(basis, stream)` como una suma ponderada entera exacta sin punto flotante ni redondeo, y `equivalent(basis, first, second)` que compara valores con la base indicada. Explica por qué un flujo puede ser equivalente a otro con una base y no con la otra. Muestra el valor de `[100, 200, 300, 400]` con ambas bases y demuestra que la equivalencia es reflexiva, simétrica y transitiva."
+          },
+          "rubric": [
+            {
+              "id": "p1-readonly-bases",
+              "points": 5,
+              "text": {
+                "en": "Defines `BasisName` as the two literal tags, `Basis` and `Stream` with readonly fields and four-number readonly tuples, and sets `BASIS_A`, `BASIS_B` to the exact weights and tags from the brief; uses no `any`.",
+                "es": "Define `BasisName` como las dos etiquetas literales, `Basis` y `Stream` con campos de solo lectura y tuplas de solo lectura de cuatro números, y fija `BASIS_A`, `BASIS_B` con los pesos y etiquetas exactos del enunciado; no usa `any`."
+              }
+            },
+            {
+              "id": "p1-exact-value",
+              "points": 5,
+              "text": {
+                "en": "`valueUnits` returns the exact integer weighted sum from both tuples, is pure, does not round, does not mutate inputs and stays total on the trusted bounded integer domain from the brief.",
+                "es": "`valueUnits` devuelve la suma ponderada entera exacta a partir de ambas tuplas, es pura, no redondea, no muta las entradas y es total en el dominio entero acotado y confiable del enunciado."
+              }
+            },
+            {
+              "id": "p1-relative-equivalence",
+              "points": 5,
+              "text": {
+                "en": "`equivalent` compares the values under the supplied basis only, does not assume equivalence is independent of the basis, and explains the relative result under both bases.",
+                "es": "`equivalent` compara los valores solo con la base indicada, no supone que la equivalencia sea independiente de la base y explica el resultado relativo con ambas bases."
+              }
+            },
+            {
+              "id": "p1-relation-tests",
+              "points": 5,
+              "text": {
+                "en": "Tests the example values under both bases, a pair equivalent under only one basis, and reflexive, symmetric and transitive samples; labels the weights as fictional and not as real discount, mortality or survival factors.",
+                "es": "Prueba los valores de ejemplo con ambas bases, un par equivalente solo con una base y muestras reflexivas, simétricas y transitivas; etiqueta los pesos como ficticios y no como factores reales de descuento, mortalidad o supervivencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c02-value-a",
+              "prompt": {
+                "en": "Under `BASIS_A`, what is `valueUnits` for the stream with payments `[100, 200, 300, 400]`? Give the number with digits only.",
+                "es": "Con `BASIS_A`, ¿cuál es `valueUnits` para el flujo con pagos `[100, 200, 300, 400]`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "2000"
+              ]
+            },
+            {
+              "id": "c02-value-b",
+              "prompt": {
+                "en": "Under `BASIS_B`, what is `valueUnits` for the stream with payments `[100, 200, 300, 400]`? Give the number with digits only.",
+                "es": "Con `BASIS_B`, ¿cuál es `valueUnits` para el flujo con pagos `[100, 200, 300, 400]`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "3000"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curried-valuation",
+          "title": {
+            "en": "Curried valuation and exponential counts",
+            "es": "Valoración currificada y conteos exponenciales"
+          },
+          "prompt": {
+            "en": "Write generic `toCurried<A, B, C>` and `fromCurried<A, B, C>` with the declarations in the brief. Define `makeValueRule = toCurried(valueUnits)` so a basis is configured once and reused for many streams. State the two round-trip equations and the universal-property equation for evaluation. Show both round trips agree with the direct call on at least two streams under both bases, and explain what TypeScript does not prove. Treat `Basis` as a two-value set, `Stream` as a three-value set and `Value` as a five-value set, and compute the finite function counts for `(Basis × Stream) → Value` and `Basis → (Stream → Value)`.",
+            "es": "Escribe `toCurried<A, B, C>` y `fromCurried<A, B, C>` genéricas con las declaraciones del enunciado. Define `makeValueRule = toCurried(valueUnits)` para configurar una base una vez y reutilizarla con muchos flujos. Enuncia las dos ecuaciones de ida y vuelta y la ecuación de la propiedad universal para la evaluación. Muestra que ambas direcciones coinciden con la llamada directa en al menos dos flujos con ambas bases y explica qué no demuestra TypeScript. Trata `Basis` como un conjunto de dos valores, `Stream` como uno de tres valores y `Value` como uno de cinco valores, y calcula los conteos finitos de funciones para `(Basis × Stream) → Value` y `Basis → (Stream → Value)`."
+          },
+          "rubric": [
+            {
+              "id": "p2-generic-curry",
+              "points": 5,
+              "text": {
+                "en": "Writes generic `toCurried` and `fromCurried` with the exact function types, defines `makeValueRule = toCurried(valueUnits)` without duplicating the value branches, and uses no `any` or unchecked cast.",
+                "es": "Escribe `toCurried` y `fromCurried` genéricas con los tipos de función exactos, define `makeValueRule = toCurried(valueUnits)` sin duplicar las ramas de valor y no usa `any` ni conversiones sin comprobar."
+              }
+            },
+            {
+              "id": "p2-roundtrips",
+              "points": 5,
+              "text": {
+                "en": "States both round-trip equations and shows in both directions that they agree with the direct call for at least two sampled streams and both bases; configured rules reuse only their own basis.",
+                "es": "Enuncia ambas ecuaciones de ida y vuelta y muestra en ambas direcciones que coinciden con la llamada directa con al menos dos flujos de muestra y ambas bases; las reglas configuradas reutilizan solo su propia base."
+              }
+            },
+            {
+              "id": "p2-universal-limit",
+              "points": 5,
+              "text": {
+                "en": "States the universal-property evaluation equation `eval ∘ (toCurried(g) × id_Stream) = g` or the equivalent equation for `valueUnits`, distinguishes the definition proof from sample tests, and says TypeScript checks types, not the equations for every input, totality or purity.",
+                "es": "Enuncia la ecuación de evaluación de la propiedad universal `eval ∘ (toCurried(g) × id_Stream) = g` o la ecuación equivalente para `valueUnits`, distingue la demostración por definición de las pruebas de muestra y dice que TypeScript comprueba tipos, no las ecuaciones para cada entrada, la totalidad o la pureza."
+              }
+            },
+            {
+              "id": "p2-counts",
+              "points": 5,
+              "text": {
+                "en": "Computes both finite exponential counts from the stated set sizes, shows they agree because `(|Value|^|Stream|)^|Basis| = |Value|^(|Basis|·|Stream|)`, and does not treat the function-type isomorphism as a runtime data conversion.",
+                "es": "Calcula ambos conteos exponenciales finitos a partir de los tamaños indicados, muestra que coinciden porque `(|Value|^|Stream|)^|Basis| = |Value|^(|Basis|·|Stream|)` y no trata el isomorfismo de tipos de función como una conversión de datos en ejecución."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c02-value-reversed-b",
+              "prompt": {
+                "en": "Under `BASIS_B`, what is `valueUnits` for the stream with payments `[400, 300, 200, 100]`? Give the number with digits only.",
+                "es": "Con `BASIS_B`, ¿cuál es `valueUnits` para el flujo con pagos `[400, 300, 200, 100]`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "2000"
+              ]
+            },
+            {
+              "id": "c02-curried-function-count",
+              "prompt": {
+                "en": "Treat `Basis` as two values, `Stream` as three values and `Value` as five values. How many total functions are in `Basis → (Stream → Value)`? Give the number with digits only.",
+                "es": "Trata `Basis` como dos valores, `Stream` como tres valores y `Value` como cinco valores. ¿Cuántas funciones totales hay en `Basis → (Stream → Value)`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "15625"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sum-and-product-maps",
+          "title": {
+            "en": "Sum handlers and paired projections",
+            "es": "Manejadores de suma y proyecciones emparejadas"
+          },
+          "prompt": {
+            "en": "Define `Either<A, B>` as the tagged sum from the brief. Write generic `toHandlers` and `fromHandlers` for the isomorphism `(Either<A, B>) → C ≅ (A → C) × (B → C)`, and generic `toProjections` and `fromProjections` for `A → (B × C) ≅ (A → B) × (A → C)`. Each converter must work in both directions and satisfy both round-trip equations. Show sample round trips with concrete functions, including a handler pair applied to `Basis` and `Stream` values. For finite sets, compute the counts for `(Either<A, B>) → C` with `|A| = 2`, `|B| = 3`, `|C| = 5`, and for `A → (B × C)` with `|A| = 2`, `|B| = 3`, `|C| = 2`. Explain why the counts agree on both sides and what the compiler does not prove.",
+            "es": "Define `Either<A, B>` como la suma etiquetada del enunciado. Escribe `toHandlers` y `fromHandlers` genéricas para el isomorfismo `(Either<A, B>) → C ≅ (A → C) × (B → C)`, y `toProjections` y `fromProjections` genéricas para `A → (B × C) ≅ (A → B) × (A → C)`. Cada conversor debe funcionar en ambas direcciones y cumplir ambas ecuaciones de ida y vuelta. Muestra idas y vueltas de ejemplo con funciones concretas, incluido un par de manejadores aplicado a valores de `Basis` y `Stream`. Para conjuntos finitos, calcula los conteos de `(Either<A, B>) → C` con `|A| = 2`, `|B| = 3`, `|C| = 5`, y de `A → (B × C)` con `|A| = 2`, `|B| = 3`, `|C| = 2`. Explica por qué los conteos coinciden en ambos lados y qué no demuestra el compilador."
+          },
+          "rubric": [
+            {
+              "id": "p3-sum-handlers",
+              "points": 5,
+              "text": {
+                "en": "Defines `Either<A, B>` with readonly tag and value fields; `toHandlers` and `fromHandlers` have the declared generic types, preserve both variants, use an exhaustive switch or equivalent, and use no unchecked cast or `any`.",
+                "es": "Define `Either<A, B>` con campos de etiqueta y valor de solo lectura; `toHandlers` y `fromHandlers` tienen los tipos genéricos declarados, conservan ambas variantes, usan un `switch` exhaustivo o equivalente y no usan conversiones sin comprobar ni `any`."
+              }
+            },
+            {
+              "id": "p3-handler-roundtrips",
+              "points": 5,
+              "text": {
+                "en": "States and tests both handler round trips: `fromHandlers(toHandlers(f)) = f` for every input and `toHandlers(fromHandlers([g, h]))` agrees componentwise with `[g, h]`; includes a sample using `Basis` and `Stream`.",
+                "es": "Enuncia y prueba ambas idas y vueltas de manejadores: `fromHandlers(toHandlers(f)) = f` para cada entrada y `toHandlers(fromHandlers([g, h]))` coincide componente a componente con `[g, h]`; incluye una muestra con `Basis` y `Stream`."
+              }
+            },
+            {
+              "id": "p3-projection-maps",
+              "points": 5,
+              "text": {
+                "en": "Writes `toProjections` and `fromProjections` with the declared generic types for readonly pairs, states and tests both round trips with componentwise equality for the projection pair, and does not mutate inputs.",
+                "es": "Escribe `toProjections` y `fromProjections` con los tipos genéricos declarados para pares de solo lectura, enuncia y prueba ambas idas y vueltas con igualdad componente a componente del par de proyecciones y no muta las entradas."
+              }
+            },
+            {
+              "id": "p3-algebra-counts",
+              "points": 5,
+              "text": {
+                "en": "Computes both finite counts for each isomorphism, shows `|C|^|A| · |C|^|B| = |C|^(|A|+|B|)` and `(|B|·|C|)^|A| = |B|^|A| · |C|^|A|`, and states that TypeScript checks the declared types, not the round-trip equations for every input, totality or purity.",
+                "es": "Calcula ambos conteos finitos de cada isomorfismo, muestra `|C|^|A| · |C|^|B| = |C|^(|A|+|B|)` y `(|B|·|C|)^|A| = |B|^|A| · |C|^|A|`, y dice que TypeScript comprueba los tipos declarados, no las ecuaciones de ida y vuelta para cada entrada, la totalidad o la pureza."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c02-handler-function-count",
+              "prompt": {
+                "en": "Treat `A` as two values, `B` as three values and `C` as five values. How many total functions are in `(Either<A, B>) → C`? Give the number with digits only.",
+                "es": "Trata `A` como dos valores, `B` como tres valores y `C` como cinco valores. ¿Cuántas funciones totales hay en `(Either<A, B>) → C`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "3125"
+              ]
+            },
+            {
+              "id": "c02-projection-function-count",
+              "prompt": {
+                "en": "Treat `A` as two values, `B` as three values and `C` as two values. How many total functions are in `A → (B × C)`? Give the number with digits only.",
+                "es": "Trata `A` como dos valores, `B` como tres valores y `C` como dos valores. ¿Cuántas funciones totales hay en `A → (B × C)`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "36"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "options-and-partitions",
+          "title": {
+            "en": "Payment options, exhaustive matching and equivalence classes",
+            "es": "Opciones de pago, coincidencia exhaustiva y clases de equivalencia"
+          },
+          "prompt": {
+            "en": "Define `PaymentOption` as the sum of a `level` option carrying `annualUnits` and a `schedule` option carrying a `Stream`. Write `optionStream`, `valueOption`, `equivalentOption` and `matchOption` with a `switch` over both tags and an `assertNever` default; a missing handler must fail to compile. Show that under each basis a `level` option is equivalent to the schedule `[100, 200, 300, 400]` for one integer `annualUnits` value, and derive the two values. Write `equivalenceClasses(basis, streams)` to group streams by equal value units, sorted by ascending value and keeping input order inside each group without mutation. Explain why equivalence classes partition a finite universe rather than the basis weights deciding an absolute truth. In the universe of all 81 streams with each payment in `{0, 100, 200}`, derive the number of classes under `BASIS_A` and the size of the class of `[200, 0, 0, 200]`.",
+            "es": "Define `PaymentOption` como la suma de una opción `level` con `annualUnits` y una opción `schedule` con un `Stream`. Escribe `optionStream`, `valueOption`, `equivalentOption` y `matchOption` con un `switch` sobre ambas etiquetas y un valor por defecto `assertNever`; un manejador faltante debe fallar al compilar. Muestra que con cada base una opción `level` es equivalente al calendario `[100, 200, 300, 400]` para un valor entero de `annualUnits`, y deriva los dos valores. Escribe `equivalenceClasses(basis, streams)` para agrupar flujos por unidades de valor iguales, ordenados por valor ascendente y conservando el orden de entrada dentro de cada grupo sin mutación. Explica por qué las clases de equivalencia parten un universo finito y no son una verdad absoluta decidida por los pesos de la base. En el universo de los 81 flujos con cada pago en `{0, 100, 200}`, deriva el número de clases con `BASIS_A` y el tamaño de la clase de `[200, 0, 0, 200]`."
+          },
+          "rubric": [
+            {
+              "id": "p4-option-model",
+              "points": 5,
+              "text": {
+                "en": "Defines `PaymentOption` with readonly literal tags; `optionStream` turns a level option into four equal payments and returns the schedule stream for the other tag; `valueOption` and `equivalentOption` delegate to `valueUnits` and `equivalent` without duplicating arithmetic.",
+                "es": "Define `PaymentOption` con etiquetas literales de solo lectura; `optionStream` convierte una opción level en cuatro pagos iguales y devuelve el flujo del calendario para la otra etiqueta; `valueOption` y `equivalentOption` delegan en `valueUnits` y `equivalent` sin duplicar la aritmética."
+              }
+            },
+            {
+              "id": "p4-exhaustive-match",
+              "points": 5,
+              "text": {
+                "en": "`matchOption` uses the declared generic handler object, switches over every tag, passes each payload to the matching handler and uses `assertNever`; a missing branch or a new tag fails to compile, with no unchecked cast or silent fallback.",
+                "es": "`matchOption` usa el objeto genérico de manejadores declarado, recorre cada etiqueta con `switch`, pasa cada carga útil al manejador correspondiente y usa `assertNever`; una rama faltante o una etiqueta nueva falla al compilar, sin conversiones sin comprobar ni valor por defecto silencioso."
+              }
+            },
+            {
+              "id": "p4-classes",
+              "points": 5,
+              "text": {
+                "en": "`equivalenceClasses` groups by exact value units, returns groups sorted by ascending value, preserves input order inside a group, keeps duplicate entries, handles empty input, never mutates input and agrees with `equivalent`.",
+                "es": "`equivalenceClasses` agrupa por unidades de valor exactas, devuelve grupos ordenados por valor ascendente, conserva el orden de entrada dentro de un grupo, mantiene entradas duplicadas, maneja la entrada vacía, nunca muta la entrada y coincide con `equivalent`."
+              }
+            },
+            {
+              "id": "p4-tests",
+              "points": 5,
+              "text": {
+                "en": "Tests both option tags, level and schedule equivalence under both bases, every `matchOption` branch with a missing-branch compile test, relation properties, the class count and class size in the finite universe, and a second basis; explains that the finite counts are for the stated bounded universe.",
+                "es": "Prueba ambas etiquetas de opción, la equivalencia entre level y calendario con ambas bases, cada rama de `matchOption` con una prueba de compilación de rama faltante, las propiedades de relación, el conteo de clases y el tamaño de clase en el universo finito y una segunda base; explica que los conteos finitos son para el universo acotado indicado."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c02-level-equivalent-b",
+              "prompt": {
+                "en": "Under `BASIS_B`, what `annualUnits` value for a `level` option makes it equivalent to the `schedule` option with payments `[100, 200, 300, 400]`? Give the number with digits only.",
+                "es": "Con `BASIS_B`, ¿qué valor de `annualUnits` para una opción `level` la hace equivalente a la opción `schedule` con pagos `[100, 200, 300, 400]`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "300"
+              ]
+            },
+            {
+              "id": "c02-class-count-a",
+              "prompt": {
+                "en": "In the finite universe of 81 streams whose four payments are each 0, 100 or 200, how many equivalence classes exist under `BASIS_A`? Give the number with digits only.",
+                "es": "En el universo finito de 81 flujos cuyos cuatro pagos son 0, 100 o 200 cada uno, ¿cuántas clases de equivalencia existen con `BASIS_A`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "21"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "relative-equivalence-and-verification",
+          "title": {
+            "en": "Relative equivalence and verification",
+            "es": "Equivalencia relativa y verificación"
+          },
+          "prompt": {
+            "en": "Analyse equivalence under the two fictional bases. For the schedule `[100, 200, 300, 400]`, find the equivalent level annual payment under each basis; for the reversed schedule `[400, 300, 200, 100]`, show which level option it matches under each basis. Identify which single basis makes a level option of 200 annual units equivalent to the reversed schedule, and count how many streams in the 81-stream universe `{0, 100, 200}` are equivalent to `[200, 0, 0, 200]` under `BASIS_A`. Explain why equivalence is relative to the chosen basis and why classes are not the same as individual streams. Present a verification table covering both basis values, relative equivalence, currying round trips, handler and projection round trips, exhaustive option matching, partition counts and purity. Record the actual commands and results you ran in your own terminal or editor. State what the compiler and sample tests do not prove and what stays outside C02: untrusted stream validation (C03), DB pension valuation (C04), real actuarial tables, mortality, interest, money, rounding, legal rules and browser compilation or execution.",
+            "es": "Analiza la equivalencia con las dos bases ficticias. Para el calendario `[100, 200, 300, 400]`, encuentra el pago anual level equivalente con cada base; para el calendario invertido `[400, 300, 200, 100]`, muestra qué opción level coincide con él con cada base. Identifica qué única base hace equivalente una opción level de 200 unidades anuales al calendario invertido y cuenta cuántos flujos del universo de 81 flujos `{0, 100, 200}` son equivalentes a `[200, 0, 0, 200]` con `BASIS_A`. Explica por qué la equivalencia es relativa a la base elegida y por qué las clases no son los flujos individuales. Presenta una tabla de verificación que cubra ambos valores de base, la equivalencia relativa, las idas y vueltas de currificación, las idas y vueltas de manejadores y proyecciones, la coincidencia exhaustiva de opciones, los conteos de particiones y la pureza. Registra los comandos reales y los resultados que ejecutaste en tu propia terminal o editor. Indica qué no demuestran el compilador ni las pruebas de muestra y qué queda fuera de C02: validación de flujos no confiables (C03), valoración de pensión de beneficio definido (C04), tablas actuariales reales, mortalidad, interés, dinero, redondeo, reglas legales y compilación o ejecución en el navegador."
+          },
+          "rubric": [
+            {
+              "id": "p5-relative-analysis",
+              "points": 5,
+              "text": {
+                "en": "Computes the equivalent level payments for the schedule under both bases, shows the reversed schedule matches a different level payment under each basis, and identifies the single basis for the stated level option without treating equivalence as absolute.",
+                "es": "Calcula los pagos level equivalentes para el calendario con ambas bases, muestra que el calendario invertido coincide con un pago level distinto con cada base e identifica la única base para la opción level indicada sin tratar la equivalencia como absoluta."
+              }
+            },
+            {
+              "id": "p5-class-analysis",
+              "points": 5,
+              "text": {
+                "en": "Derives the stated class partition and class size in the finite universe from equal value units, distinguishes the stream count from the class count, and explains why one class can contain several streams.",
+                "es": "Deriva la partición de clases y el tamaño de clase indicados en el universo finito a partir de unidades de valor iguales, distingue el número de flujos del número de clases y explica por qué una clase puede contener varios flujos."
+              }
+            },
+            {
+              "id": "p5-verification",
+              "points": 5,
+              "text": {
+                "en": "Records actual commands and observed results, covers every row of the verification table with actual outputs, and states honestly that compiler checks and sample tests do not prove totality, purity or the round-trip equations for every input; the algebraic proof and finite counts apply to the definitions and the stated domain.",
+                "es": "Registra comandos reales y resultados observados, cubre cada fila de la tabla de verificación con salidas reales y dice con honestidad que las comprobaciones del compilador y las pruebas de muestra no demuestran la totalidad, la pureza ni las ecuaciones de ida y vuelta para cada entrada; la demostración algebraica y los conteos finitos aplican a las definiciones y al dominio indicado."
+              }
+            },
+            {
+              "id": "p5-scope-limits",
+              "points": 5,
+              "text": {
+                "en": "Keeps the library pure and deterministic with no mutation, `Date`, `Math.random`, I/O, network, React, browser or storage APIs; labels every basis weight fictional with its source and date; excludes untrusted validation, DB valuation, real actuarial rules, money and rounding; uses no `any` or unchecked cast.",
+                "es": "Mantiene la biblioteca pura y determinista sin mutación, `Date`, `Math.random`, E/S, red, React, navegador ni API de almacenamiento; etiqueta cada peso de base como ficticio con su fuente y fecha; excluye validación no confiable, valoración de beneficio definido, reglas actuariales reales, dinero y redondeo; no usa `any` ni conversiones sin comprobar."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c02-level-200-basis",
+              "prompt": {
+                "en": "Which single basis tag, `basis-a` or `basis-b`, makes a `level` option with 200 annual units equivalent to the schedule `[400, 300, 200, 100]`? Give the exact tag.",
+                "es": "¿Qué única etiqueta de base, `basis-a` o `basis-b`, hace equivalente una opción `level` de 200 unidades anuales al calendario `[400, 300, 200, 100]`? Da la etiqueta exacta."
+              },
+              "answers": [
+                "basis-b"
+              ]
+            },
+            {
+              "id": "c02-class-size-a",
+              "prompt": {
+                "en": "Under `BASIS_A`, how many streams in the 81-stream universe whose four payments are each 0, 100 or 200 are equivalent to `[200, 0, 0, 200]`? Give the number with digits only.",
+                "es": "Con `BASIS_A`, ¿cuántos flujos del universo de 81 flujos cuyos cuatro pagos son 0, 100 o 200 cada uno son equivalentes a `[200, 0, 0, 200]`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "7"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

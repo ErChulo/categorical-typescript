@@ -358,32 +358,76 @@ describe('reviewed assessment registry', () => {
     expect(BANK_ITEMS.size).toBe(12);
   });
 
-  it('registers the reviewed C01 pilot and leaves the other eleven capstones unreviewed', () => {
-    expect(CAPSTONE_ASSESSMENTS.size).toBe(1);
-    const c01 = getCapstoneAssessment('C01');
-    expect(c01?.status).toBe('reviewed');
-    expect(c01?.parts).toHaveLength(5);
-    expect(c01?.parts.flatMap((part) => part.rubric)).toHaveLength(20);
-    expect(c01?.parts.flatMap((part) => part.checks)).toHaveLength(10);
-    const expectedAnswers: Readonly<Record<string, string>> = {
-      'c01-validation-error-count': '3',
-      'c01-valid-facts-count': '145442',
-      'c01-vesting-299': '80',
-      'c01-vesting-full-min': '300',
-      'c01-eligibility-sequence': 'normal, early, deferred-vested, not-eligible',
-      'c01-eligibility-second-rules': 'early',
-      'c01-functions-to-eligibility': '64',
-      'c01-curried-function-count': '4096',
-      'c01-reachable-decision-pairs': '17',
-      'c01-always-full-vesting-tag': 'early',
+  it('registers the reviewed C01 and C02 pilots and leaves the other ten capstones unreviewed', () => {
+    expect(CAPSTONE_ASSESSMENTS.size).toBe(2);
+    const expectedByCapstone: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+      C01: {
+        'c01-validation-error-count': '3',
+        'c01-valid-facts-count': '145442',
+        'c01-vesting-299': '80',
+        'c01-vesting-full-min': '300',
+        'c01-eligibility-sequence': 'normal, early, deferred-vested, not-eligible',
+        'c01-eligibility-second-rules': 'early',
+        'c01-functions-to-eligibility': '64',
+        'c01-curried-function-count': '4096',
+        'c01-reachable-decision-pairs': '17',
+        'c01-always-full-vesting-tag': 'early',
+      },
+      C02: {
+        'c02-value-a': '2000',
+        'c02-value-b': '3000',
+        'c02-value-reversed-b': '2000',
+        'c02-curried-function-count': '15625',
+        'c02-handler-function-count': '3125',
+        'c02-projection-function-count': '36',
+        'c02-level-equivalent-b': '300',
+        'c02-class-count-a': '21',
+        'c02-level-200-basis': 'basis-b',
+        'c02-class-size-a': '7',
+      },
     };
-    const checks = c01?.parts.flatMap((part) => part.checks) ?? [];
-    expect(checks.map((check) => check.id).sort()).toEqual(Object.keys(expectedAnswers).sort());
-    for (const check of checks) {
-      expect(check.answers[0]).toBe(expectedAnswers[check.id]);
+    for (const [capstoneId, expectedAnswers] of Object.entries(expectedByCapstone)) {
+      const assessment = getCapstoneAssessment(capstoneId);
+      expect(assessment?.status).toBe('reviewed');
+      expect(assessment?.parts).toHaveLength(5);
+      expect(assessment?.parts.flatMap((part) => part.rubric)).toHaveLength(20);
+      expect(assessment?.parts.flatMap((part) => part.checks)).toHaveLength(10);
+      const checks = assessment?.parts.flatMap((part) => part.checks) ?? [];
+      expect(checks.map((check) => check.id).sort()).toEqual(Object.keys(expectedAnswers).sort());
+      for (const check of checks) {
+        expect(check.answers[0]).toBe(expectedAnswers[check.id]);
+      }
+      expect(
+        assessment?.parts.every(
+          (part) =>
+            part.rubric.length === 4 && part.rubric.every((criterion) => criterion.points === 5),
+        ),
+      ).toBe(true);
+      expect(
+        assessment?.parts.every(
+          (part) =>
+            part.checks.length === 2 && part.checks.every((check) => check.answers.length >= 1),
+        ),
+      ).toBe(true);
+      if (capstoneId === 'C02') {
+        expect(checks.every((check) => check.answers.length === 1)).toBe(true);
+      }
     }
+    const c02 = getCapstoneAssessment('C02');
+    for (const part of c02?.parts ?? []) {
+      const answers = part.checks.flatMap((check) => check.answers.map(normalizeFactAnswer));
+      const rubric = part.rubric
+        .flatMap((criterion) => [criterion.text.en, criterion.text.es])
+        .map(normalizeFactAnswer);
+      expect(answers.filter((answer) => rubric.some((text) => text.includes(answer)))).toEqual([]);
+    }
+    const relativePart = c02?.parts.find(
+      (part) => part.id === 'relative-equivalence-and-verification',
+    );
+    expect(relativePart?.prompt.en.toLowerCase()).not.toContain('basis-b');
+    expect(relativePart?.prompt.es.toLowerCase()).not.toContain('basis-b');
     for (const capstone of CAPSTONES) {
-      if (capstone.id === 'C01') continue;
+      if (capstone.id === 'C01' || capstone.id === 'C02') continue;
       expect(getCapstoneAssessment(capstone.id)).toBeUndefined();
     }
   });

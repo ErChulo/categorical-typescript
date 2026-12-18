@@ -1,6 +1,6 @@
 # Responsive layout audit — AMD-010-R1
 
-Date: 2026-12-11, updated 2026-12-17. Scope: G18 and G30 refinement, RL01 to RL16. This report
+Date: 2026-12-11, updated 2026-12-18. Scope: G18 and G30 refinement, RL01 to RL16. This report
 covers Increment 3 of the responsive work. It records only checks that ran and files that exist.
 
 ## Revision and environment
@@ -147,7 +147,7 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 | RL13 | PARTIAL | Both themes render; `tests/e2e/a11y.spec.ts` measures WCAG AA text contrast in both themes and languages | Physical screen-reader pass and hover/focus/non-text contrast open (OI-010) |
 | RL14 | PARTIAL | One preview test with reduced motion | One route only |
 | RL15 | NOT VERIFIED | Hosted build used here | Offline build not compared |
-| RL16 | PASS | Typecheck, 716 unit tests (573 core, 143 web), content validation and build pass; all 54 tests passed in Chromium, Firefox and WebKit locally on 2026-12-18, including the reviewed M13/M14 assessment flows, the stored selector assignment and practice sets, the reviewed C01 pilot flow with checks-only notice and pass, the small-screen D01 refusal, forged capstone storage/import rejection, the mobile run-history date-line check, compact reset scope, archive links, local-zone timestamps, three populated-workbench tests in `tests/e2e/workbench.spec.ts`, two accessibility audit tests in `tests/e2e/a11y.spec.ts`, three mobile text-fit tests in `tests/e2e/text-fit.spec.ts` and the Settings restart and chapter reset tests checking cancel, Escape, focus, result messages and archived history | Chromium 54/54 (4.4m), Firefox 54/54 (8.1m) and WebKit 54/54 (4.6m) in this VM on 2026-12-18; physical devices not reviewed (OI-031) |
+| RL16 | PASS | Typecheck, 723 unit tests (580 core, 143 web), content validation and build pass; the full pre-C02 suite passed all 54 tests in Chromium, Firefox and WebKit locally on 2026-12-18, including the reviewed M13/M14 assessment flows, the stored selector assignment and practice sets, the reviewed C01 pilot flow with checks-only notice and pass, the small-screen D01 refusal, forged capstone storage/import rejection, the mobile run-history date-line check, compact reset scope, archive links, local-zone timestamps, three populated-workbench tests in `tests/e2e/workbench.spec.ts`, two accessibility audit tests in `tests/e2e/a11y.spec.ts`, three mobile text-fit tests in `tests/e2e/text-fit.spec.ts` and the Settings restart and chapter reset tests checking cancel, Escape, focus, result messages and archived history; after C02 registration the full Chromium suite passed all 54 tests on the C01/C02 tree and the focused C01/C02 smoke test passed on Chromium and WebKit, covering C02 locking until C01, drafts, blank-notes refusal, a wrong-answer critical error, a passing variant 2 attempt and reload persistence | Chromium 54/54 (4.4m; 3.5m final C01 tree; 4.9m C01/C02 tree), Firefox 54/54 (8.1m, pre-C02) and WebKit 54/54 (4.6m, pre-C02) in this VM on 2026-12-18; focused C01/C02 smoke passed on Chromium (27.7s) and WebKit (28.5s); physical devices not reviewed (OI-031) |
 
 ## Not verified
 

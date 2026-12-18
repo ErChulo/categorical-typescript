@@ -1,0 +1,51 @@
+# ADR 0016 — C02 capstone uses the same checks-only pilot gate
+
+Date: 2026-12-18
+Status: Accepted
+Owner decision: 2026-12-18, owner delegated blocked-item decisions and accepted all agent
+recommendations.
+
+## Context
+
+C01 is a reviewed checks-only capstone pilot under ADR 0015. C02 is the next required pension
+capstone, "Actuarial equivalence library", and opens after C01. It has no authored brief or
+reviewed assessment, so its workspace stays review-pending and records no pass. The browser
+still has no TypeScript compiler or execution sandbox (ADR 0014).
+
+The owner asked the agent to author and register C02 with the same checks-only pilot format:
+matching English and Spanish briefs, reference tests and browser coverage. The product and
+review decisions are delegated to the agent.
+
+## Decision
+
+1. Register C02 as a **reviewed pilot** with five parts, four five-point rubric criteria and two
+   exact-answer checks per part. The answers and derivations follow the synthetic 2026-12-18
+   brief for the fictional Larkspur equivalence library.
+2. Reuse the **checks-only gate** from ADR 0015 without change. The engine checks the ten exact
+   answers, the five evidence fields, the capstone notes (within the 2,000-character limit) and
+   the three-attempt limit. The rubric remains a self-check guide and adds no points. The
+   browser does not compile or execute the project.
+3. State the limit in both languages on the capstone page (through the shared reviewed notice)
+   and in both briefs. The learner runs `npx tsc --noEmit` and their own tests and records the
+   commands and results in the evidence notes.
+4. Record the review as an owner-delegated author review dated 2026-12-18 (not a
+   separate-agent or human review, and not Spanish certification) with the scope, reference
+   checks and remaining limits in `docs/capstones/C02-review.md`.
+5. Keep the other ten capstones review-pending. Required C03 to C06 still need briefs and
+   reviewed assessments; course completion stays unreachable until all six required capstones
+   are reviewed and passed.
+
+## Consequences
+
+- C02 opens after C01 passes; C01 opens after M13 and M14 pass. The workspace stores C02
+  drafts, records failed attempts and a pass with exact answers and notes, and keeps C03
+  locked until C02 passes.
+- A C02 pass is evidence of the exact answers and written notes, not proof that the learner's
+  project source compiles or passes its own tests.
+- The registry now holds two reviewed assessments (C01 and C02), content tests pin both sets
+  of exact answers, and the C01/C02 smoke test covers C02 locking, opening after C01, source
+  draft persistence, blank-notes refusal, a wrong-answer critical error, a passing variant 2
+  attempt and reload persistence on Chromium and WebKit.
+- Browser compilation and isolated execution remain governed by ADR 0014 and OI-006/OI-007.
+- OI-041 stays open for the ten unreviewed capstones (required C03 to C06 and optional D01 to
+  D06); its C02 blocker is resolved.

@@ -77,6 +77,9 @@ npm run test:e2e:webkit
 - WebKit accessibility spec: **2 passed (38.7s)**.
 - After the reviewed C01 pilot registration: the C01 smoke test passed on WebKit (19.8s) and on
   Chromium (12.5s); the other Chromium capstone smoke tests passed too.
+- After the reviewed C01 and C02 pilot registration: the combined C01/C02 smoke test passed on
+  WebKit (28.5s) and on Chromium (27.7s). The full Chromium suite passed on the C01/C02 tree in
+  this VM (54 passed, 4.9m, 2026-12-18).
 
 The full Chromium suite also passed **54 passed (4.4m)**. For comparison, the full Firefox suite
 passed **54 passed (8.1m)**.

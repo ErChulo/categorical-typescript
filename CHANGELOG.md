@@ -6,6 +6,21 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- **C02 reviewed capstone pilot (ADR 0016, OI-041).** C02, the fictional Larkspur
+  actuarial-equivalence library, is the second reviewed capstone with matching English and
+  Spanish briefs and acceptance criteria in `docs/capstones/`, an owner-delegated author review
+  record (not separate-agent or human review, and not Spanish certification), and a reviewed
+  five-part assessment (20 rubric criteria, 10 exact-answer checks) in
+  `apps/web/src/content/capstone-assessments.json`. `docs/capstones/C02-review.md` records the
+  scope and limits. Reference tests in `packages/course-core/src/capstoneC02Reference.test.ts`
+  derive all ten answers. The C02 workspace opens after C01, shows the checks-only notice, saves
+  source and notes drafts, records a failed variant 1 attempt from a wrong exact answer and
+  passes variant 2 with exact answers and notes; blank notes leave no attempt or pass. The
+  combined C01/C02 smoke test covers locking, opening, drafts, blank-notes refusal, wrong-answer
+  rejection, pass and reload persistence on Chromium and WebKit, and the full Chromium suite
+  passed on the C01/C02 tree (54 passed, 4.9m). Unit tests: 723 (580 core,
+  143 web); Chromium browser tests: 54. The other ten capstones stay review-pending; C03 to C06
+  are still required for completion.
 - **C01 reviewed capstone pilot, WebKit verification and source-update run (ADR 0015, OI-028, OI-031, OI-041).**
   C01 is the first reviewed capstone: matching English and Spanish briefs and acceptance criteria
   in `docs/capstones/`, an owner-delegated author review record (not separate-agent or human
