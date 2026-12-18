@@ -7,7 +7,11 @@ import { defineConfig, devices } from '@playwright/test';
  * Run with `npm run test:e2e:firefox` or `npm run test:e2e:webkit`. Install the browser first:
  * `npx playwright install firefox` / `npx playwright install webkit`. On a Linux host without
  * browser system libraries, install them with `npx playwright install --with-deps ...`.
+ * `PLAYWRIGHT_WEBKIT_EXECUTABLE` can point WebKit at a launcher script in a VM where system
+ * libraries or software-EGL settings live outside the default paths; normal hosts leave it unset.
  */
+const webkitExecutablePath = process.env.PLAYWRIGHT_WEBKIT_EXECUTABLE;
+
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: false,
@@ -21,7 +25,16 @@ export default defineConfig({
   },
   projects: [
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop WebKit'] } },
+    {
+      name: 'webkit',
+      use: {
+        ...devices['Desktop Safari'],
+        browserName: 'webkit',
+        ...(webkitExecutablePath
+          ? { launchOptions: { executablePath: webkitExecutablePath } }
+          : {}),
+      },
+    },
   ],
   webServer: {
     command: 'npx vite --host 127.0.0.1 --port 3100 --strictPort',

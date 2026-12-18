@@ -49,14 +49,41 @@ temporary browser libraries and fonts.
 
 ## WebKit
 
-WebKit could not start in this VM. Playwright exits while creating the browser with
-`Could not create EGL display: no supported platform available`. Extracted-library attempts
-also stopped on missing `libatk`, `libbacktrace` and `libjxl`; adding those libraries did not
-produce a working WebKit launch. WebKit stays unverified (OI-031); run
-`npm run test:e2e:webkit` on a host with the required WebKit libraries and a graphics backend.
+WebKit runs in this VM with extracted libraries, fonts and software EGL. The cross-browser
+config now selects `devices['Desktop Safari']` with `browserName: 'webkit'`; the earlier draft
+used `devices['Desktop WebKit']`, which does not exist in Playwright, so the project had
+silently fallen back to Chromium. `PLAYWRIGHT_WEBKIT_EXECUTABLE` can point the WebKit project at
+a launcher script; normal hosts leave it unset and use `npx playwright install --with-deps webkit`.
+
+The VM launcher lives outside the repository under `/tmp/wk2405`. It keeps the extracted
+libraries in `LD_LIBRARY_PATH` (the stock MiniBrowser wrapper resets it, which caused a missing
+`libatk-1.0.so.0`), sets `WEBKIT_EXEC_PATH`, `WEBKIT_INJECTED_BUNDLE_PATH`,
+`WEBKIT_INSPECTOR_RESOURCES_PATH`, `WEBKIT_FORCE_COMPLEX_TEXT=1`, `LIBGL_ALWAYS_SOFTWARE=1`,
+`GALLIUM_DRIVER=llvmpipe`, `__EGL_VENDOR_LIBRARY_DIRS`, `LIBGL_DRIVERS_PATH` and
+`GBM_BACKENDS_PATH`, then starts the extracted MiniBrowser with the Playwright WebKit arguments.
+Without `__EGL_VENDOR_LIBRARY_DIRS`, WebKit exits with
+`Could not create EGL display: no supported platform available`. The run command is:
+
+```bash
+export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1
+export FONTCONFIG_FILE=/tmp/fonts.conf
+export PLAYWRIGHT_WEBKIT_EXECUTABLE=/tmp/wk2405/pw_run.sh
+npm run test:e2e:webkit
+```
+
+### Results in this VM (2026-12-18)
+
+- Full WebKit suite: **54 passed (4.6m)**.
+- WebKit accessibility spec: **2 passed (38.7s)**.
+- After the reviewed C01 pilot registration: the C01 smoke test passed on WebKit (19.8s) and on
+  Chromium (12.5s); the other Chromium capstone smoke tests passed too.
+
+The full Chromium suite also passed **54 passed (4.4m)**. For comparison, the full Firefox suite
+passed **54 passed (8.1m)**.
 
 ## Mobile and physical devices
 
 All checks above use desktop browser engines with viewport sizes. No physical phone, tablet or
 assistive-technology pass was run; touch checks cover the workbench predicate stage at 390 px
-and 320 px only.
+and 320 px only. Physical-device checks remain open (OI-031, OI-038), and so does the physical
+screen-reader pass (OI-010).

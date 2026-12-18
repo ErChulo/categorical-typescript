@@ -204,10 +204,9 @@ export function getAssessment(moduleId?: string): AssessmentDefinition | undefin
 }
 
 /**
- * Capstone assessment definitions. This build has none: no capstone project brief, acceptance
- * criteria, reviewer or assessment is authored. `capstone-assessments.json` is an empty registry
- * that still passes the strict schema and curriculum validator, so every capstone stays
- * unreviewed and the capstone gate refuses a pass.
+ * Capstone assessment definitions. C01 is the only reviewed pilot (checks-only gate, ADR 0015,
+ * reviewed 2026-12-18). The other eleven capstones have no assessment and stay review-pending,
+ * so the capstone gate refuses a pass for them.
  */
 export const CAPSTONE_ASSESSMENTS: ReadonlyMap<string, CapstoneAssessmentDefinition> = new Map(
   (capstoneAssessmentParsed.ok ? capstoneAssessmentParsed.assessments : []).map(

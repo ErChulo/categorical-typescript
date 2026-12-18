@@ -40,7 +40,7 @@ export const en = {
     'The reviewed assessments for modules 13 and 14 can pass their module when the required written lessons are complete. M13 starts the reviewed pilot without a module prerequisite; M14 requires M13. Draft assessments record practice attempts only and cannot unlock a module. Lessons can be marked complete and progress is kept.',
   'dash.capstones': 'Capstones',
   'dash.capstonesBody':
-    'Six pension projects are required and six domain projects are optional. A capstone opens when its prerequisites pass. Project assessments are not reviewed in this build, so a draft can be saved but no pass can be recorded yet.',
+    'Six pension projects are required and six domain projects are optional. A capstone opens when its prerequisites pass. C01 is a reviewed checks-only pilot: it needs exact answers and written evidence, and the browser does not compile or run project code. The other eleven capstones stay review-pending; their drafts can be saved, but no pass can be recorded yet.',
   'dash.runsTitle': 'Course runs',
   'dash.runNone': 'No course run is stored yet.',
   'dash.runActiveLead': 'Active run {id}, started',
@@ -106,7 +106,7 @@ export const en = {
   'capstone.draftNotice':
     'This capstone has no authored project brief or reviewed assessment in this build. You can draft and save work, but no pass can be recorded yet.',
   'capstone.reviewedNotice':
-    'This capstone is marked reviewed. The progress record and prerequisites are validated; no TypeScript execution runs in this browser build.',
+    'This reviewed capstone uses a checks-only pilot gate. The engine checks the exact answers and written evidence only; the browser does not compile or run your TypeScript project. Run npx tsc --noEmit and your own tests in your terminal or editor, and record the commands and results in your notes.',
   'capstone.runtimeNotice':
     'TypeScript does not run in this browser build: there is no browser compiler or execution sandbox (ADR 0014, OI-006, OI-035). Run your code in your own terminal or editor.',
   'capstone.workspace': 'Project workspace',

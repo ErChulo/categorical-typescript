@@ -21,13 +21,14 @@ tests.
 | Integrity entry points | `apps/web/src/integrity.entrypoints.test.tsx` | direct calls with invalid, forged and hand-edited records: lesson and attempt gates, module and capstone gates including a test-only reviewed capstone that needs valid M13 and M14 passes and `addCapstoneAttempt` history, blank evidence refused, capstone attempt/pass serialization and export/import round trip, forged capstone storage and v3 migration rejection, dangling, invalid and archived-run transitions, reference-answer lock including shape-bad exhausted records, `validateImportedProgress` shape and semantics, storage load/save/mirror, preview status from the mirror, provider lesson marking, reviewed re-grade, duplicate and fourth-attempt refusal, forged capstone import rejection, and import revalidation |
 | Content schema | `packages/course-core/src/content.test.ts` | version 5 accepted, version 4 migrated, version 2 migrated, an unknown version rejected, missing Spanish rejected, unknown key rejected, the sixteen IC elements enforced, concept ids checked, authored mismatch and missing content reported |
 | Exercise bank | `packages/course-core/src/exerciseBank.test.ts` | schema groups and codes, the non-empty fixture-id rule, required rubric, duplicate id and prompt, unknown lesson, concept and variant, counting and target gaps |
-| Reviewed assessments | `packages/course-core/src/assessment.ts`, `apps/web/src/content/content.test.ts` | two reviewed module assessments (M13 and M14), five parts each, four five-point self-check criteria per part that add no points, six bank items per module used once, schema rejection, exact-answer checks, a part score of 20 only when both exact answers are correct and 0 otherwise, a critical error that blocks a pass, capstone assessment schema parser/validator tests (empty registry accepted, malformed, four-part and wrongly typed definitions rejected, direct validator enforces five parts, capstone membership, uniqueness and rubric totals), and the real-content import contract that accepts a fresh M13 pass and rejects M14 without M13; the shipped `capstone-assessments.json` registry is empty and still passes parse/validation, so all 12 capstones stay unreviewed |
+| Reviewed assessments | `packages/course-core/src/assessment.ts`, `apps/web/src/content/content.test.ts` | two reviewed module assessments (M13 and M14), five parts each, four five-point self-check criteria per part that add no points, six bank items per module used once, schema rejection, exact-answer checks, a part score of 20 only when both exact answers are correct and 0 otherwise, a critical error that blocks a pass, capstone assessment schema parser/validator tests (empty registry accepted, malformed, four-part and wrongly typed definitions rejected, direct validator enforces five parts, capstone membership, uniqueness and rubric totals), and the real-content import contract that accepts a fresh M13 pass and rejects M14 without M13; the shipped `capstone-assessments.json` registry holds only the reviewed C01 pilot (five parts, 20 rubric criteria, 10 exact-answer checks whose verified answers match `capstoneC01Reference.test.ts`), so the other 11 capstones stay unreviewed |
 | Content files | `apps/web/src/content/content.test.ts` | every file parses, the set agrees with the curriculum, a broken file maps to its file and field, module 01 lessons 1.1 and 1.2 load |
 | Seeded randomness | `packages/course-core/src/random.test.ts` | fixed xorshift32 vectors, the zero-seed replacement, stable seed hashing and a bounded float |
 | Exercise selection | `packages/course-core/src/selector.test.ts` | blueprint rules, verified/concept/difficulty/code filters, duplicate ids, objective coverage, no repeat, the three novelty tiers (unseen, unattempted variant, least recently seen), same inputs give the same set, and each explicit failure |
 | Course runs | `packages/course-core/src/courseRun.test.ts` | seed and id validation, run completion and archive once, cycle reset, refused attempts, one submission time, semantic run-state problems, stored run, cycle and attempt records, direct refusals of invalid run, cycle, attempt and archive transitions, and a run attempt started after its run was archived refused |
 | Run lifecycle | `packages/course-core/src/runLifecycle.test.ts` | first run start and resume, invalid seed refused, chapter reset scope, restart archives run and progress and closes open chapter cycles, chapter reset archives dependent modules and capstone passes, second reset, archive retention keeps the newest two entries and drops the oldest on a third reset or restart, forged archived module and capstone passes without reviewed assessments rejected, refusals for unknown chapter and missing active run for chapter reset and course restart, archived progress rejects unknown module or capstone, non-authored lesson ids, unknown chapter ids, unknown run ids, non-archived run ids and modules or capstones outside a chapter-reset scope, a version 4 record migrates with an empty archive, a version 5 record migrates with explicit archived chapter and run ids, colliding version 5 chapter resets at one timestamp migrate by archived module ownership, and a version 5 archive with no matching or ambiguous cycle or run fails migration |
 | Completion | `packages/course-core/src/completion.test.ts` | every module plus the six required capstones, unresolved critical errors, optional projects and Excel ignored; the shared capstone gate directly refuses a reviewed capstone with no passing attempt or only a failing attempt, a pass before its passing attempt or a prerequisite pass, copied module evidence, blank/oversized/whitespace-padded evidence, a missing reviewed capstone assessment and an invalid or shape-bad candidate record; a synthetic reviewed capstone passes only with a stored passing capstone attempt added through `addCapstoneAttempt`; version 2/1 migrations, version 3 capstone pass migration to empty attempts rejected by the gate, and schema 4 run/capstone attempt/pass round trips |
+| C01 reference solution | `packages/course-core/src/capstoneC01Reference.test.ts` | 7 tests verify all 10 C01 reference answers and derivations: strict validation order, bounds and 145,442 valid facts; six vesting bands and totality; eligibility precedence with a second rule set; exhaustive matching with a type-checked missing branch; both curry round trips; 64 and 4,096 function counts; the 17 reachable decision pairs; and purity on frozen inputs |
 | Run controls | `apps/web/src/pages/RunControls.test.tsx` | Settings restart and chapter reset show a confirmation and the dependent scope, move focus to the confirm button, return focus on Escape or Cancel, leave the record unchanged until confirm, ignore a same-tick duplicate confirm click, show the result notice after a chapter reset, return focus to the restart trigger after confirm, and move focus to the reset result notice when the trigger is removed |
 | Run history | `apps/web/src/components/RunHistory.test.tsx` | the dashboard run history lists runs newest first and shows chapter-reset and course-restart archives with the explicit chapter or run id, modules, completed lessons, capstone evidence, attempt scores and localized labels; links read the stored ids even when cycle and run timestamps differ |
 | Import limit | `packages/course-core/src/importLimit.test.ts` | a full run of 129 graded attempts with 20-item assignments fits and loads, the largest schema-allowed run record fits, and one full archived entry beside a full run fits while two exceed the 1 MB limit |
@@ -96,12 +97,15 @@ previews, the optional Excel route with the core count unchanged, fresh M13 and 
 paths with wrong/blank critical errors, retries, reconciled `passedAt` and reference-answer
 gating, dashboard next-step, assessment-link, empty-module skip and clear-end-state cases, and
 the M14 preview layout measurements. Capstone coverage includes the C01 workspace locked and
-opened from the dashboard, draft persistence across reload, disabled Run, a refused submission
-with `Capstone C01 has no reviewed capstone assessment.` and no stored pass, a forged capstone
-import rejected, a forged C01 pass in browser storage discarded with no workspace opened, and an
-open D01 workspace at a 390 px small-screen viewport that authors and reloads source and notes,
-checks no horizontal overflow, disables Run, sees the D01 refusal reason and stores no pass.
-The reviewed M13/M14 assessment browser tests also fill the shared form and confirm no part
+opened from the dashboard, disabled Run, source draft persistence across reload, a forged import
+with a C01 pass and no passing attempt rejected, the reviewed five-part form (ten exact-answer
+checks and five part evidence fields), correct answers with blank notes leaving no attempt or
+pass, a wrong exact answer recording an 80-point critical-error variant 1 attempt, and fresh
+answers with notes recording a 100-point variant 2 pass that persists across reload; a forged C01
+pass in browser storage is discarded with no workspace opened; and an open D01 workspace at a
+390 px small-screen viewport authors and reloads source and notes, checks no horizontal overflow,
+disables Run, sees the D01 no-reviewed-assessment refusal and stores no pass.
+The reviewed M13/M14 assessment browser testsThe reviewed M13/M14 assessment browser tests also fill the shared form and confirm no part
 score is rendered before submit; the stored result card and history show the score afterward.
 Two run lifecycle tests cover Settings restart and chapter reset: each opens the confirmation,
 checks that focus moves to the confirm button, cancels and presses Escape while checking that
@@ -126,11 +130,13 @@ predate the M09 test. On 2026-12-17 all 45 tests passed here (45 passed, 2.9m) w
 shared reviewed-attempt form, the capstone attempt screen path and the populated-workbench spec;
 on 2026-12-18 all 47 tests passed here (47 passed, 2.7m), including the two new run lifecycle tests;
 on 2026-12-18 the earlier 48-test suite passed here (48 passed, 2.9m), including the mobile
-run-history date-line test; the final 54-test Chromium suite passed here on 2026-12-18
-(54 passed, 4.4m) after the selector assignment, recovery, accessibility, text-fit and
-run-history work. The full Firefox project passed all 54 tests here on 2026-12-18 (54 passed,
-8.1m) with temporary libraries/fonts and the VM font-sandbox workaround recorded in
-`docs/CROSS-BROWSER.md`. The shared
+run-history date-line test; the 54-test Chromium suite passed here on 2026-12-18 (54 passed,
+4.4m) and passed again on the final C01 tree (54 passed, 3.5m). The full Firefox project passed
+all 54 tests here on 2026-12-18 (54 passed, 8.1m) with temporary libraries/fonts and the VM
+font-sandbox workaround; the full WebKit project passed all 54 tests (54 passed, 4.6m) with the
+VM software-EGL launcher and the fixed `devices['Desktop Safari']` / `browserName: 'webkit'`
+project. After C01 registration the C01 smoke test passed on Chromium and WebKit (19.8s). The
+VM recipes and results are in `docs/CROSS-BROWSER.md`. The shared
 reviewed-attempt jsdom tests are in `apps/web/src/pages/CapstonePage.test.tsx` (eleven tests) and
 `apps/web/src/pages/AssessmentPage.test.tsx` (five tests). The accessibility audit is
 `tests/e2e/a11y.spec.ts` with `docs/A11Y-AUDIT.md`; mobile text-fit checks are in
@@ -162,6 +168,6 @@ file was put back, the page reloaded to the dashboard, and the four checks passe
 ## Planned, not present
 
 Type assertion tests with expected diagnostics (positive and negative), property tests for laws,
-a WebKit browser run on a supported host, adversarial sandbox tests, offline request audit and
-the physical screen-reader pass (OI-031, OI-010). AMD-013 revision 1.1 adds the passing-policy display, the eligibility checklist
+adversarial sandbox tests, offline request audit, physical-device checks and the physical
+screen-reader pass (OI-031, OI-010). AMD-013 revision 1.1 adds the passing-policy display, the eligibility checklist
 and the direct PDF and PNG exports; none is built, so no test exists yet.

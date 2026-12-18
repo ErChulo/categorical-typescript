@@ -1,4 +1,348 @@
 {
   "version": 1,
-  "assessments": []
+  "assessments": [
+    {
+      "version": 1,
+      "capstoneId": "C01",
+      "status": "reviewed",
+      "parts": [
+        {
+          "id": "domain-validation",
+          "title": {
+            "en": "Domain types and the validation boundary",
+            "es": "Tipos del dominio y la frontera de validación"
+          },
+          "prompt": {
+            "en": "The Larkspur plan needs a pure, validated domain core. Define `Facts`, `PlanRules`, `VestingPercent`, `Eligibility`, `Decision` and the validation result type. Explain which types are products and which are sums. Write `parseFacts(raw: unknown)` with exact keys, the bounds in the brief and accumulated errors in field order: `ageYears`, then `serviceMonths`, then `status`. Show why the validated types keep illegal tags out of the decision functions.",
+            "es": "El plan Larkspur necesita un núcleo de dominio puro y validado. Define `Facts`, `PlanRules`, `VestingPercent`, `Eligibility`, `Decision` y el tipo de resultado de validación. Explica qué tipos son productos y qué tipos son sumas. Escribe `parseFacts(raw: unknown)` con claves exactas, los límites del enunciado y los errores acumulados en orden de campo: `ageYears`, luego `serviceMonths` y luego `status`. Muestra por qué los tipos validados mantienen las etiquetas ilegales fuera de las funciones de decisión."
+          },
+          "rubric": [
+            {
+              "id": "p1-readonly-types",
+              "points": 5,
+              "text": {
+                "en": "Defines `Facts`, `PlanRules`, `Decision` and `ValidationResult` with readonly fields, literal unions for `Eligibility`, `VestingPercent` and validation error codes, explains which types are products and which are sums, and uses no `any`.",
+                "es": "Define `Facts`, `PlanRules`, `Decision` y `ValidationResult` con campos de solo lectura, uniones literales para `Eligibility`, `VestingPercent` y los códigos de error de validación, explica qué tipos son productos y qué tipos son sumas y no usa `any`."
+              }
+            },
+            {
+              "id": "p1-strict-parser",
+              "points": 5,
+              "text": {
+                "en": "`parseFacts` rejects missing and unknown keys, requires integers in the stated ranges, accepts only `active` or `terminated`, returns all independent errors in field order, and types each error with literal fields and codes rather than bare strings.",
+                "es": "`parseFacts` rechaza claves faltantes y desconocidas, exige enteros en los rangos indicados, acepta solo `active` o `terminated`, devuelve todos los errores independientes en orden de campo y tipa cada error con campos y códigos literales en vez de cadenas sin restringir."
+              }
+            },
+            {
+              "id": "p1-error-codes",
+              "points": 5,
+              "text": {
+                "en": "Names the validation error codes for age, service, status and unknown fields, and shows that a failed parse does not construct `Facts`.",
+                "es": "Nombra los códigos de error de validación para edad, servicio, estado y campos desconocidos, y muestra que un análisis fallido no construye `Facts`."
+              }
+            },
+            {
+              "id": "p1-boundary-tests",
+              "points": 5,
+              "text": {
+                "en": "Shows valid, invalid and multiple-error parse cases, including the minimum and maximum accepted bounds and a non-integer value.",
+                "es": "Muestra casos de análisis válidos, inválidos y con varios errores, incluidos los límites mínimo y máximo aceptados y un valor no entero."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c01-validation-error-count",
+              "prompt": {
+                "en": "How many validation errors does `parseFacts({ ageYears: 130, serviceMonths: 601, status: 'retired' })` return? Give the number with digits only.",
+                "es": "¿Cuántos errores de validación devuelve `parseFacts({ ageYears: 130, serviceMonths: 601, status: 'retired' })`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "3"
+              ]
+            },
+            {
+              "id": "c01-valid-facts-count",
+              "prompt": {
+                "en": "Under the brief bounds, how many valid `Facts` values are possible? Give the number with digits only.",
+                "es": "Según los límites del enunciado, ¿cuántos valores válidos de `Facts` son posibles? Da el número solo con dígitos."
+              },
+              "answers": [
+                "145442"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vesting-schedule",
+          "title": {
+            "en": "Vesting schedule and totality",
+            "es": "Calendario de consolidación y totalidad"
+          },
+          "prompt": {
+            "en": "Implement `vestingPercent(serviceMonths: number): VestingPercent` with the six schedule bands from the brief. Make it pure and total: return 0 for non-finite values or values below 60, then apply the thresholds. Explain why the return type is a six-value literal union instead of `number`. Show every transition boundary and the handling of `NaN` and `Infinity`.",
+            "es": "Implementa `vestingPercent(serviceMonths: number): VestingPercent` con las seis bandas del calendario del enunciado. Hazla pura y total: devuelve 0 para valores no finitos o menores que 60 y luego aplica los umbrales. Explica por qué el tipo de retorno es una unión literal de seis valores en vez de `number`. Muestra cada frontera de transición y el tratamiento de `NaN` e `Infinity`."
+          },
+          "rubric": [
+            {
+              "id": "p2-six-bands",
+              "points": 5,
+              "text": {
+                "en": "Implements all six schedule bands with the exact integer thresholds and returns only values in `VestingPercent`.",
+                "es": "Implementa las seis bandas del calendario con los umbrales enteros exactos y devuelve solo valores de `VestingPercent`."
+              }
+            },
+            {
+              "id": "p2-total-pure",
+              "points": 5,
+              "text": {
+                "en": "The function is pure and total over `number`: non-finite values and values below 60 return 0, with no mutation, exceptions or external state.",
+                "es": "La función es pura y total sobre `number`: los valores no finitos y los menores que 60 devuelven 0, sin mutación, excepciones ni estado externo."
+              }
+            },
+            {
+              "id": "p2-boundary-tests",
+              "points": 5,
+              "text": {
+                "en": "Tests both sides of every threshold (59/60, 119/120, 179/180, 239/240, 299/300), the range ends 0 and 600, and non-finite inputs.",
+                "es": "Prueba ambos lados de cada umbral (59/60, 119/120, 179/180, 239/240, 299/300), los extremos 0 y 600 y entradas no finitas."
+              }
+            },
+            {
+              "id": "p2-type-limit",
+              "points": 5,
+              "text": {
+                "en": "Explains that the literal union restricts the six outputs at compile time, while the thresholds and the parser enforce the valid service range.",
+                "es": "Explica que la unión literal restringe las seis salidas en tiempo de compilación, mientras los umbrales y el analizador imponen el rango válido de servicio."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c01-vesting-299",
+              "prompt": {
+                "en": "What vesting percent applies at 299 credited service months? Give the number with digits only.",
+                "es": "¿Qué porcentaje de consolidación se aplica con 299 meses de servicio acreditado? Da el número solo con dígitos."
+              },
+              "answers": [
+                "80"
+              ]
+            },
+            {
+              "id": "c01-vesting-full-min",
+              "prompt": {
+                "en": "What is the smallest credited service month count that earns 100 percent? Give the number with digits only.",
+                "es": "¿Cuál es el menor número de meses de servicio acreditado que obtiene el 100 por ciento? Da el número solo con dígitos."
+              },
+              "answers": [
+                "300"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "eligibility-precedence",
+          "title": {
+            "en": "Eligibility precedence and plan data",
+            "es": "Precedencia de elegibilidad y datos del plan"
+          },
+          "prompt": {
+            "en": "Implement `eligibility(rules: PlanRules, facts: Facts): Eligibility` with the four rules and the exact priority order from the brief: normal, early, deferred-vested, then not-eligible. Use the fields of `rules`; do not hardcode the Larkspur numbers. Define `LARKSPUR_RULES` from the brief and show a second valid rule set that changes the result. Explain why a terminated participant does not automatically bypass the early-retirement rule.",
+            "es": "Implementa `eligibility(rules: PlanRules, facts: Facts): Eligibility` con las cuatro reglas y el orden exacto de prioridad del enunciado: normal, early, deferred-vested y luego not-eligible. Usa los campos de `rules`; no codifiques los números de Larkspur. Define `LARKSPUR_RULES` del enunciado y muestra un segundo conjunto de reglas válido que cambie el resultado. Explica por qué un participante terminado no evita automáticamente la regla de jubilación anticipada."
+          },
+          "rubric": [
+            {
+              "id": "p3-four-tags",
+              "points": 5,
+              "text": {
+                "en": "Returns exactly `normal`, `early`, `deferred-vested` or `not-eligible` and uses the four `PlanRules` fields.",
+                "es": "Devuelve exactamente `normal`, `early`, `deferred-vested` o `not-eligible` y usa los cuatro campos de `PlanRules`."
+              }
+            },
+            {
+              "id": "p3-precedence",
+              "points": 5,
+              "text": {
+                "en": "Applies normal first, early second, deferred-vested third and not-eligible last, including cases that satisfy more than one condition.",
+                "es": "Aplica normal primero, early segundo, deferred-vested tercero y not-eligible al final, incluidos los casos que cumplen más de una condición."
+              }
+            },
+            {
+              "id": "p3-thresholds",
+              "points": 5,
+              "text": {
+                "en": "Checks age and service thresholds for normal, early and deferred-vested status; terminated status alone does not grant eligibility.",
+                "es": "Comprueba los umbrales de edad y servicio para el estado normal, early y deferred-vested; el estado terminado por sí solo no concede elegibilidad."
+              }
+            },
+            {
+              "id": "p3-plan-variation",
+              "points": 5,
+              "text": {
+                "en": "Uses `LARKSPUR_RULES` and at least one different valid rule set, proving the thresholds come from data rather than literals in the function.",
+                "es": "Usa `LARKSPUR_RULES` y al menos otro conjunto de reglas válido distinto, y demuestra que los umbrales vienen de los datos y no de literales de la función."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c01-eligibility-sequence",
+              "prompt": {
+                "en": "Using `LARKSPUR_RULES`, classify these facts in order: A = age 65, 360 months, terminated; B = age 55, 360 months, active; C = age 64, 359 months, terminated; D = age 54, 420 months, active. Give the four tags separated by commas, using the exact tags from the brief.",
+                "es": "Con `LARKSPUR_RULES`, clasifica estos datos en orden: A = edad 65, 360 meses, terminated; B = edad 55, 360 meses, active; C = edad 64, 359 meses, terminated; D = edad 54, 420 meses, active. Da las cuatro etiquetas separadas por comas, con las etiquetas exactas del enunciado."
+              },
+              "answers": [
+                "normal, early, deferred-vested, not-eligible",
+                "normal,early,deferred-vested,not-eligible"
+              ]
+            },
+            {
+              "id": "c01-eligibility-second-rules",
+              "prompt": {
+                "en": "With second rules `{ normalAgeYears: 66, earlyAgeYears: 56, earlyServiceMonths: 360, vestingThresholdMonths: 60 }`, classify age 65, 400 months, terminated. Give the exact tag.",
+                "es": "Con estas segundas reglas `{ normalAgeYears: 66, earlyAgeYears: 56, earlyServiceMonths: 360, vestingThresholdMonths: 60 }`, clasifica edad 65, 400 meses, terminated. Da la etiqueta exacta."
+              },
+              "answers": [
+                "early"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curried-exponentials",
+          "title": {
+            "en": "Curried rules and exponential counts",
+            "es": "Reglas currificadas y conteos exponenciales"
+          },
+          "prompt": {
+            "en": "Write generic `toCurried<A, B, C>(fn: (a: A, b: B) => C): (a: A) => (b: B) => C` and `fromCurried<A, B, C>(fn: (a: A) => (b: B) => C): (a: A, b: B) => C`. Define `makeEligibilityRule = toCurried(eligibility)`. State the two round-trip equations and the universal-property equation for evaluation. Show that both directions agree with the direct function on samples, and say what TypeScript does not prove. For the finite counts, treat `Facts` as a three-value set, `PlanRules` as a two-value set and `Eligibility` as a four-value set.",
+            "es": "Escribe `toCurried<A, B, C>(fn: (a: A, b: B) => C): (a: A) => (b: B) => C` y `fromCurried<A, B, C>(fn: (a: A) => (b: B) => C): (a: A, b: B) => C` genéricas. Define `makeEligibilityRule = toCurried(eligibility)`. Enuncia las dos ecuaciones de ida y vuelta y la ecuación de la propiedad universal para la evaluación. Muestra que ambas direcciones coinciden con la función directa en muestras y di qué no demuestra TypeScript. Para los conteos finitos, trata `Facts` como un conjunto de tres valores, `PlanRules` como uno de dos valores y `Eligibility` como uno de cuatro valores."
+          },
+          "rubric": [
+            {
+              "id": "p4-generic-maps",
+              "points": 5,
+              "text": {
+                "en": "Writes generic `toCurried` and `fromCurried` with the declared function types, and `makeEligibilityRule` delegates to `toCurried(eligibility)` without repeating the rules.",
+                "es": "Escribe `toCurried` y `fromCurried` genéricas con los tipos de función declarados, y `makeEligibilityRule` delega en `toCurried(eligibility)` sin repetir las reglas."
+              }
+            },
+            {
+              "id": "p4-roundtrips",
+              "points": 5,
+              "text": {
+                "en": "States both round-trip equations and shows direct-call agreement in both directions on at least two rule and fact samples.",
+                "es": "Enuncia ambas ecuaciones de ida y vuelta y muestra la coincidencia con la llamada directa en ambas direcciones con al menos dos muestras de reglas y datos."
+              }
+            },
+            {
+              "id": "p4-universal",
+              "points": 5,
+              "text": {
+                "en": "States `eval ∘ (toCurried(g) × id) = g` or the equivalent evaluation equation for `eligibility`, and says the proof follows from the definitions for every input.",
+                "es": "Enuncia `eval ∘ (toCurried(g) × id) = g` o la ecuación de evaluación equivalente para `eligibility`, y dice que la demostración se sigue de las definiciones para cada entrada."
+              }
+            },
+            {
+              "id": "p4-counts-limit",
+              "points": 5,
+              "text": {
+                "en": "Computes the finite exponential counts from the stated set sizes, explains why both sides of the isomorphism have the same count, and says TypeScript checks types, not the equations for every input, totality or purity.",
+                "es": "Calcula los conteos exponenciales finitos a partir de los tamaños indicados, explica por qué ambos lados del isomorfismo tienen el mismo conteo y dice que TypeScript comprueba tipos, no las ecuaciones para cada entrada, la totalidad o la pureza."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c01-functions-to-eligibility",
+              "prompt": {
+                "en": "With three `Facts` values and four `Eligibility` values, how many total functions are in `Facts → Eligibility`? Give the number with digits only.",
+                "es": "Con tres valores de `Facts` y cuatro valores de `Eligibility`, ¿cuántas funciones totales hay en `Facts → Eligibility`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "64"
+              ]
+            },
+            {
+              "id": "c01-curried-function-count",
+              "prompt": {
+                "en": "With three `Facts` values, two `PlanRules` values and four `Eligibility` values, how many total functions are in `PlanRules → (Facts → Eligibility)`? Give the number with digits only.",
+                "es": "Con tres valores de `Facts`, dos valores de `PlanRules` y cuatro valores de `Eligibility`, ¿cuántas funciones totales hay en `PlanRules → (Facts → Eligibility)`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "4096"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reachable-verification",
+          "title": {
+            "en": "Reachable decisions and verification",
+            "es": "Decisiones alcanzables y verificación"
+          },
+          "prompt": {
+            "en": "Implement `project(rules, facts): Decision` and `matchEligibility<A>(eligibility, cases): A` with a `switch` branch for each of the four tags and an `assertNever` default branch. Under `LARKSPUR_RULES`, analyse the product `Eligibility × VestingPercent`: which pairs are reachable from valid `Facts`, which are not, and why? Present a verification table covering validation, all vesting boundaries, every eligibility tag and precedence, a second rule set, currying round trips and exhaustive matching. State what the compiler and tests do not prove and which pension calculations stay outside C01.",
+            "es": "Implementa `project(rules, facts): Decision` y `matchEligibility<A>(eligibility, cases): A` con una rama `switch` para cada una de las cuatro etiquetas y una rama por defecto `assertNever`. Con `LARKSPUR_RULES`, analiza el producto `Eligibility × VestingPercent`: ¿qué pares son alcanzables desde `Facts` válidos, cuáles no y por qué? Presenta una tabla de verificación que cubra validación, todas las fronteras de consolidación, cada etiqueta de elegibilidad y su precedencia, un segundo conjunto de reglas, idas y vueltas de currificación y coincidencia exhaustiva. Di qué no demuestran el compilador ni las pruebas y qué cálculos de pensión quedan fuera de C01."
+          },
+          "rubric": [
+            {
+              "id": "p5-projection",
+              "points": 5,
+              "text": {
+                "en": "`project` returns a `Decision` with the eligibility tag and vesting percent computed from the same validated facts, with no duplicated thresholds or hidden state.",
+                "es": "`project` devuelve un `Decision` con la etiqueta de elegibilidad y el porcentaje de consolidación calculados a partir de los mismos datos validados, sin umbrales duplicados ni estado oculto."
+              }
+            },
+            {
+              "id": "p5-exhaustive",
+              "points": 5,
+              "text": {
+                "en": "`matchEligibility` switches over all four tags, returns the matching case, and uses an `assertNever` default that rejects a new tag at compile time; no unchecked cast or silent fallback is used.",
+                "es": "`matchEligibility` recorre las cuatro etiquetas con `switch`, devuelve el caso correspondiente y usa un valor por defecto `assertNever` que rechaza una etiqueta nueva en tiempo de compilación; no se usa una conversión sin comprobar ni un valor por defecto silencioso."
+              }
+            },
+            {
+              "id": "p5-reachability",
+              "points": 5,
+              "text": {
+                "en": "Distinguishes reachable from unreachable `(eligibility, vestingPercent)` pairs under the Larkspur rules, justifies each category, and does not assume every product element is reachable.",
+                "es": "Distingue los pares `(eligibility, vestingPercent)` alcanzables de los no alcanzables con las reglas Larkspur, justifica cada categoría y no supone que todo elemento del producto sea alcanzable."
+              }
+            },
+            {
+              "id": "p5-verification",
+              "points": 5,
+              "text": {
+                "en": "Shows the commands run with actual results, covers the verification table, and states honestly that compiler checks and sample tests do not prove totality, purity or the equations for every input; C01 excludes benefit amounts and actuarial calculations.",
+                "es": "Muestra los comandos ejecutados con resultados reales, cubre la tabla de verificación y dice con honestidad que las comprobaciones del compilador y las pruebas de muestra no demuestran totalidad, pureza ni las ecuaciones para cada entrada; C01 excluye importes de prestación y cálculos actuariales."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "c01-reachable-decision-pairs",
+              "prompt": {
+                "en": "Under `LARKSPUR_RULES`, how many distinct `(eligibility, vestingPercent)` pairs are reachable from valid `Facts`? Give the number with digits only.",
+                "es": "Con `LARKSPUR_RULES`, ¿cuántos pares distintos `(eligibility, vestingPercent)` son alcanzables desde `Facts` válidos? Da el número solo con dígitos."
+              },
+              "answers": [
+                "17"
+              ]
+            },
+            {
+              "id": "c01-always-full-vesting-tag",
+              "prompt": {
+                "en": "Under `LARKSPUR_RULES`, which eligibility tag can never occur with a vesting percent below 100? Give the exact tag.",
+                "es": "Con `LARKSPUR_RULES`, ¿qué etiqueta de elegibilidad nunca puede aparecer con un porcentaje de consolidación menor que 100? Da la etiqueta exacta."
+              },
+              "answers": [
+                "early"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

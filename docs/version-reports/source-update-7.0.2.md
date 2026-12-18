@@ -44,3 +44,7 @@ The monitor fails on a changed or missing snapshot too. Read the log, then decid
 ## Why now
 
 Local verification run for module 03 corpus and release notes
+
+## Workflow run evidence
+
+GitHub Actions `workflow_dispatch` run `50351282313` succeeded on 2026-12-18 (job `155328926558`, all steps success) with version `7.0.2` and the note `Owner-authorized workflow verification and module 03 corpus check`. Artifact `source-update-report` (`17250814204`, 1612 bytes, digest `sha256:1c0514c42f60551a6ad63c01a565c8399a6a2f9dea1f4f210d18e4cccc5901ab`) holds the generated checklist. Because `7.0.2` is the current version, the eight upgrade steps remain unticked and no snapshot, manifest, lesson, version or deployment state changed. The workflow invocation is verified; OI-028 and G22.12 remain open for a real version-update corpus comparison.

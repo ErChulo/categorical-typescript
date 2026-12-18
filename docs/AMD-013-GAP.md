@@ -4,14 +4,14 @@ Baseline: AMD-013 revision 1.1, gate G33. This file records what exists, what is
 blocks each subgate. It claims no pass. The gate rows live in `docs/ACCEPTANCE-GATES.md`, and the
 requirements are R-U01 to R-U26 in `docs/REQUIREMENTS.md`.
 
-Inspected on 2026-12-16, with this change in the working tree.
+Inspected on 2026-12-16, with this change in the working tree. Updated 2026-12-18: C01 is a reviewed checks-only capstone pilot (ADR 0015).
 
 ## Summary
 
 - `packages/course-core/src/completion.ts` holds the one completion predicate. It needs all 43
   modules passed, the six required capstones passed and no unresolved critical error, and it does
   not read the Excel track. Tests cover a complete record, each missing part and the Excel case.
-- Progress schema 6 stores capstone attempt history and pass evidence, course runs, archived runs and archived progress from chapter resets and course restarts, with migrations from versions 1 to 5; version 5 archived entries gain explicit chapter and run ids during migration. The one shared capstone gate requires a reviewed capstone assessment and a stored passing capstone attempt; the app registers no capstone assessment, so no capstone can pass yet.
+- Progress schema 6 stores capstone attempt history and pass evidence, course runs, archived runs and archived progress from chapter resets and course restarts, with migrations from versions 1 to 5; version 5 archived entries gain explicit chapter and run ids during migration. The one shared capstone gate requires a reviewed capstone assessment and a stored passing capstone attempt; C01 is the only reviewed capstone pilot (registered 2026-12-18, ADR 0015), so C01 attempts and a pass can be recorded while the other 11 capstones stay unreviewed.
 - No certificate exists. There is no certificate record, no name dialog, no preview, no print view,
   no ID generation, no storage or export of a certificate, no direct PDF or PNG download, no
   `api/` folder, no artwork file and no email sending. Revision 1.1 adds the passing policy
@@ -22,9 +22,10 @@ Inspected on 2026-12-16, with this change in the working tree.
 - Capstone workspaces exist, and `submitCapstoneAttempt` recomputes reviewed exact answers, records
   attempts through `addCapstoneAttempt`, and passes a passing attempt with evidence through
   `markCapstonePassed` in the same step; the reviewed five-part form and attempt history are
-  covered with a test-only reviewed C01 definition. No capstone is reviewed and no project brief
-  or acceptance criteria exists, so no real capstone attempt or pass can be recorded. The
-  predicate is therefore correct but completion cannot be reached by a learner today.
+  C01 has bilingual briefs, acceptance criteria, an owner-delegated author review record and a real
+  reviewed pilot assessment; its browser flow records real attempts and a pass under a
+  checks-only gate, though the browser does not compile or run project source (ADR 0014). The
+  other 11 capstones remain review-pending, so completion cannot be reached by a learner today.
 - Subgate status: no `PASS`. G33.01, G33.04, G33.18, G33.20, G33.21 and G33.22 are `PARTIAL`;
   G33.16 is `BLOCKED`; the other 19 rows are `NOT STARTED`.
 
@@ -32,7 +33,7 @@ Inspected on 2026-12-16, with this change in the working tree.
 
 | Subgate | Exists | Missing | Next step or blocker |
 |---|---|---|---|
-| G33.01 | `courseComplete` in `completion.ts`, with the critical-error rule: an error clears only on a later pass for the same module, and tests cover both cases; capstone workspaces, the shared capstone gate and a reviewed-attempt screen path exist (covered with a test-only reviewed C01 definition), but all 12 capstones are unreviewed so no real attempt or pass can be recorded | A UI path that opens issuance only on completion; reviewed capstone briefs, acceptance criteria and assessments | Wire the predicate at the completion event |
+| G33.01 | `courseComplete` in `completion.ts`, with the critical-error rule: an error clears only on a later pass for the same module, and tests cover both cases; capstone workspaces, the shared capstone gate and the reviewed C01 checks-only pilot exist (bilingual briefs and review record in `docs/capstones/`; Chromium and WebKit smoke tests cover the C01 flow), but the other 11 capstones are unreviewed so completion cannot be reached | A UI path that opens issuance only on completion; briefs and reviewed assessments for C02 to C06 and D01 to D06; project-source verification (OI-006, OI-035) | Wire the predicate at the completion event |
 | G33.02 | None | The three-field dialog, first-completion trigger, dismissal and resume | Build after the artwork and predicate wiring |
 | G33.03 | None | Name rules: Unicode letters, spaces, apostrophes, hyphens, trimming, control-character rejection, length caps, escaping | Add a pure validator with tests |
 | G33.04 | `completion.ts` ignores the Excel track; a test covers it | An end-to-end check | Add with the issuance flow |

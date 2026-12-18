@@ -62,7 +62,7 @@ const { TEST_CAPSTONE_ASSESSMENT, capstoneLookup } = vi.hoisted(() => {
   };
 });
 
-// A reviewed C01 definition exists only in this test file. The shipped registry stays empty.
+// Use a small synthetic reviewed C01 definition so these tests do not depend on the shipped pilot answers.
 vi.mock('../content/index.ts', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../content/index.ts')>();
   const assessments = new Map(actual.CAPSTONE_ASSESSMENTS);

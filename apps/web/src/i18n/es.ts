@@ -77,7 +77,7 @@ export const es: Dictionary = {
   'dash.archiveEvidence': 'Evidencia: {evidence}',
   'dash.capstones': 'Proyectos finales',
   'dash.capstonesBody':
-    'Seis proyectos de pensión son obligatorios y seis proyectos de dominio son opcionales. Un proyecto final se abre cuando sus requisitos previos están aprobados. Las evaluaciones de proyecto no están revisadas en esta versión, así que se puede guardar un borrador pero aún no se puede registrar una aprobación.',
+    'Seis proyectos de pensión son obligatorios y seis proyectos de dominio son opcionales. Un proyecto final se abre cuando sus requisitos previos están aprobados. C01 es un piloto revisado con comprobación de respuestas: necesita respuestas exactas y evidencia escrita, y el navegador no compila ni ejecuta el código del proyecto. Los otros once proyectos finales siguen con revisión pendiente; sus borradores se pueden guardar, pero aún no se puede registrar una aprobación.',
 
   'curriculum.title': 'Plan de estudios',
   'curriculum.lead': '43 módulos en ocho fases y luego doce proyectos finales. Un módulo se abre cuando su requisito previo está aprobado.',
@@ -108,7 +108,7 @@ export const es: Dictionary = {
   'capstone.draftNotice':
     'Este proyecto final no tiene enunciado escrito ni evaluación revisada en esta versión. Puedes redactar y guardar tu trabajo, pero aún no se puede registrar una aprobación.',
   'capstone.reviewedNotice':
-    'Este proyecto final está marcado como revisado. Se validan el registro de progreso y los requisitos; en esta versión no se ejecuta TypeScript en el navegador.',
+    'Este proyecto final revisado usa una comprobación de respuestas como piloto. El motor revisa solo las respuestas exactas y la evidencia escrita; el navegador no compila ni ejecuta tu proyecto de TypeScript. Ejecuta npx tsc --noEmit y tus propias pruebas en tu terminal o editor, y registra los comandos y resultados en tus notas.',
   'capstone.runtimeNotice':
     'TypeScript no se ejecuta en esta versión del navegador: no hay compilador ni entorno aislado de ejecución (ADR 0014, OI-006, OI-035). Ejecuta tu código en tu propia terminal o editor.',
   'capstone.workspace': 'Espacio del proyecto',

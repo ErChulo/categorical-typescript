@@ -80,30 +80,33 @@ offline.
   after the reviewed pilot modules M13 and M14 pass; the five later required capstones chain
   after C01, and the optional domain projects open after the same reviewed pilot modules. The
   workspace stores TypeScript source and evidence notes as drafts in the existing code store, so
-  reload and export preserve them. Every capstone is unreviewed: the app registers no capstone
-  assessment (`CAPSTONE_ASSESSMENTS` is empty), and no project brief or acceptance criteria is
-  authored. Capstones use the same reviewed-assessment and attempt-history model as modules:
-  progress schema 6 stores a capstone attempt history and pass evidence, and one shared core gate
-  (`capstoneGateProblems`) is read by the pass transition, import validation and storage. A pass
-  requires a reviewed `CapstoneAssessmentDefinition`, a stored passing capstone attempt for that
-  capstone, passed prerequisites, a pass date not before the record, the prerequisite passes or
-  the passing attempt, and non-blank evidence within the raw 2000-character schema limit;
-  whitespace padding cannot bypass the limit, and copied module attempts or wrong part sets fail.
+  reload and export preserve them. `CapstonePage` opens the reviewed C01 pilot after M13 and M14.
+  C01 is the only reviewed capstone project (ADR 0015): `docs/capstones/` holds matching English
+  and Spanish briefs, acceptance criteria and an owner-delegated author review record (not
+  separate-agent or human review, and not Spanish certification); `CAPSTONE_ASSESSMENTS` holds its five parts, 20 self-check rubric
+  criteria and 10 exact-answer checks. The pilot uses a checks-only gate: the browser checks the
+  exact answers, five part evidence fields and notes, and does not compile or run the learner's
+  TypeScript project; the brief and page tell learners to run `npx tsc --noEmit` and their own
+  tests and record the results in notes. Progress schema 6 stores capstone attempt history and
+  pass evidence, and one shared core gate (`capstoneGateProblems`) is read by the pass
+  transition, import validation and storage. A pass requires a reviewed
+  `CapstoneAssessmentDefinition`, a stored passing capstone attempt for that capstone, passed
+  prerequisites, a pass date not before the record, the prerequisite passes or the passing
+  attempt, and non-blank evidence within the raw 2000-character schema limit; whitespace padding
+  cannot bypass the limit, and copied module attempts or wrong part sets fail.
   `ProgressProvider.submitCapstoneAttempt` recomputes reviewed exact answers, records the attempt
   with `addCapstoneAttempt`, and when the attempt passes calls `markCapstonePassed` with the
-  evidence in the same step; if the pass gate refuses, no attempt or pass is stored. The
-  unreviewed branch delegates to `submitCapstone`, and every capstone write commits through one
-  helper that updates state and the record reference. `AssessmentPage` and `CapstonePage` share
-  one reviewed five-part form and attempt history (`ReviewedAttempt.tsx`), which grades only on
-  submit and renders no part score or credit before an attempt is stored. `CapstonePage` shows
-  that form only when a reviewed `CapstoneAssessmentDefinition` exists; a capstone with no
-  reviewed assessment keeps the evidence-only `submitCapstone` path, which calls
-  `markCapstonePassed` without a second prerequisite check. All 12 capstones remain unreviewed,
-  so a submit attempt shows the blocker (`Capstone C01 has no reviewed capstone assessment.`)
-  and records no attempt or pass. The shared form is covered with a test-only reviewed C01
-  definition in `CapstonePage.test.tsx` and the real M13 assessment in `AssessmentPage.test.tsx`.
-  TypeScript cannot run in the browser build (OI-006, OI-035), so Run is disabled. Course
-  completion cannot be reached in the app yet (OI-041). Certificates are not built.
+  evidence in the same step; if the pass gate refuses, no attempt or pass is stored. A capstone
+  with no reviewed assessment keeps the evidence-only `submitCapstone` path, which calls
+  `markCapstonePassed` without a second prerequisite check. `AssessmentPage` and
+  `CapstonePage` share one reviewed five-part form and attempt history
+  (`ReviewedAttempt.tsx`), which grades only on submit and renders no part score or credit before
+  an attempt is stored. The other 11 capstones (required C02 to C06 and optional D01 to D06) stay
+  review-pending with no briefs or assessments, so an attempt there shows the refusal
+  (`Capstone D01 has no reviewed capstone assessment.`, or the matching capstone id) and stores
+  nothing. TypeScript cannot run in the browser build (OI-006, OI-035), so Run is disabled.
+  Course completion cannot be reached in the app yet because required capstones C02 to C06 remain
+  unreviewed (OI-041). Certificates are not built.
 - Progress storage is IndexedDB, with a `localStorage` fallback and memory as the last resort
   (ADR 0006). The gated core mutations (attempts, lessons, module passes, runs, cycles, run
   attempts, archives and capstone attempts and passes), import, export/import round trips,
@@ -160,7 +163,7 @@ current counts.
 Keyboard focus is visible, every control has a label, and status is never shown by colour alone
 (R-C04). Dark and light themes must meet contrast requirements, and reduced motion is respected
 (R-C03). Spanish text must not clip at any supported width (R-C05). Automated WCAG AA contrast and DOM
-checks pass in Chromium and Firefox (`tests/e2e/a11y.spec.ts`, `docs/A11Y-AUDIT.md`,
+checks pass in Chromium, Firefox and WebKit (`tests/e2e/a11y.spec.ts`, `docs/A11Y-AUDIT.md`,
 `docs/CROSS-BROWSER.md`), and mobile text-fit checks cover 320 px and 390 px in both languages
 (`tests/e2e/text-fit.spec.ts`). The full audit (G18) remains open pending a physical
 screen-reader pass.

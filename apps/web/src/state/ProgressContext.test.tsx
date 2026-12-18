@@ -212,11 +212,21 @@ describe('ProgressProvider entry points', () => {
     const afterImport = latest?.record;
     let unreviewed: unknown;
     await act(async () => {
-      unreviewed = api.submitCapstone('C01', 'Local tests pass.');
+      unreviewed = api.submitCapstone('D01', 'Local tests pass.');
     });
     expect(unreviewed).toMatchObject({ ok: false });
     expect((unreviewed as { error: string }).error).toContain(
-      'Capstone C01 has no reviewed capstone assessment.',
+      'Capstone D01 has no reviewed capstone assessment.',
+    );
+    expect(latest?.record).toBe(afterImport);
+
+    let noAttempt: unknown;
+    await act(async () => {
+      noAttempt = api.submitCapstone('C01', 'Local tests pass.');
+    });
+    expect(noAttempt).toMatchObject({ ok: false });
+    expect((noAttempt as { error: string }).error).toContain(
+      'Capstone C01 is marked passed without a passing capstone attempt.',
     );
     expect(latest?.record).toBe(afterImport);
   });

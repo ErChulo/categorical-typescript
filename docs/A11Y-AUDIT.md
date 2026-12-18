@@ -1,6 +1,6 @@
 # Accessibility and contrast audit (OI-010, G18, RL13)
 
-Date: 2026-12-18. Base commit: `a4a85be`. This is an automated Chromium audit. It is not a
+Date: 2026-12-18. Base commit: `a4a85be`. This is an automated browser audit, originally run in Chromium and later also in Firefox and WebKit. It is not a
 physical screen-reader pass.
 
 ## Scope
@@ -15,7 +15,7 @@ Routes audited in English and Spanish, at 1280 x 900:
 - `/workbench`
 - `/settings`
 - `/assessment/M13`
-- `/capstone/C01` (locked state; no reviewed capstone exists)
+- `/capstone/C01` (locked state at audit time; C01 is now a reviewed pilot)
 - `/glossary`
 - `/sources`
 
@@ -97,7 +97,7 @@ does not require a skip link there. The app-shell routes have one and it works f
 
 ## Limits
 
-- Automated runs in Chromium and Firefox passed all 54 tests each on 2026-12-18 (see `docs/CROSS-BROWSER.md`). WebKit is not covered.
+- Automated runs in Chromium, Firefox and WebKit passed all 54 tests each on 2026-12-18, including the two accessibility tests (see `docs/CROSS-BROWSER.md`). The capstone audit covers C01 only in its locked state, not the reviewed workspace added later.
 - No physical screen-reader pass (NVDA, VoiceOver or TalkBack). This audit checks names and
   structure, not reading order in assistive technology or live announcements.
 - SVG text in diagrams is excluded from the measured contrast pass.
@@ -105,7 +105,7 @@ does not require a skip link there. The app-shell routes have one and it works f
   Settings pressed and restart-confirmation states are measured. Non-text contrast for borders
   and focus indicators is not measured.
 - No 200% zoom, text-spacing override or physical-device pass.
-- `capstone/C01` is audited only in its locked state because no reviewed capstone exists.
+- `capstone/C01` is audited only in its locked state; the reviewed C01 workspace was added after this audit and is covered by smoke tests, not by this contrast audit.
 - This audit does not close OI-010 or RL13. It supplies the contrast measurements and automated
   DOM evidence after the fixes above; the physical screen-reader pass remains open.
 

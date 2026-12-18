@@ -12,15 +12,18 @@ import {
   gradeReviewedAssessment,
   normalizeFactAnswer,
   parseAssessmentRegistry,
+  parseCapstoneAssessmentRegistry,
   parseConceptRegistry,
   parseExerciseBank,
   progressImportProblems,
   validateAssessments,
+  validateCapstoneAssessments,
   validateConceptRegistry,
 } from '@ct/course-core';
 import manifestJson from '../../../../version.json';
 import featuresJson from '../../../../docs/typescript-features.json';
 import assessmentsJson from './assessments.json';
+import capstoneAssessmentsJson from './capstone-assessments.json';
 import bankJson from './exercise-bank.json';
 import conceptsJson from './concepts.json';
 import {
@@ -355,11 +358,40 @@ describe('reviewed assessment registry', () => {
     expect(BANK_ITEMS.size).toBe(12);
   });
 
-  it('has no capstone assessment, so every capstone stays unreviewed', () => {
-    expect(CAPSTONE_ASSESSMENTS.size).toBe(0);
+  it('registers the reviewed C01 pilot and leaves the other eleven capstones unreviewed', () => {
+    expect(CAPSTONE_ASSESSMENTS.size).toBe(1);
+    const c01 = getCapstoneAssessment('C01');
+    expect(c01?.status).toBe('reviewed');
+    expect(c01?.parts).toHaveLength(5);
+    expect(c01?.parts.flatMap((part) => part.rubric)).toHaveLength(20);
+    expect(c01?.parts.flatMap((part) => part.checks)).toHaveLength(10);
+    const expectedAnswers: Readonly<Record<string, string>> = {
+      'c01-validation-error-count': '3',
+      'c01-valid-facts-count': '145442',
+      'c01-vesting-299': '80',
+      'c01-vesting-full-min': '300',
+      'c01-eligibility-sequence': 'normal, early, deferred-vested, not-eligible',
+      'c01-eligibility-second-rules': 'early',
+      'c01-functions-to-eligibility': '64',
+      'c01-curried-function-count': '4096',
+      'c01-reachable-decision-pairs': '17',
+      'c01-always-full-vesting-tag': 'early',
+    };
+    const checks = c01?.parts.flatMap((part) => part.checks) ?? [];
+    expect(checks.map((check) => check.id).sort()).toEqual(Object.keys(expectedAnswers).sort());
+    for (const check of checks) {
+      expect(check.answers[0]).toBe(expectedAnswers[check.id]);
+    }
     for (const capstone of CAPSTONES) {
+      if (capstone.id === 'C01') continue;
       expect(getCapstoneAssessment(capstone.id)).toBeUndefined();
     }
+  });
+
+  it('validates the capstone assessment registry against the curriculum', () => {
+    const parsed = parseCapstoneAssessmentRegistry(capstoneAssessmentsJson);
+    if (!parsed.ok) throw new Error(parsed.errors.map((error) => error.message).join(' '));
+    expect(validateCapstoneAssessments(parsed.assessments, CAPSTONES)).toEqual([]);
   });
 
   it('validates against the curriculum, concepts and bank', () => {

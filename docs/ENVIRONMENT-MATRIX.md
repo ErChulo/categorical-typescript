@@ -11,7 +11,7 @@ Declared support for this revision. Anything not listed is untested.
 | React | 19.x | tested |
 | Vite | 7.x | tested |
 | Operating system | Linux (cloud VM) | tested |
-| Browsers | Chromium and Firefox via Playwright in this VM | 54 tests each passed on 2026-12-18; WebKit could not start in this VM |
+| Browsers | Chromium, Firefox and WebKit via Playwright in this VM | 54 tests each passed on 2026-12-18 (Chromium 4.4m, Firefox 8.1m, WebKit 4.6m); VM recipes in `docs/CROSS-BROWSER.md`; physical devices not yet reviewed |
 | Hosted targets | Vercel static and GitHub Pages | deployed from `a2fb888` and verified live on 2026-12-18 |
 | Offline artifact | single `index.html` | built, opened from `file:` |
 | Mobile layout | 320, 360 and 390 px viewports | browser checks pass; not yet reviewed on a physical device |

@@ -6,6 +6,22 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- **C01 reviewed capstone pilot, WebKit verification and source-update run (ADR 0015, OI-028, OI-031, OI-041).**
+  C01 is the first reviewed capstone: matching English and Spanish briefs and acceptance criteria
+  in `docs/capstones/`, an owner-delegated author review record (not separate-agent or human
+  review, and not Spanish certification), and a reviewed five-part assessment (20 rubric criteria, 10 exact-answer checks)
+  in `apps/web/src/content/capstone-assessments.json`. The checks-only gate checks exact answers,
+  five part evidence fields and notes; it does not compile or run the learner's TypeScript
+  project (ADR 0014). The C01 workspace opens after M13 and M14, shows the checks-only notice,
+  records failed attempts and a pass with notes, and rejects a hand-built pass without a passing
+  attempt. Reference tests in `packages/course-core/src/capstoneC01Reference.test.ts` derive all
+  ten answers. The cross-browser config now uses `devices['Desktop Safari']` with
+  `browserName: 'webkit'` and an optional `PLAYWRIGHT_WEBKIT_EXECUTABLE` launcher; WebKit
+  passed all 54 tests in this VM (4.6m), joining Chromium and Firefox (54/54 each). GitHub Actions
+  `source-update.yml` ran successfully for the 7.0.2 module 03 corpus (run 50351282313, artifact
+  17250814204); the same-version checklist leaves the upgrade corpus comparison open (OI-028).
+  Unit tests: 716 (573 core, 143 web); Chromium browser tests: 54 (final-tree
+  Chromium run 3.5m; C01 smoke passed on Chromium and WebKit).
 - Selector-backed assignments and practice sets (OI-039, OI-040), rejected progress recovery
   (OI-027), run-history and reset details, accessibility fixes (OI-010), mobile text-fit checks
   (OI-038) and the source-update detector fix (OI-028). A reviewed M13 or M14 assessment stores
@@ -21,11 +37,11 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   import file label pass the automated accessibility audit. The source-update report matches
   all 17 TypeScript manifest records by id prefix, title, publisher or version. Tests cover
   local-date formatting, recovery, assignments, practice sets, run history and reset scope.
-  Core suites: 566. Web suites: 142. Chromium tests: 54 (29 smoke, 17 responsive, 3 workbench,
+  Core suites: 573. Web suites: 143. Chromium tests: 54 (29 smoke, 17 responsive, 3 workbench,
   2 accessibility, 3 text-fit). Firefox and WebKit projects live in
-  `playwright.cross-browser.config.ts`; on 2026-12-18 Chromium and Firefox each passed all 54
-  tests in this VM (4.4m and 8.1m), and `docs/CROSS-BROWSER.md` records the Firefox environment
-  and the WebKit blocker in this VM.
+  `playwright.cross-browser.config.ts`; on 2026-12-18 Chromium, Firefox and WebKit each passed
+  all 54 tests in this VM (4.4m, 8.1m and 4.6m), and `docs/CROSS-BROWSER.md` records the
+  environments.
 - Run lifecycle controls (OI-039, AMD-012). Progress schema 6 adds explicit chapter and run ids
   to the `archived` history list for chapter resets and course restarts; schema 5 added the
   list, and version 5 records migrate by deriving each archive id once from its stored chapter

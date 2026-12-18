@@ -973,7 +973,7 @@ test('the dashboard skips the empty M15 after M14 and shows when no written modu
   await expect(page).toHaveURL(/\/en\/curriculum$/);
 });
 
-test('the capstone workspace is locked, opens after the pilot, saves work and refuses a pass', async ({ page }, testInfo) => {
+test('the reviewed C01 pilot is locked, opens after the pilot, saves work and records a pass with exact answers', async ({ page }, testInfo) => {
   await page.goto('/en/capstone/C01');
   await expect(
     page.getByRole('heading', { level: 1, name: /C01 Pension eligibility and vesting engine/ }),
@@ -982,7 +982,7 @@ test('the capstone workspace is locked, opens after the pilot, saves work and re
     page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Submit capstone' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
 
   await page.goto('/en/dashboard');
   const capstoneSection = page.locator('section', {
@@ -1008,11 +1008,12 @@ test('the capstone workspace is locked, opens after the pilot, saves work and re
   await expect(
     page.getByRole('heading', { level: 1, name: /C01 Pension eligibility and vesting engine/ }),
   ).toBeVisible();
+  await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
   await expect(
     page.getByText(
       'This capstone has no authored project brief or reviewed assessment in this build.',
     ),
-  ).toBeVisible();
+  ).toHaveCount(0);
   await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Run TypeScript' })).toBeDisabled();
 
@@ -1029,37 +1030,16 @@ test('the capstone workspace is locked, opens after the pilot, saves work and re
     workspaceSection.getByRole('status').filter({ hasText: /^Saved$/ }),
   ).toBeVisible();
 
-  const evidenceText = 'Local tests pass; no browser execution.';
-  await page.getByLabel('Evidence and notes').fill(evidenceText);
-  await page.waitForTimeout(1000);
-
-  // Reload must keep both drafts.
+  // Reload must keep the saved source draft.
   await page.reload();
   await expect(page.locator('.capstone-editor .cm-content')).toContainText('type Candidate');
   await expect(page.locator('.capstone-editor .cm-content')).toContainText('c.age >= 65');
-  await expect(page.getByLabel('Evidence and notes')).toHaveValue(evidenceText);
 
-  // A submission is checked by the core gate and cannot record a pass while the capstone is
-  // review-pending. The record keeps no capstone pass.
-  await page.getByRole('button', { name: 'Submit capstone' }).click();
-  const blocked = page.getByRole('alert');
-  await expect(blocked).toContainText('The pass was not recorded.');
-  await expect(blocked).toContainText('Capstone C01 has no reviewed capstone assessment.');
-  await expect
-    .poll(async () => {
-      const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
-      return stored.capstones?.['C01'] ?? null;
-    })
-    .toBeNull();
-  await page.reload();
-  await expect(page.getByRole('button', { name: 'Submit capstone' })).toBeVisible();
-  await expect(page.getByText('Capstone C01 is passed.')).toHaveCount(0);
-
-  // A hand-built record that adds a C01 pass fails import validation and leaves the record.
+  // A hand-built record that adds a C01 pass without a passing attempt fails import validation
+  // and leaves the needs-attention state out of the stored record.
   const currentText = await readStoredProgress(page);
   if (currentText === null) throw new Error('stored progress is missing');
   const current = JSON.parse(currentText) as ProgressRecord;
-  // A date after the record and its prerequisites, so the reviewed capstone gate is what fails.
   const forgedAt = new Date(Date.parse(current.createdAt) + 86_400_000).toISOString();
   const forged: ProgressRecord = {
     ...current,
@@ -1084,11 +1064,11 @@ test('the capstone workspace is locked, opens after the pilot, saves work and re
   await expect(
     page.getByRole('status').filter({ hasText: 'Progress file rejected' }),
   ).toBeVisible();
-  await expect(page.getByText('no reviewed capstone assessment')).toBeVisible();
+  await expect(page.getByText('marked passed without a passing capstone attempt')).toBeVisible();
   await expect(page.getByText('Progress imported.')).toHaveCount(0);
 
   await page.goto('/en/capstone/C01');
-  await expect(page.getByRole('button', { name: 'Submit capstone' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toBeVisible();
   await expect(page.getByText('Capstone C01 is passed.')).toHaveCount(0);
   await expect
     .poll(async () => {
@@ -1096,6 +1076,117 @@ test('the capstone workspace is locked, opens after the pilot, saves work and re
       return stored.capstones?.['C01'] ?? null;
     })
     .toBeNull();
+
+  // The reviewed pilot form has five parts, ten exact-answer checks and five evidence fields.
+  await expect(page.getByRole('heading', { name: 'Capstone assessment' })).toBeVisible();
+  await expect(page.locator('.assessment-part')).toHaveCount(5);
+  await expect(page.locator('.fact-check-input')).toHaveCount(10);
+  const partEvidence = page.locator('.assessment-part textarea');
+  await expect(partEvidence).toHaveCount(5);
+  const answers = [
+    '3',
+    '145442',
+    '80',
+    '300',
+    'normal, early, deferred-vested, not-eligible',
+    'early',
+    '64',
+    '4096',
+    '17',
+    'early',
+  ];
+  const factInputs = page.locator('.fact-check-input');
+  for (let index = 0; index < answers.length; index += 1) {
+    await factInputs.nth(index).fill(answers[index]!);
+  }
+  for (let index = 0; index < 5; index += 1) {
+    await partEvidence
+      .nth(index)
+      .fill(`Part ${index + 1} evidence: exact answers derived and local tests planned.`);
+  }
+
+  // Correct answers with blank notes cannot record the attempt or a pass.
+  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  const notesBlocked = page.getByRole('alert');
+  await expect(notesBlocked).toContainText('The attempt was not recorded.');
+  await expect(notesBlocked).toContainText('Capstone C01 has no evidence.');
+  await expect
+    .poll(async () => {
+      const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+      return stored.capstones?.['C01'] ?? null;
+    })
+    .toBeNull();
+
+  // A wrong exact answer on the shipped C01 registry records a failed variant 1 attempt.
+  await factInputs.nth(0).fill('999');
+  await page.waitForTimeout(1100);
+  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
+  await expect
+    .poll(async () => {
+      const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+      const entry = stored.capstones?.['C01'];
+      return entry === undefined
+        ? null
+        : {
+            passedAt: entry.passedAt,
+            attempts: entry.attempts.map((attempt) => ({
+              variant: attempt.variant,
+              score: attempt.score,
+              status: attempt.status,
+            })),
+          };
+    })
+    .toEqual({
+      passedAt: null,
+      attempts: [{ variant: 1, score: 80, status: 'CRITICAL_ERROR' }],
+    });
+  await page.waitForTimeout(1100);
+
+  // A stored attempt resets the form, so variant 2 needs fresh exact answers, part evidence and notes.
+  for (let index = 0; index < answers.length; index += 1) {
+    await factInputs.nth(index).fill(answers[index]!);
+  }
+  for (let index = 0; index < 5; index += 1) {
+    await partEvidence
+      .nth(index)
+      .fill(`Part ${index + 1} evidence: exact answers derived and local tests passed.`);
+  }
+  const evidenceText =
+    'Local npx tsc --noEmit and core tests passed; this browser checks exact answers only.';
+  await page.getByLabel('Evidence and notes').fill(evidenceText);
+  await page.waitForTimeout(1000);
+  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await expect(page.getByText('Capstone C01 is passed.')).toBeVisible();
+  await expect
+    .poll(async () => {
+      const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+      const entry = stored.capstones?.['C01'];
+      return entry === undefined
+        ? null
+        : {
+            passed: entry.passedAt !== null,
+            evidence: entry.evidence,
+            attempts: entry.attempts.map((attempt) => ({
+              variant: attempt.variant,
+              score: attempt.score,
+              status: attempt.status,
+            })),
+          };
+    })
+    .toEqual({
+      passed: true,
+      evidence: evidenceText,
+      attempts: [
+        { variant: 1, score: 80, status: 'CRITICAL_ERROR' },
+        { variant: 2, score: 100, status: 'PASSED' },
+      ],
+    });
+
+  await page.reload();
+  await expect(page.getByText('Capstone C01 is passed.')).toBeVisible();
+  await expect(page.locator('.capstone-editor')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
 });
 
 test('a forged capstone pass in browser storage cannot open the workspace', async ({ page }) => {

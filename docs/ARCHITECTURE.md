@@ -103,9 +103,11 @@ commits through one helper that updates state and the record reference. `Assessm
 `apps/web/src/components/ReviewedAttempt.tsx`: the five-part form, submission grading, status
 keys, last-attempt result card and attempt history. The form grades exact answers only when the
 learner submits and renders no part score, running total or criterion credit before the provider
-stores the attempt. `CapstonePage` renders that form only when a reviewed capstone assessment
-exists. All 12 capstones are unreviewed because `CAPSTONE_ASSESSMENTS` is empty, so no real
-capstone attempt or pass can be recorded yet.
+stores the attempt. `CapstonePage` renders that form when a reviewed capstone assessment exists. C01 is the only
+reviewed capstone pilot (ADR 0015): its bilingual briefs and acceptance criteria are in
+`docs/capstones/`, its five-part assessment is in `CAPSTONE_ASSESSMENTS`, and its checks-only gate
+records real attempts and a pass from exact answers, part evidence and notes without compiling
+or running project source. The other 11 capstones stay review-pending with no assessment.
 
 M13 is the reviewed pilot entry (`PILOT_ENTRY_MODULE_ID`): it has no module prerequisite because
 M01 to M12 have no reviewed assessment, while M14 still requires M13. Its lesson metadata has no
@@ -178,11 +180,11 @@ This makes the offline single-file build work without a server.
 ## Not built yet
 
 TypeScript laboratory, diagram editor, the four later workbench stages (model, types, code and
-tests), the prompt engine and the execution sandbox. Capstone briefs and reviewed capstone
-assessments are also not built; the progress schema, shared gate and reviewed-attempt screen
-path support capstone attempt history and passes, but the app registers no capstone assessment
-and cannot store a real reviewed capstone attempt, so all capstones are unreviewed and cannot
-pass. The workbench stores a requirement, its annotations and typed predicates in the
+tests), the prompt engine and the execution sandbox. C01 is a reviewed checks-only capstone pilot with bilingual briefs in `docs/capstones/` and a
+five-part assessment in the registry; the other 11 capstones have no brief or reviewed
+assessment. The progress schema, shared gate and reviewed-attempt screen path store capstone
+attempt history and passes, and the browser does not compile or run learner TypeScript source
+(ADR 0014, OI-006, OI-035). The workbench stores a requirement, its annotations and typed predicates in the
 `workbench` store (schema 2 migrates schema 1). One shared validator (`validateWorkbenchProject`)
 owns every project rule. Every mutator, `parseWorkbenchText`, `projectProblems` and the predicate
 preview generator calls it, so an accepted edit always reloads; update mutators pass their target
