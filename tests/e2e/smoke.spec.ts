@@ -973,8 +973,18 @@ test('the dashboard skips the empty M15 after M14 and shows when no written modu
   await expect(page).toHaveURL(/\/en\/curriculum$/);
 });
 
-test('the reviewed C01, C02 and C03 pilots are locked, open after their prerequisites and record passes with exact answers', async ({ page }, testInfo) => {
-  test.setTimeout(60_000);
+test('the reviewed C01, C02, C03 and C04 pilots are locked, open after their prerequisites and record passes with exact answers', async ({ page }, testInfo) => {
+  test.setTimeout(90_000);
+  await page.goto('/en/capstone/C04');
+  await expect(
+    page.getByRole('heading', { level: 1, name: /C04 DB pension valuation engine/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('This capstone is locked. Pass these prerequisites first: C03.'),
+  ).toBeVisible();
+  await expect(page.locator('.capstone-editor')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
+
   await page.goto('/en/capstone/C03');
   await expect(
     page.getByRole('heading', { level: 1, name: /C03 Participant data validation and reconciliation/ }),
@@ -1503,6 +1513,151 @@ test('the reviewed C01, C02 and C03 pilots are locked, open after their prerequi
 
   await page.reload();
   await expect(page.getByText('Capstone C03 is passed.')).toBeVisible();
+  await expect(page.locator('.capstone-editor')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
+
+  // The C03 pass opens C04 from the dashboard and on its own route.
+  await page.goto('/en/dashboard');
+  const c04OpenCard = capstoneSection.locator('li', {
+    has: page.getByRole('heading', { name: /C04/ }),
+  });
+  await expect(c04OpenCard.getByRole('link', { name: 'Open workspace' })).toHaveAttribute(
+    'href',
+    '/en/capstone/C04',
+  );
+  await page.goto('/en/capstone/C04');
+  await expect(
+    page.getByRole('heading', { level: 1, name: /C04 DB pension valuation engine/ }),
+  ).toBeVisible();
+  await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
+  await expect(
+    page.getByText(
+      'This capstone has no authored project brief or reviewed assessment in this build.',
+    ),
+  ).toHaveCount(0);
+  await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Run TypeScript' })).toBeDisabled();
+
+  const c04Editor = page.locator('.capstone-editor .cm-content');
+  await expect(c04Editor).toBeVisible();
+  await c04Editor.click();
+  await page.keyboard.insertText(
+    'type BasisId = "larkspur-a" | "larkspur-b";\nconst weights = [4, 3, 2, 1];',
+  );
+  await expect(
+    workspaceSection.getByRole('status').filter({ hasText: /^Saved$/ }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(page.locator('.capstone-editor .cm-content')).toContainText('type BasisId');
+  await expect(page.locator('.capstone-editor .cm-content')).toContainText('[4, 3, 2, 1]');
+
+  await expect(page.getByRole('heading', { name: 'Capstone assessment' })).toBeVisible();
+  await expect(page.locator('.assessment-part')).toHaveCount(5);
+  await expect(page.locator('.fact-check-input')).toHaveCount(10);
+  const c04Answers = [
+    '560',
+    '700',
+    'early',
+    '1',
+    '420',
+    '258',
+    '6',
+    '2580',
+    '1460',
+    '14600',
+  ];
+  const c04Inputs = page.locator('.fact-check-input');
+  for (let index = 0; index < c04Answers.length; index += 1) {
+    await c04Inputs.nth(index).fill(c04Answers[index]!);
+  }
+  const c04PartEvidence = page.locator('.assessment-part textarea');
+  await expect(c04PartEvidence).toHaveCount(5);
+  for (let index = 0; index < 5; index += 1) {
+    await c04PartEvidence
+      .nth(index)
+      .fill(`Part ${index + 1} evidence: C04 exact answers derived and local tests planned.`);
+  }
+
+  // Correct answers with blank notes cannot record the C04 attempt or a pass.
+  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  const c04NotesBlocked = page.getByRole('alert');
+  await expect(c04NotesBlocked).toContainText('The attempt was not recorded.');
+  await expect(c04NotesBlocked).toContainText('Capstone C04 has no evidence.');
+  await expect
+    .poll(async () => {
+      const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+      return stored.capstones?.['C04'] ?? null;
+    })
+    .toBeNull();
+
+  // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
+  await c04Inputs.nth(0).fill('9999');
+  await page.waitForTimeout(1100);
+  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
+  await expect
+    .poll(async () => {
+      const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+      const entry = stored.capstones?.['C04'];
+      return entry === undefined
+        ? null
+        : {
+            passedAt: entry.passedAt,
+            attempts: entry.attempts.map((attempt) => ({
+              variant: attempt.variant,
+              score: attempt.score,
+              status: attempt.status,
+            })),
+          };
+    })
+    .toEqual({
+      passedAt: null,
+      attempts: [{ variant: 1, score: 80, status: 'CRITICAL_ERROR' }],
+    });
+  await page.waitForTimeout(1100);
+
+  // A stored attempt resets the form, so variant 2 needs fresh exact answers, evidence and notes.
+  for (let index = 0; index < c04Answers.length; index += 1) {
+    await c04Inputs.nth(index).fill(c04Answers[index]!);
+  }
+  for (let index = 0; index < 5; index += 1) {
+    await c04PartEvidence
+      .nth(index)
+      .fill(`Part ${index + 1} evidence: C04 exact answers derived and local tests passed.`);
+  }
+  const c04EvidenceText =
+    'Local npx tsc --noEmit and core tests passed for C04; this browser checks exact answers only.';
+  await page.getByLabel('Evidence and notes').fill(c04EvidenceText);
+  await page.waitForTimeout(1000);
+  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await expect(page.getByText('Capstone C04 is passed.')).toBeVisible();
+  await expect
+    .poll(async () => {
+      const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+      const entry = stored.capstones?.['C04'];
+      return entry === undefined
+        ? null
+        : {
+            passed: entry.passedAt !== null,
+            evidence: entry.evidence,
+            attempts: entry.attempts.map((attempt) => ({
+              variant: attempt.variant,
+              score: attempt.score,
+              status: attempt.status,
+            })),
+          };
+    })
+    .toEqual({
+      passed: true,
+      evidence: c04EvidenceText,
+      attempts: [
+        { variant: 1, score: 80, status: 'CRITICAL_ERROR' },
+        { variant: 2, score: 100, status: 'PASSED' },
+      ],
+    });
+
+  await page.reload();
+  await expect(page.getByText('Capstone C04 is passed.')).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
 });

@@ -737,12 +737,12 @@ export const COURSE_MODULES: readonly CourseModule[] = moduleSeeds.map((seed, in
 /**
  * C01 is the pilot capstone entry: it opens after the two reviewed pilot modules (M13, M14),
  * because M01 to M12 and M15 to M43 have no reviewed assessments. C02 opens after C01, C03
- * opens after C02 and the remaining required capstones chain after C03. The optional projects
- * open after the same reviewed pilot modules.
+ * opens after C02, C04 opens after C03 and the remaining required capstones chain after C04.
+ * The optional projects open after the same reviewed pilot modules.
  *
- * Only C01, C02 and C03 have reviewed pilot assessments in `apps/web/src/content/capstone-assessments.json`
- * (ADR 0015, ADR 0016, ADR 0017). Every capstone needs a reviewed definition in `assessment.ts`
- * before its project can record a pass.
+ * Only C01, C02, C03 and C04 have reviewed pilot assessments in `apps/web/src/content/capstone-assessments.json`
+ * (ADR 0015, ADR 0016, ADR 0017 and ADR 0018). Every capstone needs a reviewed definition in
+ * `assessment.ts` before its project can record a pass.
  */
 export const CAPSTONES: readonly Capstone[] = [
   { id: 'C01', title: { en: 'Pension eligibility and vesting engine', es: 'Motor de elegibilidad y consolidación de pensión' }, domain: 'pensions', required: true, baseline: ['85'], prerequisites: ['M13', 'M14'] },

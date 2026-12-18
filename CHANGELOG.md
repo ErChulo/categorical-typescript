@@ -6,6 +6,22 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- **C04 reviewed capstone pilot (ADR 0018, OI-041).** C04, the fictional Larkspur defined-benefit
+  valuation engine, is the fourth reviewed capstone with matching English and Spanish briefs and
+  acceptance criteria in `docs/capstones/`, an owner-delegated author review record (not
+  separate-agent or human review, and not Spanish certification), and a reviewed five-part
+  assessment (20 rubric criteria, 10 exact-answer checks) in
+  `apps/web/src/content/capstone-assessments.json`. `docs/capstones/C04-review.md` records the
+  scope and limits. Reference tests in
+  `packages/course-core/src/capstoneC04Reference.test.ts` derive all ten answers. The C04
+  workspace opens after C03, shows the checks-only notice, saves source and notes drafts, records
+  a failed variant 1 attempt from a wrong exact answer and passes variant 2 with exact answers
+  and notes; blank notes leave no attempt or pass. The combined C01/C02/C03/C04 smoke test covers
+  locking, opening, drafts, blank-notes refusal, wrong-answer rejection, pass and reload
+  persistence on Chromium (44.4s) and WebKit (56.9s); the full Chromium suite passed on the
+  C01/C02/C03/C04 tree (54 passed, 5.1m). Unit tests: 737 (594 core, 143 web);
+  Chromium browser tests: 54. The other eight capstones stay review-pending; C05 to C06 are
+  still required for completion.
 - **C03 reviewed capstone pilot (ADR 0017, OI-041).** C03, the fictional Larkspur participant
   data validation and reconciliation library, is the third reviewed capstone with matching
   English and Spanish briefs and acceptance criteria in `docs/capstones/`, an owner-delegated

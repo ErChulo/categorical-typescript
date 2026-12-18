@@ -358,8 +358,8 @@ describe('reviewed assessment registry', () => {
     expect(BANK_ITEMS.size).toBe(12);
   });
 
-  it('registers the reviewed C01, C02 and C03 pilots and leaves the other nine capstones unreviewed', () => {
-    expect(CAPSTONE_ASSESSMENTS.size).toBe(3);
+  it('registers the reviewed C01, C02, C03 and C04 pilots and leaves the other eight capstones unreviewed', () => {
+    expect(CAPSTONE_ASSESSMENTS.size).toBe(4);
     const expectedByCapstone: Readonly<Record<string, Readonly<Record<string, string>>>> = {
       C01: {
         'c01-validation-error-count': '3',
@@ -397,6 +397,18 @@ describe('reviewed assessment registry', () => {
         'c03-confirmed-units': '1080',
         'c03-conflict-count': '1',
       },
+      C04: {
+        'c04-accrual-a': '560',
+        'c04-accrual-b': '700',
+        'c04-precedence-tag': 'early',
+        'c04-not-eligible-count': '1',
+        'c04-early-reduction-permille': '420',
+        'c04-early-annual-units': '258',
+        'c04-entry-count': '6',
+        'c04-early-present-value': '2580',
+        'c04-total-annual-units': '1460',
+        'c04-total-present-value': '14600',
+      },
     };
     for (const [capstoneId, expectedAnswers] of Object.entries(expectedByCapstone)) {
       const assessment = getCapstoneAssessment(capstoneId);
@@ -421,7 +433,7 @@ describe('reviewed assessment registry', () => {
             part.checks.length === 2 && part.checks.every((check) => check.answers.length >= 1),
         ),
       ).toBe(true);
-      if (capstoneId === 'C02' || capstoneId === 'C03') {
+      if (capstoneId === 'C02' || capstoneId === 'C03' || capstoneId === 'C04') {
         expect(checks.every((check) => check.answers.length === 1)).toBe(true);
       }
     }
@@ -438,25 +450,27 @@ describe('reviewed assessment registry', () => {
     );
     expect(relativePart?.prompt.en.toLowerCase()).not.toContain('basis-b');
     expect(relativePart?.prompt.es.toLowerCase()).not.toContain('basis-b');
-    const c03 = getCapstoneAssessment('C03');
-    for (const part of c03?.parts ?? []) {
-      const answers = part.checks.flatMap((check) => check.answers.map(normalizeFactAnswer));
-      const texts = [
-        part.prompt.en,
-        part.prompt.es,
-        ...part.rubric.flatMap((criterion) => [criterion.text.en, criterion.text.es]),
-      ].map(normalizeFactAnswer);
-      const leaks = answers.flatMap((answer) => {
-        const escaped = answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const pattern = new RegExp(`(^|[^a-z0-9-])${escaped}($|[^a-z0-9-])`);
-        return texts
-          .filter((text) => pattern.test(text))
-          .map((text) => `${part.id}: ${answer}: ${text}`);
-      });
-      expect(leaks).toEqual([]);
+    for (const capstoneId of ['C03', 'C04'] as const) {
+      const assessment = getCapstoneAssessment(capstoneId);
+      for (const part of assessment?.parts ?? []) {
+        const answers = part.checks.flatMap((check) => check.answers.map(normalizeFactAnswer));
+        const texts = [
+          part.prompt.en,
+          part.prompt.es,
+          ...part.rubric.flatMap((criterion) => [criterion.text.en, criterion.text.es]),
+        ].map(normalizeFactAnswer);
+        const leaks = answers.flatMap((answer) => {
+          const escaped = answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const pattern = new RegExp(`(^|[^a-z0-9-])${escaped}($|[^a-z0-9-])`);
+          return texts
+            .filter((text) => pattern.test(text))
+            .map((text) => `${part.id}: ${answer}: ${text}`);
+        });
+        expect(leaks).toEqual([]);
+      }
     }
     for (const capstone of CAPSTONES) {
-      if (capstone.id === 'C01' || capstone.id === 'C02' || capstone.id === 'C03') continue;
+      if (['C01', 'C02', 'C03', 'C04'].includes(capstone.id)) continue;
       expect(getCapstoneAssessment(capstone.id)).toBeUndefined();
     }
   });

@@ -41,6 +41,6 @@ remaining blocking decisions are product and review decisions, not missing code.
 - A C01 pass is evidence of the exact answers and written notes, not proof that the learner's
   project source compiles or passes its own tests.
 - Browser compilation and isolated execution remain governed by ADR 0014 and OI-006/OI-007.
-- OI-041 remains open for the nine capstones not yet reviewed (C02 and C03 were reviewed
-  later under ADR 0016 and ADR 0017) and the missing C04–C06/D01–D06 briefs; its C01 blocker is
-  resolved.
+- OI-041 remains open for the eight capstones not yet reviewed (C02, C03 and C04 were
+  reviewed later under ADR 0016, ADR 0017 and ADR 0018) and the missing C05–C06/D01–D06
+  briefs; its C01 blocker is resolved.

@@ -83,6 +83,9 @@ npm run test:e2e:webkit
 - After the reviewed C01, C02 and C03 pilot registration: the combined C01/C02/C03 smoke test
   passed on WebKit (36.8s) and on Chromium (28.7s). The full Chromium suite passed on the
   C01/C02/C03 tree in this VM (54 passed, 4.3m, 2026-12-18).
+- After the reviewed C01, C02, C03 and C04 pilot registration: the combined C01/C02/C03/C04
+  smoke test passed on Chromium (44.4s) and WebKit (56.9s). The full Chromium suite passed on
+  the C01/C02/C03/C04 tree in this VM (54 passed, 5.1m, 2026-12-18).
 
 The full Chromium suite also passed **54 passed (4.4m)**. For comparison, the full Firefox suite
 passed **54 passed (8.1m)**.
