@@ -116,14 +116,14 @@ review:
   legal or regulatory data or rules. Its units are synthetic course units, not money.
 - At the time of this review C01, C02, C03, C04, C05 and C06 are the six reviewed required
   capstone pilots and D01 is the first reviewed optional domain pilot. Later status (2026-12-19):
-  optional D02 was reviewed under ADR 0022; the four optional domain capstones D03 to D06 remain
-  review-pending without briefs or assessments (OI-041). Course
+  optional D02 was reviewed under ADR 0022 and optional D03 under ADR 0023; the three optional
+  domain capstones D04 to D06 remain review-pending without briefs or assessments (OI-041). Course
   completion remains unreachable because modules other than M13 and M14 have no reviewed
   assessment and cannot pass (OI-026, OI-041).
-- C06, D01 and D02 were registered after the accessibility contrast audit in `docs/A11Y-AUDIT.md`;
+- C06, D01, D02 and D03 were registered after the accessibility contrast audit in `docs/A11Y-AUDIT.md`;
   none of the reviewed capstone workspaces was part of that audit. Physical devices and screen
   readers were not tested.
-- The full Firefox and WebKit suites predate D01 and D02 registration and were not rerun for
-  these changes; the focused D01 smoke test passed on Chromium (25.2s) and WebKit (30.6s), and
-  the focused D01/D02 smoke test passed on Chromium (24.6s). The full Chromium suite was not
-  rerun for D01 or D02 either.
+- The full Firefox and WebKit suites predate D01, D02 and D03 registration and were not rerun for
+  these changes; the focused D01 smoke test passed on Chromium (25.2s) and WebKit (30.6s), the
+  focused D01/D02 smoke test passed on Chromium (24.6s), and the focused D01/D02/D03 smoke test
+  passed on Chromium (36.6s). The full Chromium suite was not rerun for D01, D02 or D03 either.

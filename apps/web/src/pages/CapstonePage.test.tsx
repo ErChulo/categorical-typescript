@@ -553,7 +553,7 @@ describe('capstone attempt entry points', () => {
     let unreviewed: unknown;
     await act(async () => {
       unreviewed = api.submitCapstoneAttempt(
-        'D03',
+        'D04',
         attemptInput(true),
         responsesFor(true),
         'Notes.',
@@ -561,7 +561,7 @@ describe('capstone attempt entry points', () => {
     });
     expect(unreviewed).toMatchObject({ ok: false });
     expect((unreviewed as { error: string }).error).toContain(
-      'Capstone D03 has no reviewed capstone assessment.',
+      'Capstone D04 has no reviewed capstone assessment.',
     );
     expect(latest!.record).toBe(pilot);
   });

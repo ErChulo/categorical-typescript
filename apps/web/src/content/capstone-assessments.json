@@ -2737,6 +2737,348 @@
           ]
         }
       ]
+    },
+    {
+      "version": 1,
+      "capstoneId": "D03",
+      "status": "reviewed",
+      "parts": [
+        {
+          "id": "ledger-model-and-entry-intake",
+          "title": {
+            "en": "Ledger model, normalization and entry intake",
+            "es": "Modelo del libro, normalización y entrada de asientos"
+          },
+          "prompt": {
+            "en": "The fictional Briar Cove accounting studio needs a typed pure TypeScript library for its synthetic ledger. Define the readonly `Account`, `JournalLine`, `JournalEntry`, `AccountBalance`, `TrialBalance`, `PostingResult`, `ParseResult`, `LedgerSummary` and related types, the account-type, normal-side and entry-side literal unions, the required API, `SAMPLE_ACCOUNTS` and `SAMPLE_ENTRIES` from the brief. Explain the validation order, plain-object rejection, identifier normalization, line count limits, line field rules and extra-key handling of `parseJournalEntry`, and why all data and rules are fictional. For `RAW_INVALID_ENTRY`, derive the total number of validation issues and the exact issue order. For `SAMPLE_ACCOUNTS`, derive the account count and explain the trusted-input boundary.",
+            "es": "El estudio contable ficticio Briar Cove necesita una biblioteca pura tipada de TypeScript para su libro sintético. Define los tipos readonly `Account`, `JournalLine`, `JournalEntry`, `AccountBalance`, `TrialBalance`, `PostingResult`, `ParseResult`, `LedgerSummary` y los tipos relacionados, las uniones literales de tipo de cuenta, lado normal y lado de asiento, la API requerida, `SAMPLE_ACCOUNTS` y `SAMPLE_ENTRIES` del brief. Explica el orden de validación, el rechazo de valores que no son objetos planos, la normalización de identificadores, los límites de cantidad de líneas, las reglas de campos de línea y el manejo de claves extra de `parseJournalEntry`, y por qué todos los datos y reglas son ficticios. Para `RAW_INVALID_ENTRY`, deriva la cantidad total de problemas de validación y el orden exacto de los problemas. Para `SAMPLE_ACCOUNTS`, deriva la cantidad de cuentas y explica el límite de entrada confiable."
+          },
+          "rubric": [
+            {
+              "id": "d03-p1-model-and-api",
+              "points": 5,
+              "text": {
+                "en": "Defines the required ledger, parse, balance, posting, trial-balance and summary types and public API with readonly fields, literal unions and declared signatures, without `any`, unchecked type assertion or unexpected suppressed errors, and keeps the library free of React, browser, storage, network, clock and random imports.",
+                "es": "Define los tipos requeridos del libro, análisis, saldo, registro, balance de comprobación y resumen y la API pública con campos readonly, uniones literales y las firmas declaradas, sin `any`, conversiones de tipo no comprobadas ni errores suprimidos inesperados, y mantiene la biblioteca libre de importaciones de React, navegador, almacenamiento, red, reloj y aleatoriedad."
+              }
+            },
+            {
+              "id": "d03-p1-parser-order",
+              "points": 5,
+              "text": {
+                "en": "`parseJournalEntry` rejects non-plain values with `not-object` at `$`, validates scalar fields in the stated order, produces at most one issue per scalar field, normalizes identifiers, accumulates every independent issue and never throws or returns a partial entry.",
+                "es": "`parseJournalEntry` rechaza valores que no son objetos planos con `not-object` en `$`, valida los campos escalares en el orden indicado, produce como máximo un problema por campo escalar, normaliza los identificadores, acumula cada problema independiente y nunca lanza una excepción ni devuelve un asiento parcial."
+              }
+            },
+            {
+              "id": "d03-p1-normalization-and-lines",
+              "points": 5,
+              "text": {
+                "en": "Validates line count bounds, plain-object lines, `accountId`, `side` and `amountUnits` in order, appends sorted extra-key issues for each line before sorted top-level extra-key issues, and enforces every issue code and boundary value.",
+                "es": "Valida los límites de cantidad de líneas, las líneas como objetos planos, `accountId`, `side` y `amountUnits` en orden, agrega problemas de claves extra ordenados por cada línea antes de los problemas de claves extra de nivel superior ordenados y aplica cada código de problema y valor límite."
+              }
+            },
+            {
+              "id": "d03-p1-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "`SAMPLE_ACCOUNTS` and `SAMPLE_ENTRIES` match the brief exactly with unique valid identifiers and trusted boundaries; derives the invalid issue count and order and the sample account count with row-level reasoning; labels all data and rules fictional with source and date and records actual commands, results and limits in the evidence.",
+                "es": "`SAMPLE_ACCOUNTS` y `SAMPLE_ENTRIES` coinciden exactamente con el brief con identificadores únicos válidos y límites confiables; deriva la cantidad y el orden de los problemas inválidos y la cantidad de cuentas de muestra con razonamiento por fila; etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d03-sample-account-count",
+              "prompt": {
+                "en": "How many account rows does `SAMPLE_ACCOUNTS` contain? Give the number with digits only.",
+                "es": "¿Cuántas filas de cuentas contiene `SAMPLE_ACCOUNTS`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "6"
+              ]
+            },
+            {
+              "id": "d03-invalid-entry-issue-count",
+              "prompt": {
+                "en": "How many parse issues does `parseJournalEntry(RAW_INVALID_ENTRY)` return? Give the number with digits only.",
+                "es": "¿Cuántos problemas de análisis devuelve `parseJournalEntry(RAW_INVALID_ENTRY)`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "normal-sides-and-entry-totals",
+          "title": {
+            "en": "Normal sides, signed lines and entry totals",
+            "es": "Lados normales, líneas con signo y totales de asiento"
+          },
+          "prompt": {
+            "en": "Using the fictional sample ledger, define the exhaustive helpers `normalSide` and the entry-side logic with `assertNever`, `lineSignedUnits`, `entryTotals` and `isEntryBalanced`. Explain how synthetic normal sides map account types, why line signs make debits positive and credits negative, how `entryTotals` computes both side sums and the difference, how an empty entry behaves, and why functions read fields instead of hardcoding sample values. For `JE-106`, derive its debit units and credit units with line arithmetic. For `SAMPLE_ENTRIES`, derive the entry count and show how the entry list is trusted.",
+            "es": "Usando el libro de muestra ficticio, define las funciones auxiliares exhaustivas `normalSide` y la lógica del lado de asiento con `assertNever`, `lineSignedUnits`, `entryTotals` y `isEntryBalanced`. Explica cómo los lados normales sintéticos asignan los tipos de cuenta, por qué los signos de línea hacen positivos los débitos y negativos los créditos, cómo `entryTotals` calcula ambas sumas por lado y la diferencia, cómo se comporta un asiento vacío y por qué las funciones leen campos en vez de fijar valores de muestra. Para `JE-106`, deriva sus unidades de débito y de crédito con aritmética de líneas. Para `SAMPLE_ENTRIES`, deriva la cantidad de asientos y muestra cómo la lista de asientos es confiable."
+          },
+          "rubric": [
+            {
+              "id": "d03-p2-exhaustive-normal-side",
+              "points": 5,
+              "text": {
+                "en": "`normalSide` uses an exhaustive `switch` with `assertNever` over all five account types, maps asset and expense to debit and liability, equity and revenue to credit, and uses no unchecked cast or silent fallback.",
+                "es": "`normalSide` usa un `switch` exhaustivo con `assertNever` sobre los cinco tipos de cuenta, asigna débito a activo y gasto y crédito a pasivo, patrimonio e ingreso, y no usa conversiones no comprobadas ni respaldos silenciosos."
+              }
+            },
+            {
+              "id": "d03-p2-signed-line",
+              "points": 5,
+              "text": {
+                "en": "`lineSignedUnits` returns positive `amountUnits` for debit lines and negative `amountUnits` for credit lines with an exhaustive switch and `assertNever`, never mutates its line and handles frozen lines.",
+                "es": "`lineSignedUnits` devuelve `amountUnits` positivo para líneas de débito y `amountUnits` negativo para líneas de crédito con un switch exhaustivo y `assertNever`, nunca muta su línea y maneja líneas congeladas."
+              }
+            },
+            {
+              "id": "d03-p2-entry-totals",
+              "points": 5,
+              "text": {
+                "en": "`entryTotals` sums debit and credit lines in order, returns `differenceUnits` equal to debit minus credit, returns all zeros for an empty entry, `isEntryBalanced` tests a zero difference and neither function mutates its entry.",
+                "es": "`entryTotals` suma las líneas de débito y crédito en orden, devuelve `differenceUnits` igual a débito menos crédito, devuelve todo en ceros para un asiento vacío, `isEntryBalanced` comprueba una diferencia cero y ninguna función muta su asiento."
+              }
+            },
+            {
+              "id": "d03-p2-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the sample entry count and the `JE-106` debit and credit units with row-level arithmetic and balanced-entry reasoning, labels all data and rules fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva la cantidad de asientos de muestra y las unidades de débito y crédito de `JE-106` con aritmética por fila y razonamiento de asiento cuadrado, etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d03-sample-entry-count",
+              "prompt": {
+                "en": "How many journal entry rows does `SAMPLE_ENTRIES` contain? Give the number with digits only.",
+                "es": "¿Cuántas filas de asientos de diario contiene `SAMPLE_ENTRIES`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "6"
+              ]
+            },
+            {
+              "id": "d03-je-106-debit-units",
+              "prompt": {
+                "en": "For `JE-106` in `SAMPLE_ENTRIES`, what is `debitUnits` from `entryTotals`? Give the number with digits only.",
+                "es": "Para `JE-106` en `SAMPLE_ENTRIES`, ¿cuál es `debitUnits` de `entryTotals`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "75"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "validation-and-posting",
+          "title": {
+            "en": "Posting validation and account balances",
+            "es": "Validación del registro y saldos de cuentas"
+          },
+          "prompt": {
+            "en": "Define `AccountBalance`, `PostingCode`, `PostingIssue`, `PostingResult` and `postEntries` with the exact semantics from the brief. Explain unknown-account, duplicate-entry and unbalanced validation in per-entry order, how issues accumulate across entries, why a failed posting returns no balances or partial balances, how chart order and every balance field are computed, how an empty entry list behaves, and why functions read fields instead of hardcoding sample values. For `INVALID_POSTING_ENTRIES`, derive the total issue count and the exact issue order showing both entries. For `SAMPLE_ENTRIES`, derive the total journal line count with entry-level arithmetic.",
+            "es": "Define `AccountBalance`, `PostingCode`, `PostingIssue`, `PostingResult` y `postEntries` con la semántica exacta del brief. Explica la validación de cuenta desconocida, asiento duplicado y asiento descuadrado en orden por asiento, cómo se acumulan los problemas entre asientos, por qué un registro fallido no devuelve saldos ni saldos parciales, cómo se calculan el orden del plan y cada campo de saldo, cómo se comporta una lista vacía de asientos y por qué las funciones leen campos en vez de fijar valores de muestra. Para `INVALID_POSTING_ENTRIES`, deriva la cantidad total de problemas y el orden exacto de los problemas mostrando ambos asientos. Para `SAMPLE_ENTRIES`, deriva la cantidad total de líneas de diario con aritmética por asiento."
+          },
+          "rubric": [
+            {
+              "id": "d03-p3-posting-validation-order",
+              "points": 5,
+              "text": {
+                "en": "`postEntries` validates every entry in stored order, reports unknown accounts in line order, then a duplicate entry id, then an unbalanced entry, records each entry id on first occurrence and accumulates every issue in that exact order.",
+                "es": "`postEntries` valida cada asiento en orden almacenado, informa cuentas desconocidas en orden de línea, luego un identificador de asiento duplicado, luego un asiento descuadrado, registra cada identificador de asiento en su primera aparición y acumula cada problema en ese orden exacto."
+              }
+            },
+            {
+              "id": "d03-p3-posting-balances",
+              "points": 5,
+              "text": {
+                "en": "On success `postEntries` returns balances in chart order with every opening, movement, closing, normal-side and normal-balance field plus the entry count; an empty entry list returns opening balances, zero movements and a zero entry count without mutation.",
+                "es": "Al tener éxito, `postEntries` devuelve saldos en el orden del plan con cada campo de saldo inicial, movimiento, cierre, lado normal y saldo normal más la cantidad de asientos; una lista vacía de asientos devuelve saldos iniciales, movimientos en cero y cantidad de asientos cero sin mutación."
+              }
+            },
+            {
+              "id": "d03-p3-duplicate-and-unbalanced",
+              "points": 5,
+              "text": {
+                "en": "`postEntries` detects repeated entry ids and unbalanced entries even when other issues exist, returns no `balances` or partial balances on any failure, and matches every issue path and code for `INVALID_POSTING_ENTRIES`.",
+                "es": "`postEntries` detecta identificadores de asiento repetidos y asientos descuadrados aunque existan otros problemas, no devuelve `balances` ni saldos parciales ante cualquier fallo y coincide con cada ruta y código de problema de `INVALID_POSTING_ENTRIES`."
+              }
+            },
+            {
+              "id": "d03-p3-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the invalid posting issue count and order and the sample journal line count with entry-level arithmetic, labels all data and rules fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva la cantidad y el orden de los problemas de registro inválido y la cantidad de líneas de diario de muestra con aritmética por asiento, etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d03-invalid-posting-issue-count",
+              "prompt": {
+                "en": "How many posting issues does `postEntries(SAMPLE_ACCOUNTS, INVALID_POSTING_ENTRIES)` return? Give the number with digits only.",
+                "es": "¿Cuántos problemas de registro devuelve `postEntries(SAMPLE_ACCOUNTS, INVALID_POSTING_ENTRIES)`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "3"
+              ]
+            },
+            {
+              "id": "d03-total-line-count",
+              "prompt": {
+                "en": "What is the `lineCount` reported by `summarizeLedger` for `SAMPLE_ACCOUNTS` and `SAMPLE_ENTRIES`? Give the number with digits only.",
+                "es": "¿Cuál es `lineCount` que informa `summarizeLedger` para `SAMPLE_ACCOUNTS` y `SAMPLE_ENTRIES`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "13"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "trial-balance-and-periods",
+          "title": {
+            "en": "Period filters and trial balance",
+            "es": "Filtros de periodo y balance de comprobación"
+          },
+          "prompt": {
+            "en": "Define `entriesInPeriod`, `trialBalance` and `TrialBalance` with the exact semantics from the brief. Explain how period filtering preserves stored order, how trial balance sums closing debits and closing credits, how the difference and balanced flag work, how an empty list or a period with no entries behaves, and why functions read fields instead of hardcoding sample values. For `SAMPLE_ENTRIES`, derive the period-two debit units and the closing trial-balance debit total, showing entry and account arithmetic.",
+            "es": "Define `entriesInPeriod`, `trialBalance` y `TrialBalance` con la semántica exacta del brief. Explica cómo el filtro de periodo conserva el orden almacenado, cómo el balance de comprobación suma los débitos de cierre y los créditos de cierre, cómo funcionan la diferencia y el indicador de cuadre, cómo se comportan una lista vacía o un periodo sin asientos y por qué las funciones leen campos en vez de fijar valores de muestra. Para `SAMPLE_ENTRIES`, deriva las unidades de débito del periodo dos y el total de débito de cierre del balance de comprobación, mostrando aritmética por asiento y por cuenta."
+          },
+          "rubric": [
+            {
+              "id": "d03-p4-period-filter",
+              "points": 5,
+              "text": {
+                "en": "`entriesInPeriod` returns a new list containing only entries whose period equals the requested period in stored order, returns an empty list when none match and never mutates its input or entries.",
+                "es": "`entriesInPeriod` devuelve una nueva lista con solo los asientos cuyo periodo es igual al periodo pedido en orden almacenado, devuelve una lista vacía cuando ninguno coincide y nunca muta su entrada ni sus asientos."
+              }
+            },
+            {
+              "id": "d03-p4-trial-balance",
+              "points": 5,
+              "text": {
+                "en": "`trialBalance` sums closing debit and closing credit units in list order, computes the difference as debit minus credit, sets `balanced` to a zero difference, reports the account count and returns zeros with `balanced` true for an empty list.",
+                "es": "`trialBalance` suma las unidades de débito de cierre y de crédito de cierre en orden de la lista, calcula la diferencia como débito menos crédito, establece `balanced` en una diferencia cero, informa la cantidad de cuentas y devuelve ceros con `balanced` verdadero para una lista vacía."
+              }
+            },
+            {
+              "id": "d03-p4-balance-totals",
+              "points": 5,
+              "text": {
+                "en": "Uses every `AccountBalance` closing field, normal side and normal balance correctly; filters period-two entries without mutation; produces the sample trial balance totals, difference and balance flag with no hardcoded sample values.",
+                "es": "Usa correctamente cada campo de cierre, lado normal y saldo normal de `AccountBalance`; filtra los asientos del periodo dos sin mutación; produce los totales, la diferencia y el indicador de cuadre del balance de comprobación de muestra sin valores de muestra fijados."
+              }
+            },
+            {
+              "id": "d03-p4-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the period-two debit units and closing trial-balance debit total with entry-level and account-level arithmetic, reconciles debit and credit totals, labels all data and rules fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva las unidades de débito del periodo dos y el total de débito de cierre del balance de comprobación con aritmética por asiento y por cuenta, concilia los totales de débito y crédito, etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d03-period-2-debit-units",
+              "prompt": {
+                "en": "For `SAMPLE_ENTRIES`, what is the sum of `debitUnits` over entries in period 2 from `entriesInPeriod`? Give the number with digits only.",
+                "es": "Para `SAMPLE_ENTRIES`, ¿cuál es la suma de `debitUnits` sobre los asientos del periodo 2 de `entriesInPeriod`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "720"
+              ]
+            },
+            {
+              "id": "d03-closing-total-debit-units",
+              "prompt": {
+                "en": "For the posted `SAMPLE_ENTRIES`, what is `totalDebitUnits` from `trialBalance`? Give the number with digits only.",
+                "es": "Para los `SAMPLE_ENTRIES` registrados, ¿cuál es `totalDebitUnits` de `trialBalance`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "3325"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ledger-summary-and-limits",
+          "title": {
+            "en": "Ledger summary, evidence and honest limits",
+            "es": "Resumen del libro, evidencia y límites honestos"
+          },
+          "prompt": {
+            "en": "Explain how your tests prove determinism, purity, frozen-input safety, every parse code, every helper branch, plain-object rejection, extra-key ordering, posting issue ordering, period filtering, empty inputs and all sample derivations. State how functions handle empty balances and empty entries, how the synthetic accounting-equation check works, and how the checks-only gate works without compiling or running your library. For `SAMPLE_ACCOUNTS` and `SAMPLE_ENTRIES`, derive the cash closing normal balance and the accounting-equation difference through type normal balances showing the arithmetic. Explain why the data and rules are fictional, what the course browser does not verify and which limits remain.",
+            "es": "Explica cómo tus pruebas demuestran determinismo, pureza, seguridad con entradas congeladas, cada código de análisis, cada rama auxiliar, rechazo de objetos que no son planos, orden de claves extra, orden de problemas de registro, filtro por periodo, entradas vacías y todas las derivaciones de muestra. Indica cómo manejan las funciones los saldos vacíos y los asientos vacíos, cómo funciona la comprobación sintética de la ecuación contable y cómo funciona la compuerta de solo comprobaciones sin compilar ni ejecutar tu biblioteca. Para `SAMPLE_ACCOUNTS` y `SAMPLE_ENTRIES`, deriva el saldo normal de cierre de caja y la diferencia de la ecuación contable mediante los saldos normales por tipo mostrando la aritmética. Explica por qué los datos y reglas son ficticios, qué no verifica el navegador del curso y qué límites quedan."
+          },
+          "rubric": [
+            {
+              "id": "d03-p5-type-balances",
+              "points": 5,
+              "text": {
+                "en": "`typeNormalBalanceUnits` returns all five account-type keys, adds each balance normal balance to its account type, returns zero for every key on an empty list and never mutates its input.",
+                "es": "`typeNormalBalanceUnits` devuelve las cinco claves de tipo de cuenta, suma cada saldo normal al tipo de su cuenta, devuelve cero en cada clave para una lista vacía y nunca muta su entrada."
+              }
+            },
+            {
+              "id": "d03-p5-summary-fields",
+              "points": 5,
+              "text": {
+                "en": "`accountingEquationDifferenceUnits` applies the synthetic asset minus liability minus equity minus revenue plus expense check, and `summarizeLedger` returns every declared count, total, difference, balance flag, type balances and equation difference, with all values zero and `balanced` true for empty inputs.",
+                "es": "`accountingEquationDifferenceUnits` aplica la comprobación sintética de activo menos pasivo menos patrimonio menos ingreso más gasto, y `summarizeLedger` devuelve cada cantidad, total, diferencia, indicador de cuadre, saldos por tipo y diferencia de ecuación declarados, con todos los valores en cero y `balanced` verdadero para entradas vacías."
+              }
+            },
+            {
+              "id": "d03-p5-test-coverage",
+              "points": 5,
+              "text": {
+                "en": "Tests cover every parse code, every helper branch, boundary values, line count limits, extra keys anywhere, posting issue ordering, empty and frozen inputs, repeated calls, every sample derivation and the synthetic accounting-equation check; the evidence records actual commands and observed exit statuses for the compiler and tests.",
+                "es": "Las pruebas cubren cada código de análisis, cada rama auxiliar, valores límite, límites de cantidad de líneas, claves extra en cualquier lugar, orden de problemas de registro, entradas vacías y congeladas, llamadas repetidas, cada derivación de muestra y la comprobación sintética de la ecuación contable; la evidencia registra comandos reales y códigos de salida observados del compilador y las pruebas."
+              }
+            },
+            {
+              "id": "d03-p5-limits-and-evidence",
+              "points": 5,
+              "text": {
+                "en": "Labels all data and rules fictional with source and date, states that the browser checks exact answers, evidence and notes without compiling or running the library, claims no real accounting, bookkeeping, audit, tax, financial-reporting or legal compliance, human review, device check or Spanish certification, and keeps the evidence within the notes limit.",
+                "es": "Etiqueta todos los datos y reglas como ficticios con fuente y fecha, indica que el navegador comprueba respuestas exactas, evidencia y notas sin compilar ni ejecutar la biblioteca, no afirma cumplimiento contable, de teneduría de libros, auditoría, impuestos, informes financieros o derecho real, revisión humana, prueba en dispositivos ni certificación de español, y mantiene la evidencia dentro del límite de notas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d03-cash-normal-balance-units",
+              "prompt": {
+                "en": "For the posted sample ledger, what is `normalBalanceUnits` of account `AC-101`? Give the number with digits only.",
+                "es": "Para el libro de muestra registrado, ¿cuál es `normalBalanceUnits` de la cuenta `AC-101`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "1740"
+              ]
+            },
+            {
+              "id": "d03-equation-difference-units",
+              "prompt": {
+                "en": "For the sample ledger, what is `accountingEquationDifferenceUnits` from `summarizeLedger`? Give the number with digits only.",
+                "es": "Para el libro de muestra, ¿cuál es `accountingEquationDifferenceUnits` de `summarizeLedger`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

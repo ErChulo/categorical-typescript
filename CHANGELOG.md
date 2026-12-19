@@ -6,6 +6,24 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- **D03 reviewed optional capstone pilot (ADR 0023, OI-041).** D03, the fictional Briar Cove
+  double-entry ledger balancing engine ("Double-entry ledger balancing"), is the third reviewed
+  optional domain capstone with matching English and Spanish briefs and acceptance criteria in
+  `docs/capstones/`, an owner-delegated author review record (not separate-agent or human
+  review, and not Spanish certification), and a reviewed five-part assessment (20 rubric
+  criteria, 10 exact-answer checks) in `apps/web/src/content/capstone-assessments.json`.
+  `docs/capstones/D03-review.md` records the scope and limits. Reference tests in
+  `packages/course-core/src/capstoneD03Reference.test.ts` derive all ten answers. D03 opens
+  after M13 and M14, shows the checks-only notice, saves source and notes drafts, refuses
+  blank notes, records a failed variant 1 attempt from a wrong exact answer and passes variant
+  2 with exact answers and notes. The focused D01/D02/D03 smoke test covers D03 locked until
+  M13 and M14, opening after both, draft persistence, blank-notes refusal, wrong-answer
+  rejection, pass, reload persistence, 390 px fit and the open D04 review-pending refusal on
+  Chromium (36.6s); the full browser suites were not rerun for D03. Unit tests: 772 (629 core,
+  143 web); Chromium browser tests: 54. All six required capstones and optional D01, D02 and
+  D03 are reviewed; the three optional domain capstones D04 to D06 stay review-pending, and
+  course completion remains unreachable because modules other than M13 and M14 lack reviewed
+  assessments.
 - **D02 reviewed optional capstone pilot (ADR 0022, OI-041).** D02, the fictional Alder Basin
   bond cash-flow and duration engine ("Bond cash-flow and duration engine"), is the second
   reviewed optional domain capstone with matching English and Spanish briefs and acceptance
