@@ -15,7 +15,7 @@ Routes audited in English and Spanish, at 1280 x 900:
 - `/workbench`
 - `/settings`
 - `/assessment/M13`
-- `/capstone/C01` (locked state at audit time; C01 through C06, D01, D02 and D03 are now reviewed pilots and C02/C03/C04/C05/C06/D01/D02/D03 were added later; none of the reviewed workspaces is part of this contrast audit)
+- `/capstone/C01` (locked state at audit time; C01 through C06, D01, D02, D03 and D04 are now reviewed pilots and C02/C03/C04/C05/C06/D01/D02/D03/D04 were added later; none of the reviewed workspaces is part of this contrast audit)
 - `/glossary`
 - `/sources`
 
@@ -97,7 +97,7 @@ does not require a skip link there. The app-shell routes have one and it works f
 
 ## Limits
 
-- Automated runs in Chromium, Firefox and WebKit passed all 54 tests each on 2026-12-18, including the two accessibility tests (see `docs/CROSS-BROWSER.md`). The capstone audit covers C01 only in its locked state, not the reviewed C01 through C06, D01, D02 and D03 workspaces added later.
+- Automated runs in Chromium, Firefox and WebKit passed all 54 tests each on 2026-12-18, including the two accessibility tests (see `docs/CROSS-BROWSER.md`). The capstone audit covers C01 only in its locked state, not the reviewed C01 through C06, D01, D02, D03 and D04 workspaces added later.
 - No physical screen-reader pass (NVDA, VoiceOver or TalkBack). This audit checks names and
   structure, not reading order in assistive technology or live announcements.
 - SVG text in diagrams is excluded from the measured contrast pass.
@@ -105,7 +105,7 @@ does not require a skip link there. The app-shell routes have one and it works f
   Settings pressed and restart-confirmation states are measured. Non-text contrast for borders
   and focus indicators is not measured.
 - No 200% zoom, text-spacing override or physical-device pass.
-- `capstone/C01` is audited only in its locked state; the reviewed C01 through C06, D01, D02 and D03 workspaces were added after this audit and are covered by smoke tests, not by this contrast audit.
+- `capstone/C01` is audited only in its locked state; the reviewed C01 through C06, D01, D02, D03 and D04 workspaces were added after this audit and are covered by smoke tests, not by this contrast audit.
 - This audit does not close OI-010 or RL13. It supplies the contrast measurements and automated
   DOM evidence after the fixes above; the physical screen-reader pass remains open.
 

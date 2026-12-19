@@ -105,11 +105,12 @@ keys, last-attempt result card and attempt history. The form grades exact answer
 learner submits and renders no part score, running total or criterion credit before the provider
 stores the attempt. `CapstonePage` renders that form when a reviewed capstone assessment exists. C01 through C06 are
 the reviewed required capstone pilots (ADR 0015, ADR 0016, ADR 0017, ADR 0018, ADR 0019, ADR 0020)
-and optional D01, D02 and D03 are reviewed optional domain pilots (ADR 0021, ADR 0022, ADR 0023): their bilingual briefs
-and acceptance criteria are in `docs/capstones/`, all nine five-part assessments are in
+and optional D01, D02, D03 and D04 are reviewed optional domain pilots (ADR 0021, ADR 0022,
+ADR 0023, ADR 0024): their bilingual briefs
+and acceptance criteria are in `docs/capstones/`, all ten five-part assessments are in
 `CAPSTONE_ASSESSMENTS`, and the checks-only gate records real attempts and a pass from exact
-answers, part evidence and notes without compiling or running project source. The other 3
-optional domain capstones (D04 to D06) stay review-pending with no assessment.
+answers, part evidence and notes without compiling or running project source. The two
+optional domain capstones (D05 and D06) stay review-pending with no assessment.
 
 M13 is the reviewed pilot entry (`PILOT_ENTRY_MODULE_ID`): it has no module prerequisite because
 M01 to M12 have no reviewed assessment, while M14 still requires M13. Its lesson metadata has no
@@ -182,9 +183,9 @@ This makes the offline single-file build work without a server.
 ## Not built yet
 
 TypeScript laboratory, diagram editor, the four later workbench stages (model, types, code and
-tests), the prompt engine and the execution sandbox. C01 through C06 and optional D01, D02 and D03 are
-reviewed checks-only capstone pilots with bilingual briefs in `docs/capstones/` and nine
-five-part assessments in the registry; the other 3 optional domain capstones (D04 to D06) have no brief or reviewed assessment. The progress schema, shared gate and reviewed-attempt screen path store capstone
+tests), the prompt engine and the execution sandbox. C01 through C06 and optional D01, D02, D03
+and D04 are reviewed checks-only capstone pilots with bilingual briefs in `docs/capstones/` and
+ten five-part assessments in the registry; the two optional domain capstones (D05 and D06) have no brief or reviewed assessment. The progress schema, shared gate and reviewed-attempt screen path store capstone
 attempt history and passes, and the browser does not compile or run learner TypeScript source
 (ADR 0014, OI-006, OI-035). The workbench stores a requirement, its annotations and typed predicates in the
 `workbench` store (schema 2 migrates schema 1). One shared validator (`validateWorkbenchProject`)

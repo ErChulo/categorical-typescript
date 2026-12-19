@@ -3079,6 +3079,348 @@
           ]
         }
       ]
+    },
+    {
+      "version": 1,
+      "capstoneId": "D04",
+      "status": "reviewed",
+      "parts": [
+        {
+          "id": "simulation-model-and-request-intake",
+          "title": {
+            "en": "Simulation model, normalization and request intake",
+            "es": "Modelo de simulación, normalización y entrada de solicitudes"
+          },
+          "prompt": {
+            "en": "The fictional Fernhill Statistical Studio needs a typed pure TypeScript library for its synthetic simulation and regression exercises. Define the readonly `Channel`, `SimulationRequest`, `Observation`, `ParseResult`, `SampleSummary`, `BatchResult`, `RegressionFit`, `RegressionResult`, `StudySummary`, `StudySummaryResult` and related types, the channel literal union, the required API, `SAMPLE_REQUESTS` and `SAMPLE_OBSERVATIONS` from the brief. Explain the validation order, plain-object rejection, run identifier normalization, scalar field rules, weight count limits, weight element rules and extra-key handling of `parseSimulationRequest`, and why all data and rules are fictional. For `RAW_INVALID_REQUEST`, derive the total number of validation issues and the exact issue order. For `SAMPLE_REQUESTS`, derive the run count and explain the trusted-input boundary.",
+            "es": "El estudio estadístico ficticio Fernhill necesita una biblioteca pura tipada de TypeScript para sus ejercicios sintéticos de simulación y regresión. Define los tipos readonly `Channel`, `SimulationRequest`, `Observation`, `ParseResult`, `SampleSummary`, `BatchResult`, `RegressionFit`, `RegressionResult`, `StudySummary`, `StudySummaryResult` y los tipos relacionados, la unión literal de canal, la API requerida, `SAMPLE_REQUESTS` y `SAMPLE_OBSERVATIONS` del brief. Explica el orden de validación, el rechazo de valores que no son objetos planos, la normalización del identificador de ejecución, las reglas de campos escalares, los límites de cantidad de pesos, las reglas de elementos de pesos y el manejo de claves extra de `parseSimulationRequest`, y por qué todos los datos y reglas son ficticios. Para `RAW_INVALID_REQUEST`, deriva la cantidad total de problemas de validación y el orden exacto de los problemas. Para `SAMPLE_REQUESTS`, deriva la cantidad de ejecuciones y explica el límite de entrada confiable."
+          },
+          "rubric": [
+            {
+              "id": "d04-p1-model-and-api",
+              "points": 5,
+              "text": {
+                "en": "Defines the required simulation, parse, sample, observation, batch, regression and study summary types and public API with readonly fields, literal unions and declared signatures, without `any`, unchecked type assertion or unexpected suppressed errors, and keeps the library free of React, browser, storage, network, clock and random imports.",
+                "es": "Define los tipos requeridos de simulación, análisis, muestra, observación, lote, regresión y resumen de estudio y la API pública con campos readonly, uniones literales y las firmas declaradas, sin `any`, conversiones de tipo no comprobadas ni errores suprimidos inesperados, y mantiene la biblioteca libre de importaciones de React, navegador, almacenamiento, red, reloj y aleatoriedad."
+              }
+            },
+            {
+              "id": "d04-p1-parser-order",
+              "points": 5,
+              "text": {
+                "en": "`parseSimulationRequest` rejects non-plain values with `not-object` at `$`, validates scalar fields in the stated order, produces at most one issue per scalar field, normalizes `runId`, matches `channel` exactly, accumulates every independent issue and never throws or returns a partial request.",
+                "es": "`parseSimulationRequest` rechaza valores que no son objetos planos con `not-object` en `$`, valida los campos escalares en el orden indicado, produce como máximo un problema por campo escalar, normaliza `runId`, compara `channel` de forma exacta, acumula cada problema independiente y nunca lanza una excepción ni devuelve una solicitud parcial."
+              }
+            },
+            {
+              "id": "d04-p1-normalization-and-weights",
+              "points": 5,
+              "text": {
+                "en": "Validates `weights` count bounds, validates each weight in index order including holes and explicit `undefined`, enforces every issue code and boundary value, appends sorted top-level extra-key issues last, and returns a new normalized request without mutation.",
+                "es": "Valida los límites de cantidad de `weights`, valida cada peso en orden de índice incluidos huecos y `undefined` explícito, aplica cada código de problema y valor límite, agrega al final los problemas de claves extra de nivel superior ordenados y devuelve una solicitud normalizada nueva sin mutación."
+              }
+            },
+            {
+              "id": "d04-p1-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "`SAMPLE_REQUESTS` and `SAMPLE_OBSERVATIONS` match the brief exactly with unique valid identifiers and trusted boundaries; derives the invalid issue count and order and the sample run count with row-level reasoning; labels all data and rules fictional with source and date and records actual commands, results and limits in the evidence.",
+                "es": "`SAMPLE_REQUESTS` y `SAMPLE_OBSERVATIONS` coinciden exactamente con el brief con identificadores únicos válidos y límites confiables; deriva la cantidad y el orden de los problemas inválidos y la cantidad de ejecuciones de muestra con razonamiento por fila; etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d04-sample-run-count",
+              "prompt": {
+                "en": "How many request rows does `SAMPLE_REQUESTS` contain? Give the number with digits only.",
+                "es": "¿Cuántas filas de solicitudes contiene `SAMPLE_REQUESTS`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "3"
+              ]
+            },
+            {
+              "id": "d04-invalid-request-issue-count",
+              "prompt": {
+                "en": "How many parse issues does `parseSimulationRequest(RAW_INVALID_REQUEST)` return? Give the number with digits only.",
+                "es": "¿Cuántos problemas de análisis devuelve `parseSimulationRequest(RAW_INVALID_REQUEST)`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "seeded-draws-and-sample-totals",
+          "title": {
+            "en": "Seeded draws and sample totals",
+            "es": "Sorteos con semilla y totales de muestra"
+          },
+          "prompt": {
+            "en": "Using the fictional sample simulation requests, define the exhaustive channel generator `nextSeedState` with `assertNever`, `drawUnits` and `summarizeSample`. Explain how each channel uses its synthetic constants, how the state advances, how weights cycle, how each draw is formed, how `summarizeSample` computes the draw count, total, minimum, maximum, rounded mean and range, and why functions read fields instead of hardcoding sample values. For `SIM-101` and `SIM-102` in `SAMPLE_REQUESTS`, derive each draw total with draw-level arithmetic and show how trusted requests are bounded.",
+            "es": "Usando las solicitudes de simulación ficticias de muestra, define el generador exhaustivo de canal `nextSeedState` con `assertNever`, `drawUnits` y `summarizeSample`. Explica cómo cada canal usa sus constantes sintéticas, cómo avanza el estado, cómo hacen ciclo los pesos, cómo se forma cada sorteo, cómo `summarizeSample` calcula la cantidad de sorteos, el total, el mínimo, el máximo, la media redondeada y el rango, y por qué las funciones leen campos en vez de fijar valores de muestra. Para `SIM-101` y `SIM-102` en `SAMPLE_REQUESTS`, deriva cada total de sorteos con aritmética por sorteo y muestra cómo las solicitudes confiables están acotadas."
+          },
+          "rubric": [
+            {
+              "id": "d04-p2-exhaustive-channel",
+              "points": 5,
+              "text": {
+                "en": "`nextSeedState` uses an exhaustive `switch` with `assertNever` over both channels, returns the exact baseline and stress formulas and uses no unchecked cast or silent fallback.",
+                "es": "`nextSeedState` usa un `switch` exhaustivo con `assertNever` sobre ambos canales, devuelve las fórmulas exactas de baseline y stress y no usa conversiones no comprobadas ni respaldos silenciosos."
+              }
+            },
+            {
+              "id": "d04-p2-draw-sequence",
+              "points": 5,
+              "text": {
+                "en": "`drawUnits` starts from the request seed, advances the state first on each step, cycles weights from index 0, adds offset and weight modulo 1000, returns a new list and never mutates the request or its weights.",
+                "es": "`drawUnits` empieza con la semilla de la solicitud, avanza el estado primero en cada paso, hace ciclo de pesos desde el índice 0, suma desplazamiento y peso módulo 1000, devuelve una lista nueva y nunca muta la solicitud ni sus pesos."
+              }
+            },
+            {
+              "id": "d04-p2-sample-summary",
+              "points": 5,
+              "text": {
+                "en": "`summarizeSample` computes the draw count, total, minimum, maximum, rounded mean with halves toward positive infinity and normalized zero, and range as maximum minus minimum, with no mutation and no hardcoded sample values.",
+                "es": "`summarizeSample` calcula la cantidad de sorteos, el total, el mínimo, el máximo, la media redondeada con mitades hacia infinito positivo y cero normalizado, y el rango como máximo menos mínimo, sin mutación ni valores de muestra fijados."
+              }
+            },
+            {
+              "id": "d04-p2-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the `SIM-101` and `SIM-102` draw totals with state, weight and draw arithmetic, labels all data and rules fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva los totales de sorteos de `SIM-101` y `SIM-102` con aritmética de estado, pesos y sorteos, etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d04-run-101-draw-total-units",
+              "prompt": {
+                "en": "For `SIM-101` in `SAMPLE_REQUESTS`, what is `totalUnits` from `summarizeSample`? Give the number with digits only.",
+                "es": "Para `SIM-101` en `SAMPLE_REQUESTS`, ¿cuál es `totalUnits` de `summarizeSample`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "1094"
+              ]
+            },
+            {
+              "id": "d04-run-102-draw-total-units",
+              "prompt": {
+                "en": "For `SIM-102` in `SAMPLE_REQUESTS`, what is `totalUnits` from `summarizeSample`? Give the number with digits only.",
+                "es": "Para `SIM-102` en `SAMPLE_REQUESTS`, ¿cuál es `totalUnits` de `summarizeSample`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "2269"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "observation-model-and-batch-validation",
+          "title": {
+            "en": "Observation model and batch validation",
+            "es": "Modelo de observaciones y validación de lotes"
+          },
+          "prompt": {
+            "en": "Define `Observation`, `BatchCode`, `BatchIssue`, `BatchResult` and `validateObservationBatch` with the exact semantics from the brief. Explain duplicate-pair detection in stored order, how too-few observations and zero x variance are detected, why issues appear in the stated order, why a failed batch returns no totals or partial totals, how `xSumUnits` and `ySumUnits` are computed on success, how an empty list behaves, and why functions read fields instead of hardcoding sample values. For `INVALID_OBSERVATION_BATCH`, derive the total issue count and the exact issue order showing each observation. For `SAMPLE_OBSERVATIONS`, derive the observation count and explain the trusted-input boundary.",
+            "es": "Define `Observation`, `BatchCode`, `BatchIssue`, `BatchResult` y `validateObservationBatch` con la semántica exacta del brief. Explica la detección de pares duplicados en orden almacenado, cómo se detectan muy pocas observaciones y varianza x cero, por qué los problemas aparecen en el orden indicado, por qué un lote fallido no devuelve totales ni totales parciales, cómo se calculan `xSumUnits` y `ySumUnits` al tener éxito, cómo se comporta una lista vacía y por qué las funciones leen campos en vez de fijar valores de muestra. Para `INVALID_OBSERVATION_BATCH`, deriva la cantidad total de problemas y el orden exacto de los problemas mostrando cada observación. Para `SAMPLE_OBSERVATIONS`, deriva la cantidad de observaciones y explica el límite de entrada confiable."
+          },
+          "rubric": [
+            {
+              "id": "d04-p3-duplicate-order",
+              "points": 5,
+              "text": {
+                "en": "`validateObservationBatch` reports duplicate pair ids in stored order at `observations[i].pairId`, records each pair id on its first occurrence and keeps each duplicate issue independent.",
+                "es": "`validateObservationBatch` informa identificadores de pares duplicados en orden almacenado en `observations[i].pairId`, registra cada identificador de par en su primera aparición y mantiene independiente cada problema de duplicado."
+              }
+            },
+            {
+              "id": "d04-p3-batch-rules",
+              "points": 5,
+              "text": {
+                "en": "`validateObservationBatch` reports `too-few-observations` at `observations` below the minimum count, reports `zero-x-variance` at `observations` only at or above the minimum count when every x value is equal, and orders the count issue before the variance issue.",
+                "es": "`validateObservationBatch` informa `too-few-observations` en `observations` por debajo de la cantidad mínima, informa `zero-x-variance` en `observations` solo en o por encima de la cantidad mínima cuando todos los valores x son iguales, y ordena el problema de cantidad antes del problema de varianza."
+              }
+            },
+            {
+              "id": "d04-p3-batch-totals",
+              "points": 5,
+              "text": {
+                "en": "Returns no `observationCount`, `xSumUnits` or `ySumUnits` or partial totals when any issue exists; returns the exact count and x and y sums in stored order on success; handles empty lists and frozen inputs without mutation.",
+                "es": "No devuelve `observationCount`, `xSumUnits` ni `ySumUnits` ni totales parciales cuando existe algún problema; devuelve la cantidad exacta y las sumas x e y en orden almacenado al tener éxito; maneja listas vacías y entradas congeladas sin mutación."
+              }
+            },
+            {
+              "id": "d04-p3-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the invalid batch issue count and order and the sample observation count with row-level reasoning, labels all data and rules fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva la cantidad y el orden de los problemas de lote inválido y la cantidad de observaciones de muestra con razonamiento por fila, etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d04-sample-observation-count",
+              "prompt": {
+                "en": "How many observation rows does `SAMPLE_OBSERVATIONS` contain? Give the number with digits only.",
+                "es": "¿Cuántas filas de observaciones contiene `SAMPLE_OBSERVATIONS`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "6"
+              ]
+            },
+            {
+              "id": "d04-invalid-batch-issue-count",
+              "prompt": {
+                "en": "How many batch issues does `validateObservationBatch(INVALID_OBSERVATION_BATCH)` return? Give the number with digits only.",
+                "es": "¿Cuántos problemas de lote devuelve `validateObservationBatch(INVALID_OBSERVATION_BATCH)`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "linear-regression-fit-and-diagnostics",
+          "title": {
+            "en": "Linear regression fit and diagnostics",
+            "es": "Ajuste de regresión lineal y diagnósticos"
+          },
+          "prompt": {
+            "en": "Define `RegressionFit`, `RegressionResult`, `fitRegression` and `predictYMilliUnits` with the exact semantics from the brief. Explain how batch validation is reused, how sumX, sumY, sumXX and sumXY produce the mean, slope and intercept, how predictions and residuals form residual sum, residual squares and total squares, how `roundWhole` and `roundMilli` handle halves and zero, how the zero total-squares R-squared rule works, how `predictYMilliUnits` uses rounded fields, why a failed batch returns no fit, and why functions read fields instead of hardcoding sample values. For `SAMPLE_OBSERVATIONS`, derive the regression slope and residual-squares value in milli-units with intermediate arithmetic and residual-level reasoning.",
+            "es": "Define `RegressionFit`, `RegressionResult`, `fitRegression` y `predictYMilliUnits` con la semántica exacta del brief. Explica cómo se reutiliza la validación de lotes, cómo sumX, sumY, sumXX y sumXY producen la media, la pendiente y el intercepto, cómo las predicciones y los residuos forman la suma de residuos, los cuadrados de residuos y los cuadrados totales, cómo `roundWhole` y `roundMilli` manejan mitades y cero, cómo funciona la regla de R cuadrado con cuadrados totales cero, cómo `predictYMilliUnits` usa campos redondeados, por qué un lote fallido no devuelve ajuste y por qué las funciones leen campos en vez de fijar valores de muestra. Para `SAMPLE_OBSERVATIONS`, deriva la pendiente de regresión y el valor de cuadrados de residuos en milli-unidades con aritmética intermedia y razonamiento por residuo."
+          },
+          "rubric": [
+            {
+              "id": "d04-p4-fit-formulas",
+              "points": 5,
+              "text": {
+                "en": "`fitRegression` validates first, computes the exact sums and ordinary least-squares slope and intercept in stored order, returns no `fit` on failure and never mutates inputs.",
+                "es": "`fitRegression` valida primero, calcula las sumas exactas y la pendiente e intercepto exactos de mínimos cuadrados ordinarios en orden almacenado, no devuelve `fit` al fallar y nunca muta las entradas."
+              }
+            },
+            {
+              "id": "d04-p4-residuals",
+              "points": 5,
+              "text": {
+                "en": "Computes predicted values, residual sum, residual squares and total squares with the exact formulas, applies the zero total-squares R-squared rule and computes the rounded R-squared ratio for valid batches.",
+                "es": "Calcula los valores predichos, la suma de residuos, los cuadrados de residuos y los cuadrados totales con las fórmulas exactas, aplica la regla de R cuadrado con cuadrados totales cero y calcula la razón de R cuadrado redondeada para lotes válidos."
+              }
+            },
+            {
+              "id": "d04-p4-rounding-prediction",
+              "points": 5,
+              "text": {
+                "en": "`roundWhole` and `roundMilli` use `Math.round` with halves toward positive infinity and normalize rounded zero to `0`; every scaled fit field uses the rule and `predictYMilliUnits` uses rounded slope and intercept without mutation.",
+                "es": "`roundWhole` y `roundMilli` usan `Math.round` con mitades hacia infinito positivo y normalizan el cero redondeado a `0`; cada campo escalado del ajuste usa la regla y `predictYMilliUnits` usa la pendiente y el intercepto redondeados sin mutación."
+              }
+            },
+            {
+              "id": "d04-p4-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the regression slope and residual-squares milli-units with sum, residual and rounding arithmetic, labels all data and rules fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva la pendiente de regresión y las milli-unidades de cuadrados de residuos con aritmética de sumas, residuos y redondeo, etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d04-regression-slope-milli-units",
+              "prompt": {
+                "en": "For the sample fit of `SAMPLE_OBSERVATIONS`, what is `slopeMilliUnits` from `fitRegression`? Give the number with digits only.",
+                "es": "Para el ajuste de muestra de `SAMPLE_OBSERVATIONS`, ¿cuál es `slopeMilliUnits` de `fitRegression`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "2000"
+              ]
+            },
+            {
+              "id": "d04-regression-sse-milli-units",
+              "prompt": {
+                "en": "For the sample fit of `SAMPLE_OBSERVATIONS`, what is `residualSquaresMilliUnits` from `fitRegression`? Give the number with digits only.",
+                "es": "Para el ajuste de muestra de `SAMPLE_OBSERVATIONS`, ¿cuál es `residualSquaresMilliUnits` de `fitRegression`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "12000"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "study-summary-and-limits",
+          "title": {
+            "en": "Study summary, evidence and honest limits",
+            "es": "Resumen de estudio, evidencia y límites honestos"
+          },
+          "prompt": {
+            "en": "Explain how your tests prove determinism, purity, frozen-input safety, every parse code, both channel branches, weight cycling, duplicate and short batch rejection, zero x variance, rounding of halves and negative zero, prediction from the rounded fit and all sample derivations. State how functions handle invalid observations, how `summarizeStudy` combines sample and fit fields, how `predictYMilliUnits` predicts from the rounded fit, and how the checks-only gate works without compiling or running your library. For `SAMPLE_REQUESTS[0]` and `SAMPLE_OBSERVATIONS`, derive the prediction at `xUnits` `5` in milli-units and the rounded R-squared milli value through the slope, intercept, residual squares and total squares showing the arithmetic. Explain why the data and rules are fictional, what the course browser does not verify and which limits remain.",
+            "es": "Explica cómo tus pruebas demuestran determinismo, pureza, seguridad con entradas congeladas, cada código de análisis, ambas ramas de canal, ciclo de pesos, rechazo de lotes duplicados y cortos, varianza x cero, redondeo de mitades y cero negativo, predicción desde el ajuste redondeado y todas las derivaciones de muestra. Indica cómo manejan las funciones las observaciones inválidas, cómo `summarizeStudy` combina campos de muestra y ajuste, cómo `predictYMilliUnits` predice desde el ajuste redondeado y cómo funciona la compuerta de solo comprobaciones sin compilar ni ejecutar tu biblioteca. Para `SAMPLE_REQUESTS[0]` y `SAMPLE_OBSERVATIONS`, deriva la predicción en `xUnits` `5` en milli-unidades y el valor de R cuadrado redondeado en milli mediante la pendiente, el intercepto, los cuadrados de residuos y los cuadrados totales mostrando la aritmética. Explica por qué los datos y reglas son ficticios, qué no verifica el navegador del curso y qué límites quedan."
+          },
+          "rubric": [
+            {
+              "id": "d04-p5-summary-fields",
+              "points": 5,
+              "text": {
+                "en": "`summarizeStudy` calls `summarizeSample` and `fitRegression`, returns every declared summary field from both results, propagates batch errors without a summary and never mutates inputs.",
+                "es": "`summarizeStudy` llama a `summarizeSample` y a `fitRegression`, devuelve cada campo de resumen declarado de ambos resultados, propaga errores de lote sin resumen y nunca muta las entradas."
+              }
+            },
+            {
+              "id": "d04-p5-prediction-r-squared",
+              "points": 5,
+              "text": {
+                "en": "`predictYMilliUnits` returns rounded slope times `xUnits` plus rounded intercept; R-squared uses 1000 when total squares are zero and otherwise rounds the stated ratio with zero normalized to `0`; both functions never mutate inputs.",
+                "es": "`predictYMilliUnits` devuelve la pendiente redondeada por `xUnits` más el intercepto redondeado; R cuadrado usa 1000 cuando los cuadrados totales son cero y en otro caso redondea la razón indicada con cero normalizado a `0`; ambas funciones nunca mutan las entradas."
+              }
+            },
+            {
+              "id": "d04-p5-test-coverage",
+              "points": 5,
+              "text": {
+                "en": "Tests cover every parse code, both channels, weight cycling, count and range boundaries, holes, sorted extra keys, duplicate, short and zero-x-variance batches, rounding including negative zero, prediction, empty and frozen inputs, repeated calls, every sample derivation and the ten exact answers; evidence records actual commands and observed exit statuses.",
+                "es": "Las pruebas cubren cada código de análisis, ambos canales, ciclo de pesos, límites de cantidad y rango, huecos, claves extra ordenadas, lotes duplicados, cortos y con varianza x cero, redondeo incluido cero negativo, predicción, entradas vacías y congeladas, llamadas repetidas, cada derivación de muestra y las diez respuestas exactas; la evidencia registra comandos reales y códigos de salida observados."
+              }
+            },
+            {
+              "id": "d04-p5-limits-and-evidence",
+              "points": 5,
+              "text": {
+                "en": "Labels all data and rules fictional with source and date, states that the browser checks exact answers, evidence and notes without compiling or running the library, states that the synthetic generator is not a real random standard or suitable for security or unbiased sampling, claims no real simulation, statistical, regression, forecasting, scientific or financial compliance, human review, device check or Spanish certification, and keeps the evidence within the notes limit.",
+                "es": "Etiqueta todos los datos y reglas como ficticios con fuente y fecha, indica que el navegador comprueba respuestas exactas, evidencia y notas sin compilar ni ejecutar la biblioteca, indica que el generador sintético no es una norma real de aleatoriedad ni es adecuado para seguridad o muestreo sin sesgo, no afirma cumplimiento real de simulación, estadística, regresión, pronóstico, ciencia o finanzas, revisión humana, prueba en dispositivos ni certificación de español, y mantiene la evidencia dentro del límite de notas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d04-prediction-at-x-5-milli-units",
+              "prompt": {
+                "en": "For the sample fit of `SAMPLE_OBSERVATIONS`, what does `predictYMilliUnits(fit, 5)` return? Give the number with digits only.",
+                "es": "Para el ajuste de muestra de `SAMPLE_OBSERVATIONS`, ¿qué devuelve `predictYMilliUnits(fit, 5)`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "13000"
+              ]
+            },
+            {
+              "id": "d04-r-squared-milli",
+              "prompt": {
+                "en": "For the sample fit of `SAMPLE_OBSERVATIONS`, what is `rSquaredMilli` from `fitRegression`? Give the number with digits only.",
+                "es": "Para el ajuste de muestra de `SAMPLE_OBSERVATIONS`, ¿cuál es `rSquaredMilli` de `fitRegression`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "854"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

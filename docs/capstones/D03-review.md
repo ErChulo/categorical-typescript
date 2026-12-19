@@ -128,13 +128,15 @@ review:
   synthetic ledger units, not money, and its periods are labels, not dates or accounting
   periods of a real entity.
 - At the time of this review C01, C02, C03, C04, C05 and C06 are the six reviewed required
-  capstone pilots and D01, D02 and D03 are the first three reviewed optional domain pilots. The
-  three remaining optional domain capstones D04 to D06 remain review-pending without briefs or
-  assessments (OI-041). Course completion remains unreachable because modules other than M13
-  and M14 have no reviewed assessment and cannot pass (OI-026, OI-041).
-- C06, D01, D02 and D03 were registered after the accessibility contrast audit in
+  capstone pilots and D01, D02 and D03 are the first three reviewed optional domain pilots.
+  Later status (2026-12-19): optional D04 was reviewed under ADR 0024; the two remaining
+  optional domain capstones D05 and D06 remain review-pending without briefs or assessments
+  (OI-041). Course completion remains unreachable because modules other than M13 and M14 have
+  no reviewed assessment and cannot pass (OI-026, OI-041).
+- C06, D01, D02, D03 and D04 were registered after the accessibility contrast audit in
   `docs/A11Y-AUDIT.md`; none of the reviewed capstone workspaces was part of that audit.
   Physical devices and screen readers were not tested.
-- The full Firefox and WebKit suites predate D03 registration and were not rerun for this
-  change; the focused D01/D02/D03 smoke test passed on Chromium (36.6s). The full Chromium
-  suite was not rerun for D03 either.
+- The full Firefox and WebKit suites predate D03 and D04 registration and were not rerun for
+  these changes; the focused D01/D02/D03 smoke test passed on Chromium (36.6s) and the focused
+  D01/D02/D03/D04 smoke test passed on Chromium (45.7s). The full Chromium suite was not rerun
+  for D03 or D04 either.

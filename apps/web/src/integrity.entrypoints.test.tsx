@@ -329,7 +329,7 @@ describe('integrity entry points', () => {
     const pilot = passReviewed(passReviewed(empty(), m13, m13Assessment), m14, m14Assessment);
 
     // The shipped C01 pilot is reviewed but a pass still needs stored attempt history, and
-    // optional D04 remains review-pending.
+    // optional D05 remains review-pending.
     const noAttempt = markCapstonePassed(pilot, capstone.id, 'Reviewed.', NOW, context);
     expect(noAttempt.ok).toBe(false);
     if (!noAttempt.ok) {
@@ -337,10 +337,10 @@ describe('integrity entry points', () => {
         'Capstone C01 is marked passed without a passing capstone attempt.',
       );
     }
-    const noAssessment = markCapstonePassed(pilot, 'D04', 'Reviewed.', NOW, context);
+    const noAssessment = markCapstonePassed(pilot, 'D05', 'Reviewed.', NOW, context);
     expect(noAssessment.ok).toBe(false);
     if (!noAssessment.ok) {
-      expect(noAssessment.error).toContain('Capstone D04 has no reviewed capstone assessment.');
+      expect(noAssessment.error).toContain('Capstone D05 has no reviewed capstone assessment.');
     }
 
     // A test-only reviewed assessment still needs stored attempt history before a pass.

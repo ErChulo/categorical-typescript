@@ -4,7 +4,7 @@ Baseline: AMD-012 revision 1.0, gate G32. This file records what exists, what is
 blocks each subgate. It claims no pass. The gate rows live in `docs/ACCEPTANCE-GATES.md`, and the
 requirements are R-T01 to R-T21 in `docs/REQUIREMENTS.md`.
 
-Inspected on 2026-12-16 at commit `dbee5ff`; run lifecycle notes updated 2026-12-18; selector assignment and run-history polish notes updated 2026-12-18; D01 capstone notes updated 2026-12-19; D02 capstone notes updated 2026-12-19; D03 capstone notes updated 2026-12-19.
+Inspected on 2026-12-16 at commit `dbee5ff`; run lifecycle notes updated 2026-12-18; selector assignment and run-history polish notes updated 2026-12-18; D01 capstone notes updated 2026-12-19; D02 capstone notes updated 2026-12-19; D03 capstone notes updated 2026-12-19; D04 capstone notes updated 2026-12-19.
 
 ## Summary
 
@@ -18,7 +18,7 @@ Inspected on 2026-12-16 at commit `dbee5ff`; run lifecycle notes updated 2026-12
   snapshot schema, with validation and a stored version for each reference.
 - `packages/course-core/src/completion.ts` holds one completion predicate: all 43 modules passed,
   the six required capstones passed, no unresolved critical error. The Excel track is not read.
-- Progress schema 6 adds explicit chapter and run ids to archived module and capstone progress for chapter resets and course restarts. Schema 5 added the archive list, and schema 4 added course runs, the active run, archived runs, and capstone attempt history and pass evidence, with migrations from versions 1 to 5 (version 4 migrates with an empty archive and version 5 derives explicit ids once from stored cycles and runs). One shared capstone gate requires a reviewed capstone assessment and a stored passing capstone attempt; C01, C02, C03, C04, C05 and C06 are reviewed required capstone pilots and optional D01, D02 and D03 are reviewed optional pilots (ADR 0015, ADR 0016, ADR 0017, ADR 0018, ADR 0019, ADR 0020, ADR 0021, ADR 0022, ADR 0023), so their attempts and passes can be recorded while the 3 optional domain capstones D04 to D06 stay review-pending.
+- Progress schema 6 adds explicit chapter and run ids to archived module and capstone progress for chapter resets and course restarts. Schema 5 added the archive list, and schema 4 added course runs, the active run, archived runs, and capstone attempt history and pass evidence, with migrations from versions 1 to 5 (version 4 migrates with an empty archive and version 5 derives explicit ids once from stored cycles and runs). One shared capstone gate requires a reviewed capstone assessment and a stored passing capstone attempt; C01, C02, C03, C04, C05 and C06 are reviewed required capstone pilots and optional D01, D02, D03 and D04 are reviewed optional pilots (ADR 0015, ADR 0016, ADR 0017, ADR 0018, ADR 0019, ADR 0020, ADR 0021, ADR 0022, ADR 0023, ADR 0024), so their attempts and passes can be recorded while the 2 optional domain capstones D05 and D06 stay review-pending.
 - The bank holds twelve verified M13 and M14 items. The reviewed M13 and M14 pages grade them
   directly, and `markModulePassed` is called after a passed attempt. M13 is the reviewed pilot
   entry with no module prerequisite, so the fresh E2E M13 path reaches the assessment with no
@@ -48,8 +48,8 @@ Inspected on 2026-12-16 at commit `dbee5ff`; run lifecycle notes updated 2026-12
   restore and two practice sets; jsdom and core tests cover draw, close, reuse, failures and
   practice blueprint import validation. The reviewed form still grades its fixed parts rather
   than the drawn items. There is no concurrent-tab conflict detection and no per-run grouping of
-  assessment outcomes, assignment outcomes or artifact links. C01 through C06 and optional D01, D02 and D03 are reviewed checks-only pilots;
-  the other 3 optional domain capstones (D04 to D06) have no reviewed assessment. Archived progress shows stored attempts and
+  assessment outcomes, assignment outcomes or artifact links. C01 through C06 and optional D01, D02, D03 and D04 are reviewed checks-only pilots;
+  the other 2 optional domain capstones (D05 and D06) have no reviewed assessment. Archived progress shows stored attempts and
   capstone evidence. The browser paths cover assessment
   retry, module pass, course restart and chapter reset.
 - Subgate status: no `PASS`. G32.01 to G32.06, G32.08 to G32.16, G32.18 to G32.21 are
@@ -75,7 +75,7 @@ Inspected on 2026-12-16 at commit `dbee5ff`; run lifecycle notes updated 2026-12
 | G32.13 | Confirmations move focus to the confirm button; Escape or Cancel returns focus to the trigger, or to the result notice after a successful chapter reset; handler refs ignore a repeated call in the same tick; jsdom and Chromium tests cover cancel, Escape, focus and confirm for both actions, including a same-tick duplicate confirm click | Concurrent-tab conflict detection, interrupted-write and duplicate-attempt tests | Add storage conflict detection and failure tests |
 | G32.14 | `openAssignment` draws non-graded practice sets from a `-practice` blueprint; weak concepts come from failed parts with fallback to blueprint objectives; practice never grades or unlocks; tests cover P01/P02 and no module attempts | A dedicated weak-concept ordering assertion | Add a weak-concept test with a failed assessed part |
 | G32.15 | Bank prompts are bilingual; assignment notes, failure banners, practice labels and recovery actions have English and Spanish keys and tests | No cross-language assignment equivalence comparison | Compare drawn ids and labels across languages in tests |
-| G32.16 | Strict schema validation and migrations from versions 1 to 5 with tests; schema 6 adds explicit chapter and run ids to archives; archived entries validate lessons, attempts, reviewed assessments, pass dates, evidence, ids and chapter-reset scope; archives keep the newest two and enforce the 1 MB import limit; runs, run attempts and archives round-trip through export/import; import validation accepts practice `-practice` snapshots and rejects an assessment snapshot used as practice; C01 through C06 and optional D01, D02 and D03 are reviewed
+| G32.16 | Strict schema validation and migrations from versions 1 to 5 with tests; schema 6 adds explicit chapter and run ids to archives; archived entries validate lessons, attempts, reviewed assessments, pass dates, evidence, ids and chapter-reset scope; archives keep the newest two and enforce the 1 MB import limit; runs, run attempts and archives round-trip through export/import; import validation accepts practice `-practice` snapshots and rejects an assessment snapshot used as practice; C01 through C06 and optional D01, D02, D03 and D04 are reviewed
 checks-only capstone pilots whose attempts and passes round-trip | Certificates; drawn assignments for the reviewed form | Add certificates and draw assignments for the reviewed form |
 | G32.17 | None | Authored variants and an editorial equivalence review | Author and review (OI-026) |
 | G32.18 | The offline single-file build exists and needs no network | The lifecycle to test offline | Test after the actions exist |

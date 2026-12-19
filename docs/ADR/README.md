@@ -25,6 +25,7 @@
 | [0021](adr/0021-d01-capstone-pilot.md) | D01 optional capstone uses the same checks-only pilot gate | Accepted |
 | [0022](adr/0022-d02-capstone-pilot.md) | D02 optional capstone uses the same checks-only pilot gate | Accepted |
 | [0023](adr/0023-d03-capstone-pilot.md) | D03 optional capstone uses the same checks-only pilot gate | Accepted |
+| [0024](adr/0024-d04-capstone-pilot.md) | D04 optional capstone uses the same checks-only pilot gate | Accepted |
 
 New decisions go in this folder as `NNNN-short-name.md`. A material deviation from the owner
 specification needs owner approval and a line in the decision.

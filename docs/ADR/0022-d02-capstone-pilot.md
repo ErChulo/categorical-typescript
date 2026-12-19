@@ -39,8 +39,8 @@ matching English and Spanish briefs, reference tests, browser coverage and updat
 5. Keep the four other optional domain capstones D03 to D06 review-pending. All six required
    capstones (C01 to C06) and optional D01 and D02 now have reviewed assessments; course
    completion remains unreachable because modules other than M13 and M14 have no reviewed
-   assessment and cannot pass. (Later status: optional D03 was reviewed under ADR 0023; only
-   optional D04 to D06 remain review-pending.)
+   assessment and cannot pass. (Later status: optional D03 was reviewed under ADR 0023 and
+   optional D04 under ADR 0024; only optional D05 and D06 remain review-pending.)
 
 ## Consequences
 
@@ -56,9 +56,10 @@ matching English and Spanish briefs, reference tests, browser coverage and updat
   notes draft persistence, blank-notes refusal, a wrong-answer critical error, a passing variant
   2 attempt, reload persistence, 390 px fit and the open D03 workspace refusing a pass as
   review-pending on Chromium (24.6s). The full Chromium, Firefox and WebKit suites were not
-  rerun for D02. (Later status: the registry holds nine reviewed assessments after D03; the
-  focused D01/D02/D03 smoke test passed on Chromium (36.6s) under ADR 0023.)
+  rerun for D02. (Later status: the registry holds nine reviewed assessments after D03 and ten
+  after D04; the focused D01/D02/D03 smoke test passed on Chromium (36.6s) under ADR 0023 and
+  the focused D01/D02/D03/D04 smoke test passed on Chromium (45.7s) under ADR 0024.)
 - Browser compilation and isolated execution remain governed by ADR 0014 and OI-006/OI-007.
-- OI-041 stays open for the three optional domain capstones D04 to D06 after optional D03 was
-  reviewed under ADR 0023, and for the missing reviewed assessments in the other modules; its D02
-  blocker is resolved.
+- OI-041 stays open for the two optional domain capstones D05 and D06 after optional D03 and
+  D04 were reviewed under ADR 0023 and ADR 0024, and for the missing reviewed assessments in
+  the other modules; its D02 blocker is resolved.
