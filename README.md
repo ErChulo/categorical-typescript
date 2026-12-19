@@ -112,19 +112,20 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
   written module remains. Capstone workspaces exist at `/:lang/capstone/:capstoneId`. C01 opens
   after M13 and M14 pass; C02 opens after C01; C03 opens after C02; C04 opens after C03;
   C05 opens after C04 and C06 chains after C05, and the optional projects share the pilot
-  prerequisite. The workspace stores TypeScript source and evidence
+  prerequisite; optional D01 is reviewed and D02 to D06 stay review-pending. The workspace stores TypeScript source and evidence
   notes in the existing code draft store (reload and export preserve them), leaves Run disabled
   because there is no browser TypeScript compiler or execution sandbox (ADR 0014, OI-006,
-  OI-035). C01, C02, C03, C04, C05 and C06 are the reviewed capstone pilots (ADR 0015, ADR 0016,
-  ADR 0017, ADR 0018, ADR 0019, ADR 0020): `docs/capstones/` holds bilingual briefs, acceptance
-  criteria and review records, and the registry holds six five-part assessments with 20
+  OI-035). C01, C02, C03, C04, C05 and C06 are the reviewed required capstone pilots and D01 is
+  the reviewed optional claims and reserve pipeline pilot (ADR 0015, ADR 0016, ADR 0017,
+  ADR 0018, ADR 0019, ADR 0020, ADR 0021): `docs/capstones/` holds bilingual briefs, acceptance
+  criteria and review records, and the registry holds seven five-part assessments with 20
   self-check rubric criteria and 10 exact-answer checks each. The
   checks-only gate checks exact answers, five part evidence fields and notes; it does not
   compile or run project source, and learners run `npx tsc --noEmit` and their own tests in
   their own terminal. A passing attempt with notes records the pass through
   `ProgressProvider.submitCapstoneAttempt` and the shared `capstoneGateProblems` gate in one
-  step; blank notes leave no attempt or pass. The other 6 optional domain capstones remain
-  review-pending with no brief or assessment, so a submit attempt there is refused with
+  step; blank notes leave no attempt or pass. The other 5 optional domain capstones (D02 to D06)
+  remain review-pending with no brief or assessment, so a submit attempt there is refused with
   `Capstone <id> has no reviewed capstone assessment.`. Progress schema 6 stores capstone
   attempt history and pass evidence. `AssessmentPage` and `CapstonePage` share the reviewed
   five-part form and attempt history (`ReviewedAttempt.tsx`), which shows no part score before

@@ -2053,6 +2053,348 @@
           ]
         }
       ]
+    },
+    {
+      "version": 1,
+      "capstoneId": "D01",
+      "status": "reviewed",
+      "parts": [
+        {
+          "id": "claim-model-and-intake",
+          "title": {
+            "en": "Claim notices, normalization and intake validation",
+            "es": "Avisos de siniestro, normalización y validación de recepción"
+          },
+          "prompt": {
+            "en": "The fictional Juniper Ridge claims office needs a typed pure TypeScript library for synthetic claim notices. Define the readonly `ClaimNotice` and `ClaimRecord` types, the channel, coverage tier, band and status literal unions, the required API and `SAMPLE_NOTICES` from the brief. Explain the validation order, plain-object rejection, identifier normalization, bounds and extra-key handling of `parseClaimNotice`, and why all data is fictional. For `RAW_INVALID_NOTICE`, derive the total number of validation issues and the exact issue order. For `SAMPLE_NOTICES`, derive the number of notices and explain the trusted-record boundary.",
+            "es": "La oficina ficticia de siniestros Juniper Ridge necesita una biblioteca pura tipada de TypeScript para avisos de siniestro sintéticos. Define los tipos readonly `ClaimNotice` y `ClaimRecord`, las uniones literales de canal, nivel de cobertura, banda y estado, la API requerida y `SAMPLE_NOTICES` del brief. Explica el orden de validación, el rechazo de objetos que no son planos, la normalización de identificadores, los límites y el manejo de claves extra de `parseClaimNotice`, y por qué todos los datos son ficticios. Para `RAW_INVALID_NOTICE`, deriva la cantidad total de problemas de validación y el orden exacto de los problemas. Para `SAMPLE_NOTICES`, deriva la cantidad de avisos y explica el límite de registros confiables."
+          },
+          "rubric": [
+            {
+              "id": "d01-p1-model-and-api",
+              "points": 5,
+              "text": {
+                "en": "Defines the required notice, record, action, payment instruction, parse result and public API types with readonly fields, literal unions and the declared signatures, without `any`, unchecked type assertion or unexpected suppressed errors, and keeps the library free of React, browser, storage, network, clock and random imports.",
+                "es": "Define los tipos requeridos de aviso, registro, acción, instrucción de pago, resultado de análisis y API pública con campos readonly, uniones literales y las firmas declaradas, sin `any`, conversiones de tipo no comprobadas ni errores suprimidos inesperados, y mantiene la biblioteca libre de importaciones de React, navegador, almacenamiento, red, reloj y aleatoriedad."
+              }
+            },
+            {
+              "id": "d01-p1-parser-order",
+              "points": 5,
+              "text": {
+                "en": "`parseClaimNotice` rejects non-plain objects with `not-object` at `$`, validates scalar fields in the stated order, produces at most one issue per scalar field, sorts extra keys and accumulates every independent issue without throwing or returning a partial notice.",
+                "es": "`parseClaimNotice` rechaza objetos que no son planos con `not-object` en `$`, valida los campos escalares en el orden indicado, produce como máximo un problema por campo escalar, ordena las claves extra y acumula cada problema independiente sin lanzar una excepción ni devolver un aviso parcial."
+              }
+            },
+            {
+              "id": "d01-p1-normalization-bounds",
+              "points": 5,
+              "text": {
+                "en": "Normalizes claim and policy identifiers with trim and upper case before applying the canonical patterns, validates channel and coverage tier options, and enforces integer bounds for lag days and claimed units with the exact issue codes and boundary values.",
+                "es": "Normaliza los identificadores de siniestro y póliza con recorte y mayúsculas antes de aplicar los patrones canónicos, valida las opciones de canal y nivel de cobertura y aplica límites enteros para los días de demora y las unidades reclamadas con los códigos de problema y valores límite exactos."
+              }
+            },
+            {
+              "id": "d01-p1-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "`SAMPLE_NOTICES` matches the brief exactly with unique valid ids and trusted boundaries; derives the invalid issue count and order and the sample notice count with row-level reasoning; labels all data and rules fictional with source and date and records actual commands, results and limits in the evidence.",
+                "es": "`SAMPLE_NOTICES` coincide exactamente con el brief con identificadores únicos válidos y límites confiables; deriva la cantidad y el orden de los problemas del aviso inválido y la cantidad de avisos de muestra con razonamiento por fila; etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d01-sample-claim-count",
+              "prompt": {
+                "en": "How many claim notices does `SAMPLE_NOTICES` contain? Give the number with digits only.",
+                "es": "¿Cuántos avisos de siniestro contiene `SAMPLE_NOTICES`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "6"
+              ]
+            },
+            {
+              "id": "d01-invalid-issue-count",
+              "prompt": {
+                "en": "How many parse issues does `parseClaimNotice(RAW_INVALID_NOTICE)` return? Give the number with digits only.",
+                "es": "¿Cuántos problemas de análisis devuelve `parseClaimNotice(RAW_INVALID_NOTICE)`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reserve-bands-and-initial-reserve",
+          "title": {
+            "en": "Reserve bands, deductibles and initial reserve",
+            "es": "Bandas de reserva, franquicias y reserva inicial"
+          },
+          "prompt": {
+            "en": "Using the fictional sample notices, define the exhaustive helpers `deductibleUnits`, `bandFactorPermille` and `channelFeeUnits` with `assertNever`, the `claimBand` thresholds, the `initialReserveUnits` formula and `toClaimRecord`. Explain how integer arithmetic and channel fees produce each row reserve, why functions read fields instead of hardcoding sample values, and how deductibles change `payableUnits`. Derive the reserve band sequence across `SAMPLE_NOTICES` and the total initial reserve, showing the arithmetic row by row.",
+            "es": "Usando los avisos de muestra ficticios, define las funciones auxiliares exhaustivas `deductibleUnits`, `bandFactorPermille` y `channelFeeUnits` con `assertNever`, los umbrales de `claimBand`, la fórmula de `initialReserveUnits` y `toClaimRecord`. Explica cómo la aritmética entera y las tarifas por canal producen la reserva de cada fila, por qué las funciones leen campos en vez de fijar valores de muestra y cómo las franquicias cambian `payableUnits`. Deriva la secuencia de bandas de reserva de `SAMPLE_NOTICES` y la reserva inicial total, mostrando la aritmética fila por fila."
+          },
+          "rubric": [
+            {
+              "id": "d01-p2-exhaustive-helpers",
+              "points": 5,
+              "text": {
+                "en": "Implements `deductibleUnits`, `bandFactorPermille` and `channelFeeUnits` with exhaustive `switch` statements and `assertNever` over each literal union, using the exact deductible, factor and fee values from the brief without unchecked casts or silent fallbacks.",
+                "es": "Implementa `deductibleUnits`, `bandFactorPermille` y `channelFeeUnits` con sentencias `switch` exhaustivas y `assertNever` sobre cada unión literal, usando los valores exactos de franquicia, factor y tarifa del brief sin conversiones no comprobadas ni respaldos silenciosos."
+              }
+            },
+            {
+              "id": "d01-p2-band-and-formula",
+              "points": 5,
+              "text": {
+                "en": "Implements the exact `claimBand` thresholds, the integer `initialReserveUnits` formula in the stated order and `toClaimRecord` with zero paid units, intake status and no mutation of the notice; functions read fields and never hardcode sample values.",
+                "es": "Implementa los umbrales exactos de `claimBand`, la fórmula entera de `initialReserveUnits` en el orden indicado y `toClaimRecord` con cero unidades pagadas, estado de recepción y sin mutar el aviso; las funciones leen campos y nunca fijan valores de muestra."
+              }
+            },
+            {
+              "id": "d01-p2-payable-boundary",
+              "points": 5,
+              "text": {
+                "en": "Explains `payableUnits` as the tier deductible plus the reserve, shows how the deductible reduces the base before the band factor and channel fee are applied, and keeps the library inside D01 scope without real insurance or reserve rules.",
+                "es": "Explica `payableUnits` como la franquicia del nivel más la reserva, muestra cómo la franquicia reduce la base antes de aplicar el factor de banda y la tarifa de canal, y mantiene la biblioteca dentro del alcance de D01 sin reglas reales de seguros ni reservas."
+              }
+            },
+            {
+              "id": "d01-p2-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the band sequence and total initial reserve from `SAMPLE_NOTICES` with row-level arithmetic, labels all data and rules fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva la secuencia de bandas y la reserva inicial total de `SAMPLE_NOTICES` con aritmética por fila, etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d01-band-sequence",
+              "prompt": {
+                "en": "List the reserve band of each `SAMPLE_NOTICES` row in stored order, separated by commas with no spaces.",
+                "es": "Enumera la banda de reserva de cada fila de `SAMPLE_NOTICES` en el orden guardado, separadas por comas sin espacios."
+              },
+              "answers": [
+                "small,medium,medium,large,medium,small"
+              ]
+            },
+            {
+              "id": "d01-total-initial-reserve",
+              "prompt": {
+                "en": "What is the sum of `initialReserveUnits` over all rows of `SAMPLE_NOTICES`? Give the number with digits only.",
+                "es": "¿Cuál es la suma de `initialReserveUnits` sobre todas las filas de `SAMPLE_NOTICES`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "6672"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "payment-waterfall-and-claim-reducer",
+          "title": {
+            "en": "Payment allocation, excess and claim state transitions",
+            "es": "Asignación de pagos, exceso y transiciones de estado del siniestro"
+          },
+          "prompt": {
+            "en": "Define `PaymentAllocation`, `payableUnits`, `remainingReserveUnits`, `remainingPayableUnits`, `allocatePayment` and `reduceClaim`. Explain how each valid payment fills the deductible first and then the reserve, how excess is computed, how non-positive or non-integer payments behave, and how every action kind changes status through an exhaustive switch with `assertNever` while no-op actions return the same record without mutation. For approved `JR-102` receiving a payment of 1000, derive the reserve allocation. For approved `JR-104` receiving a payment of 3200, derive the excess units. Show the intermediate arithmetic and the legal status transitions.",
+            "es": "Define `PaymentAllocation`, `payableUnits`, `remainingReserveUnits`, `remainingPayableUnits`, `allocatePayment` y `reduceClaim`. Explica cómo cada pago válido llena primero la franquicia y luego la reserva, cómo se calcula el exceso, cómo se comportan los pagos no positivos o no enteros y cómo cada tipo de acción cambia el estado mediante un switch exhaustivo con `assertNever`, mientras las acciones sin efecto devuelven el mismo registro sin mutarlo. Para el siniestro aprobado `JR-102` que recibe un pago de 1000, deriva la asignación a reserva. Para el siniestro aprobado `JR-104` que recibe un pago de 3200, deriva las unidades en exceso. Muestra la aritmética intermedia y las transiciones de estado legales."
+          },
+          "rubric": [
+            {
+              "id": "d01-p3-allocation",
+              "points": 5,
+              "text": {
+                "en": "Implements `payableUnits`, `remainingReserveUnits`, `remainingPayableUnits` and `allocatePayment` with the exact deductible-first waterfall, zero allocation for non-positive or non-integer payments and no mutation of the claim record.",
+                "es": "Implementa `payableUnits`, `remainingReserveUnits`, `remainingPayableUnits` y `allocatePayment` con el flujo exacto que cubre primero la franquicia, asignación cero para pagos no positivos o no enteros y sin mutar el registro de siniestro."
+              }
+            },
+            {
+              "id": "d01-p3-reducer-transitions",
+              "points": 5,
+              "text": {
+                "en": "`reduceClaim` uses an exhaustive switch over action kinds with `assertNever`, allows only the stated status transitions, settles when paid units reach payable units, keeps reserve and paid units on reopen and returns the same record for every no-op or invalid action.",
+                "es": "`reduceClaim` usa un switch exhaustivo sobre los tipos de acción con `assertNever`, permite solo las transiciones de estado indicadas, liquida cuando las unidades pagadas alcanzan las unidades pagables, conserva reserva y unidades pagadas al reabrir y devuelve el mismo registro para cada acción sin efecto o inválida."
+              }
+            },
+            {
+              "id": "d01-p3-sample-allocations",
+              "points": 5,
+              "text": {
+                "en": "Derives the deductible, reserve and excess split for the sample payment cases with intermediate arithmetic, explains partial-paid and settled outcomes, tests frozen inputs and no-op identity, and labels all data and rules fictional with source and date.",
+                "es": "Deriva la división de franquicia, reserva y exceso para los casos de pago de muestra con aritmética intermedia, explica los resultados parcial y liquidado, prueba entradas congeladas e identidad en operaciones sin efecto y etiqueta todos los datos y reglas como ficticios con fuente y fecha."
+              }
+            },
+            {
+              "id": "d01-p3-purity-and-evidence",
+              "points": 5,
+              "text": {
+                "en": "Covers every action kind and guard with tests, keeps allocation and reduction deterministic and pure, and records files, actual commands with exit statuses, design decisions, derivations and limits in the evidence within the notes limit.",
+                "es": "Cubre cada tipo de acción y guarda con pruebas, mantiene la asignación y la reducción deterministas y puras, y registra archivos, comandos reales con códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia dentro del límite de notas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d01-jr-102-reserve-allocation",
+              "prompt": {
+                "en": "For approved `JR-102` with `paymentUnits` 1000, what is the `reserveUnits` field of `allocatePayment`? Give the number with digits only.",
+                "es": "Para el siniestro aprobado `JR-102` con `paymentUnits` 1000, ¿cuál es el campo `reserveUnits` de `allocatePayment`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "885"
+              ]
+            },
+            {
+              "id": "d01-jr-104-excess-units",
+              "prompt": {
+                "en": "For approved `JR-104` with `paymentUnits` 3200, what is the `excessUnits` field of `allocatePayment`? Give the number with digits only.",
+                "es": "Para el siniestro aprobado `JR-104` con `paymentUnits` 3200, ¿cuál es el campo `excessUnits` de `allocatePayment`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "88"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "batch-payments-and-pipeline-summary",
+          "title": {
+            "en": "Batch payment processing and pipeline summary",
+            "es": "Procesamiento de pagos por lotes y resumen del flujo"
+          },
+          "prompt": {
+            "en": "Define `processPayments` and `pipelineSummary` with the exact semantics from the brief. Explain how instructions are visited in order, when an instruction counts as ignored, how claim order and immutability are preserved, and how the summary counts bands and statuses and totals reserve, payable, paid, remaining reserve, remaining payable and settled claims. Run `SAMPLE_NOTICES` through `toClaimRecord`, start review, approve and `processPayments` with `SAMPLE_PAYMENTS`, then derive the settled claim count and the remaining reserve units after all payments. Show each affected claim and its status.",
+            "es": "Define `processPayments` y `pipelineSummary` con la semántica exacta del brief. Explica cómo se recorren las instrucciones en orden, cuándo una instrucción cuenta como omitida, cómo se conservan el orden de los siniestros y la inmutabilidad, y cómo el resumen cuenta bandas y estados y suma reserva, pagable, pagado, reserva restante, pagable restante y siniestros liquidados. Pasa `SAMPLE_NOTICES` por `toClaimRecord`, inicio de revisión, aprobación y `processPayments` con `SAMPLE_PAYMENTS`, luego deriva la cantidad de siniestros liquidados y las unidades de reserva restantes después de todos los pagos. Muestra cada siniestro afectado y su estado."
+          },
+          "rubric": [
+            {
+              "id": "d01-p4-batch-rules",
+              "points": 5,
+              "text": {
+                "en": "`processPayments` visits instructions in order, skips unknown, non-payable, zero, negative and non-integer instructions, accumulates applied and excess units from each allocation, preserves stored claim order and never mutates claims or instructions.",
+                "es": "`processPayments` recorre las instrucciones en orden, omite instrucciones desconocidas, no pagables, cero, negativas y no enteras, acumula unidades aplicadas y en exceso de cada asignación, conserva el orden guardado de siniestros y nunca muta siniestros ni instrucciones."
+              }
+            },
+            {
+              "id": "d01-p4-summary",
+              "points": 5,
+              "text": {
+                "en": "`pipelineSummary` computes every band count, all seven status counts, reserve, payable, paid, remaining reserve, remaining payable and settled totals, treats closed claims as settled for the count and returns all zeros for an empty list.",
+                "es": "`pipelineSummary` calcula cada conteo por banda, los siete conteos por estado, los totales de reserva, pagable, pagado, reserva restante, pagable restante y liquidados, trata los siniestros cerrados como liquidados para el conteo y devuelve todo en cero para una lista vacía."
+              }
+            },
+            {
+              "id": "d01-p4-sample-batch",
+              "points": 5,
+              "text": {
+                "en": "Derives the processed sample claims, settled count and remaining reserve with intermediate arithmetic, checks the sample batch summary values, and explains why the sample flow starts from intake records and approves every claim before payments.",
+                "es": "Deriva los siniestros procesados de muestra, la cantidad de liquidados y la reserva restante con aritmética intermedia, comprueba los valores del resumen del lote de muestra y explica por qué el flujo de muestra empieza con registros de recepción y aprueba cada siniestro antes de los pagos."
+              }
+            },
+            {
+              "id": "d01-p4-evidence-and-limits",
+              "points": 5,
+              "text": {
+                "en": "Tests batch ordering, ignored instructions, sequential payments, empty inputs and immutability; derives every sample batch answer; and records files, actual commands with exit statuses, design decisions, derivations and limits in the evidence with fictional labels and source date.",
+                "es": "Prueba el orden del lote, las instrucciones omitidas, los pagos secuenciales, las entradas vacías y la inmutabilidad; deriva cada respuesta del lote de muestra; y registra archivos, comandos reales con códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia con etiquetas ficticias y fecha de fuente."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d01-settled-count-after-payments",
+              "prompt": {
+                "en": "After the sample batch applies `SAMPLE_PAYMENTS`, how many claims have status `settled` or `closed`? Give the number with digits only.",
+                "es": "Después de que el lote de muestra aplica `SAMPLE_PAYMENTS`, ¿cuántos siniestros tienen estado `settled` o `closed`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "3"
+              ]
+            },
+            {
+              "id": "d01-remaining-reserve-after-payments",
+              "prompt": {
+                "en": "After the sample batch applies `SAMPLE_PAYMENTS`, what is the `remainingReserveUnits` total reported by `pipelineSummary`? Give the number with digits only.",
+                "es": "Después de que el lote de muestra aplica `SAMPLE_PAYMENTS`, ¿cuál es el total de `remainingReserveUnits` que informa `pipelineSummary`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "1820"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "verification-purity-and-limits",
+          "title": {
+            "en": "Determinism, evidence and honest limits",
+            "es": "Determinismo, evidencia y límites honestos"
+          },
+          "prompt": {
+            "en": "Explain how your tests prove determinism, purity, frozen-input safety, no-op identity, every parse code, every action kind and all sample derivations. State how `processPayments` and `pipelineSummary` handle empty inputs and ignored instructions, and how the checks-only gate works without compiling or running your library. Derive the total applied units and total excess units for the sample batch after all sample payments. Explain why the data is fictional, what the course browser does not verify and which limits remain.",
+            "es": "Explica cómo tus pruebas demuestran determinismo, pureza, seguridad con entradas congeladas, identidad en operaciones sin efecto, cada código de análisis, cada tipo de acción y todas las derivaciones de muestra. Indica cómo `processPayments` y `pipelineSummary` manejan entradas vacías e instrucciones omitidas, y cómo funciona la compuerta de solo comprobaciones sin compilar ni ejecutar tu biblioteca. Deriva el total de unidades aplicadas y el total de unidades en exceso del lote de muestra después de todos los pagos de muestra. Explica por qué los datos son ficticios, qué no verifica el navegador del curso y qué límites quedan."
+          },
+          "rubric": [
+            {
+              "id": "d01-p5-purity-and-determinism",
+              "points": 5,
+              "text": {
+                "en": "Demonstrates that every function is pure and deterministic, repeated calls on equal or frozen inputs return equal results, no function mutates its arguments and no `eval`, `new Function`, generated source, clock, random, network or browser API is used.",
+                "es": "Demuestra que cada función es pura y determinista, que llamadas repetidas con entradas iguales o congeladas devuelven resultados iguales, que ninguna función muta sus argumentos y que no se usa `eval`, `new Function`, código generado, reloj, aleatoriedad, red ni API del navegador."
+              }
+            },
+            {
+              "id": "d01-p5-test-coverage",
+              "points": 5,
+              "text": {
+                "en": "Tests cover every parse code, every action kind, boundary values, no-op identity, batch failures, empty inputs, summary counts and all sample derivations; the evidence records actual commands and observed exit statuses for the compiler and tests.",
+                "es": "Las pruebas cubren cada código de análisis, cada tipo de acción, valores límite, identidad en operaciones sin efecto, fallos del lote, entradas vacías, conteos del resumen y todas las derivaciones de muestra; la evidencia registra comandos reales y códigos de salida observados del compilador y las pruebas."
+              }
+            },
+            {
+              "id": "d01-p5-sample-totals",
+              "points": 5,
+              "text": {
+                "en": "Derives the total applied units and total excess units of the sample batch with intermediate arithmetic, shows how they reconcile with total paid units and excess, and keeps the required API compiling with the declared signatures.",
+                "es": "Deriva el total de unidades aplicadas y el total de unidades en exceso del lote de muestra con aritmética intermedia, muestra cómo concuerdan con las unidades pagadas totales y el exceso, y mantiene la API requerida compilando con las firmas declaradas."
+              }
+            },
+            {
+              "id": "d01-p5-limits-and-evidence",
+              "points": 5,
+              "text": {
+                "en": "Labels all data and rules fictional with source and date, states that the browser checks exact answers, evidence and notes without compiling or running the library, claims no real insurance compliance, human review, device check or Spanish certification, and keeps the evidence within the notes limit.",
+                "es": "Etiqueta todos los datos y reglas como ficticios con fuente y fecha, indica que el navegador comprueba respuestas exactas, evidencia y notas sin compilar ni ejecutar la biblioteca, no afirma cumplimiento real de seguros, revisión humana, prueba en dispositivos ni certificación de español, y mantiene la evidencia dentro del límite de notas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d01-total-applied-units-after-payments",
+              "prompt": {
+                "en": "What is the `appliedUnits` total returned by `processPayments` for the sample batch? Give the number with digits only.",
+                "es": "¿Cuál es el total de `appliedUnits` que devuelve `processPayments` para el lote de muestra? Da el número solo con dígitos."
+              },
+              "answers": [
+                "5232"
+              ]
+            },
+            {
+              "id": "d01-total-excess-units-after-payments",
+              "prompt": {
+                "en": "What is the `excessUnits` total returned by `processPayments` for the sample batch? Give the number with digits only.",
+                "es": "¿Cuál es el total de `excessUnits` que devuelve `processPayments` para el lote de muestra? Da el número solo con dígitos."
+              },
+              "answers": [
+                "218"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

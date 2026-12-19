@@ -77,7 +77,7 @@ export const es: Dictionary = {
   'dash.archiveEvidence': 'Evidencia: {evidence}',
   'dash.capstones': 'Proyectos finales',
   'dash.capstonesBody':
-    'Seis proyectos de pensión son obligatorios y seis proyectos de dominio son opcionales. Un proyecto final se abre cuando sus requisitos previos están aprobados. C01, C02, C03, C04, C05 y C06 son pilotos revisados con comprobación de respuestas: necesitan respuestas exactas y evidencia escrita, y el navegador no compila ni ejecuta el código del proyecto. Los otros seis proyectos finales opcionales de dominio siguen con revisión pendiente; sus borradores se pueden guardar, pero aún no se puede registrar una aprobación.',
+    'Seis proyectos de pensión son obligatorios y seis proyectos de dominio son opcionales. Un proyecto final se abre cuando sus requisitos previos están aprobados. C01, C02, C03, C04, C05 y C06 son pilotos revisados con comprobación de respuestas, y el proyecto opcional D01 también es un piloto revisado con comprobación de respuestas: necesitan respuestas exactas y evidencia escrita, y el navegador no compila ni ejecuta el código del proyecto. Los otros cinco proyectos finales opcionales de dominio siguen con revisión pendiente; sus borradores se pueden guardar, pero aún no se puede registrar una aprobación.',
 
   'curriculum.title': 'Plan de estudios',
   'curriculum.lead': '43 módulos en ocho fases y luego doce proyectos finales. Un módulo se abre cuando su requisito previo está aprobado.',

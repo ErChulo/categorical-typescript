@@ -54,6 +54,7 @@ matching English and Spanish briefs, reference tests, browser coverage and updat
   persistence and C06 opening after the C05 pass on Chromium (46.2s) and WebKit (53.6s); the
   full Chromium suite passed on the C01/C02/C03/C04/C05 tree (54 passed, 5.0m).
 - Browser compilation and isolated execution remain governed by ADR 0014 and OI-006/OI-007.
-- OI-041 stays open for the optional domain capstones D01 to D06, while C06 was reviewed later
-  under ADR 0020; its C05 blocker is resolved. Course completion still needs reviewed assessments
+- OI-041 stays open for the optional domain capstones D02 to D06 after optional D01 was
+  reviewed later under ADR 0021, while C06 was reviewed later under ADR 0020; its C05 blocker
+  is resolved. Course completion still needs reviewed assessments
   and passes for the modules other than M13 and M14.
