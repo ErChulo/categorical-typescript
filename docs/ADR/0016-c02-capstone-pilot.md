@@ -55,3 +55,8 @@ review decisions are delegated to the agent.
   ADR 0021, optional D02 under ADR 0022, optional D03 under ADR 0023, optional D04 under ADR 0024
   and optional D05 under ADR 0025; only optional D06 remains); its C02
   blocker is resolved.
+
+Later status (2026-12-19): optional D06 was reviewed under ADR 0026, so all twelve capstones
+(C01 to C06 and D01 to D06) have reviewed pilot assessments and no capstone remains
+review-pending. OI-041 stays open only for the missing reviewed assessments in the other
+modules.

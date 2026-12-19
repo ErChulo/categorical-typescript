@@ -62,3 +62,8 @@ Pass after fixes, with no known material defect in the pilot. Fixes made during 
   completion remains unreachable
   because modules other than M13 and M14 have no reviewed assessment and cannot pass (OI-026,
   OI-041).
+
+Later status (2026-12-19): optional D06 was reviewed under ADR 0026, so all twelve capstones
+(C01 to C06 and D01 to D06) have reviewed pilot assessments and no capstone remains
+review-pending. OI-041 stays open only for the missing reviewed assessments in the other
+modules.

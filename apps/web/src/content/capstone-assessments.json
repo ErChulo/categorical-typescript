@@ -3763,6 +3763,348 @@
           ]
         }
       ]
+    },
+    {
+      "version": 1,
+      "capstoneId": "D06",
+      "status": "reviewed",
+      "parts": [
+        {
+          "id": "quantity-model-and-row-intake",
+          "title": {
+            "en": "Quantity model, dimension algebra and row intake",
+            "es": "Modelo de cantidades, álgebra de dimensiones y entrada de filas"
+          },
+          "prompt": {
+            "en": "The fictional Brindlemoor test bench needs a typed pure TypeScript library for synthetic dimensional mechanics and thermodynamics exercises. Define the readonly `BaseDimension`, `Dimension`, `QuantityKind`, `Quantity`, `ParseResult`, `DimensionResult`, `ThermalBench`, `ThermalRun`, `ThermalResult`, `MechanicalState`, `MechanicalResult`, `IntegrityReport` and related types, the literal unions, the required API and the sample, invalid and registry fixtures from the brief. Explain plain-object rejection, scalar field order, identifier normalization, exact option matching, exponent and value rules, extra-key sorting and why all data and rules are fictional. For `RAW_INVALID_QUANTITY`, derive the total parse issue count and the exact issue order. For `SAMPLE_QUANTITIES`, derive the quantity count and explain the trusted-input boundary.",
+            "es": "El banco de pruebas ficticio Brindlemoor necesita una biblioteca pura tipada de TypeScript para sus ejercicios sintéticos de mecánica dimensional y termodinámica. Define los tipos readonly `BaseDimension`, `Dimension`, `QuantityKind`, `Quantity`, `ParseResult`, `DimensionResult`, `ThermalBench`, `ThermalRun`, `ThermalResult`, `MechanicalState`, `MechanicalResult`, `IntegrityReport` y los tipos relacionados, las uniones literales, la API requerida y los datos de muestra, inválidos y de registro del brief. Explica el rechazo de valores que no son objetos planos, el orden de campos escalares, la normalización de identificadores, la coincidencia exacta de opciones, las reglas de exponentes y valores, el orden de claves extra y por qué todos los datos y reglas son ficticios. Para `RAW_INVALID_QUANTITY`, deriva la cantidad total de problemas de análisis y el orden exacto de los problemas. Para `SAMPLE_QUANTITIES`, deriva la cantidad de cantidades y explica el límite de entrada confiable."
+          },
+          "rubric": [
+            {
+              "id": "d06-p1-model-and-api",
+              "points": 5,
+              "text": {
+                "en": "Defines the required readonly quantity, dimension, thermal, mechanical and audit types and public API with readonly fields, literal unions and declared signatures, without `any`, unchecked type assertion or unexpected suppressed errors, and keeps the library free of React, browser, storage, network, clock and random imports.",
+                "es": "Define los tipos readonly requeridos de cantidades, dimensiones, térmica, mecánica y auditoría y la API pública con campos readonly, uniones literales y las firmas declaradas, sin `any`, conversiones de tipo no comprobadas ni errores suprimidos inesperados, y mantiene la biblioteca libre de importaciones de React, navegador, almacenamiento, red, reloj y aleatoriedad."
+              }
+            },
+            {
+              "id": "d06-p1-parser-order",
+              "points": 5,
+              "text": {
+                "en": "`parseQuantityRow` rejects non-plain values with `not-object` at `$`, validates scalar fields in the stated order, produces at most one issue per scalar field, normalizes both identifiers, matches `kind` exactly, accumulates every independent issue and never throws or returns a partial quantity.",
+                "es": "`parseQuantityRow` rechaza valores que no son objetos planos con `not-object` en `$`, valida los campos escalares en el orden indicado, produce como máximo un problema por campo escalar, normaliza ambos identificadores, compara `kind` de forma exacta, acumula cada problema independiente y nunca lanza una excepción ni devuelve una cantidad parcial."
+              }
+            },
+            {
+              "id": "d06-p1-field-rules",
+              "points": 5,
+              "text": {
+                "en": "Enforces every type, integer, option, identifier, exponent and value rule, appends sorted top-level extra-key issues last, returns a new normalized quantity without mutation and handles boundary values and explicit `undefined`.",
+                "es": "Aplica cada regla de tipo, entero, opción, identificador, exponente y valor, agrega al final los problemas de claves extra de nivel superior ordenados, devuelve una cantidad normalizada nueva sin mutación y maneja valores límite y `undefined` explícito."
+              }
+            },
+            {
+              "id": "d06-p1-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "`SAMPLE_QUANTITIES`, `RAW_VALID_QUANTITY`, `RAW_INVALID_QUANTITY` and the dimension algebra API match the brief exactly; derives the invalid quantity issue count and order and the sample quantity count with row-level reasoning; labels all data and rules fictional with source and date and records actual commands, results and limits in the evidence.",
+                "es": "`SAMPLE_QUANTITIES`, `RAW_VALID_QUANTITY`, `RAW_INVALID_QUANTITY` y la API de álgebra de dimensiones coinciden exactamente con el brief; deriva la cantidad y el orden de los problemas de cantidad inválida y la cantidad de cantidades de muestra con razonamiento por fila; etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d06-sample-quantity-count",
+              "prompt": {
+                "en": "How many quantity rows does `SAMPLE_QUANTITIES` contain? Give the number with digits only.",
+                "es": "¿Cuántas filas de cantidades contiene `SAMPLE_QUANTITIES`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "6"
+              ]
+            },
+            {
+              "id": "d06-invalid-quantity-issue-count",
+              "prompt": {
+                "en": "How many parse issues does `parseQuantityRow` return for `RAW_INVALID_QUANTITY`? Give the number with digits only.",
+                "es": "¿Cuántos problemas de análisis devuelve `parseQuantityRow` para `RAW_INVALID_QUANTITY`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dimension-consistency-checks",
+          "title": {
+            "en": "Dimension consistency and quantity summaries",
+            "es": "Coherencia de dimensiones y resúmenes de cantidades"
+          },
+          "prompt": {
+            "en": "Using the fictional Brindlemoor quantity list, define `DIMENSIONLESS`, `multiplyDimensions`, `divideDimensions`, `equalDimensions`, `formatDimension`, `expectedDimension`, `DimensionIssue`, `DimensionResult` and `validateDimensions`. Explain the expected dimensions for every `QuantityKind`, stored-order traversal, within-row duplicate-then-dimension order, first-occurrence recording, why a failed result returns no counts or partial totals, how `mechanicalCount`, `thermalCount` and `totalValueMilli` are computed on success, and how empty lists behave. For `INVALID_DIMENSION_QUANTITIES`, derive the total dimension issue count and the exact issue order showing each affected row. For `SAMPLE_QUANTITIES`, derive `totalValueMilli` and explain the trusted-input boundary.",
+            "es": "Usando la lista ficticia de cantidades de Brindlemoor, define `DIMENSIONLESS`, `multiplyDimensions`, `divideDimensions`, `equalDimensions`, `formatDimension`, `expectedDimension`, `DimensionIssue`, `DimensionResult` y `validateDimensions`. Explica las dimensiones esperadas para cada `QuantityKind`, el recorrido en orden almacenado, el orden dentro de una fila de duplicado y luego dimensión, el registro de primeras apariciones, por qué un resultado fallido no devuelve conteos ni totales parciales, cómo se calculan `mechanicalCount`, `thermalCount` y `totalValueMilli` al tener éxito, y cómo se comportan las listas vacías. Para `INVALID_DIMENSION_QUANTITIES`, deriva la cantidad total de problemas de dimensión y el orden exacto de los problemas mostrando cada fila afectada. Para `SAMPLE_QUANTITIES`, deriva `totalValueMilli` y explica el límite de entrada confiable."
+          },
+          "rubric": [
+            {
+              "id": "d06-p2-dimension-algebra",
+              "points": 5,
+              "text": {
+                "en": "Defines `DIMENSIONLESS`, `multiplyDimensions`, `divideDimensions`, `equalDimensions`, `formatDimension` and `expectedDimension` with exponent addition, subtraction, structural equality, canonical base-order formatting and every `QuantityKind` mapping from the brief.",
+                "es": "Define `DIMENSIONLESS`, `multiplyDimensions`, `divideDimensions`, `equalDimensions`, `formatDimension` y `expectedDimension` con suma y resta de exponentes, igualdad estructural, formato canónico en orden de bases y cada asignación de `QuantityKind` del brief."
+              }
+            },
+            {
+              "id": "d06-p2-issue-order",
+              "points": 5,
+              "text": {
+                "en": "`validateDimensions` checks quantity identifiers before kind dimensions in stored order, reports `duplicate-quantity-id` at the identifier path and `dimension-mismatch` at the dimension path, records first occurrences regardless of mismatch and returns no counts or partial totals on failure.",
+                "es": "`validateDimensions` comprueba los identificadores de cantidad antes que las dimensiones del tipo en orden almacenado, informa `duplicate-quantity-id` en la ruta del identificador y `dimension-mismatch` en la ruta de la dimensión, registra las primeras apariciones aunque exista una discrepancia y no devuelve conteos ni totales parciales al fallar."
+              }
+            },
+            {
+              "id": "d06-p2-result-shape",
+              "points": 5,
+              "text": {
+                "en": "On success returns exact quantity count, mechanical and thermal counts based on the temperature exponent, dimensionless count and total value; handles empty lists and never mutates frozen inputs.",
+                "es": "Al tener éxito devuelve la cantidad exacta de cantidades, los conteos mecánico y térmico según el exponente de temperatura, el conteo adimensional y el valor total; maneja listas vacías y nunca muta entradas congeladas."
+              }
+            },
+            {
+              "id": "d06-p2-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the invalid dimension issue count and order and the sample total value with row-level arithmetic, labels all data and rules fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva la cantidad y el orden de los problemas de dimensión inválida y el valor total de muestra con aritmética por fila, etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d06-sample-total-value-milli",
+              "prompt": {
+                "en": "For `SAMPLE_QUANTITIES`, what is `totalValueMilli` from `validateDimensions`? Give the number with digits only.",
+                "es": "Para `SAMPLE_QUANTITIES`, ¿cuál es `totalValueMilli` de `validateDimensions`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "24700"
+              ]
+            },
+            {
+              "id": "d06-invalid-dimension-issue-count",
+              "prompt": {
+                "en": "How many issues does `validateDimensions` return for `INVALID_DIMENSION_QUANTITIES`? Give the number with digits only.",
+                "es": "¿Cuántos problemas devuelve `validateDimensions` para `INVALID_DIMENSION_QUANTITIES`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "thermal-balance-and-heat-limits",
+          "title": {
+            "en": "Thermal balance, run checks and bench heat limits",
+            "es": "Balance térmico, comprobaciones de ejecuciones y límites de calor por banco"
+          },
+          "prompt": {
+            "en": "Define `ThermalBench`, `ThermalRun`, `ThermalIssue`, `ThermalResult`, `BALANCE_TOLERANCE_MILLI` and `checkThermalRuns` with the exact semantics from the brief. Explain unknown-bench issues in run order, energy residual arithmetic and imbalance checks in run order, bench heat totals and limit checks in bench order, the inclusive balance tolerance, the strictly-greater heat limit rule, why a failed result returns no counts or partial totals, how `totalHeatInMilli` and `totalWorkOutMilli` are computed on success, and how empty lists behave. For `INVALID_THERMAL_BENCHES` and `INVALID_THERMAL_RUNS`, derive the total thermal issue count and exact issue order showing the arithmetic. For `SAMPLE_THERMAL_BENCHES`, derive the bench count and explain the trusted-input boundary.",
+            "es": "Define `ThermalBench`, `ThermalRun`, `ThermalIssue`, `ThermalResult`, `BALANCE_TOLERANCE_MILLI` y `checkThermalRuns` con la semántica exacta del brief. Explica los problemas de banco desconocido en orden de ejecuciones, la aritmética del residual de energía y las comprobaciones de desequilibrio en orden de ejecuciones, los totales de calor por banco y las comprobaciones de límite en orden de bancos, la tolerancia de balance inclusiva, la regla de límite de calor estrictamente mayor, por qué un resultado fallido no devuelve conteos ni totales parciales, cómo se calculan `totalHeatInMilli` y `totalWorkOutMilli` al tener éxito, y cómo se comportan las listas vacías. Para `INVALID_THERMAL_BENCHES` e `INVALID_THERMAL_RUNS`, deriva la cantidad total de problemas térmicos y el orden exacto de los problemas mostrando la aritmética. Para `SAMPLE_THERMAL_BENCHES`, deriva la cantidad de bancos y explica el límite de entrada confiable."
+          },
+          "rubric": [
+            {
+              "id": "d06-p3-issue-order",
+              "points": 5,
+              "text": {
+                "en": "Collects `unknown-bench` issues in run stored order, then `energy-imbalance` issues in run stored order, then `heat-limit-exceeded` issues in bench stored order, with exact paths and codes.",
+                "es": "Acumula problemas `unknown-bench` en orden almacenado de ejecuciones, luego problemas `energy-imbalance` en orden almacenado de ejecuciones, luego problemas `heat-limit-exceeded` en orden almacenado de bancos, con rutas y códigos exactos."
+              }
+            },
+            {
+              "id": "d06-p3-balance-rule",
+              "points": 5,
+              "text": {
+                "en": "Computes each run residual as heat and work input minus heat and work output, treats an absolute residual equal to the tolerance as balanced, reports an imbalance only when the absolute residual is strictly greater, and computes each bench heat total from matching runs in stored order.",
+                "es": "Calcula el residual de cada ejecución como calor y trabajo de entrada menos calor y trabajo de salida, trata un residual absoluto igual a la tolerancia como equilibrado, informa un desequilibrio solo cuando el residual absoluto es estrictamente mayor y calcula el total de calor de cada banco con las ejecuciones coincidentes en orden almacenado."
+              }
+            },
+            {
+              "id": "d06-p3-result-shape",
+              "points": 5,
+              "text": {
+                "en": "Reports over-limit heat only when a bench total is strictly greater than its limit; returns no counts or partial totals on failure; on success returns exact bench, run and balanced counts plus heat input and work output totals; handles empty lists and never mutates frozen inputs.",
+                "es": "Informa exceso de calor solo cuando el total de un banco es estrictamente mayor que su límite; no devuelve conteos ni totales parciales al fallar; al tener éxito devuelve conteos exactos de bancos, ejecuciones y ejecuciones equilibradas además de totales de calor de entrada y trabajo de salida; maneja listas vacías y nunca muta entradas congeladas."
+              }
+            },
+            {
+              "id": "d06-p3-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the invalid thermal issue count and order with residual and heat-total arithmetic and the sample bench count with row-level reasoning, labels all data and rules fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva la cantidad y el orden de los problemas térmicos inválidos con aritmética de residuales y totales de calor y la cantidad de bancos de muestra con razonamiento por fila, etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d06-sample-bench-count",
+              "prompt": {
+                "en": "How many benches does `SAMPLE_THERMAL_BENCHES` contain? Give the number with digits only.",
+                "es": "¿Cuántos bancos contiene `SAMPLE_THERMAL_BENCHES`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "4"
+              ]
+            },
+            {
+              "id": "d06-invalid-thermal-issue-count",
+              "prompt": {
+                "en": "How many issues does `checkThermalRuns` return for `INVALID_THERMAL_BENCHES` and `INVALID_THERMAL_RUNS`? Give the number with digits only.",
+                "es": "¿Cuántos problemas devuelve `checkThermalRuns` para `INVALID_THERMAL_BENCHES` e `INVALID_THERMAL_RUNS`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mechanical-energy-and-state-checks",
+          "title": {
+            "en": "Mechanical energy scores and state checks",
+            "es": "Puntuaciones de energía mecánica y comprobaciones de estado"
+          },
+          "prompt": {
+            "en": "Define `MechanicalState`, `MechanicalIssue`, `MechanicalResult`, `HEIGHT_ENERGY_FACTOR`, `MECHANICAL_LIMIT_UNITS` and `checkMechanics` with the exact semantics from the brief. Explain the synthetic kinetic and potential energy scores, the total energy score, stored-order traversal, within-row duplicate-then-energy order, first-occurrence recording, the strictly-greater limit rule, why a failed result returns no counts or partial totals, how `totalKineticUnits`, `totalPotentialUnits` and `totalEnergyUnits` are computed on success, and how empty lists behave. For `INVALID_MECHANICAL_STATES`, derive the total mechanical issue count and exact issue order showing the energy arithmetic. For `SAMPLE_MECHANICAL_STATES`, derive the state count and explain the trusted-input boundary.",
+            "es": "Define `MechanicalState`, `MechanicalIssue`, `MechanicalResult`, `HEIGHT_ENERGY_FACTOR`, `MECHANICAL_LIMIT_UNITS` y `checkMechanics` con la semántica exacta del brief. Explica las puntuaciones sintéticas de energía cinética y potencial, la puntuación de energía total, el recorrido en orden almacenado, el orden dentro de una fila de duplicado y luego energía, el registro de primeras apariciones, la regla de límite estrictamente mayor, por qué un resultado fallido no devuelve conteos ni totales parciales, cómo se calculan `totalKineticUnits`, `totalPotentialUnits` y `totalEnergyUnits` al tener éxito, y cómo se comportan las listas vacías. Para `INVALID_MECHANICAL_STATES`, deriva la cantidad total de problemas mecánicos y el orden exacto de los problemas mostrando la aritmética de energía. Para `SAMPLE_MECHANICAL_STATES`, deriva la cantidad de estados y explica el límite de entrada confiable."
+          },
+          "rubric": [
+            {
+              "id": "d06-p4-score-rules",
+              "points": 5,
+              "text": {
+                "en": "Computes each state kinetic score as mass times speed squared, each potential score as mass times height times `HEIGHT_ENERGY_FACTOR`, and the total score as their sum with integer arithmetic and no mutation.",
+                "es": "Calcula la puntuación cinética de cada estado como masa por velocidad al cuadrado, la puntuación potencial como masa por altura por `HEIGHT_ENERGY_FACTOR` y la puntuación total como su suma con aritmética entera y sin mutación."
+              }
+            },
+            {
+              "id": "d06-p4-issue-order",
+              "points": 5,
+              "text": {
+                "en": "`checkMechanics` checks state identifiers before energy in stored order, reports `duplicate-state-id` at the state identifier path and `energy-over-limit` at the energy path only when the total score is strictly greater than `MECHANICAL_LIMIT_UNITS`, and records first occurrences regardless of energy.",
+                "es": "`checkMechanics` comprueba los identificadores de estado antes que la energía en orden almacenado, informa `duplicate-state-id` en la ruta del identificador de estado y `energy-over-limit` en la ruta de energía solo cuando la puntuación total es estrictamente mayor que `MECHANICAL_LIMIT_UNITS`, y registra las primeras apariciones aunque exista exceso de energía."
+              }
+            },
+            {
+              "id": "d06-p4-result-shape",
+              "points": 5,
+              "text": {
+                "en": "Returns no counts or partial totals on failure; on success returns exact state count, total kinetic score, total potential score and total energy score; handles empty lists and never mutates frozen inputs.",
+                "es": "No devuelve conteos ni totales parciales al fallar; al tener éxito devuelve la cantidad exacta de estados, la puntuación cinética total, la puntuación potencial total y la puntuación de energía total; maneja listas vacías y nunca muta entradas congeladas."
+              }
+            },
+            {
+              "id": "d06-p4-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the invalid mechanical issue count and order with energy arithmetic and the sample state count with row-level reasoning, labels all data and rules fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva la cantidad y el orden de los problemas mecánicos inválidos con aritmética de energía y la cantidad de estados de muestra con razonamiento por fila, etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d06-sample-mechanical-state-count",
+              "prompt": {
+                "en": "How many states does `SAMPLE_MECHANICAL_STATES` contain? Give the number with digits only.",
+                "es": "¿Cuántos estados contiene `SAMPLE_MECHANICAL_STATES`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "5"
+              ]
+            },
+            {
+              "id": "d06-invalid-mechanical-issue-count",
+              "prompt": {
+                "en": "How many issues does `checkMechanics` return for `INVALID_MECHANICAL_STATES`? Give the number with digits only.",
+                "es": "¿Cuántos problemas devuelve `checkMechanics` para `INVALID_MECHANICAL_STATES`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "registry-audit-evidence-and-limits",
+          "title": {
+            "en": "Registry audit, evidence and honest limits",
+            "es": "Auditoría del registro, evidencia y límites honestos"
+          },
+          "prompt": {
+            "en": "Define `IntegrityIssue`, `IntegrityReport` and `auditRegistry` with the exact semantics from the brief. Explain how dimension, thermal and mechanical issues are collected in that fixed section order, how totals and counts are computed even when issues exist, how `ok`, `issueCount` and `issues` are formed, and how empty inputs behave. For the sample registry, derive `totalEnergyUnits` from the sample mechanical states and explain the complete sample audit result. For the `INVALID_REGISTRY_*` fixture, derive the total audit issue count and exact issue order with section-by-section reasoning. Explain the checks-only gate limits and list the evidence the learner must record.",
+            "es": "Define `IntegrityIssue`, `IntegrityReport` y `auditRegistry` con la semántica exacta del brief. Explica cómo se acumulan los problemas de dimensiones, térmicos y mecánicos en ese orden fijo de secciones, cómo se calculan los totales y conteos aunque existan problemas, cómo se forman `ok`, `issueCount` e `issues`, y cómo se comportan las entradas vacías. Para el registro de muestra, deriva `totalEnergyUnits` a partir de los estados mecánicos de muestra y explica el resultado completo de la auditoría de muestra. Para el dato de prueba `INVALID_REGISTRY_*`, deriva la cantidad total de problemas de auditoría y el orden exacto de los problemas con razonamiento sección por sección. Explica los límites de la compuerta de solo comprobaciones y enumera la evidencia que debe registrar el estudiante."
+          },
+          "rubric": [
+            {
+              "id": "d06-p5-audit-order",
+              "points": 5,
+              "text": {
+                "en": "`auditRegistry` collects dimension issues, then thermal issues, then mechanical issues in the order returned by each check, computes counts and totals from the raw inputs even when issues exist, and sets `ok`, `issueCount` and `issues` consistently.",
+                "es": "`auditRegistry` acumula problemas de dimensiones, luego problemas térmicos y luego problemas mecánicos en el orden devuelto por cada comprobación, calcula conteos y totales a partir de las entradas sin procesar aunque existan problemas y establece `ok`, `issueCount` e `issues` de forma coherente."
+              }
+            },
+            {
+              "id": "d06-p5-totals-and-empty",
+              "points": 5,
+              "text": {
+                "en": "Always reports exact quantity, bench, run and state counts plus value, heat input, work output and energy totals, handles empty registries with `ok: true` and zero totals and never mutates frozen inputs.",
+                "es": "Informa siempre conteos exactos de cantidades, bancos, ejecuciones y estados además de totales de valor, calor de entrada, trabajo de salida y energía, maneja registros vacíos con `ok: true` y totales en cero y nunca muta entradas congeladas."
+              }
+            },
+            {
+              "id": "d06-p5-test-coverage",
+              "points": 5,
+              "text": {
+                "en": "Tests cover every parse code, every dimension, thermal and mechanical issue code, boundary tolerances and limits, empty lists, sorted extra keys, duplicate identifiers, frozen inputs, repeated calls, every sample derivation and the ten exact answers; evidence records actual commands and observed exit statuses.",
+                "es": "Las pruebas cubren cada código de análisis, cada código de problema de dimensión, térmico y mecánico, tolerancias y límites fronterizos, listas vacías, claves extra ordenadas, identificadores duplicados, entradas congeladas, llamadas repetidas, cada derivación de muestra y las diez respuestas exactas; la evidencia registra comandos reales y códigos de salida observados."
+              }
+            },
+            {
+              "id": "d06-p5-limits-and-evidence",
+              "points": 5,
+              "text": {
+                "en": "Labels all data and rules fictional with source and date, states that the browser checks exact answers, evidence and notes without compiling or running the library, claims no real engineering, physics, thermodynamics, safety, environmental, legal or regulatory result, human review, device check or Spanish certification, and keeps the evidence within the notes limit.",
+                "es": "Etiqueta todos los datos y reglas como ficticios con fuente y fecha, indica que el navegador comprueba respuestas exactas, evidencia y notas sin compilar ni ejecutar la biblioteca, no afirma resultados reales de ingeniería, física, termodinámica, seguridad, medio ambiente, derecho o regulación, revisión humana, prueba en dispositivos ni certificación de español, y mantiene la evidencia dentro del límite de notas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d06-sample-total-energy-units",
+              "prompt": {
+                "en": "For the sample registry, what is `totalEnergyUnits` from `auditRegistry`? Give the number with digits only.",
+                "es": "Para el registro de muestra, ¿cuál es `totalEnergyUnits` de `auditRegistry`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "7150"
+              ]
+            },
+            {
+              "id": "d06-audit-issue-count",
+              "prompt": {
+                "en": "How many issues does `auditRegistry` return for the `INVALID_REGISTRY_*` fixture? Give the number with digits only.",
+                "es": "¿Cuántos problemas devuelve `auditRegistry` para el dato de prueba `INVALID_REGISTRY_*`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "6"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

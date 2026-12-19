@@ -205,10 +205,9 @@ export function getAssessment(moduleId?: string): AssessmentDefinition | undefin
 
 /**
  * Capstone assessment definitions. C01 through C06 are reviewed required pilots (checks-only
- * gate, ADR 0015 through ADR 0020, reviewed 2026-12-18). Optional D01, D02, D03, D04 and D05
- * are reviewed pilots (ADR 0021 through ADR 0025, reviewed 2026-12-19). The remaining optional
- * domain capstone D06 has no assessment and stays review-pending, so the capstone gate refuses
- * a pass for it.
+ * gate, ADR 0015 through ADR 0020, reviewed 2026-12-18). Optional D01, D02, D03, D04, D05 and
+ * D06 are reviewed pilots (ADR 0021 through ADR 0026, reviewed 2026-12-19). Every curriculum
+ * capstone has a reviewed assessment.
  */
 export const CAPSTONE_ASSESSMENTS: ReadonlyMap<string, CapstoneAssessmentDefinition> = new Map(
   (capstoneAssessmentParsed.ok ? capstoneAssessmentParsed.assessments : []).map(

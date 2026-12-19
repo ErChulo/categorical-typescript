@@ -6,6 +6,23 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- **D06 reviewed optional capstone pilot (ADR 0026, OI-041).** D06, the fictional Brindlemoor
+  dimensional mechanics and thermodynamics engine ("Dimensional mechanics and thermodynamics"),
+  is the sixth and last reviewed optional domain capstone with matching English and Spanish
+  briefs and acceptance criteria in `docs/capstones/`, an owner-delegated author review record
+  (not separate-agent or human review, and not Spanish certification), and a reviewed five-part
+  assessment (20 rubric criteria, 10 exact-answer checks) in
+  `apps/web/src/content/capstone-assessments.json`. `docs/capstones/D06-review.md` records the
+  scope and limits. Reference tests in `packages/course-core/src/capstoneD06Reference.test.ts`
+  derive all ten answers. D06 opens after M13 and M14, shows the checks-only notice, saves source
+  and notes drafts, refuses blank notes, records a failed variant 1 attempt from a wrong exact
+  answer and passes variant 2 with exact answers and notes. The focused
+  D01/D02/D03/D04/D05/D06 smoke test covers D06 locked until M13 and M14, opening after both,
+  draft persistence, blank-notes refusal, wrong-answer rejection, pass, reload persistence and
+  390 px fit on Chromium (49.4s); the full browser suites were not rerun for D06. Unit tests:
+  793 (650 core, 143 web); Chromium browser tests: 54. All six required capstones and all six
+  optional domain capstones D01 to D06 are reviewed; course completion remains unreachable
+  because modules other than M13 and M14 lack reviewed assessments.
 - **D05 reviewed optional capstone pilot (ADR 0025, OI-041).** D05, the fictional Oakhollow
   relational integrity engine ("Relational integrity engine"), is the fifth reviewed optional
   domain capstone with matching English and Spanish briefs and acceptance criteria in

@@ -136,6 +136,15 @@ npm run test:e2e:webkit
   The Chromium run used Ubuntu noble runtime libraries and fonts extracted into a temporary
   directory with `LD_LIBRARY_PATH` and `FONTCONFIG_FILE` set; the directory is not part of the
   repository. The full Chromium, Firefox and WebKit suites were not rerun for D05.
+- After the reviewed C01, C02, C03, C04, C05, C06, optional D01, optional D02, optional D03,
+  optional D04, optional D05 and optional D06 pilot registration: the focused
+  D01/D02/D03/D04/D05/D06 smoke test (D01 through D06 locked on a fresh record, their reviewed
+  flows and 390 px fit; D06 opening after M13 and M14, source and notes draft persistence,
+  blank-notes refusal, a wrong-answer critical error, a passing variant 2 attempt and reload
+  persistence) passed on Chromium (49.4s) on 2026-12-19. The Chromium run used Ubuntu noble
+  runtime libraries and fonts extracted into a temporary directory with `LD_LIBRARY_PATH` and
+  `FONTCONFIG_FILE` set; the directory is not part of the repository. The full Chromium,
+  Firefox and WebKit suites were not rerun for D06.
 
 The full Chromium suite also passed **54 passed (4.4m)**. For comparison, the full Firefox suite
 passed **54 passed (8.1m)**.

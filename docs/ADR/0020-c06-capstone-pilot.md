@@ -59,3 +59,8 @@ matching English and Spanish briefs, reference tests, browser coverage and updat
   D03, D04 and D05 were reviewed under ADR 0021, ADR 0022, ADR 0023, ADR 0024 and ADR 0025,
   and for the missing reviewed assessments in the other modules; its C06 blocker is resolved,
   and C06 no longer blocks course completion.
+
+Later status (2026-12-19): optional D06 was reviewed under ADR 0026, so all twelve capstones
+(C01 to C06 and D01 to D06) have reviewed pilot assessments and no capstone remains
+review-pending. OI-041 stays open only for the missing reviewed assessments in the other
+modules.

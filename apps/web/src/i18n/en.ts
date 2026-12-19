@@ -40,7 +40,7 @@ export const en = {
     'The reviewed assessments for modules 13 and 14 can pass their module when the required written lessons are complete. M13 starts the reviewed pilot without a module prerequisite; M14 requires M13. Draft assessments record practice attempts only and cannot unlock a module. Lessons can be marked complete and progress is kept.',
   'dash.capstones': 'Capstones',
   'dash.capstonesBody':
-    'Six pension projects are required and six domain projects are optional. A capstone opens when its prerequisites pass. C01, C02, C03, C04, C05 and C06 are reviewed checks-only pilots, and optional D01, D02, D03, D04 and D05 are also reviewed checks-only pilots: they need exact answers and written evidence, and the browser does not compile or run project code. The remaining optional domain capstone stays review-pending; its drafts can be saved, but no pass can be recorded yet.',
+    'Six pension projects are required and six domain projects are optional. A capstone opens when its prerequisites pass. C01, C02, C03, C04, C05 and C06 are reviewed checks-only pilots, and optional D01, D02, D03, D04, D05 and D06 are also reviewed checks-only pilots: they need exact answers and written evidence, and the browser does not compile or run project code.',
   'dash.runsTitle': 'Course runs',
   'dash.runNone': 'No course run is stored yet.',
   'dash.runActiveLead': 'Active run {id}, started',

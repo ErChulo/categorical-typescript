@@ -517,7 +517,7 @@ describe('capstone attempt entry points', () => {
     expect(validateImportedProgress(latest!.record, PROGRESS_VALIDATION_CONTEXT).ok).toBe(true);
   });
 
-  it('refuses a locked, unknown or unreviewed capstone without changing the record', async () => {
+  it('refuses a locked or unknown capstone and a reviewed capstone without an attempt without changing the record', async () => {
     const api = await renderProvider();
     const empty = latest!.record;
 
@@ -550,18 +550,13 @@ describe('capstone attempt entry points', () => {
     expect((unknown as { error: string }).error).toContain('Unknown capstone C99');
     expect(latest!.record).toBe(pilot);
 
-    let unreviewed: unknown;
+    let withoutAttempt: unknown;
     await act(async () => {
-      unreviewed = api.submitCapstoneAttempt(
-        'D06',
-        attemptInput(true),
-        responsesFor(true),
-        'Notes.',
-      );
+      withoutAttempt = api.submitCapstone('D06', 'Notes.');
     });
-    expect(unreviewed).toMatchObject({ ok: false });
-    expect((unreviewed as { error: string }).error).toContain(
-      'Capstone D06 has no reviewed capstone assessment.',
+    expect(withoutAttempt).toMatchObject({ ok: false });
+    expect((withoutAttempt as { error: string }).error).toContain(
+      'Capstone D06 is marked passed without a passing capstone attempt.',
     );
     expect(latest!.record).toBe(pilot);
   });

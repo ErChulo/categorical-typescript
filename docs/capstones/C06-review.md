@@ -135,3 +135,8 @@ this review:
 - The full Firefox and WebKit suites predate C06 registration and were not rerun for this
   change; the focused C01 through C06 smoke test passed on Chromium (55.0s) and WebKit (1.1m)
   and the full Chromium suite passed (54 passed, 5.9m).
+
+Later status (2026-12-19): optional D06 was reviewed under ADR 0026, so all twelve capstones
+(C01 to C06 and D01 to D06) have reviewed pilot assessments and no capstone remains
+review-pending. OI-041 stays open only for the missing reviewed assessments in the other
+modules.

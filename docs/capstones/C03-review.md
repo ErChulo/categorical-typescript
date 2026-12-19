@@ -103,3 +103,8 @@ Pass after fixes, with no known material defect in the pilot. Fixes made during 
   devices and screen readers were not tested.
 - The full Firefox and WebKit suites predate C03 registration and were not rerun for this
   change.
+
+Later status (2026-12-19): optional D06 was reviewed under ADR 0026, so all twelve capstones
+(C01 to C06 and D01 to D06) have reviewed pilot assessments and no capstone remains
+review-pending. OI-041 stays open only for the missing reviewed assessments in the other
+modules.

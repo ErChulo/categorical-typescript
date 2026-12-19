@@ -328,8 +328,8 @@ describe('integrity entry points', () => {
     };
     const pilot = passReviewed(passReviewed(empty(), m13, m13Assessment), m14, m14Assessment);
 
-    // The shipped C01 pilot is reviewed but a pass still needs stored attempt history, and
-    // optional D06 remains review-pending.
+    // The shipped C01 pilot is reviewed but a pass still needs stored attempt history; every
+    // optional capstone is reviewed too, so a derived context removes D06 to cover the refusal.
     const noAttempt = markCapstonePassed(pilot, capstone.id, 'Reviewed.', NOW, context);
     expect(noAttempt.ok).toBe(false);
     if (!noAttempt.ok) {
@@ -337,7 +337,13 @@ describe('integrity entry points', () => {
         'Capstone C01 is marked passed without a passing capstone attempt.',
       );
     }
-    const noAssessment = markCapstonePassed(pilot, 'D06', 'Reviewed.', NOW, context);
+    const unreviewedContext: ProgressImportContext = {
+      ...context,
+      capstoneAssessments: context.capstoneAssessments.filter(
+        (item) => item.capstoneId !== 'D06',
+      ),
+    };
+    const noAssessment = markCapstonePassed(pilot, 'D06', 'Reviewed.', NOW, unreviewedContext);
     expect(noAssessment.ok).toBe(false);
     if (!noAssessment.ok) {
       expect(noAssessment.error).toContain('Capstone D06 has no reviewed capstone assessment.');

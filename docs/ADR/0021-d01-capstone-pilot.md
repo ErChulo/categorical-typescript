@@ -63,3 +63,8 @@ matching English and Spanish briefs, reference tests, browser coverage and updat
 - OI-041 stays open for the remaining optional domain capstone D06 after optional D02, D03,
   D04 and D05 were reviewed under ADR 0022, ADR 0023, ADR 0024 and ADR 0025, and for the
   missing reviewed assessments in the other modules; its D01 blocker is resolved.
+
+Later status (2026-12-19): optional D06 was reviewed under ADR 0026, so all twelve capstones
+(C01 to C06 and D01 to D06) have reviewed pilot assessments and no capstone remains
+review-pending. OI-041 stays open only for the missing reviewed assessments in the other
+modules.

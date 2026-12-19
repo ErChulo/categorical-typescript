@@ -88,3 +88,8 @@ Pass after fixes, with no known material defect in the pilot. Fixes made during 
   the reviewed C01 through C06, D01, D02, D03, D04 and D05 workspaces was part of that audit.
   Physical
   devices and screen readers were not tested.
+
+Later status (2026-12-19): optional D06 was reviewed under ADR 0026, so all twelve capstones
+(C01 to C06 and D01 to D06) have reviewed pilot assessments and no capstone remains
+review-pending. OI-041 stays open only for the missing reviewed assessments in the other
+modules.
