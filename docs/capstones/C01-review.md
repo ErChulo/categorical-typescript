@@ -57,7 +57,8 @@ Pass after fixes, with no known material defect in the pilot. Fixes made during 
 - At the time of this review the other 11 capstones remained review-pending without briefs or
   assessments (OI-041); C02, C03, C04, C05 and C06 were reviewed later under ADR 0016, ADR 0017,
   ADR 0018, ADR 0019 and ADR 0020, optional D01 was reviewed later under ADR 0021, optional D02
-  under ADR 0022, optional D03 under ADR 0023 and optional D04 under ADR 0024; the two optional
-  domain capstones D05 and D06 remain review-pending. Course completion remains unreachable
+  under ADR 0022, optional D03 under ADR 0023, optional D04 under ADR 0024 and optional D05
+  under ADR 0025; the remaining optional domain capstone D06 stays review-pending. Course
+  completion remains unreachable
   because modules other than M13 and M14 have no reviewed assessment and cannot pass (OI-026,
   OI-041).

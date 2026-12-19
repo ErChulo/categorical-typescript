@@ -212,11 +212,11 @@ describe('ProgressProvider entry points', () => {
     const afterImport = latest?.record;
     let unreviewed: unknown;
     await act(async () => {
-      unreviewed = api.submitCapstone('D05', 'Local tests pass.');
+      unreviewed = api.submitCapstone('D06', 'Local tests pass.');
     });
     expect(unreviewed).toMatchObject({ ok: false });
     expect((unreviewed as { error: string }).error).toContain(
-      'Capstone D05 has no reviewed capstone assessment.',
+      'Capstone D06 has no reviewed capstone assessment.',
     );
     expect(latest?.record).toBe(afterImport);
 

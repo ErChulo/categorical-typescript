@@ -34,9 +34,9 @@ remaining blocking decisions are product and review decisions, not missing code.
 5. Keep the other eleven capstones review-pending. Course completion stays unreachable until
    all six required capstones have reviewed assessments and passing evidence. (Later status:
    C02 through C06 were reviewed under ADR 0016 to ADR 0020, optional D01 under ADR 0021,
-   optional D02 under ADR 0022, optional D03 under ADR 0023 and optional D04 under ADR 0024;
-   only optional D05 and D06 remain review-pending, and completion now waits on modules other
-   than M13 and M14.)
+   optional D02 under ADR 0022, optional D03 under ADR 0023, optional D04 under ADR 0024 and
+   optional D05 under ADR 0025; only optional D06 remains review-pending, and completion now
+   waits on modules other than M13 and M14.)
 
 ## Consequences
 
@@ -47,6 +47,6 @@ remaining blocking decisions are product and review decisions, not missing code.
 - Browser compilation and isolated execution remain governed by ADR 0014 and OI-006/OI-007.
 - OI-041 remains open for the capstones not yet reviewed (C02, C03, C04, C05 and C06 were
   reviewed later under ADR 0016, ADR 0017, ADR 0018, ADR 0019 and ADR 0020; optional D01 was
-  reviewed later under ADR 0021, optional D02 under ADR 0022, optional D03 under ADR 0023 and
-  optional D04 under ADR 0024, and optional D05–D06 still need briefs and assessments); its
-  C01 blocker is resolved.
+  reviewed later under ADR 0021, optional D02 under ADR 0022, optional D03 under ADR 0023,
+  optional D04 under ADR 0024 and optional D05 under ADR 0025, and only optional D06 still
+  needs a brief and assessment); its C01 blocker is resolved.

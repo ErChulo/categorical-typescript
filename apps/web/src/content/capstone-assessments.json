@@ -3421,6 +3421,348 @@
           ]
         }
       ]
+    },
+    {
+      "version": 1,
+      "capstoneId": "D05",
+      "status": "reviewed",
+      "parts": [
+        {
+          "id": "relational-model-and-row-intake",
+          "title": {
+            "en": "Relational model, normalization and employee row intake",
+            "es": "Modelo relacional, normalización y entrada de filas de empleado"
+          },
+          "prompt": {
+            "en": "The fictional Oakhollow Relational Registry needs a typed pure TypeScript library for its synthetic relational integrity exercises. Define the readonly `Region`, `EmployeeStatus`, `Department`, `Employee`, `Assignment`, `ParseResult`, `KeyResult`, `ReferenceResult`, `DeletePlan`, `DeleteResult`, `IntegrityReport` and related types, the literal unions, the required API, `SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` and `SAMPLE_ASSIGNMENTS` from the brief. Explain plain-object rejection, scalar field order, identifier normalization, exact option matching, field rules and extra-key sorting in `parseEmployeeRow`, and why all data and rules are fictional. For `RAW_INVALID_EMPLOYEE`, derive the total number of parse issues and the exact issue order. For `SAMPLE_EMPLOYEES`, derive the employee count and explain the trusted-input boundary.",
+            "es": "El registro relacional ficticio Oakhollow necesita una biblioteca pura tipada de TypeScript para sus ejercicios sintéticos de integridad relacional. Define los tipos readonly `Region`, `EmployeeStatus`, `Department`, `Employee`, `Assignment`, `ParseResult`, `KeyResult`, `ReferenceResult`, `DeletePlan`, `DeleteResult`, `IntegrityReport` y los tipos relacionados, las uniones literales, la API requerida, `SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` y `SAMPLE_ASSIGNMENTS` del brief. Explica el rechazo de valores que no son objetos planos, el orden de campos escalares, la normalización de identificadores, la coincidencia exacta de opciones, las reglas de campos y el orden de claves extra en `parseEmployeeRow`, y por qué todos los datos y reglas son ficticios. Para `RAW_INVALID_EMPLOYEE`, deriva la cantidad total de problemas de análisis y el orden exacto de los problemas. Para `SAMPLE_EMPLOYEES`, deriva la cantidad de empleados y explica el límite de entrada confiable."
+          },
+          "rubric": [
+            {
+              "id": "d05-p1-model-and-api",
+              "points": 5,
+              "text": {
+                "en": "Defines the required readonly registry, parse, key, reference, delete and audit types and public API with readonly fields, literal unions and declared signatures, without `any`, unchecked type assertion or unexpected suppressed errors, and keeps the library free of React, browser, storage, network, clock and random imports.",
+                "es": "Define los tipos readonly requeridos de registro, análisis, claves, referencias, borrado y auditoría y la API pública con campos readonly, uniones literales y las firmas declaradas, sin `any`, conversiones de tipo no comprobadas ni errores suprimidos inesperados, y mantiene la biblioteca libre de importaciones de React, navegador, almacenamiento, red, reloj y aleatoriedad."
+              }
+            },
+            {
+              "id": "d05-p1-parser-order",
+              "points": 5,
+              "text": {
+                "en": "`parseEmployeeRow` rejects non-plain values with `not-object` at `$`, validates scalar fields in the stated order, produces at most one issue per scalar field, normalizes both identifiers, matches `status` exactly, accumulates every independent issue and never throws or returns a partial employee.",
+                "es": "`parseEmployeeRow` rechaza valores que no son objetos planos con `not-object` en `$`, valida los campos escalares en el orden indicado, produce como máximo un problema por campo escalar, normaliza ambos identificadores, compara `status` de forma exacta, acumula cada problema independiente y nunca lanza una excepción ni devuelve un empleado parcial."
+              }
+            },
+            {
+              "id": "d05-p1-field-rules",
+              "points": 5,
+              "text": {
+                "en": "Enforces every type, integer, option, identifier and range rule, appends sorted top-level extra-key issues last, returns a new normalized employee without mutation and handles boundary values and explicit `undefined`.",
+                "es": "Aplica cada regla de tipo, entero, opción, identificador y rango, agrega al final los problemas de claves extra de nivel superior ordenados, devuelve un empleado normalizado nuevo sin mutación y maneja valores límite y `undefined` explícito."
+              }
+            },
+            {
+              "id": "d05-p1-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "`SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` and `SAMPLE_ASSIGNMENTS` match the brief exactly with unique valid identifiers and trusted boundaries; derives the invalid employee issue count and order and the sample employee count with row-level reasoning; labels all data and rules fictional with source and date and records actual commands, results and limits in the evidence.",
+                "es": "`SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` y `SAMPLE_ASSIGNMENTS` coinciden exactamente con el brief con identificadores únicos válidos y límites confiables; deriva la cantidad y el orden de los problemas de empleado inválido y la cantidad de empleados de muestra con razonamiento por fila; etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d05-sample-employee-count",
+              "prompt": {
+                "en": "How many employee rows does `SAMPLE_EMPLOYEES` contain? Give the number with digits only.",
+                "es": "¿Cuántas filas de empleados contiene `SAMPLE_EMPLOYEES`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "6"
+              ]
+            },
+            {
+              "id": "d05-invalid-employee-issue-count",
+              "prompt": {
+                "en": "How many parse issues does `parseEmployeeRow(RAW_INVALID_EMPLOYEE)` return? Give the number with digits only.",
+                "es": "¿Cuántos problemas de análisis devuelve `parseEmployeeRow(RAW_INVALID_EMPLOYEE)`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "primary-and-unique-keys",
+          "title": {
+            "en": "Primary and composite unique keys",
+            "es": "Claves primarias y claves únicas compuestas"
+          },
+          "prompt": {
+            "en": "Using the fictional Oakhollow registry lists, define `KeyCode`, `KeyIssue`, `KeyResult` and `validateKeys`. Explain the fixed table order, stored-order traversal, department and employee primary-key checks, assignment primary-key and composite `(employeeId, projectCode)` unique-key checks, how within-row ordering and first-occurrence recording work, why a failed result returns no counts or partial totals, how `departmentCount`, `employeeCount`, `assignmentCount`, `distinctAssignedEmployeeCount` and `totalHoursUnits` are computed on success, and how empty lists behave. For `INVALID_KEY_DEPARTMENTS`, `INVALID_KEY_EMPLOYEES` and `INVALID_KEY_ASSIGNMENTS`, derive the total key issue count and the exact issue order showing the affected rows. For `SAMPLE_ASSIGNMENTS`, derive the assignment count and explain the trusted-input boundary.",
+            "es": "Usando las listas ficticias del registro Oakhollow, define `KeyCode`, `KeyIssue`, `KeyResult` y `validateKeys`. Explica el orden fijo de tablas, el recorrido en orden almacenado, las comprobaciones de clave primaria de departamento y de empleado, las comprobaciones de clave primaria de asignación y de clave única compuesta `(employeeId, projectCode)`, cómo funcionan el orden dentro de una fila y el registro de primeras apariciones, por qué un resultado fallido no devuelve conteos ni totales parciales, cómo se calculan `departmentCount`, `employeeCount`, `assignmentCount`, `distinctAssignedEmployeeCount` y `totalHoursUnits` al tener éxito, y cómo se comportan las listas vacías. Para `INVALID_KEY_DEPARTMENTS`, `INVALID_KEY_EMPLOYEES` e `INVALID_KEY_ASSIGNMENTS`, deriva la cantidad total de problemas de claves y el orden exacto de los problemas mostrando las filas afectadas. Para `SAMPLE_ASSIGNMENTS`, deriva la cantidad de asignaciones y explica el límite de entrada confiable."
+          },
+          "rubric": [
+            {
+              "id": "d05-p2-key-order",
+              "points": 5,
+              "text": {
+                "en": "`validateKeys` processes departments, employees and assignments in order, reports duplicate primary keys in stored order and records first occurrences without unchecked casts or silent fallback.",
+                "es": "`validateKeys` procesa departamentos, empleados y asignaciones en orden, informa claves primarias duplicadas en orden almacenado y registra primeras apariciones sin conversiones no comprobadas ni respaldos silenciosos."
+              }
+            },
+            {
+              "id": "d05-p2-composite-key",
+              "points": 5,
+              "text": {
+                "en": "For each assignment, checks the primary key before the composite `(employeeId, projectCode)` unique key, reports `duplicate-primary-key` at the assignment identifier path and `duplicate-unique-key` at the employee-and-project key path, and records each key kind on first occurrence regardless of other issues.",
+                "es": "Para cada asignación, comprueba la clave primaria antes de la clave única compuesta `(employeeId, projectCode)`, informa `duplicate-primary-key` en la ruta del identificador de asignación y `duplicate-unique-key` en la ruta de la clave de empleado y proyecto, y registra cada tipo de clave en su primera aparición aunque existan otros problemas."
+              }
+            },
+            {
+              "id": "d05-p2-result-shape",
+              "points": 5,
+              "text": {
+                "en": "Returns no counts or partial totals on failure; on success returns exact input counts, distinct assigned employee count and total hours, handles empty lists and never mutates frozen inputs.",
+                "es": "No devuelve conteos ni totales parciales al fallar; al tener éxito devuelve conteos exactos de entrada, cantidad de empleados asignados distintos y horas totales, maneja listas vacías y nunca muta entradas congeladas."
+              }
+            },
+            {
+              "id": "d05-p2-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the invalid key issue count and order and the sample assignment count with row-level reasoning, labels all data and rules fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva la cantidad y el orden de los problemas de claves inválidas y la cantidad de asignaciones de muestra con razonamiento por fila, etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d05-sample-assignment-count",
+              "prompt": {
+                "en": "How many assignment rows does `SAMPLE_ASSIGNMENTS` contain? Give the number with digits only.",
+                "es": "¿Cuántas filas de asignaciones contiene `SAMPLE_ASSIGNMENTS`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "7"
+              ]
+            },
+            {
+              "id": "d05-invalid-key-issue-count",
+              "prompt": {
+                "en": "How many key issues does `validateKeys` return for the `INVALID_KEY_*` fixture? Give the number with digits only.",
+                "es": "¿Cuántos problemas de claves devuelve `validateKeys` para el dato de prueba `INVALID_KEY_*`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "foreign-keys-and-department-budget",
+          "title": {
+            "en": "Foreign keys and department budget checks",
+            "es": "Claves foráneas y comprobaciones de presupuesto de departamento"
+          },
+          "prompt": {
+            "en": "Define `ReferenceCode`, `ReferenceIssue`, `ReferenceResult` and `checkReferences` with the exact semantics from the brief. Explain the issue order for unknown departments in employee order, unknown employees in assignment order and department over-budget checks in department order, how the salary total per department is summed, why only a strictly greater total is an issue, why a failed result returns no counts or partial totals, how `departmentCount`, `employeeCount`, `assignedEmployeeCount`, `totalSalaryUnits` and `totalBudgetUnits` are computed on success, and how empty lists behave. For `INVALID_REFERENCE_DEPARTMENTS`, `INVALID_REFERENCE_EMPLOYEES` and `INVALID_REFERENCE_ASSIGNMENTS`, derive the total reference issue count and the exact issue order showing the arithmetic. For `SAMPLE_DEPARTMENTS`, derive the department count and explain the trusted-input boundary.",
+            "es": "Define `ReferenceCode`, `ReferenceIssue`, `ReferenceResult` y `checkReferences` con la semántica exacta del brief. Explica el orden de problemas para departamentos desconocidos en orden de empleados, empleados desconocidos en orden de asignaciones y comprobaciones de presupuesto de departamento en orden de departamentos, cómo se suma el total de salarios por departamento, por qué solo un total estrictamente mayor es un problema, por qué un resultado fallido no devuelve conteos ni totales parciales, cómo se calculan `departmentCount`, `employeeCount`, `assignedEmployeeCount`, `totalSalaryUnits` y `totalBudgetUnits` al tener éxito, y cómo se comportan las listas vacías. Para `INVALID_REFERENCE_DEPARTMENTS`, `INVALID_REFERENCE_EMPLOYEES` e `INVALID_REFERENCE_ASSIGNMENTS`, deriva la cantidad total de problemas de referencias y el orden exacto de los problemas mostrando la aritmética. Para `SAMPLE_DEPARTMENTS`, deriva la cantidad de departamentos y explica el límite de entrada confiable."
+          },
+          "rubric": [
+            {
+              "id": "d05-p3-issue-order",
+              "points": 5,
+              "text": {
+                "en": "Collects `unknown-department` issues in employee stored order, then `unknown-employee` issues in assignment stored order, then `department-over-budget` issues in department stored order, with exact paths and codes.",
+                "es": "Acumula problemas `unknown-department` en orden almacenado de empleados, luego problemas `unknown-employee` en orden almacenado de asignaciones, luego problemas `department-over-budget` en orden almacenado de departamentos, con rutas y códigos exactos."
+              }
+            },
+            {
+              "id": "d05-p3-budget-rule",
+              "points": 5,
+              "text": {
+                "en": "Computes each department salary total from matching employees in stored order, reports one `department-over-budget` issue per department only when the total is strictly greater than the budget, and allows equal totals.",
+                "es": "Calcula cada total de salarios de departamento con los empleados coincidentes en orden almacenado, informa un problema `department-over-budget` por departamento solo cuando el total es estrictamente mayor que el presupuesto y permite totales iguales."
+              }
+            },
+            {
+              "id": "d05-p3-result-shape",
+              "points": 5,
+              "text": {
+                "en": "Returns no counts or partial totals on failure; on success returns exact department, employee and distinct assigned employee counts plus salary and budget totals; handles empty lists and never mutates frozen inputs.",
+                "es": "No devuelve conteos ni totales parciales al fallar; al tener éxito devuelve conteos exactos de departamentos, empleados y empleados asignados distintos, además de totales de salarios y presupuesto; maneja listas vacías y nunca muta entradas congeladas."
+              }
+            },
+            {
+              "id": "d05-p3-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the invalid reference issue count and order with salary arithmetic and the sample department count with row-level reasoning, labels all data and rules fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva la cantidad y el orden de los problemas de referencias inválidas con aritmética de salarios y la cantidad de departamentos de muestra con razonamiento por fila, etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d05-sample-department-count",
+              "prompt": {
+                "en": "How many department rows does `SAMPLE_DEPARTMENTS` contain? Give the number with digits only.",
+                "es": "¿Cuántas filas de departamentos contiene `SAMPLE_DEPARTMENTS`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "4"
+              ]
+            },
+            {
+              "id": "d05-reference-issue-count",
+              "prompt": {
+                "en": "How many reference issues does `checkReferences` return for the `INVALID_REFERENCE_*` fixture? Give the number with digits only.",
+                "es": "¿Cuántos problemas de referencias devuelve `checkReferences` para el dato de prueba `INVALID_REFERENCE_*`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "referential-actions-and-delete-plans",
+          "title": {
+            "en": "Referential delete plans",
+            "es": "Planes de borrado referencial"
+          },
+          "prompt": {
+            "en": "Define `DeleteTarget`, `DeletePolicy`, `DeletePlan`, `DeleteResult` and `planDelete` with the exact semantics from the brief. Explain target lookup, dependent employee and assignment discovery for a department target, dependent assignment discovery for an employee target, how `blockingIds` are ordered, how `restrict` and `cascade` differ, how deleted id lists and remaining counts and hours are computed, how an exhaustive `switch` with `assertNever` over `DeleteTarget` works, and why functions never mutate their inputs. For the sample registry, derive the `blockingIds` count for deleting department `DP-102` with `restrict`, and derive the remaining hours for deleting `DP-102` with `cascade` showing the surviving assignment arithmetic. For deleting employee `EM-103`, explain the difference between `restrict` and `cascade`.",
+            "es": "Define `DeleteTarget`, `DeletePolicy`, `DeletePlan`, `DeleteResult` y `planDelete` con la semántica exacta del brief. Explica la búsqueda del objetivo, el descubrimiento de empleados y asignaciones dependientes para un objetivo de departamento, el descubrimiento de asignaciones dependientes para un objetivo de empleado, cómo se ordenan `blockingIds`, cómo difieren `restrict` y `cascade`, cómo se calculan las listas de identificadores eliminados y los conteos y horas restantes, cómo funciona un `switch` exhaustivo con `assertNever` sobre `DeleteTarget` y por qué las funciones nunca mutan sus entradas. Para el registro de muestra, deriva la cantidad de `blockingIds` al borrar el departamento `DP-102` con `restrict`, y deriva las horas restantes al borrar `DP-102` con `cascade` mostrando la aritmética de las asignaciones sobrevivientes. Para borrar el empleado `EM-103`, explica la diferencia entre `restrict` y `cascade`."
+          },
+          "rubric": [
+            {
+              "id": "d05-p4-dependent-discovery",
+              "points": 5,
+              "text": {
+                "en": "Finds the target row in stored order, returns `target-not-found` with empty `blockingIds` when absent, and discovers dependent employees and assignments for department targets and dependent assignments for employee targets.",
+                "es": "Busca la fila objetivo en orden almacenado, devuelve `target-not-found` con `blockingIds` vacío cuando no existe y descubre empleados y asignaciones dependientes para objetivos de departamento y asignaciones dependientes para objetivos de empleado."
+              }
+            },
+            {
+              "id": "d05-p4-restrict-order",
+              "points": 5,
+              "text": {
+                "en": "Builds `blockingIds` as dependent employee ids followed by dependent assignment ids for a department target and dependent assignment ids for an employee target; returns `delete-restricted` with those ids when `restrict` is blocked and deletes only the target when `restrict` has no dependents.",
+                "es": "Construye `blockingIds` como identificadores de empleados dependientes seguidos de identificadores de asignaciones dependientes para un objetivo de departamento e identificadores de asignaciones dependientes para un objetivo de empleado; devuelve `delete-restricted` con esos identificadores cuando `restrict` está bloqueado y elimina solo el objetivo cuando `restrict` no tiene dependientes."
+              }
+            },
+            {
+              "id": "d05-p4-cascade-plan",
+              "points": 5,
+              "text": {
+                "en": "Uses an exhaustive `switch` with `assertNever` over `DeleteTarget`; on success returns exact deleted department, employee and assignment ids, remaining counts and remaining hours in stored order, and never mutates inputs.",
+                "es": "Usa un `switch` exhaustivo con `assertNever` sobre `DeleteTarget`; al tener éxito devuelve identificadores eliminados de departamentos, empleados y asignaciones, conteos restantes y horas restantes en orden almacenado exactos, y nunca muta las entradas."
+              }
+            },
+            {
+              "id": "d05-p4-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the sample restrict blocking id count and the sample cascade remaining hours with dependent-row and arithmetic reasoning, labels all data and rules fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva la cantidad de identificadores bloqueantes de restrict de muestra y las horas restantes de cascade de muestra con razonamiento de filas dependientes y aritmética, etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d05-restrict-blocking-id-count",
+              "prompt": {
+                "en": "For the sample registry, how many ids are in `blockingIds` from `planDelete` when deleting department `DP-102` with `restrict`? Give the number with digits only.",
+                "es": "Para el registro de muestra, ¿cuántos identificadores hay en `blockingIds` de `planDelete` al borrar el departamento `DP-102` con `restrict`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "5"
+              ]
+            },
+            {
+              "id": "d05-cascade-remaining-hours-units",
+              "prompt": {
+                "en": "For the sample registry, what is `remainingHoursUnits` from `planDelete` when deleting department `DP-102` with `cascade`? Give the number with digits only.",
+                "es": "Para el registro de muestra, ¿cuál es `remainingHoursUnits` de `planDelete` al borrar el departamento `DP-102` con `cascade`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "170"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "integrity-report-and-limits",
+          "title": {
+            "en": "Registry audit, evidence and honest limits",
+            "es": "Auditoría del registro, evidencia y límites honestos"
+          },
+          "prompt": {
+            "en": "Explain how your tests prove determinism, purity, frozen-input safety, every parse code, every key kind, every reference and budget rule, empty lists, sorted extra keys, restrict and cascade plans, missing targets, exact counts and all sample derivations. State how `auditRegistry` collects key, reference and budget issues in exact order, why it always returns counts and totals even when issues exist, how `ok` and `issueCount` are set, and how the checks-only gate works without compiling or running your library. For the sample registry, derive `totalHoursUnits` from `auditRegistry` with assignment-level arithmetic, and for the `INVALID_REGISTRY_*` fixture derive the total audit issue count and the exact issue order showing each affected row and the budget sum. Explain why the data and rules are fictional, what the course browser does not verify and which limits remain.",
+            "es": "Explica cómo tus pruebas demuestran determinismo, pureza, seguridad con entradas congeladas, cada código de análisis, cada tipo de clave, cada regla de referencia y presupuesto, listas vacías, claves extra ordenadas, planes restrict y cascade, objetivos inexistentes, conteos exactos y todas las derivaciones de muestra. Indica cómo `auditRegistry` acumula problemas de claves, referencias y presupuesto en orden exacto, por qué devuelve siempre conteos y totales aunque existan problemas, cómo se asignan `ok` e `issueCount` y cómo funciona la compuerta de solo comprobaciones sin compilar ni ejecutar tu biblioteca. Para el registro de muestra, deriva `totalHoursUnits` de `auditRegistry` con aritmética por asignación, y para el dato de prueba `INVALID_REGISTRY_*` deriva la cantidad total de problemas de auditoría y el orden exacto de los problemas mostrando cada fila afectada y la suma del presupuesto. Explica por qué los datos y reglas son ficticios, qué no verifica el navegador del curso y qué límites quedan."
+          },
+          "rubric": [
+            {
+              "id": "d05-p5-audit-order",
+              "points": 5,
+              "text": {
+                "en": "`auditRegistry` collects all key issues in `validateKeys` order, then unknown-department and unknown-employee issues, then department over-budget issues in the stated order, including matching duplicate employee rows in budget sums.",
+                "es": "`auditRegistry` acumula todos los problemas de claves en el orden de `validateKeys`, luego problemas de departamento desconocido y empleado desconocido, luego problemas de presupuesto de departamento en el orden indicado, incluidos los empleados duplicados coincidentes en las sumas de presupuesto."
+              }
+            },
+            {
+              "id": "d05-p5-report-shape",
+              "points": 5,
+              "text": {
+                "en": "Always returns `ok`, input counts, budget, salary and hours totals, `issueCount` and the issues array, computes totals on success and failure, returns `ok` true only when there are no issues and never mutates inputs.",
+                "es": "Devuelve siempre `ok`, conteos de entrada, totales de presupuesto, salarios y horas, `issueCount` y el arreglo de problemas, calcula totales en éxito y fallo, devuelve `ok` verdadero solo cuando no hay problemas y nunca muta las entradas."
+              }
+            },
+            {
+              "id": "d05-p5-test-coverage",
+              "points": 5,
+              "text": {
+                "en": "Tests cover every parse code, every key kind, reference and budget rule, empty lists, sorted extra keys, duplicate primary and composite keys, restrict and cascade plans, missing targets, frozen inputs, repeated calls, every sample derivation and the ten exact answers; evidence records actual commands and observed exit statuses.",
+                "es": "Las pruebas cubren cada código de análisis, cada tipo de clave, regla de referencia y presupuesto, listas vacías, claves extra ordenadas, claves primarias y compuestas duplicadas, planes restrict y cascade, objetivos inexistentes, entradas congeladas, llamadas repetidas, cada derivación de muestra y las diez respuestas exactas; la evidencia registra comandos reales y códigos de salida observados."
+              }
+            },
+            {
+              "id": "d05-p5-limits-and-evidence",
+              "points": 5,
+              "text": {
+                "en": "Labels all data and rules fictional with source and date, states that the browser checks exact answers, evidence and notes without compiling or running the library, claims no real database, human-resources, payroll, budgeting, audit, accounting, financial, legal, regulatory or compliance result, human review, device check or Spanish certification, and keeps the evidence within the notes limit.",
+                "es": "Etiqueta todos los datos y reglas como ficticios con fuente y fecha, indica que el navegador comprueba respuestas exactas, evidencia y notas sin compilar ni ejecutar la biblioteca, no afirma resultados reales de bases de datos, recursos humanos, nómina, presupuesto, auditoría, contabilidad, finanzas, derecho, regulación o cumplimiento, revisión humana, prueba en dispositivos ni certificación de español, y mantiene la evidencia dentro del límite de notas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d05-sample-total-hours-units",
+              "prompt": {
+                "en": "For the sample registry, what is `totalHoursUnits` from `auditRegistry`? Give the number with digits only.",
+                "es": "Para el registro de muestra, ¿cuál es `totalHoursUnits` de `auditRegistry`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "235"
+              ]
+            },
+            {
+              "id": "d05-audit-issue-count",
+              "prompt": {
+                "en": "How many issues does `auditRegistry` return for the `INVALID_REGISTRY_*` fixture? Give the number with digits only.",
+                "es": "¿Cuántos problemas devuelve `auditRegistry` para el dato de prueba `INVALID_REGISTRY_*`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "6"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

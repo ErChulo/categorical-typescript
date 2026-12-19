@@ -123,12 +123,14 @@ this review:
   tamper-proof and no security certification is claimed.
 - At the time of this review C01, C02, C03, C04, C05 and C06 were the only reviewed capstone
   pilots. Later status (2026-12-19): optional D01 was reviewed under ADR 0021, optional D02 under
-  ADR 0022, optional D03 under ADR 0023 and optional D04 under ADR 0024; the two optional domain
-  capstones D05 and D06 remain review-pending without briefs or assessments (OI-041). Course
+  ADR 0022, optional D03 under ADR 0023, optional D04 under ADR 0024 and optional D05 under ADR
+  0025; the remaining optional domain capstone D06 remains review-pending without a brief or
+  assessment (OI-041). Course
   completion remains unreachable because modules other than M13 and M14 have no reviewed
   assessment and cannot pass (OI-026, OI-041).
 - C06 was registered after the accessibility contrast audit in `docs/A11Y-AUDIT.md`; none of
-  the reviewed C01 through C06, D01, D02, D03 and D04 workspaces was part of that audit. Physical
+  the reviewed C01 through C06, D01, D02, D03, D04 and D05 workspaces was part of that audit.
+  Physical
   devices and screen readers were not tested.
 - The full Firefox and WebKit suites predate C06 registration and were not rerun for this
   change; the focused C01 through C06 smoke test passed on Chromium (55.0s) and WebKit (1.1m)

@@ -90,14 +90,16 @@ Pass after fixes, with no known material defect in the pilot. Fixes made during 
   privacy, identity, legal or plan-administration rules, and no real plan, table or rule is
   cited.
 - At the time of this review C01, C02 and C03 were the only reviewed capstone pilots. C04, C05
-  and C06 were reviewed later under ADR 0018, ADR 0019 and ADR 0020, and optional D01, D02, D03
-  and D04 were reviewed later under ADR 0021, ADR 0022, ADR 0023 and ADR 0024; the two optional
-  domain capstones D05 and D06 remain review-pending without briefs or assessments (OI-041).
+  and C06 were reviewed later under ADR 0018, ADR 0019 and ADR 0020, and optional D01, D02, D03,
+  D04 and D05 were reviewed later under ADR 0021, ADR 0022, ADR 0023, ADR 0024 and ADR 0025;
+  the remaining optional domain capstone D06 remains review-pending without a brief or
+  assessment (OI-041).
   Course
   completion remains unreachable because modules other than M13 and M14 have no reviewed
   assessment and cannot pass (OI-026, OI-041).
 - C03 was registered after the accessibility contrast audit in `docs/A11Y-AUDIT.md`; none of
-  the reviewed C01 through C06, D01, D02, D03 and D04 workspaces was part of that audit. Physical
+  the reviewed C01 through C06, D01, D02, D03, D04 and D05 workspaces was part of that audit.
+  Physical
   devices and screen readers were not tested.
 - The full Firefox and WebKit suites predate C03 registration and were not rerun for this
   change.

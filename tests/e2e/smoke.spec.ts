@@ -2021,7 +2021,7 @@ test('a forged capstone pass in browser storage cannot open the workspace', asyn
   await expect(page.getByText('Capstone C01 is passed.')).toHaveCount(0);
 });
 
-test('the reviewed optional D01, D02, D03 and D04 capstones fit a small screen and record passes', async ({ page }) => {
+test('the reviewed optional D01, D02, D03, D04 and D05 capstones fit a small screen and record passes', async ({ page }) => {
   test.setTimeout(180_000);
   await page.setViewportSize({ width: 390, height: 844 });
 
@@ -2051,6 +2051,17 @@ test('the reviewed optional D01, D02, D03 and D04 capstones fit a small screen a
   await page.goto('/en/capstone/D04');
   await expect(
     page.getByRole('heading', { level: 1, name: /D04 Seeded simulation and regression/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+  ).toBeVisible();
+  await expect(page.locator('.capstone-editor')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Run TypeScript' })).toHaveCount(0);
+
+  // D05 is also optional and shares the M13 and M14 prerequisites; it stays locked on a fresh record.
+  await page.goto('/en/capstone/D05');
+  await expect(
+    page.getByRole('heading', { level: 1, name: /D05 Relational integrity engine/ }),
   ).toBeVisible();
   await expect(
     page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
@@ -2696,25 +2707,182 @@ test('the reviewed optional D01, D02, D03 and D04 capstones fit a small screen a
     await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
   ).toBeLessThanOrEqual(1);
 
-  // D05 is still review-pending: its open workspace shows no reviewed form and refuses a pass.
+  // D05 is also reviewed and shares the M13 and M14 prerequisites, so it opens now.
   await page.goto('/en/capstone/D05');
-  await expect(page.getByRole('heading', { level: 1, name: /D05/ })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { level: 1, name: /D05 Relational integrity engine/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+  ).toHaveCount(0);
+  await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
+  await expect(
+    page.getByText(
+      'This capstone has no authored project brief or reviewed assessment in this build.',
+    ),
+  ).toHaveCount(0);
+  await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Run TypeScript' })).toBeDisabled();
+
+  const d05WorkspaceSection = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Project workspace' }),
+  });
+  const d05Editor = page.locator('.capstone-editor .cm-content');
+  await expect(d05Editor).toBeVisible();
+  await d05Editor.click();
+  await page.keyboard.insertText(
+    'type Region = "north" | "south";\nconst region: Region = "north";',
+  );
+  await expect(
+    d05WorkspaceSection.getByRole('status').filter({ hasText: /^Saved$/ }),
+  ).toBeVisible();
+
+  const d05DraftNote = 'D05 draft notes before the reviewed attempt.';
+  const d05NotesField = page.getByRole('textbox', { name: 'Evidence and notes' });
+  await d05NotesField.fill(d05DraftNote);
+  await page.waitForTimeout(800);
+  await page.reload();
+  await expect(page.locator('.capstone-editor .cm-content')).toContainText('type Region');
+  await expect(page.locator('.capstone-editor .cm-content')).toContainText('const region: Region');
+  await expect(page.getByRole('textbox', { name: 'Evidence and notes' })).toHaveValue(d05DraftNote);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+  ).toBeLessThanOrEqual(1);
+  await page.getByRole('textbox', { name: 'Evidence and notes' }).fill('');
+  await page.waitForTimeout(700);
+
+  await expect(page.getByRole('heading', { name: 'Capstone assessment' })).toBeVisible();
+  await expect(page.locator('.assessment-part')).toHaveCount(5);
+  await expect(page.locator('.fact-check-input')).toHaveCount(10);
+  const d05Answers = [
+    '6',
+    '7',
+    '7',
+    '5',
+    '4',
+    '5',
+    '5',
+    '170',
+    '235',
+    '6',
+  ];
+  const d05Inputs = page.locator('.fact-check-input');
+  for (let index = 0; index < d05Answers.length; index += 1) {
+    await d05Inputs.nth(index).fill(d05Answers[index]!);
+  }
+  const d05PartEvidence = page.locator('.assessment-part textarea');
+  await expect(d05PartEvidence).toHaveCount(5);
+  for (let index = 0; index < 5; index += 1) {
+    await d05PartEvidence
+      .nth(index)
+      .fill(`Part ${index + 1} evidence: D05 exact answers derived and local tests planned.`);
+  }
+
+  // Correct answers with blank notes cannot record the D05 attempt or a pass.
+  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  const d05NotesBlocked = page.getByRole('alert');
+  await expect(d05NotesBlocked).toContainText('The attempt was not recorded.');
+  await expect(d05NotesBlocked).toContainText('Capstone D05 has no evidence.');
+  await expect
+    .poll(async () => {
+      const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+      return stored.capstones?.['D05'] ?? null;
+    })
+    .toBeNull();
+
+  // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
+  await d05Inputs.nth(0).fill('0');
+  await page.waitForTimeout(1100);
+  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
+  await expect
+    .poll(async () => {
+      const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+      const entry = stored.capstones?.['D05'];
+      return entry === undefined
+        ? null
+        : {
+            passedAt: entry.passedAt,
+            attempts: entry.attempts.map((attempt) => ({
+              variant: attempt.variant,
+              score: attempt.score,
+              status: attempt.status,
+            })),
+          };
+    })
+    .toEqual({
+      passedAt: null,
+      attempts: [{ variant: 1, score: 80, status: 'CRITICAL_ERROR' }],
+    });
+  await page.waitForTimeout(1100);
+
+  // A stored attempt resets the form, so variant 2 needs fresh exact answers, evidence and notes.
+  for (let index = 0; index < d05Answers.length; index += 1) {
+    await d05Inputs.nth(index).fill(d05Answers[index]!);
+  }
+  for (let index = 0; index < 5; index += 1) {
+    await d05PartEvidence
+      .nth(index)
+      .fill(`Part ${index + 1} evidence: D05 exact answers derived and local tests passed.`);
+  }
+  const d05EvidenceText =
+    'Local npx tsc --noEmit and core tests passed for D05; this browser checks exact answers only.';
+  await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d05EvidenceText);
+  await page.waitForTimeout(1000);
+  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await expect(page.getByText('Capstone D05 is passed.')).toBeVisible();
+  await expect
+    .poll(async () => {
+      const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
+      const entry = stored.capstones?.['D05'];
+      return entry === undefined
+        ? null
+        : {
+            passed: entry.passedAt !== null,
+            evidence: entry.evidence,
+            attempts: entry.attempts.map((attempt) => ({
+              variant: attempt.variant,
+              score: attempt.score,
+              status: attempt.status,
+            })),
+          };
+    })
+    .toEqual({
+      passed: true,
+      evidence: d05EvidenceText,
+      attempts: [
+        { variant: 1, score: 80, status: 'CRITICAL_ERROR' },
+        { variant: 2, score: 100, status: 'PASSED' },
+      ],
+    });
+
+  await page.reload();
+  await expect(page.getByText('Capstone D05 is passed.')).toBeVisible();
+  await expect(page.locator('.capstone-editor')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+  ).toBeLessThanOrEqual(1);
+
+  // D06 is still review-pending: its open workspace shows no reviewed form and refuses a pass.
+  await page.goto('/en/capstone/D06');
+  await expect(page.getByRole('heading', { level: 1, name: /D06/ })).toBeVisible();
   await expect(
     page.getByText(
       'This capstone has no authored project brief or reviewed assessment in this build.',
     ),
   ).toBeVisible();
   await expect(page.getByRole('button', { name: 'Run TypeScript' })).toBeDisabled();
-  await page.getByLabel('Evidence and notes').fill('Local tests pass; D05 cannot be passed yet.');
+  await page.getByLabel('Evidence and notes').fill('Local tests pass; D06 cannot be passed yet.');
   await page.waitForTimeout(1000);
   await page.getByRole('button', { name: 'Submit capstone' }).click();
-  const d05Blocked = page.getByRole('alert');
-  await expect(d05Blocked).toContainText('The pass was not recorded.');
-  await expect(d05Blocked).toContainText('Capstone D05 has no reviewed capstone assessment.');
+  const d06Blocked = page.getByRole('alert');
+  await expect(d06Blocked).toContainText('The pass was not recorded.');
+  await expect(d06Blocked).toContainText('Capstone D06 has no reviewed capstone assessment.');
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
-      return stored.capstones?.['D05'] ?? null;
+      return stored.capstones?.['D06'] ?? null;
     })
     .toBeNull();
   expect(

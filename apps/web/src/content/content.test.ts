@@ -358,8 +358,8 @@ describe('reviewed assessment registry', () => {
     expect(BANK_ITEMS.size).toBe(12);
   });
 
-  it('registers the reviewed C01 through C06, D01, D02, D03 and D04 pilots and leaves the two optional capstones unreviewed', () => {
-    expect(CAPSTONE_ASSESSMENTS.size).toBe(10);
+  it('registers the reviewed C01 through C06, D01, D02, D03, D04 and D05 pilots and leaves the one optional capstone unreviewed', () => {
+    expect(CAPSTONE_ASSESSMENTS.size).toBe(11);
     const expectedByCapstone: Readonly<Record<string, Readonly<Record<string, string>>>> = {
       C01: {
         'c01-validation-error-count': '3',
@@ -481,6 +481,18 @@ describe('reviewed assessment registry', () => {
         'd04-prediction-at-x-5-milli-units': '13000',
         'd04-r-squared-milli': '854',
       },
+      D05: {
+        'd05-sample-employee-count': '6',
+        'd05-invalid-employee-issue-count': '7',
+        'd05-sample-assignment-count': '7',
+        'd05-invalid-key-issue-count': '5',
+        'd05-sample-department-count': '4',
+        'd05-reference-issue-count': '5',
+        'd05-restrict-blocking-id-count': '5',
+        'd05-cascade-remaining-hours-units': '170',
+        'd05-sample-total-hours-units': '235',
+        'd05-audit-issue-count': '6',
+      },
     };
     for (const [capstoneId, expectedAnswers] of Object.entries(expectedByCapstone)) {
       const assessment = getCapstoneAssessment(capstoneId);
@@ -514,7 +526,8 @@ describe('reviewed assessment registry', () => {
         capstoneId === 'D01' ||
         capstoneId === 'D02' ||
         capstoneId === 'D03' ||
-        capstoneId === 'D04'
+        capstoneId === 'D04' ||
+        capstoneId === 'D05'
       ) {
         expect(checks.every((check) => check.answers.length === 1)).toBe(true);
       }
@@ -532,7 +545,7 @@ describe('reviewed assessment registry', () => {
     );
     expect(relativePart?.prompt.en.toLowerCase()).not.toContain('basis-b');
     expect(relativePart?.prompt.es.toLowerCase()).not.toContain('basis-b');
-    for (const capstoneId of ['C03', 'C04', 'C05', 'C06', 'D01', 'D02', 'D03', 'D04'] as const) {
+    for (const capstoneId of ['C03', 'C04', 'C05', 'C06', 'D01', 'D02', 'D03', 'D04', 'D05'] as const) {
       const assessment = getCapstoneAssessment(capstoneId);
       for (const part of assessment?.parts ?? []) {
         const answers = part.checks.flatMap((check) => check.answers.map(normalizeFactAnswer));
@@ -552,7 +565,7 @@ describe('reviewed assessment registry', () => {
       }
     }
     for (const capstone of CAPSTONES) {
-      if (['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'D01', 'D02', 'D03', 'D04'].includes(capstone.id)) continue;
+      if (['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'D01', 'D02', 'D03', 'D04', 'D05'].includes(capstone.id)) continue;
       expect(getCapstoneAssessment(capstone.id)).toBeUndefined();
     }
   });

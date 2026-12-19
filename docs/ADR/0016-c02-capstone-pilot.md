@@ -34,8 +34,9 @@ review decisions are delegated to the agent.
 5. Keep the other ten capstones review-pending. Required C03 to C06 still need briefs and
    reviewed assessments; course completion stays unreachable until all six required capstones
    are reviewed and passed. (Later status: C03 through C06 were reviewed under ADR 0017 to ADR
-   0020, optional D01 under ADR 0021, optional D02 under ADR 0022, optional D03 under ADR 0023
-   and optional D04 under ADR 0024; only optional D05 and D06 remain review-pending.)
+       0020, optional D01 under ADR 0021, optional D02 under ADR 0022, optional D03 under ADR 0023,
+    optional D04 under ADR 0024 and optional D05 under ADR 0025; only optional D06 remains
+    review-pending.)
 
 ## Consequences
 
@@ -51,6 +52,6 @@ review decisions are delegated to the agent.
 - Browser compilation and isolated execution remain governed by ADR 0014 and OI-006/OI-007.
 - OI-041 stays open for the capstones not yet reviewed (C03, C04, C05 and C06 were reviewed
   later under ADR 0017, ADR 0018, ADR 0019 and ADR 0020; optional D01 was reviewed later under
-  ADR 0021, optional D02 under ADR 0022, optional D03 under ADR 0023 and optional D04 under ADR 0024;
-  optional D05 and D06 remain); its C02
+  ADR 0021, optional D02 under ADR 0022, optional D03 under ADR 0023, optional D04 under ADR 0024
+  and optional D05 under ADR 0025; only optional D06 remains); its C02
   blocker is resolved.

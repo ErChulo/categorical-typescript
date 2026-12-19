@@ -6,6 +6,24 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- **D05 reviewed optional capstone pilot (ADR 0025, OI-041).** D05, the fictional Oakhollow
+  relational integrity engine ("Relational integrity engine"), is the fifth reviewed optional
+  domain capstone with matching English and Spanish briefs and acceptance criteria in
+  `docs/capstones/`, an owner-delegated author review record (not separate-agent or human
+  review, and not Spanish certification), and a reviewed five-part assessment (20 rubric
+  criteria, 10 exact-answer checks) in `apps/web/src/content/capstone-assessments.json`.
+  `docs/capstones/D05-review.md` records the scope and limits. Reference tests in
+  `packages/course-core/src/capstoneD05Reference.test.ts` derive all ten answers. D05 opens
+  after M13 and M14, shows the checks-only notice, saves source and notes drafts, refuses
+  blank notes, records a failed variant 1 attempt from a wrong exact answer and passes variant
+  2 with exact answers and notes. The focused D01/D02/D03/D04/D05 smoke test covers D05 locked
+  until M13 and M14, opening after both, draft persistence, blank-notes refusal, wrong-answer
+  rejection, pass, reload persistence, 390 px fit and the open D06 review-pending refusal on
+  Chromium (45.1s); the full browser suites were not rerun for D05. Unit tests: 786 (643 core,
+  143 web); Chromium browser tests: 54. All six required capstones and optional D01, D02, D03,
+  D04 and D05 are reviewed; the remaining optional domain capstone D06 stays review-pending,
+  and course completion remains unreachable because modules other than M13 and M14 lack
+  reviewed assessments.
 - **D04 reviewed optional capstone pilot (ADR 0024, OI-041).** D04, the fictional Fernhill
   seeded simulation and regression engine ("Seeded simulation and regression"), is the fourth
   reviewed optional domain capstone with matching English and Spanish briefs and acceptance

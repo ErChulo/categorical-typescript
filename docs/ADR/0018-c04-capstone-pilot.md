@@ -37,8 +37,9 @@ matching English and Spanish briefs, reference tests, browser coverage and updat
 5. Keep the other eight capstones review-pending. Required C05 to C06 still need briefs and
    reviewed assessments; course completion stays unreachable until all six required capstones
    are reviewed and passed. (Later status: C05 and C06 were reviewed under ADR 0019 and ADR
-   0020, optional D01 under ADR 0021, optional D02 under ADR 0022, optional D03 under ADR 0023
-   and optional D04 under ADR 0024; only optional D05 and D06 remain review-pending.)
+   0020, optional D01 under ADR 0021, optional D02 under ADR 0022, optional D03 under ADR 0023,
+   optional D04 under ADR 0024 and optional D05 under ADR 0025; only optional D06 remains
+   review-pending.)
 
 ## Consequences
 
@@ -56,5 +57,5 @@ matching English and Spanish briefs, reference tests, browser coverage and updat
 - Browser compilation and isolated execution remain governed by ADR 0014 and OI-006/OI-007.
 - OI-041 stays open for the unreviewed capstones (C05 and C06 were reviewed later under ADR 0019
   and ADR 0020; optional D01 was reviewed later under ADR 0021, optional D02 under ADR 0022,
-  optional D03 under ADR 0023 and optional D04 under ADR 0024; optional D05 and D06 remain);
-  its C04 blocker is resolved.
+  optional D03 under ADR 0023, optional D04 under ADR 0024 and optional D05 under ADR 0025; only
+  optional D06 remains); its C04 blocker is resolved.

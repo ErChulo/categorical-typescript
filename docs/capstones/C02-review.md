@@ -79,11 +79,12 @@ Pass after fixes, with no known material defect in the pilot. Fixes made during 
   table is cited.
 - At the time of this review C01 and C02 were the only reviewed capstone pilots. C03, C04, C05
   and C06 were reviewed later under ADR 0017, ADR 0018, ADR 0019 and ADR 0020, and optional D01,
-  D02, D03 and D04 were reviewed later under ADR 0021, ADR 0022, ADR 0023 and ADR 0024; the two
-  optional domain capstones D05 and D06 remain review-pending without briefs or assessments
-  (OI-041).
+  D02, D03, D04 and D05 were reviewed later under ADR 0021, ADR 0022, ADR 0023, ADR 0024 and
+  ADR 0025; the remaining optional domain capstone D06 remains review-pending without a brief
+  or assessment (OI-041).
   Course completion remains unreachable because modules other than M13 and M14 have no reviewed
   assessment and cannot pass (OI-026, OI-041).
 - C02 was registered after the accessibility contrast audit in `docs/A11Y-AUDIT.md`; none of
-  the reviewed C01 through C06, D01, D02, D03 and D04 workspaces was part of that audit. Physical
+  the reviewed C01 through C06, D01, D02, D03, D04 and D05 workspaces was part of that audit.
+  Physical
   devices and screen readers were not tested.
