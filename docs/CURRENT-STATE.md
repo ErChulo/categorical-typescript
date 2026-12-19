@@ -163,7 +163,8 @@ tree (54 passed, 5.0m); after C06 registration the combined C01 through C06 smok
 Chromium (55.0s) and WebKit (1.1m), and the full Chromium suite passed on the
 C01/C02/C03/C04/C05/C06 tree (54 passed, 5.9m); after D01 registration the focused D01
 smoke test passed on Chromium (25.2s) and WebKit (30.6s), and the full browser suites were not
-rerun for D01.
+rerun for D01; after D02 registration the focused D01/D02 smoke test passed on Chromium
+(24.6s), and the full browser suites were not rerun for D02.
 
 ## Capstone workspace
 
@@ -178,23 +179,24 @@ disabled because this build has no browser TypeScript compiler or execution sand
 OI-006, OI-035).
 
 C01, C02, C03, C04, C05 and C06 are the reviewed required capstone pilots (ADR 0015, ADR 0016,
-ADR 0017, ADR 0018, ADR 0019 and ADR 0020, registered 2026-12-18), and optional D01 is the
-first reviewed optional domain pilot (ADR 0021, registered 2026-12-19).
+ADR 0017, ADR 0018, ADR 0019 and ADR 0020, registered 2026-12-18), and optional D01 and D02 are
+reviewed optional domain pilots (ADR 0021 and ADR 0022, registered 2026-12-19).
 `docs/capstones/` holds matching English and Spanish project briefs, acceptance criteria and
 owner-delegated author review records (not separate-agent or human review, and not Spanish
 certification). `CAPSTONE_ASSESSMENTS` in `apps/web/src/content/capstone-assessments.json` holds
-all seven five-part assessments, each with 20 self-check rubric criteria and 10 exact-answer
+all eight five-part assessments, each with 20 self-check rubric criteria and 10 exact-answer
 checks; `packages/course-core/src/capstoneC01Reference.test.ts`,
 `packages/course-core/src/capstoneC02Reference.test.ts`,
 `packages/course-core/src/capstoneC03Reference.test.ts`,
 `packages/course-core/src/capstoneC04Reference.test.ts`,
 `packages/course-core/src/capstoneC05Reference.test.ts`,
-`packages/course-core/src/capstoneC06Reference.test.ts` and
-`packages/course-core/src/capstoneD01Reference.test.ts` each derive all 10 reference answers
-with 7 passing tests. All seven pilots use a checks-only gate: the browser checks exact answers,
+`packages/course-core/src/capstoneC06Reference.test.ts`,
+`packages/course-core/src/capstoneD01Reference.test.ts` and
+`packages/course-core/src/capstoneD02Reference.test.ts` each derive all 10 reference answers
+with 7 passing tests. All eight pilots use a checks-only gate: the browser checks exact answers,
 five part evidence fields and non-blank notes, and does not compile or run the learner's
 TypeScript project; the briefs and page tell learners to run `npx tsc --noEmit` and their own
-tests and record the results in notes. A passing attempt with notes records the C01, C02, C03, C04, C05, C06 or D01 pass;
+tests and record the results in notes. A passing attempt with notes records the C01, C02, C03, C04, C05, C06, D01 or D02 pass;
 blank notes leave no attempt or pass. Progress schema 6 stores each capstone's nullable
 `passedAt`, evidence and up to three graded attempts; version 3 records migrate with an empty
 attempt list and the gate rejects their old passes. `capstoneGateProblems` in
@@ -215,24 +217,26 @@ commit through one helper that updates state and the record ref. `AssessmentPage
 `CapstonePage` share `components/ReviewedAttempt.tsx` for the five-part form, submission
 grading, status keys, last-attempt result card and attempt history; the form renders no part
 score, running total or criterion credit before an attempt is stored. `CapstonePage` shows
-that form and history when a reviewed `CapstoneAssessmentDefinition` exists; the 5 optional
-domain capstones (D02 to D06) have no assessment, stay review-pending, and refuse a pass with
-`Capstone D02 has no reviewed capstone assessment.` (or the matching capstone id). Eleven
+that form and history when a reviewed `CapstoneAssessmentDefinition` exists; the 4 optional
+domain capstones (D03 to D06) have no assessment, stay review-pending, and refuse a pass with
+`Capstone D03 has no reviewed capstone assessment.` (or the matching capstone id). Eleven
 jsdom tests in `CapstonePage.test.tsx` (test-only reviewed C01) and five in
 `AssessmentPage.test.tsx` (real M13) cover the shared reviewed path; content tests validate the
-real C01 through C06 and D01 registry and its seventy verified answers; forged capstone passes fail
+real C01 through C06, D01 and D02 registry and its eighty verified answers; forged capstone passes fail
 storage and import validation. Course completion remains unreachable because modules other than
-M13 and M14 have no reviewed assessment and cannot pass (OI-026, OI-041); the five optional
-domain capstones (D02 to D06) remain review-pending. The Chromium and WebKit suites include three capstone
-tests for locked and open access, the reviewed C01 through C06 and D01 checks-only flows (C01 locked
+M13 and M14 have no reviewed assessment and cannot pass (OI-026, OI-041); the four optional
+domain capstones (D03 to D06) remain review-pending. The Chromium and WebKit suites include three capstone
+tests for locked and open access and the reviewed C01 through C06 and D01 checks-only flows (C01 locked
 until M13 and M14, C02 locked until C01, C03 locked until C02, C04 locked until C03, C05 locked
 until C04, C06 locked until C05, draft persistence for C01 through C06, the C05 pass opening
 C06, the C06 pass, forged import rejection for C01, five-part forms, blank-notes refusal,
 wrong-answer critical errors, passing variant 2 attempts and reload persistence; D01 locked
-until M13 and M14, opening after both, source and notes draft persistence at 390 px, blank-notes
-refusal, wrong-answer critical error, passing variant 2 attempt, reload persistence, no
-overflow, and the open D02 workspace still refusing a review-pending pass), forged storage
-rejection.
+until M13 and M14, opening after both, source and notes draft persistence, blank-notes
+refusal, wrong-answer critical error, passing variant 2 attempt, reload persistence and no
+overflow at 390 px), forged storage rejection. The focused Chromium D01/D02 smoke test adds the
+D02 flow (locked until M13 and M14, opening after both, source and notes draft persistence,
+blank-notes refusal, wrong-answer critical error, passing variant 2 attempt, reload persistence
+and no overflow at 390 px) and the open D03 workspace still refusing a review-pending pass.
 
 ## Where each number comes from
 

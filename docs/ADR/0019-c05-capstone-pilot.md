@@ -35,9 +35,9 @@ matching English and Spanish briefs, reference tests, browser coverage and updat
    checks and remaining limits in `docs/capstones/C05-review.md`.
 5. Keep the other seven capstones review-pending. Required C06 still needs a brief and
    reviewed assessment; course completion stays unreachable until all six required capstones
-   are reviewed and passed. (Later status: C06 was reviewed under ADR 0020; only optional D01
-   to D06 remain review-pending, and completion now waits on modules other than M13 and M14,
-   not on the capstones.)
+   are reviewed and passed. (Later status: C06 was reviewed under ADR 0020, optional D01 under ADR 0021 and optional D02
+   under ADR 0022; only optional D03 to D06 remain review-pending, and completion now waits on
+   modules other than M13 and M14, not on the capstones.)
 
 ## Consequences
 
@@ -54,7 +54,7 @@ matching English and Spanish briefs, reference tests, browser coverage and updat
   persistence and C06 opening after the C05 pass on Chromium (46.2s) and WebKit (53.6s); the
   full Chromium suite passed on the C01/C02/C03/C04/C05 tree (54 passed, 5.0m).
 - Browser compilation and isolated execution remain governed by ADR 0014 and OI-006/OI-007.
-- OI-041 stays open for the optional domain capstones D02 to D06 after optional D01 was
-  reviewed later under ADR 0021, while C06 was reviewed later under ADR 0020; its C05 blocker
+- OI-041 stays open for the optional domain capstones D03 to D06 after optional D01 and D02
+  were reviewed under ADR 0021 and ADR 0022, while C06 was reviewed later under ADR 0020; its C05 blocker
   is resolved. Course completion still needs reviewed assessments
   and passes for the modules other than M13 and M14.

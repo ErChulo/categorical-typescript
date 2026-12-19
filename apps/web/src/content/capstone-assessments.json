@@ -2395,6 +2395,348 @@
           ]
         }
       ]
+    },
+    {
+      "version": 1,
+      "capstoneId": "D02",
+      "status": "reviewed",
+      "parts": [
+        {
+          "id": "bond-model-and-intake",
+          "title": {
+            "en": "Bond terms, normalization and intake validation",
+            "es": "Términos de bonos, normalización y validación de entrada"
+          },
+          "prompt": {
+            "en": "The fictional Alder Basin bond desk needs a typed pure TypeScript library for synthetic bond terms. Define the readonly `BondTerms`, `CashFlow` and `BondValuation` types, the coupon frequency, credit tier and price class literal unions, the required API, `BASE_MARKET_YIELD_BPS` and `SAMPLE_BONDS` from the brief. Explain the validation order, plain-object rejection, identifier normalization, bounds and extra-key handling of `parseBondTerms`, and why all data and formulas are fictional. For `RAW_INVALID_BOND`, derive the total number of validation issues and the exact issue order. For `SAMPLE_BONDS`, derive the number of bonds and explain the trusted-term boundary.",
+            "es": "La mesa ficticia de bonos Alder Basin necesita una biblioteca pura tipada de TypeScript para términos sintéticos de bonos. Define los tipos readonly `BondTerms`, `CashFlow` y `BondValuation`, las uniones literales de frecuencia de cupón, nivel de crédito y clase de precio, la API requerida, `BASE_MARKET_YIELD_BPS` y `SAMPLE_BONDS` del brief. Explica el orden de validación, el rechazo de objetos que no son planos, la normalización de identificadores, los límites y el manejo de claves extra de `parseBondTerms`, y por qué todos los datos y fórmulas son ficticios. Para `RAW_INVALID_BOND`, deriva la cantidad total de problemas de validación y el orden exacto de los problemas. Para `SAMPLE_BONDS`, deriva la cantidad de bonos y explica el límite de términos confiables."
+          },
+          "rubric": [
+            {
+              "id": "d02-p1-model-and-api",
+              "points": 5,
+              "text": {
+                "en": "Defines the required bond terms, cash-flow, valuation, parse result, portfolio and public API types with readonly fields, literal unions and the declared signatures, without `any`, unchecked type assertion or unexpected suppressed errors, and keeps the library free of React, browser, storage, network, clock and random imports.",
+                "es": "Define los tipos requeridos de términos de bono, flujo de caja, valoración, resultado de análisis, cartera y API pública con campos readonly, uniones literales y las firmas declaradas, sin `any`, conversiones de tipo no comprobadas ni errores suprimidos inesperados, y mantiene la biblioteca libre de importaciones de React, navegador, almacenamiento, red, reloj y aleatoriedad."
+              }
+            },
+            {
+              "id": "d02-p1-parser-order",
+              "points": 5,
+              "text": {
+                "en": "`parseBondTerms` rejects non-plain objects with `not-object` at `$`, validates scalar fields in the stated order, produces at most one issue per scalar field, sorts extra keys and accumulates every independent issue without throwing or returning partial terms.",
+                "es": "`parseBondTerms` rechaza objetos que no son planos con `not-object` en `$`, valida los campos escalares en el orden indicado, produce como máximo un problema por campo escalar, ordena las claves extra y acumula cada problema independiente sin lanzar una excepción ni devolver términos parciales."
+              }
+            },
+            {
+              "id": "d02-p1-normalization-bounds",
+              "points": 5,
+              "text": {
+                "en": "Normalizes bond and issuer identifiers with trim and upper case before applying the canonical patterns, validates frequency and credit tier options, and enforces integer bounds for face units, coupon rate and years to maturity with the exact issue codes and boundary values.",
+                "es": "Normaliza los identificadores de bono y emisor con recorte y mayúsculas antes de aplicar los patrones canónicos, valida las opciones de frecuencia y nivel de crédito y aplica límites enteros para las unidades nominales, la tasa de cupón y los años al vencimiento con los códigos de problema y valores límite exactos."
+              }
+            },
+            {
+              "id": "d02-p1-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "`SAMPLE_BONDS` and `BASE_MARKET_YIELD_BPS` match the brief exactly with unique valid ids and trusted boundaries; derives the invalid issue count and order and the sample bond count with row-level reasoning; labels all data and formulas fictional with source and date and records actual commands, results and limits in the evidence.",
+                "es": "`SAMPLE_BONDS` y `BASE_MARKET_YIELD_BPS` coinciden exactamente con el brief con identificadores únicos válidos y límites confiables; deriva la cantidad y el orden de los problemas inválidos y la cantidad de bonos de muestra con razonamiento por fila; etiqueta todos los datos y fórmulas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d02-sample-bond-count",
+              "prompt": {
+                "en": "How many bond term rows does `SAMPLE_BONDS` contain? Give the number with digits only.",
+                "es": "¿Cuántas filas de términos de bono contiene `SAMPLE_BONDS`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "6"
+              ]
+            },
+            {
+              "id": "d02-invalid-issue-count",
+              "prompt": {
+                "en": "How many parse issues does `parseBondTerms(RAW_INVALID_BOND)` return? Give the number with digits only.",
+                "es": "¿Cuántos problemas de análisis devuelve `parseBondTerms(RAW_INVALID_BOND)`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "coupon-schedule-and-discounting",
+          "title": {
+            "en": "Coupon schedule, credit spreads and discount factors",
+            "es": "Calendario de cupones, diferenciales de crédito y factores de descuento"
+          },
+          "prompt": {
+            "en": "Using the fictional sample bonds, define the exhaustive helpers `periodsPerYear` and `creditSpreadBps` with `assertNever`, `couponPerPeriodUnits`, `periodYieldBps`, `buildCashFlows` and `discountFactorTenThousandths`. Explain how integer arithmetic, credit spreads, the floor on coupon and period yield and the straight-line discount factor work, why functions read fields instead of hardcoding sample values, and how the final principal is placed in the schedule. Derive the cash-flow period count sequence across `SAMPLE_BONDS` and the total coupon units across every sample schedule, showing the arithmetic row by row.",
+            "es": "Usando los bonos de muestra ficticios, define las funciones auxiliares exhaustivas `periodsPerYear` y `creditSpreadBps` con `assertNever`, `couponPerPeriodUnits`, `periodYieldBps`, `buildCashFlows` y `discountFactorTenThousandths`. Explica cómo funcionan la aritmética entera, los diferenciales de crédito, el piso del cupón y del rendimiento por periodo y el factor de descuento lineal, por qué las funciones leen campos en vez de fijar valores de muestra y cómo se ubica el principal final en el calendario. Deriva la secuencia de cantidad de periodos de flujo de caja de `SAMPLE_BONDS` y el total de unidades de cupón de cada calendario de muestra, mostrando la aritmética fila por fila."
+          },
+          "rubric": [
+            {
+              "id": "d02-p2-exhaustive-helpers",
+              "points": 5,
+              "text": {
+                "en": "Implements `periodsPerYear` and `creditSpreadBps` with exhaustive `switch` statements and `assertNever` over each literal union, using the exact periods and spread values from the brief without unchecked casts or silent fallbacks.",
+                "es": "Implementa `periodsPerYear` y `creditSpreadBps` con sentencias `switch` exhaustivas y `assertNever` sobre cada unión literal, usando los valores exactos de periodos y diferenciales del brief sin conversiones no comprobadas ni respaldos silenciosos."
+              }
+            },
+            {
+              "id": "d02-p2-coupon-and-yield",
+              "points": 5,
+              "text": {
+                "en": "Implements the exact integer floor formula for `couponPerPeriodUnits` and the exact spread addition and frequency floor for `periodYieldBps` in the stated order; functions read fields and never hardcode sample values.",
+                "es": "Implementa la fórmula entera exacta con piso para `couponPerPeriodUnits` y la suma exacta de diferencial y el piso por frecuencia para `periodYieldBps` en el orden indicado; las funciones leen campos y nunca fijan valores de muestra."
+              }
+            },
+            {
+              "id": "d02-p2-schedule-and-factor",
+              "points": 5,
+              "text": {
+                "en": "`buildCashFlows` returns periods in ascending order with the same coupon in every flow, principal only in the final period, total equal to coupon plus principal and no mutation; `discountFactorTenThousandths` implements the exact linear factor with its floor.",
+                "es": "`buildCashFlows` devuelve periodos en orden ascendente con el mismo cupón en cada flujo, principal solo en el periodo final, total igual a cupón más principal y sin mutación; `discountFactorTenThousandths` implementa el factor lineal exacto con su piso."
+              }
+            },
+            {
+              "id": "d02-p2-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the period count sequence and total coupon units from `SAMPLE_BONDS` with row-level arithmetic, labels all data and formulas fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva la secuencia de cantidad de periodos y el total de unidades de cupón de `SAMPLE_BONDS` con aritmética por fila, etiqueta todos los datos y fórmulas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d02-period-count-sequence",
+              "prompt": {
+                "en": "List the number of cash-flow periods for each `SAMPLE_BONDS` row in stored order, separated by commas with no spaces.",
+                "es": "Enumera la cantidad de periodos de flujo de caja de cada fila de `SAMPLE_BONDS` en el orden guardado, separadas por comas sin espacios."
+              },
+              "answers": [
+                "4,6,8,2,4,4"
+              ]
+            },
+            {
+              "id": "d02-total-coupon-units",
+              "prompt": {
+                "en": "What is the sum of `couponUnits` over every cash flow of every `SAMPLE_BONDS` row? Give the number with digits only.",
+                "es": "¿Cuál es la suma de `couponUnits` sobre cada flujo de caja de cada fila de `SAMPLE_BONDS`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "864"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "present-value-and-yield-scenarios",
+          "title": {
+            "en": "Present value, discounting and a yield shock",
+            "es": "Valor presente, descuento y una sacudida de rendimiento"
+          },
+          "prompt": {
+            "en": "Define `presentValueUnits` and `valueBond` with the `BondValuation` fields from the brief. Explain how each flow is discounted with the integer factor and floor, how empty flows behave, how the period yield includes the credit spread and frequency, and why a +100 basis-point shock is a second valuation at the higher market yield. For `AB-103`, derive its present value at `BASE_MARKET_YIELD_BPS` and at `BASE_MARKET_YIELD_BPS + 100`, showing the discount yield, period yield, discount factors and discounted flows.",
+            "es": "Define `presentValueUnits` y `valueBond` con los campos de `BondValuation` del brief. Explica cómo se descuenta cada flujo con el factor entero y el piso, cómo se comportan los flujos vacíos, cómo el rendimiento por periodo incluye el diferencial de crédito y la frecuencia y por qué una sacudida de +100 puntos básicos es una segunda valoración con el rendimiento de mercado más alto. Para `AB-103`, deriva su valor presente en `BASE_MARKET_YIELD_BPS` y en `BASE_MARKET_YIELD_BPS + 100`, mostrando el rendimiento de descuento, el rendimiento por periodo, los factores de descuento y los flujos descontados."
+          },
+          "rubric": [
+            {
+              "id": "d02-p3-present-value",
+              "points": 5,
+              "text": {
+                "en": "`presentValueUnits` multiplies each flow total by its exact discount factor, divides by ten thousand with a floor, sums in order, returns zero for empty flows and never mutates its inputs.",
+                "es": "`presentValueUnits` multiplica el total de cada flujo por su factor de descuento exacto, divide entre diez mil con piso, suma en orden, devuelve cero para flujos vacíos y nunca muta sus entradas."
+              }
+            },
+            {
+              "id": "d02-p3-value-bond",
+              "points": 5,
+              "text": {
+                "en": "`valueBond` computes cash flows, period yield, undiscounted total, present value, both durations and price class and returns every declared `BondValuation` field with the input terms unchanged and no mutation.",
+                "es": "`valueBond` calcula los flujos de caja, el rendimiento por periodo, el total sin descontar, el valor presente, ambas duraciones y la clase de precio y devuelve cada campo declarado de `BondValuation` con los términos de entrada sin cambios y sin mutación."
+              }
+            },
+            {
+              "id": "d02-p3-sample-scenario",
+              "points": 5,
+              "text": {
+                "en": "Derives the base and +100 basis-point present values for the sample speculative quarterly bond with period yields, factors and row arithmetic, and explains why the higher yield reduces present value.",
+                "es": "Deriva los valores presentes base y a +100 puntos básicos del bono trimestral especulativo de muestra con rendimientos por periodo, factores y aritmética por fila, y explica por qué el rendimiento más alto reduce el valor presente."
+              }
+            },
+            {
+              "id": "d02-p3-purity-evidence",
+              "points": 5,
+              "text": {
+                "en": "Tests repeated calls, frozen inputs and empty flows; keeps valuation deterministic and pure; labels all data and formulas fictional with source and date; and records files, actual commands with exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Prueba llamadas repetidas, entradas congeladas y flujos vacíos; mantiene la valoración determinista y pura; etiqueta todos los datos y fórmulas como ficticios con fuente y fecha; y registra archivos, comandos reales con códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d02-ab-103-present-value-base",
+              "prompt": {
+                "en": "For `AB-103` at `BASE_MARKET_YIELD_BPS`, what is `presentValueUnits` from `valueBond`? Give the number with digits only.",
+                "es": "Para `AB-103` en `BASE_MARKET_YIELD_BPS`, ¿cuál es `presentValueUnits` de `valueBond`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "2050"
+              ]
+            },
+            {
+              "id": "d02-ab-103-present-value-up100",
+              "prompt": {
+                "en": "For `AB-103` at `BASE_MARKET_YIELD_BPS + 100`, what is `presentValueUnits` from `valueBond`? Give the number with digits only.",
+                "es": "Para `AB-103` en `BASE_MARKET_YIELD_BPS + 100`, ¿cuál es `presentValueUnits` de `valueBond`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "2008"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "duration-and-portfolio-summary",
+          "title": {
+            "en": "Macaulay-style duration, modified duration and portfolio summary",
+            "es": "Duración tipo Macaulay, duración modificada y resumen de cartera"
+          },
+          "prompt": {
+            "en": "Define `macaulayDurationMilliPeriods`, `modifiedDurationMilliPeriods`, `priceClass`, `valuePortfolio` and `portfolioSummary` with the exact semantics from the brief. Explain milli-period scaling, the present-value weighted average, integer floors, the zero present-value guard, the price-class rules, stored portfolio order, counts, totals, present-value weighted durations and the empty summary. For `SAMPLE_BONDS` at `BASE_MARKET_YIELD_BPS`, derive the price-class sequence and the weighted modified duration of the portfolio with row-level arithmetic.",
+            "es": "Define `macaulayDurationMilliPeriods`, `modifiedDurationMilliPeriods`, `priceClass`, `valuePortfolio` y `portfolioSummary` con la semántica exacta del brief. Explica la escala en mili-periodos, el promedio ponderado por valor presente, los pisos enteros, la guarda de valor presente cero, las reglas de clase de precio, el orden guardado de la cartera, los conteos, los totales, las duraciones ponderadas por valor presente y el resumen vacío. Para `SAMPLE_BONDS` en `BASE_MARKET_YIELD_BPS`, deriva la secuencia de clases de precio y la duración modificada ponderada de la cartera con aritmética por fila."
+          },
+          "rubric": [
+            {
+              "id": "d02-p4-duration-rules",
+              "points": 5,
+              "text": {
+                "en": "Implements the exact present-value weighted Macaulay-style duration in milli-periods, the zero total-present-value guard and the exact modified duration floor formula in the stated integer order.",
+                "es": "Implementa la duración tipo Macaulay exacta ponderada por valor presente en mili-periodos, la guarda de valor presente total cero y la fórmula exacta con piso de duración modificada en el orden entero indicado."
+              }
+            },
+            {
+              "id": "d02-p4-price-class",
+              "points": 5,
+              "text": {
+                "en": "`priceClass` classifies present value greater than face as premium, equal as par and less as discount; `valueBond` uses the classification and `valuePortfolio` maps bonds in stored order with no mutation and no hardcoded samples.",
+                "es": "`priceClass` clasifica un valor presente mayor que el nominal como premium, igual como par y menor como discount; `valueBond` usa la clasificación y `valuePortfolio` transforma los bonos en el orden guardado sin mutación y sin muestras fijas."
+              }
+            },
+            {
+              "id": "d02-p4-portfolio-summary",
+              "points": 5,
+              "text": {
+                "en": "`portfolioSummary` returns bond count, frequency, tier and price-class counts, face, undiscounted and present-value totals, present-value weighted Macaulay-style and modified durations, and all zeros for an empty list.",
+                "es": "`portfolioSummary` devuelve la cantidad de bonos, los conteos de frecuencia, nivel y clase de precio, los totales de nominal, sin descontar y de valor presente, las duraciones tipo Macaulay y modificada ponderadas por valor presente y todo en cero para una lista vacía."
+              }
+            },
+            {
+              "id": "d02-p4-sample-derivation",
+              "points": 5,
+              "text": {
+                "en": "Derives the sample price-class sequence and weighted modified duration with row-level present value and duration arithmetic, labels all data and formulas fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva la secuencia de clases de precio y la duración modificada ponderada de muestra con valor presente y duración por fila, etiqueta todos los datos y fórmulas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d02-price-class-sequence",
+              "prompt": {
+                "en": "List the `priceClass` of each `SAMPLE_BONDS` row at `BASE_MARKET_YIELD_BPS` in stored order, separated by commas with no spaces.",
+                "es": "Enumera la `priceClass` de cada fila de `SAMPLE_BONDS` en `BASE_MARKET_YIELD_BPS` en el orden guardado, separadas por comas sin espacios."
+              },
+              "answers": [
+                "discount,premium,premium,discount,discount,premium"
+              ]
+            },
+            {
+              "id": "d02-weighted-modified-duration",
+              "prompt": {
+                "en": "What is `weightedModifiedMilliPeriods` reported by `portfolioSummary` for the sample bonds at `BASE_MARKET_YIELD_BPS`? Give the number with digits only.",
+                "es": "¿Cuál es `weightedModifiedMilliPeriods` que informa `portfolioSummary` para los bonos de muestra en `BASE_MARKET_YIELD_BPS`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "4972"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "verification-purity-and-limits",
+          "title": {
+            "en": "Determinism, evidence and honest limits",
+            "es": "Determinismo, evidencia y límites honestos"
+          },
+          "prompt": {
+            "en": "Explain how your tests prove determinism, purity, frozen-input safety, every parse code, every helper branch, price classes and all sample derivations. State how functions handle empty flows and empty portfolios, how the +100 basis-point scenario works and how the checks-only gate works without compiling or running your library. Derive the total undiscounted units of the sample bonds and the total present-value drop after the +100 basis-point shock. Explain why the data and formulas are fictional, what the course browser does not verify and which limits remain.",
+            "es": "Explica cómo tus pruebas demuestran determinismo, pureza, seguridad con entradas congeladas, cada código de análisis, cada rama auxiliar, las clases de precio y todas las derivaciones de muestra. Indica cómo manejan las funciones los flujos vacíos y las carteras vacías, cómo funciona el escenario de +100 puntos básicos y cómo funciona la compuerta de solo comprobaciones sin compilar ni ejecutar tu biblioteca. Deriva el total de unidades sin descontar de los bonos de muestra y la caída total de valor presente tras la sacudida de +100 puntos básicos. Explica por qué los datos y fórmulas son ficticios, qué no verifica el navegador del curso y qué límites quedan."
+          },
+          "rubric": [
+            {
+              "id": "d02-p5-purity-and-determinism",
+              "points": 5,
+              "text": {
+                "en": "Demonstrates that every function is pure and deterministic, repeated calls on equal or frozen inputs return equal results, no function mutates its arguments and no `eval`, `new Function`, generated source, clock, random, network or browser API is used.",
+                "es": "Demuestra que cada función es pura y determinista, que llamadas repetidas con entradas iguales o congeladas devuelven resultados iguales, que ninguna función muta sus argumentos y que no se usa `eval`, `new Function`, código generado, reloj, aleatoriedad, red ni API del navegador."
+              }
+            },
+            {
+              "id": "d02-p5-test-coverage",
+              "points": 5,
+              "text": {
+                "en": "Tests cover every parse code, every helper branch, boundary values, empty inputs, price classes, durations, portfolio summary and all sample derivations; the evidence records actual commands and observed exit statuses for the compiler and tests.",
+                "es": "Las pruebas cubren cada código de análisis, cada rama auxiliar, valores límite, entradas vacías, clases de precio, duraciones, resumen de cartera y todas las derivaciones de muestra; la evidencia registra comandos reales y códigos de salida observados del compilador y las pruebas."
+              }
+            },
+            {
+              "id": "d02-p5-sample-totals",
+              "points": 5,
+              "text": {
+                "en": "Derives the total undiscounted units and total present-value drop after the yield shock with intermediate arithmetic, reconciles face and coupon totals, and keeps the required API compiling with the declared signatures.",
+                "es": "Deriva el total de unidades sin descontar y la caída total de valor presente tras la sacudida de rendimiento con aritmética intermedia, concilia los totales de nominal y cupones y mantiene la API requerida compilando con las firmas declaradas."
+              }
+            },
+            {
+              "id": "d02-p5-limits-and-evidence",
+              "points": 5,
+              "text": {
+                "en": "Labels all data and formulas fictional with source and date, states that the browser checks exact answers, evidence and notes without compiling or running the library, claims no real financial or investment compliance, human review, device check or Spanish certification, and keeps the evidence within the notes limit.",
+                "es": "Etiqueta todos los datos y fórmulas como ficticios con fuente y fecha, indica que el navegador comprueba respuestas exactas, evidencia y notas sin compilar ni ejecutar la biblioteca, no afirma cumplimiento financiero o de inversión real, revisión humana, prueba en dispositivos ni certificación de español, y mantiene la evidencia dentro del límite de notas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "d02-total-undiscounted-units",
+              "prompt": {
+                "en": "What is the sum of `undiscountedUnits` over all sample bonds at `BASE_MARKET_YIELD_BPS`? Give the number with digits only.",
+                "es": "¿Cuál es la suma de `undiscountedUnits` sobre todos los bonos de muestra en `BASE_MARKET_YIELD_BPS`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "7664"
+              ]
+            },
+            {
+              "id": "d02-total-value-drop-up100",
+              "prompt": {
+                "en": "What is the total `presentValueUnits` of the sample bonds at `BASE_MARKET_YIELD_BPS` minus the total at `BASE_MARKET_YIELD_BPS + 100`? Give the number with digits only.",
+                "es": "¿Cuál es el total de `presentValueUnits` de los bonos de muestra en `BASE_MARKET_YIELD_BPS` menos el total en `BASE_MARKET_YIELD_BPS + 100`? Da el número solo con dígitos."
+              },
+              "answers": [
+                "171"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

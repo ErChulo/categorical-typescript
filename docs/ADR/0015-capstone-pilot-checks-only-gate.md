@@ -33,9 +33,9 @@ remaining blocking decisions are product and review decisions, not missing code.
    `docs/capstones/C01-review.md`. Do not claim human review or Spanish certification.
 5. Keep the other eleven capstones review-pending. Course completion stays unreachable until
    all six required capstones have reviewed assessments and passing evidence. (Later status:
-   C02 through C06 were reviewed under ADR 0016 to ADR 0020 and optional D01 under ADR 0021;
-   only optional D02 to D06 remain review-pending, and completion now waits on modules other
-   than M13 and M14.)
+   C02 through C06 were reviewed under ADR 0016 to ADR 0020, optional D01 under ADR 0021 and
+   optional D02 under ADR 0022; only optional D03 to D06 remain review-pending, and completion
+   now waits on modules other than M13 and M14.)
 
 ## Consequences
 
@@ -46,5 +46,5 @@ remaining blocking decisions are product and review decisions, not missing code.
 - Browser compilation and isolated execution remain governed by ADR 0014 and OI-006/OI-007.
 - OI-041 remains open for the capstones not yet reviewed (C02, C03, C04, C05 and C06 were
   reviewed later under ADR 0016, ADR 0017, ADR 0018, ADR 0019 and ADR 0020; optional D01 was
-  reviewed later under ADR 0021 and optional D02–D06
+  reviewed later under ADR 0021, optional D02 under ADR 0022, and optional D03–D06
   still need briefs and assessments); its C01 blocker is resolved.
