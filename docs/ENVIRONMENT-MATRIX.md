@@ -12,7 +12,7 @@ Declared support for this revision. Anything not listed is untested.
 | Vite | 7.x | tested |
 | Operating system | Linux (cloud VM) | tested |
 | Browsers | Chromium, Firefox and WebKit via Playwright in this VM | 54 tests each passed on 2026-12-18 (Chromium 4.4m, Firefox 8.1m, WebKit 4.6m); VM recipes in `docs/CROSS-BROWSER.md`; physical devices not yet reviewed |
-| Hosted targets | Vercel static and GitHub Pages | Vercel production READY for main commit `6a72ebc` (`dpl_7VYUJMDu2LtvdRqi85S3VouyK9QP`) and `gh-pages` commit `2eeb8c4`; both live sites verified 200 serving the new D03 bundle on 2026-12-19 (Vercel `index-QUTFRYZX.js`, GitHub Pages `index-DjfDUNc5.js`) |
+| Hosted targets | Vercel static and GitHub Pages | Vercel production READY for main commit `466b576` (`dpl_4rCeCtBq8jjrBcXPhiAuwyFNyAwd`) and `gh-pages` commit `0151918`; both live sites verified 200 serving the new D04 bundle on 2026-12-19 (Vercel `index-DRuPzlLb.js`, GitHub Pages `index-BKTVa9xQ.js`) |
 | Offline artifact | single `index.html` | built, opened from `file:` |
 | Mobile layout | 320, 360 and 390 px viewports | browser checks pass; not yet reviewed on a physical device |
 
