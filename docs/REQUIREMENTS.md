@@ -349,7 +349,7 @@ cheapest adequate representation wins: static SVG first, then interactive SVG, t
 | R-R29 | Dark and light themes keep measured accessible contrast | RL13 | NOT STARTED (OI-010) |
 | R-R30 | Reduced-motion alternatives keep working at every layout mode | RL14 | PARTIAL: one route and one browser test |
 | R-R31 | Hosted and offline builds keep equivalent layout functionality | RL15 | NOT STARTED |
-| R-R32 | The viewport matrix runs in Chromium, Firefox and WebKit where available | RL03 | NOT STARTED: Chromium only (OI-031) |
+| R-R32 | The viewport matrix runs in Chromium, Firefox and WebKit where available | RL03 | PASS: Chromium, Firefox and WebKit in this VM on 2026-12-18 and again after D06 on 2026-12-19; physical devices not reviewed (OI-031) |
 | R-R33 | Screenshots and a manual inspection support the automated dimension checks | RL03, RL05 | NOT STARTED |
 | R-R34 | Existing gates and regression tests pass without weakened criteria | RL16 | PARTIAL: the four checks pass |
 

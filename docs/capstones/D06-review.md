@@ -129,8 +129,8 @@ review:
   `npm run validate:content` exited 0; and `npm run build` exited 0. Browser results and
   commands are in `docs/CROSS-BROWSER.md`, `docs/TEST-PLAN.md` and `docs/CURRENT-STATE.md`.
 - Browser checks after D06 registration: the focused D01/D02/D03/D04/D05/D06 smoke test passed on
-  Chromium (49.4s). The full Chromium suite and the Firefox and WebKit suites were not rerun
-  for D06.
+  Chromium (49.4s). The full Chromium, Firefox and WebKit suites then passed 54/54 each on
+  2026-12-19 (Chromium 3.9m, Firefox 6.5m, WebKit 4.9m).
 
 ## Limits that remain
 
@@ -152,6 +152,8 @@ review:
 - C06, D01, D02, D03, D04, D05 and D06 were registered after the accessibility contrast audit in
   `docs/A11Y-AUDIT.md`; none of the reviewed capstone workspaces was part of that audit.
   Physical devices and screen readers were not tested.
-- The full Firefox and WebKit suites predate D06 registration and were not rerun for this
-  change; the focused D01/D02/D03/D04/D05/D06 smoke test passed on Chromium (49.4s). The full
-  Chromium suite was not rerun for D06 either.
+- The full Chromium, Firefox and WebKit suites ran in this VM after D06 registration on
+  2026-12-19 and each passed 54/54 (Chromium 3.9m, Firefox 6.5m, WebKit 4.9m); the focused
+  D01/D02/D03/D04/D05/D06 smoke test also passed on Chromium (49.4s). These are automated
+  browser-engine runs in this VM, not physical-device, human-review or Spanish-certification
+  evidence.

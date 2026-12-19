@@ -57,7 +57,8 @@ matching English and Spanish briefs, reference tests, browser coverage and updat
   focused D01/D02/D03/D04/D05/D06 smoke test covers D06 locked until M13 and M14, opening after
   the prerequisites, source and notes draft persistence, blank-notes refusal, a wrong-answer
   critical error, a passing variant 2 attempt, reload persistence and 390 px fit on Chromium
-  (49.4s). The full Chromium, Firefox and WebKit suites were not rerun for D06.
+  (49.4s). The full Chromium, Firefox and WebKit suites then passed 54/54 each on 2026-12-19
+  (3.9m, 6.5m and 4.9m).
 - Browser compilation and isolated execution remain governed by ADR 0014 and OI-006/OI-007.
 - OI-041 stays open for the missing reviewed assessments in the other modules; its final
   capstone blocker (D06) is resolved.

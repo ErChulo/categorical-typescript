@@ -170,7 +170,7 @@ for D03; after D04 registration the focused D01/D02/D03/D04 smoke test passed on
 (45.7s), and the full browser suites were not rerun for D04; after D05 registration the focused
 D01/D02/D03/D04/D05 smoke test passed on Chromium (45.1s), and the full browser suites were not
 rerun for D05; after D06 registration the focused D01/D02/D03/D04/D05/D06 smoke test passed on
-Chromium (49.4s), and the full browser suites were not rerun for D06.
+Chromium (49.4s), and the full Chromium, Firefox and WebKit suites then passed 54/54 each on 2026-12-19 (3.9m, 6.5m and 4.9m).
 
 ## Capstone workspace
 

@@ -19,7 +19,8 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   answer and passes variant 2 with exact answers and notes. The focused
   D01/D02/D03/D04/D05/D06 smoke test covers D06 locked until M13 and M14, opening after both,
   draft persistence, blank-notes refusal, wrong-answer rejection, pass, reload persistence and
-  390 px fit on Chromium (49.4s); the full browser suites were not rerun for D06. Unit tests:
+  390 px fit on Chromium (49.4s). The full browser suites then passed 54/54 each in Chromium
+  (3.9m), Firefox (6.5m) and WebKit (4.9m) on 2026-12-19. Unit tests:
   793 (650 core, 143 web); Chromium browser tests: 54. All six required capstones and all six
   optional domain capstones D01 to D06 are reviewed; course completion remains unreachable
   because modules other than M13 and M14 lack reviewed assessments.

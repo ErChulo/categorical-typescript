@@ -15,14 +15,16 @@ config starts or reuses the Vite dev server on `127.0.0.1:3100`. Install a brows
 ## Firefox
 
 Firefox runs in this VM with temporary extracted system libraries and fonts under `/tmp`, because
-the base container has no browser libraries or font package. The Firefox content sandbox cannot
-read that temporary font directory, so the headless run must disable the content and GPU
-sandboxes and point fontconfig at the extracted fonts:
+the base container has no browser libraries or font package. On 2026-12-19 the extracted Ubuntu
+noble libraries and fonts were in `/tmp/wk-root` and `/tmp/d02-root`, and `/tmp/d02-fonts.conf`
+pointed fontconfig at the extracted font directories. The Firefox content sandbox cannot read
+that temporary font directory, so the headless run must disable the content and GPU sandboxes
+and point fontconfig at the extracted fonts:
 
 ```bash
-export LD_LIBRARY_PATH="$HOME/.cache/ms-playwright/firefox-1586/firefox:/tmp/ff-root/usr/lib/x86_64-linux-gnu:/tmp/chromium-root/usr/lib/x86_64-linux-gnu:/tmp/chromium-root/lib/x86_64-linux-gnu"
+export LD_LIBRARY_PATH="$HOME/.cache/ms-playwright/firefox-1586/firefox:/tmp/wk-root/usr/lib/x86_64-linux-gnu:/tmp/wk-root/lib/x86_64-linux-gnu:/tmp/d02-root/usr/lib/x86_64-linux-gnu:/tmp/d02-root/lib/x86_64-linux-gnu"
 export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1
-export FONTCONFIG_FILE=/tmp/fonts.conf
+export FONTCONFIG_FILE=/tmp/d02-fonts.conf
 export MOZ_DISABLE_CONTENT_SANDBOX=1
 export MOZ_DISABLE_GPU_SANDBOX=1
 npm run test:e2e:firefox
@@ -47,6 +49,13 @@ and are exercised by the real-font runs.
 For comparison, the full Chromium suite passed **54 passed (4.4m)** on 2026-12-18 with the VM's
 temporary browser libraries and fonts.
 
+### Results in this VM (2026-12-19)
+
+After D06 registration and review on 2026-12-19, the full 54-test suite passed again in Firefox
+with the environment above: **54 passed (6.5m)**. It includes the combined optional
+D01/D02/D03/D04/D05/D06 smoke test (1.0m) in addition to the C01 through C06 flow and the rest
+of the suite.
+
 ## WebKit
 
 WebKit runs in this VM with extracted libraries, fonts and software EGL. The cross-browser
@@ -55,8 +64,8 @@ used `devices['Desktop WebKit']`, which does not exist in Playwright, so the pro
 silently fallen back to Chromium. `PLAYWRIGHT_WEBKIT_EXECUTABLE` can point the WebKit project at
 a launcher script; normal hosts leave it unset and use `npx playwright install --with-deps webkit`.
 
-The VM launcher lives outside the repository under `/tmp/wk2405`. It keeps the extracted
-libraries in `LD_LIBRARY_PATH` (the stock MiniBrowser wrapper resets it, which caused a missing
+The VM launcher lives outside the repository under `/tmp/wk2405` and, on 2026-12-19, was used
+with `/tmp/wk2405/fonts.conf` for fontconfig. It keeps the extracted libraries in `LD_LIBRARY_PATH` (the stock MiniBrowser wrapper resets it, which caused a missing
 `libatk-1.0.so.0`), sets `WEBKIT_EXEC_PATH`, `WEBKIT_INJECTED_BUNDLE_PATH`,
 `WEBKIT_INSPECTOR_RESOURCES_PATH`, `WEBKIT_FORCE_COMPLEX_TEXT=1`, `LIBGL_ALWAYS_SOFTWARE=1`,
 `GALLIUM_DRIVER=llvmpipe`, `__EGL_VENDOR_LIBRARY_DIRS`, `LIBGL_DRIVERS_PATH` and
@@ -66,10 +75,25 @@ Without `__EGL_VENDOR_LIBRARY_DIRS`, WebKit exits with
 
 ```bash
 export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1
-export FONTCONFIG_FILE=/tmp/fonts.conf
+export FONTCONFIG_FILE=/tmp/wk2405/fonts.conf
 export PLAYWRIGHT_WEBKIT_EXECUTABLE=/tmp/wk2405/pw_run.sh
 npm run test:e2e:webkit
 ```
+
+`/tmp/wk2405/fonts.conf` points at the extracted Liberation and DejaVu fonts and defines
+`sans-serif`, `serif` and `monospace` fallbacks (DejaVu Sans, DejaVu Serif and DejaVu Sans Mono).
+A bare font config without system `conf.d` aliases leaves WebKit with zero-height inline boxes
+and zero-height `Range.getClientRects()` entries, which makes inline link clicks and the
+run-history date-line check fail. The first full WebKit run on 2026-12-19 used a bare config and
+gave 52 passed, 2 failed (`module 01 shows both written lessons` and `run history keeps every
+date on one line at mobile width in both languages`); after the aliases were added both tests
+passed and the full suite passed 54/54. Those failures were VM font configuration errors, not
+app defects; no app code or test changed.
+
+### Results in this VM (2026-12-19)
+
+- After D06 registration and review, the full WebKit suite passed **54 passed (4.9m)**.
+  The combined optional D01/D02/D03/D04/D05/D06 smoke test passed (54.4s).
 
 ### Results in this VM (2026-12-18)
 
@@ -144,10 +168,13 @@ npm run test:e2e:webkit
   persistence) passed on Chromium (49.4s) on 2026-12-19. The Chromium run used Ubuntu noble
   runtime libraries and fonts extracted into a temporary directory with `LD_LIBRARY_PATH` and
   `FONTCONFIG_FILE` set; the directory is not part of the repository. The full Chromium,
-  Firefox and WebKit suites were not rerun for D06.
+  Firefox and WebKit suites then passed 54/54 each in this VM on 2026-12-19: Chromium **54
+  passed (3.9m)**, Firefox **54 passed (6.5m)** and WebKit **54 passed (4.9m)**. All three runs
+  include the combined optional D01 through D06 smoke test (Chromium 49.5s, Firefox 1.0m,
+  WebKit 54.4s).
 
-The full Chromium suite also passed **54 passed (4.4m)**. For comparison, the full Firefox suite
-passed **54 passed (8.1m)**.
+On 2026-12-18, before the optional D01 to D06 registration, the full Chromium suite passed
+**54 passed (4.4m)** and the full Firefox suite passed **54 passed (8.1m)**.
 
 ## Mobile and physical devices
 
