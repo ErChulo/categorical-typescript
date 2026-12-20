@@ -65,14 +65,19 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs 54 Chromium tests. `npm run check:counts` lists the same tests with
+`npm run test:e2e` runs 62 Chromium tests. `npm run check:counts` lists the same tests with
 `playwright test --list --reporter=json` and fails when a documented Chromium total or per-spec
 count disagrees with the real test list; it needs no browser binary. `tests/e2e/responsive.spec.ts`
-holds the 15-size viewport matrix (twelve routes at each size, including the locked capstone
-route), the language and theme check at three widths, and the orientation check on a valid M14
-preview. M08 and M09 are locked in the matrix, so their routes check the locked page stays inside
-the viewport; M14.L2 is unlocked by a valid reviewed M13 pass in the localStorage mirror, with no
-fabricated pass stamps.
+holds 25 tests: the 15-size viewport matrix (18 routes in each of four language/theme combinations
+at each size), the orientation check on a valid M14 preview, a wide-workspace
+and prose check, a mobile drawer and short-height header check, composition panel pointer and
+keyboard tests, three composition touch tests, composition value/diagram/playback resize checks,
+editor/workbench/assessment state resize checks and a reduced-motion check on 17 routes. M08 and
+M09 are locked in the matrix, so their routes check the locked page stays inside the viewport.
+M14.L2 is not in the matrix; it is covered by the orientation test with a valid reviewed M13 pass
+in the localStorage mirror (no fabricated pass stamps), the smoke preview layout test and the
+text-fit checks. The composition harness `apps/web/visual-harness.html` renders the real
+`CompositionLab` with the real M08.L1 data and app CSS; it is not part of either production build.
 
 `tests/e2e/a11y.spec.ts` holds two tests: text contrast meets WCAG AA in both themes and
 languages, and pages have valid landmarks, names, headings, ids and skip links while mobile
@@ -91,11 +96,20 @@ check every visible `.button`, `.input` and `.select` control in the predicate s
 `Result: true`, then choose a second predicate term, enter the existing 48-character predicate
 name, tap Add predicate and check that the duplicate-name alert stays inside the viewport.
 
-The composition panel controls and resize logic moved to
-`CompositionLab.interaction.test.tsx` (four jsdom tests): steps, reset, Play, reduced motion,
-expand and restore, focus dialog with Escape, keyboard resize and the 288 px display clamp. The
-browser panel tests that used a forged M08 preview were removed because that preview must stay
-locked until M07 can be passed through a reviewed assessment.
+The composition panel controls and resize logic also have four jsdom tests in
+`CompositionLab.interaction.test.tsx`: steps, reset, Play, reduced motion, expand and restore,
+focus dialog with Escape, keyboard resize and the 288 px display clamp. The former browser panel
+tests that used a forged M08 preview stay removed because that preview must stay locked until M07
+can be passed through a reviewed assessment; the new browser panel tests render the real
+component through the dev-only harness instead.
+
+`tests/offline/offline-layout.spec.ts` holds two tests run by `npm run test:e2e:offline`
+(config `playwright.offline.config.ts`), which builds both targets and serves the hosted `dist`
+build with `vite preview` while opening `dist-offline/index.html` from `file:`. The first test
+compares 14 routes at four viewports in English light and at 1920 and 390 px in Spanish dark:
+heading text, normalized main text, no page overflow, and header/main/block geometry within 2 px.
+The second test checks offline navigation from the drawer, theme persistence across reload and an
+editor draft across reload. It is not part of the 62-test Chromium count.
 
 `tests/e2e/smoke.spec.ts` holds twenty-nine smoke tests: the dashboard and its seven routes,
 the stored M13 selector assignment with reload reuse and two non-graded practice sets,
@@ -152,7 +166,7 @@ trigger is removed. A separate mobile
 run-history check restarts the course after a completed lesson, then checks the run history at
 390 px and 320 px in English and Spanish: every date in the active-run summary, run lines and
 archive timestamp stays on one line and the page has no horizontal overflow.
-CI installs the system libraries and runs all 54 Chromium tests. The `browser` job in
+CI installs the system libraries and runs all 62 Chromium tests. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system
@@ -196,7 +210,11 @@ reviewed-attempt jsdom tests are in `apps/web/src/pages/CapstonePage.test.tsx` (
 `apps/web/src/pages/AssessmentPage.test.tsx` (five tests). The accessibility audit is
 `tests/e2e/a11y.spec.ts` with `docs/A11Y-AUDIT.md`; mobile text-fit checks are in
 `tests/e2e/text-fit.spec.ts`; Firefox and WebKit projects and results are in
-`docs/CROSS-BROWSER.md`. The layout evidence is in `docs/RESPONSIVE-LAYOUT-AUDIT.md`.
+`docs/CROSS-BROWSER.md`. The layout evidence is in `docs/RESPONSIVE-LAYOUT-AUDIT.md`. On
+2026-12-19 the expanded 62-test Chromium suite passed (62 passed, 7.2m); the full Firefox
+suite passed (62 passed, 15.5m) and the full WebKit suite passed (62 passed, 12.5m), run
+alongside each other. The separate offline comparison passed 2/2 in Chromium (29.4s), Firefox
+(53.8s) and WebKit (49.6s).
 
 `npm run report:bank` writes `docs/EXERCISE-BANK-REPORT.md` from
 `apps/web/src/content/exercise-bank.json`. It counts verified items toward targets, reports draft and

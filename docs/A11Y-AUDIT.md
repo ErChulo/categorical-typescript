@@ -97,7 +97,7 @@ does not require a skip link there. The app-shell routes have one and it works f
 
 ## Limits
 
-- Automated runs in Chromium, Firefox and WebKit passed all 54 tests each on 2026-12-18 and again after D06 on 2026-12-19 (Chromium 3.9m, Firefox 6.5m, WebKit 4.9m), including the two accessibility tests (see `docs/CROSS-BROWSER.md`). The capstone audit covers C01 only in its locked state, not the reviewed C01 through C06, D01, D02, D03, D04, D05 and D06 workspaces added later.
+- Automated runs passed all 62 tests in Chromium (7.2m), Firefox (15.5m) and WebKit (12.5m), including the two accessibility tests (see `docs/CROSS-BROWSER.md`; Firefox and WebKit ran alongside each other). Earlier, all 54 tests passed in Chromium, Firefox and WebKit on 2026-12-18 and again after D06 on 2026-12-19. The capstone audit covers C01 only in its locked state, not the reviewed C01 through C06, D01, D02, D03, D04, D05 and D06 workspaces added later.
 - No physical screen-reader pass (NVDA, VoiceOver or TalkBack). This audit checks names and
   structure, not reading order in assistive technology or live announcements.
 - SVG text in diagrams is excluded from the measured contrast pass.
@@ -111,6 +111,7 @@ does not require a skip link there. The app-shell routes have one and it works f
 
 ## Test-count note
 
-The accessibility spec adds two Chromium tests. With the selector-assignment, text-fit and
-run-history additions the Chromium total is 54 tests: 29 smoke, 17 responsive, 3 workbench,
-2 accessibility and 3 text-fit. `npm run check:counts` checks these numbers.
+The accessibility spec adds two Chromium tests. With the responsive expansion the Chromium total
+is 62 tests: 29 smoke, 25 responsive, 3 workbench, 2 accessibility and 3 text-fit. The responsive
+spec also checks 44 px composition panel touch targets at 390 and 320 px in both languages and the
+tablet resizer hit area. `npm run check:counts` checks these numbers.

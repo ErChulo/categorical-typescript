@@ -97,7 +97,7 @@ test list. Do not edit the block by hand.
 | Reviewed assessments | 2 (M13, M14) |
 | Rubric criteria in the M13 and M14 assessments | 40 (4 per part, 5 points each) |
 | Exact-answer checks in the M13 and M14 assessments | 20 (2 per part) |
-| Chromium browser tests | 54 |
+| Chromium browser tests | 62 |
 
 The twelve items come from the M13 and M14 practice questions and carry bilingual prompts, hints,
 reference solutions, rubrics, fixture identifiers and `EX-003` provenance. M13 and M14 are the
@@ -125,9 +125,20 @@ state when no written module remains. The M14 browser flow passes M13 first. The
 twelve items are not a pass on G29.01 or G29.05: the bank still has no mechanics items and no L1,
 L4, L5 or L6 items. No human reviewer or Spanish certification is claimed.
 
-The Chromium browser suite has 54 tests: 29 smoke tests in `tests/e2e/smoke.spec.ts`, 17
+The Chromium browser suite has 62 tests: 29 smoke tests in `tests/e2e/smoke.spec.ts`, 25
 tests in `tests/e2e/responsive.spec.ts`, 3 tests in `tests/e2e/workbench.spec.ts`, 2 tests in
-`tests/e2e/a11y.spec.ts` and 3 tests in `tests/e2e/text-fit.spec.ts`. The smoke file includes two
+`tests/e2e/a11y.spec.ts` and 3 tests in `tests/e2e/text-fit.spec.ts`. The responsive file loads 18
+routes at each of 15 viewport sizes in each of four language/theme combinations (preview routes
+stay light by design), and adds tests for the 1200 px workspace and prose measure, the mobile drawer and
+short-height header, composition panel pointer and keyboard resizing, focus and restore, touch
+taps at 390 and 320 px, the tablet resizer hit area, composition values and playback across
+resizes, editor/workbench/assessment state across resizes, and reduced motion on 17 routes. The
+dev-only harness `apps/web/visual-harness.html` renders the real `CompositionLab` with the real
+M08.L1 data; the M08 preview stays locked and the harness is absent from both production builds.
+The separate offline comparison in `tests/offline/offline-layout.spec.ts` (config
+`playwright.offline.config.ts`, script `npm run test:e2e:offline`) compares 14 routes in the hosted
+build with the single-file build opened from `file:` and checks offline navigation, theme and
+editor draft persistence; it is not counted in the Chromium total. The smoke file includes two
 run lifecycle tests: Settings restart and chapter reset each check cancel, Escape, focus, the
 result message, the stored archive fields and the archived progress shown in the dashboard run
 history after reload. The chapter reset test also checks the dependent scope count, its
@@ -170,7 +181,7 @@ for D03; after D04 registration the focused D01/D02/D03/D04 smoke test passed on
 (45.7s), and the full browser suites were not rerun for D04; after D05 registration the focused
 D01/D02/D03/D04/D05 smoke test passed on Chromium (45.1s), and the full browser suites were not
 rerun for D05; after D06 registration the focused D01/D02/D03/D04/D05/D06 smoke test passed on
-Chromium (49.4s), and the full Chromium, Firefox and WebKit suites then passed 54/54 each on 2026-12-19 (3.9m, 6.5m and 4.9m).
+Chromium (49.4s), and the full Chromium, Firefox and WebKit suites then passed 54/54 each on 2026-12-19 (3.9m, 6.5m and 4.9m). On 2026-12-19 the expanded 62-test suite passed in Chromium (**62 passed, 7.2m**), Firefox (**62 passed, 15.5m**) and WebKit (**62 passed, 12.5m**); Firefox and WebKit ran alongside each other. The separate offline comparison passed 2/2 in each engine (Chromium 29.4s, Firefox 53.8s, WebKit 49.6s).
 
 ## Capstone workspace
 

@@ -8,7 +8,12 @@ Inspected on 2026-12-10 at commit `8fce8b4`.
 Updated 2026-12-17: the Chromium Playwright suite now includes three tests in
 `tests/e2e/workbench.spec.ts` for a populated predicate card at 1440, 390 and 320 px widths
 (long identifiers at all three widths; touch taps, 44 px controls and alert wrapping at 390
-and 320 px).
+and 320 px). Updated 2026-12-19: the responsive suite has 25 tests (15-size matrix across 18
+routes in English and Spanish, light and dark; composition panel keyboard, pointer and touch
+checks through the dev-only harness; drawer, resize, state and reduced-motion tests) and the
+hosted-vs-offline layout comparison is in `tests/offline/offline-layout.spec.ts`. The full
+suites passed 62/62 in Chromium (7.2m), Firefox (15.5m) and WebKit (12.5m) on 2026-12-19
+(Firefox and WebKit ran alongside each other).
 
 ## Summary
 

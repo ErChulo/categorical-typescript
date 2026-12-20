@@ -6,6 +6,25 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- **Responsive gap closure (AMD-010-R1, RL01 to RL15).** `tests/e2e/responsive.spec.ts` now has
+  25 tests: the 15-size matrix loads 18 routes in English and Spanish, light and dark, and new
+  tests cover the wide workspace and prose length, the mobile drawer and short-height header,
+  composition panel pointer and keyboard control, touch taps at 390/320 px and the tablet resizer
+  hit area, composition values/diagram/playback across resizes, editor/workbench/assessment state
+  across resizes, and reduced motion on 17 routes. A dev-only harness
+  (`apps/web/visual-harness.html`) renders the real `CompositionLab` with M08.L1 data because the
+  M08 preview stays locked; it is absent from both production builds. CSS adds 44 px coarse-pointer
+  composition targets, a 44 px resizer hit area, and a compact 56 px single-row header from 1001
+  to 1320 px. `tests/offline/offline-layout.spec.ts` (config `playwright.offline.config.ts`, script
+  `npm run test:e2e:offline`) compares the hosted build with the single-file `file:` build on 14
+  routes and checks offline navigation, theme and editor draft persistence. Unit tests: 793 (650
+  core, 143 web); Chromium browser tests: 62 (29 smoke, 25 responsive, 3 workbench, 2 accessibility,
+  3 text-fit). The full suites passed 62/62 on 2026-12-19 in Chromium (7.2m), Firefox (15.5m)
+  and WebKit (12.5m), with Firefox and WebKit run alongside each other. The offline comparison
+  passed 2/2 in Chromium (29.4s), Firefox (53.8s) and WebKit (49.6s).
+  Documentation is updated in `docs/RESPONSIVE-LAYOUT-AUDIT.md`, `docs/ACCEPTANCE-GATES.md`,
+  `docs/REQUIREMENTS.md`, `docs/OPEN-ITEMS.md`, `docs/TEST-PLAN.md`, `docs/CROSS-BROWSER.md`,
+  `docs/A11Y-AUDIT.md`, `docs/ENVIRONMENT-MATRIX.md` and `docs/CURRENT-STATE.md`.
 - **D06 reviewed optional capstone pilot (ADR 0026, OI-041).** D06, the fictional Brindlemoor
   dimensional mechanics and thermodynamics engine ("Dimensional mechanics and thermodynamics"),
   is the sixth and last reviewed optional domain capstone with matching English and Spanish

@@ -983,6 +983,25 @@ details[open] > .lesson-summary .lesson-toggle::before {
     align-items: center;
     min-height: 2.75rem;
   }
+
+  .composition-lab .button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .composition-controls input[type='range'] {
+    min-height: 2.75rem;
+  }
+
+  .composition-lab.is-two-column .composition-resizer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2.75rem;
+    transform: translateX(-50%);
+  }
 }
 
 @media (max-width: 900px) {
@@ -1586,6 +1605,29 @@ details[open] > .lesson-summary .lesson-toggle::before {
   .topbar-link {
     padding: 0.4rem 0.55rem;
     font-size: 0.9rem;
+  }
+}
+
+/* Compact single-row header on narrower laptops and tablets, including short heights. */
+@media (min-width: 1001px) and (max-width: 1320px) {
+  .topbar {
+    gap: 0.25rem 0.75rem;
+    padding: 0.25rem 1rem;
+  }
+
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .topbar-nav {
+    margin-left: 0;
   }
 }
 
@@ -2294,6 +2336,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   min-width: 0;
 }
 .composition-resizer {
+  position: relative;
   display: none;
 }
 @container (min-width: 900px) {

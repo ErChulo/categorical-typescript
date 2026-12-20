@@ -1,107 +1,192 @@
 # Responsive layout audit — AMD-010-R1
 
-Date: 2026-12-11, updated 2026-12-18. Scope: G18 and G30 refinement, RL01 to RL16. This report
-covers Increment 3 of the responsive work. It records only checks that ran and files that exist.
+Date: 2026-12-11, updated 2026-12-19. Scope: G18 and G30 refinement, RL01 to RL16. This report
+records checks that ran and files that exist. Increment 4 closes the remaining automated
+responsive gaps; increments 1 to 3 are summarized under History.
 
 ## Revision and environment
 
 | Item | Value |
 |---|---|
-| Base commit | `e243879ccc630292afb072041c4ba720aa5b58ea` (tree `ff9e83e3b5a63aad32cd9902da92839f24c2ef32`) |
-| Working tree | Increment 3 changes on top of the base commit: panel controls, saved layout, matrix tests, this report |
-| Browser | Chromium, `@playwright/test` 1.66.0, headless |
-| Host | Ubuntu container, Node 22.11.0 |
-| Server | Built web app from `npm run build`, served by the Playwright web server |
+| Base commit | `8b0c8fb` (main before this increment) |
+| Working tree | Increment 4 changes: dev-only composition harness, compact header and touch CSS, expanded responsive spec, offline comparison config and spec, updated docs |
+| Code and test tree | SHA-256 `015c46d1b64dab27dfdd23240ce25d3d2803fbdcbc2a42084e8a15bb7e45a899` over the ordered `sha256sum` output of `apps/web/src/styles.css`, `apps/web/visual-harness.html`, `apps/web/src/visual-harness.tsx`, `tests/e2e/responsive.spec.ts`, `playwright.offline.config.ts`, `tests/offline/offline-layout.spec.ts` and `package.json`; documentation edits made after the runs are excluded |
+| Browsers | Chromium 160.0.8195.19 (revision 1259), Firefox 162.0 (revision 1586) and WebKit 27.2 (revision 2405), `@playwright/test` 1.66.0, headless |
+| Host | Ubuntu container, Node 24.22.1 |
+| Server | Vite dev server on `127.0.0.1:3100` for `tests/e2e`; `vite preview` on `127.0.0.1:3101` for the hosted build in the offline comparison |
 
-The container has no browser system libraries. The run used Ubuntu noble libraries and fonts
-extracted into `/tmp/chromium-root`, with `LD_LIBRARY_PATH` and `FONTCONFIG_FILE` set. That directory
-is temporary and is not part of the repository. GitHub Actions installs the libraries with
-`npx playwright install --with-deps chromium`, so CI needs no workaround.
+The VM has no browser system libraries or fonts by default. Runs use extracted Ubuntu noble
+libraries and fonts under `/tmp` (`LD_LIBRARY_PATH`, `FONTCONFIG_FILE`), software EGL and a launcher
+script for WebKit, and `MOZ_DISABLE_CONTENT_SANDBOX=1` / `MOZ_DISABLE_GPU_SANDBOX=1` for Firefox.
+The recipes are in `docs/CROSS-BROWSER.md`. These directories are temporary and not part of the
+repository. For the WebKit offline comparison, `update-mime-database /tmp/wk-root/usr/share/mime`
+generated the VM MIME cache; without it WebKit opened the local `.html` file as `text/plain`. That
+is a VM environment fix, not an app change.
 
 ## Method
 
-`tests/e2e/responsive.spec.ts` holds the matrix. One test runs for each of 15 viewport sizes. Each
-test loads twelve routes in English at the default theme, waits for `#main`, and fails when
-`document.documentElement.scrollWidth - window.innerWidth` is more than 1 CSS pixel. Below 1000 px it
-also checks that the menu button is visible; at 1000 px and above it checks that the top navigation is
-visible.
+`tests/e2e/responsive.spec.ts` holds 25 tests, run in Chromium by `npm run test:e2e` and in
+Firefox and WebKit through `playwright.cross-browser.config.ts`:
 
-Routes: dashboard, curriculum, chapter M01, capstone C01, preview M08.L1, preview M09.L2, Excel
-index, Excel XL04, workbench, glossary, sources and settings.
+- **15 viewport matrix tests (VP01 to VP15).** Each test loads 18 routes in English light, English
+  dark, Spanish dark and Spanish light: 18 routes in each of four language/theme combinations per
+  size. Every check waits for `#main`, fails when
+  `document.documentElement.scrollWidth - window.innerWidth` is more than 1 CSS pixel, and checks
+  `html[lang]` and `html[data-theme]`. Preview routes stay light by design. Routes: dashboard,
+  curriculum, chapter M01, chapter M13, assessment M13, assessment M14, capstone C01, capstone
+  D06, preview M08.L1, preview M09.L2, preview M13.L2, Excel index, Excel XL04, workbench,
+  glossary, sources, settings and an unknown route (404). Below 1000 px the menu button is
+  visible; at 1000 px and above the top navigation is visible. The test waits for the stored
+  progress record before changing theme. The old `seedPreviewProgress` seed is no longer used in
+  the matrix because its init script reset theme and language on every load.
+- **Orientation test.** 820 x 1180 to 1180 x 820 on `/en/preview/M14.L2` with a valid reviewed M13
+  pass in the localStorage preview mirror (no fabricated pass stamps): heading, lesson body and
+  no overflow stay.
+- **Wide workspace and prose.** The dev-only harness at 1920 and 2560 px: the composition lab is
+  wider than 1200 px and capped at 1712.5 px, the main workspace is capped at 1792.5 px, and there
+  is no overflow. Then 10 routes at 1920 px: the longest visible non-banner paragraph is at most
+  75.5ch; lesson columns on chapter M01, chapter M13 and preview M13.L2 stay between 59.5ch and
+  75.5ch.
+- **Mobile drawer and short-height header.** At 568 x 320, 844 x 390, 932 x 430, 390 x 844,
+  320 x 568, 1280 x 720 and 1024 x 768: header height at most 64 px, main starts below the header,
+  no page overflow; below 1000 px the drawer opens below the header, stays inside the viewport,
+  has `overflow-y: auto` or `scroll`, exposes seven links, scrolls to the last link, closes on
+  Escape with focus back on the menu button, and closes after a link click; at desktop widths the
+  top navigation is visible and the menu button is hidden. At 568 x 320 the `/en/chapter/M01#lesson-M01.L2`
+  anchor target starts below the header.
+- **Composition panel pointer and keyboard.** At 1440 x 900, 820 x 1180 and back: pointer drag
+  changes the split, `aria-valuenow` and `ct.layout.v1`; both panels stay at least 287 px wide;
+  Home, End and ArrowLeft move the split within limits; split and expanded state survive reload;
+  Expand, Collapse, Focus mode (dialog role, `aria-modal`, body overflow hidden, focus on Exit,
+  Tab stays inside the dialog, Escape closes and returns focus) and Restore default (removes the
+  saved wrapper) work; below the 900 px container the panels stack and the resizer hides; the
+  split returns when wide again.
+- **Composition touch tests (3).** With `hasTouch` and `isMobile`, at 390 x 844 and 320 x 568 in
+  English and Spanish: coarse pointer true, every `.button` and the range input in the lab is at
+  least 43.5 px wide and high (44 px target, 0.5 px rounding tolerance), touch taps operate Next
+  (to step 2 and step 3), Reset, Expand, Collapse, Focus, Exit and Restore, and there is no
+  overflow. At 1024 x 768 the resizer hit area reaches 15 px left and right of its centre and the
+  handle takes focus on tap.
+- **Composition values, diagram and playback across resizes.** Input value 8, trace text, node
+  values, active code lines and the fixed SVG `viewBox="0 0 640 205"` stay the same when resizing
+  1440 -> 390 -> 1024 -> 1440 px; the SVG is visible, fits its figure and changes width; panels
+  stack at 390 px and sit in two columns at 1024 and 1440 px; Play stays pressed across a resize,
+  reaches steps 2 and 3 in order and disables at the end.
+- **Editor, workbench and assessment state across resizes.** A three-line CodeMirror draft,
+  workbench title and English requirement, and M13 assessment evidence, self-check and exact
+  answer keep their values at 1440, 820, 390, 320 and back; the 200-character editor line wraps
+  inside the editor at 320 px without page overflow; workbench and assessment values survive a
+  reload.
+- **Reduced motion.** With `prefers-reduced-motion: reduce`: the harness says "Motion is off",
+  Play is disabled, circle and arrow transition durations are at most 0.01 s, step 2 survives a
+  resize to 390 px; 17 routes have no page overflow and no transition or animation duration above
+  0.01 s; the mobile drawer opens and closes on Escape.
 
-| ID | Viewport (CSS px) | Name | Result |
+The composition panel is only in M08.L1, whose preview stays locked because M07 cannot pass
+legitimately. No forged progress opens it. Instead, `apps/web/visual-harness.html` and
+`apps/web/src/visual-harness.tsx` are a dev-only harness that renders the real `CompositionLab`
+with the real M08.L1 visual data, the app styles and query parameters `?lang=en|es&theme=light|dark`.
+Vite builds only `index.html`, so the harness is absent from `apps/web/dist` and
+`apps/web/dist-offline` (checked after both builds).
+
+CSS changes in `apps/web/src/styles.css`:
+
+- At coarse pointers, composition panel buttons get a minimum 44 px width and height and the range
+  input a minimum 44 px height.
+- The two-column composition resizer gets `position: relative` and a 44 px wide `::before` hit
+  area centered on the separator.
+- From 1001 to 1320 px the header uses one compact row with the brand name visually hidden, so the
+  header stays 56 px high instead of wrapping to 89–92 px.
+
+The hosted-vs-offline comparison is separate from the Chromium count:
+`tests/offline/offline-layout.spec.ts` (2 tests) under `playwright.offline.config.ts`, run by
+`npm run test:e2e:offline` (runs both builds, serves the hosted `dist` build with `vite preview` on
+port 3101 and opens `dist-offline/index.html` from `file:`). Test 1 compares 14 routes at four
+viewports (1920 x 1080, 1024 x 768, 390 x 844, 320 x 568) in English light and at 1920 x 1080 and
+390 x 844 in Spanish dark: language, theme, heading, normalized main text, no overflow, and
+header, main and landmark block geometry within 2 px. Normalization removes three origin-dependent
+differences: the run-seed assignment item ids (`B-MA02-####`), the hosted `Up to date` versus
+offline `Offline — last verified version` label (by design), and fresh-record timestamps. Test 2
+checks drawer navigation, dark theme persistence across reload and editor draft persistence across
+reload in the offline file.
+
+## Viewport matrix
+
+| ID | Viewport (CSS px) | Name | Result (Chromium, 2026-12-19) |
 |---|---|---:|---|
-| VP01 | 2560 × 1440 | Large desktop | PASS |
-| VP02 | 1920 × 1080 | Desktop | PASS |
-| VP03 | 1440 × 900 | Laptop | PASS |
-| VP04 | 1366 × 768 | Laptop | PASS |
-| VP05 | 1280 × 720 | Compact laptop | PASS |
-| VP06 | 1180 × 820 | Tablet landscape | PASS |
-| VP07 | 820 × 1180 | Tablet portrait | PASS |
-| VP08 | 1024 × 768 | Tablet landscape | PASS |
-| VP09 | 768 × 1024 | Tablet portrait | PASS |
-| VP10 | 932 × 430 | Mobile landscape | PASS |
-| VP11 | 430 × 932 | Mobile portrait | PASS |
-| VP12 | 844 × 390 | Mobile landscape | PASS |
-| VP13 | 390 × 844 | Mobile portrait | PASS |
-| VP14 | 568 × 320 | Small mobile landscape | PASS |
-| VP15 | 320 × 568 | Small mobile portrait | PASS |
+| VP01 | 2560 x 1440 | Large desktop | PASS |
+| VP02 | 1920 x 1080 | Desktop | PASS |
+| VP03 | 1440 x 900 | Laptop | PASS |
+| VP04 | 1366 x 768 | Laptop | PASS |
+| VP05 | 1280 x 720 | Compact laptop | PASS |
+| VP06 | 1180 x 820 | Tablet landscape | PASS |
+| VP07 | 820 x 1180 | Tablet portrait | PASS |
+| VP08 | 1024 x 768 | Tablet landscape | PASS |
+| VP09 | 768 x 1024 | Tablet portrait | PASS |
+| VP10 | 932 x 430 | Mobile landscape | PASS |
+| VP11 | 430 x 932 | Mobile portrait | PASS |
+| VP12 | 844 x 390 | Mobile landscape | PASS |
+| VP13 | 390 x 844 | Mobile portrait | PASS |
+| VP14 | 568 x 320 | Small mobile landscape | PASS |
+| VP15 | 320 x 568 | Small mobile portrait | PASS |
 
-Two more tests cover language and theme at 1920, 1024 and 390 px, and an orientation change, so `tests/e2e/responsive.spec.ts` has 17 tests. The smoke file holds 29 tests in
-`tests/e2e/smoke.spec.ts`, including two run lifecycle tests for restart and chapter reset, a mobile check that keeps every run-history date on one line in both languages and a stored selector-assignment and practice-set check, the workbench file holds 3 tests in `tests/e2e/workbench.spec.ts`, the accessibility file holds 2 tests in `tests/e2e/a11y.spec.ts` and the mobile text-fit file holds 3 tests in `tests/e2e/text-fit.spec.ts`,
-for 54 Chromium tests in total. The text-fit checks keep visible text and controls inside their boxes and the viewport at 320 px and 390 px in both languages. The cross-browser projects and their environment are in `docs/CROSS-BROWSER.md`; the grid and wrapping rules in `apps/web/src/styles.css` keep long content inside narrow columns. The workbench
-tests cover a populated predicate card at 1440, 390 and 320 px widths: long identifiers at all
-three widths; touch taps, 44 px minimum control width and height (0.5 px rounding tolerance),
-and alert wrapping at the two mobile widths.
-The composition panel controls and resize logic moved to the jsdom
-`CompositionLab.interaction.test.tsx` because the former browser panel tests used a forged M08
-preview pass. The matrix preview routes stay locked, and the orientation test opens M14.L2 with a
-valid reviewed M13 pass in the localStorage mirror; M13 previews need no seed because M13 is the
-reviewed pilot entry.
+Firefox and WebKit full-run results are recorded under Results and in `docs/CROSS-BROWSER.md`.
 
-Command:
+## Results (2026-12-19)
 
-```
-export LD_LIBRARY_PATH=$(find /tmp/chromium-root -name '*.so*' -printf '%h\n' | sort -u | tr '\n' ':')
-export FONTCONFIG_FILE=/tmp/fonts.conf
+- **Chromium responsive spec:** 25 tests. The first full run reported 21 passed and 4 failed
+  (`VP04`, `VP05`, `VP10`, `VP13`) with only `browserContext.close: ENOENT` errors on trace
+  artifacts in teardown, because two other Playwright runs (WebKit and Firefox offline
+  comparisons) were using the same `test-results` folder at the same time. Rerunning those four
+  tests with no concurrent Playwright run passed: **4 passed (1.0m)**. No assertion failed and no
+  test was weakened.
+- **Full Chromium suite:** **62 passed (7.2m)**, exit 0, final rerun alone on the final code and test tree (code and test hash above). The first full run was 7.0m before the touch-test restructure.
+- **Full Firefox suite:** **62 passed (15.5m)**, exit 0, run alongside WebKit on the final code and test tree.
+- **Full WebKit suite:** **62 passed (12.5m)**, exit 0, run alongside Firefox on the final code and test tree.
+- **Offline hosted-vs-offline comparison:** Chromium **2 passed (29.4s)**, Firefox **2 passed
+  (53.8s)**, WebKit **2 passed (49.6s)**. WebKit needed the VM MIME database fix described above.
+- **Four project checks** on this tree: all passed. `npm run typecheck` exited 0; `npm test`
+  passed 793 unit tests (650 core, 143 web); `npm run validate:content` passed (including the
+  documentation count check: 62 tests = 29 smoke + 25 responsive + 3 workbench + 5 other);
+  `npm run build` and `npm run build:offline` exited 0 and the harness is absent from both
+  production outputs.
+
+Commands (VM environment recipes are in `docs/CROSS-BROWSER.md`):
+
+```bash
 npx playwright test --reporter=line
+npx playwright test --config=playwright.cross-browser.config.ts --project=firefox
+npx playwright test --config=playwright.cross-browser.config.ts --project=webkit
+npx playwright test --config=playwright.offline.config.ts --project=chromium
+npx playwright test --config=playwright.offline.config.ts --project=firefox
+npx playwright test --config=playwright.offline.config.ts --project=webkit
 ```
-
-Result (2026-12-11): `29 passed (1.4m)`, exit 0.
-
-Update 2026-12-13: the suite had 33 tests and the matrix has ten routes. The M09.L2 matrix route
-and the M10.L2, M11.L2 and M12.L2 smoke tests were added. The 32 tests passed on Chromium 160.0.8195.19 with Node 24.22.1, using the same temporary
-library extraction, before the M12.L2 test. On 2026-12-13 the 33 tests passed (33 passed, 1.1m) with the same extraction, including the M12.L2 preview test and the 77-card source count. The 29-test result above is the earlier run. Update 2026-12-14: the file defines 34 tests after the M13.L2 preview test, and the source count is 80 cards. On 2026-12-14 the 34 tests passed (34 passed, 1.6m) with the same extraction, including the M13.L2 preview test and the 80-card source count. The file now defines 35 tests after the M14.L2 preview test; on 2026-12-15 all 35 passed here (35 passed, 1.7m) with a temporary Chromium library and font extraction, including the M14.L2 preview and 82 cards. The M14 assessment test adds a 36th browser test; on 2026-12-15 all 36 passed here (36 passed, 1.1m) with the same extraction, including the exact-answer critical error and retry pass. The M13 assessment test adds a 37th browser test; on 2026-12-15 all 37 passed here (37 passed, 1.7m) with the same extraction, including the M13 and M14 exact-answer critical errors, retry passes and the M13 unlock of M14. The honesty-fix change adds three smoke tests (locked preview gate, exhausted-attempt reference answers and forged-import rejection); on 2026-12-15 all 40 passed here (40 passed, 2.1m) with the same temporary Chromium library and font extraction. The post-pass dashboard test raises the suite to 41; on 2026-12-15 all 41 passed here (41 passed, 1.9m) with the same temporary Chromium library and font extraction, including the M14 next card after an M13 pass. The next-step dashboard change adds two smoke tests for the assessment link and the clear end state, and updates the next-lesson checks. On 2026-12-16 all 43 passed here (43 passed, 2.3m) with the same temporary Chromium library and font extraction, including landing checks for the M13, M14 and M01.L2 lesson links and the assessment heading. The capstone pass-gate change updates the capstone expectations and adds the small-screen D01 workspace refusal test. The populated-workbench spec adds three tests in `tests/e2e/workbench.spec.ts` at 1440, 390 and 320 px widths; on 2026-12-17 all 45 passed here (45 passed, 2.9m) with the temporary Chromium library and font extraction. The two run lifecycle tests raise the suite to 47; on 2026-12-18 all 47 passed here (47 passed, 2.7m), including Settings restart and chapter reset with cancel, Escape, focus, result messages, stored archive fields and archived progress in the dashboard run history after reload. The mobile run-history check raises the suite to 48; on 2026-12-18 all 48 passed here (48 passed, 2.9m), including every run-history date at 390 px and 320 px in both languages with no overflow.
-
-### Failure found and fixed during this increment
-
-The first matrix run failed at VP11, VP13 and VP15. Route `/en/excel/XL04` was 200 px wider than the
-viewport at 320, 390 and 430 px. The cause was a grid item with automatic minimum width: the long
-Office Script and formula blocks pushed the Excel column open. The fix adds `min-width: 0` to each
-`.excel-columns` child and caps the code block and table wrapper at the column width. After the fix,
-the three viewport tests passed, then the full suite passed.
 
 ## Measurements
 
-These values come from the running built app in the browser attached to this chat.
+These values come from the browser tests and earlier running-app measurements.
 
 | Check | Viewport | Value |
 |---|---:|---|
-| Lab width | 1920 | 1712 px |
+| Lab width | 1920 | 1712 px (above 1200 px; main cap 1792 px) |
 | Lab width | 2560 | 1712 px (workspace cap) |
-| Reading column | 1920 | about 685 px (68ch) |
+| Reading column | 1920 | longest paragraph at most 75.5ch on 10 routes; lesson columns 59.5–75.5ch (about 685 px, 68ch) |
+| Header height | 1024, 1280, 390, 320, 844, 932, 568 widths | at most 64 px (56 px compact row at 1001–1320 px; previously 89–92 px) |
+| Drawer | 320 x 568 and short mobile landscape | below header, inside viewport, scrollable to all 7 links, Escape restores focus |
 | Composition stage | 1920 | 1065 px + 627 px, two columns |
 | Expanded diagram | 1920 | 896 px (was about 640 px) |
 | Focus overlay | 1920 | 1920 px wide, `role="dialog"`, body overflow hidden |
-| Composition stage | 390 | one column, 348 px |
+| Composition stage | 1440 / 1024 | two columns, both panels at least 287 px; pointer and keyboard resize |
+| Composition stage | 820 / 390 | one column, stacked; resizer hidden |
+| Resized panel minimum | 1440 | 288 px per panel (test observes at least 287 px) |
+| Resizer touch hit area | 1024 | reaches 15 px each side of centre; CSS target 44 px |
+| Composition touch targets | 390, 320 | buttons and range at least 44 px (43.5 px measured tolerance) |
 | Excel columns | 1920 | 916 px + 764 px |
 | Excel code block | 390 | 348 px, local scroll |
-| Resized panel minimum | 1920 | 288 px per panel, from the test |
-| Page scroll width | 1920 | 1910 px |
-| Page scroll width | 2560 | 2550 px |
-| Page scroll width | 390 | 380 px |
+| Page scroll width | 1920 / 2560 / 390 | 1910 / 2550 / 380 px (earlier); matrix overflow at most 1 px on all 18 routes in both languages and themes at 15 sizes |
+| Offline vs hosted | 14 routes x 6 cases | text, overflow, header/main/block geometry within 2 px; 3 engines |
 
-## Panel controls and saved layout
+## Panel controls, touch and saved layout
 
 The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Focus mode` /
 `Exit focus mode`, and `Restore default`.
@@ -110,60 +195,60 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
   `localStorage` under `ct.layout.v1` as `{"version":1,"expanded":true}`. Collapse, or Restore
   default, removes the key.
 - The vertical separator between the diagram and the code resizes the two panels by pointer drag.
-  Each panel keeps a minimum of 18rem (288 px). The separator has `role="separator"`, and the arrow
-  keys move it by 3% (10% with Shift). Home and End go to the limits. The split is saved with the
-  expand choice under `ct.layout.v1`.
+  Each panel keeps a minimum of 18rem (288 px). The separator has `role="separator"` and arrow keys
+  move it by 3% (10% with Shift); Home and End go to the limits. The split is saved with the expand
+  choice under `ct.layout.v1`.
 - Below a 900 px container the handle is hidden and the panels stack. The current width clamps the
-  split for display only, so a wide choice cannot make a panel smaller than 288 px. The stored split
-  stays as the learner left it and returns when the screen is wide again.
-- Focus makes the panel a full-screen dialog. It locks body scroll, moves focus to its own button,
-  and closes on Escape or the same button. Focus is a session state and is not saved.
-- Tab and Shift+Tab stay inside the dialog. The last control wraps to the first, and the first wraps
-  back to the last. On close, focus returns to the control that opened focus mode.
+  split for display only, so a wide choice cannot make a panel smaller than 288 px; the stored
+  split returns when the screen is wide again.
+- Focus makes the panel a full-screen dialog, locks body scroll, moves focus to its own button and
+  closes on Escape or the same button. Tab and Shift+Tab stay inside the dialog; on close, focus
+  returns to the control that opened focus mode. Focus is a session state and is not saved.
 - The preference holds layout only. It stores no progress and no learner work.
-- The jsdom `CompositionLab.interaction.test.tsx` tests check the steps, reset and Play, reduced
-  motion, the expanded choice in `ct.layout.v1`, the focus dialog role, Escape, the restored
-  default and keyboard resize with the 288 px display clamp. The earlier Chromium composition
-  panel tests used a forged M08 preview pass; that seed now fails integrity validation, so the
-  M08 preview stays locked and those browser panel tests were removed. The current browser suite
-  checks the M14 preview layout at wide and phone widths and the locked M08/M09 routes.
+- On coarse pointers, buttons and the range input are at least 44 px and the separator has a 44 px
+  invisible hit area centered on the visible bar.
+- `CompositionLab.interaction.test.tsx` keeps four jsdom tests for the same control logic.
+  Browser panel tests run in `tests/e2e/responsive.spec.ts` through the dev-only harness with the
+  real component and M08.L1 data. The M08 preview route stays locked.
 
 ## Criterion status
 
 | ID | Status | Evidence | Remaining gap |
 |---|---|---|---|
-| RL01 | PARTIAL | The composition lab width was measured at 1712 px at 1920 and 2560 before M08 previews became locked; appearance checks for the locked M08 preview are historical | Composition width cannot be browser-tested through a locked preview |
-| RL02 | PARTIAL | `--prose: 68ch`; preview reading column about 685 px at 1920 | Other routes not measured |
-| RL03 | PARTIAL | 15 viewport sizes × 12 routes pass in Chromium | Functional depth beyond overflow and navigation is not covered |
-| RL04 | PARTIAL | Orientation test at 820 × 1180 → 1180 × 820 keeps step 3 and the values | One route; no virtual keyboard or safe-area check |
-| RL05 | PASS | All 15 sizes × 12 routes: page overflow at or below 1 px | Chromium, Firefox and WebKit in this VM; no physical device |
-| RL06 | PARTIAL | Menu button visible below 1000 px, top navigation above; no page overflow with the header | Drawer overlap and short-height header not tested |
-| RL07 | PARTIAL | Expand, collapse, focus and restore controls, a 288 px minimum, pointer drag, arrow-key resize, Home and End limits, and a saved split; jsdom interaction tests cover the controls, keyboard resize and saved split | Browser panel tests were removed because they used a forged M08 preview pass; the minimum is enforced for a two-column container of 900 px or more |
-| RL08 | PARTIAL | Fixed `viewBox` scales the SVG; orientation test keeps the same values | Diagram resize itself is not measured |
-| RL09 | PARTIAL | Step state and values survive the orientation change | Editor draft and assessment state across a resize are not tested |
-| RL10 | PARTIAL | Step state is pure and survives the resize | Play animation across a resize is not tested |
-| RL11 | PARTIAL | Buttons and the separator are keyboard reachable; Escape closes focus mode; Tab and Shift+Tab stay in the dialog; the arrow keys resize the panels; touch taps are tested in `tests/e2e/workbench.spec.ts` | Touch emulation covers only the workbench predicate stage; no touch test for the composition panel and no screen-reader pass |
-| RL12 | PASS | English and Spanish at 1920, 1024 and 390, light and dark, no overflow; the workbench spec checks unclipped long identifiers at 1440, 390 and 320 px and the duplicate-name alert at 390 and 320 px; `tests/e2e/text-fit.spec.ts` checks visible text and controls at 320 and 390 px in both languages on twelve routes plus the M13 assignment, practice set and run history at 320 px | Automated Chromium, Firefox and WebKit runs; not all 15 sizes; no physical device |
-| RL13 | PARTIAL | Both themes render; `tests/e2e/a11y.spec.ts` measures WCAG AA text contrast in both themes and languages | Physical screen-reader pass and hover/focus/non-text contrast open (OI-010) |
-| RL14 | PARTIAL | One preview test with reduced motion | One route only |
-| RL15 | NOT VERIFIED | Hosted build used here | Offline build not compared |
-| RL16 | PASS | Typecheck, 793 unit tests (650 core, 143 web), content validation and build pass; the full pre-C02 suite passed all 54 tests in Chromium, Firefox and WebKit locally on 2026-12-18, including the reviewed M13/M14 assessment flows, the stored selector assignment and practice sets, the reviewed C01 pilot flow with checks-only notice and pass, forged capstone storage/import rejection, the mobile run-history date-line check, compact reset scope, archive links, local-zone timestamps, three populated-workbench tests in `tests/e2e/workbench.spec.ts`, two accessibility audit tests in `tests/e2e/a11y.spec.ts`, three mobile text-fit tests in `tests/e2e/text-fit.spec.ts` and the Settings restart and chapter reset tests checking cancel, Escape, focus, result messages and archived history; after C02 registration the full Chromium suite passed all 54 tests on the C01/C02 tree and the focused C01/C02 smoke test passed on Chromium and WebKit, covering C02 locking until C01, drafts, blank-notes refusal, a wrong-answer critical error, a passing variant 2 attempt and reload persistence; after C03 registration the full Chromium suite passed all 54 tests on the C01/C02/C03 tree and the focused C01/C02/C03 smoke test passed on Chromium and WebKit, covering C03 locking until C02, drafts, blank-notes refusal, a wrong-answer critical error, a passing variant 2 attempt and reload persistence; after C04 registration the full Chromium suite passed all 54 tests on the C01/C02/C03/C04 tree and the focused C01/C02/C03/C04 smoke test passed on Chromium and WebKit, covering C04 locking until C03, drafts, blank-notes refusal, a wrong-answer critical error, a passing variant 2 attempt and reload persistence; after C05 registration the full Chromium suite passed all 54 tests on the C01/C02/C03/C04/C05 tree and the focused C01/C02/C03/C04/C05 smoke test passed on Chromium and WebKit, covering C06 locking until C05, C05 locking until C04, drafts, blank-notes refusal, a wrong-answer critical error, a passing variant 2 attempt, reload persistence and C06 opening after the C05 pass; after C06 registration the full Chromium suite passed all 54 tests on the C01/C02/C03/C04/C05/C06 tree and the focused C01 through C06 smoke test passed on Chromium and WebKit, covering C06 locked until C05, the C06 checks-only form and pass, drafts, blank-notes refusal, a wrong-answer critical error, a passing variant 2 attempt and reload persistence; after D01 registration the focused D01 smoke test passed on Chromium (25.2s) and WebKit (30.6s), covering D01 locked until M13 and M14, opening after both, drafts, blank-notes refusal, a wrong-answer critical error, a passing variant 2 attempt, reload persistence, 390 px fit and the open D02 review-pending refusal (full suites not rerun for D01); after D02 registration the focused D01/D02 smoke test passed on Chromium (24.6s), covering D01 and D02 locked until M13 and M14, opening after both, drafts, blank-notes refusal, a wrong-answer critical error, a passing variant 2 attempt, reload persistence, 390 px fit and the open D03 review-pending refusal (full suites not rerun for D02); after D03 registration the focused D01/D02/D03 smoke test passed on Chromium (36.6s), covering D01, D02 and D03 locked until M13 and M14, opening after both, drafts, blank-notes refusal, a wrong-answer critical error, a passing variant 2 attempt, reload persistence, 390 px fit and the open D04 review-pending refusal (full suites not rerun for D03); after D04 registration the focused D01/D02/D03/D04 smoke test passed on Chromium (45.7s), covering D01, D02, D03 and D04 locked until M13 and M14, opening after both, drafts, blank-notes refusal, a wrong-answer critical error, a passing variant 2 attempt, reload persistence, 390 px fit and the open D05 review-pending refusal (full suites not rerun for D04); after D05 registration the focused D01/D02/D03/D04/D05 smoke test passed on Chromium (45.1s), covering D01, D02, D03, D04 and D05 locked until M13 and M14, opening after both, drafts, blank-notes refusal, a wrong-answer critical error, a passing variant 2 attempt, reload persistence, 390 px fit and the open D06 review-pending refusal (full suites not rerun for D05); after D06 registration the focused D01/D02/D03/D04/D05/D06 smoke test passed on Chromium (49.4s), covering D01, D02, D03, D04, D05 and D06 locked until M13 and M14, opening after both, drafts, blank-notes refusal, a wrong-answer critical error, a passing variant 2 attempt, reload persistence and 390 px fit, and the full Chromium, Firefox and WebKit suites then passed 54/54 each on 2026-12-19 (3.9m, 6.5m and 4.9m) | Chromium 54/54 (4.4m; 3.5m final C01 tree; 4.9m C01/C02 tree; 4.3m C01/C02/C03 tree; 5.1m C01/C02/C03/C04 tree; 5.0m C01/C02/C03/C04/C05 tree; 5.9m C01/C02/C03/C04/C05/C06 tree), Firefox 54/54 (8.1m, pre-C02) and WebKit 54/54 (4.6m, pre-C02) in this VM on 2026-12-18; focused C01/C02 smoke passed on Chromium (27.7s) and WebKit (28.5s), focused C01/C02/C03 smoke passed on Chromium (28.7s) and WebKit (36.8s), focused C01/C02/C03/C04 smoke passed on Chromium (44.4s) and WebKit (56.9s), focused C01/C02/C03/C04/C05 smoke passed on Chromium (46.2s) and WebKit (53.6s), focused C01 through C06 smoke passed on Chromium (55.0s) and WebKit (1.1m), focused D01 smoke passed on Chromium (25.2s) and WebKit (30.6s), focused D01/D02 smoke passed on Chromium (24.6s), focused D01/D02/D03 smoke passed on Chromium (36.6s), focused D01/D02/D03/D04 smoke passed on Chromium (45.7s) focused D01/D02/D03/D04/D05 smoke passed on Chromium (45.1s) and focused D01/D02/D03/D04/D05/D06 smoke passed on Chromium (49.4s); full Chromium, Firefox and WebKit suites passed 54/54 each after D06 on 2026-12-19 (3.9m, 6.5m and 4.9m); full suites not rerun for D01, D02, D03, D04 or D05; physical devices not reviewed (OI-031) |
+| RL01 | PASS | Dev harness renders the real CompositionLab with M08.L1 data; the lab is 1712 px at 1920 and 2560 px (main cap 1792 px), above 1200 px with no overflow; the M14.L2 preview test also passes | The M08 route itself stays locked; the harness is dev-only |
+| RL02 | PASS | At 1920 px the longest visible non-banner paragraph is at most 75.5ch on 10 routes and lesson columns are 59.5–75.5ch on chapter M01, chapter M13 and preview M13.L2; `--prose: 68ch` | Not every route has a lesson-column measurement; banners, code and editor text are excluded |
+| RL03 | PASS | 15 sizes x 18 routes in each of four language/theme combinations pass the overflow and navigation checks in Chromium (62 passed, 7.2m), Firefox (62 passed, 15.5m) and WebKit (62 passed, 12.5m) on 2026-12-19, with drawer, panel, touch, resize, state and reduced-motion tests | No physical device; matrix checks layout, navigation and the listed interactions, not every feature on every route |
+| RL04 | PARTIAL | Orientation test 820 x 1180 -> 1180 x 820 keeps the M14.L2 preview heading, lesson body and no overflow | One route; no virtual keyboard or safe-area check |
+| RL05 | PASS | 15 sizes x 18 routes in English and Spanish, light and dark: page overflow at most 1 px; XL04 portrait overflow fixed earlier with `min-width: 0` | No physical device |
+| RL06 | PASS | Header at most 64 px and main below it at 7 sizes; drawer opens below header, stays inside the viewport, scrolls to its 7 links, closes on Escape with focus return, closes on navigation; anchored M01.L2 target below header at 568 x 320 | No physical device |
+| RL07 | PASS | Browser harness tests cover pointer drag, keyboard Home/End/Arrow, 288 px minimum, saved split and expanded state, focus dialog and Tab trap, Escape, stacking below 900 px and restore; jsdom tests cover the same control logic | Minimum applies while the container is at least 900 px (panels stack below) |
+| RL08 | PASS | Diagram SVG keeps `viewBox="0 0 640 205"` and node values across 1440/390/1024 px resizes; SVG fits its figure and changes width | No physical device |
+| RL09 | PASS | Composition input/trace/nodes, editor draft (wrapped at 320 px without overflow), workbench title/requirement and assessment evidence/self-check/exact answer keep values across 1440, 820, 390, 320 and 1440 px; drafts and assessment values reload | No physical device |
+| RL10 | PASS | Play continues across 1440 -> 390 -> 1440 px resize and reaches step 3 in order, then disables; reduced motion turns motion off and keeps step state | No physical device |
+| RL11 | PARTIAL | Composition touch tests at 390/320 px in English and Spanish tap Next, Reset, Expand/Collapse, Focus/Exit and Restore with 44 px targets; resizer hit area reaches 15 px each side at 1024 px and takes focus; keyboard focus trap, Escape, Home/End/Arrow; workbench touch tests cover the predicate stage | No physical touch device and no screen-reader pass |
+| RL12 | PASS | 15 sizes x 18 routes in English and Spanish, light and dark pass the overflow check in Chromium, Firefox and WebKit on 2026-12-19; text-fit checks visible text and controls at 320 and 390 px in both languages on twelve routes; workbench long identifiers pass at 1440/390/320 px (English) and the duplicate-name alert wraps at 390/320 px | The clipped-text scan covers limited routes (text-fit twelve routes at 320/390 px; workbench identifiers in English); long strings beyond the dictionaries and the permission banner are not covered |
+| RL13 | PARTIAL | `tests/e2e/a11y.spec.ts` measures WCAG AA text contrast in both themes and languages (all 62 tests pass in Chromium, Firefox and WebKit on 2026-12-19); DOM names, landmarks, headings, ids, skip links and 24 px mobile targets pass | Hover, active, focus-ring and non-text contrast are not measured; physical screen-reader pass open (OI-010) |
+| RL14 | PASS | Reduced motion: harness shows "Motion is off", Play disabled, transition durations at most 0.01 s, step survives resize to 390 px; 17 routes have no overflow and no transition or animation over 0.01 s; drawer Escape works | No physical device |
+| RL15 | PARTIAL | `tests/offline/offline-layout.spec.ts` compares 14 routes in four English-light cases and two Spanish-dark cases between hosted `dist` and single-file `file:` builds in Chromium (2 passed, 29.4s), Firefox (2 passed, 53.8s) and WebKit (2 passed, 49.6s): heading and normalized main text match, geometry within 2 px, no overflow; offline navigation, dark theme reload and editor draft reload work | The layout comparison and three persistence flows pass; other offline functionality (for example grading, capstone attempts, export/import and a request audit) is not compared with hosted; normalized differences are documented |
+| RL16 | PASS | Typecheck, 793 unit tests (650 core, 143 web), content validation, builds and documentation counts pass; Chromium 62/62 (7.2m), Firefox 62/62 (15.5m, alongside WebKit) and WebKit 62/62 (12.5m, alongside Firefox) pass on 2026-12-19; offline comparison 2/2 per engine; existing tests were not weakened: the 3-width language/theme test was replaced by the full matrix, M14.L2 moved to the orientation and existing smoke preview checks, and the 4 teardown-only failures from concurrent artifact writes were rerun cleanly | No physical device; Firefox/WebKit times include concurrent execution |
 
 ## Not verified
 
-- Chromium, Firefox and WebKit are automated in this VM only (OI-031; see `docs/CROSS-BROWSER.md`).
-- Physical phones and tablets, touch input beyond the workbench predicate stage, virtual keyboards and safe areas.
-- Screen readers and a full keyboard-only pass.
+- Physical phones and tablets, real touch hardware, virtual keyboards and safe areas.
+- Screen readers (NVDA, VoiceOver or TalkBack) and reading order or live announcements.
 - 200% browser zoom and text-only zoom.
-- Physical screen-reader pass and non-text contrast (OI-010).
-- The offline build layout against the hosted build.
+- Hover, active, focus-ring and non-text contrast; physical screen-reader pass (OI-010).
+- The M08 route itself is locked; the composition lab is tested through the dev-only harness with
+  the real component and M08.L1 data.
+- A complete manual screenshot review of all 15 sizes x 18 routes in both languages and themes.
+  The six existing screenshots in `screens/responsive/` cover only a subset.
 - Long translated strings beyond the two dictionaries, and the permission-banner case.
-- The 15 sizes cover twelve routes in English at the default theme. Other routes and states are not in
-  the matrix.
+- Full offline functionality beyond the layout comparison and the navigation/theme/editor-draft
+  persistence test (for example export/import, capstone attempts and a request audit).
 
 ## Screenshots
 
-Stored in `screens/responsive/`:
+Stored in `screens/responsive/` from earlier increments:
 
 - `vp02-preview-1920.png` — preview at 1920 px.
 - `vp02-preview-expanded-1920.png` — expanded diagram at 1920 px.
@@ -172,4 +257,18 @@ Stored in `screens/responsive/`:
 - `vp02-excel-1920.png` — XL04 two columns at 1920 px.
 - `vp13-excel-390.png` — XL04 at 390 px, local code scroll.
 
-The screenshots show the built app. They are not a substitute for the failing assertions above.
+The screenshots show the built app. They are not a substitute for the assertions above.
+
+## History
+
+- 2026-12-11: first matrix run found a 200 px XL04 overflow at 320, 390 and 430 px; fixed with
+  `min-width: 0` on `.excel-columns` children and capped code/table wrappers. The 29-test suite
+  passed (1.4m).
+- 2026-12-13 to 2026-12-18: routes and tests grew to 54 tests (29 smoke, 17 responsive, 3
+  workbench, 2 accessibility, 3 text-fit); `docs/CROSS-BROWSER.md` and the changelog record each
+  run. The full 54-test suites passed in Chromium (3.9m), Firefox (6.5m) and WebKit (4.9m) on
+  2026-12-19 after D06.
+- 2026-12-19 (Increment 4): `tests/e2e/responsive.spec.ts` grew from 17 to 25 tests; matrix grew
+  from 12 routes in English light to 18 routes in English and Spanish, light and dark; dev-only
+  composition harness added; compact header and 44 px touch CSS added; offline comparison added.
+  Full results are recorded in `docs/CROSS-BROWSER.md` and `CHANGELOG.md`.

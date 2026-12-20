@@ -1,6 +1,6 @@
 # Cross-browser checks (OI-031)
 
-Chromium is the committed browser suite: `npm run test:e2e` runs the 54 tests counted by
+Chromium is the committed browser suite: `npm run test:e2e` runs the 62 tests counted by
 `npm run check:counts`. The separate projects in `playwright.cross-browser.config.ts` run the
 same `tests/e2e` specs in Firefox or WebKit without changing that count:
 
@@ -176,9 +176,58 @@ app defects; no app code or test changed.
 On 2026-12-18, before the optional D01 to D06 registration, the full Chromium suite passed
 **54 passed (4.4m)** and the full Firefox suite passed **54 passed (8.1m)**.
 
+### Results in this VM (2026-12-19, expanded suite)
+
+After the responsive expansion the Chromium suite has 62 tests (29 smoke, 25 responsive, 3
+workbench, 2 accessibility, 3 text-fit).
+
+- Chromium: **62 passed (7.2m)**, exit 0, final rerun alone on the final code and test tree.
+- Firefox: **62 passed (15.5m)**, exit 0, run alongside WebKit on the final code and test tree.
+- WebKit: **62 passed (12.5m)**, exit 0, run alongside Firefox on the final code and test tree.
+
+Earlier on the same day, a first Firefox run hit two test issues: the touch tests called
+`page.setViewportSize` after creating a mobile (`isMobile`) context, which hangs in Firefox, so
+they now set the viewport in `test.use` like the workbench mobile tests; and one VP14 navigation
+was still on the loading paragraph at the 5 s default wait, so `settle` now allows 15 s for `#main`
+and its loading placeholder. Targeted Firefox and WebKit runs of VP14 and the three touch tests
+passed (4 passed, 36.4s and 4 passed, 26.2s) before the full reruns above. No assertion was
+weakened.
+
+The offline hosted-vs-offline comparison is in the next section.
+
+## Offline hosted comparison (RL15)
+
+`playwright.offline.config.ts` runs `tests/offline/offline-layout.spec.ts` (two tests) against the
+built artifacts, separately from the Chromium count. Build both targets first; `npm run
+test:e2e:offline` runs `npm run build`, `npm run build:offline` and then all three projects. The
+hosted build is served from `apps/web/dist` by `vite preview` on `127.0.0.1:3101`; the offline
+single file `apps/web/dist-offline/index.html` is opened with a `file:` URL. The first test
+compares 14 routes at 1920 x 1080, 1024 x 768, 390 x 844 and 320 x 568 in English light, and at
+1920 x 1080 and 390 x 844 in Spanish dark: language, theme, heading, normalized main text, no
+overflow, and header, main and landmark block geometry within 2 px. The run seed assignment ids,
+the hosted `Up to date` versus offline `Offline — last verified version` label, and fresh-record
+timestamps are normalized before the text comparison. The second test checks drawer navigation,
+dark theme persistence across reload and an editor draft across reload in the offline file.
+RL15 stays PARTIAL: the layout comparison and these three persistence flows pass, but other
+offline functionality (grading, capstone attempts, export/import and a request audit) is not
+compared with the hosted build.
+
+Results on 2026-12-19:
+
+- Chromium: **2 passed (29.4s)**.
+- Firefox: **2 passed (53.8s)** with the VM Firefox environment above.
+- WebKit: **2 passed (49.6s)** with the VM WebKit launcher after generating the VM MIME database.
+  The extracted shared-mime-info package under `/tmp/wk-root/usr/share/mime` had only the XML
+  package and no compiled `mime.cache`, so WebKit opened the local `.html` file as `text/plain`.
+  Running `update-mime-database /tmp/wk-root/usr/share/mime` with the extracted libraries fixed
+  that VM environment issue; no app code changed. On a host with installed system MIME data this
+  step is not needed.
+
 ## Mobile and physical devices
 
 All checks above use desktop browser engines with viewport sizes. No physical phone, tablet or
-assistive-technology pass was run; touch checks cover the workbench predicate stage at 390 px
-and 320 px only. Physical-device checks remain open (OI-031, OI-038), and so does the physical
-screen-reader pass (OI-010).
+assistive-technology pass was run. Touch checks now cover the workbench predicate stage at 390 px
+and 320 px (`tests/e2e/workbench.spec.ts`) and the composition panel through the dev-only harness
+at 390 px, 320 px and 1024 px (`tests/e2e/responsive.spec.ts`, 44 px targets and a 44 px resizer hit
+area). Physical-device checks remain open (OI-031, OI-038), and so does the physical screen-reader
+pass (OI-010).
