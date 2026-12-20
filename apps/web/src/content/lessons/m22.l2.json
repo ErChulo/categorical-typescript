@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 5,
+  "id": "M22.L2",
+  "moduleId": "M22",
+  "title": {
+    "en": "Monoids, identity and folding",
+    "es": "Monoides, identidad y plegado"
+  },
+  "concepts": [
+    "C-MONOIDS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension report that needs a starting value for empty inputs"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M22; prerequisites.lessons: M22.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 defines a monoid, identity and the categorical monoid object; sections.2 applies them to folds"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain identity, Monoid<A>, foldMonoid, tensor product and unit morphisms"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain interfaces, generic functions and reduce; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps expect TS2322 twice; practice M22.L2.P2 asks for a counterexample without identity"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that types do not prove the laws, tests check finite samples, domain rules need extra checks, and records are fictional"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M22.L2.P1 to M22.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and twelve module tests (six new)"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 22.1 and lesson 8.1; sections.3 adds lesson 23 and lessons 24 and 29"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (four records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M22"
+    ],
+    "lessons": [
+      "M22.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-MONOID-SET-M22",
+        "locator": "3.4 Monoid as Set",
+        "supportedClaim": "A monoid is defined as a set with an associative binary operation and a neutral element; addition with zero and string concatenation with the empty string are examples, and commutativity is not required."
+      },
+      {
+        "sourceId": "SRC-CTFP-MONOID-CATEGORY-M22",
+        "locator": "3.5 Monoid as Category",
+        "supportedClaim": "A monoid can be described as a single-object category whose morphisms follow composition rules; the zero adder corresponds to the identity function."
+      },
+      {
+        "sourceId": "SRC-CTFP-MONOID-OBJECT-M22",
+        "locator": "22.2 Monoid in a Monoidal Category",
+        "supportedClaim": "To form a monoid in a monoidal category, pick an object m and morphisms mu: m tensor m to m and eta: i to m; these morphisms must satisfy associativity and unit laws."
+      },
+      {
+        "sourceId": "SRC-CTFP-FREE-MONOID-M22",
+        "locator": "13.2 Free Monoid Universal Construction",
+        "supportedClaim": "For lists, the empty list [] is the unit element and list concatenation is the binary operation; a list is a free monoid with its elements as generators."
+      }
+    ],
+    "adaptationDescription": "The monoid definition, identity laws and non-commutativity of concatenation are adapted from section 3.4. The single-object category view and zero adder are adapted from section 3.5. The morphisms mu and eta and the law requirement are adapted from section 22.2. The list monoid and free monoid are adapted from section 13.2. Monoid<A>, amountMonoid, textMonoid, entryMonoid, foldMonoid, the fictional ids, amounts and tests are written for this course. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define a monoid with an associative operation and an identity element, and state both identity laws.",
+      "es": "Definir un monoide con una operación asociativa y un elemento identidad, y enunciar ambas leyes de identidad."
+    },
+    {
+      "en": "Implement monoids and a fold in TypeScript for fictional pension amounts, text and lists.",
+      "es": "Implementar monoides y un plegado en TypeScript para importes, texto y listas ficticios de pensión."
+    },
+    {
+      "en": "Explain why order still matters in a monoid and what the compiler and tests do not prove.",
+      "es": "Explicar por qué el orden sigue importando en un monoide y qué no demuestran el compilador y las pruebas."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Adding the empty case",
+        "es": "Añadir el caso vacío"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension report can receive no adjustment rows. The report still needs a starting value for a fold: 0 for amounts, the empty text for labels, and an empty array for entries. Lesson 22.1 gave an associative operation. This lesson adds a neutral element, called the identity or unit, and obtains a monoid. It also uses the identity law from lesson 8.1.",
+          "es": "Un informe de pensión ficticio puede no recibir filas de ajuste. El informe igual necesita un valor inicial para un plegado: 0 para importes, el texto vacío para etiquetas y un arreglo vacío para entradas. La lección 22.1 dio una operación asociativa. Esta lección añade un elemento neutro, llamado identidad o unidad, y obtiene un monoide. También usa la ley de identidad de la lección 8.1."
+        },
+        {
+          "en": "Let `e` be the empty value. For amounts, `e = 0`; for text, `e = ''`; for arrays, `e = []`. Combining `e` with any value `a` on either side must return `a`. With `amountMonoid`, folding `[]` returns 0 and folding `[1200, 300, 500]` returns 2000. With `textMonoid`, folding `['P-0001', 'P-0002']` returns `'P-0001P-0002'`; reversing the list changes the result because this operation is not commutative.",
+          "es": "Sea `e` el valor vacío. Para importes, `e = 0`; para texto, `e = ''`; para arreglos, `e = []`. Combinar `e` con cualquier valor `a` por cualquiera de los dos lados debe devolver `a`. Con `amountMonoid`, plegar `[]` devuelve 0 y plegar `[1200, 300, 500]` devuelve 2000. Con `textMonoid`, plegar `['P-0001', 'P-0002']` devuelve `'P-0001P-0002'`; invertir la lista cambia el resultado porque esta operación no es conmutativa."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Monoids, identity and a single object",
+        "es": "Monoides, identidad y un solo objeto"
+      },
+      "paragraphs": [
+        {
+          "en": "A monoid is a triple `(M, ⊕, e)` where `M` is a type, `⊕: M × M → M` is an associative binary operation, and `e` is a value of `M` with `e ⊕ a = a` and `a ⊕ e = a` for every `a` in `M`. The value `e` is the identity element. Addition on numbers with `0`, concatenation on text with `''`, and concatenation on lists with `[]` are monoids. Commutativity is not required.",
+          "es": "Un monoide es una terna `(M, ⊕, e)` donde `M` es un tipo, `⊕: M × M → M` es una operación binaria asociativa y `e` es un valor de `M` con `e ⊕ a = a` y `a ⊕ e = a` para todo `a` de `M`. El valor `e` es el elemento identidad. La suma de números con `0`, la concatenación de texto con `''` y la concatenación de listas con `[]` son monoides. No se requiere conmutatividad."
+        },
+        {
+          "en": "In TypeScript the course writes `interface Monoid<A> { readonly empty: A; readonly combine: (left: A, right: A) => A; }`. `amountMonoid` uses `0` and `addAmounts`; `textMonoid` uses `''` and text addition; `entryMonoid<A>()` uses `[]` and `concatEntries`. `foldMonoid(monoid, values)` starts from `monoid.empty` and applies `combine` from left to right with `values.reduce`. The type parameters keep the element type, so a number monoid cannot fold strings or use a string as its empty value.",
+          "es": "En TypeScript, el curso escribe `interface Monoid<A> { readonly empty: A; readonly combine: (left: A, right: A) => A; }`. `amountMonoid` usa `0` y `addAmounts`; `textMonoid` usa `''` y la suma de texto; `entryMonoid<A>()` usa `[]` y `concatEntries`. `foldMonoid(monoid, values)` empieza en `monoid.empty` y aplica `combine` de izquierda a derecha con `values.reduce`. Los parámetros de tipo conservan el tipo de los elementos, así que un monoide de números no puede plegar textos ni usar un texto como valor vacío."
+        },
+        {
+          "en": "The categorical view from section 3.5 describes a monoid as a single-object category: the values become morphisms and the operation becomes composition. The zero adder is the identity morphism. Section 22.2 generalizes the same idea inside a monoidal category with tensor product `⊗` and unit object `i`: pick an object `m` and two morphisms `μ: m ⊗ m → m` and `η: i → m` that satisfy associativity and unit laws. In the category of sets, `⊗` is the product and this definition returns the familiar set-with-operation monoid.",
+          "es": "La visión categórica de la sección 3.5 describe un monoide como una categoría con un solo objeto: los valores se vuelven morfismos y la operación se vuelve composición. El sumador de cero es el morfismo identidad. La sección 22.2 generaliza la misma idea dentro de una categoría monoidal con producto tensorial `⊗` y objeto unidad `i`: se elige un objeto `m` y dos morfismos `μ: m ⊗ m → m` y `η: i → m` que cumplen las leyes de asociatividad y unidad. En la categoría de conjuntos, `⊗` es el producto y esta definición devuelve el monoide familiar de conjunto con operación."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Folding and order",
+        "es": "Plegar y ordenar"
+      },
+      "paragraphs": [
+        {
+          "en": "`foldMonoid(amountMonoid, [1200, 300, 500])` returns 2000. `foldMonoid(textMonoid, ['P-0001', 'P-0002'])` returns `'P-0001P-0002'`, while the reversed list returns `'P-0002P-0001'`. `foldMonoid(entryMonoid<number>(), [[1], [2], [3]])` returns `[1, 2, 3]`. For an empty list the function returns the identity: 0, `''` or `[]`. These results rely on the operation being pure and associative; `foldMonoid` uses `reduce` from left to right, so order still matters when the operation is not commutative.",
+          "es": "`foldMonoid(amountMonoid, [1200, 300, 500])` devuelve 2000. `foldMonoid(textMonoid, ['P-0001', 'P-0002'])` devuelve `'P-0001P-0002'`, mientras que la lista invertida devuelve `'P-0002P-0001'`. `foldMonoid(entryMonoid<number>(), [[1], [2], [3]])` devuelve `[1, 2, 3]`. Para una lista vacía la función devuelve la identidad: 0, `''` o `[]`. Estos resultados dependen de que la operación sea pura y asociativa; `foldMonoid` usa `reduce` de izquierda a derecha, así que el orden sigue importando cuando la operación no es conmutativa."
+        },
+        {
+          "en": "The compile-only checks include two expected failures. `foldMonoid(amountMonoid, ['100'])` fails with TS2322 because a number monoid cannot accept a list of strings. `const monoidBadEmpty: Monoid<number> = { empty: '0', combine: amountMonoid.combine }` fails with TS2322 because `empty` must be a number. The `// @ts-expect-error` lines make `tsc` fail if either error disappears. The valid checks prove that `amountMonoid.combine` with `empty` on either side returns the sample amount 1200.",
+          "es": "Las comprobaciones de solo compilación incluyen dos fallos esperados. `foldMonoid(amountMonoid, ['100'])` falla con TS2322 porque un monoide de números no puede aceptar una lista de textos. `const monoidBadEmpty: Monoid<number> = { empty: '0', combine: amountMonoid.combine }` falla con TS2322 porque `empty` debe ser un número. Las líneas `// @ts-expect-error` hacen que `tsc` falle si desaparece alguno de los errores. Las comprobaciones válidas prueban que `amountMonoid.combine` con `empty` por cualquiera de los dos lados devuelve el importe de muestra 1200."
+        },
+        {
+          "en": "Lists are a free monoid. The source explains that `[]` is the unit and `(++)` is list concatenation, and that `[2] ++ [3]` is `[2, 3]`, not `[6]`. The free monoid keeps every element in order and does not identify different products the way number multiplication does. That is why `textMonoid` and `entryMonoid` preserve order: the operation is not commutative, and swapping two inputs changes the result.",
+          "es": "Las listas son un monoide libre. La fuente explica que `[]` es la unidad y `(++)` es la concatenación de listas, y que `[2] ++ [3]` es `[2, 3]`, no `[6]`. El monoide libre conserva cada elemento en orden y no identifica productos distintos como hace la multiplicación de números. Por eso `textMonoid` y `entryMonoid` conservan el orden: la operación no es conmutativa y intercambiar dos entradas cambia el resultado."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the laws do not prove",
+        "es": "Lo que las leyes no demuestran"
+      },
+      "paragraphs": [
+        {
+          "en": "TypeScript checks the shape of `Monoid<A>` and the calls to `foldMonoid`; it does not prove associativity or either identity law. The source makes a related point for Haskell type classes: the compiler cannot express the monoidal properties, so the programmer must ensure them. Here the twelve module tests check samples, including both identity sides and an empty fold. They do not prove the laws for every possible value.",
+          "es": "TypeScript comprueba la forma de `Monoid<A>` y las llamadas a `foldMonoid`; no demuestra la asociatividad ni ninguna de las dos leyes de identidad. La fuente señala algo parecido para las clases de tipo de Haskell: el compilador no puede expresar las propiedades monoidales, así que el programador debe garantizarlas. Aquí las doce pruebas del módulo comprueban muestras, incluidas ambas identidades y un plegado vacío. No demuestran las leyes para todo valor posible."
+        },
+        {
+          "en": "The member ids, amounts and labels are fictional and synthetic. A monoid can still be the wrong business rule: adding amounts with `0` as the empty total is useful, but a rule that caps amounts or rejects negative values needs extra checks. The type and the laws do not validate domain rules. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2 and Node.js 24.22.1.",
+          "es": "Los identificadores de afiliado, importes y etiquetas son ficticios y sintéticos. Un monoide puede seguir siendo una regla de negocio incorrecta: sumar importes con `0` como total vacío es útil, pero una regla que limita importes o rechaza valores negativos necesita comprobaciones adicionales. El tipo y las leyes no validan reglas del dominio. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2 y Node.js 24.22.1."
+        },
+        {
+          "en": "Lesson 23 maps functions over containers without changing their shape, starting with `Maybe` and arrays. Later, lesson 24 studies natural transformations between such mappings, and lesson 29 uses algebras to fold and unfold recursive structures. The decision is: use a monoid when the operation is associative and an empty value exists; if no natural identity exists, keep the semigroup and handle the empty case explicitly.",
+          "es": "La lección 23 mapea funciones sobre contenedores sin cambiar su forma, empezando por `Maybe` y los arreglos. Más adelante, la lección 24 estudia transformaciones naturales entre esos mapeos y la lección 29 usa álgebras para plegar y desplegar estructuras recursivas. La decisión es: usa un monoide cuando la operación sea asociativa y exista un valor vacío; si no existe una identidad natural, conserva el semigrupo y maneja el caso vacío de forma explícita."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 22.1. Add src/monoids.ts, add an import and compile-only checks to src/type-checks.ts, and add test/monoids.test.js. Check the types, compile, then run six earlier tests and six new tests. The amounts and labels are fictional.",
+      "es": "Abre pension-lab de la lección 22.1. Agrega src/monoids.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/monoids.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Los importes y las etiquetas son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 22.1.",
+          "es": "Entra en el proyecto de la lección 22.1."
+        }
+      },
+      {
+        "text": "import { addAmounts, concatEntries } from './semigroups.js';\n\nexport interface Monoid<A> {\n  readonly empty: A;\n  readonly combine: (left: A, right: A) => A;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/monoids.ts. It imports the semigroup operations and defines the Monoid interface.",
+          "es": "Guarda esto como el inicio de src/monoids.ts. Importa las operaciones de semigrupo y define la interfaz Monoid."
+        }
+      },
+      {
+        "text": "\nexport const amountMonoid: Monoid<number> = {\n  empty: 0,\n  combine: addAmounts,\n};\n\nexport const textMonoid: Monoid<string> = {\n  empty: '',\n  combine: (left, right) => left + right,\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append amountMonoid and textMonoid. The first uses zero and addition; the second uses empty text and concatenation.",
+          "es": "Agrega amountMonoid y textMonoid. El primero usa cero y suma; el segundo usa texto vacío y concatenación."
+        }
+      },
+      {
+        "text": "\nexport const entryMonoid = <A>(): Monoid<readonly A[]> => ({\n  empty: [],\n  combine: concatEntries,\n});\n\nexport const foldMonoid = <A>(monoid: Monoid<A>, values: readonly A[]): A =>\n  values.reduce(monoid.combine, monoid.empty);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append entryMonoid and foldMonoid. The fold starts from the empty value and combines from left to right.",
+          "es": "Agrega entryMonoid y foldMonoid. El plegado empieza en el valor vacío y combina de izquierda a derecha."
+        }
+      },
+      {
+        "text": "import {\n  amountMonoid,\n  entryMonoid,\n  foldMonoid,\n  textMonoid,\n  type Monoid,\n} from './monoids.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst monoidAmounts = foldMonoid(amountMonoid, [1200, 300, 500]);\nconst monoidLabels = foldMonoid(textMonoid, ['P-0001', 'P-0002']);\nconst monoidEntries = foldMonoid(entryMonoid<number>(), [[1], [2], [3]]);\nconst monoidEmpty = foldMonoid(amountMonoid, []);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid folds for amounts, labels, entries and an empty amount list.",
+          "es": "Agrega plegados válidos para importes, etiquetas, entradas y una lista vacía de importes."
+        }
+      },
+      {
+        "text": "\nconst monoidLeftIdentity = amountMonoid.combine(amountMonoid.empty, 1200);\nconst monoidRightIdentity = amountMonoid.combine(1200, amountMonoid.empty);\n\n// @ts-expect-error a number monoid cannot fold strings.\nconst monoidBadValues = foldMonoid(amountMonoid, ['100']);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append both identity checks and one expected error: a number monoid cannot fold a string list.",
+          "es": "Agrega ambas comprobaciones de identidad y un error esperado: un monoide de números no puede plegar una lista de textos."
+        }
+      },
+      {
+        "text": "\nconst monoidBadEmpty: Monoid<number> = {\n  // @ts-expect-error a Monoid<number> needs a number as empty.\n  empty: '0',\n  combine: amountMonoid.combine,\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a second expected error: the empty value of a number monoid must be a number.",
+          "es": "Agrega un segundo error esperado: el valor vacío de un monoide de números debe ser un número."
+        }
+      },
+      {
+        "text": "\nexport const monoidChecks = [\n  monoidAmounts,\n  monoidLabels,\n  monoidEntries,\n  monoidEmpty,\n  monoidLeftIdentity,\n  monoidRightIdentity,\n  monoidBadValues,\n  monoidBadEmpty,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. It uses every check value, including the two expected errors.",
+          "es": "Agrega la exportación. Usa cada valor de comprobación, incluidos los dos errores esperados."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { amountMonoid, entryMonoid, foldMonoid, textMonoid } from '../dist/monoids.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/monoids.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/monoids.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('amountMonoid folds amounts from zero', () => {\n  assert.equal(foldMonoid(amountMonoid, [1200, 300, 500]), 2000);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks a fold of three fictional amounts.",
+          "es": "Agrega la prueba 1. Comprueba un plegado de tres importes ficticios."
+        }
+      },
+      {
+        "text": "\ntest('amountMonoid satisfies both identity laws on a sample', () => {\n  assert.equal(amountMonoid.combine(amountMonoid.empty, 1200), 1200);\n  assert.equal(amountMonoid.combine(1200, amountMonoid.empty), 1200);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks zero on the left and on the right of 1200.",
+          "es": "Agrega la prueba 2. Comprueba cero a la izquierda y a la derecha de 1200."
+        }
+      },
+      {
+        "text": "\ntest('textMonoid satisfies both identity laws on a sample', () => {\n  assert.equal(textMonoid.combine(textMonoid.empty, 'P-0001'), 'P-0001');\n  assert.equal(textMonoid.combine('P-0001', textMonoid.empty), 'P-0001');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks empty text on both sides of a member label.",
+          "es": "Agrega la prueba 3. Comprueba texto vacío a ambos lados de una etiqueta de afiliado."
+        }
+      },
+      {
+        "text": "\ntest('textMonoid keeps order and is not commutative', () => {\n  assert.equal(textMonoid.combine('P-0001', 'P-0002'), 'P-0001P-0002');\n  assert.notEqual(textMonoid.combine('P-0001', 'P-0002'), textMonoid.combine('P-0002', 'P-0001'));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks that reversing the labels changes the concatenated text.",
+          "es": "Agrega la prueba 4. Comprueba que invertir las etiquetas cambia el texto concatenado."
+        }
+      },
+      {
+        "text": "\ntest('entryMonoid folds entries and uses an empty array', () => {\n  assert.deepEqual(foldMonoid(entryMonoid(), [[1], [2], [3]]), [1, 2, 3]);\n  assert.deepEqual(foldMonoid(entryMonoid(), []), []);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks a non-empty fold and the empty array identity.",
+          "es": "Agrega la prueba 5. Comprueba un plegado no vacío y la identidad del arreglo vacío."
+        }
+      },
+      {
+        "text": "\ntest('foldMonoid returns the empty value for an empty list', () => {\n  assert.equal(foldMonoid(amountMonoid, []), 0);\n  assert.equal(foldMonoid(textMonoid, []), '');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks the empty result for amount and text monoids.",
+          "es": "Agrega la prueba 6. Comprueba el resultado vacío para los monoides de importes y de texto."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes nothing. Both // @ts-expect-error lines are expected errors; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y no escribe nada. Ambas líneas // @ts-expect-error son errores esperados; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/monoids.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/monoids.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/semigroups.test.js test/monoids.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The three code steps after cd make src/monoids.ts. The import step, the three check steps and the export step extend src/type-checks.ts. The import step and the six test steps make test/monoids.test.js. The monoid names avoid a clash with earlier lessons.",
+        "es": "Los tres pasos de código después de cd forman src/monoids.ts. El paso de importación, los tres pasos de comprobación y el paso de exportación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/monoids.test.js. Los nombres monoid evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2322 for folding strings with a number monoid, and TS2322 for a string empty value in a number monoid. tsc fails if either error disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por plegar textos con un monoide de números, y TS2322 por un valor vacío de texto en un monoide de números. tsc falla si desaparece alguno de los errores."
+      },
+      {
+        "en": "The test imports dist/monoids.js. Run npx tsc after each source change, or the test checks an old build. The six new tests check samples, not every input.",
+        "es": "La prueba importa dist/monoids.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas nuevas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the two marked lines give TS2322 twice. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las dos líneas marcadas dan TS2322 dos veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, amounts and labels are fictional and synthetic. The emitted JavaScript contains functions and values only; the tests check runtime values, not the monoid laws for every input.",
+        "es": "Los identificadores de afiliado, importes y etiquetas son ficticios y sintéticos. El JavaScript emitido contiene solo funciones y valores; las pruebas comprueban valores en tiempo de ejecución, no las leyes de monoide para toda entrada."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M22.L2.P1",
+      "question": {
+        "en": "What three pieces define a monoid, and which two laws must they satisfy?",
+        "es": "¿Qué tres piezas definen un monoide y qué dos leyes deben cumplir?"
+      },
+      "answer": {
+        "en": "A monoid is `(M, ⊕, e)`: a type `M`, an associative binary operation `⊕: M × M → M`, and an identity element `e` with `e ⊕ a = a` and `a ⊕ e = a` for every `a` in `M`. Commutativity is not required.",
+        "es": "Un monoide es `(M, ⊕, e)`: un tipo `M`, una operación binaria asociativa `⊕: M × M → M` y un elemento identidad `e` con `e ⊕ a = a` y `a ⊕ e = a` para todo `a` de `M`. No se requiere conmutatividad."
+      }
+    },
+    {
+      "id": "M22.L2.P2",
+      "question": {
+        "en": "Give an associative operation on the positive numbers that has no identity element in that set, and explain why.",
+        "es": "Da una operación asociativa sobre los números positivos que no tenga elemento identidad en ese conjunto y explica por qué."
+      },
+      "answer": {
+        "en": "Addition on the positive numbers is associative. The only identity for addition is 0, but 0 is not positive, so no positive number `e` satisfies `e + a = a` for every positive `a`. The operation is a semigroup on that set, not a monoid.",
+        "es": "La suma sobre los números positivos es asociativa. La única identidad para la suma es 0, pero 0 no es positivo, así que ningún número positivo `e` cumple `e + a = a` para todo `a` positivo. La operación es un semigrupo sobre ese conjunto, no un monoide."
+      }
+    },
+    {
+      "id": "M22.L2.P3",
+      "question": {
+        "en": "Why does `foldMonoid` return 0 for `[]`, and why does order still matter for `textMonoid`?",
+        "es": "¿Por qué `foldMonoid` devuelve 0 para `[]` y por qué el orden sigue importando en `textMonoid`?"
+      },
+      "answer": {
+        "en": "`foldMonoid` starts from `monoid.empty`, which is 0 for `amountMonoid`, so an empty list returns 0. `textMonoid` uses text concatenation, which is associative but not commutative: `combine('P-0001', 'P-0002')` is `'P-0001P-0002'`, while the reversed order gives `'P-0002P-0001'`. The identity laws do not add commutativity.",
+        "es": "`foldMonoid` empieza en `monoid.empty`, que es 0 para `amountMonoid`, así que una lista vacía devuelve 0. `textMonoid` usa concatenación de texto, que es asociativa pero no conmutativa: `combine('P-0001', 'P-0002')` es `'P-0001P-0002'`, mientras que el orden invertido da `'P-0002P-0001'`. Las leyes de identidad no añaden conmutatividad."
+      }
+    }
+  ]
+}

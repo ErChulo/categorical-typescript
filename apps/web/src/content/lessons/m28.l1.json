@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 5,
+  "id": "M28.L1",
+  "moduleId": "M28",
+  "title": {
+    "en": "Foldable structures and order",
+    "es": "Estructuras plegables y orden"
+  },
+  "concepts": [
+    "C-FOLDABLE"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional pension batches that need one fold operation"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M27; prerequisites.lessons: M27.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 defines fold, left fold, right fold and Foldable; sections.2 applies them"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain combining function, initial value, left fold, right fold and Foldable"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain generic functions and interfaces; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps expect TS2322 three times; practice M28.L1.P2 asks for a non-associative counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that types check signatures, tests check finite samples, fold laws are not proved and data are fictional"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M28.L1.P1 to M28.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and six passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lessons 22.2 and 23.2; sections.3 adds lesson 28.2 and module 29"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (two records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M27"
+    ],
+    "lessons": [
+      "M27.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-FOLD-OVERVIEW-M28",
+        "locator": "Fold (higher-order function)",
+        "supportedClaim": "A fold is a higher-order function that analyzes a recursive data structure with a combining operation and builds a return value; fold is also called reduce, accumulate, aggregate, compress or inject."
+      },
+      {
+        "sourceId": "SRC-WIKI-FOLD-ORDER-M28",
+        "locator": "On lists",
+        "supportedClaim": "On lists a right fold combines the first element with the recursive result of the rest, while a left fold combines the recursive result of all but the last element with the last; the order can change the result for non-associative operations."
+      }
+    ],
+    "adaptationDescription": "The definition of fold and its alternative names are adapted from the overview of Fold (higher-order function). The left and right list folds, the role of the initial value and the non-associative order warning are adapted from On lists in the source article. The Foldable interface, foldableLeft, foldableRight, foldableJoin, foldablePrepend, foldableSubtractLeft, the fictional member ids, amounts and six tests are written for this course. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define a fold and explain the combining function, initial value and structure it traverses.",
+      "es": "Definir un plegado y explicar la función de combinación, el valor inicial y la estructura que recorre."
+    },
+    {
+      "en": "Implement left and right folds and a Foldable interface in TypeScript for fictional pension data.",
+      "es": "Implementar plegados por la izquierda y por la derecha y una interfaz Foldable en TypeScript para datos ficticios de pensión."
+    },
+    {
+      "en": "State when fold order changes a result and what the compiler and tests do not prove.",
+      "es": "Enunciar cuándo el orden del plegado cambia un resultado y qué no demuestran el compilador y las pruebas."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Combining many rows into one value",
+        "es": "Combinar muchas filas en un valor"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension report receives amounts from several periods and labels from several member records. The report needs one total or one joined label, not another list. Lesson 22.2 supplied monoids: an associative operation with an identity. Lesson 23.2 mapped functions over containers without collapsing them. This lesson adds the missing step: a fold consumes a structure and returns one value. The source also calls this operation reduce, accumulate, aggregate, compress or inject.",
+          "es": "Un informe ficticio de pensiones recibe importes de varios periodos y etiquetas de varios registros de afiliados. El informe necesita un total o una etiqueta unida, no otra lista. La lección 22.2 aportó los monoides: una operación asociativa con una identidad. La lección 23.2 aplicó funciones sobre contenedores sin colapsarlos. Esta lección añade el paso que falta: un plegado consume una estructura y devuelve un valor. La fuente también llama a esta operación reduce, accumulate, aggregate, compress o inject."
+        },
+        {
+          "en": "Take three synthetic amounts: 1200, 300 and 500. A fold with addition and initial value 0 returns 2000. Take three labels: 'P-0001', 'P-0002' and 'P-0003'. A fold that joins them returns 'P-0001|P-0002|P-0003' when it keeps input order. The result depends on the combining function, the initial value and the direction of the fold. A fold is not automatically commutative, and an arbitrary operation is not automatically associative.",
+          "es": "Toma tres importes sintéticos: 1200, 300 y 500. Un plegado con suma y valor inicial 0 devuelve 2000. Toma tres etiquetas: 'P-0001', 'P-0002' y 'P-0003'. Un plegado que las une devuelve 'P-0001|P-0002|P-0003' cuando conserva el orden de entrada. El resultado depende de la función de combinación, del valor inicial y de la dirección del plegado. Un plegado no es automáticamente conmutativo, y una operación arbitraria no es automáticamente asociativa."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Fold, step function and initial value",
+        "es": "Plegado, función de paso y valor inicial"
+      },
+      "paragraphs": [
+        {
+          "en": "A fold is a higher-order function that analyzes a recursive data structure and, through a combining operation, recombines the results of processing its parts into one return value. In this lesson the structure is a read-only array. The combining function receives an accumulator and an item and returns the next accumulator. The initial value is the accumulator before the first item. If the array is empty, the fold returns the initial value unchanged.",
+          "es": "Un plegado es una función de orden superior que analiza una estructura de datos recursiva y, mediante una operación de combinación, recombina en un valor los resultados de procesar sus partes. En esta lección la estructura es un arreglo de solo lectura. La función de combinación recibe un acumulador y un elemento y devuelve el siguiente acumulador. El valor inicial es el acumulador antes del primer elemento. Si el arreglo está vacío, el plegado devuelve el valor inicial sin cambios."
+        },
+        {
+          "en": "On a list, a left fold combines the initial value with the first item, then feeds that result into the next item. A right fold combines the last item with the initial value, then works backward to the first item. The source writes the two parenthesizations: a right sum is `1 + (2 + (3 + (4 + 5)))` and a left sum is `(((1 + 2) + 3) + 4) + 5`. The choice of initial value matters: 0 is the additive identity, while 1 is the multiplicative identity; starting a product at 0 erases every factor.",
+          "es": "Sobre una lista, un plegado por la izquierda combina el valor inicial con el primer elemento y luego pasa ese resultado al siguiente elemento. Un plegado por la derecha combina el último elemento con el valor inicial y luego avanza hacia el primero. La fuente escribe las dos agrupaciones: una suma por la derecha es `1 + (2 + (3 + (4 + 5)))` y una suma por la izquierda es `(((1 + 2) + 3) + 4) + 5`. La elección del valor inicial importa: 0 es la identidad de la suma, mientras que 1 es la identidad del producto; empezar un producto en 0 borra todos los factores."
+        },
+        {
+          "en": "In TypeScript the course writes `foldableLeft<A, B>(items: readonly A[], initial: B, step: (acc: B, item: A) => B): B` and `foldableRight<A, B>(items: readonly A[], initial: B, step: (item: A, acc: B) => B): B`. The type parameters `A` and `B` are generic: `A` is the item type and `B` is the accumulator type. The interface `Foldable<A>` packages one `fold` operation with result type `B`. `foldableArray` gives an array that interface.",
+          "es": "En TypeScript el curso escribe `foldableLeft<A, B>(items: readonly A[], initial: B, step: (acc: B, item: A) => B): B` y `foldableRight<A, B>(items: readonly A[], initial: B, step: (item: A, acc: B) => B): B`. Los parámetros de tipo `A` y `B` son genéricos: `A` es el tipo de los elementos y `B` es el tipo del acumulador. La interfaz `Foldable<A>` agrupa una operación `fold` con tipo de resultado `B`. `foldableArray` da esa interfaz a un arreglo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Writing folds in TypeScript",
+        "es": "Escribir plegados en TypeScript"
+      },
+      "paragraphs": [
+        {
+          "en": "`foldableSum([1200, 300, 500])` returns 2000, and `foldableSum([], 50)` returns 50. `foldableJoin(['P-0001', 'P-0002'])` returns `'P-0001|P-0002'`, and `foldableJoin([])` returns the empty string. `foldablePrepend` uses `foldableRight` with a step that puts the item before the accumulator; it returns `'P-0001|P-0002'` for the same two labels. `foldableArray([1200, 300]).fold(100, (acc, n) => acc + n)` returns 1600.",
+          "es": "`foldableSum([1200, 300, 500])` devuelve 2000, y `foldableSum([], 50)` devuelve 50. `foldableJoin(['P-0001', 'P-0002'])` devuelve `'P-0001|P-0002'`, y `foldableJoin([])` devuelve el texto vacío. `foldablePrepend` usa `foldableRight` con un paso que coloca el elemento antes del acumulador; devuelve `'P-0001|P-0002'` para las mismas dos etiquetas. `foldableArray([1200, 300]).fold(100, (acc, n) => acc + n)` devuelve 1600."
+        },
+        {
+          "en": "Subtraction is not associative. `foldableSubtractLeft([10, 3, 2], 0)` computes `((0 - 10) - 3) - 2 = -15`. The right-grouped calculation `10 - (3 - 2)` gives 9. Both use the same three amounts, but the grouping changes the answer. For associative addition the two groupings agree, as the second test shows. The binder does not choose a fold direction for you: choose the direction that matches the rule, then test a sample where order matters.",
+          "es": "La resta no es asociativa. `foldableSubtractLeft([10, 3, 2], 0)` calcula `((0 - 10) - 3) - 2 = -15`. El cálculo agrupado por la derecha `10 - (3 - 2)` da 9. Ambos usan los mismos tres importes, pero la agrupación cambia la respuesta. Para la suma asociativa las dos agrupaciones coinciden, como muestra la segunda prueba. El compilador no elige una dirección de plegado por ti: elige la dirección que corresponda a la regla y luego prueba una muestra donde el orden importe."
+        },
+        {
+          "en": "The compile-only block checks five facts. A number total, a left sum, a right sum, a joined label and a right-folded label compile. Storing `foldableSum([1200, 300])` in a `string` gives TS2322. Storing `foldableJoin(['P-0001', 'P-0002'])` in a `number` gives TS2322. Passing a string-returning step to a number accumulator gives TS2322. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if a line stops being an error.",
+          "es": "El bloque de solo compilación comprueba cinco hechos. Un total numérico, una suma por la izquierda, una suma por la derecha, una etiqueta unida y una etiqueta plegada por la derecha compilan. Guardar `foldableSum([1200, 300])` en un `string` da TS2322. Guardar `foldableJoin(['P-0001', 'P-0002'])` en un `number` da TS2322. Pasar un paso que devuelve texto a un acumulador numérico da TS2322. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si una línea deja de ser un error."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What folds guarantee",
+        "es": "Lo que garantizan los plegados"
+      },
+      "paragraphs": [
+        {
+          "en": "TypeScript 7.0.2 with `strict` checks the declared types and rejects the three invalid lines above. It does not prove associativity, commutativity, purity or termination, and it does not check that an amount is positive or that a label belongs to a real member. The six tests run emitted JavaScript on finite samples. Passing those samples is evidence, not a proof of a law for every input. The browser page has no TypeScript compiler (OI-035), so the lab commands run on Node with TypeScript 7.0.2 and Node.js 24.22.1.",
+          "es": "TypeScript 7.0.2 con `strict` comprueba los tipos declarados y rechaza las tres líneas inválidas anteriores. No demuestra asociatividad, conmutatividad, pureza ni terminación, y no comprueba que un importe sea positivo ni que una etiqueta pertenezca a un afiliado real. Las seis pruebas ejecutan JavaScript emitido con muestras finitas. Aprobar esas muestras es evidencia, no una demostración de una ley para toda entrada. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos del laboratorio se ejecutan en Node con TypeScript 7.0.2 y Node.js 24.22.1."
+        },
+        {
+          "en": "The member identifiers, amounts, labels and rules are fictional and synthetic. They are course examples, not pension law or real records. A fold with the wrong initial value or the wrong direction can still type-check: starting a product at 0 is the source's example of a valid number that destroys the result. Decide the business rule first, then pick the operation, initial value and direction, and test the boundary values.",
+          "es": "Los identificadores de afiliado, importes, etiquetas y reglas son ficticios y sintéticos. Son ejemplos del curso, no derecho de pensiones ni registros reales. Un plegado con el valor inicial o la dirección equivocados puede seguir compilando: empezar un producto en 0 es el ejemplo de la fuente de un número válido que destruye el resultado. Decide primero la regla de negocio, luego elige la operación, el valor inicial y la dirección, y prueba los valores límite."
+        },
+        {
+          "en": "Lesson 28.2 keeps the traversal but each step also carries a validation result, so one pass can collect every bad item. Module 29 generalizes folds over recursive shapes with F-algebras and catamorphisms. Use a fold when you already have a structure and need one summary; use a map when the result must keep the same shape; use a traverse when mapping must also combine effects.",
+          "es": "La lección 28.2 conserva el recorrido, pero cada paso también lleva un resultado de validación, así que una pasada puede recoger todos los elementos inválidos. El módulo 29 generaliza los plegados sobre formas recursivas con F-álgebras y catamorfismos. Usa un plegado cuando ya tienes una estructura y necesitas un resumen; usa un map cuando el resultado debe conservar la misma forma; usa un traverse cuando el mapeo también debe combinar efectos."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/foldable.ts, add an import and compile-only checks to src/type-checks.ts, and add test/foldable.test.js. Check the types, compile and run six tests. The amounts and labels are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/foldable.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/foldable.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los importes y las etiquetas son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export const foldableLeft = <A, B>(\n  items: readonly A[],\n  initial: B,\n  step: (acc: B, item: A) => B,\n): B => {\n  let acc = initial;\n  for (const item of items) acc = step(acc, item);\n  return acc;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/foldable.ts. foldableLeft walks items from left to right, combining each item into an accumulator.",
+          "es": "Guarda esto como el inicio de src/foldable.ts. foldableLeft recorre los elementos de izquierda a derecha y combina cada uno en un acumulador."
+        }
+      },
+      {
+        "text": "\nexport const foldableRight = <A, B>(\n  items: readonly A[],\n  initial: B,\n  step: (item: A, acc: B) => B,\n): B => {\n  let acc = initial;\n  for (let index = items.length - 1; index >= 0; index -= 1) {\n    acc = step(items[index]!, acc);\n  }\n  return acc;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append foldableRight. It walks the array from right to left and passes the item before the accumulator.",
+          "es": "Agrega foldableRight. Recorre el arreglo de derecha a izquierda y pasa el elemento antes del acumulador."
+        }
+      },
+      {
+        "text": "\nexport const foldableSum = (amounts: readonly number[], initial = 0): number =>\n  foldableLeft(amounts, initial, (acc, amount) => acc + amount);\n\nexport const foldableJoin = (labels: readonly string[]): string =>\n  foldableLeft(labels, '', (acc, label) => (acc === '' ? label : `${acc}|${label}`));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append foldableSum and foldableJoin. Both use a left fold with an initial value chosen for the operation.",
+          "es": "Agrega foldableSum y foldableJoin. Ambas usan un plegado por la izquierda con un valor inicial elegido para la operación."
+        }
+      },
+      {
+        "text": "\nexport const foldablePrepend = (labels: readonly string[]): string =>\n  foldableRight(labels, '', (label, acc) => (acc === '' ? label : `${label}|${acc}`));\n\nexport const foldableSubtractLeft = (\n  amounts: readonly number[],\n  initial: number,\n): number => foldableLeft(amounts, initial, (acc, amount) => acc - amount);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append foldablePrepend and foldableSubtractLeft. The first uses a right fold; the second is a non-associative operation for a counterexample.",
+          "es": "Agrega foldablePrepend y foldableSubtractLeft. La primera usa un plegado por la derecha; la segunda es una operación no asociativa para un contraejemplo."
+        }
+      },
+      {
+        "text": "\nexport interface Foldable<A> {\n  readonly fold: <B>(initial: B, step: (acc: B, item: A) => B) => B;\n}\n\nexport const foldableArray = <A>(items: readonly A[]): Foldable<A> => ({\n  fold: (initial, step) => foldableLeft(items, initial, step),\n});\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the Foldable interface and foldableArray. A structure exposes one fold operation that accepts any result type B.",
+          "es": "Agrega la interfaz Foldable y foldableArray. Una estructura expone una operación de plegado que acepta cualquier tipo de resultado B."
+        }
+      },
+      {
+        "text": "import {\n  foldableArray,\n  foldableJoin,\n  foldableLeft,\n  foldablePrepend,\n  foldableRight,\n  foldableSubtractLeft,\n  foldableSum,\n  type Foldable,\n} from './foldable.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst foldableTotal: number = foldableSum([1200, 300, 500]);\nconst foldableLeftSum = foldableLeft([1200, 300, 500], 0, (acc, n) => acc + n);\nconst foldableRightSum = foldableRight([1200, 300, 500], 0, (n, acc) => n + acc);\nconst foldableLabel: string = foldableJoin(['P-0001', 'P-0002']);\nconst foldablePreLabel: string = foldablePrepend(['P-0001', 'P-0002']);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid fold values: one total with two groupings, one joined label set and one right-folded label set.",
+          "es": "Agrega valores válidos de plegado: un total con dos agrupaciones, un conjunto de etiquetas unido y otro plegado por la derecha."
+        }
+      },
+      {
+        "text": "\nconst foldableDiff = foldableSubtractLeft([10, 3, 2], 0);\nconst foldableOne: Foldable<number> = foldableArray([1200, 300]);\nconst foldableOneTotal = foldableOne.fold(100, (acc, n) => acc + n);\n\n// @ts-expect-error foldableSum returns a number, not a string.\nconst foldableBadResult: string = foldableSum([1200, 300]);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the subtraction result, a Foldable value, and an expected error: foldableSum returns a number.",
+          "es": "Agrega el resultado de la resta, un valor Foldable y un error esperado: foldableSum devuelve un número."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error foldableJoin returns a string, not a number.\nconst foldableBadJoin: number = foldableJoin(['P-0001', 'P-0002']);\n\n// @ts-expect-error the step returns a string for a number accumulator.\nconst foldableBadStep: number = foldableLeft([1, 2], 0, (acc, item) => `${acc}${item}`);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a joined label is a string, and a string step does not fit a number accumulator.",
+          "es": "Agrega dos errores esperados: una etiqueta unida es un texto y un paso de texto no encaja en un acumulador numérico."
+        }
+      },
+      {
+        "text": "\nexport const foldableChecks = [\n  foldableTotal,\n  foldableLeftSum,\n  foldableRightSum,\n  foldableLabel,\n  foldablePreLabel,\n  foldableDiff,\n  foldableOne,\n  foldableOneTotal,\n  foldableBadResult,\n  foldableBadJoin,\n  foldableBadStep,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. It uses every check value, including the three expected errors.",
+          "es": "Agrega la exportación. Usa cada valor de comprobación, incluidos los tres errores esperados."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  foldableArray,\n  foldableJoin,\n  foldableLeft,\n  foldablePrepend,\n  foldableRight,\n  foldableSubtractLeft,\n  foldableSum,\n} from '../dist/foldable.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/foldable.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/foldable.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('foldableSum adds amounts from its initial value', () => {\n  assert.equal(foldableSum([1200, 300, 500]), 2000);\n  assert.equal(foldableSum([], 50), 50);\n});\ntest('foldableLeft and foldableRight agree on addition', () => {\n  assert.equal(foldableLeft([1200, 300], 0, (a, b) => a + b), 1500);\n  assert.equal(foldableRight([1200, 300], 0, (a, b) => a + b), 1500);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 1 and 2. They check the initial value and show that both fold directions agree for addition.",
+          "es": "Agrega las pruebas 1 y 2. Comprueban el valor inicial y muestran que ambas direcciones de plegado coinciden para la suma."
+        }
+      },
+      {
+        "text": "\ntest('foldableJoin writes labels in input order', () => {\n  assert.equal(foldableJoin(['P-0001', 'P-0002']), 'P-0001|P-0002');\n  assert.equal(foldableJoin([]), '');\n});\ntest('foldablePrepend keeps input order with a right fold', () => {\n  assert.equal(foldablePrepend(['P-0001', 'P-0002']), 'P-0001|P-0002');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 3 and 4. They check label order for a left fold and a right fold, including the empty input.",
+          "es": "Agrega las pruebas 3 y 4. Comprueban el orden de las etiquetas para un plegado por la izquierda y uno por la derecha, incluida la entrada vacía."
+        }
+      },
+      {
+        "text": "\ntest('subtraction shows that fold order matters', () => {\n  assert.equal(foldableSubtractLeft([10, 3, 2], 0), -15);\n  assert.equal(10 - (3 - 2), 9);\n});\ntest('foldableArray exposes a fold for another structure', () => {\n  const batch = foldableArray([1200, 300]);\n  assert.equal(batch.fold(100, (a, n) => a + n), 1600);\n  assert.equal(foldableArray([]).fold(100, (a, n) => a + n), 100);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 5 and 6. They contrast left and right grouping for subtraction and check a Foldable value.",
+          "es": "Agrega las pruebas 5 y 6. Contrastan la agrupación izquierda y derecha de la resta y comprueban un valor Foldable."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/foldable.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/foldable.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/foldable.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The five code steps after cd make src/foldable.ts. The import step and the four check steps extend src/type-checks.ts. The import step and the three test steps make test/foldable.test.js. The foldable names avoid a clash with earlier lessons.",
+        "es": "Los cinco pasos de código después de cd forman src/foldable.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los tres pasos de prueba forman test/foldable.test.js. Los nombres foldable evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2322 twice for the wrong result types and TS2322 once for the wrong step result. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 dos veces por los tipos de resultado incorrectos y TS2322 una vez por el resultado incorrecto del paso. tsc falla si desaparece alguno de estos errores."
+      },
+      {
+        "en": "The tests import dist/foldable.js. Run npx tsc after each source change, or the tests check an old build. The six tests check samples, not every input.",
+        "es": "Las pruebas importan dist/foldable.js. Ejecuta npx tsc después de cada cambio en el código, o las pruebas comprueban una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the three marked lines give TS2322 three times. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las tres líneas marcadas dan TS2322 tres veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, amounts, labels and rules are fictional and synthetic. The emitted JavaScript contains functions and values only; the tests check runtime values, not a proof of a fold law for every input.",
+        "es": "Los identificadores de afiliado, importes, etiquetas y reglas son ficticios y sintéticos. El JavaScript emitido contiene solo funciones y valores; las pruebas comprueban valores en tiempo de ejecución, no una demostración de una ley de plegado para toda entrada."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M28.L1.P1",
+      "question": {
+        "en": "What is a fold, and what are its three inputs: combining function, initial value and structure?",
+        "es": "¿Qué es un plegado y cuáles son sus tres entradas: función de combinación, valor inicial y estructura?"
+      },
+      "answer": {
+        "en": "A fold is a higher-order function that walks a data structure and recombines its parts into one return value. The combining function takes the accumulator and the next item and returns the next accumulator. The initial value is the accumulator before the first item and is returned unchanged for an empty structure. The structure supplies the items in the chosen order.",
+        "es": "Un plegado es una función de orden superior que recorre una estructura de datos y recombina sus partes en un valor de retorno. La función de combinación toma el acumulador y el siguiente elemento y devuelve el siguiente acumulador. El valor inicial es el acumulador antes del primer elemento y se devuelve sin cambios para una estructura vacía. La estructura aporta los elementos en el orden elegido."
+      }
+    },
+    {
+      "id": "M28.L1.P2",
+      "question": {
+        "en": "Give a non-associative numerical operation and a three-element sample where the left and right groupings differ.",
+        "es": "Da una operación numérica no asociativa y una muestra de tres elementos donde las agrupaciones izquierda y derecha difieren."
+      },
+      "answer": {
+        "en": "Subtraction is not associative. With 10, 3 and 2, `(10 - 3) - 2 = 5`, while `10 - (3 - 2) = 9`. In the lesson code, `foldableSubtractLeft([10, 3, 2], 0)` gives -15 because the fold starts at 0. The two groupings do not agree, so the order of a subtraction fold changes the result.",
+        "es": "La resta no es asociativa. Con 10, 3 y 2, `(10 - 3) - 2 = 5`, mientras que `10 - (3 - 2) = 9`. En el código de la lección, `foldableSubtractLeft([10, 3, 2], 0)` da -15 porque el plegado empieza en 0. Las dos agrupaciones no coinciden, así que el orden de un plegado de restas cambia el resultado."
+      }
+    },
+    {
+      "id": "M28.L1.P3",
+      "question": {
+        "en": "Why does `foldableSum` fit the fold pattern, and what does the compiler not prove about it?",
+        "es": "¿Por qué `foldableSum` encaja en el patrón de plegado y qué no demuestra el compilador sobre ella?"
+      },
+      "answer": {
+        "en": "`foldableSum` takes a read-only list of amounts, an initial number and a combining step that adds an amount to the accumulator, then returns one number. The compiler checks those types and rejects the three invalid lines, but it does not prove associativity, purity, termination or that the initial value is the right business choice. The six tests check finite samples only.",
+        "es": "`foldableSum` toma una lista de solo lectura de importes, un número inicial y un paso que suma un importe al acumulador, y devuelve un número. El compilador comprueba esos tipos y rechaza las tres líneas inválidas, pero no demuestra asociatividad, pureza, terminación ni que el valor inicial sea la elección de negocio correcta. Las seis pruebas comprueban solo muestras finitas."
+      }
+    }
+  ]
+}

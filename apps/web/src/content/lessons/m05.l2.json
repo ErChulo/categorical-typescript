@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 5,
+  "id": "M05.L2",
+  "moduleId": "M05",
+  "title": {
+    "en": "Closures, iterators and numeric limits",
+    "es": "Clausuras, iteradores y límites numéricos"
+  },
+  "concepts": [
+    "C-CLOSURES-ITERATORS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension task that needs this concept"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M05; prerequisites.lessons: M05.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 define the concept and its rules; sections.3 states limits"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain every new symbol and syntax token"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain syntax; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2345 twice and TS2322 once; practice P2 and P3 ask for counterexamples"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states compiler limits, runtime limits and the fictional-data label"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M05.L2.P1 to M05.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 5.1 and 4.2; sections.3 connects lesson 6 and lesson 7"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (4 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M05"
+    ],
+    "lessons": [
+      "M05.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-MDN-CLOSURES-M05",
+        "locator": "Closures",
+        "supportedClaim": "A closure combines a function with references to its surrounding lexical environment, so the function keeps access to its outer scope and closures are created at function creation time."
+      },
+      {
+        "sourceId": "SRC-MDN-ITERABLE-M05",
+        "locator": "The iterable protocol",
+        "supportedClaim": "An object is iterable when it implements [Symbol.iterator]() returning an iterator; arrays and Maps are built-in iterables while plain objects are not."
+      },
+      {
+        "sourceId": "SRC-MDN-ITERATOR-M05",
+        "locator": "The iterator protocol",
+        "supportedClaim": "An iterator implements next() returning an object with value and done; the protocol describes finite or infinite sequences."
+      },
+      {
+        "sourceId": "SRC-MDN-MAX-SAFE-INTEGER-M05",
+        "locator": "Description",
+        "supportedClaim": "Number.MAX_SAFE_INTEGER is 2^53 - 1; double precision only safely represents integers up to that boundary, MAX_SAFE_INTEGER + 1 equals MAX_SAFE_INTEGER + 2, and MDN suggests BigInt for larger integers."
+      }
+    ],
+    "adaptationDescription": "The closure, iterable protocol, iterator protocol and numeric limit rules are adapted from the MDN pages Closures, Iteration protocols and Number.MAX_SAFE_INTEGER. makePeriodCounter, periodRange, sumPeriods, isSafeAmount, safeIntegerSum, the values and the six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Explain how a closure keeps access to its outer variables and build a counter that keeps fictional pension period state.",
+      "es": "Explicar cómo una clausura conserva el acceso a sus variables externas y construir un contador que guarda el estado ficticio de los periodos de pensión."
+    },
+    {
+      "en": "Use the iterable and iterator protocols with a generator to produce a sequence of periods.",
+      "es": "Usar los protocolos iterable e iterador con un generador para producir una secuencia de periodos."
+    },
+    {
+      "en": "Check safe integer limits before adding pension amounts, and state the limits of number precision.",
+      "es": "Comprobar los límites de enteros seguros antes de sumar importes de pensión y enunciar los límites de precisión de number."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Remembering a period between calls",
+        "es": "Recordar un periodo entre llamadas"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension office closes one period at a time. It needs a counter that remembers the last period between calls, a way to produce the next periods one by one, and a check that amount totals stay exact. A global variable could hold the counter, but it would mix state from unrelated reports. A closure keeps the state inside one counter, and an iterator produces a sequence without storing the whole list.",
+          "es": "Una oficina de pensiones ficticia cierra un periodo cada vez. Necesita un contador que recuerde el último periodo entre llamadas, una forma de producir los periodos siguientes uno a uno y una comprobación de que los totales de importes siguen siendo exactos. Una variable global podría guardar el contador, pero mezclaría el estado de informes no relacionados. Una clausura guarda el estado dentro de un contador y un iterador produce una secuencia sin almacenar la lista completa."
+        },
+        {
+          "en": "This lesson uses the value rules from lesson 5.1, especially the safe conversion of amounts, and the test workflow from lesson 4.2. The periods and amounts are synthetic. No real participant, employer or payment record is used.",
+          "es": "Esta lección usa las reglas de valores de la lección 5.1, en especial la conversión segura de importes, y el flujo de pruebas de la lección 4.2. Los periodos y los importes son sintéticos. No se usa ningún registro real de afiliado, empleador o pago."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Closures and lexical scope",
+        "es": "Clausuras y ámbito léxico"
+      },
+      "paragraphs": [
+        {
+          "en": "Lexical scope means that a function sees variables where it was defined. A closure is a function bundled with references to the surrounding lexical environment. `makePeriodCounter` declares `let count` and returns two functions: `next` increments `count` and returns it, while `current` reads it. Both functions keep the same environment alive after `makePeriodCounter` returns.",
+          "es": "El ámbito léxico significa que una función ve las variables del lugar donde se definió. Una clausura es una función agrupada con referencias a su entorno léxico circundante. `makePeriodCounter` declara `let count` y devuelve dos funciones: `next` incrementa `count` y lo devuelve, mientras `current` lo lee. Ambas funciones mantienen vivo el mismo entorno después de que `makePeriodCounter` devuelve el resultado."
+        },
+        {
+          "en": "Each call to `makePeriodCounter` creates a new environment, so two counters do not share `count`. The functions capture the variable, not a frozen copy: changes made through `next` are visible to `current`. The parameter `initial = 0` is a default value; a caller can omit it or pass a starting period number. The return type lists the two function members, and TypeScript checks calls to them.",
+          "es": "Cada llamada a `makePeriodCounter` crea un entorno nuevo, así que dos contadores no comparten `count`. Las funciones capturan la variable, no una copia congelada: los cambios hechos con `next` son visibles para `current`. El parámetro `initial = 0` es un valor por defecto; quien llama puede omitirlo o pasar un número de periodo inicial. El tipo de retorno enumera los dos miembros de función y TypeScript comprueba las llamadas."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Iterators, generators and safe integers",
+        "es": "Iteradores, generadores y enteros seguros"
+      },
+      "paragraphs": [
+        {
+          "en": "The iterable protocol lets an object define its iteration behavior by implementing `[Symbol.iterator]()`. The iterator protocol requires a `next()` method that returns an object with `value` and `done`. A generator function, written `function*`, produces an iterator. `yield` emits one value and pauses; `periodRange` yields `start`, then the next integers, and finally sets `done` to `true`. `for...of` and `sumPeriods` consume any `Iterable<number>`.",
+          "es": "El protocolo iterable permite que un objeto defina su comportamiento de iteración al implementar `[Symbol.iterator]()`. El protocolo iterador exige un método `next()` que devuelva un objeto con `value` y `done`. Una función generadora, escrita `function*`, produce un iterador. `yield` emite un valor y se pausa; `periodRange` emite `start`, luego los enteros siguientes y al final pone `done` en `true`. `for...of` y `sumPeriods` consumen cualquier `Iterable<number>`."
+        },
+        {
+          "en": "JavaScript numbers are double-precision floating-point values. `Number.MAX_SAFE_INTEGER` is `2^53 - 1`, or `9007199254740991`. At the boundary, `Number.MAX_SAFE_INTEGER + 1 === Number.MAX_SAFE_INTEGER + 2` is `true`, so precision is already lost. `isSafeAmount` checks `Number.isSafeInteger(value) && value >= 0`; `safeIntegerSum` checks both operands and the result, then throws `RangeError` if the sum is unsafe. The source suggests `BigInt` for larger integers; this lesson keeps `number` and rejects unsafe values.",
+          "es": "Los números de JavaScript son valores de coma flotante de doble precisión. `Number.MAX_SAFE_INTEGER` es `2^53 - 1`, o `9007199254740991`. En el límite, `Number.MAX_SAFE_INTEGER + 1 === Number.MAX_SAFE_INTEGER + 2` es `true`, así que la precisión ya se perdió. `isSafeAmount` comprueba `Number.isSafeInteger(value) && value >= 0`; `safeIntegerSum` comprueba ambos operandos y el resultado, y luego lanza `RangeError` si la suma no es segura. La fuente sugiere `BigInt` para enteros mayores; esta lección mantiene `number` y rechaza los valores no seguros."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the runtime checks",
+        "es": "Lo que comprueba el tiempo de ejecución"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only checks show three facts. Passing text to `safeIntegerSum` gives TS2345, assigning `counter.next()` to a `string` gives TS2322, and passing an array that contains a string to `sumPeriods` gives TS2345. These errors are caught at compile time; the emitted JavaScript still contains the functions and the protocol operations.",
+          "es": "Las comprobaciones de solo compilación muestran tres hechos. Pasar texto a `safeIntegerSum` da TS2345, asignar `counter.next()` a un `string` da TS2322 y pasar a `sumPeriods` un arreglo que contiene una cadena da TS2345. Estos errores se detectan en tiempo de compilación; el JavaScript emitido sigue conteniendo las funciones y las operaciones del protocolo."
+        },
+        {
+          "en": "The type `Iterable<number>` describes the protocol shape; it does not prove that an iterator terminates or that every runtime value is a number. `isSafeAmount` and `safeIntegerSum` are explicit runtime guards against precision loss. The tests use finite sequences and selected samples; they do not prove every iterator or every total. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2.",
+          "es": "El tipo `Iterable<number>` describe la forma del protocolo; no demuestra que un iterador termine ni que cada valor en tiempo de ejecución sea un número. `isSafeAmount` y `safeIntegerSum` son guardas explícitas en tiempo de ejecución contra la pérdida de precisión. Las pruebas usan secuencias finitas y muestras seleccionadas; no demuestran todo iterador ni todo total. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2."
+        },
+        {
+          "en": "The period numbers, amounts and messages are fictional and synthetic. The safe-integer check is a JavaScript numeric rule, not a pension regulation. Lesson 6 models types as sets of values and then studies `unknown`, `any`, `void` and `never`; lesson 7 studies typed functions.",
+          "es": "Los números de periodo, importes y mensajes son ficticios y sintéticos. La comprobación de enteros seguros es una regla numérica de JavaScript, no una norma de pensiones. La lección 6 modela los tipos como conjuntos de valores y luego estudia `unknown`, `any`, `void` y `never`; la lección 7 estudia las funciones tipadas."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 5.1. Add src/iteration.ts, add an import and compile-only checks to src/type-checks.ts, and add test/iteration.test.js. Check the types, compile, then run six earlier tests and six new tests. The periods and amounts are fictional.",
+      "es": "Abre pension-lab de la lección 5.1. Agrega src/iteration.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/iteration.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Los periodos y los importes son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 5.1.",
+          "es": "Entra en el proyecto de la lección 5.1."
+        }
+      },
+      {
+        "text": "export const makePeriodCounter = (\n  initial = 0,\n): { readonly next: () => number; readonly current: () => number } => {\n  let count = initial;\n  return {\n    next: () => {\n      count += 1;\n      return count;\n    },\n    current: () => count,\n  };\n};\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 1 of 3 to build src/iteration.ts.",
+          "es": "Agrega la parte 1 de 3 que forman src/iteration.ts."
+        }
+      },
+      {
+        "text": "export function* periodRange(start: number, count: number): Generator<number, void, void> {\n  let current = start;\n  for (let index = 0; index < count; index += 1) {\n    yield current;\n    current += 1;\n  }\n}\n\nexport const sumPeriods = (periods: Iterable<number>): number => {\n  let total = 0;\n  for (const period of periods) total += period;\n  return total;\n};\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 2 of 3 to build src/iteration.ts.",
+          "es": "Agrega la parte 2 de 3 que forman src/iteration.ts."
+        }
+      },
+      {
+        "text": "export const isSafeAmount = (value: number): boolean =>\n  Number.isSafeInteger(value) && value >= 0;\n\nexport const safeIntegerSum = (left: number, right: number): number => {\n  const sum = left + right;\n  if (!isSafeAmount(left) || !isSafeAmount(right) || !isSafeAmount(sum)) {\n    throw new RangeError('unsafe integer sum');\n  }\n  return sum;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 3 of 3 to build src/iteration.ts.",
+          "es": "Agrega la parte 3 de 3 que forman src/iteration.ts."
+        }
+      },
+      {
+        "text": "import {\n  isSafeAmount,\n  makePeriodCounter,\n  periodRange,\n  safeIntegerSum,\n  sumPeriods,\n} from './iteration.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst iterCounter = makePeriodCounter(10);\nconst iterNextOne: number = iterCounter.next();\nconst iterCurrent: number = iterCounter.current();\nconst iterRange: Generator<number, void, void> = periodRange(1, 2);\nconst iterSum: number = sumPeriods(iterRange);\nconst iterSafe: number = safeIntegerSum(1200, 800);\nconst iterLimit: number = Number.MAX_SAFE_INTEGER;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds compile-only checks part 1 of 3 to src/type-checks.ts.",
+          "es": "Agrega la parte 1 de 3 de comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const iterSafeFlag: boolean = isSafeAmount(iterLimit);\n\n// @ts-expect-error safeIntegerSum accepts numbers only.\nconst iterBadCall = safeIntegerSum('1200', 800);\n// @ts-expect-error next returns a number.\nconst iterBadNext: string = iterCounter.next();\n// @ts-expect-error an iterable of numbers is required.\nconst iterBadSum: number = sumPeriods([1, '2']);\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds compile-only checks part 2 of 3 to src/type-checks.ts.",
+          "es": "Agrega la parte 2 de 3 de comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "export const iterationChecks = [iterCounter, iterNextOne, iterCurrent, iterRange, iterSum,\n  iterSafe, iterLimit, iterSafeFlag, iterBadCall, iterBadNext, iterBadSum];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds compile-only checks part 3 of 3 to src/type-checks.ts.",
+          "es": "Agrega la parte 3 de 3 de comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  isSafeAmount,\n  makePeriodCounter,\n  periodRange,\n  safeIntegerSum,\n  sumPeriods,\n} from '../dist/iteration.js';\n\ntest('a closure keeps count between calls', () => {\n  const counter = makePeriodCounter(10);\n  assert.equal(counter.next(), 11);\n  assert.equal(counter.current(), 11);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 1 of 6 to test/iteration.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 1 de 6 a test/iteration.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('two counters keep separate state', () => {\n  const first = makePeriodCounter();\n  const second = makePeriodCounter(5);\n  assert.equal(first.next(), 1);\n  assert.equal(second.next(), 6);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 2 of 6 to test/iteration.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 2 de 6 a test/iteration.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('the generator follows the iterator protocol', () => {\n  const range = periodRange(1, 2);\n  assert.deepEqual(range.next(), { value: 1, done: false });\n  assert.equal(range.next().value, 2);\n  assert.equal(range.next().done, true);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 3 of 6 to test/iteration.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 3 de 6 a test/iteration.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('sumPeriods consumes an iterable of periods', () => {\n  assert.equal(sumPeriods(periodRange(1, 3)), 6);\n  assert.equal(sumPeriods([10, 20, 30]), 60);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 4 of 6 to test/iteration.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 4 de 6 a test/iteration.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('safe amount checks reject unsafe integers', () => {\n  assert.equal(isSafeAmount(Number.MAX_SAFE_INTEGER), true);\n  assert.equal(isSafeAmount(Number.MAX_SAFE_INTEGER + 1), false);\n  assert.equal(isSafeAmount(-1), false);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 5 of 6 to test/iteration.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 5 de 6 a test/iteration.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('unsafe addition throws before precision is lost', () => {\n  assert.equal(safeIntegerSum(1200, 800), 2000);\n  assert.throws(() => safeIntegerSum(Number.MAX_SAFE_INTEGER, 1), RangeError);\n  assert.equal(Number.MAX_SAFE_INTEGER + 1, Number.MAX_SAFE_INTEGER + 2);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 6 of 6 to test/iteration.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 6 de 6 a test/iteration.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks all TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba todos los archivos TypeScript y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes the emitted JavaScript files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe los archivos JavaScript emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/equality.test.js test/iteration.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: 6 earlier and 6 new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: 6 anteriores y 6 nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The 3 code steps at the start make src/iteration.ts. The import step and the 3 check steps extend src/type-checks.ts. The JavaScript steps build test/iteration.test.js with six tests; the first includes the imports. The iteration names avoid a clash with earlier lessons.",
+        "es": "Los 3 pasos de código del inicio forman src/iteration.ts. El paso de importación y los 3 pasos de comprobación amplían src/type-checks.ts. Los pasos de JavaScript construyen test/iteration.test.js con seis pruebas; el primero incluye las importaciones. Los nombres iteration evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2345 for a string argument to safeIntegerSum, TS2322 for assigning next() to a string, and TS2345 for an array containing a string passed to sumPeriods. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2345 por un argumento de texto en safeIntegerSum, TS2322 por asignar next() a un string y TS2345 por un arreglo con una cadena pasado a sumPeriods. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/iteration.js. Run npx tsc after each source change, or the test checks an old build. The six tests check closures, iteration and safe integer samples, not every input.",
+        "es": "La prueba importa dist/iteration.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras de clausuras, iteración y enteros seguros, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The period numbers, amounts and messages are fictional. The emitted JavaScript contains values and protocol operations only; the tests check runtime behavior, not type-level guarantees.",
+        "es": "Los números de periodo, importes y mensajes son ficticios. El JavaScript emitido contiene solo valores y operaciones de protocolo; las pruebas comprueban el comportamiento en tiempo de ejecución, no garantías de tipo."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M05.L2.P1",
+      "question": {
+        "en": "Why do two calls to `makePeriodCounter()` return independent counters even though each counter uses one shared variable between `next` and `current`?",
+        "es": "¿Por qué dos llamadas a `makePeriodCounter()` devuelven contadores independientes aunque cada contador use una variable compartida entre `next` y `current`?"
+      },
+      "answer": {
+        "en": "Each call creates a new function invocation and a new lexical environment with its own `count` binding. The returned `next` and `current` functions from one call close over the same binding, while functions from another call close over a different binding.",
+        "es": "Cada llamada crea una nueva invocación de función y un nuevo entorno léxico con su propia ligadura `count`. Las funciones `next` y `current` devueltas por una llamada capturan la misma ligadura, mientras que las funciones de otra llamada capturan una ligadura distinta."
+      }
+    },
+    {
+      "id": "M05.L2.P2",
+      "question": {
+        "en": "Write the first two `next()` results and the final `done` value for `periodRange(3, 2)`.",
+        "es": "Escribe los dos primeros resultados de `next()` y el valor final de `done` para `periodRange(3, 2)`."
+      },
+      "answer": {
+        "en": "The generator yields `3` with `done: false`, then `4` with `done: false`; the next call returns `done: true` with `value: undefined`. The generator stops after two values because the loop runs twice.",
+        "es": "El generador emite `3` con `done: false`, luego `4` con `done: false`; la siguiente llamada devuelve `done: true` con `value: undefined`. El generador se detiene después de dos valores porque el bucle se ejecuta dos veces."
+      }
+    },
+    {
+      "id": "M05.L2.P3",
+      "question": {
+        "en": "Why does `safeIntegerSum(Number.MAX_SAFE_INTEGER, 1)` throw even though the function receives two numbers?",
+        "es": "¿Por qué `safeIntegerSum(Number.MAX_SAFE_INTEGER, 1)` lanza un error aunque la función recibe dos números?"
+      },
+      "answer": {
+        "en": "Both arguments are numbers, but their sum is `9007199254740992`, which is above `Number.MAX_SAFE_INTEGER` and not a safe integer. `safeIntegerSum` checks the operands and the result with `isSafeAmount` and throws `RangeError` rather than return an imprecise total. The type `number` does not distinguish safe from unsafe integers.",
+        "es": "Ambos argumentos son números, pero su suma es `9007199254740992`, que está por encima de `Number.MAX_SAFE_INTEGER` y no es un entero seguro. `safeIntegerSum` comprueba los operandos y el resultado con `isSafeAmount` y lanza `RangeError` en vez de devolver un total impreciso. El tipo `number` no distingue enteros seguros de no seguros."
+      }
+    }
+  ]
+}

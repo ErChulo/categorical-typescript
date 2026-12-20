@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 5,
+  "id": "M23.L1",
+  "moduleId": "M23",
+  "title": {
+    "en": "Functors and the functor laws",
+    "es": "Funtores y las leyes de funtor"
+  },
+  "concepts": [
+    "C-FUNCTORS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional annual pension calculation needed for optional and repeated amounts"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M22; prerequisites.lessons: M22.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 defines a functor, type constructor, lifting and the two functor laws"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain F, A, B, f, F(f), map, Maybe and listMap"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain generic map signatures and discriminated unions; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps expect TS2322 once and TS2740 once; practice M23.L1.P2 asks for an invalid assignment and sections.2 gives a law counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that types do not prove the laws, callbacks must be pure, tests use samples, and records are fictional"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M23.L1.P1 to M23.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and six passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 22.2; sections.3 adds lesson 23.2 and lesson 24"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (three records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M22"
+    ],
+    "lessons": [
+      "M22.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "union-types",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-FUNCTORS-M23",
+        "locator": "7.1 Functors in Programming",
+        "supportedClaim": "A functor maps types to types and functions to functions; fmap lifts a function over a type constructor, and Maybe is a type constructor that needs a type argument to become a type."
+      },
+      {
+        "sourceId": "SRC-CTFP-FUNCTOR-LAWS-M23",
+        "locator": "7.1.2 Equational Reasoning",
+        "supportedClaim": "A functor must preserve identity and composition: fmap id = id and fmap (g . f) = fmap g . fmap f."
+      },
+      {
+        "sourceId": "SRC-CTFP-FUNCTOR-CONTAINERS-M23",
+        "locator": "7.2 Functors as Containers",
+        "supportedClaim": "A functor object may contain values of its type parameter or a recipe for them; the laws require that manipulations compose correctly and that mapping identity changes nothing."
+      }
+    ],
+    "adaptationDescription": "The type-constructor, fmap and law explanations are adapted from sections 7.1 and 7.1.2 of Category Theory for Programmers. The container intuition is adapted from section 7.2. Haskell syntax in the source is translated to TypeScript. Maybe<A>, maybeMap, listMap, the fictional amounts, labels and six tests are written for this course. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Describe a functor as a mapping of types and functions, with identity and composition laws.",
+      "es": "Describir un funtor como un mapeo de tipos y funciones, con leyes de identidad y composición."
+    },
+    {
+      "en": "Implement map for a Maybe union and for arrays with TypeScript generics.",
+      "es": "Implementar map para una unión Maybe y para arreglos con genéricos de TypeScript."
+    },
+    {
+      "en": "Distinguish what the compiler proves from the finite sample checks of the functor laws.",
+      "es": "Distinguir lo que demuestra el compilador de las comprobaciones finitas de las leyes de funtor."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Mapping a pension calculation over many shapes",
+        "es": "Mapear un cálculo de pensión sobre varias formas"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension calculator turns a monthly amount into an annual amount by multiplying by 12. Another calculation formats an amount as text. The same transformation is useful for one optional amount, for no amount, and for a list of amounts. Rewriting the calculation for each container would duplicate code. Lesson 22.2 folded lists with a monoid; this lesson maps a function over a container and keeps its shape.",
+          "es": "Una calculadora de pensión ficticia convierte un importe mensual en un importe anual al multiplicar por 12. Otro cálculo formatea un importe como texto. La misma transformación sirve para un importe opcional, para ningún importe y para una lista de importes. Reescribir el cálculo para cada contenedor duplicaría código. La lección 22.2 plegaba listas con un monoide; esta lección mapea una función sobre un contenedor y conserva su forma."
+        },
+        {
+          "en": "Use a small course type `Maybe<A>` with two alternatives: `{ kind: 'none' }` and `{ kind: 'some', value: A }`. It models an amount that is absent or present. `Maybe` is not a type by itself; `Maybe<number>` and `Maybe<string>` are types. Arrays are another container: `readonly number[]` holds zero or more amounts. The fictional amounts are 1200 and 300; formatting one amount produces a synthetic text label.",
+          "es": "Usa un tipo pequeño del curso `Maybe<A>` con dos alternativas: `{ kind: 'none' }` y `{ kind: 'some', value: A }`. Modela un importe ausente o presente. `Maybe` no es un tipo por sí solo; `Maybe<number>` y `Maybe<string>` son tipos. Los arreglos son otro contenedor: `readonly number[]` contiene cero o más importes. Los importes ficticios son 1200 y 300; formatear un importe produce una etiqueta de texto sintética."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Functor structure and laws",
+        "es": "Estructura de funtor y leyes"
+      },
+      "paragraphs": [
+        {
+          "en": "A functor maps types to types and functions to functions. For a type constructor `F`, each function `f: A → B` must have a lifted function `F(f): F(A) → F(B)`. The symbols mean: `A` and `B` are types, `f` is a function from `A` to `B`, `F(A)` is the type built by applying `F` to `A`, and `F(f)` is the lifted function. `Maybe` and arrays are type constructors; `maybeMap` and `listMap` are their lifting functions. TypeScript has no built-in functor type class for arbitrary type constructors, so this course writes each map and tests it.",
+          "es": "Un funtor mapea tipos a tipos y funciones a funciones. Para un constructor de tipos `F`, cada función `f: A → B` debe tener una función elevada `F(f): F(A) → F(B)`. Los símbolos significan: `A` y `B` son tipos, `f` es una función de `A` a `B`, `F(A)` es el tipo construido al aplicar `F` a `A` y `F(f)` es la función elevada. `Maybe` y los arreglos son constructores de tipos; `maybeMap` y `listMap` son sus funciones de elevación. TypeScript no tiene una clase de tipo funtor incorporada para constructores arbitrarios, así que este curso escribe cada map y lo prueba."
+        },
+        {
+          "en": "A functor must obey two laws. Identity preservation: `map(id) = id`, so mapping the identity function leaves every `F(A)` value unchanged. Composition preservation: `map(g ∘ f) = map(g) ∘ map(f)` for `f: A → B` and `g: B → C`, where `(g ∘ f)(x) = g(f(x))`. In this lab, `maybeMap` leaves `none` as `none` and applies the function inside `some`; `listMap` applies the function to each element and keeps the list length and order.",
+          "es": "Un funtor debe cumplir dos leyes. Conservación de la identidad: `map(id) = id`, así que mapear la función identidad deja sin cambio todo valor de `F(A)`. Conservación de la composición: `map(g ∘ f) = map(g) ∘ map(f)` para `f: A → B` y `g: B → C`, donde `(g ∘ f)(x) = g(f(x))`. En este laboratorio, `maybeMap` deja `none` como `none` y aplica la función dentro de `some`; `listMap` aplica la función a cada elemento y conserva la longitud y el orden de la lista."
+        },
+        {
+          "en": "The container view from section 7.2 helps intuition: a functor object may contain values of its type parameter, or a recipe for producing them. The laws require that manipulating those values composes correctly and that mapping identity changes nothing. The view is not a claim that every container is a functor. A custom `Box<A>` with a map that drops or reorders values would fail a law; tests can reveal such a failure, while the type checker accepts the signature.",
+          "es": "La visión de contenedor de la sección 7.2 ayuda a la intuición: un objeto funtor puede contener valores de su parámetro de tipo, o una receta para producirlos. Las leyes exigen que manipular esos valores se componga correctamente y que mapear la identidad no cambie nada. La visión no afirma que todo contenedor sea un funtor. Un `Box<A>` propio con un map que descarta o reordena valores fallaría una ley; las pruebas pueden revelar ese fallo, mientras el compilador acepta la firma."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Implementing map in TypeScript",
+        "es": "Implementar map en TypeScript"
+      },
+      "paragraphs": [
+        {
+          "en": "`maybeMap` has type `<A, B>(f: (value: A) => B) => (source: Maybe<A>) => Maybe<B>`. The first call receives the function, the second receives the container. `maybeMap((amount: number) => amount * 12)({ kind: 'some', value: 1200 })` returns `{ kind: 'some', value: 14400 }`. On `{ kind: 'none' }` it returns `{ kind: 'none' }` without calling the function. `listMap` has the parallel type for `readonly A[]` and returns a new array.",
+          "es": "`maybeMap` tiene el tipo `<A, B>(f: (value: A) => B) => (source: Maybe<A>) => Maybe<B>`. La primera llamada recibe la función y la segunda recibe el contenedor. `maybeMap((amount: number) => amount * 12)({ kind: 'some', value: 1200 })` devuelve `{ kind: 'some', value: 14400 }`. Sobre `{ kind: 'none' }` devuelve `{ kind: 'none' }` sin llamar a la función. `listMap` tiene el tipo paralelo para `readonly A[]` y devuelve un arreglo nuevo."
+        },
+        {
+          "en": "The compile-only checks test valid and invalid types. Mapping a number to text gives `Maybe<string>`, so assigning it to `Maybe<number>` fails with TS2322. A `Maybe<number>` is not a plain array, so assigning it to `readonly number[]` fails with TS2740 because array members are missing. `const functorAnnual = maybeMap((value: number) => value * 12)(functorSome)` has type `Maybe<number>`. The `// @ts-expect-error` directives make `tsc` fail if either error disappears.",
+          "es": "Las comprobaciones de solo compilación prueban tipos válidos e inválidos. Mapear un número a texto da `Maybe<string>`, así que asignarlo a `Maybe<number>` falla con TS2322. Un `Maybe<number>` no es un arreglo simple, así que asignarlo a `readonly number[]` falla con TS2740 porque faltan miembros de arreglo. `const functorAnnual = maybeMap((value: number) => value * 12)(functorSome)` tiene tipo `Maybe<number>`. Las directivas `// @ts-expect-error` hacen que `tsc` falle si desaparece alguno de los errores."
+        },
+        {
+          "en": "A counterexample for the laws is a map that doubles the first element only for some inputs, or one that turns `none` into `some` with a default. Such a map can have the right type and still fail composition or identity. Another limit is purity: the source notes that equational reasoning does not work for functions with side effects. In this lab the callbacks are pure; if a callback mutates shared state, the laws are not guaranteed.",
+          "es": "Un contraejemplo para las leyes es un map que duplica solo el primer elemento para algunas entradas, o uno que convierte `none` en `some` con un valor por defecto. Ese map puede tener el tipo correcto y aun así fallar la composición o la identidad. Otro límite es la pureza: la fuente señala que el razonamiento ecuacional no funciona con funciones con efectos secundarios. En este laboratorio las funciones de retorno son puras; si una función de retorno modifica estado compartido, las leyes no están garantizadas."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler and tests establish",
+        "es": "Lo que el compilador y las pruebas establecen"
+      },
+      "paragraphs": [
+        {
+          "en": "TypeScript 7.0.2 checks the generic signatures and rejects the two invalid lines. It does not prove the functor laws for all functions and values, and it cannot check that a callback is pure. The six tests check identity and composition on finite samples for `Maybe` and arrays, including the absent branch. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2 and Node.js 24.22.1.",
+          "es": "TypeScript 7.0.2 comprueba las firmas genéricas y rechaza las dos líneas inválidas. No demuestra las leyes de funtor para todas las funciones y valores, y no puede comprobar que una función de retorno sea pura. Las seis pruebas comprueban identidad y composición con muestras finitas para `Maybe` y arreglos, incluida la rama ausente. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2 y Node.js 24.22.1."
+        },
+        {
+          "en": "The amounts and sample values are fictional and synthetic, and the annual multiplier of 12 is a course rule, not pension law. The type and the functor laws check structure, not whether an amount is positive or a plan is valid. A functor can preserve shape while applying a wrong business rule.",
+          "es": "Los importes y valores de muestra son ficticios y sintéticos, y el multiplicador anual de 12 es una regla del curso, no derecho de pensiones. El tipo y las leyes de funtor comprueban estructura, no si un importe es positivo o si un plan es válido. Un funtor puede conservar la forma mientras aplica una regla de negocio incorrecta."
+        },
+        {
+          "en": "Lesson 23.2 extends mapping to two parameters with bifunctors and shows contravariant positions. Lesson 24 studies natural transformations, which compare two functors at every type. The decision is: use `map` when you want to transform the contents of a container without changing its shape, keep callbacks pure, and test both laws on samples.",
+          "es": "La lección 23.2 extiende el mapeo a dos parámetros con bifuntores y muestra posiciones contravariantes. La lección 24 estudia transformaciones naturales, que comparan dos funtores en cada tipo. La decisión es: usa `map` cuando quieras transformar el contenido de un contenedor sin cambiar su forma, mantén puras las funciones de retorno y prueba ambas leyes con muestras."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 22.2. Add src/functors.ts, add an import and compile-only checks to src/type-checks.ts, and add test/functors.test.js. Check the types, compile and run six tests. The amounts and labels are fictional.",
+      "es": "Abre pension-lab de la lección 22.2. Agrega src/functors.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/functors.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los importes y las etiquetas son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 22.2.",
+          "es": "Entra en el proyecto de la lección 22.2."
+        }
+      },
+      {
+        "text": "export type Maybe<A> =\n  | { readonly kind: 'none' }\n  | { readonly kind: 'some'; readonly value: A };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/functors.ts. Maybe is a small course container with an absent or present value.",
+          "es": "Guarda esto como el inicio de src/functors.ts. Maybe es un contenedor pequeño del curso con un valor ausente o presente."
+        }
+      },
+      {
+        "text": "\nexport const maybeMap =\n  <A, B>(f: (value: A) => B) =>\n  (source: Maybe<A>): Maybe<B> =>\n    source.kind === 'none'\n      ? { kind: 'none' }\n      : { kind: 'some', value: f(source.value) };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append maybeMap. It leaves none unchanged and applies f inside some.",
+          "es": "Agrega maybeMap. Deja none sin cambio y aplica f dentro de some."
+        }
+      },
+      {
+        "text": "\nexport const listMap =\n  <A, B>(f: (value: A) => B) =>\n  (source: readonly A[]): readonly B[] =>\n    source.map((value) => f(value));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append listMap. It applies f to each element and returns a new array.",
+          "es": "Agrega listMap. Aplica f a cada elemento y devuelve un arreglo nuevo."
+        }
+      },
+      {
+        "text": "import { listMap, maybeMap, type Maybe } from './functors.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst functorSome: Maybe<number> = { kind: 'some', value: 1200 };\nconst functorNone: Maybe<number> = { kind: 'none' };\nconst functorAnnual = maybeMap((value: number) => value * 12)(functorSome);\nconst functorAbsent = maybeMap((value: number) => value * 12)(functorNone);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid Maybe values and the annual map on a present and an absent value.",
+          "es": "Agrega valores válidos de Maybe y el mapeo anual sobre un valor presente y uno ausente."
+        }
+      },
+      {
+        "text": "\nconst functorLabels = listMap((value: number) => `${value}`)([1200, 300]);\nconst functorIdentity = maybeMap((value: number) => value)(functorSome);\n\n// @ts-expect-error a Maybe<string> is not a Maybe<number>.\nconst functorBadSome: Maybe<number> = maybeMap((value: number) => `${value}`)(functorSome);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a list map, an identity map and one expected error: mapping numbers to text gives Maybe<string>.",
+          "es": "Agrega un mapeo de lista, un mapeo de identidad y un error esperado: mapear números a texto da Maybe<string>."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error a Maybe<number> is not an array of numbers.\nconst functorBadList: readonly number[] = functorSome;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a second expected error: Maybe<number> cannot be assigned to readonly number[].",
+          "es": "Agrega un segundo error esperado: Maybe<number> no se puede asignar a readonly number[]."
+        }
+      },
+      {
+        "text": "\nexport const functorChecks = [\n  functorSome,\n  functorNone,\n  functorAnnual,\n  functorLabels,\n  functorIdentity,\n  functorAbsent,\n  functorBadSome,\n  functorBadList,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. It uses every check value, including the two expected errors.",
+          "es": "Agrega la exportación. Usa cada valor de comprobación, incluidos los dos errores esperados."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { listMap, maybeMap } from '../dist/functors.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/functors.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/functors.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('maybeMap maps a present fictional amount', () => {\n  assert.deepEqual(maybeMap((value) => value * 12)({ kind: 'some', value: 1200 }), {\n    kind: 'some',\n    value: 14400,\n  });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks the annual multiplication inside some.",
+          "es": "Agrega la prueba 1. Comprueba la multiplicación anual dentro de some."
+        }
+      },
+      {
+        "text": "\ntest('maybeMap keeps an absent value absent', () => {\n  assert.deepEqual(maybeMap((value) => value * 12)({ kind: 'none' }), { kind: 'none' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks that none stays none.",
+          "es": "Agrega la prueba 2. Comprueba que none sigue siendo none."
+        }
+      },
+      {
+        "text": "\ntest('maybeMap satisfies the identity law on samples', () => {\n  const some = { kind: 'some', value: 1200 };\n  assert.deepEqual(maybeMap((value) => value)(some), some);\n  assert.deepEqual(maybeMap((value) => value)({ kind: 'none' }), { kind: 'none' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks the identity law on present and absent samples.",
+          "es": "Agrega la prueba 3. Comprueba la ley de identidad en muestras presentes y ausentes."
+        }
+      },
+      {
+        "text": "\ntest('maybeMap satisfies the composition law on a sample', () => {\n  const f = (value) => value + 100;\n  const g = (value) => value * 12;\n  const some = { kind: 'some', value: 1200 };\n  assert.deepEqual(maybeMap((value) => g(f(value)))(some), maybeMap(g)(maybeMap(f)(some)));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It compares mapping the composed function with composing the two maps.",
+          "es": "Agrega la prueba 4. Compara mapear la función compuesta con componer los dos mapeos."
+        }
+      },
+      {
+        "text": "\ntest('listMap satisfies the identity law on samples', () => {\n  const values = [1200, 300];\n  assert.deepEqual(listMap((value) => value)(values), values);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks the identity law on a two-element sample.",
+          "es": "Agrega la prueba 5. Comprueba la ley de identidad en una muestra de dos elementos."
+        }
+      },
+      {
+        "text": "\ntest('listMap satisfies the composition law and preserves order', () => {\n  const f = (value) => value + 100;\n  const g = (value) => value * 12;\n  const values = [1200, 300];\n  assert.deepEqual(listMap((value) => g(f(value)))(values), listMap(g)(listMap(f)(values)));\n  assert.deepEqual(listMap(g)(values), [14400, 3600]);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks composition and keeps the original element order.",
+          "es": "Agrega la prueba 6. Comprueba la composición y conserva el orden original de los elementos."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes nothing. Both // @ts-expect-error lines are expected errors; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y no escribe nada. Ambas líneas // @ts-expect-error son errores esperados; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/functors.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/functors.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/functors.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The three code steps after cd make src/functors.ts. The import step, the three check steps and the export step extend src/type-checks.ts. The import step and the six test steps make test/functors.test.js. The functor names avoid a clash with earlier lessons.",
+        "es": "Los tres pasos de código después de cd forman src/functors.ts. El paso de importación, los tres pasos de comprobación y el paso de exportación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/functors.test.js. Los nombres functor evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2322 for storing a Maybe<string> in a Maybe<number>, and TS2740 for assigning a Maybe<number> to an array. tsc fails if either error disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por guardar un Maybe<string> en un Maybe<number>, y TS2740 por asignar un Maybe<number> a un arreglo. tsc falla si desaparece alguno de los errores."
+      },
+      {
+        "en": "The test imports dist/functors.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/functors.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the two marked lines give TS2322 once and TS2740 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las dos líneas marcadas dan TS2322 una vez y TS2740 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The amounts and sample values are fictional and synthetic. The emitted JavaScript contains functions and values only; the tests check runtime values, not the functor laws for every input.",
+        "es": "Los importes y valores de muestra son ficticios y sintéticos. El JavaScript emitido contiene solo funciones y valores; las pruebas comprueban valores en tiempo de ejecución, no las leyes de funtor para toda entrada."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M23.L1.P1",
+      "question": {
+        "en": "What two mappings make a functor, and what are the two functor laws?",
+        "es": "¿Qué dos mapeos forman un funtor y cuáles son las dos leyes de funtor?"
+      },
+      "answer": {
+        "en": "A functor maps types to types through a type constructor `F`, and maps each function `f: A → B` to a lifted function `F(f): F(A) → F(B)`. The laws are identity, `map(id) = id`, and composition, `map(g ∘ f) = map(g) ∘ map(f)`.",
+        "es": "Un funtor mapea tipos a tipos mediante un constructor de tipos `F`, y mapea cada función `f: A → B` a una función elevada `F(f): F(A) → F(B)`. Las leyes son identidad, `map(id) = id`, y composición, `map(g ∘ f) = map(g) ∘ map(f)`."
+      }
+    },
+    {
+      "id": "M23.L1.P2",
+      "question": {
+        "en": "Give an invalid assignment from the lesson and state which compiler code it gives.",
+        "es": "Da una asignación inválida de la lección y señala qué código del compilador produce."
+      },
+      "answer": {
+        "en": "`const functorBadSome: Maybe<number> = maybeMap((value: number) => `${value}`)(functorSome)` fails with TS2322 because the mapped value is `Maybe<string>`, not `Maybe<number>`. A `Maybe<number>` is also not assignable to `readonly number[]`, which gives TS2740 on the second invalid line.",
+        "es": "`const functorBadSome: Maybe<number> = maybeMap((value: number) => `${value}`)(functorSome)` falla con TS2322 porque el valor mapeado es `Maybe<string>`, no `Maybe<number>`. Un `Maybe<number>` tampoco se asigna a `readonly number[]`, lo que da TS2740 en la segunda línea inválida."
+      }
+    },
+    {
+      "id": "M23.L1.P3",
+      "question": {
+        "en": "Why does `maybeMap` leave `{ kind: 'none' }` unchanged, and what do the tests check?",
+        "es": "¿Por qué `maybeMap` deja `{ kind: 'none' }` sin cambio y qué comprueban las pruebas?"
+      },
+      "answer": {
+        "en": "There is no value inside `none` to pass to the function, so `maybeMap` returns `{ kind: 'none' }` and does not call the function. This preserves the container shape and supports the identity and composition laws. The tests check both laws on finite samples for `Maybe` and arrays; they do not prove the laws for all inputs.",
+        "es": "No hay un valor dentro de `none` para pasar a la función, así que `maybeMap` devuelve `{ kind: 'none' }` y no llama a la función. Esto conserva la forma del contenedor y respalda las leyes de identidad y composición. Las pruebas comprueban ambas leyes con muestras finitas para `Maybe` y arreglos; no demuestran las leyes para toda entrada."
+      }
+    }
+  ]
+}

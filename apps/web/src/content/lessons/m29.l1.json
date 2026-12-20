@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 5,
+  "id": "M29.L1",
+  "moduleId": "M29",
+  "title": {
+    "en": "F-algebras and catamorphisms",
+    "es": "F-álgebras y catamorfismos"
+  },
+  "concepts": [
+    "C-F-ALGEBRAS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional adjustment tree that needs one evaluator for several interpretations"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M28; prerequisites.lessons: M28.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 defines F-algebra, carrier, evaluation function, initial algebra and catamorphism"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain endofunctor shape, carrier, algebra, fixpoint and foldAdjustment"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain recursive type aliases, generic functions and switches; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps expect TS2322 twice and TS2339 once; practice M29.L1.P2 asks for an invalid algebra"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that types check signatures, tests check finite trees, termination is not proved and data are fictional"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M29.L1.P1 to M29.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and six passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lessons 22.2 and 28.1; sections.3 adds lesson 29.2"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (two records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M28"
+    ],
+    "lessons": [
+      "M28.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "union-types",
+      "literal-types",
+      "discriminated-unions"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-F-ALGEBRAS-M29",
+        "locator": "24 F-Algebras",
+        "supportedClaim": "An F-algebra is a triple of an endofunctor F, an object a and a morphism F a -> a; the object is the carrier and the morphism is the evaluation function or structure map."
+      },
+      {
+        "sourceId": "SRC-CTFP-CATAMORPHISMS-M29",
+        "locator": "24.4 Catamorphisms",
+        "supportedClaim": "For an initial algebra Fix f, there is a unique morphism to any other algebra over the same functor; the catamorphism cata alg = alg . fmap (cata alg) . unFix evaluates the whole recursive tree, and its recursion terminates for any finite tree."
+      }
+    ],
+    "adaptationDescription": "The triple definition of an F-algebra, the names carrier and evaluation function, and the idea that the functor builds expressions while the morphism evaluates them are adapted from section 24 F-Algebras. The initial algebra, the catamorphism equation and finite-tree termination are adapted from section 24.4 Catamorphisms. The FalgShape and FalgTree types, evaluateAdjustment, countAdjustmentNodes, foldAdjustment, the fictional amounts and six tests are written for this course as a TypeScript emulation of the pattern, not a literal Haskell Fix type. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define an F-algebra as an endofunctor, a carrier type and an evaluation morphism F a -> a.",
+      "es": "Definir una F-álgebra como un endofunctor, un tipo portador y un morfismo de evaluación F a -> a."
+    },
+    {
+      "en": "Separate recursion from evaluation with a catamorphism in TypeScript and use two algebras on the same fictional adjustment tree.",
+      "es": "Separar la recursión de la evaluación con un catamorfismo en TypeScript y usar dos álgebras en el mismo árbol ficticio de ajustes."
+    },
+    {
+      "en": "State what the compiler checks, why finite-tree termination matters and what the tests do not prove.",
+      "es": "Enunciar qué comprueba el compilador, por qué importa la terminación en árboles finitos y qué no demuestran las pruebas."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "One tree, several evaluators",
+        "es": "Un árbol, varios evaluadores"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension adjustment is a tree. A base node carries an amount, an add node combines two subtrees and a cap node limits the value of one subtree. A direct recursive function can evaluate the tree, but the recursion and the arithmetic become mixed in one function. A second question about the same tree, such as counting its nodes, needs another recursive function. This lesson separates the recursion from one-layer evaluation. It generalizes the fold from lesson 28.1 and recalls the monoid laws from lesson 22.2.",
+          "es": "Un ajuste ficticio de pensión es un árbol. Un nodo base lleva un importe, un nodo add combina dos subárboles y un nodo cap limita el valor de un subárbol. Una función recursiva directa puede evaluar el árbol, pero la recursión y la aritmética quedan mezcladas en una función. Una segunda pregunta sobre el mismo árbol, como contar sus nodos, necesita otra función recursiva. Esta lección separa la recursión de la evaluación de una capa. Generaliza el plegado de la lección 28.1 y recuerda las leyes de monoide de la lección 22.2."
+        },
+        {
+          "en": "The source builds an F-algebra from the same idea as a monoid: several operations with different arities become one function from a sum of products to a carrier. The functor `F` builds one layer of expressions; the algebra evaluates that layer. In the code, `FalgShape<A>` is the one-layer union: `base` ignores `A`, while `add` holds two `A` children and `cap` holds one `A` child plus a limit. `FalgTree` is `FalgBase | FalgAdd<FalgTree> | FalgCap<FalgTree>`, the recursive tree type.",
+          "es": "La fuente construye una F-álgebra con la misma idea que un monoide: varias operaciones con distinta aridad se convierten en una función desde una suma de productos hacia un tipo portador. El functor `F` construye una capa de expresiones; el álgebra evalúa esa capa. En el código, `FalgShape<A>` es la unión de una capa: `base` ignora `A`, mientras que `add` contiene dos hijos `A` y `cap` contiene un hijo `A` más un límite. `FalgTree` es `FalgBase | FalgAdd<FalgTree> | FalgCap<FalgTree>`, el tipo de árbol recursivo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Carrier, algebra and catamorphism",
+        "es": "Portador, álgebra y catamorfismo"
+      },
+      "paragraphs": [
+        {
+          "en": "An F-algebra is a triple: an endofunctor `F`, an object `a` called the carrier, and a morphism `F a -> a` called the evaluation function or structure map. In TypeScript the carrier is a type parameter `A` and the algebra has type `FalgAlgebra<A> = (shape: FalgShape<A>) => A`. The algebra never calls itself. It receives all child results already computed and returns one result for the current layer. `evaluateAdjustment` uses `number` as the carrier; `countAdjustmentNodes` also uses `number`, but counts nodes instead of amounts.",
+          "es": "Una F-álgebra es una terna: un endofunctor `F`, un objeto `a` llamado portador y un morfismo `F a -> a` llamado función de evaluación o mapa de estructura. En TypeScript el portador es un parámetro de tipo `A` y el álgebra tiene el tipo `FalgAlgebra<A> = (shape: FalgShape<A>) => A`. El álgebra no se llama a sí misma. Recibe todos los resultados de los hijos ya calculados y devuelve un resultado para la capa actual. `evaluateAdjustment` usa `number` como portador; `countAdjustmentNodes` también usa `number`, pero cuenta nodos en vez de importes."
+        },
+        {
+          "en": "The source calls the initial algebra `Fix f`. There is a unique morphism from that initial algebra to any other algebra over the same functor. That morphism is the catamorphism: the source writes `cata alg = alg . fmap (cata alg) . unFix`. In words, peel one layer, fold every child, then apply the non-recursive algebra to the current layer. The source says this recursion terminates for any finite tree created using the functor. `foldAdjustment` is the course's TypeScript emulation: its switch handles the three node kinds and calls the algebra on each reconstructed one-layer shape.",
+          "es": "La fuente llama `Fix f` al álgebra inicial. Hay un único morfismo desde ese álgebra inicial hacia cualquier otra álgebra sobre el mismo functor. Ese morfismo es el catamorfismo: la fuente escribe `cata alg = alg . fmap (cata alg) . unFix`. En palabras, quita una capa, pliega cada hijo y luego aplica el álgebra no recursiva a la capa actual. La fuente dice que esta recursión termina para cualquier árbol finito creado con el functor. `foldAdjustment` es la emulación en TypeScript del curso: su switch maneja los tres tipos de nodo y llama al álgebra con cada forma de una capa reconstruida."
+        },
+        {
+          "en": "`foldAdjustment<A>(node, algebra)` has two parameters: the recursive tree and one algebra. Its generic type parameter `A` is the carrier. The result is an `A`, not a tree. Because the algebra is a parameter, the same traversal of the same tree can produce a number, a string or a record. The type checker guarantees only that the algebra accepts `FalgShape<A>` and returns `A`; it does not know that the algebra implements the intended business rule.",
+          "es": "`foldAdjustment<A>(node, algebra)` tiene dos parámetros: el árbol recursivo y un álgebra. Su parámetro de tipo genérico `A` es el portador. El resultado es un `A`, no un árbol. Como el álgebra es un parámetro, el mismo recorrido del mismo árbol puede producir un número, un texto o un registro. El comprobador de tipos garantiza solo que el álgebra acepta `FalgShape<A>` y devuelve `A`; no sabe que el álgebra implementa la regla de negocio buscada."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Writing algebras and folds in TypeScript",
+        "es": "Escribir álgebras y plegados en TypeScript"
+      },
+      "paragraphs": [
+        {
+          "en": "`foldAdjustment({ kind: 'base', amount: 1200 }, evaluateAdjustment)` returns 1200. For an addition of base 1200 and base 300 it returns 1500. For a cap of that addition at 1000 it returns 1000. A cap inside an addition applies only to its subtree: adding a capped 1200 (limit 1000) and a base 300 returns 1300. The same nested tree gives 6 nodes with `countAdjustmentNodes`; another sample tree evaluates to 175 and counts 5 nodes.",
+          "es": "`foldAdjustment({ kind: 'base', amount: 1200 }, evaluateAdjustment)` devuelve 1200. Para una suma de base 1200 y base 300 devuelve 1500. Para un tope de esa suma en 1000 devuelve 1000. Un tope dentro de una suma se aplica solo a su subárbol: sumar un 1200 con tope (límite 1000) y una base 300 devuelve 1300. El mismo árbol anidado da 6 nodos con `countAdjustmentNodes`; otro árbol de muestra evalúa 175 y cuenta 5 nodos."
+        },
+        {
+          "en": "The compile-only block checks valid uses and three expected errors. A base node, an addition tree and a capped tree compile. Storing `foldAdjustment(falgBase, evaluateAdjustment)` in a `string` gives TS2322. A base node without `amount` gives TS2322. An algebra that reads `shape.amount` without narrowing gives TS2339 because `amount` exists only on the base alternative. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if a line stops being an error.",
+          "es": "El bloque de solo compilación comprueba usos válidos y tres errores esperados. Un nodo base, un árbol de suma y un árbol con tope compilan. Guardar `foldAdjustment(falgBase, evaluateAdjustment)` en un `string` da TS2322. Un nodo base sin `amount` da TS2322. Un álgebra que lee `shape.amount` sin estrechar da TS2339 porque `amount` existe solo en la alternativa base. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si una línea deja de ser un error."
+        },
+        {
+          "en": "A direct recursive function remains a reasonable choice for one small fixed tree. The F-algebra pattern pays off when the same shape needs several interpretations, when a library supplies a generic fold, or when you want to test one-layer logic without building a deep tree. In this lab the recursive switch inside `foldAdjustment` is still explicit; it is a teaching emulation of a catamorphism, not a general-purpose fixed-point library.",
+          "es": "Una función recursiva directa sigue siendo una elección razonable para un árbol pequeño y fijo. El patrón de F-álgebra compensa cuando la misma forma necesita varias interpretaciones, cuando una biblioteca ofrece un plegado genérico o cuando quieres probar la lógica de una capa sin construir un árbol profundo. En este laboratorio el switch recursivo dentro de `foldAdjustment` sigue siendo explícito; es una emulación didáctica de un catamorfismo, no una biblioteca general de puntos fijos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What F-algebras check and do not check",
+        "es": "Lo que las F-álgebras comprueban y no comprueban"
+      },
+      "paragraphs": [
+        {
+          "en": "TypeScript 7.0.2 with `strict` checks the declared types and rejects the three invalid lines above. It does not prove that an algebra is associative, that it matches a business rule, that a tree is finite, or that a runtime-created cyclic object terminates. The source's termination statement applies to finite trees created using the functor. The six tests run emitted JavaScript on finite samples. The browser page has no TypeScript compiler (OI-035), so the lab commands run on Node with TypeScript 7.0.2 and Node.js 24.22.1.",
+          "es": "TypeScript 7.0.2 con `strict` comprueba los tipos declarados y rechaza las tres líneas inválidas anteriores. No demuestra que un álgebra sea asociativa, que corresponda a una regla de negocio, que un árbol sea finito ni que un objeto cíclico creado en tiempo de ejecución termine. La afirmación de terminación de la fuente se aplica a árboles finitos creados con el functor. Las seis pruebas ejecutan JavaScript emitido con muestras finitas. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos del laboratorio se ejecutan en Node con TypeScript 7.0.2 y Node.js 24.22.1."
+        },
+        {
+          "en": "The member identifiers, amounts, limits and rules are fictional and synthetic. They are course examples, not pension law or real records. A cap of 1000 is a course rule, not a legal limit. An algebra can type-check and still use the wrong formula, and a cap can apply at the wrong level of the tree. Write separate tests for base, addition, cap and nesting before you trust a new interpretation.",
+          "es": "Los identificadores de afiliado, importes, límites y reglas son ficticios y sintéticos. Son ejemplos del curso, no derecho de pensiones ni registros reales. Un tope de 1000 es una regla del curso, no un límite legal. Un álgebra puede compilar y aun así usar la fórmula equivocada, y un tope puede aplicarse en el nivel equivocado del árbol. Escribe pruebas separadas para base, suma, tope y anidamiento antes de confiar en una nueva interpretación."
+        },
+        {
+          "en": "Lesson 29.2 reverses the arrow: an F-coalgebra goes from a seed `a` to a one-layer shape `F a`, so it generates a structure instead of consuming one. The anamorphism is the dual of the catamorphism. Lesson 30 studies adjunctions and the Yoneda lemma, which explain why universal constructions such as products and exponentials have unique maps. Use an algebra when you have a recursive value and need one result; use plain recursion when the shape is simple and used once.",
+          "es": "La lección 29.2 invierte la flecha: una F-coálgebra va de una semilla `a` a una forma de una capa `F a`, así que genera una estructura en vez de consumirla. El anamorfismo es el dual del catamorfismo. La lección 30 estudia adjunciones y el lema de Yoneda, que explican por qué construcciones universales como productos y exponenciales tienen mapas únicos. Usa un álgebra cuando tienes un valor recursivo y necesitas un resultado; usa recursión simple cuando la forma es sencilla y se usa una sola vez."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/falg.ts, add an import and compile-only checks to src/type-checks.ts, and add test/falg.test.js. Check the types, compile and run six tests. The adjustment amounts and limits are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/falg.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/falg.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los importes y límites de ajuste son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export interface FalgBase {\n  readonly kind: 'base';\n  readonly amount: number;\n}\n\nexport interface FalgAdd<A> {\n  readonly kind: 'add';\n  readonly left: A;\n  readonly right: A;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/falg.ts. FalgBase and FalgAdd describe two kinds of one-layer adjustment shape.",
+          "es": "Guarda esto como el inicio de src/falg.ts. FalgBase y FalgAdd describen dos tipos de forma de una capa de ajuste."
+        }
+      },
+      {
+        "text": "\nexport interface FalgCap<A> {\n  readonly kind: 'cap';\n  readonly value: A;\n  readonly limit: number;\n}\n\nexport type FalgShape<A> = FalgBase | FalgAdd<A> | FalgCap<A>;\nexport type FalgTree = FalgBase | FalgAdd<FalgTree> | FalgCap<FalgTree>;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append FalgCap, the one-layer union FalgShape and the recursive union FalgTree. The tree repeats the same shape at its children.",
+          "es": "Agrega FalgCap, la unión de una capa FalgShape y la unión recursiva FalgTree. El árbol repite la misma forma en sus hijos."
+        }
+      },
+      {
+        "text": "\nexport type FalgAlgebra<A> = (shape: FalgShape<A>) => A;\n\nexport const evaluateAdjustment: FalgAlgebra<number> = (shape) => {\n  switch (shape.kind) {\n    case 'base': return shape.amount;\n    case 'add': return shape.left + shape.right;\n    case 'cap': return Math.min(shape.value, shape.limit);\n  }\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append FalgAlgebra and evaluateAdjustment. The algebra receives one layer whose children already have the carrier type number.",
+          "es": "Agrega FalgAlgebra y evaluateAdjustment. El álgebra recibe una capa cuyos hijos ya tienen el tipo portador number."
+        }
+      },
+      {
+        "text": "\nexport const foldAdjustment = <A>(\n  node: FalgTree,\n  algebra: FalgAlgebra<A>,\n): A => {\n  switch (node.kind) {\n    case 'base': return algebra(node);\n    case 'add':\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the start of foldAdjustment. The catamorphism handles recursion and passes each one-layer shape to the algebra.",
+          "es": "Agrega el inicio de foldAdjustment. El catamorfismo maneja la recursión y pasa cada forma de una capa al álgebra."
+        }
+      },
+      {
+        "text": "      return algebra({\n        kind: 'add',\n        left: foldAdjustment(node.left, algebra),\n        right: foldAdjustment(node.right, algebra),\n      });\n    case 'cap':\n      return algebra({ kind: 'cap', value: foldAdjustment(node.value, algebra), limit: node.limit });\n  }\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the recursive branches. The add and cap children are folded first, then the algebra evaluates only the current layer.",
+          "es": "Agrega las ramas recursivas. Primero se pliegan los hijos de add y cap; luego el álgebra evalúa solo la capa actual."
+        }
+      },
+      {
+        "text": "\nexport const countAdjustmentNodes: FalgAlgebra<number> = (shape) => {\n  switch (shape.kind) {\n    case 'base': return 1;\n    case 'add': return 1 + shape.left + shape.right;\n    case 'cap': return 1 + shape.value;\n  }\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append countAdjustmentNodes, a second algebra for the same shape. It counts one layer plus the counts of its children.",
+          "es": "Agrega countAdjustmentNodes, un segundo álgebra para la misma forma. Cuenta una capa más las cuentas de sus hijos."
+        }
+      },
+      {
+        "text": "import {\n  countAdjustmentNodes,\n  evaluateAdjustment,\n  foldAdjustment,\n  type FalgTree,\n  type FalgAlgebra,\n} from './falg.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst falgBase: FalgTree = { kind: 'base', amount: 1200 };\nconst falgAdd: FalgTree = {\n  kind: 'add',\n  left: { kind: 'base', amount: 1200 },\n  right: { kind: 'base', amount: 300 },\n};\nconst falgCapped: FalgTree = { kind: 'cap', value: falgAdd, limit: 1000 };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append three valid adjustments: a base amount, an addition and a cap around the addition. All amounts are fictional.",
+          "es": "Agrega tres ajustes válidos: un importe base, una suma y un tope alrededor de la suma. Todos los importes son ficticios."
+        }
+      },
+      {
+        "text": "\nconst falgEvaluated: number = foldAdjustment(falgAdd, evaluateAdjustment);\nconst falgCapValue: number = foldAdjustment(falgCapped, evaluateAdjustment);\nconst falgNodes: number = foldAdjustment(falgCapped, countAdjustmentNodes);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid fold results: the addition evaluates to 1500, the capped tree to 1000 and the node count to 4.",
+          "es": "Agrega resultados válidos de plegado: la suma evalúa 1500, el árbol con tope evalúa 1000 y la cuenta de nodos es 4."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error evaluateAdjustment returns a number, not a string.\nconst falgBadResult: string = foldAdjustment(falgBase, evaluateAdjustment);\n\n// @ts-expect-error a base adjustment requires an amount.\nconst falgBadBase: FalgTree = { kind: 'base' };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a numeric result stored as a string and a base adjustment without its amount.",
+          "es": "Agrega dos errores esperados: un resultado numérico guardado como texto y un ajuste base sin su importe."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error shape.amount exists only on the base alternative.\nconst falgBadAlgebra: FalgAlgebra<string> = (shape) => shape.amount;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append one expected error: an algebra cannot read amount until it narrows the union to the base alternative.",
+          "es": "Agrega un error esperado: un álgebra no puede leer amount hasta estrechar la unión a la alternativa base."
+        }
+      },
+      {
+        "text": "\nexport const falgChecks = [\n  falgBase,\n  falgAdd,\n  falgCapped,\n  falgEvaluated,\n  falgCapValue,\n  falgNodes,\n  falgBadResult,\n  falgBadBase,\n  falgBadAlgebra,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. It uses every check value, including the three expected errors.",
+          "es": "Agrega la exportación. Usa cada valor de comprobación, incluidos los tres errores esperados."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { countAdjustmentNodes, evaluateAdjustment, foldAdjustment } from '../dist/falg.js';\n\nconst base = (amount) => ({ kind: 'base', amount });\nconst add = (left, right) => ({ kind: 'add', left, right });\nconst cap = (value, limit) => ({ kind: 'cap', value, limit });\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/falg.test.js. It imports the emitted file and defines three small tree helpers.",
+          "es": "Guarda esto como el inicio de test/falg.test.js. Importa el archivo emitido y define tres ayudantes pequeños para árboles."
+        }
+      },
+      {
+        "text": "\ntest('foldAdjustment evaluates a base amount', () => {\n  assert.equal(foldAdjustment(base(1200), evaluateAdjustment), 1200);\n});\ntest('foldAdjustment evaluates an addition tree', () => {\n  assert.equal(foldAdjustment(add(base(1200), base(300)), evaluateAdjustment), 1500);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 1 and 2. They check a base value and an addition of two fictional amounts.",
+          "es": "Agrega las pruebas 1 y 2. Comprueban un valor base y una suma de dos importes ficticios."
+        }
+      },
+      {
+        "text": "\ntest('foldAdjustment applies a cap at the root', () => {\n  assert.equal(foldAdjustment(cap(add(base(1200), base(300)), 1000), evaluateAdjustment), 1000);\n});\ntest('foldAdjustment counts nodes with another algebra', () => {\n  const tree = add(base(100), cap(add(base(50), base(25)), 60));\n  assert.equal(foldAdjustment(tree, countAdjustmentNodes), 6);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 3 and 4. They check a root cap and count the nodes of a nested tree with a different algebra.",
+          "es": "Agrega las pruebas 3 y 4. Comprueban un tope en la raíz y cuentan los nodos de un árbol anidado con otro álgebra."
+        }
+      },
+      {
+        "text": "\ntest('foldAdjustment caps its subtree', () => {\n  assert.equal(foldAdjustment(add(cap(base(1200), 1000), base(300)), evaluateAdjustment), 1300);\n});\ntest('one tree works with two algebras', () => {\n  const tree = add(add(base(100), base(50)), base(25));\n  assert.equal(foldAdjustment(tree, evaluateAdjustment), 175);\n  assert.equal(foldAdjustment(tree, countAdjustmentNodes), 5);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 5 and 6. They show that a cap applies only inside its subtree and that one tree works with two algebras.",
+          "es": "Agrega las pruebas 5 y 6. Muestran que un tope se aplica solo dentro de su subárbol y que un árbol funciona con dos álgebras."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/falg.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/falg.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/falg.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The six code steps after cd make src/falg.ts. The import step and the five check steps extend src/type-checks.ts. The import step and the three test steps make test/falg.test.js. The falg names avoid a clash with earlier lessons.",
+        "es": "Los seis pasos de código después de cd forman src/falg.ts. El paso de importación y los cinco pasos de comprobación amplían src/type-checks.ts. El paso de importación y los tres pasos de prueba forman test/falg.test.js. Los nombres falg evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2322 twice for the numeric result stored as a string and the base node without amount, and TS2339 for reading amount without narrowing. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 dos veces por el resultado numérico guardado como texto y el nodo base sin amount, y TS2339 por leer amount sin estrechar. tsc falla si desaparece alguno de estos errores."
+      },
+      {
+        "en": "The tests import dist/falg.js. Run npx tsc after each source change, or the tests check an old build. The six tests check finite samples, not every tree or every algebra.",
+        "es": "Las pruebas importan dist/falg.js. Ejecuta npx tsc después de cada cambio en el código, o las pruebas comprueban una compilación antigua. Las seis pruebas comprueban muestras finitas, no cada árbol ni cada álgebra."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the marked lines give TS2322 twice and TS2339 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las líneas marcadas dan TS2322 dos veces y TS2339 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, amounts, limits and rules are fictional and synthetic. The emitted JavaScript contains functions and values only; the tests check runtime results, not termination for cyclic runtime objects or general correctness of an algebra.",
+        "es": "Los identificadores de afiliado, importes, límites y reglas son ficticios y sintéticos. El JavaScript emitido contiene solo funciones y valores; las pruebas comprueban resultados en tiempo de ejecución, no la terminación de objetos cíclicos en tiempo de ejecución ni la corrección general de un álgebra."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M29.L1.P1",
+      "question": {
+        "en": "What are the three parts of an F-algebra, and what does the algebra function do?",
+        "es": "¿Cuáles son las tres partes de una F-álgebra y qué hace la función del álgebra?"
+      },
+      "answer": {
+        "en": "An F-algebra has an endofunctor F, a carrier object or type a, and a morphism F a -> a called the evaluation function or structure map. The algebra receives one layer whose child results already have type a and returns one result of type a for that layer. It does not perform the recursion itself.",
+        "es": "Una F-álgebra tiene un endofunctor F, un objeto o tipo portador a y un morfismo F a -> a llamado función de evaluación o mapa de estructura. El álgebra recibe una capa cuyos resultados de hijos ya tienen tipo a y devuelve un resultado de tipo a para esa capa. No realiza la recursión por sí misma."
+      }
+    },
+    {
+      "id": "M29.L1.P2",
+      "question": {
+        "en": "Why does an algebra that reads `shape.amount` without a switch fail to compile, and how do you fix it?",
+        "es": "¿Por qué un álgebra que lee `shape.amount` sin un switch no compila y cómo se corrige?"
+      },
+      "answer": {
+        "en": "The parameter has type `FalgShape<A>`, a union of base, add and cap shapes. Only the base shape declares `amount`, so reading it directly gives TS2339. Narrow on `shape.kind` with a switch or an if check, then read `shape.amount` only in the base branch. The add branch reads `shape.left` and `shape.right`; the cap branch reads `shape.value` and `shape.limit`.",
+        "es": "El parámetro tiene tipo `FalgShape<A>`, una unión de las formas base, add y cap. Solo la forma base declara `amount`, así que leerlo directamente da TS2339. Estrecha según `shape.kind` con un switch o un if y luego lee `shape.amount` solo en la rama base. La rama add lee `shape.left` y `shape.right`; la rama cap lee `shape.value` y `shape.limit`."
+      }
+    },
+    {
+      "id": "M29.L1.P3",
+      "question": {
+        "en": "Explain how `foldAdjustment` separates recursion from evaluation, and state what it does not prove.",
+        "es": "Explica cómo `foldAdjustment` separa la recursión de la evaluación y enuncia qué no demuestra."
+      },
+      "answer": {
+        "en": "`foldAdjustment` owns the recursion: it folds each child to type A and passes a one-layer `FalgShape<A>` shape to the algebra. The algebra owns only the arithmetic for base, add or cap. The compiler checks that the algebra accepts the shape and returns A, but it does not prove that the formula is the right pension rule, that a cap is at the right level, or that a cyclic runtime object terminates. The six tests check finite samples.",
+        "es": "`foldAdjustment` es dueño de la recursión: pliega cada hijo al tipo A y pasa una forma de una capa `FalgShape<A>` al álgebra. El álgebra solo es dueña de la aritmética de base, add o cap. El compilador comprueba que el álgebra acepta la forma y devuelve A, pero no demuestra que la fórmula sea la regla de pensión correcta, que un tope esté en el nivel correcto ni que un objeto cíclico en tiempo de ejecución termine. Las seis pruebas comprueban muestras finitas."
+      }
+    }
+  ]
+}

@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 5,
+  "id": "M24.L1",
+  "moduleId": "M24",
+  "title": {
+    "en": "Natural transformations",
+    "es": "Transformaciones naturales"
+  },
+  "concepts": [
+    "C-NATURAL-TRANSFORMATIONS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension credit that moves between two containers"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M23; prerequisites.lessons: M23.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 defines natural transformation; sections.1 defines component and naturality equation; sections.2 applies them in TypeScript"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain functor, component, natural transformation, naturality, mapEnvelope, mapBatch and toBatch"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain the generic syntax; example.steps explain the imports, checks and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 twice; practice M24.L1.P2 and P3 ask for a valid case and the limit of the signature"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that tsc checks types and directives, tests use samples, runtime code can inspect values and business rules are not checked"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M24.L1.P1 to M24.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 23; sections.3 adds lesson 24.2, lesson 25 and lesson 26"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (2 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M23"
+    ],
+    "lessons": [
+      "M23.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-NATURAL-TRANSFORMATIONS-M24",
+        "locator": "10 Natural Transformations",
+        "supportedClaim": "A natural transformation compares two functors by choosing, for every object, a morphism from the first functor image to the second, and the choice must satisfy the naturality condition for every morphism."
+      },
+      {
+        "sourceId": "SRC-CTFP-POLYMORPHIC-M24",
+        "locator": "10.1 Polymorphic Functions",
+        "supportedClaim": "In the source parametric setting, a natural transformation is a polymorphic function defined for all types a, with a component alpha_a from F a to G a; parametric polymorphism makes the naturality condition hold automatically."
+      }
+    ],
+    "adaptationDescription": "The definition of a natural transformation, its components and the naturality condition are adapted from chapter 10 of Category Theory for Programmers. The Envelope, Batch, PensionCredit, envelopeOf, mapEnvelope, mapBatch, toBatch, creditLabel, the values and the six tests are fictional and written for this course. TypeScript generics are the course encoding of a polymorphic transformation; the tests check samples, not all inputs. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define a natural transformation between two functors and identify its component at each type.",
+      "es": "Definir una transformación natural entre dos funtores e identificar su componente en cada tipo."
+    },
+    {
+      "en": "State the naturality equation and check it for a generic pension container transformation.",
+      "es": "Enunciar la ecuación de naturalidad y comprobarla para una transformación genérica de contenedores de pensión."
+    },
+    {
+      "en": "Explain what parametric polymorphism guarantees and what sample tests do not prove.",
+      "es": "Explicar qué garantiza el polimorfismo paramétrico y qué no demuestran las pruebas de muestra."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Comparing two containers",
+        "es": "Comparar dos contenedores"
+      },
+      "paragraphs": [
+        {
+          "en": "Lesson 23 showed that a functor maps values inside a container while preserving structure. A fictional pension ledger now delivers a credit in an `Envelope<A>`: one value `A` plus a `source` label. The reporting step expects a `Batch<A>`: a list of values. The conversion must work for every credit type without a new function for each type. A natural transformation is a mapping between two functors that does exactly this: it moves values from one container to another in a uniform way.",
+          "es": "La lección 23 mostró que un funtor mapea valores dentro de un contenedor y conserva la estructura. Un libro de pensiones ficticio entrega ahora un crédito en un `Envelope<A>`: un valor `A` más una etiqueta `source`. El paso de informe espera un `Batch<A>`: una lista de valores. La conversión debe funcionar para todo tipo de crédito sin una función nueva por tipo. Una transformación natural es una aplicación entre dos funtores que hace exactamente esto: traslada valores de un contenedor a otro de forma uniforme."
+        },
+        {
+          "en": "Write `F` and `G` for the two functors. In the example, `F` is `Envelope` and `G` is `Batch`. `F a` is the type that `F` produces from a type `a`: here `Envelope<A>`. `G a` is `Batch<A>`. A natural transformation alpha (`α`) between `F` and `G` picks, for each type `a`, one function from `F a` to `G a`. In TypeScript, `toBatch: <A>(envelope: Envelope<A>) => Batch<A>` is a candidate transformation. It works on a member id, a number or a `PensionCredit` without inspecting the payload.",
+          "es": "Escribe `F` y `G` para los dos funtores. En el ejemplo, `F` es `Envelope` y `G` es `Batch`. `F a` es el tipo que `F` produce a partir de un tipo `a`: aquí `Envelope<A>`. `G a` es `Batch<A>`. Una transformación natural alpha (`α`) entre `F` y `G` elige, para cada tipo `a`, una función de `F a` a `G a`. En TypeScript, `toBatch: <A>(envelope: Envelope<A>) => Batch<A>` es una transformación candidata. Funciona con un identificador de afiliado, un número o un `PensionCredit` sin inspeccionar el contenido."
+        },
+        {
+          "en": "The source describes natural transformations as ways to compare how two functors realize the same structure, and as mappings that repackage contents without modifying the items. `toBatch` copies the one envelope value into a one-item list. This lesson follows that idea. Lesson 24.2 shows why a generic signature alone does not force uniform behavior at run time in TypeScript.",
+          "es": "La fuente describe las transformaciones naturales como formas de comparar cómo dos funtores realizan la misma estructura, y como aplicaciones que reempaquetan contenidos sin modificar los elementos. `toBatch` copia el único valor del sobre a una lista de un elemento. Esta lección sigue esa idea. La lección 24.2 muestra por qué una firma genérica por sí sola no obliga a un comportamiento uniforme en tiempo de ejecución en TypeScript."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Components and naturality",
+        "es": "Componentes y naturalidad"
+      },
+      "paragraphs": [
+        {
+          "en": "For a natural transformation `α: F ⇒ G`, the **component at `a`**, written `α_a`, is the function `F a → G a`. In the example, the component at `PensionCredit` is `toBatch<PensionCredit>: Envelope<PensionCredit> → Batch<PensionCredit>`. A transformation is more than a family of functions. It must work with the maps that the functors apply to functions.",
+          "es": "Para una transformación natural `α: F ⇒ G`, el **componente en `a`**, escrito `α_a`, es la función `F a → G a`. En el ejemplo, el componente en `PensionCredit` es `toBatch<PensionCredit>: Envelope<PensionCredit> → Batch<PensionCredit>`. Una transformación es más que una familia de funciones. Debe funcionar con las aplicaciones de funciones que hacen los funtores."
+        },
+        {
+          "en": "Let `f: a → b` be any function. The functor `F` turns it into `F f: F a → F b`; here `mapEnvelope(env, f)`. The functor `G` turns it into `G f: G a → G b`; here `mapBatch(batch, f)`. Naturality requires `G f ∘ α_a = α_b ∘ F f`. The small circle `∘` means composition: apply the right function first, then the left one. In code the equation is `mapBatch(toBatch(env), f)` equals `toBatch(mapEnvelope(env, f))`. Both sides must give the same batch for every input.",
+          "es": "Sea `f: a → b` cualquier función. El funtor `F` la convierte en `F f: F a → F b`; aquí `mapEnvelope(env, f)`. El funtor `G` la convierte en `G f: G a → G b`; aquí `mapBatch(batch, f)`. La naturalidad exige `G f ∘ α_a = α_b ∘ F f`. El círculo pequeño `∘` significa composición: aplica primero la función de la derecha y luego la de la izquierda. En código, la ecuación es que `mapBatch(toBatch(env), f)` sea igual a `toBatch(mapEnvelope(env, f))`. Ambos lados deben dar el mismo lote para cada entrada."
+        },
+        {
+          "en": "The equation uses the functor maps from lesson 23. `Envelope` and `Batch` behave as functors only if `mapEnvelope` and `mapBatch` preserve identity and composition. Under that assumption, the two paths in the naturality equation are: repackage the envelope and then map the batch, or map the envelope and then repackage it. The source says these two actions, repackaging and mapping, are orthogonal. `toBatch` does not change the value; it only puts it into a list.",
+          "es": "La ecuación usa las aplicaciones de funtor de la lección 23. `Envelope` y `Batch` se comportan como funtores solo si `mapEnvelope` y `mapBatch` conservan identidad y composición. Bajo ese supuesto, los dos caminos de la ecuación de naturalidad son: reempaquetar el sobre y luego mapear el lote, o mapear el sobre y luego reempaquetarlo. La fuente dice que estas dos acciones, reempaquetar y mapear, son ortogonales. `toBatch` no cambia el valor; solo lo pone en una lista."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A polymorphic transformation in TypeScript",
+        "es": "Una transformación polimórfica en TypeScript"
+      },
+      "paragraphs": [
+        {
+          "en": "The source writes a natural transformation as a polymorphic function `α :: forall a. F a -> G a`. TypeScript writes that idea with a type parameter: `<A>(envelope: Envelope<A>): Batch<A>`. The caller chooses `A` by passing a value, and the compiler infers it. The syntax `<A>` declares the type parameter; `Envelope<A>` and `Batch<A>` use it. The import step in the lab uses `type` imports for types that disappear at run time and ordinary imports for functions that remain.",
+          "es": "La fuente escribe una transformación natural como una función polimórfica `α :: forall a. F a -> G a`. TypeScript expresa esa idea con un parámetro de tipo: `<A>(envelope: Envelope<A>): Batch<A>`. Quien llama elige `A` al pasar un valor, y el compilador lo infiere. La sintaxis `<A>` declara el parámetro de tipo; `Envelope<A>` y `Batch<A>` lo usan. El paso de importación del laboratorio usa importaciones `type` para tipos que desaparecen en tiempo de ejecución e importaciones normales para funciones que permanecen."
+        },
+        {
+          "en": "A valid use creates `naturalEnvelope` with a fictional credit `{ memberId: 'P-0001', units: 120 }`, maps it with `creditLabel` and converts the result with `toBatch`. The two sides `naturalLeft` and `naturalRight` both contain `P-0001: 120`. An invalid use tries to assign `mapEnvelope(naturalEnvelope, creditLabel)` to `Envelope<number>`; the mapped value is a string, so the compiler reports TS2322. Another invalid line assigns `toBatch` of a string envelope to `Batch<number>`, which also reports TS2322.",
+          "es": "Un uso válido crea `naturalEnvelope` con un crédito ficticio `{ memberId: 'P-0001', units: 120 }`, lo mapea con `creditLabel` y convierte el resultado con `toBatch`. Los dos lados `naturalLeft` y `naturalRight` contienen `P-0001: 120`. Un uso inválido intenta asignar `mapEnvelope(naturalEnvelope, creditLabel)` a `Envelope<number>`; el valor mapeado es texto, así que el compilador informa TS2322. Otra línea inválida asigna `toBatch` de un sobre de texto a `Batch<number>`, que también informa TS2322."
+        },
+        {
+          "en": "`mapBatch` applies its function to each item in order. `mapEnvelope` changes only `value` and keeps `source`. `toBatch` always produces one item. The tests check string maps, the credit label map and direct batch maps. None of these functions mutates its input; each returns a new object or a new list. The source uses Haskell examples; the TypeScript functions, names and tests are the course adaptation.",
+          "es": "`mapBatch` aplica su función a cada elemento en orden. `mapEnvelope` cambia solo `value` y conserva `source`. `toBatch` siempre produce un elemento. Las pruebas comprueban funciones de texto, la función de etiqueta del crédito y mapeos directos de lotes. Ninguna de estas funciones modifica su entrada; cada una devuelve un objeto o una lista nuevos. La fuente usa ejemplos en Haskell; las funciones, los nombres y las pruebas de TypeScript son la adaptación del curso."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler and tests prove",
+        "es": "Lo que prueban el compilador y las pruebas"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks two negative facts. `mapEnvelope(naturalEnvelope, creditLabel)` has type `Envelope<string>`, so assigning it to `Envelope<number>` gives TS2322. `toBatch(envelopeOf('P-0001', 'ledger'))` has type `Batch<string>`, so assigning it to `Batch<number>` gives TS2322. Each line has `// @ts-expect-error`; if a future edit removes the error, `tsc --noEmit` fails on the unused directive. The positive lines show that a generic transformation can be used at a concrete type.",
+          "es": "El bloque de solo compilación comprueba dos hechos negativos. `mapEnvelope(naturalEnvelope, creditLabel)` tiene tipo `Envelope<string>`, así que asignarlo a `Envelope<number>` da TS2322. `toBatch(envelopeOf('P-0001', 'ledger'))` tiene tipo `Batch<string>`, así que asignarlo a `Batch<number>` da TS2322. Cada línea tiene `// @ts-expect-error`; si una edición futura elimina el error, `tsc --noEmit` falla por la directiva sin usar. Las líneas positivas muestran que una transformación genérica se puede usar en un tipo concreto."
+        },
+        {
+          "en": "The compiler checks types, not the naturality equation for every input. The six tests check samples: one string, one credit, one source label and one direct batch. They do not prove the equation for all types and all functions. A TypeScript generic function can also inspect run-time values with `typeof` or use assertions, so the parametricity argument from the source does not automatically hold for every generic-looking function. Lesson 24.2 builds that counterexample.",
+          "es": "El compilador comprueba tipos, no la ecuación de naturalidad para cada entrada. Las seis pruebas comprueban muestras: un texto, un crédito, una etiqueta de origen y un lote directo. No demuestran la ecuación para todos los tipos y todas las funciones. Una función genérica de TypeScript también puede inspeccionar valores en tiempo de ejecución con `typeof` o usar aserciones, así que el argumento de parametricidad de la fuente no se cumple automáticamente en toda función de aspecto genérico. La lección 24.2 construye ese contraejemplo."
+        },
+        {
+          "en": "The emitted JavaScript contains functions and objects, not type parameters. The tests run emitted JavaScript with Node.js 24.22.1 and TypeScript 7.0.2. The browser page has no TypeScript compiler (OI-035). Lesson 24.2 studies naturality squares and the limit of parametricity; lesson 25 studies applicative functors, and lesson 26 studies monads. The member ids, units and sources are fictional and synthetic; the compiler does not check pension rules.",
+          "es": "El JavaScript emitido contiene funciones y objetos, no parámetros de tipo. Las pruebas ejecutan JavaScript emitido con Node.js 24.22.1 y TypeScript 7.0.2. La página del navegador no tiene compilador de TypeScript (OI-035). La lección 24.2 estudia los cuadrados de naturalidad y el límite de la parametricidad; la lección 25 estudia funtores aplicativos y la lección 26 estudia mónadas. Los identificadores de afiliado, las unidades y los orígenes son ficticios y sintéticos; el compilador no comprueba reglas de pensión."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/natural.ts, add an import and compile-only checks to src/type-checks.ts, and add test/natural.test.js. Check the types, compile, then run six tests. The pension credits are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/natural.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/natural.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los créditos de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export interface Envelope<A> {\n  readonly value: A;\n  readonly source: string;\n}\n\nexport interface Batch<A> {\n  readonly items: readonly A[];\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/natural.ts. Envelope holds one value with a source label; Batch holds a list of values.",
+          "es": "Guarda esto como el inicio de src/natural.ts. Envelope contiene un valor con una etiqueta de origen; Batch contiene una lista de valores."
+        }
+      },
+      {
+        "text": "\nexport const envelopeOf = <A>(value: A, source: string): Envelope<A> => ({\n  value,\n  source,\n});\n\nexport const mapEnvelope = <A, B>(\n  envelope: Envelope<A>,\n  f: (value: A) => B,\n): Envelope<B> => ({ value: f(envelope.value), source: envelope.source });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append envelopeOf and mapEnvelope. mapEnvelope changes the value and keeps the source label.",
+          "es": "Agrega envelopeOf y mapEnvelope. mapEnvelope cambia el valor y conserva la etiqueta de origen."
+        }
+      },
+      {
+        "text": "\nexport const mapBatch = <A, B>(batch: Batch<A>, f: (value: A) => B): Batch<B> => ({\n  items: batch.items.map(f),\n});\n\nexport const toBatch = <A>(envelope: Envelope<A>): Batch<A> => ({\n  items: [envelope.value],\n});\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append mapBatch and toBatch. toBatch is a polymorphic function from Envelope<A> to Batch<A>.",
+          "es": "Agrega mapBatch y toBatch. toBatch es una función polimórfica de Envelope<A> a Batch<A>."
+        }
+      },
+      {
+        "text": "\nexport interface PensionCredit {\n  readonly memberId: string;\n  readonly units: number;\n}\n\nexport const creditLabel = (credit: PensionCredit): string =>\n  `${credit.memberId}: ${credit.units}`;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a fictional pension credit and a label function. The label function is a sample map used to test naturality.",
+          "es": "Agrega un crédito de pensión ficticio y una función de etiqueta. La función de etiqueta es una aplicación de muestra para probar la naturalidad."
+        }
+      },
+      {
+        "text": "import {\n  creditLabel,\n  envelopeOf,\n  mapBatch,\n  mapEnvelope,\n  toBatch,\n  type Batch,\n  type Envelope,\n  type PensionCredit,\n} from './natural.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst naturalEnvelope: Envelope<PensionCredit> = envelopeOf(\n  { memberId: 'P-0001', units: 120 },\n  'ledger',\n);\nconst naturalBatch: Batch<string> = toBatch(mapEnvelope(naturalEnvelope, creditLabel));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a valid envelope, its mapped value and toBatch of that mapped envelope.",
+          "es": "Agrega un sobre válido, su valor mapeado y toBatch de ese sobre mapeado."
+        }
+      },
+      {
+        "text": "\nconst naturalLeft: Batch<string> = mapBatch(toBatch(naturalEnvelope), creditLabel);\nconst naturalRight: Batch<string> = toBatch(mapEnvelope(naturalEnvelope, creditLabel));\nconst naturalCheckText = naturalLeft.items[0] ?? '';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the two sides of the naturality equation and read the first item of the left side.",
+          "es": "Agrega los dos lados de la ecuación de naturalidad y lee el primer elemento del lado izquierdo."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error mapEnvelope keeps the mapped type.\nconst naturalBadEnvelope: Envelope<number> = mapEnvelope(naturalEnvelope, creditLabel);\n\n// @ts-expect-error toBatch keeps the envelope value type.\nconst naturalBadBatch: Batch<number> = toBatch(envelopeOf('P-0001', 'ledger'));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: mapping a credit to text is not an Envelope<number>, and a string envelope is not a Batch<number>.",
+          "es": "Agrega dos errores esperados: mapear un crédito a texto no es un Envelope<number>, y un sobre de texto no es un Batch<number>."
+        }
+      },
+      {
+        "text": "\nexport const naturalChecks = [\n  naturalEnvelope,\n  naturalBatch,\n  naturalLeft,\n  naturalRight,\n  naturalCheckText,\n  naturalBadEnvelope,\n  naturalBadBatch,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  creditLabel,\n  envelopeOf,\n  mapBatch,\n  mapEnvelope,\n  toBatch,\n} from '../dist/natural.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/natural.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/natural.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('toBatch wraps one envelope value', () => {\n  assert.deepEqual(toBatch(envelopeOf('P-0001', 'ledger')), { items: ['P-0001'] });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks the simplest component of toBatch.",
+          "es": "Agrega la prueba 1. Comprueba el componente más simple de toBatch."
+        }
+      },
+      {
+        "text": "\ntest('toBatch keeps a pension credit value', () => {\n  const credit = { memberId: 'P-0001', units: 120 };\n  assert.deepEqual(toBatch(envelopeOf(credit, 'ledger')).items, [credit]);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks toBatch with a fictional pension credit.",
+          "es": "Agrega la prueba 2. Comprueba toBatch con un crédito de pensión ficticio."
+        }
+      },
+      {
+        "text": "\ntest('naturality holds for a string map', () => {\n  const env = envelopeOf('P-0003', 'ledger');\n  const f = (value) => value.toLowerCase();\n  assert.deepEqual(mapBatch(toBatch(env), f), toBatch(mapEnvelope(env, f)));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks both paths of the naturality square for a string map.",
+          "es": "Agrega la prueba 3. Comprueba los dos caminos del cuadrado de naturalidad para una función de texto."
+        }
+      },
+      {
+        "text": "\ntest('naturality holds for a credit label map', () => {\n  const env = envelopeOf({ memberId: 'P-0004', units: 80 }, 'ledger');\n  const left = mapBatch(toBatch(env), creditLabel);\n  assert.deepEqual(left, toBatch(mapEnvelope(env, creditLabel)));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks naturality for the credit label map.",
+          "es": "Agrega la prueba 4. Comprueba la naturalidad para la función de etiqueta del crédito."
+        }
+      },
+      {
+        "text": "\ntest('mapEnvelope keeps the source label', () => {\n  const mapped = mapEnvelope(envelopeOf(21, 'ledger'), (units) => units * 2);\n  assert.deepEqual(mapped, { value: 42, source: 'ledger' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks that mapEnvelope changes only the value.",
+          "es": "Agrega la prueba 5. Comprueba que mapEnvelope cambia solo el valor."
+        }
+      },
+      {
+        "text": "\ntest('mapBatch maps every item in order', () => {\n  const batch = { items: [1, 2, 3] };\n  assert.deepEqual(mapBatch(batch, (units) => units + 10), { items: [11, 12, 13] });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks that mapBatch keeps the order of items.",
+          "es": "Agrega la prueba 6. Comprueba que mapBatch conserva el orden de los elementos."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba el proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/natural.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/natural.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/natural.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The four code steps at the start make src/natural.ts. The import step and the four check steps extend src/type-checks.ts. The import step and the six test steps make test/natural.test.js. The natural names avoid a clash with earlier lessons.",
+        "es": "Los cuatro pasos de código del inicio forman src/natural.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/natural.test.js. Los nombres natural evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2322 for assigning an Envelope<string> mapping to Envelope<number>, and TS2322 for assigning a Batch<string> to Batch<number>. tsc fails if one of these errors disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 al asignar un mapeo Envelope<string> a Envelope<number>, y TS2322 al asignar un Batch<string> a Batch<number>. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/natural.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/natural.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the two marked lines give TS2322 twice. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las dos líneas marcadas dan TS2322 dos veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, units and source labels are fictional. The emitted JavaScript contains functions and values only; the tests check runtime results, not a proof of naturality for all inputs.",
+        "es": "Los identificadores de afiliado, las unidades y las etiquetas de origen son ficticios. El JavaScript emitido contiene solo funciones y valores; las pruebas comprueban resultados en tiempo de ejecución, no una prueba de naturalidad para todas las entradas."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M24.L1.P1",
+      "question": {
+        "en": "For `Envelope` and `Batch`, what are `F`, `G` and the component `α_a` of `toBatch`? Give the type of `α_a` at `a = PensionCredit`.",
+        "es": "Para `Envelope` y `Batch`, ¿qué son `F`, `G` y el componente `α_a` de `toBatch`? Da el tipo de `α_a` en `a = PensionCredit`."
+      },
+      "answer": {
+        "en": "`F` is the `Envelope` type constructor and `G` is `Batch`. The component `α_a` is `toBatch` at the type `a`, a function from `Envelope<a>` to `Batch<a>`. At `PensionCredit`, `α` is `(envelope: Envelope<PensionCredit>) => Batch<PensionCredit>` and returns `{ items: [envelope.value] }`.",
+        "es": "`F` es el constructor de tipos `Envelope` y `G` es `Batch`. El componente `α_a` es `toBatch` en el tipo `a`, una función de `Envelope<a>` a `Batch<a>`. En `PensionCredit`, `α` es `(envelope: Envelope<PensionCredit>) => Batch<PensionCredit>` y devuelve `{ items: [envelope.value] }`."
+      }
+    },
+    {
+      "id": "M24.L1.P2",
+      "question": {
+        "en": "Give one valid envelope and function `f` for the naturality equation, and one invalid assignment of `toBatch` to `Batch<number>` with its diagnostic.",
+        "es": "Da un sobre y una función `f` válidos para la ecuación de naturalidad, y una asignación inválida de `toBatch` a `Batch<number>` con su diagnóstico."
+      },
+      "answer": {
+        "en": "With `env = envelopeOf({ memberId: 'P-0001', units: 120 }, 'ledger')` and `f = creditLabel`, both `mapBatch(toBatch(env), f)` and `toBatch(mapEnvelope(env, f))` return `{ items: ['P-0001: 120'] }`. `const bad: Batch<number> = toBatch(envelopeOf('P-0001', 'ledger'))` fails with TS2322 because `toBatch` returns `Batch<string>`.",
+        "es": "Con `env = envelopeOf({ memberId: 'P-0001', units: 120 }, 'ledger')` y `f = creditLabel`, tanto `mapBatch(toBatch(env), f)` como `toBatch(mapEnvelope(env, f))` devuelven `{ items: ['P-0001: 120'] }`. `const bad: Batch<number> = toBatch(envelopeOf('P-0001', 'ledger'))` falla con TS2322 porque `toBatch` devuelve `Batch<string>`."
+      }
+    },
+    {
+      "id": "M24.L1.P3",
+      "question": {
+        "en": "State the naturality equation for `α: F ⇒ G` and `f: a → b`. Why does a generic TypeScript signature alone not guarantee that equation?",
+        "es": "Enuncia la ecuación de naturalidad para `α: F ⇒ G` y `f: a → b`. ¿Por qué una firma genérica de TypeScript por sí sola no garantiza esa ecuación?"
+      },
+      "answer": {
+        "en": "Naturality is `G f ∘ α_a = α_b ∘ F f`: mapping after transforming equals transforming after mapping. The compiler checks that the types fit, but it does not prove the two results are equal for every input. TypeScript code can inspect runtime values or use assertions, so a function with a generic signature can behave differently for different payloads and break naturality.",
+        "es": "La naturalidad es `G f ∘ α_a = α_b ∘ F f`: mapear después de transformar es igual a transformar después de mapear. El compilador comprueba que los tipos encajan, pero no demuestra que los dos resultados sean iguales para cada entrada. El código de TypeScript puede inspeccionar valores en tiempo de ejecución o usar aserciones, así que una función con firma genérica puede comportarse distinto según el contenido y romper la naturalidad."
+      }
+    }
+  ]
+}

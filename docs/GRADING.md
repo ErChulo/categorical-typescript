@@ -244,13 +244,13 @@ then `validateImportedProgress` with the real content context; `save` calls
 `validateImportedProgress` directly before it writes. A shape or integrity failure discards
 the stored record, uses a fallback mirror only when that copy is valid, and refuses a save without
 overwriting the previous copy. `readProgressMirror` validates before the preview gate, so a
-forged pass cannot unlock a preview. The M13 and M14 lessons remain drafts because IC06 is
+forged pass cannot unlock a preview. Written lessons remain drafts because IC06 is
 planned; the reviewed assessments are the pass gates, and the page shows the attempt as a pass
 only when `markModulePassed` returns a record. No other module can become PASSED yet. Fresh
 learner progress reaches M13 from the dashboard start card, and the next card links to the next
 incomplete written lesson or to the assessment when all written lessons are done in a reviewed
-module. It skips empty modules such as M15 after M14 passes and shows a clear state when no written
-module remains;
+module. It skips authored modules whose lessons are complete but which have no reviewed
+assessment, and shows a clear state when no open written module remains;
 browser tests cover these cases. The M14 browser test passes M13 through the interface first.
 
 ## Capstone workspace

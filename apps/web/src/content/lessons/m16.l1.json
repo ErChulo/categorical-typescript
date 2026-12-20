@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 5,
+  "id": "M16.L1",
+  "moduleId": "M16",
+  "title": {
+    "en": "Union and intersection types",
+    "es": "Tipos unión e intersección"
+  },
+  "concepts": [
+    "C-UNIONS-INTERSECTIONS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional pension ledger records that need either-shape and both-shape types"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M15; prerequisites.lessons: M15.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 defines union and intersection; sections.1 and sections.2 apply them; sections.3 states limits"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain the vertical bar, ampersand, common members, in and typeof narrowing and intersection requirements"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain the syntax; example.steps explain the imports, directives and narrowing checks"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2339 once and TS2322 twice; practice M16.L1.P2 and P3 ask for examples and a counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that the emitted JavaScript contains values, not union or intersection types, assertions bypass checks, tests use samples and business rules are not checked"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M16.L1.P1 to M16.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 19 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lessons 10 and 11 and lesson 15.2; sections.1 to 3 connect lesson 16.2; sections.3 adds M17"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (two records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M15"
+    ],
+    "lessons": [
+      "M15.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "intersection-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-UNIONS",
+        "locator": "Union Types",
+        "supportedClaim": "A union type is formed from two or more types and accepts a value that matches any one member; before narrowing, TypeScript allows only operations valid for every member, and the common members are accessible."
+      },
+      {
+        "sourceId": "SRC-TS-INTERSECTIONS",
+        "locator": "Intersection types",
+        "supportedClaim": "An intersection type A & B represents an entity that is both type A and type B; a value of A & B gives access to the members of both types."
+      }
+    ],
+    "adaptationDescription": "The union rules, the leading pipe, the common-member rule and the fact that a union shows the intersection of common fields are adapted from the Union Types section of Everyday Types. The intersection type definition and the both-shapes rule are adapted from the TypeScript 1.6 release notes. The Pension ledger names, Contribution, Adjustment, LedgerEntry, AuditedContribution, MemberKey, keyLabel, ledgerLabel, mergeContribution, auditedLabel and the six tests are written for this course and are fictional. The algebra comparison with lessons 10 and 11 is a teaching analogy; plain unions can overlap. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Build a union type and use only the members common to every alternative before narrowing.",
+      "es": "Construir un tipo unión y usar solo los miembros comunes a todas las alternativas antes de estrechar."
+    },
+    {
+      "en": "Build an intersection type that requires both shapes, and contrast union and intersection in a pension ledger.",
+      "es": "Construir un tipo intersección que requiere ambas formas y contrastar unión e intersección en un libro de pensiones."
+    },
+    {
+      "en": "State what a union and an intersection guarantee and what they do not check at run time.",
+      "es": "Enunciar qué garantizan una unión y una intersección y qué no comprueban en tiempo de ejecución."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Either one or both",
+        "es": "Uno u otro, o ambos"
+      },
+      "paragraphs": [
+        {
+          "en": "Two teams send records for a fictional pension ledger. One team sends a contribution with a member id and an amount. The other sends an adjustment with a member id and a note. A report accepts either record: `Contribution | Adjustment`. A review step combines a contribution with a note and keeps both shapes: `Contribution & Adjustment`. The vertical bar means either alternative, and the ampersand means both at once. This lesson continues the structural assignability from lesson 15.1.",
+          "es": "Dos equipos envían registros para un libro de pensiones ficticio. Un equipo envía una contribución con un identificador de afiliado y un importe. El otro envía un ajuste con un identificador de afiliado y una nota. Un informe acepta cualquiera de los dos registros: `Contribution | Adjustment`. Un paso de revisión combina una contribución con una nota y conserva ambas formas: `Contribution & Adjustment`. La barra vertical significa una u otra alternativa, y el ampersand significa ambas a la vez. Esta lección continúa la asignabilidad estructural de la lección 15.1."
+        },
+        {
+          "en": "A union type is a type formed from two or more types. A value of `A | B` matches any one member. In the ledger, `type LedgerEntry = Contribution | Adjustment`. A `Contribution` value and an `Adjustment` value both assign to `LedgerEntry`. A value with only `memberId` matches neither member, because `Contribution` needs `amount` and `Adjustment` needs `note`. The separator is allowed before the first member, so `type T = | A | B` has the same type as `A | B`.",
+          "es": "Un tipo unión es un tipo formado por dos o más tipos. Un valor de `A | B` coincide con cualquiera de sus miembros. En el libro, `type LedgerEntry = Contribution | Adjustment`. Un valor `Contribution` y un valor `Adjustment` se asignan a `LedgerEntry`. Un valor que solo tiene `memberId` no coincide con ningún miembro, porque `Contribution` necesita `amount` y `Adjustment` necesita `note`. El separador se permite antes del primer miembro, así que `type T = | A | B` tiene el mismo tipo que `A | B`."
+        },
+        {
+          "en": "An intersection type `A & B` represents a value that is both an `A` and a `B`. `type AuditedContribution = Contribution & Adjustment` requires `memberId`, `amount` and `note`. The intersection is a type operator. It describes both shapes and does not run code. A value must satisfy every part of the intersection.",
+          "es": "Un tipo intersección `A & B` representa un valor que es a la vez un `A` y un `B`. `type AuditedContribution = Contribution & Adjustment` requiere `memberId`, `amount` y `note`. La intersección es un operador de tipos. Describe ambas formas y no ejecuta código. Un valor debe satisfacer cada parte de la intersección."
+        },
+        {
+          "en": "The algebra from lessons 10 and 11 helps compare the two operators. A union offers alternatives, like a sum of cases, and an intersection demands all parts together, like a product of requirements. The analogy has limits. A TypeScript union can overlap: object alternatives can both match one value, and a union such as `string | number` draws values from two separate primitive sets. A tagged union with one literal `kind` per alternative models a disjoint sum, as lesson 15.2 shows. An intersection is a static requirement, not a runtime object.",
+          "es": "El álgebra de las lecciones 10 y 11 ayuda a comparar los dos operadores. Una unión ofrece alternativas, como una suma de casos, y una intersección exige todas las partes juntas, como un producto de requisitos. La analogía tiene límites. Una unión de TypeScript puede solaparse: alternativas de objeto pueden coincidir ambas con un mismo valor, y una unión como `string | number` toma valores de dos conjuntos de primitivos separados. Una unión etiquetada con un literal `kind` por alternativa modela una suma disjunta, como muestra la lección 15.2. Una intersección es un requisito estático, no un objeto en tiempo de ejecución."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Working with a union",
+        "es": "Trabajar con una unión"
+      },
+      "paragraphs": [
+        {
+          "en": "Before narrowing, TypeScript permits only operations that are valid for every member. Both `Contribution` and `Adjustment` declare `memberId`, so `entry.memberId` compiles. `Adjustment` does not declare `amount`, so reading `entry.amount` on a `LedgerEntry` fails with TS2339. The union has the intersection of the members' common fields, as the source notes: a value of `A | B` guarantees only what both `A` and `B` have. Use `in` to check `'amount' in entry` before reading `amount`; in the same function, the remaining branch is `Adjustment`.",
+          "es": "Antes de estrechar, TypeScript permite solo operaciones válidas para cada miembro. `Contribution` y `Adjustment` declaran `memberId`, así que `entry.memberId` compila. `Adjustment` no declara `amount`, así que leer `entry.amount` en un `LedgerEntry` falla con TS2339. La unión tiene la intersección de los campos comunes de sus miembros, como señala la fuente: un valor de `A | B` garantiza solo lo que tienen tanto `A` como `B`. Usa `in` para comprobar `'amount' in entry` antes de leer `amount`; en la misma función, la rama restante es `Adjustment`."
+        },
+        {
+          "en": "A union can also join primitive types. `type MemberKey = string | number` accepts a member identifier as text or as a number. `keyLabel` checks `typeof key === 'string'` before it uses the value as a string; otherwise it formats the number branch. The check narrows the union in each branch. The parameter accepts only the two declared alternatives.",
+          "es": "Una unión también puede juntar tipos primitivos. `type MemberKey = string | number` acepta un identificador de afiliado como texto o como número. `keyLabel` comprueba `typeof key === 'string'` antes de usar el valor como texto; si no, formatea la rama numérica. La comprobación estrecha la unión en cada rama. El parámetro acepta solo las dos alternativas declaradas."
+        },
+        {
+          "en": "Object members can be interfaces or type aliases. `Contribution` and `Adjustment` are interfaces in the example, and `LedgerEntry` and `AuditedContribution` are type aliases. Lesson 16.2 compares interfaces and type aliases. A union of two object shapes is useful when a report handles several record forms. List only fields that all forms share, and narrow before you read a field that one form lacks.",
+          "es": "Los miembros de objeto pueden ser interfaces o alias de tipo. `Contribution` y `Adjustment` son interfaces en el ejemplo, y `LedgerEntry` y `AuditedContribution` son alias de tipo. La lección 16.2 compara interfaces y alias de tipo. Una unión de dos formas de objeto es útil cuando un informe maneja varias formas de registro. Enumera solo los campos que comparten todas las formas y estrecha antes de leer un campo que una forma no tiene."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Both shapes at once",
+        "es": "Ambas formas a la vez"
+      },
+      "paragraphs": [
+        {
+          "en": "`AuditedContribution = Contribution & Adjustment` repeats `memberId` in both parts. In the intersection, `memberId` keeps type `string`, and the other members are `amount: number` and `note: string`. Every value of `AuditedContribution` can be used where `Contribution` or `Adjustment` is expected, because it has every member of both. The reverse does not hold: a `Contribution` value has no `note`, and an `Adjustment` value has no `amount`.",
+          "es": "`AuditedContribution = Contribution & Adjustment` repite `memberId` en ambas partes. En la intersección, `memberId` conserva el tipo `string`, y los otros miembros son `amount: number` y `note: string`. Cada valor de `AuditedContribution` se puede usar donde se espera `Contribution` o `Adjustment`, porque tiene cada miembro de ambos. Lo inverso no se cumple: un valor `Contribution` no tiene `note`, y un valor `Adjustment` no tiene `amount`."
+        },
+        {
+          "en": "`mergeContribution` builds an `AuditedContribution` from a `Contribution` and a note. The return annotation `AuditedContribution` makes the compiler check that the object literal has all three members. The function returns a new object and does not modify the input. The intersection itself adds no runtime check; it only sets the type requirement.",
+          "es": "`mergeContribution` construye un `AuditedContribution` a partir de un `Contribution` y una nota. La anotación de retorno `AuditedContribution` hace que el compilador compruebe que el literal de objeto tiene los tres miembros. La función devuelve un objeto nuevo y no modifica la entrada. La intersección en sí no añade comprobación en tiempo de ejecución; solo fija el requisito de tipo."
+        },
+        {
+          "en": "An intersection is different from an interface that extends another interface, although both express a more specific object shape. Lesson 16.2 covers interfaces and their `extends` syntax. Choose an intersection when you combine named shapes in a type expression; choose an interface when you want a named object shape that another declaration can extend or merge.",
+          "es": "Una intersección es distinta de una interfaz que extiende otra interfaz, aunque ambas expresan una forma de objeto más específica. La lección 16.2 cubre las interfaces y su sintaxis `extends`. Elige una intersección cuando combines formas con nombre en una expresión de tipo; elige una interfaz cuando quieras una forma de objeto con nombre que otra declaración pueda extender o fusionar."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks five facts. A `Contribution` and an `Adjustment` both assign to `LedgerEntry`; `entry.memberId` compiles on a `LedgerEntry`; reading `entry.amount` without narrowing gives TS2339; a `LedgerEntry` literal with only `memberId` gives TS2322; and an `AuditedContribution` literal without `note` gives TS2322. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if a line stops being an error.",
+          "es": "El bloque de solo compilación comprueba cinco hechos. Un `Contribution` y un `Adjustment` se asignan a `LedgerEntry`; `entry.memberId` compila en un `LedgerEntry`; leer `entry.amount` sin estrechar da TS2339; un literal `LedgerEntry` con solo `memberId` da TS2322; y un literal `AuditedContribution` sin `note` da TS2322. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si una línea deja de ser un error."
+        },
+        {
+          "en": "The compiler checks declared types, not runtime data. The emitted JavaScript from this lab contains values, not union or intersection types. A type assertion `as` can bypass the check, and input read from JSON has no guaranteed shape. The tests run emitted JavaScript on samples; they do not prove every input. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. Lesson 16.2 studies interfaces, type aliases and declaration merging; lesson 17 studies generics.",
+          "es": "El compilador comprueba tipos declarados, no datos en tiempo de ejecución. El JavaScript emitido por este laboratorio contiene valores, no tipos unión ni intersección. Una aserción de tipo `as` puede saltar la comprobación, y una entrada leída de JSON no tiene forma garantizada. Las pruebas ejecutan el JavaScript emitido con muestras; no demuestran cada entrada. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 16.2 estudia interfaces, alias de tipo y fusión de declaraciones; la lección 17 estudia genéricos."
+        },
+        {
+          "en": "The fictional ledger records use synthetic member ids and amounts. They are not real pension data, and the formatting rules are course examples, not pension law. The union and intersection rules are properties of the type checker; they do not check whether an amount is positive or whether a note is authorized.",
+          "es": "Los registros ficticios del libro usan identificadores de afiliado e importes sintéticos. No son datos reales de pensión, y las reglas de formato son ejemplos del curso, no derecho de pensiones. Las reglas de unión e intersección son propiedades del comprobador de tipos; no comprueban si un importe es positivo ni si una nota está autorizada."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 15.2. Add src/unions.ts, add an import and compile-only checks to src/type-checks.ts, and add test/unions.test.js. Check the types, compile, then run 13 earlier tests and six new tests. The ledger values are fictional.",
+      "es": "Abre pension-lab de la lección 15.2. Agrega src/unions.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/unions.test.js. Comprueba los tipos, compila y ejecuta 13 pruebas anteriores y seis nuevas. Los valores del libro son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 15.2.",
+          "es": "Entra en el proyecto de la lección 15.2."
+        }
+      },
+      {
+        "text": "export interface Contribution {\n  readonly memberId: string;\n  readonly amount: number;\n}\n\nexport interface Adjustment {\n  readonly memberId: string;\n  readonly note: string;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/unions.ts. It defines the two ledger shapes with a shared memberId.",
+          "es": "Guarda esto como el inicio de src/unions.ts. Define las dos formas del libro con un memberId compartido."
+        }
+      },
+      {
+        "text": "\nexport type LedgerEntry = Contribution | Adjustment;\nexport type AuditedContribution = Contribution & Adjustment;\nexport type MemberKey = string | number;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the union, the intersection and a primitive union. A ledger entry is one shape; an audited contribution is both.",
+          "es": "Agrega la unión, la intersección y una unión de primitivos. Una entrada del libro es una forma; una contribución auditada es ambas."
+        }
+      },
+      {
+        "text": "\nexport const keyLabel = (key: MemberKey): string =>\n  typeof key === 'string' ? key : `#${key}`;\n\nexport const ledgerLabel = (entry: LedgerEntry): string => {\n  if ('amount' in entry) return `${entry.memberId} paid ${entry.amount}`;\n  return `${entry.memberId} note: ${entry.note}`;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append keyLabel and ledgerLabel. The typeof and in checks narrow each union before the code reads a branch member.",
+          "es": "Agrega keyLabel y ledgerLabel. Las comprobaciones typeof e in estrechan cada unión antes de que el código lea un miembro de la rama."
+        }
+      },
+      {
+        "text": "\nexport const mergeContribution = (\n  contribution: Contribution,\n  note: string,\n): AuditedContribution => ({\n  memberId: contribution.memberId,\n  amount: contribution.amount,\n  note,\n});\n\nexport const auditedLabel = (record: AuditedContribution): string =>\n  `${record.memberId}: ${record.amount} (${record.note})`;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append mergeContribution and auditedLabel. The intersection return type requires memberId, amount and note.",
+          "es": "Agrega mergeContribution y auditedLabel. El tipo de retorno de intersección requiere memberId, amount y note."
+        }
+      },
+      {
+        "text": "import {\n  auditedLabel,\n  keyLabel,\n  ledgerLabel,\n  mergeContribution,\n  type Adjustment,\n  type AuditedContribution,\n  type Contribution,\n  type LedgerEntry,\n  type MemberKey,\n} from './unions.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst unionContribution: Contribution = { memberId: 'P-0001', amount: 3200 };\nconst unionAdjustment: Adjustment = { memberId: 'P-0002', note: 'reviewed' };\nconst unionFromContribution: LedgerEntry = unionContribution;\nconst unionFromAdjustment: LedgerEntry = unionAdjustment;\nconst unionLabel = ledgerLabel(unionFromContribution);\nconst unionKeyString: MemberKey = 'P-0001';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid union assignments and a string key. Both shapes assign to LedgerEntry.",
+          "es": "Agrega asignaciones válidas de unión y una clave de texto. Ambas formas se asignan a LedgerEntry."
+        }
+      },
+      {
+        "text": "\nconst unionKeyNumber: MemberKey = 42;\nconst unionKeyText = keyLabel(unionKeyNumber);\nconst intersectionRecord = mergeContribution(unionContribution, 'checked');\nconst intersectionText = auditedLabel(intersectionRecord);\nconst unionCommonMember = (entry: LedgerEntry): string => entry.memberId;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a number key, the intersection value, its label and a function that reads the common member.",
+          "es": "Agrega una clave numérica, el valor de intersección, su etiqueta y una función que lee el miembro común."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error amount is not present on every union member.\nconst unionAmount = (entry: LedgerEntry): number => entry.amount;\n\n// @ts-expect-error a LedgerEntry needs amount or note.\nconst unionMissingShape: LedgerEntry = { memberId: 'P-0005' };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: amount on a union and a union value without a matching shape.",
+          "es": "Agrega dos errores esperados: amount en una unión y un valor de unión sin forma coincidente."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error an intersection needs both amount and note.\nconst intersectionMissingNote: AuditedContribution = {\n  memberId: 'P-0006',\n  amount: 100,\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append one expected error: an intersection without note gives TS2322.",
+          "es": "Agrega un error esperado: una intersección sin note da TS2322."
+        }
+      },
+      {
+        "text": "\nexport const unionChecks = [\n  unionContribution,\n  unionAdjustment,\n  unionFromContribution,\n  unionFromAdjustment,\n  unionLabel,\n  unionKeyString,\n  unionKeyNumber,\n  unionKeyText,\n  intersectionRecord,\n  intersectionText,\n  unionCommonMember,\n  unionAmount,\n  unionMissingShape,\n  intersectionMissingNote,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  auditedLabel,\n  keyLabel,\n  ledgerLabel,\n  mergeContribution,\n} from '../dist/unions.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/unions.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/unions.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('ledgerLabel handles a contribution and an adjustment', () => {\n  assert.equal(ledgerLabel({ memberId: 'P-0001', amount: 3200 }), 'P-0001 paid 3200');\n  assert.equal(ledgerLabel({ memberId: 'P-0002', note: 'reviewed' }), 'P-0002 note: reviewed');\n});\n\ntest('keyLabel accepts a string or a number', () => {\n  assert.equal(keyLabel('P-0001'), 'P-0001');\n  assert.equal(keyLabel(42), '#42');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 1 and 2. They check the narrowed union branches and the primitive key union.",
+          "es": "Agrega las pruebas 1 y 2. Comprueban las ramas estrechadas de la unión y la unión de claves primitivas."
+        }
+      },
+      {
+        "text": "\ntest('mergeContribution keeps both shapes in one value', () => {\n  const record = mergeContribution({ memberId: 'P-0001', amount: 3200 }, 'checked');\n  assert.deepEqual(record, { memberId: 'P-0001', amount: 3200, note: 'checked' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks that the intersection value has all three members.",
+          "es": "Agrega la prueba 3. Comprueba que el valor de intersección tiene los tres miembros."
+        }
+      },
+      {
+        "text": "\ntest('mergeContribution returns a new object', () => {\n  const contribution = { memberId: 'P-0003', amount: 900 };\n  const record = mergeContribution(contribution, 'new');\n  assert.notEqual(record, contribution);\n  assert.equal(contribution.memberId, 'P-0003');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks that mergeContribution returns a new object.",
+          "es": "Agrega la prueba 4. Comprueba que mergeContribution devuelve un objeto nuevo."
+        }
+      },
+      {
+        "text": "\ntest('auditedLabel reads the contribution and the note', () => {\n  const record = mergeContribution({ memberId: 'P-0004', amount: 1500 }, 'verified');\n  assert.equal(auditedLabel(record), 'P-0004: 1500 (verified)');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks the audited label.",
+          "es": "Agrega la prueba 5. Comprueba la etiqueta auditada."
+        }
+      },
+      {
+        "text": "\ntest('an adjustment keeps only its declared members at run time', () => {\n  const adjustment = { memberId: 'P-0005', note: 'pending' };\n  assert.equal('amount' in adjustment, false);\n  assert.equal('note' in adjustment, true);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks the run-time members of an adjustment.",
+          "es": "Agrega la prueba 6. Comprueba los miembros en tiempo de ejecución de un ajuste."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks both lessons and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba ambas lecciones y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/unions.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/unions.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/structural.test.js test/inference.test.js test/unions.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 19 passing tests: 13 earlier and 6 new. Exits with code 0.",
+          "es": "Informa 19 pruebas aprobadas: 13 anteriores y 6 nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The four code steps at the start make src/unions.ts. The import step and the five check steps extend src/type-checks.ts. The import step and the five test steps make test/unions.test.js. The union names avoid a clash with earlier lessons.",
+        "es": "Los cuatro pasos de código del inicio forman src/unions.ts. El paso de importación y los cinco pasos de comprobación amplían src/type-checks.ts. El paso de importación y los cinco pasos de prueba forman test/unions.test.js. Los nombres union evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2339 for amount on a union, TS2322 for a LedgerEntry without a matching shape, and TS2322 for an intersection without note. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2339 por amount en una unión, TS2322 por un LedgerEntry sin forma coincidente y TS2322 por una intersección sin note. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/unions.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/unions.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 19 tests passed, six of them new. Without the directives, the three marked lines give TS2339 once and TS2322 twice. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 19 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las tres líneas marcadas dan TS2339 una vez y TS2322 dos veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, amounts and notes are fictional. The emitted JavaScript contains values only; the tests check runtime values, not type-level guarantees.",
+        "es": "Los identificadores de afiliado, importes y notas son ficticios. El JavaScript emitido contiene solo valores; las pruebas comprueban valores en tiempo de ejecución, no garantías de tipo."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M16.L1.P1",
+      "question": {
+        "en": "What values does `type LedgerEntry = Contribution | Adjustment` accept? Which member can you read on a `LedgerEntry` without narrowing, and why does `entry.amount` fail?",
+        "es": "¿Qué valores acepta `type LedgerEntry = Contribution | Adjustment`? ¿Qué miembro puedes leer en un `LedgerEntry` sin estrechar y por qué falla `entry.amount`?"
+      },
+      "answer": {
+        "en": "It accepts a `Contribution` with `memberId` and `amount`, or an `Adjustment` with `memberId` and `note`. Only `entry.memberId` is common to both members, so only it can be read before narrowing. `amount` exists on `Contribution` only; TypeScript reports TS2339 on a `LedgerEntry` until a check such as `'amount' in entry` narrows the value.",
+        "es": "Acepta un `Contribution` con `memberId` y `amount`, o un `Adjustment` con `memberId` y `note`. Solo `entry.memberId` es común a ambos miembros, así que solo se puede leer antes de estrechar. `amount` existe solo en `Contribution`; TypeScript informa TS2339 en un `LedgerEntry` hasta que una comprobación como `'amount' in entry` estrecha el valor."
+      }
+    },
+    {
+      "id": "M16.L1.P2",
+      "question": {
+        "en": "Give one object that satisfies `AuditedContribution = Contribution & Adjustment` and one object that does not. Which member does the second object miss?",
+        "es": "Da un objeto que satisface `AuditedContribution = Contribution & Adjustment` y un objeto que no lo satisface. ¿Qué miembro falta en el segundo objeto?"
+      },
+      "answer": {
+        "en": "`{ memberId: 'P-0007', amount: 1200, note: 'checked' }` satisfies the intersection because it has all three members. `{ memberId: 'P-0007', amount: 1200 }` misses `note` and fails with TS2322, because an `AuditedContribution` must satisfy both `Contribution` and `Adjustment`.",
+        "es": "`{ memberId: 'P-0007', amount: 1200, note: 'checked' }` satisface la intersección porque tiene los tres miembros. `{ memberId: 'P-0007', amount: 1200 }` no tiene `note` y falla con TS2322, porque un `AuditedContribution` debe satisfacer `Contribution` y `Adjustment`."
+      }
+    },
+    {
+      "id": "M16.L1.P3",
+      "question": {
+        "en": "Explain why a union is compared to a sum and an intersection to a product, and give one way the analogy fails for TypeScript.",
+        "es": "Explica por qué una unión se compara con una suma y una intersección con un producto, y da una forma en que la analogía falla en TypeScript."
+      },
+      "answer": {
+        "en": "Each value of `A | B` comes from one of the alternatives, like a tagged sum case; each value of `A & B` carries the requirements of both, like a pair or product of facts. The analogy is loose because a plain TypeScript union can overlap: two object shapes can accept the same value, and the members are not automatically disjoint. A tagged union with one literal tag per alternative restores disjoint alternatives, but it is a representation choice.",
+        "es": "Cada valor de `A | B` viene de una de las alternativas, como un caso de suma etiquetada; cada valor de `A & B` lleva los requisitos de ambos, como un par o producto de hechos. La analogía es imperfecta porque una unión simple de TypeScript puede solaparse: dos formas de objeto pueden aceptar el mismo valor y los miembros no son disjuntos automáticamente. Una unión etiquetada con un literal por alternativa restaura alternativas disjuntas, pero es una elección de representación."
+      }
+    }
+  ]
+}

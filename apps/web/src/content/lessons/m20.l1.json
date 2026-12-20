@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 5,
+  "id": "M20.L1",
+  "moduleId": "M20",
+  "title": {
+    "en": "Conditional types and distribution",
+    "es": "Tipos condicionales y distribución"
+  },
+  "concepts": [
+    "C-CONDITIONAL-TYPES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension ledger that needs labels chosen by contribution kind"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M19; prerequisites.lessons: M19.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 defines conditional types and extends; sections.1 defines distribution, constraints and infer; sections.2 applies them"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain extends, true and false branches, ToArray, MessageOf, infer and WrappedValue"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain conditional type syntax; example.steps explain imports and expected-error directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 four times and TS2741 once; practice P2 and P3 ask for counterexamples and limits"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that conditional types do not validate runtime data, tests use samples and business rules are not checked"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M20.L1.P1 to M20.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 19.2; sections.3 connects lesson 20.2 and adds lesson 21.1"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (4 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M19"
+    ],
+    "lessons": [
+      "M19.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "literal-types",
+      "union-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-CONDITIONAL-TYPES-M20",
+        "locator": "Conditional Types",
+        "supportedClaim": "A conditional type checks whether a type is assignable to another type and selects the true or false branch."
+      },
+      {
+        "sourceId": "SRC-TS-CONDITIONAL-CONSTRAINTS-M20",
+        "locator": "Conditional Type Constraints",
+        "supportedClaim": "The true branch of a conditional type gains information about the checked generic, and a generic constraint lets the compiler use a member such as message."
+      },
+      {
+        "sourceId": "SRC-TS-CONDITIONAL-INFER-M20",
+        "locator": "Inferring Within Conditional Types",
+        "supportedClaim": "The infer keyword declares a type variable inside the true branch of a conditional type to extract a component type."
+      },
+      {
+        "sourceId": "SRC-TS-CONDITIONAL-DISTRIBUTE-M20",
+        "locator": "Distributive Conditional Types",
+        "supportedClaim": "When a conditional type acts on a bare generic type parameter, it distributes over each member of a union type."
+      }
+    ],
+    "adaptationDescription": "The conditional type syntax, assignability test, true-branch constraint, distribution rule and infer rule are adapted from the Conditional Types page of the TypeScript handbook. ContributionKind, KindLabel, ToArray, MessageOf, WrappedValue, the helpers and six tests are fictional and written for this course. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Write a conditional type that selects one type when a type is assignable to another.",
+      "es": "Escribir un tipo condicional que elige un tipo cuando otro tipo es asignable a él."
+    },
+    {
+      "en": "Predict how a distributive conditional type handles a union, and extract a member type with `infer`.",
+      "es": "Predecir cómo un tipo condicional distributivo trata una unión y extraer un tipo miembro con `infer`."
+    },
+    {
+      "en": "Constrain a conditional type and state what the compiler checks and what tests check.",
+      "es": "Restringir un tipo condicional y enunciar qué comprueba el compilador y qué comprueban las pruebas."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A label that depends on the contribution kind",
+        "es": "Una etiqueta que depende del tipo de contribución"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension ledger records contributions from employees, employers and volunteers. A report needs a type that returns the label `Employee` only for an employee contribution and `Other` for the other kinds. The label depends on the type of the record, not only on a value. This lesson continues the mapped and keyed operations from lesson 19.2.",
+          "es": "Un libro de pensiones ficticio registra contribuciones de empleados, empleadores y voluntarios. Un informe necesita un tipo que devuelva la etiqueta `Employee` solo para una contribución de empleado y `Other` para los demás tipos. La etiqueta depende del tipo del registro, no solo de un valor. Esta lección continúa las operaciones de claves y tipos mapeados de la lección 19.2."
+        },
+        {
+          "en": "A conditional type describes a choice between types. Its form is `SomeType extends OtherType ? TrueType : FalseType`. TypeScript checks whether the left type is assignable to the right type. If it is, the result is `TrueType`; otherwise the result is `FalseType`. The `extends` keyword in this expression is an assignability test; it has no class or interface inheritance here.",
+          "es": "Un tipo condicional describe una elección entre tipos. Su forma es `SomeType extends OtherType ? TrueType : FalseType`. TypeScript comprueba si el tipo de la izquierda es asignable al tipo de la derecha. Si lo es, el resultado es `TrueType`; si no, el resultado es `FalseType`. La palabra clave `extends` en esta expresión es una prueba de asignabilidad; aquí no indica herencia de clases ni de interfaces."
+        },
+        {
+          "en": "In the lab, the emitted JavaScript keeps the runtime test in `contributionLabel`; a conditional type exists only during type checking. A business report still needs a value check when its input comes from outside the program.",
+          "es": "En el laboratorio, el JavaScript emitido conserva la prueba en tiempo de ejecución de `contributionLabel`; un tipo condicional existe solo durante la comprobación de tipos. Un informe de negocio todavía necesita comprobar el valor cuando su entrada viene de fuera del programa."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Distribution, constraints and infer",
+        "es": "Distribución, restricciones e infer"
+      },
+      "paragraphs": [
+        {
+          "en": "When a conditional type acts on a bare type parameter, it distributes over a union. With `type ToArray<T> = T extends unknown ? T[] : never`, `ToArray<string | number>` becomes `string[] | number[]`, not `(string | number)[]`. Each union member is checked separately.",
+          "es": "Cuando un tipo condicional actúa sobre un parámetro de tipo sin envolver, se distribuye sobre una unión. Con `type ToArray<T> = T extends unknown ? T[] : never`, `ToArray<string | number>` se convierte en `string[] | number[]`, no en `(string | number)[]`. Cada miembro de la unión se comprueba por separado."
+        },
+        {
+          "en": "A generic constraint also gives the compiler information. `type MessageOf<T extends { readonly message: string }> = T['message']` constrains `T` so the compiler knows that `message` exists. Without the constraint, indexing `T['message']` fails because `T` could be any type. In a conditional type, the true branch gains similar information about the checked type.",
+          "es": "Una restricción genérica también da información al compilador. `type MessageOf<T extends { readonly message: string }> = T['message']` restringe `T` para que el compilador sepa que `message` existe. Sin la restricción, indexar `T['message']` falla porque `T` podría ser cualquier tipo. En un tipo condicional, la rama verdadera gana información similar sobre el tipo comprobado."
+        },
+        {
+          "en": "The keyword `infer` introduces a type variable inside the true branch of a conditional type. `type ElementOf<T> = T extends readonly (infer U)[] ? U : never` binds `U` to the array element type. For a non-array input, the false branch returns `never`.",
+          "es": "La palabra clave `infer` introduce una variable de tipo dentro de la rama verdadera de un tipo condicional. `type ElementOf<T> = T extends readonly (infer U)[] ? U : never` liga `U` al tipo de elemento del arreglo. Para una entrada que no es un arreglo, la rama falsa devuelve `never`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Writing valid and invalid checks",
+        "es": "Escribir comprobaciones válidas e inválidas"
+      },
+      "paragraphs": [
+        {
+          "en": "For the union `WrappedValue`, `UnwrapText<T>` extracts the `text` member and `UnwrapAmount<T>` extracts the `amount` member. Applied to the union, distribution gives `string` and `number`. A value from the wrong branch fails: assigning `1200` to `UnwrapText<WrappedValue>` gives TS2322.",
+          "es": "Para la unión `WrappedValue`, `UnwrapText<T>` extrae el miembro `text` y `UnwrapAmount<T>` extrae el miembro `amount`. Aplicados a la unión, la distribución da `string` y `number`. Un valor de la rama equivocada falla: asignar `1200` a `UnwrapText<WrappedValue>` da TS2322."
+        },
+        {
+          "en": "The generic `ToArray<string | number>` accepts a `string[]` or a `number[]`. A mixed array `['a', 1]` is not one of the distributed alternatives and gives TS2322. The compiler message can mention that the mixed array is not assignable to `string[]`; the full union still contains `number[]`.",
+          "es": "El genérico `ToArray<string | number>` acepta un `string[]` o un `number[]`. Un arreglo mixto `['a', 1]` no es una de las alternativas distribuidas y da TS2322. El mensaje del compilador puede mencionar que el arreglo mixto no es asignable a `string[]`; la unión completa sigue conteniendo `number[]`."
+        },
+        {
+          "en": "A constraint whose type argument lacks `message` gives TS2741 in the lab. The compiler reports the missing member at the type argument. A constraint with a `readonly` property accepts both mutable and readonly records with that member. Choose the narrowest constraint that states what the branch needs.",
+          "es": "Una restricción cuyo argumento de tipo no tiene `message` da TS2741 en el laboratorio. El compilador informa el miembro faltante en el argumento de tipo. Una restricción con una propiedad `readonly` acepta tanto registros mutables como registros de solo lectura con ese miembro. Elige la restricción más estrecha que exprese lo que necesita la rama."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks five facts. `KindLabel<'employee'>` is `Employee`; a wrong label gives TS2322; `ToArray<string | number>` rejects a mixed array with TS2322; a missing `message` constraint gives TS2741; and the inferred `UnwrapText` value rejects a number with TS2322. Expected failures use `// @ts-expect-error`, so `tsc --noEmit` fails if an error disappears.",
+          "es": "El bloque de solo compilación comprueba cinco hechos. `KindLabel<'employee'>` es `Employee`; una etiqueta equivocada da TS2322; `ToArray<string | number>` rechaza un arreglo mixto con TS2322; una restricción sin `message` da TS2741; y el valor inferido `UnwrapText` rechaza un número con TS2322. Los fallos esperados usan `// @ts-expect-error`, así que `tsc --noEmit` falla si un error desaparece."
+        },
+        {
+          "en": "Conditional types do not validate runtime data. The tests call `contributionLabel`, `unwrapLabel`, `sumAmounts` and `messageText` on samples. They do not prove that every `ContributionKind` value arrives at runtime or that an amount is valid. The browser page has no TypeScript compiler (OI-035), so commands run on Node with TypeScript 7.0.2. Lesson 20.2 studies template literal types and `infer` inside string patterns.",
+          "es": "Los tipos condicionales no validan datos en tiempo de ejecución. Las pruebas llaman a `contributionLabel`, `unwrapLabel`, `sumAmounts` y `messageText` con muestras. No demuestran que cada valor de `ContributionKind` llegue en tiempo de ejecución ni que un importe sea válido. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 20.2 estudia tipos literales de plantilla e `infer` dentro de patrones de texto."
+        },
+        {
+          "en": "The member ids, kinds, amounts and messages are fictional and synthetic. The course rules are examples, not pension law. The compiler checks assignability between types; it does not check whether a contribution belongs to a real plan.",
+          "es": "Los identificadores de afiliado, tipos, importes y mensajes son ficticios y sintéticos. Las reglas del curso son ejemplos, no derecho de pensiones. El compilador comprueba la asignabilidad entre tipos; no comprueba si una contribución pertenece a un plan real."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/conditional.ts, add an import and compile-only checks to src/type-checks.ts, and add test/conditional.test.js. Check the types, compile, then run six tests. The contribution records are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/conditional.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/conditional.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los registros de contribución son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export type ContributionKind = 'employee' | 'employer' | 'voluntary';\n\nexport type KindLabel<T extends ContributionKind> =\n  T extends 'employee' ? 'Employee' : 'Other';\n\nexport type ToArray<T> = T extends unknown ? T[] : never;\n\nexport type MessageOf<T extends { readonly message: string }> = T['message'];\n\nexport type WrappedValue =\n  | { readonly text: string }\n  | { readonly amount: number };\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/conditional.ts. It defines the first types and values for this lesson.",
+          "es": "Guarda esto como el inicio de src/conditional.ts. Define los primeros tipos y valores de esta lección."
+        }
+      },
+      {
+        "text": "export type UnwrapText<T> = T extends { readonly text: infer S } ? S : never;\n\nexport type UnwrapAmount<T> = T extends { readonly amount: infer A } ? A : never;\n\nexport type ElementOf<T> = T extends readonly (infer U)[] ? U : never;\n\nexport const contributionLabel = (kind: ContributionKind): string =>\n  kind === 'employee' ? 'Employee' : 'Other';\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next definitions to src/conditional.ts.",
+          "es": "Agrega las siguientes definiciones a src/conditional.ts."
+        }
+      },
+      {
+        "text": "export const unwrapLabel = (value: WrappedValue): string =>\n  'text' in value ? `text:${value.text}` : `amount:${value.amount}`;\n\nexport const sumAmounts = (values: readonly number[]): number =>\n  values.reduce((total, value) => total + value, 0);\n\nexport const messageText = (\n  message: MessageOf<{ readonly message: string }>,\n): string => message;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next definitions to src/conditional.ts.",
+          "es": "Agrega las siguientes definiciones a src/conditional.ts."
+        }
+      },
+      {
+        "text": "import {\n  contributionLabel,\n  messageText,\n  unwrapLabel,\n  type ElementOf,\n  type KindLabel,\n  type MessageOf,\n  type ToArray,\n  type UnwrapAmount,\n  type UnwrapText,\n  type WrappedValue,\n} from './conditional.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\n\nconst conditionalEmployeeLabel: KindLabel<'employee'> = 'Employee';\nconst conditionalEmployerLabel: KindLabel<'employer'> = 'Other';\nconst conditionalAmounts: ToArray<number> = [100, 200];\n// @ts-expect-error distribution produces separate array alternatives, not a mixed array\nconst conditionalMixed: ToArray<string | number> = ['a', 1];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid values and the first expected-error checks to src/type-checks.ts. A line with @ts-expect-error must fail.",
+          "es": "Agrega valores válidos y las primeras comprobaciones de error esperado a src/type-checks.ts. Una línea con @ts-expect-error debe fallar."
+        }
+      },
+      {
+        "text": "// @ts-expect-error an employee kind maps to Employee, not Other\nconst conditionalWrongLabel: KindLabel<'employee'> = 'Other';\n// @ts-expect-error the constraint requires a message member\ntype ConditionalBadMessage = MessageOf<{ readonly amount: number }>;\nconst conditionalMessage: MessageOf<{ readonly message: string }> = 'checked';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks and keep every check value in the exported array.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación y conserva cada valor en el arreglo exportado."
+        }
+      },
+      {
+        "text": "const conditionalUnwrappedText: UnwrapText<WrappedValue> = 'ledger';\nconst conditionalUnwrappedAmount: UnwrapAmount<WrappedValue> = 1200;\n// @ts-expect-error the unwrapped text branch is a string\nconst conditionalWrongText: UnwrapText<WrappedValue> = 1200;\nconst conditionalElement: ElementOf<readonly number[]> = 1200;\n// @ts-expect-error the element type is number, not string\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks and keep every check value in the exported array.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación y conserva cada valor en el arreglo exportado."
+        }
+      },
+      {
+        "text": "const conditionalWrongElement: ElementOf<readonly number[]> = 'x';\nconst conditionalLabelText = contributionLabel('employee');\nconst conditionalMessageText = messageText('ready');\nconst conditionalUnwrapLabel = unwrapLabel({ amount: 5 });\nexport const conditionalChecks = [\n  conditionalEmployeeLabel,\n  conditionalEmployerLabel,\n  conditionalAmounts,\n  conditionalMixed,\n  conditionalWrongLabel,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks and keep every check value in the exported array.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación y conserva cada valor en el arreglo exportado."
+        }
+      },
+      {
+        "text": "  conditionalMessage,\n  conditionalUnwrappedText,\n  conditionalUnwrappedAmount,\n  conditionalWrongText,\n  conditionalElement,\n  conditionalWrongElement,\n  conditionalLabelText,\n  conditionalMessageText,\n  conditionalUnwrapLabel,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks and keep every check value in the exported array.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación y conserva cada valor en el arreglo exportado."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { contributionLabel, unwrapLabel, sumAmounts, messageText } from '../dist/conditional.js';\n\ntest('contributionLabel separates employee from other kinds', () => {\n  assert.equal(contributionLabel('employee'), 'Employee');\n  assert.equal(contributionLabel('voluntary'), 'Other');\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/conditional.test.js. It imports the emitted file and the first tests.",
+          "es": "Guarda esto como el inicio de test/conditional.test.js. Importa el archivo emitido y las primeras pruebas."
+        }
+      },
+      {
+        "text": "test('unwrapLabel reads the text branch', () => {\n  assert.equal(unwrapLabel({ text: 'ledger' }), 'text:ledger');\n});\n\ntest('unwrapLabel reads the amount branch', () => {\n  assert.equal(unwrapLabel({ amount: 1200 }), 'amount:1200');\n});\n\ntest('sumAmounts adds a list of fictional amounts', () => {\n  assert.equal(sumAmounts([100, 250]), 350);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append more tests to test/conditional.test.js.",
+          "es": "Agrega más pruebas a test/conditional.test.js."
+        }
+      },
+      {
+        "text": "test('sumAmounts returns zero for an empty list', () => {\n  assert.equal(sumAmounts([]), 0);\n});\n\ntest('messageText returns the declared message', () => {\n  assert.equal(messageText('checked'), 'checked');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append more tests to test/conditional.test.js.",
+          "es": "Agrega más pruebas a test/conditional.test.js."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks all TypeScript files and writes nothing. Each @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba todos los archivos de TypeScript y no escribe nada. Cada línea @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/conditional.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/conditional.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/conditional.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The code steps at the start make src/conditional.ts. The import step and the check steps extend src/type-checks.ts. The test steps make test/conditional.test.js.",
+        "es": "Los pasos de código del inicio forman src/conditional.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. Los pasos de prueba forman test/conditional.test.js."
+      },
+      {
+        "en": "The five // @ts-expect-error directives mark expected compile failures: TS2322 for the mixed distributed array, TS2322 for the wrong employee label, TS2741 for the missing message constraint, TS2322 for the wrong text branch and TS2322 for the wrong element type. tsc fails if one of these errors disappears.",
+        "es": "Las cinco directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por el arreglo mixto distribuido, TS2322 por la etiqueta de empleado equivocada, TS2741 por la restricción sin message, TS2322 por la rama de texto equivocada y TS2322 por el tipo de elemento equivocado. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/conditional.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/conditional.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the five marked lines give TS2322 four times and TS2741 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las cinco líneas marcadas dan TS2322 cuatro veces y TS2741 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, labels, amounts and messages are fictional. The emitted JavaScript tests values at run time; conditional types exist only in the type checker.",
+        "es": "Los identificadores de afiliado, etiquetas, importes y mensajes son ficticios. El JavaScript emitido comprueba valores en tiempo de ejecución; los tipos condicionales existen solo en el comprobador de tipos."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M20.L1.P1",
+      "question": {
+        "en": "For `type IsEmployee<T extends ContributionKind> = T extends 'employee' ? true : false`, what is `IsEmployee<'employee'>` and what is `IsEmployee<'voluntary'>`?",
+        "es": "Para `type IsEmployee<T extends ContributionKind> = T extends 'employee' ? true : false`, ¿cuál es `IsEmployee<'employee'>` y cuál es `IsEmployee<'voluntary'>`?"
+      },
+      "answer": {
+        "en": "`IsEmployee<'employee'>` is `true` and `IsEmployee<'voluntary'>` is `false`. The conditional type checks whether the supplied literal kind is assignable to `'employee'`.",
+        "es": "`IsEmployee<'employee'>` es `true` e `IsEmployee<'voluntary'>` es `false`. El tipo condicional comprueba si el tipo literal de contribución suministrado es asignable a `'employee'`."
+      }
+    },
+    {
+      "id": "M20.L1.P2",
+      "question": {
+        "en": "Why does `ToArray<string | number>` reject `['a', 1]` while it accepts `['a']` and `[1]`?",
+        "es": "¿Por qué `ToArray<string | number>` rechaza `['a', 1]` mientras acepta `['a']` y `[1]`?"
+      },
+      "answer": {
+        "en": "Distribution applies `ToArray` to `string` and to `number` separately, so the result is `string[] | number[]`. `['a']` matches `string[]` and `[1]` matches `number[]`, but `['a', 1]` matches neither alternative.",
+        "es": "La distribución aplica `ToArray` a `string` y a `number` por separado, así que el resultado es `string[] | number[]`. `['a']` coincide con `string[]` y `[1]` coincide con `number[]`, pero `['a', 1]` no coincide con ninguna alternativa."
+      }
+    },
+    {
+      "id": "M20.L1.P3",
+      "question": {
+        "en": "Explain what `type ElementOf<T> = T extends readonly (infer U)[] ? U : never` returns for `readonly number[]` and for `string`. Why does `infer` appear only in the true branch?",
+        "es": "Explica qué devuelve `type ElementOf<T> = T extends readonly (infer U)[] ? U : never` para `readonly number[]` y para `string`. ¿Por qué `infer` aparece solo en la rama verdadera?"
+      },
+      "answer": {
+        "en": "For `readonly number[]`, the pattern matches and `infer U` binds the element type `number`, so the result is `number`. For `string`, the array pattern does not match, so the false branch returns `never`. `infer` is valid only where the matched structure gives the compiler something to bind; that is the true branch.",
+        "es": "Para `readonly number[]`, el patrón coincide e `infer U` liga el tipo de elemento `number`, así que el resultado es `number`. Para `string`, el patrón de arreglo no coincide, así que la rama falsa devuelve `never`. `infer` es válido solo donde la estructura coincidente da algo que ligar al compilador; esa es la rama verdadera."
+      }
+    }
+  ]
+}

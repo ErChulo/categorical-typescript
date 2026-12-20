@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 5,
+  "id": "M28.L2",
+  "moduleId": "M28",
+  "title": {
+    "en": "Traversable structures and effects",
+    "es": "Estructuras recorribles y efectos"
+  },
+  "concepts": [
+    "C-TRAVERSABLE"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension batch that needs validation while mapping values"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M28; prerequisites.lessons: M28.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 defines TraverseValid, traversableApply and traversal; sections.2 applies them"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain valid, errors, apply, traversal order and label mapping"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain union types and generic functions; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps expect TS2322 twice and TS2345 once; practice M28.L2.P2 asks for a two-error example"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that types check shapes, tests check finite samples, laws are not proved and data are fictional"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M28.L2.P1 to M28.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 module tests (six new)"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lessons 28.1 and 25.2; sections.3 adds lessons 29.1, 29.2 and 41"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (two records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M28"
+    ],
+    "lessons": [
+      "M28.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "union-types",
+      "literal-types",
+      "discriminated-unions"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-APPLICATIVE-DEFINITION-M28",
+        "locator": "Definition",
+        "supportedClaim": "An applicative provides pure to bring a value into the structure and apply to apply a function inside the structure, and applicatives must satisfy four equational laws."
+      },
+      {
+        "sourceId": "SRC-WIKI-APPLICATIVE-EXAMPLES-M28",
+        "locator": "Examples",
+        "supportedClaim": "In the Maybe applicative, applying a Just function to a Just value gives Just, while Nothing on either side makes the result Nothing; the source presents this as generalized function application with error handling."
+      }
+    ],
+    "adaptationDescription": "The pure and apply operations and the four applicative laws are adapted from the Definition section of Applicative functor. The Maybe example that propagates Nothing is adapted from the Examples section as a contrast; the course TraverseValid type collects all errors from both sides instead, and that behaviour is written and tested for this course. TraverseValid, traversableAll, traversableApply, traversableAmounts, traversableLabels, the fictional ids, amounts and six tests are written for this course. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Explain how a traversal maps a structure while carrying an effect, and how it differs from a plain fold or map.",
+      "es": "Explicar cómo un recorrido mapea una estructura mientras lleva un efecto, y en qué se diferencia de un plegado o un map simple."
+    },
+    {
+      "en": "Implement a validation traversal in TypeScript that keeps valid values in order and collects every error.",
+      "es": "Implementar en TypeScript un recorrido de validación que conserva los valores válidos en orden y recoge todos los errores."
+    },
+    {
+      "en": "State how this collection differs from Maybe propagation and what the compiler and tests do not prove.",
+      "es": "Enunciar en qué se diferencia esta recogida de la propagación de Maybe y qué no demuestran el compilador y las pruebas."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Mapping while an effect happens",
+        "es": "Mapear mientras ocurre un efecto"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension batch contains several amounts. Mapping a label function over the array changes every amount but keeps all items. Validation is different: each item may fail, and the report should explain every bad row. A traversal maps each item into an effectful result and combines those results in order. It keeps the shape when all items succeed and carries the effect when some fail. This lesson continues the applicative work from lesson 25.2 and the fold from lesson 28.1.",
+          "es": "Un lote ficticio de pensiones contiene varios importes. Aplicar una función de etiqueta sobre el arreglo cambia cada importe pero conserva todos los elementos. La validación es distinta: cada elemento puede fallar y el informe debe explicar cada fila mala. Un recorrido mapea cada elemento a un resultado con efecto y combina esos resultados en orden. Conserva la forma cuando todos los elementos tienen éxito y lleva el efecto cuando algunos fallan. Esta lección continúa el trabajo con aplicativos de la lección 25.2 y el plegado de la lección 28.1."
+        },
+        {
+          "en": "The source describes an applicative as a structure with `pure`, which brings a value into the structure, and `apply`, which applies a function inside the structure to a value inside the structure. It also lists four equational laws. Its Maybe example propagates `Nothing`: if either input is `Nothing`, the result is `Nothing`. That choice stops at the first missing value. This lesson instead collects every validation error, so the course behaviour is a deliberate adaptation, not the Maybe example.",
+          "es": "La fuente describe un aplicativo como una estructura con `pure`, que lleva un valor a la estructura, y `apply`, que aplica una función dentro de la estructura a un valor dentro de la estructura. También enumera cuatro leyes ecuacionales. Su ejemplo con Maybe propaga `Nothing`: si cualquiera de las entradas es `Nothing`, el resultado es `Nothing`. Esa elección se detiene en el primer valor ausente. Esta lección, en cambio, recoge todos los errores de validación, así que el comportamiento del curso es una adaptación deliberada, no el ejemplo de Maybe."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Traversal, apply and collected errors",
+        "es": "Recorrido, apply y errores recogidos"
+      },
+      "paragraphs": [
+        {
+          "en": "The course defines `TraverseValid<A>` as a tagged union with two alternatives. `{ valid: true, value }` carries a value of type `A`. `{ valid: false, errors }` carries a read-only list of error strings. `traversableValid` and `traversableInvalid` build the two alternatives. A tagged union keeps the two cases apart; a plain string or `undefined` could not tell a valid value from a missing one.",
+          "es": "El curso define `TraverseValid<A>` como una unión etiquetada con dos alternativas. `{ valid: true, value }` lleva un valor de tipo `A`. `{ valid: false, errors }` lleva una lista de solo lectura de textos de error. `traversableValid` y `traversableInvalid` construyen las dos alternativas. Una unión etiquetada mantiene separados los dos casos; un texto simple o `undefined` no podría distinguir un valor válido de uno ausente."
+        },
+        {
+          "en": "`traversableApply<A, B>(fn, input)` takes a function inside `TraverseValid` and an input inside `TraverseValid`. If both are valid, it returns a valid result with `fn.value(input.value)`. If either side is invalid, it returns `{ valid: false, errors }` with the function-side errors first and the input-side errors second. This combines two independent results instead of using the first failure to skip the other side.",
+          "es": "`traversableApply<A, B>(fn, input)` toma una función dentro de `TraverseValid` y una entrada dentro de `TraverseValid`. Si ambas son válidas, devuelve un resultado válido con `fn.value(input.value)`. Si algún lado no es válido, devuelve `{ valid: false, errors }` con los errores de la función primero y los de la entrada después. Esto combina dos resultados independientes en vez de usar el primer fallo para saltar el otro lado."
+        },
+        {
+          "en": "`traversableAll<A, B>(items, check)` applies `check` to each item with its index, left to right. Valid results are pushed to `values` and invalid results add their errors to `errors`. The return value is valid only when the error list is empty. This is a traversal: it maps each item to a `TraverseValid` and combines the results in input order. `traversableAmounts` and `traversableLabels` are two checks built for fictional pension amounts.",
+          "es": "`traversableAll<A, B>(items, check)` aplica `check` a cada elemento con su índice, de izquierda a derecha. Los resultados válidos se añaden a `values` y los inválidos agregan sus errores a `errors`. El valor de retorno es válido solo cuando la lista de errores está vacía. Esto es un recorrido: mapea cada elemento a un `TraverseValid` y combina los resultados en orden de entrada. `traversableAmounts` y `traversableLabels` son dos comprobaciones creadas para importes ficticios de pensión."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Writing a validation traversal",
+        "es": "Escribir un recorrido de validación"
+      },
+      "paragraphs": [
+        {
+          "en": "`traversableAll([1200, 300], (n) => traversableValid(n))` returns `{ valid: true, value: [1200, 300] }`. `traversableAmounts([-1, 200, -3])` returns `{ valid: false, errors: ['P-0001: negative', 'P-0003: negative'] }`: the valid middle amount is kept during the pass, but the final result carries both errors in input order. The empty input returns `{ valid: true, value: [] }`, so a traversal over no items needs no initial error.",
+          "es": "`traversableAll([1200, 300], (n) => traversableValid(n))` devuelve `{ valid: true, value: [1200, 300] }`. `traversableAmounts([-1, 200, -3])` devuelve `{ valid: false, errors: ['P-0001: negative', 'P-0003: negative'] }`: el importe válido del medio se conserva durante la pasada, pero el resultado final lleva ambos errores en orden de entrada. La entrada vacía devuelve `{ valid: true, value: [] }`, así que un recorrido sin elementos no necesita error inicial."
+        },
+        {
+          "en": "`traversableApply(traversableValid((n) => n * 2), traversableValid(21))` returns `{ valid: true, value: 42 }`. `traversableApply(traversableInvalid('a'), traversableInvalid('b'))` returns `{ valid: false, errors: ['a', 'b'] }`. `traversableLabels([1200])` returns `{ valid: true, value: ['P-0001:1200'] }`. The label function adds the prefix `P-0001:` when the amount is at least 100; otherwise it returns the error `'P-0001: below minimum'`.",
+          "es": "`traversableApply(traversableValid((n) => n * 2), traversableValid(21))` devuelve `{ valid: true, value: 42 }`. `traversableApply(traversableInvalid('a'), traversableInvalid('b'))` devuelve `{ valid: false, errors: ['a', 'b'] }`. `traversableLabels([1200])` devuelve `{ valid: true, value: ['P-0001:1200'] }`. La función de etiqueta añade el prefijo `P-0001:` cuando el importe es al menos 100; si no, devuelve el error `'P-0001: below minimum'`."
+        },
+        {
+          "en": "The compile-only block checks five facts. Valid results, traversals, labels, an empty traversal and an application compile. Storing a string as a `TraverseValid<number>` gives TS2322. Passing a string-input function to a `TraverseValid<number>` gives TS2345. Storing `traversableAmounts([100])` in a `string` gives TS2322. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if a line stops being an error.",
+          "es": "El bloque de solo compilación comprueba cinco hechos. Resultados válidos, recorridos, etiquetas, un recorrido vacío y una aplicación compilan. Guardar un texto como `TraverseValid<number>` da TS2322. Pasar una función de entrada de texto a un `TraverseValid<number>` da TS2345. Guardar `traversableAmounts([100])` en un `string` da TS2322. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si una línea deja de ser un error."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What a traversal does not prove",
+        "es": "Lo que un recorrido no demuestra"
+      },
+      "paragraphs": [
+        {
+          "en": "TypeScript 7.0.2 with `strict` checks the declared types and rejects the three invalid lines above. It does not prove the four applicative laws, purity, termination, fairness or that every item is checked. The six tests run emitted JavaScript on finite samples. Passing those samples is evidence, not a proof of a law for every input. The browser page has no TypeScript compiler (OI-035), so the lab commands run on Node with TypeScript 7.0.2 and Node.js 24.22.1.",
+          "es": "TypeScript 7.0.2 con `strict` comprueba los tipos declarados y rechaza las tres líneas inválidas anteriores. No demuestra las cuatro leyes de aplicativo, pureza, terminación, equidad ni que cada elemento se compruebe. Las seis pruebas ejecutan JavaScript emitido con muestras finitas. Aprobar esas muestras es evidencia, no una demostración de una ley para toda entrada. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos del laboratorio se ejecutan en Node con TypeScript 7.0.2 y Node.js 24.22.1."
+        },
+        {
+          "en": "The member identifiers, amounts, labels and rules are fictional and synthetic. They are course examples, not pension law or real records. Collecting every error is an error-accumulation strategy; Maybe propagation in the source example is a fail-fast strategy. Neither is automatically correct for every report. A payroll close may need to stop on a malformed row, while a data-quality report may need every issue. State the policy, then choose the structure and test it.",
+          "es": "Los identificadores de afiliado, importes, etiquetas y reglas son ficticios y sintéticos. Son ejemplos del curso, no derecho de pensiones ni registros reales. Recoger todos los errores es una estrategia de acumulación; la propagación de Maybe del ejemplo de la fuente es una estrategia de parada inmediata. Ninguna es automáticamente correcta para todo informe. Un cierre de nómina puede necesitar parar ante una fila mal formada, mientras que un informe de calidad de datos puede necesitar todos los problemas. Declara la política, elige la estructura y pruébala."
+        },
+        {
+          "en": "Lesson 29.1 moves from folding lists to F-algebras, where one algebra evaluates a recursive shape. Lesson 29.2 studies coalgebras that generate structures from a seed. Lesson 41 verifies algebraic laws with property tests and finite enumerations. Use a traversal when each item produces an effect and you need to combine the effects in a known order; use a plain map when no effect is involved, and a fold when the result is one value rather than a same-shaped collection.",
+          "es": "La lección 29.1 pasa de plegar listas a las F-álgebras, donde un álgebra evalúa una forma recursiva. La lección 29.2 estudia coálgebras que generan estructuras a partir de una semilla. La lección 41 verifica leyes algebraicas con pruebas de propiedades y enumeraciones finitas. Usa un recorrido cuando cada elemento produce un efecto y necesitas combinar los efectos en un orden conocido; usa un map simple cuando no hay efecto, y un plegado cuando el resultado es un valor en vez de una colección con la misma forma."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 28.1. Add src/traversable.ts, add an import and compile-only checks to src/type-checks.ts, and add test/traversable.test.js. Check the types, compile, then run six earlier tests and six new tests. The amounts and labels are fictional.",
+      "es": "Abre pension-lab de la lección 28.1. Agrega src/traversable.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/traversable.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Los importes y las etiquetas son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 28.1.",
+          "es": "Entra en el proyecto de la lección 28.1."
+        }
+      },
+      {
+        "text": "export type TraverseValid<A> =\n  | { readonly valid: true; readonly value: A }\n  | { readonly valid: false; readonly errors: readonly string[] };\n\nexport const traversableValid = <A>(value: A): TraverseValid<A> => ({\n  valid: true,\n  value,\n});\n\nexport const traversableInvalid = <A = never>(\n  ...errors: readonly string[]\n): TraverseValid<A> => ({ valid: false, errors });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/traversable.ts. TraverseValid carries either a value or a list of errors, with constructors for both cases.",
+          "es": "Guarda esto como el inicio de src/traversable.ts. TraverseValid lleva un valor o una lista de errores, con constructores para ambos casos."
+        }
+      },
+      {
+        "text": "\nexport const traversableApply = <A, B>(\n  fn: TraverseValid<(value: A) => B>,\n  input: TraverseValid<A>,\n): TraverseValid<B> => {\n  if (fn.valid && input.valid) return { valid: true, value: fn.value(input.value) };\n  const errors = [\n    ...(fn.valid ? [] : fn.errors),\n    ...(input.valid ? [] : input.errors),\n  ];\n  return { valid: false, errors };\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append traversableApply. It applies a function inside the structure and collects errors from both sides when either side is invalid.",
+          "es": "Agrega traversableApply. Aplica una función dentro de la estructura y recoge errores de ambos lados cuando alguno no es válido."
+        }
+      },
+      {
+        "text": "\nexport const traversableAll = <A, B>(\n  items: readonly A[],\n  check: (item: A, index: number) => TraverseValid<B>,\n): TraverseValid<readonly B[]> => {\n  const values: B[] = [];\n  const errors: string[] = [];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the start of traversableAll. It declares the item type A, the result type B and one error list for the whole traversal.",
+          "es": "Agrega el inicio de traversableAll. Declara el tipo de elemento A, el tipo de resultado B y una lista de errores para todo el recorrido."
+        }
+      },
+      {
+        "text": "  items.forEach((item, index) => {\n    const result = check(item, index);\n    if (result.valid) values.push(result.value);\n    else errors.push(...result.errors);\n  });\n  return errors.length === 0\n    ? { valid: true, value: values }\n    : { valid: false, errors };\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the body of traversableAll. It visits items in input order and returns either all values or all collected errors.",
+          "es": "Agrega el cuerpo de traversableAll. Visita los elementos en orden de entrada y devuelve todos los valores o todos los errores recogidos."
+        }
+      },
+      {
+        "text": "\nexport const traversableAmounts = (\n  amounts: readonly number[],\n): TraverseValid<readonly number[]> =>\n  traversableAll(amounts, (amount, index) =>\n    amount >= 0\n      ? traversableValid(amount)\n      : traversableInvalid(`P-000${index + 1}: negative`),\n  );\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append traversableAmounts. It rejects negative amounts and labels each error with a fictional member id.",
+          "es": "Agrega traversableAmounts. Rechaza importes negativos y etiqueta cada error con un identificador ficticio de afiliado."
+        }
+      },
+      {
+        "text": "\nexport const traversableLabels = (\n  amounts: readonly number[],\n): TraverseValid<readonly string[]> =>\n  traversableAll(amounts, (amount, index) =>\n    amount >= 100\n      ? traversableValid(`P-000${index + 1}:${amount}`)\n      : traversableInvalid(`P-000${index + 1}: below minimum`),\n  );\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append traversableLabels. It maps valid amounts to labels and reports a separate error when an amount is below 100.",
+          "es": "Agrega traversableLabels. Convierte importes válidos en etiquetas e informa un error separado cuando un importe es menor que 100."
+        }
+      },
+      {
+        "text": "import {\n  traversableAll,\n  traversableAmounts,\n  traversableApply,\n  traversableInvalid,\n  traversableLabels,\n  traversableValid,\n  type TraverseValid,\n} from './traversable.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst travAmount: TraverseValid<number> = traversableValid(1200);\nconst travAmountsOk = traversableAmounts([1200, 300]);\nconst travLabelsOk = traversableLabels([1200, 300]);\nconst travEmpty = traversableAll([], (amount: number) => traversableValid(amount));\nconst travDoubled = traversableApply(\n  traversableValid((value: number) => value * 2),\n  travAmount,\n);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid traversal values: one amount, a valid array, labels, an empty traversal and an applied function.",
+          "es": "Agrega valores válidos de recorrido: un importe, un arreglo válido, etiquetas, un recorrido vacío y una función aplicada."
+        }
+      },
+      {
+        "text": "\nconst traversableAmountsBad = traversableAmounts([-1, 200, -3]);\nconst traversableApplyBad = traversableApply(\n  traversableInvalid<(value: number) => number>('left'),\n  traversableInvalid<number>('right'),\n);\n\n// @ts-expect-error a string is not a number value.\nconst traversableBadValid: TraverseValid<number> = traversableValid('P-0001');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append invalid traversal values and an expected error: traversableValid cannot store a string as a number.",
+          "es": "Agrega valores inválidos de recorrido y un error esperado: traversableValid no puede guardar un texto como número."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error traversableApply needs a number input, not a string.\nconst traversableBadApply = traversableApply(traversableValid((value: string) => value.length), traversableValid(7));\n\n// @ts-expect-error traversableAmounts returns a result, not a string.\nconst traversableBadResult: string = traversableAmounts([100]);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a string-input function does not accept a number, and a traversal result is not a string.",
+          "es": "Agrega dos errores esperados: una función de entrada de texto no acepta un número y un resultado de recorrido no es un texto."
+        }
+      },
+      {
+        "text": "\nexport const traversableChecks = [\n  travAmount,\n  travAmountsOk,\n  travLabelsOk,\n  travEmpty,\n  travDoubled,\n  traversableAmountsBad,\n  traversableApplyBad,\n  traversableBadValid,\n  traversableBadApply,\n  traversableBadResult,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. It uses every check value, including the three expected errors.",
+          "es": "Agrega la exportación. Usa cada valor de comprobación, incluidos los tres errores esperados."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  traversableAll,\n  traversableAmounts,\n  traversableApply,\n  traversableInvalid,\n  traversableLabels,\n  traversableValid,\n} from '../dist/traversable.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/traversable.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/traversable.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('traversableAll keeps valid values in order', () => {\n  assert.deepEqual(traversableAll([1200, 300], (n) => traversableValid(n)), { valid: true, value: [1200, 300] });\n});\ntest('traversableAll collects all errors in order', () => {\n  assert.deepEqual(traversableAmounts([-1, 200, -3]), { valid: false, errors: ['P-0001: negative', 'P-0003: negative'] });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 1 and 2. They check valid order and that two bad items produce two errors in input order.",
+          "es": "Agrega las pruebas 1 y 2. Comprueban el orden válido y que dos elementos malos producen dos errores en orden de entrada."
+        }
+      },
+      {
+        "text": "\ntest('traversableAll accepts an empty input', () => {\n  assert.deepEqual(traversableAll([], (n) => traversableValid(n)), { valid: true, value: [] });\n});\ntest('traversableApply combines two valid values', () => {\n  const result = traversableApply(traversableValid((n) => n * 2), traversableValid(21));\n  assert.deepEqual(result, { valid: true, value: 42 });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 3 and 4. They check the empty traversal and application of a function to a valid value.",
+          "es": "Agrega las pruebas 3 y 4. Comprueban el recorrido vacío y la aplicación de una función a un valor válido."
+        }
+      },
+      {
+        "text": "\ntest('traversableApply collects errors from both sides', () => {\n  const result = traversableApply(traversableInvalid('a'), traversableInvalid('b'));\n  assert.deepEqual(result, { valid: false, errors: ['a', 'b'] });\n});\ntest('traversableLabels labels valid amounts', () => {\n  const result = traversableLabels([1200]);\n  assert.deepEqual(result, { valid: true, value: ['P-0001:1200'] });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 5 and 6. They check error collection from both arguments and label mapping.",
+          "es": "Agrega las pruebas 5 y 6. Comprueban la recogida de errores de ambos argumentos y el mapeo de etiquetas."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/traversable.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/traversable.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/foldable.test.js test/traversable.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: 6 earlier and 6 new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: 6 anteriores y 6 nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The six code steps after cd make src/traversable.ts. The import step and the four check steps extend src/type-checks.ts. The import step and the three test steps make test/traversable.test.js. The traversable names avoid a clash with earlier lessons.",
+        "es": "Los seis pasos de código después de cd forman src/traversable.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los tres pasos de prueba forman test/traversable.test.js. Los nombres traversable evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2322 twice for the string value and traversal result, and TS2345 once for the mismatched function input. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 dos veces por el texto y el resultado de recorrido, y TS2345 una vez por la entrada de función incompatible. tsc falla si desaparece alguno de estos errores."
+      },
+      {
+        "en": "The tests import dist/traversable.js. Run npx tsc after each source change, or the tests check an old build. The six new tests check samples, not every input.",
+        "es": "Las pruebas importan dist/traversable.js. Ejecuta npx tsc después de cada cambio en el código, o las pruebas comprueban una compilación antigua. Las seis pruebas nuevas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the marked lines give TS2322 twice and TS2345 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las líneas marcadas dan TS2322 dos veces y TS2345 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, amounts, labels and rules are fictional and synthetic. The emitted JavaScript contains functions and values only; the tests check runtime values, not a proof of the applicative laws or validation completeness.",
+        "es": "Los identificadores de afiliado, importes, etiquetas y reglas son ficticios y sintéticos. El JavaScript emitido contiene solo funciones y valores; las pruebas comprueban valores en tiempo de ejecución, no una demostración de las leyes de aplicativo ni de completitud de la validación."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M28.L2.P1",
+      "question": {
+        "en": "What does a traversal do with a list and an effectful function?",
+        "es": "¿Qué hace un recorrido con una lista y una función con efecto?"
+      },
+      "answer": {
+        "en": "It applies the function to each item in order, collects the successful values in the same order and combines the effects. If every item is valid, it returns a valid list. If some items fail, it returns the combined effect instead of a list. The course traversal collects all error strings rather than stopping at the first failure.",
+        "es": "Aplica la función a cada elemento en orden, recoge los valores exitosos en el mismo orden y combina los efectos. Si todos los elementos son válidos, devuelve una lista válida. Si algunos fallan, devuelve el efecto combinado en vez de una lista. El recorrido del curso recoge todos los textos de error en lugar de detenerse en el primer fallo."
+      }
+    },
+    {
+      "id": "M28.L2.P2",
+      "question": {
+        "en": "Give a three-amount input to `traversableAmounts` that produces two errors, and state the errors in order.",
+        "es": "Da una entrada de tres importes para `traversableAmounts` que produzca dos errores y enuncia los errores en orden."
+      },
+      "answer": {
+        "en": "`traversableAmounts([-1, 200, -3])` returns `{ valid: false, errors: ['P-0001: negative', 'P-0003: negative'] }`. The amount 200 in the middle is valid, but the whole result is invalid because two items failed. The errors keep input order, so the first error names `P-0001` and the second names `P-0003`.",
+        "es": "`traversableAmounts([-1, 200, -3])` devuelve `{ valid: false, errors: ['P-0001: negative', 'P-0003: negative'] }`. El importe 200 del medio es válido, pero todo el resultado es inválido porque fallaron dos elementos. Los errores conservan el orden de entrada, así que el primer error nombra `P-0001` y el segundo nombra `P-0003`."
+      }
+    },
+    {
+      "id": "M28.L2.P3",
+      "question": {
+        "en": "Why does `traversableApply` take both a function result and an argument result, and what does it return when both are invalid?",
+        "es": "¿Por qué `traversableApply` toma un resultado de función y un resultado de argumento, y qué devuelve cuando ambos son inválidos?"
+      },
+      "answer": {
+        "en": "`traversableApply` combines two independent effectful values, just as applicative application applies a function inside the structure to a value inside the structure. It needs both results so it can either apply the function to the argument or report failures from both sides. With two invalid sides it returns `{ valid: false, errors }`, with the function-side errors followed by the argument-side errors. It does not stop at the first side.",
+        "es": "`traversableApply` combina dos valores independientes con efecto, igual que la aplicación de un aplicativo aplica una función dentro de la estructura a un valor dentro de la estructura. Necesita ambos resultados para aplicar la función al argumento o informar fallos de ambos lados. Con dos lados inválidos devuelve `{ valid: false, errors }`, con los errores del lado de la función seguidos de los del lado del argumento. No se detiene en el primer lado."
+      }
+    }
+  ]
+}

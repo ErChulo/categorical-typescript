@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 5,
+  "id": "M34.L2",
+  "moduleId": "M34",
+  "title": {
+    "en": "Commutative diagrams and universal properties",
+    "es": "Diagramas conmutativos y propiedades universales"
+  },
+  "concepts": [
+    "C-COMMUTATIVE-PROPERTIES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents two fictional service-credit paths that must agree only on whole years"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M34; prerequisites.lessons: M34.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define diagram, path, composition and commutative diagram"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain composition, wholeYears, diagramCommutes, VerificationStatus, diagramStatus and statusLabel"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain literal unions, interfaces and functions; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.3"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 twice and TS2741 once; practice M34.L2.P2 asks for a fractional counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that tests check samples, correctness is relative to the spec, no proof ran, emitted JavaScript lacks annotations and browser has no compiler"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M34.L2.P1 to M34.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 34.1, lesson 14.1 and lesson 35.2; sections.3 adds M35"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (4 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M34"
+    ],
+    "lessons": [
+      "M34.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "literal-types",
+      "discriminated-unions"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-COMMUTATIVE-DIAGRAM-M34",
+        "locator": "Commutative diagram",
+        "supportedClaim": "A commutative diagram is a diagram in which all directed paths with the same start and end points lead to the same result."
+      },
+      {
+        "sourceId": "SRC-WIKI-COMMUTATIVE-DIAGRAM-VERIFY-M34",
+        "locator": "Verifying commutativity",
+        "supportedClaim": "A diagram may be non-commutative: composition along different paths in the diagram may give different results."
+      },
+      {
+        "sourceId": "SRC-CTFP-COMMUTING-DIAGRAMS-M34",
+        "locator": "17.2 Commuting Diagrams",
+        "supportedClaim": "Commuting diagrams express when a morphism can be described as a composition in more than one way, and they form the basis of most universal constructions."
+      },
+      {
+        "sourceId": "SRC-WIKI-FORMAL-SPEC-LIMITS-M34",
+        "locator": "Limitations",
+        "supportedClaim": "A design is correct only with respect to a given specification; whether the specification describes the real problem is a separate issue."
+      }
+    ],
+    "adaptationDescription": "The definition of a commutative diagram and its possible failure are adapted from the Wikipedia Commutative diagram article. Commuting diagrams and their role in universal constructions are adapted from section 17.2 of Category Theory for Programmers. The correctness limitation is adapted from the Wikipedia Formal specification article. The fictional ServiceInput, doubleService, truncateService, wholeYears, diagramCommutes, status type and six tests are course material. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Read a commutative diagram as an equality between two composition paths.",
+      "es": "Leer un diagrama conmutativo como una igualdad entre dos caminos de composición."
+    },
+    {
+      "en": "Check a fictional service-year diagram on samples and give a fractional counterexample.",
+      "es": "Comprobar con muestras un diagrama ficticio de años de servicio y dar un contraejemplo fraccionario."
+    },
+    {
+      "en": "State assumptions and verification status honestly: checked on samples, not proved.",
+      "es": "Enunciar supuestos y estado de verificación con honestidad: comprobado con muestras, no probado."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Two paths must agree",
+        "es": "Dos caminos deben coincidir"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension office computes service credit in two steps. Path A doubles the years and then removes the fractional part. Path B removes the fractional part and then doubles. For whole years the two paths agree. For 1.5 years they give 3 and 2. The mismatch is a diagram that does not commute outside a stated assumption. This lesson continues the formal specifications of lesson 34.1 and the universal properties of lesson 14.1.",
+          "es": "Una oficina de pensiones ficticia calcula el crédito de servicio en dos pasos. El camino A duplica los años y después quita la parte fraccionaria. El camino B quita la parte fraccionaria y después duplica. Para años enteros los dos caminos coinciden. Para 1,5 años dan 3 y 2. La diferencia es un diagrama que no conmuta fuera de un supuesto declarado. Esta lección continúa las especificaciones formales de la lección 34.1 y las propiedades universales de la lección 14.1."
+        },
+        {
+          "en": "A diagram has objects and arrows between them. A path is a composition of arrows. A commutative diagram is a diagram in which all directed paths with the same start and end points lead to the same result. In a square with arrows f, g, h and k from the top-left to bottom-right, commutativity is the equation `k ∘ g = h ∘ f`. The equation says that applying one path gives the same value as applying the other.",
+          "es": "Un diagrama tiene objetos y flechas entre ellos. Un camino es una composición de flechas. Un diagrama conmutativo es un diagrama en el que todos los caminos dirigidos con el mismo inicio y el mismo final llevan al mismo resultado. En un cuadrado con flechas f, g, h y k desde arriba a la izquierda hasta abajo a la derecha, la conmutatividad es la ecuación `k ∘ g = h ∘ f`. La ecuación dice que aplicar un camino da el mismo valor que aplicar el otro."
+        },
+        {
+          "en": "The source on commuting diagrams says that a commuting diagram expresses when one morphism can be described as a composition in more than one way, and that these diagrams form the basis of most universal constructions. A universal property is a statement that an object and its arrows have a unique factorization property. Lesson 35.2 studies a pullback, which is a universal cone over two arrows; this lesson first makes the equality of two paths explicit.",
+          "es": "La fuente sobre diagramas conmutativos dice que un diagrama conmutativo expresa cuándo un morfismo se puede describir como una composición de más de una forma, y que estos diagramas forman la base de casi todas las construcciones universales. Una propiedad universal es un enunciado de que un objeto y sus flechas tienen una propiedad de factorización única. La lección 35.2 estudia un retroceso, que es un cono universal sobre dos flechas; esta lección hace primero explícita la igualdad de dos caminos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Composition, paths and assumptions",
+        "es": "Composición, caminos y supuestos"
+      },
+      "paragraphs": [
+        {
+          "en": "Composition applies the right function first and then the left function. `truncateService(doubleService(input))` is one path from `ServiceInput` to `ServiceInput`; `doubleService(truncateService(input))` is the other. `wholeYears` states the assumption: the input years are an integer. `diagramCommutes` returns true when the two final years are equal. The diagram is drawn as a square whose two paths start at an input and end at an output.",
+          "es": "La composición aplica primero la función de la derecha y después la función de la izquierda. `truncateService(doubleService(input))` es un camino de `ServiceInput` a `ServiceInput`; `doubleService(truncateService(input))` es el otro. `wholeYears` enuncia el supuesto: los años de entrada son un entero. `diagramCommutes` devuelve verdadero cuando los dos años finales son iguales. El diagrama se dibuja como un cuadrado cuyos dos caminos empiezan en una entrada y terminan en una salida."
+        },
+        {
+          "en": "The source warns that a diagram may be non-commutative: composition along different paths may give different results. The fractional input is that case. When the years are whole, `Math.trunc(2 * n)` and `2 * Math.trunc(n)` both equal `2 * n`. That short algebra argument covers all integers, but the TypeScript program does not prove it; it only runs the function on samples.",
+          "es": "La fuente advierte que un diagrama puede no ser conmutativo: la composición por caminos diferentes puede dar resultados distintos. La entrada fraccionaria es ese caso. Cuando los años son enteros, `Math.trunc(2 * n)` y `2 * Math.trunc(n)` son ambos `2 * n`. Ese argumento algebraico corto cubre todos los enteros, pero el programa TypeScript no lo demuestra; solo ejecuta la función con muestras."
+        },
+        {
+          "en": "A diagram check needs three stated items: the objects and arrows, the domain assumptions, and the meaning of equality. Here the objects are `ServiceInput` values, the arrows are pure functions, the assumption is `wholeYears`, and equality compares the numeric `years` field. Without the assumption, the claimed commutativity is false.",
+          "es": "Una comprobación de diagrama necesita tres elementos declarados: los objetos y flechas, los supuestos del dominio y el significado de igualdad. Aquí los objetos son valores `ServiceInput`, las flechas son funciones puras, el supuesto es `wholeYears` y la igualdad compara el campo numérico `years`. Sin el supuesto, la conmutatividad afirmada es falsa."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A sample check and a counterexample",
+        "es": "Una comprobación por muestras y un contraejemplo"
+      },
+      "paragraphs": [
+        {
+          "en": "For `{ memberId: 'P-0201', years: 2 }`, path A computes `2 * 2 = 4` and keeps 4. Path B keeps 2 and doubles it to 4. `diagramCommutes` returns true. For `{ memberId: 'P-0204', years: 1.5 }`, path A computes `Math.trunc(3) = 3`, while path B computes `2 * Math.trunc(1.5) = 2`. `diagramCommutes` returns false. The counterexample shows why the whole-year assumption is necessary.",
+          "es": "Para `{ memberId: 'P-0201', years: 2 }`, el camino A calcula `2 * 2 = 4` y conserva 4. El camino B conserva 2 y lo duplica a 4. `diagramCommutes` devuelve verdadero. Para `{ memberId: 'P-0204', years: 1.5 }`, el camino A calcula `Math.trunc(3) = 3`, mientras que el camino B calcula `2 * Math.trunc(1.5) = 2`. `diagramCommutes` devuelve falso. El contraejemplo muestra por qué es necesario el supuesto de años enteros."
+        },
+        {
+          "en": "`doubleService` and `truncateService` both return new objects. `VerificationStatus` is a union of the literals `checked-on-samples` and `not-checked`. `diagramStatus` has type `VerificationStatus`, and `statusLabel` turns each alternative into text. The type deliberately has no `proved` member, so a claim of proof needs a different artifact or review.",
+          "es": "`doubleService` y `truncateService` devuelven objetos nuevos. `VerificationStatus` es una unión de los literales `checked-on-samples` y `not-checked`. `diagramStatus` tiene tipo `VerificationStatus` y `statusLabel` convierte cada alternativa en texto. El tipo no tiene deliberadamente un miembro `proved`, así que una afirmación de prueba necesita otro artefacto o una revisión."
+        },
+        {
+          "en": "The compile-only block checks that valid inputs and both paths compile, and that a `proved` literal, string years and a missing `years` field fail. The tests check the whole-year case, the fractional case, each operation and the label. A picture of the square would show the same facts: two paths from the input to the output, equal for whole years and different for 1.5.",
+          "es": "El bloque de solo compilación comprueba que entradas válidas y ambos caminos compilan, y que un literal `proved`, años de texto y un campo `years` ausente fallan. Las pruebas comprueban el caso de años enteros, el caso fraccionario, cada operación y la etiqueta. Una imagen del cuadrado mostraría los mismos hechos: dos caminos de la entrada a la salida, iguales para años enteros y diferentes para 1,5."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the check proves and what it does not",
+        "es": "Qué prueba la comprobación y qué no"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block includes three expected errors: TS2322 for `proved`, TS2322 for `years: 'two'`, and TS2741 for a `ServiceInput` without `years`. The six tests run emitted JavaScript. They confirm the sample path equality, the fractional counterexample and the status label. They do not prove a diagram for every input or check a real pension rule.",
+          "es": "El bloque de solo compilación incluye tres errores esperados: TS2322 por `proved`, TS2322 por `years: 'two'` y TS2741 por un `ServiceInput` sin `years`. Las seis pruebas ejecutan JavaScript emitido. Confirman la igualdad de caminos en la muestra, el contraejemplo fraccionario y la etiqueta de estado. No demuestran un diagrama para cada entrada ni comprueban una regla real de pensión."
+        },
+        {
+          "en": "The source on formal specifications states that a design is correct only with respect to a given specification. For a diagram, correctness depends on the chosen objects, functions and equality. Changing `Math.trunc` to `Math.round` changes the diagram. The honest status here is `checked-on-samples`; no proof assistant or exhaustive checker ran. The browser page has no TypeScript compiler (OI-035).",
+          "es": "La fuente sobre especificaciones formales afirma que un diseño es correcto solo respecto a una especificación dada. Para un diagrama, la corrección depende de los objetos, las funciones y la igualdad elegidos. Cambiar `Math.trunc` por `Math.round` cambia el diagrama. El estado honesto aquí es `checked-on-samples`; no se ejecutó un asistente de pruebas ni un comprobador exhaustivo. La página del navegador no tiene compilador de TypeScript (OI-035)."
+        },
+        {
+          "en": "The emitted JavaScript contains functions and objects, not type annotations. Type assertions can bypass compile checks, and JSON input has no guaranteed shape. Member ids, service years and the multiplier are fictional. M35 studies limits and colimits, including the pullback that generalizes matching two paths or keys.",
+          "es": "El JavaScript emitido contiene funciones y objetos, no anotaciones de tipo. Las aserciones de tipo pueden saltar las comprobaciones de compilación y la entrada JSON no tiene forma garantizada. Los identificadores de afiliado, años de servicio y el multiplicador son ficticios. M35 estudia límites y colimits, incluido el retroceso que generaliza la coincidencia de dos caminos o claves."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 34.1. Add src/commuting.ts, add an import and compile-only checks to src/type-checks.ts, and add test/commuting.test.js. Check the types, compile, then run six earlier tests and six new tests. The service inputs are fictional.",
+      "es": "Abre pension-lab de la lección 34.1. Agrega src/commuting.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/commuting.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Las entradas de servicio son ficticias."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from the previous lesson.",
+          "es": "Entra en el proyecto desde la lección anterior."
+        }
+      },
+      {
+        "text": "export type VerificationStatus = 'checked-on-samples' | 'not-checked';\n\nexport interface ServiceInput {\n  readonly memberId: string;\n  readonly years: number;\n}\n\nexport const doubleService = (input: ServiceInput): ServiceInput => ({\n  ...input,\n  years: input.years * 2,\n});\n\nexport const truncateService = (input: ServiceInput): ServiceInput => ({\n  ...input,\n  years: Math.trunc(input.years),\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/commuting.ts. It defines the status union, input shape and two service operations.",
+          "es": "Guarda esto como el inicio de src/commuting.ts. Define la unión de estado, la forma de entrada y dos operaciones de servicio."
+        }
+      },
+      {
+        "text": "});\n\nexport const wholeYears = (input: ServiceInput): boolean =>\n  Number.isInteger(input.years);\n\nexport const diagramCommutes = (input: ServiceInput): boolean =>\n  truncateService(doubleService(input)).years ===\n  doubleService(truncateService(input)).years;\n\nexport const diagramStatus: VerificationStatus = 'checked-on-samples';\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue src/commuting.ts with the path check, status and label.",
+          "es": "Continúa src/commuting.ts con la comprobación de caminos, el estado y la etiqueta."
+        }
+      },
+      {
+        "text": "export const statusLabel = (status: VerificationStatus): string =>\n  status === 'checked-on-samples' ? 'checked on samples only' : 'not checked';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue src/commuting.ts with the path check, status and label.",
+          "es": "Continúa src/commuting.ts con la comprobación de caminos, el estado y la etiqueta."
+        }
+      },
+      {
+        "text": "import {\n  diagramCommutes,\n  diagramStatus,\n  doubleService,\n  statusLabel,\n  truncateService,\n  wholeYears,\n  type ServiceInput,\n  type VerificationStatus,\n} from './commuting.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import to the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "const commutingInput: ServiceInput = { memberId: 'P-0201', years: 2 };\nconst commutingDouble = doubleService(commutingInput);\nconst commutingTruncated = truncateService(commutingInput);\nconst commutingWhole: boolean = wholeYears(commutingInput);\nconst commutingAgrees: boolean = diagramCommutes(commutingInput);\nconst commutingStatus: VerificationStatus = diagramStatus;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append these compile-only values and expected errors to src/type-checks.ts.",
+          "es": "Agrega estos valores de solo compilación y errores esperados a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const commutingLabel: string = statusLabel(commutingStatus);\n\n// @ts-expect-error only the two declared status literals are allowed.\nconst commutingBadStatus: VerificationStatus = 'proved';\n// @ts-expect-error ServiceInput.years is a number.\nconst commutingBadYears: ServiceInput = { memberId: 'P-0203', years: 'two' };\n// @ts-expect-error a ServiceInput needs years.\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue the compile-only values and expected errors in src/type-checks.ts.",
+          "es": "Continúa los valores de solo compilación y errores esperados en src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const commutingMissingYears: ServiceInput = { memberId: 'P-0204' };\n\nexport const commutingChecks = [\n  commutingInput,\n  commutingDouble,\n  commutingTruncated,\n  commutingWhole,\n  commutingAgrees,\n  commutingStatus,\n  commutingLabel,\n  commutingBadStatus,\n  commutingBadYears,\n  commutingMissingYears,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue the compile-only values and expected errors in src/type-checks.ts.",
+          "es": "Continúa los valores de solo compilación y errores esperados en src/type-checks.ts."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  diagramCommutes,\n  diagramStatus,\n  doubleService,\n  statusLabel,\n  truncateService,\n  wholeYears,\n} from '../dist/commuting.js';\n\ntest('wholeYears accepts integer service years only', () => {\n  assert.equal(wholeYears({ memberId: 'P-0201', years: 2 }), true);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/commuting.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/commuting.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "  assert.equal(wholeYears({ memberId: 'P-0202', years: 1.5 }), false);\n});\n\ntest('both diagram paths agree on a whole-year input', () => {\n  const input = { memberId: 'P-0203', years: 2 };\n  assert.equal(truncateService(doubleService(input)).years, 4);\n  assert.equal(doubleService(truncateService(input)).years, 4);\n  assert.equal(diagramCommutes(input), true);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/commuting.test.js with the next test cases.",
+          "es": "Continúa test/commuting.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "test('the diagram fails for a fractional input', () => {\n  const input = { memberId: 'P-0204', years: 1.5 };\n  assert.equal(truncateService(doubleService(input)).years, 3);\n  assert.equal(doubleService(truncateService(input)).years, 2);\n  assert.equal(diagramCommutes(input), false);\n});\n\ntest('doubleService changes only the years and keeps the id', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/commuting.test.js with the next test cases.",
+          "es": "Continúa test/commuting.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(doubleService({ memberId: 'P-0205', years: 3.2 }),\n    { memberId: 'P-0205', years: 6.4 });\n});\n\ntest('truncateService removes the fractional part', () => {\n  assert.deepEqual(truncateService({ memberId: 'P-0206', years: 3.9 }),\n    { memberId: 'P-0206', years: 3 });\n});\n\ntest('statusLabel states that verification is sample-only', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/commuting.test.js with the next test cases.",
+          "es": "Continúa test/commuting.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "  assert.equal(diagramStatus, 'checked-on-samples');\n  assert.equal(statusLabel(diagramStatus), 'checked on samples only');\n  assert.equal(statusLabel('not-checked'), 'not checked');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/commuting.test.js with the next test cases.",
+          "es": "Continúa test/commuting.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba el proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/ and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/ y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/formal-spec.test.js test/commuting.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier from this module and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores de este módulo y seis nuevas. Termina con código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The source steps make src/commuting.ts. The import step and check steps extend src/type-checks.ts. The test steps make test/commuting.test.js. The commuting names avoid clashes with earlier lessons.",
+        "es": "Los pasos de código forman src/commuting.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. Los pasos de prueba forman test/commuting.test.js. Los nombres de conmutación evitan choques con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2322 for the proved status literal, TS2322 for string years and TS2741 for a ServiceInput without years. tsc fails if one expected error disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por el literal de estado proved, TS2322 por años de texto y TS2741 por un ServiceInput sin years. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The six tests check whole-year detection, both paths on a whole input, the fractional counterexample, each operation and the status label. They check samples only.",
+        "es": "Las seis pruebas comprueban la detección de años enteros, ambos caminos con una entrada entera, el contraejemplo fraccionario, cada operación y la etiqueta de estado. Solo comprueban muestras."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 cumulative tests passed, six of them new. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas acumuladas pasaron, seis de ellas nuevas. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, service years and multiplier are fictional. The status says checked on samples only; no proof tool ran.",
+        "es": "Los identificadores de afiliado, años de servicio y multiplicador son ficticios. El estado indica comprobado solo con muestras; ninguna herramienta de prueba formal se ejecutó."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M34.L2.P1",
+      "question": {
+        "en": "What does it mean for a diagram to commute?",
+        "es": "¿Qué significa que un diagrama conmute?"
+      },
+      "answer": {
+        "en": "It means that every directed path in the diagram with the same start and end points gives the same result. For the square in this lesson, `truncateService ∘ doubleService` and `doubleService ∘ truncateService` must give the same years for every input in the stated domain.",
+        "es": "Significa que cada camino dirigido del diagrama con el mismo inicio y final da el mismo resultado. Para el cuadrado de esta lección, `truncateService ∘ doubleService` y `doubleService ∘ truncateService` deben dar los mismos años para cada entrada del dominio declarado."
+      }
+    },
+    {
+      "id": "M34.L2.P2",
+      "question": {
+        "en": "Give a `ServiceInput` where the two paths disagree and compute both results.",
+        "es": "Da un `ServiceInput` donde los dos caminos no coincidan y calcula ambos resultados."
+      },
+      "answer": {
+        "en": "`{ memberId: 'P-0204', years: 1.5 }` gives path A `truncateService(doubleService(input)).years = 3` and path B `doubleService(truncateService(input)).years = 2`. The diagram does not commute because 1.5 is not a whole number.",
+        "es": "`{ memberId: 'P-0204', years: 1.5 }` da al camino A `truncateService(doubleService(input)).years = 3` y al camino B `doubleService(truncateService(input)).years = 2`. El diagrama no conmuta porque 1,5 no es un número entero."
+      }
+    },
+    {
+      "id": "M34.L2.P3",
+      "question": {
+        "en": "Explain why `checked-on-samples` is more honest than claiming the diagram is proved.",
+        "es": "Explica por qué `checked-on-samples` es más honesto que afirmar que el diagrama está probado."
+      },
+      "answer": {
+        "en": "The six tests run a finite list of inputs. A proof would need an argument for every input, such as the algebra for integer years. The status type has no `proved` literal, so the code records exactly what ran. The algebra argument is separate from the test evidence, and no proof tool ran.",
+        "es": "Las seis pruebas ejecutan una lista finita de entradas. Una prueba necesitaría un argumento para cada entrada, como el álgebra para años enteros. El tipo de estado no tiene el literal `proved`, así que el código registra exactamente lo que se ejecutó. El argumento algebraico es distinto de la evidencia de las pruebas y ninguna herramienta de prueba formal se ejecutó."
+      }
+    }
+  ]
+}

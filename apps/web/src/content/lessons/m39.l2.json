@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 5,
+  "id": "M39.L2",
+  "moduleId": "M39",
+  "title": {
+    "en": "Bounded concurrency and worker pools",
+    "es": "Concurrencia acotada y grupos de trabajadores"
+  },
+  "concepts": [
+    "C-BOUNDED-CONCURRENCY"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension batch that needs bounded concurrent loading and ordered results"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M39; prerequisites.lessons: M39.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define bounded concurrency, the limit, workers and PoolResult"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain limit, worker, index, fulfilled and rejected entries and each function"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the syntax; example.steps explain imports, generics, async functions and narrowing"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2345 once and TS2322 once; practice M39.L2.P2 asks for an invalid limit"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that types do not prove termination, limit compliance or performance, tests use small samples and no speedup is claimed"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M39.L2.P1 to M39.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects M39.L1 and M38; sections.3 adds M40 and M41"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (2 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M39"
+    ],
+    "lessons": [
+      "M39.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "union-types",
+      "literal-types",
+      "strict-null-checks",
+      "unknown"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-MDN-PROMISE-CONCURRENCY-M39",
+        "locator": "Promise concurrency",
+        "supportedClaim": "Promise.all fulfills when all promises fulfill and rejects when any rejects; Promise.allSettled fulfills when all promises settle."
+      },
+      {
+        "sourceId": "SRC-NODE-EVENT-LOOP-PHASES-M39",
+        "locator": "Phases Overview",
+        "supportedClaim": "The Node.js event loop runs callbacks in phases, including pending callbacks, poll, check, close callbacks and timers."
+      }
+    ],
+    "adaptationDescription": "The Promise concurrency description is adapted from MDN. The event-loop phase overview is adapted from the Node.js Learn event-loop page. The settleWithConcurrency worker pool, PoolResult union, RangeError rule, compile checks and six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Run asynchronous tasks with a fixed maximum number of active workers and preserve input order.",
+      "es": "Ejecutar tareas asíncronas con un máximo fijo de trabajadores activos y conservar el orden de entrada."
+    },
+    {
+      "en": "Record each fulfilled or rejected outcome at its input index and validate the concurrency limit.",
+      "es": "Registrar cada resultado fulfilled o rejected en su índice de entrada y validar el límite de concurrencia."
+    },
+    {
+      "en": "State what the compiler and tests check about concurrency, and avoid unmeasured performance claims.",
+      "es": "Enunciar qué comprueban el compilador y las pruebas sobre concurrencia y evitar afirmaciones de rendimiento sin medir."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A queue with a limit",
+        "es": "Una cola con un límite"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension batch loads valuations for many members. Starting every request at once can overload a shared service or hold too many values in memory; running every request one by one can leave the program idle. Bounded concurrency keeps at most a fixed number of tasks active and returns all results in input order. This lesson continues the promises and state values from lesson 39.1 and the Result-like reporting style from module 38.",
+          "es": "Un lote ficticio de pensiones carga valoraciones de muchos afiliados. Iniciar todas las peticiones a la vez puede sobrecargar un servicio compartido o retener demasiados valores en memoria; ejecutar todas las peticiones una por una puede dejar el programa inactivo. La concurrencia acotada mantiene activas como máximo un número fijo de tareas y devuelve todos los resultados en el orden de entrada. Esta lección continúa las promesas y los valores de estado de la lección 39.1 y el estilo de informe tipo Result del módulo 38."
+        },
+        {
+          "en": "`settleWithConcurrency` receives a list of items, a `limit` and a `worker` function. The worker receives one item and its index and returns a promise. The result is a promise of `PoolResult<B>[]`, where each entry is either `fulfilled` with `index` and `value` or `rejected` with `index` and `reason`. Results are placed at the original index, so a fast later task does not move ahead of a slow earlier task.",
+          "es": "`settleWithConcurrency` recibe una lista de elementos, un `limit` y una función `worker`. La función recibe un elemento y su índice y devuelve una promesa. El resultado es una promesa de `PoolResult<B>[]`, donde cada entrada es `fulfilled` con `index` y `value` o `rejected` con `index` y `reason`. Los resultados se colocan en el índice original, así que una tarea posterior rápida no adelanta a una tarea anterior lenta."
+        },
+        {
+          "en": "The limit must be a positive integer. The function starts `Math.min(limit, items.length)` worker loops, and each loop calls the worker for the next index until the list is empty. It awaits all loops with `Promise.all`. The `Promise.all` description comes from MDN: it fulfills when all promises fulfill and rejects when any rejects. Here each loop catches worker failures into `PoolResult`, so an expected worker failure becomes a value and the other tasks continue.",
+          "es": "El límite debe ser un entero positivo. La función inicia `Math.min(limit, items.length)` bucles de trabajo, y cada bucle llama a la función para el siguiente índice hasta vaciar la lista. Espera todos los bucles con `Promise.all`. La descripción de `Promise.all` viene de MDN: se cumple cuando todas las promesas se cumplen y se rechaza cuando alguna se rechaza. Aquí cada bucle captura los fallos de la función en `PoolResult`, así que un fallo esperado se convierte en un valor y las demás tareas continúan."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Workers, order and failures",
+        "es": "Trabajadores, orden y fallos"
+      },
+      "paragraphs": [
+        {
+          "en": "`new Array(items.length)` creates the result slots. `nextIndex` is shared by all worker loops. JavaScript runs one callback at a time, so reading and incrementing `nextIndex` before the first `await` gives each task a unique index without a lock. The worker call is inside `try`; a resolved value fills the fulfilled branch and a thrown error or rejected promise fills the rejected branch with `error.message` when it is an `Error`.",
+          "es": "`new Array(items.length)` crea las posiciones del resultado. `nextIndex` es compartido por todos los bucles de trabajo. JavaScript ejecuta una función de retorno cada vez, así que leer e incrementar `nextIndex` antes del primer `await` da a cada tarea un índice único sin bloqueo. La llamada a la función está dentro de `try`; un valor resuelto llena la rama fulfilled y un error lanzado o una promesa rechazada llena la rama rejected con `error.message` cuando es un `Error`."
+        },
+        {
+          "en": "The tests use immediate promises and deferred promises. Deferred promises let a test resolve the second task before the first, which proves that result order follows the input index. A second test counts active workers and checks that the maximum never exceeds the limit. A worker rejection appears at its own index while the other results stay available. These are samples, not a proof for arbitrary tasks.",
+          "es": "Las pruebas usan promesas inmediatas y promesas diferidas. Las promesas diferidas permiten que una prueba resuelva la segunda tarea antes de la primera, lo que demuestra que el orden de los resultados sigue el índice de entrada. Una segunda prueba cuenta trabajadores activos y comprueba que el máximo nunca supera el límite. Un rechazo de la función aparece en su propio índice mientras los demás resultados siguen disponibles. Son muestras, no una prueba para tareas arbitrarias."
+        },
+        {
+          "en": "An empty list returns an empty array at once and never calls the worker. A limit of `0`, `-1` or `1.5` rejects with a `RangeError` whose message is `limit must be a positive integer`. The worker receives the item and its zero-based index; a worker can use the index to label its work or pick a fixed schedule. A limit controls active tasks, not CPU time inside one task.",
+          "es": "Una lista vacía devuelve un arreglo vacío de inmediato y nunca llama a la función. Un límite de `0`, `-1` o `1.5` rechaza con un `RangeError` cuyo mensaje es `limit must be a positive integer`. La función recibe el elemento y su índice basado en cero; puede usar el índice para etiquetar su trabajo o elegir un horario fijo. Un límite controla las tareas activas, no el tiempo de CPU dentro de una tarea."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Using the worker pool",
+        "es": "Usar el grupo de trabajadores"
+      },
+      "paragraphs": [
+        {
+          "en": "For a list `['P-0001', 'P-0002']` and limit `1`, `settleWithConcurrency` starts one worker loop. The loop calls the worker for index `0`, awaits it, stores the result, then calls the worker for index `1`. With limit `2`, two loops start and each takes the next index. The code writes `items[index] as A`. Under this lab's `strict` setting the assertion is redundant because the loop checks `index < items.length` before the call; with `noUncheckedIndexedAccess`, TypeScript would not narrow the indexed access and the assertion or another guard would be needed.",
+          "es": "Para una lista `['P-0001', 'P-0002']` y límite `1`, `settleWithConcurrency` inicia un bucle de trabajo. El bucle llama a la función para el índice `0`, la espera, guarda el resultado y luego llama a la función para el índice `1`. Con límite `2`, se inician dos bucles y cada uno toma el siguiente índice. El código escribe `items[index] as A`. Con la configuración `strict` de este laboratorio, la aserción es redundante porque el bucle comprueba `index < items.length` antes de la llamada; con `noUncheckedIndexedAccess`, TypeScript no estrecharía el acceso indexado y haría falta la aserción u otra guarda."
+        },
+        {
+          "en": "The compile checks show invalid programs. A worker that returns `item * 2` instead of a promise gives TS2345. Assigning the string result to `Promise<PoolResult<number>[]>` gives TS2322 because `PoolResult<string>` is not assignable to `PoolResult<number>`. The directives make `tsc` fail if one of those errors disappears. The valid check records a promise of string pool results.",
+          "es": "Las comprobaciones de compilación muestran programas inválidos. Una función que devuelve `item * 2` en vez de una promesa da TS2345. Asignar el resultado de textos a `Promise<PoolResult<number>[]>` da TS2322 porque `PoolResult<string>` no es asignable a `PoolResult<number>`. Las directivas hacen que `tsc` falle si uno de esos errores desaparece. La comprobación válida registra una promesa de resultados de grupo de textos."
+        },
+        {
+          "en": "For a fail-fast batch, use a different function that rejects on the first error. This lesson captures every worker failure so one bad row does not discard the other rows. The tests run only a few tasks and check deterministic counts; they do not measure throughput. A measured benchmark is needed before claiming any speedup.",
+          "es": "Para un lote que falle al primer error, usa otra función que rechace con el primer error. Esta lección captura cada fallo de la función para que una fila mala no descarte las demás. Las pruebas ejecutan pocas tareas y comprueban conteos deterministas; no miden rendimiento. Hace falta una medición antes de afirmar cualquier mejora de velocidad."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler and tests check",
+        "es": "Lo que comprueban el compilador y las pruebas"
+      },
+      "paragraphs": [
+        {
+          "en": "TypeScript checks the item type, worker return type and result type. It does not prove that a worker respects the limit, settles, or avoids side effects. A task that never settles keeps its worker loop waiting, so the returned promise never settles either. A worker rejection is captured as data; an error outside the `try` block, such as a programmer bug in loop bookkeeping, can still reject the returned promise. The tests check order, active count, rejection capture, limit validation, empty input and item/index arguments.",
+          "es": "TypeScript comprueba el tipo de los elementos, el tipo de retorno de la función y el tipo del resultado. No demuestra que una función respete el límite, se resuelva o evite efectos secundarios. Una tarea que nunca se resuelve mantiene su bucle esperando, así que la promesa devuelta tampoco se resuelve. Un rechazo de la función se captura como dato; un error fuera del bloque `try`, como un defecto de programación en el control del bucle, todavía puede rechazar la promesa devuelta. Las pruebas comprueban orden, conteo de activos, captura de rechazos, validación del límite, entrada vacía y argumentos de elemento e índice."
+        },
+        {
+          "en": "The Node.js event loop runs callbacks in phases, such as timers, pending callbacks, poll, check and close callbacks. That scheduling is why asynchronous work can interleave between awaits; the worker pool limits how many task chains are active at once. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. Module 40 studies dependency injection and boundary validation; module 41 studies property tests and laws.",
+          "es": "El bucle de eventos de Node.js ejecuta funciones de retorno en fases, como timers, pending callbacks, poll, check y close callbacks. Esa planificación explica por qué el trabajo asíncrono puede intercalarse entre await; el grupo de trabajadores limita cuántas cadenas de tareas están activas a la vez. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. El módulo 40 estudia inyección de dependencias y validación en la frontera; el módulo 41 estudia pruebas de propiedades y leyes."
+        },
+        {
+          "en": "The member ids, labels, limits and workers are synthetic and fictional. The example does not prove that a real external service will behave well under a limit. No speedup is claimed without measurement.",
+          "es": "Los identificadores de afiliado, las etiquetas, los límites y las funciones son sintéticos y ficticios. El ejemplo no demuestra que un servicio externo real se comporte bien bajo un límite. No se afirma ninguna mejora de velocidad sin medición."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 39.1. Add src/bounded-concurrency.ts, add an import and compile-only checks to src/type-checks.ts, and add test/bounded-concurrency.test.js. Check the types, compile, then run 6 earlier tests and 6 new tests. The member ids and limits are fictional.",
+      "es": "Abre pension-lab de la lección 39.1. Agrega src/bounded-concurrency.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/bounded-concurrency.test.js. Comprueba los tipos, compila y ejecuta 6 pruebas anteriores y 6 nuevas. Los identificadores de afiliado y los límites son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 39.1.",
+          "es": "Entra en el proyecto de la lección 39.1."
+        }
+      },
+      {
+        "text": "export type AsyncTask<A> = () => Promise<A>;\n\nexport type PoolResult<A> =\n  | { readonly index: number; readonly status: 'fulfilled'; readonly value: A }\n  | { readonly index: number; readonly status: 'rejected'; readonly reason: string };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/bounded-concurrency.ts. It defines the async task type and the indexed pool result.",
+          "es": "Guarda esto como el inicio de src/bounded-concurrency.ts. Define el tipo de tarea asíncrona y el resultado de grupo con índice."
+        }
+      },
+      {
+        "text": "\nexport const settleWithConcurrency = async <A, B>(\n  items: readonly A[],\n  limit: number,\n  worker: (item: A, index: number) => Promise<B>,\n): Promise<PoolResult<B>[]> => {\n  if (!Number.isInteger(limit) || limit < 1) {\n    throw new RangeError('limit must be a positive integer');\n  }\n  const results: PoolResult<B>[] = new Array(items.length);\n  let nextIndex = 0;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the function signature, the limit check and the result slots. A non-positive or non-integer limit throws a RangeError.",
+          "es": "Agrega la firma de la función, la comprobación del límite y las posiciones del resultado. Un límite no positivo o no entero lanza un RangeError."
+        }
+      },
+      {
+        "text": "  const runWorker = async (): Promise<void> => {\n    for (;;) {\n      const index = nextIndex;\n      if (index >= items.length) return;\n      nextIndex += 1;\n      try {\n        const value = await worker(items[index] as A, index);\n        results[index] = { index, status: 'fulfilled', value };\n      } catch (error: unknown) {\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the worker loop. It takes the next index, awaits the worker and stores a fulfilled result.",
+          "es": "Agrega el bucle del trabajador. Toma el siguiente índice, espera a la función y guarda un resultado fulfilled."
+        }
+      },
+      {
+        "text": "        results[index] = {\n          index,\n          status: 'rejected',\n          reason: error instanceof Error ? error.message : String(error),\n        };\n      }\n    }\n  };\n  const workers = Array.from({ length: Math.min(limit, items.length) }, () => runWorker());\n  await Promise.all(workers);\n  return results;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish the worker loop. A failure fills the rejected branch; the function starts at most limit loops and waits for all.",
+          "es": "Termina el bucle del trabajador. Un fallo llena la rama rejected; la función inicia como máximo limit bucles y espera a todos."
+        }
+      },
+      {
+        "text": "import {\n  settleWithConcurrency,\n  type PoolResult,\n} from './bounded-concurrency.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst concurrencyCheck = settleWithConcurrency(\n  ['P-0001', 'P-0002'],\n  2,\n  async (memberId, index) => `${memberId}:${index}`,\n);\nconst concurrencyCheckOutcome: Promise<PoolResult<string>[]> = concurrencyCheck;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a valid pool call and its declared result type. The worker returns a promise of strings.",
+          "es": "Agrega una llamada válida al grupo y su tipo de resultado declarado. La función devuelve una promesa de textos."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error the worker must return a Promise of its result type.\nconst concurrencyWrongWorker = settleWithConcurrency([1, 2], 2, (item: number) => item * 2);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the first expected error: TS2345 when the worker returns a number instead of a promise.",
+          "es": "Agrega el primer error esperado: TS2345 cuando la función devuelve un número en vez de una promesa."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error the result holds strings, not numbers.\nconst concurrencyWrongResult: Promise<PoolResult<number>[]> = settleWithConcurrency(['a'], 1, async () => 'x');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the second expected error: TS2322 when a string pool result is assigned to a number pool result.",
+          "es": "Agrega el segundo error esperado: TS2322 cuando un resultado de grupo de textos se asigna a un resultado de grupo de números."
+        }
+      },
+      {
+        "text": "\nexport const boundedConcurrencyChecks = [\n  concurrencyCheck,\n  concurrencyCheckOutcome,\n  concurrencyWrongWorker,\n  concurrencyWrongResult,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { settleWithConcurrency } from '../dist/bounded-concurrency.js';\n\nconst deferred = () => {\n  let resolve;\n  let reject;\n  const promise = new Promise((res, rej) => { resolve = res; reject = rej; });\n  return { promise, resolve, reject };\n};\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/bounded-concurrency.test.js. It imports the emitted file and defines a deferred promise helper.",
+          "es": "Guarda esto como el inicio de test/bounded-concurrency.test.js. Importa el archivo emitido y define un ayudante de promesa diferida."
+        }
+      },
+      {
+        "text": "\ntest('settleWithConcurrency keeps input order', async () => {\n  const first = deferred();\n  const second = deferred();\n  const pending = settleWithConcurrency(['a', 'b'], 2, (item) => (item === 'a' ? first.promise : second.promise));\n  second.resolve('B');\n  first.resolve('A');\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the start of test 1. It starts two deferred tasks and resolves the second before the first.",
+          "es": "Agrega el inicio de la prueba 1. Inicia dos tareas diferidas y resuelve la segunda antes de la primera."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(await pending, [\n    { index: 0, status: 'fulfilled', value: 'A' },\n    { index: 1, status: 'fulfilled', value: 'B' },\n  ]);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish test 1. It checks that results still follow input order.",
+          "es": "Termina la prueba 1. Comprueba que los resultados siguen el orden de entrada."
+        }
+      },
+      {
+        "text": "\ntest('settleWithConcurrency never exceeds the active limit', async () => {\n  let active = 0;\n  let maxActive = 0;\n  const results = await settleWithConcurrency([1, 2, 3, 4, 5], 2, async (item) => {\n    active += 1;\n    maxActive = Math.max(maxActive, active);\n    await Promise.resolve();\n    active -= 1;\n    return item * 10;\n  });\n  assert.equal(maxActive, 2);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the start of test 2. It counts active workers and tracks the maximum during five tasks.",
+          "es": "Agrega el inicio de la prueba 2. Cuenta trabajadores activos y sigue el máximo durante cinco tareas."
+        }
+      },
+      {
+        "text": "  const values = results.map((entry) => entry.status === 'fulfilled' ? entry.value : -1);\n  assert.deepEqual(values, [10, 20, 30, 40, 50]);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish test 2. It checks the ordered values and that the maximum active count was exactly two.",
+          "es": "Termina la prueba 2. Comprueba los valores ordenados y que el máximo de activos fue exactamente dos."
+        }
+      },
+      {
+        "text": "\ntest('settleWithConcurrency records a rejection without losing results', async () => {\n  const results = await settleWithConcurrency(['P-0001', 'P-0002'], 2, async (id) => {\n    if (id === 'P-0002') throw new Error('missing member');\n    return `${id}:120`;\n  });\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the start of test 3. One worker throws while the other returns a value.",
+          "es": "Agrega el inicio de la prueba 3. Una función lanza un error mientras la otra devuelve un valor."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(results, [\n    { index: 0, status: 'fulfilled', value: 'P-0001:120' },\n    { index: 1, status: 'rejected', reason: 'missing member' },\n  ]);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish test 3. It checks the fulfilled entry and the rejected entry at their indices.",
+          "es": "Termina la prueba 3. Comprueba la entrada fulfilled y la entrada rejected en sus índices."
+        }
+      },
+      {
+        "text": "\ntest('settleWithConcurrency rejects a limit that is not a positive integer', async () => {\n  await assert.rejects(settleWithConcurrency([1], 0, async () => 1), /positive integer/);\n  await assert.rejects(settleWithConcurrency([1], 1.5, async () => 1), /positive integer/);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks that zero and a fractional limit reject with the RangeError message.",
+          "es": "Agrega la prueba 4. Comprueba que cero y un límite fraccionario rechazan con el mensaje de RangeError."
+        }
+      },
+      {
+        "text": "\ntest('settleWithConcurrency returns an empty list without calling the worker', async () => {\n  let calls = 0;\n  const results = await settleWithConcurrency([], 3, async () => { calls += 1; return 1; });\n  assert.deepEqual(results, []);\n  assert.equal(calls, 0);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. An empty input resolves to an empty list without calling the worker.",
+          "es": "Agrega la prueba 5. Una entrada vacía resuelve a una lista vacía sin llamar a la función."
+        }
+      },
+      {
+        "text": "\ntest('settleWithConcurrency passes each item and its index', async () => {\n  const seen = [];\n  const results = await settleWithConcurrency(['P-0001', 'P-0002'], 1, async (item, index) => {\n    seen.push(`${item}:${index}`);\n    return index;\n  });\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the start of test 6. It records the item and index passed to the worker.",
+          "es": "Agrega el inicio de la prueba 6. Registra el elemento y el índice pasados a la función."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(seen, ['P-0001:0', 'P-0002:1']);\n  assert.deepEqual(results.map((entry) => entry.status === 'fulfilled' ? entry.value : -1), [0, 1]);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish test 6. It checks the seen arguments and the returned values.",
+          "es": "Termina la prueba 6. Comprueba los argumentos vistos y los valores devueltos."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes nothing. The two // @ts-expect-error lines are expected errors; a clean run exits with code 0.",
+          "es": "Comprueba los tipos y no escribe nada. Las dos líneas // @ts-expect-error son errores esperados; una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/bounded-concurrency.js and the other emitted files. A clean run exits with code 0.",
+          "es": "Escribe dist/bounded-concurrency.js y los demás archivos emitidos. Una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/promises-cancellation.test.js test/bounded-concurrency.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: 6 earlier and 6 new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: 6 anteriores y 6 nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The four code steps after cd make src/bounded-concurrency.ts. The import step and the four check steps extend src/type-checks.ts. The import step and the ten test steps make test/bounded-concurrency.test.js.",
+        "es": "Los cuatro pasos de código después de cd forman src/bounded-concurrency.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los diez pasos de prueba forman test/bounded-concurrency.test.js."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected failures: TS2345 once for a worker that does not return a promise and TS2322 once for assigning string pool results to number pool results.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos esperados: TS2345 una vez por una función que no devuelve una promesa y TS2322 una vez por asignar resultados de grupo de textos a resultados de grupo de números."
+      },
+      {
+        "en": "The tests import dist/bounded-concurrency.js. Run npx tsc after each source change, or the test checks an old build. The six tests use deferred and immediate promises; they check samples, not every input.",
+        "es": "Las pruebas importan dist/bounded-concurrency.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas usan promesas diferidas e inmediatas; comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1: tsc --noEmit exited 0, tsc exited 0 and 12 module tests passed. Without the directives, the marked lines give TS2345 once and TS2322 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1: tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas del módulo pasaron. Sin las directivas, las líneas marcadas dan TS2345 una vez y TS2322 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, labels and task counts are fictional. The example limits active task chains, not CPU time, and makes no unmeasured speed claim.",
+        "es": "Los identificadores de afiliado, las etiquetas y los conteos de tareas son ficticios. El ejemplo limita las cadenas de tareas activas, no el tiempo de CPU, y no afirma mejoras de velocidad sin medir."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M39.L2.P1",
+      "question": {
+        "en": "Why does `settleWithConcurrency` keep results in input order even when a later task resolves first?",
+        "es": "¿Por qué `settleWithConcurrency` conserva los resultados en el orden de entrada aunque una tarea posterior se resuelva primero?"
+      },
+      "answer": {
+        "en": "Each task is assigned its input index before it starts, and the function writes its result to `results[index]`. Resolving a later promise only fills a different slot earlier; the array positions still match the input order. Waiting for all worker loops with `Promise.all` returns the array only after every slot is filled.",
+        "es": "Cada tarea recibe su índice de entrada antes de empezar, y la función escribe su resultado en `results[index]`. Resolver una promesa posterior solo llena antes otra posición; las posiciones del arreglo siguen coincidiendo con el orden de entrada. Esperar todos los bucles con `Promise.all` devuelve el arreglo solo después de llenar cada posición."
+      }
+    },
+    {
+      "id": "M39.L2.P2",
+      "question": {
+        "en": "Give two invalid limits and state what `settleWithConcurrency` does with each.",
+        "es": "Da dos límites inválidos e indica qué hace `settleWithConcurrency` con cada uno."
+      },
+      "answer": {
+        "en": "`0` and `-1` are invalid, and `1.5` is invalid because it is not an integer. The function rejects its returned promise with a `RangeError` whose message is `limit must be a positive integer`; it does not call the worker.",
+        "es": "`0` y `-1` son inválidos, y `1.5` es inválido porque no es un entero. La función rechaza su promesa devuelta con un `RangeError` cuyo mensaje es `limit must be a positive integer`; no llama a la función de trabajo."
+      }
+    },
+    {
+      "id": "M39.L2.P3",
+      "question": {
+        "en": "Explain how the worker pool bounds active tasks, and what happens when one worker throws.",
+        "es": "Explica cómo el grupo de trabajadores acota las tareas activas y qué ocurre cuando una función lanza un error."
+      },
+      "answer": {
+        "en": "The function starts `Math.min(limit, items.length)` worker loops. Each loop takes the next `nextIndex`, calls the worker and awaits it before taking another index, so at most `limit` tasks are active. A thrown error or rejected promise is caught inside the loop and stored as a `rejected` entry with the error message at that index; the other loops continue and all results are returned. A limit controls task chains, not CPU time inside one task.",
+        "es": "La función inicia `Math.min(limit, items.length)` bucles de trabajo. Cada bucle toma el siguiente `nextIndex`, llama a la función y la espera antes de tomar otro índice, así que como máximo hay `limit` tareas activas. Un error lanzado o una promesa rechazada se captura dentro del bucle y se guarda como entrada `rejected` con el mensaje de error en ese índice; los demás bucles continúan y se devuelven todos los resultados. Un límite controla cadenas de tareas, no el tiempo de CPU dentro de una tarea."
+      }
+    }
+  ]
+}

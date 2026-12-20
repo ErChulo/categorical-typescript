@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 5,
+  "id": "M07.L2",
+  "moduleId": "M07",
+  "title": {
+    "en": "Function types and function values",
+    "es": "Tipos de función y valores de función"
+  },
+  "concepts": [
+    "C-FUNCTION-TYPES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional pension adjustment rules that must be passed as values"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M07; prerequisites.lessons: M07.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and 1 define function type expression and higher-order function; section 2 applies them; section 3 states limits"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain =>, parameter positions, return type, type alias and higher-order calls"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain the syntax; example.steps explain the import, checks and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 twice and TS2345 once; practice M07.L2.P2 asks for a counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states the compiler checks types, not purity, termination or business rules; tests use samples"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M07.L2.P1 to M07.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests (6 new)"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 7.1; sections.3 connects lesson 8.1 and module 17"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (4 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M07"
+    ],
+    "lessons": [
+      "M07.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-FUNCTION-TYPES",
+        "locator": "Function Type Expressions",
+        "supportedClaim": "A function type expression describes a function by its parameter types and return type; it can be named by a type alias, and a function can take a function value as a parameter."
+      },
+      {
+        "sourceId": "SRC-CTFP-CURRYING",
+        "locator": "9.2 Currying",
+        "supportedClaim": "Currying establishes a one-to-one correspondence between functions of two variables and functions of one variable that return functions."
+      },
+      {
+        "sourceId": "SRC-CTFP-EXPONENTIALS",
+        "locator": "9.1 Universal Construction",
+        "supportedClaim": "A function object from a to b has an evaluation morphism; this is the categorical view of a function value that can be applied to an argument."
+      },
+      {
+        "sourceId": "SRC-CTFP-PURE-FUNCTIONS-M07",
+        "locator": "2.5 Pure and Dirty Functions",
+        "supportedClaim": "Purity requires the same output for the same input and no side effects; these properties are separate from the declared type."
+      }
+    ],
+    "adaptationDescription": "Function type expressions, type aliases and parameter names are adapted from Function Type Expressions in More on Functions. The returned-function view is adapted from section 9.2 of Category Theory for Programmers. The categorical view of a function value is adapted from section 9.1 of the same book, and the separation of purity and side effects from section 2.5. TypedAdjustmentRule, flatTypedAdjustment, seniorTypedAdjustment, applyTypedAdjustment, scaledTypedAdjustment, the fictional rule constants, check values and six tests are written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Read and write function type expressions and type aliases for function values.",
+      "es": "Leer y escribir expresiones de tipo función y alias de tipo para valores de función."
+    },
+    {
+      "en": "Pass a function as an argument and return a function from another function.",
+      "es": "Pasar una función como argumento y devolver una función desde otra función."
+    },
+    {
+      "en": "Use compiler diagnostics to distinguish a function type mismatch from a runtime or business-rule failure.",
+      "es": "Usar los diagnósticos del compilador para distinguir un desajuste de tipo función de un fallo en tiempo de ejecución o de una regla de negocio."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Rules as values",
+        "es": "Reglas como valores"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension office applies two adjustment rules to a base amount. The flat rule leaves the amount unchanged. The senior rule adds 12 units for each service year. Instead of writing a separate loop for each rule, the office stores a rule as a value and passes it to one function. The type of that value is a function type. A function that takes or returns another function is a higher-order function. This lesson continues the arrow from lesson 7.1 and treats the arrow itself as a value.",
+          "es": "Una oficina de pensiones ficticia aplica dos reglas de ajuste a un importe base. La regla plana deja el importe sin cambios. La regla de antigüedad suma 12 unidades por cada año de servicio. En vez de escribir un bucle separado para cada regla, la oficina guarda una regla como valor y la pasa a una función. El tipo de ese valor es un tipo de función. Una función que recibe o devuelve otra función es una función de orden superior. Esta lección continúa la flecha de la lección 7.1 y trata la propia flecha como un valor."
+        },
+        {
+          "en": "A function type expression describes the parameters and return type of a function value. `(base: number, years: number) => number` describes a function with two parameters, both numbers, that returns a number. The `=>` in a type expression separates the parameter list from the return type. The parameter names are required in the expression and show each role; the compiler checks the parameter types and their order. A type alias gives this function type a reusable name.",
+          "es": "Una expresión de tipo función describe los parámetros y el tipo de retorno de un valor de función. `(base: number, years: number) => number` describe una función con dos parámetros, ambos números, que devuelve un número. El `=>` en una expresión de tipo separa la lista de parámetros del tipo de retorno. Los nombres de los parámetros son obligatorios en la expresión y muestran el papel de cada uno; el compilador comprueba los tipos de los parámetros y su orden. Un alias de tipo da a este tipo de función un nombre reutilizable."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The function type expression",
+        "es": "La expresión de tipo función"
+      },
+      "paragraphs": [
+        {
+          "en": "`type TypedAdjustmentRule = (base: number, years: number) => number;` names the rule type. `flatTypedAdjustment` has that type and returns `base`. `seniorTypedAdjustment` has that type and returns `base + years * 12`. Both are functions, and both can be stored in a variable or passed as an argument. The rule constants 12 and the sample amounts are fictional course rules.",
+          "es": "`type TypedAdjustmentRule = (base: number, years: number) => number;` nombra el tipo de regla. `flatTypedAdjustment` tiene ese tipo y devuelve `base`. `seniorTypedAdjustment` tiene ese tipo y devuelve `base + years * 12`. Ambas son funciones, y ambas se pueden guardar en una variable o pasar como argumento. La constante 12 de la regla y los importes de muestra son reglas ficticias del curso."
+        },
+        {
+          "en": "`applyTypedAdjustment` receives three inputs: a `rule`, a `base` amount and `years` of service. It returns `rule(base, years)`. The parameter `rule` has a function type, so `applyTypedAdjustment` is a higher-order function. `scaledTypedAdjustment` is also higher-order in the other direction: it takes a `factor` number and returns a `TypedAdjustmentRule`. For example, `scaledTypedAdjustment(2)` returns a rule that multiplies the senior amount by two.",
+          "es": "`applyTypedAdjustment` recibe tres entradas: una `rule`, un importe `base` y `years` de servicio. Devuelve `rule(base, years)`. El parámetro `rule` tiene un tipo de función, así que `applyTypedAdjustment` es una función de orden superior. `scaledTypedAdjustment` también es de orden superior en la otra dirección: recibe un número `factor` y devuelve un `TypedAdjustmentRule`. Por ejemplo, `scaledTypedAdjustment(2)` devuelve una regla que multiplica el importe de antigüedad por dos."
+        },
+        {
+          "en": "Read the difference between type notation and value notation. In `type R = (base: number) => number`, the arrow belongs to the type and separates parameters from the result. In `(base: number): number => base`, the colon marks the return annotation and the arrow starts the function body. In the type alias, no function runs; the alias only names a type.",
+          "es": "Lee la diferencia entre la notación de tipo y la notación de valor. En `type R = (base: number) => number`, la flecha pertenece al tipo y separa los parámetros del resultado. En `(base: number): number => base`, los dos puntos marcan la anotación de retorno y la flecha inicia el cuerpo de la función. En el alias de tipo no se ejecuta ninguna función; el alias solo nombra un tipo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Taking and returning functions",
+        "es": "Recibir y devolver funciones"
+      },
+      "paragraphs": [
+        {
+          "en": "In `applyTypedAdjustment(seniorTypedAdjustment, 1500, 3)`, the parameter `rule` holds the function value `seniorTypedAdjustment`. The call `rule(base, years)` runs that value. The same function can receive `flatTypedAdjustment` and return `1500` unchanged. Passing behavior as a value removes the need to duplicate the surrounding call code for each rule.",
+          "es": "En `applyTypedAdjustment(seniorTypedAdjustment, 1500, 3)`, el parámetro `rule` contiene el valor de función `seniorTypedAdjustment`. La llamada `rule(base, years)` ejecuta ese valor. La misma función puede recibir `flatTypedAdjustment` y devolver `1500` sin cambios. Pasar el comportamiento como valor evita duplicar el código de llamada que rodea a cada regla."
+        },
+        {
+          "en": "A function type checks the shape of the value, not how it is written. A rule that returns a string fails with TS2322. A rule that declares `base: string` instead of `base: number` fails with TS2322 because the parameter types do not match. Calling `applyTypedAdjustment` with `'1000'` for `base` fails with TS2345. The compiler reports these mismatches before any test runs.",
+          "es": "Un tipo de función comprueba la forma del valor, no cómo está escrito. Una regla que devuelve un texto falla con TS2322. Una regla que declara `base: string` en vez de `base: number` falla con TS2322 porque los tipos de los parámetros no coinciden. Llamar a `applyTypedAdjustment` con `'1000'` para `base` falla con TS2345. El compilador informa estos desajustes antes de ejecutar cualquier prueba."
+        },
+        {
+          "en": "A function that returns a function keeps the return type visible. `scaledTypedAdjustment(2)` has type `(base: number, years: number) => number`. The call `scaledTypedAdjustment(3)(1000, 2)` supplies the base and years and yields `3072`: `1000 + 2 * 12 = 1024`, then `1024 * 3 = 3072`. The first call returns a function value, and the second call applies it. The compiler follows both steps.",
+          "es": "Una función que devuelve una función mantiene visible el tipo de retorno. `scaledTypedAdjustment(2)` tiene el tipo `(base: number, years: number) => number`. La llamada `scaledTypedAdjustment(3)(1000, 2)` aporta la base y los años y da `3072`: `1000 + 2 * 12 = 1024`, luego `1024 * 3 = 3072`. La primera llamada devuelve un valor de función y la segunda lo aplica. El compilador sigue ambos pasos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Qué comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks six facts. A flat rule and a senior rule assign to `TypedAdjustmentRule`; a valid call returns a number; `scaledTypedAdjustment` returns a rule; a rule with a string return gives TS2322; a rule with a string parameter gives TS2322; and a string base argument gives TS2345. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if a line stops being an error.",
+          "es": "El bloque de solo compilación comprueba seis hechos. Una regla plana y una regla de antigüedad se asignan a `TypedAdjustmentRule`; una llamada válida devuelve un número; `scaledTypedAdjustment` devuelve una regla; una regla con retorno de texto da TS2322; una regla con parámetro de texto da TS2322; y un argumento `base` de texto da TS2345. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si una línea deja de ser un error."
+        },
+        {
+          "en": "The compiler checks the declared function type at assignments and calls. It does not prove that a rule is pure, that it terminates or that the fictional arithmetic matches a pension rule. The tests check outputs on samples and that `scaledTypedAdjustment(2)` returns a callable function. A signature does not replace those runtime checks.",
+          "es": "El compilador comprueba el tipo de función declarado en asignaciones y llamadas. No demuestra que una regla sea pura, que termine ni que la aritmética ficticia coincida con una regla de pensión. Las pruebas comprueban salidas en muestras y que `scaledTypedAdjustment(2)` devuelve una función que se puede llamar. Una firma no sustituye esas comprobaciones en tiempo de ejecución."
+        },
+        {
+          "en": "The emitted JavaScript contains functions and values; the function type alias does not exist as a runtime record. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. Lesson 8.1 combines functions with identity and composition. Lesson 17.1 later adds type parameters to function types, and module 18 studies variance in function assignability.",
+          "es": "El JavaScript emitido contiene funciones y valores; el alias de tipo de función no existe como registro en tiempo de ejecución. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 8.1 combina funciones con identidad y composición. La lección 17.1 añade después parámetros de tipo a los tipos de función, y el módulo 18 estudia la varianza en la asignabilidad de funciones."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 7.1. Add src/function-types.ts, add an import and compile-only checks to src/type-checks.ts, and add test/function-types.test.js. Check the types, compile, then run six earlier tests and six new tests. The adjustment rules are fictional.",
+      "es": "Abre pension-lab de la lección 7.1. Agrega src/function-types.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/function-types.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Las reglas de ajuste son ficticias."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 7.1.",
+          "es": "Entra en el proyecto de la lección 7.1."
+        }
+      },
+      {
+        "text": "export type TypedAdjustmentRule = (base: number, years: number) => number;\n\nexport const flatTypedAdjustment: TypedAdjustmentRule = (base) => base;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/function-types.ts. It defines the rule type and the flat rule.",
+          "es": "Guarda esto como el inicio de src/function-types.ts. Define el tipo de regla y la regla plana."
+        }
+      },
+      {
+        "text": "\nexport const seniorTypedAdjustment: TypedAdjustmentRule = (base, years) =>\n  base + years * 12;\n\nexport const applyTypedAdjustment = (\n  rule: TypedAdjustmentRule,\n  base: number,\n  years: number,\n): number => rule(base, years);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the senior rule and applyTypedAdjustment. The function accepts a rule as a value.",
+          "es": "Agrega la regla de antigüedad y applyTypedAdjustment. La función acepta una regla como valor."
+        }
+      },
+      {
+        "text": "\nexport const scaledTypedAdjustment = (factor: number): TypedAdjustmentRule =>\n  (base, years) => (base + years * 12) * factor;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append scaledTypedAdjustment. It returns a new rule with the factor fixed.",
+          "es": "Agrega scaledTypedAdjustment. Devuelve una nueva regla con el factor fijado."
+        }
+      },
+      {
+        "text": "import {\n  applyTypedAdjustment,\n  flatTypedAdjustment,\n  scaledTypedAdjustment,\n  seniorTypedAdjustment,\n  type TypedAdjustmentRule,\n} from './function-types.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst functionTypeCheckRule: TypedAdjustmentRule = flatTypedAdjustment;\nconst functionTypeCheckSenior: TypedAdjustmentRule = seniorTypedAdjustment;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two valid rule values. Both assign to TypedAdjustmentRule.",
+          "es": "Agrega dos valores de regla válidos. Ambos se asignan a TypedAdjustmentRule."
+        }
+      },
+      {
+        "text": "\nconst functionTypeCheckApplied: number = applyTypedAdjustment(seniorTypedAdjustment, 1200, 4);\nconst functionTypeCheckScaled: TypedAdjustmentRule = scaledTypedAdjustment(2);\nconst functionTypeCheckScaledValue: number = scaledTypedAdjustment(2)(1000, 3);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a valid call and two scaled-rule values. The compiler tracks each function type.",
+          "es": "Agrega una llamada válida y dos valores de regla escalada. El compilador sigue cada tipo de función."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error a typed adjustment rule returns a number, not a string.\nconst functionTypeCheckWrongReturn: TypedAdjustmentRule = (base: number) => `${base}`;\n// @ts-expect-error a typed adjustment rule takes a number for base.\nconst functionTypeCheckWrongParameter: TypedAdjustmentRule = (base: string) => base.length;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a string return and a string parameter in a rule.",
+          "es": "Agrega dos errores esperados: un retorno de texto y un parámetro de texto en una regla."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error applyTypedAdjustment needs a number for base.\nconst functionTypeCheckWrongCall = applyTypedAdjustment(seniorTypedAdjustment, '1000', 3);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append one expected error: a string base argument to applyTypedAdjustment.",
+          "es": "Agrega un error esperado: un argumento base de texto para applyTypedAdjustment."
+        }
+      },
+      {
+        "text": "\nexport const functionTypeChecks = [\n  functionTypeCheckRule, functionTypeCheckSenior, functionTypeCheckApplied,\n  functionTypeCheckScaled, functionTypeCheckScaledValue, functionTypeCheckWrongReturn,\n  functionTypeCheckWrongParameter, functionTypeCheckWrongCall,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value of this lesson.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación de esta lección."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  applyTypedAdjustment,\n  flatTypedAdjustment,\n  scaledTypedAdjustment,\n  seniorTypedAdjustment,\n} from '../dist/function-types.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/function-types.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/function-types.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('flatTypedAdjustment returns the base', () => {\n  assert.equal(flatTypedAdjustment(1000, 7), 1000);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks the flat rule.",
+          "es": "Agrega la prueba 1. Comprueba la regla plana."
+        }
+      },
+      {
+        "text": "\ntest('seniorTypedAdjustment adds twelve per year', () => {\n  assert.equal(seniorTypedAdjustment(1000, 7), 1084);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks the senior rule.",
+          "es": "Agrega la prueba 2. Comprueba la regla de antigüedad."
+        }
+      },
+      {
+        "text": "\ntest('applyTypedAdjustment uses the flat rule', () => {\n  assert.equal(applyTypedAdjustment(flatTypedAdjustment, 1500, 3), 1500);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks applyTypedAdjustment with the flat rule.",
+          "es": "Agrega la prueba 3. Comprueba applyTypedAdjustment con la regla plana."
+        }
+      },
+      {
+        "text": "\ntest('applyTypedAdjustment uses the senior rule', () => {\n  assert.equal(applyTypedAdjustment(seniorTypedAdjustment, 1500, 3), 1536);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks applyTypedAdjustment with the senior rule.",
+          "es": "Agrega la prueba 4. Comprueba applyTypedAdjustment con la regla de antigüedad."
+        }
+      },
+      {
+        "text": "\ntest('scaledTypedAdjustment returns a callable rule', () => {\n  assert.equal(typeof scaledTypedAdjustment(2), 'function');\n  assert.equal(scaledTypedAdjustment(2)(1000, 0), 2000);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks that scaledTypedAdjustment returns a callable rule.",
+          "es": "Agrega la prueba 5. Comprueba que scaledTypedAdjustment devuelve una regla que se puede llamar."
+        }
+      },
+      {
+        "text": "\ntest('scaledTypedAdjustment scales the senior amount', () => {\n  assert.equal(scaledTypedAdjustment(3)(1000, 2), 3072);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks the scaled senior amount on a second sample.",
+          "es": "Agrega la prueba 6. Comprueba el importe de antigüedad escalado en una segunda muestra."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks both lessons and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba ambas lecciones y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/function-types.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/function-types.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/morphisms.test.js test/function-types.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The three code steps at the start make src/function-types.ts. The import step and the five check steps extend src/type-checks.ts. The import step and the six test steps make test/function-types.test.js. The function-type names avoid a clash with earlier lessons.",
+        "es": "Los tres pasos de código del inicio forman src/function-types.ts. El paso de importación y los cinco pasos de comprobación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/function-types.test.js. Los nombres function-type evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2322 twice for a rule with a wrong return or parameter type, and TS2345 once for a string base argument. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 dos veces por una regla con tipo de retorno o parámetro incorrecto, y TS2345 una vez por un argumento base de texto. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/function-types.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples and callability, not every input.",
+        "es": "La prueba importa dist/function-types.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras y que se pueda llamar, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the three marked lines give TS2322 twice and TS2345 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las tres líneas marcadas dan TS2322 dos veces y TS2345 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The base amounts, factors and rules are fictional. A function type does not make a function pure or total; the tests check runtime samples and that one returned value is callable.",
+        "es": "Los importes base, factores y reglas son ficticios. Un tipo de función no hace pura ni total a una función; las pruebas comprueban muestras en tiempo de ejecución y que un valor devuelto se puede llamar."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M07.L2.P1",
+      "question": {
+        "en": "Write the type and meaning of `TypedAdjustmentRule` and say what `applyTypedAdjustment(seniorTypedAdjustment, 1500, 3)` returns.",
+        "es": "Escribe el tipo y el significado de `TypedAdjustmentRule` y di qué devuelve `applyTypedAdjustment(seniorTypedAdjustment, 1500, 3)`."
+      },
+      "answer": {
+        "en": "`TypedAdjustmentRule` is `(base: number, years: number) => number`: a function value with two number parameters that returns a number. `applyTypedAdjustment(seniorTypedAdjustment, 1500, 3)` returns `1536` because the senior rule adds 12 per year: `1500 + 3 * 12 = 1536`.",
+        "es": "`TypedAdjustmentRule` es `(base: number, years: number) => number`: un valor de función con dos parámetros numéricos que devuelve un número. `applyTypedAdjustment(seniorTypedAdjustment, 1500, 3)` devuelve `1536` porque la regla de antigüedad suma 12 por año: `1500 + 3 * 12 = 1536`."
+      }
+    },
+    {
+      "id": "M07.L2.P2",
+      "question": {
+        "en": "Why does `const r: TypedAdjustmentRule = (base: string) => base.length;` fail, and what is the diagnostic?",
+        "es": "¿Por qué falla `const r: TypedAdjustmentRule = (base: string) => base.length;` y cuál es el diagnóstico?"
+      },
+      "answer": {
+        "en": "The declared type requires `base: number`, but the rule declares `base: string`. The compiler reports TS2322 because the parameter types are incompatible. Changing the parameter to `base: number` makes the value match the rule shape.",
+        "es": "El tipo declarado requiere `base: number`, pero la regla declara `base: string`. El compilador informa TS2322 porque los tipos de los parámetros son incompatibles. Cambiar el parámetro a `base: number` hace que el valor coincida con la forma de regla."
+      }
+    },
+    {
+      "id": "M07.L2.P3",
+      "question": {
+        "en": "Explain why `scaledTypedAdjustment` is a higher-order function and give the type of `scaledTypedAdjustment(2)`.",
+        "es": "Explica por qué `scaledTypedAdjustment` es una función de orden superior y da el tipo de `scaledTypedAdjustment(2)`."
+      },
+      "answer": {
+        "en": "It takes a number factor and returns a function value, so it accepts or returns a function: that makes it higher-order. `scaledTypedAdjustment(2)` has the type `TypedAdjustmentRule`, that is, `(base: number, years: number) => number`. Calling the returned rule with a base and years produces the scaled amount.",
+        "es": "Recibe un factor numérico y devuelve un valor de función, así que acepta o devuelve una función: eso la hace de orden superior. `scaledTypedAdjustment(2)` tiene el tipo `TypedAdjustmentRule`, es decir, `(base: number, years: number) => number`. Llamar a la regla devuelta con una base y unos años produce el importe escalado."
+      }
+    }
+  ]
+}

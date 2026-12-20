@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 5,
+  "id": "M34.L1",
+  "moduleId": "M34",
+  "title": {
+    "en": "Predicates, axioms and specifications",
+    "es": "Predicados, axiomas y especificaciones"
+  },
+  "concepts": [
+    "C-FORMAL-SPEC"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional pension eligibility claims that need one precise reading"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M33; prerequisites.lessons: M33.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define formal specification, precondition, postcondition, predicate and invariant"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain predicate, precondition, postcondition, invariant, EligibilityClaim, EligibilityReason, EligibilityDecision and each function"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain interfaces and functions; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.3"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 twice and TS2741 once; practice M34.L1.P2 asks for a counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that emitted JavaScript has functions not annotations, tests cover samples, no formal verification ran, assertions bypass checks and browser lacks compiler"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M34.L1.P1 to M34.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and six passing tests, all six new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 33.2 and lesson 9.2; sections.3 adds lesson 34.2 and M35"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (3 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M33"
+    ],
+    "lessons": [
+      "M33.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-FORMAL-SPEC-M34",
+        "locator": "Formal specification",
+        "supportedClaim": "Formal specifications are mathematically based techniques that describe a system, analyze its behavior and verify properties with reasoning tools; they describe what a system should do, not how an implementation does it."
+      },
+      {
+        "sourceId": "SRC-WIKI-FORMAL-SPEC-LIMITS-M34",
+        "locator": "Limitations",
+        "supportedClaim": "A design cannot be correct on its own; it is correct only with respect to a given specification, and whether the specification describes the real problem is a separate issue."
+      },
+      {
+        "sourceId": "SRC-LOGIC-QUANTIFIERS",
+        "locator": "Building blocks of FOL",
+        "supportedClaim": "Predicates combine with names to form sentences, and quantifiers range over a domain."
+      }
+    ],
+    "adaptationDescription": "The formal-specification definition and its limits are adapted from the Wikipedia Formal specification article. Predicate and quantifier wording is adapted from forall x: Calgary chapter 23. The fictional EligibilityClaim, EligibilityReason, EligibilityDecision, thresholds, functions and six tests are course material, not pension law or source text. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Write a fictional pension eligibility predicate with explicit preconditions and postconditions.",
+      "es": "Escribir un predicado ficticio de elegibilidad de pensión con precondiciones y postcondiciones explícitas."
+    },
+    {
+      "en": "Separate a specification from its implementation and state which properties a test can check.",
+      "es": "Separar una especificación de su implementación y enunciar qué propiedades puede comprobar una prueba."
+    },
+    {
+      "en": "Explain why a specification is correct only relative to stated assumptions and domain definitions.",
+      "es": "Explicar por qué una especificación es correcta solo respecto a supuestos y definiciones de dominio declarados."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A rule that must have one reading",
+        "es": "Una regla que debe tener una sola lectura"
+      },
+      "paragraphs": [
+        {
+          "en": "Two teams implement a fictional pension eligibility rule. One team checks age and contribution years. The other uses a different reading of the same paragraph. Free text hides the disagreement. A formal specification states the domain, the inputs and the required properties with precise predicates. This lesson continues the controlled rules of lesson 33.2 and the predicates of lesson 9.2.",
+          "es": "Dos equipos implementan una regla ficticia de elegibilidad de pensión. Un equipo comprueba la edad y los años de cotización. El otro usa otra lectura del mismo párrafo. El texto libre oculta la discrepancia. Una especificación formal enuncia el dominio, las entradas y las propiedades requeridas con predicados precisos. Esta lección continúa las reglas controladas de la lección 33.2 y los predicados de la lección 9.2."
+        },
+        {
+          "en": "The source describes formal specifications as mathematically based techniques that describe a system, analyze its behavior and verify properties with reasoning tools. A specification says what a system should do, not how an implementation does it. In this lesson, the specification is a small set of Boolean functions plus stated assumptions. It is not a proof that the business rule matches pension law.",
+          "es": "La fuente describe las especificaciones formales como técnicas basadas en matemáticas que describen un sistema, analizan su comportamiento y verifican propiedades con herramientas de razonamiento. Una especificación dice qué debe hacer un sistema, no cómo lo hace una implementación. En esta lección, la especificación es un conjunto pequeño de funciones booleanas más supuestos declarados. No es una prueba de que la regla de negocio coincida con el derecho de pensiones."
+        },
+        {
+          "en": "The fictional claim has a member id, an age and a number of contribution years. The domain requires a non-empty id and non-negative numbers. The rule says that a claim is eligible when the age is at least 65 and the contribution years are at least 30. These thresholds and all values in the lab are synthetic.",
+          "es": "La solicitud ficticia tiene un identificador de afiliado, una edad y un número de años de cotización. El dominio exige un identificador no vacío y números no negativos. La regla dice que una solicitud es elegible cuando la edad es al menos 65 y los años de cotización son al menos 30. Estos umbrales y todos los valores del laboratorio son sintéticos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Predicates, preconditions and postconditions",
+        "es": "Predicados, precondiciones y postcondiciones"
+      },
+      "paragraphs": [
+        {
+          "en": "A predicate is a function that returns a Boolean. `age >= 65` is a predicate on an age, and `eligibilityPredicate` combines two such comparisons. The logic source explains that predicates combine with names to form sentences, and quantifiers range over a domain. A precondition is a predicate that an input must satisfy before a function runs. A postcondition is a predicate that relates the input to the output after the function runs.",
+          "es": "Un predicado es una función que devuelve un booleano. `age >= 65` es un predicado sobre una edad, y `eligibilityPredicate` combina dos comparaciones así. La fuente de lógica explica que los predicados se combinan con nombres para formar enunciados y que los cuantificadores recorren un dominio. Una precondición es un predicado que una entrada debe satisfacer antes de ejecutar una función. Una postcondición es un predicado que relaciona la entrada con la salida después de ejecutar la función."
+        },
+        {
+          "en": "The precondition checks the domain: the id is not blank, and both numbers are non-negative. The postcondition checks three links between input and output: the member id is preserved, the `eligible` flag equals the eligibility predicate, and the `reason` matches the flag. An invariant is a property that must hold throughout a valid use of the model. Here the precondition keeps invalid claims out of the decision function.",
+          "es": "La precondición comprueba el dominio: el identificador no está en blanco y ambos números son no negativos. La postcondición comprueba tres enlaces entre entrada y salida: se conserva el identificador de afiliado, el indicador `eligible` coincide con el predicado de elegibilidad y el `reason` coincide con el indicador. Un invariante es una propiedad que debe cumplirse durante todo uso válido del modelo. Aquí la precondición mantiene las solicitudes inválidas fuera de la función de decisión."
+        },
+        {
+          "en": "These definitions do not replace the business rule. They make its reading explicit. A reader can compare the declared thresholds with the source policy, and a test can check individual claims. A different policy needs a different predicate and new tests.",
+          "es": "Estas definiciones no sustituyen la regla de negocio. Hacen explícita su lectura. Un lector puede comparar los umbrales declarados con la política de origen, y una prueba puede comprobar solicitudes individuales. Una política diferente necesita otro predicado y pruebas nuevas."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Writing the specification in TypeScript",
+        "es": "Escribir la especificación en TypeScript"
+      },
+      "paragraphs": [
+        {
+          "en": "`EligibilityClaim` names the input shape, `EligibilityReason` names three literal reasons, and `EligibilityDecision` names the output shape. `eligibilityPre` returns the domain check. `eligibilityPredicate` returns the fictional rule. `decideEligibility` throws `RangeError` when the precondition fails, then returns the eligible branch, the too-young branch or the short-service branch. `eligibilityPost` compares a claim and a decision without changing either value.",
+          "es": "`EligibilityClaim` nombra la forma de entrada, `EligibilityReason` nombra tres motivos literales y `EligibilityDecision` nombra la forma de salida. `eligibilityPre` devuelve la comprobación del dominio. `eligibilityPredicate` devuelve la regla ficticia. `decideEligibility` lanza `RangeError` cuando falla la precondición y después devuelve la rama elegible, la rama de edad insuficiente o la rama de cotización insuficiente. `eligibilityPost` compara una solicitud y una decisión sin modificar ninguno de los dos valores."
+        },
+        {
+          "en": "A valid example is `{ memberId: 'P-0101', age: 67, contributionYears: 31 }`. It returns `eligible: true` with reason `eligible`. An age of 60 returns `too-young`. Thirty-five years with age 67 returns `short-service`. The boundary values `age: 65` and `contributionYears: 30` return `eligible: true`. An object without `contributionYears` fails compilation with TS2741.",
+          "es": "Un ejemplo válido es `{ memberId: 'P-0101', age: 67, contributionYears: 31 }`. Devuelve `eligible: true` con motivo `eligible`. Una edad de 60 devuelve `too-young`. Treinta y cinco años con edad 67 devuelve `short-service`. Los valores límite `age: 65` y `contributionYears: 30` devuelven `eligible: true`. Un objeto sin `contributionYears` falla la compilación con TS2741."
+        },
+        {
+          "en": "The compiler checks types, not values. An object with `age: -1` has the right types and compiles, but `eligibilityPre` returns false and `decideEligibility` throws `RangeError`. The type `number` does not mean non-negative or whole. Preconditions are runtime checks unless another representation makes invalid states impossible.",
+          "es": "El compilador comprueba tipos, no valores. Un objeto con `age: -1` tiene los tipos correctos y compila, pero `eligibilityPre` devuelve falso y `decideEligibility` lanza `RangeError`. El tipo `number` no significa no negativo ni entero. Las precondiciones son comprobaciones en tiempo de ejecución salvo que otra representación haga imposibles los estados inválidos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the checks prove and do not prove",
+        "es": "Qué prueban las comprobaciones y qué no"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks the valid values and three expected errors. A valid claim, decision and postcondition compile; an unknown reason literal gives TS2322; assigning the boolean predicate to a number gives TS2322; and a claim without `contributionYears` gives TS2741. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if one stops being an error.",
+          "es": "El bloque de solo compilación comprueba los valores válidos y tres errores esperados. Una solicitud, una decisión y una postcondición válidas compilan; un literal de motivo desconocido da TS2322; asignar el predicado booleano a un número da TS2322; y una solicitud sin `contributionYears` da TS2741. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si uno deja de ser error."
+        },
+        {
+          "en": "The six tests run emitted JavaScript on samples. They show the postcondition and branches for those samples. They do not prove the postcondition for every number or prove the thresholds match a real policy. The source states that a design is correct only with respect to a given specification, and that whether the specification describes the real problem is a separate issue. No formal verification tool ran in this lab.",
+          "es": "Las seis pruebas ejecutan JavaScript emitido con muestras. Muestran la postcondición y las ramas para esas muestras. No demuestran la postcondición para cada número ni que los umbrales coincidan con una política real. La fuente afirma que un diseño es correcto solo respecto a una especificación dada, y que si la especificación describe el problema real es una cuestión aparte. Ninguna herramienta de verificación formal se ejecutó en este laboratorio."
+        },
+        {
+          "en": "The emitted JavaScript contains functions and values, not TypeScript annotations. Type assertions can bypass compile checks, browser code has no TypeScript compiler (OI-035), and JSON input has no guaranteed shape. The member ids, ages, contribution years, thresholds and reasons are fictional. Lesson 34.2 turns equations and assumptions into a commuting diagram; M35 studies limits, colimits and pullbacks.",
+          "es": "El JavaScript emitido contiene funciones y valores, no anotaciones de TypeScript. Las aserciones de tipo pueden saltar las comprobaciones de compilación, el código del navegador no tiene compilador de TypeScript (OI-035) y la entrada JSON no tiene forma garantizada. Los identificadores de afiliado, edades, años de cotización, umbrales y motivos son ficticios. La lección 34.2 convierte ecuaciones y supuestos en un diagrama conmutativo; M35 estudia límites, colimits y retrocesos."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/formal-spec.ts, add an import and compile-only checks to src/type-checks.ts, and add test/formal-spec.test.js. Check the types, compile, then run six tests. The pension claims and thresholds are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/formal-spec.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/formal-spec.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Las solicitudes y los umbrales de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from the baseline.",
+          "es": "Entra en el proyecto desde la línea base."
+        }
+      },
+      {
+        "text": "export interface EligibilityClaim {\n  readonly memberId: string;\n  readonly age: number;\n  readonly contributionYears: number;\n}\n\nexport type EligibilityReason = 'eligible' | 'too-young' | 'short-service';\n\nexport interface EligibilityDecision {\n  readonly memberId: string;\n  readonly eligible: boolean;\n  readonly reason: EligibilityReason;\n}\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/formal-spec.ts. It defines the claim, decision and predicate types.",
+          "es": "Guarda esto como el inicio de src/formal-spec.ts. Define los tipos de solicitud, decisión y predicado."
+        }
+      },
+      {
+        "text": "export const eligibilityPre = (claim: EligibilityClaim): boolean =>\n  claim.memberId.trim().length > 0 &&\n  claim.age >= 0 &&\n  claim.contributionYears >= 0;\n\nexport const eligibilityPredicate = (claim: EligibilityClaim): boolean =>\n  claim.age >= 65 && claim.contributionYears >= 30;\n\nexport const decideEligibility = (claim: EligibilityClaim): EligibilityDecision => {\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue src/formal-spec.ts with the precondition, predicate, decision and postcondition.",
+          "es": "Continúa src/formal-spec.ts con la precondición, el predicado, la decisión y la postcondición."
+        }
+      },
+      {
+        "text": "  if (!eligibilityPre(claim)) throw new RangeError('invalid eligibility claim');\n  if (claim.age < 65) {\n    return { memberId: claim.memberId, eligible: false, reason: 'too-young' };\n  }\n  if (claim.contributionYears < 30) {\n    return { memberId: claim.memberId, eligible: false, reason: 'short-service' };\n  }\n  return { memberId: claim.memberId, eligible: true, reason: 'eligible' };\n};\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue src/formal-spec.ts with the precondition, predicate, decision and postcondition.",
+          "es": "Continúa src/formal-spec.ts con la precondición, el predicado, la decisión y la postcondición."
+        }
+      },
+      {
+        "text": "export const eligibilityPost = (\n  claim: EligibilityClaim,\n  decision: EligibilityDecision,\n): boolean =>\n  eligibilityPre(claim) &&\n  decision.memberId === claim.memberId &&\n  decision.eligible === eligibilityPredicate(claim) &&\n  (decision.eligible\n    ? decision.reason === 'eligible'\n    : decision.reason !== 'eligible');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue src/formal-spec.ts with the precondition, predicate, decision and postcondition.",
+          "es": "Continúa src/formal-spec.ts con la precondición, el predicado, la decisión y la postcondición."
+        }
+      },
+      {
+        "text": "import {\n  decideEligibility,\n  eligibilityPost,\n  eligibilityPredicate,\n  eligibilityPre,\n  type EligibilityClaim,\n  type EligibilityDecision,\n  type EligibilityReason,\n} from './formal-spec.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import to the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "const formalSpecClaim: EligibilityClaim = {\n  memberId: 'P-0101',\n  age: 67,\n  contributionYears: 31,\n};\nconst formalSpecDecision: EligibilityDecision = decideEligibility(formalSpecClaim);\nconst formalSpecPre: boolean = eligibilityPre(formalSpecClaim);\nconst formalSpecRule: boolean = eligibilityPredicate(formalSpecClaim);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append these compile-only values and expected errors to src/type-checks.ts.",
+          "es": "Agrega estos valores de solo compilación y errores esperados a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const formalSpecPost: boolean = eligibilityPost(formalSpecClaim, formalSpecDecision);\nconst formalSpecReason: EligibilityReason = formalSpecDecision.reason;\n\n// @ts-expect-error reason must be one of the three declared literals.\nconst formalSpecBadReason: EligibilityReason = 'unknown';\n// @ts-expect-error the predicate returns boolean, not number.\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue the compile-only values and expected errors in src/type-checks.ts.",
+          "es": "Continúa los valores de solo compilación y errores esperados en src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const formalSpecBadRule: number = eligibilityPredicate(formalSpecClaim);\n// @ts-expect-error a claim needs contributionYears.\nconst formalSpecBadDecision = decideEligibility({ memberId: 'P-0103', age: 70 });\n\nexport const formalSpecChecks = [\n  formalSpecClaim,\n  formalSpecDecision,\n  formalSpecPre,\n  formalSpecRule,\n  formalSpecPost,\n  formalSpecReason,\n  formalSpecBadReason,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue the compile-only values and expected errors in src/type-checks.ts.",
+          "es": "Continúa los valores de solo compilación y errores esperados en src/type-checks.ts."
+        }
+      },
+      {
+        "text": "  formalSpecBadRule,\n  formalSpecBadDecision,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue the compile-only values and expected errors in src/type-checks.ts.",
+          "es": "Continúa los valores de solo compilación y errores esperados en src/type-checks.ts."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  decideEligibility,\n  eligibilityPost,\n  eligibilityPredicate,\n  eligibilityPre,\n} from '../dist/formal-spec.js';\n\ntest('eligibilityPre accepts non-negative years and a non-empty id', () => {\n  assert.equal(eligibilityPre({ memberId: 'P-0101', age: 67, contributionYears: 31 }), true);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/formal-spec.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/formal-spec.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "  assert.equal(eligibilityPre({ memberId: '   ', age: 67, contributionYears: 31 }), false);\n  assert.equal(eligibilityPre({ memberId: 'P-0102', age: -1, contributionYears: 10 }), false);\n});\n\ntest('eligibilityPredicate checks both fictional thresholds', () => {\n  assert.equal(eligibilityPredicate({ memberId: 'P-0103', age: 65, contributionYears: 30 }), true);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/formal-spec.test.js with the next test cases.",
+          "es": "Continúa test/formal-spec.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "  assert.equal(eligibilityPredicate({ memberId: 'P-0104', age: 64, contributionYears: 30 }), false);\n  assert.equal(eligibilityPredicate({ memberId: 'P-0105', age: 65, contributionYears: 29 }), false);\n});\n\ntest('decideEligibility returns eligible at the boundary', () => {\n  assert.deepEqual(decideEligibility({ memberId: 'P-0106', age: 65, contributionYears: 30 }),\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/formal-spec.test.js with the next test cases.",
+          "es": "Continúa test/formal-spec.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "    { memberId: 'P-0106', eligible: true, reason: 'eligible' });\n});\n\ntest('decideEligibility reports too-young and short-service reasons', () => {\n  assert.deepEqual(decideEligibility({ memberId: 'P-0107', age: 60, contributionYears: 35 }),\n    { memberId: 'P-0107', eligible: false, reason: 'too-young' });\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/formal-spec.test.js with the next test cases.",
+          "es": "Continúa test/formal-spec.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(decideEligibility({ memberId: 'P-0108', age: 67, contributionYears: 20 }),\n    { memberId: 'P-0108', eligible: false, reason: 'short-service' });\n});\n\ntest('decideEligibility rejects a claim that fails the precondition', () => {\n  assert.throws(() => decideEligibility({ memberId: 'P-0109', age: 67, contributionYears: -1 }), RangeError);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/formal-spec.test.js with the next test cases.",
+          "es": "Continúa test/formal-spec.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "  assert.throws(() => decideEligibility({ memberId: '', age: 67, contributionYears: 10 }), RangeError);\n});\n\ntest('eligibilityPost holds for valid decisions and rejects a wrong one', () => {\n  const claim = { memberId: 'P-0110', age: 68, contributionYears: 32 };\n  assert.equal(eligibilityPost(claim, decideEligibility(claim)), true);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/formal-spec.test.js with the next test cases.",
+          "es": "Continúa test/formal-spec.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "  assert.equal(eligibilityPost(claim, { memberId: claim.memberId, eligible: false, reason: 'too-young' }), false);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/formal-spec.test.js with the next test cases.",
+          "es": "Continúa test/formal-spec.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba el proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/ and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/ y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/formal-spec.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The source steps make src/formal-spec.ts. The import step and the check steps extend src/type-checks.ts. The test steps make test/formal-spec.test.js. The eligibility names avoid clashes with earlier lessons.",
+        "es": "Los pasos de código forman src/formal-spec.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. Los pasos de prueba forman test/formal-spec.test.js. Los nombres de elegibilidad evitan choques con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2322 for the unknown reason literal, TS2322 for assigning the boolean predicate to number, and TS2741 for a claim without contributionYears. tsc fails if one expected error disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por el literal de motivo desconocido, TS2322 por asignar el predicado booleano a number y TS2741 por una solicitud sin contributionYears. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The six tests check the precondition, the predicate boundary, the decision branches, a rejected invalid claim and the postcondition. They check samples, not every possible claim.",
+        "es": "Las seis pruebas comprueban la precondición, el límite del predicado, las ramas de decisión, una solicitud inválida rechazada y la postcondición. Comprueban muestras, no cada solicitud posible."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, ages, contribution years and thresholds are fictional course values. They are not real pension data or pension law.",
+        "es": "Los identificadores de afiliado, edades, años de cotización y umbrales son valores ficticios del curso. No son datos reales de pensión ni derecho de pensiones."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M34.L1.P1",
+      "question": {
+        "en": "What is the difference between the precondition and the postcondition in this lesson?",
+        "es": "¿Cuál es la diferencia entre la precondición y la postcondición en esta lección?"
+      },
+      "answer": {
+        "en": "The precondition checks the input before the decision: a non-blank member id and non-negative numbers. The postcondition relates input and output after the decision: the id is preserved, `eligible` equals the eligibility predicate, and the reason matches the flag.",
+        "es": "La precondición comprueba la entrada antes de la decisión: un identificador de afiliado no vacío y números no negativos. La postcondición relaciona entrada y salida después de la decisión: se conserva el identificador, `eligible` coincide con el predicado de elegibilidad y el motivo coincide con el indicador."
+      }
+    },
+    {
+      "id": "M34.L1.P2",
+      "question": {
+        "en": "Give a claim that passes the TypeScript type check but fails the precondition. Which check catches it?",
+        "es": "Da una solicitud que pasa la comprobación de tipos de TypeScript pero falla la precondición. ¿Qué comprobación la detecta?"
+      },
+      "answer": {
+        "en": "`{ memberId: 'P-0999', age: -1, contributionYears: 10 }` compiles because all fields have the declared types. It fails `eligibilityPre` at run time, and `decideEligibility` throws `RangeError`. The compiler does not encode the non-negative range in `number`.",
+        "es": "`{ memberId: 'P-0999', age: -1, contributionYears: 10 }` compila porque todos los campos tienen los tipos declarados. Falla `eligibilityPre` en tiempo de ejecución y `decideEligibility` lanza `RangeError`. El compilador no codifica el rango no negativo en `number`."
+      }
+    },
+    {
+      "id": "M34.L1.P3",
+      "question": {
+        "en": "State the eligibility predicate, explain why `decideEligibility` satisfies the postcondition, and name one limit of the six tests.",
+        "es": "Enuncia el predicado de elegibilidad, explica por qué `decideEligibility` satisface la postcondición y nombra un límite de las seis pruebas."
+      },
+      "answer": {
+        "en": "The predicate is `age >= 65 && contributionYears >= 30`. `decideEligibility` throws when the precondition fails; otherwise it preserves the id, sets `eligible` to the predicate result and chooses the matching reason, so `eligibilityPost` is true. The tests check six samples, not every input, and do not prove that the thresholds match pension law.",
+        "es": "El predicado es `age >= 65 && contributionYears >= 30`. `decideEligibility` lanza un error cuando falla la precondición; si no, conserva el identificador, fija `eligible` al resultado del predicado y elige el motivo correspondiente, así que `eligibilityPost` es verdadero. Las pruebas comprueban seis muestras, no cada entrada, y no demuestran que los umbrales coincidan con el derecho de pensiones."
+      }
+    }
+  ]
+}

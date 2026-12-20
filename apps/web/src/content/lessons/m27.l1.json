@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 5,
+  "id": "M27.L1",
+  "moduleId": "M27",
+  "title": {
+    "en": "Comonads and context",
+    "es": "Comónadas y contexto"
+  },
+  "concepts": [
+    "C-COMONADS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension audit that needs a value together with its context"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M26; prerequisites.lessons: M26.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 define Contextful, PensionContext, extractContext, mapContext, duplicateContext, extendContext, co-Kleisli arrow and the comonad laws"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain Contextful, extract, duplicate, extend, mapping and laws"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain operations and types; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include TS2322 three times; practice P2 and P3 ask for a counterexample and the laws"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states what the compiler and tests check, finite-sample limits and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M27.L1.P1 to M27.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 26.2; sections.3 adds lesson 27.2"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (5 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M26"
+    ],
+    "lessons": [
+      "M26.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "union-types",
+      "literal-types",
+      "discriminated-unions",
+      "strict-null-checks"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-COMONADS-M27",
+        "locator": "23 Comonads",
+        "supportedClaim": "A comonad is dual to a monad; co-Kleisli arrows have the form w a -> b, their composition is associative, and extract is the identity co-Kleisli arrow."
+      },
+      {
+        "sourceId": "SRC-CTFP-COMONAD-EXTRACT-M27",
+        "locator": "23.1 Programming with Comonads",
+        "supportedClaim": "A comonad extracts a single value from its context and does not provide a way to insert values; a co-Kleisli arrow uses the whole context."
+      },
+      {
+        "sourceId": "SRC-CTFP-COMONAD-PRODUCT-M27",
+        "locator": "23.2 The Product Comonad",
+        "supportedClaim": "The product comonad pairs an environment with a value, extract ignores the environment, and the construction generalizes to tuples and records."
+      },
+      {
+        "sourceId": "SRC-CTFP-COMONAD-EXTEND-M27",
+        "locator": "23.3 Dissecting the Composition",
+        "supportedClaim": "A comonad has three equivalent definitions using co-Kleisli arrows, extend or duplicate; extend applies a context-aware function and duplicate nests contexts."
+      },
+      {
+        "sourceId": "SRC-CTFP-COMONAD-LAWS-M27",
+        "locator": "23.5 Comonad Categorically",
+        "supportedClaim": "The natural transformations of a comonad correspond to extract and duplicate, and comonad laws mirror monad laws."
+      }
+    ],
+    "adaptationDescription": "The comonad definition, product comonad, extract, extend, duplicate and dual laws are adapted from sections 23, 23.1, 23.2, 23.3 and 23.5 of Category Theory for Programmers. PensionContext, Contextful, periodLabel, reviewedAmount and the six tests are fictional course material. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define a contextful value and extract its focused value without discarding its context.",
+      "es": "Definir un valor con contexto y extraer su valor enfocado sin descartar su contexto."
+    },
+    {
+      "en": "State and test the comonad identity and composition laws for duplicate and extend on sample values.",
+      "es": "Enunciar y probar las leyes de identidad y composición de comónada para duplicate y extend en valores de muestra."
+    },
+    {
+      "en": "Explain why a comonad is the dual view of a monad and when a plain record is simpler.",
+      "es": "Explicar por qué una comónada es la vista dual de una mónada y cuándo un registro simple es más sencillo."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A value with its audit context",
+        "es": "Un valor con su contexto de auditoría"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension ledger must answer not only what an amount is, but also which period it belongs to and whether it was reviewed. A plain number loses that context. You could pass a separate record everywhere, but then every function repeats the same context parameters. This lesson keeps a value together with a context in one structure and lets functions focus on the current value while reading the surrounding context. It is the dual direction of lesson 26.2: monads put a value into a context, and comonads extract a value from a context.",
+          "es": "Un libro ficticio de pensiones debe responder no solo qué importe hay, sino también a qué periodo pertenece y si fue revisado. Un número simple pierde ese contexto. Se podría pasar un registro separado a todas partes, pero entonces cada función repite los mismos parámetros de contexto. Esta lección mantiene un valor junto con un contexto en una estructura y permite que las funciones se centren en el valor actual mientras leen el contexto que las rodea. Es la dirección dual de la lección 26.2: las mónadas introducen un valor en un contexto y las comónadas extraen un valor de un contexto."
+        },
+        {
+          "en": "A `Contextful<T>` has two fields: `context: PensionContext` and `value: T`. `PensionContext` stores a `period` string and a `reviewed` flag. `contextOf(context, value)` builds one. `extractContext(source)` returns the current value. A comonad is a structure with `extract` and `extend` (or, equivalently, `duplicate`) that satisfy dual laws. This lesson uses the product comonad shape, where the context is a record paired with a value.",
+          "es": "Un `Contextful<T>` tiene dos campos: `context: PensionContext` y `value: T`. `PensionContext` guarda un texto `period` y una bandera `reviewed`. `contextOf(context, value)` construye uno. `extractContext(source)` devuelve el valor actual. Una comónada es una estructura con `extract` y `extend` (o, de forma equivalente, `duplicate`) que cumplen leyes duales. Esta lección usa la forma de comónada producto, donde el contexto es un registro emparejado con un valor."
+        },
+        {
+          "en": "The source says a comonad extracts a single value and does not provide a way to insert values. A co-Kleisli arrow takes a value together with its whole context and produces a result. The product comonad pairs an environment with a value, and the source notes that this generalizes to tuples and records. Those are the shapes used here.",
+          "es": "La fuente dice que una comónada extrae un valor y no proporciona una forma de insertar valores. Una flecha co-Kleisli toma un valor junto con todo su contexto y produce un resultado. La comónada producto empareja un entorno con un valor, y la fuente señala que esto se generaliza a tuplas y registros. Esas son las formas usadas aquí."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Extract, extend and duplicate",
+        "es": "Extract, extend y duplicate"
+      },
+      "paragraphs": [
+        {
+          "en": "`extractContext` is the basic observation. `mapContext(source, change)` applies an ordinary function to the value and keeps the context. `duplicateContext(source)` produces a `Contextful<Contextful<T>>`: the outer context is the same record, and the inner value is the whole original source. `extendContext(source, change)` applies a context-aware function to the whole source and stores its result with the same context.",
+          "es": "`extractContext` es la observación básica. `mapContext(source, change)` aplica una función ordinaria al valor y conserva el contexto. `duplicateContext(source)` produce un `Contextful<Contextful<T>>`: el contexto exterior es el mismo registro y el valor interior es toda la fuente original. `extendContext(source, change)` aplica una función consciente del contexto a toda la fuente y guarda su resultado con el mismo contexto."
+        },
+        {
+          "en": "The three standard comonad laws are the mirror image of the monad laws. First, `extractContext(duplicateContext(source))` equals `source`. Second, `mapContext(duplicateContext(source), extractContext)` equals `source`. Third, duplicating twice equals mapping `duplicateContext` over one duplicate: `duplicateContext(duplicateContext(source))` and `mapContext(duplicateContext(source), duplicateContext)` have the same shape and values. For `extendContext`, the composition law is `extendContext(extendContext(source, f), g)` equals `extendContext(source, (inner) => g(extendContext(inner, f)))`.",
+          "es": "Las tres leyes estándar de comónada son la imagen especular de las leyes de mónada. Primero, `extractContext(duplicateContext(source))` es igual a `source`. Segundo, `mapContext(duplicateContext(source), extractContext)` es igual a `source`. Tercero, duplicar dos veces es igual a mapear `duplicateContext` sobre un duplicado: `duplicateContext(duplicateContext(source))` y `mapContext(duplicateContext(source), duplicateContext)` tienen la misma forma y valores. Para `extendContext`, la ley de composición es `extendContext(extendContext(source, f), g)` igual a `extendContext(source, (inner) => g(extendContext(inner, f)))`."
+        },
+        {
+          "en": "The source presents three equivalent definitions of a comonad using co-Kleisli arrows, `extend` or `duplicate`, and notes that comonad laws mirror monad laws. The code picks `extractContext`, `duplicateContext` and `extendContext` because they are direct to test. `mapContext` is a small helper built on ordinary mapping; it is not a separate comonad operation.",
+          "es": "La fuente presenta tres definiciones equivalentes de una comónada usando flechas co-Kleisli, `extend` o `duplicate`, y señala que las leyes de comónada reflejan las leyes de mónada. El código elige `extractContext`, `duplicateContext` y `extendContext` porque son directas de probar. `mapContext` es un ayudante pequeño construido sobre el mapeo ordinario; no es una operación separada de comónada."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Labelling a fictional reviewed amount",
+        "es": "Etiquetar un importe ficticio revisado"
+      },
+      "paragraphs": [
+        {
+          "en": "`periodLabel(source)` reads both fields of the context and returns a string such as `'2026-01: 500 (reviewed)'`. `reviewedAmount(source)` uses `extendContext` to apply `periodLabel` to a `Contextful<number>` and returns a `Contextful<string>` that keeps the same context. The period and the reviewed flag are fictional course fields.",
+          "es": "`periodLabel(source)` lee ambos campos del contexto y devuelve un texto como `'2026-01: 500 (reviewed)'`. `reviewedAmount(source)` usa `extendContext` para aplicar `periodLabel` a un `Contextful<number>` y devuelve un `Contextful<string>` que conserva el mismo contexto. El periodo y la bandera de revisión son campos ficticios del curso."
+        },
+        {
+          "en": "The context is read-only in the type. A function that needs a different context builds a new `Contextful` value instead of mutating the old one. For an audit trail, this means a label cannot silently move an amount to another period. The tests check the label text, the preserved context, duplicate and both round-trip identities on fixed samples.",
+          "es": "El contexto es de solo lectura en el tipo. Una función que necesita otro contexto construye un valor `Contextful` nuevo en vez de mutar el anterior. Para una pista de auditoría, esto significa que una etiqueta no puede mover silenciosamente un importe a otro periodo. Las pruebas comprueban el texto de la etiqueta, el contexto conservado, duplicate y ambas identidades de ida y vuelta en muestras fijas."
+        },
+        {
+          "en": "The source uses the product comonad for computations that read an environment, and notes that the reader monad performs the same work from the monadic side. The choice between them is a modeling choice. This lesson uses the comonadic view because the context is already attached to the value and the caller wants an explicit focus.",
+          "es": "La fuente usa la comónada producto para cálculos que leen un entorno y señala que la mónada lectora hace el mismo trabajo desde el lado monádico. La elección entre ambas es una decisión de modelado. Esta lección usa la vista comonádica porque el contexto ya está unido al valor y quien llama quiere un foco explícito."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler and tests check",
+        "es": "Lo que comprueban el compilador y las pruebas"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that a `Contextful<T>` literal has both fields, that `extractContext` returns `T`, and that `duplicateContext` returns a nested `Contextful`. The tests check six fixed samples: construction, mapping, duplication, both identity laws, the context-aware label and the composition law for `extendContext`. These samples support the implementation; they are not a general proof for every function.",
+          "es": "El compilador comprueba que un literal `Contextful<T>` tiene ambos campos, que `extractContext` devuelve `T` y que `duplicateContext` devuelve un `Contextful` anidado. Las pruebas comprueban seis muestras fijas: construcción, mapeo, duplicación, ambas leyes de identidad, la etiqueta consciente del contexto y la ley de composición de `extendContext`. Estas muestras respaldan la implementación; no son una prueba general para toda función."
+        },
+        {
+          "en": "The compiler does not run the code or check the laws. Comonads are less common than monads in daily TypeScript code; a plain record or a simple function parameter is often clearer. Use the comonadic view when a value always comes with context and several operations must focus on that value without losing the context. Lesson 27.2 turns co-Kleisli arrows into an explicit composition and uses the Store comonad.",
+          "es": "El compilador no ejecuta el código ni comprueba las leyes. Las comónadas son menos comunes que las mónadas en el código TypeScript diario; un registro simple o un parámetro de función simple suele ser más claro. Usa la vista comonádica cuando un valor siempre viene con contexto y varias operaciones deben centrarse en ese valor sin perder el contexto. La lección 27.2 convierte las flechas co-Kleisli en una composición explícita y usa la comónada Store."
+        },
+        {
+          "en": "Periods, member identifiers, amounts and flags are synthetic and fictional. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2 and Node.js 24.22.1. The lesson makes no performance claim.",
+          "es": "Los periodos, identificadores de afiliado, importes y banderas son sintéticos y ficticios. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2 y Node.js 24.22.1. La lección no hace afirmaciones de rendimiento."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/comonads.ts, add an import and compile-only checks to src/type-checks.ts, and add test/comonads.test.js. Check the types, compile, then run six tests. The pension values and rules are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/comonads.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/comonads.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los valores y reglas de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export type PensionContext = {\n  readonly period: string;\n  readonly reviewed: boolean;\n};\n\nexport type Contextful<T> = {\n  readonly context: PensionContext;\n  readonly value: T;\n};\n\nexport const contextOf = <T>(context: PensionContext, value: T): Contextful<T> => ({ context, value });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/comonads.ts. PensionContext and Contextful pair a value with read-only context.",
+          "es": "Guarda esto como el inicio de src/comonads.ts. PensionContext y Contextful emparejan un valor con contexto de solo lectura."
+        }
+      },
+      {
+        "text": "\nexport const extractContext = <T>(source: Contextful<T>): T => source.value;\n\nexport const mapContext = <T, U>(\n  source: Contextful<T>,\n  change: (value: T) => U,\n): Contextful<U> => ({\n  context: source.context,\n  value: change(source.value),\n});\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append extractContext and mapContext. Mapping changes the value and keeps the context.",
+          "es": "Agrega extractContext y mapContext. El mapeo cambia el valor y conserva el contexto."
+        }
+      },
+      {
+        "text": "\nexport const duplicateContext = <T>(source: Contextful<T>): Contextful<Contextful<T>> => ({\n  context: source.context,\n  value: source,\n});\n\nexport const extendContext = <T, U>(\n  source: Contextful<T>,\n  change: (source: Contextful<T>) => U,\n): Contextful<U> => ({\n  context: source.context,\n  value: change(source),\n});\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append duplicateContext and extendContext. Duplicate nests the source; extend applies a context-aware function.",
+          "es": "Agrega duplicateContext y extendContext. Duplicate anida la fuente; extend aplica una función consciente del contexto."
+        }
+      },
+      {
+        "text": "\nexport const periodLabel = (source: Contextful<number>): string =>\n  `${source.context.period}: ${source.value}${source.context.reviewed ? ' (reviewed)' : ''}`;\n\nexport const reviewedAmount = (source: Contextful<number>): Contextful<string> =>\n  extendContext(source, periodLabel);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append periodLabel and reviewedAmount, the fictional audit label.",
+          "es": "Agrega periodLabel y reviewedAmount, la etiqueta ficticia de auditoría."
+        }
+      },
+      {
+        "text": "import {\n  contextOf,\n  duplicateContext,\n  extendContext,\n  extractContext,\n  mapContext,\n  reviewedAmount,\n  type Contextful,\n  type PensionContext,\n} from './comonads.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside existing imports.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes."
+        }
+      },
+      {
+        "text": "\nconst comonadCheckContext: PensionContext = { period: '2026-01', reviewed: true };\nconst comonadCheckSource: Contextful<number> = contextOf(comonadCheckContext, 500);\nconst comonadCheckExtract: number = extractContext(comonadCheckSource);\nconst comonadCheckDuplicate = duplicateContext(comonadCheckSource);\nconst comonadCheckExtended: Contextful<string> = reviewedAmount(comonadCheckSource);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a valid context, source, extracted value, duplicate and extended value.",
+          "es": "Agrega un contexto válido, una fuente, un valor extraído, un duplicado y un valor extendido."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error a Contextful value needs a PensionContext.\nconst comonadCheckBadContext: Contextful<number> = { context: '2026-01', value: 500 };\n\n// @ts-expect-error extractContext returns the stored value type.\nconst comonadCheckBadExtract: string = extractContext(comonadCheckSource);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a plain string context and a wrong extracted type.",
+          "es": "Agrega dos errores esperados: un contexto de texto simple y un tipo extraído incorrecto."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error duplicateContext returns a nested Contextful.\nconst comonadCheckBadDuplicate: Contextful<Contextful<number>> = mapContext(\n  comonadCheckSource,\n  (amount) => amount,\n);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a third expected error for a non-nested duplicate annotation.",
+          "es": "Agrega un tercer error esperado por una anotación de duplicado no anidada."
+        }
+      },
+      {
+        "text": "\nexport const comonadChecks = [\n  comonadCheckContext, comonadCheckSource, comonadCheckExtract, comonadCheckDuplicate,\n  comonadCheckExtended, comonadCheckBadContext, comonadCheckBadExtract,\n  comonadCheckBadDuplicate,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  contextOf,\n  duplicateContext,\n  extendContext,\n  extractContext,\n  mapContext,\n  periodLabel,\n  reviewedAmount,\n} from '../dist/comonads.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/comonads.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/comonads.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('contextOf and extractContext keep context and value', () => {\n  const context = { period: '2026-01', reviewed: true };\n  const source = contextOf(context, 500);\n  assert.deepEqual(source, { context, value: 500 });\n  assert.equal(extractContext(source), 500);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks construction and extraction.",
+          "es": "Agrega la prueba 1. Comprueba la construcción y la extracción."
+        }
+      },
+      {
+        "text": "\ntest('mapContext changes the value and keeps the context', () => {\n  const source = contextOf({ period: '2026-01', reviewed: false }, 20);\n  assert.deepEqual(mapContext(source, (value) => value * 2), { context: source.context, value: 40 });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks mapping with a preserved context.",
+          "es": "Agrega la prueba 2. Comprueba el mapeo con contexto conservado."
+        }
+      },
+      {
+        "text": "\ntest('duplicateContext nests the original source', () => {\n  const source = contextOf({ period: '2026-02', reviewed: true }, 90);\n  assert.deepEqual(duplicateContext(source), { context: source.context, value: source });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks the nested duplicate shape.",
+          "es": "Agrega la prueba 3. Comprueba la forma anidada de duplicate."
+        }
+      },
+      {
+        "text": "\ntest('extract after duplicate is the identity', () => {\n  const source = contextOf({ period: '2026-03', reviewed: false }, 75);\n  assert.deepEqual(extractContext(duplicateContext(source)), source);\n  assert.deepEqual(mapContext(duplicateContext(source), extractContext), source);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks both duplicate identity laws on a sample.",
+          "es": "Agrega la prueba 4. Comprueba ambas leyes de identidad de duplicate en una muestra."
+        }
+      },
+      {
+        "text": "\ntest('extendContext applies a context-aware label', () => {\n  const source = contextOf({ period: '2026-01', reviewed: true }, 500);\n  assert.equal(periodLabel(source), '2026-01: 500 (reviewed)');\n  assert.deepEqual(reviewedAmount(source), { context: source.context, value: '2026-01: 500 (reviewed)' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks the fictional audit label.",
+          "es": "Agrega la prueba 5. Comprueba la etiqueta ficticia de auditoría."
+        }
+      },
+      {
+        "text": "\ntest('extendContext obeys the composition law', () => {\n  const f = (inner) => inner.value + 1;\n  const g = (inner) => inner.value * 2;\n  const src = contextOf({ period: '2026-02', reviewed: false }, 10);\n  const left = extendContext(extendContext(src, f), g);\n  const right = extendContext(src, (inner) => g(extendContext(inner, f)));\n  assert.deepEqual(left, right);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks the extend composition law on a sample.",
+          "es": "Agrega la prueba 6. Comprueba la ley de composición de extend en una muestra."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run exits with code 0.",
+          "es": "Comprueba los archivos TypeScript y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/comonads.js and the other emitted files. A clean run exits with code 0.",
+          "es": "Escribe dist/comonads.js y los demás archivos emitidos. Una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/comonads.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 6 passing tests and exits with code 0.",
+          "es": "Informa 6 pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The four code steps after cd make src/comonads.ts. The import step and the four check steps extend src/type-checks.ts. The import step and the six test steps make test/comonads.test.js.",
+        "es": "Los cuatro pasos de código después de cd forman src/comonads.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/comonads.test.js."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures, all TS2322: a string context, a wrong extracted type, and a non-nested duplicate annotation. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados, todos TS2322: un contexto de texto, un tipo extraído incorrecto y una anotación de duplicado no anidada. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/comonads.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/comonads.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the three marked lines give TS2322 three times. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las tres líneas marcadas dan TS2322 tres veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "Periods, member ids, amounts and flags are fictional. The emitted JavaScript contains values only; the tests check runtime values and samples of the laws, not a general proof.",
+        "es": "Los periodos, identificadores de afiliado, importes y banderas son ficticios. El JavaScript emitido contiene solo valores; las pruebas comprueban valores en tiempo de ejecución y muestras de las leyes, no una prueba general."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M27.L1.P1",
+      "question": {
+        "en": "What does Contextful<T> contain, and what does extractContext return?",
+        "es": "¿Qué contiene Contextful<T> y qué devuelve extractContext?"
+      },
+      "answer": {
+        "en": "It contains a `PensionContext` in `context` and a focused value of type `T` in `value`. `extractContext(source)` returns the focused value `source.value`; it does not remove or change the context stored in the source.",
+        "es": "Contiene un `PensionContext` en `context` y un valor enfocado de tipo `T` en `value`. `extractContext(source)` devuelve el valor enfocado `source.value`; no elimina ni cambia el contexto guardado en la fuente."
+      }
+    },
+    {
+      "id": "M27.L1.P2",
+      "question": {
+        "en": "Give one value that would break a comonad law if duplicateContext returned a different context. Explain which law fails.",
+        "es": "Da un valor que rompería una ley de comónada si duplicateContext devolviera un contexto diferente. Explica qué ley falla."
+      },
+      "answer": {
+        "en": "Suppose `source` is `{ context: { period: \"2026-01\", reviewed: true }, value: 500 }` and a broken `duplicateContext` replaced the outer context with `{ period: \"2026-02\", reviewed: false }`. Then `extractContext(duplicateContext(source))` would return the original source but `mapContext(duplicateContext(source), extractContext)` would have a different context, so the second identity law fails. The composition law would also see inconsistent context.",
+        "es": "Supón que `source` es `{ context: { period: \"2026-01\", reviewed: true }, value: 500 }` y un `duplicateContext` roto reemplaza el contexto exterior por `{ period: \"2026-02\", reviewed: false }`. Entonces `extractContext(duplicateContext(source))` devolvería la fuente original, pero `mapContext(duplicateContext(source), extractContext)` tendría otro contexto, así que falla la segunda ley de identidad. La ley de composición también vería un contexto incoherente."
+      }
+    },
+    {
+      "id": "M27.L1.P3",
+      "question": {
+        "en": "State the comonad identity laws for extractContext and duplicateContext, and explain how extendContext relates to duplicateContext.",
+        "es": "Enuncia las leyes de identidad de comónada para extractContext y duplicateContext, y explica cómo se relaciona extendContext con duplicateContext."
+      },
+      "answer": {
+        "en": "`extractContext(duplicateContext(source))` equals `source`, and `mapContext(duplicateContext(source), extractContext)` equals `source`. Duplicating twice equals mapping duplicateContext over one duplicate. `extendContext(source, change)` applies a context-aware function to the whole source and stores the result with the same context; it is the dual of bind. The tests check these equations on samples, not for every function.",
+        "es": "`extractContext(duplicateContext(source))` es igual a `source`, y `mapContext(duplicateContext(source), extractContext)` es igual a `source`. Duplicar dos veces es igual a mapear duplicateContext sobre un duplicado. `extendContext(source, change)` aplica una función consciente del contexto a toda la fuente y guarda el resultado con el mismo contexto; es el dual de bind. Las pruebas comprueban estas ecuaciones en muestras, no para toda función."
+      }
+    }
+  ]
+}

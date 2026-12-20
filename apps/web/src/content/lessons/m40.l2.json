@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 5,
+  "id": "M40.L2",
+  "moduleId": "M40",
+  "title": {
+    "en": "Runtime validation at boundaries",
+    "es": "Validación en tiempo de ejecución en las fronteras"
+  },
+  "concepts": [
+    "C-BOUNDARY-VALIDATION"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional JSON member records that arrive without a compile-time shape"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M40; prerequisites.lessons: M40.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define boundary validation, issues, results and the parser"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain every type, parameter, guard, union and JSON.parse step"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain type guards, try/catch and narrowing; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and 2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2339 and TS2322; sections.2 and 3 give invalid inputs and limits"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.2 and 3 state subset parsing, finite samples, JSON quirks and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M40.L2.P1 to M40.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, six of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects M38 and M40.L1; sections.3 connects M06, M41 and M43"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (three records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M40"
+    ],
+    "lessons": [
+      "M40.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "literal-types",
+      "discriminated-unions",
+      "unknown"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-JSON-SCHEMA-M40",
+        "locator": "Metadata and schema",
+        "supportedClaim": "JSON Schema defines the structure of JSON data for validation and interaction control and provides a contract for the JSON data a given application requires."
+      },
+      {
+        "sourceId": "SRC-MDN-JSON-PARSE",
+        "locator": "Description",
+        "supportedClaim": "JSON.parse parses a JSON string and constructs the JavaScript value or object that the string describes."
+      },
+      {
+        "sourceId": "SRC-TS-NARROWING",
+        "locator": "Narrowing",
+        "supportedClaim": "TypeScript follows possible execution paths to determine a more specific type of a value at a given position after checks."
+      }
+    ],
+    "adaptationDescription": "The JSON Schema description is adapted from the Metadata and schema section of the Wikipedia JSON article; the JSON.parse and narrowing claims are adapted from MDN and the TypeScript Narrowing page. BoundaryMember, BoundaryIssue, BoundaryResult, boundaryIsRecord, boundaryParseMember, boundaryParseMemberJson, all ids, values and the six tests are fictional and written for this course. The parser checks a small subset of rules and is not a JSON Schema engine. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Parse unknown JSON input into a typed fictional pension member or a list of issues.",
+      "es": "Analizar una entrada JSON desconocida y convertirla en un afiliado de pensión ficticio tipado o en una lista de problemas."
+    },
+    {
+      "en": "Collect every invalid field at a boundary before returning failure.",
+      "es": "Recoger todos los campos inválidos en una frontera antes de devolver el fallo."
+    },
+    {
+      "en": "Explain why compile-time types and a runtime parser serve different roles at an external boundary.",
+      "es": "Explicar por qué los tipos de compilación y un analizador en tiempo de ejecución cumplen papeles distintos en una frontera externa."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Data that arrives without a type",
+        "es": "Datos que llegan sin un tipo"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension office receives member records as JSON text. A file can contain an unknown status, a fractional unit count, a missing id or broken syntax. A TypeScript annotation such as `const member: BoundaryMember = JSON.parse(text)` does not check the text at run time; it only tells the compiler to trust the annotation. The boundary must parse the value before the rest of the program uses it. This lesson builds on error handling in module 38 and the injected ports in lesson 40.1.",
+          "es": "Una oficina ficticia de pensiones recibe registros de afiliados como texto JSON. Un archivo puede contener un estado desconocido, una cantidad fraccionaria de unidades, un identificador ausente o sintaxis rota. Una anotación TypeScript como `const member: BoundaryMember = JSON.parse(text)` no comprueba el texto en tiempo de ejecución; solo indica al compilador que confíe en la anotación. La frontera debe analizar el valor antes de que el resto del programa lo use. Esta lección se apoya en el manejo de errores del módulo 38 y en los puertos inyectados de la lección 40.1."
+        },
+        {
+          "en": "A JSON Schema describes the structure of JSON data for validation and interaction control. It provides a contract for the data an application needs. The source article describes JSON Schema as a JSON-based format for that purpose. This course does not add a schema library or a validator dependency. It writes a small parser in TypeScript for one record shape and labels the subset as course code.",
+          "es": "Un esquema JSON describe la estructura de los datos JSON para validación y control de interacción. Proporciona un contrato para los datos que necesita una aplicación. El artículo de la fuente describe JSON Schema como un formato basado en JSON para ese propósito. Este curso no añade una biblioteca de esquemas ni una dependencia de validador. Escribe un analizador pequeño en TypeScript para una forma de registro y etiqueta el subconjunto como código del curso."
+        },
+        {
+          "en": "`JSON.parse` constructs a JavaScript value from text. That value has type `any` in the standard library unless the program stores it in `unknown`. Here `boundaryParseMemberJson` stores the result in a variable typed `unknown` and passes it to `boundaryParseMember`, so no unchecked `any` value flows into the rest of the program.",
+          "es": "`JSON.parse` construye un valor de JavaScript a partir de texto. Ese valor tiene tipo `any` en la biblioteca estándar salvo que el programa lo guarde en `unknown`. Aquí `boundaryParseMemberJson` guarda el resultado en una variable tipada como `unknown` y lo pasa a `boundaryParseMember`, así ningún valor `any` sin comprobar fluye al resto del programa."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Parser, issues and a result union",
+        "es": "Analizador, problemas y unión de resultado"
+      },
+      "paragraphs": [
+        {
+          "en": "`BoundaryMember` has a `memberId` string, a non-negative integer `annualUnits` and a `status` that is `'active'` or `'deferred'`. `BoundaryIssue` names one `field` and one `message`. `BoundaryResult` is a union: `{ ok: true, value: BoundaryMember }` or `{ ok: false, issues: readonly BoundaryIssue[] }`. The `ok` property is the discriminant, so a check such as `if (result.ok)` narrows the union before code reads `value`.",
+          "es": "`BoundaryMember` tiene un texto `memberId`, un entero no negativo `annualUnits` y un `status` que es `'active'` o `'deferred'`. `BoundaryIssue` nombra un `field` y un `message`. `BoundaryResult` es una unión: `{ ok: true, value: BoundaryMember }` o `{ ok: false, issues: readonly BoundaryIssue[] }`. La propiedad `ok` es el discriminante, así que una comprobación como `if (result.ok)` estrecha la unión antes de que el código lea `value`."
+        },
+        {
+          "en": "`boundaryIsRecord(value)` is a type guard. It returns `true` when `typeof value === 'object'` and `value !== null`, and its return type `value is Record<string, unknown>` tells TypeScript that the value can be indexed by string keys. `boundaryParseMember(input: unknown)` checks `input.memberId`, `input.annualUnits` and `input.status` with local boolean checks. It pushes one issue for each invalid field instead of stopping at the first, then returns failure when any check is false. When all checks pass, TypeScript has narrowed each field and the function returns a new `BoundaryMember` object.",
+          "es": "`boundaryIsRecord(value)` es una guarda de tipo. Devuelve `true` cuando `typeof value === 'object'` y `value !== null`, y su tipo de retorno `value is Record<string, unknown>` indica a TypeScript que el valor se puede indexar con claves de texto. `boundaryParseMember(input: unknown)` comprueba `input.memberId`, `input.annualUnits` e `input.status` con variables booleanas locales. Añade un problema por cada campo inválido en vez de detenerse en el primero, y luego devuelve fallo cuando alguna comprobación es falsa. Cuando todas pasan, TypeScript ha estrechado cada campo y la función devuelve un objeto `BoundaryMember` nuevo."
+        },
+        {
+          "en": "`boundaryParseMemberJson(text)` wraps `JSON.parse` in `try` and `catch`. A syntax error returns one issue with field `'json'`. Otherwise the function passes the parsed `unknown` value to `boundaryParseMember`. No type assertion converts the external value directly to `BoundaryMember`; the runtime checks are the path to the typed value.",
+          "es": "`boundaryParseMemberJson(text)` envuelve `JSON.parse` en `try` y `catch`. Un error de sintaxis devuelve un problema con campo `'json'`. En otro caso la función pasa el valor `unknown` analizado a `boundaryParseMember`. Ninguna aserción de tipo convierte directamente el valor externo en `BoundaryMember`; las comprobaciones en tiempo de ejecución son el camino al valor tipado."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Valid inputs, invalid inputs and limits",
+        "es": "Entradas válidas, entradas inválidas y límites"
+      },
+      "paragraphs": [
+        {
+          "en": "Valid inputs include `{ memberId: 'P-2001', annualUnits: 12, status: 'active' }` and the same data as JSON text. The parser returns `ok: true` and a value with the three fields. `annualUnits: 0` is valid because the rule is a non-negative integer. Both status literals are valid. The parser returns a fresh object; it does not modify the input.",
+          "es": "Las entradas válidas incluyen `{ memberId: 'P-2001', annualUnits: 12, status: 'active' }` y los mismos datos como texto JSON. El analizador devuelve `ok: true` y un valor con los tres campos. `annualUnits: 0` es válido porque la regla es un entero no negativo. Ambos literales de estado son válidos. El analizador devuelve un objeto nuevo; no modifica la entrada."
+        },
+        {
+          "en": "Invalid inputs include malformed JSON such as `{\"memberId\":`, a non-object such as `null`, an id such as `'X-1'`, a fractional unit count such as `1.5` and a status such as `'retired'`. The first two return one issue with field `json` or `root`. The last three return all three field issues in one result. In `src/type-checks.ts`, reading `boundaryResult.value` before checking `ok` gives TS2339, and a literal with `status: 'retired'` against `BoundaryMember` gives TS2322.",
+          "es": "Las entradas inválidas incluyen JSON mal formado como `{\"memberId\":`, un valor que no es objeto como `null`, un identificador como `'X-1'`, una cantidad fraccionaria de unidades como `1.5` y un estado como `'retired'`. Las dos primeras devuelven un problema con campo `json` o `root`. Las tres últimas devuelven los tres problemas de campo en un solo resultado. En `src/type-checks.ts`, leer `boundaryResult.value` antes de comprobar `ok` da TS2339, y un literal con `status: 'retired'` contra `BoundaryMember` da TS2322."
+        },
+        {
+          "en": "The parser is deliberately small. It does not implement JSON Schema keywords such as `required`, `pattern`, `minimum` or `$ref`, and it does not replace a full validator or a generated contract. The rule for `memberId` is a course format (`P-` and four digits), not a real pension identifier rule. A production system would define the contract with its owners and choose a maintained validator if the schema grows.",
+          "es": "El analizador es deliberadamente pequeño. No implementa palabras clave de JSON Schema como `required`, `pattern`, `minimum` o `$ref`, y no reemplaza un validador completo ni un contrato generado. La regla de `memberId` es un formato del curso (`P-` y cuatro dígitos), no una regla real de identificadores de pensión. Un sistema de producción definiría el contrato con sus responsables y elegiría un validador mantenido si el esquema crece."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What validation checks and does not check",
+        "es": "Lo que la validación comprueba y lo que no"
+      },
+      "paragraphs": [
+        {
+          "en": "`tsc --noEmit` checks declared types, the type guard, the result union and the expected invalid lines. The six tests run the emitted parser on sample objects and JSON texts. They check the rules listed in this lesson, not every possible JSON value. A parser test cannot prove that a schema matches the business rule; it only checks the code against the samples you choose.",
+          "es": "`tsc --noEmit` comprueba los tipos declarados, la guarda de tipo, la unión de resultado y las líneas inválidas esperadas. Las seis pruebas ejecutan el analizador emitido con objetos y textos JSON de muestra. Comprueban las reglas enumeradas en esta lección, no cada valor JSON posible. Una prueba del analizador no puede demostrar que un esquema coincida con la regla de negocio; solo comprueba el código contra las muestras elegidas."
+        },
+        {
+          "en": "The boundary returns a union with explicit issues, so callers must handle failure before using the value. Inside the trusted core, code may rely on the parsed type if no code mutates the object. External data is untrusted again at the next boundary. The parser does not check whether a member exists in a real system or whether an annual unit count is allowed by a plan; those are domain rules for another layer.",
+          "es": "La frontera devuelve una unión con problemas explícitos, así que quien llama debe manejar el fallo antes de usar el valor. Dentro del núcleo confiable, el código puede confiar en el tipo analizado si ningún código modifica el objeto. Los datos externos vuelven a ser no confiables en la siguiente frontera. El analizador no comprueba si un afiliado existe en un sistema real ni si un plan permite una cantidad de unidades anuales; esas son reglas de dominio de otra capa."
+        },
+        {
+          "en": "All member ids, unit counts and statuses are fictional. This lesson continues the work of lesson 40.1 and uses narrowing from module 6. Module 41 checks properties and algebraic laws with generated cases, and module 43 packages a typed library. The browser page has no TypeScript compiler (OI-035).",
+          "es": "Todos los identificadores de afiliado, cantidades de unidades y estados son ficticios. Esta lección continúa el trabajo de la lección 40.1 y usa el estrechamiento del módulo 6. El módulo 41 comprueba propiedades y leyes algebraicas con casos generados, y el módulo 43 empaqueta una biblioteca tipada. La página del navegador no tiene compilador de TypeScript (OI-035)."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 40.1. Add src/boundary.ts, add an import and compile-only checks to src/type-checks.ts, and add test/boundary.test.js. Check the types, compile, then run six earlier tests and six new tests. The member records are fictional.",
+      "es": "Abre pension-lab de la lección 40.1. Agrega src/boundary.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/boundary.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Los registros de afiliados son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 40.1.",
+          "es": "Entra en el proyecto de la lección 40.1."
+        }
+      },
+      {
+        "text": "export interface BoundaryMember {\n  readonly memberId: string;\n  readonly annualUnits: number;\n  readonly status: 'active' | 'deferred';\n}\n\nexport interface BoundaryIssue {\n  readonly field: string;\n  readonly message: string;\n}\n\nexport type BoundaryResult =\n  | { readonly ok: true; readonly value: BoundaryMember }\n  | { readonly ok: false; readonly issues: readonly BoundaryIssue[] };\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Create src/boundary.ts with the member, issue and result types.",
+          "es": "Crea src/boundary.ts con los tipos de afiliado, problema y resultado."
+        }
+      },
+      {
+        "text": "const boundaryIsRecord = (value: unknown): value is Record<string, unknown> =>\n  typeof value === 'object' && value !== null;\n\nexport const boundaryParseMember = (input: unknown): BoundaryResult => {\n  if (!boundaryIsRecord(input)) {\n    return { ok: false, issues: [{ field: 'root', message: 'Expected an object.' }] };\n  }\n  const issues: BoundaryIssue[] = [];\n  const memberId = input.memberId;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the object guard and the start of the member parser to src/boundary.ts.",
+          "es": "Agrega la guarda de objeto y el inicio del analizador de afiliado a src/boundary.ts."
+        }
+      },
+      {
+        "text": "  const annualUnits = input.annualUnits;\n  const status = input.status;\n  const validId = typeof memberId === 'string' && /^P-[0-9]{4}$/.test(memberId);\n  const validUnits =\n    typeof annualUnits === 'number' && Number.isInteger(annualUnits) && annualUnits >= 0;\n  const validStatus = status === 'active' || status === 'deferred';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the field checks of the member parser to src/boundary.ts.",
+          "es": "Agrega las comprobaciones de campos del analizador de afiliado a src/boundary.ts."
+        }
+      },
+      {
+        "text": "  if (!validId) issues.push({ field: 'memberId', message: 'Expected P- and four digits.' });\n  if (!validUnits) {\n    issues.push({ field: 'annualUnits', message: 'Expected a non-negative integer.' });\n  }\n  if (!validStatus) issues.push({ field: 'status', message: 'Expected active or deferred.' });\n  if (!validId || !validUnits || !validStatus) return { ok: false, issues };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append issue collection and the failure return to src/boundary.ts.",
+          "es": "Agrega la colección de problemas y el retorno de fallo a src/boundary.ts."
+        }
+      },
+      {
+        "text": "  return { ok: true, value: { memberId, annualUnits, status } };\n};\n\nexport const boundaryParseMemberJson = (text: string): BoundaryResult => {\n  let parsed: unknown;\n  try {\n    parsed = JSON.parse(text);\n  } catch {\n    return { ok: false, issues: [{ field: 'json', message: 'Expected valid JSON text.' }] };\n  }\n  return boundaryParseMember(parsed);\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the JSON parser wrapper that catches malformed text and delegates to the member parser.",
+          "es": "Agrega el envoltorio del analizador JSON que captura texto mal formado y delega en el analizador de afiliado."
+        }
+      },
+      {
+        "text": "import {\n  boundaryParseMemberJson,\n  type BoundaryMember,\n  type BoundaryResult,\n} from './boundary.js';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts junto a las importaciones existentes. El archivo se comprueba pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst boundaryValidMember: BoundaryMember = {\n  memberId: 'P-2001',\n  annualUnits: 12,\n  status: 'active',\n};\nconst boundaryResult: BoundaryResult = boundaryParseMemberJson(\n  '{\"memberId\":\"P-2001\",\"annualUnits\":12,\"status\":\"active\"}',\n);\n\n// @ts-expect-error value exists only after ok is checked.\nconst boundaryUnsafeValue = boundaryResult.value;\n\nconst boundaryBadMember: BoundaryMember = {\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a valid member, a parsed JSON result and an invalid union access check to src/type-checks.ts.",
+          "es": "Agrega un afiliado válido, un resultado JSON analizado y una comprobación de acceso inválido a la unión en src/type-checks.ts."
+        }
+      },
+      {
+        "text": "  memberId: 'P-2002',\n  annualUnits: 12,\n  // @ts-expect-error a member status must be active or deferred.\n  status: 'retired',\n};\nconst boundaryFailed: BoundaryResult = boundaryParseMemberJson('{}');\n\nexport const boundaryValidationChecks = [\n  boundaryValidMember,\n  boundaryResult,\n  boundaryUnsafeValue,\n  boundaryBadMember,\n  boundaryFailed,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export array that uses every boundary check value.",
+          "es": "Agrega el arreglo exportado que usa cada valor de comprobación de frontera."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { boundaryParseMember, boundaryParseMemberJson } from '../dist/boundary.js';\n\nconst valid = { memberId: 'P-2001', annualUnits: 12, status: 'active' };\n\ntest('boundaryParseMember accepts a valid object', () => {\n  assert.deepEqual(boundaryParseMember(valid), { ok: true, value: valid });\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Create test/boundary.test.js with the emitted import and a fictional valid member.",
+          "es": "Crea test/boundary.test.js con la importación emitida y un afiliado ficticio válido."
+        }
+      },
+      {
+        "text": "test('boundaryParseMemberJson accepts valid JSON text', () => {\n  const result = boundaryParseMemberJson(JSON.stringify(valid));\n  assert.equal(result.ok, true);\n  if (result.ok) assert.equal(result.value.memberId, 'P-2001');\n});\n\ntest('boundaryParseMemberJson reports malformed JSON', () => {\n  const result = boundaryParseMemberJson('{\"memberId\":');\n  assert.equal(result.ok, false);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests for valid objects, valid JSON, malformed JSON, non-objects and accumulated issues.",
+          "es": "Agrega pruebas de objetos válidos, JSON válido, JSON mal formado, no objetos y problemas acumulados."
+        }
+      },
+      {
+        "text": "  if (!result.ok) assert.equal(result.issues[0].field, 'json');\n});\n\ntest('boundaryParseMember rejects a non-object input', () => {\n  const result = boundaryParseMember(null);\n  assert.equal(result.ok, false);\n  if (!result.ok) assert.equal(result.issues[0].field, 'root');\n});\n\ntest('boundaryParseMember reports every invalid field', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests for valid objects, valid JSON, malformed JSON, non-objects and accumulated issues.",
+          "es": "Agrega pruebas de objetos válidos, JSON válido, JSON mal formado, no objetos y problemas acumulados."
+        }
+      },
+      {
+        "text": "  const result = boundaryParseMember({ memberId: 'X-1', annualUnits: 1.5, status: 'retired' });\n  assert.equal(result.ok, false);\n  if (!result.ok) {\n    assert.deepEqual(result.issues.map((issue) => issue.field), [\n      'memberId',\n      'annualUnits',\n      'status',\n    ]);\n  }\n});\n\ntest('boundaryParseMember accepts both status values', () => {\n  for (const status of ['active', 'deferred']) {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests for valid objects, valid JSON, malformed JSON, non-objects and accumulated issues.",
+          "es": "Agrega pruebas de objetos válidos, JSON válido, JSON mal formado, no objetos y problemas acumulados."
+        }
+      },
+      {
+        "text": "    const result = boundaryParseMember({ ...valid, status });\n    assert.equal(result.ok, true);\n  }\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish the test that accepts both status values.",
+          "es": "Termina la prueba que acepta ambos valores de estado."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks both lessons and writes nothing. Each // @ts-expect-error line is expected; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba ambas lecciones y no escribe nada. Cada línea // @ts-expect-error es esperada; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/boundary.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/boundary.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/injection.test.js test/boundary.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier from M40.L1 and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores de M40.L1 y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The source steps make src/boundary.ts. The import step and check steps extend src/type-checks.ts. The test steps make test/boundary.test.js. The boundary names avoid a clash with earlier lessons.",
+        "es": "Los pasos de código fuente forman src/boundary.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. Los pasos de prueba forman test/boundary.test.js. Los nombres de frontera evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2339 for reading value before checking ok and TS2322 for the retired status literal. tsc fails if one of these errors disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2339 por leer value antes de comprobar ok y TS2322 por el literal de estado retired. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/boundary.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/boundary.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0 and 12 tests passed, six of them new. Without the directives, the two marked lines give TS2339 once and TS2322 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las dos líneas marcadas dan TS2339 una vez y TS2322 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, unit counts and statuses are fictional. Validation checks the boundary shape only; it does not check real pension eligibility or plan rules.",
+        "es": "Los identificadores de afiliado, cantidades de unidades y estados son ficticios. La validación comprueba solo la forma en la frontera; no comprueba elegibilidad real de pensión ni reglas de plan."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M40.L2.P1",
+      "question": {
+        "en": "Why does `const member: BoundaryMember = JSON.parse(text)` not validate `text` at run time?",
+        "es": "¿Por qué `const member: BoundaryMember = JSON.parse(text)` no valida `text` en tiempo de ejecución?"
+      },
+      "answer": {
+        "en": "The annotation is erased by compilation and only tells TypeScript to treat the value as `BoundaryMember`. `JSON.parse` can return any JSON value at run time, including a missing field or wrong type. A parser such as `boundaryParseMemberJson` must inspect the runtime value and return a typed result or issues before the program trusts it.",
+        "es": "La anotación se borra al compilar y solo indica a TypeScript que trate el valor como `BoundaryMember`. `JSON.parse` puede devolver cualquier valor JSON en tiempo de ejecución, incluido un campo ausente o un tipo incorrecto. Un analizador como `boundaryParseMemberJson` debe inspeccionar el valor en tiempo de ejecución y devolver un resultado tipado o problemas antes de que el programa confíe en él."
+      }
+    },
+    {
+      "id": "M40.L2.P2",
+      "question": {
+        "en": "What does `boundaryParseMember({ memberId: 'X-1', annualUnits: 1.5, status: 'retired' })` return?",
+        "es": "¿Qué devuelve `boundaryParseMember({ memberId: 'X-1', annualUnits: 1.5, status: 'retired' })`?"
+      },
+      "answer": {
+        "en": "It returns `ok: false` with three issues: `memberId` expects `P-` and four digits, `annualUnits` expects a non-negative integer, and `status` expects `active` or `deferred`. The parser collects all three issues before returning.",
+        "es": "Devuelve `ok: false` con tres problemas: `memberId` espera `P-` y cuatro dígitos, `annualUnits` espera un entero no negativo y `status` espera `active` o `deferred`. El analizador recoge los tres problemas antes de devolver."
+      }
+    },
+    {
+      "id": "M40.L2.P3",
+      "question": {
+        "en": "Describe how boundary validation works in this lesson and why the result is a union instead of throwing an exception for invalid data.",
+        "es": "Describe cómo funciona la validación en la frontera en esta lección y por qué el resultado es una unión en vez de lanzar una excepción para datos inválidos."
+      },
+      "answer": {
+        "en": "`boundaryParseMemberJson` catches `JSON.parse` failures, then `boundaryParseMember` checks the object shape, id format, non-negative integer units and status literal. It returns `{ ok: true, value }` only when every check passes, or `{ ok: false, issues }` with all invalid fields. A union makes failure explicit in the return type, so callers must narrow on `ok` before reading `value`; expected validation failures stay data instead of exceptions.",
+        "es": "`boundaryParseMemberJson` captura los fallos de `JSON.parse` y luego `boundaryParseMember` comprueba la forma del objeto, el formato del identificador, las unidades enteras no negativas y el literal de estado. Devuelve `{ ok: true, value }` solo cuando todas las comprobaciones pasan, o `{ ok: false, issues }` con todos los campos inválidos. Una unión hace explícito el fallo en el tipo de retorno, así quien llama debe estrechar por `ok` antes de leer `value`; los fallos esperados de validación quedan como datos en vez de excepciones."
+      }
+    }
+  ]
+}

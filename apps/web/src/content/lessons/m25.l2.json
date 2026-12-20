@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 5,
+  "id": "M25.L2",
+  "moduleId": "M25",
+  "title": {
+    "en": "Independent validation",
+    "es": "Validación independiente"
+  },
+  "concepts": [
+    "C-INDEPENDENT-VALIDATION"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension intake form whose independent fields must report all errors"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M25; prerequisites.lessons: M25.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 defines input validation; sections.1 defines independent field checks; sections.2 defines validateContribution and the draft"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain validation, parseMemberId, parseAnnualUnits, validateContribution, ContributionDraft, Checked and applyChecked"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain the function and regex syntax; example.steps explain imports, checks and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 once and TS2345 twice; practice M25.L2.P2 and P3 ask for boundary cases and a limit"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that tsc checks types, validation guarantees do not necessarily include accuracy, tests use samples and business rules are fictional"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M25.L2.P1 to M25.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 25.1; sections.3 adds lessons 26 and 38"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (3 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M25"
+    ],
+    "lessons": [
+      "M25.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "interfaces",
+      "union-types",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-DATA-VALIDATION-M25",
+        "locator": "Data validation",
+        "supportedClaim": "Data validation or input validation uses validation rules or check routines to confirm that input data is correct and useful, and it is distinct from formal verification."
+      },
+      {
+        "sourceId": "SRC-WIKI-DATA-VALIDATION-GUARANTEES-M25",
+        "locator": "Overview",
+        "supportedClaim": "Data validation aims to provide well-defined guarantees for the fitness and consistency of data, but its guarantees do not necessarily include accuracy."
+      },
+      {
+        "sourceId": "SRC-WIKI-APPLICATIVE-DEFINITION-M25",
+        "locator": "Definition",
+        "supportedClaim": "An applicative applies a wrapped function to a wrapped value."
+      }
+    ],
+    "adaptationDescription": "The definition of data validation, its purpose and its accuracy limit are adapted from the Wikipedia article Data validation. The applicative combination of independent wrapped values is adapted from the Definition section of the Wikipedia article Applicative functor. Checked, ContributionDraft, parseMemberId, parseAnnualUnits, validateContribution, the fictional P-0000 rule, the 0 to 10000 units rule, the messages and the six tests are written for this course. The browser cannot run tsc; the commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Validate independent pension contribution fields and accumulate every error in a deterministic order.",
+      "es": "Validar campos independientes de una contribución de pensión y acumular cada error en un orden determinista."
+    },
+    {
+      "en": "Compose field parsers with Checked, mapChecked and applyChecked to build a typed draft.",
+      "es": "Componer analizadores de campos con Checked, mapChecked y applyChecked para construir un borrador tipado."
+    },
+    {
+      "en": "State what input validation guarantees and what it does not guarantee.",
+      "es": "Enunciar qué garantiza la validación de entrada y qué no garantiza."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "One error at a time hides the rest",
+        "es": "Un error a la vez oculta los demás"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension intake form asks for a member id, annual units and consent. If the validator stops at the first bad field, the user fixes one field, submits again and discovers the next error. A better intake step checks all three independent fields and returns every message in one result. Lesson 25.1 gave the tool: an applicative `Checked` container that combines wrapped values and keeps all errors.",
+          "es": "Un formulario ficticio de ingreso de pensión pide un identificador de afiliado, unidades anuales y consentimiento. Si el validador se detiene en el primer campo incorrecto, el usuario corrige un campo, envía otra vez y descubre el siguiente error. Un mejor paso de ingreso comprueba los tres campos independientes y devuelve todos los mensajes en un solo resultado. La lección 25.1 dio la herramienta: un contenedor aplicativo `Checked` que combina valores envueltos y conserva todos los errores."
+        },
+        {
+          "en": "The source defines data validation or input validation as the process of confirming that input data is correct and useful, using routines called validation rules, validation constraints or check routines. It also distinguishes validation from formal verification, which tries to prove or disprove correctness for a specification. In this lesson the rules are simple executable checks. They are not a proof of every property of a pension.",
+          "es": "La fuente define la validación de datos o de entrada como el proceso de confirmar que los datos de entrada son correctos y útiles, usando rutinas llamadas reglas de validación, restricciones de validación o rutinas de comprobación. También distingue la validación de la verificación formal, que intenta demostrar o refutar la corrección respecto a una especificación. En esta lección las reglas son comprobaciones ejecutables simples. No son una prueba de cada propiedad de una pensión."
+        },
+        {
+          "en": "The source adds a limit that matters here: data validation aims to give well-defined guarantees for fitness and consistency, but those guarantees do not necessarily include accuracy. A value can pass every rule and still be wrong about the real world. A member id can have the right shape and name a person who does not exist. The lesson therefore checks shape and range, not truth.",
+          "es": "La fuente añade un límite que importa aquí: la validación de datos busca dar garantías bien definidas de aptitud y consistencia, pero esas garantías no incluyen necesariamente la exactitud. Un valor puede pasar todas las reglas y seguir siendo incorrecto respecto al mundo real. Un identificador de afiliado puede tener la forma correcta y nombrar a una persona que no existe. Por eso la lección comprueba forma y rango, no verdad."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Validation rules and independent checks",
+        "es": "Reglas de validación y comprobaciones independientes"
+      },
+      "paragraphs": [
+        {
+          "en": "`parseMemberId` takes a string and returns `Checked<string>`. The fictional rule accepts `P-` followed by exactly four digits. A string that matches that shape becomes `pureChecked(raw)`; any other input becomes an invalid `Checked` with the message `memberId: expected P-0000`. `parseAnnualUnits` takes a number and returns `Checked<number>`. It accepts an integer from 0 to 10000 inclusive; other numbers produce `annualUnits: expected an integer from 0 to 10000`.",
+          "es": "`parseMemberId` toma un texto y devuelve `Checked<string>`. La regla ficticia acepta `P-` seguido de exactamente cuatro dígitos. Un texto que coincide con esa forma se convierte en `pureChecked(raw)`; cualquier otra entrada se convierte en un `Checked` inválido con el mensaje `memberId: expected P-0000`. `parseAnnualUnits` toma un número y devuelve `Checked<number>`. Acepta un entero de 0 a 10000 inclusive; otros números producen `annualUnits: expected an integer from 0 to 10000`."
+        },
+        {
+          "en": "Consent is a Boolean rather than a parsed text. `validateContribution` turns `true` into `pureChecked(true)` and `false` into an invalid `Checked<boolean>` with `consent: required`. The three checks do not read each other. That independence is what allows the applicative combination: all three run, and their results are combined afterwards. A check that needed the parsed member id to choose the units rule would need a monad instead.",
+          "es": "El consentimiento es un booleano, no un texto analizado. `validateContribution` convierte `true` en `pureChecked(true)` y `false` en un `Checked<boolean>` inválido con `consent: required`. Las tres comprobaciones no se leen entre sí. Esa independencia es lo que permite la combinación aplicativa: las tres se ejecutan y sus resultados se combinan después. Una comprobación que necesitara el identificador analizado para elegir la regla de unidades necesitaría una mónada."
+        },
+        {
+          "en": "The error order is fixed. `withMember` maps the member check into a curried builder from units and consent. `applyChecked(withMember, annualUnits)` adds units errors after member errors. `applyChecked(withUnits, consentCheck)` then adds consent errors last. An all-invalid call therefore returns `memberId`, then `annualUnits`, then `consent`. If only one field fails, only its message appears.",
+          "es": "El orden de errores es fijo. `withMember` mapea la comprobación del identificador a un constructor currificado que espera unidades y consentimiento. `applyChecked(withMember, annualUnits)` añade los errores de unidades después de los del identificador. `applyChecked(withUnits, consentCheck)` añade luego los de consentimiento al final. Una llamada con todo inválido devuelve por tanto `memberId`, luego `annualUnits` y luego `consent`. Si solo falla un campo, solo aparece su mensaje."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Building the typed draft",
+        "es": "Construir el borrador tipado"
+      },
+      "paragraphs": [
+        {
+          "en": "`ContributionDraft` has `readonly memberId: string` and `readonly annualUnits: number`. The builder inside `validateContribution` receives the parsed id, the parsed units and a Boolean consent flag, and returns a `ContributionDraft`. The consent flag is checked but not stored in the draft; the underscore in `_ok` marks that the parameter is intentionally unused. The return annotation makes the compiler check that every valid path produces both draft fields with the right types.",
+          "es": "`ContributionDraft` tiene `readonly memberId: string` y `readonly annualUnits: number`. El constructor dentro de `validateContribution` recibe el identificador analizado, las unidades analizadas y un indicador booleano de consentimiento, y devuelve un `ContributionDraft`. El consentimiento se comprueba pero no se guarda en el borrador; el guion bajo en `_ok` marca que el parámetro no se usa a propósito. La anotación de retorno hace que el compilador compruebe que cada camino válido produce los dos campos del borrador con los tipos correctos."
+        },
+        {
+          "en": "The regex `/^P-\\d{4}$/` means: start of text, `P-`, exactly four digits, end of text. The `^` and `$` anchor the whole string, so `XP-0001` and `P-0001x` fail. `Number.isInteger(raw)` rejects fractions such as `1.5` and also `NaN` and `Infinity`. The bounds `raw >= 0` and `raw <= 10000` are inclusive. These are course rules for a fictional plan, not pension law.",
+          "es": "La expresión regular `/^P-\\d{4}$/` significa: inicio del texto, `P-`, exactamente cuatro dígitos, fin del texto. Los anclas `^` y `$` fijan toda la cadena, así que `XP-0001` y `P-0001x` fallan. `Number.isInteger(raw)` rechaza fracciones como `1.5` y también `NaN` e `Infinity`. Los límites `raw >= 0` y `raw <= 10000` son inclusivos. Son reglas del curso para un plan ficticio, no derecho de pensiones."
+        },
+        {
+          "en": "Valid call: `validateContribution('P-0001', 120, true)` returns `{ kind: 'valid', value: { memberId: 'P-0001', annualUnits: 120 } }`. Invalid call: `validateContribution('bad', -1, false)` returns an invalid result with the three messages in order. `validateContribution('P-0006', -1, true)` returns only the units message because the member id and consent are valid. The tests use `errorsOf` to read the error list.",
+          "es": "Llamada válida: `validateContribution('P-0001', 120, true)` devuelve `{ kind: 'valid', value: { memberId: 'P-0001', annualUnits: 120 } }`. Llamada inválida: `validateContribution('bad', -1, false)` devuelve un resultado inválido con los tres mensajes en orden. `validateContribution('P-0006', -1, true)` devuelve solo el mensaje de unidades porque el identificador y el consentimiento son válidos. Las pruebas usan `errorsOf` para leer la lista de errores."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Guarantees and limits",
+        "es": "Garantías y límites"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks three type facts. `parseMemberId(42)` gives TS2345 because the parser takes a string. `parseAnnualUnits('120')` gives TS2345 because the parser takes a number. Assigning `validateContribution('P-0004', 10, true)` to `Checked<number>` gives TS2322 because the result is `Checked<ContributionDraft>`. Each line has a `// @ts-expect-error` directive, so `tsc --noEmit` fails if one of those errors disappears.",
+          "es": "El bloque de solo compilación comprueba tres hechos de tipo. `parseMemberId(42)` da TS2345 porque el analizador toma un texto. `parseAnnualUnits('120')` da TS2345 porque el analizador toma un número. Asignar `validateContribution('P-0004', 10, true)` a `Checked<number>` da TS2322 porque el resultado es `Checked<ContributionDraft>`. Cada línea tiene una directiva `// @ts-expect-error`, así que `tsc --noEmit` falla si alguno de esos errores desaparece."
+        },
+        {
+          "en": "Validation gives a guarantee about the rules that ran: a valid draft passed the member-shape check, the integer range check and the consent check. It does not guarantee that the member exists, that the units are affordable or that the data is accurate. The source says the guarantees of data validation do not necessarily include accuracy. Tests check the listed samples, not every input. The emitted JavaScript contains the functions and messages; type parameters are gone at run time.",
+          "es": "La validación da una garantía sobre las reglas que se ejecutaron: un borrador válido pasó la comprobación de forma del identificador, la de rango entero y la de consentimiento. No garantiza que el afiliado exista, que las unidades sean asequibles ni que los datos sean exactos. La fuente dice que las garantías de la validación de datos no incluyen necesariamente la exactitud. Las pruebas comprueban las muestras enumeradas, no cada entrada. El JavaScript emitido contiene las funciones y los mensajes; los parámetros de tipo desaparecen en tiempo de ejecución."
+        },
+        {
+          "en": "The recorded commands used TypeScript 7.0.2 and Node.js 24.22.1. The browser page has no TypeScript compiler (OI-035). Lesson 26 adds monads for dependent sequencing; lesson 38 studies Result, error taxonomy and `unknown` at the boundary. The member ids, units, consent flag and messages are fictional and synthetic. The compiler and tests do not check real pension eligibility or payment rules.",
+          "es": "Los comandos registrados usaron TypeScript 7.0.2 y Node.js 24.22.1. La página del navegador no tiene compilador de TypeScript (OI-035). La lección 26 añade mónadas para la secuenciación dependiente; la lección 38 estudia Result, la taxonomía de errores y `unknown` en la frontera. Los identificadores de afiliado, las unidades, el consentimiento y los mensajes son ficticios y sintéticos. El compilador y las pruebas no comprueban reglas reales de elegibilidad ni de pago de pensiones."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 25.1. Add src/validation.ts, add an import and compile-only checks to src/type-checks.ts, and add test/validation.test.js. Check the types, compile, then run six earlier tests and six new tests. The contribution fields and rules are fictional.",
+      "es": "Abre pension-lab de la lección 25.1. Agrega src/validation.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/validation.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Los campos y las reglas de contribución son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 25.1.",
+          "es": "Entra en el proyecto de la lección 25.1."
+        }
+      },
+      {
+        "text": "import {\n  applyChecked,\n  mapChecked,\n  pureChecked,\n  type Checked,\n} from './applicative.js';\n\nexport interface ContributionDraft {\n  readonly memberId: string;\n  readonly annualUnits: number;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/validation.ts. ContributionDraft is the typed result after a valid member id and annual units are present.",
+          "es": "Guarda esto como el inicio de src/validation.ts. ContributionDraft es el resultado tipado después de tener un identificador de afiliado y unidades anuales válidos."
+        }
+      },
+      {
+        "text": "\nexport const parseMemberId = (raw: string): Checked<string> =>\n  raw.trim().length > 0 && /^P-\\d{4}$/.test(raw)\n    ? pureChecked(raw)\n    : { kind: 'invalid', errors: ['memberId: expected P-0000'] };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append parseMemberId. It accepts the fictional P-0000 shape and returns one error message otherwise.",
+          "es": "Agrega parseMemberId. Acepta la forma ficticia P-0000 y devuelve un mensaje de error en caso contrario."
+        }
+      },
+      {
+        "text": "\nexport const parseAnnualUnits = (raw: number): Checked<number> =>\n  Number.isInteger(raw) && raw >= 0 && raw <= 10000\n    ? pureChecked(raw)\n    : { kind: 'invalid', errors: ['annualUnits: expected an integer from 0 to 10000'] };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append parseAnnualUnits. It accepts an integer from 0 to 10000 and returns one error message otherwise.",
+          "es": "Agrega parseAnnualUnits. Acepta un entero de 0 a 10000 y devuelve un mensaje de error en caso contrario."
+        }
+      },
+      {
+        "text": "\nexport const validateContribution = (\n  memberIdRaw: string,\n  unitsRaw: number,\n  consent: boolean,\n): Checked<ContributionDraft> => {\n  const memberId = parseMemberId(memberIdRaw);\n  const annualUnits = parseAnnualUnits(unitsRaw);\n  const consentCheck: Checked<boolean> = consent\n    ? pureChecked(true)\n    : { kind: 'invalid', errors: ['consent: required'] };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the start of validateContribution. It runs the three independent checks before combining them.",
+          "es": "Agrega el inicio de validateContribution. Ejecuta las tres comprobaciones independientes antes de combinarlas."
+        }
+      },
+      {
+        "text": "\n  const withMember = mapChecked(\n    memberId,\n    (id: string) => (units: number) => (_ok: boolean): ContributionDraft => ({\n      memberId: id,\n      annualUnits: units,\n    }),\n  );\n  const withUnits = applyChecked(withMember, annualUnits);\n  return applyChecked(withUnits, consentCheck);\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the combination. Errors appear in the order memberId, annualUnits, then consent because applyChecked keeps argument order.",
+          "es": "Agrega la combinación. Los errores aparecen en el orden memberId, annualUnits y luego consent porque applyChecked conserva el orden de los argumentos."
+        }
+      },
+      {
+        "text": "import {\n  parseAnnualUnits,\n  parseMemberId,\n  validateContribution,\n  type ContributionDraft,\n} from './validation.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst validationDraft: Checked<ContributionDraft> = validateContribution('P-0002', 120, true);\nconst validationInvalid = validateContribution('bad', -1, false);\nconst validationMember = parseMemberId('P-0003');\nconst validationUnits = parseAnnualUnits(10000);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a valid draft, an invalid call and two direct parser calls.",
+          "es": "Agrega un borrador válido, una llamada inválida y dos llamadas directas a los analizadores."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error parseMemberId takes a string.\nconst validationBadMember = parseMemberId(42);\n\n// @ts-expect-error parseAnnualUnits takes a number.\nconst validationBadUnits = parseAnnualUnits('120');\n\n// @ts-expect-error a contribution draft is not a number.\nconst validationBadDraft: Checked<number> = validateContribution('P-0004', 10, true);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append three expected errors: a number passed to parseMemberId, a string passed to parseAnnualUnits and a draft assigned to Checked<number>.",
+          "es": "Agrega tres errores esperados: un número pasado a parseMemberId, un texto pasado a parseAnnualUnits y un borrador asignado a Checked<number>."
+        }
+      },
+      {
+        "text": "\nexport const validationChecks = [\n  validationDraft,\n  validationInvalid,\n  validationMember,\n  validationUnits,\n  validationBadMember,\n  validationBadUnits,\n  validationBadDraft,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  parseAnnualUnits,\n  parseMemberId,\n  validateContribution,\n} from '../dist/validation.js';\n\nconst errorsOf = (result) => (result.kind === 'invalid' ? result.errors : []);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/validation.test.js. errorsOf reads the invalid branch for the assertions.",
+          "es": "Guarda esto como el inicio de test/validation.test.js. errorsOf lee la rama inválida para las aserciones."
+        }
+      },
+      {
+        "text": "\ntest('validateContribution accepts a valid draft', () => {\n  const result = validateContribution('P-0001', 120, true);\n  assert.deepEqual(result, { kind: 'valid', value: { memberId: 'P-0001', annualUnits: 120 } });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks the valid draft.",
+          "es": "Agrega la prueba 1. Comprueba el borrador válido."
+        }
+      },
+      {
+        "text": "\ntest('validateContribution reports a bad member id', () => {\n  assert.deepEqual(errorsOf(validateContribution('bad', 120, true)), ['memberId: expected P-0000']);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks the member id error.",
+          "es": "Agrega la prueba 2. Comprueba el error del identificador de afiliado."
+        }
+      },
+      {
+        "text": "\ntest('validateContribution reports bad units', () => {\n  assert.deepEqual(errorsOf(validateContribution('P-0002', -1, true)), ['annualUnits: expected an integer from 0 to 10000']);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks the annual units error.",
+          "es": "Agrega la prueba 3. Comprueba el error de unidades anuales."
+        }
+      },
+      {
+        "text": "\ntest('validateContribution accumulates every error in order', () => {\n  const errors = errorsOf(validateContribution('bad', -1, false));\n  assert.deepEqual(errors, ['memberId: expected P-0000', 'annualUnits: expected an integer from 0 to 10000', 'consent: required']);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks that all three independent errors survive in order.",
+          "es": "Agrega la prueba 4. Comprueba que los tres errores independientes se conservan en orden."
+        }
+      },
+      {
+        "text": "\ntest('validateContribution reports only the failing fields', () => {\n  const errors = errorsOf(validateContribution('P-0006', -1, true));\n  assert.deepEqual(errors, ['annualUnits: expected an integer from 0 to 10000']);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks that a valid member id and valid consent add no error when only units fail.",
+          "es": "Agrega la prueba 5. Comprueba que un identificador válido y un consentimiento válido no añaden error cuando solo fallan las unidades."
+        }
+      },
+      {
+        "text": "\ntest('parseAnnualUnits accepts boundaries and rejects fractions', () => {\n  assert.deepEqual(parseAnnualUnits(0), { kind: 'valid', value: 0 });\n  assert.deepEqual(parseAnnualUnits(10000), { kind: 'valid', value: 10000 });\n  assert.equal(parseAnnualUnits(1.5).kind, 'invalid');\n  assert.equal(parseMemberId('P-0009').kind, 'valid');\n  assert.equal(parseMemberId('p-1').kind, 'invalid');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks the inclusive unit boundaries, a fraction, and member id case sensitivity.",
+          "es": "Agrega la prueba 6. Comprueba los límites inclusivos de unidades, una fracción y la sensibilidad a mayúsculas del identificador de afiliado."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba el proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/validation.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/validation.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/applicative.test.js test/validation.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The five code steps at the start make src/validation.ts. The import step and the three check steps extend src/type-checks.ts. The import step and the six test steps make test/validation.test.js. The validation names avoid a clash with earlier lessons.",
+        "es": "Los cinco pasos de código del inicio forman src/validation.ts. El paso de importación y los tres pasos de comprobación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/validation.test.js. Los nombres validation evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2345 for parseMemberId(42), TS2345 for parseAnnualUnits('120'), and TS2322 for assigning a draft result to Checked<number>. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2345 por parseMemberId(42), TS2345 por parseAnnualUnits('120') y TS2322 al asignar un resultado de borrador a Checked<number>. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/validation.js. Run npx tsc after each source change, or the test checks an old build. The six tests check the valid draft, all three failing fields, a single failing field, two other failing cases and the parser boundaries.",
+        "es": "La prueba importa dist/validation.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban el borrador válido, los tres campos con fallo, un solo campo con fallo, otros dos casos con fallo y los límites de los analizadores."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the three marked lines give TS2345 twice and TS2322 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las tres líneas marcadas dan TS2345 dos veces y TS2322 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, units, consent flag and messages are fictional. The validation rules are course examples, not pension law. The tests check samples; they do not prove that every invalid input is rejected or that valid-looking data is accurate.",
+        "es": "Los identificadores de afiliado, las unidades, el consentimiento y los mensajes son ficticios. Las reglas de validación son ejemplos del curso, no derecho de pensiones. Las pruebas comprueban muestras; no demuestran que toda entrada inválida se rechace ni que los datos de aspecto válido sean exactos."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M25.L2.P1",
+      "question": {
+        "en": "Which errors does `validateContribution('bad', -1, false)` return, and in what order? Why does it return all of them?",
+        "es": "¿Qué errores devuelve `validateContribution('bad', -1, false)` y en qué orden? ¿Por qué devuelve todos?"
+      },
+      "answer": {
+        "en": "It returns `['memberId: expected P-0000', 'annualUnits: expected an integer from 0 to 10000', 'consent: required']`. The three parsers run independently. `mapChecked` and the two `applyChecked` calls collect the errors in argument order, so member id errors come first, units errors second and consent errors last.",
+        "es": "Devuelve `['memberId: expected P-0000', 'annualUnits: expected an integer from 0 to 10000', 'consent: required']`. Los tres analizadores se ejecutan de forma independiente. `mapChecked` y las dos llamadas a `applyChecked` recogen los errores en el orden de los argumentos, así que primero van los del identificador, después los de unidades y al final los de consentimiento."
+      }
+    },
+    {
+      "id": "M25.L2.P2",
+      "question": {
+        "en": "Give two boundary values accepted by `parseAnnualUnits` and one rejected value. What does each call return?",
+        "es": "Da dos valores límite aceptados por `parseAnnualUnits` y un valor rechazado. ¿Qué devuelve cada llamada?"
+      },
+      "answer": {
+        "en": "`parseAnnualUnits(0)` returns `{ kind: 'valid', value: 0 }` and `parseAnnualUnits(10000)` returns `{ kind: 'valid', value: 10000 }`, because both bounds are inclusive. `parseAnnualUnits(1.5)` is rejected with `{ kind: 'invalid', errors: ['annualUnits: expected an integer from 0 to 10000'] }` because `Number.isInteger(1.5)` is false.",
+        "es": "`parseAnnualUnits(0)` devuelve `{ kind: 'valid', value: 0 }` y `parseAnnualUnits(10000)` devuelve `{ kind: 'valid', value: 10000 }`, porque ambos límites son inclusivos. `parseAnnualUnits(1.5)` se rechaza con `{ kind: 'invalid', errors: ['annualUnits: expected an integer from 0 to 10000'] }` porque `Number.isInteger(1.5)` es falso."
+      }
+    },
+    {
+      "id": "M25.L2.P3",
+      "question": {
+        "en": "Explain how independent validation works with `Checked`. State one guarantee and one limit of input validation.",
+        "es": "Explica cómo funciona la validación independiente con `Checked`. Enuncia una garantía y un límite de la validación de entrada."
+      },
+      "answer": {
+        "en": "Each field parser returns its own `Checked`. `mapChecked` and `applyChecked` combine those results while keeping every error, so all independent fields are checked in one pass. The guarantee is that a valid draft passed the stated member-shape, integer-range and consent rules for fitness and consistency. The limit is that validation does not necessarily guarantee accuracy: valid-looking data can still be wrong about the real person or contribution, and the course tests only check samples.",
+        "es": "Cada analizador de campo devuelve su propio `Checked`. `mapChecked` y `applyChecked` combinan esos resultados y conservan todos los errores, así que todos los campos independientes se comprueban en una pasada. La garantía es que un borrador válido pasó las reglas indicadas de forma del identificador, rango entero y consentimiento para aptitud y consistencia. El límite es que la validación no garantiza necesariamente la exactitud: datos de aspecto válido pueden seguir siendo incorrectos sobre la persona o la contribución real, y las pruebas del curso solo comprueban muestras."
+      }
+    }
+  ]
+}

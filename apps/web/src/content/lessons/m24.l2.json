@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 5,
+  "id": "M24.L2",
+  "moduleId": "M24",
+  "title": {
+    "en": "Naturality squares",
+    "es": "Cuadrados de naturalidad"
+  },
+  "concepts": [
+    "C-NATURALITY-SQUARES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension batch whose two transformation paths must agree"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M24; prerequisites.lessons: M24.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and 1 define the naturality square and its two paths; sections.2 applies it and gives a counterexample"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain α, F, G, f, map, component, square, parametricity, firstOfBatch, mapMaybe and badToBatch"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain the syntax; example.steps explain the imports, checks and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 twice; practice M24.L2.P2 and P3 ask for square checks and a counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.2 and 3 state that runtime inspection breaks parametricity, tsc checks types, tests use samples and business rules are not checked"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M24.L2.P1 to M24.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 24.1; sections.3 adds lesson 25.1 and lesson 26"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (3 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M24"
+    ],
+    "lessons": [
+      "M24.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "interfaces",
+      "union-types",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-NATURAL-TRANSFORMATIONS-M24",
+        "locator": "10 Natural Transformations",
+        "supportedClaim": "A natural transformation maps morphisms to commuting squares; there is one commuting naturality square for every morphism in the source category."
+      },
+      {
+        "sourceId": "SRC-CTFP-POLYMORPHIC-M24",
+        "locator": "10.1 Polymorphic Functions",
+        "supportedClaim": "For a polymorphic function alpha between functors F and G, naturality is the equation G f composed with alpha_a equals alpha_b composed with F f; the equation can be written with fmap."
+      },
+      {
+        "sourceId": "SRC-CTFP-BEYOND-NATURALITY-M24",
+        "locator": "10.2 Beyond Naturality",
+        "supportedClaim": "A parametrically polymorphic function between two functors is always a natural transformation; the source then notes that function types are contravariant in their argument type."
+      }
+    ],
+    "adaptationDescription": "The naturality square, the equation G f composed with alpha_a equals alpha_b composed with F f, the square-per-morphism reading and the parametric polymorphism discussion are adapted from chapter 10, sections 10.1 and 10.2, of Category Theory for Programmers. The Envelope, Batch, PensionMaybe, firstOfBatch, mapMaybe, firstEnvelope, badToBatch, the values and the six tests are fictional and written for this course. The badToBatch counterexample is a TypeScript runtime inspection, not a Haskell example. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Draw and read a naturality square for a polymorphic function between two functors.",
+      "es": "Dibujar y leer un cuadrado de naturalidad para una función polimórfica entre dos funtores."
+    },
+    {
+      "en": "Verify naturality squares for firstOfBatch and a composed transformation with sample data.",
+      "es": "Verificar cuadrados de naturalidad para firstOfBatch y una transformación compuesta con datos de muestra."
+    },
+    {
+      "en": "Show how a runtime type test can break naturality and explain the limit of parametricity in TypeScript.",
+      "es": "Mostrar cómo una prueba de tipo en tiempo de ejecución puede romper la naturalidad y explicar el límite de la parametricidad en TypeScript."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The square for one function",
+        "es": "El cuadrado para una función"
+      },
+      "paragraphs": [
+        {
+          "en": "A pension report has a batch of units. One path takes the first unit and then formats it; the other path formats every unit first and then takes the first. The report team expects both paths to agree. Lesson 24.1 wrote that expectation as an equation. This lesson draws it as a square and shows where the equation can fail. It continues the natural transformations of lesson 24.1 and the functor maps from lesson 23.",
+          "es": "Un informe de pensión tiene un lote de unidades. Un camino toma la primera unidad y luego la formatea; el otro formatea todas las unidades primero y luego toma la primera. El equipo del informe espera que ambos caminos coincidan. La lección 24.1 escribió esa expectativa como una ecuación. Esta lección la dibuja como un cuadrado y muestra dónde puede fallar la ecuación. Continúa las transformaciones naturales de la lección 24.1 y los mapeos de funtor de la lección 23."
+        },
+        {
+          "en": "For functors `F` and `G`, a natural transformation `α: F ⇒ G` and a function `f: a → b`, the **naturality square** has four corners: `F a` at top left, `F b` at top right, `G a` at bottom left and `G b` at bottom right. The top arrow is `F f`, the bottom arrow is `G f`, the left arrow is `α_a` and the right arrow is `α_b`. The square **commutes** when the two paths from `F a` to `G b` are equal: `G f ∘ α_a = α_b ∘ F f`.",
+          "es": "Para los funtores `F` y `G`, una transformación natural `α: F ⇒ G` y una función `f: a → b`, el **cuadrado de naturalidad** tiene cuatro esquinas: `F a` arriba a la izquierda, `F b` arriba a la derecha, `G a` abajo a la izquierda y `G b` abajo a la derecha. La flecha superior es `F f`, la inferior es `G f`, la izquierda es `α_a` y la derecha es `α_b`. El cuadrado **conmuta** cuando los dos caminos de `F a` a `G b` son iguales: `G f ∘ α_a = α_b ∘ F f`."
+        },
+        {
+          "en": "The source says that a natural transformation maps morphisms to commuting squares: for every morphism in the source category there is one naturality square. In the code, `Batch` and `PensionMaybe` are the two functors, `mapBatch` and `mapMaybe` are their maps on functions, and `firstOfBatch` is `α`. The function `f` is any map from one payload type to another.",
+          "es": "La fuente dice que una transformación natural aplica morfismos a cuadrados conmutativos: para cada morfismo de la categoría fuente hay un cuadrado de naturalidad. En el código, `Batch` y `PensionMaybe` son los dos funtores, `mapBatch` y `mapMaybe` son sus aplicaciones a funciones, y `firstOfBatch` es `α`. La función `f` es cualquier mapa de un tipo de contenido a otro."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Checking the squares in TypeScript",
+        "es": "Comprobar los cuadrados en TypeScript"
+      },
+      "paragraphs": [
+        {
+          "en": "`PensionMaybe<A>` has two alternatives: `{ kind: 'none' }` and `{ kind: 'some', value: A }`. `mapMaybe` applies a function only to the `some` branch and leaves `none` alone. `firstOfBatch` reads the first item of a batch. For an empty batch it returns `none`; for a nonempty batch it returns `some` with that item. These two functions define a candidate natural transformation from `Batch` to `PensionMaybe`.",
+          "es": "`PensionMaybe<A>` tiene dos alternativas: `{ kind: 'none' }` y `{ kind: 'some', value: A }`. `mapMaybe` aplica una función solo a la rama `some` y deja `none` sin cambios. `firstOfBatch` lee el primer elemento de un lote. Para un lote vacío devuelve `none`; para un lote no vacío devuelve `some` con ese elemento. Estas dos funciones definen una transformación natural candidata de `Batch` a `PensionMaybe`."
+        },
+        {
+          "en": "The naturality square for `firstOfBatch` and `f` has top arrow `f` on each batch item, bottom arrow `f` on each `some` value, left arrow `firstOfBatch` and right arrow `firstOfBatch`. The test checks `mapMaybe(firstOfBatch(batch), f)` equals `firstOfBatch(mapBatch(batch, f))` for a filled batch `{ items: [2, 4] }` and an empty batch `{ items: [] }`. For the filled batch both sides are `{ kind: 'some', value: 'units:2' }`; for the empty batch both are `{ kind: 'none' }`. The empty case matters: the transformation must preserve the no-value case.",
+          "es": "El cuadrado de naturalidad para `firstOfBatch` y `f` tiene la flecha superior `f` en cada elemento del lote, la inferior `f` en cada valor `some`, la izquierda `firstOfBatch` y la derecha `firstOfBatch`. La prueba comprueba que `mapMaybe(firstOfBatch(batch), f)` sea igual a `firstOfBatch(mapBatch(batch, f))` para un lote lleno `{ items: [2, 4] }` y uno vacío `{ items: [] }`. Para el lleno, ambos lados son `{ kind: 'some', value: 'units:2' }`; para el vacío, ambos son `{ kind: 'none' }`. El caso vacío importa: la transformación debe conservar el caso sin valor."
+        },
+        {
+          "en": "Transformations compose. `firstEnvelope` takes an `Envelope<A>` directly to `PensionMaybe<A>`; it has the same result as `firstOfBatch(toBatch(envelope))`. In the square language, the left arrow is the composite `firstOfBatch ∘ toBatch`. On the sample credit envelope both expressions return `{ kind: 'some', value: { memberId: 'P-0005', units: 30 } }`. The composed transformation is natural when each part is natural.",
+          "es": "Las transformaciones se componen. `firstEnvelope` lleva un `Envelope<A>` directamente a `PensionMaybe<A>`; obtiene el mismo resultado que `firstOfBatch(toBatch(envelope))`. En el lenguaje de cuadrados, la flecha izquierda es la composición `firstOfBatch ∘ toBatch`. En el sobre de crédito de muestra, ambas expresiones devuelven `{ kind: 'some', value: { memberId: 'P-0005', units: 30 } }`. La transformación compuesta es natural cuando cada parte lo es."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Parametricity and its counterexample",
+        "es": "Parametricidad y su contraejemplo"
+      },
+      "paragraphs": [
+        {
+          "en": "The source calls a function **parametrically polymorphic** when one formula works uniformly for all type parameters. It then states that a parametrically polymorphic function between two functors is always a natural transformation. In TypeScript, a generic function may still inspect values at run time. It can ask `typeof value === 'number'` and behave differently for numbers and strings. The type checker accepts that code because both branches return the declared type, but the function is not uniform across type parameters.",
+          "es": "La fuente llama **paramétricamente polimórfica** a una función cuando una sola fórmula funciona de forma uniforme para todos los parámetros de tipo. Luego afirma que una función paramétricamente polimórfica entre dos funtores es siempre una transformación natural. En TypeScript, una función genérica todavía puede inspeccionar valores en tiempo de ejecución. Puede preguntar `typeof value === 'number'` y comportarse distinto con números y textos. El comprobador de tipos acepta ese código porque ambas ramas devuelven el tipo declarado, pero la función no es uniforme entre parámetros de tipo."
+        },
+        {
+          "en": "`badToBatch` is the counterexample. For a numeric envelope value it puts the value into the batch twice; for any other value it puts it in once. It has the same generic signature as `toBatch`, so the compiler accepts it. Now choose `f = (units: number) => 'units:' + units`. The map-then-transform path first maps the numeric envelope to a string envelope and then calls `badToBatch`; the string branch produces one item. The transform-then-map path calls `badToBatch` on the number first, producing two items, and then maps both. The two paths give `['units:1200']` and `['units:1200', 'units:1200']`, so the square does not commute.",
+          "es": "`badToBatch` es el contraejemplo. Para un valor numérico de sobre, pone el valor dos veces en el lote; para cualquier otro valor, lo pone una vez. Tiene la misma firma genérica que `toBatch`, así que el compilador lo acepta. Ahora elige `f = (units: number) => 'units:' + units`. El camino de mapear y luego transformar convierte primero el sobre numérico en un sobre de texto y luego llama a `badToBatch`; la rama de texto produce un elemento. El camino de transformar y luego mapear llama primero a `badToBatch` sobre el número, produce dos elementos y luego mapea ambos. Los dos caminos dan `['units:1200']` y `['units:1200', 'units:1200']`, así que el cuadrado no conmuta."
+        },
+        {
+          "en": "The counterexample shows the engineering rule: keep a generic transformation uniform, or document why it inspects runtime data. A type test changes which branch runs after a map changes the value type, so the two paths no longer agree. This is a limit of the TypeScript type system, not a failure of the naturality definition. The source works in a language with parametric polymorphism; TypeScript needs discipline and tests for the same property.",
+          "es": "El contraejemplo muestra la regla de ingeniería: mantén uniforme una transformación genérica o documenta por qué inspecciona datos en tiempo de ejecución. Una prueba de tipo cambia la rama que se ejecuta cuando un mapeo cambia el tipo del valor, así que los dos caminos dejan de coincidir. Es un límite del sistema de tipos de TypeScript, no un fallo de la definición de naturalidad. La fuente trabaja en un lenguaje con polimorfismo paramétrico; TypeScript necesita disciplina y pruebas para la misma propiedad."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler and tests prove",
+        "es": "Lo que prueban el compilador y las pruebas"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks two type facts. `firstOfBatch({ items: ['P-0001'] })` has type `PensionMaybe<string>`, so assigning it to `PensionMaybe<number>` gives TS2322. `mapMaybe({ kind: 'some', value: 7 }, (n: number) => n)` has type `PensionMaybe<number>`, so assigning it to `PensionMaybe<string>` gives TS2322. The `// @ts-expect-error` directives make `tsc --noEmit` fail if either error disappears.",
+          "es": "El bloque de solo compilación comprueba dos hechos de tipo. `firstOfBatch({ items: ['P-0001'] })` tiene tipo `PensionMaybe<string>`, así que asignarlo a `PensionMaybe<number>` da TS2322. `mapMaybe({ kind: 'some', value: 7 }, (n: number) => n)` tiene tipo `PensionMaybe<number>`, así que asignarlo a `PensionMaybe<string>` da TS2322. Las directivas `// @ts-expect-error` hacen que `tsc --noEmit` falle si alguno de los errores desaparece."
+        },
+        {
+          "en": "The compiler does not prove that a naturality square commutes for every input. The tests check one filled batch, one empty batch and one credit envelope, plus the counterexample. They show that the chosen functions agree on those samples and that `badToBatch` disagrees on one. They do not replace a proof or a property test. The emitted JavaScript contains the functions and values only; type parameters are gone at run time.",
+          "es": "El compilador no demuestra que un cuadrado de naturalidad conmute para cada entrada. Las pruebas comprueban un lote lleno, un lote vacío y un sobre de crédito, además del contraejemplo. Muestran que las funciones elegidas coinciden en esas muestras y que `badToBatch` discrepa en una. No sustituyen una prueba formal ni una prueba de propiedades. El JavaScript emitido contiene solo las funciones y los valores; los parámetros de tipo desaparecen en tiempo de ejecución."
+        },
+        {
+          "en": "The recorded commands used TypeScript 7.0.2 and Node.js 24.22.1. The browser page has no TypeScript compiler (OI-035). Lesson 25.1 starts applicative functors, which combine independent contexts; lesson 26 starts monads. The batch values, member ids and units are fictional and synthetic. The compiler does not check pension rules.",
+          "es": "Los comandos registrados usaron TypeScript 7.0.2 y Node.js 24.22.1. La página del navegador no tiene compilador de TypeScript (OI-035). La lección 25.1 inicia los funtores aplicativos, que combinan contextos independientes; la lección 26 inicia las mónadas. Los valores de lote, identificadores de afiliado y unidades son ficticios y sintéticos. El compilador no comprueba reglas de pensión."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 24.1. Add src/naturality.ts, add an import and compile-only checks to src/type-checks.ts, and add test/naturality.test.js. Check the types, compile, then run six earlier tests and six new tests. The pension batches are fictional.",
+      "es": "Abre pension-lab de la lección 24.1. Agrega src/naturality.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/naturality.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Los lotes de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 24.1.",
+          "es": "Entra en el proyecto de la lección 24.1."
+        }
+      },
+      {
+        "text": "import {\n  mapBatch,\n  type Batch,\n  type Envelope,\n} from './natural.js';\n\nexport type PensionMaybe<A> =\n  | { readonly kind: 'none' }\n  | { readonly kind: 'some'; readonly value: A };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/naturality.ts. PensionMaybe is a container with zero or one value; it is the second functor in this lesson.",
+          "es": "Guarda esto como el inicio de src/naturality.ts. PensionMaybe es un contenedor con cero o un valor; es el segundo funtor de esta lección."
+        }
+      },
+      {
+        "text": "\nexport const mapMaybe = <A, B>(\n  maybe: PensionMaybe<A>,\n  f: (value: A) => B,\n): PensionMaybe<B> =>\n  maybe.kind === 'none' ? maybe : { kind: 'some', value: f(maybe.value) };\n\nexport const firstEnvelope = <A>(envelope: Envelope<A>): PensionMaybe<A> => ({\n  kind: 'some',\n  value: envelope.value,\n});\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append mapMaybe and firstEnvelope. mapMaybe maps a present value and leaves none unchanged.",
+          "es": "Agrega mapMaybe y firstEnvelope. mapMaybe mapea un valor presente y deja none sin cambios."
+        }
+      },
+      {
+        "text": "\nexport const firstOfBatch = <A>(batch: Batch<A>): PensionMaybe<A> =>\n  batch.items.length === 0\n    ? { kind: 'none' }\n    : { kind: 'some', value: batch.items[0] as A };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append firstOfBatch. It returns none for an empty batch and some with the first item otherwise.",
+          "es": "Agrega firstOfBatch. Devuelve none para un lote vacío y some con el primer elemento en caso contrario."
+        }
+      },
+      {
+        "text": "\nexport const badToBatch = <A>(envelope: Envelope<A>): Batch<A> => ({\n  items:\n    typeof envelope.value === 'number'\n      ? [envelope.value, envelope.value]\n      : [envelope.value],\n});\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append badToBatch. It duplicates numeric values and does not duplicate other values, so its behavior is not uniform.",
+          "es": "Agrega badToBatch. Duplica los valores numéricos y no duplica los demás, así que su comportamiento no es uniforme."
+        }
+      },
+      {
+        "text": "import {\n  badToBatch,\n  firstEnvelope,\n  firstOfBatch,\n  mapMaybe,\n  type PensionMaybe,\n} from './naturality.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst naturalityEnvelope = envelopeOf({ memberId: 'P-0002', units: 40 }, 'ledger');\nconst naturalityBatch = toBatch(naturalityEnvelope);\nconst naturalitySome: PensionMaybe<string> = mapMaybe(\n  firstOfBatch(naturalityBatch),\n  creditLabel,\n);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a valid batch, firstOfBatch and a mapped PensionMaybe.",
+          "es": "Agrega un lote válido, firstOfBatch y un PensionMaybe mapeado."
+        }
+      },
+      {
+        "text": "\nconst naturalityEmpty = firstOfBatch({ items: [] as string[] });\nconst naturalityComposed = firstEnvelope(naturalityEnvelope);\nconst naturalityBroken = badToBatch(envelopeOf(5, 'ledger'));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append boundary values: an empty batch, the composed transformation and the counterexample on a numeric envelope.",
+          "es": "Agrega valores límite: un lote vacío, la transformación compuesta y el contraejemplo en un sobre numérico."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error firstOfBatch keeps the batch element type.\nconst naturalityBadMaybe: PensionMaybe<number> = firstOfBatch({ items: ['P-0001'] });\n\n// @ts-expect-error mapMaybe keeps the mapped type.\nconst naturalityBadMap: PensionMaybe<string> = mapMaybe({ kind: 'some', value: 7 }, (n: number) => n);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a string first item is not PensionMaybe<number>, and a number result is not PensionMaybe<string>.",
+          "es": "Agrega dos errores esperados: un primer elemento de texto no es PensionMaybe<number>, y un resultado numérico no es PensionMaybe<string>."
+        }
+      },
+      {
+        "text": "\nexport const naturalityChecks = [\n  naturalityEnvelope,\n  naturalityBatch,\n  naturalitySome,\n  naturalityEmpty,\n  naturalityComposed,\n  naturalityBroken,\n  naturalityBadMaybe,\n  naturalityBadMap,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { creditLabel, envelopeOf, mapBatch, mapEnvelope, toBatch } from '../dist/natural.js';\nimport { badToBatch, firstEnvelope, firstOfBatch, mapMaybe } from '../dist/naturality.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/naturality.test.js. The tests import both emitted files.",
+          "es": "Guarda esto como el inicio de test/naturality.test.js. Las pruebas importan ambos archivos emitidos."
+        }
+      },
+      {
+        "text": "\ntest('firstOfBatch returns the first item when present', () => {\n  assert.deepEqual(firstOfBatch({ items: ['P-0001', 'P-0002'] }), { kind: 'some', value: 'P-0001' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks the nonempty case of firstOfBatch.",
+          "es": "Agrega la prueba 1. Comprueba el caso no vacío de firstOfBatch."
+        }
+      },
+      {
+        "text": "\ntest('firstOfBatch returns none for an empty batch', () => {\n  assert.deepEqual(firstOfBatch({ items: [] }), { kind: 'none' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks the empty case of firstOfBatch.",
+          "es": "Agrega la prueba 2. Comprueba el caso vacío de firstOfBatch."
+        }
+      },
+      {
+        "text": "\ntest('mapMaybe maps some and keeps none', () => {\n  assert.deepEqual(mapMaybe({ kind: 'some', value: 120 }, (units) => units * 2), { kind: 'some', value: 240 });\n  assert.deepEqual(mapMaybe({ kind: 'none' }, (units) => units * 2), { kind: 'none' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks mapMaybe on both alternatives.",
+          "es": "Agrega la prueba 3. Comprueba mapMaybe en ambas alternativas."
+        }
+      },
+      {
+        "text": "\ntest('firstOfBatch satisfies the naturality square', () => {\n  const f = (units) => `units:${units}`;\n  const filled = { items: [2, 4] };\n  const empty = { items: [] };\n  assert.deepEqual(mapMaybe(firstOfBatch(filled), f), firstOfBatch(mapBatch(filled, f)));\n  assert.deepEqual(mapMaybe(firstOfBatch(empty), f), firstOfBatch(mapBatch(empty, f)));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks both paths of the naturality square for a filled and an empty batch.",
+          "es": "Agrega la prueba 4. Comprueba los dos caminos del cuadrado de naturalidad para un lote lleno y uno vacío."
+        }
+      },
+      {
+        "text": "\ntest('firstEnvelope is firstOfBatch after toBatch', () => {\n  const env = envelopeOf({ memberId: 'P-0005', units: 30 }, 'ledger');\n  assert.deepEqual(firstEnvelope(env), firstOfBatch(toBatch(env)));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks the composed transformation on a credit envelope.",
+          "es": "Agrega la prueba 5. Comprueba la transformación compuesta en un sobre de crédito."
+        }
+      },
+      {
+        "text": "\ntest('badToBatch breaks the naturality square', () => {\n  const env = envelopeOf(1200, 'ledger');\n  const f = (units) => `units:${units}`;\n  const left = mapBatch(badToBatch(env), f);\n  const right = badToBatch(mapEnvelope(env, f));\n  assert.deepEqual(left.items, ['units:1200', 'units:1200']);\n  assert.deepEqual(right.items, ['units:1200']);\n  assert.notDeepEqual(left, right);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It shows that inspecting the runtime type breaks the naturality square.",
+          "es": "Agrega la prueba 6. Muestra que inspeccionar el tipo en tiempo de ejecución rompe el cuadrado de naturalidad."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba el proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/naturality.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/naturality.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/natural.test.js test/naturality.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The four code steps at the start make src/naturality.ts. The import step and the four check steps extend src/type-checks.ts. The import step and the six test steps make test/naturality.test.js. The naturality names avoid a clash with earlier lessons.",
+        "es": "Los cuatro pasos de código del inicio forman src/naturality.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/naturality.test.js. Los nombres naturality evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2322 for assigning a PensionMaybe<string> to PensionMaybe<number>, and TS2322 for assigning a PensionMaybe<number> to PensionMaybe<string>. tsc fails if one of these errors disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 al asignar un PensionMaybe<string> a PensionMaybe<number>, y TS2322 al asignar un PensionMaybe<number> a PensionMaybe<string>. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/naturality.js and dist/natural.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, including the badToBatch counterexample.",
+        "es": "La prueba importa dist/naturality.js y dist/natural.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, incluido el contraejemplo badToBatch."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the two marked lines give TS2322 twice. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las dos líneas marcadas dan TS2322 dos veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, units and source labels are fictional. The badToBatch function is a deliberate counterexample: it is type-correct but breaks naturality. The tests check samples, not a proof for every input.",
+        "es": "Los identificadores de afiliado, las unidades y las etiquetas de origen son ficticios. La función badToBatch es un contraejemplo deliberado: es correcta en tipos pero rompe la naturalidad. Las pruebas comprueban muestras, no una prueba para cada entrada."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M24.L2.P1",
+      "question": {
+        "en": "For `firstOfBatch: Batch<A> → PensionMaybe<A>` and `f: A → B`, what are the four corners and the two paths of the naturality square?",
+        "es": "Para `firstOfBatch: Batch<A> → PensionMaybe<A>` y `f: A → B`, ¿cuáles son las cuatro esquinas y los dos caminos del cuadrado de naturalidad?"
+      },
+      "answer": {
+        "en": "The corners are `Batch<A>` top left, `Batch<B>` top right, `PensionMaybe<A>` bottom left and `PensionMaybe<B>` bottom right. The top arrow is `mapBatch(..., f)`, the bottom arrow is `mapMaybe(..., f)`, and the vertical arrows are `firstOfBatch`. The two paths are `mapMaybe(firstOfBatch(batch), f)` and `firstOfBatch(mapBatch(batch, f))`.",
+        "es": "Las esquinas son `Batch<A>` arriba a la izquierda, `Batch<B>` arriba a la derecha, `PensionMaybe<A>` abajo a la izquierda y `PensionMaybe<B>` abajo a la derecha. La flecha superior es `mapBatch(..., f)`, la inferior es `mapMaybe(..., f)` y las flechas verticales son `firstOfBatch`. Los dos caminos son `mapMaybe(firstOfBatch(batch), f)` y `firstOfBatch(mapBatch(batch, f))`."
+      }
+    },
+    {
+      "id": "M24.L2.P2",
+      "question": {
+        "en": "Check the square for `firstOfBatch` with an empty batch and with `{ items: [2, 4] }`, using `f = (units) => 'units:' + units`. What does each path return?",
+        "es": "Comprueba el cuadrado para `firstOfBatch` con un lote vacío y con `{ items: [2, 4] }`, usando `f = (units) => 'units:' + units`. ¿Qué devuelve cada camino?"
+      },
+      "answer": {
+        "en": "For the empty batch both paths return `{ kind: 'none' }`. For `{ items: [2, 4] }`, the left path maps the first item after taking it and returns `{ kind: 'some', value: 'units:2' }`; the top path maps both items and then takes the first, with the same result. The square commutes on both samples.",
+        "es": "Para el lote vacío, ambos caminos devuelven `{ kind: 'none' }`. Para `{ items: [2, 4] }`, el camino izquierdo mapea el primer elemento después de tomarlo y devuelve `{ kind: 'some', value: 'units:2' }`; el camino superior mapea ambos elementos y luego toma el primero, con el mismo resultado. El cuadrado conmuta en ambas muestras."
+      }
+    },
+    {
+      "id": "M24.L2.P3",
+      "question": {
+        "en": "Explain what a commuting naturality square states. Why does `badToBatch` fail the square for a number-to-string map?",
+        "es": "Explica qué afirma un cuadrado de naturalidad conmutativo. ¿Por qué `badToBatch` falla el cuadrado para una función de número a texto?"
+      },
+      "answer": {
+        "en": "A commuting square says that mapping a value with `f` and then applying the transformation gives the same result as applying the transformation and then mapping. `badToBatch` duplicates numeric values but not strings. With `f` changing a number to a string, the transform-then-map path duplicates the number and then maps two items, while the map-then-transform path produces one item. The paths differ, so naturality fails.",
+        "es": "Un cuadrado conmutativo dice que mapear un valor con `f` y luego aplicar la transformación da el mismo resultado que aplicar la transformación y luego mapear. `badToBatch` duplica los valores numéricos pero no los textos. Con `f` que cambia un número a texto, el camino de transformar y luego mapear duplica el número y luego mapea dos elementos, mientras que el camino de mapear y luego transformar produce un elemento. Los caminos difieren, así que la naturalidad falla."
+      }
+    }
+  ]
+}

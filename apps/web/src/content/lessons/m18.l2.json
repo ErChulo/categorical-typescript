@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 5,
+  "id": "M18.L2",
+  "moduleId": "M18",
+  "title": {
+    "en": "Soundness limits",
+    "es": "Límites de solidez"
+  },
+  "concepts": [
+    "C-SOUNDNESS-LIMITS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension audit where a typed record can lose a field at run time"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M18; prerequisites.lessons: M18.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and 1 define soundness, type safety, any, unknown, assertions and the observed holes; sections.2 applies them"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to 2 explain soundness, any, unknown, as, strictFunctionTypes, array covariance and box covariance"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.0 to 2 explain the syntax; example.steps explain the imports, assertions and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS18046 once and TS2322 once; practice M18.L2.P2 and P3 ask for counterexamples and observed holes"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that assertions are erased, tests use samples, runtime data is unchecked and business rules are not checked"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M18.L2.P1 to M18.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lessons 18.1 and 15.2; sections.3 connects lessons 19 and 20 and later boundary validation in M38 and M40"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (five records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M18"
+    ],
+    "lessons": [
+      "M18.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "generics",
+      "unknown",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-SOUNDNESS-M18",
+        "locator": "A Note on Soundness",
+        "supportedClaim": "TypeScript’s type system allows certain operations that cannot be known at compile time to be safe; a type system with that property is called unsound, and the handbook says these places were carefully considered."
+      },
+      {
+        "sourceId": "SRC-WIKI-TYPE-SAFETY-M18",
+        "locator": "Definitions",
+        "supportedClaim": "A type system is sound when accepted expressions evaluate to a value of the appropriate type; a language is type-safe when operations on data are limited to those sanctioned by the data type."
+      },
+      {
+        "sourceId": "SRC-TS-ANY-M18",
+        "locator": "any, unknown, object, void, undefined, null, and never assignability",
+        "supportedClaim": "The assignability table shows that every listed type is assignable to any, any is assignable to every listed type except never, and unknown accepts every listed type but is assignable only to any."
+      },
+      {
+        "sourceId": "SRC-TS-ASSERTIONS-M18",
+        "locator": "Type Assertions",
+        "supportedClaim": "A type assertion specifies a more specific type; assertions are removed by the compiler, do not affect runtime behavior and have no runtime checking."
+      },
+      {
+        "sourceId": "SRC-TS-BIVARIANCE-M18",
+        "locator": "Function Parameter Bivariance",
+        "supportedClaim": "Function parameter assignment succeeds when either the source parameter is assignable to the target or vice versa; the handbook calls this unsound but useful and says strictFunctionTypes can raise errors."
+      }
+    ],
+    "adaptationDescription": "The soundness note, assignability table, assertion rule and function parameter bivariance rule are adapted from the TypeScript Type Compatibility and Everyday Types pages. The definition of soundness and type safety is adapted from the Definitions section of the Wikipedia Type safety page. BasicMember, AuditedMember, the any, unknown, assertion, array and box examples and the six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Explain why TypeScript is not sound in the formal sense and name places where the lab observes a gap.",
+      "es": "Explicar por qué TypeScript no es sólido en el sentido formal y nombrar lugares donde el laboratorio observa un hueco."
+    },
+    {
+      "en": "Use any, unknown, type assertions and narrowing correctly in a fictional pension boundary example.",
+      "es": "Usar correctamente any, unknown, aserciones de tipo y estrechamiento en un ejemplo ficticio de frontera de pensión."
+    },
+    {
+      "en": "Show two TypeScript assignments that compile but leave a field undefined at run time.",
+      "es": "Mostrar dos asignaciones de TypeScript que compilan pero dejan un campo indefinido en tiempo de ejecución."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A type promise can fail at run time",
+        "es": "Una promesa de tipo puede fallar en tiempo de ejecución"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension audit report uses typed member records. `BasicMember` has a `memberId`; `AuditedMember` adds an `auditedAmount`. The report expects an audited amount for every audited record. If the compiler accepts code that puts a basic record into an audited slot, reading `auditedAmount` returns `undefined` at run time. The type checker did not stop the program. This lesson continues the variance rules from lesson 18.1 and the narrowing rules from lesson 15.2.",
+          "es": "Un informe ficticio de auditoría de pensiones usa registros de afiliado tipados. `BasicMember` tiene un `memberId`; `AuditedMember` añade un `auditedAmount`. El informe espera un importe auditado para cada registro auditado. Si el compilador acepta código que coloca un registro básico en una posición auditada, leer `auditedAmount` devuelve `undefined` en tiempo de ejecución. El comprobador de tipos no detuvo el programa. Esta lección continúa las reglas de varianza de la lección 18.1 y las reglas de estrechamiento de la lección 15.2."
+        },
+        {
+          "en": "A type system is sound when every accepted expression evaluates to a value of the appropriate type. A language is type-safe when the only operations allowed on data are those sanctioned by the type of the data. TypeScript’s own documentation says its type system allows certain operations that cannot be known at compile time to be safe, and calls such a system unsound. The handbook says those places were carefully considered and explains the motivating scenarios. This lesson calls an accepted program that breaks a type promise a soundness hole.",
+          "es": "Un sistema de tipos es sólido cuando toda expresión aceptada se evalúa a un valor del tipo adecuado. Un lenguaje es seguro en tipos cuando las únicas operaciones permitidas sobre los datos son las autorizadas por el tipo de los datos. La documentación de TypeScript dice que su sistema de tipos permite ciertas operaciones que no se pueden conocer como seguras en tiempo de compilación, y llama no sólido a un sistema así. El manual dice que esos lugares se consideraron con cuidado y explica los escenarios que los motivan. Esta lección llama hueco de solidez a un programa aceptado que rompe una promesa de tipo."
+        },
+        {
+          "en": "The lab observes four places: `any`, a type assertion `as`, an array assignment, and a mutable box assignment. In each case the compiler accepts the code, and a later read returns a value that does not match the declared type. The lesson does not claim that TypeScript is useless or that every program is unsafe. It shows where a passing compile is not proof of a runtime shape, so boundary code needs validation.",
+          "es": "El laboratorio observa cuatro lugares: `any`, una aserción de tipo `as`, una asignación de arreglo y una asignación de caja mutable. En cada caso el compilador acepta el código y una lectura posterior devuelve un valor que no coincide con el tipo declarado. La lección no afirma que TypeScript sea inútil ni que todo programa sea inseguro. Muestra dónde una compilación correcta no es prueba de una forma en tiempo de ejecución, así que el código de frontera necesita validación."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Where the holes are",
+        "es": "Dónde están los huecos"
+      },
+      "paragraphs": [
+        {
+          "en": "`any` turns off checking. The assignability table in the handbook shows that every listed type is assignable to `any`, and `any` is assignable to every listed type except `never`. `unknown` also accepts every listed type, but it is assignable only to `any`. In the lab, `soundnessAny` holds the string `'not a record'`. Assigning it to a `number` variable compiles, and the runtime value stays a string. Reading `soundnessAny.memberId` compiles and returns `undefined`. `soundnessNarrow` checks `typeof value === 'string'` before using the value as text.",
+          "es": "`any` desactiva la comprobación. La tabla de asignabilidad del manual muestra que todo tipo listado se asigna a `any`, y `any` se asigna a todo tipo listado excepto `never`. `unknown` también acepta todo tipo listado, pero solo se asigna a `any`. En el laboratorio, `soundnessAny` contiene el texto `'not a record'`. Asignarlo a una variable `number` compila, y el valor en tiempo de ejecución sigue siendo texto. Leer `soundnessAny.memberId` compila y devuelve `undefined`. `soundnessNarrow` comprueba `typeof value === 'string'` antes de usar el valor como texto."
+        },
+        {
+          "en": "A type assertion `as` tells the compiler to treat a value as another type. The handbook says assertions are removed by the compiler, do not affect runtime behavior, and have no runtime checking. In the lab, `soundnessAny as AuditedMember` compiles, but the runtime value is still the string, so `soundnessForcedAmount` is `undefined`. The handbook also says function parameter assignment succeeds if either parameter is assignable to the other, calls this unsound, and notes that `strictFunctionTypes` can raise errors. Under `strict` in this lab, the unsafe handler gives TS2322, and reading a member on `unknown` gives TS18046.",
+          "es": "Una aserción de tipo `as` indica al compilador que trate un valor como otro tipo. El manual dice que las aserciones se eliminan en la compilación, no afectan el comportamiento en tiempo de ejecución y no tienen comprobación en tiempo de ejecución. En el laboratorio, `soundnessAny as AuditedMember` compila, pero el valor en tiempo de ejecución sigue siendo el texto, así que `soundnessForcedAmount` es `undefined`. El manual también dice que la asignación de parámetros de función se acepta si cualquiera de los parámetros es asignable al otro, la llama insegura y señala que `strictFunctionTypes` puede informar errores. Con `strict` en este laboratorio, el manejador inseguro da TS2322 y leer un miembro en `unknown` da TS18046."
+        },
+        {
+          "en": "The last two holes come from variance. `soundnessArrayHole` assigns an `AuditedMember[]` to a `BasicMember[]`, pushes a basic member through the alias, and then reads `auditedAmount` through the original array; the result is `undefined`. `soundnessBoxHole` assigns `{ value: AuditedMember }` to `{ value: BasicMember }`, writes a basic member through the alias, and returns the original box value; the runtime object has no `auditedAmount`. Both assignments compile in TypeScript 7.0.2. These are tested observations, not a claim that every array or object assignment is wrong.",
+          "es": "Los dos últimos huecos provienen de la varianza. `soundnessArrayHole` asigna un `AuditedMember[]` a un `BasicMember[]`, inserta un afiliado básico mediante el alias y luego lee `auditedAmount` mediante el arreglo original; el resultado es `undefined`. `soundnessBoxHole` asigna `{ value: AuditedMember }` a `{ value: BasicMember }`, escribe un afiliado básico mediante el alias y devuelve el valor original de la caja; el objeto en tiempo de ejecución no tiene `auditedAmount`. Ambas asignaciones compilan en TypeScript 7.0.2. Son observaciones comprobadas, no una afirmación de que toda asignación de arreglo u objeto sea incorrecta."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the lab observes",
+        "es": "Lo que observa el laboratorio"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks valid and invalid facts. `soundnessDetailed` assigns to `BasicMember`; `soundnessNarrow` returns a `string`; `soundnessAny` and `soundnessForced` are used as values. Two lines fail as expected: `const soundnessUnknownLength = (value: unknown): number => value.length` gives TS18046, and the handler `(value: AuditedMember) => value.memberId` assigned to `(value: BasicMember) => string` gives TS2322 under `strict`. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if the error disappears.",
+          "es": "El bloque de solo compilación comprueba hechos válidos e inválidos. `soundnessDetailed` se asigna a `BasicMember`; `soundnessNarrow` devuelve un `string`; `soundnessAny` y `soundnessForced` se usan como valores. Dos líneas fallan como se espera: `const soundnessUnknownLength = (value: unknown): number => value.length` da TS18046, y el manejador `(value: AuditedMember) => value.memberId` asignado a `(value: BasicMember) => string` da TS2322 con `strict`. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si el error desaparece."
+        },
+        {
+          "en": "The six tests run the emitted JavaScript. They check that the `any` number variable is still a string, that `soundnessAnyMember` is `undefined`, that `soundnessNarrow` distinguishes text from a number, that the assertion adds no field, and that the array and box holes return `undefined` for `auditedAmount`. The tests confirm the samples in the lab. They do not prove that every program using `any`, assertions or covariance is unsafe, and they do not replace runtime validation.",
+          "es": "Las seis pruebas ejecutan el JavaScript emitido. Comprueban que la variable `number` con `any` sigue siendo texto, que `soundnessAnyMember` es `undefined`, que `soundnessNarrow` distingue texto de número, que la aserción no añade campos y que los huecos de arreglo y caja devuelven `undefined` para `auditedAmount`. Las pruebas confirman las muestras del laboratorio. No demuestran que todo programa que use `any`, aserciones o covarianza sea inseguro, y no sustituyen la validación en tiempo de ejecución."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks declared types and the two expected errors. It does not check runtime data, and type assertions are erased. The emitted JavaScript contains values and functions only. The tests run on Node with TypeScript 7.0.2; the browser page has no TypeScript compiler (OI-035). A passing compile is evidence about the declared types, not proof that a value read from JSON or a network boundary has the promised shape.",
+          "es": "El compilador comprueba los tipos declarados y los dos errores esperados. No comprueba datos en tiempo de ejecución y las aserciones de tipo se borran. El JavaScript emitido contiene solo valores y funciones. Las pruebas se ejecutan en Node con TypeScript 7.0.2; la página del navegador no tiene compilador de TypeScript (OI-035). Una compilación correcta es evidencia sobre los tipos declarados, no prueba de que un valor leído de JSON o de una frontera de red tenga la forma prometida."
+        },
+        {
+          "en": "Use `unknown` at a boundary, narrow with checks, and validate before constructing a domain record. Lesson 19 studies `keyof`, `typeof` and indexed access types; lesson 20 studies conditional types. Later lessons return to boundary validation and error handling in M38 and M40. The member ids, amounts and records in this lab are fictional and synthetic. The compiler does not check whether an amount is positive, whether a member exists or whether an audit is authorized.",
+          "es": "Usa `unknown` en una frontera, estrecha con comprobaciones y valida antes de construir un registro de dominio. La lección 19 estudia `keyof`, `typeof` y los tipos de acceso indexado; la lección 20 estudia los tipos condicionales. Lecciones posteriores vuelven a la validación en fronteras y al manejo de errores en M38 y M40. Los identificadores de afiliado, importes y registros de este laboratorio son ficticios y sintéticos. El compilador no comprueba si un importe es positivo, si un afiliado existe o si una auditoría está autorizada."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 18.1. Add src/soundness.ts, add imports and compile-only checks to src/type-checks.ts, and add test/soundness.test.js. Check the types, compile, then run six earlier tests and six new tests. The member records are fictional.",
+      "es": "Abre pension-lab de la lección 18.1. Agrega src/soundness.ts, añade importaciones y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/soundness.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Los registros de afiliado son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 18.1.",
+          "es": "Entra en el proyecto de la lección 18.1."
+        }
+      },
+      {
+        "text": "export interface BasicMember {\n  readonly memberId: string;\n}\n\nexport interface AuditedMember extends BasicMember {\n  readonly auditedAmount: number;\n}\n\nexport const soundnessDetailed: AuditedMember = {\n  memberId: 'P-0100',\n  auditedAmount: 900,\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/soundness.ts. It defines the basic and audited member shapes and one audited value.",
+          "es": "Guarda esto como el inicio de src/soundness.ts. Define las formas de afiliado básica y auditada y un valor auditado."
+        }
+      },
+      {
+        "text": "\nexport const soundnessAny: any = 'not a record';\nexport const soundnessAnyNumber: number = soundnessAny;\nexport const soundnessAnyMember: string = soundnessAny.memberId;\n\nexport const soundnessNarrow = (value: unknown): string =>\n  typeof value === 'string' ? value : 'not-text';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the any and unknown examples. any disables checks; unknown requires narrowing before use.",
+          "es": "Agrega los ejemplos de any y unknown. any desactiva comprobaciones; unknown exige estrechar antes de usar."
+        }
+      },
+      {
+        "text": "\nexport const soundnessForced: AuditedMember = soundnessAny as AuditedMember;\nexport const soundnessForcedAmount: number = soundnessForced.auditedAmount;\n\nexport const soundnessArrayHole = (): number | undefined => {\n  const detailed: AuditedMember[] = [soundnessDetailed];\n  const basic: BasicMember[] = detailed;\n  basic.push({ memberId: 'P-0101' });\n  return detailed[1]?.auditedAmount;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the type assertion and the array covariance hole. The assertion adds no runtime field; the array accepts a basic member.",
+          "es": "Agrega la aserción de tipo y el hueco de covarianza de arreglos. La aserción no añade campos en tiempo de ejecución; el arreglo acepta un afiliado básico."
+        }
+      },
+      {
+        "text": "\nexport const soundnessBoxHole = (): AuditedMember => {\n  const box: { value: AuditedMember } = { value: soundnessDetailed };\n  const summary: { value: BasicMember } = box;\n  summary.value = { memberId: 'P-0102' };\n  return box.value;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the box covariance hole. A basic member replaces an audited value through a summary alias.",
+          "es": "Agrega el hueco de covarianza de caja. Un afiliado básico sustituye a un valor auditado mediante un alias de resumen."
+        }
+      },
+      {
+        "text": "import {\n  soundnessAny,\n  soundnessAnyMember,\n  soundnessAnyNumber,\n  soundnessArrayHole,\n  soundnessBoxHole,\n  soundnessDetailed,\n  soundnessForced,\n  soundnessForcedAmount,\n  soundnessNarrow,\n} from './soundness.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "import type {\n  AuditedMember,\n  BasicMember,\n} from './soundness.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this type-only import beside the value import. Type-only imports are removed when the file is emitted.",
+          "es": "Añade esta importación de solo tipos junto a la importación de valores. Las importaciones de solo tipos se eliminan al emitir el archivo."
+        }
+      },
+      {
+        "text": "const soundnessBasic: BasicMember = soundnessDetailed;\nconst soundnessDetailedValue: AuditedMember = soundnessDetailed;\nconst soundnessAnyValue: any = soundnessAny;\nconst soundnessUnknownValue: unknown = soundnessNarrow('P-0100');\nconst soundnessForcedValue = soundnessForced;\nconst soundnessForcedAmountValue = soundnessForcedAmount;\nconst soundnessArrayResult = soundnessArrayHole();\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid basic, audited, any and unknown checks. They compile under strict.",
+          "es": "Agrega comprobaciones válidas de básico, auditado, any y unknown. Compilan con strict."
+        }
+      },
+      {
+        "text": "const soundnessBoxValue = soundnessBoxHole();\nconst soundnessSummary: BasicMember = soundnessBoxValue;\nconst soundnessAnyMemberValue = soundnessAnyMember;\nconst soundnessAnyNumberValue = soundnessAnyNumber;\n\n// @ts-expect-error unknown must be narrowed before reading a member.\nconst soundnessUnknownLength = (value: unknown): number => value.length;\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the box and array results and the expected unknown error. Reading a member on unknown gives TS18046.",
+          "es": "Agrega los resultados de caja y arreglo y el error esperado de unknown. Leer un miembro en unknown da TS18046."
+        }
+      },
+      {
+        "text": "// @ts-expect-error strictFunctionTypes rejects this function parameter mismatch.\nconst soundnessBadHandler: (value: BasicMember) => string = (value: AuditedMember) =>\n  value.memberId;\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the expected function parameter error. strictFunctionTypes rejects the unsafe handler with TS2322.",
+          "es": "Agrega el error esperado del parámetro de función. strictFunctionTypes rechaza el manejador inseguro con TS2322."
+        }
+      },
+      {
+        "text": "export const soundnessChecks = [\n  soundnessBasic,\n  soundnessDetailedValue,\n  soundnessAnyValue,\n  soundnessUnknownValue,\n  soundnessForcedValue,\n  soundnessForcedAmountValue,\n  soundnessArrayResult,\n  soundnessBoxValue,\n  soundnessSummary,\n  soundnessAnyMemberValue,\n  soundnessAnyNumberValue,\n  soundnessUnknownLength,\n  soundnessBadHandler,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. It uses every check value.",
+          "es": "Agrega la exportación. Usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  soundnessAnyMember,\n  soundnessAnyNumber,\n  soundnessArrayHole,\n  soundnessBoxHole,\n  soundnessForced,\n  soundnessForcedAmount,\n  soundnessNarrow,\n} from '../dist/soundness.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/soundness.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/soundness.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('soundnessAnyNumber keeps the string at run time', () => {\n  assert.equal(typeof soundnessAnyNumber, 'string');\n  assert.equal(soundnessAnyNumber, 'not a record');\n});\n\ntest('soundnessAnyMember is undefined at run time', () => {\n  assert.equal(soundnessAnyMember, undefined);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 1 and 2. They check the any assignment and the missing member at run time.",
+          "es": "Agrega las pruebas 1 y 2. Comprueban la asignación any y el miembro ausente en tiempo de ejecución."
+        }
+      },
+      {
+        "text": "\ntest('soundnessNarrow checks the run-time type', () => {\n  assert.equal(soundnessNarrow('P-0100'), 'P-0100');\n  assert.equal(soundnessNarrow(42), 'not-text');\n});\n\ntest('a type assertion adds no runtime field', () => {\n  assert.equal(soundnessForced, 'not a record');\n  assert.equal(soundnessForcedAmount, undefined);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 3 and 4. They check unknown narrowing and the type assertion.",
+          "es": "Agrega las pruebas 3 y 4. Comprueban el estrechamiento de unknown y la aserción de tipo."
+        }
+      },
+      {
+        "text": "\ntest('array covariance lets a basic record enter an audited array', () => {\n  assert.equal(soundnessArrayHole(), undefined);\n});\n\ntest('box covariance lets a basic record replace an audited value', () => {\n  const leaked = soundnessBoxHole();\n  assert.equal(leaked.memberId, 'P-0102');\n  assert.equal(leaked.auditedAmount, undefined);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 5 and 6. They check the array and box covariance holes.",
+          "es": "Agrega las pruebas 5 y 6. Comprueban los huecos de covarianza de arreglo y caja."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks both lessons and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba ambas lecciones y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/soundness.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/soundness.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/variance.test.js test/soundness.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The four code steps at the start make src/soundness.ts. The two import steps and the four check steps extend src/type-checks.ts. The import step and the three test steps make test/soundness.test.js. The soundness names avoid a clash with earlier lessons.",
+        "es": "Los cuatro pasos de código del inicio forman src/soundness.ts. Los dos pasos de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los tres pasos de prueba forman test/soundness.test.js. Los nombres soundness evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected failures: TS18046 for reading a member on unknown, and TS2322 for the unsafe function parameter assignment under strictFunctionTypes. tsc fails if one of these errors disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos esperados: TS18046 al leer un miembro en unknown y TS2322 para la asignación insegura de parámetro de función con strictFunctionTypes. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/soundness.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/soundness.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the two marked lines give TS18046 once and TS2322 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las dos líneas marcadas dan TS18046 una vez y TS2322 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, amounts and records are fictional. The emitted JavaScript contains values and functions only; the tests check runtime results, not type-level guarantees.",
+        "es": "Los identificadores de afiliado, importes y registros son ficticios. El JavaScript emitido contiene solo valores y funciones; las pruebas comprueban resultados en tiempo de ejecución, no garantías de tipo."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M18.L2.P1",
+      "question": {
+        "en": "Why does `const soundnessAnyNumber: number = soundnessAny` compile when `soundnessAny` is a string, and what is the runtime type?",
+        "es": "¿Por qué `const soundnessAnyNumber: number = soundnessAny` compila cuando `soundnessAny` es un texto, y cuál es el tipo en tiempo de ejecución?"
+      },
+      "answer": {
+        "en": "`soundnessAny` has type `any`, and `any` is assignable to every listed type except `never`. The compiler accepts the assignment without a check. At run time the value is still the string `'not a record'`.",
+        "es": "`soundnessAny` tiene tipo `any`, y `any` se asigna a todo tipo listado excepto `never`. El compilador acepta la asignación sin comprobación. En tiempo de ejecución el valor sigue siendo el texto `'not a record'`."
+      }
+    },
+    {
+      "id": "M18.L2.P2",
+      "question": {
+        "en": "Explain why `soundnessArrayHole()` returns `undefined` for `auditedAmount` even though the array is typed `AuditedMember[]`.",
+        "es": "Explica por qué `soundnessArrayHole()` devuelve `undefined` para `auditedAmount` aunque el arreglo está tipado como `AuditedMember[]`."
+      },
+      "answer": {
+        "en": "The function assigns `AuditedMember[]` to `BasicMember[]` and pushes a basic member through the alias. The original array still has type `AuditedMember[]`, so reading `auditedAmount` compiles, but the pushed object has no such field at run time. The result is `undefined`.",
+        "es": "La función asigna `AuditedMember[]` a `BasicMember[]` e inserta un afiliado básico mediante el alias. El arreglo original sigue teniendo tipo `AuditedMember[]`, así que leer `auditedAmount` compila, pero el objeto insertado no tiene ese campo en tiempo de ejecución. El resultado es `undefined`."
+      }
+    },
+    {
+      "id": "M18.L2.P3",
+      "question": {
+        "en": "State the formal soundness property and give two TypeScript operations from the lesson that violate it at run time.",
+        "es": "Enuncia la propiedad formal de solidez y da dos operaciones de TypeScript de la lección que la violan en tiempo de ejecución."
+      },
+      "answer": {
+        "en": "A type system is sound when accepted expressions evaluate to a value of the appropriate type. In the lab, `soundnessAnyNumber` is declared `number` but holds a string, and `soundnessForcedAmount` is declared `number` but is `undefined` after an `as` assertion. The array and box covariance holes also return `undefined` for a field the type promises.",
+        "es": "Un sistema de tipos es sólido cuando las expresiones aceptadas se evalúan a un valor del tipo adecuado. En el laboratorio, `soundnessAnyNumber` se declara `number` pero contiene texto, y `soundnessForcedAmount` se declara `number` pero es `undefined` tras una aserción `as`. Los huecos de covarianza de arreglo y caja también devuelven `undefined` para un campo que el tipo promete."
+      }
+    }
+  ]
+}

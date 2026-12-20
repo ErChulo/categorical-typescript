@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 5,
+  "id": "M22.L1",
+  "moduleId": "M22",
+  "title": {
+    "en": "Semigroups and associative operations",
+    "es": "Semigrupos y operaciones asociativas"
+  },
+  "concepts": [
+    "C-SEMIGROUPS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional pension amounts and labels that need one reusable combine operation"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M21; prerequisites.lessons: M21.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 defines a semigroup and associativity; sections.2 applies the definition and a counterexample"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the binary operation, type parameter, associativity and composition"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the type alias and generic function syntax; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps expect TS2322 twice; practice M22.L1.P2 asks for a non-associative counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that types check signatures, tests check finite samples, associativity is not proved for every input, and records are fictional"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M22.L1.P1 to M22.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and six passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 8.1 and lesson 21.2; sections.3 adds lesson 22.2 and M23"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (two records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M21"
+    ],
+    "lessons": [
+      "M21.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-MONOID-SET-M22",
+        "locator": "3.4 Monoid as Set",
+        "supportedClaim": "A monoid is defined as a set with a binary operation that is associative and has a unit element; commutativity is not required."
+      },
+      {
+        "sourceId": "SRC-CTFP-MONOID-CATEGORY-M22",
+        "locator": "3.5 Monoid as Category",
+        "supportedClaim": "Composition of adders is associative and mirrors addition; a monoid can be described as a single-object category whose morphisms follow composition rules."
+      }
+    ],
+    "adaptationDescription": "The definition of an associative binary operation and the non-commutativity of label concatenation are adapted from section 3.4. Comparing adders with function composition is adapted from section 3.5. Semigroup<A>, addAmounts, concatLabels, concatEntries, the fictional member ids, amounts, labels and six tests are written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define a semigroup as a type with an associative binary operation.",
+      "es": "Definir un semigrupo como un tipo con una operación binaria asociativa."
+    },
+    {
+      "en": "Use a TypeScript type alias and generic functions to implement pension semigroups and compare them with function composition.",
+      "es": "Usar un alias de tipo y funciones genéricas de TypeScript para implementar semigrupos de pensión y compararlos con la composición de funciones."
+    },
+    {
+      "en": "State what associativity means, what tests check and what they do not prove.",
+      "es": "Enunciar qué significa la asociatividad, qué comprueban las pruebas y qué no demuestran."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "One operation, many inputs",
+        "es": "Una operación, muchas entradas"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension ledger receives amounts from several periods and labels from several member records. One function adds two amounts; another joins two labels. Both take two values of one type and return a value of that type. When a report combines many values, grouping must not change the result. This lesson continues the function composition from lesson 8.1 and the type-engineering work in lesson 21.2.",
+          "es": "Un libro de pensiones ficticio recibe importes de varios periodos y etiquetas de varios registros de afiliados. Una función suma dos importes; otra une dos etiquetas. Ambas toman dos valores de un mismo tipo y devuelven un valor de ese tipo. Cuando un informe combina muchos valores, la agrupación no debe cambiar el resultado. Esta lección continúa la composición de funciones de la lección 8.1 y el trabajo de ingeniería de tipos de la lección 21.2."
+        },
+        {
+          "en": "Take three synthetic amounts: 1200, 300 and 500. Adding the first two and then the third gives 2000, and adding the last two first also gives 2000. Take three labels: 'P-0001', 'P-0002' and 'P-0003'. Joining them in order gives 'P-0001|P-0002|P-0003' either way, but changing the order changes the text. This lesson explains the property behind the first fact: associativity.",
+          "es": "Toma tres importes sintéticos: 1200, 300 y 500. Sumar los dos primeros y luego el tercero da 2000, y sumar primero los dos últimos también da 2000. Toma tres etiquetas: 'P-0001', 'P-0002' y 'P-0003'. Unirlas en orden da 'P-0001|P-0002|P-0003' de ambas formas, pero cambiar el orden cambia el texto. Esta lección explica la propiedad detrás del primer hecho: la asociatividad."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Associative binary operation",
+        "es": "Operación binaria asociativa"
+      },
+      "paragraphs": [
+        {
+          "en": "A semigroup is a type `A` together with a binary operation `⊕: A × A → A` that is associative. The symbol `⊕` is a placeholder for an operation such as addition; `A × A → A` means that the operation takes two values from `A` and returns one value from `A`. Associativity means `(a ⊕ b) ⊕ c = a ⊕ (b ⊕ c)` for every `a`, `b` and `c` of type `A`. The equation lets you drop parentheses. A semigroup does not require an identity element, and it does not require commutativity.",
+          "es": "Un semigrupo es un tipo `A` junto con una operación binaria `⊕: A × A → A` que es asociativa. El símbolo `⊕` representa una operación como la suma; `A × A → A` significa que la operación toma dos valores de `A` y devuelve un valor de `A`. La asociatividad significa `(a ⊕ b) ⊕ c = a ⊕ (b ⊕ c)` para todos `a`, `b` y `c` de tipo `A`. La ecuación permite quitar paréntesis. Un semigrupo no requiere un elemento identidad y tampoco requiere conmutatividad."
+        },
+        {
+          "en": "In TypeScript the course writes `type Semigroup<A> = (left: A, right: A) => A`. The type parameter `A` is the element type, and the function returns the same type. `addAmounts` adds two numbers. `concatLabels` joins two labels with a vertical bar. `concatEntries` returns a new array with the left entries followed by the right entries. The compiler checks these signatures; it does not check the associativity equation.",
+          "es": "En TypeScript, el curso escribe `type Semigroup<A> = (left: A, right: A) => A`. El parámetro de tipo `A` es el tipo de los elementos y la función devuelve el mismo tipo. `addAmounts` suma dos números. `concatLabels` une dos etiquetas con una barra vertical. `concatEntries` devuelve un arreglo nuevo con las entradas de la izquierda seguidas de las de la derecha. El compilador comprueba estas firmas; no comprueba la ecuación de asociatividad."
+        },
+        {
+          "en": "Commutativity is a different property: `a ⊕ b = b ⊕ a`. Addition is commutative, but label concatenation is not: `'P-0001|P-0002'` differs from `'P-0002|P-0001'`. The source notes that commutativity is not part of the monoid definition, and a semigroup also leaves it out. Function composition is associative when the types line up, and section 3.5 of the source compares composing adders with adding numbers.",
+          "es": "La conmutatividad es otra propiedad: `a ⊕ b = b ⊕ a`. La suma es conmutativa, pero la concatenación de etiquetas no lo es: `'P-0001|P-0002'` es distinto de `'P-0002|P-0001'`. La fuente señala que la conmutatividad no forma parte de la definición de monoide, y un semigrupo tampoco la exige. La composición de funciones es asociativa cuando los tipos encajan, y la sección 3.5 de la fuente compara componer sumadores con sumar números."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Writing and checking semigroups",
+        "es": "Escribir y comprobar semigrupos"
+      },
+      "paragraphs": [
+        {
+          "en": "`addAmounts(1200, 300)` returns 1500. `concatLabels('P-0001', 'P-0002')` returns `'P-0001|P-0002'`, and `concatEntries([1, 2], [3])` returns `[1, 2, 3]`. The function `concatEntries` is generic: its type parameter lets the same code concatenate arrays of numbers, strings or records while keeping the element type. It creates a new array and does not change either input.",
+          "es": "`addAmounts(1200, 300)` devuelve 1500. `concatLabels('P-0001', 'P-0002')` devuelve `'P-0001|P-0002'`, y `concatEntries([1, 2], [3])` devuelve `[1, 2, 3]`. La función `concatEntries` es genérica: su parámetro de tipo permite concatenar arreglos de números, textos o registros con el mismo código sin perder el tipo de los elementos. Crea un arreglo nuevo y no modifica ninguna entrada."
+        },
+        {
+          "en": "The compile-only checks test valid and invalid assignments. `const semigroupBad: Semigroup<number> = concatLabels` fails with TS2322 because a function for strings cannot stand in for a function for numbers. `const semigroupBadResult: string = addAmounts(1200, 300)` fails with TS2322 because the result is a number. The `// @ts-expect-error` lines keep these failures in the test suite: `tsc` fails if either error disappears.",
+          "es": "Las comprobaciones de solo compilación prueban asignaciones válidas e inválidas. `const semigroupBad: Semigroup<number> = concatLabels` falla con TS2322 porque una función para textos no puede sustituir a una función para números. `const semigroupBadResult: string = addAmounts(1200, 300)` falla con TS2322 porque el resultado es un número. Las líneas `// @ts-expect-error` mantienen estos fallos en la suite: `tsc` falla si desaparece alguno de los errores."
+        },
+        {
+          "en": "A counterexample shows why associativity needs a check. Subtraction is not associative: `(10 - 3) - 2 = 5`, but `10 - (3 - 2) = 9`. Because the two groupings differ, subtraction is not a semigroup operation on these numbers. The six tests check samples for addition, labels and arrays, including a non-commutativity check for labels. Samples give evidence; they do not prove the equation for every input.",
+          "es": "Un contraejemplo muestra por qué la asociatividad necesita comprobación. La resta no es asociativa: `(10 - 3) - 2 = 5`, pero `10 - (3 - 2) = 9`. Como las dos agrupaciones difieren, la resta no es una operación de semigrupo sobre estos números. Las seis pruebas comprueban muestras de suma, etiquetas y arreglos, incluida una comprobación de no conmutatividad para etiquetas. Las muestras dan evidencia; no demuestran la ecuación para toda entrada."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the type and tests establish",
+        "es": "Lo que el tipo y las pruebas establecen"
+      },
+      "paragraphs": [
+        {
+          "en": "TypeScript 7.0.2 with `strict` checks the declared types and rejects the two invalid lines above. It does not prove associativity, purity or termination, and it does not check that an amount is positive or that a label belongs to a real member. The tests run emitted JavaScript on finite samples. The browser page has no TypeScript compiler (OI-035), so the lab commands run on Node with TypeScript 7.0.2 and Node.js 24.22.1.",
+          "es": "TypeScript 7.0.2 con `strict` comprueba los tipos declarados y rechaza las dos líneas inválidas anteriores. No demuestra asociatividad, pureza ni terminación, y no comprueba que un importe sea positivo ni que una etiqueta pertenezca a un afiliado real. Las pruebas ejecutan JavaScript emitido con muestras finitas. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos del laboratorio se ejecutan en Node con TypeScript 7.0.2 y Node.js 24.22.1."
+        },
+        {
+          "en": "The member identifiers, amounts, labels and rules are fictional and synthetic. They are course examples, not pension law or real records. An associative operation can still be the wrong business rule: multiplication is associative, but multiplying contribution amounts would not compute a total. Choose the operation from the domain, then check its laws.",
+          "es": "Los identificadores de afiliado, importes, etiquetas y reglas son ficticios y sintéticos. Son ejemplos del curso, no derecho de pensiones ni registros reales. Una operación asociativa puede seguir siendo una regla de negocio incorrecta: la multiplicación es asociativa, pero multiplicar importes de aportes no calcularía un total. Elige la operación según el dominio y luego comprueba sus leyes."
+        },
+        {
+          "en": "Lesson 22.2 adds the identity element and turns a semigroup into a monoid, then folds lists with `reduce`. Lesson 23 maps functions over containers such as `Maybe` and arrays. The decision for now is: use a semigroup when grouping must not change the result and no natural empty value exists; if you need an empty starting value, verify the identity laws next.",
+          "es": "La lección 22.2 añade el elemento identidad y convierte un semigrupo en un monoide; después pliega listas con `reduce`. La lección 23 mapea funciones sobre contenedores como `Maybe` y arreglos. La decisión por ahora es: usa un semigrupo cuando agrupar no deba cambiar el resultado y no exista un valor vacío natural; si necesitas un valor inicial vacío, comprueba después las leyes de identidad."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/semigroups.ts, add an import and compile-only checks to src/type-checks.ts, and add test/semigroups.test.js. Check the types, compile and run six tests. The amounts and labels are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/semigroups.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/semigroups.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los importes y las etiquetas son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export type Semigroup<A> = (left: A, right: A) => A;\n\nexport const addAmounts: Semigroup<number> = (left, right) => left + right;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/semigroups.ts. It defines the Semigroup alias and addition for fictional amounts.",
+          "es": "Guarda esto como el inicio de src/semigroups.ts. Define el alias Semigroup y la suma para importes ficticios."
+        }
+      },
+      {
+        "text": "\nexport const concatLabels: Semigroup<string> = (left, right) =>\n  `${left}|${right}`;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append concatLabels. It joins two labels with a vertical bar and does not insert a unit value.",
+          "es": "Agrega concatLabels. Une dos etiquetas con una barra vertical y no inserta un valor unidad."
+        }
+      },
+      {
+        "text": "\nexport const concatEntries = <A>(\n  left: readonly A[],\n  right: readonly A[],\n): readonly A[] => [...left, ...right];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append concatEntries. The generic function returns a new array with left entries before right entries.",
+          "es": "Agrega concatEntries. La función genérica devuelve un arreglo nuevo con las entradas izquierdas antes de las derechas."
+        }
+      },
+      {
+        "text": "import {\n  addAmounts,\n  concatEntries,\n  concatLabels,\n  type Semigroup,\n} from './semigroups.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst semigroupTotal: Semigroup<number> = addAmounts;\nconst semigroupSum = semigroupTotal(1200, 300);\nconst semigroupLeft = addAmounts(addAmounts(100, 200), 300);\nconst semigroupRight = addAmounts(100, addAmounts(200, 300));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid semigroup values. Both groupings of three amounts are written out for comparison.",
+          "es": "Agrega valores válidos de semigrupo. Ambas agrupaciones de tres importes se escriben para compararlas."
+        }
+      },
+      {
+        "text": "\nconst semigroupLabel = concatLabels('P-0001', 'P-0002');\nconst semigroupEntries = concatEntries([1, 2], [3]);\n\n// @ts-expect-error a number semigroup cannot concatenate strings.\nconst semigroupBad: Semigroup<number> = concatLabels;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid label and array values, then an expected error: concatLabels does not fit Semigroup<number>.",
+          "es": "Agrega valores válidos de etiqueta y arreglo, luego un error esperado: concatLabels no encaja en Semigroup<number>."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error addAmounts returns a number, not a string.\nconst semigroupBadResult: string = addAmounts(1200, 300);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a second expected error: the result of addAmounts is a number, so it cannot be stored as a string.",
+          "es": "Agrega un segundo error esperado: el resultado de addAmounts es un número, así que no se puede guardar como texto."
+        }
+      },
+      {
+        "text": "\nexport const semigroupChecks = [\n  semigroupTotal,\n  semigroupSum,\n  semigroupLeft,\n  semigroupRight,\n  semigroupLabel,\n  semigroupEntries,\n  semigroupBad,\n  semigroupBadResult,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. It uses every check value, including the two expected errors.",
+          "es": "Agrega la exportación. Usa cada valor de comprobación, incluidos los dos errores esperados."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { addAmounts, concatEntries, concatLabels } from '../dist/semigroups.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/semigroups.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/semigroups.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('addAmounts combines fictional amounts', () => {\n  assert.equal(addAmounts(1200, 300), 1500);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks addition on one fictional pair.",
+          "es": "Agrega la prueba 1. Comprueba la suma con un par ficticio."
+        }
+      },
+      {
+        "text": "\ntest('addAmounts is associative on a sample triple', () => {\n  assert.equal(\n    addAmounts(addAmounts(1200, 300), 500),\n    addAmounts(1200, addAmounts(300, 500)),\n  );\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks both groupings of three amounts on one sample.",
+          "es": "Agrega la prueba 2. Comprueba ambas agrupaciones de tres importes en una muestra."
+        }
+      },
+      {
+        "text": "\ntest('concatLabels is associative on sample codes', () => {\n  assert.equal(\n    concatLabels(concatLabels('P-0001', 'P-0002'), 'P-0003'),\n    concatLabels('P-0001', concatLabels('P-0002', 'P-0003')),\n  );\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks both groupings of three member labels.",
+          "es": "Agrega la prueba 3. Comprueba ambas agrupaciones de tres etiquetas de afiliado."
+        }
+      },
+      {
+        "text": "\ntest('concatLabels is not commutative', () => {\n  assert.equal(concatLabels('P-0001', 'P-0002'), 'P-0001|P-0002');\n  assert.notEqual(concatLabels('P-0001', 'P-0002'), concatLabels('P-0002', 'P-0001'));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks the joined text and shows that reversing the inputs changes the result.",
+          "es": "Agrega la prueba 4. Comprueba el texto unido y muestra que invertir las entradas cambia el resultado."
+        }
+      },
+      {
+        "text": "\ntest('concatEntries is associative on sample arrays', () => {\n  assert.deepEqual(\n    concatEntries(concatEntries([1, 2], [3]), [4]),\n    concatEntries([1, 2], concatEntries([3], [4])),\n  );\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks both groupings of three numeric arrays.",
+          "es": "Agrega la prueba 5. Comprueba ambas agrupaciones de tres arreglos numéricos."
+        }
+      },
+      {
+        "text": "\ntest('concatEntries keeps duplicate entries in order', () => {\n  assert.deepEqual(concatEntries([1, 1], [2]), [1, 1, 2]);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks that concatenation keeps duplicates and order.",
+          "es": "Agrega la prueba 6. Comprueba que la concatenación conserva duplicados y orden."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes nothing. Both // @ts-expect-error lines are expected errors; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y no escribe nada. Ambas líneas // @ts-expect-error son errores esperados; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/semigroups.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/semigroups.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/semigroups.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The three code steps after cd make src/semigroups.ts. The import step, the three check steps and the export step extend src/type-checks.ts. The import step and the six test steps make test/semigroups.test.js. The semigroup names avoid a clash with earlier lessons.",
+        "es": "Los tres pasos de código después de cd forman src/semigroups.ts. El paso de importación, los tres pasos de comprobación y el paso de exportación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/semigroups.test.js. Los nombres semigroup evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2322 for a string semigroup where a number semigroup is required, and TS2322 for storing the numeric result in a string. tsc fails if either error disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por un semigrupo de textos donde se requiere uno de números, y TS2322 por guardar el resultado numérico en un texto. tsc falla si desaparece alguno de los errores."
+      },
+      {
+        "en": "The test imports dist/semigroups.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/semigroups.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the two marked lines give TS2322 twice. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las dos líneas marcadas dan TS2322 dos veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, amounts, labels and rules are fictional and synthetic. The emitted JavaScript contains functions and values only; the tests check runtime values, not the associativity law for every input.",
+        "es": "Los identificadores de afiliado, importes, etiquetas y reglas son ficticios y sintéticos. El JavaScript emitido contiene solo funciones y valores; las pruebas comprueban valores en tiempo de ejecución, no la ley de asociatividad para toda entrada."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M22.L1.P1",
+      "question": {
+        "en": "What is a semigroup, and what equation must its operation satisfy for all values?",
+        "es": "¿Qué es un semigrupo y qué ecuación debe cumplir su operación para todos los valores?"
+      },
+      "answer": {
+        "en": "A semigroup is a type `A` with a binary operation `⊕: A × A → A` that is associative: `(a ⊕ b) ⊕ c = a ⊕ (b ⊕ c)` for all `a`, `b` and `c` in `A`. It does not require an identity element or commutativity.",
+        "es": "Un semigrupo es un tipo `A` con una operación binaria `⊕: A × A → A` que es asociativa: `(a ⊕ b) ⊕ c = a ⊕ (b ⊕ c)` para todos `a`, `b` y `c` de `A`. No requiere un elemento identidad ni conmutatividad."
+      }
+    },
+    {
+      "id": "M22.L1.P2",
+      "question": {
+        "en": "Give a numerical counterexample that shows subtraction is not associative.",
+        "es": "Da un contraejemplo numérico que muestre que la resta no es asociativa."
+      },
+      "answer": {
+        "en": "`(10 - 3) - 2 = 5`, while `10 - (3 - 2) = 9`. The two groupings give different results, so subtraction is not associative and does not form a semigroup on these numbers.",
+        "es": "`(10 - 3) - 2 = 5`, mientras que `10 - (3 - 2) = 9`. Las dos agrupaciones dan resultados distintos, así que la resta no es asociativa y no forma un semigrupo sobre estos números."
+      }
+    },
+    {
+      "id": "M22.L1.P3",
+      "question": {
+        "en": "Why does `addAmounts` match the `Semigroup<number>` type, and what does the compiler not prove about it?",
+        "es": "¿Por qué `addAmounts` encaja en el tipo `Semigroup<number>` y qué no demuestra el compilador sobre ella?"
+      },
+      "answer": {
+        "en": "`addAmounts` takes two numbers and returns a number, so it matches `Semigroup<number>`. The compiler does not prove that `addAmounts(addAmounts(a, b), c)` equals `addAmounts(a, addAmounts(b, c))` for all numbers, and it does not check that the inputs are valid pension amounts. The six tests check finite samples.",
+        "es": "`addAmounts` toma dos números y devuelve un número, así que encaja en `Semigroup<number>`. El compilador no demuestra que `addAmounts(addAmounts(a, b), c)` sea igual a `addAmounts(a, addAmounts(b, c))` para todos los números, ni comprueba que las entradas sean importes de pensión válidos. Las seis pruebas comprueban muestras finitas."
+      }
+    }
+  ]
+}

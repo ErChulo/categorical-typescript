@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 5,
+  "id": "M21.L2",
+  "moduleId": "M21",
+  "title": {
+    "en": "Branded types and higher-kinded emulation",
+    "es": "Tipos de marca y emulación de tipos de orden superior"
+  },
+  "concepts": [
+    "C-BRANDED-HKT"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional member ids, amounts and container types that need distinct static identities"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M21; prerequisites.lessons: M21.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 defines branded MemberId and PositiveAmount; sections.1 defines nominal typing and the HKT<F, A> encoding; sections.2 applies them"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain unique symbol, intersection brand, declare, HKT, _F, value and map functions"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain brand and HKT syntax; example.steps explain imports and expected-error directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 three times and TS2741 once; practice P1 and P2 ask for invalid cases"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that brands are compile-time only, constructors enforce runtime checks on samples, HKT is a course technique and data is fictional"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M21.L2.P1 to M21.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 module tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lessons 15.1 and 21.1; sections.3 adds lesson 22.1"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (3 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M21"
+    ],
+    "lessons": [
+      "M21.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "intersection-types",
+      "literal-types",
+      "union-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-NOMINAL-M21",
+        "locator": "Nominal typing",
+        "supportedClaim": "Nominal typing makes two variables type-compatible only when their declarations name the same type, in contrast with structural compatibility."
+      },
+      {
+        "sourceId": "SRC-WIKI-KIND-M21",
+        "locator": "Kind (type theory)",
+        "supportedClaim": "In type theory, a kind is the type of a type constructor or higher-order type operator."
+      },
+      {
+        "sourceId": "SRC-TS-GENERIC-OBJECT-TYPES-M21",
+        "locator": "Generic Object Types",
+        "supportedClaim": "A generic object type such as Box<A> uses a type parameter to describe a container without fixing the contained type to any."
+      }
+    ],
+    "adaptationDescription": "The nominal typing description is adapted from Wikipedia's Nominal type system page; the kind definition is adapted from Wikipedia's Kind (type theory) page; generic object types are adapted from the TypeScript Object Types page. MemberId, PositiveAmount, the HKT<F, A> encoding, constructors, map functions and six tests are fictional course material; the encoding is not a built-in TypeScript feature. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Create branded `MemberId` and `PositiveAmount` types with runtime checks and compile-time brands.",
+      "es": "Crear tipos marcados `MemberId` y `PositiveAmount` con comprobaciones en tiempo de ejecución y marcas de tiempo de compilación."
+    },
+    {
+      "en": "Explain why a plain string or number does not satisfy a branded type.",
+      "es": "Explicar por qué un texto o número simple no satisface un tipo marcado."
+    },
+    {
+      "en": "Emulate a shared higher-kinded shape with `HKT<F, A>` and state that it is a course technique.",
+      "es": "Emular una forma compartida de tipo superior con `HKT<F, A>` y enunciar que es una técnica del curso."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Identifiers that cannot be swapped",
+        "es": "Identificadores que no se pueden intercambiar"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension file stores a member identifier and an amount. Both start as a `string` and a `number`, so structural typing accepts any string as an identifier and any number as an amount. A swapped argument can compile. This lesson continues the structural assignability of lesson 15.1 and the account views of lesson 21.1.",
+          "es": "Un archivo de pensiones ficticio guarda un identificador de afiliado y un importe. Ambos empiezan como `string` y `number`, así que el tipado estructural acepta cualquier texto como identificador y cualquier número como importe. Un argumento intercambiado puede compilar. Esta lección continúa la asignabilidad estructural de la lección 15.1 y las vistas de cuenta de la lección 21.1."
+        },
+        {
+          "en": "A branded type intersects a base type with a property keyed by a unique symbol. `declare const memberIdBrand: unique symbol` declares a symbol that exists only at the type level. `type MemberId = string & { readonly [memberIdBrand]: 'MemberId' }` keeps the string operations and adds a brand member that an ordinary string does not have.",
+          "es": "Un tipo marcado intersecta un tipo base con una propiedad cuya clave es un símbolo único. `declare const memberIdBrand: unique symbol` declara un símbolo que existe solo en el nivel de tipos. `type MemberId = string & { readonly [memberIdBrand]: 'MemberId' }` conserva las operaciones de texto y añade un miembro de marca que un texto ordinario no tiene."
+        },
+        {
+          "en": "The constructor `memberId` checks the prefix `P-` and returns `value as MemberId`. `positiveAmount` checks that the number is finite and not negative before returning `value as PositiveAmount`. The brand is compile-time evidence; the constructor is the runtime gate.",
+          "es": "El constructor `memberId` comprueba el prefijo `P-` y devuelve `value as MemberId`. `positiveAmount` comprueba que el número es finito y no negativo antes de devolver `value as PositiveAmount`. La marca es evidencia de tiempo de compilación; el constructor es la puerta en tiempo de ejecución."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Brands and the higher-kinded gap",
+        "es": "Marcas y el hueco de tipos superiores"
+      },
+      "paragraphs": [
+        {
+          "en": "A nominal type system compares declarations or type names, while a structural system compares members. TypeScript is structural, so `MemberId` uses an intersection with a unique brand to imitate a nominal distinction. The brand does not add a new keyword or runtime field; it makes a plain string fail the assignability check.",
+          "es": "Un sistema de tipos nominal compara declaraciones o nombres de tipos, mientras un sistema estructural compara miembros. TypeScript es estructural, así que `MemberId` usa una intersección con una marca única para imitar una distinción nominal. La marca no añade una palabra clave ni un campo en tiempo de ejecución; hace que un texto simple falle la comprobación de asignabilidad."
+        },
+        {
+          "en": "A kind is the type of a type constructor. TypeScript lets a generic interface such as `Box<A>` take a type parameter, but it cannot pass the constructor `Box` itself as a type parameter to another generic interface. This lesson emulates the missing abstraction with `HKT<F extends string, A>`, which stores a literal tag `_F` and a `value`. `Box<A>` and `Duo<A>` extend `HKT` with their own tags and extra fields.",
+          "es": "Un `kind` es el tipo de un constructor de tipos. TypeScript permite que una interfaz genérica como `Box<A>` tome un parámetro de tipo, pero no puede pasar el constructor `Box` en sí como parámetro de tipo a otra interfaz genérica. Esta lección emula la abstracción faltante con `HKT<F extends string, A>`, que guarda una etiqueta literal `_F` y un `value`. `Box<A>` y `Duo<A>` extienden `HKT` con sus propias etiquetas y campos extra."
+        },
+        {
+          "en": "`mapHigher` accepts any `HKT<F, A>` and returns `HKT<F, B>` after applying a function to `value`. It preserves the tag in the type and at run time, but it only promises the shared `HKT` interface. A specialized function such as `mapBox` keeps the `Box<B>` type and its `label`. This encoding is a course technique, not a native higher-kinded type feature of TypeScript.",
+          "es": "`mapHigher` acepta cualquier `HKT<F, A>` y devuelve `HKT<F, B>` tras aplicar una función a `value`. Conserva la etiqueta en el tipo y en tiempo de ejecución, pero solo promete la interfaz compartida `HKT`. Una función especializada como `mapBox` conserva el tipo `Box<B>` y su `label`. Esta codificación es una técnica del curso, no una característica nativa de tipos de orden superior de TypeScript."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Valid and invalid uses",
+        "es": "Usos válidos e inválidos"
+      },
+      "paragraphs": [
+        {
+          "en": "`memberId('P-0001')` returns a `MemberId`, and `memberLabel` accepts it. Assigning the plain string `'P-0002'` to `MemberId` gives TS2322. `positiveAmount(1200)` returns a `PositiveAmount`; assigning the plain number `1200` to `PositiveAmount` gives TS2322. The constructors must stay at the boundary so that internal functions receive only branded values.",
+          "es": "`memberId('P-0001')` devuelve un `MemberId` y `memberLabel` lo acepta. Asignar el texto simple `'P-0002'` a `MemberId` da TS2322. `positiveAmount(1200)` devuelve un `PositiveAmount`; asignar el número simple `1200` a `PositiveAmount` da TS2322. Los constructores deben permanecer en la frontera para que las funciones internas reciban solo valores marcados."
+        },
+        {
+          "en": "`injectBox(1200)` returns a `Box<number>`, and `mapHigher` maps it to an `HKT<'Box', string>`. `injectDuo('P-0003')` returns a `Duo<string>`. Assigning the `Duo` to `Box<number>` gives TS2741 in the lab because the `Box` label is missing. Assigning the string-valued mapped result to `HKT<'Box', number>` gives TS2322.",
+          "es": "`injectBox(1200)` devuelve un `Box<number>`, y `mapHigher` lo transforma en un `HKT<'Box', string>`. `injectDuo('P-0003')` devuelve un `Duo<string>`. Asignar el `Duo` a `Box<number>` da TS2741 en el laboratorio porque falta la etiqueta de `Box`. Asignar el resultado mapeado con valor de texto a `HKT<'Box', number>` da TS2322."
+        },
+        {
+          "en": "At run time the constructors throw for bad values: `memberId` rejects a missing `P-` prefix and `positiveAmount` rejects a negative number or `NaN`. `mapBox` keeps the `label` and maps `value`; `mapHigher` only maps `value` and leaves the `Duo` second value unchanged. Each behavior is checked by a test sample.",
+          "es": "En tiempo de ejecución, los constructores lanzan un error para valores incorrectos: `memberId` rechaza un prefijo sin `P-` y `positiveAmount` rechaza un número negativo o `NaN`. `mapBox` conserva `label` y transforma `value`; `mapHigher` solo transforma `value` y deja sin cambios el segundo valor de `Duo`. Cada comportamiento se comprueba con una muestra de prueba."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks four facts. A plain string assigned to `MemberId` gives TS2322; a plain number assigned to `PositiveAmount` gives TS2322; a `Duo` assigned to `Box<number>` gives TS2741; and a string-valued `HKT<'Box', string>` assigned to `HKT<'Box', number>` gives TS2322. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if an error disappears.",
+          "es": "El bloque de solo compilación comprueba cuatro hechos. Un texto simple asignado a `MemberId` da TS2322; un número simple asignado a `PositiveAmount` da TS2322; un `Duo` asignado a `Box<number>` da TS2741; y un `HKT<'Box', string>` con valor de texto asignado a `HKT<'Box', number>` da TS2322. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si un error desaparece."
+        },
+        {
+          "en": "Brands are compile-time evidence. A cast inside the constructor bypasses the compiler, so the constructor must perform the runtime check. The tests check samples of valid and invalid inputs; they do not prove that every caller uses a constructor. The browser page has no TypeScript compiler (OI-035), so commands run on Node with TypeScript 7.0.2. Lesson 22.1 studies semigroups and monoids, where laws and shared shapes build on these ideas.",
+          "es": "Las marcas son evidencia de tiempo de compilación. Una aserción dentro del constructor salta el compilador, así que el constructor debe realizar la comprobación en tiempo de ejecución. Las pruebas comprueban muestras de entradas válidas e inválidas; no demuestran que cada llamador use un constructor. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 22.1 estudia semigrupos y monoides, donde las leyes y las formas compartidas se construyen sobre estas ideas."
+        },
+        {
+          "en": "The member ids, amounts and container values are fictional and synthetic. The prefix and non-negative rules are course examples, not pension law. The compiler checks the branded types and the shared `HKT` shape; it does not check that an identifier exists in a real system.",
+          "es": "Los identificadores de afiliado, importes y valores de contenedor son ficticios y sintéticos. Las reglas de prefijo y de valor no negativo son ejemplos del curso, no derecho de pensiones. El compilador comprueba los tipos marcados y la forma compartida `HKT`; no comprueba que un identificador exista en un sistema real."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 21.1. Add src/brands.ts, add an import and compile-only checks to src/type-checks.ts, and add test/brands.test.js. Check the types, compile, then run six earlier tests and six new tests. The member ids and amounts are fictional.",
+      "es": "Abre pension-lab de la lección 21.1. Agrega src/brands.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/brands.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Los identificadores de afiliado y los importes son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project with the earlier lessons.",
+          "es": "Entra en el proyecto con las lecciones anteriores."
+        }
+      },
+      {
+        "text": "declare const memberIdBrand: unique symbol;\ndeclare const amountBrand: unique symbol;\n\nexport type MemberId = string & { readonly [memberIdBrand]: 'MemberId' };\nexport type PositiveAmount = number & { readonly [amountBrand]: 'PositiveAmount' };\n\nexport const memberId = (value: string): MemberId => {\n  if (!value.startsWith('P-')) throw new Error('Member id must start with P-');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/brands.ts. It defines the first types and values for this lesson.",
+          "es": "Guarda esto como el inicio de src/brands.ts. Define los primeros tipos y valores de esta lección."
+        }
+      },
+      {
+        "text": "  return value as MemberId;\n};\n\nexport const positiveAmount = (value: number): PositiveAmount => {\n  if (!Number.isFinite(value) || value < 0) {\n    throw new Error('Amount must be finite and non-negative');\n  }\n  return value as PositiveAmount;\n};\n\nexport const memberLabel = (id: MemberId): string => `member:${id}`;\n\nexport interface HKT<F extends string, A> {\n  readonly _F: F;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next definitions to src/brands.ts.",
+          "es": "Agrega las siguientes definiciones a src/brands.ts."
+        }
+      },
+      {
+        "text": "  readonly value: A;\n}\n\nexport interface Box<A> extends HKT<'Box', A> {\n  readonly label: string;\n}\n\nexport interface Duo<A> extends HKT<'Duo', A> {\n  readonly second: A;\n}\n\nexport const injectBox = <A>(value: A): Box<A> => ({ _F: 'Box', value, label: 'box' });\n\nexport const injectDuo = <A>(value: A): Duo<A> => ({ _F: 'Duo', value, second: value });\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next definitions to src/brands.ts.",
+          "es": "Agrega las siguientes definiciones a src/brands.ts."
+        }
+      },
+      {
+        "text": "export const mapHigher = <F extends string, A, B>(\n  fa: HKT<F, A>,\n  f: (a: A) => B,\n): HKT<F, B> => ({ ...fa, value: f(fa.value) });\n\nexport const mapBox = <A, B>(box: Box<A>, f: (a: A) => B): Box<B> => ({\n  ...box,\n  value: f(box.value),\n});\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next definitions to src/brands.ts.",
+          "es": "Agrega las siguientes definiciones a src/brands.ts."
+        }
+      },
+      {
+        "text": "import {\n  injectBox,\n  injectDuo,\n  mapBox,\n  mapHigher,\n  memberId,\n  memberLabel,\n  positiveAmount,\n  type Box,\n  type Duo,\n  type HKT,\n  type MemberId,\n  type PositiveAmount,\n} from './brands.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\n\nconst brandMember: MemberId = memberId('P-0001');\nconst brandLabel = memberLabel(brandMember);\n// @ts-expect-error a plain string is not a MemberId\nconst brandPlain: MemberId = 'P-0002';\nconst brandAmount: PositiveAmount = positiveAmount(1200);\n// @ts-expect-error a plain number is not a PositiveAmount\nconst brandNumber: PositiveAmount = 1200;\nconst brandBox: Box<number> = injectBox(1200);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid values and the first expected-error checks to src/type-checks.ts. A line with @ts-expect-error must fail.",
+          "es": "Agrega valores válidos y las primeras comprobaciones de error esperado a src/type-checks.ts. Una línea con @ts-expect-error debe fallar."
+        }
+      },
+      {
+        "text": "const brandDuo: Duo<string> = injectDuo('P-0003');\nconst brandMapped: HKT<'Box', string> = mapHigher(brandBox, (amount) => `amount:${amount}`);\nconst brandMappedBox: Box<string> = mapBox(brandBox, (amount) => `amount:${amount}`);\n// @ts-expect-error a Duo is not a Box\nconst brandWrongBox: Box<number> = brandDuo;\n// @ts-expect-error the mapped value is a string, not a number\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks and keep every check value in the exported array.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación y conserva cada valor en el arreglo exportado."
+        }
+      },
+      {
+        "text": "const brandWrongMapped: HKT<'Box', number> = brandMapped;\nconst brandAmountText = positiveAmount(0);\nconst brandMappedTag = brandMapped._F;\nconst brandMappedValue = brandMapped.value;\nexport const brandChecks = [\n  brandMember,\n  brandLabel,\n  brandPlain,\n  brandAmount,\n  brandNumber,\n  brandBox,\n  brandDuo,\n  brandMapped,\n  brandMappedBox,\n  brandWrongBox,\n  brandWrongMapped,\n  brandAmountText,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks and keep every check value in the exported array.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación y conserva cada valor en el arreglo exportado."
+        }
+      },
+      {
+        "text": "  brandMappedTag,\n  brandMappedValue,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks and keep every check value in the exported array.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación y conserva cada valor en el arreglo exportado."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  injectBox,\n  injectDuo,\n  mapBox,\n  mapHigher,\n  memberId,\n  memberLabel,\n  positiveAmount,\n} from '../dist/brands.js';\n\ntest('memberId accepts a P- prefix and memberLabel formats it', () => {\n  const id = memberId('P-0001');\n  assert.equal(id, 'P-0001');\n  assert.equal(memberLabel(id), 'member:P-0001');\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/brands.test.js. It imports the emitted file and the first tests.",
+          "es": "Guarda esto como el inicio de test/brands.test.js. Importa el archivo emitido y las primeras pruebas."
+        }
+      },
+      {
+        "text": "test('memberId rejects an unknown prefix', () => {\n  assert.throws(() => memberId('X-0002'), /Member id must start with P-/);\n});\n\ntest('positiveAmount accepts zero and a positive amount', () => {\n  assert.equal(positiveAmount(0), 0);\n  assert.equal(positiveAmount(1200), 1200);\n});\n\ntest('positiveAmount rejects a negative amount and NaN', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append more tests to test/brands.test.js.",
+          "es": "Agrega más pruebas a test/brands.test.js."
+        }
+      },
+      {
+        "text": "  assert.throws(() => positiveAmount(-1), /Amount must be finite and non-negative/);\n  assert.throws(() => positiveAmount(Number.NaN), /Amount must be finite and non-negative/);\n});\n\ntest('mapHigher maps a Box payload and keeps its tag', () => {\n  const box = injectBox(1200);\n  const mapped = mapHigher(box, (amount) => `amount:${amount}`);\n  assert.equal(mapped._F, 'Box');\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append more tests to test/brands.test.js.",
+          "es": "Agrega más pruebas a test/brands.test.js."
+        }
+      },
+      {
+        "text": "  assert.equal(mapped.value, 'amount:1200');\n});\n\ntest('mapBox keeps the label and Duo keeps its second value', () => {\n  const box = injectBox(500);\n  const mappedBox = mapBox(box, (amount) => amount * 2);\n  assert.equal(mappedBox.label, 'box');\n  assert.equal(mappedBox.value, 1000);\n  const duo = injectDuo('P-0003');\n  const mappedDuo = mapHigher(duo, (id) => memberLabel(memberId(id)));\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append more tests to test/brands.test.js.",
+          "es": "Agrega más pruebas a test/brands.test.js."
+        }
+      },
+      {
+        "text": "  assert.equal(mappedDuo.value, 'member:P-0003');\n  assert.equal(duo.second, 'P-0003');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append more tests to test/brands.test.js.",
+          "es": "Agrega más pruebas a test/brands.test.js."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks all TypeScript files and writes nothing. Each @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba todos los archivos de TypeScript y no escribe nada. Cada línea @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/brands.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/brands.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/utilities.test.js test/brands.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: 6 earlier tests and 6 new tests. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: 6 pruebas anteriores y 6 nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The code steps at the start make src/brands.ts. The import step and the check steps extend src/type-checks.ts. The test steps make test/brands.test.js.",
+        "es": "Los pasos de código del inicio forman src/brands.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. Los pasos de prueba forman test/brands.test.js."
+      },
+      {
+        "en": "The four // @ts-expect-error directives mark expected compile failures: TS2322 for the plain string MemberId, TS2322 for the plain number PositiveAmount, TS2741 for the Duo assigned to Box and TS2322 for the wrong mapped value type. tsc fails if one of these errors disappears.",
+        "es": "Las cuatro directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por el texto simple asignado a MemberId, TS2322 por el número simple asignado a PositiveAmount, TS2741 por el Duo asignado a Box y TS2322 por el tipo de valor mapeado equivocado. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/brands.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/brands.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the four marked lines give TS2322 three times and TS2741 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las cuatro líneas marcadas dan TS2322 tres veces y TS2741 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, amounts and container values are fictional. Brands and the HKT encoding exist in the type checker; constructors and map functions supply the run-time behavior.",
+        "es": "Los identificadores de afiliado, importes y valores de contenedor son ficticios. Las marcas y la codificación HKT existen en el comprobador de tipos; los constructores y las funciones de mapeo aportan el comportamiento en tiempo de ejecución."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M21.L2.P1",
+      "question": {
+        "en": "Why is the plain string `'P-0001'` not assignable to `MemberId`, and how does a caller obtain a `MemberId`?",
+        "es": "¿Por qué el texto simple `'P-0001'` no es asignable a `MemberId` y cómo obtiene un llamador un `MemberId`?"
+      },
+      "answer": {
+        "en": "`MemberId` is `string` intersected with a brand property keyed by a unique symbol, and an ordinary string lacks that property, so the assignment gives TS2322. A caller obtains a `MemberId` by calling `memberId('P-0001')`, which checks the prefix and returns the asserted branded value.",
+        "es": "`MemberId` es `string` intersectado con una propiedad de marca cuya clave es un símbolo único, y un texto ordinario carece de esa propiedad, así que la asignación da TS2322. Un llamador obtiene un `MemberId` llamando a `memberId('P-0001')`, que comprueba el prefijo y devuelve el valor marcado con una aserción."
+      }
+    },
+    {
+      "id": "M21.L2.P2",
+      "question": {
+        "en": "Give one invalid input for `memberId` and one for `positiveAmount`. What happens at run time, and why is the brand alone not the check?",
+        "es": "Da una entrada inválida para `memberId` y una para `positiveAmount`. ¿Qué ocurre en tiempo de ejecución y por qué la marca por sí sola no es la comprobación?"
+      },
+      "answer": {
+        "en": "`memberId('X-0001')` throws because the value does not start with `P-`; `positiveAmount(-1)` throws because the value is negative. The brand exists only in the type checker and is erased at run time, so the constructor must inspect the value and throw before returning the branded result.",
+        "es": "`memberId('X-0001')` lanza un error porque el valor no empieza por `P-`; `positiveAmount(-1)` lanza un error porque el valor es negativo. La marca existe solo en el comprobador de tipos y se borra en tiempo de ejecución, así que el constructor debe inspeccionar el valor y lanzar el error antes de devolver el resultado marcado."
+      }
+    },
+    {
+      "id": "M21.L2.P3",
+      "question": {
+        "en": "Explain how `HKT<F, A>` lets `mapHigher` work with `Box` and `Duo`, and state two limits of this emulation.",
+        "es": "Explica cómo `HKT<F, A>` permite que `mapHigher` funcione con `Box` y `Duo`, y enuncia dos límites de esta emulación."
+      },
+      "answer": {
+        "en": "`Box<A>` and `Duo<A>` both extend `HKT` with a literal tag and a `value`, so `mapHigher` can accept either through the shared `HKT<F, A>` shape and return `HKT<F, B>`. First limit: the result is typed only as `HKT<F, B>`, so specialized fields such as `Box.label` are absent from the static type. Second limit: `F` is a literal tag, not a native higher-kinded type parameter, so this is a course encoding rather than built-in TypeScript support for higher-kinded types.",
+        "es": "`Box<A>` y `Duo<A>` extienden `HKT` con una etiqueta literal y un `value`, así que `mapHigher` puede aceptar cualquiera mediante la forma compartida `HKT<F, A>` y devolver `HKT<F, B>`. Primer límite: el resultado se tipa solo como `HKT<F, B>`, así que campos especializados como `Box.label` no están en el tipo estático. Segundo límite: `F` es una etiqueta literal, no un parámetro nativo de tipo de orden superior, así que esta es una codificación del curso y no un soporte integrado de TypeScript para tipos de orden superior."
+      }
+    }
+  ]
+}

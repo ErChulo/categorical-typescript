@@ -14,33 +14,33 @@ test list. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Curriculum modules | 43 |
-| Modules with no content | 32 |
-| Authored lessons | 22 |
-| Source references in lessons | 94 |
+| Modules with no content | 0 |
+| Authored lessons | 87 |
+| Source references in lessons | 322 |
 
 ## Source records
 
 | Measure | Value |
 | --- | ---: |
-| Source records | 72 |
+| Source records | 244 |
 | Licences | 10 |
-| Snapshot files | 72 |
-| Source snapshots | 61 |
+| Snapshot files | 138 |
+| Source snapshots | 127 |
 | Licence evidence files | 10 |
 | GitHub API licence records | 1 |
 
 | Publisher | Source records |
 | --- | ---: |
 | Free Software Foundation (GNU manuals) | 16 |
-| npm, Inc. | 11 |
-| Microsoft (TypeScript) | 17 |
-| OpenJS Foundation (Node.js) | 8 |
+| npm, Inc. | 15 |
+| Microsoft (TypeScript) | 64 |
+| OpenJS Foundation (Node.js) | 11 |
 | Git project (manual pages) | 5 |
-| Wikimedia Foundation | 1 |
+| Wikimedia Foundation | 62 |
 | University of Calgary (forall x: Calgary) | 3 |
-| Mozilla (MDN) | 3 |
+| Mozilla (MDN) | 20 |
 | arXiv | 4 |
-| Bartosz Milewski | 4 |
+| Bartosz Milewski | 44 |
 
 ## Module evidence
 
@@ -59,14 +59,14 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Rows | 34 |
-| Reviewed | 34 |
+| Rows | 99 |
+| Reviewed | 99 |
 | Blocked | 0 |
 | Not reviewed | 0 |
 
 | Kind | Rows |
 | --- | ---: |
-| Lessons | 22 |
+| Lessons | 87 |
 | Glossary terms | 8 |
 | Interface dictionaries | 2 |
 | Excel track | 1 |
@@ -76,8 +76,8 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Reviewed concepts | 27 |
-| Planned concepts | 64 |
+| Reviewed concepts | 91 |
+| Planned concepts | 0 |
 | Modules with a concept record | 43 |
 
 ## Provenance classes
@@ -85,7 +85,7 @@ test list. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Lessons classified `EX-002` | 9 |
-| Lessons classified `EX-003` or `EX-004` | 13 |
+| Lessons classified `EX-003` or `EX-004` | 78 |
 | References in lesson 1.1 | 9 |
 <!-- counts:end -->
 
@@ -97,7 +97,7 @@ test list. Do not edit the block by hand.
 | Reviewed assessments | 2 (M13, M14) |
 | Rubric criteria in the M13 and M14 assessments | 40 (4 per part, 5 points each) |
 | Exact-answer checks in the M13 and M14 assessments | 20 (2 per part) |
-| Chromium browser tests | 62 |
+| Chromium browser tests | 64 |
 
 The twelve items come from the M13 and M14 practice questions and carry bilingual prompts, hints,
 reference solutions, rubrics, fixture identifiers and `EX-003` provenance. M13 and M14 are the
@@ -120,12 +120,13 @@ point of the reviewed pilot with no module prerequisite because M01 to M12 have 
 assessment; both M13 lessons are required. M14 requires M13 passed and both M14 lessons. Fresh
 learner progress reaches the reviewed M13 lessons from the dashboard start card; the next card
 links to the next incomplete written lesson, or to the assessment when all written lessons are
-done in a reviewed module. It skips empty modules such as M15 after M14 passes and shows a clear
-state when no written module remains. The M14 browser flow passes M13 first. The
+done in a reviewed module. It skips authored modules whose lessons are complete but which have
+no reviewed assessment, and shows a clear state when no open written module remains. The M14
+browser flow passes M13 first. The
 twelve items are not a pass on G29.01 or G29.05: the bank still has no mechanics items and no L1,
 L4, L5 or L6 items. No human reviewer or Spanish certification is claimed.
 
-The Chromium browser suite has 62 tests: 29 smoke tests in `tests/e2e/smoke.spec.ts`, 25
+The Chromium browser suite has 64 tests: 31 smoke tests in `tests/e2e/smoke.spec.ts`, 25
 tests in `tests/e2e/responsive.spec.ts`, 3 tests in `tests/e2e/workbench.spec.ts`, 2 tests in
 `tests/e2e/a11y.spec.ts` and 3 tests in `tests/e2e/text-fit.spec.ts`. The responsive file loads 18
 routes at each of 15 viewport sizes in each of four language/theme combinations (preview routes
@@ -133,8 +134,9 @@ stay light by design), and adds tests for the 1200 px workspace and prose measur
 short-height header, composition panel pointer and keyboard resizing, focus and restore, touch
 taps at 390 and 320 px, the tablet resizer hit area, composition values and playback across
 resizes, editor/workbench/assessment state across resizes, and reduced motion on 17 routes. The
-dev-only harness `apps/web/visual-harness.html` renders the real `CompositionLab` with the real
-M08.L1 data; the M08 preview stays locked and the harness is absent from both production builds.
+dev-only harnesses `apps/web/visual-harness.html` and `apps/web/lesson-harness.html` render the
+real `CompositionLab` with the real M08.L1 data and the real `LessonBody` with authored lesson
+data; the M08 previews stay locked and both harnesses are absent from both production builds.
 The separate offline comparison in `tests/offline/offline-layout.spec.ts` (config
 `playwright.offline.config.ts`, script `npm run test:e2e:offline`) compares 14 routes in the hosted
 build with the single-file build opened from `file:` and checks offline navigation, theme and

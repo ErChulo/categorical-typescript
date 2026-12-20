@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 5,
+  "id": "M25.L1",
+  "moduleId": "M25",
+  "title": {
+    "en": "Applicative functors",
+    "es": "Funtores aplicativos"
+  },
+  "concepts": [
+    "C-APPLICATIVES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension contribution with two independent checks that must be combined"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M24; prerequisites.lessons: M24.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 defines applicative; sections.1 defines pure, apply and the four laws; sections.2 applies them in TypeScript"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain applicative, pure, apply, Checked, mapChecked, liftChecked2 and each law"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain the type syntax; example.steps explain the imports, checks and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 and TS2345; practice M25.L1.P2 and P3 ask for an invalid case and the applicative limit"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that tsc checks types, tests use samples, applicative cannot choose later work from earlier values and business rules are not checked"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M25.L1.P1 to M25.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 23; sections.3 adds lessons 24.2, 25.2 and 26"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (3 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M24"
+    ],
+    "lessons": [
+      "M24.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "interfaces",
+      "union-types",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-APPLICATIVE-OVERVIEW-M25",
+        "locator": "Applicative functor",
+        "supportedClaim": "An applicative functor sits between functors and monads; it allows functorial computations to be sequenced but does not allow results from prior computations to define subsequent ones."
+      },
+      {
+        "sourceId": "SRC-WIKI-APPLICATIVE-DEFINITION-M25",
+        "locator": "Definition",
+        "supportedClaim": "An applicative provides pure to put a value in the context and apply to apply a wrapped function to a wrapped value, and it must satisfy identity, composition, homomorphism and interchange laws."
+      },
+      {
+        "sourceId": "SRC-WIKI-APPLICATIVE-EXAMPLES-M25",
+        "locator": "Examples",
+        "supportedClaim": "In the Maybe applicative, a valid function combines with a valid value; if either side is Nothing the result is Nothing, which the source presents as generalized function application."
+      }
+    ],
+    "adaptationDescription": "The applicative definition, pure, apply, the four laws and the Maybe example are adapted from the Wikipedia article Applicative functor. Checked, pureChecked, applyChecked, mapChecked, liftChecked2, the values and the six tests are fictional and written for this course. Checked deliberately accumulates a list of errors instead of returning only the first absence; that design and its tests are the course adaptation, not a claim from the source. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define pure and apply for a checked container and state the four applicative laws.",
+      "es": "Definir pure y apply para un contenedor comprobado y enunciar las cuatro leyes aplicativas."
+    },
+    {
+      "en": "Combine independent checked pension values with applyChecked and liftChecked2, including error accumulation.",
+      "es": "Combinar valores de pensión comprobados e independientes con applyChecked y liftChecked2, incluida la acumulación de errores."
+    },
+    {
+      "en": "Explain how applicatives differ from monads in what later computations may depend on.",
+      "es": "Explicar en qué se diferencian los funtores aplicativos de las mónadas según de qué pueden depender los cálculos posteriores."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Combining checks without sequencing",
+        "es": "Combinar comprobaciones sin secuenciar"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension intake form has two independent fields: a member id and annual units. One parser checks the id; another checks the units. The program must build a draft only when both succeed, and it must report both errors when both fail. A functor from lesson 23 maps one value inside one container. It cannot combine two containers by itself. An applicative functor adds exactly that ability for independent computations.",
+          "es": "Un formulario ficticio de ingreso de pensión tiene dos campos independientes: un identificador de afiliado y unidades anuales. Un analizador comprueba el identificador; otro comprueba las unidades. El programa debe construir un borrador solo cuando ambos tengan éxito, y debe informar ambos errores cuando ambos fallen. Un funtor de la lección 23 mapea un valor dentro de un contenedor. Por sí solo no puede combinar dos contenedores. Un funtor aplicativo añade exactamente esa capacidad para cálculos independientes."
+        },
+        {
+          "en": "The source describes an applicative functor as an intermediate structure between functors and monads. Applicative functors allow functorial computations to be sequenced, but they do not allow results from prior computations to define subsequent ones. This is the key boundary for this lesson. With `apply` you can combine a checked function and a checked value. You cannot use the parsed member id to decide which parser to run on the units. Lesson 26 adds that dependent step with monads.",
+          "es": "La fuente describe un funtor aplicativo como una estructura intermedia entre funtores y mónadas. Los funtores aplicativos permiten secuenciar cálculos funtorales, pero no permiten que los resultados de cálculos anteriores definan los siguientes. Esta es la frontera clave de la lección. Con `apply` puedes combinar una función comprobada y un valor comprobado. No puedes usar el identificador de afiliado ya analizado para decidir qué analizador ejecutar sobre las unidades. La lección 26 añade ese paso dependiente con mónadas."
+        },
+        {
+          "en": "This lesson uses `Checked<A>` as the container. `Checked<A>` is either `{ kind: 'valid', value: A }` or `{ kind: 'invalid', errors: readonly string[] }`. The first alternative carries a value; the second carries one or more messages. The course chooses to keep every message. The source uses the Maybe applicative, which keeps only a present or absent result. Both are valid choices; the error-list policy belongs to this lab.",
+          "es": "Esta lección usa `Checked<A>` como contenedor. `Checked<A>` es `{ kind: 'valid', value: A }` o `{ kind: 'invalid', errors: readonly string[] }`. La primera alternativa lleva un valor; la segunda lleva uno o más mensajes. El curso elige conservar todos los mensajes. La fuente usa el aplicativo Maybe, que conserva solo un resultado presente o ausente. Ambas son elecciones válidas; la política de lista de errores pertenece a este laboratorio."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Pure, apply and the laws",
+        "es": "Pure, apply y las leyes"
+      },
+      "paragraphs": [
+        {
+          "en": "An applicative functor `F` has two operations. `pure: A → F A` puts a plain value into the context. `apply: F (A → B) → F A → F B`, also written `<*>`, applies a function that is already inside the context to a value that is already inside the context. In TypeScript the operator name `<*>` is not available, so this lesson writes `applyChecked`. The source describes these two methods as bringing values into the applicative and applying a wrapped function inside it.",
+          "es": "Un funtor aplicativo `F` tiene dos operaciones. `pure: A → F A` pone un valor simple en el contexto. `apply: F (A → B) → F A → F B`, también escrito `<*>`, aplica una función que ya está dentro del contexto a un valor que ya está dentro del contexto. En TypeScript el nombre de operador `<*>` no está disponible, así que esta lección escribe `applyChecked`. La fuente describe estos dos métodos como llevar valores al aplicativo y aplicar una función envuelta dentro de él."
+        },
+        {
+          "en": "The source lists four equational laws. **Identity**: `pure(id) <*> v = v`, where `id` is the identity function. **Composition**: `pure(compose) <*> u <*> v <*> w = u <*> (v <*> w)`, where `compose` combines two functions. **Homomorphism**: `pure(f) <*> pure(x) = pure(f(x))`. **Interchange**: `u <*> pure(y) = pure(applyTo(y)) <*> u`, where `applyTo(y)` is the function that applies its argument to `y`. These equations say that pure values add no hidden effect and that applying wrapped functions respects ordinary function composition.",
+          "es": "La fuente enumera cuatro leyes ecuacionales. **Identidad**: `pure(id) <*> v = v`, donde `id` es la función identidad. **Composición**: `pure(compose) <*> u <*> v <*> w = u <*> (v <*> w)`, donde `compose` combina dos funciones. **Homomorfismo**: `pure(f) <*> pure(x) = pure(f(x))`. **Intercambio**: `u <*> pure(y) = pure(applyTo(y)) <*> u`, donde `applyTo(y)` es la función que aplica su argumento a `y`. Estas ecuaciones dicen que los valores puros no añaden efectos ocultos y que aplicar funciones envueltas respeta la composición ordinaria de funciones."
+        },
+        {
+          "en": "In the code, `applyChecked` has one extra rule for errors. If both the function and the value are invalid, it returns an invalid result whose errors are the function errors followed by the value errors. If only one side is invalid, it returns that side. `mapChecked` is the derived map from lesson 23: `applyChecked(pureChecked(f), value)`. `liftChecked2(fn, left, right)` applies a two-argument function to two independent checked values and keeps left errors before right errors.",
+          "es": "En el código, `applyChecked` tiene una regla adicional para errores. Si tanto la función como el valor son inválidos, devuelve un resultado inválido cuyos errores son los de la función seguidos de los del valor. Si solo un lado es inválido, devuelve ese lado. `mapChecked` es el mapeo derivado de la lección 23: `applyChecked(pureChecked(f), value)`. `liftChecked2(fn, left, right)` aplica una función de dos argumentos a dos valores comprobados independientes y conserva los errores de la izquierda antes que los de la derecha."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Checked values in TypeScript",
+        "es": "Valores comprobados en TypeScript"
+      },
+      "paragraphs": [
+        {
+          "en": "`Checked<A>` is a discriminated union from lesson 11. The property `kind` is the tag. A `valid` branch carries `value: A`; an `invalid` branch carries `errors: readonly string[]`. The type `Checked<(value: A) => B>` is the type of a checked function. `Checked<A>` is the type of a checked input. `applyChecked` accepts those two and returns `Checked<B>`. The type parameter list `<A, B>` lets the compiler connect the input type of the function to the value type.",
+          "es": "`Checked<A>` es una unión discriminada de la lección 11. La propiedad `kind` es la etiqueta. La rama `valid` lleva `value: A`; la rama `invalid` lleva `errors: readonly string[]`. El tipo `Checked<(value: A) => B>` es el tipo de una función comprobada. `Checked<A>` es el tipo de una entrada comprobada. `applyChecked` acepta esos dos y devuelve `Checked<B>`. La lista de parámetros de tipo `<A, B>` permite que el compilador conecte el tipo de entrada de la función con el tipo del valor."
+        },
+        {
+          "en": "Valid examples in the lab use `pureChecked(21)`, apply `(units) => units * 2`, map the result to `#42`, and add `20` and `22` with `liftChecked2`. An invalid example applies a checked function with error `'function: missing'` to a checked value with error `'value: missing'`; the result carries both messages in that order. An expected type error assigns `pureChecked('P-0001')` to `Checked<number>`, which gives TS2322. Another passes `pureChecked(42)` as the value for a checked function that expects a string, which gives TS2345.",
+          "es": "Los ejemplos válidos del laboratorio usan `pureChecked(21)`, aplican `(units) => units * 2`, mapean el resultado a `#42` y suman `20` y `22` con `liftChecked2`. Un ejemplo inválido aplica una función comprobada con el error `'function: missing'` a un valor comprobado con el error `'value: missing'`; el resultado lleva ambos mensajes en ese orden. Un error de tipo esperado asigna `pureChecked('P-0001')` a `Checked<number>`, lo que da TS2322. Otro pasa `pureChecked(42)` como valor para una función comprobada que espera texto, lo que da TS2345."
+        },
+        {
+          "en": "The six tests check the valid path, an invalid function, an invalid value, the ordered error list, `mapChecked` and `liftChecked2`. They are samples, not a proof of the four laws for every input. The Maybe example in the source returns Nothing as soon as either side is absent. Here `Checked` keeps all errors, which is useful for a form but is a different error policy. Both obey the applicative shape when their operations are defined correctly.",
+          "es": "Las seis pruebas comprueban el camino válido, una función inválida, un valor inválido, la lista ordenada de errores, `mapChecked` y `liftChecked2`. Son muestras, no una prueba de las cuatro leyes para cada entrada. El ejemplo Maybe de la fuente devuelve Nothing en cuanto falta un lado. Aquí `Checked` conserva todos los errores, lo que es útil para un formulario pero es otra política de errores. Ambos siguen la forma aplicativa cuando sus operaciones están bien definidas."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Limits and the next step",
+        "es": "Límites y el siguiente paso"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks the types of `pureChecked`, `applyChecked`, the checks and the two expected errors. It does not prove the four laws. The tests check samples and show that the error policy is deterministic. A generic function can still inspect run-time values and break uniformity, as lesson 24.2 showed. The emitted JavaScript contains functions, objects and arrays, not the type parameters or the laws.",
+          "es": "El compilador comprueba los tipos de `pureChecked`, `applyChecked`, las comprobaciones y los dos errores esperados. No demuestra las cuatro leyes. Las pruebas comprueban muestras y muestran que la política de errores es determinista. Una función genérica todavía puede inspeccionar valores en tiempo de ejecución y romper la uniformidad, como mostró la lección 24.2. El JavaScript emitido contiene funciones, objetos y arreglos, no los parámetros de tipo ni las leyes."
+        },
+        {
+          "en": "An applicative combines independent computations. With `applyChecked` alone, the next function cannot be chosen from the value inside an earlier `Checked`. That limit is deliberate. When a later check depends on an earlier parsed value, such as choosing a contribution limit from the plan code, you need monadic sequencing. Lesson 26 introduces monads and Kleisli composition. Lesson 25.2 applies `Checked` to independent field validation and error accumulation.",
+          "es": "Un aplicativo combina cálculos independientes. Con `applyChecked` solo, la siguiente función no se puede elegir a partir del valor dentro de un `Checked` anterior. Ese límite es deliberado. Cuando una comprobación posterior depende de un valor analizado antes, como elegir un límite de cotización a partir del código del plan, necesitas secuenciación monádica. La lección 26 introduce mónadas y composición de Kleisli. La lección 25.2 aplica `Checked` a la validación independiente de campos y a la acumulación de errores."
+        },
+        {
+          "en": "The recorded commands used TypeScript 7.0.2 and Node.js 24.22.1. The browser page has no TypeScript compiler (OI-035). The member ids, units and messages are fictional and synthetic. The compiler does not check whether a real contribution is allowed; that is a business rule checked by separate code and tests.",
+          "es": "Los comandos registrados usaron TypeScript 7.0.2 y Node.js 24.22.1. La página del navegador no tiene compilador de TypeScript (OI-035). Los identificadores de afiliado, las unidades y los mensajes son ficticios y sintéticos. El compilador no comprueba si una contribución real está permitida; esa es una regla de negocio que comprueban código y pruebas separados."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/applicative.ts, add an import and compile-only checks to src/type-checks.ts, and add test/applicative.test.js. Check the types, compile, then run six tests. The pension values are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/applicative.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/applicative.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los valores de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export type Checked<A> =\n  | { readonly kind: 'valid'; readonly value: A }\n  | { readonly kind: 'invalid'; readonly errors: readonly string[] };\n\nexport const pureChecked = <A>(value: A): Checked<A> => ({ kind: 'valid', value });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/applicative.ts. Checked is either a valid value or a list of errors; pureChecked puts a value in the valid case.",
+          "es": "Guarda esto como el inicio de src/applicative.ts. Checked es un valor válido o una lista de errores; pureChecked pone un valor en el caso válido."
+        }
+      },
+      {
+        "text": "export const applyChecked = <A, B>(\n  fn: Checked<(value: A) => B>,\n  value: Checked<A>,\n): Checked<B> => {\n  if (fn.kind === 'invalid' && value.kind === 'invalid')\n    return { kind: 'invalid', errors: [...fn.errors, ...value.errors] };\n  if (fn.kind === 'invalid') return fn;\n  if (value.kind === 'invalid') return value;\n  return { kind: 'valid', value: fn.value(value.value) };\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append applyChecked. It applies a checked function to a checked value and combines two error lists in order.",
+          "es": "Agrega applyChecked. Aplica una función comprobada a un valor comprobado y combina dos listas de errores en orden."
+        }
+      },
+      {
+        "text": "\nexport const mapChecked = <A, B>(\n  value: Checked<A>,\n  f: (item: A) => B,\n): Checked<B> => applyChecked(pureChecked(f), value);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append mapChecked. Mapping is applyChecked with the function wrapped in pureChecked.",
+          "es": "Agrega mapChecked. Mapear es applyChecked con la función envuelta en pureChecked."
+        }
+      },
+      {
+        "text": "\nexport const liftChecked2 = <A, B, C>(\n  fn: (left: A, right: B) => C,\n  left: Checked<A>,\n  right: Checked<B>,\n): Checked<C> =>\n  applyChecked(\n    applyChecked(pureChecked((a: A) => (b: B) => fn(a, b)), left),\n    right,\n  );\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append liftChecked2. It combines two independent checked values and keeps left errors before right errors.",
+          "es": "Agrega liftChecked2. Combina dos valores comprobados independientes y conserva los errores de la izquierda antes que los de la derecha."
+        }
+      },
+      {
+        "text": "import {\n  applyChecked,\n  liftChecked2,\n  mapChecked,\n  pureChecked,\n  type Checked,\n} from './applicative.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst applicativePure = pureChecked(21);\nconst applicativeApplied: Checked<number> = applyChecked(\n  pureChecked((units: number) => units * 2),\n  applicativePure,\n);\nconst applicativeMapped = mapChecked(applicativeApplied, (units) => `#${units}`);\nconst applicativeLifted = liftChecked2(\n  (left: number, right: number) => left + right,\n  pureChecked(20),\n  pureChecked(22),\n);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid checked values: pure, apply, map and liftChecked2.",
+          "es": "Agrega valores comprobados válidos: pure, apply, map y liftChecked2."
+        }
+      },
+      {
+        "text": "\nconst applicativeErrors: Checked<number> = applyChecked(\n  { kind: 'invalid', errors: ['function: missing'] },\n  { kind: 'invalid', errors: ['value: missing'] },\n);\nconst applicativeMappedErrors = mapChecked(applicativeErrors, (units: number) => units + 1);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append an invalid function and an invalid value. The result keeps both errors in order, and mapping keeps them.",
+          "es": "Agrega una función inválida y un valor inválido. El resultado conserva ambos errores en orden, y mapear los conserva."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error pureChecked keeps the value type.\nconst applicativeBadPure: Checked<number> = pureChecked('P-0001');\n\n// @ts-expect-error applyChecked needs a matching input type.\nconst applicativeBadApply: Checked<number> = applyChecked(pureChecked((memberId: string) => memberId.length), pureChecked(42));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a string is not Checked<number>, and a number cannot be passed to a function that expects a string.",
+          "es": "Agrega dos errores esperados: un texto no es Checked<number>, y un número no se puede pasar a una función que espera texto."
+        }
+      },
+      {
+        "text": "\nexport const applicativeChecks = [\n  applicativePure,\n  applicativeApplied,\n  applicativeMapped,\n  applicativeLifted,\n  applicativeErrors,\n  applicativeMappedErrors,\n  applicativeBadPure,\n  applicativeBadApply,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  applyChecked,\n  liftChecked2,\n  mapChecked,\n  pureChecked,\n} from '../dist/applicative.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/applicative.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/applicative.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('pureChecked wraps a value', () => {\n  assert.deepEqual(pureChecked('P-0001'), { kind: 'valid', value: 'P-0001' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks pureChecked.",
+          "es": "Agrega la prueba 1. Comprueba pureChecked."
+        }
+      },
+      {
+        "text": "\ntest('applyChecked applies a valid function to a valid value', () => {\n  const result = applyChecked(pureChecked((units) => units * 2), pureChecked(21));\n  assert.deepEqual(result, { kind: 'valid', value: 42 });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks the valid path of applyChecked.",
+          "es": "Agrega la prueba 2. Comprueba el camino válido de applyChecked."
+        }
+      },
+      {
+        "text": "\ntest('applyChecked keeps the function error', () => {\n  const result = applyChecked({ kind: 'invalid', errors: ['function: missing'] }, pureChecked(1));\n  assert.deepEqual(result, { kind: 'invalid', errors: ['function: missing'] });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks an invalid function context.",
+          "es": "Agrega la prueba 3. Comprueba un contexto de función inválido."
+        }
+      },
+      {
+        "text": "\ntest('applyChecked keeps the value error', () => {\n  const result = applyChecked(pureChecked((units) => units), { kind: 'invalid', errors: ['value: missing'] });\n  assert.deepEqual(result, { kind: 'invalid', errors: ['value: missing'] });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks an invalid value context.",
+          "es": "Agrega la prueba 4. Comprueba un contexto de valor inválido."
+        }
+      },
+      {
+        "text": "\ntest('applyChecked concatenates both error lists in order', () => {\n  const fn = { kind: 'invalid', errors: ['function: missing'] };\n  const value = { kind: 'invalid', errors: ['value: missing', 'units: missing'] };\n  assert.deepEqual(applyChecked(fn, value), { kind: 'invalid', errors: ['function: missing', 'value: missing', 'units: missing'] });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks that both error lists survive in order.",
+          "es": "Agrega la prueba 5. Comprueba que ambas listas de errores se conservan en orden."
+        }
+      },
+      {
+        "text": "\ntest('mapChecked and liftChecked2 preserve valid values', () => {\n  assert.deepEqual(mapChecked(pureChecked(3), (n) => n + 1), { kind: 'valid', value: 4 });\n  assert.deepEqual(liftChecked2((a, b) => a + b, pureChecked(2), pureChecked(5)), { kind: 'valid', value: 7 });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks the two derived helpers on valid values.",
+          "es": "Agrega la prueba 6. Comprueba los dos ayudantes derivados con valores válidos."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba el proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/applicative.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/applicative.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/applicative.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The four code steps at the start make src/applicative.ts. The import step and the four check steps extend src/type-checks.ts. The import step and the six test steps make test/applicative.test.js. The applicative names avoid a clash with earlier lessons.",
+        "es": "Los cuatro pasos de código del inicio forman src/applicative.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/applicative.test.js. Los nombres applicative evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2322 for assigning Checked<string> to Checked<number>, and TS2345 for passing a checked number as the value for a function that expects a string. tsc fails if either error disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 al asignar Checked<string> a Checked<number>, y TS2345 al pasar un número comprobado como valor para una función que espera texto. tsc falla si cualquiera de los errores desaparece."
+      },
+      {
+        "en": "The test imports dist/applicative.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples and error order, not a proof of the four laws.",
+        "es": "La prueba importa dist/applicative.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras y el orden de errores, no una prueba de las cuatro leyes."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the two marked lines give TS2322 once and TS2345 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las dos líneas marcadas dan TS2322 una vez y TS2345 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, units and messages are fictional. Checked, pureChecked, applyChecked, mapChecked and liftChecked2 are course values and functions; the tests check runtime results, not a proof of the applicative laws.",
+        "es": "Los identificadores de afiliado, las unidades y los mensajes son ficticios. Checked, pureChecked, applyChecked, mapChecked y liftChecked2 son valores y funciones del curso; las pruebas comprueban resultados en tiempo de ejecución, no una prueba de las leyes aplicativas."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M25.L1.P1",
+      "question": {
+        "en": "What are the types of `pureChecked` and `applyChecked`? What does each operation do?",
+        "es": "¿Cuáles son los tipos de `pureChecked` y `applyChecked`? ¿Qué hace cada operación?"
+      },
+      "answer": {
+        "en": "`pureChecked: <A>(value: A) => Checked<A>` puts a plain value into the valid case. `applyChecked: <A, B>(fn: Checked<(value: A) => B>, value: Checked<A>) => Checked<B>` applies a checked function to a checked value. If both are valid it applies the function; if either is invalid it returns the error list, combining both lists in order when both are invalid.",
+        "es": "`pureChecked: <A>(value: A) => Checked<A>` pone un valor simple en el caso válido. `applyChecked: <A, B>(fn: Checked<(value: A) => B>, value: Checked<A>) => Checked<B>` aplica una función comprobada a un valor comprobado. Si ambos son válidos, aplica la función; si alguno es inválido, devuelve la lista de errores, combinando ambas listas en orden cuando ambos son inválidos."
+      }
+    },
+    {
+      "id": "M25.L1.P2",
+      "question": {
+        "en": "Give a checked function and a checked value that are both invalid. What does `applyChecked` return? Why can `mapChecked` not combine two checked values?",
+        "es": "Da una función comprobada y un valor comprobado que sean ambos inválidos. ¿Qué devuelve `applyChecked`? ¿Por qué `mapChecked` no puede combinar dos valores comprobados?"
+      },
+      "answer": {
+        "en": "For example `fn = { kind: 'invalid', errors: ['function: missing'] }` and `value = { kind: 'invalid', errors: ['value: missing'] }`. `applyChecked(fn, value)` returns `{ kind: 'invalid', errors: ['function: missing', 'value: missing'] }`. `mapChecked` has only one checked input, so it maps a function over that one context; it has no second context to combine.",
+        "es": "Por ejemplo, `fn = { kind: 'invalid', errors: ['function: missing'] }` y `value = { kind: 'invalid', errors: ['value: missing'] }`. `applyChecked(fn, value)` devuelve `{ kind: 'invalid', errors: ['function: missing', 'value: missing'] }`. `mapChecked` tiene una sola entrada comprobada, así que mapea una función sobre ese único contexto; no tiene un segundo contexto que combinar."
+      }
+    },
+    {
+      "id": "M25.L1.P3",
+      "question": {
+        "en": "State the four applicative laws and explain why an applicative can combine independent computations but cannot choose the second computation from the first result.",
+        "es": "Enuncia las cuatro leyes aplicativas y explica por qué un aplicativo puede combinar cálculos independientes pero no puede elegir el segundo cálculo a partir del primer resultado."
+      },
+      "answer": {
+        "en": "The laws are identity (`pure(id) <*> v = v`), composition (`pure(compose) <*> u <*> v <*> w = u <*> (v <*> w)`), homomorphism (`pure(f) <*> pure(x) = pure(f(x))`) and interchange (`u <*> pure(y) = pure(applyTo(y)) <*> u`). `pure` and `apply` carry functions and values in a context, but `apply` receives no way to inspect a prior result before choosing the next function. That dependent choice needs a bind or chain operation, which is the monad step in lesson 26.",
+        "es": "Las leyes son identidad (`pure(id) <*> v = v`), composición (`pure(compose) <*> u <*> v <*> w = u <*> (v <*> w)`), homomorfismo (`pure(f) <*> pure(x) = pure(f(x))`) e intercambio (`u <*> pure(y) = pure(applyTo(y)) <*> u`). `pure` y `apply` llevan funciones y valores en un contexto, pero `apply` no recibe una forma de inspeccionar un resultado anterior antes de elegir la función siguiente. Esa elección dependiente necesita una operación bind o chain, que es el paso de mónada de la lección 26."
+      }
+    }
+  ]
+}

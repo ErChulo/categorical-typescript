@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 5,
+  "id": "M30.L2",
+  "moduleId": "M30",
+  "title": {
+    "en": "Yoneda, representables and profunctors",
+    "es": "Yoneda, representables y profuntores"
+  },
+  "concepts": [
+    "C-YONEDA-PROFUNCTORS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension box whose values can be viewed as a polymorphic function"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M30; prerequisites.lessons: M30.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and 1 state the Yoneda lemma, representable functors and profunctors; sections.2 defines YonedaBox, toYoneda and fromYoneda"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain the hom-functor, alpha, F a, dimap, lmap, rmap, toYoneda and fromYoneda"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain the type syntax; example.steps explain imports, checks and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 and TS2345; practice M30.L2.P2 and P3 ask for an invalid call and the limits of the representation"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that TypeScript checks types, tests use samples, naturality and profunctor laws are not proved and values are fictional"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M30.L2.P1 to M30.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lessons 24.1 and 30.1; sections.3 adds lessons 31 and 32"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (3 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M30"
+    ],
+    "lessons": [
+      "M30.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "interfaces",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-YONEDA-M30",
+        "locator": "15 The Yoneda Lemma",
+        "supportedClaim": "The Yoneda lemma gives a one-to-one correspondence between natural transformations from the hom-functor C(a, -) to a functor F and elements of F a; the transformation is fixed by its value at the identity."
+      },
+      {
+        "sourceId": "SRC-CTFP-YONEDA-HASKELL-M30",
+        "locator": "15.1 Yoneda in Haskell",
+        "supportedClaim": "In Haskell, the polymorphic type forall x. (a -> x) -> F x is in one-to-one correspondence with F a; the two representations contain the same information."
+      },
+      {
+        "sourceId": "SRC-CTFP-PROFUNCTORS-M30",
+        "locator": "8.7 Profunctors",
+        "supportedClaim": "A profunctor is contravariant in its first argument and covariant in its second; it is a functor from C^op x D to Set with dimap, lmap and rmap operations."
+      }
+    ],
+    "adaptationDescription": "The Yoneda lemma, the Haskell Yoneda representation and profunctors are adapted from sections 15, 15.1 and 8.7 of Category Theory for Programmers. PensionBox, pensionBoxMap, YonedaBox, toYoneda, fromYoneda, profunctorDimap, profunctorLmap, profunctorRmap, the fictional member ids, rates and the six tests are written for this course. The YonedaBox encoding is a course technique, not a built-in TypeScript feature. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "State the Yoneda lemma and explain why a natural transformation from a hom-functor is fixed by one value.",
+      "es": "Enunciar el lema de Yoneda y explicar por qué una transformación natural desde un hom-functor queda fijada por un solo valor."
+    },
+    {
+      "en": "Implement toYoneda and fromYoneda for a small box, and check both round trips on samples.",
+      "es": "Implementar toYoneda y fromYoneda para una caja pequeña, y comprobar ambos viajes de ida y vuelta con muestras."
+    },
+    {
+      "en": "Define a profunctor and use dimap, lmap and rmap to map its contravariant and covariant sides.",
+      "es": "Definir un profunctor y usar dimap, lmap y rmap para mapear sus lados contravariante y covariante."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A natural transformation from one point",
+        "es": "Una transformación natural desde un solo punto"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension report stores one value in a box and later maps many different functions over it. Another part of the program waits for a handler and produces a box. The Yoneda lemma says those two views can carry the same information. Lesson 24.1 studied natural transformations as families of morphisms that commute with functors; lesson 30.1 used hom-sets to describe currying. This lesson combines both ideas.",
+          "es": "Un informe ficticio de pensión guarda un valor en una caja y después mapea muchas funciones distintas sobre ella. Otra parte del programa espera un manejador y produce una caja. El lema de Yoneda dice que esas dos vistas pueden llevar la misma información. La lección 24.1 estudió las transformaciones naturales como familias de morfismos que conmutan con los funtores; la lección 30.1 usó hom-sets para describir la currificación. Esta lección combina ambas ideas."
+        },
+        {
+          "en": "For a category `C`, an object `a` and a functor `F: C → Set`, the hom-functor `C(a, −)` maps each object `x` to the set of morphisms from `a` to `x`. The Yoneda lemma states `Nat(C(a, −), F) ≅ F a`: every natural transformation `α` from `C(a, −)` to `F` corresponds to one element of `F a`, and the correspondence is bijective. If `q = α_a(id_a)`, naturality forces `α_x(h) = F(h)(q)` for every `h: a → x`; any `q` in `F a` defines such a transformation. In Haskell the same statement is `forall x. (a -> x) -> F x ≅ F a`, and the source says the two representations contain the same information.",
+          "es": "Para una categoría `C`, un objeto `a` y un funtor `F: C → Set`, el hom-funtor `C(a, −)` envía cada objeto `x` al conjunto de morfismos de `a` a `x`. El lema de Yoneda enuncia `Nat(C(a, −), F) ≅ F a`: cada transformación natural `α` de `C(a, −)` a `F` corresponde a un elemento de `F a`, y la correspondencia es biyectiva. Si `q = α_a(id_a)`, la naturalidad obliga a `α_x(h) = F(h)(q)` para todo `h: a → x`; cualquier `q` en `F a` define una transformación así. En Haskell el mismo enunciado es `forall x. (a -> x) -> F x ≅ F a`, y la fuente dice que las dos representaciones contienen la misma información."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Representables, profunctors and dimap",
+        "es": "Representables, profuntores y dimap"
+      },
+      "paragraphs": [
+        {
+          "en": "A functor `F: C → Set` is representable when it is naturally isomorphic to a hom-functor `C(a, −)` for some object `a`. The Yoneda lemma explains how every representable functor comes from such a hom-functor. The lab uses `PensionBox<A>`, a container with tag `'box'` and one value; `pensionBoxMap` maps a function over that value and keeps the tag.",
+          "es": "Un funtor `F: C → Set` es representable cuando es naturalmente isomorfo a un hom-funtor `C(a, −)` para algún objeto `a`. El lema de Yoneda explica cómo todo funtor representable proviene de un hom-funtor así. El laboratorio usa `PensionBox<A>`, un contenedor con la etiqueta `'box'` y un valor; `pensionBoxMap` mapea una función sobre ese valor y conserva la etiqueta."
+        },
+        {
+          "en": "A profunctor is a functor `P: C^op × D → Set`: contravariant in its first argument and covariant in its second. The function arrow `A → B` is the standard example. `dimap` takes `before: c → a`, `after: b → d` and `p: P(a, b)`, and returns a value in `P(c, d)`; `lmap` changes only the contravariant side and `rmap` only the covariant side. TypeScript has no built-in higher-kinded type parameter for `P`, so the lab uses concrete functions. `YonedaBox<A>` is the generic call signature `<X>(f: (value: A) => X) => PensionBox<X>`, a course encoding rather than a TypeScript primitive.",
+          "es": "Un profunctor es un funtor `P: C^op × D → Set`: contravariante en su primer argumento y covariante en el segundo. La flecha de función `A → B` es el ejemplo estándar. `dimap` toma `before: c → a`, `after: b → d` y `p: P(a, b)`, y devuelve un valor en `P(c, d)`; `lmap` cambia solo el lado contravariante y `rmap` solo el covariante. TypeScript no tiene un parámetro de tipo superior incorporado para `P`, así que el laboratorio usa funciones concretas. `YonedaBox<A>` es la firma de llamada genérica `<X>(f: (value: A) => X) => PensionBox<X>`, una codificación del curso y no una primitiva de TypeScript."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Yoneda and profunctor checks in TypeScript",
+        "es": "Comprobaciones de Yoneda y profuntores en TypeScript"
+      },
+      "paragraphs": [
+        {
+          "en": "`toYoneda(box)` returns a polymorphic function that maps any chosen function over the box. `fromYoneda(y)` calls `y` with the identity `(value: A) => value`, which recovers the boxed value. The lab checks `toYoneda` on `P-0001` by mapping to length `6`, then checks `fromYoneda(toYoneda(box))`. It also starts with `y = (f) => ({ kind: 'box', value: f(7) })` and checks `toYoneda(fromYoneda(y))((n) => n * 2)` against `y((n) => n * 2)`.",
+          "es": "`toYoneda(box)` devuelve una función polimórfica que mapea cualquier función elegida sobre la caja. `fromYoneda(y)` llama a `y` con la identidad `(value: A) => value`, que recupera el valor en la caja. El laboratorio comprueba `toYoneda` con `P-0001` mapeando a la longitud `6`, y luego compara `fromYoneda(toYoneda(box))`. También parte de `y = (f) => ({ kind: 'box', value: f(7) })` y compara `toYoneda(fromYoneda(y))((n) => n * 2)` con `y((n) => n * 2)`."
+        },
+        {
+          "en": "For profunctors, the base function is `rate => rate * 10`. `profunctorDimap` with `before = years => years + 1` and `after = units => units * 2` maps input `4` to `after(base(before(4))) = 100`. `profunctorLmap` with the same `before` gives `50`, and `profunctorRmap` with the same `after` gives `80`. Two lines are expected to fail: assigning the mapped `PensionBox<number>` to `PensionBox<string>` gives TS2322; passing `(rate: number) => `${rate}`` as `before` to `profunctorDimap` with a numeric base gives TS2345. Both lines carry `// @ts-expect-error`.",
+          "es": "Para los profuntores, la función base es `rate => rate * 10`. `profunctorDimap` con `before = years => years + 1` y `after = units => units * 2` mapea la entrada `4` a `after(base(before(4))) = 100`. `profunctorLmap` con el mismo `before` da `50`, y `profunctorRmap` con el mismo `after` da `80`. Se espera que dos líneas fallen: asignar el `PensionBox<number>` mapeado a `PensionBox<string>` da TS2322; pasar `(rate: number) => `${rate}`` como `before` a `profunctorDimap` con una base numérica da TS2345. Ambas líneas llevan `// @ts-expect-error`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Limits and connections",
+        "es": "Límites y conexiones"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks declared types, the generic call signature and the two expected errors. It does not prove the Yoneda lemma, naturality, functor laws or profunctor laws. The six tests check finite samples. `YonedaBox` encodes a rank-2 polymorphic function; it helps explain the correspondence, but TypeScript cannot quantify over all functors `F` in the categorical statement.",
+          "es": "El compilador comprueba tipos declarados, la firma de llamada genérica y los dos errores esperados. No demuestra el lema de Yoneda, la naturalidad, las leyes de funtores ni las de profuntores. Las seis pruebas comprueban muestras finitas. `YonedaBox` codifica una función polimórfica de rango 2; ayuda a explicar la correspondencia, pero TypeScript no puede cuantificar sobre todos los funtores `F` del enunciado categórico."
+        },
+        {
+          "en": "The source notes that one representation may be easier to compose or more efficient in some applications. That is not a general speed guarantee, and this lesson makes no performance claim. Lesson 31 uses related optics; lesson 32 stacks effects with monad transformers. The recorded commands used TypeScript 7.0.2 and Node.js 24.22.1; the browser page has no TypeScript compiler (OI-035); member ids, rates and years are fictional.",
+          "es": "La fuente señala que una representación puede ser más fácil de componer o más eficiente en algunas aplicaciones. Eso no es una garantía general de velocidad, y esta lección no hace ninguna afirmación de rendimiento. La lección 31 usa ópticas relacionadas; la lección 32 apila efectos con transformadores de mónadas. Los comandos registrados usaron TypeScript 7.0.2 y Node.js 24.22.1; la página del navegador no tiene compilador de TypeScript (OI-035); los identificadores de afiliado, las tasas y los años son ficticios."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 30.1. Add src/yoneda.ts, add an import and compile-only checks to src/type-checks.ts, and add test/yoneda.test.js. Check the types, compile, then run 12 tests: 6 earlier and 6 new. The member ids and rates are fictional.",
+      "es": "Abre pension-lab de la lección 30.1. Agrega src/yoneda.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/yoneda.test.js. Comprueba los tipos, compila y ejecuta 12 pruebas: 6 anteriores y 6 nuevas. Los identificadores de afiliado y las tasas son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 30.1.",
+          "es": "Entra en el proyecto de la lección 30.1."
+        }
+      },
+      {
+        "text": "export interface PensionBox<A> {\n  readonly kind: 'box';\n  readonly value: A;\n}\n\nexport const pensionBoxMap = <A, B>(\n  box: PensionBox<A>,\n  f: (value: A) => B,\n): PensionBox<B> => ({ kind: 'box', value: f(box.value) });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/yoneda.ts. PensionBox is a small container; pensionBoxMap maps a function over its value.",
+          "es": "Guarda esto como el inicio de src/yoneda.ts. PensionBox es un contenedor pequeño; pensionBoxMap mapea una función sobre su valor."
+        }
+      },
+      {
+        "text": "\nexport type YonedaBox<A> = <X>(f: (value: A) => X) => PensionBox<X>;\n\nexport const toYoneda = <A>(box: PensionBox<A>): YonedaBox<A> =>\n  (f) => pensionBoxMap(box, f);\n\nexport const fromYoneda = <A>(yoneda: YonedaBox<A>): PensionBox<A> =>\n  yoneda((value: A) => value);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append YonedaBox, toYoneda and fromYoneda. A polymorphic function over the box is determined by one boxed value.",
+          "es": "Agrega YonedaBox, toYoneda y fromYoneda. Una función polimórfica sobre la caja está determinada por un valor en la caja."
+        }
+      },
+      {
+        "text": "\nexport const profunctorDimap = <A, B, C, D>(\n  before: (c: C) => A,\n  after: (b: B) => D,\n  fn: (a: A) => B,\n): ((c: C) => D) => (c) => after(fn(before(c)));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append profunctorDimap. It maps a function on both sides: before is contravariant and after is covariant.",
+          "es": "Agrega profunctorDimap. Mapea una función en ambos lados: before es contravariante y after es covariante."
+        }
+      },
+      {
+        "text": "\nexport const profunctorLmap = <A, B, C>(\n  before: (c: C) => A,\n  fn: (a: A) => B,\n): ((c: C) => B) => (c) => fn(before(c));\n\nexport const profunctorRmap = <A, B, D>(\n  after: (b: B) => D,\n  fn: (a: A) => B,\n): ((a: A) => D) => (a) => after(fn(a));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append profunctorLmap and profunctorRmap. Each changes only one side of the function.",
+          "es": "Agrega profunctorLmap y profunctorRmap. Cada una cambia solo un lado de la función."
+        }
+      },
+      {
+        "text": "import {\n  fromYoneda,\n  pensionBoxMap,\n  profunctorDimap,\n  profunctorLmap,\n  profunctorRmap,\n  toYoneda,\n  type PensionBox,\n  type YonedaBox,\n} from './yoneda.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst yonedaSource: PensionBox<string> = { kind: 'box', value: 'P-0001' };\nconst yonedaMapped = toYoneda(yonedaSource)((memberId: string) => memberId.length);\nconst yonedaRound = fromYoneda(toYoneda(yonedaSource));\nconst yonedaPolymorphic: YonedaBox<number> = (f) => ({ kind: 'box', value: f(7) });\nconst yonedaPolymorphicRound = toYoneda(fromYoneda(yonedaPolymorphic))((n: number) => n * 2);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid Yoneda values: map, round trip and a polymorphic box sample.",
+          "es": "Agrega valores válidos de Yoneda: mapeo, viaje de ida y vuelta y una muestra de caja polimórfica."
+        }
+      },
+      {
+        "text": "\nconst profunctorBase = (rate: number): number => rate * 10;\nconst profunctorBoth = profunctorDimap((years: number) => years + 1, (units: number) => units * 2, profunctorBase);\nconst profunctorLeft = profunctorLmap((years: number) => years + 1, profunctorBase);\nconst profunctorRight = profunctorRmap((units: number) => units * 2, profunctorBase);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid profunctor values: dimap on both sides, lmap on the input and rmap on the output.",
+          "es": "Agrega valores válidos de profunctor: dimap en ambos lados, lmap en la entrada y rmap en la salida."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error the mapped output is a number, not text.\nconst yonedaWrong: PensionBox<string> = yonedaMapped;\n\n// @ts-expect-error the first function must return the function input type.\nconst profunctorWrong = profunctorDimap((rate: number) => `${rate}`, (units: number) => units, profunctorBase);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a box type mismatch and a contravariant input mismatch.",
+          "es": "Agrega dos errores esperados: un tipo de caja incorrecto y un desajuste en la entrada contravariante."
+        }
+      },
+      {
+        "text": "\nexport const yonedaProfunctorChecks = [\n  yonedaSource,\n  yonedaMapped,\n  yonedaRound,\n  yonedaPolymorphic,\n  yonedaPolymorphicRound,\n  profunctorBase,\n  profunctorBoth,\n  profunctorLeft,\n  profunctorRight,\n  yonedaWrong,\n  profunctorWrong,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  fromYoneda,\n  pensionBoxMap,\n  profunctorDimap,\n  profunctorLmap,\n  profunctorRmap,\n  toYoneda,\n} from '../dist/yoneda.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/yoneda.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/yoneda.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('toYoneda maps a function over the box', () => {\n  const box = { kind: 'box', value: 'P-0001' };\n  assert.deepEqual(toYoneda(box)((id) => id.length), { kind: 'box', value: 6 });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks the Yoneda representation mapping a function.",
+          "es": "Agrega la prueba 1. Comprueba la representación de Yoneda mapeando una función."
+        }
+      },
+      {
+        "text": "\ntest('fromYoneda and toYoneda round trip', () => {\n  const box = { kind: 'box', value: 42 };\n  assert.deepEqual(fromYoneda(toYoneda(box)), box);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks one round trip through Yoneda.",
+          "es": "Agrega la prueba 2. Comprueba un viaje de ida y vuelta por Yoneda."
+        }
+      },
+      {
+        "text": "\ntest('a polymorphic box agrees with its Yoneda form', () => {\n  const y = (f) => ({ kind: 'box', value: f(7) });\n  assert.deepEqual(toYoneda(fromYoneda(y))((n) => n * 2), y((n) => n * 2));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks the other round trip on a sample polymorphic function.",
+          "es": "Agrega la prueba 3. Comprueba el otro viaje de ida y vuelta con una función polimórfica de muestra."
+        }
+      },
+      {
+        "text": "\ntest('pensionBoxMap preserves the box tag', () => {\n  assert.deepEqual(pensionBoxMap({ kind: 'box', value: 3 }, (n) => n + 1), { kind: 'box', value: 4 });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks the small functor used by YonedaBox.",
+          "es": "Agrega la prueba 4. Comprueba el funtor pequeño que usa YonedaBox."
+        }
+      },
+      {
+        "text": "\ntest('profunctorDimap maps both sides', () => {\n  const base = (rate) => rate * 10;\n  const mapped = profunctorDimap((years) => years + 1, (units) => units * 2, base);\n  assert.equal(mapped(4), 100);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks before and after composition in dimap.",
+          "es": "Agrega la prueba 5. Comprueba la composición antes y después en dimap."
+        }
+      },
+      {
+        "text": "\ntest('profunctorLmap and profunctorRmap change one side', () => {\n  const base = (rate) => rate * 10;\n  assert.equal(profunctorLmap((years) => years + 1, base)(4), 50);\n  assert.equal(profunctorRmap((units) => units * 2, base)(4), 80);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks the two one-sided profunctor maps.",
+          "es": "Agrega la prueba 6. Comprueba los dos mapeos de profunctor de un solo lado."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba el proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/yoneda.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/yoneda.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/adjunctions.test.js test/yoneda.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: 6 earlier and 6 new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: 6 anteriores y 6 nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The four code steps at the start make src/yoneda.ts. The import step and the four check steps extend src/type-checks.ts. The import step and the six test steps make test/yoneda.test.js. The yoneda names avoid a clash with earlier lessons.",
+        "es": "Los cuatro pasos de código del inicio forman src/yoneda.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/yoneda.test.js. Los nombres yoneda evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2322 for assigning PensionBox<number> to PensionBox<string>, and TS2345 for a before function that returns a string where a number is expected. tsc fails if either error disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 al asignar PensionBox<number> a PensionBox<string>, y TS2345 por una función before que devuelve texto donde se espera un número. tsc falla si cualquiera de los errores desaparece."
+      },
+      {
+        "en": "The test imports dist/yoneda.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not the Yoneda lemma or profunctor laws for every type.",
+        "es": "La prueba importa dist/yoneda.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no el lema de Yoneda ni las leyes de profuntores para todo tipo."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the two marked lines give TS2322 once and TS2345 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las dos líneas marcadas dan TS2322 una vez y TS2345 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, rates and years are fictional. YonedaBox is a course encoding of the Yoneda form in TypeScript, not a built-in higher-kinded type; the tests check runtime samples.",
+        "es": "Los identificadores de afiliado, las tasas y los años son ficticios. YonedaBox es una codificación del curso de la forma de Yoneda en TypeScript, no un tipo superior incorporado; las pruebas comprueban muestras en tiempo de ejecución."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M30.L2.P1",
+      "question": {
+        "en": "State the Yoneda lemma and explain how a natural transformation `α` is determined by `α_a(id_a)`.",
+        "es": "Enuncia el lema de Yoneda y explica cómo una transformación natural `α` queda determinada por `α_a(id_a)`."
+      },
+      "answer": {
+        "en": "For `F: C → Set` and object `a`, `Nat(C(a, −), F) ≅ F a`. Let `q = α_a(id_a)` in `F a`. For any `h: a → x`, naturality gives `α_x(h) = F(h)(q)`, so `q` fixes every component. Any `q` in `F a` defines such a natural transformation by the same formula.",
+        "es": "Para `F: C → Set` y un objeto `a`, `Nat(C(a, −), F) ≅ F a`. Sea `q = α_a(id_a)` en `F a`. Para cualquier `h: a → x`, la naturalidad da `α_x(h) = F(h)(q)`, así que `q` fija cada componente. Cualquier `q` en `F a` define una transformación natural así mediante la misma fórmula."
+      }
+    },
+    {
+      "id": "M30.L2.P2",
+      "question": {
+        "en": "What does contravariant in the first argument and covariant in the second mean for a profunctor? Give one call to `profunctorDimap` that fails type checking.",
+        "es": "¿Qué significa contravariante en el primer argumento y covariante en el segundo para un profunctor? Da una llamada a `profunctorDimap` que falle la comprobación de tipos."
+      },
+      "answer": {
+        "en": "In `P: C^op × D → Set`, a map `c → a` precomposes on the first side and a map `b → d` postcomposes on the second side. `profunctorDimap((rate: number) => `${rate}`, (units: number) => units, (rate: number) => rate * 10)` fails with TS2345 because the first function returns a string where the base function expects a number.",
+        "es": "En `P: C^op × D → Set`, una función `c → a` se antepone en el primer lado y una función `b → d` se pospone en el segundo. `profunctorDimap((rate: number) => `${rate}`, (units: number) => units, (rate: number) => rate * 10)` falla con TS2345 porque la primera función devuelve texto donde la función base espera un número."
+      }
+    },
+    {
+      "id": "M30.L2.P3",
+      "question": {
+        "en": "Explain how `YonedaBox<A>` and `PensionBox<A>` are equivalent, and state what the six tests do and do not prove.",
+        "es": "Explica cómo `YonedaBox<A>` y `PensionBox<A>` son equivalentes, y enuncia qué prueban y qué no prueban las seis pruebas."
+      },
+      "answer": {
+        "en": "`toYoneda(box)` builds `<X>(f: (value: A) => X) => pensionBoxMap(box, f)`, while `fromYoneda(y)` calls `y` with the identity and obtains `PensionBox<A>`. The tests check both round trips on finite samples and check that dimap, lmap and rmap produce the expected numbers. They do not prove Yoneda naturality, functor laws or profunctor laws for all types and functions; those are mathematical statements.",
+        "es": "`toYoneda(box)` construye `<X>(f: (value: A) => X) => pensionBoxMap(box, f)`, mientras que `fromYoneda(y)` llama a `y` con la identidad y obtiene `PensionBox<A>`. Las pruebas comprueban ambos viajes de ida y vuelta con muestras finitas y que dimap, lmap y rmap producen los números esperados. No demuestran la naturalidad de Yoneda, las leyes de funtores ni las de profuntores para todos los tipos y funciones; esos son enunciados matemáticos."
+      }
+    }
+  ]
+}

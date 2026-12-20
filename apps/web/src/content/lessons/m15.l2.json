@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 5,
+  "id": "M15.L2",
+  "moduleId": "M15",
+  "title": {
+    "en": "Inference, contextual typing and narrowing",
+    "es": "Inferencia, tipado contextual y estrechamiento"
+  },
+  "concepts": [
+    "C-INFERENCE-NARROWING"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents two fictional rate plans; sections.2 presents payment records whose types narrow by tag"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M14; prerequisites.lessons: M15.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 defines inference and best common type; sections.1 defines contextual typing; sections.2 defines control-flow narrowing"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3 explain widening, as const, satisfies, contextual parameters, union tags, typeof, in, never and type predicates"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain the syntax; example.steps explain the imports, the directives and the map callback"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 twice and TS2345 once; practice M15.L2.P2 and P3 ask for counterexamples"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that inference and narrowing are static, that assertions and any bypass checks, and that a type predicate proves only its runtime test"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M15.L2.P1 to M15.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 13 passing tests, 7 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects M11.L1; sections.2 connects M09.L2 and M11.L2; sections.3 adds M16"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (four records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M14"
+    ],
+    "lessons": [
+      "M15.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "literal-types",
+      "union-types",
+      "discriminated-unions",
+      "satisfies"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-INFERENCE",
+        "locator": "Type Inference",
+        "supportedClaim": "TypeScript infers types from initializers, best common types in arrays and contextual typing from the expected type of an expression."
+      },
+      {
+        "sourceId": "SRC-TS-NARROWING",
+        "locator": "Narrowing",
+        "supportedClaim": "TypeScript follows execution paths to narrow a value to a more specific type, using checks such as typeof, in, instanceof, discriminated union tags and type predicates."
+      },
+      {
+        "sourceId": "SRC-TS-LITERAL-TYPES",
+        "locator": "Literal Types",
+        "supportedClaim": "Literal types let a value have a specific string or number type; literal types combine into unions, and `as const` keeps literal types instead of widening them to string or number."
+      },
+      {
+        "sourceId": "SRC-TS-SATISFIES",
+        "locator": "The satisfies Operator",
+        "supportedClaim": "`satisfies` checks that an expression matches a type while keeping the most specific inferred type, including its literal keys and values."
+      }
+    ],
+    "adaptationDescription": "Variable inference, best common type and contextual typing are adapted from the TypeScript handbook page Type Inference. Control-flow narrowing, the typeof and in checks and the type predicate form are adapted from the Narrowing page. Literal unions and as const are adapted from the Literal Types section of Everyday Types. The satisfies check is adapted from the TypeScript 4.9 release notes. The Plan literal names, the fictional rate table, quote, labels, Payment, PaymentInput, assertNever, paymentTotal, isPayment, summarizeYears and the seven tests are written for this course and are fictional. paymentTotal uses 12 months for an annual amount; these are fictional rule constants, not pension law. The lesson separates static inference and narrowing from runtime validation. The compiler checks declared types; it does not validate input data at run time, and assertions or any bypass checks. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Read inferred types from initializers, arrays and `as const`, and use `satisfies` to check a value without widening its literal keys.",
+      "es": "Leer tipos inferidos de inicializadores, arreglos y `as const`, y usar `satisfies` para comprobar un valor sin ensanchar sus claves literales."
+    },
+    {
+      "en": "Explain contextual typing for callback parameters and when an explicit annotation is needed.",
+      "es": "Explicar el tipado contextual de parámetros de funciones de retorno y cuándo hace falta una anotación explícita."
+    },
+    {
+      "en": "Narrow a tagged union with `switch` and a type predicate, and state what narrowing does not prove.",
+      "es": "Estrechar una unión etiquetada con `switch` y un predicado de tipo, y enunciar qué no demuestra el estrechamiento."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Inference fills the gaps",
+        "es": "La inferencia llena los huecos"
+      },
+      "paragraphs": [
+        {
+          "en": "TypeScript often finds the type without an annotation. `let years = 12` gives `years` the type `number`, and `const plan = 'basic'` keeps the literal type `'basic'`. A function return type is inferred from its returned expressions. When several expressions form an array, the compiler picks a best common type: `[0, 1, null]` becomes `(number | null)[]` under `strictNullChecks`. Inference saves typing; it does not remove checking.",
+          "es": "TypeScript suele encontrar el tipo sin una anotación. `let years = 12` da a `years` el tipo `number`, y `const plan = 'basic'` conserva el tipo literal `'basic'`. El tipo de retorno de una función se infiere de sus expresiones de retorno. Cuando varias expresiones forman un arreglo, el compilador elige un mejor tipo común: `[0, 1, null]` se convierte en `(number | null)[]` con `strictNullChecks`. La inferencia ahorra escritura; no elimina la comprobación."
+        },
+        {
+          "en": "Literal types widen in mutable positions. In `const planNames = ['basic', 'plus']` the array would infer `string[]`. Adding `as const` keeps the tuple of literal types, so each element keeps its literal type. `Plan` lists those same two literal types, repeating the literal tags from lesson 11.1. `rates` uses `as const satisfies Record<Plan, number>`: `satisfies` checks that both plans have number rates, while `as const` keeps the keys and the literal number types.",
+          "es": "Los tipos literales se ensanchan en posiciones mutables. En `const planNames = ['basic', 'plus']` el arreglo inferiría `string[]`. Añadir `as const` conserva la tupla de tipos literales, así que cada elemento conserva su tipo literal. `Plan` enumera esos mismos dos tipos literales, repitiendo las etiquetas literales de la lección 11.1. `rates` usa `as const satisfies Record<Plan, number>`: `satisfies` comprueba que ambos planes tienen tasas numéricas, mientras que `as const` conserva las claves y los tipos literales de número."
+        },
+        {
+          "en": "Inference works from evidence in the program. If an initializer is widened to a broad type, a later check can be weaker than expected. The `quote` function takes an explicit `Plan` parameter, so the fictional call `quote('standard', 2000)` fails; the caller cannot pass an unknown plan just because the rate table is an object. The two rates, 5 percent for `basic` and 8 percent for `plus`, are fictional and labelled.",
+          "es": "La inferencia trabaja con evidencia del programa. Si un inicializador se ensancha a un tipo amplio, una comprobación posterior puede ser más débil de lo esperado. La función `quote` toma un parámetro `Plan` explícito, así que la llamada ficticia `quote('standard', 2000)` falla; quien llama no puede pasar un plan desconocido solo porque la tabla de tasas es un objeto. Las dos tasas, 5 por ciento para `basic` y 8 por ciento para `plus`, son ficticias y están etiquetadas."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Contextual typing",
+        "es": "Tipado contextual"
+      },
+      "paragraphs": [
+        {
+          "en": "Contextual typing works in the other direction: the expected type of an expression gives a type to the parts inside it. In `plans.map((plan) => plan.toUpperCase())`, the array is `readonly Plan[]`, so the callback parameter `plan` is inferred as `Plan` without an annotation. The return type of the callback is `string`, and the result is `string[]`. The compiler reads the method signature and uses it as context.",
+          "es": "El tipado contextual funciona en la otra dirección: el tipo esperado de una expresión da un tipo a las partes que contiene. En `plans.map((plan) => plan.toUpperCase())`, el arreglo es `readonly Plan[]`, así que el parámetro `plan` de la función de retorno se infiere como `Plan` sin anotación. El tipo de retorno de la función es `string`, y el resultado es `string[]`. El compilador lee la firma del método y la usa como contexto."
+        },
+        {
+          "en": "Without a context, an arrow function parameter has no type to infer. Under `strict` and `noImplicitAny`, the compiler reports an implicit `any` and asks for an annotation or a typed parameter. Contextual typing also applies to arguments of typed functions, object literal properties and return values of typed callbacks. An explicit annotation on the parameter overrides the context, as the TypeScript handbook notes; it does not change the value at run time.",
+          "es": "Sin contexto, un parámetro de función flecha no tiene tipo que inferir. Con `strict` y `noImplicitAny`, el compilador informa un `any` implícito y pide una anotación o un parámetro tipado. El tipado contextual también se aplica a argumentos de funciones tipadas, propiedades de literales de objeto y valores de retorno de funciones de retorno tipadas. Una anotación explícita en el parámetro sustituye al contexto, como señala el manual de TypeScript; no cambia el valor en tiempo de ejecución."
+        },
+        {
+          "en": "`labels` uses contextual typing on purpose. Its parameter is `readonly Plan[]`, so the callback receives `Plan`. The test calls `labels(['plus', 'basic'])` and gets `['PLUS', 'BASIC']`. Narrowing inside the callback, for example with `if (plan === 'plus')`, restricts the type in that branch.",
+          "es": "`labels` usa el tipado contextual a propósito. Su parámetro es `readonly Plan[]`, así que la función de retorno recibe `Plan`. La prueba llama a `labels(['plus', 'basic'])` y obtiene `['PLUS', 'BASIC']`. Estrechar dentro de la función, por ejemplo con `if (plan === 'plus')`, restringe el tipo en esa rama."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Narrowing by control flow",
+        "es": "Estrechamiento por flujo de control"
+      },
+      "paragraphs": [
+        {
+          "en": "A union type gives a value several possible shapes. `Payment` has a `monthly` alternative with `amount` and an `annual` alternative with `amount` and `bonus`. Both carry the literal tag `kind`. In `switch (payment.kind)`, the `monthly` case narrows `payment` to the monthly member and the `annual` case narrows it to the annual member. The `default` branch is reachable only if a new alternative is added, and there `payment` has type `never`. Passing it to `assertNever` makes the compiler report a missing case when the union grows.",
+          "es": "Un tipo de unión da a un valor varias formas posibles. `Payment` tiene una alternativa `monthly` con `amount` y una alternativa `annual` con `amount` y `bonus`. Ambas llevan la etiqueta literal `kind`. En `switch (payment.kind)`, el caso `monthly` estrecha `payment` al miembro mensual y el caso `annual` lo estrecha al miembro anual. La rama `default` solo es alcanzable si se añade una alternativa nueva, y allí `payment` tiene tipo `never`. Pasarlo a `assertNever` hace que el compilador informe un caso faltante cuando la unión crece."
+        },
+        {
+          "en": "Control-flow narrowing covers several checks. `typeof` narrows primitives, `in` checks a property, `instanceof` checks a class, truthiness removes `null` and `undefined`, and equality with a literal tag splits a discriminated union. These checks repeat the operators from lesson 9.2 and the discriminated unions from lesson 11.2. Narrowing applies to the control-flow path: after an `if` returns early, the following statement sees the remaining type.",
+          "es": "El estrechamiento por flujo de control cubre varias comprobaciones. `typeof` estrecha primitivos, `in` comprueba una propiedad, `instanceof` comprueba una clase, la veracidad elimina `null` y `undefined`, y la igualdad con una etiqueta literal divide una unión discriminada. Estas comprobaciones repiten los operadores de la lección 9.2 y las uniones discriminadas de la lección 11.2. El estrechamiento se aplica a la ruta de flujo de control: después de un `if` que retorna pronto, la siguiente instrucción ve el tipo restante."
+        },
+        {
+          "en": "`isPayment(value: PaymentInput): value is Payment` is a user-defined type predicate. `PaymentInput` is `Payment`, a loose object with a string `kind` and optional `amount` and `bonus`, or `null`. The function checks `null`, uses the `in` operator for `amount` and `bonus`, and checks `typeof` before it accepts a value. It returns `true` only for an object with a number `amount` and either the `monthly` tag or the `annual` tag with a number `bonus`. When the predicate returns `true`, the compiler narrows the argument to `Payment`. The predicate proves its runtime test and nothing more: it does not check that `amount` is positive, that `bonus` is a whole number or that the pension rule is correct.",
+          "es": "`isPayment(value: PaymentInput): value is Payment` es un predicado de tipo definido por el usuario. `PaymentInput` es `Payment`, un objeto flexible con `kind` de tipo `string` y `amount` y `bonus` opcionales, o `null`. La función comprueba `null`, usa el operador `in` para `amount` y `bonus`, y comprueba `typeof` antes de aceptar un valor. Devuelve `true` solo para un objeto con `amount` numérico y la etiqueta `monthly` o la etiqueta `annual` con un `bonus` numérico. Cuando el predicado devuelve `true`, el compilador estrecha el argumento a `Payment`. El predicado demuestra su prueba en tiempo de ejecución y nada más: no comprueba que `amount` sea positivo, que `bonus` sea un entero ni que la regla de pensión sea correcta."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks inference and narrowing. It assigns `planNames` to `readonly Plan[]`, maps it with `labels`, checks the rate table as `Record<Plan, number>`, uses `satisfies PensionRecord` on an inferred record, and calls `paymentTotal` on an annual payment. Three expected errors are marked: `'standard'` is not assignable to `Plan` (TS2322), an annual payment without `bonus` is not assignable to `Payment` (TS2322), and the `Payment` value `inferenceAnnual` is not assignable to the `never` parameter of `assertNever` (TS2345).",
+          "es": "El bloque de solo compilación comprueba inferencia y estrechamiento. Asigna `planNames` a `readonly Plan[]`, lo mapea con `labels`, comprueba la tabla de tasas como `Record<Plan, number>`, usa `satisfies PensionRecord` en un registro inferido y llama a `paymentTotal` con un pago anual. Se marcan tres errores esperados: `'standard'` no es asignable a `Plan` (TS2322), un pago anual sin `bonus` no es asignable a `Payment` (TS2322), y el valor `Payment` `inferenceAnnual` no es asignable al parámetro `never` de `assertNever` (TS2345)."
+        },
+        {
+          "en": "Inside `paymentTotal`, the `default` branch narrows `payment` to `never` because the two cases cover `payment.kind`, so the call `assertNever(payment)` there compiles. The marked line outside the switch uses a `Payment` value, so the compiler reports TS2345. The difference shows that `never` is not a general type; it is the type left when every alternative has been removed.",
+          "es": "Dentro de `paymentTotal`, la rama `default` estrecha `payment` a `never` porque los dos casos cubren `payment.kind`, así que la llamada `assertNever(payment)` de allí compila. La línea marcada fuera del switch usa un valor `Payment`, así que el compilador informa TS2345. La diferencia muestra que `never` no es un tipo general; es el tipo que queda cuando se han eliminado todas las alternativas."
+        },
+        {
+          "en": "Inference and narrowing are static. They do not validate data at run time, and an assertion (`as`) or `any` can bypass them. The seven new tests run the emitted JavaScript on samples: they check the literal names, the fictional rates, the map output, both payment cases, the `assertNever` error and the predicate on valid and invalid objects. They do not prove every input. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. M16 studies unions, intersections and interfaces.",
+          "es": "La inferencia y el estrechamiento son estáticos. No validan datos en tiempo de ejecución, y una aserción (`as`) o `any` puede saltarlos. Las siete pruebas nuevas ejecutan el JavaScript emitido con muestras: comprueban los nombres literales, las tasas ficticias, la salida de map, los dos casos de pago, el error de `assertNever` y el predicado en objetos válidos e inválidos. No demuestran cada entrada. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. M16 estudia uniones, intersecciones e interfaces."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 15.1. Add src/inference.ts, add an import and compile-only checks to src/type-checks.ts, and add test/inference.test.js. Check the types, compile, then run six earlier tests and seven new tests. The rates, payments and annual multiplier are fictional.",
+      "es": "Abre pension-lab de la lección 15.1. Agrega src/inference.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/inference.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y siete nuevas. Las tasas, los pagos y el multiplicador anual son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 15.1.",
+          "es": "Entra en el proyecto de la lección 15.1."
+        }
+      },
+      {
+        "text": "import type { PensionRecord } from './structural.js';\n\nexport type Plan = 'basic' | 'plus';\nexport const planNames = ['basic', 'plus'] as const;\n\nexport const rates = {\n  basic: 0.05,\n  plus: 0.08,\n} as const satisfies Record<Plan, number>;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/inference.ts. It lists the Plan literals, keeps planNames as a literal tuple and checks the rate table without widening its keys.",
+          "es": "Guarda esto como el inicio de src/inference.ts. Enumera los literales de Plan, conserva planNames como tupla literal y comprueba la tabla de tasas sin ensanchar sus claves."
+        }
+      },
+      {
+        "text": "\nexport const quote = (plan: Plan, salary: number): number =>\n  salary * rates[plan];\n\nexport const labels = (plans: readonly Plan[]): string[] =>\n  plans.map((plan) => plan.toUpperCase());\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append quote and labels. The map callback parameter plan receives its type from the context.",
+          "es": "Agrega quote y labels. El parámetro plan de la función de map recibe su tipo del contexto."
+        }
+      },
+      {
+        "text": "\nexport type Payment =\n  | { readonly kind: 'monthly'; readonly amount: number }\n  | { readonly kind: 'annual'; readonly amount: number; readonly bonus: number };\n\nexport const assertNever = (value: never): never => {\n  throw new Error(`Unexpected value: ${String(value)}`);\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the Payment union and assertNever. The union uses a literal kind tag for each alternative.",
+          "es": "Agrega la unión Payment y assertNever. La unión usa una etiqueta literal kind para cada alternativa."
+        }
+      },
+      {
+        "text": "\nexport const paymentTotal = (payment: Payment): number => {\n  switch (payment.kind) {\n    case 'monthly':\n      return payment.amount;\n    case 'annual':\n      return payment.amount * 12 + payment.bonus;\n    default:\n      return assertNever(payment);\n  }\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append paymentTotal. Each case narrows payment to one alternative, and the default receives never.",
+          "es": "Agrega paymentTotal. Cada caso estrecha payment a una alternativa, y el caso por defecto recibe never."
+        }
+      },
+      {
+        "text": "\nexport type PaymentInput =\n  | Payment\n  | { readonly kind: string; readonly amount?: number; readonly bonus?: number }\n  | null;\n\nexport const isPayment = (value: PaymentInput): value is Payment => {\n  if (value === null || !('amount' in value)) return false;\n  if (typeof value.amount !== 'number') return false;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the PaymentInput union and the start of isPayment. The null and amount checks run before the function reads amount.",
+          "es": "Agrega la unión PaymentInput y el inicio de isPayment. Las comprobaciones de null y amount se ejecutan antes de que la función lea amount."
+        }
+      },
+      {
+        "text": "  if (value.kind === 'monthly') return true;\n  if (value.kind === 'annual') return 'bonus' in value && typeof value.bonus === 'number';\n  return false;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the monthly and annual checks and the false return of isPayment.",
+          "es": "Agrega las comprobaciones mensual y anual y el retorno falso de isPayment."
+        }
+      },
+      {
+        "text": "\nexport const summarizeYears = (record: PensionRecord): string => {\n  const label = record.serviceYears === 1 ? 'year' : 'years';\n  return `${record.memberId} has ${record.serviceYears} ${label}`;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append summarizeYears. The parameter is annotated with PensionRecord and the return type is inferred as string.",
+          "es": "Agrega summarizeYears. El parámetro se anota con PensionRecord y el tipo de retorno se infiere como string."
+        }
+      },
+      {
+        "text": "import {\n  assertNever,\n  isPayment,\n  labels,\n  paymentTotal,\n  planNames,\n  quote,\n  rates,\n  summarizeYears,\n  type Payment,\n  type PaymentInput,\n  type Plan,\n} from './inference.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the import from ./structural.js.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a la importación de ./structural.js."
+        }
+      },
+      {
+        "text": "\nconst inferencePlans: readonly Plan[] = planNames;\nconst inferenceUpper = labels(inferencePlans);\nconst inferenceBasic: Plan = 'basic';\nconst inferenceQuoted: number = quote(inferenceBasic, 2400);\nconst inferenceRates: Record<Plan, number> = rates;\nconst inferenceYears = 12;\nconst inferenceRecord = {\n  memberId: 'P-0004',\n  serviceYears: inferenceYears,\n} satisfies PensionRecord;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid inference checks: literal plans, contextual callback, satisfies and a checked rate table.",
+          "es": "Agrega comprobaciones válidas de inferencia: planes literales, función de retorno contextual, satisfies y una tabla de tasas comprobada."
+        }
+      },
+      {
+        "text": "\nconst inferenceAnnual: Payment = { kind: 'annual', amount: 250, bonus: 40 };\nconst inferenceTotal: number = paymentTotal(inferenceAnnual);\nconst inferenceMaybe = (input: PaymentInput): Payment | null =>\n  isPayment(input) ? input : null;\nconst inferenceYearLine: string = summarizeYears(inferenceRecord);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the valid payment checks and the summarizeYears call.",
+          "es": "Agrega las comprobaciones válidas de pago y la llamada a summarizeYears."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error an unknown plan is not in the union.\nconst inferenceWrongPlan: Plan = 'standard';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append one expected error: standard is not one of the two plan literals.",
+          "es": "Agrega un error esperado: standard no es uno de los dos literales de plan."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error an annual payment requires bonus.\nconst inferenceBadAnnual: Payment = { kind: 'annual', amount: 250 };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append one expected error: an annual payment requires bonus.",
+          "es": "Agrega un error esperado: un pago anual requiere bonus."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error a Payment value is not assignable to never.\nassertNever(inferenceAnnual);\n\nexport const inferenceChecks = [\n  inferencePlans,\n  inferenceUpper,\n  inferenceBasic,\n  inferenceQuoted,\n  inferenceRates,\n  inferenceRecord,\n  inferenceTotal,\n  inferenceMaybe,\n  inferenceYearLine,\n  inferenceWrongPlan,\n  inferenceBadAnnual,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the expected TS2345 and the export. The default branch can hold only never.",
+          "es": "Agrega el TS2345 esperado y la exportación. La rama por defecto solo puede contener never."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  assertNever,\n  isPayment,\n  labels,\n  paymentTotal,\n  planNames,\n  quote,\n} from '../dist/inference.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/inference.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/inference.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('planNames keeps literal types at runtime', () => {\n  assert.deepEqual(planNames, ['basic', 'plus']);\n});\n\ntest('quote uses the fictional rate table', () => {\n  assert.equal(quote('basic', 2000), 100);\n  assert.equal(quote('plus', 2000), 160);\n});\n\ntest('labels maps each plan in order', () => {\n  assert.deepEqual(labels(['plus', 'basic']), ['PLUS', 'BASIC']);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 1 to 3. They check the literal names, the fictional rates and the contextual map callback.",
+          "es": "Agrega las pruebas 1 a 3. Comprueban los nombres literales, las tasas ficticias y la función de retorno de map."
+        }
+      },
+      {
+        "text": "\ntest('paymentTotal handles monthly and annual payments', () => {\n  assert.equal(paymentTotal({ kind: 'monthly', amount: 420 }), 420);\n  assert.equal(paymentTotal({ kind: 'annual', amount: 250, bonus: 40 }), 3040);\n});\n\ntest('assertNever throws if an impossible value arrives', () => {\n  assert.throws(() => assertNever('annual'), /Unexpected value: annual/);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 4 and 5. They check the narrowed payment cases and the error from an impossible value.",
+          "es": "Agrega las pruebas 4 y 5. Comprueban los casos estrechados de pago y el error de un valor imposible."
+        }
+      },
+      {
+        "text": "\ntest('isPayment narrows valid objects', () => {\n  assert.equal(isPayment({ kind: 'monthly', amount: 420 }), true);\n  assert.equal(isPayment({ kind: 'annual', amount: 250, bonus: 40 }), true);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks that isPayment accepts valid monthly and annual payments.",
+          "es": "Agrega la prueba 6. Comprueba que isPayment acepta pagos mensuales y anuales válidos."
+        }
+      },
+      {
+        "text": "\ntest('isPayment rejects invalid objects', () => {\n  assert.equal(isPayment(null), false);\n  assert.equal(isPayment({ kind: 'annual', amount: 250 }), false);\n  assert.equal(isPayment({ kind: 'weekly', amount: 100 }), false);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 7. It checks the runtime guard for null, a missing bonus and an unknown tag.",
+          "es": "Agrega la prueba 7. Comprueba la guarda en tiempo de ejecución para null, un bonus ausente y una etiqueta desconocida."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks both lessons and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba ambas lecciones y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/inference.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/inference.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/structural.test.js test/inference.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports seven new passing tests and six earlier ones, 13 in total, and exits with code 0.",
+          "es": "Informa siete pruebas nuevas aprobadas y seis anteriores, 13 en total, y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The seven code steps at the start make src/inference.ts. The import step and the five check steps extend src/type-checks.ts. The import step and the four test steps make test/inference.test.js. The inference names avoid a clash with the names from lesson 15.1.",
+        "es": "Los siete pasos de código del inicio forman src/inference.ts. El paso de importación y los cinco pasos de comprobación amplían src/type-checks.ts. El paso de importación y los cuatro pasos de prueba forman test/inference.test.js. Los nombres inference evitan un choque con los nombres de la lección 15.1."
+      },
+      {
+        "en": "The // @ts-expect-error directives mark three expected compile failures: TS2322 for the unknown plan, TS2322 for the annual payment without bonus, and TS2345 for passing a Payment value to assertNever. tsc fails if one of these errors disappears.",
+        "es": "Las directivas // @ts-expect-error marcan tres fallos de compilación esperados: TS2322 para el plan desconocido, TS2322 para el pago anual sin bonus y TS2345 por pasar un valor Payment a assertNever. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "Inside paymentTotal, the switch covers both kind tags, so the default branch narrows payment to never and assertNever accepts it. The expected TS2345 is on the separate call with inferenceAnnual outside the switch.",
+        "es": "Dentro de paymentTotal, el switch cubre ambas etiquetas kind, así que la rama default estrecha payment a never y assertNever lo acepta. El TS2345 esperado está en la llamada separada con inferenceAnnual fuera del switch."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 13 tests passed, 7 of them new. Without the directives, the three marked lines give TS2322 twice and TS2345 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 13 pruebas pasaron, 7 de ellas nuevas. Sin las directivas, las tres líneas marcadas dan TS2322 dos veces y TS2345 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The twelve-month annual factor and the rate table are fictional rule constants. The predicate checks the declared runtime shape only; it does not check ranges, whole numbers or policy. Inference is a compile-time result; the emitted JavaScript contains no type annotations.",
+        "es": "El factor anual de doce meses y la tabla de tasas son constantes ficticias de la regla. El predicado comprueba solo la forma declarada en tiempo de ejecución; no comprueba rangos, enteros ni política. La inferencia es un resultado de tiempo de compilación; el JavaScript emitido no contiene anotaciones de tipo."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M15.L2.P1",
+      "question": {
+        "en": "What type does `const plans = ['basic', 'plus']` infer? What type does `const plans = ['basic', 'plus'] as const` infer? What does `as const satisfies Record<Plan, number>` check?",
+        "es": "¿Qué tipo infiere `const plans = ['basic', 'plus']`? ¿Qué tipo infiere `const plans = ['basic', 'plus'] as const`? ¿Qué comprueba `as const satisfies Record<Plan, number>`?"
+      },
+      "answer": {
+        "en": "Without `as const`, the array infers `string[]`. With `as const`, it infers the readonly tuple `readonly ['basic', 'plus']`. On `rates`, `satisfies Record<Plan, number>` checks that every plan key maps to a number without widening the literal keys or values, and `as const` keeps them readonly; the check fails if a plan is missing or a value is not a number.",
+        "es": "Sin `as const`, el arreglo infiere `string[]`. Con `as const`, infiere la tupla de solo lectura `readonly ['basic', 'plus']`. En `rates`, `satisfies Record<Plan, number>` comprueba que cada clave de plan corresponde a un número sin ensanchar las claves ni los valores literales, y `as const` los mantiene de solo lectura; la comprobación falla si falta un plan o un valor no es un número."
+      }
+    },
+    {
+      "id": "M15.L2.P2",
+      "question": {
+        "en": "Explain contextual typing with `plans.map((plan) => plan.toUpperCase())`. What happens under `strict` if an arrow function parameter has no type and no context? Give one reason inference does not make a program safe.",
+        "es": "Explica el tipado contextual con `plans.map((plan) => plan.toUpperCase())`. ¿Qué pasa con `strict` si un parámetro de función flecha no tiene tipo ni contexto? Da una razón por la que la inferencia no hace seguro un programa."
+      },
+      "answer": {
+        "en": "`plans` has type `readonly Plan[]`, and the signature of `map` expects a callback that receives a `Plan`. The compiler uses that expected type as context and gives `plan` the type `Plan` without an annotation, so `plan.toUpperCase()` is valid on the string literal members and the result is `string[]`. Without a context, the parameter has an implicit `any`, and under `strict` (`noImplicitAny`) the compiler reports an error until it gets an annotation or a typed parameter. Inference only uses static evidence; it does not check runtime JSON, does not reject `as` assertions or `any`, and a broad inferred type such as `string` can accept misspelled values that a literal union would reject.",
+        "es": "`plans` tiene tipo `readonly Plan[]`, y la firma de `map` espera una función de retorno que recibe un `Plan`. El compilador usa ese tipo esperado como contexto y da a `plan` el tipo `Plan` sin anotación, así que `plan.toUpperCase()` es válido en los miembros literales de cadena y el resultado es `string[]`. Sin contexto, el parámetro tiene un `any` implícito, y con `strict` (`noImplicitAny`) el compilador informa un error hasta que recibe una anotación o un parámetro tipado. La inferencia solo usa evidencia estática; no comprueba JSON en tiempo de ejecución, no rechaza aserciones `as` ni `any`, y un tipo inferido amplio como `string` puede aceptar valores mal escritos que una unión literal rechazaría."
+      }
+    },
+    {
+      "id": "M15.L2.P3",
+      "question": {
+        "en": "Add a new `Payment` alternative `{ readonly kind: 'quarterly'; readonly amount: number }`. What happens in `paymentTotal` if the switch is not updated? What does `isPayment` need for this alternative? What does narrowing prove and not prove?",
+        "es": "Agrega una nueva alternativa a `Payment`: `{ readonly kind: 'quarterly'; readonly amount: number }`. ¿Qué pasa en `paymentTotal` si no se actualiza el switch? ¿Qué necesita `isPayment` para esta alternativa? ¿Qué demuestra el estrechamiento y qué no demuestra?"
+      },
+      "answer": {
+        "en": "After adding the alternative, `switch (payment.kind)` leaves `payment` with type `{ readonly kind: 'quarterly'; readonly amount: number }` in the default branch, so the call `assertNever(payment)` fails with TS2345: the quarterly member is not assignable to `never`. To restore exhaustiveness, add a `case 'quarterly'` branch that returns the quarterly rule, or list the new case explicitly and keep `assertNever` as the final guard. `isPayment` must accept the new tag and check its required runtime members, for example `'amount' in value && typeof value.amount === 'number' && value.kind === 'quarterly'`; otherwise it rejects valid quarterly payments. Narrowing proves only the type-level alternative selected by the guards the code actually performs. It does not check that an amount is positive, that data came from a trusted source or that the business rule is correct.",
+        "es": "Después de agregar la alternativa, `switch (payment.kind)` deja a `payment` con tipo `{ readonly kind: 'quarterly'; readonly amount: number }` en la rama default, así que la llamada `assertNever(payment)` falla con TS2345: el miembro quarterly no es asignable a `never`. Para recuperar la exhaustividad, agrega una rama `case 'quarterly'` que devuelva la regla trimestral, o lista el caso nuevo de forma explícita y conserva `assertNever` como guarda final. `isPayment` debe aceptar la etiqueta nueva y comprobar sus miembros requeridos en tiempo de ejecución, por ejemplo `'amount' in value && typeof value.amount === 'number' && value.kind === 'quarterly'`; si no, rechaza pagos trimestrales válidos. El estrechamiento demuestra solo la alternativa de tipo seleccionada por las guardas que el código realiza de verdad. No comprueba que un importe sea positivo, que los datos vengan de una fuente confiable ni que la regla de negocio sea correcta."
+      }
+    }
+  ]
+}

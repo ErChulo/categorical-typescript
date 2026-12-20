@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 5,
+  "id": "M26.L2",
+  "moduleId": "M26",
+  "title": {
+    "en": "Kleisli composition",
+    "es": "Composición de Kleisli"
+  },
+  "concepts": [
+    "C-KLEISLI"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension process that needs dependent steps"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M26; prerequisites.lessons: M26.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 define Kleisli arrow, identity arrow, fish operator, middle type and the laws"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain fish composition, the laws and the two-step estimate; example.steps explain imports, generic signatures and expected errors"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the fish operator and generic step signatures; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include TS2345 twice and TS2322 once; practice P2 asks for a type mismatch counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states what the compiler and tests check, finite-sample limits and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M26.L2.P1 to M26.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lessons 23.2 and 26.1; sections.3 adds lesson 27 and lesson 32"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (3 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M26"
+    ],
+    "lessons": [
+      "M26.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "union-types",
+      "literal-types",
+      "discriminated-unions",
+      "strict-null-checks"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-KLEISLI-COMPOSITION-M26",
+        "locator": "4.3 Kleisli Categories",
+        "supportedClaim": "A Kleisli category has the language types as objects, morphisms that go from A to a type derived from B, its own composition, and identity morphisms for that composition."
+      },
+      {
+        "sourceId": "SRC-CTFP-KLEISLI-MONAD-M26",
+        "locator": "20.1 The Kleisli Category",
+        "supportedClaim": "Kleisli composition uses the fish operator >=> and return is the identity arrow; the category laws are associativity and left and right identity."
+      },
+      {
+        "sourceId": "SRC-CTFP-BIND-M26",
+        "locator": "20.2 Fish Anatomy",
+        "supportedClaim": "Fish composition can be implemented from bind by passing the input to the first arrow and chaining its result through the second."
+      }
+    ],
+    "adaptationDescription": "The Kleisli category definition, fish composition, identity arrow and three laws are adapted from sections 4.3, 20.1 and 20.2 of Category Theory for Programmers. PensionStep, returnArrow, fish, serviceToSalary, salaryToMonthly, serviceToMonthly and the six tests are fictional course material. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define a Kleisli arrow and compose two arrows with the fish operator over Attempt.",
+      "es": "Definir una flecha de Kleisli y componer dos flechas con el operador pez sobre Attempt."
+    },
+    {
+      "en": "Use returnArrow as the identity arrow and test the associativity and identity laws on samples.",
+      "es": "Usar returnArrow como flecha identidad y probar las leyes de asociatividad e identidad en muestras."
+    },
+    {
+      "en": "Explain how the middle type and failure short-circuiting are enforced by the TypeScript signatures.",
+      "es": "Explicar cómo los tipos de las firmas de TypeScript imponen el tipo intermedio y el cortocircuito ante fallos."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Composing two open steps",
+        "es": "Componer dos pasos abiertos"
+      },
+      "paragraphs": [
+        {
+          "en": "A pension estimate often needs two steps in a row: turn service years into a salary basis, then turn that basis into a monthly amount. Each step can fail. Writing the chain again at every call site hides the common pattern. Lesson 26.1 introduced `chainAttempt`; this lesson composes such steps directly as Kleisli arrows. The source calls an embellished function `a -> m b` a Kleisli arrow, and lesson 23.2 showed the functor underneath `m`.",
+          "es": "Una estimación de pensión suele necesitar dos pasos seguidos: convertir años de servicio en una base salarial y luego convertir esa base en un importe mensual. Cada paso puede fallar. Escribir la cadena otra vez en cada lugar de uso oculta el patrón común. La lección 26.1 presentó `chainAttempt`; esta lección compone esos pasos directamente como flechas de Kleisli. La fuente llama flecha de Kleisli a una función adornada `a -> m b`, y la lección 23.2 mostró el funtor que hay debajo de `m`."
+        },
+        {
+          "en": "A `PensionStep<A, B>` is a function `(input: A) => Attempt<B>`. It takes a plain value and returns a value wrapped in the failure context. The identity arrow is `returnArrow`: it wraps its input with `ok`. The composition operator `fish` takes two arrows and returns a new arrow. In the source, this operator is written `>=>` and is sometimes called the fish operator.",
+          "es": "Un `PensionStep<A, B>` es una función `(input: A) => Attempt<B>`. Toma un valor simple y devuelve un valor envuelto en el contexto de fallo. La flecha identidad es `returnArrow`: envuelve su entrada con `ok`. El operador de composición `fish` toma dos flechas y devuelve una flecha nueva. En la fuente, este operador se escribe `>=>` y a veces se llama operador pez."
+        },
+        {
+          "en": "`fish(first, second)` returns `(input) => chainAttempt(first(input), second)`. The first arrow runs on the input. If it succeeds, its value goes to the second arrow. If it fails, the failure passes through unchanged. The types force the middle type `B` to match: the output of `first` must be the input type accepted by `second`.",
+          "es": "`fish(first, second)` devuelve `(input) => chainAttempt(first(input), second)`. La primera flecha se ejecuta con la entrada. Si tiene éxito, su valor pasa a la segunda flecha. Si falla, el fallo pasa sin cambios. Los tipos obligan a que el tipo intermedio `B` coincida: la salida de `first` debe ser el tipo de entrada que acepta `second`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Kleisli laws and bind",
+        "es": "Leyes de Kleisli y bind"
+      },
+      "paragraphs": [
+        {
+          "en": "The source defines the Kleisli category of a monad: objects are the types of the underlying language, morphisms are embellished functions, composition is the fish operator, and the identity morphism is `return`. A Kleisli category exists only when composition is associative and has an identity arrow for every object. Those requirements are the monad laws expressed through arrows.",
+          "es": "La fuente define la categoría de Kleisli de una mónada: los objetos son los tipos del lenguaje subyacente, los morfismos son funciones adornadas, la composición es el operador pez y el morfismo identidad es `return`. Una categoría de Kleisli existe solo cuando la composición es asociativa y tiene una flecha identidad para cada objeto. Esos requisitos son las leyes de mónada expresadas mediante flechas."
+        },
+        {
+          "en": "The three laws for `fish` are: `fish(fish(f, g), h)` equals `fish(f, (x) => fish(g, h)(x))`; `fish(returnArrow, f)(a)` equals `f(a)`; and `fish(f, returnArrow)(a)` equals `f(a)`. The source writes them as `(f >=> g) >=> h = f >=> (g >=> h)`, `return >=> f = f` and `f >=> return = f`.",
+          "es": "Las tres leyes para `fish` son: `fish(fish(f, g), h)` es igual a `fish(f, (x) => fish(g, h)(x))`; `fish(returnArrow, f)(a)` es igual a `f(a)`; y `fish(f, returnArrow)(a)` es igual a `f(a)`. La fuente las escribe como `(f >=> g) >=> h = f >=> (g >=> h)`, `return >=> f = f` y `f >=> return = f`."
+        },
+        {
+          "en": "The source also derives `fish` from bind. `fish(first, second)` passes the input to `first`, then uses bind to feed its result into `second`. In TypeScript, `chainAttempt` already performs that bind step. The function `fish` is a thin wrapper over `chainAttempt`, so the two lessons teach the same structure from two views: values in a context and arrows between plain types.",
+          "es": "La fuente también deriva `fish` de bind. `fish(first, second)` pasa la entrada a `first` y luego usa bind para llevar su resultado a `second`. En TypeScript, `chainAttempt` ya realiza ese paso de bind. La función `fish` es un envoltorio fino sobre `chainAttempt`, así que las dos lecciones enseñan la misma estructura desde dos vistas: valores en un contexto y flechas entre tipos simples."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A fictional two-step pension estimate",
+        "es": "Una estimación ficticia de pensión en dos pasos"
+      },
+      "paragraphs": [
+        {
+          "en": "`serviceToSalary(years)` returns `ok(years * 5000)` when `years` is at least 1; otherwise it fails with `'service must be at least one year'`. `salaryToMonthly(salary)` returns `ok(Math.round(salary / 120))` when `salary` is positive; otherwise it fails with `'salary must be positive'`. The constants 5000 and 120 are fictional course rules.",
+          "es": "`serviceToSalary(years)` devuelve `ok(years * 5000)` cuando `years` es al menos 1; si no, falla con `'service must be at least one year'`. `salaryToMonthly(salary)` devuelve `ok(Math.round(salary / 120))` cuando `salary` es positivo; si no, falla con `'salary must be positive'`. Las constantes 5000 y 120 son reglas ficticias del curso."
+        },
+        {
+          "en": "`serviceToMonthly = fish(serviceToSalary, salaryToMonthly)`. For 24 years, the first arrow gives `ok(120000)` and the second gives `ok(1000)`. For 0 years, the first arrow fails and the second never runs. For 12 years, the result is `ok(500)`. Rounding uses `Math.round`, so callers must use whole units consistently. The test inputs and outputs are synthetic.",
+          "es": "`serviceToMonthly = fish(serviceToSalary, salaryToMonthly)`. Para 24 años, la primera flecha da `ok(120000)` y la segunda da `ok(1000)`. Para 0 años, la primera flecha falla y la segunda nunca se ejecuta. Para 12 años, el resultado es `ok(500)`. El redondeo usa `Math.round`, así que quien llama debe usar unidades enteras de forma coherente. Las entradas y salidas de prueba son sintéticas."
+        },
+        {
+          "en": "The source notes that the fish operator repeats a lot of code across monads and can be factored out. In this lesson `chainAttempt` is that shared factor. Reusing `fish` lets a new two-step estimate be declared in one line without repeating failure checks. It also keeps both steps independently testable.",
+          "es": "La fuente señala que el operador pez repite mucho código entre mónadas y se puede factorizar. En esta lección `chainAttempt` es ese factor compartido. Reutilizar `fish` permite declarar una nueva estimación de dos pasos en una línea sin repetir comprobaciones de fallo. También mantiene ambos pasos comprobables por separado."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler and tests check",
+        "es": "Lo que comprueban el compilador y las pruebas"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that both arrows use the same middle type, that the composed arrow returns `Attempt<C>` and that the final input has the declared type. A wrong middle type gives TS2345, a raw return value gives TS2322, and a wrong input type gives TS2345. The tests check six samples: success, a failure in the first arrow, a failure in the second, both identity laws and associativity.",
+          "es": "El compilador comprueba que ambas flechas usan el mismo tipo intermedio, que la flecha compuesta devuelve `Attempt<C>` y que la entrada final tiene el tipo declarado. Un tipo intermedio incorrecto da TS2345, un valor de retorno sin Attempt da TS2322 y un tipo de entrada incorrecto da TS2345. Las pruebas comprueban seis muestras: éxito, fallo en la primera flecha, fallo en la segunda, ambas leyes de identidad y asociatividad."
+        },
+        {
+          "en": "The compiler does not run the arrows, check the laws or verify pension rules. The tests prove only the listed samples. Kleisli composition does not make effects disappear; it makes the context explicit in the return type. For a single short chain, direct code with `if` may be clearer. Lesson 27 studies the dual structure, comonads. Lesson 32 studies monad transformers.",
+          "es": "El compilador no ejecuta las flechas, no comprueba las leyes ni verifica reglas de pensión. Las pruebas solo demuestran las muestras enumeradas. La composición de Kleisli no hace desaparecer los efectos; hace explícito el contexto en el tipo de retorno. Para una sola cadena corta, el código directo con `if` puede ser más claro. La lección 27 estudia la estructura dual, las comónadas. La lección 32 estudia transformadores de mónadas."
+        },
+        {
+          "en": "The values, member ids and rule constants are fictional and synthetic. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2 and Node.js 24.22.1. The lesson claims no speedup.",
+          "es": "Los valores, identificadores de afiliado y constantes de reglas son ficticios y sintéticos. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2 y Node.js 24.22.1. La lección no afirma ninguna mejora de velocidad."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 26.1. Add src/kleisli.ts, add an import and compile-only checks to src/type-checks.ts, and add test/kleisli.test.js. Check the types, compile, then run six earlier tests and six new tests. The pension values and rules are fictional.",
+      "es": "Abre pension-lab de la lección 26.1. Agrega src/kleisli.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/kleisli.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Los valores y reglas de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 26.1.",
+          "es": "Entra en el proyecto de la lección 26.1."
+        }
+      },
+      {
+        "text": "import { chainAttempt, fail, ok, type Attempt } from './monads.js';\n\nexport type PensionStep<A, B> = (input: A) => Attempt<B>;\n\nexport const returnArrow = <A>(value: A): Attempt<A> => ok(value);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/kleisli.ts. It imports Attempt and defines a PensionStep and the identity arrow.",
+          "es": "Guarda esto como el inicio de src/kleisli.ts. Importa Attempt y define PensionStep y la flecha identidad."
+        }
+      },
+      {
+        "text": "\nexport const fish = <A, B, C>(\n  first: PensionStep<A, B>,\n  second: PensionStep<B, C>,\n): PensionStep<A, C> => (input: A) => chainAttempt(first(input), second);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append fish. It composes two pension steps by chaining the first result into the second.",
+          "es": "Agrega fish. Compone dos pasos de pensión encadenando el primer resultado en el segundo."
+        }
+      },
+      {
+        "text": "\nexport const serviceToSalary = (years: number): Attempt<number> =>\n  years >= 1 ? ok(years * 5000) : fail('service must be at least one year');\n\nexport const salaryToMonthly = (salary: number): Attempt<number> =>\n  salary > 0 ? ok(Math.round(salary / 120)) : fail('salary must be positive');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two fictional pension steps. The arithmetic and limits are course rules.",
+          "es": "Agrega dos pasos ficticios de pensión. La aritmética y los límites son reglas del curso."
+        }
+      },
+      {
+        "text": "\nexport const serviceToMonthly = fish(serviceToSalary, salaryToMonthly);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append serviceToMonthly, the composed Kleisli arrow.",
+          "es": "Agrega serviceToMonthly, la flecha de Kleisli compuesta."
+        }
+      },
+      {
+        "text": "import {\n  fish,\n  returnArrow,\n  salaryToMonthly,\n  serviceToMonthly,\n  serviceToSalary,\n  type PensionStep,\n} from './kleisli.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside existing imports. Attempt is already imported from monads.js.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. Attempt ya está importado desde monads.js."
+        }
+      },
+      {
+        "text": "\nconst kleisliCheckMonthly: Attempt<number> = serviceToMonthly(24);\nconst kleisliCheckReturn: Attempt<number> = returnArrow(7);\nconst kleisliCheckFish = fish(serviceToSalary, salaryToMonthly);\nconst kleisliCheckComposed: Attempt<number> = kleisliCheckFish(12);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid composed arrows and a return arrow.",
+          "es": "Agrega flechas compuestas válidas y una flecha de retorno."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error the second arrow must accept the first arrow output type.\nconst kleisliCheckWrongMiddle = fish(serviceToSalary, (text: string): Attempt<number> => ok(text.length));\n\n// @ts-expect-error a PensionStep must return Attempt<T>.\nconst kleisliCheckWrongReturn: PensionStep<number, number> = (salary: number) => salary;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a mismatched middle type and a raw return value.",
+          "es": "Agrega dos errores esperados: un tipo intermedio incompatible y un valor de retorno sin Attempt."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error the composed arrow expects a number input.\nconst kleisliCheckWrongInput: Attempt<number> = serviceToMonthly('24000');\n\nexport const kleisliChecks = [\n  kleisliCheckMonthly, kleisliCheckReturn, kleisliCheckComposed,\n  kleisliCheckWrongMiddle, kleisliCheckWrongReturn, kleisliCheckWrongInput,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a third expected error for a wrong input type and export every check value.",
+          "es": "Agrega un tercer error esperado por un tipo de entrada incorrecto y exporta cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  fish,\n  returnArrow,\n  salaryToMonthly,\n  serviceToMonthly,\n  serviceToSalary,\n} from '../dist/kleisli.js';\nimport { fail, ok } from '../dist/monads.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/kleisli.test.js. It imports the emitted Kleisli and Attempt files.",
+          "es": "Guarda esto como el inicio de test/kleisli.test.js. Importa los archivos emitidos de Kleisli y Attempt."
+        }
+      },
+      {
+        "text": "\ntest('fish composes two successful steps', () => {\n  assert.deepEqual(serviceToMonthly(24), { ok: true, value: 1000 });\n});\n\ntest('fish stops when the first step fails', () => {\n  assert.deepEqual(serviceToMonthly(0), { ok: false, error: 'service must be at least one year' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 1 and 2. They check successful composition and first-step failure.",
+          "es": "Agrega las pruebas 1 y 2. Comprueban la composición exitosa y el fallo del primer paso."
+        }
+      },
+      {
+        "text": "\ntest('fish stops when the second step fails', () => {\n  const first = (value) => ok(value);\n  assert.deepEqual(fish(first, salaryToMonthly)(-1), { ok: false, error: 'salary must be positive' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks a second-step failure and short-circuiting.",
+          "es": "Agrega la prueba 3. Comprueba un fallo del segundo paso y el cortocircuito."
+        }
+      },
+      {
+        "text": "\ntest('fish obeys left and right identity laws on samples', () => {\n  const stepFn = serviceToSalary;\n  assert.deepEqual(fish(returnArrow, stepFn)(12), stepFn(12));\n  assert.deepEqual(fish(stepFn, returnArrow)(12), stepFn(12));\n  assert.deepEqual(fish(returnArrow, stepFn)(0), fail('service must be at least one year'));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks the left and right identity laws on success and failure samples.",
+          "es": "Agrega la prueba 4. Comprueba las leyes de identidad por izquierda y derecha en muestras exitosas y fallidas."
+        }
+      },
+      {
+        "text": "\ntest('fish obeys associativity on samples', () => {\n  const addFive = (value) => ok(value + 5);\n  const double = (value) => ok(value * 2);\n  const left = fish(fish(serviceToSalary, addFive), double)(12);\n  const right = fish(serviceToSalary, (value) => fish(addFive, double)(value))(12);\n  assert.deepEqual(left, right);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks associativity with three fictional steps.",
+          "es": "Agrega la prueba 5. Comprueba la asociatividad con tres pasos ficticios."
+        }
+      },
+      {
+        "text": "\ntest('serviceToSalary and salaryToMonthly keep their own failure texts', () => {\n  assert.deepEqual(serviceToSalary(0), { ok: false, error: 'service must be at least one year' });\n  assert.deepEqual(salaryToMonthly(0), { ok: false, error: 'salary must be positive' });\n  assert.deepEqual(serviceToMonthly(12), { ok: true, value: 500 });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks both failure branches and an exact successful result.",
+          "es": "Agrega la prueba 6. Comprueba ambas ramas de fallo y un resultado exitoso exacto."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run exits with code 0.",
+          "es": "Comprueba los archivos TypeScript y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/kleisli.js and the other emitted files. A clean run exits with code 0.",
+          "es": "Escribe dist/kleisli.js y los demás archivos emitidos. Una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/monads.test.js test/kleisli.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: 6 earlier and 6 new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: 6 anteriores y 6 nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The four code steps after cd make src/kleisli.ts. The import step and the three check steps extend src/type-checks.ts. The import step and the six test steps make test/kleisli.test.js.",
+        "es": "Los cuatro pasos de código después de cd forman src/kleisli.ts. El paso de importación y los tres pasos de comprobación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/kleisli.test.js."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2345 for a mismatched middle type, TS2322 for a step that returns a raw number, and TS2345 for a string input to a number arrow. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2345 por un tipo intermedio incompatible, TS2322 por un paso que devuelve un número simple y TS2345 por una entrada de texto a una flecha de números. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/kleisli.js and dist/monads.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/kleisli.js y dist/monads.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the marked lines give TS2345 twice and TS2322 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las líneas marcadas dan TS2345 dos veces y TS2322 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The years, service basis, monthly amounts and error texts are fictional. The tests check runtime values and samples of the laws, not a general proof.",
+        "es": "Los años, la base de servicio, los importes mensuales y los textos de error son ficticios. Las pruebas comprueban valores en tiempo de ejecución y muestras de las leyes, no una prueba general."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M26.L2.P1",
+      "question": {
+        "en": "What is a Kleisli arrow for Attempt, and how does fish combine two such arrows?",
+        "es": "¿Qué es una flecha de Kleisli para Attempt y cómo combina fish dos de esas flechas?"
+      },
+      "answer": {
+        "en": "A Kleisli arrow is a function `(input: A) => Attempt<B>`, such as `PensionStep<A, B>`. `fish(first, second)` returns a new arrow that passes its input to `first` and uses `chainAttempt` to pass a success to `second`; a failure from `first` is returned without calling `second`.",
+        "es": "Una flecha de Kleisli es una función `(input: A) => Attempt<B>`, como `PensionStep<A, B>`. `fish(first, second)` devuelve una flecha nueva que pasa su entrada a `first` y usa `chainAttempt` para pasar un éxito a `second`; un fallo de `first` se devuelve sin llamar a `second`."
+      }
+    },
+    {
+      "id": "M26.L2.P2",
+      "question": {
+        "en": "Give a pair of functions that cannot be passed to fish, and name the TypeScript error you expect.",
+        "es": "Da un par de funciones que no se puedan pasar a fish y nombra el error de TypeScript que esperas."
+      },
+      "answer": {
+        "en": "`fish(serviceToSalary, (text: string): Attempt<number> => ok(text.length))` fails because `serviceToSalary` returns `Attempt<number>`, so the second arrow must accept `number`, not `string`. TypeScript reports TS2345 on the second argument. A second arrow that returns a plain `number` instead of `Attempt<number>` gives TS2322.",
+        "es": "`fish(serviceToSalary, (text: string): Attempt<number> => ok(text.length))` falla porque `serviceToSalary` devuelve `Attempt<number>`, así que la segunda flecha debe aceptar `number`, no `string`. TypeScript informa TS2345 en el segundo argumento. Una segunda flecha que devuelve un `number` simple en vez de `Attempt<number>` da TS2322."
+      }
+    },
+    {
+      "id": "M26.L2.P3",
+      "question": {
+        "en": "State the identity and associativity laws for Kleisli composition and explain what returnArrow does.",
+        "es": "Enuncia las leyes de identidad y asociatividad para la composición de Kleisli y explica qué hace returnArrow."
+      },
+      "answer": {
+        "en": "`returnArrow` wraps a plain value in `ok` and acts as the identity arrow: `fish(returnArrow, f)(a)` equals `f(a)`, and `fish(f, returnArrow)(a)` equals `f(a)`. Associativity says `fish(fish(f, g), h)` equals `fish(f, (x) => fish(g, h)(x))`. The lesson tests these laws on sample inputs; they are equations for all inputs but the tests do not prove them generally.",
+        "es": "`returnArrow` envuelve un valor simple en `ok` y actúa como flecha identidad: `fish(returnArrow, f)(a)` es igual a `f(a)`, y `fish(f, returnArrow)(a)` es igual a `f(a)`. La asociatividad dice que `fish(fish(f, g), h)` es igual a `fish(f, (x) => fish(g, h)(x))`. La lección prueba estas leyes con entradas de muestra; son ecuaciones para toda entrada, pero las pruebas no las demuestran en general."
+      }
+    }
+  ]
+}

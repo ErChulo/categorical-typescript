@@ -54,8 +54,7 @@ offline.
 - Seven approved application domains only: defined-benefit pensions, insurance, finance,
   accounting, statistical analysis, database theory, physics.
 - English and Spanish are required to carry equal meaning in content, navigation and settings.
-  The shell, settings and authored lessons are bilingual; full content parity awaits the remaining
-  modules.
+  The shell, settings and authored lessons are bilingual; full content parity awaits human review.
 - All domain data is synthetic and all business rules are fictional and labelled. The product is
   not a certified actuarial system and must not claim to be.
 - No backend, no LLM, no API key, no provider SDK, no telemetry, no runtime CDN.
@@ -66,7 +65,7 @@ offline.
 - Content must be source-grounded (G22) and each exercise classified (G23). The provenance
   pipeline exists with versioned source records, local snapshots and lesson references. Later
   unpublished content stays on hold (OI-014) until each claim has a source record.
-- Authored content: 22 draft lessons across modules 01, 02, 03, 04, 08, 09, 10, 11, 12, 13 and 14.
+- Authored content: 87 draft lessons across modules 01 to 43.
   All authored lessons are pending drafts, not published. Modules 13 and 14 have the only
   reviewed assessments and module pass gates. M13 is the pilot entry with no module prerequisite;
   M14 requires M13 passed. Each reviewed module also requires its authored lessons complete.

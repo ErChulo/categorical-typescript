@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 5,
+  "id": "M32.L1",
+  "moduleId": "M32",
+  "title": {
+    "en": "Monad transformers and lifted effects",
+    "es": "Transformadores de mónadas y efectos elevados"
+  },
+  "concepts": [
+    "C-MONAD-TRANSFORMERS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension projection that needs a reader environment and may fail with an absent member"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M31; prerequisites.lessons: M31.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 defines the transformer types and operations; sections.2 shows them in the pension example"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the type parameters, liftMaybe, ask, maybeBind and readBind"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the syntax; example.steps explain the imports and expected-error comments"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 once; TS2345 once; TS2554 once; practice M32.L1.P2 asks for invalid or contrasting cases"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states what the compiler checks, the limits of the model and tests, and the fictional-data label"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M32.L1.P1 to M32.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests."
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 26 on monads and lesson 27 on comonads; sections.3 adds lesson 32.2 and lesson 33"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (4 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M31"
+    ],
+    "lessons": [
+      "M31.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "generics",
+      "union-types",
+      "literal-types",
+      "discriminated-unions"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-MONAD-TRANSFORMER-M32",
+        "locator": "Monad transformer",
+        "supportedClaim": "A monad transformer is a type constructor that takes a monad and returns a monad, and it can compose features such as state and exceptions in a modular way."
+      },
+      {
+        "sourceId": "SRC-WIKI-MONAD-LIFT-M32",
+        "locator": "Definition",
+        "supportedClaim": "A monad transformer provides monad operations for the transformed monad and a lift operation that maps an ordinary monadic value into the transformed monad."
+      },
+      {
+        "sourceId": "SRC-WIKI-MONAD-OPTION-M32",
+        "locator": "The option monad transformer",
+        "supportedClaim": "The option transformer applied to a monad M has the form M(A?), an option value inside the monad M."
+      },
+      {
+        "sourceId": "SRC-CTFP-MONAD-COMPOSE-M32",
+        "locator": "21.3 Conclusion",
+        "supportedClaim": "Monads do not easily compose with each other; a monad transformer library combines many basic monads, but there is no formula for stacking arbitrary monads together."
+      }
+    ],
+    "adaptationDescription": "The monad transformer definition, lift operation and option transformer shape are adapted from the Wikipedia Monad transformer page. The composition limitation is adapted from section 21.3 of Category Theory for Programmers. Maybe, ReaderMaybe, PensionEnvironment, lookupAccrual, projectedPension, the check values and the six tests are fictional course code. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Explain what a monad transformer is and what lift does to an ordinary monadic value.",
+      "es": "Explicar qué es un transformador de mónadas y qué hace lift con un valor monádico ordinario."
+    },
+    {
+      "en": "Build a fictional pension reader-and-option computation with typed helpers.",
+      "es": "Construir un cálculo ficticio de pensión con lectura y opción mediante funciones tipadas."
+    },
+    {
+      "en": "State what the compiler and the six tests check and what they do not prove.",
+      "es": "Enunciar qué comprueban el compilador y las seis pruebas y qué no demuestran."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A factor that must be read once",
+        "es": "Un factor que se lee una vez"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension projection needs two things at the same time. It reads the plan factor from a shared environment, and it looks up the member accrual, which may be absent. Lesson 26 showed how a monad sequences a value with an effect. Lesson 27 showed how a comonad extracts a value from a context. This lesson combines a reader context with an optional result by using a monad transformer.",
+          "es": "Una proyección ficticia de pensión necesita dos cosas a la vez. Lee el factor del plan desde un entorno compartido y busca la acumulación del afiliado, que puede faltar. La lección 26 mostró cómo una mónada secuencia un valor con un efecto. La lección 27 mostró cómo una comónada extrae un valor de un contexto. Esta lección combina un contexto de lectura con un resultado opcional mediante un transformador de mónadas."
+        },
+        {
+          "en": "Without a transformer, the projection could take two parameters, one for the environment and one for the member id, and return a nullable number. That works, but the failure rule becomes implicit. The transformer makes both effects explicit in one type: the computation still reads an environment, and it still returns an optional value. The cost is one more type parameter and one more wrapper.",
+          "es": "Sin un transformador, la proyección podría tomar dos parámetros, uno para el entorno y otro para el identificador del afiliado, y devolver un número anulable. Eso funciona, pero la regla de fallo queda implícita. El transformador hace explícitos ambos efectos en un solo tipo: el cálculo sigue leyendo un entorno y sigue devolviendo un valor opcional. El costo es un parámetro de tipo más y una envoltura más."
+        },
+        {
+          "en": "The example uses synthetic member ids and a fictional annual factor of 0.5. It is not a pension rule from any jurisdiction. The lesson adapts the general transformer idea to a small TypeScript model and checks the model with six runtime tests.",
+          "es": "El ejemplo usa identificadores de afiliado sintéticos y un factor anual ficticio de 0,5. No es una regla de pensión de ninguna jurisdicción. La lección adapta la idea general de transformador a un modelo pequeño de TypeScript y comprueba el modelo con seis pruebas en tiempo de ejecución."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Transformer and lift",
+        "es": "Transformador y elevación"
+      },
+      "paragraphs": [
+        {
+          "en": "A monad transformer is a type constructor that takes a monad as an argument and returns a monad as a result. This lesson uses a concrete reader-over-Maybe stack rather than a fully generic transformer type. The inner monad is `Maybe<T>`, which has two cases: `some` carries a value, and `none` carries no value. The stack adds a reader parameter `R`: `type ReaderMaybe<R, T> = (environment: R) => Maybe<T>`. `R` is the environment type and `T` is the result type. `maybeBind` runs the next step only when the input is `some`; it returns `none` when the input is `none`.",
+          "es": "Un transformador de mónadas es un constructor de tipos que toma una mónada como argumento y devuelve una mónada como resultado. Esta lección usa una pila concreta de lectura sobre Maybe en lugar de un tipo transformador totalmente genérico. La mónada interna es `Maybe<T>`, que tiene dos casos: `some` lleva un valor y `none` no lleva valor. La pila añade un parámetro de lectura `R`: `type ReaderMaybe<R, T> = (environment: R) => Maybe<T>`. `R` es el tipo del entorno y `T` es el tipo del resultado. `maybeBind` ejecuta el paso siguiente solo cuando la entrada es `some`; devuelve `none` cuando la entrada es `none`."
+        },
+        {
+          "en": "`liftMaybe` puts an ordinary `Maybe` value into a reader computation: `liftMaybe = <R, T>(value: Maybe<T>) => () => value`. The function ignores the environment because the lifted value does not need it. The source states the lift laws as `lift . return = return` and `lift (m bind k) = (lift m) bind (lift . k)`. In plain words, lift must preserve returning a value and must preserve the order of binds. The lesson checks examples of these ideas, not the laws for every function.",
+          "es": "`liftMaybe` coloca un valor `Maybe` ordinario en un cálculo de lectura: `liftMaybe = <R, T>(value: Maybe<T>) => () => value`. La función ignora el entorno porque el valor elevado no lo necesita. La fuente enuncia las leyes de elevación como `lift . return = return` y `lift (m bind k) = (lift m) bind (lift . k)`. En palabras sencillas, la elevación debe conservar el retorno de un valor y conservar el orden de los binds. La lección comprueba ejemplos de estas ideas, no las leyes para toda función."
+        },
+        {
+          "en": "`ask` returns the environment as a `some` value. `readBind` runs a reader computation, feeds its `some` value to a function that returns another reader computation, and shares the same environment. `liftMaybe` takes `R` and `T` explicitly in the example because TypeScript cannot infer `R` from the value alone. The cost is a small amount of annotation; the benefit is that the reader effect stays visible in the type.",
+          "es": "`ask` devuelve el entorno como un valor `some`. `readBind` ejecuta un cálculo de lectura, pasa su valor `some` a una función que devuelve otro cálculo de lectura y comparte el mismo entorno. `liftMaybe` recibe `R` y `T` de forma explícita en el ejemplo porque TypeScript no puede inferir `R` solo desde el valor. El costo es una pequeña anotación; el beneficio es que el efecto de lectura sigue visible en el tipo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Using the transformer in code",
+        "es": "Usar el transformador en código"
+      },
+      "paragraphs": [
+        {
+          "en": "`PensionEnvironment` has a `planCode` and an `annualFactor`. `lookupAccrual` returns `some(42000)` for `P-0001` and `none` for any other id. `projectedPension` binds the accrual, binds `ask`, and lifts the multiplication result. The call `projectedPension('P-0001')(environment)` returns `some(21000)`. The call for `P-0002` returns `none` without running the multiplication. Every new symbol is visible in the type: `some`, `none`, `maybeBind`, `liftMaybe`, `ask` and `readBind`.",
+          "es": "`PensionEnvironment` tiene un `planCode` y un `annualFactor`. `lookupAccrual` devuelve `some(42000)` para `P-0001` y `none` para cualquier otro identificador. `projectedPension` encadena la acumulación, encadena `ask` y eleva el resultado de la multiplicación. La llamada `projectedPension('P-0001')(environment)` devuelve `some(21000)`. La llamada para `P-0002` devuelve `none` sin ejecutar la multiplicación. Cada símbolo nuevo está visible en el tipo: `some`, `none`, `maybeBind`, `liftMaybe`, `ask` y `readBind`."
+        },
+        {
+          "en": "The compile-only checks show valid values and three invalid lines. Assigning a `Maybe<number>` to `Maybe<string>` is wrong. Calling a `ReaderMaybe` without its environment is wrong. Passing a `string` parameter to the callback that should receive a number is wrong. Each invalid line has a `// @ts-expect-error` comment, so the compiler fails if the expected error disappears.",
+          "es": "Las comprobaciones de solo compilación muestran valores válidos y tres líneas inválidas. Asignar un `Maybe<number>` a `Maybe<string>` es incorrecto. Llamar a un `ReaderMaybe` sin su entorno es incorrecto. Pasar un parámetro `string` a la función que debe recibir un número es incorrecto. Cada línea inválida tiene un comentario `// @ts-expect-error`, así que el compilador falla si el error esperado desaparece."
+        },
+        {
+          "en": "The tests run the emitted JavaScript, not the TypeScript source. They check tags, the short-circuit rule of `maybeBind`, a lifted value, the environment returned by `ask`, and the projection with a present and an absent member. These tests give evidence for the samples; they do not prove the monad laws or that the plan factor is realistic.",
+          "es": "Las pruebas ejecutan el JavaScript emitido, no el código fuente TypeScript. Comprueban las etiquetas, la regla de corte de `maybeBind`, un valor elevado, el entorno devuelto por `ask` y la proyección con un afiliado presente y uno ausente. Estas pruebas dan evidencia para las muestras; no demuestran las leyes de mónada ni que el factor del plan sea realista."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only run checks the declared types. The expected diagnostics are TS2322 once; TS2345 once; TS2554 once. TypeScript checks the declared types at each assignment and call. It does not check that a `Maybe` really obeys the monad laws, that an environment has a reasonable factor, or that the projection matches pension law. The type `ReaderMaybe` is a course model; TypeScript does not enforce purity or totality.",
+          "es": "La ejecución de solo compilación comprueba los tipos declarados. Los diagnósticos esperados son TS2322 una vez; TS2345 una vez; TS2554 una vez. TypeScript comprueba los tipos declarados en cada asignación y llamada. No comprueba que un `Maybe` obedezca de verdad las leyes de mónada, que un entorno tenga un factor razonable ni que la proyección cumpla la ley de pensiones. El tipo `ReaderMaybe` es un modelo del curso; TypeScript no impone pureza ni totalidad."
+        },
+        {
+          "en": "The emitted JavaScript contains functions and objects, not the type `ReaderMaybe`. A type assertion or a value read from JSON can bypass the static checks. The six tests cover finite samples and cannot replace a proof of the lift or monad laws. The browser page also has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2.",
+          "es": "El JavaScript emitido contiene funciones y objetos, no el tipo `ReaderMaybe`. Una aserción de tipo o un valor leído de JSON puede saltar las comprobaciones estáticas. Las seis pruebas cubren muestras finitas y no sustituyen una prueba de las leyes de elevación o de mónada. La página del navegador tampoco tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2."
+        },
+        {
+          "en": "The member ids, plan code, annual factor and amounts are fictional and synthetic. The transformer has a practical benefit: the type records both the environment dependency and the optional failure, so a caller cannot forget the environment argument. The limitation is added wrapping and annotation. Lesson 32.2 compares stack order when two effects interact; lesson 33 studies controlled language for business rules.",
+          "es": "Los identificadores de afiliado, el código de plan, el factor anual y los importes son ficticios y sintéticos. El transformador tiene un beneficio práctico: el tipo registra tanto la dependencia del entorno como el fallo opcional, así que quien llama no puede olvidar el argumento del entorno. La limitación es la envoltura y la anotación añadidas. La lección 32.2 compara el orden de la pila cuando interactúan dos efectos; la lección 33 estudia el lenguaje controlado para reglas de negocio."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/monad-transformers.ts, add an import and compile-only checks to src/type-checks.ts, and add test/monad-transformers.test.js. Check the types, compile, then run six tests. The pension values are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/monad-transformers.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/monad-transformers.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los valores de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export type Maybe<T> =\n  | { readonly kind: 'some'; readonly value: T }\n  | { readonly kind: 'none' };\n\nexport const some = <T>(value: T): Maybe<T> => ({ kind: 'some', value });\nexport const none = <T>(): Maybe<T> => ({ kind: 'none' });\n\nexport const maybeBind = <T, U>(\n  input: Maybe<T>,\n  next: (value: T) => Maybe<U>,\n): Maybe<U> => (input.kind === 'some' ? next(input.value) : none());\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/monad-transformers.ts; it defines the course types and functions.",
+          "es": "Guarda esto como el inicio de src/monad-transformers.ts; define los tipos y funciones del curso."
+        }
+      },
+      {
+        "text": "export type ReaderMaybe<R, T> = (environment: R) => Maybe<T>;\n\nexport const liftMaybe = <R, T>(value: Maybe<T>): ReaderMaybe<R, T> =>\n  () => value;\n\nexport const ask = <R>(): ReaderMaybe<R, R> =>\n  (environment) => some(environment);\n\nexport const readBind = <R, T, U>(\n  computation: ReaderMaybe<R, T>,\n  next: (value: T) => ReaderMaybe<R, U>,\n): ReaderMaybe<R, U> =>\n  (environment) =>\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/monad-transformers.ts.",
+          "es": "Agrega la siguiente parte de src/monad-transformers.ts."
+        }
+      },
+      {
+        "text": "    maybeBind(computation(environment), (value) => next(value)(environment));\n\nexport interface PensionEnvironment {\n  readonly planCode: string;\n  readonly annualFactor: number;\n}\n\nexport const lookupAccrual = (memberId: string): Maybe<number> =>\n  memberId === 'P-0001' ? some(42000) : none<number>();\n\nexport const projectedPension = (\n  memberId: string,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/monad-transformers.ts.",
+          "es": "Agrega la siguiente parte de src/monad-transformers.ts."
+        }
+      },
+      {
+        "text": "): ReaderMaybe<PensionEnvironment, number> =>\n  readBind(liftMaybe<PensionEnvironment, number>(lookupAccrual(memberId)), (accrual) =>\n    readBind(ask<PensionEnvironment>(), (environment) =>\n      liftMaybe<PensionEnvironment, number>(\n        some(accrual * environment.annualFactor),\n      ),\n    ),\n  );\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/monad-transformers.ts.",
+          "es": "Agrega la siguiente parte de src/monad-transformers.ts."
+        }
+      },
+      {
+        "text": "import {\n  ask,\n  liftMaybe,\n  maybeBind,\n  none,\n  projectedPension,\n  some,\n  type Maybe,\n  type PensionEnvironment,\n  type ReaderMaybe,\n} from './monad-transformers.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst monadPensionEnv: PensionEnvironment = { planCode: 'FICTIONAL-A', annualFactor: 0.5 };\nconst monadPresent: Maybe<number> = some(42000);\nconst monadAbsent: Maybe<number> = none<number>();\nconst monadProjected: ReaderMaybe<PensionEnvironment, number> = projectedPension('P-0001');\nconst monadProjectedResult = monadProjected(monadPensionEnv);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid compile-only checks and the first expected errors to src/type-checks.ts for src/monad-transformers.ts.",
+          "es": "Agrega comprobaciones válidas de solo compilación y los primeros errores esperados a src/type-checks.ts para src/monad-transformers.ts."
+        }
+      },
+      {
+        "text": "const monadLifted: ReaderMaybe<PensionEnvironment, string> = liftMaybe(some('checked'));\nconst monadBound = maybeBind(monadPresent, (accrual) => some(accrual + 100));\nconst monadEnvironment = ask<PensionEnvironment>()(monadPensionEnv);\n\n// @ts-expect-error a Maybe<number> is not a Maybe<string>.\nconst monadWrongValue: Maybe<string> = monadPresent;\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only check block to src/type-checks.ts for src/monad-transformers.ts.",
+          "es": "Agrega el siguiente bloque de comprobación de solo compilación a src/type-checks.ts para src/monad-transformers.ts."
+        }
+      },
+      {
+        "text": "// @ts-expect-error a ReaderMaybe needs a PensionEnvironment argument.\nconst monadMissingEnvironment = monadProjected();\n\n// @ts-expect-error the bound value must be a number.\nconst monadWrongBind = maybeBind(monadPresent, (accrual: string) => some(accrual));\n\nexport const monadTransformerChecks = [\n  monadPensionEnv,\n  monadPresent,\n  monadAbsent,\n  monadProjected,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only check block to src/type-checks.ts for src/monad-transformers.ts.",
+          "es": "Agrega el siguiente bloque de comprobación de solo compilación a src/type-checks.ts para src/monad-transformers.ts."
+        }
+      },
+      {
+        "text": "  monadProjectedResult,\n  monadLifted,\n  monadBound,\n  monadEnvironment,\n  monadWrongValue,\n  monadMissingEnvironment,\n  monadWrongBind,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only check block to src/type-checks.ts for src/monad-transformers.ts.",
+          "es": "Agrega el siguiente bloque de comprobación de solo compilación a src/type-checks.ts para src/monad-transformers.ts."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  ask,\n  liftMaybe,\n  maybeBind,\n  none,\n  projectedPension,\n  some,\n} from '../dist/monad-transformers.js';\n\ntest('some and none keep their tags', () => {\n  assert.deepEqual(some(42000), { kind: 'some', value: 42000 });\n  assert.deepEqual(none(), { kind: 'none' });\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/monad-transformers.test.js; the tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/monad-transformers.test.js; las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('maybeBind applies a function to a present value', () => {\n  assert.deepEqual(\n    maybeBind(some(42000), (value) => some(value + 100)),\n    { kind: 'some', value: 42100 },\n  );\n});\n\ntest('maybeBind skips a missing value', () => {\n  assert.deepEqual(\n    maybeBind(none(), (value) => some(value + 100)),\n    { kind: 'none' },\n  );\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/monad-transformers.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/monad-transformers.test.js."
+        }
+      },
+      {
+        "text": "test('liftMaybe places a value in a reader', () => {\n  const environment = { planCode: 'FICTIONAL-A', annualFactor: 0.5 };\n  assert.deepEqual(liftMaybe(some(42000))(environment), {\n    kind: 'some',\n    value: 42000,\n  });\n});\n\ntest('ask returns the environment', () => {\n  const environment = { planCode: 'FICTIONAL-A', annualFactor: 0.5 };\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/monad-transformers.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/monad-transformers.test.js."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(ask()(environment), { kind: 'some', value: environment });\n});\n\ntest('projectedPension reads the factor and handles absence', () => {\n  const environment = { planCode: 'FICTIONAL-A', annualFactor: 0.5 };\n  assert.deepEqual(projectedPension('P-0001')(environment), {\n    kind: 'some',\n    value: 21000,\n  });\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/monad-transformers.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/monad-transformers.test.js."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(projectedPension('P-0002')(environment), { kind: 'none' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/monad-transformers.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/monad-transformers.test.js."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los archivos TypeScript y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes the emitted JavaScript files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe los archivos JavaScript emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/monad-transformers.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The first four code steps make src/monad-transformers.ts. The import step and the next check steps extend src/type-checks.ts. The test steps make test/monad-transformers.test.js. The names avoid a clash with the earlier labs.",
+        "es": "Los primeros cuatro pasos de código forman src/monad-transformers.ts. El paso de importación y los siguientes pasos de comprobación amplían src/type-checks.ts. Los pasos de prueba forman test/monad-transformers.test.js. Los nombres evitan un choque con los laboratorios anteriores."
+      },
+      {
+        "en": "The // @ts-expect-error directives mark expected compile failures: TS2322 once; TS2345 once; TS2554 once. tsc fails if one of these errors disappears.",
+        "es": "Las directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 una vez; TS2345 una vez; TS2554 una vez. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/monad-transformers.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/monad-transformers.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the three marked lines give TS2322 once; TS2345 once; TS2554 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las tres líneas marcadas dan TS2322 una vez; TS2345 una vez; TS2554 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The values, plan code and factor are fictional. The emitted JavaScript contains functions and values only; the tests check runtime behavior, not the monad laws.",
+        "es": "Los valores, el código de plan y el factor son ficticios. El JavaScript emitido contiene solo funciones y valores; las pruebas comprueban el comportamiento en tiempo de ejecución, no las leyes de mónada."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M32.L1.P1",
+      "question": {
+        "en": "What is a monad transformer, and what does `liftMaybe` do to a `Maybe` value?",
+        "es": "¿Qué es un transformador de mónadas y qué hace `liftMaybe` con un valor `Maybe`?"
+      },
+      "answer": {
+        "en": "A monad transformer is a type constructor that takes a monad and returns a monad, adding an effect layer such as a reader environment. `liftMaybe` wraps a `Maybe` value in a reader function that ignores the environment and returns the same `Maybe`, so `some` stays `some` and `none` stays `none`.",
+        "es": "Un transformador de mónadas es un constructor de tipos que toma una mónada y devuelve una mónada, añadiendo una capa de efecto como un entorno de lectura. `liftMaybe` envuelve un valor `Maybe` en una función de lectura que ignora el entorno y devuelve el mismo `Maybe`, así que `some` sigue siendo `some` y `none` sigue siendo `none`."
+      }
+    },
+    {
+      "id": "M32.L1.P2",
+      "question": {
+        "en": "Give one member id that produces `none` and one that produces `some`. What result does `projectedPension` return for each with factor 0.5?",
+        "es": "Da un identificador de afiliado que produzca `none` y otro que produzca `some`. ¿Qué resultado devuelve `projectedPension` para cada uno con factor 0,5?"
+      },
+      "answer": {
+        "en": "`P-0002` produces `none` because `lookupAccrual` returns `none`; the multiplication is not run. `P-0001` produces `some(21000)` because the accrual is 42000 and 42000 × 0.5 = 21000.",
+        "es": "`P-0002` produce `none` porque `lookupAccrual` devuelve `none`; la multiplicación no se ejecuta. `P-0001` produce `some(21000)` porque la acumulación es 42000 y 42000 × 0,5 = 21000."
+      }
+    },
+    {
+      "id": "M32.L1.P3",
+      "question": {
+        "en": "Why is `ReaderMaybe<PensionEnvironment, number>` transformer-like, and why does an absent member stop the rest of the computation?",
+        "es": "¿Por qué `ReaderMaybe<PensionEnvironment, number>` se parece a un transformador y por qué un afiliado ausente detiene el resto del cálculo?"
+      },
+      "answer": {
+        "en": "`ReaderMaybe<R, T>` is a type constructor parameterized by `R` and `T` that adds a reader effect to the `Maybe` monad, and `liftMaybe` embeds ordinary `Maybe` values into it. `readBind` calls `maybeBind`; when the lookup returns `none`, `maybeBind` returns `none` and never calls the next function, so the environment lookup and multiplication do not run.",
+        "es": "`ReaderMaybe<R, T>` es un constructor de tipos parametrizado por `R` y `T` que añade un efecto de lectura a la mónada `Maybe`, y `liftMaybe` incorpora valores `Maybe` ordinarios en él. `readBind` llama a `maybeBind`; cuando la búsqueda devuelve `none`, `maybeBind` devuelve `none` y nunca llama a la función siguiente, así que la lectura del entorno y la multiplicación no se ejecutan."
+      }
+    }
+  ]
+}

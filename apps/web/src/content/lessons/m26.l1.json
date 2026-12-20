@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 5,
+  "id": "M26.L1",
+  "moduleId": "M26",
+  "title": {
+    "en": "Monads and their laws",
+    "es": "Mónadas y sus leyes"
+  },
+  "concepts": [
+    "C-MONADS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension process that needs dependent steps"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M25; prerequisites.lessons: M25.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define Attempt, ok, fail, chainAttempt, mapAttempt, unit, bind and the three laws"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain the Attempt<T> tagged union, generic signatures, narrowing on source.ok and the fictional quote functions"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain operation types and union narrowing; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include TS2322 three times; practice P2 and P3 ask for counterexamples and laws"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states what the compiler and tests check, finite-sample limits and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M26.L1.P1 to M26.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lessons 23.2 and 25.2; sections.3 adds lessons 26.2 and 32 and module 38"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (2 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M25"
+    ],
+    "lessons": [
+      "M25.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "union-types",
+      "literal-types",
+      "discriminated-unions",
+      "strict-null-checks"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-KLEISLI-MONAD-M26",
+        "locator": "20.1 The Kleisli Category",
+        "supportedClaim": "Kleisli arrows form a category when composition is associative and has an identity arrow for every object; the functor m is then called a monad, and the laws are associativity and left and right unit."
+      },
+      {
+        "sourceId": "SRC-CTFP-BIND-M26",
+        "locator": "20.2 Fish Anatomy",
+        "supportedClaim": "A monad can be defined with bind and return instead of Kleisli composition; bind applies an embellished function to a monadic value."
+      }
+    ],
+    "adaptationDescription": "The monad definition, bind and return operations, and three laws are adapted from sections 20.1 and 20.2 of Category Theory for Programmers. Attempt, ok, fail, mapAttempt, chainAttempt, quoteFromService, addCostOfLiving, pensionQuote and the six tests are fictional course material. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define a monad with unit and bind operations for a fictional pension Attempt type.",
+      "es": "Definir una mónada con operaciones de unidad y enlace para un tipo Attempt ficticio de pensión."
+    },
+    {
+      "en": "State and test the left identity, right identity and associativity laws on sample values.",
+      "es": "Enunciar y probar las leyes de identidad por izquierda, identidad por derecha y asociatividad en valores de muestra."
+    },
+    {
+      "en": "Explain how chainAttempt short-circuits a failure and why a monad is not only about side effects.",
+      "es": "Explicar cómo chainAttempt corta un fallo y por qué una mónada no trata solo de efectos secundarios."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "When one step needs the last result",
+        "es": "Cuando un paso necesita el último resultado"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension office calculates a service quote, then adds a cost-of-living amount only when the first calculation succeeds. A functor maps a value inside a context, and an applicative combines independent contexts. Here the second calculation needs the number produced by the first. If the first step fails, the second step must not run. This lesson continues the applicative work of lesson 25.2 and the functor laws of lesson 23.2.",
+          "es": "Una oficina de pensiones ficticia calcula una cotización por servicio y luego suma un importe por costo de vida solo si el primer cálculo tiene éxito. Un funtor mapea un valor dentro de un contexto y un aplicativo combina contextos independientes. Aquí el segundo cálculo necesita el número que produce el primero. Si el primer paso falla, el segundo no debe ejecutarse. Esta lección continúa el trabajo aplicativo de la lección 25.2 y las leyes de funtor de la lección 23.2."
+        },
+        {
+          "en": "The course type `Attempt<T>` represents two outcomes: success with a value of type `T`, or failure with an error string. The tag `ok` tells them apart. `ok(value)` wraps a successful value, `fail(reason)` builds a failure, and `chainAttempt(source, next)` runs `next` only when `source` is successful. A monad is a type constructor with a unit operation and a bind operation that satisfy three laws. This lesson uses `Attempt` as a small working example. Module 38 studies Option and Result in depth.",
+          "es": "El tipo del curso `Attempt<T>` representa dos resultados: éxito con un valor de tipo `T`, o fallo con un texto de error. La etiqueta `ok` permite distinguirlos. `ok(value)` envuelve un valor exitoso, `fail(reason)` construye un fallo y `chainAttempt(source, next)` ejecuta `next` solo cuando `source` tiene éxito. Una mónada es un constructor de tipos con una operación de unidad y una operación de enlace que cumplen tres leyes. Esta lección usa `Attempt` como ejemplo práctico pequeño. El módulo 38 estudia Option y Result en profundidad."
+        },
+        {
+          "en": "The source defines a monad through Kleisli arrows: functions of the form `a -> m b`. Their composition is associative and has an identity arrow for each object. The source also shows that the same structure can be defined with bind and return instead of the fish operator.",
+          "es": "La fuente define una mónada mediante flechas de Kleisli: funciones de la forma `a -> m b`. Su composición es asociativa y tiene una flecha identidad para cada objeto. La fuente también muestra que la misma estructura se puede definir con bind y return en lugar del operador pez."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The monad operations and laws",
+        "es": "Las operaciones y leyes de la mónada"
+      },
+      "paragraphs": [
+        {
+          "en": "`ok` is the unit operation: it puts a plain value into `Attempt`. In the source notation this operation is called `return`. `chainAttempt` is bind, often written `>>=`. Its type is `(source: Attempt<T>, next: (value: T) => Attempt<U>) => Attempt<U>`. `mapAttempt` is derived from bind: it wraps the change function with `ok`.",
+          "es": "`ok` es la operación de unidad: introduce un valor simple en `Attempt`. En la notación de la fuente esta operación se llama `return`. `chainAttempt` es bind, que suele escribirse `>>=`. Su tipo es `(source: Attempt<T>, next: (value: T) => Attempt<U>) => Attempt<U>`. `mapAttempt` se deriva de bind: envuelve la función de cambio con `ok`."
+        },
+        {
+          "en": "A valid monad obeys three laws. Left identity says `chainAttempt(ok(a), f)` equals `f(a)`. Right identity says `chainAttempt(m, ok)` equals `m`. Associativity says `chainAttempt(chainAttempt(m, f), g)` equals `chainAttempt(m, (x) => chainAttempt(f(x), g))`. The source states these as the Kleisli category laws: associativity and the left and right unit laws. The laws are equations for all inputs; the tests check finite samples only.",
+          "es": "Una mónada válida cumple tres leyes. La identidad por la izquierda dice que `chainAttempt(ok(a), f)` es igual a `f(a)`. La identidad por la derecha dice que `chainAttempt(m, ok)` es igual a `m`. La asociatividad dice que `chainAttempt(chainAttempt(m, f), g)` es igual a `chainAttempt(m, (x) => chainAttempt(f(x), g))`. La fuente las enuncia como las leyes de la categoría de Kleisli: asociatividad y las leyes de unidad por izquierda y derecha. Las leyes son ecuaciones para toda entrada; las pruebas solo comprueban muestras finitas."
+        },
+        {
+          "en": "A failure short-circuits the chain. `chainAttempt(fail('closed'), next)` returns the same failure and does not call `next`. Like `mapAttempt`, `chainAttempt` leaves a failure unchanged. On success, `chainAttempt` runs `next`, while `mapAttempt` applies a plain function. Failure here is a value in the union, not a thrown exception. The compiler narrows the union when code checks `source.ok`.",
+          "es": "Un fallo corta la cadena. `chainAttempt(fail('closed'), next)` devuelve el mismo fallo y no llama a `next`. Como `mapAttempt`, `chainAttempt` deja un fallo sin cambios. Con éxito, `chainAttempt` ejecuta `next`, mientras que `mapAttempt` aplica una función simple. El fallo aquí es un valor de la unión, no una excepción lanzada. El compilador estrecha la unión cuando el código comprueba `source.ok`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A fictional pension quote",
+        "es": "Una cotización ficticia de pensión"
+      },
+      "paragraphs": [
+        {
+          "en": "`quoteFromService(years)` returns `ok(years * 40)` when `years` is at least 10; otherwise it returns `fail('service below ten years')`. Those numbers are fictional course rules, not pension law. `addCostOfLiving(amount)` returns `ok(amount + 25)` when `amount` is positive; otherwise it returns a failure. `pensionQuote(years)` chains the two steps with `chainAttempt`.",
+          "es": "`quoteFromService(years)` devuelve `ok(years * 40)` cuando `years` es al menos 10; si no, devuelve `fail('service below ten years')`. Esos números son reglas ficticias del curso, no derecho de pensiones. `addCostOfLiving(amount)` devuelve `ok(amount + 25)` cuando `amount` es positivo; si no, devuelve un fallo. `pensionQuote(years)` encadena los dos pasos con `chainAttempt`."
+        },
+        {
+          "en": "For 15 years, `quoteFromService(15)` gives `ok(600)` and `addCostOfLiving(600)` gives `ok(625)`. For 4 years, the first step gives a failure and the cost-of-living step is skipped. The result keeps the error text so a caller can report why the calculation stopped. The units are course units and the arithmetic is exact integer arithmetic.",
+          "es": "Para 15 años, `quoteFromService(15)` da `ok(600)` y `addCostOfLiving(600)` da `ok(625)`. Para 4 años, el primer paso da un fallo y se omite el paso de costo de vida. El resultado conserva el texto de error para que quien llama pueda informar por qué se detuvo el cálculo. Las unidades son unidades del curso y la aritmética es entera exacta."
+        },
+        {
+          "en": "The source warns that a monad is about composition, not only about side effects or state. `Attempt` is one small example of sequencing a value with a failure context. Other monads carry logs, state, optional values or asynchronous results. A monad is a structure for composing embellished functions; the name alone does not promise purity or safety.",
+          "es": "La fuente advierte que una mónada trata de composición, no solo de efectos secundarios o estado. `Attempt` es un ejemplo pequeño de secuenciar un valor con un contexto de fallo. Otras mónadas llevan registros, estado, valores opcionales o resultados asíncronos. Una mónada es una estructura para componer funciones adornadas; el nombre por sí solo no promete pureza ni seguridad."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler and tests check",
+        "es": "Lo que comprueban el compilador y las pruebas"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that `Attempt<T>` tags carry the right fields, that `chainAttempt` receives a function returning `Attempt<U>`, and that assignments respect `T`. The tests run the emitted JavaScript on a few values: successes, failures, short-circuiting and the three laws on samples. These tests are evidence for those samples, not a proof of the laws for every possible function.",
+          "es": "El compilador comprueba que las etiquetas de `Attempt<T>` llevan los campos correctos, que `chainAttempt` recibe una función que devuelve `Attempt<U>` y que las asignaciones respetan `T`. Las pruebas ejecutan el JavaScript emitido con algunos valores: éxitos, fallos, cortocircuito y las tres leyes en muestras. Estas pruebas son evidencia para esas muestras, no una prueba de las leyes para toda función posible."
+        },
+        {
+          "en": "The compiler does not verify the monad laws, run the code or check business rules. A plain `if` can be clearer than a monad for one dependent step. Use a monad when the same sequencing structure repeats and the laws help callers reason about composition. Lesson 26.2 turns these operations into Kleisli arrow composition. Lesson 32 studies monad transformers, and module 38 develops Option and Result.",
+          "es": "El compilador no verifica las leyes de mónada, no ejecuta el código ni comprueba reglas de negocio. Un `if` simple puede ser más claro que una mónada para un solo paso dependiente. Usa una mónada cuando la misma estructura de secuenciación se repite y las leyes ayudan a razonar sobre la composición. La lección 26.2 convierte estas operaciones en composición de flechas de Kleisli. La lección 32 estudia transformadores de mónadas y el módulo 38 desarrolla Option y Result."
+        },
+        {
+          "en": "Service years, member identifiers, amounts and error texts are synthetic and fictional. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. The lesson makes no performance claim.",
+          "es": "Los años de servicio, identificadores de afiliado, importes y textos de error son sintéticos y ficticios. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección no hace afirmaciones de rendimiento."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/monads.ts, add an import and compile-only checks to src/type-checks.ts, and add test/monads.test.js. Check the types, compile, then run six tests. The pension values and rules are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/monads.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/monads.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los valores y reglas de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export type Attempt<T> =\n  | { readonly ok: true; readonly value: T }\n  | { readonly ok: false; readonly error: string };\n\nexport const ok = <T>(value: T): Attempt<T> => ({ ok: true, value });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/monads.ts. Attempt is a tagged union for success or failure.",
+          "es": "Guarda esto como el inicio de src/monads.ts. Attempt es una unión etiquetada para éxito o fallo."
+        }
+      },
+      {
+        "text": "\nexport const fail = <T = never>(error: string): Attempt<T> => ({ ok: false, error });\n\nexport const mapAttempt = <T, U>(\n  source: Attempt<T>,\n  change: (value: T) => U,\n): Attempt<U> => (source.ok ? ok(change(source.value)) : source);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append fail and mapAttempt. mapAttempt changes only a successful value.",
+          "es": "Agrega fail y mapAttempt. mapAttempt cambia solo un valor exitoso."
+        }
+      },
+      {
+        "text": "\nexport const chainAttempt = <T, U>(\n  source: Attempt<T>,\n  next: (value: T) => Attempt<U>,\n): Attempt<U> => (source.ok ? next(source.value) : source);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append chainAttempt. It runs next only when source is successful.",
+          "es": "Agrega chainAttempt. Ejecuta next solo cuando source tiene éxito."
+        }
+      },
+      {
+        "text": "\nexport const quoteFromService = (years: number): Attempt<number> =>\n  years >= 10 ? ok(years * 40) : fail('service below ten years');\n\nexport const addCostOfLiving = (amount: number): Attempt<number> =>\n  amount > 0 ? ok(amount + 25) : fail('amount must be positive');\n\nexport const pensionQuote = (years: number): Attempt<number> =>\n  chainAttempt(quoteFromService(years), addCostOfLiving);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the fictional pension steps and pensionQuote.",
+          "es": "Agrega los pasos ficticios de pensión y pensionQuote."
+        }
+      },
+      {
+        "text": "import {\n  addCostOfLiving,\n  chainAttempt,\n  fail,\n  mapAttempt,\n  ok,\n  pensionQuote,\n  quoteFromService,\n  type Attempt,\n} from './monads.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside existing imports.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes."
+        }
+      },
+      {
+        "text": "\nconst monadCheckOk: Attempt<number> = ok(480);\nconst monadCheckFail: Attempt<number> = fail('missing service');\nconst monadCheckMapped: Attempt<string> = mapAttempt(monadCheckOk, (amount) => `P-0001: ${amount}`);\nconst monadCheckQuote: Attempt<number> = pensionQuote(15);\nconst monadCheckShort: Attempt<number> = pensionQuote(4);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid Attempt values, mapAttempt and both pensionQuote branches.",
+          "es": "Agrega valores Attempt válidos, mapAttempt y ambas ramas de pensionQuote."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error a successful Attempt needs a value of the declared type.\nconst monadCheckWrongValue: Attempt<number> = { ok: true, value: 'wrong' };\n\n// @ts-expect-error a failed Attempt needs an error string.\nconst monadCheckMissingError: Attempt<number> = { ok: false };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a wrong success value type and a missing error field.",
+          "es": "Agrega dos errores esperados: un tipo incorrecto del valor exitoso y un campo de error ausente."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error the chained result type must match the annotation.\nconst monadCheckWrongChain: Attempt<number> = chainAttempt(\n  monadCheckOk,\n  (value: number): Attempt<string> => ok(String(value)),\n);\n\nexport const monadChecks = [\n  monadCheckOk, monadCheckFail, monadCheckMapped, monadCheckQuote,\n  monadCheckShort, monadCheckWrongValue, monadCheckMissingError, monadCheckWrongChain,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a third expected error for a mismatched chained type and export every check value.",
+          "es": "Agrega un tercer error esperado por un tipo encadenado incompatible y exporta cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  addCostOfLiving,\n  chainAttempt,\n  fail,\n  mapAttempt,\n  ok,\n  pensionQuote,\n  quoteFromService,\n} from '../dist/monads.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/monads.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/monads.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('ok and fail build tagged Attempt values', () => {\n  assert.deepEqual(ok(120), { ok: true, value: 120 });\n  assert.deepEqual(fail('missing'), { ok: false, error: 'missing' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks tagged Attempt construction.",
+          "es": "Agrega la prueba 1. Comprueba la construcción etiquetada de Attempt."
+        }
+      },
+      {
+        "text": "\ntest('mapAttempt changes only the success value', () => {\n  assert.deepEqual(mapAttempt(ok(10), (value) => value * 3), { ok: true, value: 30 });\n  assert.deepEqual(mapAttempt(fail('x'), (value) => value * 3), { ok: false, error: 'x' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks mapAttempt on success and failure.",
+          "es": "Agrega la prueba 2. Comprueba mapAttempt en éxito y fallo."
+        }
+      },
+      {
+        "text": "\ntest('chainAttempt runs the next step on success', () => {\n  assert.deepEqual(chainAttempt(ok(12), (value) => ok(value + 8)), { ok: true, value: 20 });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks success sequencing.",
+          "es": "Agrega la prueba 3. Comprueba la secuenciación exitosa."
+        }
+      },
+      {
+        "text": "\ntest('chainAttempt stops on failure', () => {\n  let calls = 0;\n  const result = chainAttempt(fail('closed'), (value) => { calls += 1; return ok(value); });\n  assert.deepEqual(result, { ok: false, error: 'closed' });\n  assert.equal(calls, 0);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks that a failure short-circuits the chain.",
+          "es": "Agrega la prueba 4. Comprueba que un fallo corta la cadena."
+        }
+      },
+      {
+        "text": "\ntest('pensionQuote applies both fictional steps in order', () => {\n  assert.deepEqual(pensionQuote(15), { ok: true, value: 625 });\n  assert.deepEqual(quoteFromService(4), { ok: false, error: 'service below ten years' });\n  assert.deepEqual(addCostOfLiving(0), { ok: false, error: 'amount must be positive' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks the fictional quote and both failure branches.",
+          "es": "Agrega la prueba 5. Comprueba la cotización ficticia y ambas ramas de fallo."
+        }
+      },
+      {
+        "text": "\ntest('the three monad laws hold on samples', () => {\n  const stepFn = (value) => addCostOfLiving(value);\n  assert.deepEqual(chainAttempt(ok(30), stepFn), stepFn(30));\n  assert.deepEqual(chainAttempt(ok(30), ok), ok(30));\n  assert.deepEqual(chainAttempt(pensionQuote(15), ok), pensionQuote(15));\n  assert.deepEqual(chainAttempt(fail('closed'), ok), fail('closed'));\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6, part 1. It opens one laws test and checks left and right identity on samples.",
+          "es": "Agrega la prueba 6, parte 1. Abre una prueba de leyes y comprueba la identidad por izquierda y derecha en muestras."
+        }
+      },
+      {
+        "text": "  const next = (value) => ok(value + 5);\n  const left = chainAttempt(chainAttempt(pensionQuote(15), next), stepFn);\n  const right = chainAttempt(pensionQuote(15), (value) => chainAttempt(next(value), stepFn));\n  assert.deepEqual(left, right);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6, part 2: the associativity check and closing brace.",
+          "es": "Agrega la prueba 6, parte 2: la comprobación de asociatividad y la llave de cierre."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run exits with code 0.",
+          "es": "Comprueba los archivos TypeScript y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/monads.js and the other emitted files. A clean run exits with code 0.",
+          "es": "Escribe dist/monads.js y los demás archivos emitidos. Una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/monads.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 6 passing tests and exits with code 0.",
+          "es": "Informa 6 pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The four code steps after cd make src/monads.ts. The import step and the three check steps extend src/type-checks.ts. The import step and the six test steps make test/monads.test.js.",
+        "es": "Los cuatro pasos de código después de cd forman src/monads.ts. El paso de importación y los tres pasos de comprobación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/monads.test.js."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures, all reported as TS2322 by TypeScript 7.0.2: a success value with the wrong type, a failure without error, and a chained result with the wrong type. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados, todos informados como TS2322 por TypeScript 7.0.2: un valor exitoso con el tipo incorrecto, un fallo sin error y un resultado encadenado con el tipo incorrecto. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/monads.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/monads.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the three marked lines give TS2322 three times. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las tres líneas marcadas dan TS2322 tres veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "Service years, amounts, member ids and error texts are fictional. The emitted JavaScript contains values only; the tests check runtime values, not a general proof of the laws.",
+        "es": "Los años de servicio, importes, identificadores de afiliado y textos de error son ficticios. El JavaScript emitido contiene solo valores; las pruebas comprueban valores en tiempo de ejecución, no una prueba general de las leyes."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M26.L1.P1",
+      "question": {
+        "en": "What is the unit operation for Attempt<T>, and what does chainAttempt do when the first Attempt is a failure?",
+        "es": "¿Cuál es la operación de unidad para Attempt<T> y qué hace chainAttempt cuando el primer Attempt es un fallo?"
+      },
+      "answer": {
+        "en": "`ok(value)` is the unit operation; it wraps a value as `{ ok: true, value }`. When the first Attempt is a failure, `chainAttempt` returns that same failure without calling the next function, so the failure short-circuits the chain.",
+        "es": "`ok(value)` es la operación de unidad; envuelve un valor como `{ ok: true, value }`. Cuando el primer Attempt es un fallo, `chainAttempt` devuelve ese mismo fallo sin llamar a la función siguiente, así que el fallo corta la cadena."
+      }
+    },
+    {
+      "id": "M26.L1.P2",
+      "question": {
+        "en": "Does an Attempt value exist that does not satisfy the right identity law? Explain why no such value exists for this implementation, or give a counterexample if one exists.",
+        "es": "¿Existe un valor Attempt que no cumpla la ley de identidad por la derecha? Explica por qué no existe para esta implementación o da un contraejemplo si existe."
+      },
+      "answer": {
+        "en": "No such value exists for this implementation: `chainAttempt(ok(value), ok)` returns `ok(value)`, `chainAttempt(fail(reason), ok)` returns the same failure, and `chainAttempt` checks the tag before calling `ok`. Right identity is a required law of the monad. A broken implementation that changed the error text or wrapped a failure would violate it.",
+        "es": "No existe tal valor para esta implementación: `chainAttempt(ok(value), ok)` devuelve `ok(value)`, `chainAttempt(fail(reason), ok)` devuelve el mismo fallo y `chainAttempt` comprueba la etiqueta antes de llamar a `ok`. La identidad por la derecha es una ley exigida de la mónada. Una implementación rota que cambiara el texto de error o envolvería un fallo la violaría."
+      }
+    },
+    {
+      "id": "M26.L1.P3",
+      "question": {
+        "en": "State the three monad laws for chainAttempt and ok, and explain what the tests can and cannot establish about them.",
+        "es": "Enuncia las tres leyes de mónada para chainAttempt y ok, y explica qué pueden y qué no pueden establecer las pruebas."
+      },
+      "answer": {
+        "en": "Left identity: `chainAttempt(ok(a), f)` equals `f(a)`. Right identity: `chainAttempt(m, ok)` equals `m`. Associativity: `chainAttempt(chainAttempt(m, f), g)` equals `chainAttempt(m, (x) => chainAttempt(f(x), g))`. The tests check these equations on a few sample values; they do not prove them for every function or every input.",
+        "es": "Identidad por la izquierda: `chainAttempt(ok(a), f)` es igual a `f(a)`. Identidad por la derecha: `chainAttempt(m, ok)` es igual a `m`. Asociatividad: `chainAttempt(chainAttempt(m, f), g)` es igual a `chainAttempt(m, (x) => chainAttempt(f(x), g))`. Las pruebas comprueban estas ecuaciones con algunos valores de muestra; no las demuestran para toda función ni toda entrada."
+      }
+    }
+  ]
+}

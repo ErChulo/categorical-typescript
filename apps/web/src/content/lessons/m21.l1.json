@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 5,
+  "id": "M21.L1",
+  "moduleId": "M21",
+  "title": {
+    "en": "Recursive and utility types",
+    "es": "Tipos recursivos y de utilidad"
+  },
+  "concepts": [
+    "C-RECURSIVE-UTILITY"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional pension accounts with nested groups and several record views"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M20; prerequisites.lessons: M20.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 defines PensionNode; sections.1 defines recursive aliases and the six utility types; sections.2 applies them"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain PensionNode, Partial, Required, Readonly, Pick, Omit, Record and spread"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain recursive and utility syntax; example.steps explain imports and expected-error directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2741, TS2540, TS2353, TS2322 and TS2456 once each; practice P2 and P3 ask for examples and limits"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that recursive aliases and utility types are compile-time views, tests use samples and data is fictional"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M21.L1.P1 to M21.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lessons 16.2 and 19.2; sections.3 adds lesson 21.2"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (7 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M20"
+    ],
+    "lessons": [
+      "M20.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "literal-types",
+      "union-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-RECURSIVE-ALIASES-M21",
+        "locator": "(More) Recursive Type Aliases",
+        "supportedClaim": "TypeScript 3.7 relaxed recursive type aliases by deferring resolution at the top level, while direct self-aliases with no structure remain rejected."
+      },
+      {
+        "sourceId": "SRC-TS-UTILITY-PARTIAL-M21",
+        "locator": "Partial<Type>",
+        "supportedClaim": "Partial<Type> constructs a type with all properties of Type set to optional."
+      },
+      {
+        "sourceId": "SRC-TS-UTILITY-REQUIRED-M21",
+        "locator": "Required<Type>",
+        "supportedClaim": "Required<Type> constructs a type with all properties of Type set to required."
+      },
+      {
+        "sourceId": "SRC-TS-UTILITY-READONLY-M21",
+        "locator": "Readonly<Type>",
+        "supportedClaim": "Readonly<Type> constructs a type with all properties of Type set to readonly."
+      },
+      {
+        "sourceId": "SRC-TS-UTILITY-PICK-M21",
+        "locator": "Pick<Type, Keys>",
+        "supportedClaim": "Pick<Type, Keys> constructs a type by picking the named set of properties from Type."
+      },
+      {
+        "sourceId": "SRC-TS-UTILITY-OMIT-M21",
+        "locator": "Omit<Type, Keys>",
+        "supportedClaim": "Omit<Type, Keys> constructs a type by picking all properties from Type and then removing Keys."
+      },
+      {
+        "sourceId": "SRC-TS-UTILITY-RECORD-M21",
+        "locator": "Record<Keys, Type>",
+        "supportedClaim": "Record<Keys, Type> constructs an object type whose property keys are Keys and whose property values are Type."
+      }
+    ],
+    "adaptationDescription": "The recursive alias rule is adapted from the (More) Recursive Type Aliases section of the TypeScript 3.7 release notes, and the utility type definitions are adapted from the Utility Types page. PensionNode, AccountFile, the view aliases, helpers and six tests are fictional and written for this course. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define a recursive `PensionNode` type and write a total function that folds its tree.",
+      "es": "Definir un tipo recursivo `PensionNode` y escribir una función total que pliegue su árbol."
+    },
+    {
+      "en": "Transform an account interface with `Partial`, `Required`, `Readonly`, `Pick`, `Omit` and `Record`.",
+      "es": "Transformar una interfaz de cuenta con `Partial`, `Required`, `Readonly`, `Pick`, `Omit` y `Record`."
+    },
+    {
+      "en": "State the limits of recursive aliases and of utility types at run time.",
+      "es": "Enunciar los límites de los alias recursivos y de los tipos de utilidad en tiempo de ejecución."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Nested pension groups",
+        "es": "Grupos de pensiones anidados"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension account file can be a single member or a group that contains more members and groups. A total function must walk that nested shape. The same file also needs several views: a draft with optional fields, a complete file, a frozen view, an identifier-only view, a body without the identifier, and a map from status to file. This lesson continues the interfaces of lesson 16.2 and the mapped types of lesson 19.2.",
+          "es": "Un archivo de cuenta de pensiones ficticio puede ser un solo afiliado o un grupo que contiene más afiliados y grupos. Una función total debe recorrer esa forma anidada. El mismo archivo también necesita varias vistas: un borrador con campos opcionales, un archivo completo, una vista congelada, una vista solo con el identificador, un cuerpo sin el identificador y un mapa de estado a archivo. Esta lección continúa las interfaces de la lección 16.2 y los tipos mapeados de la lección 19.2."
+        },
+        {
+          "en": "A recursive type refers to itself through a structure with a base case. `PensionNode` is a union of a `member` leaf and a `group` node whose `children` are a readonly array of `PensionNode`. A leaf ends the recursion. TypeScript 3.7 relaxed recursive type aliases by deferring resolution at the top level, but a direct alias such as `type Foo = Foo` still has no structure and is rejected.",
+          "es": "Un tipo recursivo se refiere a sí mismo mediante una estructura con un caso base. `PensionNode` es una unión de una hoja `member` y un nodo `group` cuyos `children` son un arreglo de solo lectura de `PensionNode`. Una hoja termina la recursión. TypeScript 3.7 relajó los alias de tipo recursivos al aplazar la resolución en el nivel superior, pero un alias directo como `type Foo = Foo` sigue sin estructura y se rechaza."
+        },
+        {
+          "en": "The utility types derive new views without repeating the fields of `AccountFile`. Each view is a type expression over the original interface. The runtime object does not change when a view is applied.",
+          "es": "Los tipos de utilidad derivan vistas nuevas sin repetir los campos de `AccountFile`. Cada vista es una expresión de tipo sobre la interfaz original. El objeto en tiempo de ejecución no cambia cuando se aplica una vista."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Recursion and utility transformations",
+        "es": "Recursión y transformaciones de utilidad"
+      },
+      "paragraphs": [
+        {
+          "en": "`Partial<AccountFile>` sets every property to optional, so `{ memberId: 'P-0001' }` is a valid draft. `Required<DraftFile>` sets every property of that draft back to required. `Readonly<AccountFile>` makes every property readonly. `Pick<AccountFile, 'memberId'>` keeps only the identifier, while `Omit<AccountFile, 'memberId'>` keeps `amount` and `note` and removes the identifier. `Record<'active' | 'closed', AccountFile>` maps each status key to an `AccountFile` value.",
+          "es": "`Partial<AccountFile>` hace opcional cada propiedad, así que `{ memberId: 'P-0001' }` es un borrador válido. `Required<DraftFile>` vuelve a hacer requerida cada propiedad de ese borrador. `Readonly<AccountFile>` hace de solo lectura cada propiedad. `Pick<AccountFile, 'memberId'>` conserva solo el identificador, mientras `Omit<AccountFile, 'memberId'>` conserva `amount` y `note` y elimina el identificador. `Record<'active' | 'closed', AccountFile>` asigna cada clave de estado a un valor `AccountFile`."
+        },
+        {
+          "en": "`totalAmount` folds a `PensionNode`. On a `member` leaf it returns `amount`. On a `group` node it sums the recursive `totalAmount` of each child. The empty array of children gives `0` through `reduce`. The function is total over the declared union because each branch handles its tag.",
+          "es": "`totalAmount` pliega un `PensionNode`. En una hoja `member` devuelve `amount`. En un nodo `group` suma el `totalAmount` recursivo de cada hijo. El arreglo vacío de hijos da `0` mediante `reduce`. La función es total sobre la unión declarada porque cada rama trata su etiqueta."
+        },
+        {
+          "en": "The helpers build new values instead of changing the input. `applyDraft` spreads the base file and then the draft fields into a new object. `accountIdOf` picks the identifier, `accountBodyOf` builds the body, `fileByStatus` returns both status entries and closes its copy, and `summarizeAccount` formats a readonly view.",
+          "es": "Las funciones auxiliares construyen valores nuevos en lugar de cambiar la entrada. `applyDraft` expande el archivo base y luego los campos del borrador en un objeto nuevo. `accountIdOf` toma el identificador, `accountBodyOf` construye el cuerpo, `fileByStatus` devuelve ambas entradas de estado y cierra su copia, y `summarizeAccount` formatea una vista de solo lectura."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Using the views safely",
+        "es": "Usar las vistas con seguridad"
+      },
+      "paragraphs": [
+        {
+          "en": "`CompleteFile` needs all three members; omitting `note` gives TS2741. A `Readonly<AccountFile>` variable rejects `utilityFrozen.amount = 400` with TS2540. `AccountBody` omits `memberId`, so an object literal with that extra member gives TS2353. A `PensionNode` group without `children` gives TS2322, and a direct self-alias gives TS2456.",
+          "es": "`CompleteFile` necesita los tres miembros; omitir `note` da TS2741. Una variable `Readonly<AccountFile>` rechaza `utilityFrozen.amount = 400` con TS2540. `AccountBody` omite `memberId`, así que un literal de objeto con ese miembro extra da TS2353. Un grupo `PensionNode` sin `children` da TS2322, y un alias directo de sí mismo da TS2456."
+        },
+        {
+          "en": "`Readonly` is a compile-time view. The test checks that `applyDraft` returns a new object and leaves the base object unchanged; it does not prove that every readonly value is frozen at run time. Use `Object.freeze` at a boundary when runtime immutability is required, and keep the type and the runtime action separate.",
+          "es": "`Readonly` es una vista de tiempo de compilación. La prueba comprueba que `applyDraft` devuelve un objeto nuevo y deja el objeto base sin cambios; no demuestra que cada valor de solo lectura esté congelado en tiempo de ejecución. Usa `Object.freeze` en una frontera cuando se requiera inmutabilidad en tiempo de ejecución, y mantén separados el tipo y la acción en tiempo de ejecución."
+        },
+        {
+          "en": "Recursion needs a base case and a structure that grows toward it. A recursive function over an unchecked cyclic runtime object can still overflow the stack; the type describes the intended finite tree but does not inspect the runtime graph. Keep input validation at the boundary.",
+          "es": "La recursión necesita un caso base y una estructura que avance hacia él. Una función recursiva sobre un objeto cíclico en tiempo de ejecución y sin comprobar todavía puede desbordar la pila; el tipo describe el árbol finito previsto, pero no inspecciona el grafo en tiempo de ejecución. Mantén la validación de entrada en la frontera."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks five facts. A missing member in `CompleteFile` gives TS2741; a write to a readonly property gives TS2540; an extra `memberId` in `AccountBody` gives TS2353; a group without children gives TS2322; and a direct self-alias gives TS2456. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if an error disappears.",
+          "es": "El bloque de solo compilación comprueba cinco hechos. Un miembro faltante en `CompleteFile` da TS2741; una escritura en una propiedad de solo lectura da TS2540; un `memberId` extra en `AccountBody` da TS2353; un grupo sin hijos da TS2322; y un alias directo de sí mismo da TS2456. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si un error desaparece."
+        },
+        {
+          "en": "The utility types and recursive aliases are compile-time views. The tests call `totalAmount`, `applyDraft`, `accountIdOf`, `accountBodyOf`, `fileByStatus` and `summarizeAccount` on samples. They do not prove that an external account file has a finite tree or valid numbers. The browser page has no TypeScript compiler (OI-035), so commands run on Node with TypeScript 7.0.2. Lesson 21.2 studies branded types and an emulation of higher-kinded types.",
+          "es": "Los tipos de utilidad y los alias recursivos son vistas de tiempo de compilación. Las pruebas llaman a `totalAmount`, `applyDraft`, `accountIdOf`, `accountBodyOf`, `fileByStatus` y `summarizeAccount` con muestras. No demuestran que un archivo de cuenta externo tenga un árbol finito o números válidos. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 21.2 estudia tipos de marca y una emulación de tipos de orden superior."
+        },
+        {
+          "en": "The member ids, amounts, notes and groups are fictional and synthetic. The rules are course examples, not pension law. The compiler checks type structure; it does not check whether a group exists in a real plan or whether an amount is lawful.",
+          "es": "Los identificadores de afiliado, importes, notas y grupos son ficticios y sintéticos. Las reglas son ejemplos del curso, no derecho de pensiones. El compilador comprueba la estructura de tipos; no comprueba si un grupo existe en un plan real ni si un importe es legal."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/utilities.ts, add an import and compile-only checks to src/type-checks.ts, and add test/utilities.test.js. Check the types, compile, then run six tests. The accounts and groups are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/utilities.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/utilities.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Las cuentas y los grupos son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export type PensionNode =\n  | { readonly kind: 'member'; readonly memberId: string; readonly amount: number }\n  | { readonly kind: 'group'; readonly label: string; readonly children: readonly PensionNode[] };\n\nexport interface AccountFile {\n  readonly memberId: string;\n  readonly amount: number;\n  readonly note: string;\n}\n\nexport type DraftFile = Partial<AccountFile>;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/utilities.ts. It defines the first types and values for this lesson.",
+          "es": "Guarda esto como el inicio de src/utilities.ts. Define los primeros tipos y valores de esta lección."
+        }
+      },
+      {
+        "text": "export type CompleteFile = Required<DraftFile>;\nexport type FrozenFile = Readonly<AccountFile>;\nexport type AccountId = Pick<AccountFile, 'memberId'>;\nexport type AccountBody = Omit<AccountFile, 'memberId'>;\nexport type FileByStatus = Record<'active' | 'closed', AccountFile>;\n\nexport const totalAmount = (node: PensionNode): number =>\n  node.kind === 'member'\n    ? node.amount\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next definitions to src/utilities.ts.",
+          "es": "Agrega las siguientes definiciones a src/utilities.ts."
+        }
+      },
+      {
+        "text": "    : node.children.reduce((sum, child) => sum + totalAmount(child), 0);\n\nexport const applyDraft = (file: AccountFile, draft: DraftFile): AccountFile => ({\n  ...file,\n  ...draft,\n});\n\nexport const accountIdOf = (file: AccountFile): AccountId => ({ memberId: file.memberId });\n\nexport const accountBodyOf = (file: AccountFile): AccountBody => ({\n  amount: file.amount,\n  note: file.note,\n});\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next definitions to src/utilities.ts.",
+          "es": "Agrega las siguientes definiciones a src/utilities.ts."
+        }
+      },
+      {
+        "text": "export const fileByStatus = (file: AccountFile): FileByStatus => ({\n  active: file,\n  closed: { ...file, amount: 0, note: 'closed' },\n});\n\nexport const summarizeAccount = (file: FrozenFile): string => `${file.memberId}:${file.amount}`;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next definitions to src/utilities.ts.",
+          "es": "Agrega las siguientes definiciones a src/utilities.ts."
+        }
+      },
+      {
+        "text": "import {\n  accountBodyOf,\n  accountIdOf,\n  applyDraft,\n  fileByStatus,\n  summarizeAccount,\n  totalAmount,\n  type AccountBody,\n  type AccountFile,\n  type AccountId,\n  type CompleteFile,\n  type DraftFile,\n  type FileByStatus,\n  type FrozenFile,\n  type PensionNode,\n} from './utilities.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\n\nconst utilityDraft: DraftFile = { memberId: 'P-0001' };\nconst utilityComplete: CompleteFile = { memberId: 'P-0009', amount: 1200, note: 'checked' };\n// @ts-expect-error a complete file needs every member\nconst utilityMissing: CompleteFile = { memberId: 'P-0002', amount: 10 };\nconst utilityFrozen: FrozenFile = { memberId: 'P-0003', amount: 300, note: 'frozen' };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid values and the first expected-error checks to src/type-checks.ts. A line with @ts-expect-error must fail.",
+          "es": "Agrega valores válidos y las primeras comprobaciones de error esperado a src/type-checks.ts. Una línea con @ts-expect-error debe fallar."
+        }
+      },
+      {
+        "text": "// @ts-expect-error a Readonly file cannot be reassigned\nutilityFrozen.amount = 400;\nconst utilityId: AccountId = { memberId: 'P-0004' };\nconst utilityBody: AccountBody = { amount: 50, note: 'body' };\n// @ts-expect-error AccountBody omits memberId\nconst utilityBodyExtra: AccountBody = { memberId: 'P-0005', amount: 50, note: 'body' };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks and keep every check value in the exported array.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación y conserva cada valor en el arreglo exportado."
+        }
+      },
+      {
+        "text": "const utilityByStatus: FileByStatus = fileByStatus({ memberId: 'P-0006', amount: 600, note: 'active' });\nconst utilityNode: PensionNode = {\n  kind: 'group',\n  label: 'root',\n  children: [{ kind: 'member', memberId: 'P-0008', amount: 800 }],\n};\n// @ts-expect-error a group node needs children\nconst utilityBadNode: PensionNode = { kind: 'group', label: 'empty' };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks and keep every check value in the exported array.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación y conserva cada valor en el arreglo exportado."
+        }
+      },
+      {
+        "text": "// @ts-expect-error a direct self-alias has no structure\ntype UtilitySelfLoop = UtilitySelfLoop;\nconst utilityBase: AccountFile = { memberId: 'P-0007', amount: 700, note: 'base' };\nconst utilityMerged = applyDraft(utilityBase, { amount: 750 });\nconst utilitySummary = summarizeAccount(utilityBase);\nconst utilityTotal = totalAmount(utilityNode);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks and keep every check value in the exported array.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación y conserva cada valor en el arreglo exportado."
+        }
+      },
+      {
+        "text": "const utilityIdText = accountIdOf(utilityBase).memberId;\nconst utilityBodyText = accountBodyOf(utilityBase).note;\nconst utilityByStatusText = utilityByStatus.active.note;\nexport const utilityChecks = [\n  utilityDraft,\n  utilityComplete,\n  utilityMissing,\n  utilityFrozen,\n  utilityId,\n  utilityBody,\n  utilityBodyExtra,\n  utilityByStatus,\n  utilityNode,\n  utilityBadNode,\n  utilityBase,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks and keep every check value in the exported array.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación y conserva cada valor en el arreglo exportado."
+        }
+      },
+      {
+        "text": "  utilityMerged,\n  utilitySummary,\n  utilityTotal,\n  utilityIdText,\n  utilityBodyText,\n  utilityByStatusText,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks and keep every check value in the exported array.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación y conserva cada valor en el arreglo exportado."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  accountBodyOf,\n  accountIdOf,\n  applyDraft,\n  fileByStatus,\n  summarizeAccount,\n  totalAmount,\n} from '../dist/utilities.js';\n\ntest('totalAmount reads a member leaf', () => {\n  assert.equal(totalAmount({ kind: 'member', memberId: 'P-0001', amount: 800 }), 800);\n});\n\ntest('totalAmount sums a nested group', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/utilities.test.js. It imports the emitted file and the first tests.",
+          "es": "Guarda esto como el inicio de test/utilities.test.js. Importa el archivo emitido y las primeras pruebas."
+        }
+      },
+      {
+        "text": "  const node = {\n    kind: 'group',\n    label: 'root',\n    children: [\n      { kind: 'member', memberId: 'P-0001', amount: 800 },\n      { kind: 'group', label: 'inner', children: [{ kind: 'member', memberId: 'P-0002', amount: 400 }] },\n    ],\n  };\n  assert.equal(totalAmount(node), 1200);\n});\n\ntest('totalAmount returns zero for an empty group', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append more tests to test/utilities.test.js.",
+          "es": "Agrega más pruebas a test/utilities.test.js."
+        }
+      },
+      {
+        "text": "  assert.equal(totalAmount({ kind: 'group', label: 'empty', children: [] }), 0);\n});\n\ntest('applyDraft keeps the base and applies the fields', () => {\n  const base = { memberId: 'P-0003', amount: 700, note: 'base' };\n  const changed = applyDraft(base, { amount: 750 });\n  assert.deepEqual(changed, { memberId: 'P-0003', amount: 750, note: 'base' });\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append more tests to test/utilities.test.js.",
+          "es": "Agrega más pruebas a test/utilities.test.js."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(base, { memberId: 'P-0003', amount: 700, note: 'base' });\n});\n\ntest('accountIdOf and accountBodyOf split an account file', () => {\n  const file = { memberId: 'P-0004', amount: 300, note: 'reviewed' };\n  assert.deepEqual(accountIdOf(file), { memberId: 'P-0004' });\n  assert.deepEqual(accountBodyOf(file), { amount: 300, note: 'reviewed' });\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append more tests to test/utilities.test.js.",
+          "es": "Agrega más pruebas a test/utilities.test.js."
+        }
+      },
+      {
+        "text": "test('fileByStatus closes a copy and summarizeAccount formats the file', () => {\n  const file = { memberId: 'P-0005', amount: 500, note: 'active' };\n  const byStatus = fileByStatus(file);\n  assert.equal(byStatus.active, file);\n  assert.equal(byStatus.closed.amount, 0);\n  assert.equal(byStatus.closed.note, 'closed');\n  assert.equal(summarizeAccount(file), 'P-0005:500');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append more tests to test/utilities.test.js.",
+          "es": "Agrega más pruebas a test/utilities.test.js."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks all TypeScript files and writes nothing. Each @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba todos los archivos de TypeScript y no escribe nada. Cada línea @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/utilities.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/utilities.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/utilities.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The code steps at the start make src/utilities.ts. The import step and the check steps extend src/type-checks.ts. The test steps make test/utilities.test.js.",
+        "es": "Los pasos de código del inicio forman src/utilities.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. Los pasos de prueba forman test/utilities.test.js."
+      },
+      {
+        "en": "The five // @ts-expect-error directives mark expected compile failures: TS2741 for the incomplete file, TS2540 for the readonly write, TS2353 for the extra memberId, TS2322 for the group without children and TS2456 for the direct self-alias. tsc fails if one of these errors disappears.",
+        "es": "Las cinco directivas // @ts-expect-error marcan fallos de compilación esperados: TS2741 por el archivo incompleto, TS2540 por la escritura de solo lectura, TS2353 por el memberId extra, TS2322 por el grupo sin hijos y TS2456 por el alias directo de sí mismo. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/utilities.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/utilities.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the five marked lines give TS2741, TS2540, TS2353, TS2322 and TS2456 once each. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las cinco líneas marcadas dan TS2741, TS2540, TS2353, TS2322 y TS2456 una vez cada una. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, amounts, notes and groups are fictional. Readonly and the utility types are compile-time views; the tests check object values at run time.",
+        "es": "Los identificadores de afiliado, importes, notas y grupos son ficticios. Readonly y los tipos de utilidad son vistas de tiempo de compilación; las pruebas comprueban valores de objetos en tiempo de ejecución."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M21.L1.P1",
+      "question": {
+        "en": "Why is `PensionNode`, which mentions itself in `children`, accepted, while `type Loop = Loop` is rejected?",
+        "es": "¿Por qué `PensionNode`, que se menciona a sí mismo en `children`, se acepta, mientras `type Loop = Loop` se rechaza?"
+      },
+      "answer": {
+        "en": "`PensionNode` is a union with a base case and passes through an array structure, so the compiler can defer resolving the reference through the object or array. `type Loop = Loop` has no structure or base case, so substituting the alias would repeat `Loop` forever and TypeScript reports TS2456.",
+        "es": "`PensionNode` es una unión con un caso base y pasa por una estructura de arreglo, así que el compilador puede aplazar la resolución de la referencia mediante el objeto o el arreglo. `type Loop = Loop` no tiene estructura ni caso base, así que sustituir el alias repetiría `Loop` para siempre y TypeScript informa TS2456."
+      }
+    },
+    {
+      "id": "M21.L1.P2",
+      "question": {
+        "en": "What is the difference between `Pick<AccountFile, 'memberId'>` and `Omit<AccountFile, 'memberId'>`? Give one valid literal for each.",
+        "es": "¿Cuál es la diferencia entre `Pick<AccountFile, 'memberId'>` y `Omit<AccountFile, 'memberId'>`? Da un literal válido para cada uno."
+      },
+      "answer": {
+        "en": "`Pick` keeps only `memberId`, so `{ memberId: 'P-0001' }` is valid; an object literal that also includes `amount` is rejected as an excess property. `Omit` removes `memberId` and keeps `amount` and `note`, so `{ amount: 1200, note: 'checked' }` is valid; an object literal that also includes `memberId` is rejected as an excess property.",
+        "es": "`Pick` conserva solo `memberId`, así que `{ memberId: 'P-0001' }` es válido; un literal de objeto que también incluya `amount` se rechaza por propiedad sobrante. `Omit` elimina `memberId` y conserva `amount` y `note`, así que `{ amount: 1200, note: 'checked' }` es válido; un literal de objeto que también incluya `memberId` se rechaza por propiedad sobrante."
+      }
+    },
+    {
+      "id": "M21.L1.P3",
+      "question": {
+        "en": "Explain what `Partial<AccountFile>`, `Required<DraftFile>` and `Readonly<AccountFile>` each change, and state one limit of these utility types at run time.",
+        "es": "Explica qué cambia cada uno de `Partial<AccountFile>`, `Required<DraftFile>` y `Readonly<AccountFile>`, y enuncia un límite de estos tipos de utilidad en tiempo de ejecución."
+      },
+      "answer": {
+        "en": "`Partial` makes every property optional; `Required` makes every property required; `Readonly` makes every property readonly in the type checker. They are compile-time views: `Readonly` does not freeze an object at run time, so a JavaScript consumer can still change the property unless the boundary calls `Object.freeze`.",
+        "es": "`Partial` hace opcional cada propiedad; `Required` hace requerida cada propiedad; `Readonly` hace de solo lectura cada propiedad en el comprobador de tipos. Son vistas de tiempo de compilación: `Readonly` no congela un objeto en tiempo de ejecución, así que un consumidor de JavaScript todavía puede cambiar la propiedad a menos que la frontera llame a `Object.freeze`."
+      }
+    }
+  ]
+}

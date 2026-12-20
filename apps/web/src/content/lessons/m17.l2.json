@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 5,
+  "id": "M17.L2",
+  "moduleId": "M17",
+  "title": {
+    "en": "Generic constraints and defaults",
+    "es": "Restricciones y valores por defecto genéricos"
+  },
+  "concepts": [
+    "C-GENERIC-CONSTRAINTS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension total that needs records with an amount member"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M17; prerequisites.lessons: M17.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and 1 define constraints, defaults and combined constraints; section 2 applies them; section 3 states limits"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain extends constraints, default type arguments, intersection constraints and type argument omission"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain the syntax; example.steps explain the import, checks and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2353 once, TS2345 once, TS2322 twice and TS2344 once; practice M17.L2.P1 asks for a failing value"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states the compiler checks constraints statically, not runtime data, ranges or business rules; tests use samples"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M17.L2.P1 to M17.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests (6 new)"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 17.1 and lesson 16.2; sections.1 connects lesson 16.1; sections.3 connects module 18 and M19"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (3 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M17"
+    ],
+    "lessons": [
+      "M17.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "generics",
+      "intersection-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-GENERIC-CONSTRAINTS-M17",
+        "locator": "Generic Constraints",
+        "supportedClaim": "A generic type parameter can be constrained with extends to a type that has required members; the body may use those members, and arguments that do not satisfy the constraint are rejected."
+      },
+      {
+        "sourceId": "SRC-TS-GENERIC-DEFAULTS-M17",
+        "locator": "Generic Parameter Defaults",
+        "supportedClaim": "A default for a generic type parameter makes the corresponding type argument optional when the caller does not supply it."
+      },
+      {
+        "sourceId": "SRC-TS-INTERSECTIONS",
+        "locator": "Intersection types",
+        "supportedClaim": "An intersection type A & B requires the members of both types; a generic constraint can use an intersection to require two member sets."
+      }
+    ],
+    "adaptationDescription": "Constraints with extends, interface-defined requirements and generic parameter defaults are adapted from the Generic Constraints and Generic Parameter Defaults sections of the TypeScript Generics page. The combined constraint is adapted from the Intersection types record. GenericAmount, DefaultGenericAmount, AmountEnvelope, constrainedAmountOf, constrainedTotal, constrainedEnvelope, constrainedMemberLabel, the fictional amount samples, check values and six tests are written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Constrain a type parameter with `extends` so a body can use a guaranteed member.",
+      "es": "Restringir un parámetro de tipo con `extends` para que un cuerpo pueda usar un miembro garantizado."
+    },
+    {
+      "en": "Declare and use a default type argument that satisfies its constraint.",
+      "es": "Declarar y usar un argumento de tipo por defecto que satisfaga su restricción."
+    },
+    {
+      "en": "Combine two member requirements and explain what constrained callers may and may not pass.",
+      "es": "Combinar dos requisitos de miembros y explicar qué pueden y qué no pueden pasar quienes llaman con restricciones."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Promising only what the body needs",
+        "es": "Prometer solo lo que el cuerpo necesita"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension validator sums the `amount` member of contribution and adjustment records. A generic function `<T>(item: T): number => item.amount` cannot compile: `T` could be a string or a number, so the compiler cannot prove that `.amount` exists. A constraint states the minimum capability the body needs. `GenericAmount` is an interface with `readonly amount: number`. Writing `<T extends GenericAmount>` tells the compiler that every `T` has at least that member. This lesson continues lesson 17.1 and the interfaces from lesson 16.2.",
+          "es": "Un validador ficticio de pensiones suma el miembro `amount` de registros de contribución y de ajuste. Una función genérica `<T>(item: T): number => item.amount` no compila: `T` podría ser un texto o un número, así que el compilador no puede demostrar que exista `.amount`. Una restricción expresa la capacidad mínima que necesita el cuerpo. `GenericAmount` es una interfaz con `readonly amount: number`. Escribir `<T extends GenericAmount>` indica al compilador que cada `T` tiene al menos ese miembro. Esta lección continúa la lección 17.1 y las interfaces de la lección 16.2."
+        },
+        {
+          "en": "The `extends` keyword in a type parameter constraint means that the type argument must be assignable to the required shape. It does not mean class inheritance here. A value with extra members still satisfies the constraint, and the function may use only the members guaranteed by the constraint. The actual type argument is still inferred or supplied by the caller, so an object with `memberId` and `amount` keeps both members outside the constrained body.",
+          "es": "La palabra clave `extends` en una restricción de parámetro de tipo significa que el argumento de tipo debe ser asignable a la forma requerida. Aquí no significa herencia de clases. Un valor con miembros extra todavía satisface la restricción, y la función solo puede usar los miembros garantizados por la restricción. El argumento de tipo real se sigue infiriendo o lo aporta quien llama, así que un objeto con `memberId` y `amount` conserva ambos miembros fuera del cuerpo restringido."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Constraints and defaults",
+        "es": "Restricciones y valores por defecto"
+      },
+      "paragraphs": [
+        {
+          "en": "`constrainedAmountOf<T extends GenericAmount>(item: T): number` returns `item.amount`. Because the constraint guarantees `amount`, the property access compiles. `constrainedTotal<T extends GenericAmount>(items: readonly T[]): number` sums the amounts with `reduce`. Passing a string or an object without `amount` fails the constraint. Passing an object with `amount` and extra fields such as `memberId` or `note` is accepted.",
+          "es": "`constrainedAmountOf<T extends GenericAmount>(item: T): number` devuelve `item.amount`. Como la restricción garantiza `amount`, el acceso a la propiedad compila. `constrainedTotal<T extends GenericAmount>(items: readonly T[]): number` suma los importes con `reduce`. Pasar un texto o un objeto sin `amount` falla la restricción. Pasar un objeto con `amount` y campos extra como `memberId` o `note` se acepta."
+        },
+        {
+          "en": "A generic parameter can also have a default type argument. `interface AmountEnvelope<T extends GenericAmount = DefaultGenericAmount>` makes the type argument optional. `DefaultGenericAmount` extends `GenericAmount` and adds `memberId: string`. When a type annotation writes `AmountEnvelope` without angle brackets, the compiler uses `DefaultGenericAmount`. A default must still satisfy the constraint: writing `<T extends GenericAmount = string>` gives TS2344. The source describes defaults as making the corresponding type argument optional.",
+          "es": "Un parámetro genérico también puede tener un argumento de tipo por defecto. `interface AmountEnvelope<T extends GenericAmount = DefaultGenericAmount>` hace opcional el argumento de tipo. `DefaultGenericAmount` extiende `GenericAmount` y añade `memberId: string`. Cuando una anotación de tipo escribe `AmountEnvelope` sin corchetes angulares, el compilador usa `DefaultGenericAmount`. Un valor por defecto todavía debe satisfacer la restricción: escribir `<T extends GenericAmount = string>` da TS2344. La fuente describe los valores por defecto como una forma de hacer opcional el argumento de tipo correspondiente."
+        },
+        {
+          "en": "A constraint can require two shapes at once. `constrainedMemberLabel<T extends GenericAmount & { readonly memberId: string }>` uses an intersection type to require both `amount` and `memberId`, then returns a label with both values. The intersection comes from lesson 16.1. You can also write a named interface that extends `GenericAmount` and adds `memberId`; both describe the same requirement of both members.",
+          "es": "Una restricción puede exigir dos formas a la vez. `constrainedMemberLabel<T extends GenericAmount & { readonly memberId: string }>` usa un tipo intersección para exigir `amount` y `memberId`, y luego devuelve una etiqueta con ambos valores. La intersección viene de la lección 16.1. También puedes escribir una interfaz con nombre que extienda `GenericAmount` y añada `memberId`; ambas describen el mismo requisito de ambos miembros."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Using constraints without losing inference",
+        "es": "Usar restricciones sin perder la inferencia"
+      },
+      "paragraphs": [
+        {
+          "en": "The constraint limits what the body may assume. It does not stop the caller from passing a richer object. For `constrainedAmountOf({ memberId: 'P-0203', amount: 500 })`, the compiler infers a type with both fields, checks that it has `amount`, and accepts it. For `constrainedTotal`, the array element type must satisfy `GenericAmount`; the result is a number. A constraint states a minimum capability, not an exact type.",
+          "es": "La restricción limita lo que el cuerpo puede suponer. No impide que quien llama pase un objeto más rico. Para `constrainedAmountOf({ memberId: 'P-0203', amount: 500 })`, el compilador infiere un tipo con ambos campos, comprueba que tiene `amount` y lo acepta. Para `constrainedTotal`, el tipo del elemento del arreglo debe satisfacer `GenericAmount`; el resultado es un número. Una restricción expresa una capacidad mínima, no un tipo exacto."
+        },
+        {
+          "en": "Defaults are useful for a common type argument while keeping the declaration generic. `constrainedEnvelope<T extends GenericAmount = DefaultGenericAmount>(item: T): AmountEnvelope<T>` returns an envelope with the item and its amount. The type argument is inferred from `item` when the function is called. The default is used at places that name `AmountEnvelope` without a type argument, such as `const box: AmountEnvelope = ...` when the value carries the default shape. The default never changes the runtime object.",
+          "es": "Los valores por defecto son útiles para un argumento de tipo común sin dejar de ser genéricos. `constrainedEnvelope<T extends GenericAmount = DefaultGenericAmount>(item: T): AmountEnvelope<T>` devuelve un envoltorio con el elemento y su importe. El argumento de tipo se infiere de `item` cuando se llama a la función. El valor por defecto se usa en lugares que nombran `AmountEnvelope` sin argumento de tipo, como `const box: AmountEnvelope = ...` cuando el valor tiene la forma por defecto. El valor por defecto nunca cambia el objeto en tiempo de ejecución."
+        },
+        {
+          "en": "Combined constraints should state only what the body uses. Requiring `memberId` in `constrainedMemberLabel` is necessary because the function reads it. A function that only sums amounts should keep the smaller `GenericAmount` constraint, so callers without member ids can still use it. This is the engineering benefit of constraints: they express a minimal contract instead of accepting every type or demanding unrelated fields.",
+          "es": "Las restricciones combinadas deben expresar solo lo que usa el cuerpo. Exigir `memberId` en `constrainedMemberLabel` es necesario porque la función lo lee. Una función que solo suma importes debe mantener la restricción más pequeña `GenericAmount`, para que quienes llaman sin identificador de afiliado todavía puedan usarla. Este es el beneficio de ingeniería de las restricciones: expresan un contrato mínimo en vez de aceptar cualquier tipo o exigir campos no relacionados."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Qué comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks valid constrained uses and four invalid lines. The invalid lines give TS2353 once for an object without amount, TS2345 once for a value missing memberId, TS2322 twice for two string elements passed to `constrainedTotal`, and TS2344 once for a default that does not satisfy the constraint. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if a line stops being an error.",
+          "es": "El bloque de solo compilación comprueba usos restringidos válidos y cuatro líneas inválidas. Las líneas inválidas dan TS2353 una vez por un objeto sin amount, TS2345 una vez por un valor sin memberId, TS2322 dos veces por dos elementos de texto pasados a `constrainedTotal` y TS2344 una vez por un valor por defecto que no satisface la restricción. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si una línea deja de ser un error."
+        },
+        {
+          "en": "The compiler checks constraints and defaults statically. It does not check that an amount is a whole number, that it is positive, that a member id is authorized or that a sum matches an accounting rule. A type assertion can bypass a constraint check, and runtime data from JSON still needs validation. Tests run emitted JavaScript on samples; they do not prove the constraint for every program.",
+          "es": "El compilador comprueba restricciones y valores por defecto de forma estática. No comprueba que un importe sea un número entero, que sea positivo, que un identificador de afiliado esté autorizado ni que una suma coincida con una regla contable. Una aserción de tipo puede saltar una comprobación de restricción, y los datos de JSON todavía necesitan validación en tiempo de ejecución. Las pruebas ejecutan JavaScript emitido con muestras; no demuestran la restricción para todo programa."
+        },
+        {
+          "en": "The emitted JavaScript contains the functions and plain objects; the type parameter, constraint and default do not exist as runtime values. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. Module 18 studies variance, and module 19 studies `keyof`, indexed access and mapped types; constraints that use `keyof` wait until module 19. The amounts, member ids, records and tests are fictional.",
+          "es": "El JavaScript emitido contiene las funciones y objetos normales; el parámetro de tipo, la restricción y el valor por defecto no existen como valores en tiempo de ejecución. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. El módulo 18 estudia la varianza, y el módulo 19 estudia `keyof`, el acceso indexado y los tipos mapeados; las restricciones que usan `keyof` esperan al módulo 19. Los importes, identificadores de afiliado, registros y pruebas son ficticios."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 17.1. Add src/generic-constraints.ts, add an import and compile-only checks to src/type-checks.ts, and add test/generic-constraints.test.js. Check the types, compile, then run six earlier tests and six new tests. The amounts and member ids are fictional.",
+      "es": "Abre pension-lab de la lección 17.1. Agrega src/generic-constraints.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/generic-constraints.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Los importes y los identificadores de afiliado son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 17.1.",
+          "es": "Entra en el proyecto de la lección 17.1."
+        }
+      },
+      {
+        "text": "export interface GenericAmount {\n  readonly amount: number;\n}\n\nexport interface DefaultGenericAmount extends GenericAmount {\n  readonly memberId: string;\n}\n\nexport interface AmountEnvelope<T extends GenericAmount = DefaultGenericAmount> {\n  readonly item: T;\n  readonly amount: number;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/generic-constraints.ts. It defines the constraint, the default shape and the generic envelope.",
+          "es": "Guarda esto como el inicio de src/generic-constraints.ts. Define la restricción, la forma por defecto y el envoltorio genérico."
+        }
+      },
+      {
+        "text": "\nexport const constrainedAmountOf = <T extends GenericAmount>(item: T): number =>\n  item.amount;\n\nexport const constrainedTotal = <T extends GenericAmount>(\n  items: readonly T[],\n): number => items.reduce((sum, item) => sum + constrainedAmountOf(item), 0);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append constrainedAmountOf and constrainedTotal. Both require the amount member.",
+          "es": "Agrega constrainedAmountOf y constrainedTotal. Ambos requieren el miembro amount."
+        }
+      },
+      {
+        "text": "\nexport const constrainedEnvelope = <T extends GenericAmount = DefaultGenericAmount>(\n  item: T,\n): AmountEnvelope<T> => ({ item, amount: item.amount });\n\nexport const constrainedMemberLabel = <\n  T extends GenericAmount & { readonly memberId: string },\n>(\n  item: T,\n): string => `${item.memberId}: ${item.amount}`;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append constrainedEnvelope and constrainedMemberLabel. One uses a default; the other combines two requirements.",
+          "es": "Agrega constrainedEnvelope y constrainedMemberLabel. Uno usa un valor por defecto; el otro combina dos requisitos."
+        }
+      },
+      {
+        "text": "import {\n  constrainedAmountOf,\n  constrainedEnvelope,\n  constrainedMemberLabel,\n  constrainedTotal,\n  type AmountEnvelope,\n  type DefaultGenericAmount,\n  type GenericAmount,\n} from './generic-constraints.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst genericsCheckContribution = { memberId: 'P-0203', amount: 500 };\nconst constrainedCheckAmount = constrainedAmountOf(genericsCheckContribution);\nconst constrainedCheckTotal = constrainedTotal([\n  genericsCheckContribution,\n  { memberId: 'P-0204', amount: 700 },\n]);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid constrained calls and a total. Extra members such as memberId are allowed.",
+          "es": "Agrega llamadas restringidas válidas y un total. Se permiten miembros extra como memberId."
+        }
+      },
+      {
+        "text": "\nconst constrainedCheckEnvelope: AmountEnvelope<DefaultGenericAmount> = constrainedEnvelope({\n  memberId: 'P-0205',\n  amount: 900,\n});\nconst constrainedCheckDefaultEnvelope: AmountEnvelope = constrainedEnvelope(genericsCheckContribution);\nconst constrainedCheckLabel = constrainedMemberLabel(genericsCheckContribution);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the envelope values, including an annotation that uses the default type argument.",
+          "es": "Agrega los valores de envoltorio, incluida una anotación que usa el argumento de tipo por defecto."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error constrainedAmountOf needs a value with amount.\nconst constrainedCheckWrongAmount = constrainedAmountOf({ memberId: 'P-0206' });\n// @ts-expect-error constrainedMemberLabel needs memberId too.\nconst constrainedCheckWrongLabel = constrainedMemberLabel({ amount: 100 });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a value without amount and a value without memberId.",
+          "es": "Agrega dos errores esperados: un valor sin amount y un valor sin memberId."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error constrainedTotal needs values with amount.\nconst constrainedCheckWrongTotal = constrainedTotal(['a', 'b']);\n// @ts-expect-error a default type argument must satisfy the constraint.\ninterface BadAmountEnvelope<T extends GenericAmount = string> { readonly item: T; }\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a string array for the constrained total and an invalid default.",
+          "es": "Agrega dos errores esperados: un arreglo de textos para el total restringido y un valor por defecto inválido."
+        }
+      },
+      {
+        "text": "\nexport const constraintTypeChecks = [\n  genericsCheckContribution, constrainedCheckAmount, constrainedCheckTotal,\n  constrainedCheckEnvelope, constrainedCheckDefaultEnvelope, constrainedCheckLabel,\n  constrainedCheckWrongAmount, constrainedCheckWrongLabel,\n  constrainedCheckWrongTotal,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value of this lesson.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación de esta lección."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  constrainedAmountOf,\n  constrainedEnvelope,\n  constrainedMemberLabel,\n  constrainedTotal,\n} from '../dist/generic-constraints.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/generic-constraints.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/generic-constraints.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('constrainedAmountOf reads an amount', () => {\n  assert.equal(constrainedAmountOf({ memberId: 'P-0203', amount: 500 }), 500);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks constrainedAmountOf on a contribution record.",
+          "es": "Agrega la prueba 1. Comprueba constrainedAmountOf con un registro de contribución."
+        }
+      },
+      {
+        "text": "\ntest('constrainedAmountOf works with an extra field', () => {\n  assert.equal(constrainedAmountOf({ amount: 900, note: 'checked' }), 900);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks constrainedAmountOf with an extra field.",
+          "es": "Agrega la prueba 2. Comprueba constrainedAmountOf con un campo extra."
+        }
+      },
+      {
+        "text": "\ntest('constrainedTotal adds the amounts', () => {\n  assert.equal(constrainedTotal([\n    { memberId: 'P-0203', amount: 500 },\n    { memberId: 'P-0204', amount: 700 },\n  ]), 1200);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks the constrained total of two records.",
+          "es": "Agrega la prueba 3. Comprueba el total restringido de dos registros."
+        }
+      },
+      {
+        "text": "\ntest('constrainedTotal returns zero for an empty list', () => {\n  assert.equal(constrainedTotal([]), 0);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks the empty total.",
+          "es": "Agrega la prueba 4. Comprueba el total vacío."
+        }
+      },
+      {
+        "text": "\ntest('constrainedEnvelope returns the item and its amount', () => {\n  assert.deepEqual(constrainedEnvelope({ memberId: 'P-0205', amount: 900 }), {\n    item: { memberId: 'P-0205', amount: 900 },\n    amount: 900,\n  });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks the envelope item and amount.",
+          "es": "Agrega la prueba 5. Comprueba el elemento y el importe del envoltorio."
+        }
+      },
+      {
+        "text": "\ntest('constrainedMemberLabel reads the member id and amount', () => {\n  assert.equal(constrainedMemberLabel({ memberId: 'P-0206', amount: 750 }), 'P-0206: 750');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks the label with the combined constraint.",
+          "es": "Agrega la prueba 6. Comprueba la etiqueta con la restricción combinada."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks both lessons and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba ambas lecciones y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/generic-constraints.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/generic-constraints.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/generics.test.js test/generic-constraints.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The three code steps at the start make src/generic-constraints.ts. The import step and the five check steps extend src/type-checks.ts. The import step and the six test steps make test/generic-constraints.test.js. The constraint names avoid a clash with earlier lessons.",
+        "es": "Los tres pasos de código del inicio forman src/generic-constraints.ts. El paso de importación y los cinco pasos de comprobación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/generic-constraints.test.js. Los nombres de restricción evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "Four // @ts-expect-error directives mark expected compile failures: TS2353 once for an object without amount, TS2345 once for a value missing memberId, TS2322 twice for the string array, and TS2344 once for the invalid default. tsc fails if one of these errors disappears.",
+        "es": "Cuatro directivas // @ts-expect-error marcan fallos de compilación esperados: TS2353 una vez por un objeto sin amount, TS2345 una vez por un valor sin memberId, TS2322 dos veces por el arreglo de textos y TS2344 una vez por el valor por defecto inválido. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/generic-constraints.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input or default.",
+        "es": "La prueba importa dist/generic-constraints.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada ni cada valor por defecto."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the four marked lines give TS2353 once, TS2345 once, TS2322 twice and TS2344 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las cuatro líneas marcadas dan TS2353 una vez, TS2345 una vez, TS2322 dos veces y TS2344 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The amounts, member ids, records and default shape are fictional. Constraints check static type arguments, not runtime data, positive amounts or business rules; the six tests check samples.",
+        "es": "Los importes, identificadores de afiliado, registros y forma por defecto son ficticios. Las restricciones comprueban argumentos de tipo estáticos, no datos en tiempo de ejecución, importes positivos ni reglas de negocio; las seis pruebas comprueban muestras."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M17.L2.P1",
+      "question": {
+        "en": "Why does `constrainedAmountOf({ memberId: 'P-0206' })` fail, and which constraint is missing?",
+        "es": "¿Por qué falla `constrainedAmountOf({ memberId: 'P-0206' })` y qué restricción falta?"
+      },
+      "answer": {
+        "en": "`constrainedAmountOf` requires `T extends GenericAmount`, so the argument must have `amount: number`. The literal has only `memberId`; the compiler reports TS2353 because `memberId` is not a property of the required `GenericAmount` shape. Adding `amount` makes the call valid.",
+        "es": "`constrainedAmountOf` requiere `T extends GenericAmount`, así que el argumento debe tener `amount: number`. El literal solo tiene `memberId`; el compilador informa TS2353 porque `memberId` no es una propiedad de la forma requerida `GenericAmount`. Añadir `amount` hace válida la llamada."
+      }
+    },
+    {
+      "id": "M17.L2.P2",
+      "question": {
+        "en": "Write a valid type annotation that uses the default of `AmountEnvelope`, and explain what the default is.",
+        "es": "Escribe una anotación de tipo válida que use el valor por defecto de `AmountEnvelope` y explica cuál es el valor por defecto."
+      },
+      "answer": {
+        "en": "For example, `const box: AmountEnvelope = constrainedEnvelope({ memberId: 'P-0207', amount: 100 });`. Omitting the angle brackets uses the default type argument `DefaultGenericAmount`, which extends `GenericAmount` with `memberId: string`. The value must therefore have both `amount` and `memberId`.",
+        "es": "Por ejemplo, `const box: AmountEnvelope = constrainedEnvelope({ memberId: 'P-0207', amount: 100 });`. Omitir los corchetes angulares usa el argumento de tipo por defecto `DefaultGenericAmount`, que extiende `GenericAmount` con `memberId: string`. Por tanto, el valor debe tener `amount` y `memberId`."
+      }
+    },
+    {
+      "id": "M17.L2.P3",
+      "question": {
+        "en": "What does `<T extends GenericAmount>` allow the body to do, and what does it forbid callers from passing? Give one valid and one invalid value.",
+        "es": "¿Qué permite hacer `<T extends GenericAmount>` al cuerpo y qué prohíbe pasar a quien llama? Da un valor válido y uno inválido."
+      },
+      "answer": {
+        "en": "The constraint allows the body to read `item.amount` and return it as a number, because every valid `T` has `amount: number`. It forbids callers from passing a value without `amount`. `{ amount: 500, memberId: 'P-0208' }` is valid because it has an amount and extra fields are allowed. `{ memberId: 'P-0209' }` is invalid and fails the constraint.",
+        "es": "La restricción permite al cuerpo leer `item.amount` y devolverlo como número, porque cada `T` válido tiene `amount: number`. Prohíbe a quien llama pasar un valor sin `amount`. `{ amount: 500, memberId: 'P-0208' }` es válido porque tiene importe y se permiten campos extra. `{ memberId: 'P-0209' }` es inválido y falla la restricción."
+      }
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 5,
+  "id": "M36.L1",
+  "moduleId": "M36",
+  "title": {
+    "en": "Invariants and algebraic modeling",
+    "es": "Invariantes y modelado algebraico"
+  },
+  "concepts": [
+    "C-INVARIANTS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional pension cases whose flat records allow contradictory states"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M35; prerequisites.lessons: M35.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define invariants, algebraic data types and the CaseRecord union"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain the literal tag, CaseRecord, CaseCheck, constructors and narrowing"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the syntax; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2353, TS2322 and TS2339; practice P1 asks for an illegal object"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states what the compiler checks, runtime limits, assertions, external data and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M36.L1.P1 to M36.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects M10, M11 and M35; sections.3 adds M36.L2 and M37"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (six records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M35"
+    ],
+    "lessons": [
+      "M35.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "literal-types",
+      "discriminated-unions"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-INVARIANT-DEFINITION-M36",
+        "locator": "Invariant (mathematics)",
+        "supportedClaim": "A mathematical invariant is a property of an object that remains unchanged after operations or transformations of a stated kind are applied."
+      },
+      {
+        "sourceId": "SRC-WIKI-INVARIANT-M36",
+        "locator": "Invariants in computer science",
+        "supportedClaim": "In computer science, an invariant is a logical assertion that remains true during a specified phase of program execution."
+      },
+      {
+        "sourceId": "SRC-WIKI-ADT-M36",
+        "locator": "Algebraic data type",
+        "supportedClaim": "An algebraic data type is built from sum and product constructions; a sum type is a choice between variants that can carry different data."
+      },
+      {
+        "sourceId": "SRC-WIKI-ADT-PATTERN-M36",
+        "locator": "Pattern matching",
+        "supportedClaim": "A constructor acts as a tag for a kind of data, and pattern matching checks the constructor and extracts its data."
+      },
+      {
+        "sourceId": "SRC-TS-UNIONS",
+        "locator": "Union Types",
+        "supportedClaim": "A TypeScript union value matches one member; before narrowing, only operations valid for every member are allowed."
+      },
+      {
+        "sourceId": "SRC-TS-LITERAL-TYPES",
+        "locator": "Literal Types",
+        "supportedClaim": "A literal type names a specific string value, so open, closed and suspended can be used as tags."
+      }
+    ],
+    "adaptationDescription": "The invariant and algebraic data type definitions are adapted from the Wikipedia pages Invariant (mathematics) and Algebraic data type. The union and literal type rules are adapted from the TypeScript Everyday Types page. OpenCase, ClosedCase, SuspendedCase, CaseRecord, CaseCheck, openCase, closeCase, suspendCase, describeCase, all ids, dates, reasons and the six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "State a data invariant for a fictional pension case and enforce it with a discriminated union.",
+      "es": "Enunciar un invariante de datos para un caso de pensión ficticio y hacerlo cumplir con una unión discriminada."
+    },
+    {
+      "en": "Model legal case shapes so an open case cannot carry a closing date and a closed case must carry one.",
+      "es": "Modelar las formas legales de un caso para que un caso abierto no pueda llevar fecha de cierre y uno cerrado deba llevarla."
+    },
+    {
+      "en": "Distinguish a compile-time invariant from a runtime check and explain what the tests cover.",
+      "es": "Distinguir un invariante de compilación de una comprobación en tiempo de ejecución y explicar qué cubren las pruebas."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A case record that cannot lie",
+        "es": "Un registro de caso que no puede mentir"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension office records case ids, member ids and a case status. A flat record with an optional `closedOn` field admits contradictory values: an open case with a closing date, or a closed case without one. The problem is not the formatter. The data shape permits states the business rules forbid. This lesson continues the product and coproduct shapes from lessons 10 and 11 and the explicit model assumptions from lesson 35.2.",
+          "es": "Una oficina de pensiones ficticia registra identificadores de caso, identificadores de afiliado y un estado. Un registro plano con un campo opcional `closedOn` admite valores contradictorios: un caso abierto con fecha de cierre o un caso cerrado sin ella. El problema no es el formateador. La forma de los datos permite estados que las reglas de negocio prohíben. Esta lección continúa las formas de producto y coproducto de las lecciones 10 y 11 y los supuestos explícitos del modelo de la lección 35.2."
+        },
+        {
+          "en": "An algebraic data type combines other types with sums and products. A sum type is a choice between tagged variants, and each variant can carry different data. Here `OpenCase`, `ClosedCase` and `SuspendedCase` are product interfaces, and `CaseRecord = OpenCase | ClosedCase | SuspendedCase` is their sum. The literal `kind` field is the tag. Pattern matching, or a runtime check on that tag followed by type narrowing, selects the variant.",
+          "es": "Un tipo de datos algebraico combina otros tipos con sumas y productos. Un tipo suma es una elección entre variantes etiquetadas, y cada variante puede llevar datos distintos. Aquí `OpenCase`, `ClosedCase` y `SuspendedCase` son interfaces de producto, y `CaseRecord = OpenCase | ClosedCase | SuspendedCase` es su suma. El campo literal `kind` es la etiqueta. La coincidencia de patrones, o una comprobación en ejecución de esa etiqueta seguida de estrechamiento de tipos, selecciona la variante."
+        },
+        {
+          "en": "An invariant is a property that remains true through the operations under study. In program reasoning, it is a logical assertion that stays true during a chosen phase of execution. The invariant for this lesson is simple: a `CaseRecord` has exactly one legal shape, a closed record always has `closedOn`, and open or suspended records never have it. The union and its constructors preserve that property on every value the constructors return.",
+          "es": "Un invariante es una propiedad que permanece verdadera a través de las operaciones estudiadas. En el razonamiento sobre programas, es una aserción lógica que sigue siendo verdadera durante una fase elegida de la ejecución. El invariante de esta lección es sencillo: un `CaseRecord` tiene exactamente una forma legal, un registro cerrado siempre tiene `closedOn`, y los registros abiertos o suspendidos nunca lo tienen. La unión y sus constructores preservan esa propiedad en cada valor que devuelven los constructores."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Invariants in types and code",
+        "es": "Invariantes en tipos y código"
+      },
+      "paragraphs": [
+        {
+          "en": "Make illegal states unrepresentable by giving each legal state its own type. `OpenCase` has `kind: 'open'`, `caseId` and `memberId`. `ClosedCase` adds `closedOn`, and `SuspendedCase` adds a `reason`. `CaseRecord` is the union of the three. A caller cannot read `record.closedOn` on a `CaseRecord` until the code proves that the value is closed. This is the narrowing rule from lesson 15.2 applied to a tagged union.",
+          "es": "Haz que los estados ilegales sean irrepresentables dando a cada estado legal su propio tipo. `OpenCase` tiene `kind: 'open'`, `caseId` y `memberId`. `ClosedCase` añade `closedOn`, y `SuspendedCase` añade un `reason`. `CaseRecord` es la unión de los tres. Quien llama no puede leer `record.closedOn` en un `CaseRecord` hasta que el código demuestra que el valor está cerrado. Esta es la regla de estrechamiento de la lección 15.2 aplicada a una unión etiquetada."
+        },
+        {
+          "en": "Constructors keep the invariant at run time. `openCase(caseId, memberId)` checks that both strings contain non-blank text and returns `{ ok: true, value }` or `{ ok: false, error }`. `closeCase(record, closedOn)` accepts any `CaseRecord`, rejects every record whose `kind` is not `'open'`, checks the date text, and returns a `ClosedCase` with the same ids. `suspendCase` is similar and stores a reason. The result type is a course-specific `CaseCheck` union; lesson 38 studies Option and Result in depth.",
+          "es": "Los constructores mantienen el invariante en tiempo de ejecución. `openCase(caseId, memberId)` comprueba que ambos textos no estén vacíos y devuelve `{ ok: true, value }` o `{ ok: false, error }`. `closeCase(record, closedOn)` acepta cualquier `CaseRecord`, rechaza todo registro cuyo `kind` no sea `'open'`, comprueba el texto de la fecha y devuelve un `ClosedCase` con los mismos identificadores. `suspendCase` es similar y guarda un motivo. El tipo de resultado es una unión `CaseCheck` propia del curso; la lección 38 estudia Option y Result en profundidad."
+        },
+        {
+          "en": "`CaseCheck` forces the caller to handle both outcomes. After `if (!result.ok) return result.error;`, TypeScript narrows `result` to the success branch, so `result.value` is safe. Without that check, reading `result.value` is a type error because the failure branch has no `value`. The function names and the case ids in the lab are written for this course and are fictional.",
+          "es": "`CaseCheck` obliga a quien llama a tratar ambos resultados. Después de `if (!result.ok) return result.error;`, TypeScript estrecha `result` a la rama de éxito, así que `result.value` es seguro. Sin esa comprobación, leer `result.value` es un error de tipo porque la rama de fallo no tiene `value`. Los nombres de funciones y los identificadores de caso del laboratorio están escritos para este curso y son ficticios."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Constructors and narrowing",
+        "es": "Constructores y estrechamiento"
+      },
+      "paragraphs": [
+        {
+          "en": "`openCase` returns `{ kind: 'open', caseId, memberId }` only after a non-blank check. `closeCase` first checks `record.kind !== 'open'` and returns an error for any closed or suspended record. In the remaining branch TypeScript knows `record` is `OpenCase`, so `record.caseId` and `record.memberId` are valid. The function then returns a new object and does not modify the input. `suspendCase` applies the same pattern with a required reason.",
+          "es": "`openCase` devuelve `{ kind: 'open', caseId, memberId }` solo después de comprobar que los textos no estén vacíos. `closeCase` primero comprueba `record.kind !== 'open'` y devuelve un error para cualquier registro cerrado o suspendido. En la rama restante TypeScript sabe que `record` es `OpenCase`, así que `record.caseId` y `record.memberId` son válidos. La función devuelve entonces un objeto nuevo y no modifica la entrada. `suspendCase` aplica el mismo patrón con un motivo obligatorio."
+        },
+        {
+          "en": "`describeCase` uses three `if` returns on `record.kind`. After the open and suspended branches return, the remaining value must be `ClosedCase`, so `record.closedOn` compiles without a cast. A `switch` with an exhaustive `never` branch, as in lesson 36.2, gives the same guarantee. The lab uses the simpler `if` form so every step stays small. A valid call is `closeCase(openCase('C-1002', 'P-0002').value, '2026-12-20')`; an invalid type is an open literal that also supplies `closedOn`.",
+          "es": "`describeCase` usa tres retornos con `if` sobre `record.kind`. Después de que las ramas abierta y suspendida retornan, el valor restante debe ser `ClosedCase`, así que `record.closedOn` compila sin conversión. Un `switch` con una rama `never` exhaustiva, como en la lección 36.2, da la misma garantía. El laboratorio usa la forma simple con `if` para que cada paso sea breve. Una llamada válida es `closeCase(openCase('C-1002', 'P-0002').value, '2026-12-20')`; un tipo inválido es un literal abierto que además suministra `closedOn`."
+        },
+        {
+          "en": "The compile-only block in `src/type-checks.ts` checks key facts on samples: valid values assign to `CaseRecord`, the constructor calls type-check, an `OpenCase` with `closedOn` gives TS2353, a closed `CaseRecord` without `closedOn` gives TS2322, and reading `closedOn` on a `CaseRecord` gives TS2339. Each expected failure has a `// @ts-expect-error` directive, so `tsc --noEmit` fails if the error disappears.",
+          "es": "El bloque de solo compilación en `src/type-checks.ts` comprueba hechos clave sobre muestras: los valores válidos se asignan a `CaseRecord`, las llamadas a constructores pasan el tipo, un `OpenCase` con `closedOn` da TS2353, un `CaseRecord` cerrado sin `closedOn` da TS2322 y leer `closedOn` en un `CaseRecord` da TS2339. Cada fallo esperado tiene una directiva `// @ts-expect-error`, así que `tsc --noEmit` falla si el error desaparece."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks declared types, not runtime data. The emitted JavaScript contains plain objects and functions, not the union. A type assertion `as` can bypass a check, and a value parsed from JSON has no guaranteed shape. The constructors check blank text at run time, but they do not validate date formats, member existence or authorization. The tests run emitted JavaScript on samples; they do not prove every input. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2 and Node.js 24.22.1.",
+          "es": "El compilador comprueba tipos declarados, no datos en tiempo de ejecución. El JavaScript emitido contiene objetos y funciones simples, no la unión. Una aserción de tipo `as` puede saltar una comprobación, y un valor leído de JSON no tiene forma garantizada. Los constructores comprueban textos vacíos en tiempo de ejecución, pero no validan formatos de fecha, existencia del afiliado ni autorización. Las pruebas ejecutan JavaScript emitido con muestras; no demuestran cada entrada. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2 y Node.js 24.22.1."
+        },
+        {
+          "en": "The pension cases, ids, dates and reasons are fictional and synthetic. They do not describe a real plan or a real participant. The invariant is a property of the course data model; it does not replace a database constraint or a business-rule engine. Lesson 36.2 turns the legal case states into a small state machine, and lesson 37 connects requirements, types, functions and tests by identifier.",
+          "es": "Los casos de pensión, identificadores, fechas y motivos son ficticios y sintéticos. No describen un plan real ni un afiliado real. El invariante es una propiedad del modelo de datos del curso; no sustituye una restricción de base de datos ni un motor de reglas de negocio. La lección 36.2 convierte los estados legales del caso en una máquina de estados pequeña, y la lección 37 conecta requisitos, tipos, funciones y pruebas mediante identificadores."
+        },
+        {
+          "en": "Read the `openCase` tests first, then the negative cases. If you remove one `// @ts-expect-error` line, the recorded run reports one TS2353, one TS2322 and one TS2339 across the three invalid lines. Fix the type or the value, not the directive. The browser cannot run this check; use a local Node toolchain with TypeScript 7.0.2.",
+          "es": "Lee primero las pruebas de `openCase` y luego los casos negativos. Si quitas una línea `// @ts-expect-error`, la ejecución registrada informa un TS2353, un TS2322 y un TS2339 en las tres líneas inválidas. Corrige el tipo o el valor, no la directiva. El navegador no puede ejecutar esta comprobación; usa una cadena de herramientas local de Node con TypeScript 7.0.2."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/invariants.ts, add an import and compile-only checks to src/type-checks.ts, and add test/invariants.test.js. Check the types, compile, then run six tests. The pension cases are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/invariants.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/invariants.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los casos de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export interface OpenCase { readonly kind: 'open'; readonly caseId: string; readonly memberId: string; }\nexport interface ClosedCase { readonly kind: 'closed'; readonly caseId: string; readonly memberId: string; readonly closedOn: string; }\nexport interface SuspendedCase { readonly kind: 'suspended'; readonly caseId: string; readonly memberId: string; readonly reason: string; }\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/invariants.ts. Each legal case shape is a separate interface with its literal kind tag.",
+          "es": "Guarda esto como el inicio de src/invariants.ts. Cada forma legal de caso es una interfaz separada con su etiqueta literal kind."
+        }
+      },
+      {
+        "text": "\nexport type CaseRecord = OpenCase | ClosedCase | SuspendedCase;\nexport type CaseCheck =\n  | { readonly ok: true; readonly value: CaseRecord }\n  | { readonly ok: false; readonly error: string };\n\nconst nonBlank = (value: string): boolean => value.trim().length > 0;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the CaseRecord union, the CaseCheck result type and the non-blank helper.",
+          "es": "Agrega la unión CaseRecord, el tipo de resultado CaseCheck y el ayudante de texto no vacío."
+        }
+      },
+      {
+        "text": "\nexport const openCase = (caseId: string, memberId: string): CaseCheck => {\n  if (!nonBlank(caseId) || !nonBlank(memberId)) {\n    return { ok: false, error: 'caseId and memberId required' };\n  }\n  return { ok: true, value: { kind: 'open', caseId, memberId } };\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append openCase. It accepts only non-blank ids and returns an open record.",
+          "es": "Agrega openCase. Acepta solo identificadores no vacíos y devuelve un registro abierto."
+        }
+      },
+      {
+        "text": "\nexport const closeCase = (record: CaseRecord, closedOn: string): CaseCheck => {\n  if (record.kind !== 'open') return { ok: false, error: 'only an open case can close' };\n  if (!nonBlank(closedOn)) return { ok: false, error: 'closedOn is required' };\n  return { ok: true, value: { kind: 'closed', caseId: record.caseId, memberId: record.memberId, closedOn } };\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append closeCase. It rejects every non-open record, narrows the open one and adds closedOn.",
+          "es": "Agrega closeCase. Rechaza todo registro no abierto, estrecha el registro abierto y añade closedOn."
+        }
+      },
+      {
+        "text": "\nexport const suspendCase = (record: CaseRecord, reason: string): CaseCheck => {\n  if (record.kind !== 'open') return { ok: false, error: 'an open case is required' };\n  if (!nonBlank(reason)) return { ok: false, error: 'reason is required' };\n  return { ok: true, value: { kind: 'suspended', caseId: record.caseId, memberId: record.memberId, reason } };\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append suspendCase. A suspended record stores a reason and still has no closedOn.",
+          "es": "Agrega suspendCase. Un registro suspendido guarda un motivo y sigue sin tener closedOn."
+        }
+      },
+      {
+        "text": "\nexport const describeCase = (record: CaseRecord): string => {\n  if (record.kind === 'open') return `${record.caseId}: open`;\n  if (record.kind === 'suspended') return `${record.caseId}: suspended (${record.reason})`;\n  return `${record.caseId}: closed on ${record.closedOn}`;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append describeCase. The if returns narrow the remaining branch to ClosedCase.",
+          "es": "Agrega describeCase. Los retornos con if estrechan la rama restante a ClosedCase."
+        }
+      },
+      {
+        "text": "import {\n  closeCase,\n  describeCase as describeInvariantCase,\n  openCase,\n  suspendCase,\n  type CaseRecord,\n  type ClosedCase,\n  type OpenCase,\n} from './invariants.js';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst invariantOpen: CaseRecord = { kind: 'open', caseId: 'C-1001', memberId: 'P-0001' };\nconst invariantClosed: ClosedCase = { kind: 'closed', caseId: 'C-1002', memberId: 'P-0002', closedOn: '2026-12-20' };\nconst invariantSummary = describeInvariantCase(invariantClosed);\nconst invariantOpenCheck = openCase('C-1003', 'P-0003');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid open and closed values, a summary call and an openCase call.",
+          "es": "Agrega valores válidos abierto y cerrado, una llamada de resumen y una llamada a openCase."
+        }
+      },
+      {
+        "text": "\nconst invariantCloseCheck = closeCase(invariantOpen, '2026-12-21');\nconst invariantSuspendCheck = suspendCase(invariantOpen, 'review');\n// @ts-expect-error an open case has no closedOn property.\nconst invariantOpenWithDate: OpenCase = { kind: 'open', caseId: 'C-1004', memberId: 'P-0004', closedOn: '2026-12-20' };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append closeCase and suspendCase calls and the first expected error: closedOn on an open case.",
+          "es": "Agrega llamadas a closeCase y suspendCase y el primer error esperado: closedOn en un caso abierto."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error a closed case requires closedOn.\nconst invariantClosedMissingDate: CaseRecord = { kind: 'closed', caseId: 'C-1005', memberId: 'P-0005' };\n// @ts-expect-error closedOn exists only on the closed variant.\nconst invariantClosedOn = (record: CaseRecord): string => record.closedOn;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the other two expected errors: a closed value without closedOn and reading closedOn on the union.",
+          "es": "Agrega los otros dos errores esperados: un valor cerrado sin closedOn y leer closedOn en la unión."
+        }
+      },
+      {
+        "text": "\nexport const invariantsChecks = [invariantOpen, invariantClosed, invariantSummary, invariantOpenCheck, invariantCloseCheck, invariantSuspendCheck, invariantOpenWithDate, invariantClosedMissingDate, invariantClosedOn];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { closeCase, describeCase, openCase, suspendCase } from '../dist/invariants.js';\n\ntest('openCase creates an open record', () => {\n  const result = openCase('C-1001', 'P-0001');\n  assert.equal(result.ok, true);\n  assert.equal(result.value.kind, 'open');\n  assert.equal('closedOn' in result.value, false);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/invariants.test.js. The first test checks the open shape and its members.",
+          "es": "Guarda esto como el inicio de test/invariants.test.js. La primera prueba comprueba la forma abierta y sus miembros."
+        }
+      },
+      {
+        "text": "\ntest('openCase rejects a blank caseId', () => {\n  assert.equal(openCase(' ', 'P-0001').ok, false);\n});\n\ntest('closeCase refuses a closed record', () => {\n  const opened = openCase('C-1003', 'P-0003');\n  const closed = closeCase(opened.value, '2026-12-20');\n  assert.equal(closeCase(closed.value, '2026-12-21').ok, false);\n  assert.equal(closeCase(opened.value, ' ').ok, false);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 2 and 3: blank ids are rejected, and a closed case cannot close again.",
+          "es": "Agrega las pruebas 2 y 3: los identificadores vacíos se rechazan y un caso cerrado no se cierra otra vez."
+        }
+      },
+      {
+        "text": "\ntest('closeCase adds closedOn and keeps the member', () => {\n  const opened = openCase('C-1002', 'P-0002');\n  const closed = closeCase(opened.value, '2026-12-20');\n  assert.equal(closed.ok, true);\n  assert.deepEqual(closed.value, { kind: 'closed', caseId: 'C-1002', memberId: 'P-0002', closedOn: '2026-12-20' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4: closeCase returns all fields and a new object.",
+          "es": "Agrega la prueba 4: closeCase devuelve todos los campos y un objeto nuevo."
+        }
+      },
+      {
+        "text": "\ntest('suspendCase requires a reason and keeps case data', () => {\n  const opened = openCase('C-1004', 'P-0004');\n  assert.equal(suspendCase(opened.value, '').ok, false);\n  const suspended = suspendCase(opened.value, 'awaiting evidence');\n  assert.equal(suspended.ok, true);\n  assert.equal(suspended.value.reason, 'awaiting evidence');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5: suspendCase checks its reason and keeps the case ids.",
+          "es": "Agrega la prueba 5: suspendCase comprueba su motivo y conserva los identificadores del caso."
+        }
+      },
+      {
+        "text": "\ntest('describeCase handles variants', () => {\n  const opened = openCase('C-5', 'P-5');\n  const done = closeCase(opened.value, '2026-12-20');\n  const held = suspendCase(opened.value, 'review');\n  assert.equal(describeCase(opened.value), 'C-5: open');\n  assert.equal(describeCase(done.value), 'C-5: closed on 2026-12-20');\n  assert.equal(describeCase(held.value), 'C-5: suspended (review)');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6: describeCase handles the three narrowed shapes.",
+          "es": "Agrega la prueba 6: describeCase maneja las tres formas estrechadas."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the TypeScript files and writes nothing. The three // @ts-expect-error lines are expected errors; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los archivos de TypeScript y no escribe nada. Las tres líneas // @ts-expect-error son errores esperados; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/invariants.js. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/invariants.js. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/invariants.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The six code steps at the start make src/invariants.ts. The import step and the four check steps extend src/type-checks.ts. The import step and the five test steps make test/invariants.test.js.",
+        "es": "Los seis pasos de código del inicio forman src/invariants.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los cinco pasos de prueba forman test/invariants.test.js."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2353 for closedOn on an open record, TS2322 for a closed CaseRecord without closedOn, and TS2339 for reading closedOn on the union.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2353 por closedOn en un registro abierto, TS2322 por un CaseRecord cerrado sin closedOn y TS2339 por leer closedOn en la unión."
+      },
+      {
+        "en": "The test imports dist/invariants.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/invariants.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the three marked lines give TS2353 once, TS2322 once and TS2339 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las tres líneas marcadas dan TS2353 una vez, TS2322 una vez y TS2339 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The case ids, member ids, dates and reasons are fictional. The emitted JavaScript contains plain values; the tests check runtime values, not type-level guarantees or real pension rules.",
+        "es": "Los identificadores de caso, afiliados, fechas y motivos son ficticios. El JavaScript emitido contiene valores simples; las pruebas comprueban valores en tiempo de ejecución, no garantías de tipo ni reglas reales de pensión."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M36.L1.P1",
+      "question": {
+        "en": "What invariant does CaseRecord enforce about closedOn? Give one illegal object and explain why it is illegal.",
+        "es": "¿Qué invariante hace cumplir CaseRecord sobre closedOn? Da un objeto ilegal y explica por qué es ilegal."
+      },
+      "answer": {
+        "en": "A closed record always has closedOn, and an open or suspended record never has it. `{ kind: 'closed', caseId: 'C-1', memberId: 'P-1' }` is illegal because the closed variant requires closedOn; the compiler reports TS2322. `{ kind: 'open', caseId: 'C-1', memberId: 'P-1', closedOn: '2026-12-20' }` is illegal because OpenCase has no closedOn; it gives TS2353.",
+        "es": "Un registro cerrado siempre tiene closedOn, y un registro abierto o suspendido nunca lo tiene. `{ kind: 'closed', caseId: 'C-1', memberId: 'P-1' }` es ilegal porque la variante cerrada requiere closedOn; el compilador informa TS2322. `{ kind: 'open', caseId: 'C-1', memberId: 'P-1', closedOn: '2026-12-20' }` es ilegal porque OpenCase no tiene closedOn; da TS2353."
+      }
+    },
+    {
+      "id": "M36.L1.P2",
+      "question": {
+        "en": "Why does closeCase return a CaseCheck instead of writing closedOn onto any record it receives?",
+        "es": "¿Por qué closeCase devuelve un CaseCheck en vez de escribir closedOn en cualquier registro que recibe?"
+      },
+      "answer": {
+        "en": "Only an open case may close. The CaseCheck union returns a value only when the record is open and the date text is present; otherwise it returns an error. The type forces the caller to handle both branches. If closeCase accepted a flat record, it could create a closed record without a date or overwrite a closed case.",
+        "es": "Solo un caso abierto puede cerrarse. La unión CaseCheck devuelve un valor solo cuando el registro está abierto y el texto de fecha está presente; si no, devuelve un error. El tipo obliga a quien llama a tratar ambas ramas. Si closeCase aceptara un registro plano, podría crear un registro cerrado sin fecha o sobrescribir un caso cerrado."
+      }
+    },
+    {
+      "id": "M36.L1.P3",
+      "question": {
+        "en": "Define an invariant. Explain how the union and constructors preserve the case invariant, and name one check a constructor still cannot prove.",
+        "es": "Define un invariante. Explica cómo la unión y los constructores preservan el invariante del caso y nombra una comprobación que un constructor todavía no puede demostrar."
+      },
+      "answer": {
+        "en": "An invariant is a property that remains true through the operations under study; in code it is a logical assertion that holds during a phase. The union makes closedOn available only on ClosedCase, and the constructors reject non-open records and blank text, so every returned value has one legal shape. A constructor cannot prove that a date is a real calendar date, that a member exists or that an actor is authorized; those need runtime validation or business rules.",
+        "es": "Un invariante es una propiedad que permanece verdadera a través de las operaciones estudiadas; en código es una aserción lógica que se cumple durante una fase. La unión hace que closedOn esté disponible solo en ClosedCase, y los constructores rechazan registros no abiertos y textos vacíos, así que cada valor devuelto tiene una forma legal. Un constructor no puede demostrar que una fecha sea una fecha real del calendario, que un afiliado exista o que un actor esté autorizado; eso requiere validación en tiempo de ejecución o reglas de negocio."
+      }
+    }
+  ]
+}

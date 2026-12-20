@@ -1,0 +1,563 @@
+{
+  "schemaVersion": 5,
+  "id": "M38.L2",
+  "moduleId": "M38",
+  "title": {
+    "en": "Error taxonomy and unknown values",
+    "es": "Taxonomía de errores y valores unknown"
+  },
+  "concepts": [
+    "C-ERROR-TAXONOMY"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension import that separates expected domain failures from defects"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M38; prerequisites.lessons: M38.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define unknown, the error taxonomy and the result boundary"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain unknown, narrowing, the error branches and each helper function"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the syntax; example.steps explain imports, guards and narrowing"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS18046 once and TS2322 twice; practice M38.L2.P2 asks for an invalid value"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that types do not validate runtime data, assertions bypass checks, tests use samples and expected failures stay in the return type"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M38.L2.P1 to M38.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects M38.L1 and M36; sections.3 adds M39 and M40"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (3 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M38"
+    ],
+    "lessons": [
+      "M38.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "union-types",
+      "literal-types",
+      "discriminated-unions",
+      "unknown"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-UNKNOWN-M38",
+        "locator": "New unknown top type",
+        "supportedClaim": "unknown is the type-safe counterpart of any: anything is assignable to unknown, but no operations are permitted on unknown without an assertion or control-flow narrowing."
+      },
+      {
+        "sourceId": "SRC-MDN-ERROR-M38",
+        "locator": "Description",
+        "supportedClaim": "Error objects are thrown when runtime errors occur, and the Error object can be a base for user-defined exceptions."
+      },
+      {
+        "sourceId": "SRC-WIKI-RESULT-TYPE-M38",
+        "locator": "Result type",
+        "supportedClaim": "A result type holds a returned value or an error code and forces the caller to consider success and failure paths."
+      }
+    ],
+    "adaptationDescription": "The unknown type rule is adapted from the TypeScript 3.0 release notes. The Error object description is adapted from MDN. The result-type description is adapted from the Wikipedia Result type article. The PensionError taxonomy, parser, merge rule, messages, compile checks and six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Separate expected pension failures from unexpected defects with a tagged error type and Result.",
+      "es": "Separar los fallos esperados de pensiones de los defectos inesperados con un tipo de error etiquetado y Result."
+    },
+    {
+      "en": "Parse an unknown value by narrowing it before any property access or operation.",
+      "es": "Analizar un valor unknown estrechándolo antes de cualquier acceso a propiedad u operación."
+    },
+    {
+      "en": "Classify thrown values and describe each error branch without relying on message text.",
+      "es": "Clasificar valores lanzados y describir cada rama de error sin depender del texto del mensaje."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Expected failures and defects",
+        "es": "Fallos esperados y defectos"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension import receives untrusted JSON. A missing member id or a negative annual units value is an expected failure: the caller can show a message and continue with other rows. A broken function call or a thrown `Error` is a defect or an unexpected event. This lesson continues the Result values from lesson 38.1 and the tagged states from module 36.",
+          "es": "Una importación ficticia de pensiones recibe JSON no confiable. Un identificador de afiliado ausente o unas unidades anuales negativas son un fallo esperado: quien llama puede mostrar un mensaje y continuar con otras filas. Una llamada rota a una función o un `Error` lanzado es un defecto o un evento inesperado. Esta lección continúa los valores Result de la lección 38.1 y los estados etiquetados del módulo 36."
+        },
+        {
+          "en": "The error taxonomy is a tagged union named `PensionError`. Its `invalid` branch has a `field` and a `reason`. The `missing` branch names the missing `memberId`. The `conflict` branch records a `field`, the `existing` value and the `incoming` value. Each branch describes a different recovery path, so code can distinguish them without reading message text.",
+          "es": "La taxonomía de errores es una unión etiquetada llamada `PensionError`. Su rama `invalid` tiene un `field` y una `reason`. La rama `missing` nombra el `memberId` ausente. La rama `conflict` registra un `field`, el valor `existing` y el valor `incoming`. Cada rama describe una ruta de recuperación distinta, así que el código puede distinguirlas sin leer el texto del mensaje."
+        },
+        {
+          "en": "Thrown values are a different channel. In TypeScript, `unknown` is the type-safe counterpart of `any`: anything can be assigned to `unknown`, but you cannot read a property or call it until you narrow it. A `catch` variable is `unknown` under `strict`. Use `error instanceof Error` to recognize an `Error` object, and handle other thrown values explicitly.",
+          "es": "Los valores lanzados son otro canal. En TypeScript, `unknown` es la contraparte segura de `any`: cualquier valor se puede asignar a `unknown`, pero no puedes leer una propiedad ni llamarlo hasta estrecharlo. La variable de `catch` es `unknown` con `strict`. Usa `error instanceof Error` para reconocer un objeto `Error` y trata de forma explícita los demás valores lanzados."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Parsing an unknown boundary",
+        "es": "Analizar una frontera unknown"
+      },
+      "paragraphs": [
+        {
+          "en": "`isRecord` is a user-defined type guard: it returns `true` only for a non-null object that is not an array, and its return type `value is Record<string, unknown>` narrows the input. `parsePensionEntry` accepts `unknown`, checks each field, and returns `Result<PensionEntry, PensionError>`. A non-object gives an `invalid` error on field `entry`; a blank `memberId` gives an error on field `memberId`; a missing, non-finite or negative `annualUnits` gives an error on that field.",
+          "es": "`isRecord` es una guarda de tipo definida por el usuario: devuelve `true` solo para un objeto no nulo que no sea un arreglo, y su tipo de retorno `value is Record<string, unknown>` estrecha la entrada. `parsePensionEntry` acepta `unknown`, comprueba cada campo y devuelve `Result<PensionEntry, PensionError>`. Un valor que no es objeto da un error `invalid` en el campo `entry`; un `memberId` en blanco da un error en el campo `memberId`; un `annualUnits` ausente, no finito o negativo da un error en ese campo."
+        },
+        {
+          "en": "`mergeEntries` compares two valid entries. Different annual units return a `conflict` error with both values as text, while equal units return `ok` with the existing record. `describePensionError` uses an exhaustive `switch` on `error.kind`. The `default` branch receives a value narrowed to `never` and calls `assertNever`, which throws if an impossible value arrives at run time.",
+          "es": "`mergeEntries` compara dos entradas válidas. Unas unidades anuales distintas devuelven un error `conflict` con ambos valores como texto, mientras que unas unidades iguales devuelven `ok` con el registro existente. `describePensionError` usa un `switch` exhaustivo sobre `error.kind`. La rama `default` recibe un valor estrechado a `never` y llama a `assertNever`, que lanza un error si llega un valor imposible en tiempo de ejecución."
+        },
+        {
+          "en": "`safeInvoke` runs an operation and catches a thrown `unknown` into `Result<A, unknown>`. This converts an exception into a value that the caller must inspect; it does not make the failure safe to ignore. `classifyThrown` separates `error-object` from `other-value`, and `errorMessage` gets `error.message` for an `Error` or uses `String(error)` for any other value. Keep error codes separate from user-facing text so a message change does not break logic.",
+          "es": "`safeInvoke` ejecuta una operación y captura un `unknown` lanzado dentro de `Result<A, unknown>`. Esto convierte una excepción en un valor que quien llama debe inspeccionar; no hace que el fallo se pueda ignorar sin riesgo. `classifyThrown` separa `error-object` de `other-value`, y `errorMessage` obtiene `error.message` para un `Error` o usa `String(error)` para cualquier otro valor. Mantén los códigos de error separados del texto para el usuario, así un cambio de mensaje no rompe la lógica."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The pension parser and its errors",
+        "es": "El analizador de pensiones y sus errores"
+      },
+      "paragraphs": [
+        {
+          "en": "Valid input includes `{ memberId: 'P-0001', annualUnits: 120 }`. Leading and trailing spaces in `memberId` are trimmed after the non-empty check. `annualUnits: 0` is valid and stays zero. Invalid input includes `null`, an array, `{ memberId: '', annualUnits: 10 }`, `{ memberId: 'P-0002', annualUnits: -1 }` and `{ memberId: 'P-0003', annualUnits: NaN }`. Each returns an `err` value, not a thrown exception.",
+          "es": "La entrada válida incluye `{ memberId: 'P-0001', annualUnits: 120 }`. Los espacios al inicio y al final de `memberId` se recortan después de la comprobación de no vacío. `annualUnits: 0` es válido y sigue siendo cero. La entrada inválida incluye `null`, un arreglo, `{ memberId: '', annualUnits: 10 }`, `{ memberId: 'P-0002', annualUnits: -1 }` y `{ memberId: 'P-0003', annualUnits: NaN }`. Cada una devuelve un valor `err`, no una excepción lanzada."
+        },
+        {
+          "en": "The compile checks show the boundary rules. Reading `errorTaxonomyUnknown.memberId` on an `unknown` value gives TS18046. A `PensionError` literal with `kind: 'invalid'` but no `reason` gives TS2322 because `reason` is required. Assigning `classifyThrown('boom')` to a variable of the single literal type `'expected-domain'` gives TS2322 as well. The directives make `tsc` fail if one of those errors disappears.",
+          "es": "Las comprobaciones de compilación muestran las reglas de la frontera. Leer `errorTaxonomyUnknown.memberId` en un valor `unknown` da TS18046. Un literal `PensionError` con `kind: 'invalid'` pero sin `reason` da TS2322 porque `reason` es obligatorio. Asignar `classifyThrown('boom')` a una variable del tipo literal único `'expected-domain'` da TS2322 también. Las directivas hacen que `tsc` falle si uno de esos errores desaparece."
+        },
+        {
+          "en": "`describePensionError` covers the three branches and the tests check each one. The `never` check proves at compile time that the switch handles every declared `PensionError` branch. It cannot prove that a value built by `as`, an untyped caller or corrupted JSON follows the declared shape at run time; the parser must run first.",
+          "es": "`describePensionError` cubre las tres ramas y las pruebas comprueban cada una. La comprobación `never` demuestra en tiempo de compilación que el switch trata todas las ramas declaradas de `PensionError`. No puede demostrar que un valor construido con `as`, un llamador sin tipos o un JSON dañado siga la forma declarada en tiempo de ejecución; el analizador debe ejecutarse primero."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "TypeScript checks that the parser returns the declared `Result` and that every property access on `unknown` is narrowed first. It does not check the business meaning of an error or the text of a message. The tests call the emitted code with samples and compare structures. They do not prove that the parser accepts every valid input or rejects every invalid one.",
+          "es": "TypeScript comprueba que el analizador devuelve el `Result` declarado y que todo acceso a una propiedad de `unknown` se estrecha primero. No comprueba el significado de negocio de un error ni el texto de un mensaje. Las pruebas llaman al código emitido con muestras y comparan estructuras. No demuestran que el analizador acepte toda entrada válida ni que rechace toda entrada inválida."
+        },
+        {
+          "en": "Throwing an `Error` and returning a `Result` are different choices. Expected domain failures belong in the return type; unexpected failures may still throw. Do not catch a defect and return a successful default. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. Module 39 studies Promises and cancellation; module 40 repeats boundary validation for larger inputs.",
+          "es": "Lanzar un `Error` y devolver un `Result` son elecciones distintas. Los fallos esperados del dominio pertenecen al tipo de retorno; los fallos inesperados todavía pueden lanzarse. No captures un defecto y devuelvas un valor por defecto exitoso. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. El módulo 39 estudia promesas y cancelación; el módulo 40 repite la validación de fronteras para entradas más grandes."
+        },
+        {
+          "en": "The member ids, annual units, conflicts and messages are fictional. The taxonomy and parser are course examples, not pension regulation. The compiler checks types; it does not prove that a row belongs to a real plan or that an import is authorized.",
+          "es": "Los identificadores de afiliado, las unidades anuales, los conflictos y los mensajes son ficticios. La taxonomía y el analizador son ejemplos del curso, no normativa de pensiones. El compilador comprueba tipos; no demuestra que una fila pertenezca a un plan real ni que una importación esté autorizada."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 38.1. Add src/error-taxonomy.ts, add an import and compile-only checks to src/type-checks.ts, and add test/error-taxonomy.test.js. Check the types, compile, then run 6 earlier tests and 6 new tests. The entries and errors are fictional.",
+      "es": "Abre pension-lab de la lección 38.1. Agrega src/error-taxonomy.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/error-taxonomy.test.js. Comprueba los tipos, compila y ejecuta 6 pruebas anteriores y 6 nuevas. Las entradas y los errores son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 38.1.",
+          "es": "Entra en el proyecto de la lección 38.1."
+        }
+      },
+      {
+        "text": "import { resultErr, resultOk, type Result } from './option-result.js';\n\nexport type PensionError =\n  | { readonly kind: 'missing'; readonly memberId: string }\n  | { readonly kind: 'invalid'; readonly field: string; readonly reason: string }\n  | { readonly kind: 'conflict'; readonly field: string; readonly existing: string; readonly incoming: string };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/error-taxonomy.ts. It reuses Result and defines the three-branch PensionError union.",
+          "es": "Guarda esto como el inicio de src/error-taxonomy.ts. Reutiliza Result y define la unión PensionError de tres ramas."
+        }
+      },
+      {
+        "text": "\nexport interface PensionEntry {\n  readonly memberId: string;\n  readonly annualUnits: number;\n}\n\nexport const isRecord = (value: unknown): value is Record<string, unknown> =>\n  typeof value === 'object' && value !== null && !Array.isArray(value);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append PensionEntry and the isRecord guard. The guard narrows unknown to a record.",
+          "es": "Agrega PensionEntry y la guarda isRecord. La guarda estrecha unknown a un registro."
+        }
+      },
+      {
+        "text": "\nexport const parsePensionEntry = (input: unknown): Result<PensionEntry, PensionError> => {\n  if (!isRecord(input)) {\n    return resultErr({ kind: 'invalid', field: 'entry', reason: 'expected an object' });\n  }\n  const { memberId, annualUnits } = input;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the start of parsePensionEntry. A non-object returns an invalid error; a record is destructured.",
+          "es": "Agrega el inicio de parsePensionEntry. Un valor que no es objeto devuelve un error invalid; un registro se desestructura."
+        }
+      },
+      {
+        "text": "  if (typeof memberId !== 'string' || memberId.trim() === '') {\n    return resultErr({ kind: 'invalid', field: 'memberId', reason: 'expected a non-empty string' });\n  }\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the memberId check. A blank or non-string member id returns an invalid error.",
+          "es": "Agrega la comprobación de memberId. Un identificador en blanco o que no es texto devuelve un error invalid."
+        }
+      },
+      {
+        "text": "  if (typeof annualUnits !== 'number' || !Number.isFinite(annualUnits) || annualUnits < 0) {\n    return resultErr({ kind: 'invalid', field: 'annualUnits', reason: 'expected a finite non-negative number' });\n  }\n  return resultOk({ memberId: memberId.trim(), annualUnits });\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish parsePensionEntry. The units check rejects non-numbers, non-finite numbers and negatives; a valid entry returns ok.",
+          "es": "Termina parsePensionEntry. La comprobación de unidades rechaza valores que no son números, no finitos y negativos; una entrada válida devuelve ok."
+        }
+      },
+      {
+        "text": "\nexport const mergeEntries = (\n  existing: PensionEntry,\n  incoming: PensionEntry,\n): Result<PensionEntry, PensionError> => {\n  if (existing.annualUnits !== incoming.annualUnits) {\n    return resultErr({\n      kind: 'conflict', field: 'annualUnits',\n      existing: String(existing.annualUnits), incoming: String(incoming.annualUnits),\n    });\n  }\n  return resultOk(existing);\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append mergeEntries. Different units return a conflict with both values; equal units return the existing entry.",
+          "es": "Agrega mergeEntries. Unas unidades distintas devuelven un conflicto con ambos valores; unas unidades iguales devuelven la entrada existente."
+        }
+      },
+      {
+        "text": "\nconst assertNever = (value: never): never => {\n  throw new Error(`Unhandled pension error: ${String(value)}`);\n};\n\nexport const describePensionError = (error: PensionError): string => {\n  switch (error.kind) {\n    case 'missing': return `Member ${error.memberId} was not found.`;\n    case 'invalid': return `Field ${error.field} is invalid: ${error.reason}.`;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append assertNever and the start of describePensionError. The missing and invalid branches return messages.",
+          "es": "Agrega assertNever y el inicio de describePensionError. Las ramas missing e invalid devuelven mensajes."
+        }
+      },
+      {
+        "text": "    case 'conflict': return `Field ${error.field} conflicts: ${error.existing} versus ${error.incoming}.`;\n    default: return assertNever(error);\n  }\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish describePensionError. The conflict branch returns a message and the default branch checks never.",
+          "es": "Termina describePensionError. La rama conflict devuelve un mensaje y la rama default comprueba never."
+        }
+      },
+      {
+        "text": "\nexport type ThrownClass = 'error-object' | 'other-value';\n\nexport const classifyThrown = (error: unknown): ThrownClass =>\n  error instanceof Error ? 'error-object' : 'other-value';\n\nexport const errorMessage = (error: unknown): string =>\n  error instanceof Error ? error.message : String(error);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append classifyThrown and errorMessage. Both narrow unknown with instanceof Error and handle other values.",
+          "es": "Agrega classifyThrown y errorMessage. Ambos estrechan unknown con instanceof Error y tratan otros valores."
+        }
+      },
+      {
+        "text": "\nexport const safeInvoke = <A>(operation: () => A): Result<A, unknown> => {\n  try { return resultOk(operation()); }\n  catch (error: unknown) { return resultErr(error); }\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append safeInvoke. It converts a thrown unknown value into an err Result instead of discarding it.",
+          "es": "Agrega safeInvoke. Convierte un valor unknown lanzado en un Result err en vez de descartarlo."
+        }
+      },
+      {
+        "text": "import {\n  classifyThrown,\n  describePensionError,\n  errorMessage,\n  mergeEntries,\n  parsePensionEntry,\n  safeInvoke,\n  type PensionEntry,\n  type PensionError,\n} from './error-taxonomy.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst errorTaxonomyEntry: PensionEntry = { memberId: 'P-0001', annualUnits: 120 };\nconst errorTaxonomyParsed = parsePensionEntry({ memberId: 'P-0002', annualUnits: 0 });\nconst errorTaxonomySafe = safeInvoke(() => errorTaxonomyEntry.annualUnits * 12);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid entry, parsed and safe-call checks. The parsed zero units and safe calculation are valid.",
+          "es": "Agrega comprobaciones válidas de entrada, análisis y llamada segura. El análisis de cero unidades y el cálculo seguro son válidos."
+        }
+      },
+      {
+        "text": "\nconst errorTaxonomyUnknown: unknown = 'P-0003';\nconst errorTaxonomyMessage = errorMessage(errorTaxonomyUnknown);\nconst errorTaxonomyClass = classifyThrown(errorTaxonomyUnknown);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append unknown-value checks. Reading its message and class requires narrowing inside the helpers.",
+          "es": "Agrega comprobaciones de valor unknown. Leer su mensaje y su clase requiere estrechar dentro de los ayudantes."
+        }
+      },
+      {
+        "text": "\nconst errorTaxonomyConflict = mergeEntries(errorTaxonomyEntry, { memberId: 'P-0001', annualUnits: 130 });\nconst errorTaxonomyDescription = errorTaxonomyConflict.kind === 'err'\n  ? describePensionError(errorTaxonomyConflict.error)\n  : 'no conflict';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a conflicting merge and a description call. The narrowed error branch is a PensionError.",
+          "es": "Agrega una fusión con conflicto y una llamada de descripción. La rama de error estrechada es un PensionError."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error input is unknown, so reading a member is not allowed.\nconst errorTaxonomyRawMember = errorTaxonomyUnknown.memberId;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the first expected error: TS18046 for reading a member on unknown.",
+          "es": "Agrega el primer error esperado: TS18046 al leer un miembro en unknown."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error a PensionError invalid branch needs a reason.\nconst errorTaxonomyBadError: PensionError = { kind: 'invalid', field: 'annualUnits' };\n\n// @ts-expect-error classifyThrown returns only two literal classes.\nconst errorTaxonomyBadClass: 'expected-domain' = classifyThrown('boom');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors, both TS2322: one for an invalid error without reason and one for the wrong class literal.",
+          "es": "Agrega dos errores esperados, ambos TS2322: uno por un error invalid sin reason y otro por el literal de clase incorrecto."
+        }
+      },
+      {
+        "text": "\nexport const errorTaxonomyChecks = [\n  errorTaxonomyEntry,\n  errorTaxonomyParsed,\n  errorTaxonomySafe,\n  errorTaxonomyUnknown,\n  errorTaxonomyMessage,\n  errorTaxonomyClass,\n  errorTaxonomyConflict,\n  errorTaxonomyDescription,\n  errorTaxonomyRawMember,\n  errorTaxonomyBadError,\n  errorTaxonomyBadClass,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  classifyThrown,\n  describePensionError,\n  errorMessage,\n  mergeEntries,\n  parsePensionEntry,\n  safeInvoke,\n} from '../dist/error-taxonomy.js';",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/error-taxonomy.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/error-taxonomy.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('parsePensionEntry rejects values that are not objects', () => {\n  for (const input of [null, 'P-0001', 42, []]) {\n    const result = parsePensionEntry(input);\n    assert.equal(result.kind, 'err');\n    if (result.kind === 'err') assert.deepEqual(result.error, { kind: 'invalid', field: 'entry', reason: 'expected an object' });\n  }\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks the non-object boundary for null, a string, a number and an array.",
+          "es": "Agrega la prueba 1. Comprueba la frontera de no objeto para null, un texto, un número y un arreglo."
+        }
+      },
+      {
+        "text": "\ntest('parsePensionEntry reports invalid fields', () => {\n  const blank = parsePensionEntry({ memberId: '  ', annualUnits: 10 });\n  const negative = parsePensionEntry({ memberId: 'P-0002', annualUnits: -1 });\n  assert.equal(blank.kind, 'err');\n  assert.equal(negative.kind, 'err');\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the start of test 2. It parses a blank member id and negative units and confirms both fail.",
+          "es": "Agrega el inicio de la prueba 2. Analiza un identificador en blanco y unidades negativas, y confirma que ambos fallan."
+        }
+      },
+      {
+        "text": "  if (blank.kind === 'err' && blank.error.kind === 'invalid') assert.equal(blank.error.field, 'memberId');\n  if (negative.kind === 'err' && negative.error.kind === 'invalid') assert.equal(negative.error.field, 'annualUnits');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish test 2. It checks that each invalid error names the right field.",
+          "es": "Termina la prueba 2. Comprueba que cada error invalid nombra el campo correcto."
+        }
+      },
+      {
+        "text": "\ntest('parsePensionEntry accepts valid entries including zero', () => {\n  assert.deepEqual(parsePensionEntry({ memberId: ' P-0001 ', annualUnits: 0 }), { kind: 'ok', value: { memberId: 'P-0001', annualUnits: 0 } });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks trimming and a valid zero annual units value.",
+          "es": "Agrega la prueba 3. Comprueba el recorte y un valor válido de cero unidades anuales."
+        }
+      },
+      {
+        "text": "\ntest('mergeEntries returns a conflict or keeps equal entries', () => {\n  const existing = { memberId: 'P-0001', annualUnits: 120 };\n  assert.deepEqual(mergeEntries(existing, existing), { kind: 'ok', value: existing });\n  const conflict = mergeEntries(existing, { memberId: 'P-0001', annualUnits: 130 });\n  assert.equal(conflict.kind === 'err' ? conflict.error.kind : 'ok', 'conflict');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. Equal entries stay ok; different units produce a conflict error.",
+          "es": "Agrega la prueba 4. Las entradas iguales siguen en ok; unas unidades distintas producen un error conflict."
+        }
+      },
+      {
+        "text": "\ntest('describePensionError covers all three branches', () => {\n  const missing = describePensionError({ kind: 'missing', memberId: 'P-0009' });\n  const invalid = describePensionError({ kind: 'invalid', field: 'annualUnits', reason: 'negative' });\n  const conflict = describePensionError({ kind: 'conflict', field: 'annualUnits', existing: '1', incoming: '2' });\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the start of test 5. It calls describePensionError for missing, invalid and conflict errors.",
+          "es": "Agrega el inicio de la prueba 5. Llama a describePensionError para errores missing, invalid y conflict."
+        }
+      },
+      {
+        "text": "  assert.equal(missing, 'Member P-0009 was not found.');\n  assert.equal(invalid, 'Field annualUnits is invalid: negative.');\n  assert.equal(conflict, 'Field annualUnits conflicts: 1 versus 2.');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish test 5. It compares the message for each error branch.",
+          "es": "Termina la prueba 5. Compara el mensaje de cada rama de error."
+        }
+      },
+      {
+        "text": "\ntest('classifyThrown and safeInvoke keep errors', () => {\n  const thrown = new Error('boom');\n  const safe = safeInvoke(() => { throw thrown; });\n  assert.deepEqual(safe, { kind: 'err', error: thrown });\n  assert.equal(classifyThrown(thrown), 'error-object');\n  assert.equal(classifyThrown('boom'), 'other-value');\n  assert.equal(errorMessage('boom'), 'boom');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks that a thrown Error object stays in the err Result and that other values are classified separately.",
+          "es": "Agrega la prueba 6. Comprueba que un objeto Error lanzado permanece en el Result err y que otros valores se clasifican aparte."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes nothing. The three // @ts-expect-error lines are expected errors; a clean run exits with code 0.",
+          "es": "Comprueba los tipos y no escribe nada. Las tres líneas // @ts-expect-error son errores esperados; una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/error-taxonomy.js and the other emitted files. A clean run exits with code 0.",
+          "es": "Escribe dist/error-taxonomy.js y los demás archivos emitidos. Una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/option-result.test.js test/error-taxonomy.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: 6 earlier and 6 new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: 6 anteriores y 6 nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The 10 code steps after cd make src/error-taxonomy.ts. The import step and the 6 check steps extend src/type-checks.ts. The import step and the 8 test steps make test/error-taxonomy.test.js. The names avoid a clash with earlier lessons.",
+        "es": "Los 10 pasos de código después de cd forman src/error-taxonomy.ts. El paso de importación y los 6 pasos de comprobación amplían src/type-checks.ts. El paso de importación y los 8 pasos de prueba forman test/error-taxonomy.test.js. Los nombres evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected failures: TS18046 once for a property on unknown and TS2322 twice, once for an invalid error without reason and once for the wrong ThrownClass literal.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos esperados: TS18046 una vez por una propiedad en unknown y TS2322 dos veces, una por un error invalid sin reason y otra por el literal incorrecto de ThrownClass."
+      },
+      {
+        "en": "The test imports dist/error-taxonomy.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "Las pruebas importan dist/error-taxonomy.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1: tsc --noEmit exited 0, tsc exited 0 and 12 module tests passed. Without the directives, the marked lines give TS18046 once and TS2322 twice. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1: tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas del módulo pasaron. Sin las directivas, las líneas marcadas dan TS18046 una vez y TS2322 dos veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The entries, member ids and error messages are fictional. The parser checks declared shapes and value rules only; it does not prove plan membership or authorization.",
+        "es": "Las entradas, los identificadores de afiliado y los mensajes de error son ficticios. El analizador comprueba solo formas declaradas y reglas de valores; no demuestra pertenencia a un plan ni autorización."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M38.L2.P1",
+      "question": {
+        "en": "Why should a missing pension member be returned as a `Result` error instead of thrown as an `Error`?",
+        "es": "¿Por qué un afiliado de pensión ausente debe devolverse como error de `Result` en vez de lanzarse como `Error`?"
+      },
+      "answer": {
+        "en": "A missing member is an expected domain outcome of looking up an id. Returning `resultErr({ kind: 'missing', memberId })` makes the caller handle the absence explicitly and continue with other rows. A thrown `Error` is better for defects or unexpected runtime failures that the normal flow cannot recover from.",
+        "es": "Un afiliado ausente es un resultado esperado del dominio al buscar un identificador. Devolver `resultErr({ kind: 'missing', memberId })` hace que quien llama trate la ausencia de forma explícita y continúe con otras filas. Un `Error` lanzado es mejor para defectos o fallos inesperados del entorno de los que el flujo normal no puede recuperarse."
+      }
+    },
+    {
+      "id": "M38.L2.P2",
+      "question": {
+        "en": "Give one input that `parsePensionEntry` rejects and state its exact `PensionError` shape.",
+        "es": "Da una entrada que `parsePensionEntry` rechaza e indica la forma exacta de su `PensionError`."
+      },
+      "answer": {
+        "en": "`{ memberId: 'P-0002', annualUnits: -1 }` returns `resultErr({ kind: 'invalid', field: 'annualUnits', reason: 'expected a finite non-negative number' })`. The parser checks that the field is a finite number and that it is not negative before it returns `ok`.",
+        "es": "`{ memberId: 'P-0002', annualUnits: -1 }` devuelve `resultErr({ kind: 'invalid', field: 'annualUnits', reason: 'expected a finite non-negative number' })`. El analizador comprueba que el campo es un número finito y que no es negativo antes de devolver `ok`."
+      }
+    },
+    {
+      "id": "M38.L2.P3",
+      "question": {
+        "en": "Explain how `unknown` and narrowing protect a boundary, and what the compiler still cannot prove.",
+        "es": "Explica cómo `unknown` y el estrechamiento protegen una frontera y qué sigue sin poder demostrar el compilador."
+      },
+      "answer": {
+        "en": "`unknown` accepts any value, so a boundary can receive external data without assuming a shape. TypeScript forbids property access or calls on `unknown` until a guard such as `isRecord` or `typeof` narrows it. The compiler still cannot prove that the narrowed runtime value follows every business rule, or that a value produced with `as` or a cast has the declared shape. Parsing and tests supply runtime evidence for the samples they cover.",
+        "es": "`unknown` acepta cualquier valor, así que una frontera puede recibir datos externos sin suponer una forma. TypeScript prohíbe el acceso a propiedades y las llamadas sobre `unknown` hasta que una guarda como `isRecord` o `typeof` lo estrecha. El compilador sigue sin poder demostrar que el valor estrechado en tiempo de ejecución cumple todas las reglas de negocio, ni que un valor producido con `as` o una conversión tenga la forma declarada. El análisis y las pruebas aportan evidencia en tiempo de ejecución para las muestras que cubren."
+      }
+    }
+  ]
+}

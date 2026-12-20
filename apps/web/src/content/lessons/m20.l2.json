@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 5,
+  "id": "M20.L2",
+  "moduleId": "M20",
+  "title": {
+    "en": "Template literal types and inference",
+    "es": "Tipos literales de plantilla e inferencia"
+  },
+  "concepts": [
+    "C-INFER-TEMPLATES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional pension plan keys that must follow a fixed pattern"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M20; prerequisites.lessons: M20.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 defines template literal types; sections.1 defines template inference and intrinsic string types; sections.2 applies them"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain template interpolation, unions, infer patterns, KeyParts, PlanOf and Uppercase"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain template literal syntax; example.steps explain imports and expected-error directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 three times and TS2820 twice; practice P2 and P3 ask for invalid cases and limits"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that template literal types are compile-time, runtime parsing trusts its input and tests use samples"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M20.L2.P1 to M20.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 module tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 20.1 and lesson 19.1; sections.3 adds lesson 21.1"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (5 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M20"
+    ],
+    "lessons": [
+      "M20.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "literal-types",
+      "union-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-TEMPLATE-LITERALS-M20",
+        "locator": "Template Literal Types",
+        "supportedClaim": "A template literal type uses template literal syntax in a type position and builds string literal types from the interpolated types."
+      },
+      {
+        "sourceId": "SRC-TS-TEMPLATE-UNIONS-M20",
+        "locator": "String Unions in Types",
+        "supportedClaim": "Template literal types can derive new string literal unions from the names or types inside a type."
+      },
+      {
+        "sourceId": "SRC-TS-TEMPLATE-INFERENCE-M20",
+        "locator": "Inference with Template Literals",
+        "supportedClaim": "Template literal types can constrain an event name to a pattern and recover the attribute key so the callback argument type matches the attribute type."
+      },
+      {
+        "sourceId": "SRC-TS-TEMPLATE-INTRINSIC-M20",
+        "locator": "Intrinsic String Manipulation Types",
+        "supportedClaim": "TypeScript provides intrinsic string manipulation types such as Uppercase, Lowercase, Capitalize and Uncapitalize."
+      },
+      {
+        "sourceId": "SRC-TS-CONDITIONAL-INFER-M20",
+        "locator": "Inferring Within Conditional Types",
+        "supportedClaim": "The infer keyword declares a type variable inside the true branch of a conditional type to extract a component type."
+      }
+    ],
+    "adaptationDescription": "The template literal syntax, string unions, inference with template literals and intrinsic string types are adapted from the Template Literal Types page; the infer rule is adapted from the Conditional Types page. Plan, Period, ContributionKey, parseKey, eventFor, upperPlan and six tests are fictional and written for this course. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Build a template literal type from unions and predict the generated string literals.",
+      "es": "Construir un tipo literal de plantilla a partir de uniones y predecir los literales de texto generados."
+    },
+    {
+      "en": "Extract parts of a template literal type with `infer` and constrain keys to a pattern.",
+      "es": "Extraer partes de un tipo literal de plantilla con `infer` y restringir claves a un patrón."
+    },
+    {
+      "en": "Use intrinsic string types and state the limits of template literal inference.",
+      "es": "Usar tipos intrínsecos de texto y enunciar los límites de la inferencia de plantillas literales."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Keys that must follow a shape",
+        "es": "Claves que deben seguir una forma"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension plan uses contribution keys such as `basic_month` and `plus_year`. Each key joins a plan (`basic` or `plus`) and a period (`month` or `year`) with an underscore. A function should accept only those four keys, and a report should read the plan and period without `any`. This lesson continues the conditional types of lesson 20.1 and the keyed types of lesson 19.1.",
+          "es": "Un plan de pensiones ficticio usa claves de contribución como `basic_month` y `plus_year`. Cada clave une un plan (`basic` o `plus`) y un periodo (`month` o `year`) con un guion bajo. Una función debe aceptar solo esas cuatro claves, y un informe debe leer el plan y el periodo sin `any`. Esta lección continúa los tipos condicionales de la lección 20.1 y los tipos de claves de la lección 19.1."
+        },
+        {
+          "en": "A template literal type uses the syntax of a JavaScript template string in a type position. With `ContributionKey` declared as a template literal type over `Plan` and `Period`, the union in each interpolation is cross-multiplied. The four combinations become one union of four string literal types. The source recommends ahead-of-time generation for large string unions; this pattern fits small sets such as plans and periods.",
+          "es": "Un tipo literal de plantilla usa la sintaxis de una plantilla de texto de JavaScript en una posición de tipo. Con `ContributionKey` declarado como un tipo literal de plantilla sobre `Plan` y `Period`, la unión de cada interpolación se multiplica de forma cruzada. Las cuatro combinaciones forman una unión de cuatro tipos literales de texto. La fuente recomienda generar por adelantado las uniones de texto grandes; este patrón sirve para conjuntos pequeños como planes y periodos."
+        },
+        {
+          "en": "The type names a finite set of strings. It does not create runtime values. The constant `contributionKeys` lists the four valid strings so a report can iterate over them, and the type checks that the list uses valid keys.",
+          "es": "El tipo nombra un conjunto finito de textos. No crea valores en tiempo de ejecución. La constante `contributionKeys` enumera los cuatro textos válidos para que un informe pueda recorrerlos, y el tipo comprueba que la lista usa claves válidas."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Inference and string helpers",
+        "es": "Inferencia y ayudas de texto"
+      },
+      "paragraphs": [
+        {
+          "en": "A conditional type can match a template literal pattern and infer its parts. `type KeyParts<K extends string> = K extends `${infer PlanName}_${infer PeriodName}` ? { readonly plan: PlanName; readonly period: PeriodName } : never` splits a literal key such as `basic_month` into the literal types `basic` and `month`. A key without the underscore takes the false branch and becomes `never`.",
+          "es": "Un tipo condicional puede coincidir con un patrón de plantilla literal e inferir sus partes. `type KeyParts<K extends string> = K extends `${infer PlanName}_${infer PeriodName}` ? { readonly plan: PlanName; readonly period: PeriodName } : never` divide una clave literal como `basic_month` en los tipos literales `basic` y `month`. Una clave sin guion bajo toma la rama falsa y se convierte en `never`."
+        },
+        {
+          "en": "A pattern can ignore a part with `string`. `type PlanOf<K extends string> = K extends `${infer PlanName}_${string}` ? PlanName : never` recovers only the plan. For `plus_year` the result is `plus`. The placeholder `PlanName` is a new type variable local to the conditional type.",
+          "es": "Un patrón puede ignorar una parte con `string`. `type PlanOf<K extends string> = K extends `${infer PlanName}_${string}` ? PlanName : never` recupera solo el plan. Para `plus_year`, el resultado es `plus`. El marcador `PlanName` es una variable de tipo nueva y local al tipo condicional."
+        },
+        {
+          "en": "TypeScript also provides intrinsic string manipulation types. `Uppercase<Plan>` resolves to `BASIC | PLUS`; `Lowercase`, `Capitalize` and `Uncapitalize` work on string literal types. These are compile-time transformations; a runtime function such as `upperPlan` still calls `toUpperCase()` and its return annotation must match the intrinsic type.",
+          "es": "TypeScript también ofrece tipos intrínsecos de manipulación de texto. `Uppercase<Plan>` se resuelve en `BASIC | PLUS`; `Lowercase`, `Capitalize` y `Uncapitalize` operan sobre tipos literales de texto. Son transformaciones en tiempo de compilación; una función en tiempo de ejecución como `upperPlan` sigue llamando a `toUpperCase()` y su anotación de retorno debe coincidir con el tipo intrínseco."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Using and checking the key type",
+        "es": "Usar y comprobar el tipo de clave"
+      },
+      "paragraphs": [
+        {
+          "en": "`ContributionKey` accepts `basic_month`, `basic_year`, `plus_month` and `plus_year`. A value such as `gold_month` fails with TS2322. `PlanOf<'plus_year'>` accepts `plus` and rejects `basic` with TS2322. `KeyParts<'basic_month'>` requires `{ plan: 'basic', period: 'month' }`; `period: 'year'` gives TS2322.",
+          "es": "`ContributionKey` acepta `basic_month`, `basic_year`, `plus_month` y `plus_year`. Un valor como `gold_month` falla con TS2322. `PlanOf<'plus_year'>` acepta `plus` y rechaza `basic` con TS2322. `KeyParts<'basic_month'>` exige `{ plan: 'basic', period: 'month' }`; `period: 'year'` da TS2322."
+        },
+        {
+          "en": "`EventName` is a template literal type that appends `Changed` to a `Plan`. It accepts `basicChanged` and `plusChanged` and rejects `basicChangedLater` with TS2820 in the lab. `Uppercase<Plan>` accepts `BASIC` or `PLUS` and rejects `plus` with TS2820. TS2820 is the suggestion-carrying spelling diagnostic that TypeScript used for these literal mismatches in this run.",
+          "es": "`EventName` es un tipo literal de plantilla que añade `Changed` a un `Plan`. Acepta `basicChanged` y `plusChanged` y rechaza `basicChangedLater` con TS2820 en el laboratorio. `Uppercase<Plan>` acepta `BASIC` o `PLUS` y rechaza `plus` con TS2820. TS2820 es el diagnóstico de ortografía con sugerencia que TypeScript usó para estas diferencias de literales en esta ejecución."
+        },
+        {
+          "en": "At run time, `parseKey` splits the string and casts the parts to `Plan` and `Period`. The cast relies on the caller having supplied a `ContributionKey`. A parser for external JSON must read an unknown value, check the shape and reject bad keys before calling `parseKey`.",
+          "es": "En tiempo de ejecución, `parseKey` divide el texto y convierte las partes a `Plan` y `Period` con una aserción. La aserción confía en que el llamador suministró una `ContributionKey`. Un analizador para JSON externo debe leer un valor desconocido, comprobar la forma y rechazar claves incorrectas antes de llamar a `parseKey`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks five facts. An unknown key gives TS2322; the wrong plan for `PlanOf<'plus_year'>` gives TS2322; the wrong period for `KeyParts<'basic_month'>` gives TS2322; a bad event suffix gives TS2820; and a lowercase literal assigned to `Uppercase<Plan>` gives TS2820. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if an error disappears.",
+          "es": "El bloque de solo compilación comprueba cinco hechos. Una clave desconocida da TS2322; el plan equivocado para `PlanOf<'plus_year'>` da TS2322; el periodo equivocado para `KeyParts<'basic_month'>` da TS2322; un sufijo de evento incorrecto da TS2820; y un literal en minúsculas asignado a `Uppercase<Plan>` da TS2820. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si un error desaparece."
+        },
+        {
+          "en": "Template literal types are compile-time types. They do not prove that a string read from a file or a network response matches the pattern. The tests run `contributionKeys`, `parseKey`, `keyLabel`, `eventFor` and `upperPlan` on samples. The browser page has no TypeScript compiler (OI-035), so commands run on Node with TypeScript 7.0.2. Lesson 21.1 studies recursive and utility types.",
+          "es": "Los tipos literales de plantilla son tipos de tiempo de compilación. No demuestran que un texto leído de un archivo o de una respuesta de red coincida con el patrón. Las pruebas ejecutan `contributionKeys`, `parseKey`, `keyLabel`, `eventFor` y `upperPlan` con muestras. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 21.1 estudia tipos recursivos y de utilidad."
+        },
+        {
+          "en": "The plans, periods, keys and event names are fictional and synthetic. They illustrate a naming scheme; they are not pension law. The compiler checks the declared string literal types, not whether a contribution key exists in a real system.",
+          "es": "Los planes, periodos, claves y nombres de evento son ficticios y sintéticos. Ilustran un esquema de nombres; no son derecho de pensiones. El compilador comprueba los tipos literales de texto declarados, no si una clave de contribución existe en un sistema real."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 20.1. Add src/templates.ts, add an import and compile-only checks to src/type-checks.ts, and add test/templates.test.js. Check the types, compile, then run six earlier tests and six new tests. The plan keys are fictional.",
+      "es": "Abre pension-lab de la lección 20.1. Agrega src/templates.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/templates.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Las claves de plan son ficticias."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project with the earlier lessons.",
+          "es": "Entra en el proyecto con las lecciones anteriores."
+        }
+      },
+      {
+        "text": "export type Plan = 'basic' | 'plus';\nexport type Period = 'month' | 'year';\nexport type ContributionKey = `${Plan}_${Period}`;\nexport type EventName = `${Plan}Changed`;\n\nexport type KeyParts<K extends string> =\n  K extends `${infer PlanName}_${infer PeriodName}`\n    ? { readonly plan: PlanName; readonly period: PeriodName }\n    : never;\n\nexport type PlanOf<K extends string> =\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/templates.ts. It defines the first types and values for this lesson.",
+          "es": "Guarda esto como el inicio de src/templates.ts. Define los primeros tipos y valores de esta lección."
+        }
+      },
+      {
+        "text": "  K extends `${infer PlanName}_${string}` ? PlanName : never;\n\nexport const contributionKeys: readonly ContributionKey[] = [\n  'basic_month',\n  'basic_year',\n  'plus_month',\n  'plus_year',\n];\n\nexport const parseKey = (\n  key: ContributionKey,\n): { readonly plan: Plan; readonly period: Period } => {\n  const [plan, period] = key.split('_');\n  return { plan: plan as Plan, period: period as Period };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next definitions to src/templates.ts.",
+          "es": "Agrega las siguientes definiciones a src/templates.ts."
+        }
+      },
+      {
+        "text": "};\n\nexport const keyLabel = (key: ContributionKey): string => {\n  const parts = parseKey(key);\n  return `${parts.plan} per ${parts.period}`;\n};\n\nexport const eventFor = (plan: Plan): EventName => `${plan}Changed`;\n\nexport const upperPlan = (plan: Plan): Uppercase<Plan> =>\n  plan.toUpperCase() as Uppercase<Plan>;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next definitions to src/templates.ts.",
+          "es": "Agrega las siguientes definiciones a src/templates.ts."
+        }
+      },
+      {
+        "text": "import {\n  contributionKeys,\n  eventFor,\n  keyLabel as templateKeyLabel,\n  parseKey,\n  upperPlan,\n  type ContributionKey,\n  type EventName as TemplateEvent,\n  type KeyParts,\n  type Plan as TemplatePlan,\n  type PlanOf,\n} from './templates.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\n\nconst templateKey: ContributionKey = 'plus_year';\n// @ts-expect-error an unknown plan is not a contribution key\nconst templateBadKey: ContributionKey = 'gold_month';\nconst templatePlan: PlanOf<'plus_year'> = 'plus';\n// @ts-expect-error PlanOf resolves to plus, not basic\nconst templateWrongPlan: PlanOf<'plus_year'> = 'basic';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid values and the first expected-error checks to src/type-checks.ts. A line with @ts-expect-error must fail.",
+          "es": "Agrega valores válidos y las primeras comprobaciones de error esperado a src/type-checks.ts. Una línea con @ts-expect-error debe fallar."
+        }
+      },
+      {
+        "text": "const templateParts: KeyParts<'basic_month'> = { plan: 'basic', period: 'month' };\n// @ts-expect-error the period must be month for this key\nconst templateWrongParts: KeyParts<'basic_month'> = { plan: 'basic', period: 'year' };\nconst templateEvent: TemplateEvent = 'basicChanged';\n// @ts-expect-error event names use the Changed suffix\nconst templateBadEvent: TemplateEvent = 'basicChangedLater';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks and keep every check value in the exported array.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación y conserva cada valor en el arreglo exportado."
+        }
+      },
+      {
+        "text": "const templateUpper: Uppercase<TemplatePlan> = 'PLUS';\n// @ts-expect-error uppercase plan literals only\nconst templateLowerUpper: Uppercase<TemplatePlan> = 'plus';\nconst templateMoreKeys: ContributionKey[] = [...contributionKeys];\nconst templateKeyText = templateKeyLabel('basic_month');\nconst templateEventText = eventFor('plus');\nconst templateUpperText = upperPlan('basic');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks and keep every check value in the exported array.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación y conserva cada valor en el arreglo exportado."
+        }
+      },
+      {
+        "text": "const templateParsed = parseKey('basic_year');\nexport const templateChecks = [\n  templateKey,\n  templateBadKey,\n  templatePlan,\n  templateWrongPlan,\n  templateParts,\n  templateWrongParts,\n  templateEvent,\n  templateBadEvent,\n  templateUpper,\n  templateLowerUpper,\n  templateMoreKeys,\n  templateKeyText,\n  templateEventText,\n  templateUpperText,\n  templateParsed,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks and keep every check value in the exported array.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación y conserva cada valor en el arreglo exportado."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { contributionKeys, parseKey, keyLabel, eventFor, upperPlan } from '../dist/templates.js';\n\ntest('contributionKeys lists every plan and period pair', () => {\n  assert.deepEqual([...contributionKeys], [\n    'basic_month',\n    'basic_year',\n    'plus_month',\n    'plus_year',\n  ]);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/templates.test.js. It imports the emitted file and the first tests.",
+          "es": "Guarda esto como el inicio de test/templates.test.js. Importa el archivo emitido y las primeras pruebas."
+        }
+      },
+      {
+        "text": "test('parseKey splits a basic monthly key', () => {\n  assert.deepEqual(parseKey('basic_month'), { plan: 'basic', period: 'month' });\n});\n\ntest('parseKey splits a plus yearly key', () => {\n  assert.deepEqual(parseKey('plus_year'), { plan: 'plus', period: 'year' });\n});\n\ntest('keyLabel formats a plus monthly key', () => {\n  assert.equal(keyLabel('plus_month'), 'plus per month');\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append more tests to test/templates.test.js.",
+          "es": "Agrega más pruebas a test/templates.test.js."
+        }
+      },
+      {
+        "text": "test('eventFor builds a changed event name', () => {\n  assert.equal(eventFor('basic'), 'basicChanged');\n});\n\ntest('upperPlan returns the uppercase plan literal', () => {\n  assert.equal(upperPlan('basic'), 'BASIC');\n  assert.equal(upperPlan('plus'), 'PLUS');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append more tests to test/templates.test.js.",
+          "es": "Agrega más pruebas a test/templates.test.js."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks all TypeScript files and writes nothing. Each @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba todos los archivos de TypeScript y no escribe nada. Cada línea @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/templates.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/templates.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/conditional.test.js test/templates.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: 6 earlier tests and 6 new tests. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: 6 pruebas anteriores y 6 nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The code steps at the start make src/templates.ts. The import step and the check steps extend src/type-checks.ts. The test steps make test/templates.test.js.",
+        "es": "Los pasos de código del inicio forman src/templates.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. Los pasos de prueba forman test/templates.test.js."
+      },
+      {
+        "en": "The five // @ts-expect-error directives mark expected compile failures: TS2322 for the unknown key, TS2322 for the wrong plan, TS2322 for the wrong period, TS2820 for the bad event suffix and TS2820 for the lowercase uppercase-literal value. tsc fails if one of these errors disappears.",
+        "es": "Las cinco directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por la clave desconocida, TS2322 por el plan equivocado, TS2322 por el periodo equivocado, TS2820 por el sufijo de evento incorrecto y TS2820 por el valor en minúsculas del literal en mayúsculas. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/templates.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/templates.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the five marked lines give TS2322 three times and TS2820 twice. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las cinco líneas marcadas dan TS2322 tres veces y TS2820 dos veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The plans, periods, keys and event names are fictional. The emitted JavaScript contains strings and functions; template literal types exist only in the type checker.",
+        "es": "Los planes, periodos, claves y nombres de evento son ficticios. El JavaScript emitido contiene textos y funciones; los tipos literales de plantilla existen solo en el comprobador de tipos."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M20.L2.P1",
+      "question": {
+        "en": "What string literal union does a template literal type over `Plan` and `Period` with an underscore generate when `Plan = 'basic' | 'plus'` and `Period = 'month' | 'year'`?",
+        "es": "¿Qué unión de literales de texto genera un tipo literal de plantilla sobre `Plan` y `Period` con un guion bajo cuando `Plan = 'basic' | 'plus'` y `Period = 'month' | 'year'`?"
+      },
+      "answer": {
+        "en": "It generates `'basic_month' | 'basic_year' | 'plus_month' | 'plus_year'`. Each choice of plan combines with each choice of period.",
+        "es": "Genera `'basic_month' | 'basic_year' | 'plus_month' | 'plus_year'`. Cada elección de plan se combina con cada elección de periodo."
+      }
+    },
+    {
+      "id": "M20.L2.P2",
+      "question": {
+        "en": "Why does `KeyParts<'basic_month'>` reject `{ plan: 'basic', period: 'year' }`?",
+        "es": "¿Por qué `KeyParts<'basic_month'>` rechaza `{ plan: 'basic', period: 'year' }`?"
+      },
+      "answer": {
+        "en": "The conditional pattern infers `plan` as `'basic'` and `period` as `'month'` from the literal key. The object supplies `'year'` for `period`, so it is not assignable and gives TS2322.",
+        "es": "El patrón condicional infiere `plan` como `'basic'` y `period` como `'month'` a partir de la clave literal. El objeto suministra `'year'` para `period`, así que no es asignable y da TS2322."
+      }
+    },
+    {
+      "id": "M20.L2.P3",
+      "question": {
+        "en": "Explain how `PlanOf<K> = K extends `${infer PlanName}_${string}` ? PlanName : never` extracts `plus` from `'plus_year'`, and why a plain `string` returns `never`.",
+        "es": "Explica cómo `PlanOf<K> = K extends `${infer PlanName}_${string}` ? PlanName : never` extrae `plus` de `'plus_year'` y por qué un `string` simple devuelve `never`."
+      },
+      "answer": {
+        "en": "For the literal `'plus_year'`, the template pattern matches the prefix before the underscore and `infer PlanName` binds `'plus'`; the result is `'plus'`. A plain `string` is not a literal with a known underscore separator, so it does not match the pattern and the false branch returns `never`.",
+        "es": "Para el literal `'plus_year'`, el patrón de plantilla coincide con el prefijo anterior al guion bajo e `infer PlanName` liga `'plus'`; el resultado es `'plus'`. Un `string` simple no es un literal con un separador de guion bajo conocido, así que no coincide con el patrón y la rama falsa devuelve `never`."
+      }
+    }
+  ]
+}

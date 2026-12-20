@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 5,
+  "id": "M07.L1",
+  "moduleId": "M07",
+  "title": {
+    "en": "Typed functions as morphisms",
+    "es": "Funciones tipadas como morfismos"
+  },
+  "concepts": [
+    "C-TYPED-MORPHISMS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension projection that must compose with a label function"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M06; prerequisites.lessons: M06.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define morphism, domain, codomain and signature; section 3 states limits"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain arrow, f: A → B, domain, codomain, f(a) and return annotation"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain the syntax; example.steps explain the imports, checks and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 once and TS2741 twice; practice M07.L1.P2 asks for a failing input"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states the compiler checks types, not termination, purity, business rules or runtime annotations; tests use samples"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M07.L1.P1 to M07.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and six passing tests (6 new)"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects module 6; sections.3 connects lesson 7.2 and module 8"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (2 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M06"
+    ],
+    "lessons": [
+      "M06.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-COMPOSABILITY-M07",
+        "locator": "2.2 Types Are About Composability",
+        "supportedClaim": "Category theory composes arrows; a function output must match the next function input, and static types make that match checkable."
+      },
+      {
+        "sourceId": "SRC-CTFP-PURE-FUNCTIONS-M07",
+        "locator": "2.5 Pure and Dirty Functions",
+        "supportedClaim": "A mathematical function maps values to values; a pure function returns the same output for the same input and has no side effects, which is separate from its type."
+      }
+    ],
+    "adaptationDescription": "The arrow and composability ideas are adapted from section 2.2 of Category Theory for Programmers. The distinction between mathematical functions, pure functions and side effects is adapted from section 2.5. TypedContribution, TypedProjection, projectTypedContribution, typedContributionLabel, the fictional tenth-per-service-year rule, the check values and the six tests are written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Name the domain, codomain and signature of a typed function, and explain the arrow `f: A → B`.",
+      "es": "Nombrar el dominio, el codominio y la firma de una función tipada, y explicar la flecha `f: A → B`."
+    },
+    {
+      "en": "Write a fictional pension projection with an explicit signature and test its outputs.",
+      "es": "Escribir una proyección de pensión ficticia con una firma explícita y probar sus salidas."
+    },
+    {
+      "en": "Separate type correctness from totality, purity and business correctness, with a counterexample.",
+      "es": "Separar la corrección de tipos de la totalidad, la pureza y la corrección del negocio, con un contraejemplo."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A contract from one type to another",
+        "es": "Un contrato de un tipo a otro"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension office calculates a monthly projection from a contribution record. One function receives a `TypedContribution` with a member id, a base amount and service years. It returns a `TypedProjection` with the member id and a monthly amount. The office also needs to compose this function with a label function. For composition to work, the output type of one function must match the input type of the next. Category theory calls such a typed function a morphism, or arrow. This lesson continues the types-as-sets view from module 6.",
+          "es": "Una oficina de pensiones ficticia calcula una proyección mensual a partir de un registro de contribución. Una función recibe un `TypedContribution` con un identificador de afiliado, un importe base y años de servicio. Devuelve un `TypedProjection` con el identificador de afiliado y un importe mensual. La oficina también necesita componer esta función con una función de etiqueta. Para que la composición funcione, el tipo de salida de una función debe coincidir con el tipo de entrada de la siguiente. La teoría de categorías llama morfismo o flecha a una función tipada de este tipo. Esta lección continúa la visión de los tipos como conjuntos del módulo 6."
+        },
+        {
+          "en": "In the category of sets, an object is a set and a morphism is a function between sets. Write `f: A → B` when `f` takes an input from set `A` and returns an output in set `B`. `A` is the domain, the set of allowed inputs. `B` is the codomain, the set of allowed outputs. For each value `a` in `A`, the function determines one value `f(a)` in `B`. The arrow says nothing yet about how the function computes that value.",
+          "es": "En la categoría de conjuntos, un objeto es un conjunto y un morfismo es una función entre conjuntos. Escribe `f: A → B` cuando `f` toma una entrada del conjunto `A` y devuelve una salida en el conjunto `B`. `A` es el dominio, el conjunto de entradas permitidas. `B` es el codominio, el conjunto de salidas permitidas. Para cada valor `a` de `A`, la función determina un valor `f(a)` en `B`. La flecha todavía no dice cómo calcula la función ese valor."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Domain, codomain and signature",
+        "es": "Dominio, codominio y firma"
+      },
+      "paragraphs": [
+        {
+          "en": "A mathematical function is a mapping of values to values. A pure function returns the same result for the same input and has no side effects. Programme functions can also loop forever, read a clock or write a file. TypeScript function annotations describe the domain and codomain, but they do not enforce termination or purity. Keep these properties separate: the signature is a contract about types, while totality and purity are separate claims that need code review or tests.",
+          "es": "Una función matemática es una aplicación de valores a valores. Una función pura devuelve el mismo resultado para la misma entrada y no tiene efectos secundarios. Las funciones de un programa también pueden repetir un bucle sin fin, leer un reloj o escribir un archivo. Las anotaciones de función de TypeScript describen el dominio y el codominio, pero no imponen terminación ni pureza. Mantén estas propiedades separadas: la firma es un contrato sobre tipos, mientras que la totalidad y la pureza son afirmaciones distintas que necesitan revisión del código o pruebas."
+        },
+        {
+          "en": "In TypeScript, `projectTypedContribution` has the signature `(record: TypedContribution) => TypedProjection`. The parameter annotation names the domain type, and the return annotation names the codomain type. The fictional arithmetic is `monthly = base + serviceYears * 10`. Service years are a non-negative whole number in this example, and the amount uses one currency unit without rounding. These are course rules, not pension law.",
+          "es": "En TypeScript, `projectTypedContribution` tiene la firma `(record: TypedContribution) => TypedProjection`. La anotación del parámetro nombra el tipo del dominio, y la anotación de retorno nombra el tipo del codominio. La aritmética ficticia es `monthly = base + serviceYears * 10`. Los años de servicio son un número entero no negativo en este ejemplo, y el importe usa una unidad monetaria sin redondeo. Son reglas del curso, no derecho de pensiones."
+        },
+        {
+          "en": "An explicit signature does more than document intent. It lets the compiler check every call and every return. If a function promises `TypedProjection`, it must return an object with `memberId` and `monthly`; a returned number is rejected with TS2322. If a caller omits `serviceYears`, the argument fails the domain check with TS2741. The arrow is the unit of composition: `projectTypedContribution` followed by `typedContributionLabel` works because `TypedProjection` is also the input of the label function.",
+          "es": "Una firma explícita hace más que documentar la intención. Permite que el compilador compruebe cada llamada y cada retorno. Si una función promete `TypedProjection`, debe devolver un objeto con `memberId` y `monthly`; un número devuelto se rechaza con TS2322. Si quien llama omite `serviceYears`, el argumento falla la comprobación del dominio con TS2741. La flecha es la unidad de composición: `projectTypedContribution` seguida de `typedContributionLabel` funciona porque `TypedProjection` es también la entrada de la función de etiqueta."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Writing the arrow",
+        "es": "Escribir la flecha"
+      },
+      "paragraphs": [
+        {
+          "en": "The example file exports two interfaces and two functions. `TypedContribution` is the input shape with three readonly fields. `TypedProjection` is the output shape with a member id and a number. `projectTypedContribution` maps one shape to the other. `typedContributionLabel` maps a projection to a string, so its domain is `TypedProjection` and its codomain is `string`.",
+          "es": "El archivo de ejemplo exporta dos interfaces y dos funciones. `TypedContribution` es la forma de entrada con tres campos de solo lectura. `TypedProjection` es la forma de salida con un identificador de afiliado y un número. `projectTypedContribution` transforma una forma en la otra. `typedContributionLabel` transforma una proyección en un texto, así que su dominio es `TypedProjection` y su codominio es `string`."
+        },
+        {
+          "en": "Read a function annotation from left to right. The parameter list gives the domain. The colon after the parameter list introduces the return type, which is the codomain. For example, `(record: TypedContribution): TypedProjection` accepts only a value assignable to `TypedContribution` and promises a value assignable to `TypedProjection`. A missing member or a wrong member type is a compile error, not a runtime warning.",
+          "es": "Lee una anotación de función de izquierda a derecha. La lista de parámetros da el dominio. Los dos puntos después de la lista de parámetros introducen el tipo de retorno, que es el codominio. Por ejemplo, `(record: TypedContribution): TypedProjection` acepta solo un valor asignable a `TypedContribution` y promete un valor asignable a `TypedProjection`. Un miembro ausente o un tipo de miembro incorrecto es un error de compilación, no una advertencia en tiempo de ejecución."
+        },
+        {
+          "en": "The compile-only checks in `src/type-checks.ts` cover valid and invalid arrows. A valid call assigns a projection to `TypedProjection` and labels it. Assignment of `projectTypedContribution` to `(record: TypedContribution) => number` gives TS2322 because the codomain differs. A `TypedContribution` literal without `serviceYears` gives TS2741. A call that omits `serviceYears` gives TS2741 as well.",
+          "es": "Las comprobaciones de solo compilación en `src/type-checks.ts` cubren flechas válidas e inválidas. Una llamada válida asigna una proyección a `TypedProjection` y le pone una etiqueta. Asignar `projectTypedContribution` a `(record: TypedContribution) => number` da TS2322 porque el codominio es distinto. Un literal `TypedContribution` sin `serviceYears` da TS2741. Una llamada que omite `serviceYears` también da TS2741."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the signature proves",
+        "es": "Qué demuestra la firma"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks the declared domain and codomain at calls and returns. It does not prove that `projectTypedContribution` terminates, that it avoids global state, or that the rule `base + serviceYears * 10` matches a real plan. The course keeps `any` out of the modelled examples, following the precision rule from module 6.",
+          "es": "El compilador comprueba el dominio y el codominio declarados en llamadas y retornos. No demuestra que `projectTypedContribution` termine, que evite estado global ni que la regla `base + serviceYears * 10` coincida con un plan real. El curso mantiene `any` fuera de los ejemplos modelados, según la regla de precisión del módulo 6."
+        },
+        {
+          "en": "The emitted JavaScript contains ordinary functions and values; the annotations do not run at execution time. The six tests call the emitted functions on samples and compare exact numbers and strings. They give evidence for those samples, not a proof for every possible input. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2.",
+          "es": "El JavaScript emitido contiene funciones y valores normales; las anotaciones no se ejecutan en tiempo de ejecución. Las seis pruebas llaman a las funciones emitidas con muestras y comparan números y textos exactos. Dan evidencia para esas muestras, no una demostración para toda entrada posible. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2."
+        },
+        {
+          "en": "The member ids, base amounts and service years are fictional. Lesson 7.2 studies function type expressions and functions that accept or return other functions. Module 8 later builds identity and composition laws on the same arrow idea. The type system checks the ends of the arrow; it does not replace tests or a domain review.",
+          "es": "Los identificadores de afiliado, importes base y años de servicio son ficticios. La lección 7.2 estudia expresiones de tipo función y funciones que aceptan o devuelven otras funciones. El módulo 8 construye después leyes de identidad y composición sobre la misma idea de flecha. El sistema de tipos comprueba los extremos de la flecha; no sustituye las pruebas ni una revisión del dominio."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 6.2. Add src/morphisms.ts, add an import and compile-only checks to src/type-checks.ts, and add test/morphisms.test.js. Check the types, compile, then run six tests. The pension records are fictional.",
+      "es": "Abre pension-lab de la lección 6.2. Agrega src/morphisms.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/morphisms.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los registros de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 6.2.",
+          "es": "Entra en el proyecto de la lección 6.2."
+        }
+      },
+      {
+        "text": "export interface TypedContribution {\n  readonly memberId: string;\n  readonly base: number;\n  readonly serviceYears: number;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/morphisms.ts. It defines the input shape with three readonly fields.",
+          "es": "Guarda esto como el inicio de src/morphisms.ts. Define la forma de entrada con tres campos de solo lectura."
+        }
+      },
+      {
+        "text": "\nexport interface TypedProjection {\n  readonly memberId: string;\n  readonly monthly: number;\n}\n\nexport const projectTypedContribution = (\n  record: TypedContribution,\n): TypedProjection => ({\n  memberId: record.memberId,\n  monthly: record.base + record.serviceYears * 10,\n});\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the output shape and projectTypedContribution. The fictional rule adds ten units per service year.",
+          "es": "Agrega la forma de salida y projectTypedContribution. La regla ficticia suma diez unidades por año de servicio."
+        }
+      },
+      {
+        "text": "\nexport const typedContributionLabel = (projection: TypedProjection): string =>\n  `${projection.memberId}: ${projection.monthly}`;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append typedContributionLabel. Its domain is TypedProjection and its codomain is string.",
+          "es": "Agrega typedContributionLabel. Su dominio es TypedProjection y su codominio es string."
+        }
+      },
+      {
+        "text": "import {\n  projectTypedContribution,\n  typedContributionLabel,\n  type TypedContribution,\n  type TypedProjection,\n} from './morphisms.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst morphismCheckRecord: TypedContribution = {\n  memberId: 'P-0101',\n  base: 1200,\n  serviceYears: 8,\n};\nconst morphismCheckProjection: TypedProjection = projectTypedContribution(morphismCheckRecord);\nconst morphismCheckLabel: string = typedContributionLabel(morphismCheckProjection);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a valid record, a projection and a label. They use the declared domain and codomain.",
+          "es": "Agrega un registro válido, una proyección y una etiqueta. Usan el dominio y el codominio declarados."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error a TypedProjection is not a number.\nconst morphismCheckWrongReturn: (record: TypedContribution) => number = projectTypedContribution;\n// @ts-expect-error a TypedContribution needs serviceYears.\nconst morphismCheckMissingField: TypedContribution = { memberId: 'P-0102', base: 900 };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a projection used as a number and a value without serviceYears.",
+          "es": "Agrega dos errores esperados: una proyección usada como número y un valor sin serviceYears."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error projectTypedContribution needs both base and serviceYears.\nconst morphismCheckMissingArgument = projectTypedContribution({ memberId: 'P-0103', base: 900 });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append one expected error: a call that omits serviceYears fails the domain check.",
+          "es": "Agrega un error esperado: una llamada que omite serviceYears falla la comprobación del dominio."
+        }
+      },
+      {
+        "text": "\nexport const morphismTypeChecks = [\n  morphismCheckRecord, morphismCheckProjection, morphismCheckLabel,\n  morphismCheckWrongReturn, morphismCheckMissingField, morphismCheckMissingArgument,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value of this lesson.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación de esta lección."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  projectTypedContribution,\n  typedContributionLabel,\n} from '../dist/morphisms.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/morphisms.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/morphisms.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('projectTypedContribution adds ten per service year', () => {\n  assert.deepEqual(projectTypedContribution({ memberId: 'P-0101', base: 1200, serviceYears: 8 }), {\n    memberId: 'P-0101',\n    monthly: 1280,\n  });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks the fictional rule on an eight-year sample.",
+          "es": "Agrega la prueba 1. Comprueba la regla ficticia con una muestra de ocho años."
+        }
+      },
+      {
+        "text": "\ntest('projectTypedContribution handles zero service years', () => {\n  assert.equal(projectTypedContribution({ memberId: 'P-0102', base: 1000, serviceYears: 0 }).monthly, 1000);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks the zero-year boundary.",
+          "es": "Agrega la prueba 2. Comprueba el límite de cero años."
+        }
+      },
+      {
+        "text": "\ntest('projectTypedContribution keeps the member id for a second sample', () => {\n  assert.deepEqual(projectTypedContribution({ memberId: 'P-0103', base: 750, serviceYears: 4 }), {\n    memberId: 'P-0103',\n    monthly: 790,\n  });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks a second sample and the member id.",
+          "es": "Agrega la prueba 3. Comprueba una segunda muestra y el identificador de afiliado."
+        }
+      },
+      {
+        "text": "\ntest('typedContributionLabel formats the projection', () => {\n  assert.equal(\n    typedContributionLabel(projectTypedContribution({ memberId: 'P-0104', base: 900, serviceYears: 3 })),\n    'P-0104: 930',\n  );\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks the label function.",
+          "es": "Agrega la prueba 4. Comprueba la función de etiqueta."
+        }
+      },
+      {
+        "text": "\ntest('projectTypedContribution does not change its input record', () => {\n  const input = { memberId: 'P-0105', base: 500, serviceYears: 2 };\n  projectTypedContribution(input);\n  assert.deepEqual(input, { memberId: 'P-0105', base: 500, serviceYears: 2 });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks that the input record keeps its fields.",
+          "es": "Agrega la prueba 5. Comprueba que el registro de entrada conserva sus campos."
+        }
+      },
+      {
+        "text": "\ntest('projectTypedContribution is deterministic on one sample', () => {\n  const input = { memberId: 'P-0106', base: 600, serviceYears: 5 };\n  assert.deepEqual(projectTypedContribution(input), projectTypedContribution(input));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks one sample twice for the same result.",
+          "es": "Agrega la prueba 6. Comprueba dos veces una muestra para ver el mismo resultado."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los archivos de TypeScript y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/morphisms.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/morphisms.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/morphisms.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The three code steps at the start make src/morphisms.ts. The import step and the four check steps extend src/type-checks.ts. The import step and the six test steps make test/morphisms.test.js. The morphism names avoid a clash with earlier lessons.",
+        "es": "Los tres pasos de código del inicio forman src/morphisms.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/morphisms.test.js. Los nombres morphism evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2322 once for a projection used as a number, and TS2741 twice for values that miss serviceYears. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 una vez por una proyección usada como número y TS2741 dos veces por valores sin serviceYears. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/morphisms.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/morphisms.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the three marked lines give TS2322 once and TS2741 twice. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las tres líneas marcadas dan TS2322 una vez y TS2741 dos veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, base amounts and service years are fictional. A signature does not prove termination, purity or the business rule; the six tests check samples.",
+        "es": "Los identificadores de afiliado, importes base y años de servicio son ficticios. Una firma no demuestra terminación, pureza ni la regla de negocio; las seis pruebas comprueban muestras."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M07.L1.P1",
+      "question": {
+        "en": "For `(record: TypedContribution) => TypedProjection`, name the domain, the codomain and the projection returned for base 1200 and 8 service years.",
+        "es": "Para `(record: TypedContribution) => TypedProjection`, nombra el dominio, el codominio y la proyección que se devuelve con base 1200 y 8 años de servicio."
+      },
+      "answer": {
+        "en": "The domain is `TypedContribution`: the input must have `memberId`, `base` and `serviceYears`. The codomain is `TypedProjection`: the output has `memberId` and `monthly`. For `{ memberId: 'P-0101', base: 1200, serviceYears: 8 }`, the result is `{ memberId: 'P-0101', monthly: 1280 }` because `1200 + 8 * 10 = 1280`.",
+        "es": "El dominio es `TypedContribution`: la entrada debe tener `memberId`, `base` y `serviceYears`. El codominio es `TypedProjection`: la salida tiene `memberId` y `monthly`. Para `{ memberId: 'P-0101', base: 1200, serviceYears: 8 }`, el resultado es `{ memberId: 'P-0101', monthly: 1280 }` porque `1200 + 8 * 10 = 1280`."
+      }
+    },
+    {
+      "id": "M07.L1.P2",
+      "question": {
+        "en": "Give one input that fails the domain check for `TypedContribution` and name the diagnostic.",
+        "es": "Da una entrada que falla la comprobación del dominio de `TypedContribution` y nombra el diagnóstico."
+      },
+      "answer": {
+        "en": "For example, `{ memberId: 'P-0102', base: 900 }` misses `serviceYears`. The compiler reports TS2741 because the required property is missing. Adding `serviceYears` fixes the domain error.",
+        "es": "Por ejemplo, `{ memberId: 'P-0102', base: 900 }` no tiene `serviceYears`. El compilador informa TS2741 porque falta la propiedad requerida. Añadir `serviceYears` corrige el error de dominio."
+      }
+    },
+    {
+      "id": "M07.L1.P3",
+      "question": {
+        "en": "A function has the signature `(record: TypedContribution): TypedProjection` and compiles. Explain what the signature guarantees and two properties it does not guarantee.",
+        "es": "Una función tiene la firma `(record: TypedContribution): TypedProjection` y compila. Explica qué garantiza la firma y dos propiedades que no garantiza."
+      },
+      "answer": {
+        "en": "The signature guarantees that a call passes a value matching `TypedContribution` and receives a value matching `TypedProjection`; the compiler checks those ends at calls and returns. It does not guarantee termination (the body could loop forever), purity (the body could read or write external state), or that the arithmetic matches the real pension rule. Tests or review must cover those separate claims.",
+        "es": "La firma garantiza que una llamada pasa un valor que coincide con `TypedContribution` y recibe un valor que coincide con `TypedProjection`; el compilador comprueba esos extremos en llamadas y retornos. No garantiza terminación (el cuerpo podría repetir un bucle sin fin), pureza (el cuerpo podría leer o escribir estado externo) ni que la aritmética coincida con la regla real de pensión. Las pruebas o la revisión deben cubrir esas afirmaciones separadas."
+      }
+    }
+  ]
+}

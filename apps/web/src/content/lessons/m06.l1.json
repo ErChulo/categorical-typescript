@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 5,
+  "id": "M06.L1",
+  "moduleId": "M06",
+  "title": {
+    "en": "Types as sets of values",
+    "es": "Tipos como conjuntos de valores"
+  },
+  "concepts": [
+    "C-SETS-AND-TYPES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension task that needs this concept"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M05; prerequisites.lessons: M05.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 define the concept and its rules; sections.3 states limits"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain every new symbol and syntax token"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain syntax; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 three times; practice P2 and P3 ask for counterexamples"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states compiler limits, runtime limits and the fictional-data label"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M06.L1.P1 to M06.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests, 6 new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 5.1; sections.3 connects lesson 6.2 and lesson 7"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (7 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M05"
+    ],
+    "lessons": [
+      "M05.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "literal-types",
+      "union-types",
+      "intersection-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-SET-M06",
+        "locator": "Basic notions",
+        "supportedClaim": "A set is a collection of elements or members; membership is written x ∈ S, and two sets are equal when they have the same elements."
+      },
+      {
+        "sourceId": "SRC-WIKI-SET-UNION-M06",
+        "locator": "Union",
+        "supportedClaim": "The union of two sets contains the elements that belong to either set or both, and union is associative and commutative."
+      },
+      {
+        "sourceId": "SRC-WIKI-SET-INTERSECTION-M06",
+        "locator": "Intersection",
+        "supportedClaim": "The intersection of two sets contains the elements that belong to both sets, and intersection is associative and commutative."
+      },
+      {
+        "sourceId": "SRC-WIKI-SET-CARDINALITY-M06",
+        "locator": "Cardinality",
+        "supportedClaim": "The cardinality |S| is the number of members of a set; a set with the cardinality of a natural number is finite, and the empty set has cardinality zero."
+      },
+      {
+        "sourceId": "SRC-TS-LITERAL-TYPES",
+        "locator": "Literal Types",
+        "supportedClaim": "A literal type names a specific value and a union of literal types names a finite set of known values."
+      },
+      {
+        "sourceId": "SRC-TS-UNIONS",
+        "locator": "Union Types",
+        "supportedClaim": "A union type is formed from two or more types and accepts a value that matches any one member; before narrowing, TypeScript allows only operations valid for every member."
+      },
+      {
+        "sourceId": "SRC-TS-INTERSECTIONS",
+        "locator": "Intersection types",
+        "supportedClaim": "An intersection type A & B represents an entity that is both type A and type B; a value of A & B gives access to the members of both types."
+      }
+    ],
+    "adaptationDescription": "The set, union, intersection and cardinality definitions are adapted from the Wikipedia page Set (mathematics). The literal type, union type and intersection type rules are adapted from the TypeScript Everyday Types and TypeScript 1.6 release notes records already in the manifest. PlanCode, ActivePlan, ExtendedPlan, CombinedPlan, SharedPlan, planCodes, activePlans, extendedPlans, sharedPlan, isPlanCode, isActivePlan, planLabel, setCardinality, the values and the six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Model a TypeScript type as a set of allowed values and check membership in a finite plan set.",
+      "es": "Modelar un tipo de TypeScript como un conjunto de valores permitidos y comprobar la pertenencia en un conjunto finito de planes."
+    },
+    {
+      "en": "Use literal union and intersection types to express set union, intersection and cardinality.",
+      "es": "Usar tipos literales de unión e intersección para expresar unión, intersección y cardinalidad de conjuntos."
+    },
+    {
+      "en": "State where the set model diverges from the type checker and what tests can prove.",
+      "es": "Enunciar en qué se separa el modelo de conjuntos del comprobador de tipos y qué pueden demostrar las pruebas."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A catalogue of plan codes",
+        "es": "Un catálogo de códigos de plan"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension plan catalogue has three codes: `'basic'`, `'plus'` and `'legacy'`. The active plans are `'basic'` and `'plus'`. The extended plans are `'plus'` and `'legacy'`. A plan that is active and extended at the same time is only `'plus'`. This is a finite collection of values, and TypeScript can name it with literal types, unions and intersections. Lesson 5.1 showed how values compare; this lesson turns to the set of values that a type allows.",
+          "es": "Un catálogo de planes de pensión ficticio tiene tres códigos: `'basic'`, `'plus'` y `'legacy'`. Los planes activos son `'basic'` y `'plus'`. Los planes extendidos son `'plus'` y `'legacy'`. Un plan que es activo y extendido a la vez es solo `'plus'`. Esta es una colección finita de valores, y TypeScript puede nombrarla con tipos literales, uniones e intersecciones. La lección 5.1 mostró cómo se comparan los valores; esta lección pasa al conjunto de valores que un tipo permite."
+        },
+        {
+          "en": "The catalogue, codes and labels are synthetic. They are not real plan rules. The lesson separates two things: the mathematical set of allowed values, and the runtime arrays and functions that carry values while the program runs.",
+          "es": "El catálogo, los códigos y las etiquetas son sintéticos. No son reglas reales de planes. La lección separa dos cosas: el conjunto matemático de valores permitidos y los arreglos y funciones en tiempo de ejecución que llevan valores mientras el programa se ejecuta."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A type as a set of values",
+        "es": "Un tipo como conjunto de valores"
+      },
+      "paragraphs": [
+        {
+          "en": "In this course model, a type is a set of values. A set is a collection of members; `x ∈ S` means that `x` belongs to `S`. Two sets are equal when they have the same members. A finite set can be specified by listing its members. `PlanCode = 'basic' | 'plus' | 'legacy'` lists three values, so it models a set with three members. `ActivePlan` and `ExtendedPlan` list two members each.",
+          "es": "En este modelo del curso, un tipo es un conjunto de valores. Un conjunto es una colección de miembros; `x ∈ S` significa que `x` pertenece a `S`. Dos conjuntos son iguales cuando tienen los mismos miembros. Un conjunto finito se puede especificar enumerando sus miembros. `PlanCode = 'basic' | 'plus' | 'legacy'` enumera tres valores, así que modela un conjunto de tres miembros. `ActivePlan` y `ExtendedPlan` enumeran dos miembros cada uno."
+        },
+        {
+          "en": "The vertical bar in `ActivePlan | ExtendedPlan` is union: a value belongs to the union when it belongs to either part or both. The ampersand in `ActivePlan & ExtendedPlan` is intersection: a value belongs to the intersection when it belongs to both parts. `CombinedPlan` is the union and has three values: `'basic'`, `'plus'` and `'legacy'`. `SharedPlan` is the intersection and has one value: `'plus'`. The quotes mark literal types; `=` gives a type alias a name.",
+          "es": "La barra vertical en `ActivePlan | ExtendedPlan` es la unión: un valor pertenece a la unión cuando pertenece a una parte o a ambas. El ampersand en `ActivePlan & ExtendedPlan` es la intersección: un valor pertenece a la intersección cuando pertenece a ambas partes. `CombinedPlan` es la unión y tiene tres valores: `'basic'`, `'plus'` y `'legacy'`. `SharedPlan` es la intersección y tiene un valor: `'plus'`. Las comillas marcan tipos literales; `=` da un nombre a un alias de tipo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Union, intersection and cardinality in code",
+        "es": "Unión, intersección y cardinalidad en código"
+      },
+      "paragraphs": [
+        {
+          "en": "`sharedPlan` is declared with `SharedPlan` and initialized to `'plus'`. `planLabel` accepts any `PlanCode`, so it accepts `'legacy'` too. `isPlanCode` and `isActivePlan` take a `string` at run time and check membership against the arrays; a boolean result does not change the static type of the caller's string. The arrays `planCodes`, `activePlans` and `extendedPlans` carry the values at run time because union and intersection types do not exist after compilation.",
+          "es": "`sharedPlan` se declara con `SharedPlan` y se inicializa con `'plus'`. `planLabel` acepta cualquier `PlanCode`, así que también acepta `'legacy'`. `isPlanCode` y `isActivePlan` reciben un `string` en tiempo de ejecución y comprueban la pertenencia contra los arreglos; un resultado booleano no cambia el tipo estático de la cadena de quien llama. Los arreglos `planCodes`, `activePlans` y `extendedPlans` llevan los valores en tiempo de ejecución porque los tipos unión e intersección no existen después de la compilación."
+        },
+        {
+          "en": "The finite sets also have cardinalities. The cardinality `|S|` is the number of members. `|ActivePlan| = 2`, `|ExtendedPlan| = 2` and their intersection `|SharedPlan| = 1`. For the union, `|A ∪ B| = |A| + |B| - |A ∩ B| = 2 + 2 - 1 = 3`, which matches the three values in `CombinedPlan`. `setCardinality` records the lengths `3` and `2` at run time; the arithmetic explains why the union cannot have four values when both sets share `'plus'`.",
+          "es": "Los conjuntos finitos también tienen cardinalidades. La cardinalidad `|S|` es el número de miembros. `|ActivePlan| = 2`, `|ExtendedPlan| = 2` y su intersección `|SharedPlan| = 1`. Para la unión, `|A ∪ B| = |A| + |B| - |A ∩ B| = 2 + 2 - 1 = 3`, lo que coincide con los tres valores de `CombinedPlan`. `setCardinality` registra las longitudes `3` y `2` en tiempo de ejecución; la aritmética explica por qué la unión no puede tener cuatro valores si ambos conjuntos comparten `'plus'`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Limits of the set model",
+        "es": "Límites del modelo de conjuntos"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only checks reject `'gold'` as a `PlanCode` (TS2322), `'legacy'` as an `ActivePlan` (TS2322), and `'basic'` as a `SharedPlan` (TS2322). These checks show the set boundaries for the declared literals. They do not prove that a runtime value belongs to the set: `isPlanCode` must be called before the value is trusted as a plan code.",
+          "es": "Las comprobaciones de solo compilación rechazan `'gold'` como `PlanCode` (TS2322), `'legacy'` como `ActivePlan` (TS2322) y `'basic'` como `SharedPlan` (TS2322). Estas comprobaciones muestran los límites del conjunto para los literales declarados. No demuestran que un valor en tiempo de ejecución pertenezca al conjunto: hay que llamar a `isPlanCode` antes de confiar en el valor como código de plan."
+        },
+        {
+          "en": "The set model is a teaching model, not a full theory of TypeScript. Object types can admit more shapes than a short listing suggests; `any` turns off checking; `unknown` admits every value. Lesson 6.2 studies those special types, and lesson 7 studies functions between sets. The tests check selected members and cardinalities; they do not prove a business rule. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2.",
+          "es": "El modelo de conjuntos es un modelo didáctico, no una teoría completa de TypeScript. Los tipos de objeto pueden admitir más formas de las que sugiere una lista corta; `any` desactiva la comprobación; `unknown` admite todos los valores. La lección 6.2 estudia esos tipos especiales y la lección 7 estudia funciones entre conjuntos. Las pruebas comprueban miembros y cardinalidades seleccionados; no demuestran una regla de negocio. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2."
+        },
+        {
+          "en": "The plan codes, member values and labels are fictional and synthetic. The set definitions come from mathematics, and the TypeScript syntax comes from its documentation; neither source states a pension rule. The emitted JavaScript from this lab contains arrays, functions and labels; the union and intersection types add no runtime object of their own.",
+          "es": "Los códigos de plan, valores de miembro y etiquetas son ficticios y sintéticos. Las definiciones de conjuntos vienen de las matemáticas y la sintaxis de TypeScript viene de su documentación; ninguna fuente enuncia una regla de pensión. El JavaScript emitido de este laboratorio contiene arreglos, funciones y etiquetas; los tipos unión e intersección no añaden ningún objeto propio en tiempo de ejecución."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 5.2. Add src/type-sets.ts, add an import and compile-only checks to src/type-checks.ts, and add test/type-sets.test.js. Check the types, compile, then run six tests. The plan codes are fictional.",
+      "es": "Abre pension-lab de la lección 5.2. Agrega src/type-sets.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/type-sets.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los códigos de plan son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 5.2.",
+          "es": "Entra en el proyecto de la lección 5.2."
+        }
+      },
+      {
+        "text": "export type PlanCode = 'basic' | 'plus' | 'legacy';\n\nexport type ActivePlan = 'basic' | 'plus';\n\nexport type ExtendedPlan = 'plus' | 'legacy';\n\nexport type CombinedPlan = ActivePlan | ExtendedPlan;\n\nexport type SharedPlan = ActivePlan & ExtendedPlan;\n\nexport const planCodes: readonly PlanCode[] = ['basic', 'plus', 'legacy'];\n\nexport const activePlans: readonly ActivePlan[] = ['basic', 'plus'];\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 1 of 3 to build src/type-sets.ts.",
+          "es": "Agrega la parte 1 de 3 que forman src/type-sets.ts."
+        }
+      },
+      {
+        "text": "export const extendedPlans: readonly ExtendedPlan[] = ['plus', 'legacy'];\n\nexport const sharedPlan: SharedPlan = 'plus';\n\nexport const isPlanCode = (value: string): boolean =>\n  planCodes.some((plan) => plan === value);\n\nexport const isActivePlan = (value: string): boolean =>\n  activePlans.some((plan) => plan === value);\n\nexport const planLabel = (plan: PlanCode): string => `Plan: ${plan}`;\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 2 of 3 to build src/type-sets.ts.",
+          "es": "Agrega la parte 2 de 3 que forman src/type-sets.ts."
+        }
+      },
+      {
+        "text": "export const setCardinality: { readonly planCodes: number; readonly activePlans: number } = {\n  planCodes: planCodes.length,\n  activePlans: activePlans.length,\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 3 of 3 to build src/type-sets.ts.",
+          "es": "Agrega la parte 3 de 3 que forman src/type-sets.ts."
+        }
+      },
+      {
+        "text": "import {\n  activePlans,\n  extendedPlans,\n  isActivePlan,\n  isPlanCode,\n  planCodes,\n  planLabel,\n  setCardinality,\n  sharedPlan,\n  type ActivePlan,\n  type CombinedPlan,\n  type ExtendedPlan,\n  type PlanCode,\n  type SharedPlan,\n} from './type-sets.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst setPlan: PlanCode = 'plus';\nconst setActive: ActivePlan = 'basic';\nconst setExtended: ExtendedPlan = 'legacy';\nconst setCombined: CombinedPlan = 'legacy';\nconst setShared: SharedPlan = 'plus';\nconst setLabel: string = planLabel(setPlan);\nconst setActiveFlag: boolean = isActivePlan(setActive);\nconst setCodeFlag: boolean = isPlanCode('basic');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds compile-only checks part 1 of 3 to src/type-checks.ts.",
+          "es": "Agrega la parte 1 de 3 de comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const setPlanCount: number = setCardinality.planCodes;\nconst setActiveCount: number = setCardinality.activePlans;\n\n// @ts-expect-error gold is not a plan code.\nconst setBadPlan: PlanCode = 'gold';\n// @ts-expect-error legacy is not an active plan.\nconst setBadActive: ActivePlan = 'legacy';\n// @ts-expect-error basic is not in the intersection.\nconst setBadShared: SharedPlan = 'basic';\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds compile-only checks part 2 of 3 to src/type-checks.ts.",
+          "es": "Agrega la parte 2 de 3 de comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "export const typeSetChecks = [setPlan, setActive, setExtended, setCombined, setShared, setLabel,\n  setActiveFlag, setCodeFlag, setPlanCount, setActiveCount, setBadPlan, setBadActive, setBadShared,\n  planCodes, activePlans, extendedPlans, sharedPlan];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds compile-only checks part 3 of 3 to src/type-checks.ts.",
+          "es": "Agrega la parte 3 de 3 de comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  activePlans,\n  extendedPlans,\n  isActivePlan,\n  isPlanCode,\n  planCodes,\n  planLabel,\n  setCardinality,\n  sharedPlan,\n} from '../dist/type-sets.js';\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 1 of 7 to test/type-sets.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 1 de 7 a test/type-sets.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('isPlanCode accepts the three plan codes only', () => {\n  assert.equal(isPlanCode('basic'), true);\n  assert.equal(isPlanCode('plus'), true);\n  assert.equal(isPlanCode('legacy'), true);\n  assert.equal(isPlanCode('gold'), false);\n  assert.equal(isPlanCode(''), false);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 2 of 7 to test/type-sets.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 2 de 7 a test/type-sets.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('isActivePlan accepts active plans only', () => {\n  assert.equal(isActivePlan('basic'), true);\n  assert.equal(isActivePlan('plus'), true);\n  assert.equal(isActivePlan('legacy'), false);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 3 of 7 to test/type-sets.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 3 de 7 a test/type-sets.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('the finite plan set has three members', () => {\n  assert.equal(planCodes.length, 3);\n  assert.equal(new Set(planCodes).size, 3);\n  assert.deepEqual(planCodes, ['basic', 'plus', 'legacy']);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 4 of 7 to test/type-sets.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 4 de 7 a test/type-sets.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('active and extended sets have two members each', () => {\n  assert.deepEqual(activePlans, ['basic', 'plus']);\n  assert.deepEqual(extendedPlans, ['plus', 'legacy']);\n  assert.equal(setCardinality.planCodes, 3);\n  assert.equal(setCardinality.activePlans, 2);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 5 of 7 to test/type-sets.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 5 de 7 a test/type-sets.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('the intersection of active and extended plans is plus', () => {\n  assert.equal(sharedPlan, 'plus');\n  assert.equal(activePlans.includes(sharedPlan), true);\n  assert.equal(extendedPlans.includes(sharedPlan), true);\n  assert.equal(activePlans.includes('legacy'), false);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 6 of 7 to test/type-sets.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 6 de 7 a test/type-sets.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('planLabel formats every plan code', () => {\n  assert.equal(planLabel('basic'), 'Plan: basic');\n  assert.equal(planLabel('plus'), 'Plan: plus');\n  assert.equal(planLabel('legacy'), 'Plan: legacy');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 7 of 7 to test/type-sets.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 7 de 7 a test/type-sets.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks all TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba todos los archivos TypeScript y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes the emitted JavaScript files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe los archivos JavaScript emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/type-sets.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The 3 code steps at the start make src/type-sets.ts. The import step and the 3 check steps extend src/type-checks.ts. The JavaScript steps build test/type-sets.test.js with six tests; the first includes the imports. The set names avoid a clash with earlier lessons.",
+        "es": "Los 3 pasos de código del inicio forman src/type-sets.ts. El paso de importación y los 3 pasos de comprobación amplían src/type-checks.ts. Los pasos de JavaScript construyen test/type-sets.test.js con seis pruebas; el primero incluye las importaciones. Los nombres set evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2322 for gold as a PlanCode, TS2322 for legacy as an ActivePlan, and TS2322 for basic as a SharedPlan. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por gold como PlanCode, TS2322 por legacy como ActivePlan y TS2322 por basic como SharedPlan. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/type-sets.js. Run npx tsc after each source change, or the test checks an old build. The six tests check membership and cardinality samples, not every possible input.",
+        "es": "La prueba importa dist/type-sets.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras de pertenencia y cardinalidad, no cada entrada posible."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The plan codes and labels are fictional. The arrays carry values at run time; the union and intersection types themselves are compile-time descriptions and add no runtime check.",
+        "es": "Los códigos de plan y las etiquetas son ficticios. Los arreglos llevan valores en tiempo de ejecución; los tipos unión e intersección en sí son descripciones de tiempo de compilación y no añaden comprobación en tiempo de ejecución."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M06.L1.P1",
+      "question": {
+        "en": "List the values of `ActivePlan | ExtendedPlan` and `ActivePlan & ExtendedPlan`, then give both cardinalities.",
+        "es": "Enumera los valores de `ActivePlan | ExtendedPlan` y `ActivePlan & ExtendedPlan`, y da ambas cardinalidades."
+      },
+      "answer": {
+        "en": "The union is `'basic'`, `'plus'` and `'legacy'`, so its cardinality is 3. The intersection is only `'plus'`, so its cardinality is 1. `'plus'` appears in both parts, so the union has 2 + 2 - 1 = 3 values.",
+        "es": "La unión es `'basic'`, `'plus'` y `'legacy'`, así que su cardinalidad es 3. La intersección es solo `'plus'`, así que su cardinalidad es 1. `'plus'` aparece en ambas partes, por lo que la unión tiene 2 + 2 - 1 = 3 valores."
+      }
+    },
+    {
+      "id": "M06.L1.P2",
+      "question": {
+        "en": "Give a value accepted by `string` but rejected by `PlanCode`, and say where the error appears.",
+        "es": "Da un valor aceptado por `string` pero rechazado por `PlanCode`, y di dónde aparece el error."
+      },
+      "answer": {
+        "en": "`'gold'` is a valid string but not a member of `PlanCode = 'basic' | 'plus' | 'legacy'`. Assigning it to a variable typed `PlanCode` fails at compile time with TS2322; it is not a runtime error unless the code also checks membership with `isPlanCode`.",
+        "es": "`'gold'` es una cadena válida pero no es miembro de `PlanCode = 'basic' | 'plus' | 'legacy'`. Asignarlo a una variable de tipo `PlanCode` falla en tiempo de compilación con TS2322; no es un error en tiempo de ejecución salvo que el código también compruebe la pertenencia con `isPlanCode`."
+      }
+    },
+    {
+      "id": "M06.L1.P3",
+      "question": {
+        "en": "Explain why `planCodes.length` is 3 at run time while `'basic' | 'plus' | 'legacy'` is a type, and why this does not prove every recorded plan is valid.",
+        "es": "Explica por qué `planCodes.length` es 3 en tiempo de ejecución mientras `'basic' | 'plus' | 'legacy'` es un tipo, y por qué esto no demuestra que todo plan registrado sea válido."
+      },
+      "answer": {
+        "en": "`planCodes` is an array value created at run time, so it has a length. The union type is a compile-time description of allowed values and is not kept as a runtime object. A value read from JSON can still contain any text; only calling `isPlanCode` on that value checks membership at run time, and the tests check only selected samples.",
+        "es": "`planCodes` es un valor de arreglo creado en tiempo de ejecución, así que tiene una longitud. El tipo unión es una descripción de tiempo de compilación de los valores permitidos y no se conserva como objeto en tiempo de ejecución. Un valor leído de JSON todavía puede contener cualquier texto; solo llamar a `isPlanCode` sobre ese valor comprueba la pertenencia en tiempo de ejecución, y las pruebas comprueban solo muestras seleccionadas."
+      }
+    }
+  ]
+}

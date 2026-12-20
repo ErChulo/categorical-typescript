@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 5,
+  "id": "M05.L1",
+  "moduleId": "M05",
+  "title": {
+    "en": "Value equality and coercion",
+    "es": "Igualdad de valores y coerción"
+  },
+  "concepts": [
+    "C-VALUE-EQUALITY"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension task that needs this concept"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M04; prerequisites.lessons: M04.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 define the concept and its rules; sections.3 states limits"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain every new symbol and syntax token"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain syntax; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 once, TS2345 once and TS2741 once; practice P2 and P3 ask for counterexamples"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states compiler limits, runtime limits and the fictional-data label"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M05.L1.P1 to M05.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests, 6 new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 4.2; sections.3 connects lesson 5.2 and lesson 6"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (3 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M04"
+    ],
+    "lessons": [
+      "M04.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "unknown"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-MDN-STRICT-EQUALITY-M05",
+        "locator": "Strict equality using ===",
+        "supportedClaim": "Strict equality compares two values without implicit conversion; values of different types are unequal, same-type primitives compare by value, NaN is unequal to itself, and +0 equals -0."
+      },
+      {
+        "sourceId": "SRC-MDN-LOOSE-EQUALITY-M05",
+        "locator": "Loose equality using ==",
+        "supportedClaim": "Loose equality is symmetric and converts operands of different types before comparing; null and undefined compare equal to each other under loose equality."
+      },
+      {
+        "sourceId": "SRC-MDN-OBJECT-IS-M05",
+        "locator": "Description",
+        "supportedClaim": "Object.is() does not coerce values; it treats NaN as equal to NaN and -0 as different from +0, which are its only differences from ===; for objects, it returns true only for the same reference."
+      }
+    ],
+    "adaptationDescription": "The strict, loose and Object.is comparison rules are adapted from the Equality comparisons and sameness page, and the Object.is differences are adapted from the Object.is() page. AmountInput, PensionAmount, equalityLoose, equalityStrict, equalitySameValue, equalitySameValueZero, equalityIsAmountNaN, equalitySameAmount, equalityAmountLabel, the values and the six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Distinguish `===`, `==` and `Object.is` for fictional pension amounts.",
+      "es": "Distinguir `===`, `==` y `Object.is` para importes ficticios de pensión."
+    },
+    {
+      "en": "Explain how loose equality converts types and why `NaN` and signed zero need special rules.",
+      "es": "Explicar cómo la igualdad laxa convierte tipos y por qué `NaN` y el cero con signo necesitan reglas especiales."
+    },
+    {
+      "en": "Choose a comparison for a pension record and state what a runtime equality check does not prove.",
+      "es": "Elegir una comparación para un registro de pensión y enunciar qué no demuestra una comprobación de igualdad en tiempo de ejecución."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Comparing two amounts",
+        "es": "Comparar dos importes"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension office receives a monthly amount as text from a form: `'1200'`. The ledger stores the same amount as a number: `1200`. A report must decide whether the two entries agree. JavaScript offers three comparison operations: `===`, `==` and `Object.is`. Each gives a different answer for some pairs of values, so the choice changes the result. This lesson follows the test discipline from lesson 4.2 and prepares the value model used in lesson 5.2.",
+          "es": "Una oficina de pensiones ficticia recibe un importe mensual como texto de un formulario: `'1200'`. El libro contable guarda el mismo importe como número: `1200`. Un informe debe decidir si las dos entradas coinciden. JavaScript ofrece tres operaciones de comparación: `===`, `==` y `Object.is`. Cada una da una respuesta distinta para algunos pares de valores, así que la elección cambia el resultado. Esta lección retoma la disciplina de pruebas de la lección 4.2 y prepara el modelo de valores que se usa en la lección 5.2."
+        },
+        {
+          "en": "The example uses synthetic member ids and amounts. It is not real pension data, and no rule about eligibility or payment is evaluated here. The task is smaller and more precise: know which values JavaScript treats as equal and how to make that decision explicit in TypeScript.",
+          "es": "El ejemplo usa identificadores de afiliado e importes sintéticos. No son datos reales de pensión y aquí no se evalúa ninguna regla de elegibilidad ni de pago. La tarea es más pequeña y precisa: saber qué valores trata JavaScript como iguales y cómo hacer explícita esa decisión en TypeScript."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Three equality operations",
+        "es": "Tres operaciones de igualdad"
+      },
+      "paragraphs": [
+        {
+          "en": "Strict equality, written `===`, compares two values without converting either value first. If the types differ, the result is `false`; `'1200' === 1200` is `false`. Same-type primitives compare by value. For numbers, `NaN === NaN` is `false` and `-0 === 0` is `true`. Strict equality is the usual choice for values that already have the expected type.",
+          "es": "La igualdad estricta, escrita `===`, compara dos valores sin convertir ninguno primero. Si los tipos difieren, el resultado es `false`; `'1200' === 1200` es `false`. Los primitivos del mismo tipo se comparan por valor. Para números, `NaN === NaN` es `false` y `-0 === 0` es `true`. La igualdad estricta es la opción habitual cuando los valores ya tienen el tipo esperado."
+        },
+        {
+          "en": "Loose equality, written `==`, converts operands when their types differ. That conversion is called coercion. As a result, `'1200' == 1200` is `true` and `'0' == 0` is `true`. The same operator also treats `null == undefined` as `true`. Those rules can hide a bad input or a missing value, so this course uses `===` for domain values and converts text with `Number()` when a text input is intended.",
+          "es": "La igualdad laxa, escrita `==`, convierte los operandos cuando sus tipos difieren. Esa conversión se llama coerción. Por eso, `'1200' == 1200` es `true` y `'0' == 0` es `true`. El mismo operador trata `null == undefined` como `true`. Esas reglas pueden ocultar una entrada incorrecta o un valor ausente, así que este curso usa `===` para valores del dominio y convierte el texto con `Number()` cuando se espera una entrada de texto."
+        },
+        {
+          "en": "`Object.is(left, right)` is same-value equality. It does not convert types. It returns `true` for `Object.is(NaN, NaN)` and `false` for `Object.is(-0, 0)`. Apart from those two numeric cases, it behaves like `===`. The lab uses `Number.isNaN(value)` to check for `NaN`; its tests compare `NaN` with an ordinary number. None of these operations compares object contents: two distinct objects with equal fields are not equal under `===`, `==` or `Object.is`.",
+          "es": "`Object.is(left, right)` es la igualdad de mismo valor. No convierte tipos. Devuelve `true` para `Object.is(NaN, NaN)` y `false` para `Object.is(-0, 0)`. Salvo esos dos casos numéricos, se comporta como `===`. El laboratorio usa `Number.isNaN(value)` para comprobar si un valor es `NaN`; sus pruebas comparan `NaN` con un número ordinario. Ninguna de estas operaciones compara el contenido de objetos: dos objetos distintos con campos iguales no son iguales con `===`, `==` ni `Object.is`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Rules for pension amounts",
+        "es": "Reglas para importes de pensión"
+      },
+      "paragraphs": [
+        {
+          "en": "`equalityStrict` and `equalityLoose` show the difference on the same values. `equalitySameValue` wraps `Object.is`, and `equalitySameValueZero` shows the rule used by many built-in operations: `NaN` matches `NaN`, and `-0` matches `0`. The last rule is a course illustration; production code often uses `Object.is` or `===` directly.",
+          "es": "`equalityStrict` y `equalityLoose` muestran la diferencia con los mismos valores. `equalitySameValue` envuelve `Object.is`, y `equalitySameValueZero` muestra la regla que usan muchas operaciones integradas: `NaN` coincide con `NaN` y `-0` coincide con `0`. La última regla es una ilustración del curso; el código de producción suele usar `Object.is` o `===` directamente."
+        },
+        {
+          "en": "`equalityAmountLabel` trims the text. It rejects an empty string and non-numeric text with a label that starts with `invalid:`; it does not turn them into zero. `equalitySameAmount` compares two `PensionAmount` records by `memberId` with `===` and by `monthlyAmount` with `Object.is`, so a `NaN` amount matches only another `NaN`, not an ordinary amount. The interface is fictional and only carries the two fields needed here.",
+          "es": "`equalityAmountLabel` recorta el texto. Rechaza una cadena vacía y el texto no numérico con una etiqueta que empieza por `invalid:`; no los convierte en cero. `equalitySameAmount` compara dos registros `PensionAmount` por `memberId` con `===` y por `monthlyAmount` con `Object.is`, así que un importe `NaN` coincide solo con otro `NaN`, no con un importe ordinario. La interfaz es ficticia y solo contiene los dos campos necesarios aquí."
+        },
+        {
+          "en": "Use `Object.is` when the distinction between `-0` and `0` or the treatment of `NaN` matters. Use `===` for ordinary equality after parsing. Avoid `==`: a form value `'0'` would equal the number `0`, even though text input and numeric amounts are different types in a pension record.",
+          "es": "Usa `Object.is` cuando importe la distinción entre `-0` y `0` o el trato de `NaN`. Usa `===` para la igualdad ordinaria después de analizar el texto. Evita `==`: un valor de formulario `'0'` sería igual al número `0`, aunque el texto de entrada y los importes numéricos son tipos distintos en un registro de pensión."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What equality checks do not prove",
+        "es": "Lo que las comprobaciones de igualdad no demuestran"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only checks show three facts. A text value is not assignable to `number` (TS2322), `equalityStrict` rejects a boolean argument (TS2345), and a `PensionAmount` literal without `monthlyAmount` fails (TS2741). The `// @ts-expect-error` lines make `tsc --noEmit` fail if one of those errors disappears.",
+          "es": "Las comprobaciones de solo compilación muestran tres hechos. Un valor de texto no se asigna a `number` (TS2322), `equalityStrict` rechaza un argumento booleano (TS2345) y un literal `PensionAmount` sin `monthlyAmount` falla (TS2741). Las líneas `// @ts-expect-error` hacen que `tsc --noEmit` falle si uno de esos errores desaparece."
+        },
+        {
+          "en": "Those checks do not make the runtime comparison type-safe. The emitted JavaScript contains the comparison operations, and a value read from JSON or cast with `as` can still reach them with the wrong runtime type. The tests check selected samples, not every possible input. A test proves the rules for those samples; it is not a proof about all pension records. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2.",
+          "es": "Esas comprobaciones no hacen que la comparación en tiempo de ejecución sea segura respecto de los tipos. El JavaScript emitido contiene las operaciones de comparación, y un valor leído de JSON o convertido con `as` todavía puede llegar a ellas con el tipo equivocado en tiempo de ejecución. Las pruebas comprueban muestras seleccionadas, no todas las entradas posibles. Una prueba demuestra las reglas para esas muestras; no es una prueba sobre todos los registros de pensión. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2."
+        },
+        {
+          "en": "The member ids, amounts and labels are fictional and synthetic. Equality is a JavaScript runtime rule, not a pension regulation. Lesson 5.2 continues with closures, iterators and numeric limits; lesson 6 models types as sets of values and places `unknown`, `any`, `void` and `never` beside that model.",
+          "es": "Los identificadores de afiliado, importes y etiquetas son ficticios y sintéticos. La igualdad es una regla del tiempo de ejecución de JavaScript, no una norma de pensiones. La lección 5.2 continúa con clausuras, iteradores y límites numéricos; la lección 6 modela los tipos como conjuntos de valores y sitúa `unknown`, `any`, `void` y `never` junto a ese modelo."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 4.2. Add src/equality.ts, add an import and compile-only checks to src/type-checks.ts, and add test/equality.test.js. Check the types, compile, then run six tests. The pension amounts are fictional.",
+      "es": "Abre pension-lab de la lección 4.2. Agrega src/equality.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/equality.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los importes de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 4.2.",
+          "es": "Entra en el proyecto de la lección 4.2."
+        }
+      },
+      {
+        "text": "export type AmountInput = number | string;\n\nexport const equalityLoose = (left: AmountInput, right: AmountInput): boolean =>\n  left == right;\n\nexport const equalityStrict = (left: AmountInput, right: AmountInput): boolean =>\n  left === right;\n\nexport const equalitySameValue = (left: unknown, right: unknown): boolean =>\n  Object.is(left, right);\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 1 of 3 to build src/equality.ts.",
+          "es": "Agrega la parte 1 de 3 que forman src/equality.ts."
+        }
+      },
+      {
+        "text": "export const equalitySameValueZero = (left: number, right: number): boolean =>\n  left === right || (Number.isNaN(left) && Number.isNaN(right));\n\nexport const equalityIsAmountNaN = (value: number): boolean => Number.isNaN(value);\n\nexport interface PensionAmount {\n  readonly memberId: string;\n  readonly monthlyAmount: number;\n}\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 2 of 3 to build src/equality.ts.",
+          "es": "Agrega la parte 2 de 3 que forman src/equality.ts."
+        }
+      },
+      {
+        "text": "export const equalitySameAmount = (left: PensionAmount, right: PensionAmount) =>\n  left.memberId === right.memberId && Object.is(left.monthlyAmount, right.monthlyAmount);\n\nexport const equalityAmountLabel = (raw: string): string => {\n  const text = raw.trim();\n  if (!text) return `invalid:${raw}`;\n  const value = Number(text);\n  return Number.isNaN(value) ? `invalid:${raw}` : `${value}`;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 3 of 3 to build src/equality.ts.",
+          "es": "Agrega la parte 3 de 3 que forman src/equality.ts."
+        }
+      },
+      {
+        "text": "import {\n  equalityAmountLabel,\n  equalityIsAmountNaN,\n  equalityLoose,\n  equalitySameAmount,\n  equalitySameValue,\n  equalitySameValueZero,\n  equalityStrict,\n  type AmountInput,\n  type PensionAmount,\n} from './equality.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst eqInputText: AmountInput = '1200';\nconst eqInputNumber: AmountInput = 1200;\nconst eqStrictText = equalityStrict(eqInputText, 1200);\nconst eqStrictNumber = equalityStrict(eqInputNumber, 1200);\nconst eqLooseMixed = equalityLoose(eqInputText, 1200);\nconst eqNanStrict = equalityStrict(Number.NaN, Number.NaN);\nconst eqNanSame = equalitySameValue(Number.NaN, Number.NaN);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds compile-only checks part 1 of 5 to src/type-checks.ts.",
+          "es": "Agrega la parte 1 de 5 de comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const eqNanZero = equalitySameValueZero(Number.NaN, Number.NaN);\nconst eqSignedZero = equalitySameValue(-0, 0);\nconst eqAmountNaN = equalityIsAmountNaN(Number.NaN);\nconst eqBaselineRecord: PensionAmount = { memberId: 'P-0001', monthlyAmount: 1200 };\nconst eqSameRecord = equalitySameAmount(eqBaselineRecord, {\n  memberId: 'P-0001',\n  monthlyAmount: 1200,\n});\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds compile-only checks part 2 of 5 to src/type-checks.ts.",
+          "es": "Agrega la parte 2 de 5 de comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const eqRecordLabel = equalityAmountLabel('1200');\nconst eqParsedLabel = equalityAmountLabel('not-a-number');\nconst eqEmptyLabel = equalityAmountLabel('   ');\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds compile-only checks part 3 of 5 to src/type-checks.ts.",
+          "es": "Agrega la parte 3 de 5 de comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "// @ts-expect-error a text amount is not a number.\nconst eqBadAmount: number = '1200';\n// @ts-expect-error equalityStrict accepts only amount inputs.\nconst eqBadCall = equalityStrict(true, 1200);\n// @ts-expect-error a pension amount needs monthlyAmount.\nconst eqBadRecord: PensionAmount = { memberId: 'P-0001' };\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds compile-only checks part 4 of 5 to src/type-checks.ts.",
+          "es": "Agrega la parte 4 de 5 de comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "export const equalityChecks = [eqInputText, eqInputNumber, eqStrictText, eqStrictNumber,\n  eqLooseMixed, eqNanStrict, eqNanSame, eqNanZero, eqSignedZero, eqAmountNaN,\n  eqBaselineRecord, eqSameRecord, eqRecordLabel, eqParsedLabel, eqEmptyLabel,\n  eqBadAmount, eqBadCall, eqBadRecord];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds compile-only checks part 5 of 5 to src/type-checks.ts.",
+          "es": "Agrega la parte 5 de 5 de comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  equalityAmountLabel,\n  equalityIsAmountNaN,\n  equalityLoose,\n  equalitySameAmount,\n  equalitySameValue,\n  equalitySameValueZero,\n  equalityStrict,\n} from '../dist/equality.js';\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 1 of 7 to test/equality.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 1 de 7 a test/equality.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('strict equality does not coerce text to number', () => {\n  assert.equal(equalityStrict('1200', 1200), false);\n  assert.equal(equalityStrict(1200, 1200), true);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 2 of 7 to test/equality.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 2 de 7 a test/equality.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('loose equality coerces text before comparing', () => {\n  assert.equal(equalityLoose('1200', 1200), true);\n  assert.equal(equalityLoose('1200', 1300), false);\n  assert.equal(Number(''), 0);\n  assert.equal('' == 0, true);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 3 of 7 to test/equality.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 3 de 7 a test/equality.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('NaN and signed zero follow the comparison rules', () => {\n  assert.equal(Number.NaN === Number.NaN, false);\n  assert.equal(equalitySameValue(Number.NaN, Number.NaN), true);\n  assert.equal(equalitySameValueZero(Number.NaN, Number.NaN), true);\n  assert.equal(equalitySameValue(-0, 0), false);\n  assert.equal(equalitySameValueZero(-0, 0), true);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 4 of 7 to test/equality.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 4 de 7 a test/equality.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('Object.is does not coerce or deep-compare objects', () => {\n  assert.equal(equalitySameValue('1200', 1200), false);\n  assert.equal(equalitySameValue({ amount: 1 }, { amount: 1 }), false);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 5 of 7 to test/equality.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 5 de 7 a test/equality.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('amount labels reject empty and non-numeric text', () => {\n  assert.equal(equalityIsAmountNaN(Number.NaN), true);\n  assert.equal(equalityIsAmountNaN(1200), false);\n  assert.equal(equalityAmountLabel('1200'), '1200');\n  assert.equal(equalityAmountLabel('not-a-number'), 'invalid:not-a-number');\n  assert.equal(equalityAmountLabel('   '), 'invalid:   ');\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 6 of 7 to test/equality.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 6 de 7 a test/equality.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('objects compare by reference while records compare fields', () => {\n  const first = { memberId: 'P-0001', monthlyAmount: 1200 };\n  const second = { memberId: 'P-0001', monthlyAmount: 1200 };\n  assert.equal(equalitySameValue(first, second), false);\n  assert.equal(equalitySameValue(first, first), true);\n  assert.equal(equalitySameAmount(first, second), true);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 7 of 7 to test/equality.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 7 de 7 a test/equality.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks all TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba todos los archivos TypeScript y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes the emitted JavaScript files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe los archivos JavaScript emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/equality.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The 3 code steps at the start make src/equality.ts. The import step and the 5 check steps extend src/type-checks.ts. The JavaScript steps build test/equality.test.js with six tests; the first includes the imports. The equality names avoid a clash with earlier lessons.",
+        "es": "Los 3 pasos de código del inicio forman src/equality.ts. El paso de importación y los 5 pasos de comprobación amplían src/type-checks.ts. Los pasos de JavaScript construyen test/equality.test.js con seis pruebas; el primero incluye las importaciones. Los nombres equality evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2322 for a text amount assigned to number, TS2345 for a boolean argument to equalityStrict, and TS2741 for a PensionAmount without monthlyAmount. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por un importe de texto asignado a number, TS2345 por un argumento booleano en equalityStrict y TS2741 por un PensionAmount sin monthlyAmount. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/equality.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input. The NaN and signed-zero checks are runtime JavaScript rules.",
+        "es": "La prueba importa dist/equality.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada. Las comprobaciones de NaN y del cero con signo son reglas de JavaScript en tiempo de ejecución."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, amounts and labels are fictional. The emitted JavaScript contains values and comparison operations only; the tests check runtime values, not type-level guarantees.",
+        "es": "Los identificadores de afiliado, importes y etiquetas son ficticios. El JavaScript emitido contiene solo valores y operaciones de comparación; las pruebas comprueban valores en tiempo de ejecución, no garantías de tipo."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M05.L1.P1",
+      "question": {
+        "en": "What do `'1200' === 1200`, `'1200' == 1200` and `Object.is('1200', 1200)` return, and why?",
+        "es": "¿Qué devuelven `'1200' === 1200`, `'1200' == 1200` y `Object.is('1200', 1200)`, y por qué?"
+      },
+      "answer": {
+        "en": "They return `false`, `true` and `false`. Strict equality and `Object.is` do not convert types, so text and number are unequal. Loose equality converts the text operand to a number before comparing.",
+        "es": "Devuelven `false`, `true` y `false`. La igualdad estricta y `Object.is` no convierten tipos, así que texto y número son distintos. La igualdad laxa convierte el operando de texto en número antes de comparar."
+      }
+    },
+    {
+      "id": "M05.L1.P2",
+      "question": {
+        "en": "Give one pair of values that are equal with `===` but not with `Object.is`, and one pair that are equal with `Object.is` but not with `===`.",
+        "es": "Da un par de valores iguales con `===` pero no con `Object.is`, y un par iguales con `Object.is` pero no con `===`."
+      },
+      "answer": {
+        "en": "`-0` and `0` are equal with `===` but `Object.is(-0, 0)` is `false`. `NaN` and `NaN` are not equal with `===` but `Object.is(NaN, NaN)` is `true`.",
+        "es": "`-0` y `0` son iguales con `===`, pero `Object.is(-0, 0)` es `false`. `NaN` y `NaN` no son iguales con `===`, pero `Object.is(NaN, NaN)` es `true`."
+      }
+    },
+    {
+      "id": "M05.L1.P3",
+      "question": {
+        "en": "A form supplies `raw = ''`. Explain why `Number(raw) === 0` and `raw == 0` can hide a missing amount, and how the lesson's label function reports it.",
+        "es": "Un formulario entrega `raw = ''`. Explica por qué `Number(raw) === 0` y `raw == 0` pueden ocultar un importe ausente y cómo lo informa la función de etiqueta de la lección."
+      },
+      "answer": {
+        "en": "`Number('')` is `0` and `'' == 0` is `true`, so an empty form field can look like a real zero amount. `equalityAmountLabel` trims the text and rejects an empty string with an `invalid:` label, so this code does not turn the missing value into a valid amount.",
+        "es": "`Number('')` es `0` y `'' == 0` es `true`, así que un campo vacío puede parecer un importe real de cero. `equalityAmountLabel` recorta el texto y rechaza una cadena vacía con una etiqueta `invalid:`, de modo que este código no convierte el valor ausente en un importe válido."
+      }
+    }
+  ]
+}

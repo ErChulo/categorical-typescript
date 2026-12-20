@@ -95,6 +95,10 @@ Status column: `authored` (content written), `planned` (lesson split and sources
 
 All 85 baseline IDs are assigned. None are dropped.
 
+M43 treats baseline 82 as library-choice awareness: the lesson uses fp-ts and Effect only as
+placeholder labels in fictional records and does not install, describe or compare their APIs.
+Baseline 82 is therefore met only at the decision level, not as a detailed survey.
+
 ## 2. Delivered modules
 
 | Module | Title | Phase | Baseline | Status |
@@ -103,68 +107,68 @@ All 85 baseline IDs are assigned. None are dropped.
 | M02 | Node and reproducible installs | A | 02, 03 | authored (lessons 2.1 and 2.2) |
 | M03 | The compiler | A | 04, 05, 06 | authored (lessons 3.1 to 3.3) |
 | M04 | Diagnostics, tests, Git | A | 07 | authored (lessons 4.1 and 4.2) |
-| M05 | JavaScript runtime semantics | B | additions | stub |
-| M06 | Values, types, sets | C | 08 | stub |
-| M07 | Morphisms | C | 09 | stub |
-| M08 | Identity and composition | C | 10, 11 | authored (lesson 8.1) |
+| M05 | JavaScript runtime semantics | B | additions | authored (lessons 5.1 and 5.2) |
+| M06 | Values, types, sets | C | 08 | authored (lessons 6.1 and 6.2) |
+| M07 | Morphisms | C | 09 | authored (lessons 7.1 and 7.2) |
+| M08 | Identity and composition | C | 10, 11 | authored (lessons 8.1 and 8.2) |
 | M09 | Logic and predicates | C | 12, 13 | authored (lessons 9.1 and 9.2) |
 | M10 | Products | D | 14 | authored (lessons 10.1 and 10.2) |
 | M11 | Sums | D | 15, 23 | authored (lessons 11.1 and 11.2) |
 | M12 | Initial and terminal objects | D | 16 | authored (lessons 12.1 and 12.2) |
 | M13 | Exponential objects | D | 17 | authored (lessons 13.1 and 13.2) |
 | M14 | Universal properties and isomorphisms | D | 18, 19 | authored (lessons 14.1 and 14.2) |
-| M15 | Structural typing, inference, narrowing | E | 20, 21, 22 | stub |
-| M16 | Unions, intersections, interfaces | E | 24, 25 | stub |
-| M17 | Generics | E | 26 | stub |
-| M18 | Variance | E | 27 | stub |
-| M19 | Keys and mapped types | E | 28, 29 | stub |
-| M20 | Conditional types | E | 30-33 | stub |
-| M21 | Recursive, utility, branded, HKT | E | 34-39 | stub |
-| M22 | Semigroups and monoids | F | 40, 41 | stub |
-| M23 | Functors | F | 42, 43, 44 | stub |
-| M24 | Natural transformations | F | 45 | stub |
-| M25 | Applicative | F | 46 | stub |
-| M26 | Monads and Kleisli | F | 47, 48 | stub |
-| M27 | Comonads | F | 49 | stub |
-| M28 | Foldable and Traversable | F | 50, 51 | stub |
-| M29 | Recursion schemes | F | 52, 53, 54 | stub |
-| M30 | Adjunctions, Yoneda, profunctors | F | 55, 56, 57 | stub |
-| M31 | Optics | F | 58 | stub |
-| M32 | Monad transformers | F | 59 | stub |
-| M33 | Controlled language and annotation | G | 60, 61 | stub |
-| M34 | Formal specification and diagrams | G | 62, 63, 64 | stub |
-| M35 | Limits, colimits, pullbacks | G | 65, 66, 67 | stub |
-| M36 | Invariants, algebraic modeling, state machines | G | 68, 69, 70 | stub |
-| M37 | Traceability and spec-to-code | G | 71, 72 | stub |
-| M38 | Functional error handling | H | 73 | stub |
-| M39 | Async and concurrency | H | 74 | stub |
-| M40 | DI, immutability, validation | H | 75, 76, 77 | stub |
-| M41 | Property tests and law verification | H | 78, 79 | stub |
-| M42 | OO interop and architecture | H | 80, 81 | stub |
-| M43 | Libraries, performance, packaging | H | 82, 83, 84 | stub |
+| M15 | Structural typing, inference, narrowing | E | 20, 21, 22 | authored (lessons 15.1 and 15.2) |
+| M16 | Unions, intersections, interfaces | E | 24, 25 | authored (lessons 16.1 and 16.2) |
+| M17 | Generics | E | 26 | authored (lessons 17.1 and 17.2) |
+| M18 | Variance | E | 27 | authored (lessons 18.1 and 18.2) |
+| M19 | Keys and mapped types | E | 28, 29 | authored (lessons 19.1 and 19.2) |
+| M20 | Conditional types | E | 30-33 | authored (lessons 20.1 and 20.2) |
+| M21 | Recursive, utility, branded, HKT | E | 34-39 | authored (lessons 21.1 and 21.2) |
+| M22 | Semigroups and monoids | F | 40, 41 | authored (lessons 22.1 and 22.2) |
+| M23 | Functors | F | 42, 43, 44 | authored (lessons 23.1 and 23.2) |
+| M24 | Natural transformations | F | 45 | authored (lessons 24.1 and 24.2) |
+| M25 | Applicative | F | 46 | authored (lessons 25.1 and 25.2) |
+| M26 | Monads and Kleisli | F | 47, 48 | authored (lessons 26.1 and 26.2) |
+| M27 | Comonads | F | 49 | authored (lessons 27.1 and 27.2) |
+| M28 | Foldable and Traversable | F | 50, 51 | authored (lessons 28.1 and 28.2) |
+| M29 | Recursion schemes | F | 52, 53, 54 | authored (lessons 29.1 and 29.2) |
+| M30 | Adjunctions, Yoneda, profunctors | F | 55, 56, 57 | authored (lessons 30.1 and 30.2) |
+| M31 | Optics | F | 58 | authored (lessons 31.1 and 31.2) |
+| M32 | Monad transformers | F | 59 | authored (lessons 32.1 and 32.2) |
+| M33 | Controlled language and annotation | G | 60, 61 | authored (lessons 33.1 and 33.2) |
+| M34 | Formal specification and diagrams | G | 62, 63, 64 | authored (lessons 34.1 and 34.2) |
+| M35 | Limits, colimits, pullbacks | G | 65, 66, 67 | authored (lessons 35.1 and 35.2) |
+| M36 | Invariants, algebraic modeling, state machines | G | 68, 69, 70 | authored (lessons 36.1 and 36.2) |
+| M37 | Traceability and spec-to-code | G | 71, 72 | authored (lessons 37.1 and 37.2) |
+| M38 | Functional error handling | H | 73 | authored (lessons 38.1 and 38.2) |
+| M39 | Async and concurrency | H | 74 | authored (lessons 39.1 and 39.2) |
+| M40 | DI, immutability, validation | H | 75, 76, 77 | authored (lessons 40.1 and 40.2) |
+| M41 | Property tests and law verification | H | 78, 79 | authored (lessons 41.1 and 41.2) |
+| M42 | OO interop and architecture | H | 80, 81 | authored (lessons 42.1 and 42.2) |
+| M43 | Libraries, performance, packaging | H | 82, 83, 84 | authored (lessons 43.1 and 43.2); baseline 82 is library-choice awareness only |
 
 ## 3. Coverage additions (spec §4, second table)
 
 | Addition | Taught in | Status |
 |---|---|---|
-| Variables, scopes, operators, equality, control flow, loops | M05 | stub |
-| Destructuring, spread, closures, rest and default parameters | M05 | stub |
-| Iterators and generators, collections | M05 | stub |
-| Dates, JSON, regex, numeric behaviour | M05 | stub |
-| Arrays and objects, references and copying | M05, M10 | M05 stub; M10 lesson 10.1 contrasts arrays with tuples; references and copying are not taught |
-| any, unknown, void, null, undefined, never | M06, M12 | M06 stub; M12 lessons 12.1 and 12.2 cover never, undefined, null and void |
+| Variables, scopes, operators, equality, control flow, loops | M05 | lessons 5.1 and 5.2 cover equality, coercion, closure scope and numeric limits; control flow and loops are not taught |
+| Destructuring, spread, closures, rest and default parameters | M05 | lesson 5.2 covers closures; destructuring, spread, rest and default parameters are not fully taught |
+| Iterators and generators, collections | M05 | lesson 5.2 covers iterators and generators; collections are not taught |
+| Dates, JSON, regex, numeric behaviour | M05 | lesson 5.2 covers numeric behaviour; dates, JSON and regex are not taught |
+| Arrays and objects, references and copying | M05, M10 | lesson 5.1 covers object reference equality; M10 lesson 10.1 contrasts arrays with tuples; copying is not fully taught |
+| any, unknown, void, null, undefined, never | M06, M12 | M06.L2 and M12 lessons 12.1 and 12.2 cover unknown, any, never, undefined, null and void |
 | Optional properties, readonly, tuples, variadic tuples | M10 | Optional properties and readonly in 10.2; tuples in 10.1; variadic tuples are not taught |
-| Classes, access modifiers, abstract classes, static members | M42 | stub |
-| Decorators and version-dependent semantics | M42 | stub |
-| Namespaces, ambient declarations, declaration files | M42, M43 | stub |
+| Classes, access modifiers, abstract classes, static members | M42 | lesson 42.1 covers classes, fields, methods, getters, private/readonly members and interface implementation; abstract classes and static members are not fully taught |
+| Decorators and version-dependent semantics | M42 | lesson 42.1 explains TypeScript 5.0 decorators and uses wrapper functions instead of decorator syntax |
+| Namespaces, ambient declarations, declaration files | M42, M43 | lesson 43.2 covers declaration files; namespaces and ambient declarations are not taught |
 | Module augmentation, type-only imports, module resolution | M03, M16 | stub |
 | Assertions, non-null assertions, assertion functions | M15 | stub |
 | JSX and TSX | M42 | stub |
 | DOM and browser APIs, events, storage | M40 | stub |
 | Node filesystem, path and process APIs | M02 | stub |
-| Asynchronous I/O | M39 | stub |
+| Asynchronous I/O | M39 | lessons 39.1 and 39.2 cover promises, cancellation and bounded concurrency with fake jobs |
 | CSV and JSON exchange | M40 | stub |
-| Database access concepts | M35 | stub |
+| Database access concepts | M35 | lessons 35.1 and 35.2 cover limits, pullbacks, SQL joins and bag semantics; database access is modeled, not connected |
 | Linting, security, error boundaries | M42 | stub |
 | Compiler-specific and legacy features, with warnings | M18, M21, M43 | stub |
 
@@ -202,21 +206,21 @@ Every exercise and test cell is empty, so G24.02 is not met: the matrix is a pla
 
 | # | Visual technique | Computational correspondence | Module | Lesson | Exercise | Test | Status |
 |---|---|---|---|---|---|---|---|
-| 1 | Directed graphs and typed arrows | Dependencies, inputs, outputs, function signatures | M01 informal, M07 typed arrows | 1.1 (rewrite), M07 | none | none | 1.1 authored without a diagram; M07 stub |
-| 2 | Paths, identity and composition diagrams | Pipelines, identity functions, associativity | M08 | M08 | none | none | stub |
+| 1 | Directed graphs and typed arrows | Dependencies, inputs, outputs, function signatures | M01 informal, M07 typed arrows | 1.1 (rewrite), M07 | none | none | 1.1 and M07 lessons authored without a diagram |
+| 2 | Paths, identity and composition diagrams | Pipelines, identity functions, associativity | M08 | M08 | none | none | lessons 8.1 and 8.2 authored without a diagram |
 | 3 | Predicate trees, decision diagrams, tables | Boolean expressions, guards, branching, exhaustive cases | M09 | M09 | none | none | 9.1 and 9.2 authored without a visual |
 | 4 | Product and projection diagrams | Records, tuples, projections, pairing | M10 | M10 | none | none | 10.1 and 10.2 authored without a diagram |
 | 5 | Coproduct and injection diagrams | Discriminated unions, injections, exhaustive elimination | M11 | M11 | none | none | 11.1 and 11.2 authored without a diagram |
-| 6 | Commutative diagrams | Equality of parallel composites, reconciliation | M08 informal, M34 formal | M08, M34 | none | none | stub |
-| 7 | Wire and string diagrams | Sequential and parallel composition, typed ports | M08 informal, M14 typed ports | M08, M14 | none | none | stub |
-| 8 | Entity-relationship diagrams | Entities, keys, cardinality, relational schemas | M35 | M35 | none | none | stub |
-| 9 | Pullback diagrams | Compatible pairs; joins with an explicit model | M35 | M35 | none | none | stub |
-| 10 | State-transition diagrams | Discriminated states, events, guarded transitions | M36 | M36 | none | none | stub |
-| 11 | Functorial diagrams | Generic mappings and preservation laws | M23 | M23 | none | none | stub |
+| 6 | Commutative diagrams | Equality of parallel composites, reconciliation | M08 informal, M34 formal | M08, M34 | none | none | M34 lessons authored without a diagram; lessons 8.1 and 8.2 are authored without a diagram |
+| 7 | Wire and string diagrams | Sequential and parallel composition, typed ports | M08 informal, M14 typed ports | M08, M14 | none | none | M14 lessons authored without a diagram; lessons 8.1 and 8.2 are authored without a diagram |
+| 8 | Entity-relationship diagrams | Entities, keys, cardinality, relational schemas | M35 | M35 | none | none | M35 lessons authored without a diagram |
+| 9 | Pullback diagrams | Compatible pairs; joins with an explicit model | M35 | M35 | none | none | M35 lessons authored without a diagram |
+| 10 | State-transition diagrams | Discriminated states, events, guarded transitions | M36 | M36 | none | none | M36 lessons authored without a diagram |
+| 11 | Functorial diagrams | Generic mappings and preservation laws | M23 | M23 | none | none | M23 lessons authored without a diagram |
 | 12 | Monoidal string diagrams | Tensor, unit, associators, parallel composition, coherence | no module yet | none | none | none | gap: needs a monoidal section, candidate M22 |
-| 13 | Kleisli diagrams | Composition of effectful functions for a monad | M26 | M26 | none | none | stub |
-| 14 | Natural transformation diagrams | Components and naturality squares | M24 | M24 | none | none | stub |
-| 15 | Adjunction diagrams | Hom-set correspondence, unit, counit, triangle identities | M30 | M30 | none | none | stub |
+| 13 | Kleisli diagrams | Composition of effectful functions for a monad | M26 | M26 | none | none | M26 lessons authored without a diagram |
+| 14 | Natural transformation diagrams | Components and naturality squares | M24 | M24 | none | none | M24 lessons authored without a diagram |
+| 15 | Adjunction diagrams | Hom-set correspondence, unit, counit, triangle identities | M30 | M30 | none | none | M30 lessons authored without a diagram |
 
 What the table shows:
 

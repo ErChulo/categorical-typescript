@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 5,
+  "id": "M23.L2",
+  "moduleId": "M23",
+  "title": {
+    "en": "Bifunctors and contravariant positions",
+    "es": "Bifuntores y posiciones contravariantes"
+  },
+  "concepts": [
+    "C-BIFUNCTORS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension outcome and pair that need two-sided mapping and input adaptation"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M23; prerequisites.lessons: M23.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 defines a bifunctor and its laws; sections.2 defines contravariant positions and contramap"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain pair objects, pairs of morphisms, Outcome, Pair, bimap and contramap"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain generic two-parameter functions and union narrowing; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps expect TS2339 once and TS2322 once; practice M23.L2.P2 asks for an invalid member access"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that types do not prove the laws, tests use samples, mapping can lose information, and records are fictional"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M23.L2.P1 to M23.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and twelve module tests (six new)"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 23.1, lesson 11.2 and lesson 10.1; sections.3 adds lesson 24 and lesson 30"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (three records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M23"
+    ],
+    "lessons": [
+      "M23.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "union-types",
+      "literal-types",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-BIFUNCTORS-M23",
+        "locator": "8.1 Bifunctors",
+        "supportedClaim": "A bifunctor maps pairs of objects and pairs of morphisms; it is functorial in both arguments, and its laws can be checked separately in each argument."
+      },
+      {
+        "sourceId": "SRC-CTFP-CONTRAVARIANT-M23",
+        "locator": "8.6 Covariant and Contravariant Functors",
+        "supportedClaim": "The function-arrow constructor is contravariant in its first argument and covariant in its second; a contravariant functor reverses morphisms, is a functor from the opposite category, and uses contramap :: (b -> a) -> (f a -> f b)."
+      },
+      {
+        "sourceId": "SRC-CTFP-FUNCTOR-LAWS-M23",
+        "locator": "7.1.2 Equational Reasoning",
+        "supportedClaim": "A functor must preserve identity and composition: fmap id = id and fmap (g . f) = fmap g . fmap f."
+      }
+    ],
+    "adaptationDescription": "The definition of a bifunctor and checking its laws in each argument separately are adapted from section 8.1. Covariant and contravariant positions and the contramap signature are adapted from section 8.6. The functor laws are reused from section 7.1.2. Outcome, Pair, bimapOutcome, mapOutcomeError, mapOutcomeValue, mapPair, contramap, the fictional error code, amounts, labels and tests are written for this course. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define a bifunctor and show that its laws can be checked separately in each argument.",
+      "es": "Definir un bifuntor y mostrar que sus leyes se pueden comprobar por separado en cada argumento."
+    },
+    {
+      "en": "Map both sides of an Outcome or Pair and adapt a consumer with contramap.",
+      "es": "Mapear ambos lados de un Outcome o Pair y adaptar un consumidor con contramap."
+    },
+    {
+      "en": "Explain the difference between covariant and contravariant positions and the limits of the type checks.",
+      "es": "Explicar la diferencia entre posiciones covariantes y contravariantes y los límites de las comprobaciones de tipo."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Two independent pieces and a reversed input",
+        "es": "Dos piezas independientes y una entrada invertida"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension check returns either a failure with an error code or a success with an amount. The failure carries an error such as `'E-AMOUNT'`; the success carries 1200. Another record pairs an amount with a member label. We often want to transform both pieces at once, or adapt a function that consumes an amount so that it consumes a whole audit event. Lesson 23.1 mapped one type parameter; this lesson handles two parameters and the reversed input position.",
+          "es": "Una comprobación de pensión ficticia devuelve un fallo con un código de error o un éxito con un importe. El fallo lleva un error como `'E-AMOUNT'`; el éxito lleva 1200. Otro registro empareja un importe con una etiqueta de afiliado. A menudo queremos transformar ambas piezas a la vez, o adaptar una función que consume un importe para que consuma un evento de auditoría completo. La lección 23.1 mapeaba un parámetro de tipo; esta lección maneja dos parámetros y la posición invertida de la entrada."
+        },
+        {
+          "en": "`Outcome<E, A>` has two alternatives: `{ kind: 'failure', error: E }` and `{ kind: 'success', value: A }`. It is an Either-like sum type from lesson 11.2. `Pair<A, B>` has `first: A` and `second: B` and is a product type from lesson 10.1. Both put two type parameters side by side. `bimapOutcome` maps the error side and the value side; `mapPair` maps the first and second fields. The names and values are fictional.",
+          "es": "`Outcome<E, A>` tiene dos alternativas: `{ kind: 'failure', error: E }` y `{ kind: 'success', value: A }`. Es un tipo suma parecido a Either de la lección 11.2. `Pair<A, B>` tiene `first: A` y `second: B` y es un tipo producto de la lección 10.1. Ambos colocan dos parámetros de tipo uno al lado del otro. `bimapOutcome` mapea el lado del error y el lado del valor; `mapPair` mapea el primer y el segundo campo. Los nombres y valores son ficticios."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Bifunctors: functors in two arguments",
+        "es": "Bifuntores: funtores en dos argumentos"
+      },
+      "paragraphs": [
+        {
+          "en": "A bifunctor maps every pair of objects `(A, B)` to an object `F(A, B)` and every pair of morphisms `f: A → A'` and `g: B → B'` to a morphism `F(f, g): F(A, B) → F(A', B')`. In programming, `F` is a type constructor with two parameters and the mapping is implemented by a function such as `bimapOutcome` or `mapPair`. The symbols mean: `A` and `B` are input types, `A'` and `B'` are output types, `f` and `g` are functions, and `F(A, B)` is the type built by `F`. A bifunctor is functorial in each argument separately, so holding one argument fixed reduces the laws to the functor laws from lesson 23.1.",
+          "es": "Un bifuntor mapea cada par de objetos `(A, B)` a un objeto `F(A, B)` y cada par de morfismos `f: A → A'` y `g: B → B'` a un morfismo `F(f, g): F(A, B) → F(A', B')`. En programación, `F` es un constructor de tipos con dos parámetros y el mapeo se implementa con una función como `bimapOutcome` o `mapPair`. Los símbolos significan: `A` y `B` son tipos de entrada, `A'` y `B'` son tipos de salida, `f` y `g` son funciones y `F(A, B)` es el tipo construido por `F`. Un bifuntor es funtor en cada argumento por separado, así que fijar un argumento reduce las leyes a las leyes de funtor de la lección 23.1."
+        },
+        {
+          "en": "The bifunctor laws are the functor laws in both arguments: mapping identity in both arguments is identity, `bimap(id, id) = id`, and mapping two compositions equals composing the two mappings, `bimap(g1 ∘ f1, g2 ∘ f2) = bimap(g1, g2) ∘ bimap(f1, f2)`. The source says it is enough to check the laws separately for each argument while keeping the other fixed. Pairs and Either are functorial in both arguments. This course's `Outcome<E, A>` is an Either-like sum; `Pair<A, B>` is a product.",
+          "es": "Las leyes de bifuntor son las leyes de funtor en ambos argumentos: mapear la identidad en ambos argumentos es la identidad, `bimap(id, id) = id`, y mapear dos composiciones equivale a componer los dos mapeos, `bimap(g1 ∘ f1, g2 ∘ f2) = bimap(g1, g2) ∘ bimap(f1, f2)`. La fuente dice que basta comprobar las leyes por separado en cada argumento manteniendo fijo el otro. Los pares y Either son funtoriales en ambos argumentos. El `Outcome<E, A>` de este curso es una suma parecida a Either; `Pair<A, B>` es un producto."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Contravariant positions and contramap",
+        "es": "Posiciones contravariantes y contramap"
+      },
+      "paragraphs": [
+        {
+          "en": "A function type `(A) → R` uses `A` as an input and `R` as a result. In a function `Op<A> = (A) → R` with fixed `R`, mapping the input changes the direction of the arrow: given a transform `B → A` and a consumer `A → R`, the only composition that uses both is `B → R`, which first runs the transform and then the consumer. The source calls this a contravariant functor and writes `contramap :: (b -> a) -> (f a -> f b)`. In this lab, `contramap((event: { readonly amount: number }) => event.amount)(consumer)` turns a consumer of `number` into a consumer of the event.",
+          "es": "Un tipo de función `(A) → R` usa `A` como entrada y `R` como resultado. En una función `Op<A> = (A) → R` con `R` fijo, mapear la entrada invierte la dirección de la flecha: dada una transformación `B → A` y un consumidor `A → R`, la única composición que usa ambas es `B → R`, que primero ejecuta la transformación y luego el consumidor. La fuente llama a esto funtor contravariante y escribe `contramap :: (b -> a) -> (f a -> f b)`. En este laboratorio, `contramap((event: { readonly amount: number }) => event.amount)(consumer)` convierte un consumidor de `number` en un consumidor del evento."
+        },
+        {
+          "en": "`bimapOutcome` and `mapPair` map both parameters forward in this lesson. `contramap` is different: it adapts the input before a consumer runs. A contravariant functor is a regular functor from the opposite category, where all arrows are reversed. The source also notes that the function-arrow constructor is contravariant in its first argument and covariant in its second; `contramap` uses the contravariant first position. The type checker verifies the directions; tests on samples verify that the adapted consumer returns the expected text.",
+          "es": "`bimapOutcome` y `mapPair` mapean ambos parámetros hacia adelante en esta lección. `contramap` es distinto: adapta la entrada antes de que se ejecute un consumidor. Un funtor contravariante es un funtor normal desde la categoría opuesta, donde todas las flechas se invierten. La fuente también señala que el constructor de flecha de función es contravariante en su primer argumento y covariante en el segundo; `contramap` usa la primera posición contravariante. El comprobador de tipos verifica las direcciones; las pruebas con muestras verifican que el consumidor adaptado devuelva el texto esperado."
+        },
+        {
+          "en": "The compile-only checks include two expected failures. Reading `bifunctorFailure.value` on an `Outcome<string, number>` fails with TS2339 because the failure branch has no `value` property; narrow with `kind` first. Assigning `bifunctorValueMapped`, which has type `Outcome<string, number>`, to `Outcome<number, number>` fails with TS2322 because `mapOutcomeValue` keeps the error type `string`. `mapPair` maps both fields, and `bimapOutcome` maps only the active branch.",
+          "es": "Las comprobaciones de solo compilación incluyen dos fallos esperados. Leer `bifunctorFailure.value` en un `Outcome<string, number>` falla con TS2339 porque la rama de fallo no tiene la propiedad `value`; primero se estrecha con `kind`. Asignar `bifunctorValueMapped`, que tiene tipo `Outcome<string, number>`, a `Outcome<number, number>` falla con TS2322 porque `mapOutcomeValue` conserva el tipo de error `string`. `mapPair` mapea ambos campos y `bimapOutcome` mapea solo la rama activa."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler and tests establish",
+        "es": "Lo que el compilador y las pruebas establecen"
+      },
+      "paragraphs": [
+        {
+          "en": "TypeScript 7.0.2 checks the type parameters, the branch shapes and the two invalid lines. It does not prove the bifunctor or contravariant laws for every function, and it does not check that a function is pure. The six new tests check branch preservation, identity on samples, mapping one argument while leaving the other, pair mapping and an adapted consumer. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2 and Node.js 24.22.1.",
+          "es": "TypeScript 7.0.2 comprueba los parámetros de tipo, las formas de las ramas y las dos líneas inválidas. No demuestra las leyes de bifuntor o contravariante para toda función, y no comprueba que una función sea pura. Las seis pruebas nuevas comprueban la conservación de ramas, la identidad con muestras, mapear un argumento dejando fijo el otro, el mapeo de pares y un consumidor adaptado. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2 y Node.js 24.22.1."
+        },
+        {
+          "en": "The error code `'E-AMOUNT'`, the amounts and the member labels are fictional and synthetic. The laws describe structure, not business correctness: a valid `Outcome` can still carry a wrong amount, and mapping an error code to its length may lose information. Domain validation still needs explicit rules and tests.",
+          "es": "El código de error `'E-AMOUNT'`, los importes y las etiquetas de afiliado son ficticios y sintéticos. Las leyes describen estructura, no corrección de negocio: un `Outcome` válido puede llevar un importe incorrecto y mapear un código de error a su longitud puede perder información. La validación del dominio aún necesita reglas y pruebas explícitas."
+        },
+        {
+          "en": "Lesson 24 studies natural transformations between functors. Lesson 30 returns to profunctors, which combine a contravariant first position with a covariant second position. The decision is: use a bifunctor map when two independent sides both need transformation; use `contramap` when an existing consumer must accept a different input type; narrow a sum type before reading a branch-specific member.",
+          "es": "La lección 24 estudia transformaciones naturales entre funtores. La lección 30 vuelve a los profuntores, que combinan una primera posición contravariante con una segunda covariante. La decisión es: usa un map de bifuntor cuando ambos lados independientes necesiten transformación; usa `contramap` cuando un consumidor existente deba aceptar otro tipo de entrada; estrecha un tipo suma antes de leer un miembro de una rama."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 23.1. Add src/bifunctors.ts, add an import and compile-only checks to src/type-checks.ts, and add test/bifunctors.test.js. Check the types, compile, then run six earlier tests and six new tests. The amounts and labels are fictional.",
+      "es": "Abre pension-lab de la lección 23.1. Agrega src/bifunctors.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/bifunctors.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Los importes y las etiquetas son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 23.1.",
+          "es": "Entra en el proyecto de la lección 23.1."
+        }
+      },
+      {
+        "text": "export type Outcome<E, A> =\n  | { readonly kind: 'failure'; readonly error: E }\n  | { readonly kind: 'success'; readonly value: A };\n\nexport interface Pair<A, B> {\n  readonly first: A;\n  readonly second: B;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/bifunctors.ts. Outcome is a two-parameter sum and Pair is a two-parameter product.",
+          "es": "Guarda esto como el inicio de src/bifunctors.ts. Outcome es una suma de dos parámetros y Pair es un producto de dos parámetros."
+        }
+      },
+      {
+        "text": "\nexport const bimapOutcome = <E1, E2, A1, A2>(\n  onError: (error: E1) => E2,\n  onValue: (value: A1) => A2,\n) => (source: Outcome<E1, A1>): Outcome<E2, A2> =>\n  source.kind === 'failure'\n    ? { kind: 'failure', error: onError(source.error) }\n    : { kind: 'success', value: onValue(source.value) };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append bimapOutcome. It maps the active branch and keeps the other branch shape.",
+          "es": "Agrega bimapOutcome. Mapea la rama activa y conserva la forma de la otra rama."
+        }
+      },
+      {
+        "text": "\nexport const mapOutcomeError = <E1, E2>(onError: (error: E1) => E2) =>\n  <A>(source: Outcome<E1, A>): Outcome<E2, A> =>\n    bimapOutcome(onError, (value: A) => value)(source);\n\nexport const mapOutcomeValue = <A1, A2>(onValue: (value: A1) => A2) =>\n  <E>(source: Outcome<E, A1>): Outcome<E, A2> =>\n    bimapOutcome((error: E) => error, onValue)(source);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append mapOutcomeError and mapOutcomeValue. Each maps one side and leaves the other type unchanged.",
+          "es": "Agrega mapOutcomeError y mapOutcomeValue. Cada uno mapea un lado y deja el otro tipo sin cambio."
+        }
+      },
+      {
+        "text": "\nexport const mapPair = <A1, A2, B1, B2>(\n  onFirst: (first: A1) => A2,\n  onSecond: (second: B1) => B2,\n) => (pair: Pair<A1, B1>): Pair<A2, B2> => ({\n  first: onFirst(pair.first),\n  second: onSecond(pair.second),\n});\nexport const contramap = <A, B, R>(transform: (value: B) => A) =>\n  (consumer: (value: A) => R) =>\n  (value: B): R => consumer(transform(value));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append mapPair and contramap. mapPair maps both fields; contramap adapts the input before a consumer runs.",
+          "es": "Agrega mapPair y contramap. mapPair mapea ambos campos; contramap adapta la entrada antes de que se ejecute un consumidor."
+        }
+      },
+      {
+        "text": "import {\n  bimapOutcome,\n  contramap,\n  mapOutcomeError,\n  mapOutcomeValue,\n  mapPair,\n  type Outcome,\n  type Pair,\n} from './bifunctors.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst makeFailure = (error: string): Outcome<string, number> => ({ kind: 'failure', error });\nconst makeSuccess = (value: number): Outcome<string, number> => ({ kind: 'success', value });\nconst bifunctorFailure = makeFailure('E-AMOUNT');\nconst bifunctorSuccess = makeSuccess(1200);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append small constructors that return the full Outcome union, then failure and success values from them.",
+          "es": "Agrega constructores pequeños que devuelven la unión Outcome completa, luego valores de fallo y éxito creados con ellos."
+        }
+      },
+      {
+        "text": "\nconst bifunctorMapped = bimapOutcome((error: string) => error.length, (value: number) => value * 12)(bifunctorSuccess);\nconst bifunctorErrorMapped = mapOutcomeError((error: string) => error.toUpperCase())(bifunctorFailure);\nconst bifunctorContra = contramap((event: { readonly amount: number }) => event.amount)((amount: number) => `amount ${amount}`);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append status and error mappings plus an adapted consumer that reads the amount from an event.",
+          "es": "Agrega mapeos de estado y error, además de un consumidor adaptado que lee el importe de un evento."
+        }
+      },
+      {
+        "text": "\nconst bifunctorValueMapped = mapOutcomeValue((value: number) => value + 100)(bifunctorSuccess);\nconst bifunctorPair: Pair<number, string> = { first: 1200, second: 'P-0001' };\nconst bifunctorPairMapped = mapPair((first: number) => first * 2, (second: string) => second.length)(bifunctorPair);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a value mapping and a pair mapping. The pair result holds the doubled amount and the label length.",
+          "es": "Agrega un mapeo de valor y un mapeo de par. El resultado del par contiene el importe duplicado y la longitud de la etiqueta."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error the failure branch has no value property.\nconst bifunctorBadValue = bifunctorFailure.value;\n\n// @ts-expect-error mapOutcomeValue keeps the error type string, not number.\nconst bifunctorBadOutcome: Outcome<number, number> = bifunctorValueMapped;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: reading value on a maybe-failure union and changing the error type without mapping it.",
+          "es": "Agrega dos errores esperados: leer value en una unión que puede fallar y cambiar el tipo de error sin mapearlo."
+        }
+      },
+      {
+        "text": "\nexport const bifunctorChecks = [\n  bifunctorFailure,\n  bifunctorSuccess,\n  bifunctorContra,\n  bifunctorMapped,\n  bifunctorErrorMapped,\n  bifunctorValueMapped,\n  bifunctorPair,\n  bifunctorPairMapped,\n  bifunctorBadValue,\n  bifunctorBadOutcome,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. It uses every check value, including the two expected errors.",
+          "es": "Agrega la exportación. Usa cada valor de comprobación, incluidos los dos errores esperados."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { bimapOutcome, contramap, mapOutcomeError, mapOutcomeValue, mapPair } from '../dist/bifunctors.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/bifunctors.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/bifunctors.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('bimapOutcome maps the failure branch only', () => {\n  const failure = { kind: 'failure', error: 'E-AMOUNT' };\n  assert.deepEqual(bimapOutcome((e) => e.length, (v) => v * 12)(failure), { kind: 'failure', error: 8 });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks that only the error branch is mapped on a failure.",
+          "es": "Agrega la prueba 1. Comprueba que solo se mapea la rama de error en un fallo."
+        }
+      },
+      {
+        "text": "\ntest('bimapOutcome maps success and preserves identity', () => {\n  const success = { kind: 'success', value: 1200 };\n  assert.deepEqual(bimapOutcome((e) => e, (v) => v)(success), success);\n  assert.deepEqual(bimapOutcome((e) => e.length, (v) => v * 12)(success), { kind: 'success', value: 14400 });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks the identity mapping and the value branch on a success.",
+          "es": "Agrega la prueba 2. Comprueba el mapeo de identidad y la rama de valor en un éxito."
+        }
+      },
+      {
+        "text": "\ntest('mapOutcomeError changes only the error type', () => {\n  const failure = { kind: 'failure', error: 'E-AMOUNT' };\n  const success = { kind: 'success', value: 1200 };\n  assert.deepEqual(mapOutcomeError((e) => e.length)(failure), { kind: 'failure', error: 8 });\n  assert.deepEqual(mapOutcomeError((e) => e.length)(success), success);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks error mapping on failure and unchanged success.",
+          "es": "Agrega la prueba 3. Comprueba el mapeo de error en fallo y el éxito sin cambio."
+        }
+      },
+      {
+        "text": "\ntest('mapOutcomeValue changes only the value type', () => {\n  const failure = { kind: 'failure', error: 'E-AMOUNT' };\n  const success = { kind: 'success', value: 1200 };\n  assert.deepEqual(mapOutcomeValue((v) => v + 100)(success), { kind: 'success', value: 1300 });\n  assert.deepEqual(mapOutcomeValue((v) => v + 100)(failure), failure);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks value mapping on success and unchanged failure.",
+          "es": "Agrega la prueba 4. Comprueba el mapeo de valor en éxito y el fallo sin cambio."
+        }
+      },
+      {
+        "text": "\ntest('mapPair maps both positions', () => {\n  assert.deepEqual(mapPair((a) => a * 2, (b) => b.length)({ first: 1200, second: 'P-0001' }), { first: 2400, second: 6 });\n});\n\ntest('contramap adapts a consumer', () => {\n  const format = contramap((e) => e.amount)((a) => `amount ${a}`);\n  assert.equal(format({ amount: 1200 }), 'amount 1200');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 5 and 6. They check pair mapping on both fields and a consumer adapted from an event.",
+          "es": "Agrega las pruebas 5 y 6. Comprueban el mapeo del par en ambos campos y un consumidor adaptado desde un evento."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes nothing. Both // @ts-expect-error lines are expected errors; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y no escribe nada. Ambas líneas // @ts-expect-error son errores esperados; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/bifunctors.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/bifunctors.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/functors.test.js test/bifunctors.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The four code steps after cd make src/bifunctors.ts. The import step, the four check steps and the export step extend src/type-checks.ts. The import step and the six test steps make test/bifunctors.test.js. The bifunctor names avoid a clash with earlier lessons.",
+        "es": "Los cuatro pasos de código después de cd forman src/bifunctors.ts. El paso de importación, los cuatro pasos de comprobación y el paso de exportación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/bifunctors.test.js. Los nombres bifunctor evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2339 for reading value on an Outcome that may be a failure, and TS2322 for changing the error type of a mapped Outcome. tsc fails if either error disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2339 por leer value en un Outcome que puede ser un fallo, y TS2322 por cambiar el tipo de error de un Outcome mapeado. tsc falla si desaparece alguno de los errores."
+      },
+      {
+        "en": "The test imports dist/bifunctors.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/bifunctors.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the two marked lines give TS2339 once and TS2322 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las dos líneas marcadas dan TS2339 una vez y TS2322 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The error code, member ids, amounts and labels are fictional and synthetic. The emitted JavaScript contains functions and values only; the tests check runtime values, not the bifunctor or contravariant laws for every input.",
+        "es": "El código de error, los identificadores de afiliado, importes y etiquetas son ficticios y sintéticos. El JavaScript emitido contiene solo funciones y valores; las pruebas comprueban valores en tiempo de ejecución, no las leyes de bifuntor o contravariante para toda entrada."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M23.L2.P1",
+      "question": {
+        "en": "What does a bifunctor map, and why can its laws be checked one argument at a time?",
+        "es": "¿Qué mapea un bifuntor y por qué sus leyes se pueden comprobar un argumento a la vez?"
+      },
+      "answer": {
+        "en": "A bifunctor maps every pair of objects `(A, B)` to `F(A, B)` and every pair of morphisms `(f, g)` to a morphism `F(f, g)`. It is functorial in each argument separately, so holding one argument fixed reduces each check to the identity and composition functor laws.",
+        "es": "Un bifuntor mapea cada par de objetos `(A, B)` a `F(A, B)` y cada par de morfismos `(f, g)` a un morfismo `F(f, g)`. Es funtor en cada argumento por separado, así que fijar un argumento reduce cada comprobación a las leyes de identidad y composición de funtor."
+      }
+    },
+    {
+      "id": "M23.L2.P2",
+      "question": {
+        "en": "Why does reading `bifunctorFailure.value` fail, and how do you fix the access?",
+        "es": "¿Por qué falla leer `bifunctorFailure.value` y cómo se corrige el acceso?"
+      },
+      "answer": {
+        "en": "`bifunctorFailure` has type `Outcome<string, number>`, which may be the `failure` branch. Only the `success` branch has a `value` member, so TypeScript reports TS2339. Narrow on `kind` first, or use `bimapOutcome` or `mapOutcomeValue`, which handle both branches.",
+        "es": "`bifunctorFailure` tiene tipo `Outcome<string, number>`, que puede ser la rama `failure`. Solo la rama `success` tiene el miembro `value`, así que TypeScript informa TS2339. Primero se estrecha con `kind`, o se usa `bimapOutcome` o `mapOutcomeValue`, que manejan ambas ramas."
+      }
+    },
+    {
+      "id": "M23.L2.P3",
+      "question": {
+        "en": "Explain what `contramap` does with a transform `B → A` and a consumer `A → R`.",
+        "es": "Explica qué hace `contramap` con una transformación `B → A` y un consumidor `A → R`."
+      },
+      "answer": {
+        "en": "`contramap(transform)(consumer)` returns a consumer from `B` to `R`: it first applies `transform: B → A` and then `consumer: A → R`. The input position is contravariant because the transform is inserted before the consumer, reversing the direction of the input arrow. In the lab, an event is transformed to its amount before the amount consumer runs.",
+        "es": "`contramap(transform)(consumer)` devuelve un consumidor de `B` a `R`: primero aplica `transform: B → A` y luego `consumer: A → R`. La posición de entrada es contravariante porque la transformación se inserta antes del consumidor e invierte la dirección de la flecha de entrada. En el laboratorio, un evento se transforma en su importe antes de que se ejecute el consumidor de importes."
+      }
+    }
+  ]
+}

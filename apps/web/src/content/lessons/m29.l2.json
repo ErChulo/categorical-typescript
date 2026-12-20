@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 5,
+  "id": "M29.L2",
+  "moduleId": "M29",
+  "title": {
+    "en": "Coalgebras and recursion schemes",
+    "es": "Coálgebras y esquemas de recursión"
+  },
+  "concepts": [
+    "C-RECURSION-SCHEMES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension schedule generated from a seed"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M29; prerequisites.lessons: M29.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 defines F-coalgebra, terminal coalgebra, anamorphism and unfold; sections.2 applies them"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain seed, step, limit, coalgebra and anamorphism"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain discriminated unions and generic functions; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps expect TS2741 once, TS2322 twice; practice M29.L2.P2 asks for a two-year seed"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that types check shapes, the limit guards samples, productivity is not proved and data are fictional"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M29.L2.P1 to M29.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 module tests (six new)"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 29.1 and lesson 28.1; sections.3 adds lessons 30 and 41"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (two records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M29"
+    ],
+    "lessons": [
+      "M29.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "union-types",
+      "literal-types",
+      "discriminated-unions"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-COALGEBRAS-M29",
+        "locator": "24.6 Coalgebras",
+        "supportedClaim": "An F-coalgebra reverses the morphism to a -> F a; coalgebras form a category, a terminal coalgebra is a fixed point of the functor, and it is interpreted as a recipe for generating possibly infinite data structures or transition systems, with an anamorphism as the dual of a catamorphism."
+      },
+      {
+        "sourceId": "SRC-CTFP-CATAMORPHISMS-M29",
+        "locator": "24.4 Catamorphisms",
+        "supportedClaim": "The source defines the catamorphism cata alg = alg . fmap (cata alg) . unFix and states that its recursion terminates for any finite tree created using the functor."
+      }
+    ],
+    "adaptationDescription": "The reversed arrow of an F-coalgebra, the terminal coalgebra as a recipe for possibly infinite structures or transition systems, and the anamorphism as the dual of a catamorphism are adapted from section 24.6 Coalgebras. The contrast with the catamorphism equation is adapted from section 24.4 Catamorphisms. CoalgStep, Coalgebra, unfoldCoalgebra, scheduleCoalgebra, yearCoalgebra, unfoldSchedule, unfoldYears, the fictional amounts, years and six tests are written for this course. The explicit limit makes finite samples; it is not part of the source definition. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define an F-coalgebra by the reversed arrow a -> F a and contrast it with an F-algebra.",
+      "es": "Definir una F-coálgebra por la flecha invertida a -> F a y contrastarla con una F-álgebra."
+    },
+    {
+      "en": "Implement a finite anamorphism and two seed-based coalgebras in TypeScript for fictional pension schedules.",
+      "es": "Implementar un anamorfismo finito y dos coálgebras basadas en semillas en TypeScript para calendarios ficticios de pensión."
+    },
+    {
+      "en": "Explain why the lab uses a step limit and what neither the limit nor the tests prove about productivity.",
+      "es": "Explicar por qué el laboratorio usa un límite de pasos y qué no demuestran ni el límite ni las pruebas sobre la productividad."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Generating a schedule from a seed",
+        "es": "Generar un calendario desde una semilla"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension schedule can be generated instead of stored. A seed says how many years remain and the annual amount. Each step yields one year's amount and a new seed with one fewer year. When no years remain, the process stops. Lesson 29.1 consumed a recursive tree with an F-algebra. This lesson reverses the arrow and builds a list from a seed with an F-coalgebra. It continues the fold from lesson 28.1 and the algebra/coalgebra pair.",
+          "es": "Un calendario ficticio de pensiones se puede generar en vez de almacenar. Una semilla dice cuántos años quedan y el importe anual. Cada paso produce el importe de un año y una nueva semilla con un año menos. Cuando no quedan años, el proceso se detiene. La lección 29.1 consumió un árbol recursivo con una F-álgebra. Esta lección invierte la flecha y construye una lista a partir de una semilla con una F-coálgebra. Continúa el plegado de la lección 28.1 y el par álgebra/coálgebra."
+        },
+        {
+          "en": "The source defines an F-coalgebra by reversing the algebra arrow. An F-algebra is `F a -> a`; an F-coalgebra is `a -> F a`. A seed of type `a` produces one layer of structure `F a`, and the next seed continues generation. The source says coalgebras also form a category, and a terminal coalgebra is a fixed point of the functor. It interprets a terminal coalgebra as a recipe for generating possibly infinite data structures or transition systems.",
+          "es": "La fuente define una F-coálgebra invirtiendo la flecha del álgebra. Una F-álgebra es `F a -> a`; una F-coálgebra es `a -> F a`. Una semilla de tipo `a` produce una capa de estructura `F a`, y la siguiente semilla continúa la generación. La fuente dice que las coálgebras también forman una categoría, y que una coálgebra terminal es un punto fijo del functor. Interpreta una coálgebra terminal como una receta para generar estructuras de datos posiblemente infinitas o sistemas de transición."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Coalgebra, anamorphism and the step limit",
+        "es": "Coálgebra, anamorfismo y límite de pasos"
+      },
+      "paragraphs": [
+        {
+          "en": "The source gives the anamorphism as the dual of the catamorphism: `ana :: Functor f => (a -> f a) -> a -> Fix f`, implemented as `ana coalg = Fix . fmap (ana coalg) . coalg`. A catamorphism maps out of an initial algebra; an anamorphism is the dual map into a terminal coalgebra. In TypeScript the course models the one-layer result with `CoalgStep<A, S>`: `{ done: true }` ends generation, and `{ done: false, value, next }` supplies one value and the next seed. `Coalgebra<A, S> = (seed: S) => CoalgStep<A, S>`.",
+          "es": "La fuente da el anamorfismo como dual del catamorfismo: `ana :: Functor f => (a -> f a) -> a -> Fix f`, implementado como `ana coalg = Fix . fmap (ana coalg) . coalg`. Un catamorfismo mapea desde un álgebra inicial; un anamorfismo es el mapa dual hacia una coálgebra terminal. En TypeScript el curso modela el resultado de una capa con `CoalgStep<A, S>`: `{ done: true }` termina la generación, y `{ done: false, value, next }` aporta un valor y la siguiente semilla. `Coalgebra<A, S> = (seed: S) => CoalgStep<A, S>`."
+        },
+        {
+          "en": "`unfoldCoalgebra<A, S>(coalgebra, seed, limit)` repeatedly calls the coalgebra, stops when `done` is true, appends each value to a new array and updates the seed. The parameter `limit` bounds the loop. The source allows a coalgebra to describe possibly infinite data; a lab test cannot enumerate an infinite list, and a buggy coalgebra might never return `done`. The limit guarantees termination of this lab function, not productivity or correctness of the coalgebra.",
+          "es": "`unfoldCoalgebra<A, S>(coalgebra, seed, limit)` llama repetidamente a la coálgebra, se detiene cuando `done` es verdadero, añade cada valor a un arreglo nuevo y actualiza la semilla. El parámetro `limit` acota el bucle. La fuente permite que una coálgebra describa datos posiblemente infinitos; una prueba de laboratorio no puede enumerar una lista infinita, y una coálgebra defectuosa podría no devolver nunca `done`. El límite garantiza la terminación de esta función del laboratorio, no la productividad ni la corrección de la coálgebra."
+        },
+        {
+          "en": "This is an emulation: TypeScript has no built-in `Fix` type or anamorphism in this lab. The loop is explicit and the result is a finite read-only array. The source also defines `unfoldr :: (b -> Maybe (a, b)) -> b -> [a]`, where `Nothing` terminates generation. The course `CoalgStep` plays the role of the `Maybe` pair: `done` corresponds to `Nothing`, and the other case corresponds to `Just (value, next)` with the value and next seed kept in fields.",
+          "es": "Esto es una emulación: TypeScript no tiene en este laboratorio un tipo `Fix` ni un anamorfismo incorporados. El bucle es explícito y el resultado es un arreglo finito de solo lectura. La fuente también define `unfoldr :: (b -> Maybe (a, b)) -> b -> [a]`, donde `Nothing` termina la generación. El `CoalgStep` del curso cumple el papel del par `Maybe`: `done` corresponde a `Nothing`, y el otro caso corresponde a `Just (value, next)` con el valor y la siguiente semilla en campos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Writing coalgebras in TypeScript",
+        "es": "Escribir coálgebras en TypeScript"
+      },
+      "paragraphs": [
+        {
+          "en": "`scheduleCoalgebra` checks `seed.yearsLeft <= 0` and returns `{ done: true }`. Otherwise it yields `seed.annualAmount` and a seed with one fewer year. `unfoldSchedule({ yearsLeft: 3, annualAmount: 100 })` returns `[100, 100, 100]`; a seed with zero years returns `[]`. The step limit is 12, so `unfoldSchedule` cannot generate an unbounded result even if a future rule changes the coalgebra.",
+          "es": "`scheduleCoalgebra` comprueba `seed.yearsLeft <= 0` y devuelve `{ done: true }`. Si no, produce `seed.annualAmount` y una semilla con un año menos. `unfoldSchedule({ yearsLeft: 3, annualAmount: 100 })` devuelve `[100, 100, 100]`; una semilla con cero años devuelve `[]`. El límite de pasos es 12, así que `unfoldSchedule` no puede generar un resultado sin fin aunque una regla futura cambie la coálgebra."
+        },
+        {
+          "en": "`yearCoalgebra` carries a year and a remaining count. `unfoldYears(2026, 3)` returns `['Y2026', 'Y2027', 'Y2028']`: the seed changes on every step and the values keep generation order. An endless test coalgebra `(n) => ({ done: false, value: n, next: n + 1 })` yields `[1, 2, 3]` with limit 3 and `[]` with limit 0. This shows both the value stream and the bound.",
+          "es": "`yearCoalgebra` lleva un año y una cuenta restante. `unfoldYears(2026, 3)` devuelve `['Y2026', 'Y2027', 'Y2028']`: la semilla cambia en cada paso y los valores conservan el orden de generación. Una coálgebra de prueba sin fin `(n) => ({ done: false, value: n, next: n + 1 })` produce `[1, 2, 3]` con límite 3 y `[]` con límite 0. Esto muestra tanto el flujo de valores como la cota."
+        },
+        {
+          "en": "The compile-only block checks valid uses and three expected errors. A schedule seed, a finite schedule, a done seed, year labels, a limited endless coalgebra and a zero limit compile. A `ScheduleSeed` without `annualAmount` gives TS2741. A `Coalgebra<number, ScheduleSeed>` that returns the string `'x'` gives TS2322. Storing `unfoldSchedule(recSeed)` in a `number` gives TS2322 because the function returns an array. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if a line stops being an error.",
+          "es": "El bloque de solo compilación comprueba usos válidos y tres errores esperados. Una semilla de calendario, un calendario finito, una semilla terminada, etiquetas de año, una coálgebra sin fin limitada y un límite cero compilan. Un `ScheduleSeed` sin `annualAmount` da TS2741. Una `Coalgebra<number, ScheduleSeed>` que devuelve el texto `'x'` da TS2322. Guardar `unfoldSchedule(recSeed)` en un `number` da TS2322 porque la función devuelve un arreglo. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si una línea deja de ser un error."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What coalgebras and limits do not prove",
+        "es": "Lo que las coálgebras y los límites no demuestran"
+      },
+      "paragraphs": [
+        {
+          "en": "TypeScript 7.0.2 with `strict` checks the declared types and rejects the three invalid lines above. It does not prove that a coalgebra is productive, that it eventually returns `done`, that each seed change is meaningful or that the generated schedule matches pension law. The explicit limit makes each lab call terminate, but a limit can also hide a bug by silently truncating a long schedule. The six tests run emitted JavaScript on finite samples. The browser page has no TypeScript compiler (OI-035), so the lab commands run on Node with TypeScript 7.0.2 and Node.js 24.22.1.",
+          "es": "TypeScript 7.0.2 con `strict` comprueba los tipos declarados y rechaza las tres líneas inválidas anteriores. No demuestra que una coálgebra sea productiva, que devuelva `done` en algún momento, que cada cambio de semilla tenga sentido ni que el calendario generado cumpla la ley de pensiones. El límite explícito hace que cada llamada del laboratorio termine, pero un límite también puede ocultar un error al truncar en silencio un calendario largo. Las seis pruebas ejecutan JavaScript emitido con muestras finitas. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos del laboratorio se ejecutan en Node con TypeScript 7.0.2 y Node.js 24.22.1."
+        },
+        {
+          "en": "The annual amounts, years, labels and rules are fictional and synthetic. They are course examples, not pension law or real records. A generated schedule can have the right types and still pay the wrong amount, start at the wrong year or stop too early. A real report would also check that the limit is large enough for the expected schedule and would report truncation instead of silently returning a short list.",
+          "es": "Los importes anuales, años, etiquetas y reglas son ficticios y sintéticos. Son ejemplos del curso, no derecho de pensiones ni registros reales. Un calendario generado puede tener los tipos correctos y aun así pagar el importe equivocado, empezar en el año equivocado o detenerse demasiado pronto. Un informe real también comprobaría que el límite alcanza para el calendario esperado e informaría el truncamiento en vez de devolver en silencio una lista corta."
+        },
+        {
+          "en": "Recursion schemes are a tool, not a rule. A plain recursive function or a bounded loop is often clearer for one fixed shape and one consumer. Use an algebra or coalgebra when the same shape has several interpretations, when generation and consumption must be separated, or when you are building a reusable library. Lesson 30 studies adjunctions and the Yoneda lemma; lesson 41 verifies algebraic laws with property tests and finite enumerations. This lesson shows finite generation and leaves general productivity proofs open.",
+          "es": "Los esquemas de recursión son una herramienta, no una regla. Una función recursiva simple o un bucle acotado suele ser más claro para una forma fija y un solo consumidor. Usa un álgebra o una coálgebra cuando la misma forma tiene varias interpretaciones, cuando la generación y el consumo deben separarse o cuando construyes una biblioteca reutilizable. La lección 30 estudia adjunciones y el lema de Yoneda; la lección 41 verifica leyes algebraicas con pruebas de propiedades y enumeraciones finitas. Esta lección muestra generación finita y deja abiertas las demostraciones generales de productividad."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 29.1. Add src/coalgebra.ts, add an import and compile-only checks to src/type-checks.ts, and add test/coalgebra.test.js. Check the types, compile, then run six earlier tests and six new tests. The amounts and years are fictional.",
+      "es": "Abre pension-lab de la lección 29.1. Agrega src/coalgebra.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/coalgebra.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Los importes y años son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 29.1.",
+          "es": "Entra en el proyecto de la lección 29.1."
+        }
+      },
+      {
+        "text": "export type CoalgStep<A, S> =\n  | { readonly done: true }\n  | { readonly done: false; readonly value: A; readonly next: S };\n\nexport type Coalgebra<A, S> = (seed: S) => CoalgStep<A, S>;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/coalgebra.ts. CoalgStep yields one value and the next seed, or stops; Coalgebra maps a seed to that step.",
+          "es": "Guarda esto como el inicio de src/coalgebra.ts. CoalgStep produce un valor y la siguiente semilla, o se detiene; Coalgebra lleva una semilla a ese paso."
+        }
+      },
+      {
+        "text": "\nexport const unfoldCoalgebra = <A, S>(\n  coalgebra: Coalgebra<A, S>,\n  seed: S,\n  limit: number,\n): readonly A[] => {\n  const values: A[] = [];\n  let current = seed;\n  for (let step = 0; step < limit; step += 1) {\n    const result = coalgebra(current);\n    if (result.done) break;\n    values.push(result.value);\n    current = result.next;\n  }\n  return values;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append unfoldCoalgebra. The anamorphism repeatedly applies the coalgebra to a seed, stops on done and caps the loop with limit.",
+          "es": "Agrega unfoldCoalgebra. El anamorfismo aplica repetidamente la coálgebra a una semilla, se detiene en done y limita el bucle con limit."
+        }
+      },
+      {
+        "text": "\nexport interface ScheduleSeed {\n  readonly yearsLeft: number;\n  readonly annualAmount: number;\n}\n\nexport const scheduleCoalgebra: Coalgebra<number, ScheduleSeed> = (seed) => {\n  if (seed.yearsLeft <= 0) return { done: true };\n  return {\n    done: false,\n    value: seed.annualAmount,\n    next: { yearsLeft: seed.yearsLeft - 1, annualAmount: seed.annualAmount },\n  };\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append ScheduleSeed and scheduleCoalgebra. Each step yields the fictional annual amount and decreases the remaining years by one.",
+          "es": "Agrega ScheduleSeed y scheduleCoalgebra. Cada paso produce el importe anual ficticio y reduce en uno los años restantes."
+        }
+      },
+      {
+        "text": "\nexport const unfoldSchedule = (seed: ScheduleSeed): readonly number[] =>\n  unfoldCoalgebra(scheduleCoalgebra, seed, 12);\n\nexport interface YearSeed {\n  readonly year: number;\n  readonly remaining: number;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append unfoldSchedule with a finite limit of 12 steps and the YearSeed interface for the next coalgebra.",
+          "es": "Agrega unfoldSchedule con un límite finito de 12 pasos y la interfaz YearSeed para la siguiente coálgebra."
+        }
+      },
+      {
+        "text": "\nexport const yearCoalgebra: Coalgebra<string, YearSeed> = (seed) => {\n  if (seed.remaining <= 0) return { done: true };\n  return {\n    done: false,\n    value: `Y${seed.year}`,\n    next: { year: seed.year + 1, remaining: seed.remaining - 1 },\n  };\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append yearCoalgebra. It yields a year label and advances both the year and the remaining count.",
+          "es": "Agrega yearCoalgebra. Produce una etiqueta de año y avanza tanto el año como la cuenta restante."
+        }
+      },
+      {
+        "text": "\nexport const unfoldYears = (startYear: number, count: number): readonly string[] =>\n  unfoldCoalgebra(yearCoalgebra, { year: startYear, remaining: count }, count);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append unfoldYears. It starts from a seed built from startYear and count and limits the unfold to count steps.",
+          "es": "Agrega unfoldYears. Parte de una semilla construida con startYear y count y limita el despliegue a count pasos."
+        }
+      },
+      {
+        "text": "import {\n  unfoldCoalgebra,\n  unfoldSchedule,\n  unfoldYears,\n  type Coalgebra,\n  type ScheduleSeed,\n} from './coalgebra.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst recSeed: ScheduleSeed = { yearsLeft: 3, annualAmount: 100 };\nconst recAmounts: readonly number[] = unfoldSchedule(recSeed);\nconst recDone = unfoldSchedule({ yearsLeft: 0, annualAmount: 100 });\nconst recYears: readonly string[] = unfoldYears(2026, 3);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid seed and unfold values: a finite schedule, a done seed and year labels.",
+          "es": "Agrega valores válidos de semilla y despliegue: un calendario finito, una semilla terminada y etiquetas de año."
+        }
+      },
+      {
+        "text": "\nconst recEndless: Coalgebra<number, number> = (n) => ({ done: false, value: n, next: n + 1 });\nconst recLimited = unfoldCoalgebra(recEndless, 1, 3);\nconst recZero = unfoldCoalgebra(recEndless, 1, 0);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a limited endless coalgebra and a zero limit. Both use the explicit bound.",
+          "es": "Agrega una coálgebra sin fin limitada y un límite cero. Ambas usan la cota explícita."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error yearsLeft 2 still needs annualAmount.\nconst recBadSeed: ScheduleSeed = { yearsLeft: 2 };\n\n// @ts-expect-error the coalgebra value must be a number.\nconst recBadCoalgebra: Coalgebra<number, ScheduleSeed> = (seed) => ({ done: false, value: 'x', next: seed });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a schedule seed without annualAmount and a coalgebra that yields a string where a number is required.",
+          "es": "Agrega dos errores esperados: una semilla de calendario sin annualAmount y una coálgebra que produce un texto donde se requiere un número."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error unfoldSchedule returns an array, not a number.\nconst recBadResult: number = unfoldSchedule(recSeed);\n\nexport const recChecks = [\n  recSeed,\n  recAmounts,\n  recDone,\n  recYears,\n  recEndless,\n  recLimited,\n  recZero,\n  recBadSeed,\n  recBadCoalgebra,\n  recBadResult,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the third expected error and the export. It uses every check value, including the expected errors.",
+          "es": "Agrega el tercer error esperado y la exportación. Usa cada valor de comprobación, incluidos los errores esperados."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { unfoldCoalgebra, unfoldSchedule, unfoldYears } from '../dist/coalgebra.js';\n\nconst endless = (n) => ({ done: false, value: n, next: n + 1 });\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/coalgebra.test.js. It imports the emitted file and defines an endless coalgebra for limit tests.",
+          "es": "Guarda esto como el inicio de test/coalgebra.test.js. Importa el archivo emitido y define una coálgebra sin fin para las pruebas de límite."
+        }
+      },
+      {
+        "text": "\ntest('unfoldCoalgebra unfolds a finite schedule', () => {\n  assert.deepEqual(unfoldSchedule({ yearsLeft: 3, annualAmount: 100 }), [100, 100, 100]);\n});\ntest('unfoldCoalgebra stops at a done seed', () => {\n  assert.deepEqual(unfoldSchedule({ yearsLeft: 0, annualAmount: 100 }), []);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 1 and 2. They check a three-year schedule and a seed that is already done.",
+          "es": "Agrega las pruebas 1 y 2. Comprueban un calendario de tres años y una semilla que ya está terminada."
+        }
+      },
+      {
+        "text": "\ntest('unfoldCoalgebra respects a limit', () => {\n  assert.deepEqual(unfoldCoalgebra(endless, 1, 3), [1, 2, 3]);\n});\ntest('unfoldCoalgebra returns no values for a zero limit', () => {\n  assert.deepEqual(unfoldCoalgebra(endless, 1, 0), []);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 3 and 4. They check the step limit on an endless coalgebra and a zero limit.",
+          "es": "Agrega las pruebas 3 y 4. Comprueban el límite de pasos en una coálgebra sin fin y un límite cero."
+        }
+      },
+      {
+        "text": "\ntest('unfoldSchedule keeps the annual amount in order', () => {\n  assert.deepEqual(unfoldSchedule({ yearsLeft: 4, annualAmount: 250 }), [250, 250, 250, 250]);\n});\ntest('unfoldYears builds labels from a seed', () => {\n  assert.deepEqual(unfoldYears(2026, 3), ['Y2026', 'Y2027', 'Y2028']);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 5 and 6. They check four annual amounts and a three-year label sequence.",
+          "es": "Agrega las pruebas 5 y 6. Comprueban cuatro importes anuales y una secuencia de tres etiquetas de año."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/coalgebra.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/coalgebra.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/falg.test.js test/coalgebra.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: 6 earlier and 6 new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: 6 anteriores y 6 nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The six code steps after cd make src/coalgebra.ts. The import step and the four check steps extend src/type-checks.ts. The import step and the three test steps make test/coalgebra.test.js. The rec names avoid a clash with earlier lessons.",
+        "es": "Los seis pasos de código después de cd forman src/coalgebra.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los tres pasos de prueba forman test/coalgebra.test.js. Los nombres rec evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2741 for the schedule seed without annualAmount, TS2322 for the string coalgebra value, and TS2322 for storing an array in a number. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2741 por la semilla de calendario sin annualAmount, TS2322 por el valor de texto de la coálgebra y TS2322 por guardar un arreglo en un número. tsc falla si desaparece alguno de estos errores."
+      },
+      {
+        "en": "The tests import dist/coalgebra.js. Run npx tsc after each source change, or the tests check an old build. The six new tests check finite samples, not every seed or infinite stream.",
+        "es": "Las pruebas importan dist/coalgebra.js. Ejecuta npx tsc después de cada cambio en el código, o las pruebas comprueban una compilación antigua. Las seis pruebas nuevas comprueban muestras finitas, no cada semilla ni cada flujo infinito."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the marked lines give TS2741 once and TS2322 twice. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las líneas marcadas dan TS2741 una vez y TS2322 dos veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The amounts, years and rules are fictional and synthetic. The emitted JavaScript contains functions and values only; the limit test shows bounded generation, not productivity or a proof that a coalgebra terminates without the limit.",
+        "es": "Los importes, años y reglas son ficticios y sintéticos. El JavaScript emitido contiene solo funciones y valores; la prueba de límite muestra generación acotada, no productividad ni una demostración de que una coálgebra termine sin el límite."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M29.L2.P1",
+      "question": {
+        "en": "What arrow defines an F-coalgebra, and how does it differ from an F-algebra?",
+        "es": "¿Qué flecha define una F-coálgebra y en qué se diferencia de una F-álgebra?"
+      },
+      "answer": {
+        "en": "An F-algebra has the arrow F a -> a: it consumes one layer F a and returns a carrier a. An F-coalgebra reverses the arrow to a -> F a: a seed a produces one layer F a and a next seed. The first folds a recursive value; the second generates one, and an anamorphism is the dual of a catamorphism.",
+        "es": "Una F-álgebra tiene la flecha F a -> a: consume una capa F a y devuelve un portador a. Una F-coálgebra invierte la flecha a a -> F a: una semilla a produce una capa F a y una siguiente semilla. La primera pliega un valor recursivo; la segunda lo genera, y un anamorfismo es el dual de un catamorfismo."
+      }
+    },
+    {
+      "id": "M29.L2.P2",
+      "question": {
+        "en": "Give the seed and the first coalgebra step for a two-year schedule with annual amount 150.",
+        "es": "Da la semilla y el primer paso de coálgebra para un calendario de dos años con importe anual 150."
+      },
+      "answer": {
+        "en": "The seed is `{ yearsLeft: 2, annualAmount: 150 }`. `scheduleCoalgebra` returns `{ done: false, value: 150, next: { yearsLeft: 1, annualAmount: 150 } }`. The next call returns `{ done: false, value: 150, next: { yearsLeft: 0, annualAmount: 150 } }`, and the call after that returns `{ done: true }`. `unfoldSchedule` returns `[150, 150]` for the seed.",
+        "es": "La semilla es `{ yearsLeft: 2, annualAmount: 150 }`. `scheduleCoalgebra` devuelve `{ done: false, value: 150, next: { yearsLeft: 1, annualAmount: 150 } }`. La siguiente llamada devuelve `{ done: false, value: 150, next: { yearsLeft: 0, annualAmount: 150 } }`, y la siguiente devuelve `{ done: true }`. `unfoldSchedule` devuelve `[150, 150]` para la semilla."
+      }
+    },
+    {
+      "id": "M29.L2.P3",
+      "question": {
+        "en": "Why does `unfoldCoalgebra` take a limit, and what does the limit not prove?",
+        "es": "¿Por qué `unfoldCoalgebra` toma un límite y qué no demuestra el límite?"
+      },
+      "answer": {
+        "en": "A coalgebra can describe a possibly infinite stream and a buggy coalgebra might never return `done`. The limit bounds the loop so the lab call always returns a finite array. It does not prove that the coalgebra is productive, that the returned list is complete or that a longer schedule would not be silently truncated. The tests with an endless coalgebra only show the bound.",
+        "es": "Una coálgebra puede describir un flujo posiblemente infinito y una coálgebra defectuosa podría no devolver nunca `done`. El límite acota el bucle para que la llamada del laboratorio siempre devuelva un arreglo finito. No demuestra que la coálgebra sea productiva, que la lista devuelta esté completa ni que un calendario más largo no se trunque en silencio. Las pruebas con una coálgebra sin fin solo muestran la cota."
+      }
+    }
+  ]
+}

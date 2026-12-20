@@ -1,18 +1,11 @@
 # Provenance
 
-Status: phase 3, P2. Source records exist for lessons 1.1, 1.2, 2.1, 2.2, 3.1 to 3.3, 4.1, 4.2,
-8.1, 9.1, 9.2, 10.1, 10.2, 11.1, 11.2, 12.1, 12.2, 13.1, 13.2, 14.1 and 14.2. Every record for
-a written lesson is cited by a lesson. Lesson 9.1 cites
-all four M09 records, lesson 9.2 cites the narrowing and quantifier records, lesson 10.1 cites the
-category-theory and Object Types records, lesson 10.2 cites Object Types and both MDN JSON records,
-lesson 11.1 cites the Everyday Types and TypeScript 4.9 records, lesson 11.2 cites the coproduct,
-narrowing and literal-types records, lesson 12.1 cites the initial-object, terminal-object,
-never and null/undefined records, lesson 12.2 cites the void, undefined, never and null/undefined
-records, lesson 13.1 cites the exponential and function-type records, lesson 13.2 cites the
-currying and function-type records, lesson 14.1 cites the CCC, exponential and function-type
-records, and lesson 14.2 cites the algebra, CCC and function-type records.
-`docs/CURRENT-STATE.md` gives the record, reference and page counts. The weekly monitor re-checks
-the snapshot hashes and the records.
+Status: phase 3, P2. Source records exist for all 87 written draft lessons across M01 to M43;
+every module has both lessons. Every record for a written lesson is cited by a lesson. M05 to
+M07 and M17 to M43 add 60 lessons and 165 source records (244 total), with the same ten licences
+and existing publishers. M08.L2 adds the final lesson (87 total) and cites six existing records,
+so the manifest, snapshot and card counts do not change. `docs/CURRENT-STATE.md` gives the record, reference and page counts.
+The weekly monitor re-checks the snapshot hashes and the records.
 
 Every instructional item must name a source record before it is written (AMD-002). This document
 describes the files, the checks and the limits.
@@ -224,9 +217,10 @@ Run 48644803703 (2026-12-10) passed both steps.
   SHA-256. The PDF was not fetched again, and no new licence is added.
 - Section 9.4 states the three requirements for a Cartesian closed category. Section 9.5 states
   that the basic algebraic identities hold as isomorphisms in a bicartesian closed category.
-- Lesson 14.1 cites the CCC record; lesson 14.2 cites the algebra record. Every stored record is
-  now cited, so `npm run validate:provenance` reports no unused record and the count check can
-  write the block again.
+- Lesson 14.1 cites the CCC record; lesson 14.2 cites the algebra record. Lessons 15.1 to 16.2
+  cite the structural typing, inference, union, intersection, interface, alias and merging
+  records. Every stored record is cited, so `npm run validate:provenance` reports no unused
+  record and the count check can write the block again.
 
 ## Limits
 

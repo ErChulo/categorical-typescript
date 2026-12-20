@@ -209,6 +209,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Equality, coercion, NaN, scopes, closures, iterators, dates, JSON and numeric limits. Money and periods, done correctly.',
       es: 'Igualdad, coerción, NaN, ámbitos, clausuras, iteradores, fechas, JSON y límites numéricos. Dinero y periodos, bien hechos.',
     },
+    lessons: [
+      {
+        id: 'M05.L1',
+        authored: true,
+        title: { en: 'Value equality and coercion', es: 'Igualdad de valores y coerción' },
+      },
+      {
+        id: 'M05.L2',
+        authored: true,
+        title: { en: 'Closures, iterators and numeric limits', es: 'Clausuras, iteradores y límites numéricos' },
+      },
+    ],
   },
   {
     id: 'M06',
@@ -220,6 +232,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'A type is a set of values. unknown, any, void and never sit at the edges of that idea.',
       es: 'Un tipo es un conjunto de valores. unknown, any, void y never están en los bordes de esa idea.',
     },
+    lessons: [
+      {
+        id: 'M06.L1',
+        authored: true,
+        title: { en: 'Types as sets of values', es: 'Tipos como conjuntos de valores' },
+      },
+      {
+        id: 'M06.L2',
+        authored: true,
+        title: { en: 'unknown, any, void and never', es: 'unknown, any, void y never' },
+      },
+    ],
   },
   {
     id: 'M07',
@@ -231,6 +255,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'A typed function is an arrow from a domain to a codomain. The signature is a contract.',
       es: 'Una función tipada es una flecha de un dominio a un codominio. La firma es un contrato.',
     },
+    lessons: [
+      {
+        id: 'M07.L1',
+        authored: true,
+        title: { en: 'Typed functions as morphisms', es: 'Funciones tipadas como morfismos' },
+      },
+      {
+        id: 'M07.L2',
+        authored: true,
+        title: { en: 'Function types and function values', es: 'Tipos de función y valores de función' },
+      },
+    ],
   },
   {
     id: 'M08',
@@ -239,8 +275,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Identity and composition', es: 'Identidad y composición' },
     summary: {
-      en: 'Identity, composition, associativity and unit laws. The tests for the laws are planned.',
-      es: 'Identidad, composición, asociatividad y leyes de unidad. Las pruebas de las leyes están previstas.',
+      en: 'Identity, composition, associativity and unit laws, with samples and tests.',
+      es: 'Identidad, composición, asociatividad y leyes de unidad, con muestras y pruebas.',
     },
     lessons: [
       {
@@ -250,7 +286,7 @@ const moduleSeeds: readonly ModuleSeed[] = [
       },
       {
         id: 'M08.L2',
-        authored: false,
+        authored: true,
         title: { en: 'Laws and tests', es: 'Leyes y pruebas' },
       },
     ],
@@ -403,6 +439,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Why assignment compiles, how inference fills gaps, and how control flow narrows a union.',
       es: 'Por qué compila una asignación, cómo la inferencia llena huecos y cómo el flujo de control estrecha una unión.',
     },
+    lessons: [
+      {
+        id: 'M15.L1',
+        authored: true,
+        title: { en: 'Structural typing and assignability', es: 'Tipado estructural y asignabilidad' },
+      },
+      {
+        id: 'M15.L2',
+        authored: true,
+        title: { en: 'Inference, contextual typing and narrowing', es: 'Inferencia, tipado contextual y estrechamiento' },
+      },
+    ],
   },
   {
     id: 'M16',
@@ -414,6 +462,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'The algebra of union and intersection, and how interfaces and aliases differ in practice.',
       es: 'El álgebra de la unión y la intersección, y en qué se diferencian interfaces y alias en la práctica.',
     },
+    lessons: [
+      {
+        id: 'M16.L1',
+        authored: true,
+        title: { en: 'Union and intersection types', es: 'Tipos unión e intersección' },
+      },
+      {
+        id: 'M16.L2',
+        authored: true,
+        title: { en: 'Interfaces, type aliases and declaration merging', es: 'Interfaces, alias de tipo y fusión de declaraciones' },
+      },
+    ],
   },
   {
     id: 'M17',
@@ -425,6 +485,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Type parameters, constraints, defaults and inference sites. Reuse without leaking any.',
       es: 'Parámetros de tipo, restricciones, valores por defecto y sitios de inferencia. Reutiliza sin filtrar any.',
     },
+    lessons: [
+      {
+        id: 'M17.L1',
+        authored: true,
+        title: { en: 'Generic types and inference', es: 'Tipos genéricos e inferencia' },
+      },
+      {
+        id: 'M17.L2',
+        authored: true,
+        title: { en: 'Generic constraints and defaults', es: 'Restricciones y valores por defecto genéricos' },
+      },
+    ],
   },
   {
     id: 'M18',
@@ -436,6 +508,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Covariance, contravariance, invariance, and the soundness holes TypeScript accepts.',
       es: 'Covarianza, contravarianza, invarianza y los huecos de solidez que TypeScript acepta.',
     },
+    lessons: [
+      {
+        id: 'M18.L1',
+        authored: true,
+        title: { en: 'Variance and function assignability', es: 'Varianza y asignabilidad de funciones' },
+      },
+      {
+        id: 'M18.L2',
+        authored: true,
+        title: { en: 'Soundness limits', es: 'Límites de solidez' },
+      },
+    ],
   },
   {
     id: 'M19',
@@ -447,6 +531,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'keyof, typeof, indexed access and mapped types turn a shape into another shape without repetition.',
       es: 'keyof, typeof, acceso por índice y tipos mapeados convierten una forma en otra sin repetición.',
     },
+    lessons: [
+      {
+        id: 'M19.L1',
+        authored: true,
+        title: { en: 'Keys and indexed access', es: 'Claves y acceso indexado' },
+      },
+      {
+        id: 'M19.L2',
+        authored: true,
+        title: { en: 'Mapped types and key remapping', es: 'Tipos mapeados y remapeo de claves' },
+      },
+    ],
   },
   {
     id: 'M20',
@@ -458,6 +554,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Conditional types, distribution, infer, and template literal types for names that must agree.',
       es: 'Tipos condicionales, distribución, infer y tipos literales de plantilla para nombres que deben coincidir.',
     },
+    lessons: [
+      {
+        id: 'M20.L1',
+        authored: true,
+        title: { en: 'Conditional types and distribution', es: 'Tipos condicionales y distribución' },
+      },
+      {
+        id: 'M20.L2',
+        authored: true,
+        title: { en: 'Template literal types and inference', es: 'Tipos literales de plantilla e inferencia' },
+      },
+    ],
   },
   {
     id: 'M21',
@@ -469,6 +577,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Recursive types and their limits, utility types, branded types, type-level tests, and emulated HKT.',
       es: 'Tipos recursivos y sus límites, tipos de utilidad, tipos marcados, pruebas a nivel de tipo y HKT emulados.',
     },
+    lessons: [
+      {
+        id: 'M21.L1',
+        authored: true,
+        title: { en: 'Recursive and utility types', es: 'Tipos recursivos y de utilidad' },
+      },
+      {
+        id: 'M21.L2',
+        authored: true,
+        title: { en: 'Branded types and higher-kinded emulation', es: 'Tipos de marca y emulación de tipos de orden superior' },
+      },
+    ],
   },
   {
     id: 'M22',
@@ -480,6 +600,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'One law at a time. Associativity, identity, and folding a list into one value.',
       es: 'Una ley a la vez. Asociatividad, identidad y plegar una lista en un valor.',
     },
+    lessons: [
+      {
+        id: 'M22.L1',
+        authored: true,
+        title: { en: 'Semigroups and associative operations', es: 'Semigrupos y operaciones asociativas' },
+      },
+      {
+        id: 'M22.L2',
+        authored: true,
+        title: { en: 'Monoids, identity and folding', es: 'Monoides, identidad y plegado' },
+      },
+    ],
   },
   {
     id: 'M23',
@@ -491,6 +623,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Map over a context, check the two functor laws, and see bifunctors and contravariant functors.',
       es: 'Mapea sobre un contexto, verifica las dos leyes de funtor y conoce bifuntores y funtores contravariantes.',
     },
+    lessons: [
+      {
+        id: 'M23.L1',
+        authored: true,
+        title: { en: 'Functors and the functor laws', es: 'Funtores y las leyes de funtor' },
+      },
+      {
+        id: 'M23.L2',
+        authored: true,
+        title: { en: 'Bifunctors and contravariant positions', es: 'Bifuntores y posiciones contravariantes' },
+      },
+    ],
   },
   {
     id: 'M24',
@@ -502,6 +646,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'A function that works for every type parameter, and the square that must commute.',
       es: 'Una función que sirve para todo parámetro de tipo y el cuadrado que debe conmutar.',
     },
+    lessons: [
+      {
+        id: 'M24.L1',
+        authored: true,
+        title: { en: 'Natural transformations', es: 'Transformaciones naturales' },
+      },
+      {
+        id: 'M24.L2',
+        authored: true,
+        title: { en: 'Naturality squares', es: 'Cuadrados de naturalidad' },
+      },
+    ],
   },
   {
     id: 'M25',
@@ -513,6 +669,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Combine independent computations and collect every error instead of stopping at the first.',
       es: 'Combina cálculos independientes y recoge todos los errores en vez de parar en el primero.',
     },
+    lessons: [
+      {
+        id: 'M25.L1',
+        authored: true,
+        title: { en: 'Applicative functors', es: 'Funtores aplicativos' },
+      },
+      {
+        id: 'M25.L2',
+        authored: true,
+        title: { en: 'Independent validation', es: 'Validación independiente' },
+      },
+    ],
   },
   {
     id: 'M26',
@@ -524,6 +692,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Sequencing that depends on a value, three laws, and composition of effectful arrows.',
       es: 'Secuenciar según un valor, tres leyes y composición de flechas con efecto.',
     },
+    lessons: [
+      {
+        id: 'M26.L1',
+        authored: true,
+        title: { en: 'Monads and their laws', es: 'Mónadas y sus leyes' },
+      },
+      {
+        id: 'M26.L2',
+        authored: true,
+        title: { en: 'Kleisli composition', es: 'Composición de Kleisli' },
+      },
+    ],
   },
   {
     id: 'M27',
@@ -535,6 +715,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'The dual picture: a value with context. Useful for audit and period control, rare elsewhere.',
       es: 'La imagen dual: un valor con contexto. Útil para auditoría y control de periodos, raro en otros sitios.',
     },
+    lessons: [
+      {
+        id: 'M27.L1',
+        authored: true,
+        title: { en: 'Comonads and context', es: 'Comónadas y contexto' },
+      },
+      {
+        id: 'M27.L2',
+        authored: true,
+        title: { en: 'Cokleisli composition', es: 'Composición de cokleisli' },
+      },
+    ],
   },
   {
     id: 'M28',
@@ -546,6 +738,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Reduce to one value, or walk a structure while effects happen in a known order.',
       es: 'Reduce a un valor, o recorre una estructura mientras los efectos ocurren en un orden conocido.',
     },
+    lessons: [
+      {
+        id: 'M28.L1',
+        authored: true,
+        title: { en: 'Foldable structures and order', es: 'Estructuras plegables y orden' },
+      },
+      {
+        id: 'M28.L2',
+        authored: true,
+        title: { en: 'Traversable structures and effects', es: 'Estructuras recorribles y efectos' },
+      },
+    ],
   },
   {
     id: 'M29',
@@ -557,6 +761,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'F-algebras, catamorphisms, coalgebras and anamorphisms, and when plain recursion is better.',
       es: 'F-álgebras, catamorfismos, coálgebras y anamorfismos, y cuándo la recursión simple es mejor.',
     },
+    lessons: [
+      {
+        id: 'M29.L1',
+        authored: true,
+        title: { en: 'F-algebras and catamorphisms', es: 'F-álgebras y catamorfismos' },
+      },
+      {
+        id: 'M29.L2',
+        authored: true,
+        title: { en: 'Coalgebras and recursion schemes', es: 'Coálgebras y esquemas de recursión' },
+      },
+    ],
   },
   {
     id: 'M30',
@@ -568,6 +784,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'The three ideas that explain why a refactor is safe, kept short and tied to code.',
       es: 'Las tres ideas que explican por qué una refactorización es segura, breves y ligadas al código.',
     },
+    lessons: [
+      {
+        id: 'M30.L1',
+        authored: true,
+        title: { en: 'Adjunctions and unit-counit pairs', es: 'Adjunciones y pares unidad-counidad' },
+      },
+      {
+        id: 'M30.L2',
+        authored: true,
+        title: { en: 'Yoneda, representables and profunctors', es: 'Yoneda, representables y profuntores' },
+      },
+    ],
   },
   {
     id: 'M31',
@@ -579,6 +807,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Lenses, prisms and traversals: read and update deep data without mutation.',
       es: 'Lentes, prismas y recorridos: lee y actualiza datos profundos sin mutación.',
     },
+    lessons: [
+      {
+        id: 'M31.L1',
+        authored: true,
+        title: { en: 'Lenses and immutable updates', es: 'Lentes y actualizaciones inmutables' },
+      },
+      {
+        id: 'M31.L2',
+        authored: true,
+        title: { en: 'Prisms, traversals and optic laws', es: 'Prismas, recorridos y leyes de ópticas' },
+      },
+    ],
   },
   {
     id: 'M32',
@@ -590,6 +830,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Stack effects, lift between layers, and see why the stack order changes behaviour.',
       es: 'Apila efectos, eleva entre capas y observa por qué el orden de la pila cambia el comportamiento.',
     },
+    lessons: [
+      {
+        id: 'M32.L1',
+        authored: true,
+        title: { en: 'Monad transformers and lifted effects', es: 'Transformadores de mónadas y efectos elevados' },
+      },
+      {
+        id: 'M32.L2',
+        authored: true,
+        title: { en: 'Effect order in a monad stack', es: 'Orden de efectos en una pila de mónadas' },
+      },
+    ],
   },
   {
     id: 'M33',
@@ -601,6 +853,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Rewrite a business rule so it has one reading, then tag entities, conditions and ambiguity.',
       es: 'Reescribe una regla de negocio para que tenga una sola lectura y marca entidades, condiciones y ambigüedad.',
     },
+    lessons: [
+      {
+        id: 'M33.L1',
+        authored: true,
+        title: { en: 'Controlled language for business rules', es: 'Lenguaje controlado para reglas de negocio' },
+      },
+      {
+        id: 'M33.L2',
+        authored: true,
+        title: { en: 'Semantic annotation of rules', es: 'Anotación semántica de reglas' },
+      },
+    ],
   },
   {
     id: 'M34',
@@ -612,6 +876,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Predicates and axioms, then a commutative diagram with stated assumptions and honest status.',
       es: 'Predicados y axiomas, luego un diagrama conmutativo con supuestos declarados y estado honesto.',
     },
+    lessons: [
+      {
+        id: 'M34.L1',
+        authored: true,
+        title: { en: 'Predicates, axioms and specifications', es: 'Predicados, axiomas y especificaciones' },
+      },
+      {
+        id: 'M34.L2',
+        authored: true,
+        title: { en: 'Commutative diagrams and universal properties', es: 'Diagramas conmutativos y propiedades universales' },
+      },
+    ],
   },
   {
     id: 'M35',
@@ -623,6 +899,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Pullback against SQL join, with duplicate rows, nulls and bag semantics made explicit.',
       es: 'El retroceso frente al join de SQL, con filas duplicadas, nulos y semántica de bolsa explícitos.',
     },
+    lessons: [
+      {
+        id: 'M35.L1',
+        authored: true,
+        title: { en: 'Limits and colimits', es: 'Límites y colimits' },
+      },
+      {
+        id: 'M35.L2',
+        authored: true,
+        title: { en: 'Pullbacks, joins and bag semantics', es: 'Retrocesos, joins y semántica de bolsa' },
+      },
+    ],
   },
   {
     id: 'M36',
@@ -634,6 +922,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Make illegal states unrepresentable, and write the invariants as tests, not comments.',
       es: 'Haz los estados ilegales irrepresentables y escribe los invariantes como pruebas, no como comentarios.',
     },
+    lessons: [
+      {
+        id: 'M36.L1',
+        authored: true,
+        title: { en: 'Invariants and algebraic modeling', es: 'Invariantes y modelado algebraico' },
+      },
+      {
+        id: 'M36.L2',
+        authored: true,
+        title: { en: 'State machines and transitions', es: 'Máquinas de estado y transiciones' },
+      },
+    ],
   },
   {
     id: 'M37',
@@ -645,6 +945,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Requirement ID to type to function to test, with stale links marked instead of ignored.',
       es: 'Del identificador de requisito al tipo, la función y la prueba, marcando enlaces obsoletos en vez de ignorarlos.',
     },
+    lessons: [
+      {
+        id: 'M37.L1',
+        authored: true,
+        title: { en: 'Requirement traceability', es: 'Trazabilidad de requisitos' },
+      },
+      {
+        id: 'M37.L2',
+        authored: true,
+        title: { en: 'From specification to code', es: 'De la especificación al código' },
+      },
+    ],
   },
   {
     id: 'M38',
@@ -656,6 +968,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Option, Result, Either, an error taxonomy, and unknown at the boundary.',
       es: 'Option, Result, Either, una taxonomía de errores y unknown en la frontera.',
     },
+    lessons: [
+      {
+        id: 'M38.L1',
+        authored: true,
+        title: { en: 'Option, Result and Either', es: 'Option, Result y Either' },
+      },
+      {
+        id: 'M38.L2',
+        authored: true,
+        title: { en: 'Error taxonomy and unknown values', es: 'Taxonomía de errores y valores unknown' },
+      },
+    ],
   },
   {
     id: 'M39',
@@ -667,6 +991,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'The event loop, Promise semantics, cancellation with AbortSignal, and bounded concurrency.',
       es: 'El bucle de eventos, la semántica de Promise, la cancelación con AbortSignal y la concurrencia acotada.',
     },
+    lessons: [
+      {
+        id: 'M39.L1',
+        authored: true,
+        title: { en: 'Promises, tasks and cancellation', es: 'Promesas, tareas y cancelación' },
+      },
+      {
+        id: 'M39.L2',
+        authored: true,
+        title: { en: 'Bounded concurrency and worker pools', es: 'Concurrencia acotada y grupos de trabajadores' },
+      },
+    ],
   },
   {
     id: 'M40',
@@ -678,6 +1014,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Ports and adapters, persistent structures, and schema checks at every external boundary.',
       es: 'Puertos y adaptadores, estructuras persistentes y validación de esquema en cada frontera externa.',
     },
+    lessons: [
+      {
+        id: 'M40.L1',
+        authored: true,
+        title: { en: 'Dependency injection and immutable updates', es: 'Inyección de dependencias y actualizaciones inmutables' },
+      },
+      {
+        id: 'M40.L2',
+        authored: true,
+        title: { en: 'Runtime validation at boundaries', es: 'Validación en tiempo de ejecución en las fronteras' },
+      },
+    ],
   },
   {
     id: 'M41',
@@ -689,6 +1037,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Generators, shrinking, independent oracles, and seeds that make a failure reproducible.',
       es: 'Generadores, reducción, oráculos independientes y semillas que hacen reproducible un fallo.',
     },
+    lessons: [
+      {
+        id: 'M41.L1',
+        authored: true,
+        title: { en: 'Property tests and shrinking', es: 'Pruebas de propiedades y reducción' },
+      },
+      {
+        id: 'M41.L2',
+        authored: true,
+        title: { en: 'Verifying algebraic laws', es: 'Verificación de leyes algebraicas' },
+      },
+    ],
   },
   {
     id: 'M42',
@@ -700,6 +1060,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Classes and decorators where they help, a functional core inside an imperative shell.',
       es: 'Clases y decoradores donde ayudan, un núcleo funcional dentro de una cáscara imperativa.',
     },
+    lessons: [
+      {
+        id: 'M42.L1',
+        authored: true,
+        title: { en: 'Classes, interfaces and decorators', es: 'Clases, interfaces y decoradores' },
+      },
+      {
+        id: 'M42.L2',
+        authored: true,
+        title: { en: 'Functional core and imperative shell', es: 'Núcleo funcional y cáscara imperativa' },
+      },
+    ],
   },
   {
     id: 'M43',
@@ -708,9 +1080,21 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'production',
     title: { en: 'Libraries, performance, packaging', es: 'Bibliotecas, rendimiento, empaquetado' },
     summary: {
-      en: 'fp-ts and Effect as separate choices, complexity measurement, and shipping a typed package.',
-      es: 'fp-ts y Effect como opciones separadas, medición de complejidad y publicación de un paquete tipado.',
+      en: 'External library choices, complexity measurement, and shipping a typed package.',
+      es: 'Opciones de bibliotecas externas, medición de complejidad y publicación de un paquete tipado.',
     },
+    lessons: [
+      {
+        id: 'M43.L1',
+        authored: true,
+        title: { en: 'Choosing libraries and measuring work', es: 'Elegir bibliotecas y medir el trabajo' },
+      },
+      {
+        id: 'M43.L2',
+        authored: true,
+        title: { en: 'Shipping a typed package', es: 'Publicar un paquete tipado' },
+      },
+    ],
   },
 ];
 

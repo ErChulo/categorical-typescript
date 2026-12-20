@@ -1149,6 +1149,179 @@ tests. The inventory row is `reviewed` with `reviewerType: "separate-agent"`, th
 fields and four checks. The reviewer is one agent, not a person, and shares this conversation;
 the review is not human or blind. No Spanish certification is claimed.
 
+## Module 15 review (2026-12-20)
+
+M15.L1 (structural typing and assignability) and M15.L2 (inference, contextual typing and
+narrowing) are written in both languages with three objectives, four sections, 16 and 22 example
+steps, three practice items each, six and seven scratch tests, and six source references. New
+source records SRC-TS-COMPATIBILITY and SRC-TS-INFERENCE have stored snapshots from Microsoft's
+TypeScript 7.0.2 documentation. SRC-TS-OBJECT-TYPES, SRC-TS-NARROWING, SRC-TS-LITERAL-TYPES and
+SRC-TS-SATISFIES were already stored and are now cited by M15. C-STRUCTURAL-TYPING and
+C-INFERENCE-NARROWING moved from planned to reviewed.
+
+A separate agent reviewed the two drafts against the pedagogy skill, the schema, the manifest
+records and the scratch lab. It is one agent, shares this conversation, and is not a human or blind
+reviewer. Its findings were fixed:
+
+1. L1 section 0 said extra members are allowed in an argument. A fresh object literal passed as an
+   argument receives the excess property check, so the rule now names variables or other typed
+   expressions and adds the literal-argument case.
+2. L1 attributed excess property checking to Type Compatibility and named mutable array covariance,
+   which the snapshot does not cover. The attribution is now Object Types, the supported claims
+   name excess property checks and function parameter bivariance, and the unsoundness sentence uses
+   parameter bivariance from Type Compatibility.
+3. L1 section 3 listed four facts after saying five, and note 3 counted four directives and two
+   TS2322 errors. It now says four facts, three marked lines and TS2353, TS2741 and TS2322 once
+   each.
+4. L2 used `as const`, `satisfies` and `(typeof planNames)[number]` without records, and described
+   `unknown` without a record. The draft now cites Literal Types and satisfies, uses an explicit
+   `Plan` literal union, and replaces the `unknown` predicate with `PaymentInput`, an `in` check and
+   `typeof`.
+5. L2 notes and step comments named the wrong step counts after the earlier step split, and two IC
+   evidence strings named the wrong sections. The comments, counts, IC01, IC05, IC15 and IC16 now
+   match the steps and sections.
+6. L2 section 1 described a hypothetical property on a string-literal union, which has no distinct
+   members. The sentence is removed. The Spanish practice 3 question and both answers now use the
+   `PaymentInput` wording.
+
+The seven-step, five-step and four-step reconstructions were checked against `/tmp/m15-lab` after
+the fixes: the JSON step bytes rebuild `src/structural.ts`, `src/inference.ts`, the combined
+`src/type-checks.ts` (imports first, then the checks) and both test files byte for byte. With
+TypeScript 7.0.2 and Node.js 24.22.1, `tsc --noEmit` exited 0, `tsc` exited 0, and
+`node --test test/structural.test.js test/inference.test.js` passed 13 tests (6 structural and 7
+new); `node --test test/structural.test.js` passed 6. Without the directives, the three L1 lines
+gave TS2353 at line 43, TS2741 at line 47 and TS2322 at line 52; the three L2 lines gave TS2322 at
+lines 75 and 78 and TS2345 at line 81.
+
+The checks after the fixes: `npm run validate:provenance` passed with 74 sources, 24 lessons, 100
+references and 0 unused records; `npm run validate:content` and `npm run check:editorial` passed;
+`npm run check:counts` passed after `report:counts`. The counts are 74 sources, 100 references, 24
+lessons, 36 editorial rows (36 reviewed), 29 reviewed and 62 planned concepts, 31 modules without
+content, 48 document groups and 84 source cards derived from the manifest. The two M15 inventory rows are `reviewed` with
+`reviewerType: "separate-agent"` and three passing review fields. The browser preview for M15 and
+the browser suite were not rerun in this pass; the smoke test source-card expectation changed from
+82 to 84 without a browser run. The smoke dashboard scenario that expected M15 to be empty now
+checks the M15.L1 continuation and the fallback to M01.L2 after both M15 lessons; that browser
+scenario was not run in this pass. `concepts.json` keeps its compact formatting so only the two
+M15 entries change. No human editor or translator reviewed these lessons, and no Spanish
+certification is claimed.
+
+## Module 16 review (2026-12-20)
+
+M16.L1 (Union and intersection types) and M16.L2 (Interfaces, type aliases and declaration
+merging) were written in both languages with 20 example steps each and three practice items each.
+M16.L1 cites `SRC-TS-UNIONS` and `SRC-TS-INTERSECTIONS`; M16.L2 cites `SRC-TS-INTERFACES`,
+`SRC-TS-TYPE-ALIASES` and `SRC-TS-DECLARATION-MERGING`. The Everyday Types snapshot is fresh; the
+TypeScript 1.6 and Declaration Merging snapshots are new. The manifest lists 79 sources, and
+`concepts.json` moves `C-UNIONS-INTERSECTIONS` and `C-INTERFACES-ALIASES` to reviewed with their
+practice assessment items while preserving its compact formatting.
+
+A separate agent reviewed both lessons against the source records and snapshots and found no P0
+or P1 issues. Its P2 and P3 findings were fixed before the editorial rows became reviewed:
+1. L1 IC15 evidence named section 1 for lesson 15.2; section 0 connects lessons 10, 11 and 15.2,
+   sections 1 to 3 connect lesson 16.2, and section 3 adds M17. L2 IC15 evidence claimed section 2
+   connected lesson 16.1; section 2.0 now names the unions and intersections of lesson 16.1.
+2. L2 section 0.2 referred to a missing example. It now describes a `PensionCase` parameter and
+   removes the repeated sentences. Section 2.2 now says an interface used by name keeps its
+   original form in error messages, matching the snapshot.
+3. Erasure claims not covered by the cited snapshots were replaced by lab observations in L1
+   section 0.2, L1 section 3.1, L1 note 4, L2 section 0.0, L2 section 3.1 and L2 note 4.
+   L1 section 1.1 no longer makes an unchecked boolean claim, and Spanish practice 3 says the
+   analogy is imperfect, not flexible.
+
+The 20-step lessons were rebuilt cumulatively from the JSON step bytes with M15 into
+`/tmp/m16-lab`. The JSON bytes rebuild `src/structural.ts`, `src/inference.ts`, `src/unions.ts`,
+`src/interfaces.ts`, the combined `src/type-checks.ts` (imports first, then checks) and all four
+test files byte for byte. With TypeScript 7.0.2 and Node.js 24.22.1, `tsc --noEmit` exited 0,
+`tsc` exited 0, `node --test` passed all four files with 25 tests (13 earlier, 6 unions and 6
+interfaces), `test/unions.test.js` passed 6 and `test/interfaces.test.js` passed 6. Without the
+directives, L1 gave TS2339 once and TS2322 twice; L2 gave TS2300 twice, TS2741 twice and TS2717
+once (14 errors cumulative), matching the notes.
+
+A follow-up audit fixed the IC11 evidence strings to match the lab-observation wording, changed
+L2 section 1.0 from copying to including base members, tightened L2 section 0.2, corrected the
+OI-049-PLAN record count, and updated stale M15/M16 status text in `CURRENT-STATE.md`,
+`GRADING.md`, `REQUIREMENTS.md`, `ACCEPTANCE-GATES.md`, `CONTENT-SCHEMA.md` and
+`PROVENANCE.md`.
+
+The checks after the fixes: `npm run validate:provenance` passed with 79 sources, 26 lessons, 105
+references and 0 unused records; `npm run validate:content`, `npm run check:editorial`,
+`npm run check:counts`, `npm run typecheck`, `npm test`, `npm run build` and
+`npm run build:offline` passed. The counts are 79 sources, 10 licences, 105 references, 26 lessons,
+38 editorial rows (38 reviewed), 31 reviewed and 60 planned concepts, 30 modules without content,
+50 document groups and 89 source cards derived from the manifest. Both M16 inventory rows are
+`reviewed` with `reviewerType: "separate-agent"` and three passing review fields. The preview
+browser for M16 and the browser suite were not rerun in this pass; the smoke test source-card
+expectation changed from 84 to 89 without a browser run, and the existing M15 dashboard fallback
+scenario was not changed. No human editor or translator reviewed these lessons, and no Spanish
+certification is claimed.
+
+## Modules 05–07 and 17–43 review (2026-12-20)
+
+All 30 module pairs now have two authored lessons in English and Spanish: 60 new lessons and 86
+total across the 43 modules (module 08 has lesson 8.1 only). Each new lesson has three objectives,
+four sections, three practice items and six tests. M05 to M07 cover JavaScript runtime semantics;
+M17 to M43 cover generics, type-level programming, category theory, requirements, effects,
+architecture and packaging. Every new lesson cites a manifest record with a stored snapshot and
+is a pending `EX-003` and `EX-004` draft. The new sources add 165 records (244 total) from the
+existing publishers and ten licences, for 316 references in lessons. All 60 new concepts are
+reviewed with a practice P3 item (91 reviewed, 0 planned).
+
+Six separate reviewer agents, each owning five module pairs, read the skill and its six references
+and checked the lessons against the manifest, stored snapshots and rebuilt labs. They fixed wording,
+source-claim limits, instructional-contract evidence, Spanish parity, practice accuracy and step
+comments; no reviewer changed code steps. Central review then clarified the M32 and M33
+compile-only-check comments so they name `src/type-checks.ts` explicitly, and corrected M43.L1 so
+`fp-ts` and `effect` are placeholder labels in fictional records and not unsupported claims about
+external libraries.
+
+All 30 module labs were rebuilt cumulatively from the current lesson step bytes on the M15 and M16
+baseline. With TypeScript 7.0.2 and Node.js 24.22.1, every module passes `tsc --noEmit` 0, `tsc` 0,
+6 tests in L1 and 12 cumulative tests in L2. Without the `@ts-expect-error` lines, the per-lesson
+diagnostic deltas match the recorded expectations for every module. The preview browser and the
+browser suite were not rerun in this pass; the smoke test source-card expectation changed from 89
+to 254 without a browser run.
+
+The final checks pass: `npm run validate:provenance` reports 244 sources, 86 lessons, 316
+references and 0 unused sources; `npm run validate:content`, `npm run check:editorial`,
+`npm run check:counts`, `npm run typecheck`, `npm test`, `npm run build` and
+`npm run build:offline` pass. The counts are 244 sources, 10 licences, 138 snapshot files
+(127 source snapshots), 316 references, 86 lessons, 98 editorial rows (98 reviewed), 91 reviewed
+and 0 planned concepts, 0 modules without content, 109 document groups and 254 source cards
+derived from the manifest. All 60 new inventory rows are `reviewed` with
+`reviewerType: "separate-agent"` and three passing review fields. No human editor or translator
+reviewed these lessons, and no Spanish certification is claimed.
+
+## M08.L2 review (2026-12-20)
+
+Lesson 8.2 ("Laws and tests" / "Leyes y pruebas") is the last missing lesson: both languages,
+three objectives, four sections, 19 example steps, three practice items and six references to
+existing source records. C-FUNCTION-COMPOSITION and C-IDENTITY-LAW are reused, so the concept
+registry stays at 91 reviewed and 0 planned concepts. The manifest, snapshots and 254 source
+cards do not change.
+
+A first separate-agent review failed semantic review and found seven material defects: the two
+identity test labels were swapped; P3 wrongly said a test with `2` would fail when
+`assert.equal(NaN, NaN)` passes and only an added expected-value check fails; P2 described both
+diagnostics as from a mismatched string function; IC08 and IC15 named evidence not in the text;
+the category identity-arrow pattern had no direct cited record; and note 5 claimed member records
+where the lesson has sample amounts. The author added the existing record
+SRC-CTFP-KLEISLI-MONAD-M26 (section 20.1 The Kleisli Category) for the associative composition
+and identity-arrow pattern without adding a source record, fixed all text and evidence, and
+clarified the number types, dollars, commutativity wording and IC10. The re-review passed
+semantic, prose and parity review with no material defect.
+
+The lesson lab was rebuilt from its step bytes on the M15+M16 baseline with TypeScript 7.0.2 and
+Node.js 24.22.1: `tsc --noEmit` exited 0, `tsc` exited 0, and
+`node --test test/composition.test.js test/composition-laws.test.js` passed 12 tests (6 lesson
+8.1 checks and 6 law checks). Without the two `@ts-expect-error` lines, the delta over the
+baseline is TS2322 once and TS2345 once. The dev-only lesson harness
+`apps/web/lesson-harness.html` renders the real `LessonBody`: focused Chromium checks passed for
+all 61 new lessons in both languages, the 254-card Sources panel in both languages, and the
+locked M08.L1 and M08.L2 previews. The full 64-test browser suite was not rerun. The row in
+`docs/editorial-inventory.json` is reviewed with `reviewerType: "separate-agent"`. This is agent
+review, not human review or Spanish certification.
+
 ## Open
 
-- The modules outside the authored set have no content and no editorial row: OI-049.
+- Most practice items are outside the verified exercise bank, only M13 and M14 have reviewed assessments, and no human editorial or Spanish review has run: OI-003, OI-026, OI-049.

@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 5,
+  "id": "M06.L2",
+  "moduleId": "M06",
+  "title": {
+    "en": "unknown, any, void and never",
+    "es": "unknown, any, void y never"
+  },
+  "concepts": [
+    "C-SPECIAL-TYPES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension task that needs this concept"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M06; prerequisites.lessons: M06.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 define the concept and its rules; sections.3 states limits"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain every new symbol and syntax token"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain syntax; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS18046 once and TS2322 twice; practice P2 and P3 ask for counterexamples"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states compiler limits, runtime limits and the fictional-data label"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M06.L2.P1 to M06.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 6.1; sections.3 connects lesson 7"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (5 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M06"
+    ],
+    "lessons": [
+      "M06.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "unknown",
+      "strict-null-checks"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-UNKNOWN-M06",
+        "locator": "New unknown top type",
+        "supportedClaim": "TypeScript 3.0 introduces unknown as a top type: anything is assignable to unknown, but unknown is not assignable to more specific types without a type assertion or narrowing, and operations on unknown need an assertion or narrowing first."
+      },
+      {
+        "sourceId": "SRC-TS-ANY-M06",
+        "locator": "any",
+        "supportedClaim": "A value of type any allows any property access, calls and assignments to or from any type, and using any disables all further type checking."
+      },
+      {
+        "sourceId": "SRC-TS-NEVER",
+        "locator": "The never type",
+        "supportedClaim": "The never type represents values that never occur; it is assignable to every type, and no other type is assignable to it."
+      },
+      {
+        "sourceId": "SRC-TS-VOID",
+        "locator": "void",
+        "supportedClaim": "void is the return type of a function that does not return a value; such a function produces undefined at run time, but void and undefined are not the same type."
+      },
+      {
+        "sourceId": "SRC-TS-NULL-UNDEFINED",
+        "locator": "Null- and undefined-aware types",
+        "supportedClaim": "Under strictNullChecks, null and undefined are distinct types with those values; both are assignable to any, and undefined is also assignable to void."
+      }
+    ],
+    "adaptationDescription": "The unknown top type rule is adapted from the TypeScript 3.0 release notes; the any rule is adapted from Everyday Types. The never, void and null/undefined rules are adapted from existing manifest records. specialUnknownValue, specialDescribeUnknown, specialAnyRaw, specialAnyToText, specialAnyLength, specialVoidLog, specialNeverFail, specialNeverCheck, the values and the six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Use `unknown` at a boundary and narrow it before access, and explain how `any` disables type checking.",
+      "es": "Usar `unknown` en una frontera y estrecharlo antes de acceder, y explicar cómo `any` desactiva la comprobación de tipos."
+    },
+    {
+      "en": "Distinguish `void` from `never` and identify what a function with each return type must do.",
+      "es": "Distinguir `void` de `never` e identificar qué debe hacer una función con cada tipo de retorno."
+    },
+    {
+      "en": "State which checks happen at compile time and which runtime behavior remains unchecked.",
+      "es": "Enunciar qué comprobaciones ocurren en tiempo de compilación y qué comportamiento en tiempo de ejecución sigue sin comprobarse."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Incoming data and impossible branches",
+        "es": "Datos entrantes y ramas imposibles"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional benefit desk receives a value from JSON. The value could be a string, a number, an object or `null`; the desk must check its shape before reading a property. A logging helper only writes a message and returns no useful value. A failure helper reports a state that should never occur. TypeScript has four special types for these cases: `unknown`, `any`, `void` and `never`. They sit at the edges of the set model from lesson 6.1.",
+          "es": "Una mesa de prestaciones ficticia recibe un valor de JSON. El valor podría ser una cadena, un número, un objeto o `null`; la mesa debe comprobar su forma antes de leer una propiedad. Un ayudante de registro solo escribe un mensaje y no devuelve un valor útil. Un ayudante de fallo informa un estado que nunca debería ocurrir. TypeScript tiene cuatro tipos especiales para estos casos: `unknown`, `any`, `void` y `never`. Están en los bordes del modelo de conjuntos de la lección 6.1."
+        },
+        {
+          "en": "The example values are synthetic. No real benefit claim is processed, and no rule about who may receive a payment is checked. The lesson shows what the type checker accepts and what still runs in JavaScript after compilation.",
+          "es": "Los valores del ejemplo son sintéticos. No se procesa ninguna solicitud real de prestación ni se comprueba ninguna regla sobre quién puede recibir un pago. La lección muestra qué acepta el comprobador de tipos y qué sigue ejecutándose en JavaScript después de la compilación."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "unknown versus any",
+        "es": "unknown frente a any"
+      },
+      "paragraphs": [
+        {
+          "en": "`unknown` is a top type: every value is assignable to `unknown`. The reverse is restricted. `unknown` is not assignable to a more specific type without a type assertion or narrowing, and no operations are permitted on an `unknown` value before narrowing. `specialDescribeUnknown(value: unknown)` uses `typeof value === 'string'` and `typeof value === 'number'` to narrow the value before it reads or formats it. The final branch handles every other value.",
+          "es": "`unknown` es un tipo superior: todo valor se asigna a `unknown`. Lo inverso está restringido. `unknown` no se asigna a un tipo más específico sin una aserción de tipo o un estrechamiento, y no se permiten operaciones sobre un valor `unknown` antes de estrecharlo. `specialDescribeUnknown(value: unknown)` usa `typeof value === 'string'` y `typeof value === 'number'` para estrechar el valor antes de leerlo o formatearlo. La rama final trata cualquier otro valor."
+        },
+        {
+          "en": "`any` is an escape hatch. When a value has type `any`, TypeScript lets you access any property, call it like a function, and assign it to or from any type; the source says that using `any` disables further type checking. `specialAnyRaw: any = 10` and `specialAnyToText: string = specialAnyRaw` compile, even though the runtime value is a number. `specialAnyLength` reads `.length` from any value without checking it first.",
+          "es": "`any` es una salida de escape. Cuando un valor tiene tipo `any`, TypeScript permite acceder a cualquier propiedad, llamarlo como función y asignarlo a o desde cualquier tipo; la fuente dice que usar `any` desactiva la comprobación de tipos adicional. `specialAnyRaw: any = 10` y `specialAnyToText: string = specialAnyRaw` compilan, aunque el valor en tiempo de ejecución es un número. `specialAnyLength` lee `.length` de cualquier valor sin comprobarlo antes."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "void and never",
+        "es": "void y never"
+      },
+      "paragraphs": [
+        {
+          "en": "`void` is the return type of a function that does not return a useful value. `specialVoidLog(message: string): void` writes no value back and produces `undefined` when called. `void` is a return-type marker, not the same type as `undefined`. Under `strictNullChecks`, `null` and `undefined` are distinct one-value types; both are assignable to `any` and `unknown`, and `undefined` is also assignable to `void`.",
+          "es": "`void` es el tipo de retorno de una función que no devuelve un valor útil. `specialVoidLog(message: string): void` no devuelve ningún valor y produce `undefined` al llamarse. `void` es una marca de tipo de retorno, no el mismo tipo que `undefined`. Con `strictNullChecks`, `null` y `undefined` son tipos distintos de un solo valor; ambos se asignan a `any` y `unknown`, y `undefined` también se asigna a `void`."
+        },
+        {
+          "en": "`never` is the type of values that never occur. `specialNeverFail(message: string): never` always throws, so it never returns a value. `never` is assignable to every type, and no value is assignable to `never` except another `never`. `specialNeverCheck(value: never): string` accepts only a `never` argument in type-checked code. `specialNeverResult: never = specialNeverFail('impossible')` compiles because a throwing call has type `never`; `specialBadNever: never = 'impossible'` fails with TS2322.",
+          "es": "`never` es el tipo de los valores que nunca ocurren. `specialNeverFail(message: string): never` siempre lanza un error, así que nunca devuelve un valor. `never` se asigna a todos los tipos y ningún valor se asigna a `never` salvo otro `never`. `specialNeverCheck(value: never): string` acepta solo un argumento `never` en código comprobado por tipos. `specialNeverResult: never = specialNeverFail('impossible')` compila porque una llamada que lanza tiene tipo `never`; `specialBadNever: never = 'impossible'` falla con TS2322."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Compile time versus run time",
+        "es": "Tiempo de compilación frente a tiempo de ejecución"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks four facts. Reading `.length` on an `unknown` value gives TS18046; assigning `'impossible'` to `never` gives TS2322; assigning `42` to a `void` variable gives TS2322; a `never` call and `specialNeverCheck` type-check. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails when a line stops being an error.",
+          "es": "El bloque de solo compilación comprueba cuatro hechos. Leer `.length` en un valor `unknown` da TS18046; asignar `'impossible'` a `never` da TS2322; asignar `42` a una variable `void` da TS2322; una llamada `never` y `specialNeverCheck` compilan. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla cuando una línea deja de ser un error."
+        },
+        {
+          "en": "These types are erased at run time. The emitted JavaScript contains `specialAnyToText` as the number `10`, and `specialNeverCheck` is an ordinary function that returns a string when called from plain JavaScript. `unknown` does not validate incoming data, `any` hides mistakes, and `never` does not throw by itself; `specialNeverFail` throws because its body calls `throw`. The tests check samples, not every input, and the browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2.",
+          "es": "Estos tipos se borran en tiempo de ejecución. El JavaScript emitido contiene `specialAnyToText` como el número `10`, y `specialNeverCheck` es una función común que devuelve una cadena cuando se llama desde JavaScript sin tipos. `unknown` no valida los datos entrantes, `any` oculta errores y `never` no lanza un error por sí mismo; `specialNeverFail` lanza porque su cuerpo llama a `throw`. Las pruebas comprueban muestras, no cada entrada, y la página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2."
+        },
+        {
+          "en": "The member ids, numbers and messages are fictional and synthetic. The special types are TypeScript compile-time descriptions; they are not pension rules. Lesson 7 studies typed functions as morphisms between sets, using the types introduced here and in lesson 6.1.",
+          "es": "Los identificadores de afiliado, números y mensajes son ficticios y sintéticos. Los tipos especiales son descripciones de tiempo de compilación de TypeScript; no son reglas de pensión. La lección 7 estudia las funciones tipadas como morfismos entre conjuntos, usando los tipos presentados aquí y en la lección 6.1."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 6.1. Add src/special-types.ts, add an import and compile-only checks to src/type-checks.ts, and add test/special-types.test.js. Check the types, compile, then run six earlier tests and six new tests. The member id and messages are fictional.",
+      "es": "Abre pension-lab de la lección 6.1. Agrega src/special-types.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/special-types.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. El identificador de afiliado y los mensajes son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 6.1.",
+          "es": "Entra en el proyecto de la lección 6.1."
+        }
+      },
+      {
+        "text": "export const specialUnknownValue: unknown = 'P-0001';\n\nexport const specialDescribeUnknown = (value: unknown): string => {\n  if (typeof value === 'string') return `text:${value}`;\n  if (typeof value === 'number') return `number:${value}`;\n  return 'other';\n};\n\nexport const specialAnyRaw: any = 10;\n\nexport const specialAnyToText: string = specialAnyRaw;\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 1 of 2 to build src/special-types.ts.",
+          "es": "Agrega la parte 1 de 2 que forman src/special-types.ts."
+        }
+      },
+      {
+        "text": "export const specialAnyLength = (value: any): number => value.length;\n\nexport const specialVoidLog = (message: string): void => {\n  void message;\n};\n\nexport const specialNeverFail = (message: string): never => {\n  throw new Error(message);\n};\n\nexport const specialNeverCheck = (value: never): string =>\n  `${String(value)} is impossible`;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 2 of 2 to build src/special-types.ts.",
+          "es": "Agrega la parte 2 de 2 que forman src/special-types.ts."
+        }
+      },
+      {
+        "text": "import {\n  specialAnyLength,\n  specialAnyRaw,\n  specialAnyToText,\n  specialDescribeUnknown,\n  specialNeverCheck,\n  specialNeverFail,\n  specialUnknownValue,\n  specialVoidLog,\n} from './special-types.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst specialUnknown: unknown = specialUnknownValue;\nconst specialText: string = specialDescribeUnknown(specialUnknown);\nconst specialNumber: unknown = 42;\nconst specialTextNumber: string = specialDescribeUnknown(specialNumber);\nconst specialAnyInput: any = 'P-0001';\nconst specialLength: number = specialAnyLength(specialAnyInput);\nconst specialAnyResult: string = specialAnyRaw;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds compile-only checks part 1 of 4 to src/type-checks.ts.",
+          "es": "Agrega la parte 1 de 4 de comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const specialAnyText: string = specialAnyToText;\nconst specialVoidResult: void = specialVoidLog('paid');\nconst specialNeverResult: never = specialNeverFail('impossible');\nconst specialNeverText: string = specialNeverCheck(specialNeverResult);\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds compile-only checks part 2 of 4 to src/type-checks.ts.",
+          "es": "Agrega la parte 2 de 4 de comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "// @ts-expect-error unknown needs narrowing before reading a property.\nconst specialUnknownLength: number = specialUnknown.length;\n// @ts-expect-error never accepts no value.\nconst specialBadNever: never = 'impossible';\n// @ts-expect-error a declared void value cannot be a number.\nconst specialBadVoid: void = 42;\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds compile-only checks part 3 of 4 to src/type-checks.ts.",
+          "es": "Agrega la parte 3 de 4 de comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "export const specialTypeChecks = [specialUnknown, specialText, specialNumber, specialTextNumber,\n  specialAnyInput, specialLength, specialAnyResult, specialAnyText, specialVoidResult,\n  specialNeverResult, specialNeverText, specialUnknownLength, specialBadNever, specialBadVoid];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds compile-only checks part 4 of 4 to src/type-checks.ts.",
+          "es": "Agrega la parte 4 de 4 de comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  specialAnyLength,\n  specialAnyToText,\n  specialDescribeUnknown,\n  specialNeverCheck,\n  specialNeverFail,\n  specialUnknownValue,\n  specialVoidLog,\n} from '../dist/special-types.js';\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 1 of 5 to test/special-types.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 1 de 5 a test/special-types.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('unknown values are narrowed by typeof', () => {\n  assert.equal(specialDescribeUnknown('P-0001'), 'text:P-0001');\n  assert.equal(specialDescribeUnknown(42), 'number:42');\n  assert.equal(specialDescribeUnknown(null), 'other');\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 2 of 5 to test/special-types.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 2 de 5 a test/special-types.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('any allows property access without a check', () => {\n  assert.equal(specialAnyLength('abcd'), 4);\n  assert.equal(specialAnyLength([1, 2, 3]), 3);\n  assert.equal(specialAnyLength(10), undefined);\n});\n\ntest('a void function returns undefined at run time', () => {\n  assert.equal(specialVoidLog('paid'), undefined);\n  assert.equal(typeof specialVoidLog('paid'), 'undefined');\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 3 of 5 to test/special-types.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 3 de 5 a test/special-types.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('a never-returning function throws when called', () => {\n  assert.throws(() => specialNeverFail('impossible'), /impossible/);\n});\n\ntest('any bypasses a string annotation at run time', () => {\n  assert.equal(specialAnyToText, 10);\n  assert.equal(typeof specialAnyToText, 'number');\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 4 of 5 to test/special-types.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 4 de 5 a test/special-types.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('a never parameter is not checked at run time', () => {\n  assert.equal(specialUnknownValue, 'P-0001');\n  assert.equal(specialNeverCheck('called'), 'called is impossible');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Adds part 5 of 5 to test/special-types.test.js. The tests import the emitted file.",
+          "es": "Agrega la parte 5 de 5 a test/special-types.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks all TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba todos los archivos TypeScript y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes the emitted JavaScript files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe los archivos JavaScript emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/type-sets.test.js test/special-types.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: 6 earlier and 6 new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: 6 anteriores y 6 nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The 2 code steps at the start make src/special-types.ts. The import step and the 4 check steps extend src/type-checks.ts. The JavaScript steps build test/special-types.test.js with six tests; the first includes the imports. The special names avoid a clash with earlier lessons.",
+        "es": "Los 2 pasos de código del inicio forman src/special-types.ts. El paso de importación y los 4 pasos de comprobación amplían src/type-checks.ts. Los pasos de JavaScript construyen test/special-types.test.js con seis pruebas; el primero incluye las importaciones. Los nombres special evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS18046 for reading length on unknown, TS2322 for assigning a string to never, and TS2322 for assigning a number to void. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS18046 por leer length en unknown, TS2322 por asignar una cadena a never y TS2322 por asignar un número a void. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/special-types.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input; the emitted JavaScript still carries runtime values and functions.",
+        "es": "La prueba importa dist/special-types.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada; el JavaScript emitido sigue conteniendo valores y funciones en tiempo de ejecución."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member id and messages are fictional. The emitted JavaScript contains runtime values and functions only; the tests check runtime behavior, not type-level guarantees.",
+        "es": "El identificador de afiliado y los mensajes son ficticios. El JavaScript emitido contiene solo valores y funciones en tiempo de ejecución; las pruebas comprueban el comportamiento en tiempo de ejecución, no garantías de tipo."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M06.L2.P1",
+      "question": {
+        "en": "Why can you assign `'P-0001'` to `unknown` but not read `.length` on it? What must you do first?",
+        "es": "¿Por qué puedes asignar `'P-0001'` a `unknown` pero no leer `.length` en él? ¿Qué debes hacer primero?"
+      },
+      "answer": {
+        "en": "`unknown` is a top type, so every value is assignable to it. No operations are permitted on an `unknown` value until it is narrowed or asserted; check `typeof value === 'string'` first, then read `.length` in that branch.",
+        "es": "`unknown` es un tipo superior, así que todo valor se asigna a él. No se permiten operaciones sobre un valor `unknown` hasta estrecharlo o aplicar una aserción de tipo; comprueba primero `typeof value === 'string'` y luego lee `.length` en esa rama."
+      }
+    },
+    {
+      "id": "M06.L2.P2",
+      "question": {
+        "en": "Give one assignment that compiles because the value is `any`, and explain what can go wrong at run time.",
+        "es": "Da una asignación que compila porque el valor es `any` y explica qué puede fallar en tiempo de ejecución."
+      },
+      "answer": {
+        "en": "`const text: string = anyValue` compiles when `anyValue` has type `any`, even if its runtime value is `10`. The annotation says string, but the runtime value is still a number, so calling `text.toUpperCase()` later throws `TypeError`. Using `any` disabled the check that would have caught the mismatch.",
+        "es": "`const text: string = anyValue` compila cuando `anyValue` tiene tipo `any`, aunque su valor en tiempo de ejecución sea `10`. La anotación dice string, pero el valor en tiempo de ejecución sigue siendo un número, así que llamar después a `text.toUpperCase()` lanza `TypeError`. Usar `any` desactivó la comprobación que habría detectado la discordancia."
+      }
+    },
+    {
+      "id": "M06.L2.P3",
+      "question": {
+        "en": "Which return type fits a function that always throws, which fits a function that logs and returns nothing, and what check does an `unknown` input still need at run time?",
+        "es": "¿Qué tipo de retorno corresponde a una función que siempre lanza un error, cuál a una función que registra un mensaje y no devuelve nada, y qué comprobación sigue necesitando una entrada `unknown` en tiempo de ejecución?"
+      },
+      "answer": {
+        "en": "A function that always throws can return `never`; a function that logs and returns no useful value returns `void`. An `unknown` value must still be narrowed with a runtime check such as `typeof` before the code reads it; the type annotation alone does not validate the input.",
+        "es": "Una función que siempre lanza un error puede devolver `never`; una función que registra un mensaje y no devuelve un valor útil devuelve `void`. Un valor `unknown` todavía debe estrecharse con una comprobación en tiempo de ejecución como `typeof` antes de que el código lo lea; la anotación de tipo por sí sola no valida la entrada."
+      }
+    }
+  ]
+}

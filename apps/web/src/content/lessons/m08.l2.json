@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 5,
+  "id": "M08.L2",
+  "moduleId": "M08",
+  "title": {
+    "en": "Laws and tests",
+    "es": "Leyes y pruebas"
+  },
+  "concepts": [
+    "C-FUNCTION-COMPOSITION",
+    "C-IDENTITY-LAW"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension pipeline and the risk from regrouping or inserting identity"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M08; prerequisites.lessons: M08.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 states composition, associativity and the two identity laws; sections.0 gives the category summary"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain object, morphism, NumberFunction, composeNumber, identityNumber, sample and assertion"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the function type alias, composeNumber, identityNumber, node:test, assert.equal and node --test; example.notes[1] and the step comments explain the // @ts-expect-error directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.1"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 and TS2345; sections.1 gives the non-commutativity counterexample; practice P2 asks for a counterexample and P3 asks about sample coverage and limits"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that types do not enforce purity or laws, tests check finite samples, and NaN or side effects stay outside the model"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M08.L2.P1 to M08.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit 0, tsc 0 and 12 passing tests (6 new law checks plus 6 lesson 8.1 checks)"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 8.1; sections.2 uses node:test from M04; sections.3 connects M09, M17 and M41"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (6 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M08"
+    ],
+    "lessons": [
+      "M08.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-FUNCTION-COMPOSITION",
+        "locator": "Properties",
+        "supportedClaim": "The composition of functions is always associative: if f, g and h are composable, then f ∘ (g ∘ h) = (f ∘ g) ∘ h; composition is meaningful when the codomain of one function matches the domain of the next."
+      },
+      {
+        "sourceId": "SRC-TS-FUNCTION-TYPES",
+        "locator": "Function Type Expressions",
+        "supportedClaim": "A function type expression describes a function by its parameter types and return type; it can be named by a type alias, and a function can take a function value as a parameter."
+      },
+      {
+        "sourceId": "SRC-CTFP-KLEISLI-MONAD-M26",
+        "locator": "20.1 The Kleisli Category",
+        "supportedClaim": "Section 20.1 states that a composition which is associative and has an identity arrow for every object is the categorical structure used to define a monad; this lesson applies that pattern to number functions."
+      },
+      {
+        "sourceId": "SRC-CTFP-PURE-FUNCTIONS-M07",
+        "locator": "2.5 Pure and Dirty Functions",
+        "supportedClaim": "A mathematical function maps values to values; purity requires the same output for the same input and no side effects."
+      },
+      {
+        "sourceId": "SRC-NODE-TEST",
+        "locator": "Running tests from the command line",
+        "supportedClaim": "The Node.js test runner is invoked with the --test flag or node --test, runs matching test files and reports each test result."
+      },
+      {
+        "sourceId": "SRC-NODE-ASSERT",
+        "locator": "assert.equal(actual, expected[, message])",
+        "supportedClaim": "In strict assertion mode, assert.equal is an alias of assert.strictEqual; the lesson imports node:assert/strict for its equality checks."
+      }
+    ],
+    "adaptationDescription": "The associativity law and composability condition come from the Properties section of the Wikipedia article Function composition. The categorical pattern of an associative composition with an identity arrow for every object comes from section 20.1 of Category Theory for Programmers; the lesson applies it to number functions and lesson 8.1's identity function. The mathematical function, purity and declared type distinction adapts section 2.5 of Category Theory for Programmers. Function types and type aliases adapt Function Type Expressions from More on Functions. The node --test run and assert.equal alias adapt the Node.js Test runner and Assert pages. NumberFunction, composeNumber, identityNumber, doubleNumber, addFive, addTen, monthlyToAnnual, annualToLiability, monthlyToLiability, doubleThenAddTen, the sample inputs and twelve tests are original and fictional. Tests check finite samples, not every input; TypeScript checks types, not purity or laws.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "State the associativity and identity laws for function composition and read composition from right to left.",
+      "es": "Enunciar las leyes de asociatividad e identidad de la composición de funciones y leer la composición de derecha a izquierda."
+    },
+    {
+      "en": "Write tests that check the laws on finite samples and show that composition is not commutative.",
+      "es": "Escribir pruebas que comprueben las leyes en muestras finitas y mostrar que la composición no es conmutativa."
+    },
+    {
+      "en": "Explain what the compiler and six law tests prove, and what they do not prove for a fictional pension calculation.",
+      "es": "Explicar qué prueban el compilador y seis pruebas de leyes, y qué no prueban para un cálculo ficticio de pensión."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Why a small change needs law tests",
+        "es": "Por qué un cambio pequeño necesita pruebas de leyes"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension calculation turns a monthly benefit into an annual benefit, then into a liability. Lesson 8.1 built this calculation from small functions and identity. A later change may regroup the calls or insert an identity step. If the law holds, the result stays the same. If a change breaks the law, a test should catch it before a learner or a payroll report sees the wrong amount.",
+          "es": "Un cálculo ficticio de pensión convierte una prestación mensual en una prestación anual y luego en un pasivo. La lección 8.1 construyó este cálculo con funciones pequeñas e identidad. Un cambio posterior puede reagrupar las llamadas o insertar un paso de identidad. Si la ley se cumple, el resultado no cambia. Si un cambio rompe la ley, una prueba debería detectarlo antes de que un estudiante o un informe de nómina vea el importe incorrecto."
+        },
+        {
+          "en": "In the mathematical model, a category has objects and morphisms, with an associative composition and an identity morphism for every object. For functions, the objects are types and each function `f: A → B` is a morphism. Morphisms compose when the target of one matches the source of the next. Lesson 8.1 introduced function composition and identity; this lesson states the general pattern and turns the laws into executable checks.",
+          "es": "En el modelo matemático, una categoría tiene objetos y morfismos, con una composición asociativa y un morfismo identidad para cada objeto. Para las funciones, los objetos son tipos y cada función `f: A → B` es un morfismo. Los morfismos se componen cuando el destino de uno coincide con el origen del siguiente. La lección 8.1 introdujo la composición de funciones y la identidad; esta lección enuncia el patrón general y convierte las leyes en comprobaciones ejecutables."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The laws, precisely",
+        "es": "Las leyes, con precisión"
+      },
+      "paragraphs": [
+        {
+          "en": "`type NumberFunction = (value: number) => number;` names a function type that takes one number and returns one number. `composeNumber(after, before)` returns `(value) => after(before(value))`. In the circle notation, `composeNumber(after, before)` is `after ∘ before`. The function on the right runs first. The choice of `number` keeps this lesson in one type; M17 later adds type parameters so one composition function can work for many types.",
+          "es": "`type NumberFunction = (value: number) => number;` nombra un tipo de función que recibe un número y devuelve un número. `composeNumber(after, before)` devuelve `(value) => after(before(value))`. En la notación de círculo, `composeNumber(after, before)` es `after ∘ before`. La función de la derecha se ejecuta primero. La elección de `number` mantiene esta lección en un solo tipo; M17 añade después parámetros de tipo para que una función de composición sirva para muchos tipos."
+        },
+        {
+          "en": "Associativity says that for three composable functions `p: A → B`, `q: B → C` and `r: C → D`, `r ∘ (q ∘ p) = (r ∘ q) ∘ p`. The identity function `identityNumber(value) = value` is neutral on both sides: for `f: A → B`, `f ∘ id_A = f` and `id_B ∘ f = f`. In this lesson, `A`, `B`, `C` and `D` are all `number`, so `id_A` and `id_B` are both `identityNumber`. These are equations between functions: they hold when both sides give the same output for every input in the domain.",
+          "es": "La asociatividad dice que para tres funciones componibles `p: A → B`, `q: B → C` y `r: C → D`, `r ∘ (q ∘ p) = (r ∘ q) ∘ p`. La función identidad `identityNumber(value) = value` es neutra por ambos lados: para `f: A → B`, `f ∘ id_A = f` e `id_B ∘ f = f`. En esta lección, `A`, `B`, `C` y `D` son `number`, así que `id_A` y `id_B` son `identityNumber`. Son ecuaciones entre funciones: se cumplen cuando ambos lados dan la misma salida para toda entrada del dominio."
+        },
+        {
+          "en": "Composition is not commutative in general. `composeNumber(addTen, doubleNumber)(5)` is `addTen(10) = 20`, but `composeNumber(doubleNumber, addTen)(5)` is `doubleNumber(15) = 30`. The order is part of the meaning. Changing the order is a different function, even when both functions have the same type.",
+          "es": "La composición no es conmutativa en general. `composeNumber(addTen, doubleNumber)(5)` es `addTen(10) = 20`, pero `composeNumber(doubleNumber, addTen)(5)` es `doubleNumber(15) = 30`. El orden forma parte del significado. Cambiar el orden da una función distinta, aunque ambas funciones tengan el mismo tipo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Checking the laws with node:test",
+        "es": "Comprobar las leyes con node:test"
+      },
+      "paragraphs": [
+        {
+          "en": "A law test runs both sides on representative inputs and compares the results with `assert.equal` from `node:assert/strict`. In strict assertion mode, `assert.equal` is an alias of `assert.strictEqual`, so the numbers are compared without type coercion. The test loops over a short list such as `[0, 1, 3, 10]`. Each loop case is evidence for that input. One of the six tests also checks a counterexample to commutativity: at `5`, the two orders return `20` and `30`.",
+          "es": "Una prueba de ley ejecuta ambos lados con entradas representativas y compara los resultados con `assert.equal` de `node:assert/strict`. En modo de aserción estricta, `assert.equal` es un alias de `assert.strictEqual`, así que los números se comparan sin coerción de tipos. La prueba recorre una lista corta como `[0, 1, 3, 10]`. Cada caso del bucle es evidencia para esa entrada. Una de las seis pruebas también comprueba un contraejemplo de conmutatividad: en `5`, los dos órdenes devuelven `20` y `30`."
+        },
+        {
+          "en": "The pension steps are `monthlyToAnnual(monthly) = monthly * 12` and `annualToLiability(annual) = annual * 8`. The values 12 and 8 are fictional teaching values, not pension law. A monthly benefit of 100 dollars gives 1,200 dollars per year and a liability of 9,600 dollars. The test checks a small list of inputs and compares grouped calls. `node --test`, the Node.js test runner from M04, runs the named test files and reports a pass or fail for each test. The command in this lesson runs twelve tests: six for lesson 8.1 and six for the law checks.",
+          "es": "Los pasos de pensión son `monthlyToAnnual(monthly) = monthly * 12` y `annualToLiability(annual) = annual * 8`. Los valores 12 y 8 son valores ficticios de enseñanza, no derecho de pensiones. Una prestación mensual de 100 dólares da 1.200 dólares al año y un pasivo de 9.600 dólares. La prueba comprueba una lista pequeña de entradas y compara llamadas agrupadas. `node --test`, el ejecutor de pruebas de Node.js de la lección M04, ejecuta los archivos de prueba nombrados e informa si cada prueba se aprueba o falla. El comando de esta lección ejecuta doce pruebas: seis de la lección 8.1 y seis de las comprobaciones de leyes."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the tests prove, and what they do not",
+        "es": "Qué prueban las pruebas y qué no prueban"
+      },
+      "paragraphs": [
+        {
+          "en": "The six law tests show that the listed implementations agree on the listed samples. They do not prove the laws for every number. `number` includes `NaN`, `Infinity` and `-0`; a function can also read mutable state, throw or fail to terminate. A mathematical function maps each input to exactly one output, but a TypeScript function type does not enforce purity or termination. The compiler checks the declared function types and reports TS2322 for a string function assigned to `NumberFunction` and TS2345 for a string passed to `composeNumber`.",
+          "es": "Las seis pruebas de leyes muestran que las implementaciones indicadas coinciden en las muestras indicadas. No demuestran las leyes para todo número. `number` incluye `NaN`, `Infinity` y `-0`; una función también puede leer estado mutable, lanzar un error o no terminar. Una función matemática asigna exactamente una salida a cada entrada, pero un tipo de función de TypeScript no impone pureza ni terminación. El compilador comprueba los tipos de función declarados e informa TS2322 para una función de texto asignada a `NumberFunction` y TS2345 para un texto pasado a `composeNumber`."
+        },
+        {
+          "en": "A type check cannot prove that `monthlyToAnnual` matches a real plan rule, and a sample test cannot prove it for every member. State the domain and the fictional constants. When a law must hold for a large input space, later lessons add generic types in M17 and property-based tests in M41. M09 uses Boolean rules next. Keep the two kinds of evidence apart: the type checker checks types; tests check outputs on the samples they run.",
+          "es": "Una comprobación de tipos no puede demostrar que `monthlyToAnnual` coincida con una regla real de un plan, y una prueba de muestra no puede demostrarlo para cada afiliado. Declara el dominio y las constantes ficticias. Cuando una ley debe cumplirse en un espacio grande de entradas, las lecciones posteriores añaden tipos genéricos en M17 y pruebas basadas en propiedades en M41. M09 usa después reglas booleanas. Mantén separados los dos tipos de evidencia: el comprobador de tipos comprueba tipos; las pruebas comprueban salidas en las muestras que ejecutan."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 7.2. Add src/composition-laws.ts, add compile-only checks to src/type-checks.ts, and add test/composition.test.js and test/composition-laws.test.js. Check the types, compile, then run 12 tests: six for the lesson 8.1 examples and six for the law checks. The pension constants are fictional.",
+      "es": "Abre pension-lab de la lección 7.2. Agrega src/composition-laws.ts, añade comprobaciones de solo compilación a src/type-checks.ts y agrega test/composition.test.js y test/composition-laws.test.js. Comprueba los tipos, compila y ejecuta 12 pruebas: seis para los ejemplos de la lección 8.1 y seis para las comprobaciones de leyes. Las constantes de pensión son ficticias."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 7.2.",
+          "es": "Entra en el proyecto de la lección 7.2."
+        }
+      },
+      {
+        "text": "export type NumberFunction = (value: number) => number;\n\nexport const identityNumber: NumberFunction = (value) => value;\n\nexport const doubleNumber: NumberFunction = (value) => value * 2;\n\nexport const addFive: NumberFunction = (value) => value + 5;\n\nexport const addTen: NumberFunction = (value) => value + 10;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/composition-laws.ts. It defines NumberFunction, identityNumber, doubleNumber, addFive and addTen.",
+          "es": "Guarda esto como el inicio de src/composition-laws.ts. Define NumberFunction, identityNumber, doubleNumber, addFive y addTen."
+        }
+      },
+      {
+        "text": "\nexport const composeNumber = (\n  after: NumberFunction,\n  before: NumberFunction,\n): NumberFunction => (value) => after(before(value));\n\nexport const monthlyToAnnual = (monthly: number): number => monthly * 12;\n\nexport const annualToLiability = (annual: number): number => annual * 8;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append composeNumber and the fictional pension conversions to src/composition-laws.ts. composeNumber runs before first, then after.",
+          "es": "Agrega composeNumber y las conversiones ficticias de pensión a src/composition-laws.ts. composeNumber ejecuta before primero y luego after."
+        }
+      },
+      {
+        "text": "\nexport const monthlyToLiability: NumberFunction = composeNumber(\n  annualToLiability,\n  monthlyToAnnual,\n);\n\nexport const doubleThenAddTen: NumberFunction = composeNumber(\n  addTen,\n  doubleNumber,\n);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append monthlyToLiability and doubleThenAddTen to src/composition-laws.ts. The 12 and 8 factors are fictional teaching values.",
+          "es": "Agrega monthlyToLiability y doubleThenAddTen a src/composition-laws.ts. Los factores 12 y 8 son valores ficticios de enseñanza."
+        }
+      },
+      {
+        "text": "import {\n  addFive,\n  addTen,\n  annualToLiability,\n  composeNumber,\n  doubleNumber,\n  identityNumber,\n  monthlyToAnnual,\n  monthlyToLiability,\n  type NumberFunction,\n} from './composition-laws.js';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, above the existing imports. This compile-only check file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, antes de las importaciones existentes. Este archivo de comprobación de solo compilación se comprueba pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst lawIdentityCheck: NumberFunction = identityNumber;\nconst lawComposeCheck: NumberFunction = composeNumber(addTen, doubleNumber);\nconst lawPensionCheck: number = monthlyToLiability(100);\n\nconst lawLeftCheck: number = composeNumber(\n  addTen,\n  composeNumber(doubleNumber, addFive),\n)(5);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid assignments and the left grouping to src/type-checks.ts. The compiler checks the function types.",
+          "es": "Agrega asignaciones válidas y la agrupación izquierda a src/type-checks.ts. El compilador comprueba los tipos de función."
+        }
+      },
+      {
+        "text": "\nconst lawRightCheck: number = composeNumber(\n  composeNumber(addTen, doubleNumber),\n  addFive,\n)(5);\nconst lawAnnualCheck: number = annualToLiability(monthlyToAnnual(100));\n\nexport const compositionLawChecks = [\n  lawIdentityCheck,\n  lawComposeCheck,\n  lawPensionCheck,\n  lawLeftCheck,\n  lawRightCheck,\n  lawAnnualCheck,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the right grouping, the annual check and the export to src/type-checks.ts. The compiler checks both groupings.",
+          "es": "Agrega la agrupación derecha, la comprobación anual y la exportación a src/type-checks.ts. El compilador comprueba ambas agrupaciones."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error a string function does not match NumberFunction.\nconst lawWrongIdentity: NumberFunction = (value: string): string => value;\n// @ts-expect-error composeNumber needs a NumberFunction, not a string.\nconst lawWrongCompose = composeNumber(doubleNumber, 'double');\nexport const compositionLawErrorChecks = [lawWrongIdentity, lawWrongCompose];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors to src/type-checks.ts: a string function assigned to NumberFunction and a string passed to composeNumber.",
+          "es": "Agrega dos errores esperados a src/type-checks.ts: una función de texto asignada a NumberFunction y un texto pasado a composeNumber."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  addTen,\n  doubleNumber,\n  doubleThenAddTen,\n  identityNumber,\n} from '../dist/composition-laws.js';\n\ntest('doubleNumber doubles samples', () => {\n  assert.equal(doubleNumber(5), 10);\n  assert.equal(doubleNumber(7), 14);\n});\n\ntest('addTen adds ten to samples', () => {\n  assert.equal(addTen(10), 20);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/composition.test.js. The six tests cover the lesson 8.1 examples.",
+          "es": "Guarda esto como el inicio de test/composition.test.js. Las seis pruebas cubren los ejemplos de la lección 8.1."
+        }
+      },
+      {
+        "text": "  assert.equal(addTen(0), 10);\n});\n\ntest('doubleThenAddTen runs double first then addTen', () => {\n  assert.equal(doubleThenAddTen(5), 20);\n  assert.equal(addTen(doubleNumber(5)), 20);\n});\n\ntest('doubleThenAddTen handles more samples', () => {\n  for (const value of [0, 4, 10]) {\n    assert.equal(doubleThenAddTen(value), 2 * value + 10);\n  }\n});\n\ntest('identityNumber returns its input', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of test/composition.test.js.",
+          "es": "Agrega la siguiente parte de test/composition.test.js."
+        }
+      },
+      {
+        "text": "  for (const value of [0, 5, -2]) {\n    assert.equal(identityNumber(value), value);\n  }\n});\n\ntest('doubleThenAddTen matches the lesson 8.1 values', () => {\n  assert.equal(doubleThenAddTen(0), 10);\n  assert.equal(doubleThenAddTen(10), 30);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of test/composition.test.js.",
+          "es": "Agrega la siguiente parte de test/composition.test.js."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  addFive,\n  addTen,\n  annualToLiability,\n  composeNumber,\n  doubleNumber,\n  doubleThenAddTen,\n  identityNumber,\n  monthlyToAnnual,\n  monthlyToLiability,\n} from '../dist/composition-laws.js';\n\ntest('identityNumber is neutral on the right', () => {\n  for (const value of [0, 5, 100]) {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/composition-laws.test.js. The six tests cover the identity and associativity laws on finite samples.",
+          "es": "Guarda esto como el inicio de test/composition-laws.test.js. Las seis pruebas cubren las leyes de identidad y asociatividad en muestras finitas."
+        }
+      },
+      {
+        "text": "    assert.equal(composeNumber(doubleThenAddTen, identityNumber)(value), doubleThenAddTen(value));\n  }\n});\n\ntest('identityNumber is neutral on the left', () => {\n  for (const value of [0, 5, 100]) {\n    assert.equal(composeNumber(identityNumber, doubleThenAddTen)(value), doubleThenAddTen(value));\n  }\n});\n\ntest('composition is associative for three number functions', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of test/composition-laws.test.js.",
+          "es": "Agrega la siguiente parte de test/composition-laws.test.js."
+        }
+      },
+      {
+        "text": "  for (const value of [0, 1, 3, 10]) {\n    const left = composeNumber(addTen, composeNumber(doubleNumber, addFive))(value);\n    const right = composeNumber(composeNumber(addTen, doubleNumber), addFive)(value);\n    assert.equal(left, right);\n  }\n});\n\ntest('associativity holds for the fictional pension steps', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of test/composition-laws.test.js.",
+          "es": "Agrega la siguiente parte de test/composition-laws.test.js."
+        }
+      },
+      {
+        "text": "  const left = composeNumber(addTen, composeNumber(annualToLiability, monthlyToAnnual))(100);\n  const right = composeNumber(composeNumber(addTen, annualToLiability), monthlyToAnnual)(100);\n  assert.equal(left, 9610);\n  assert.equal(right, 9610);\n});\n\ntest('composition order changes the result', () => {\n  assert.equal(composeNumber(addTen, doubleNumber)(5), 20);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of test/composition-laws.test.js.",
+          "es": "Agrega la siguiente parte de test/composition-laws.test.js."
+        }
+      },
+      {
+        "text": "  assert.equal(composeNumber(doubleNumber, addTen)(5), 30);\n});\n\ntest('identity preserves the fictional pension calculation', () => {\n  for (const value of [0, 100, 250]) {\n    assert.equal(monthlyToLiability(value), value * 12 * 8);\n    assert.equal(composeNumber(monthlyToLiability, identityNumber)(value), monthlyToLiability(value));\n  }\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of test/composition-laws.test.js.",
+          "es": "Agrega la siguiente parte de test/composition-laws.test.js."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los archivos TypeScript del proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/composition-laws.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/composition-laws.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/composition.test.js test/composition-laws.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six for the lesson 8.1 examples and six for the law checks. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis para los ejemplos de la lección 8.1 y seis para las comprobaciones de leyes. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The source steps make src/composition-laws.ts. The import and three check steps extend src/type-checks.ts. The test steps make test/composition.test.js and test/composition-laws.test.js. Append code steps in order.",
+        "es": "Los pasos de código fuente forman src/composition-laws.ts. El paso de importación y los tres pasos de comprobación amplían src/type-checks.ts. Los pasos de prueba forman test/composition.test.js y test/composition-laws.test.js. Agrega los pasos de código en orden."
+      },
+      {
+        "en": "The // @ts-expect-error directives mark expected compile failures: TS2322 for the string function assigned to NumberFunction and TS2345 for the string argument to composeNumber. tsc fails if one of these errors disappears.",
+        "es": "Las directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por la función de texto asignada a NumberFunction y TS2345 por el argumento de texto para composeNumber. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The tests import dist/composition-laws.js. Run npx tsc after each source change, or the tests check an old build. The tests check finite samples and the counterexample; they do not prove the laws for every input.",
+        "es": "Las pruebas importan dist/composition-laws.js. Ejecuta npx tsc después de cada cambio en el código, o las pruebas comprueban una compilación antigua. Las pruebas comprueban muestras finitas y el contraejemplo; no demuestran las leyes para toda entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed. Without the directives, the two marked lines give TS2322 once and TS2345 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron. Sin las directivas, las dos líneas marcadas dan TS2322 una vez y TS2345 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The 12 and 8 pension factors and all sample amounts are fictional. Lesson 8.1 has no lab steps, so this lesson adds its six example checks together with the six law checks. The test files check samples, not every input or a legal rule.",
+        "es": "Los factores de pensión 12 y 8 y todos los importes de muestra son ficticios. La lección 8.1 no tiene pasos de laboratorio, así que esta lección añade sus seis comprobaciones de ejemplo junto con las seis comprobaciones de leyes. Los archivos de prueba comprueban muestras, no toda entrada ni una regla legal."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M08.L2.P1",
+      "question": {
+        "en": "State the associativity and identity laws for `NumberFunction`. Use `doubleThenAddTen`, `identityNumber` and `composeNumber` to show both identity sides at `5`.",
+        "es": "Enuncia las leyes de asociatividad e identidad para `NumberFunction`. Usa `doubleThenAddTen`, `identityNumber` y `composeNumber` para mostrar ambos lados de la identidad en `5`."
+      },
+      "answer": {
+        "en": "Associativity: for three number functions p, q and r, `composeNumber(r, composeNumber(q, p))` equals `composeNumber(composeNumber(r, q), p)`. Identity: `composeNumber(f, identityNumber)` equals f, and `composeNumber(identityNumber, f)` equals f. For `doubleThenAddTen(5) = 20`, both `composeNumber(doubleThenAddTen, identityNumber)(5)` and `composeNumber(identityNumber, doubleThenAddTen)(5)` give `20`.",
+        "es": "Asociatividad: para tres funciones numéricas p, q y r, `composeNumber(r, composeNumber(q, p))` es igual a `composeNumber(composeNumber(r, q), p)`. Identidad: `composeNumber(f, identityNumber)` es igual a f, y `composeNumber(identityNumber, f)` es igual a f. Para `doubleThenAddTen(5) = 20`, tanto `composeNumber(doubleThenAddTen, identityNumber)(5)` como `composeNumber(identityNumber, doubleThenAddTen)(5)` dan `20`."
+      }
+    },
+    {
+      "id": "M08.L2.P2",
+      "question": {
+        "en": "A colleague writes that `composeNumber(addTen, doubleNumber)` equals `composeNumber(doubleNumber, addTen)`. Give a counterexample at `5` and name the compiler diagnostics for a string function assigned to `NumberFunction` and for a string passed to `composeNumber`.",
+        "es": "Un colega escribe que `composeNumber(addTen, doubleNumber)` es igual a `composeNumber(doubleNumber, addTen)`. Da un contraejemplo en `5` y nombra los diagnósticos del compilador para una función de texto asignada a `NumberFunction` y para un texto pasado a `composeNumber`."
+      },
+      "answer": {
+        "en": "At `5`, the left side is `addTen(doubleNumber(5)) = addTen(10) = 20`, and the right side is `doubleNumber(addTen(5)) = doubleNumber(15) = 30`. The results differ, so composition is not commutative. A string function assigned to `NumberFunction` gives TS2322, and a string passed as an argument to `composeNumber` gives TS2345.",
+        "es": "En `5`, el lado izquierdo es `addTen(doubleNumber(5)) = addTen(10) = 20`, y el lado derecho es `doubleNumber(addTen(5)) = doubleNumber(15) = 30`. Los resultados difieren, así que la composición no es conmutativa. Una función de texto asignada a `NumberFunction` da TS2322, y un texto pasado como argumento a `composeNumber` da TS2345."
+      }
+    },
+    {
+      "id": "M08.L2.P3",
+      "question": {
+        "en": "A team checks the laws on samples `0`, `1` and `3`. A later change makes `doubleNumber(2)` return `NaN`. Do the six law tests prove the laws for every number? What does `2` show, and which later lesson adds generic function types?",
+        "es": "Un equipo comprueba las leyes con las muestras `0`, `1` y `3`. Un cambio posterior hace que `doubleNumber(2)` devuelva `NaN`. ¿Las seis pruebas de leyes demuestran las leyes para todo número? ¿Qué muestra `2` y qué lección posterior añade tipos de función genéricos?"
+      },
+      "answer": {
+        "en": "No. The tests check only the samples they run. The new input `2` is outside the sample lists in the six tests, so the existing tests still pass. Both sides of a law test would return `NaN`, and `assert.equal(NaN, NaN)` passes in strict assertion mode. An added expected-value test such as `doubleThenAddTen(2) === 14` would fail because the result is `NaN`. This shows that finite samples do not prove a law for every input. `NumberFunction` still accepts the implementation because the declared type does not enforce purity or exclude `NaN`. M17 adds generic function types; M41 adds property-based testing.",
+        "es": "No. Las pruebas comprueban solo las muestras que ejecutan. La nueva entrada `2` está fuera de las listas de muestras de las seis pruebas, así que las pruebas existentes siguen pasando. Ambos lados de una prueba de ley devolverían `NaN`, y `assert.equal(NaN, NaN)` pasa en modo de aserción estricta. Una prueba añadida de valor esperado como `doubleThenAddTen(2) === 14` fallaría porque el resultado es `NaN`. Esto muestra que muestras finitas no demuestran una ley para toda entrada. `NumberFunction` sigue aceptando la implementación porque el tipo declarado no impone pureza ni excluye `NaN`. M17 añade tipos de función genéricos; M41 añade pruebas basadas en propiedades."
+      }
+    }
+  ]
+}

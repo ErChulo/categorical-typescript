@@ -1,6 +1,6 @@
 # Cross-browser checks (OI-031)
 
-Chromium is the committed browser suite: `npm run test:e2e` runs the 62 tests counted by
+Chromium is the committed browser suite: `npm run test:e2e` runs the 64 tests counted by
 `npm run check:counts`. The separate projects in `playwright.cross-browser.config.ts` run the
 same `tests/e2e` specs in Firefox or WebKit without changing that count:
 
@@ -178,7 +178,7 @@ On 2026-12-18, before the optional D01 to D06 registration, the full Chromium su
 
 ### Results in this VM (2026-12-19, expanded suite)
 
-After the responsive expansion the Chromium suite has 62 tests (29 smoke, 25 responsive, 3
+After the responsive expansion the Chromium suite had 62 tests (29 smoke, 25 responsive, 3
 workbench, 2 accessibility, 3 text-fit).
 
 - Chromium: **62 passed (7.2m)**, exit 0, final rerun alone on the final code and test tree.

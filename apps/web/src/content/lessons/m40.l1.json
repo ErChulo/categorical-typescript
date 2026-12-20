@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 5,
+  "id": "M40.L1",
+  "moduleId": "M40",
+  "title": {
+    "en": "Dependency injection and immutable updates",
+    "es": "Inyección de dependencias y actualizaciones inmutables"
+  },
+  "concepts": [
+    "C-DEPENDENCY-INJECTION"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension contribution service that needs replaceable ports"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M39; prerequisites.lessons: M39.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define dependency injection, ports, adapters, dependencies and immutable updates"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain every port, type, parameter and spread update"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain interfaces, parameters and spread syntax; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and 2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2741, TS2345 and TS2322; practice P2 asks for an invalid dependency"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.2 and 3 state wiring costs, runtime limits, shared nested data and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M40.L1.P1 to M40.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and six passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects M39; sections.3 connects M38, M40.L2 and M41"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (three records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M39"
+    ],
+    "lessons": [
+      "M39.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "literal-types",
+      "discriminated-unions"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-DEPENDENCY-INJECTION-M40",
+        "locator": "Dependency injection",
+        "supportedClaim": "Dependency injection is a technique in which an object or function receives the objects or functions it requires instead of creating them internally; it separates construction from use."
+      },
+      {
+        "sourceId": "SRC-WIKI-PERSISTENT-DATA-M40",
+        "locator": "Persistent data structure",
+        "supportedClaim": "A persistent data structure preserves its previous version when modified and yields a new updated structure instead of updating in place."
+      },
+      {
+        "sourceId": "SRC-MDN-STRUCTURED-CLONE-M40",
+        "locator": "Description",
+        "supportedClaim": "structuredClone creates a deep clone of a value, and transferred objects are detached from the original object."
+      }
+    ],
+    "adaptationDescription": "The dependency injection definition and the persistent-structure description are adapted from the cited Wikipedia pages; the deep-clone note is adapted from MDN. ContributionCase, CaseStore, Clock, CaseDependencies, ContributionOutcome, applyContribution, recordContribution, all ids, amounts, holders, adapters and the six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Pass a store and a clock into a pension service as explicit dependencies instead of creating them inside.",
+      "es": "Pasar un almacén y un reloj a un servicio de pensiones como dependencias explícitas en vez de crearlos dentro."
+    },
+    {
+      "en": "Update a fictional pension case by returning a new record and keeping the previous record unchanged.",
+      "es": "Actualizar un caso de pensión ficticio devolviendo un registro nuevo y manteniendo el registro anterior sin cambios."
+    },
+    {
+      "en": "Explain what dependency injection and immutable updates improve, and what they do not prove at run time.",
+      "es": "Explicar qué mejoran la inyección de dependencias y las actualizaciones inmutables, y qué no demuestran en tiempo de ejecución."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A service with replaceable parts",
+        "es": "Un servicio con piezas reemplazables"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension team records contributions for a case. The service loads the case, adds the amount, stamps the update time and saves the result. If the function creates its own database client and reads the system clock directly, a test needs a real database and cannot choose the time. This lesson follows the asynchronous work of module 39 and starts production engineering.",
+          "es": "Un equipo ficticio de pensiones registra contribuciones para un caso. El servicio carga el caso, suma el importe, marca la hora de actualización y guarda el resultado. Si la función crea su propio cliente de base de datos y lee el reloj del sistema directamente, una prueba necesita una base de datos real y no puede elegir la hora. Esta lección sigue el trabajo asíncrono del módulo 39 e inicia la ingeniería de producción."
+        },
+        {
+          "en": "Dependency injection gives a function the objects it needs as parameters. Here `recordContribution` receives `CaseDependencies`: a `store` port and a `clock` port. The store provides `load` and `save`; the clock provides `now`. A port is an interface at a boundary. An adapter is the concrete object that implements the port, such as an in-memory store in a test. The source describes dependency injection as a technique in which an object or function receives what it requires instead of creating it internally.",
+          "es": "La inyección de dependencias entrega a una función los objetos que necesita como parámetros. Aquí `recordContribution` recibe `CaseDependencies`: un puerto `store` y un puerto `clock`. El almacén ofrece `load` y `save`; el reloj ofrece `now`. Un puerto es una interfaz en una frontera. Un adaptador es el objeto concreto que implementa el puerto, como un almacén en memoria en una prueba. La fuente describe la inyección de dependencias como una técnica en la que un objeto o función recibe lo que requiere en vez de crearlo internamente."
+        },
+        {
+          "en": "The case record is updated by `applyContribution`, which returns a new object and does not write to the input. This follows the idea of a persistent data structure: a modification preserves the previous version and yields a new version. The small course example copies the record; it does not implement path copying, fat nodes or structural sharing, and it makes no speed claim.",
+          "es": "El registro del caso se actualiza con `applyContribution`, que devuelve un objeto nuevo y no escribe en la entrada. Esto sigue la idea de una estructura de datos persistente: una modificación conserva la versión anterior y produce una versión nueva. El pequeño ejemplo del curso copia el registro; no implementa copia de rutas, nodos gordos ni compartición estructural, y no afirma una mejora de velocidad."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Ports, parameters and new records",
+        "es": "Puertos, parámetros y registros nuevos"
+      },
+      "paragraphs": [
+        {
+          "en": "`ContributionCase` describes the stored fictional case with `caseId`, `memberId`, `balance`, `status` and `updatedAt`. `CaseStore` has a `load` function from a case id to a record or `undefined`, and a `save` function that receives a record. `Clock` has a `now` function that returns a timestamp string. `CaseDependencies` groups the store and clock. `readonly` marks fields that code must not assign to; it is a compile-time rule, not a runtime lock.",
+          "es": "`ContributionCase` describe el caso ficticio almacenado con `caseId`, `memberId`, `balance`, `status` y `updatedAt`. `CaseStore` tiene una función `load` de un identificador de caso a un registro o `undefined`, y una función `save` que recibe un registro. `Clock` tiene una función `now` que devuelve un texto de marca de tiempo. `CaseDependencies` agrupa el almacén y el reloj. `readonly` marca campos que el código no debe asignar; es una regla de compilación, no un bloqueo en tiempo de ejecución."
+        },
+        {
+          "en": "`applyContribution(record, amount, at)` copies the record with the spread syntax `...record`, sets the new balance and the new update time, and returns the new object. `recordContribution(deps, caseId, amount)` loads the current record. It returns `{ ok: false, reason: 'missing' }` when no case exists, `'closed'` for a closed case and `'invalid'` when the amount is not a positive integer. Otherwise it applies the pure update, calls `deps.store.save(next)` and returns `{ ok: true, record: next }`. `ContributionOutcome` is a discriminated union on the `ok` property.",
+          "es": "`applyContribution(record, amount, at)` copia el registro con la sintaxis de propagación `...record`, fija el saldo nuevo y la hora de actualización nueva, y devuelve el objeto nuevo. `recordContribution(deps, caseId, amount)` carga el registro actual. Devuelve `{ ok: false, reason: 'missing' }` cuando no existe el caso, `'closed'` para un caso cerrado y `'invalid'` cuando el importe no es un entero positivo. En otro caso aplica la actualización pura, llama a `deps.store.save(next)` y devuelve `{ ok: true, record: next }`. `ContributionOutcome` es una unión discriminada por la propiedad `ok`."
+        },
+        {
+          "en": "The ports are ordinary TypeScript interfaces, so a test can pass a small in-memory object. The production adapter would connect to a real store, and the test adapter records calls. The service still has a side effect through `save`; injection separates the decision from the adapter and does not remove effects. A boundary may deep-clone a value: MDN says `structuredClone` creates a deep clone and that transferred objects detach from the original. This lab uses explicit copies and does not call `structuredClone`.",
+          "es": "Los puertos son interfaces TypeScript normales, así que una prueba puede pasar un objeto pequeño en memoria. El adaptador de producción se conectaría a un almacén real, y el adaptador de prueba registra llamadas. El servicio todavía tiene un efecto mediante `save`; la inyección separa la decisión del adaptador, no elimina los efectos. Una frontera puede clonar un valor en profundidad: MDN indica que `structuredClone` crea un clon profundo y que los objetos transferidos se separan del original. Este laboratorio usa copias explícitas y no llama a `structuredClone`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Wiring and counterexamples",
+        "es": "Conexión y contraejemplos"
+      },
+      "paragraphs": [
+        {
+          "en": "The test helper `makeStore` keeps a `Map` of rows and a `saves` array. Its `load` returns a row and its `save` stores the record and appends it to `saves`. A fixed clock returns a chosen timestamp. With this wiring, a test checks the saved balance and time without a database. A second clock adapter shows that the service reads the injected time on each call, not a constant hidden inside the module.",
+          "es": "El ayudante de prueba `makeStore` guarda un `Map` de filas y un arreglo `saves`. Su `load` devuelve una fila y su `save` guarda el registro y lo añade a `saves`. Un reloj fijo devuelve una marca de tiempo elegida. Con esta conexión, una prueba comprueba el saldo y la hora guardados sin una base de datos. Un segundo adaptador de reloj muestra que el servicio lee la hora inyectada en cada llamada, no una constante escondida dentro del módulo."
+        },
+        {
+          "en": "Invalid lines fail at compile time. A dependencies object without `store` gives TS2741. Passing the string `'250'` where a number is expected gives TS2345. An outcome with `reason: 'unknown'` gives TS2322 because the reason union has three literals. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if a line stops being an error.",
+          "es": "Las líneas inválidas fallan en tiempo de compilación. Un objeto de dependencias sin `store` da TS2741. Pasar el texto `'250'` donde se espera un número da TS2345. Un resultado con `reason: 'unknown'` da TS2322 porque la unión de motivos tiene tres literales. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si una línea deja de ser un error."
+        },
+        {
+          "en": "Dependency injection is not always the right choice. A small pure calculation with no external dependency does not need a port or a clock. A one-off script may be simpler with direct calls. Choose injection when a boundary must vary between production and tests, or when a rule needs an explicit dependency. The pattern adds wiring and more names; it does not prove that an adapter is correct.",
+          "es": "La inyección de dependencias no siempre es la elección correcta. Un cálculo puro pequeño sin dependencia externa no necesita un puerto ni un reloj. Un script de un solo uso puede ser más simple con llamadas directas. Elige la inyección cuando una frontera deba variar entre producción y pruebas, o cuando una regla necesite una dependencia explícita. El patrón añade conexión y más nombres; no demuestra que un adaptador sea correcto."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler and tests check",
+        "es": "Lo que comprueban el compilador y las pruebas"
+      },
+      "paragraphs": [
+        {
+          "en": "`tsc --noEmit` checks the declared shapes, parameter types and the discriminated union. The tests run emitted JavaScript on six samples. They show that the memory adapter and the clock behave as written; they do not prove every future adapter, every database transaction or every business rule.",
+          "es": "`tsc --noEmit` comprueba las formas declaradas, los tipos de parámetros y la unión discriminada. Las pruebas ejecutan JavaScript emitido con seis muestras. Muestran que el adaptador en memoria y el reloj se comportan como se escribió; no demuestran cada adaptador futuro, cada transacción de base de datos ni cada regla de negocio."
+        },
+        {
+          "en": "`readonly` and object spread express intent at compile time; JavaScript can still mutate an object that code does not freeze. Nested records stay shared unless copied. The full persistence techniques in the source, such as copy-on-write or path copying, are outside this lesson. No performance benefit is measured or claimed.",
+          "es": "`readonly` y la propagación de objetos expresan la intención en tiempo de compilación; JavaScript todavía puede modificar un objeto que el código no congela. Los registros anidados siguen compartidos salvo que se copien. Las técnicas completas de persistencia de la fuente, como copia al escribir o copia de rutas, están fuera de esta lección. No se mide ni se afirma una mejora de rendimiento."
+        },
+        {
+          "en": "The case ids, member ids, amounts and timestamps are fictional. This lesson follows the error handling of module 38 and the async boundary work of module 39. Lesson 40.2 validates unknown JSON at a boundary, and module 41 turns properties into generated tests. The browser page has no TypeScript compiler (OI-035).",
+          "es": "Los identificadores de caso, afiliado, importes y marcas de tiempo son ficticios. Esta lección sigue el manejo de errores del módulo 38 y el trabajo de fronteras asíncronas del módulo 39. La lección 40.2 valida JSON desconocido en una frontera, y el módulo 41 convierte propiedades en pruebas generadas. La página del navegador no tiene compilador de TypeScript (OI-035)."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/injection.ts, add an import and compile-only checks to src/type-checks.ts, and add test/injection.test.js. Check the types, compile, then run six tests. The pension cases and values are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/injection.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/injection.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los casos e importes de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export interface ContributionCase {\n  readonly caseId: string;\n  readonly memberId: string;\n  readonly balance: number;\n  readonly status: 'open' | 'closed';\n  readonly updatedAt: string;\n}\n\nexport interface CaseStore {\n  readonly load: (caseId: string) => ContributionCase | undefined;\n  readonly save: (record: ContributionCase) => void;\n}\n\nexport interface Clock {\n  readonly now: () => string;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Create src/injection.ts with the case record, the store port and the clock port.",
+          "es": "Crea src/injection.ts con el registro de caso, el puerto de almacén y el puerto de reloj."
+        }
+      },
+      {
+        "text": "\nexport interface CaseDependencies {\n  readonly store: CaseStore;\n  readonly clock: Clock;\n}\n\nexport type ContributionOutcome =\n  | { readonly ok: true; readonly record: ContributionCase }\n  | { readonly ok: false; readonly reason: 'missing' | 'closed' | 'invalid' };\n\nexport const applyContribution = (\n  record: ContributionCase,\n  amount: number,\n  at: string,\n): ContributionCase => ({\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next exported types and pure update function to src/injection.ts.",
+          "es": "Agrega los siguientes tipos exportados y la función pura de actualización a src/injection.ts."
+        }
+      },
+      {
+        "text": "  ...record,\n  balance: record.balance + amount,\n  updatedAt: at,\n});\n\nexport const recordContribution = (\n  deps: CaseDependencies,\n  caseId: string,\n  amount: number,\n): ContributionOutcome => {\n  const current = deps.store.load(caseId);\n  if (current === undefined) return { ok: false, reason: 'missing' };\n  if (current.status === 'closed') return { ok: false, reason: 'closed' };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next exported types and pure update function to src/injection.ts.",
+          "es": "Agrega los siguientes tipos exportados y la función pura de actualización a src/injection.ts."
+        }
+      },
+      {
+        "text": "  if (!Number.isInteger(amount) || amount <= 0) return { ok: false, reason: 'invalid' };\n  const next = applyContribution(current, amount, deps.clock.now());\n  deps.store.save(next);\n  return { ok: true, record: next };\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the service function that loads, checks, updates and saves through the ports.",
+          "es": "Agrega la función de servicio que carga, comprueba, actualiza y guarda mediante los puertos."
+        }
+      },
+      {
+        "text": "import {\n  applyContribution,\n  recordContribution,\n  type CaseDependencies,\n  type ContributionCase,\n  type ContributionOutcome,\n} from './injection.js';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts junto a las importaciones existentes. El archivo se comprueba pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst diBase: ContributionCase = {\n  caseId: 'C-1001',\n  memberId: 'P-1001',\n  balance: 500,\n  status: 'open',\n  updatedAt: '2026-01-01',\n};\nconst diDeps: CaseDependencies = {\n  store: { load: () => diBase, save: () => undefined },\n  clock: { now: () => '2026-02-01' },\n};\nconst diOutcome: ContributionOutcome = recordContribution(diDeps, 'C-1001', 250);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid dependency, contribution and result values to src/type-checks.ts.",
+          "es": "Agrega valores válidos de dependencias, contribución y resultado a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const diApplied = applyContribution(diBase, 250, '2026-02-01');\n\n// @ts-expect-error a missing store port is not a CaseDependencies.\nconst diBadDeps: CaseDependencies = { clock: { now: () => '2026-02-01' } };\n\n// @ts-expect-error amount must be a number.\nconst diBadCall = recordContribution(diDeps, 'C-1001', '250');\n\n// @ts-expect-error an outcome reason must be one of the three literals.\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append expected type errors for a missing port, a string amount and an unknown reason.",
+          "es": "Agrega errores de tipo esperados para un puerto ausente, un importe de texto y un motivo desconocido."
+        }
+      },
+      {
+        "text": "const diBadOutcome: ContributionOutcome = { ok: false, reason: 'unknown' };\n\nexport const dependencyInjectionChecks = [\n  diBase,\n  diDeps,\n  diOutcome,\n  diApplied,\n  diBadDeps,\n  diBadCall,\n  diBadOutcome,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export array that uses every check value.",
+          "es": "Agrega el arreglo exportado que usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { applyContribution, recordContribution } from '../dist/injection.js';\n\nconst openCase = {\n  caseId: 'C-1001',\n  memberId: 'P-1001',\n  balance: 500,\n  status: 'open',\n  updatedAt: '2026-01-01',\n};\n\nconst makeStore = (seed) => {\n  const rows = new Map(seed.map((row) => [row.caseId, row]));\n  const saves = [];\n  return {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Create test/injection.test.js with the emitted import, a fictional case and a memory store helper.",
+          "es": "Crea test/injection.test.js con la importación emitida, un caso ficticio y un ayudante de almacén en memoria."
+        }
+      },
+      {
+        "text": "    rows,\n    saves,\n    load: (caseId) => rows.get(caseId),\n    save: (record) => {\n      rows.set(record.caseId, record);\n      saves.push(record);\n    },\n  };\n};\n\ntest('applyContribution returns a new record and keeps the input', () => {\n  const next = applyContribution(openCase, 250, '2026-02-01');\n  assert.deepEqual(next, { ...openCase, balance: 750, updatedAt: '2026-02-01' });\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests for immutable update, injected ports, missing cases and closed cases.",
+          "es": "Agrega pruebas de actualización inmutable, puertos inyectados, casos ausentes y casos cerrados."
+        }
+      },
+      {
+        "text": "  assert.equal(openCase.balance, 500);\n  assert.notEqual(next, openCase);\n});\n\ntest('recordContribution saves through the injected ports', () => {\n  const store = makeStore([openCase]);\n  const clock = { now: () => '2026-02-01' };\n  const outcome = recordContribution({ store, clock }, 'C-1001', 250);\n  assert.equal(outcome.ok, true);\n  assert.equal(store.saves.length, 1);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests for immutable update, injected ports, missing cases and closed cases.",
+          "es": "Agrega pruebas de actualización inmutable, puertos inyectados, casos ausentes y casos cerrados."
+        }
+      },
+      {
+        "text": "  assert.equal(store.rows.get('C-1001').balance, 750);\n  assert.equal(store.rows.get('C-1001').updatedAt, '2026-02-01');\n});\n\ntest('recordContribution reports a missing case without saving', () => {\n  const store = makeStore([]);\n  const outcome = recordContribution({ store, clock: { now: () => '2026-02-01' } }, 'C-9999', 100);\n  assert.deepEqual(outcome, { ok: false, reason: 'missing' });\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests for immutable update, injected ports, missing cases and closed cases.",
+          "es": "Agrega pruebas de actualización inmutable, puertos inyectados, casos ausentes y casos cerrados."
+        }
+      },
+      {
+        "text": "  assert.equal(store.saves.length, 0);\n});\n\ntest('recordContribution rejects a closed case without saving', () => {\n  const closed = { ...openCase, status: 'closed' };\n  const store = makeStore([closed]);\n  const outcome = recordContribution({ store, clock: { now: () => '2026-02-01' } }, 'C-1001', 100);\n  assert.deepEqual(outcome, { ok: false, reason: 'closed' });\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests for immutable update, injected ports, missing cases and closed cases.",
+          "es": "Agrega pruebas de actualización inmutable, puertos inyectados, casos ausentes y casos cerrados."
+        }
+      },
+      {
+        "text": "  assert.equal(store.saves.length, 0);\n});\n\ntest('recordContribution rejects non-positive and fractional amounts', () => {\n  const store = makeStore([openCase]);\n  const deps = { store, clock: { now: () => '2026-02-01' } };\n  for (const amount of [0, -5, 1.5]) {\n    assert.deepEqual(recordContribution(deps, 'C-1001', amount), { ok: false, reason: 'invalid' });\n  }\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests for immutable update, injected ports, missing cases and closed cases.",
+          "es": "Agrega pruebas de actualización inmutable, puertos inyectados, casos ausentes y casos cerrados."
+        }
+      },
+      {
+        "text": "  assert.equal(store.saves.length, 0);\n});\n\ntest('a second adapter can supply a different clock', () => {\n  const store = makeStore([openCase]);\n  const first = recordContribution({ store, clock: { now: () => '2026-02-01' } }, 'C-1001', 100);\n  const second = recordContribution({ store, clock: { now: () => '2026-03-01' } }, 'C-1001', 200);\n  assert.equal(first.ok, true);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests for immutable update, injected ports, missing cases and closed cases.",
+          "es": "Agrega pruebas de actualización inmutable, puertos inyectados, casos ausentes y casos cerrados."
+        }
+      },
+      {
+        "text": "  assert.equal(second.ok, true);\n  assert.equal(store.rows.get('C-1001').balance, 800);\n  assert.equal(store.rows.get('C-1001').updatedAt, '2026-03-01');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish the test for a second clock adapter.",
+          "es": "Termina la prueba de un segundo adaptador de reloj."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks all TypeScript files and writes nothing. Each // @ts-expect-error line is expected; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba todos los archivos TypeScript y no escribe nada. Cada línea // @ts-expect-error es esperada; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/injection.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/injection.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/injection.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The source steps make src/injection.ts. The import step and check steps extend src/type-checks.ts. The test steps make test/injection.test.js. The names use a dependency-injection prefix so they do not clash with earlier lessons.",
+        "es": "Los pasos de código fuente forman src/injection.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. Los pasos de prueba forman test/injection.test.js. Los nombres usan un prefijo de inyección de dependencias para no chocar con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2741 for the missing store port, TS2345 for the string amount and TS2322 for the unknown reason. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2741 por el puerto de almacén ausente, TS2345 por el importe de texto y TS2322 por el motivo desconocido. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/injection.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/injection.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the three marked lines give TS2741 once, TS2345 once and TS2322 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las tres líneas marcadas dan TS2741 una vez, TS2345 una vez y TS2322 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The case ids, member ids, amounts and timestamps are fictional. The service still saves through a port; injection makes the adapter replaceable in tests and does not remove the side effect.",
+        "es": "Los identificadores de caso, afiliado, importes y marcas de tiempo son ficticios. El servicio todavía guarda mediante un puerto; la inyección hace reemplazable el adaptador en las pruebas y no elimina el efecto."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M40.L1.P1",
+      "question": {
+        "en": "What is dependency injection, and which two ports does `recordContribution` receive in this lesson?",
+        "es": "¿Qué es la inyección de dependencias y qué dos puertos recibe `recordContribution` en esta lección?"
+      },
+      "answer": {
+        "en": "Dependency injection passes the objects or functions a piece of code needs as explicit inputs instead of creating them inside. `recordContribution` receives `CaseDependencies`, which groups a `store` port with `load` and `save` and a `clock` port with `now`. A test can pass an in-memory store and a fixed clock; production can pass real adapters.",
+        "es": "La inyección de dependencias pasa como entradas explícitas los objetos o funciones que un código necesita en vez de crearlos dentro. `recordContribution` recibe `CaseDependencies`, que agrupa un puerto `store` con `load` y `save` y un puerto `clock` con `now`. Una prueba puede pasar un almacén en memoria y un reloj fijo; producción puede pasar adaptadores reales."
+      }
+    },
+    {
+      "id": "M40.L1.P2",
+      "question": {
+        "en": "Give one invalid `CaseDependencies` object and one invalid `ContributionOutcome`. Name the TypeScript error you expect for each.",
+        "es": "Da un objeto `CaseDependencies` inválido y un `ContributionOutcome` inválido. Indica el error de TypeScript que esperas para cada uno."
+      },
+      "answer": {
+        "en": "`{ clock: { now: () => '2026-02-01' } }` misses the required `store` port and gives TS2741. `{ ok: false, reason: 'unknown' }` uses a reason outside `missing | closed | invalid` and gives TS2322. The fix is to include both ports and to return one of the three declared reasons.",
+        "es": "`{ clock: { now: () => '2026-02-01' } }` no tiene el puerto `store` requerido y da TS2741. `{ ok: false, reason: 'unknown' }` usa un motivo fuera de `missing | closed | invalid` y da TS2322. La corrección es incluir ambos puertos y devolver uno de los tres motivos declarados."
+      }
+    },
+    {
+      "id": "M40.L1.P3",
+      "question": {
+        "en": "Explain how the lesson applies dependency injection to the fictional service, and give one limitation of the pattern.",
+        "es": "Explica cómo la lección aplica la inyección de dependencias al servicio ficticio y da una limitación del patrón."
+      },
+      "answer": {
+        "en": "`recordContribution(deps, caseId, amount)` receives its store and clock through `CaseDependencies`, calls the pure `applyContribution` to build a new record, and saves through the injected store. This lets tests replace the database and time. The pattern adds wiring and more types, and it does not prove an adapter is correct or remove side effects such as `save`; for a small calculation with no external dependency, a direct function may be simpler.",
+        "es": "`recordContribution(deps, caseId, amount)` recibe su almacén y su reloj mediante `CaseDependencies`, llama a la función pura `applyContribution` para construir un registro nuevo y guarda mediante el almacén inyectado. Esto permite a las pruebas reemplazar la base de datos y el tiempo. El patrón añade conexión y más tipos, y no demuestra que un adaptador sea correcto ni elimina efectos como `save`; para un cálculo pequeño sin dependencia externa, una función directa puede ser más simple."
+      }
+    }
+  ]
+}

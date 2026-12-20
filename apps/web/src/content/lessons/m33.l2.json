@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 5,
+  "id": "M33.L2",
+  "moduleId": "M33",
+  "title": {
+    "en": "Semantic annotation of rules",
+    "es": "Anotación semántica de reglas"
+  },
+  "concepts": [
+    "C-SEMANTIC-ANNOTATION"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension rule whose parts need marks for entities, conditions and predicates"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M33; prerequisites.lessons: M33.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 defines annotation terms, spans and logic terms; sections.2 shows them in rule code"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain AnnotationKind, RuleAnnotation, TermRequest, AnnotatedRule, annotateTerm, collectAnnotations and ambiguityAnnotations"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the syntax; example.steps explain the imports and expected-error comments"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 twice; TS2554 once; practice M33.L2.P2 and P3 ask for spans and the limits of annotations"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states what the code checks, span and indexOf limits, and the fictional-data label"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M33.L2.P1 to M33.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new."
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 33.1 and lesson 9; sections.3 adds lesson 34"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (3 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M33"
+    ],
+    "lessons": [
+      "M33.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "literal-types",
+      "discriminated-unions"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-ANNOTATION-M33",
+        "locator": "Annotation",
+        "supportedClaim": "An annotation is extra information associated with a particular point in a document or other piece of information."
+      },
+      {
+        "sourceId": "SRC-WIKI-MARKUP-ANNOTATION-M33",
+        "locator": "Text documents",
+        "supportedClaim": "Markup languages such as XML and HTML annotate text separately from the text itself and can add machine-readable semantic information."
+      },
+      {
+        "sourceId": "SRC-LOGIC-QUANTIFIERS",
+        "locator": "Building blocks of FOL",
+        "supportedClaim": "Predicates combine with singular terms to make sentences, and quantifiers range over a specified domain."
+      }
+    ],
+    "adaptationDescription": "The annotation definition is adapted from the Wikipedia Annotation page, and the machine-readable markup idea is adapted from its Text documents section. Predicates and domains are adapted from the forall x: Calgary chapter 23 record already in the manifest. The pension rule, annotation types, span helpers, values and six tests are fictional course code. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Explain how an annotation attaches extra information to a span of a rule.",
+      "es": "Explicar cómo una anotación asocia información extra a un tramo de una regla."
+    },
+    {
+      "en": "Annotate entities, conditions, predicates and ambiguity in a fictional pension rule.",
+      "es": "Anotar entidades, condiciones, predicados y ambigüedad en una regla ficticia de pensión."
+    },
+    {
+      "en": "State the limits of substring spans and connect annotations to predicates and domains.",
+      "es": "Enunciar los límites de los tramos por subcadena y conectar las anotaciones con predicados y dominios."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "From words to marked spans",
+        "es": "De palabras a tramos marcados"
+      },
+      "paragraphs": [
+        {
+          "en": "A rewritten rule is easier to read, but code still needs to find the parts. In the sentence \"If a member is at least 65, the member must receive the fictional pension\", an editor can mark `member` as an entity, `at least 65` as a condition and `must receive` as a predicate. These marks are annotations. The source defines an annotation as extra information associated with a particular point in a document or other information.",
+          "es": "Una regla reescrita se lee mejor, pero el código todavía necesita encontrar las partes. En la oración \"If a member is at least 65, the member must receive the fictional pension\", un editor puede marcar `member` como entidad, `at least 65` como condición y `must receive` como predicado. Estas marcas son anotaciones. La fuente define una anotación como información extra asociada a un punto concreto de un documento u otra información."
+        },
+        {
+          "en": "Markup languages show the same idea. The source says that XML and HTML annotate text in a way that is distinguishable from the text itself, and that they can add machine-readable semantic information. The course uses plain JavaScript objects with spans instead of a markup language. Each object says what kind of mark it is, which text it covers and where the span starts and ends. Lesson 33.1 prepared the controlled sentence; lesson 9 prepared predicates and quantifiers.",
+          "es": "Los lenguajes de marcado muestran la misma idea. La fuente dice que XML y HTML anotan texto de una forma distinguible del propio texto, y que pueden añadir información semántica legible por máquina. El curso usa objetos JavaScript simples con tramos en lugar de un lenguaje de marcado. Cada objeto dice qué tipo de marca es, qué texto cubre y dónde empieza y termina el tramo. La lección 33.1 preparó la oración controlada; la lección 9 preparó los predicados y los cuantificadores."
+        },
+        {
+          "en": "Annotations are data about text, not a replacement for the text. They can be stored, compared and shown to a reviewer. They can also be wrong. This lesson keeps each span simple and tests exact positions on one rule so that the limits stay clear.",
+          "es": "Las anotaciones son datos sobre el texto, no un sustituto del texto. Se pueden guardar, comparar y mostrar a un revisor. También pueden ser incorrectas. Esta lección mantiene cada tramo simple y prueba posiciones exactas en una regla para que los límites queden claros."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Annotation terms and spans",
+        "es": "Términos y tramos de anotación"
+      },
+      "paragraphs": [
+        {
+          "en": "`AnnotationKind` is one of four literal strings: `'entity'`, `'condition'`, `'predicate'` or `'ambiguity'`. A `RuleAnnotation` is a record with `kind`, `text`, `start` and `end`. `text` is the exact matched substring. `start` is the zero-based index of its first character and `end` is the index after its last character, so the span is half-open: `[start, end)`. For `member` at index 5 in the example, `start` is 5 and `end` is 11.",
+          "es": "`AnnotationKind` es una de cuatro cadenas literales: `'entity'`, `'condition'`, `'predicate'` o `'ambiguity'`. Un `RuleAnnotation` es un registro con `kind`, `text`, `start` y `end`. `text` es la subcadena exacta encontrada. `start` es el índice basado en cero de su primer carácter y `end` es el índice posterior a su último carácter, así que el tramo es semiabierto: `[start, end)`. Para `member` en el índice 5 del ejemplo, `start` es 5 y `end` es 11."
+        },
+        {
+          "en": "`collectAnnotations(rule, requests)` takes a rule and a list of `TermRequest` records, each with a `kind` and a `text`. It returns an `AnnotatedRule` with the original `text` and an `annotations` list. A request whose text is absent is skipped. The output keeps the request order, not the text order. `ambiguityAnnotations(rule, terms)` is a helper that sets `kind` to `'ambiguity'` for each term that occurs in the rule.",
+          "es": "`collectAnnotations(rule, requests)` recibe una regla y una lista de registros `TermRequest`, cada uno con un `kind` y un `text`. Devuelve un `AnnotatedRule` con el `text` original y una lista `annotations`. Una petición cuyo texto no aparece se omite. La salida conserva el orden de las peticiones, no el orden del texto. `ambiguityAnnotations(rule, terms)` es una ayuda que fija `kind` en `'ambiguity'` para cada término que aparece en la regla."
+        },
+        {
+          "en": "The link to logic is direct. In first-order logic, a predicate combines with a singular term to make a sentence. A quantifier such as \"every\" ranges over a specified domain. Marking `member` as an entity and `must receive` as a predicate prepares the later step, but the annotation object does not yet say what the domain is or whether the sentence is true.",
+          "es": "El vínculo con la lógica es directo. En lógica de primer orden, un predicado se combina con un término singular para formar una oración. Un cuantificador como \"todo\" recorre un dominio especificado. Marcar `member` como entidad y `must receive` como predicado prepara el paso siguiente, pero el objeto de anotación todavía no dice cuál es el dominio ni si la oración es verdadera."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Marking a rule",
+        "es": "Marcar una regla"
+      },
+      "paragraphs": [
+        {
+          "en": "`annotateTerm(rule, kind, term)` uses `rule.indexOf(term)`. If the term is absent it returns `undefined`; otherwise it returns a `RuleAnnotation` with the first matching span. `collectAnnotations` calls it for each request and drops `undefined` results. `ambiguityAnnotations` labels matches as `'ambiguity'`. All three functions are pure: they read the rule string and return new data without changing the input.",
+          "es": "`annotateTerm(rule, kind, term)` usa `rule.indexOf(term)`. Si el término no aparece, devuelve `undefined`; si aparece, devuelve un `RuleAnnotation` con el primer tramo coincidente. `collectAnnotations` lo llama para cada petición y descarta los resultados `undefined`. `ambiguityAnnotations` etiqueta las coincidencias como `'ambiguity'`. Las tres funciones son puras: leen la cadena de la regla y devuelven datos nuevos sin cambiar la entrada."
+        },
+        {
+          "en": "For `RULE = \"If a member is at least 65, the member must receive the fictional pension.\"`, `annotateTerm(RULE, 'entity', 'member')` returns `{ kind: 'entity', text: 'member', start: 5, end: 11 }`. The condition `at least 65` has span 15 to 26, and the predicate `must receive` has span 39 to 51. `collectAnnotations` with those three requests returns three annotations in that order. The list for `may` and `appropriate` on the same rule is empty because neither term occurs.",
+          "es": "Para `RULE = \"If a member is at least 65, the member must receive the fictional pension.\"`, `annotateTerm(RULE, 'entity', 'member')` devuelve `{ kind: 'entity', text: 'member', start: 5, end: 11 }`. La condición `at least 65` tiene el tramo 15 a 26, y el predicado `must receive` tiene el tramo 39 a 51. `collectAnnotations` con esas tres peticiones devuelve tres anotaciones en ese orden. La lista para `may` y `appropriate` en la misma regla está vacía porque ningún término aparece."
+        },
+        {
+          "en": "The compile-only checks test an invalid annotation kind, a non-numeric `end` and a missing rule argument. Each has a `// @ts-expect-error` line. The six runtime tests check the entity span, the condition span, an absent term, the request order, the empty ambiguity list and two ambiguity spans.",
+          "es": "Las comprobaciones de solo compilación prueban un tipo de anotación inválido, un `end` no numérico y un argumento de regla ausente. Cada una tiene una línea `// @ts-expect-error`. Las seis pruebas en tiempo de ejecución comprueban el tramo de entidad, el tramo de condición, un término ausente, el orden de las peticiones, la lista vacía de ambigüedad y dos tramos de ambigüedad."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the code checks",
+        "es": "Lo que comprueba el código"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only run checks the types of the annotation records and calls. The expected diagnostics are TS2322 twice; TS2554 once. TypeScript checks that `end` is a number and that `kind` is a declared label. It does not check that a span actually covers the right words, that `start <= end`, or that two annotations do not overlap. Those properties need separate checks or tests.",
+          "es": "La ejecución de solo compilación comprueba los tipos de los registros de anotación y las llamadas. Los diagnósticos esperados son TS2322 dos veces; TS2554 una vez. TypeScript comprueba que `end` es un número y que `kind` es una etiqueta declarada. No comprueba que un tramo cubra realmente las palabras correctas, que `start <= end` ni que dos anotaciones no se solapen. Esas propiedades necesitan comprobaciones o pruebas separadas."
+        },
+        {
+          "en": "The tests run the emitted JavaScript and check exact positions for two sentences. They do not tokenize English, detect repeated occurrences or resolve \"the member\" to a domain. `indexOf` returns only the first match, so a repeated word needs a different tool. The browser page has no TypeScript compiler (OI-035); the commands run on Node with TypeScript 7.0.2 and Node.js 24.22.1.",
+          "es": "Las pruebas ejecutan el JavaScript emitido y comprueban posiciones exactas para dos oraciones. No dividen el inglés en palabras, no detectan apariciones repetidas ni resuelven \"the member\" a un dominio. `indexOf` devuelve solo la primera coincidencia, así que una palabra repetida necesita otra herramienta. La página del navegador no tiene compilador de TypeScript (OI-035); los comandos se ejecutan en Node con TypeScript 7.0.2 y Node.js 24.22.1."
+        },
+        {
+          "en": "The rule text, member, plan and pension are fictional and synthetic. Annotation gives a practical link between prose and code: a later tool can point from a marker to a predicate or a test without copying the whole sentence. The limit is that a marker is only a claim about a span. Lesson 34 turns selected rules into formal predicates and states what is proved, what is checked on samples and what remains open.",
+          "es": "El texto de la regla, el afiliado, el plan y la pensión son ficticios y sintéticos. La anotación da un vínculo práctico entre la prosa y el código: una herramienta posterior puede señalar desde una marca a un predicado o a una prueba sin copiar toda la oración. El límite es que una marca solo es una afirmación sobre un tramo. La lección 34 convierte reglas seleccionadas en predicados formales y enuncia qué se demuestra, qué se comprueba en muestras y qué queda abierto."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 33.1. Add src/rule-annotation.ts, add an import and compile-only checks to src/type-checks.ts, and add test/rule-annotation.test.js. Check the types, compile, then run the six earlier tests and six new tests. The pension rules are fictional.",
+      "es": "Abre pension-lab de la lección 33.1. Agrega src/rule-annotation.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/rule-annotation.test.js. Comprueba los tipos, compila y ejecuta las seis pruebas anteriores y seis nuevas. Las reglas de pensión son ficticias."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 33.1.",
+          "es": "Entra en el proyecto de la lección 33.1."
+        }
+      },
+      {
+        "text": "export type AnnotationKind = 'entity' | 'condition' | 'predicate' | 'ambiguity';\n\nexport interface RuleAnnotation {\n  readonly kind: AnnotationKind;\n  readonly text: string;\n  readonly start: number;\n  readonly end: number;\n}\n\nexport interface AnnotatedRule {\n  readonly text: string;\n  readonly annotations: readonly RuleAnnotation[];\n}\n\nexport interface TermRequest {\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/rule-annotation.ts; it defines the course types and functions.",
+          "es": "Guarda esto como el inicio de src/rule-annotation.ts; define los tipos y funciones del curso."
+        }
+      },
+      {
+        "text": "  readonly kind: AnnotationKind;\n  readonly text: string;\n}\n\nexport const annotateTerm = (\n  rule: string,\n  kind: AnnotationKind,\n  term: string,\n): RuleAnnotation | undefined => {\n  const start = rule.indexOf(term);\n  if (start < 0) return undefined;\n  return { kind, text: term, start, end: start + term.length };\n};\n\nexport const collectAnnotations = (\n  rule: string,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/rule-annotation.ts.",
+          "es": "Agrega la siguiente parte de src/rule-annotation.ts."
+        }
+      },
+      {
+        "text": "  requests: readonly TermRequest[],\n): AnnotatedRule => ({\n  text: rule,\n  annotations: requests.flatMap((request) => {\n    const annotation = annotateTerm(rule, request.kind, request.text);\n    return annotation === undefined ? [] : [annotation];\n  }),\n});\n\nexport const ambiguityAnnotations = (\n  rule: string,\n  terms: readonly string[],\n): readonly RuleAnnotation[] =>\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/rule-annotation.ts.",
+          "es": "Agrega la siguiente parte de src/rule-annotation.ts."
+        }
+      },
+      {
+        "text": "  terms.flatMap((term) => {\n    const annotation = annotateTerm(rule, 'ambiguity', term);\n    return annotation === undefined ? [] : [annotation];\n  });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/rule-annotation.ts.",
+          "es": "Agrega la siguiente parte de src/rule-annotation.ts."
+        }
+      },
+      {
+        "text": "import {\n  ambiguityAnnotations,\n  annotateTerm,\n  collectAnnotations,\n  type AnnotatedRule,\n  type RuleAnnotation,\n} from './rule-annotation.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst annotationRuleText =\n  'If a member is at least 65, the member must receive the fictional pension.';\nconst annotationEntity = annotateTerm(annotationRuleText, 'entity', 'member');\nconst annotationSet: AnnotatedRule = collectAnnotations(annotationRuleText, [\n  { kind: 'entity', text: 'member' },\n  { kind: 'condition', text: 'at least 65' },\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid compile-only checks and the first expected errors to src/type-checks.ts for src/rule-annotation.ts.",
+          "es": "Agrega comprobaciones válidas de solo compilación y los primeros errores esperados a src/type-checks.ts para src/rule-annotation.ts."
+        }
+      },
+      {
+        "text": "  { kind: 'predicate', text: 'must receive' },\n]);\nconst annotationAmbiguities = ambiguityAnnotations(annotationRuleText, ['may', 'appropriate']);\nconst annotationKind = annotationEntity?.kind;\n\n// @ts-expect-error an annotation kind must be one of the four labels.\nconst annotationWrongKind: RuleAnnotation = { kind: 'note', text: 'member', start: 0, end: 6 };\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only check block to src/type-checks.ts for src/rule-annotation.ts.",
+          "es": "Agrega el siguiente bloque de comprobación de solo compilación a src/type-checks.ts para src/rule-annotation.ts."
+        }
+      },
+      {
+        "text": "// @ts-expect-error an annotation needs a numeric end position.\nconst annotationBadRange: RuleAnnotation = { kind: 'entity', text: 'member', start: 0, end: '6' };\n\n// @ts-expect-error collectAnnotations needs the rule text first.\nconst annotationMissingRule = collectAnnotations([{ kind: 'entity', text: 'member' }]);\n\nexport const ruleAnnotationChecks = [\n  annotationEntity,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only check block to src/type-checks.ts for src/rule-annotation.ts.",
+          "es": "Agrega el siguiente bloque de comprobación de solo compilación a src/type-checks.ts para src/rule-annotation.ts."
+        }
+      },
+      {
+        "text": "  annotationSet,\n  annotationAmbiguities,\n  annotationKind,\n  annotationWrongKind,\n  annotationBadRange,\n  annotationMissingRule,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only check block to src/type-checks.ts for src/rule-annotation.ts.",
+          "es": "Agrega el siguiente bloque de comprobación de solo compilación a src/type-checks.ts para src/rule-annotation.ts."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  ambiguityAnnotations,\n  annotateTerm,\n  collectAnnotations,\n} from '../dist/rule-annotation.js';\n\nconst RULE = 'If a member is at least 65, the member must receive the fictional pension.';\n\ntest('annotateTerm locates an entity span', () => {\n  assert.deepEqual(annotateTerm(RULE, 'entity', 'member'), {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/rule-annotation.test.js; the tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/rule-annotation.test.js; las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "    kind: 'entity',\n    text: 'member',\n    start: 5,\n    end: 11,\n  });\n});\n\ntest('annotateTerm locates a condition span', () => {\n  assert.deepEqual(annotateTerm(RULE, 'condition', 'at least 65'), {\n    kind: 'condition',\n    text: 'at least 65',\n    start: 15,\n    end: 26,\n  });\n});\n\ntest('annotateTerm returns undefined when the term is absent', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/rule-annotation.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/rule-annotation.test.js."
+        }
+      },
+      {
+        "text": "  assert.equal(annotateTerm(RULE, 'ambiguity', 'may'), undefined);\n});\n\ntest('collectAnnotations keeps found annotations in request order', () => {\n  const annotated = collectAnnotations(RULE, [\n    { kind: 'entity', text: 'member' },\n    { kind: 'condition', text: 'at least 65' },\n    { kind: 'predicate', text: 'must receive' },\n  ]);\n  assert.equal(annotated.text, RULE);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/rule-annotation.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/rule-annotation.test.js."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(\n    annotated.annotations.map((item) => [item.kind, item.text, item.start, item.end]),\n    [\n      ['entity', 'member', 5, 11],\n      ['condition', 'at least 65', 15, 26],\n      ['predicate', 'must receive', 39, 51],\n    ],\n  );\n});\n\ntest('ambiguityAnnotations returns an empty list when terms are absent', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/rule-annotation.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/rule-annotation.test.js."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(ambiguityAnnotations(RULE, ['may', 'appropriate']), []);\n});\n\ntest('ambiguityAnnotations tags each matching term as ambiguity', () => {\n  const ambiguousRule = 'A member may receive an appropriate pension.';\n  assert.deepEqual(ambiguityAnnotations(ambiguousRule, ['may', 'appropriate']), [\n    { kind: 'ambiguity', text: 'may', start: 9, end: 12 },\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/rule-annotation.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/rule-annotation.test.js."
+        }
+      },
+      {
+        "text": "    { kind: 'ambiguity', text: 'appropriate', start: 24, end: 35 },\n  ]);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/rule-annotation.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/rule-annotation.test.js."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los archivos TypeScript y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes the emitted JavaScript files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe los archivos JavaScript emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/controlled-language.test.js test/rule-annotation.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier tests and six new tests. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The first 4 code steps make src/rule-annotation.ts. The import step and the next 4 check steps extend src/type-checks.ts. The 6 test steps make test/rule-annotation.test.js. The names avoid clashes with the M33.L1 file.",
+        "es": "Los primeros 4 pasos de código forman src/rule-annotation.ts. El paso de importación y los siguientes 4 pasos de comprobación amplían src/type-checks.ts. Los 6 pasos de prueba forman test/rule-annotation.test.js. Los nombres evitan choques con el archivo de M33.L1."
+      },
+      {
+        "en": "The // @ts-expect-error directives mark expected compile failures: TS2322 twice; TS2554 once. tsc fails if one of these errors disappears.",
+        "es": "Las directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 dos veces; TS2554 una vez. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The tests import dist/rule-annotation.js. Run npx tsc after each source change, or the tests check an old build. The six tests check exact spans on sample rules.",
+        "es": "Las pruebas importan dist/rule-annotation.js. Ejecuta npx tsc después de cada cambio en el código, o las pruebas comprueban una compilación antigua. Las seis pruebas comprueban tramos exactos en reglas de muestra."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests in the two M33 files passed, six of them new. Without the directives, the marked lines give TS2322 twice; TS2554 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas de los dos archivos de M33 pasaron, seis de ellas nuevas. Sin las directivas, las líneas marcadas dan TS2322 dos veces; TS2554 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The rule text and plan terms are fictional. The emitted JavaScript contains functions and plain objects only; a valid span does not prove that an annotation has the right meaning.",
+        "es": "El texto de la regla y los términos del plan son ficticios. El JavaScript emitido contiene solo funciones y objetos simples; un tramo válido no demuestra que una anotación tenga el significado correcto."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M33.L2.P1",
+      "question": {
+        "en": "What is an annotation, and what extra fields does `RuleAnnotation` add to a piece of text?",
+        "es": "¿Qué es una anotación y qué campos extra añade `RuleAnnotation` a un texto?"
+      },
+      "answer": {
+        "en": "An annotation is extra information associated with a particular point in a document or other information. `RuleAnnotation` adds `kind`, `text`, `start` and `end`: the label of the mark, the matched text and the half-open character span.",
+        "es": "Una anotación es información extra asociada a un punto concreto de un documento u otra información. `RuleAnnotation` añade `kind`, `text`, `start` y `end`: la etiqueta de la marca, el texto encontrado y el tramo de caracteres semiabierto."
+      }
+    },
+    {
+      "id": "M33.L2.P2",
+      "question": {
+        "en": "In \"If a member is at least 65, the member must receive the fictional pension.\", give one entity, one condition and one predicate span. What does `ambiguityAnnotations` return for `may`?",
+        "es": "En \"If a member is at least 65, the member must receive the fictional pension.\", da un tramo de entidad, uno de condición y uno de predicado. ¿Qué devuelve `ambiguityAnnotations` para `may`?"
+      },
+      "answer": {
+        "en": "Entity `member` at 5 to 11, condition `at least 65` at 15 to 26, and predicate `must receive` at 39 to 51. `ambiguityAnnotations` returns an empty list for `may` because that term is not in the rule.",
+        "es": "Entidad `member` de 5 a 11, condición `at least 65` de 15 a 26 y predicado `must receive` de 39 a 51. `ambiguityAnnotations` devuelve una lista vacía para `may` porque ese término no está en la regla."
+      }
+    },
+    {
+      "id": "M33.L2.P3",
+      "question": {
+        "en": "Why is semantic annotation useful between controlled prose and formal predicates, and what does it not prove?",
+        "es": "¿Por qué es útil la anotación semántica entre la prosa controlada y los predicados formales, y qué no demuestra?"
+      },
+      "answer": {
+        "en": "It attaches machine-readable marks to the text, so a later tool can connect an entity, condition or predicate to code or a test without copying the whole sentence. It does not parse the sentence, resolve a quantifier domain, check overlapping spans or prove that the rule is true; it is data about a chosen span.",
+        "es": "Asocia marcas legibles por máquina al texto, así que una herramienta posterior puede conectar una entidad, condición o predicado con código o una prueba sin copiar toda la oración. No analiza la oración, no resuelve el dominio de un cuantificador, no comprueba tramos solapados ni demuestra que la regla sea verdadera; son datos sobre un tramo elegido."
+      }
+    }
+  ]
+}

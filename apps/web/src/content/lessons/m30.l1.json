@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 5,
+  "id": "M30.L1",
+  "moduleId": "M30",
+  "title": {
+    "en": "Adjunctions and unit-counit pairs",
+    "es": "Adjunciones y pares unidad-counidad"
+  },
+  "concepts": [
+    "C-ADJUNCTIONS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension quote as a product-exponential adjunction"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M29; prerequisites.lessons: M29.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and 1 define adjunction, left and right adjoints, unit, counit and hom-set correspondence"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain eta, epsilon, L, R, adjEta, adjEpsilon, adjCurry, adjUncurry and the triangle checks"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain the type syntax; example.steps explain imports, checks and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 and TS2345; practice M30.L1.P2 and P3 ask for an invalid call and the hom-set correspondence"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that TypeScript checks types, tests check samples, the compiler does not prove naturality or adjunction laws and values are fictional"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M30.L1.P1 to M30.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 13.2; sections.3 adds lesson 30.2 and module 31"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (3 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M29"
+    ],
+    "lessons": [
+      "M29.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-ADJUNCTIONS-M30",
+        "locator": "18 Adjunctions",
+        "supportedClaim": "An adjunction is weaker than an equivalence of categories: it requires a unit and a counit natural transformation, not a two-sided inverse; the left and right adjoints are named by the direction of those transformations."
+      },
+      {
+        "sourceId": "SRC-CTFP-ADJUNCTION-UNIT-M30",
+        "locator": "18.1 Adjunction and Unit/Counit Pair",
+        "supportedClaim": "An adjunction L adj R has a unit eta: Id -> R o L and a counit epsilon: L o R -> Id; the triangular identities require epsilon o L(eta) = id_L and R(epsilon) o eta_R = id_R."
+      },
+      {
+        "sourceId": "SRC-CTFP-ADJUNCTION-HOM-M30",
+        "locator": "18.2 Adjunctions and Hom-Sets",
+        "supportedClaim": "L is left adjoint to R exactly when there is a natural isomorphism between the hom-sets C(L d, c) and D(d, R c), natural in d and c."
+      }
+    ],
+    "adaptationDescription": "The definitions of adjunction, left and right adjoints, unit, counit, triangle identities and hom-set correspondence are adapted from sections 18, 18.1 and 18.2 of Category Theory for Programmers. PensionPair, PensionReader, adjEta, adjEpsilon, adjCurry, adjUncurry, adjLeftTriangle, adjRightTriangle, the fictional member ids, rates and the six tests are written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define an adjunction, its left and right adjoints, and its unit and counit.",
+      "es": "Definir una adjunción, sus adjuntos izquierdo y derecho, y su unidad y counidad."
+    },
+    {
+      "en": "Implement the currying adjunction between pairs and readers with adjCurry and adjUncurry, and check both triangle identities.",
+      "es": "Implementar la adjunción de currificación entre pares y lectores con adjCurry y adjUncurry, y comprobar ambas identidades triangulares."
+    },
+    {
+      "en": "State the hom-set correspondence and what the compiler can and cannot prove about it.",
+      "es": "Enunciar la correspondencia de hom-sets y qué puede y qué no puede demostrar el compilador sobre ella."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "One correspondence, two views",
+        "es": "Una correspondencia, dos vistas"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension quote takes a member id and a rate band, then returns annual units. It is convenient to write that rule in two ways: a function on a pair `(member, rate)`, or a function on `member` that returns a function on `rate`. Lesson 13.2 showed that the two forms are equivalent by currying. This lesson names the categorical structure behind that equivalence: an adjunction.",
+          "es": "Una cotización ficticia de pensión toma un identificador de afiliado y una banda de tasas, y devuelve unidades anuales. Es cómodo escribir esa regla de dos formas: una función sobre un par `(member, rate)` o una función sobre `member` que devuelve una función sobre `rate`. La lección 13.2 mostró que ambas formas son equivalentes mediante currificación. Esta lección nombra la estructura categórica detrás de esa equivalencia: una adjunción."
+        },
+        {
+          "en": "An adjunction is a pair of functors `L: D → C` and `R: C → D` with a unit natural transformation `η: Id_D → R ∘ L` and a counit natural transformation `ε: L ∘ R → Id_C`. We write `L ⊣ R` and say that `L` is the left adjoint of `R`, and `R` is the right adjoint of `L`. The source calls an adjunction weaker than an equivalence: the two round trips need not be isomorphisms. For the quote rule, take `L(X) = X × A` and `R(B) = A → B`; then the hom-set `C(X × A, B)` is naturally isomorphic to `D(X, A → B)`.",
+          "es": "Una adjunción es un par de funtores `L: D → C` y `R: C → D` con una transformación natural unidad `η: Id_D → R ∘ L` y una transformación natural counidad `ε: L ∘ R → Id_C`. Escribimos `L ⊣ R` y decimos que `L` es el adjunto izquierdo de `R`, y que `R` es el adjunto derecho de `L`. La fuente llama a una adjunción más débil que una equivalencia: los dos viajes de ida y vuelta no tienen que ser isomorfismos. Para la regla de cotización, tomamos `L(X) = X × A` y `R(B) = A → B`; entonces el hom-set `C(X × A, B)` es naturalmente isomorfo a `D(X, A → B)`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Unit, counit and triangle identities",
+        "es": "Unidad, counidad e identidades triangulares"
+      },
+      "paragraphs": [
+        {
+          "en": "The unit `η_X: X → (A → X × A)` maps `x` to `a ↦ [x, a]`; `[x, a]` is a pair with `x` first and `a` second. The counit `ε_B: (A → B) × A → B` evaluates a reader: `ε_B(f, a) = f(a)`. In the lab, `adjEta` builds the unit and `adjEpsilon` applies the counit. Both are natural transformations, so they commute with the functors on both sides.",
+          "es": "La unidad `η_X: X → (A → X × A)` envía `x` a `a ↦ [x, a]`; `[x, a]` es un par con `x` primero y `a` segundo. La counidad `ε_B: (A → B) × A → B` evalúa un lector: `ε_B(f, a) = f(a)`. En el laboratorio, `adjEta` construye la unidad y `adjEpsilon` aplica la counidad. Ambas son transformaciones naturales, así que conmutan con los funtores en ambos lados."
+        },
+        {
+          "en": "The two triangle identities are `ε_{L(X)} ∘ L(η_X) = id_{L(X)}` and `R(ε_B) ∘ η_{R(B)} = id_{R(B)}`. In code, `adjLeftTriangle(pair)` computes `ε(η(x), a)` and returns the pair; `adjRightTriangle(f)` sends `[f, a]` through `η` and `ε`, and returns the reader. The hom-set view gives the bijection `adjCurry(g)(x)(a) = g([x, a])` and `adjUncurry(h)([x, a]) = h(x)(a)`. TypeScript checks chosen types, not naturality for all types.",
+          "es": "Las dos identidades triangulares son `ε_{L(X)} ∘ L(η_X) = id_{L(X)}` y `R(ε_B) ∘ η_{R(B)} = id_{R(B)}`. En código, `adjLeftTriangle(pair)` calcula `ε(η(x), a)` y devuelve el par; `adjRightTriangle(f)` envía `[f, a]` por `η` y `ε`, y devuelve el lector. La vista de hom-sets da la biyección `adjCurry(g)(x)(a) = g([x, a])` y `adjUncurry(h)([x, a]) = h(x)(a)`. TypeScript comprueba tipos elegidos, no la naturalidad para todos los tipos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The adjunction in TypeScript",
+        "es": "La adjunción en TypeScript"
+      },
+      "paragraphs": [
+        {
+          "en": "The lab defines `PensionPair<X, A> = readonly [X, A]` and `PensionReader<A, B> = (a: A) => B`. `adjEta<string, number>('P-0001')` is a reader from a number to a pair; applied to `4` it gives `['P-0001', 4]`. `adjCurry` turns a function on a pair into a two-stage reader; `adjUncurry` turns it back. The generic parameters `<X, A, B>` let the compiler connect the three types.",
+          "es": "El laboratorio define `PensionPair<X, A> = readonly [X, A]` y `PensionReader<A, B> = (a: A) => B`. `adjEta<string, number>('P-0001')` es un lector de un número a un par; aplicado a `4` da `['P-0001', 4]`. `adjCurry` convierte una función sobre un par en un lector en dos etapas; `adjUncurry` la convierte de vuelta. Los parámetros genéricos `<X, A, B>` permiten que el compilador conecte los tres tipos."
+        },
+        {
+          "en": "The valid checks use the fictional quote rule `pair[1] * 100`; `P-0001` with rate `4` returns `400`, and `P-0002` with rate `0` returns `0`. `adjLeftTriangle` returns the same pair, `adjRightTriangle` returns the same reader on the sample rates, and `adjEpsilon` evaluates a reader. Two lines are expected to fail: assigning `adjEta<string, number>('P-0001')` to `PensionReader<number, PensionPair<string, string>>` gives TS2322, and `adjCurried('P-0001')('four')` gives TS2345. Each has `// @ts-expect-error`, so tsc fails if the error disappears.",
+          "es": "Las comprobaciones válidas usan la regla ficticia de cotización `pair[1] * 100`; `P-0001` con tasa `4` devuelve `400`, y `P-0002` con tasa `0` devuelve `0`. `adjLeftTriangle` devuelve el mismo par, `adjRightTriangle` devuelve el mismo lector con las tasas de muestra y `adjEpsilon` evalúa un lector. Se espera que dos líneas fallen: asignar `adjEta<string, number>('P-0001')` a `PensionReader<number, PensionPair<string, string>>` da TS2322, y `adjCurried('P-0001')('four')` da TS2345. Cada una tiene `// @ts-expect-error`, así que tsc falla si el error desaparece."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler proves",
+        "es": "Lo que demuestra el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks declared types, imports and the two expected errors. It does not prove naturality, the triangle identities for every type, or category laws. The six tests check finite samples of the unit, counit, currying, uncurrying and both triangle checks. The emitted JavaScript contains functions, arrays and values; it contains no type parameters and no proof.",
+          "es": "El compilador comprueba tipos declarados, importaciones y los dos errores esperados. No demuestra la naturalidad, las identidades triangulares para todo tipo ni las leyes de categoría. Las seis pruebas comprueban muestras finitas de la unidad, la counidad, la currificación, la descurrificación y ambas comprobaciones triangulares. El JavaScript emitido contiene funciones, arreglos y valores; no contiene parámetros de tipo ni pruebas."
+        },
+        {
+          "en": "An adjunction explains why currying is natural and reusable, but it is not a performance claim. The model `A → B` stands for pure total functions under the course assumptions; a JavaScript function can throw, mutate state or read the clock. Lesson 30.2 studies the Yoneda lemma and profunctors with the same hom-set viewpoint. Module 31 applies related ideas to lenses and other optics. The recorded commands used TypeScript 7.0.2 and Node.js 24.22.1; the browser page has no TypeScript compiler (OI-035); ids and rates are fictional.",
+          "es": "Una adjunción explica por qué la currificación es natural y reutilizable, pero no es una afirmación de rendimiento. El modelo `A → B` representa funciones puras y totales bajo los supuestos del curso; una función de JavaScript puede lanzar errores, mutar estado o leer el reloj. La lección 30.2 estudia el lema de Yoneda y los profuntores con la misma vista de hom-sets. El módulo 31 aplica ideas relacionadas a lentes y otras ópticas. Los comandos registrados usaron TypeScript 7.0.2 y Node.js 24.22.1; la página del navegador no tiene compilador de TypeScript (OI-035); los identificadores y las tasas son ficticios."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 29.2. Add src/adjunctions.ts, add an import and compile-only checks to src/type-checks.ts, and add test/adjunctions.test.js. Check the types, compile, then run six tests. The member ids and rates are fictional.",
+      "es": "Abre pension-lab de la lección 29.2. Agrega src/adjunctions.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/adjunctions.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los identificadores de afiliado y las tasas son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 29.2.",
+          "es": "Entra en el proyecto de la lección 29.2."
+        }
+      },
+      {
+        "text": "export type PensionPair<X, A> = readonly [X, A];\nexport type PensionReader<A, B> = (a: A) => B;\n\nexport const adjEta = <X, A>(x: X): PensionReader<A, PensionPair<X, A>> =>\n  (a) => [x, a];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/adjunctions.ts. PensionPair is a readonly tuple; PensionReader is a function type; adjEta builds the unit.",
+          "es": "Guarda esto como el inicio de src/adjunctions.ts. PensionPair es una tupla de solo lectura; PensionReader es un tipo de función; adjEta construye la unidad."
+        }
+      },
+      {
+        "text": "\nexport const adjEpsilon = <A, B>(f: PensionReader<A, B>, a: A): B => f(a);\n\nexport const adjCurry = <X, A, B>(\n  g: (pair: PensionPair<X, A>) => B,\n): PensionReader<X, PensionReader<A, B>> =>\n  (x) => (a) => g([x, a]);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append adjEpsilon and adjCurry. Epsilon applies a reader; adjCurry turns a function on a pair into a curried function.",
+          "es": "Agrega adjEpsilon y adjCurry. Epsilon aplica un lector; adjCurry convierte una función sobre un par en una función currificada."
+        }
+      },
+      {
+        "text": "\nexport const adjUncurry = <X, A, B>(\n  h: PensionReader<X, PensionReader<A, B>>,\n): ((pair: PensionPair<X, A>) => B) =>\n  ([x, a]) => h(x)(a);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append adjUncurry. It turns a curried function back into a function on a pair.",
+          "es": "Agrega adjUncurry. Convierte una función currificada de nuevo en una función sobre un par."
+        }
+      },
+      {
+        "text": "\nexport const adjLeftTriangle = <X, A>(\n  pair: PensionPair<X, A>,\n): PensionPair<X, A> => adjEpsilon(adjEta(pair[0]), pair[1]);\n\nexport const adjRightTriangle = <A, B>(\n  f: PensionReader<A, B>,\n): PensionReader<A, B> =>\n  (a) => {\n    const [stored, value] = adjEta<PensionReader<A, B>, A>(f)(a);\n    return adjEpsilon(stored, value);\n  };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the two triangle checks. The left one returns the original pair; the right one returns the original reader.",
+          "es": "Agrega las dos comprobaciones triangulares. La izquierda devuelve el par original; la derecha devuelve el lector original."
+        }
+      },
+      {
+        "text": "import {\n  adjCurry,\n  adjEpsilon,\n  adjEta,\n  adjLeftTriangle,\n  adjRightTriangle,\n  adjUncurry,\n  type PensionPair,\n  type PensionReader,\n} from './adjunctions.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst adjPair: PensionPair<string, number> = ['P-0001', 4];\nconst adjEtaValue = adjEta<string, number>('P-0001')(4);\nconst adjCurried = adjCurry((pair: PensionPair<string, number>) => pair[1] * 100);\nconst adjCurriedValue = adjCurried('P-0001')(4);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid pairs, a unit value and a curried fictional quote rule.",
+          "es": "Agrega pares válidos, un valor de unidad y una regla ficticia de cotización currificada."
+        }
+      },
+      {
+        "text": "\nconst adjUncurried = adjUncurry(adjCurried);\nconst adjUncurriedValue = adjUncurried(adjPair);\nconst adjLeft = adjLeftTriangle(adjPair);\nconst adjRight = adjRightTriangle((rate: number) => rate * 100);\nconst adjEpsilonValue = adjEpsilon(adjRight, 4);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the inverse conversion, both triangle checks and an epsilon application.",
+          "es": "Agrega la conversión inversa, ambas comprobaciones triangulares y una aplicación de épsilon."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error eta keeps the value type X.\nconst adjBadEta: PensionReader<number, PensionPair<string, string>> = adjEta<string, number>('P-0001');\n\n// @ts-expect-error the rate must be a number.\nconst adjBadRate = adjCurried('P-0001')('four');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a mismatched pair type and a string passed as a rate.",
+          "es": "Agrega dos errores esperados: un tipo de par incorrecto y un texto pasado como tasa."
+        }
+      },
+      {
+        "text": "\nexport const adjunctionChecks = [\n  adjPair,\n  adjEtaValue,\n  adjCurried,\n  adjCurriedValue,\n  adjUncurried,\n  adjUncurriedValue,\n  adjLeft,\n  adjRight,\n  adjEpsilonValue,\n  adjBadEta,\n  adjBadRate,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  adjCurry,\n  adjEpsilon,\n  adjEta,\n  adjLeftTriangle,\n  adjRightTriangle,\n  adjUncurry,\n} from '../dist/adjunctions.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/adjunctions.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/adjunctions.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('adjEta puts a value and a rate in a pair', () => {\n  assert.deepEqual(adjEta('P-0001')(4), ['P-0001', 4]);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks the unit on a fictional member id and rate.",
+          "es": "Agrega la prueba 1. Comprueba la unidad con un identificador de afiliado y una tasa ficticios."
+        }
+      },
+      {
+        "text": "\ntest('adjCurry applies a pair function to two arguments', () => {\n  const rule = adjCurry((pair) => pair[1] * 100);\n  assert.equal(rule('P-0001')(4), 400);\n  assert.equal(rule('P-0002')(0), 0);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks the curried fictional quote rule.",
+          "es": "Agrega la prueba 2. Comprueba la regla ficticia de cotización currificada."
+        }
+      },
+      {
+        "text": "\ntest('adjCurry and adjUncurry round trip', () => {\n  const g = (pair) => pair[0].startsWith('P-') ? pair[1] * 100 : 0;\n  const h = adjCurry(g);\n  assert.deepEqual(adjUncurry(h)(['P-0001', 4]), g(['P-0001', 4]));\n  assert.equal(adjCurry(adjUncurry(h))('P-9999')(7), h('P-9999')(7));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks both directions of the hom-set correspondence on samples.",
+          "es": "Agrega la prueba 3. Comprueba ambas direcciones de la correspondencia de hom-sets con muestras."
+        }
+      },
+      {
+        "text": "\ntest('the left triangle returns the original pair', () => {\n  assert.deepEqual(adjLeftTriangle(['P-0003', 6]), ['P-0003', 6]);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks the left triangle identity.",
+          "es": "Agrega la prueba 4. Comprueba la identidad triangular izquierda."
+        }
+      },
+      {
+        "text": "\ntest('the right triangle returns the original reader', () => {\n  const f = (rate) => rate * 25;\n  assert.equal(adjRightTriangle(f)(4), f(4));\n  assert.equal(adjRightTriangle(f)(0), 0);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks the right triangle identity.",
+          "es": "Agrega la prueba 5. Comprueba la identidad triangular derecha."
+        }
+      },
+      {
+        "text": "\ntest('adjEpsilon evaluates a reader at a rate', () => {\n  assert.equal(adjEpsilon((rate) => rate + 1, 4), 5);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks the counit evaluation.",
+          "es": "Agrega la prueba 6. Comprueba la evaluación de la counidad."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba el proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/adjunctions.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/adjunctions.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/adjunctions.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The four code steps at the start make src/adjunctions.ts. The import step and the four check steps extend src/type-checks.ts. The import step and the six test steps make test/adjunctions.test.js. The adj names avoid a clash with earlier lessons.",
+        "es": "Los cuatro pasos de código del inicio forman src/adjunctions.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/adjunctions.test.js. Los nombres adj evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2322 for the mismatched pair type and TS2345 for a string passed as a rate. tsc fails if either error disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por el tipo de par incorrecto y TS2345 por un texto pasado como tasa. tsc falla si cualquiera de los errores desaparece."
+      },
+      {
+        "en": "The test imports dist/adjunctions.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not an adjunction proof for every type.",
+        "es": "La prueba importa dist/adjunctions.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no una prueba de adjunción para cada tipo."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the two marked lines give TS2322 once and TS2345 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las dos líneas marcadas dan TS2322 una vez y TS2345 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids and rates are fictional. The pair, reader, unit, counit, curry and uncurry functions are course values written for the lab; the tests check runtime results, not a proof of naturality or the triangle identities.",
+        "es": "Los identificadores de afiliado y las tasas son ficticios. El par, el lector, la unidad, la counidad y las funciones curry y uncurry son valores del curso escritos para el laboratorio; las pruebas comprueban resultados en tiempo de ejecución, no una prueba de naturalidad ni de las identidades triangulares."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M30.L1.P1",
+      "question": {
+        "en": "Define left adjoint, right adjoint, unit and counit. Write the two triangle identities.",
+        "es": "Define adjunto izquierdo, adjunto derecho, unidad y counidad. Escribe las dos identidades triangulares."
+      },
+      "answer": {
+        "en": "For `L ⊣ R` with `L: D → C` and `R: C → D`, `L` is left adjoint and `R` is right adjoint. The unit is `η: Id_D → R ∘ L`; the counit is `ε: L ∘ R → Id_C`. The triangle identities are `ε_L ∘ L(η) = id_L` and `R(ε) ∘ η_R = id_R`.",
+        "es": "Para `L ⊣ R` con `L: D → C` y `R: C → D`, `L` es el adjunto izquierdo y `R` es el adjunto derecho. La unidad es `η: Id_D → R ∘ L`; la counidad es `ε: L ∘ R → Id_C`. Las identidades triangulares son `ε_L ∘ L(η) = id_L` y `R(ε) ∘ η_R = id_R`."
+      }
+    },
+    {
+      "id": "M30.L1.P2",
+      "question": {
+        "en": "Give a curried fictional quote function and one call that must fail type checking. Which error code should the compiler report?",
+        "es": "Da una función ficticia de cotización currificada y una llamada que deba fallar la comprobación de tipos. ¿Qué código de error debe informar el compilador?"
+      },
+      "answer": {
+        "en": "`const rule = adjCurry((pair: PensionPair<string, number>) => pair[1] * 100);` then `rule('P-0001')('four')` reports TS2345 because the second call must receive a number. The first call returns a `PensionReader<number, number>`.",
+        "es": "`const rule = adjCurry((pair: PensionPair<string, number>) => pair[1] * 100);` y luego `rule('P-0001')('four')` informa TS2345 porque la segunda llamada debe recibir un número. La primera llamada devuelve un `PensionReader<number, number>`."
+      }
+    },
+    {
+      "id": "M30.L1.P3",
+      "question": {
+        "en": "For `L(X) = X × A` and `R(B) = A → B`, explain the hom-set correspondence and why `adjCurry` and `adjUncurry` are inverse on samples.",
+        "es": "Para `L(X) = X × A` y `R(B) = A → B`, explica la correspondencia de hom-sets y por qué `adjCurry` y `adjUncurry` son inversas en las muestras."
+      },
+      "answer": {
+        "en": "A function `g: X × A → B` corresponds to `adjCurry(g): X → (A → B)` by `adjCurry(g)(x)(a) = g([x, a])`. Going back, `adjUncurry(h)([x, a]) = h(x)(a)`. Thus `adjUncurry(adjCurry(g))` returns `g`, and `adjCurry(adjUncurry(h))` returns `h`; the lab tests these round trips on finite samples. Naturality for all types is a mathematical property, not something the TypeScript compiler proves.",
+        "es": "Una función `g: X × A → B` corresponde a `adjCurry(g): X → (A → B)` mediante `adjCurry(g)(x)(a) = g([x, a])`. Al volver, `adjUncurry(h)([x, a]) = h(x)(a)`. Así, `adjUncurry(adjCurry(g))` devuelve `g`, y `adjCurry(adjUncurry(h))` devuelve `h`; el laboratorio prueba estos viajes de ida y vuelta con muestras finitas. La naturalidad para todos los tipos es una propiedad matemática, no algo que el compilador de TypeScript demuestre."
+      }
+    }
+  ]
+}

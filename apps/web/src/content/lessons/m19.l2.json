@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 5,
+  "id": "M19.L2",
+  "moduleId": "M19",
+  "title": {
+    "en": "Mapped types and key remapping",
+    "es": "Tipos mapeados y remapeo de claves"
+  },
+  "concepts": [
+    "C-MAPPED-TYPES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional contribution record that needs flag, mutable, optional, required and renamed forms"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M19; prerequisites.lessons: M19.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and 1 define mapped types, modifiers and key remapping; sections.2 and 3 apply and limit them"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to 2 explain mapped syntax, keyof, indexed access, readonly and optional modifiers and the as clause"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.0 to 2 explain the syntax; example.steps explain the imports, mapped types and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2540 once, TS2339 once, TS2322 once and TS2741 once; practice M19.L2.P2 and P3 ask for error causes and modifier effects"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that mapped types are erased, tests use samples, runtime objects are not validated and business rules are not checked"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M19.L2.P1 to M19.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 19.1 and lesson 16.2; sections.1 and 2 connect lesson 18.2; sections.3 adds M20 and M21"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (three records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M19"
+    ],
+    "lessons": [
+      "M19.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "generics",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-MAPPED-TYPES-M19",
+        "locator": "Mapped Types",
+        "supportedClaim": "A mapped type is a generic type that uses a union of PropertyKeys, often from keyof, to iterate through keys and create a type; mapped types build on index signature syntax."
+      },
+      {
+        "sourceId": "SRC-TS-MAPPING-MODIFIERS-M19",
+        "locator": "Mapping Modifiers",
+        "supportedClaim": "Mapped types can add or remove readonly and optional modifiers with + or - prefixes; without a prefix, + is assumed."
+      },
+      {
+        "sourceId": "SRC-TS-KEY-REMAPPING-M19",
+        "locator": "Key Remapping via as",
+        "supportedClaim": "From TypeScript 4.1, an as clause in a mapped type can remap keys to new property names."
+      }
+    ],
+    "adaptationDescription": "The mapped type syntax, modifier rules and as key remapping are adapted from the Mapped Types, Mapping Modifiers and Key Remapping via as sections of the TypeScript Mapped Types page. ContributionRecord, ContributionFlags, MutableContribution, OptionalContribution, RequiredContribution, ContributionKeyMap, AliasedContribution, the helpers and the six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Write mapped types that transform every property of a fictional contribution record to flags, mutable, optional and required forms.",
+      "es": "Escribir tipos mapeados que transformen cada propiedad de un registro ficticio de contribución en formas de banderas, mutable, opcional y requerida."
+    },
+    {
+      "en": "Use as key remapping with an explicit key map to rename report fields without repeating property declarations.",
+      "es": "Usar el remapeo de claves as con un mapa explícito para renombrar campos de informe sin repetir declaraciones de propiedades."
+    },
+    {
+      "en": "Use mapped types in typed functions and state which key, modifier and missing-field errors the compiler reports.",
+      "es": "Usar tipos mapeados en funciones tipadas y enunciar qué errores de clave, modificador y campo faltante informa el compilador."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Transform every field by one rule",
+        "es": "Transformar cada campo con una regla"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension contribution record has `memberId`, `amount` and `period`. A report needs a flag for every field, an editable copy, a partial form, a complete form and a report view with renamed keys. Writing five interfaces by hand repeats the same field list and lets the forms drift apart. A mapped type derives a new object type by iterating over the keys of an existing type. This lesson continues `keyof` and indexed access from lesson 19.1 and interfaces from lesson 16.2.",
+          "es": "Un registro ficticio de contribución de pensión tiene `memberId`, `amount` y `period`. Un informe necesita una bandera por campo, una copia editable, un formulario parcial, un formulario completo y una vista de informe con claves renombradas. Escribir cinco interfaces a mano repite la misma lista de campos y permite que las formas se separen. Un tipo mapeado deriva un nuevo tipo de objeto iterando sobre las claves de un tipo existente. Esta lección continúa `keyof` y el acceso indexado de la lección 19.1 y las interfaces de la lección 16.2."
+        },
+        {
+          "en": "A mapped type has the form `{ [K in keyof T]: ... }`. The handbook says a mapped type is a generic type that uses a union of `PropertyKey` values, often created with `keyof`, to iterate through keys and create a type. `K` is the key variable; `keyof T` is the key union; `T[K]` is the indexed access type of that property. `ContributionFlags` maps every key of `ContributionRecord` to `boolean`. `MutableContribution` uses `-readonly` to remove the readonly marker, `OptionalContribution` adds `?`, and `RequiredContribution` uses `-?` to remove it.",
+          "es": "Un tipo mapeado tiene la forma `{ [K in keyof T]: ... }`. El manual dice que un tipo mapeado es un tipo genérico que usa una unión de valores `PropertyKey`, a menudo creada con `keyof`, para iterar sobre las claves y crear un tipo. `K` es la variable de clave; `keyof T` es la unión de claves; `T[K]` es el tipo de acceso indexado de esa propiedad. `ContributionFlags` asigna `boolean` a cada clave de `ContributionRecord`. `MutableContribution` usa `-readonly` para quitar la marca de solo lectura, `OptionalContribution` añade `?` y `RequiredContribution` usa `-?` para quitarla."
+        },
+        {
+          "en": "Key remapping adds an `as` clause: `{ [K in keyof T as NewKey]: ... }`. The handbook says that from TypeScript 4.1 onward, an `as` clause can remap keys in a mapped type. In the lab, `ContributionKeyMap` maps `memberId` to `id`, `amount` to `units` and `period` to `term`. `AliasedContribution` uses `ContributionKeyMap[K]` as the new key and keeps `ContributionRecord[K]` as the value type. The key map is explicit, so the compiler checks every remapped key. The handbook also shows template literal types for new names; this lesson uses a plain key map and leaves template literal types to lesson 20.",
+          "es": "El remapeo de claves añade una cláusula `as`: `{ [K in keyof T as NewKey]: ... }`. El manual dice que, desde TypeScript 4.1, una cláusula `as` puede remapear claves en un tipo mapeado. En el laboratorio, `ContributionKeyMap` asigna `memberId` a `id`, `amount` a `units` y `period` a `term`. `AliasedContribution` usa `ContributionKeyMap[K]` como nueva clave y conserva `ContributionRecord[K]` como tipo de valor. El mapa de claves es explícito, así que el compilador comprueba cada clave remapeada. El manual también muestra tipos literales de plantilla para nombres nuevos; esta lección usa un mapa de claves simple y deja los tipos literales de plantilla para la lección 20."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Applying mapped types in the lab",
+        "es": "Aplicar tipos mapeados en el laboratorio"
+      },
+      "paragraphs": [
+        {
+          "en": "`flagContribution` accepts a `ContributionRecord` and returns a `ContributionFlags` object with one boolean per field. `copyMutable` spreads the record into a `MutableContribution`, and `changeAmount` writes the `amount` field of that copy. `optionalLabel` accepts an `OptionalContribution`, so every field may be absent; it uses `??` to supply a label for missing values. `completeContribution` accepts a `RequiredContribution`, so every field must be present, and returns a full `ContributionRecord`. `aliasContribution` builds an `AliasedContribution` with the keys `id`, `units` and `term`.",
+          "es": "`flagContribution` acepta un `ContributionRecord` y devuelve un objeto `ContributionFlags` con un booleano por campo. `copyMutable` copia el registro en un `MutableContribution`, y `changeAmount` escribe el campo `amount` de esa copia. `optionalLabel` acepta un `OptionalContribution`, así que cada campo puede faltar; usa `??` para dar una etiqueta a los valores ausentes. `completeContribution` acepta un `RequiredContribution`, así que cada campo debe estar presente, y devuelve un `ContributionRecord` completo. `aliasContribution` construye un `AliasedContribution` con las claves `id`, `units` y `term`."
+        },
+        {
+          "en": "The compile-only block checks valid mapped values and four invalid cases. `mappedRecord.memberId = 'P-0002'` fails with TS2540 because `ContributionRecord` declares `memberId` as `readonly`. `mappedAlias.memberId` fails with TS2339 because the alias has `id`, not `memberId`. `mappedBadFlags` fails with TS2322 because `amount` must be a `boolean`. `mappedMissing` fails with TS2741 because `RequiredContribution` needs `period`. The valid checks include flags, a mutable copy, an optional value, a required value, an alias and the helper calls.",
+          "es": "El bloque de solo compilación comprueba valores mapeados válidos y cuatro casos inválidos. `mappedRecord.memberId = 'P-0002'` falla con TS2540 porque `ContributionRecord` declara `memberId` como `readonly`. `mappedAlias.memberId` falla con TS2339 porque el alias tiene `id`, no `memberId`. `mappedBadFlags` falla con TS2322 porque `amount` debe ser `boolean`. `mappedMissing` falla con TS2741 porque `RequiredContribution` necesita `period`. Las comprobaciones válidas incluyen banderas, una copia mutable, un valor opcional, un valor requerido, un alias y las llamadas a los ayudantes."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Shapes describe values",
+        "es": "Las formas describen valores"
+      },
+      "paragraphs": [
+        {
+          "en": "The mapped types describe shapes; they do not build values. Each helper still writes the object literal or spread that produces the runtime value. The `readonly` modifier is a compile-time restriction, not a runtime freeze: `copyMutable` creates a new object, and the tests check that changing the copy does not change the original record. A type assertion or a mutable alias can bypass a readonly check, as lesson 18.2 shows.",
+          "es": "Los tipos mapeados describen formas; no construyen valores. Cada ayudante sigue escribiendo el literal de objeto o la copia que produce el valor en tiempo de ejecución. El modificador `readonly` es una restricción de compilación, no una congelación en tiempo de ejecución: `copyMutable` crea un objeto nuevo y las pruebas comprueban que cambiar la copia no cambia el registro original. Una aserción de tipo o un alias mutable pueden saltar una comprobación de solo lectura, como muestra la lección 18.2."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks the four expected errors and the valid mapped values. Mapped types, modifiers and key remapping are type-level constructs; they are erased and produce no JavaScript. The emitted file contains the helper functions and their runtime object construction. The six tests run emitted JavaScript on samples: they check flags for valid and empty records, the mutable copy, optional labels, the required completion and the aliased keys. They do not prove that every record or every key map is valid.",
+          "es": "El compilador comprueba los cuatro errores esperados y los valores mapeados válidos. Los tipos mapeados, los modificadores y el remapeo de claves son construcciones de tipo; se borran y no producen JavaScript. El archivo emitido contiene las funciones ayudantes y su construcción de objetos en tiempo de ejecución. Las seis pruebas ejecutan JavaScript emitido con muestras: comprueban banderas para registros válidos y vacíos, la copia mutable, etiquetas opcionales, la finalización requerida y las claves con alias. No demuestran que todo registro o todo mapa de claves sea válido."
+        },
+        {
+          "en": "The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. Lesson 20 studies conditional types, `infer` and template literal types; lesson 21 studies recursive and utility types, branded types and emulated higher-kinded types. The member ids, amounts and periods are fictional and synthetic. The compiler checks mapped shapes; it does not check whether an amount is positive, whether a period is open or whether a contribution is authorized.",
+          "es": "La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 20 estudia tipos condicionales, `infer` y tipos literales de plantilla; la lección 21 estudia tipos recursivos y de utilidad, tipos de marca y tipos de tipo superior emulados. Los identificadores de afiliado, importes y periodos son ficticios y sintéticos. El compilador comprueba formas mapeadas; no comprueba si un importe es positivo, si un periodo está abierto o si una contribución está autorizada."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 19.1. Add src/mapped.ts, add imports and compile-only checks to src/type-checks.ts, and add test/mapped.test.js. Check the types, compile, then run six earlier tests and six new tests. The contribution records are fictional.",
+      "es": "Abre pension-lab de la lección 19.1. Agrega src/mapped.ts, añade importaciones y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/mapped.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Los registros de contribución son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 19.1.",
+          "es": "Entra en el proyecto de la lección 19.1."
+        }
+      },
+      {
+        "text": "export interface ContributionRecord {\n  readonly memberId: string;\n  readonly amount: number;\n  readonly period: string;\n}\n\nexport type ContributionFlags = {\n  readonly [K in keyof ContributionRecord]: boolean;\n};\n\nexport type MutableContribution = {\n  -readonly [K in keyof ContributionRecord]: ContributionRecord[K];\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/mapped.ts. It defines the contribution record, a flag map and a mutable mapped type.",
+          "es": "Guarda esto como el inicio de src/mapped.ts. Define el registro de contribución, un mapa de banderas y un tipo mapeado mutable."
+        }
+      },
+      {
+        "text": "\nexport type OptionalContribution = {\n  [K in keyof ContributionRecord]?: ContributionRecord[K];\n};\n\nexport type RequiredContribution = {\n  [K in keyof ContributionRecord]-?: ContributionRecord[K];\n};\n\nexport type ContributionKeyMap = {\n  readonly memberId: 'id';\n  readonly amount: 'units';\n  readonly period: 'term';\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the optional, required and key-map types. The modifiers add or remove readonly and optional markers.",
+          "es": "Agrega los tipos opcional, requerido y mapa de claves. Los modificadores añaden o quitan readonly y la marca opcional."
+        }
+      },
+      {
+        "text": "\nexport type AliasedContribution = {\n  readonly [K in keyof ContributionRecord as ContributionKeyMap[K]]: ContributionRecord[K];\n};\n\nexport const flagContribution = (record: ContributionRecord): ContributionFlags => ({\n  memberId: record.memberId.length > 0,\n  amount: record.amount > 0,\n  period: record.period.length > 0,\n});\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the aliased mapped type and the flag function. The as clause renames keys through the key map.",
+          "es": "Agrega el tipo mapeado con alias y la función de banderas. La cláusula as renombra claves mediante el mapa de claves."
+        }
+      },
+      {
+        "text": "\nexport const copyMutable = (record: ContributionRecord): MutableContribution => ({\n  ...record,\n});\n\nexport const changeAmount = (record: MutableContribution, amount: number): void => {\n  record.amount = amount;\n};\n\nexport const optionalLabel = (record: OptionalContribution): string =>\n  `${record.memberId ?? 'none'}:${record.amount ?? 0}:${record.period ?? 'none'}`;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the mutable copy, amount change and optional label helpers.",
+          "es": "Agrega los ayudantes de copia mutable, cambio de importe y etiqueta opcional."
+        }
+      },
+      {
+        "text": "\nexport const completeContribution = (record: RequiredContribution): ContributionRecord => ({\n  memberId: record.memberId,\n  amount: record.amount,\n  period: record.period,\n});\n\nexport const aliasContribution = (record: ContributionRecord): AliasedContribution => ({\n  id: record.memberId,\n  units: record.amount,\n  term: record.period,\n});\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the required completion and alias helpers.",
+          "es": "Agrega los ayudantes de finalización requerida y alias."
+        }
+      },
+      {
+        "text": "import {\n  aliasContribution,\n  changeAmount,\n  completeContribution,\n  copyMutable,\n  flagContribution,\n  optionalLabel,\n} from './mapped.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "import type {\n  AliasedContribution,\n  ContributionFlags,\n  ContributionRecord as MappedContributionRecord,\n  MutableContribution,\n  OptionalContribution,\n  RequiredContribution,\n} from './mapped.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this type-only import beside the value import. The alias avoids a clash with the earlier ContributionRecord type.",
+          "es": "Añade esta importación de solo tipos junto a la importación de valores. El alias evita un choque con el tipo ContributionRecord anterior."
+        }
+      },
+      {
+        "text": "const mappedRecord: MappedContributionRecord = {\n  memberId: 'P-0001',\n  amount: 1200,\n  period: '2026-01',\n};\nconst mappedFlags: ContributionFlags = flagContribution(mappedRecord);\nconst mappedMutable: MutableContribution = copyMutable(mappedRecord);\nconst mappedOptional: OptionalContribution = { memberId: 'P-0001' };\nconst mappedRequired: RequiredContribution = { ...mappedRecord };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid mapped-type values: flags, mutable copy, optional, required and alias.",
+          "es": "Agrega valores válidos de tipos mapeados: banderas, copia mutable, opcional, requerido y alias."
+        }
+      },
+      {
+        "text": "const mappedAlias: AliasedContribution = aliasContribution(mappedRecord);\nconst mappedText = optionalLabel(mappedOptional);\nconst mappedDone = completeContribution(mappedRequired);\nchangeAmount(mappedMutable, 1500);\n\n// @ts-expect-error a readonly ContributionRecord field cannot be assigned.\nmappedRecord.memberId = 'P-0002';\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the alias call, the optional label, the completion call and the readonly error.",
+          "es": "Agrega la llamada de alias, la etiqueta opcional, la llamada de finalización y el error de solo lectura."
+        }
+      },
+      {
+        "text": "// @ts-expect-error an aliased record has no memberId property.\nconst mappedBadAlias = mappedAlias.memberId;\n\n// @ts-expect-error a ContributionFlags amount must be a boolean.\nconst mappedBadFlags: ContributionFlags = { memberId: true, amount: 'yes', period: true };\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the expected errors for the missing alias key and the wrong flag type.",
+          "es": "Agrega los errores esperados para la clave de alias ausente y el tipo de bandera incorrecto."
+        }
+      },
+      {
+        "text": "// @ts-expect-error a RequiredContribution needs period.\nconst mappedMissing: RequiredContribution = { memberId: 'P-0003', amount: 10 };\n\nexport const mappedChecks = [\n  mappedRecord,\n  mappedFlags,\n  mappedMutable,\n  mappedOptional,\n  mappedRequired,\n  mappedAlias,\n  mappedText,\n  mappedDone,\n  mappedBadAlias,\n  mappedBadFlags,\n  mappedMissing,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the expected error for a missing required field and the export. The export uses every check value.",
+          "es": "Agrega el error esperado para un campo requerido ausente y la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  aliasContribution,\n  changeAmount,\n  completeContribution,\n  copyMutable,\n  flagContribution,\n  optionalLabel,\n} from '../dist/mapped.js';\n\nconst record = { memberId: 'P-0001', amount: 1200, period: '2026-01' };\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/mapped.test.js and define one sample record. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/mapped.test.js y define un registro de muestra. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('flagContribution marks every field true for a valid record', () => {\n  assert.deepEqual(flagContribution(record), { memberId: true, amount: true, period: true });\n});\n\ntest('flagContribution marks empty values false', () => {\n  assert.deepEqual(flagContribution({ memberId: '', amount: 0, period: '' }), {\n    memberId: false,\n    amount: false,\n    period: false,\n  });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 1 and 2. They check the flag map for valid and empty records.",
+          "es": "Agrega las pruebas 1 y 2. Comprueban el mapa de banderas para registros válidos y vacíos."
+        }
+      },
+      {
+        "text": "\ntest('copyMutable leaves the original unchanged', () => {\n  const copy = copyMutable(record);\n  changeAmount(copy, 1500);\n  assert.notEqual(copy, record);\n  assert.equal(copy.amount, 1500);\n  assert.equal(record.amount, 1200);\n});\n\ntest('optionalLabel handles missing fields', () => {\n  assert.equal(optionalLabel({}), 'none:0:none');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 3 and 4. They check the mutable copy and the optional label.",
+          "es": "Agrega las pruebas 3 y 4. Comprueban la copia mutable y la etiqueta opcional."
+        }
+      },
+      {
+        "text": "\ntest('completeContribution returns all three fields', () => {\n  assert.deepEqual(completeContribution(record), record);\n});\n\ntest('aliasContribution returns renamed keys', () => {\n  assert.deepEqual(aliasContribution(record), { id: 'P-0001', units: 1200, term: '2026-01' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 5 and 6. They check the required completion and the aliased keys.",
+          "es": "Agrega las pruebas 5 y 6. Comprueban la finalización requerida y las claves con alias."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks both lessons and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba ambas lecciones y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/mapped.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/mapped.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/keys.test.js test/mapped.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The five code steps at the start make src/mapped.ts. The two import steps and the four check steps extend src/type-checks.ts. The import step and the three test steps make test/mapped.test.js. The mapped names avoid a clash with earlier lessons.",
+        "es": "Los cinco pasos de código del inicio forman src/mapped.ts. Los dos pasos de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los tres pasos de prueba forman test/mapped.test.js. Los nombres mapped evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The four // @ts-expect-error directives mark expected failures: TS2540 for the readonly field, TS2339 for the missing alias key, TS2322 for the wrong flag type, and TS2741 for the missing required period. tsc fails if one of these errors disappears.",
+        "es": "Las cuatro directivas // @ts-expect-error marcan fallos esperados: TS2540 para el campo de solo lectura, TS2339 para la clave de alias ausente, TS2322 para el tipo de bandera incorrecto y TS2741 para el periodo requerido ausente. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/mapped.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/mapped.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the four marked lines give TS2540 once, TS2339 once, TS2322 once and TS2741 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las cuatro líneas marcadas dan TS2540 una vez, TS2339 una vez, TS2322 una vez y TS2741 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, amounts and periods are fictional. The emitted JavaScript contains functions and values only; the tests check runtime results, not type-level guarantees.",
+        "es": "Los identificadores de afiliado, importes y periodos son ficticios. El JavaScript emitido contiene solo funciones y valores; las pruebas comprueban resultados en tiempo de ejecución, no garantías de tipo."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M19.L2.P1",
+      "question": {
+        "en": "Write the mapped type that turns every property of `ContributionRecord` into a `boolean`, and name the five operations in the lab that use mapped types.",
+        "es": "Escribe el tipo mapeado que convierte cada propiedad de `ContributionRecord` en `boolean` y nombra las cinco operaciones del laboratorio que usan tipos mapeados."
+      },
+      "answer": {
+        "en": "`type ContributionFlags = { readonly [K in keyof ContributionRecord]: boolean };`. The lab uses mapped types for flags, the mutable copy, the optional form, the required form and the aliased form; the aliased form also uses key remapping.",
+        "es": "`type ContributionFlags = { readonly [K in keyof ContributionRecord]: boolean };`. El laboratorio usa tipos mapeados para banderas, la copia mutable, la forma opcional, la forma requerida y la forma con alias; la forma con alias también usa remapeo de claves."
+      }
+    },
+    {
+      "id": "M19.L2.P2",
+      "question": {
+        "en": "Why does `mappedAlias.memberId` give TS2339, and why does `mappedRecord.memberId = 'P-0002'` give TS2540?",
+        "es": "¿Por qué `mappedAlias.memberId` da TS2339 y por qué `mappedRecord.memberId = 'P-0002'` da TS2540?"
+      },
+      "answer": {
+        "en": "`AliasedContribution` remaps `memberId` to `id`, so it has no `memberId` property; reading it gives TS2339. `ContributionRecord` declares `memberId` as `readonly`, so assigning to it gives TS2540.",
+        "es": "`AliasedContribution` remapea `memberId` a `id`, así que no tiene la propiedad `memberId`; leerla da TS2339. `ContributionRecord` declara `memberId` como `readonly`, así que asignarle un valor da TS2540."
+      }
+    },
+    {
+      "id": "M19.L2.P3",
+      "question": {
+        "en": "Explain what `-readonly`, `?`, `-?` and `as` do in a mapped type, using the lab contribution types as examples.",
+        "es": "Explica qué hacen `-readonly`, `?`, `-?` y `as` en un tipo mapeado, usando los tipos de contribución del laboratorio como ejemplos."
+      },
+      "answer": {
+        "en": "`-readonly` removes readonly, as in `MutableContribution`; `?` makes each property optional, as in `OptionalContribution`; `-?` removes optionality, as in `RequiredContribution`; `as` remaps each key, as in `AliasedContribution`, which turns `memberId`, `amount` and `period` into `id`, `units` and `term`.",
+        "es": "`-readonly` quita readonly, como en `MutableContribution`; `?` hace opcional cada propiedad, como en `OptionalContribution`; `-?` quita la opcionalidad, como en `RequiredContribution`; `as` remapea cada clave, como en `AliasedContribution`, que convierte `memberId`, `amount` y `period` en `id`, `units` y `term`."
+      }
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 5,
+  "id": "M36.L2",
+  "moduleId": "M36",
+  "title": {
+    "en": "State machines and transitions",
+    "es": "Máquinas de estado y transiciones"
+  },
+  "concepts": [
+    "C-STATE-MACHINES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension case workflow with illegal moves under a flat status string"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M36; prerequisites.lessons: M36.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define finite-state machine, state, event, guard, transition and TransitionResult"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain CaseState, CaseEvent, CaseActor, TransitionResult and assertNeverTransition"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain switch, guards and exhaustive default; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 and TS2345; practice P2 asks for an illegal transition"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states what the compiler checks, runtime limits, non-authentication and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M36.L2.P1 to M36.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects M36.L1 and M38; sections.1 connects M11.2; sections.3 adds M37"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (four records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M36"
+    ],
+    "lessons": [
+      "M36.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "union-types",
+      "literal-types",
+      "discriminated-unions"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-FSM-M36",
+        "locator": "Finite-state machine",
+        "supportedClaim": "A finite-state machine has a finite set of states, starts in an initial state, and changes state on inputs; the change is called a transition."
+      },
+      {
+        "sourceId": "SRC-WIKI-FSM-CONCEPTS-M36",
+        "locator": "Concepts and terminology",
+        "supportedClaim": "A state describes the status of a system waiting to execute a transition; a transition runs when a condition is fulfilled or an event is received."
+      },
+      {
+        "sourceId": "SRC-TS-LITERAL-TYPES",
+        "locator": "Literal Types",
+        "supportedClaim": "Literal union types can name a finite set of state and event strings and let TypeScript check membership."
+      },
+      {
+        "sourceId": "SRC-TS-NARROWING",
+        "locator": "Narrowing",
+        "supportedClaim": "TypeScript narrows a union when code checks its discriminant, so each branch can be handled with its own members."
+      }
+    ],
+    "adaptationDescription": "The finite-state machine definition and terminology are adapted from the Wikipedia page Finite-state machine, sections Finite-state machine and Concepts and terminology. The literal union and narrowing rules are adapted from the TypeScript Everyday Types and Narrowing pages. The pension case workflow, CaseState, CaseEvent, CaseActor, TransitionResult, transition, assertNeverTransition, all ids, actors and the six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Model a fictional pension case workflow as a finite set of states, events and guarded transitions.",
+      "es": "Modelar un flujo de casos de pensión ficticio como un conjunto finito de estados, eventos y transiciones con guardas."
+    },
+    {
+      "en": "Implement a total transition function that returns a result for every declared state, event and actor combination.",
+      "es": "Implementar una función de transición total que devuelva un resultado para cada combinación declarada de estado, evento y actor."
+    },
+    {
+      "en": "Test the transition table, including illegal moves, and state what exhaustive type checks do not prove at run time.",
+      "es": "Probar la tabla de transiciones, incluidas las jugadas ilegales, y enunciar qué no demuestran las comprobaciones exhaustivas de tipos en tiempo de ejecución."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A case that moves through stages",
+        "es": "Un caso que avanza por etapas"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension office moves a case through review. The case starts in draft, goes to reviewing, and then to approved or rejected. An approved case can be paid, and a rejected case can return to draft. A single `status: string` field permits illegal moves such as paying a draft. This lesson models the allowed moves as a finite-state machine, building on the case invariants from lesson 36.1.",
+          "es": "Una oficina de pensiones ficticia mueve un caso a través de la revisión. El caso empieza en borrador, pasa a revisión y luego a aprobado o rechazado. Un caso aprobado se puede pagar y un caso rechazado puede volver a borrador. Un solo campo `status: string` permite movimientos ilegales como pagar un borrador. Esta lección modela los movimientos permitidos como una máquina de estados finita, a partir de los invariantes de caso de la lección 36.1."
+        },
+        {
+          "en": "A finite-state machine is a mathematical model of computation. It is in exactly one of a finite number of states at any time. Inputs cause transitions from one state to another. The lesson uses three finite sets: `CaseState` with five states, `CaseEvent` with five events, and `CaseActor` with three roles. A state is a description of the status of a system waiting to execute a transition; a transition runs when its condition is fulfilled or its event is received.",
+          "es": "Una máquina de estados finita es un modelo matemático de computación. Está en exactamente uno de un número finito de estados en cualquier momento. Las entradas provocan transiciones de un estado a otro. La lección usa tres conjuntos finitos: `CaseState` con cinco estados, `CaseEvent` con cinco eventos y `CaseActor` con tres roles. Un estado describe la situación de un sistema que espera ejecutar una transición; una transición se ejecuta cuando se cumple su condición o se recibe su evento."
+        },
+        {
+          "en": "The result type is `TransitionResult`. A successful transition returns `{ ok: true, state }` and a refused transition returns `{ ok: false, error }`. This course-specific union is enough for the state machine; lesson 38 studies general Option and Result types. The actor parameter is a guard: an event can be enabled for one role and refused for another.",
+          "es": "El tipo de resultado es `TransitionResult`. Una transición correcta devuelve `{ ok: true, state }` y una transición rechazada devuelve `{ ok: false, error }`. Esta unión propia del curso basta para la máquina de estados; la lección 38 estudia tipos Option y Result generales. El parámetro de actor es una guarda: un evento puede estar habilitado para un rol y rechazado para otro."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "States, events and guards",
+        "es": "Estados, eventos y guardas"
+      },
+      "paragraphs": [
+        {
+          "en": "The function `transition(state, event, actor)` is total over its declared types: every combination returns a `TransitionResult`. The underlying relation is partial, because only some moves are legal. The function turns an illegal pair into an error result instead of returning an arbitrary state. A caller must check `result.ok` before reading `result.state`, because the failure branch has no `state` property.",
+          "es": "La función `transition(state, event, actor)` es total sobre sus tipos declarados: cada combinación devuelve un `TransitionResult`. La relación subyacente es parcial, porque solo algunos movimientos son legales. La función convierte un par ilegal en un resultado de error en lugar de devolver un estado arbitrario. Quien llama debe comprobar `result.ok` antes de leer `result.state`, porque la rama de fallo no tiene la propiedad `state`."
+        },
+        {
+          "en": "The table has five legal moves. `draft` plus `submit` gives `reviewing`. `reviewing` plus `approve` gives `approved` only for a `reviewer`; `reviewing` plus `reject` gives `rejected` only for a `reviewer`. `approved` plus `pay` gives `paid` only for `finance`. `rejected` plus `reopen` gives `draft` only for an `analyst`. Every other state, event and actor combination returns an error. `paid` is terminal: no event leaves it.",
+          "es": "La tabla tiene cinco movimientos legales. `draft` más `submit` da `reviewing`. `reviewing` más `approve` da `approved` solo para un `reviewer`; `reviewing` más `reject` da `rejected` solo para un `reviewer`. `approved` más `pay` da `paid` solo para `finance`. `rejected` más `reopen` da `draft` solo para un `analyst`. Cualquier otra combinación de estado, evento y actor devuelve un error. `paid` es terminal: ningún evento lo abandona."
+        },
+        {
+          "en": "The implementation uses a `switch (state)` and `if` guards. Each `case` handles one state. The `default` branch receives a value of type `never`, and `assertNeverTransition` accepts only `never`. If someone adds a state to `CaseState` and forgets a branch, the compiler reports an error. This is the same exhaustiveness idea used with discriminated unions in lesson 11.2, now applied to an event-driven model.",
+          "es": "La implementación usa un `switch (state)` y guardas con `if`. Cada `case` trata un estado. La rama `default` recibe un valor de tipo `never`, y `assertNeverTransition` acepta solo `never`. Si alguien añade un estado a `CaseState` y olvida una rama, el compilador informa un error. Esta es la misma idea de exhaustividad usada con uniones discriminadas en la lección 11.2, ahora aplicada a un modelo guiado por eventos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Testing the transition table",
+        "es": "Probar la tabla de transiciones"
+      },
+      "paragraphs": [
+        {
+          "en": "The lab tests valid moves and refusals. Valid samples cover `draft` to `reviewing`, reviewer approval to `approved`, reviewer rejection to `rejected`, analyst reopening to `draft`, and finance payment to `paid`. Invalid samples cover an analyst trying to approve, a reviewer trying to pay, a draft trying to pay, a reviewing case trying to submit again, and any event on the terminal `paid` state.",
+          "es": "El laboratorio prueba movimientos válidos y rechazos. Las muestras válidas cubren de `draft` a `reviewing`, la aprobación del revisor a `approved`, el rechazo del revisor a `rejected`, la reapertura del analista a `draft` y el pago de finanzas a `paid`. Las muestras inválidas cubren un analista que intenta aprobar, un revisor que intenta pagar, un borrador que intenta pagar, un caso en revisión que intenta enviarse otra vez y cualquier evento sobre el estado terminal `paid`."
+        },
+        {
+          "en": "One test loops over all 5 states, 5 events and 3 actors: 75 combinations. It checks that every call returns a boolean `ok`, that a successful result names a state in the declared set, and that a failed result carries a string error. This catches missing branches and misspelled state strings on the tested set. It is finite sample evidence, not a mathematical proof about future changes or external callers.",
+          "es": "Una prueba recorre los 5 estados, 5 eventos y 3 actores: 75 combinaciones. Comprueba que cada llamada devuelve un `ok` booleano, que un resultado correcto nombra un estado del conjunto declarado y que un resultado fallido lleva un error de texto. Esto detecta ramas ausentes y textos de estado mal escritos en el conjunto probado. Es evidencia de muestras finitas, no una prueba matemática sobre cambios futuros o llamadas externas."
+        },
+        {
+          "en": "The state table is a design artifact, not a database. Real workflow rules can add deadlines, approvals, exceptions and audit requirements. If the model grows, keep the transition table explicit and test each legal and illegal edge. The course uses the workflow only to make state, event, guard and transition concrete.",
+          "es": "La tabla de estados es un artefacto de diseño, no una base de datos. Las reglas reales de un flujo pueden añadir plazos, aprobaciones, excepciones y requisitos de auditoría. Si el modelo crece, mantén explícita la tabla de transiciones y prueba cada arista legal e ilegal. El curso usa el flujo solo para hacer concretos el estado, el evento, la guarda y la transición."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The code and compile-only block check five facts. Valid state, event and actor values type-check; a typed `transition` call returns `TransitionResult`; assigning `archived` to `CaseState` gives TS2322; passing `cancel` as a `CaseEvent` gives TS2345; and the `never` guard in the default branch makes a missing state a compile-time failure when the switch is updated.",
+          "es": "El código y el bloque de solo compilación comprueban cinco hechos. Los valores válidos de estado, evento y actor pasan el tipo; una llamada tipada a `transition` devuelve `TransitionResult`; asignar `archived` a `CaseState` da TS2322; pasar `cancel` como `CaseEvent` da TS2345; y la guarda `never` en la rama por defecto hace que un estado faltante sea un fallo de compilación al actualizar el `switch`."
+        },
+        {
+          "en": "The compiler checks declared types, not runtime data. The emitted JavaScript contains a function and literal strings, not the finite-state model. A JavaScript caller, a JSON payload or an `as` assertion can pass a value outside the union. The actor check in `transition` compares string values; it is not authentication or authorization. The tests check samples, and the browser page has no TypeScript compiler (OI-035). The recorded run used TypeScript 7.0.2 and Node.js 24.22.1.",
+          "es": "El compilador comprueba tipos declarados, no datos en tiempo de ejecución. El JavaScript emitido contiene una función y textos literales, no el modelo de estados finitos. Un llamador de JavaScript, un contenido JSON o una aserción `as` puede pasar un valor fuera de la unión. La comprobación de actor en `transition` compara textos; no es autenticación ni autorización. Las pruebas comprueban muestras, y la página del navegador no tiene compilador de TypeScript (OI-035). La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1."
+        },
+        {
+          "en": "The case ids, events, actors and workflow are fictional. They do not describe a real pension process or legal rule. Lesson 37 connects requirement identifiers, types, functions and tests so a rule can be followed from statement to check. This lesson does not claim that a passing test proves the workflow correct for every possible policy.",
+          "es": "Los identificadores de caso, eventos, actores y el flujo son ficticios. No describen un proceso real de pensiones ni una regla legal. La lección 37 conecta identificadores de requisitos, tipos, funciones y pruebas para seguir una regla desde el enunciado hasta la comprobación. Esta lección no afirma que una prueba aprobada demuestre que el flujo es correcto para toda política posible."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 36.1. Add src/state-machines.ts, add an import and compile-only checks to src/type-checks.ts, and add test/state-machines.test.js. Check the types, compile, then run six earlier tests and six new tests. The case workflow is fictional.",
+      "es": "Abre pension-lab de la lección 36.1. Agrega src/state-machines.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/state-machines.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. El flujo de casos es ficticio."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 36.1.",
+          "es": "Entra en el proyecto de la lección 36.1."
+        }
+      },
+      {
+        "text": "export type CaseState = 'draft' | 'reviewing' | 'approved' | 'rejected' | 'paid';\nexport type CaseEvent = 'submit' | 'approve' | 'reject' | 'pay' | 'reopen';\nexport type CaseActor = 'analyst' | 'reviewer' | 'finance';\nexport type TransitionResult =\n  | { readonly ok: true; readonly state: CaseState }\n  | { readonly ok: false; readonly error: string };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/state-machines.ts. The literal unions list the legal states, events and actors.",
+          "es": "Guarda esto como el inicio de src/state-machines.ts. Las uniones literales enumeran los estados, eventos y actores legales."
+        }
+      },
+      {
+        "text": "\nexport const transition = (state: CaseState, event: CaseEvent, actor: CaseActor): TransitionResult => {\n  switch (state) {\n    case 'draft':\n      if (event === 'submit') return { ok: true, state: 'reviewing' };\n      return { ok: false, error: `cannot ${event} from draft` };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the transition function header, the draft branch and the start of its switch.",
+          "es": "Agrega la cabecera de la función transition, la rama draft y el inicio de su switch."
+        }
+      },
+      {
+        "text": "\n    case 'reviewing':\n      if (event === 'approve' && actor === 'reviewer') return { ok: true, state: 'approved' };\n      if (event === 'reject' && actor === 'reviewer') return { ok: true, state: 'rejected' };\n      return { ok: false, error: `cannot ${event} for ${actor}` };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the reviewing branch. Reviewer guards allow approve and reject; other events return an error.",
+          "es": "Agrega la rama reviewing. Las guardas de reviewer permiten approve y reject; otros eventos devuelven un error."
+        }
+      },
+      {
+        "text": "\n    case 'approved':\n      if (event === 'pay' && actor === 'finance') return { ok: true, state: 'paid' };\n      return { ok: false, error: `cannot ${event} for ${actor}` };\n    case 'rejected':\n      if (event === 'reopen' && actor === 'analyst') return { ok: true, state: 'draft' };\n      return { ok: false, error: `cannot ${event} for ${actor}` };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the approved and rejected branches with their finance and analyst guards.",
+          "es": "Agrega las ramas approved y rejected con sus guardas de finance y analyst."
+        }
+      },
+      {
+        "text": "\n    case 'paid':\n      return { ok: false, error: 'paid is terminal' };\n    default:\n      return assertNeverTransition(state);\n  }\n};\n\nconst assertNeverTransition = (value: never): never => {\n  throw new Error(`unexpected state ${String(value)}`);\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the terminal paid branch, the never default branch and the assertNeverTransition helper.",
+          "es": "Agrega la rama terminal paid, la rama default never y el ayudante assertNeverTransition."
+        }
+      },
+      {
+        "text": "import {\n  transition as caseTransition,\n  type CaseActor,\n  type CaseEvent,\n  type CaseState,\n} from './state-machines.js';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst transitionCheckState: CaseState = 'draft';\nconst transitionCheckEvent: CaseEvent = 'submit';\nconst transitionCheckActor: CaseActor = 'analyst';\nconst transitionCheckResult = caseTransition(transitionCheckState, transitionCheckEvent, transitionCheckActor);\nconst transitionCheckFailed = caseTransition('draft', 'pay', 'finance');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid state, event and actor values, a transition call and a refused pay call.",
+          "es": "Agrega valores válidos de estado, evento y actor, una llamada a transition y una llamada de pago rechazada."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error an unknown state is not assignable.\nconst transitionCheckBadState: CaseState = 'archived';\n// @ts-expect-error an unknown event is not assignable.\nconst transitionCheckBadEvent = caseTransition('draft', 'cancel', 'analyst');\nexport const transitionsChecks = [transitionCheckResult, transitionCheckFailed, transitionCheckBadState, transitionCheckBadEvent];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the expected errors for an unknown state and an unknown event, plus the export.",
+          "es": "Agrega los errores esperados para un estado desconocido y un evento desconocido, más la exportación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { transition } from '../dist/state-machines.js';\n\ntest('draft moves to reviewing on submit', () => {\n  assert.deepEqual(transition('draft', 'submit', 'analyst'), {\n    ok: true,\n    state: 'reviewing',\n  });\n});",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/state-machines.test.js. The first test covers draft to reviewing.",
+          "es": "Guarda esto como el inicio de test/state-machines.test.js. La primera prueba cubre de draft a reviewing."
+        }
+      },
+      {
+        "text": "\n\ntest('only a reviewer can approve', () => {\n  assert.deepEqual(transition('reviewing', 'approve', 'reviewer'), {\n    ok: true,\n    state: 'approved',\n  });\n  assert.equal(transition('reviewing', 'approve', 'analyst').ok, false);\n});",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the reviewer approval test and the analyst refusal.",
+          "es": "Agrega la prueba de aprobación del revisor y el rechazo del analista."
+        }
+      },
+      {
+        "text": "\n\ntest('rejected cases reopen to draft for an analyst', () => {\n  assert.deepEqual(transition('reviewing', 'reject', 'reviewer'), {\n    ok: true,\n    state: 'rejected',\n  });\n  assert.deepEqual(transition('rejected', 'reopen', 'analyst'), {\n    ok: true,\n    state: 'draft',\n  });\n});",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the rejection and analyst reopen test.",
+          "es": "Agrega la prueba de rechazo y reapertura por el analista."
+        }
+      },
+      {
+        "text": "\n\ntest('approved moves to paid only for finance, and paid is terminal', () => {\n  assert.deepEqual(transition('approved', 'pay', 'finance'), {\n    ok: true,\n    state: 'paid',\n  });\n  assert.equal(transition('approved', 'pay', 'reviewer').ok, false);\n  assert.equal(transition('paid', 'reopen', 'analyst').ok, false);\n});",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the finance payment and terminal paid state test.",
+          "es": "Agrega la prueba de pago de finanzas y estado terminal paid."
+        }
+      },
+      {
+        "text": "\n\ntest('an event not enabled in the current state is refused', () => {\n  assert.equal(transition('draft', 'pay', 'finance').ok, false);\n  assert.equal(transition('reviewing', 'submit', 'analyst').ok, false);\n});",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the test for events that are not enabled in the current state.",
+          "es": "Agrega la prueba de eventos no habilitados en el estado actual."
+        }
+      },
+      {
+        "text": "\n\ntest('all state, event and actor pairs return a result', () => {\n  const states = ['draft', 'reviewing', 'approved', 'rejected', 'paid'];\n  const events = ['submit', 'approve', 'reject', 'pay', 'reopen'];\n  const actors = ['analyst', 'reviewer', 'finance'];\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the start of the loop test over all states, events and actors.",
+          "es": "Agrega el inicio de la prueba de bucle sobre todos los estados, eventos y actores."
+        }
+      },
+      {
+        "text": "  let ok = 0;\n  for (const s of states) for (const e of events) for (const a of actors) {\n    const r = transition(s, e, a);\n    if (r.ok) { assert.ok(states.includes(r.state)); ok += 1; }\n    else assert.equal(typeof r.error, 'string');\n  }\n  assert.ok(ok > 0);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the rest of the loop assertions. It ends test 6 and the test file.",
+          "es": "Agrega el resto de las aserciones del bucle. Termina la prueba 6 y el archivo de pruebas."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the TypeScript files and writes nothing. The two // @ts-expect-error lines are expected errors; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los archivos de TypeScript y no escribe nada. Las dos líneas // @ts-expect-error son errores esperados; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/state-machines.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/state-machines.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/invariants.test.js test/state-machines.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The five code steps at the start make src/state-machines.ts. The import step and the two check steps extend src/type-checks.ts. The import step and the seven test steps make test/state-machines.test.js; test 6 spans the last two steps.",
+        "es": "Los cinco pasos de código del inicio forman src/state-machines.ts. El paso de importación y los dos pasos de comprobación amplían src/type-checks.ts. El paso de importación y los siete pasos de prueba forman test/state-machines.test.js; la prueba 6 ocupa los dos últimos pasos."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2322 for the unknown state archived and TS2345 for the unknown event cancel.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 para el estado desconocido archived y TS2345 para el evento desconocido cancel."
+      },
+      {
+        "en": "The test imports dist/state-machines.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples and all 75 declared combinations, not arbitrary strings.",
+        "es": "La prueba importa dist/state-machines.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras y las 75 combinaciones declaradas, no textos arbitrarios."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the two marked lines give TS2322 once and TS2345 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las dos líneas marcadas dan TS2322 una vez y TS2345 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The case workflow, states, events and actors are fictional. The emitted JavaScript contains a function and strings; the tests check runtime results, not authentication, policy or legal rules.",
+        "es": "El flujo de casos, estados, eventos y actores son ficticios. El JavaScript emitido contiene una función y textos; las pruebas comprueban resultados en tiempo de ejecución, no autenticación, política ni reglas legales."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M36.L2.P1",
+      "question": {
+        "en": "List the five legal state changes and the actor guard for each. What does transition return for an illegal move?",
+        "es": "Enumera los cinco cambios legales de estado y la guarda de actor de cada uno. ¿Qué devuelve transition para un movimiento ilegal?"
+      },
+      "answer": {
+        "en": "draft + submit -> reviewing (any declared actor); reviewing + approve -> approved (reviewer); reviewing + reject -> rejected (reviewer); approved + pay -> paid (finance); rejected + reopen -> draft (analyst). Any other combination returns `{ ok: false, error }`; for example, an analyst approving returns an error.",
+        "es": "draft + submit -> reviewing (cualquier actor declarado); reviewing + approve -> approved (reviewer); reviewing + reject -> rejected (reviewer); approved + pay -> paid (finance); rejected + reopen -> draft (analyst). Cualquier otra combinación devuelve `{ ok: false, error }`; por ejemplo, un analista aprobando devuelve un error."
+      }
+    },
+    {
+      "id": "M36.L2.P2",
+      "question": {
+        "en": "Give one illegal move that the type checker accepts as a call but the transition function refuses. Explain why it is a runtime refusal.",
+        "es": "Da un movimiento ilegal que el comprobador de tipos acepta como llamada pero la función transition rechaza. Explica por qué es un rechazo en tiempo de ejecución."
+      },
+      "answer": {
+        "en": "`transition('draft', 'pay', 'finance')` type-checks because draft is a CaseState, pay is a CaseEvent and finance is a CaseActor. The switch enters the draft branch, sees that pay is not submit, and returns `{ ok: false, error: 'cannot pay from draft' }`. The types describe possible values; the function decides which combinations are legal.",
+        "es": "`transition('draft', 'pay', 'finance')` pasa el tipo porque draft es un CaseState, pay es un CaseEvent y finance es un CaseActor. El switch entra en la rama draft, ve que pay no es submit y devuelve `{ ok: false, error: 'cannot pay from draft' }`. Los tipos describen valores posibles; la función decide qué combinaciones son legales."
+      }
+    },
+    {
+      "id": "M36.L2.P3",
+      "question": {
+        "en": "What does the state machine model guarantee, and what does a passing test suite not prove?",
+        "es": "¿Qué garantiza el modelo de máquina de estados y qué no demuestra una suite de pruebas aprobada?"
+      },
+      "answer": {
+        "en": "The model declares a finite set of states, events and actors and makes every declared call return a TransitionResult; illegal moves become explicit errors and the never branch catches a missing state at compile time. Tests check samples and all 75 declared combinations. They do not prove that the rules match real pension law, that actor strings are authenticated, that external callers pass valid strings, or that future changes keep the table correct.",
+        "es": "El modelo declara un conjunto finito de estados, eventos y actores y hace que cada llamada declarada devuelva un TransitionResult; los movimientos ilegales se convierten en errores explícitos y la rama never detecta un estado faltante en compilación. Las pruebas comprueban muestras y las 75 combinaciones declaradas. No demuestran que las reglas coincidan con la ley real de pensiones, que los textos de actor estén autenticados, que llamadores externos pasen textos válidos o que cambios futuros mantengan correcta la tabla."
+      }
+    }
+  ]
+}

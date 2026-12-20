@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 5,
+  "id": "M16.L2",
+  "moduleId": "M16",
+  "title": {
+    "en": "Interfaces, type aliases and declaration merging",
+    "es": "Interfaces, alias de tipo y fusión de declaraciones"
+  },
+  "concepts": [
+    "C-INTERFACES-ALIASES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension case that needs a named object shape and a named primitive code"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M15; prerequisites.lessons: M16.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 defines interface and type alias; sections.1 defines extends and declaration merging; sections.2 gives selection rules"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain interface, type alias, extends, reopening, merging, duplicate members and overloads"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain the syntax; example.steps explain the imports, merged declarations and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2300 twice, TS2741 twice and TS2717 once; practice M16.L2.P2 and P3 ask for examples and a counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that the emitted JavaScript contains runtime functions and values, not merged interface declarations, assertions bypass checks, tests use samples and business rules are not checked"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M16.L2.P1 to M16.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 25 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 15.1; section 2.0 connects lesson 16.1; sections.3 adds lessons 17 and 18"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (three records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M15"
+    ],
+    "lessons": [
+      "M16.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "intersection-types",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-INTERFACES",
+        "locator": "Interfaces",
+        "supportedClaim": "An interface declaration names an object type; an interface can extend another interface with extends, and a type alias cannot be reopened to add new properties while an interface can be declared again and merged."
+      },
+      {
+        "sourceId": "SRC-TS-TYPE-ALIASES",
+        "locator": "Type Aliases",
+        "supportedClaim": "A type alias is a name for any type, including primitives, object types, unions and intersections; repeated values check structure, not the alias name."
+      },
+      {
+        "sourceId": "SRC-TS-DECLARATION-MERGING",
+        "locator": "Merging Interfaces",
+        "supportedClaim": "Interface declarations with the same name merge into one definition; non-function members must be unique or have the same type, and function members of the same name become overloads with later declarations taking higher precedence."
+      }
+    ],
+    "adaptationDescription": "The interface and type alias syntax, the extends rule, reopening and the heuristic to prefer interfaces until a type feature is needed are adapted from the Interfaces section of Everyday Types. The type alias definition is adapted from the Type Aliases section of the same page. The interface merging rules, duplicate member rule and overload precedence are adapted from Merging Interfaces in the Declaration Merging page. PensionCase, ReviewedCase, CaseSummary, CaseCode, the functions, values and the six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Declare an interface and a type alias for a fictional pension case, and extend an interface with `extends`.",
+      "es": "Declarar una interfaz y un alias de tipo para un caso de pensión ficticio, y extender una interfaz con `extends`."
+    },
+    {
+      "en": "Merge two interface declarations and state the rules for duplicate members and function overloads.",
+      "es": "Fusionar dos declaraciones de interfaz y enunciar las reglas para miembros duplicados y sobrecargas de función."
+    },
+    {
+      "en": "Choose between an interface and a type alias for unions, intersections, primitives and object shapes.",
+      "es": "Elegir entre una interfaz y un alias de tipo para uniones, intersecciones, primitivos y formas de objeto."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Naming a shape",
+        "es": "Nombrar una forma"
+      },
+      "paragraphs": [
+        {
+          "en": "A pension case has a case id, a member id and a status. An interface declaration names that object shape: `interface PensionCase { readonly caseId: string; readonly memberId: string; }`. A type alias gives a name to any type: `type CaseCode = string` names a primitive, and `type CaseSummary = { readonly code: CaseCode; readonly status: 'open' | 'closed' }` names an object type. Both declarations describe types for the compiler.",
+          "es": "Un caso de pensión tiene un identificador de caso, un identificador de afiliado y un estado. Una declaración de interfaz nombra esa forma de objeto: `interface PensionCase { readonly caseId: string; readonly memberId: string; }`. Un alias de tipo da un nombre a cualquier tipo: `type CaseCode = string` nombra un primitivo, y `type CaseSummary = { readonly code: CaseCode; readonly status: 'open' | 'closed' }` nombra un tipo de objeto. Ambas declaraciones describen tipos para el compilador."
+        },
+        {
+          "en": "Both declarations describe structure, not a class identity. A value with the required members is assignable to `PensionCase` or `CaseSummary`. Lesson 15.1 established structural assignability. The rest of this lesson adds the practical differences: extending, reopening and merging.",
+          "es": "Ambas declaraciones describen estructura, no la identidad de una clase. Un valor con los miembros requeridos se asigna a `PensionCase` o `CaseSummary`. La lección 15.1 estableció la asignabilidad estructural. El resto de esta lección añade las diferencias prácticas: extender, reabrir y fusionar."
+        },
+        {
+          "en": "An interface declaration is another way to name an object type. A function parameter typed as `PensionCase` works as if the object type were written directly at the annotation. TypeScript checks the structure of the value passed to the function, not the name of its declaration.",
+          "es": "Una declaración de interfaz es otra forma de nombrar un tipo de objeto. Un parámetro de función tipado como `PensionCase` funciona como si el tipo de objeto estuviera escrito directamente en la anotación. TypeScript comprueba la estructura del valor pasado a la función, no el nombre de su declaración."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Extending and merging interfaces",
+        "es": "Extender y fusionar interfaces"
+      },
+      "paragraphs": [
+        {
+          "en": "An interface can extend another interface. `interface ReviewedCase extends PensionCase { readonly reviewer: string; }` has `caseId`, `memberId`, `status` and `reviewer`. The `extends` keyword includes the members of the base interface and adds the new ones. A `ReviewedCase` value can be used where `PensionCase` is expected, and an object literal that misses `reviewer` fails with TS2741.",
+          "es": "Una interfaz puede extender otra interfaz. `interface ReviewedCase extends PensionCase { readonly reviewer: string; }` tiene `caseId`, `memberId`, `status` y `reviewer`. La palabra clave `extends` incluye los miembros de la interfaz base y añade los nuevos. Un valor `ReviewedCase` se puede usar donde se espera `PensionCase`, y un literal de objeto que no tiene `reviewer` falla con TS2741."
+        },
+        {
+          "en": "An interface can also be declared again with the same name. The compiler merges the declarations into one interface: the second `PensionCase` declaration adds `readonly status: 'open' | 'closed'`, so every `PensionCase` value needs all three members. This is declaration merging. Any number of declarations can merge.",
+          "es": "Una interfaz también se puede declarar otra vez con el mismo nombre. El compilador fusiona las declaraciones en una sola interfaz: la segunda declaración de `PensionCase` añade `readonly status: 'open' | 'closed'`, así que cada valor `PensionCase` necesita los tres miembros. Esto es la fusión de declaraciones. Se puede fusionar cualquier número de declaraciones."
+        },
+        {
+          "en": "Merging has rules. Non-function members with the same name must be unique or have the same type; a different type gives TS2717. Function members with the same name become overloads of one function, and later declarations have higher precedence than earlier ones. The source describes specialized string-literal signatures as an exception that moves toward the top of the merged overload list. Do not use merging to hide unrelated changes: a merged interface requires every member at every use site.",
+          "es": "La fusión tiene reglas. Los miembros que no son funciones con el mismo nombre deben ser únicos o tener el mismo tipo; un tipo diferente da TS2717. Los miembros de función con el mismo nombre se convierten en sobrecargas de una función, y las declaraciones posteriores tienen mayor prioridad que las anteriores. La fuente describe las firmas especializadas con literal de texto como una excepción que sube hacia el inicio de la lista de sobrecargas fusionadas. No uses la fusión para ocultar cambios no relacionados: una interfaz fusionada requiere cada miembro en cada lugar de uso."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Interface or type alias in practice",
+        "es": "Interfaz o alias de tipo en la práctica"
+      },
+      "paragraphs": [
+        {
+          "en": "A type alias can name anything: a primitive (`CaseCode`), a union or intersection such as those in lesson 16.1, a function type or an object shape. An interface names an object type and can be extended, reopened and merged. A type alias cannot be reopened to add properties; a second `type DuplicateCode` declaration is a duplicate identifier error.",
+          "es": "Un alias de tipo puede nombrar cualquier cosa: un primitivo (`CaseCode`), una unión o intersección como las de la lección 16.1, un tipo de función o una forma de objeto. Una interfaz nombra un tipo de objeto y se puede extender, reabrir y fusionar. Un alias de tipo no se puede reabrir para añadir propiedades; una segunda declaración `type DuplicateCode` es un error de identificador duplicado."
+        },
+        {
+          "en": "For an object shape, either declaration works in most cases. The source suggests a heuristic: use an interface until you need a feature from `type`. Use a type alias for unions, intersections and primitive names. Use an interface when other files or declarations must extend or merge the named shape.",
+          "es": "Para una forma de objeto, cualquiera de las dos declaraciones funciona en la mayoría de los casos. La fuente sugiere una heurística: usa una interfaz hasta que necesites una característica de `type`. Usa un alias de tipo para uniones, intersecciones y nombres primitivos. Usa una interfaz cuando otros archivos o declaraciones deban extender o fusionar la forma nombrada."
+        },
+        {
+          "en": "The source also notes that `extends` can often be more efficient for the compiler than an intersection type alias, and that an interface used by name keeps its original form in error messages. These are practical heuristics, not a rule that one declaration is always better. Consistency within one module helps readers.",
+          "es": "La fuente también señala que `extends` puede ser a menudo más eficiente para el compilador que un alias de tipo con intersección, y que una interfaz usada por su nombre conserva su forma original en los mensajes de error. Son heurísticas prácticas, no una regla de que una declaración sea siempre mejor. La coherencia dentro de un módulo ayuda a los lectores."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks five facts. A `PensionCase` literal with all three members compiles; a missing `status` gives TS2741; a `ReviewedCase` without `reviewer` gives TS2741; a repeated type alias name gives TS2300 on both declarations; and two merged `CaseNote` properties with different types give TS2717. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if a line stops being an error.",
+          "es": "El bloque de solo compilación comprueba cinco hechos. Un literal `PensionCase` con los tres miembros compila; un `status` ausente da TS2741; un `ReviewedCase` sin `reviewer` da TS2741; un nombre de alias de tipo repetido da TS2300 en ambas declaraciones; y dos propiedades `CaseNote` fusionadas con tipos diferentes dan TS2717. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si una línea deja de ser un error."
+        },
+        {
+          "en": "The compiler checks declared types, not runtime data. The emitted JavaScript from this lab contains the runtime functions and values, not the merged interface declarations, so an object read from JSON still needs runtime validation. A type assertion `as` can bypass checks. The tests run emitted JavaScript on samples; they do not prove every input. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. Lesson 17 studies generics; lesson 18 studies variance.",
+          "es": "El compilador comprueba tipos declarados, no datos en tiempo de ejecución. El JavaScript emitido por este laboratorio contiene las funciones y valores en tiempo de ejecución, no las declaraciones de interfaz fusionadas, así que un objeto leído de JSON todavía necesita validación en tiempo de ejecución. Una aserción de tipo `as` puede saltar comprobaciones. Las pruebas ejecutan el JavaScript emitido con muestras; no demuestran cada entrada. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 17 estudia genéricos; la lección 18 estudia varianza."
+        },
+        {
+          "en": "The pension cases, identifiers, statuses and reviewers are fictional and synthetic. Status labels and formatting are course rules, not pension law. The compiler checks shapes and duplicate declarations; it does not check that a case id exists in a real system or that a reviewer is authorized.",
+          "es": "Los casos de pensión, identificadores, estados y revisores son ficticios y sintéticos. Las etiquetas de estado y el formato son reglas del curso, no derecho de pensiones. El compilador comprueba formas y declaraciones duplicadas; no comprueba que un identificador de caso exista en un sistema real ni que un revisor esté autorizado."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.1. Add src/interfaces.ts, add an import and compile-only checks to src/type-checks.ts, and add test/interfaces.test.js. Check the types, compile, then run 19 earlier tests and six new tests. The pension cases are fictional.",
+      "es": "Abre pension-lab de la lección 16.1. Agrega src/interfaces.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/interfaces.test.js. Comprueba los tipos, compila y ejecuta 19 pruebas anteriores y seis nuevas. Los casos de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.1.",
+          "es": "Entra en el proyecto de la lección 16.1."
+        }
+      },
+      {
+        "text": "export interface PensionCase {\n  readonly caseId: string;\n  readonly memberId: string;\n}\n\nexport interface PensionCase {\n  readonly status: 'open' | 'closed';\n}\n\nexport type CaseCode = string;\n\nexport interface ReviewedCase extends PensionCase {\n  readonly reviewer: string;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/interfaces.ts. Two PensionCase declarations merge, CaseCode names a primitive and ReviewedCase extends PensionCase.",
+          "es": "Guarda esto como el inicio de src/interfaces.ts. Dos declaraciones de PensionCase se fusionan, CaseCode nombra un primitivo y ReviewedCase extiende PensionCase."
+        }
+      },
+      {
+        "text": "\nexport type CaseSummary = {\n  readonly code: CaseCode;\n  readonly status: 'open' | 'closed';\n};\n\nexport const caseLabel = (item: PensionCase): string =>\n  `${item.caseId} (${item.status})`;\n\nexport const reviewedLabel = (item: ReviewedCase): string =>\n  `${item.caseId} by ${item.reviewer}`;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a type alias for an object shape and two label functions. They read the merged and extended members.",
+          "es": "Agrega un alias de tipo para una forma de objeto y dos funciones de etiqueta. Leen los miembros fusionados y extendidos."
+        }
+      },
+      {
+        "text": "\nexport const summaryOf = (\n  item: ReviewedCase,\n  code: CaseCode,\n): CaseSummary => ({ code, status: item.status });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append summaryOf. It returns the CaseSummary alias with the primitive CaseCode and the status.",
+          "es": "Agrega summaryOf. Devuelve el alias CaseSummary con el primitivo CaseCode y el estado."
+        }
+      },
+      {
+        "text": "import {\n  caseLabel,\n  reviewedLabel,\n  summaryOf,\n  type CaseCode,\n  type CaseSummary,\n  type PensionCase,\n  type ReviewedCase,\n} from './interfaces.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst interfaceCaseOpen: PensionCase = {\n  caseId: 'C-0001',\n  memberId: 'P-0001',\n  status: 'open',\n};\nconst interfaceCaseClosed: PensionCase = {\n  caseId: 'C-0002',\n  memberId: 'P-0002',\n  status: 'closed',\n};\nconst interfaceCaseText = caseLabel(interfaceCaseOpen);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid merged interface values for both status literals and a label call.",
+          "es": "Agrega valores válidos de la interfaz fusionada para ambos literales de estado y una llamada de etiqueta."
+        }
+      },
+      {
+        "text": "\nconst reviewedCase: ReviewedCase = { ...interfaceCaseOpen, reviewer: 'R-0001' };\nconst reviewedCaseText = reviewedLabel(reviewedCase);\nconst caseCode: CaseCode = 'CASE-0001';\nconst caseSummary: CaseSummary = summaryOf(reviewedCase, caseCode);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the extended interface value, its label, a primitive alias value and a summary value.",
+          "es": "Agrega el valor de la interfaz extendida, su etiqueta, un valor de alias primitivo y un valor de resumen."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error a type alias cannot be declared again.\ntype DuplicateCode = string;\n// @ts-expect-error a type alias cannot be declared again.\ntype DuplicateCode = number;\n\n// @ts-expect-error the merged interface requires status.\nconst interfaceMissingStatus: PensionCase = {\n  caseId: 'C-0003',\n  memberId: 'P-0003',\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append expected errors for a repeated type alias name and a merged interface value without status.",
+          "es": "Agrega errores esperados por un nombre de alias de tipo repetido y un valor de interfaz fusionada sin status."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error an extended interface requires reviewer.\nconst reviewedMissingReviewer: ReviewedCase = {\n  caseId: 'C-0004',\n  memberId: 'P-0004',\n  status: 'open',\n};\n\ninterface CaseNote {\n  readonly text: string;\n}\ninterface CaseNote {\n  // @ts-expect-error merged interface members must keep the same type.\n  readonly text: number;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append expected errors for an extended value without reviewer and for a merged member with a different type.",
+          "es": "Agrega errores esperados por un valor extendido sin reviewer y por un miembro fusionado con otro tipo."
+        }
+      },
+      {
+        "text": "\nexport const interfaceChecks = [\n  interfaceCaseOpen,\n  interfaceCaseClosed,\n  interfaceCaseText,\n  reviewedCase,\n  reviewedCaseText,\n  caseCode,\n  caseSummary,\n  interfaceMissingStatus,\n  reviewedMissingReviewer,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { caseLabel, reviewedLabel, summaryOf } from '../dist/interfaces.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/interfaces.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/interfaces.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('caseLabel accepts both merged status values', () => {\n  assert.equal(caseLabel({ caseId: 'C-0001', memberId: 'P-0001', status: 'open' }), 'C-0001 (open)');\n  assert.equal(caseLabel({ caseId: 'C-0002', memberId: 'P-0002', status: 'closed' }), 'C-0002 (closed)');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks the merged status member with both literals.",
+          "es": "Agrega la prueba 1. Comprueba el miembro status fusionado con ambos literales."
+        }
+      },
+      {
+        "text": "\ntest('caseLabel reads the merged status member', () => {\n  const item = { caseId: 'C-0003', memberId: 'P-0003', status: 'open' };\n  assert.equal(caseLabel(item).endsWith('(open)'), true);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks that caseLabel ends with the status.",
+          "es": "Agrega la prueba 2. Comprueba que caseLabel termina con el estado."
+        }
+      },
+      {
+        "text": "\ntest('reviewedLabel reads inherited and extended members', () => {\n  const item = { caseId: 'C-0004', memberId: 'P-0004', status: 'closed', reviewer: 'R-0001' };\n  assert.equal(reviewedLabel(item), 'C-0004 by R-0001');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks the extended label.",
+          "es": "Agrega la prueba 3. Comprueba la etiqueta extendida."
+        }
+      },
+      {
+        "text": "\ntest('summaryOf returns the code and the case status', () => {\n  const item = { caseId: 'C-0005', memberId: 'P-0005', status: 'open', reviewer: 'R-0002' };\n  assert.deepEqual(summaryOf(item, 'CASE-0001'), { code: 'CASE-0001', status: 'open' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks the summary alias value.",
+          "es": "Agrega la prueba 4. Comprueba el valor del alias de resumen."
+        }
+      },
+      {
+        "text": "\ntest('summaryOf keeps the case code as a string', () => {\n  const item = { caseId: 'C-0006', memberId: 'P-0006', status: 'closed', reviewer: 'R-0003' };\n  assert.equal(typeof summaryOf(item, 'CASE-0002').code, 'string');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks the primitive alias at run time.",
+          "es": "Agrega la prueba 5. Comprueba el alias primitivo en tiempo de ejecución."
+        }
+      },
+      {
+        "text": "\ntest('a reviewed case keeps its base fields and reviewer at run time', () => {\n  const item = { caseId: 'C-0007', memberId: 'P-0007', status: 'open', reviewer: 'R-0004' };\n  assert.equal(item.caseId, 'C-0007');\n  assert.equal(item.memberId, 'P-0007');\n  assert.equal(item.reviewer, 'R-0004');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks the fields of a reviewed case.",
+          "es": "Agrega la prueba 6. Comprueba los campos de un caso revisado."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba el proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/interfaces.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/interfaces.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/structural.test.js test/inference.test.js test/unions.test.js test/interfaces.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 25 passing tests: 19 earlier and 6 new. Exits with code 0.",
+          "es": "Informa 25 pruebas aprobadas: 19 anteriores y 6 nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The three code steps at the start make src/interfaces.ts. The import step and the five check steps extend src/type-checks.ts. The import step and the six test steps make test/interfaces.test.js. The interface names avoid a clash with earlier lessons.",
+        "es": "Los tres pasos de código del inicio forman src/interfaces.ts. El paso de importación y los cinco pasos de comprobación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/interfaces.test.js. Los nombres interface evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The five // @ts-expect-error directives mark expected compile failures: TS2300 twice for the repeated alias name, TS2741 for missing status, TS2741 for missing reviewer, and TS2717 for the merged member with a different type. tsc fails if one of these errors disappears.",
+        "es": "Las cinco directivas // @ts-expect-error marcan fallos de compilación esperados: TS2300 dos veces por el nombre de alias repetido, TS2741 por status ausente, TS2741 por reviewer ausente y TS2717 por el miembro fusionado con otro tipo. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/interfaces.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/interfaces.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 25 tests passed, six of them new. Without the directives, the five marked lines give TS2300 twice, TS2741 twice and TS2717 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 25 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las cinco líneas marcadas dan TS2300 dos veces, TS2741 dos veces y TS2717 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The case ids, member ids, statuses and reviewers are fictional. The emitted JavaScript from this lab contains functions and values only; the tests check runtime fields and labels, not type-level guarantees.",
+        "es": "Los identificadores de caso, de afiliado, los estados y los revisores son ficticios. El JavaScript emitido por este laboratorio contiene solo funciones y valores; las pruebas comprueban campos y etiquetas en tiempo de ejecución, no garantías de tipo."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M16.L2.P1",
+      "question": {
+        "en": "What is the difference between `interface` and `type` for naming an object shape in TypeScript?",
+        "es": "¿Cuál es la diferencia entre `interface` y `type` para nombrar una forma de objeto en TypeScript?"
+      },
+      "answer": {
+        "en": "Both name an object shape and are checked structurally. An interface can be reopened with another declaration, merged, and extended with `extends`. A type alias gives a name to any type, including primitives, unions and intersections, but it cannot be reopened to add properties. The source suggests using an interface until a feature from `type` is needed.",
+        "es": "Ambas nombran una forma de objeto y se comprueban estructuralmente. Una interfaz se puede reabrir con otra declaración, fusionar y extender con `extends`. Un alias de tipo da un nombre a cualquier tipo, incluidos primitivos, uniones e intersecciones, pero no se puede reabrir para añadir propiedades. La fuente sugiere usar una interfaz hasta que se necesite una característica de `type`."
+      }
+    },
+    {
+      "id": "M16.L2.P2",
+      "question": {
+        "en": "Two `interface PensionCase` declarations add `caseId`, `memberId` and `status`. What must a `PensionCase` value contain, and what happens if a second declaration gives `status` the type `number`?",
+        "es": "Dos declaraciones `interface PensionCase` añaden `caseId`, `memberId` y `status`. ¿Qué debe contener un valor `PensionCase` y qué pasa si una segunda declaración da a `status` el tipo `number`?"
+      },
+      "answer": {
+        "en": "The merged interface requires all three members: `caseId`, `memberId` and `status`. A value that misses `status` fails with TS2741. If the merged declaration gives `status` the type `number` instead of `'open' | 'closed'`, the compiler rejects the conflicting declaration with TS2717 because non-function members with the same name must keep the same type.",
+        "es": "La interfaz fusionada requiere los tres miembros: `caseId`, `memberId` y `status`. Un valor que no tiene `status` falla con TS2741. Si la declaración fusionada da a `status` el tipo `number` en lugar de `'open' | 'closed'`, el compilador rechaza la declaración conflictiva con TS2717 porque los miembros que no son funciones con el mismo nombre deben conservar el mismo tipo."
+      }
+    },
+    {
+      "id": "M16.L2.P3",
+      "question": {
+        "en": "You need a type for `'open' | 'closed' | 'pending'`. Should you use an interface or a type alias? Give one reason.",
+        "es": "Necesitas un tipo para `'open' | 'closed' | 'pending'`. ¿Debes usar una interfaz o un alias de tipo? Da una razón."
+      },
+      "answer": {
+        "en": "Use a type alias, for example `type CaseStatus = 'open' | 'closed' | 'pending'`. An interface names an object type and cannot directly name a union of primitive literals; a type alias can name any type, including a union. An interface fits an object shape that other declarations must extend or merge.",
+        "es": "Usa un alias de tipo, por ejemplo `type CaseStatus = 'open' | 'closed' | 'pending'`. Una interfaz nombra un tipo de objeto y no puede nombrar directamente una unión de literales primitivos; un alias de tipo puede nombrar cualquier tipo, incluida una unión. Una interfaz encaja en una forma de objeto que otras declaraciones deben extender o fusionar."
+      }
+    }
+  ]
+}

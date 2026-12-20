@@ -26,7 +26,7 @@ was also audited while open in both themes and languages. Mobile target size was
 
 ## Method
 
-The automated test is `tests/e2e/a11y.spec.ts`. It adds two Chromium tests:
+The automated test is `tests/e2e/a11y.spec.ts`. It adds two accessibility tests:
 
 1. **Text contrast:** computes the rendered foreground and background colours of every visible
    text node (alpha composited over ancestor backgrounds), the WCAG relative-luminance ratio,
@@ -111,7 +111,7 @@ does not require a skip link there. The app-shell routes have one and it works f
 
 ## Test-count note
 
-The accessibility spec adds two Chromium tests. With the responsive expansion the Chromium total
-is 62 tests: 29 smoke, 25 responsive, 3 workbench, 2 accessibility and 3 text-fit. The responsive
+The accessibility spec adds two accessibility tests. With the responsive expansion the Chromium total
+is 64 tests: 31 smoke, 25 responsive, 3 workbench, 2 accessibility and 3 text-fit. The responsive
 spec also checks 44 px composition panel touch targets at 390 and 320 px in both languages and the
 tablet resizer hit area. `npm run check:counts` checks these numbers.

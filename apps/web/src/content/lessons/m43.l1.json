@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 5,
+  "id": "M43.L1",
+  "moduleId": "M43",
+  "title": {
+    "en": "Choosing libraries and measuring work",
+    "es": "Elegir bibliotecas y medir el trabajo"
+  },
+  "concepts": [
+    "C-LIBRARY-CHOICES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension library choice that needs this engineering idea"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M42; prerequisites.lessons: M42.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define dependency, library choice, operation count, benchmark and bundled flag"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain LibraryName, DependencyChoice, totalUnits, totalUnitsWithCount, compareOperationCounts and bundledNames"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain the syntax; example.steps explain the imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 three times; practice M43.L1.P2 asks for a reason a lower operation count does not prove speed"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states what the compiler checks and does not check, runtime limits and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M43.L1.P1 to M43.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests, all 6 new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 42.2; sections.3 connects lesson 42.2 and lesson 43.2"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (5 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M42"
+    ],
+    "lessons": [
+      "M42.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-FUNCTIONAL-M43",
+        "locator": "Functional programming",
+        "supportedClaim": "Functional programming constructs programs by applying and composing functions; functions can be passed as arguments and returned from other functions."
+      },
+      {
+        "sourceId": "SRC-WIKI-EFFICIENCY-M43",
+        "locator": "Efficiency issues",
+        "supportedClaim": "Slowdowns attributed to functional programming are not universal."
+      },
+      {
+        "sourceId": "SRC-NPM-PACKAGE-JSON-DEPS",
+        "locator": "dependencies",
+        "supportedClaim": "Dependencies are specified in package.json as an object that maps a package name to a version range."
+      },
+      {
+        "sourceId": "SRC-NODE-PERF-HOOKS-M43",
+        "locator": "Performance measurement APIs",
+        "supportedClaim": "Node.js perf_hooks provides Web Performance APIs and additional APIs for Node.js-specific performance measurements."
+      },
+      {
+        "sourceId": "SRC-WIKI-TS-FEATURES-M43",
+        "locator": "Features",
+        "supportedClaim": "TypeScript adds type signatures, compile-time type checking, interfaces and generics to JavaScript syntax."
+      }
+    ],
+    "adaptationDescription": "The functional-programming definition and efficiency caveat are adapted from the Wikipedia Functional programming article. The dependency mapping is adapted from the npm package.json documentation. The performance-measurement description is adapted from the Node.js perf_hooks documentation. The TypeScript feature summary is adapted from the Wikipedia TypeScript article. LibraryCase, LibraryName, DependencyChoice, defaultChoice, totalUnits, totalUnitsWithCount, compareOperationCounts, bundledNames and the twelve tests are fictional and written for this course. The lesson uses fp-ts and Effect as placeholder labels for external choices in fictional records and installs neither. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Compare a local helper with an external library using explicit dependency and maintenance tradeoffs.",
+      "es": "Comparar un ayudante local con una biblioteca externa usando disyuntivas explícitas de dependencia y mantenimiento."
+    },
+    {
+      "en": "Represent library choices with a literal union and count loop work deterministically.",
+      "es": "Representar elecciones de biblioteca con una unión de literales y contar el trabajo de un bucle de forma determinista."
+    },
+    {
+      "en": "Explain why operation counts are not timing measurements and why speed claims need measurement.",
+      "es": "Explicar por qué los conteos de operaciones no son mediciones de tiempo y por qué las afirmaciones de velocidad necesitan medición."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A helper or a dependency",
+        "es": "Un ayudante o una dependencia"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension office totals annual units for a list of review cases. The team can write a small local helper or add an external library. A library may save time, but it becomes a dependency in package.json and must fit the API, types, maintenance, licence and offline bundle limits. The lab uses `fp-ts` and `effect` only as placeholder labels for two external choices in its fictional records. It does not describe their APIs, install them, or compare them. This course adds neither dependency, so the lab uses a local helper and makes the choice visible in code. TypeScript adds type signatures and compile-time type checking, so a library's type declarations are part of the choice.",
+          "es": "Una oficina de pensiones ficticia suma unidades anuales de una lista de casos de revisión. El equipo puede escribir un ayudante local pequeño o agregar una biblioteca externa. Una biblioteca puede ahorrar tiempo, pero se convierte en una dependencia en package.json y debe encajar con la API, los tipos, el mantenimiento, la licencia y los límites del paquete sin conexión. El laboratorio usa `fp-ts` y `effect` solo como etiquetas provisionales para dos opciones externas en sus registros ficticios. No describe sus API, no las instala ni las compara. Este curso no agrega ninguna dependencia, así que el laboratorio usa un ayudante local y hace visible la elección en el código. TypeScript agrega firmas de tipo y comprobación de tipos en tiempo de compilación, así que las declaraciones de tipo de una biblioteca forman parte de la elección."
+        },
+        {
+          "en": "Lesson 42.2 separated a pure core from an imperative shell. A library choice is another boundary: the core can use a local function or a dependency behind a small type. `LibraryName` is a literal union of `local`, `fp-ts` and `effect`; `DependencyChoice` records a name, a `bundled` flag and a short note. The flag describes the fictional course choice; it does not inspect the real machine. Choosing a library is an engineering decision, not a rule that external code is bad or that a local helper is always faster.",
+          "es": "La lección 42.2 separó un núcleo puro de una cáscara imperativa. La elección de biblioteca es otra frontera: el núcleo puede usar una función local o una dependencia detrás de un tipo pequeño. `LibraryName` es una unión de literales `local`, `fp-ts` y `effect`; `DependencyChoice` registra un nombre, una bandera `bundled` y una nota corta. La bandera describe la elección ficticia del curso; no inspecciona la máquina real. Elegir una biblioteca es una decisión de ingeniería, no una regla de que el código externo sea malo ni de que un ayudante local siempre sea más rápido."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Library choices and explicit dependencies",
+        "es": "Elecciones de biblioteca y dependencias explícitas"
+      },
+      "paragraphs": [
+        {
+          "en": "The npm package.json documentation maps each dependency name to a version range in the `dependencies` object. Adding a library normally edits that manifest and installs code, and the consumer must track updates. A local helper has no added dependency and is easy to audit, but the team owns its correctness and limits. `bundledNames` filters a list of `DependencyChoice` records and returns only names marked `bundled: true`. In the lab, the fictional records for `fp-ts` and `effect` are marked false; the helper `local` is marked true. That shows the decision without claiming those libraries are absent from every project.",
+          "es": "La documentación de package.json de npm asigna a cada nombre de dependencia un rango de versiones en el objeto `dependencies`. Agregar una biblioteca normalmente edita ese manifiesto e instala código, y quien consume debe seguir las actualizaciones. Un ayudante local no agrega dependencias y es fácil de auditar, pero el equipo posee su corrección y sus límites. `bundledNames` filtra una lista de registros `DependencyChoice` y devuelve solo los nombres marcados con `bundled: true`. En el laboratorio, los registros ficticios de `fp-ts` y `effect` están marcados como falsos; el ayudante `local` está marcado como verdadero. Eso muestra la decisión sin afirmar que esas bibliotecas estén ausentes de todos los proyectos."
+        },
+        {
+          "en": "`totalUnits` sums units with a loop. `totalUnitsWithCount` also increments a `steps` counter once per case, and `compareOperationCounts` models a closed-form count as one step. An operation count is deterministic: it ignores CPU speed, memory allocation, cache effects and engine optimisations. The Node.js `perf_hooks` module provides performance measurement APIs for elapsed time. Neither an operation count nor one timing sample proves a general speedup. Choose a library for concrete needs such as correctness, types, maintenance or interoperability; measure before you claim a performance win.",
+          "es": "`totalUnits` suma unidades con un bucle. `totalUnitsWithCount` también incrementa un contador `steps` una vez por caso, y `compareOperationCounts` modela un conteo en forma cerrada como un paso. Un conteo de operaciones es determinista: ignora la velocidad de la CPU, la asignación de memoria, los efectos de caché y las optimizaciones del motor. El módulo `perf_hooks` de Node.js ofrece API de medición de rendimiento para el tiempo transcurrido. Ni un conteo de operaciones ni una muestra de tiempo demuestran una aceleración general. Elige una biblioteca por necesidades concretas como corrección, tipos, mantenimiento o interoperabilidad; mide antes de afirmar una mejora de rendimiento."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Measuring work without guessing",
+        "es": "Medir el trabajo sin adivinar"
+      },
+      "paragraphs": [
+        {
+          "en": "The example uses `LibraryCase` values with `caseId` and `units`. `totalUnits` returns a number; `totalUnitsWithCount` returns an object with `total` and `steps`; `compareOperationCounts(10)` returns `{ loopSteps: 10, formulaSteps: 1 }`. These are valid course examples. An invalid `DependencyChoice` can use a string for `bundled` or an unknown name such as `other`; an invalid `LibraryCase` can use a string for `units`. The compiler rejects each one. The type does not decide whether the library is a good fit. A record can be well typed and still be the wrong choice for licence, bundle size or maintenance.",
+          "es": "El ejemplo usa valores `LibraryCase` con `caseId` y `units`. `totalUnits` devuelve un número; `totalUnitsWithCount` devuelve un objeto con `total` y `steps`; `compareOperationCounts(10)` devuelve `{ loopSteps: 10, formulaSteps: 1 }`. Son ejemplos válidos del curso. Un `DependencyChoice` inválido puede usar un texto para `bundled` o un nombre desconocido como `other`; un `LibraryCase` inválido puede usar un texto para `units`. El compilador rechaza cada uno. El tipo no decide si la biblioteca encaja bien. Un registro puede estar bien tipado y seguir siendo una mala elección por licencia, tamaño del paquete o mantenimiento."
+        },
+        {
+          "en": "To measure elapsed time, wrap the work with `performance.now()` from `node:perf_hooks` in a separate measurement script. Run enough representative samples and record the machine, Node version and input size. Timing also includes noise from the operating system. In this lesson, the six tests check totals and operation counts on samples; they do not time anything and do not claim a speedup. A later benchmark can compare the local helper with a library if the team actually installs that library and defines the workload.",
+          "es": "Para medir tiempo transcurrido, envuelve el trabajo con `performance.now()` de `node:perf_hooks` en un script de medición separado. Ejecuta suficientes muestras representativas y registra la máquina, la versión de Node y el tamaño de entrada. La medición también incluye ruido del sistema operativo. En esta lección, las seis pruebas comprueban totales y conteos de operaciones en muestras; no miden tiempo ni afirman una aceleración. Un banco de pruebas posterior puede comparar el ayudante local con una biblioteca si el equipo instala esa biblioteca y define la carga de trabajo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks valid choices, totals, operation counts and bundled names. It expects TS2322 when `bundled` is a string, when `name` is not one of the three literals, and when `units` is a string. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if a line stops being an error.",
+          "es": "El bloque de solo compilación comprueba elecciones, totales, conteos de operaciones y nombres incluidos. Espera TS2322 cuando `bundled` es un texto, cuando `name` no es uno de los tres literales y cuando `units` es un texto. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si una línea deja de ser un error."
+        },
+        {
+          "en": "The compiler checks declared types, not package installation, licences, bundle size or speed. The course manifest is not edited by this lesson, and neither fp-ts nor Effect is installed. The tests check six small samples, not every input. The browser page has no TypeScript compiler (OI-035), so commands run on Node with TypeScript 7.0.2. Lesson 43.2 ships a typed package and checks its manifest and entry points. Lesson 42.2 connects the pure core to this boundary choice.",
+          "es": "El compilador comprueba tipos declarados, no la instalación de paquetes, licencias, tamaño del paquete ni velocidad. El manifiesto del curso no se edita en esta lección, y no se instala fp-ts ni Effect. Las pruebas comprueban seis muestras pequeñas, no cada entrada. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 43.2 publica un paquete tipado y comprueba su manifiesto y puntos de entrada. La lección 42.2 conecta el núcleo puro con esta elección de frontera."
+        },
+        {
+          "en": "The case ids, units, library names and notes are fictional and synthetic. The 10-step example and 160-unit sample are course data, not real pension records. The compiler and tests do not check that a real library is maintained, licensed or fast.",
+          "es": "Los identificadores de caso, unidades, nombres de bibliotecas y notas son ficticios y sintéticos. El ejemplo de 10 pasos y la muestra de 160 unidades son datos del curso, no registros reales de pensión. El compilador y las pruebas no comprueban que una biblioteca real esté mantenida, tenga licencia o sea rápida."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/libraries.ts, add an import and compile-only checks to src/type-checks.ts, and add test/libraries.test.js. Check the types, compile, then run six new tests. The pension cases and library choices are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/libraries.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/libraries.test.js. Comprueba los tipos, compila y ejecuta seis pruebas nuevas. Los casos de pensión y las elecciones de biblioteca son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export interface LibraryCase {\n  readonly caseId: string;\n  readonly units: number;\n}\n\nexport type LibraryName = 'local' | 'fp-ts' | 'effect';\n\nexport interface DependencyChoice {\n  readonly name: LibraryName;\n  readonly bundled: boolean;\n  readonly note: string;\n}\n\nexport const defaultChoice: DependencyChoice = {\n  name: 'local',\n  bundled: true,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/libraries.ts. It defines the case record, library choice types and default choice.",
+          "es": "Guarda esto como el inicio de src/libraries.ts. Define el registro de caso, los tipos de elección de biblioteca y la elección por defecto."
+        }
+      },
+      {
+        "text": "  note: 'course helper without an added dependency',\n};\n\nexport const totalUnits = (cases: readonly LibraryCase[]): number => {\n  let total = 0;\n  for (const item of cases) total += item.units;\n  return total;\n};\n\nexport const totalUnitsWithCount = (\n  cases: readonly LibraryCase[],\n): { readonly total: number; readonly steps: number } => {\n  let total = 0;\n  let steps = 0;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/libraries.ts.",
+          "es": "Agrega la siguiente parte de src/libraries.ts."
+        }
+      },
+      {
+        "text": "  for (const item of cases) {\n    total += item.units;\n    steps += 1;\n  }\n  return { total, steps };\n};\n\nexport const compareOperationCounts = (\n  size: number,\n): { readonly loopSteps: number; readonly formulaSteps: number } => ({\n  loopSteps: size,\n  formulaSteps: 1,\n});\n\nexport const bundledNames = (choices: readonly DependencyChoice[]): readonly string[] =>\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/libraries.ts.",
+          "es": "Agrega la siguiente parte de src/libraries.ts."
+        }
+      },
+      {
+        "text": "  choices.filter((choice) => choice.bundled).map((choice) => choice.name);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/libraries.ts.",
+          "es": "Agrega la siguiente parte de src/libraries.ts."
+        }
+      },
+      {
+        "text": "import {\n  bundledNames,\n  compareOperationCounts,\n  defaultChoice,\n  totalUnits,\n  totalUnitsWithCount,\n  type DependencyChoice,\n  type LibraryCase,\n  type LibraryName,\n} from './libraries.js';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst libraryCheckCases: readonly LibraryCase[] = [\n  { caseId: 'C-0201', units: 120 },\n  { caseId: 'C-0202', units: 80 },\n];\nconst libraryCheckTotal: number = totalUnits(libraryCheckCases);\nconst libraryCheckSummary = totalUnitsWithCount(libraryCheckCases);\nconst libraryCheckCounts = compareOperationCounts(libraryCheckCases.length);\nconst libraryCheckChoice: DependencyChoice = defaultChoice;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append these compile-only checks to src/type-checks.ts.",
+          "es": "Agrega estas comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const libraryCheckName: LibraryName = libraryCheckChoice.name;\nconst libraryCheckBundled = bundledNames([\n  libraryCheckChoice,\n  { name: 'fp-ts', bundled: false, note: 'not added' },\n  { name: 'effect', bundled: false, note: 'not added' },\n]);\n\n// @ts-expect-error bundled must be a boolean.\nconst libraryBadBundled: DependencyChoice = { name: 'fp-ts', bundled: 'yes', note: 'x' };\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks to src/type-checks.ts.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "// @ts-expect-error name must be local, fp-ts or effect.\nconst libraryBadName: DependencyChoice = { name: 'other', bundled: false, note: 'x' };\n\n// @ts-expect-error units must be a number.\nconst libraryBadUnits: readonly LibraryCase[] = [{ caseId: 'C-0203', units: '120' }];\n\nexport const libraryChecks = [\n  libraryCheckCases,\n  libraryCheckTotal,\n  libraryCheckSummary,\n  libraryCheckCounts,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks to src/type-checks.ts.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "  libraryCheckChoice,\n  libraryCheckName,\n  libraryCheckBundled,\n  libraryBadBundled,\n  libraryBadName,\n  libraryBadUnits,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export array that uses every library check value.",
+          "es": "Agrega el arreglo exportado que usa cada valor de comprobación de bibliotecas."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  bundledNames,\n  compareOperationCounts,\n  defaultChoice,\n  totalUnits,\n  totalUnitsWithCount,\n} from '../dist/libraries.js';\n\ntest('totalUnits adds fictional pension units', () => {\n  const cases = [\n    { caseId: 'C-0201', units: 100 },\n    { caseId: 'C-0202', units: 250 },\n    { caseId: 'C-0203', units: 30 },\n  ];\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/libraries.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/libraries.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "  assert.equal(totalUnits(cases), 380);\n});\n\ntest('totalUnits returns zero for an empty list', () => {\n  assert.equal(totalUnits([]), 0);\n});\n\ntest('totalUnitsWithCount reports total and loop steps', () => {\n  const cases = [\n    { caseId: 'C-0204', units: 70 },\n    { caseId: 'C-0205', units: 90 },\n  ];\n  assert.deepEqual(totalUnitsWithCount(cases), { total: 160, steps: 2 });\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/libraries.test.js.",
+          "es": "Agrega las siguientes pruebas a test/libraries.test.js."
+        }
+      },
+      {
+        "text": "test('compareOperationCounts models a direct formula as one step', () => {\n  assert.deepEqual(compareOperationCounts(10), { loopSteps: 10, formulaSteps: 1 });\n});\n\ntest('bundledNames keeps only bundled fictional choices', () => {\n  const choices = [\n    defaultChoice,\n    { name: 'fp-ts', bundled: false, note: 'not added' },\n    { name: 'effect', bundled: false, note: 'not added' },\n  ];\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/libraries.test.js.",
+          "es": "Agrega las siguientes pruebas a test/libraries.test.js."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(bundledNames(choices), ['local']);\n});\n\ntest('loop operation steps grow with input size', () => {\n  const two = totalUnitsWithCount([\n    { caseId: 'C-0206', units: 10 },\n    { caseId: 'C-0207', units: 20 },\n  ]);\n  const four = totalUnitsWithCount([\n    { caseId: 'C-0208', units: 10 },\n    { caseId: 'C-0209', units: 20 },\n    { caseId: 'C-0210', units: 30 },\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/libraries.test.js.",
+          "es": "Agrega las siguientes pruebas a test/libraries.test.js."
+        }
+      },
+      {
+        "text": "    { caseId: 'C-0211', units: 40 },\n  ]);\n  assert.equal(four.steps - two.steps, 2);\n  assert.equal(compareOperationCounts(four.steps).formulaSteps, 1);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/libraries.test.js.",
+          "es": "Agrega las siguientes pruebas a test/libraries.test.js."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba el proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/libraries.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/libraries.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/libraries.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The code steps at the start make src/libraries.ts. The import step and the check steps extend src/type-checks.ts. The import step and the test steps make test/libraries.test.js.",
+        "es": "Los pasos de código del inicio forman src/libraries.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. El paso de importación y los pasos de prueba forman test/libraries.test.js."
+      },
+      {
+        "en": "The // @ts-expect-error directives mark expected compile failures: TS2322 for the string bundled flag, TS2322 for the unknown library name and TS2322 for the string units. tsc fails if one of these errors disappears.",
+        "es": "Las directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 para la bandera bundled de texto, TS2322 para el nombre de biblioteca desconocido y TS2322 para las unidades de texto. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/libraries.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples and operation counts, not elapsed time.",
+        "es": "La prueba importa dist/libraries.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras y conteos de operaciones, no tiempo transcurrido."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The ids, units and library records are fictional. Operation counts are a model, not a stopwatch. The lesson installs neither fp-ts nor Effect and makes no speedup claim.",
+        "es": "Los identificadores, unidades y registros de bibliotecas son ficticios. Los conteos de operaciones son un modelo, no un cronómetro. La lección no instala fp-ts ni Effect y no afirma ninguna aceleración."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M43.L1.P1",
+      "question": {
+        "en": "What changes in package.json when you add an external library, and why does the local helper avoid that?",
+        "es": "¿Qué cambia en package.json cuando agregas una biblioteca externa y por qué el ayudante local evita eso?"
+      },
+      "answer": {
+        "en": "Adding a library normally adds its name and version range to the `dependencies` object and installs its code. The local helper needs no entry in `dependencies`, so the course adds neither fp-ts nor Effect and avoids that dependency surface.",
+        "es": "Agregar una biblioteca normalmente añade su nombre y rango de versiones al objeto `dependencies` e instala su código. El ayudante local no necesita una entrada en `dependencies`, así que el curso no agrega fp-ts ni Effect y evita esa superficie de dependencias."
+      }
+    },
+    {
+      "id": "M43.L1.P2",
+      "question": {
+        "en": "Give one reason a lower operation count does not prove a faster program.",
+        "es": "Da una razón por la que un conteo menor de operaciones no demuestra un programa más rápido."
+      },
+      "answer": {
+        "en": "An operation count ignores constants, allocation, cache behaviour and engine optimisation, and one timing sample also has noise. A closed-form count of one step may be faster or slower in real time depending on the work and data. A speed claim needs measurement on representative inputs in a stated environment.",
+        "es": "Un conteo de operaciones ignora constantes, asignación de memoria, comportamiento de caché y optimización del motor, y una muestra de tiempo también tiene ruido. Un conteo en forma cerrada de un paso puede ser más rápido o más lento en tiempo real según el trabajo y los datos. Una afirmación de velocidad necesita medición con entradas representativas en un entorno declarado."
+      }
+    },
+    {
+      "id": "M43.L1.P3",
+      "question": {
+        "en": "How do you decide between a local helper and a library, and what do the `fp-ts` and `effect` records mean in this lesson?",
+        "es": "¿Cómo decides entre un ayudante local y una biblioteca, y qué significan los registros `fp-ts` y `effect` en esta lección?"
+      },
+      "answer": {
+        "en": "Decide from concrete needs: correctness, types, maintenance, licence, bundle and offline limits. A local helper keeps the code small and auditable; a library can provide tested functionality at the cost of a dependency. `fp-ts` and `effect` are placeholder labels for two external choices in the fictional records; this course installs neither and records both as not bundled.",
+        "es": "Decide según necesidades concretas: corrección, tipos, mantenimiento, licencia, tamaño del paquete y límites sin conexión. Un ayudante local mantiene el código pequeño y auditable; una biblioteca puede aportar funcionalidad probada a cambio de una dependencia. `fp-ts` y `effect` son etiquetas provisionales para dos opciones externas en los registros ficticios; este curso no instala ninguna y registra ambas como no incluidas."
+      }
+    }
+  ]
+}

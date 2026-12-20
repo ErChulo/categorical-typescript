@@ -6,6 +6,55 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- **Module 08 lesson 08.2 (OI-049, Laws and tests / Leyes y pruebas).** The last missing lesson is
+  written in English and Spanish with 19 example steps, three practice items and six references to
+  existing manifest records (244 sources and 254 source cards stay unchanged); `C-FUNCTION-COMPOSITION`
+  and `C-IDENTITY-LAW` are reused. The lab adds `src/composition-laws.ts`, compile-only checks in
+  `src/type-checks.ts` and two test files: TypeScript 7.0.2 and Node.js 24.22.1 give `tsc --noEmit` 0,
+  `tsc` 0 and 12 passing tests (6 lesson 8.1 checks and 6 law checks); without the two directives
+  the delta over the M15+M16 baseline is TS2322 once and TS2345 once. A separate-agent review and
+  re-review fixed the identity test labels, P3 NaN claim, P2 diagnostic wording, IC evidence and
+  source support; the editorial row is reviewed (99 rows, 99 reviewed). Counts are 244 sources,
+  10 licences, 322 references, 87 lessons, 99 editorial rows (99 reviewed), 91 reviewed and 0
+  planned concepts, 0 modules without content, 109 document groups and 254 source cards. A
+  dev-only lesson harness renders `LessonBody`; focused Chromium checks passed for all 61 new
+  lessons in both languages, the 254-card Sources panel in both languages and the locked M08.L2
+  previews; the full 64-test browser suite was not rerun. Agent review, not human.
+- **Modules 05–07 and 17–43 draft lessons (OI-049).** All 30 module pairs now have two authored
+  lessons in English and Spanish (60 new lessons; 86 total across 43 modules). They add 165 source
+  records (244 total) from the existing publishers and ten licences, 211 references (316 total)
+  and 60 reviewed concepts (91 reviewed, 0 planned). Each lesson has a reviewed editorial row and
+  a passing separate-agent review. All 30 module labs were rebuilt from the lesson step bytes:
+  `tsc --noEmit` 0, `tsc` 0, 6 tests in each L1 file and 12 tests per module, with the recorded
+  negative diagnostics. The counts are 244 sources, 10 licences, 316 references, 86 lessons, 98
+  editorial rows (98 reviewed), 91 reviewed and 0 planned concepts, 0 modules without content,
+  109 document groups and 254 source cards; the browser suite was not rerun in this pass. Agent
+  review, not human.
+- **Module 16 draft lessons (OI-049, lessons 16.1 and 16.2).** Both lessons are written in
+  English and Spanish. M16.L1 teaches union and intersection types with the new `SRC-TS-UNIONS`
+  and `SRC-TS-INTERSECTIONS` snapshots; M16.L2 teaches interfaces, type aliases and declaration
+  merging with the new `SRC-TS-INTERFACES`, `SRC-TS-TYPE-ALIASES` and
+  `SRC-TS-DECLARATION-MERGING` records (Everyday Types is a fresh snapshot). `C-UNIONS-INTERSECTIONS`
+  and `C-INTERFACES-ALIASES` are reviewed. The 20-step examples, scratch tests and directives were
+  checked with TypeScript 7.0.2 and Node.js 24.22.1: `tsc --noEmit` exited 0, `tsc` exited 0, and
+  25 cumulative tests passed (6 unions, 6 interfaces new). A separate-agent review fixed the IC15
+  evidence, a dangling example, error-message wording, erasure wording and the lesson 16.1 link,
+  and both editorial rows are reviewed. The counts are 79 sources, 105 references, 26 lessons, 38
+  editorial rows (38 reviewed), 31 reviewed and 60 planned concepts, 30 modules without content,
+  50 document groups and 89 source cards derived from the manifest; the preview browser check and
+  the browser suite were not rerun in this pass. Agent review, not human.
+- **Module 15 draft lessons (OI-049, lessons 15.1 and 15.2).** Both lessons are written in
+  English and Spanish. M15.L1 teaches structural typing and assignability with the new
+  `SRC-TS-COMPATIBILITY` snapshot and the existing Object Types record; M15.L2 teaches inference,
+  contextual typing and narrowing with the new `SRC-TS-INFERENCE` snapshot, Narrowing, Literal
+  Types and the satisfies record. `C-STRUCTURAL-TYPING` and `C-INFERENCE-NARROWING` are reviewed.
+  The 16-step and 22-step examples, scratch tests and directives were checked with TypeScript
+  7.0.2 and Node.js 24.22.1: `tsc --noEmit` exited 0, `tsc` exited 0, and 13 tests passed (6
+  structural, 7 new). A separate-agent review fixed the argument rule, source attribution, step
+  comments, citations and IC evidence, and both editorial rows are reviewed. The counts are 74
+  sources, 100 references, 24 lessons, 36 editorial rows (36 reviewed), 29 reviewed and 62 planned
+  concepts, 31 modules without content, 48 document groups and 84 source cards derived from the manifest; the M15 preview
+  browser check and the browser suite were not rerun in this pass. Agent review, not human.
 - **Responsive gap closure (AMD-010-R1, RL01 to RL15).** `tests/e2e/responsive.spec.ts` now has
   25 tests: the 15-size matrix loads 18 routes in English and Spanish, light and dark, and new
   tests cover the wide workspace and prose length, the mobile drawer and short-height header,

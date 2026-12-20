@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 72 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(72);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(72);
+  it('holds the 244 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(244);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(244);
   });
 
   it('resolves every licence id', () => {
@@ -66,7 +66,70 @@ describe('sources panel data', () => {
       ['More on Functions', 'TypeScript 7.0.2 documentation'],
       ['undefined', 'MDN Web Docs, retrieved 2026-12-13'],
       ['Category Theory for Programmers', 'February 14, 2020'],
+      ['Type Compatibility', 'TypeScript 7.0.2 documentation'],
+      ['Type Inference', 'TypeScript 7.0.2 documentation'],
+      ['TypeScript 1.6', 'TypeScript 1.6 release notes'],
+      ['Declaration Merging', 'TypeScript 7.0.2 documentation'],
+      ['Equality comparisons and sameness', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['Object.is()', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['Closures', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['Iteration protocols', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['Number.MAX_SAFE_INTEGER', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['Set (mathematics)', 'Wikipedia, retrieved 2026-12-20'],
+      ['TypeScript 3.0', 'TypeScript 3.0 release notes'],
+      ['Generics', 'TypeScript 7.0.2 documentation'],
+      ['Type variance', 'Wikipedia, retrieved 2026-12-20'],
+      ['Type safety', 'Wikipedia, retrieved 2026-12-20'],
+      ['Keyof Type Operator', 'TypeScript 7.0.2 documentation'],
+      ['Typeof Type Operator', 'TypeScript 7.0.2 documentation'],
+      ['Indexed Access Types', 'TypeScript 7.0.2 documentation'],
+      ['Mapped Types', 'TypeScript 7.0.2 documentation'],
+      ['Conditional Types', 'TypeScript 7.0.2 documentation'],
+      ['Template Literal Types', 'TypeScript 7.0.2 documentation'],
+      ['Utility Types', 'TypeScript 7.0.2 documentation'],
+      ['TypeScript 3.7', 'TypeScript 3.7 release notes'],
+      ['Nominal type system', 'Wikipedia, retrieved 2026-12-20'],
+      ['Kind (type theory)', 'Wikipedia, retrieved 2026-12-20'],
+      ['Applicative functor', 'Wikipedia, retrieved 2026-12-20'],
+      ['Data validation', 'Wikipedia, retrieved 2026-12-20'],
+      ['Fold (higher-order function)', 'Wikipedia, retrieved 2026-12-20'],
+      ['Bidirectional transformation', 'Wikipedia, retrieved 2026-12-20'],
+      ['Monad transformer', 'Wikipedia, retrieved 2026-12-20'],
+      ['Controlled natural language', 'Wikipedia, retrieved 2026-12-20'],
+      ['Software requirements specification', 'Wikipedia, retrieved 2026-12-20'],
+      ['Annotation', 'Wikipedia, retrieved 2026-12-20'],
+      ['Formal specification', 'Wikipedia, retrieved 2026-12-20'],
+      ['Commutative diagram', 'Wikipedia, retrieved 2026-12-20'],
+      ['Pullback (category theory)', 'Wikipedia, retrieved 2026-12-20'],
+      ['Join (SQL)', 'Wikipedia, retrieved 2026-12-20'],
+      ['Null (SQL)', 'Wikipedia, retrieved 2026-12-20'],
+      ['Invariant (mathematics)', 'Wikipedia, retrieved 2026-12-20'],
+      ['Algebraic data type', 'Wikipedia, retrieved 2026-12-20'],
+      ['Finite-state machine', 'Wikipedia, retrieved 2026-12-20'],
+      ['Requirements traceability', 'Wikipedia, retrieved 2026-12-20'],
+      ['Option type', 'Wikipedia, retrieved 2026-12-20'],
+      ['Result type', 'Wikipedia, retrieved 2026-12-20'],
+      ['Tagged union', 'Wikipedia, retrieved 2026-12-20'],
+      ['Error', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['Promise', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['AbortController', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['AbortSignal', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['The Node.js Event Loop', 'Node.js Learn, retrieved 2026-12-20'],
+      ['async function', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['Dependency injection', 'Wikipedia, retrieved 2026-12-20'],
+      ['Persistent data structure', 'Wikipedia, retrieved 2026-12-20'],
+      ['Window: structuredClone() method', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['JSON', 'Wikipedia, retrieved 2026-12-20'],
+      ['QuickCheck', 'Wikipedia, retrieved 2026-12-20'],
+      ['Classes', 'TypeScript 7.0.2 documentation'],
+      ['TypeScript 5.0', 'TypeScript 5.0 release notes'],
+      ['Hexagonal architecture', 'Wikipedia, retrieved 2026-12-20'],
+      ['Dependency inversion principle', 'Wikipedia, retrieved 2026-12-20'],
+      ['Functional programming', 'Wikipedia, retrieved 2026-12-20'],
+      ['TypeScript', 'Wikipedia, retrieved 2026-12-20'],
+      ['Publishing', 'TypeScript 7.0.2 documentation'],
+      ['Performance measurement APIs', 'Node.js v26.15.1 documentation'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(72);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(244);
   });
 });

@@ -1348,6 +1348,66 @@ the licence evidence files. Separate-agent reviews passed after the fixes.
     72 sources, 94 references, 22 lessons, 34 rows (34 reviewed), 27 reviewed and 64 planned
     concepts, 32 modules without content, 82 source cards and 35 browser tests.
 
+26. M15 lessons 15.1 and 15.2. Written 2026-12-20: both languages, three objectives, four sections, 16 and
+    22 example steps, six and seven tests, three practice items each, and six references (two new
+    source records for Type Compatibility and Type Inference, plus the existing Object Types,
+    Narrowing, Literal Types and satisfies records). A separate-agent review fixed the excess
+    property argument rule, source attribution, function bivariance wording, step comments, IC
+    evidence and Spanish phrasing; the missing Literal Types and satisfies citations were added and
+    the indexed-access and unknown syntax was removed. The scratch used TypeScript 7.0.2 and
+    Node.js 24.22.1. The lesson step bytes were rebuilt into the scratch files: `tsc --noEmit` 0,
+    `tsc` 0, 13 cumulative tests pass (6 structural, 7 new); without the directives, 15.1 gives
+    TS2353, TS2741 and TS2322 once each, and 15.2 gives TS2322 twice and TS2345 once. The preview
+    browser and full browser suite were not rerun; the smoke source-card expectation now reads 84
+    cards and the dashboard scenario now checks M15.L1 and the fallback to M01.L2. Counts are 74 sources, 100 references, 24 lessons, 36 rows (36 reviewed), 29 reviewed
+    and 62 planned concepts, 31 modules without content, 48 document groups and 84 source cards derived from the manifest; the browser suite was not rerun.
+
+27. M16 lessons 16.1 and 16.2. Written 2026-12-20: both languages, three objectives, four sections,
+    20 example steps each, six tests each, three practice items each, and five references (five new records on three snapshot pages: Union Types and Interfaces/Type Aliases share the fresh Everyday Types snapshot;
+    Intersection types uses the TypeScript 1.6 notes; Merging Interfaces uses the Declaration
+    Merging page). A separate-agent review fixed the IC15 evidence, a dangling example, the
+    error-message overclaim, erasure wording not covered by the snapshots, an IC15 section link,
+    the boolean claim and Spanish practice wording. The scratch used TypeScript 7.0.2 and Node.js
+    24.22.1. The lesson step bytes were rebuilt cumulatively with M15: `tsc --noEmit` 0, `tsc` 0,
+    25 cumulative tests pass (6+7 M15, 6+6 M16). Without the directives, 16.1 gives TS2339 once and
+    TS2322 twice; 16.2 gives TS2300 twice, TS2741 twice and TS2717 once. The counts are 79
+    sources, 105 references, 26 lessons, 38 rows (38 reviewed), 31 reviewed and 60 planned
+    concepts, 30 modules without content, 50 document groups and 89 source cards derived from the
+    manifest; the preview browser and full browser suite were not rerun, and the smoke source-card
+    expectation now reads 89 cards. `concepts.json` keeps its compact formatting so only the two
+    M16 entries change.
+
+28. M05 to M07 and M17 to M43. Written 2026-12-20: all 30 module pairs add 60 lessons (86 total)
+    in both languages with three objectives, four sections, three practice items and six tests per
+    lesson. The new sources are 165 records (244 total) from the existing publishers and ten
+    licences; total references are 316. All 60 lessons have reviewed editorial rows and passing
+    separate-agent reviews; the 60 concepts are reviewed (91 reviewed, 0 planned) with practice
+    P3 items. Each module lab was rebuilt from the lesson step bytes on the M15+M16 baseline:
+    `tsc --noEmit` 0, `tsc` 0, L1 6 tests and L2 12 cumulative tests, and the negative
+    diagnostics match the recorded expectations. Counts are 244 sources, 10 licences, 316
+    references, 86 lessons, 98 rows (98 reviewed), 91 reviewed and 0 planned concepts, 0 modules
+    without content, 109 document groups and 254 source cards derived from the manifest. The
+    preview browser and browser suite were not rerun; the smoke source-card expectation changed
+    from 89 to 254. M08.L2 still has no content, and only M13 and M14 have reviewed assessments.
+
+29. M08 lesson 08.2. Written 2026-12-20: the last missing lesson, in both languages with three
+    objectives, four sections, 19 example steps, three practice items and six references to
+    existing records (including SRC-CTFP-KLEISLI-MONAD-M26 section 20.1, SRC-NODE-TEST and
+    SRC-NODE-ASSERT); the manifest keeps 244 sources, 10 licences, 109 document groups and 254
+    source cards. The lab adds src/composition-laws.ts, compile-only checks in src/type-checks.ts
+    and test/composition.test.js (6 lesson 8.1 checks) plus test/composition-laws.test.js (6 law
+    checks). On the M15+M16 baseline with TypeScript 7.0.2 and Node.js 24.22.1: tsc --noEmit 0,
+    tsc 0, 12 tests pass; without the directives the delta is TS2322 once and TS2345 once. A
+    separate-agent review found seven material defects (identity test labels, P3 NaN claim, P2
+    diagnostic wording, IC08/IC15 evidence, source support and note 5); all were fixed and the
+    re-review passed semantic, prose and parity. A dev-only lesson harness renders LessonBody in
+    Chromium: the 61 new lessons pass in English and Spanish (structure, practice, sources, no
+    warnings, no overflow), the 254-card Sources panel passes in both languages, and the locked
+    M08.L1 and M08.L2 previews pass. Counts are 244 sources, 10 licences, 322 references, 87
+    lessons, 99 rows (99 reviewed), 91 reviewed and 0 planned concepts, 0 modules without content,
+    109 document groups and 254 source cards; the file defines 64 browser tests (31 smoke), but
+    the full suite was not rerun. Only M13 and M14 have reviewed assessments.
+
 ## 13. Done when
 
 A module is done for this block when:
@@ -1373,7 +1433,8 @@ A green build alone is not done. It proves the schema, not the teaching.
   practice items each and cited records; all six editorial rows are reviewed. M12 lessons 12.1
   and 12.2 are written; 12.2 is reviewed. M13 lessons 13.1 and 13.2 are written; both rows are
   reviewed. M14 lessons 14.1 and 14.2 are written; both rows are reviewed. The algebra record is
-  cited. The file defines 35 browser tests; all 35 passed on 2026-12-15, including the M14.L2
-  preview and 82 cards. The chapter route
-  stays locked until M05 to M08 have content and the assessment path exists; the preview routes
-  can show the written lessons.
+  cited. M05 to M07, M08.L2 and M17 to M43 are written drafts with reviewed rows, so every module
+  has both lessons. The file defines 64 browser tests (31 smoke); focused Chromium checks passed
+  for the 61 new lessons and the 254-card Sources panel on 2026-12-20, and the last full browser
+  runs predate this content wave. The chapter route unlocks modules in prerequisite order; only
+  M13 and M14 have reviewed assessments, so course completion remains unreachable.

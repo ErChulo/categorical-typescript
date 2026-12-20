@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html class="client-nojs vector-feature-language-in-header-enabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-1 vector-feature-appearance-pinned-clientpref-1 skin-theme-clientpref-day vector-sticky-header-enabled vector-toc-available skin-thumbsize-clientpref-standard skin-underline-clientpref-browser" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Dependency inversion principle - Wikipedia</title>
+<script>(function(){var className="client-js vector-feature-language-in-header-enabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-1 vector-feature-appearance-pinned-clientpref-1 skin-theme-clientpref-day vector-sticky-header-enabled vector-toc-available skin-thumbsize-clientpref-standard skin-underline-clientpref-browser";var cookie=document.cookie.match(/(?:^|; )enwikimwclientpreferences=([^;]+)/);if(cookie){cookie[1].split('%2C').forEach(function(pref){className=className.replace(new RegExp('(^| )'+pref.replace(/-clientpref-\w+$|[^\w-]+/g,'')+'-clientpref-\\w+( |$)'),'$1'+pref+'$2');});}document.documentElement.className=className;}());RLCONF={"wgBreakFrames":false,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgRequestId":"f96ceced-bac9-4d86-bbdf-d354a4721089","wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Dependency_inversion_principle","wgTitle":"Dependency inversion principle","wgCurRevisionId":1364737987,"wgRevisionId":1364737987,"wgArticleId":3158597,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Articles with short description","Short description is different from Wikidata","Articles lacking in-text citations from September 2018","All articles lacking in-text citations","Articles needing additional references from September 2018","All articles needing additional references","All articles with unsourced statements","Articles with unsourced statements from May 2021","Software design patterns","Programming principles"],"wgPageViewLanguage":"en","wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"Dependency_inversion_principle","wgRelevantArticleId":3158597,"wgTempUserName":null,"wgIsProbablyEditable":true,"wgRelevantPageIsProbablyEditable":true,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgNoticeProject":"wikipedia","wgFlaggedRevsParams":{"tags":{"status":{"levels":1}},"namespaces":[0,4]},"wgConfirmEditCaptchaNeededForGenericEdit":"hcaptcha","wgConfirmEditForceShowCaptcha":false,"wgConfirmEditHCaptchaSiteKey":"5d0c670e-a5f4-4258-ad16-1f42792c9c62","wgMediaViewerOnClick":true,"wgMediaViewerEnabledByDefault":true,"wgMediaViewerDesktopVue":false,"wgPopupsFlags":0,"wgVisualEditor":{"pageLanguageCode":"en","pageLanguageDir":"ltr","pageVariantFallbacks":"en","editCheckSuggestionsAvailable":false},"wgWMESchemaEditAttemptStepOversample":false,"wgWMEPageLength":20000,"wgParsoidHtmlVersion":"2.8.0","parsermigration-parsoid":true,"wgPageAssessments":{"Computer science":{"class":"Start","importance":"Low"},"Project-independent assessment":{"class":"Start","importance":""}},"wgTestKitchenUserExperiments":{"overrides":[],"enrolled":[],"assigned":[],"subject_ids":[]},"wgEditSubmitButtonLabelPublish":true,"wgVisualEditorPageIsDisambiguation":false,"wgULSPosition":"interlanguage","wgULSisCompactLinksEnabled":false,"wgULSContentLanguageSelectorEnabled":true,"wgULSLanguageSelectorV2Enabled":true,"wgWikibaseItemId":"Q392035","wgCheckUserClientHintsHeadersJsApi":["brands","architecture","bitness","fullVersionList","mobile","model","platform","platformVersion"],"wgCheckUserClientHintsInEditRequest":true,"wgModeratorToolkitMenuVisible":false};
+RLSTATE={"ext.globalCssJs.user.styles":"ready","site.styles":"ready","user.styles":"ready","ext.globalCssJs.user":"ready","user":"ready","user.options":"loading","ext.pygments":"ready","ext.cite.parsoid.styles":"ready","ext.cite.styles":"ready","ext.wikimediamessages.styles":"ready","skins.vector.search.codex.styles":"ready","skins.vector.styles":"ready","skins.vector.icons":"ready","ext.visualEditor.desktopArticleTarget.noscript":"ready","ext.uls.interlanguage":"ready","wikibase.client.init":"ready","ext.readingLists.bookmark.icons":"ready","ext.readingLists.bookmark.styles":"ready"};RLPAGEMODULES=["ext.pygments.view","ext.cite.ux-enhancements","site","mediawiki.page.ready","mediawiki.toc","skins.vector.js","ext.centralNotice.geoIP","ext.centralNotice.startUp","ext.gadget.ReferenceTooltips","ext.gadget.switcher","ext.urlShortener.toolbar","ext.centralauth.centralautologin","ext.testKitchen","ext.wikimediaCustomizations.discordSurvey","ext.wikimediaCustomizations.donorAccountCreation","mmv.bootstrap","ext.popups","ext.visualEditor.desktopArticleTarget.init","ext.echo.centralauth","ext.eventLogging","ext.wikimediaEvents","ext.navigationTiming","ext.uls.interface","ext.cx.eventlogging.campaigns","ext.cx.uls.quick.actions","wikibase.client.vector-2022","wikibase.databox.fromWikidata","ext.checkUser.clientHints","ext.quicksurveys.init","ext.readerExperiments/preferredSources","ext.readingLists.bookmark.anonymous"];</script>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.loader.impl(function(){return["user.options@12s5i",function($,jQuery,require,module){mw.user.tokens.set({"patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});mw.user.options.set({"usecodemirror":1});
+}];});});</script>
+<link rel="stylesheet" href="/w/load.php?lang=en&amp;modules=ext.cite.parsoid.styles%7Cext.cite.styles%7Cext.pygments%7Cext.readingLists.bookmark.icons%2Cstyles%7Cext.uls.interlanguage%7Cext.visualEditor.desktopArticleTarget.noscript%7Cext.wikimediamessages.styles%7Cskins.vector.icons%2Cstyles%7Cskins.vector.search.codex.styles%7Cwikibase.client.init&amp;only=styles&amp;skin=vector-2022">
+<script async="" src="/w/load.php?lang=en&amp;modules=startup&amp;only=scripts&amp;raw=1&amp;skin=vector-2022"></script>
+<meta name="ResourceLoaderDynamicStyles" content="">
+<link rel="stylesheet" href="/w/load.php?lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=vector-2022">
+<meta name="generator" content="MediaWiki 1.48.0-wmf.9">
+<meta name="referrer" content="origin">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="robots" content="max-image-preview:standard">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=1120">
+<meta property="og:title" content="Dependency inversion principle - Wikipedia">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="//thumb.wikimedia.org">
+<link rel="discord:component-embed" type="application/json" href="https://en.wikipedia.org/w/rest.php/discord/v0-internal/discord-preview?title=Dependency+inversion+principle&amp;db=enwiki&amp;lang=en">
+<link rel="alternate" type="application/x-wiki" title="Edit this page" href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit">
+<link rel="apple-touch-icon" href="/static/apple-touch/wikipedia.png">
+<link rel="icon" href="/static/favicon/wikipedia.ico">
+<link rel="search" type="application/opensearchdescription+xml" href="/w/rest.php/v1/search" title="Wikipedia (en)">
+<link rel="EditURI" type="application/rsd+xml" href="//en.wikipedia.org/w/api.php?action=rsd">
+<link rel="canonical" href="https://en.wikipedia.org/wiki/Dependency_inversion_principle">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">
+<link rel="alternate" type="application/atom+xml" title="Wikipedia Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom">
+<link rel="dns-prefetch" href="//meta.wikimedia.org" />
+<link rel="dns-prefetch" href="auth.wikimedia.org">
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt action-view skin-vector-2022 ns-0 ns-subject mw-editable page-Dependency_inversion_principle rootpage-Dependency_inversion_principle skin--responsive skin-vector skin-vector-search-vue">
+<div id="mw-aria-live-region" class="mw-aria-live-region" aria-live="polite"></div><a class="mw-jump-link" href="#bodyContent">Jump to content</a>
+<div class="vector-header-container">
+	<header class="vector-header mw-header no-font-mode-scale">
+		<div class="vector-header-start">
+			<nav class="vector-main-menu-landmark" aria-label="Site">
+				
+<div id="vector-main-menu-dropdown" class="vector-dropdown vector-main-menu-dropdown vector-button-flush-left vector-button-flush-right"  title="Main menu" >
+	<input type="checkbox" id="vector-main-menu-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-main-menu-dropdown" class="vector-dropdown-checkbox "  aria-label="Main menu"   >
+	<label id="vector-main-menu-dropdown-label" for="vector-main-menu-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-menu mw-ui-icon-wikimedia-menu cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Main menu</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+				<div id="vector-main-menu-unpinned-container" class="vector-unpinned-container">
+		
+<div id="vector-main-menu" class="vector-main-menu vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-main-menu-pinnable-header vector-pinnable-header-unpinned"
+	data-feature-name="main-menu-pinned"
+	data-pinnable-element-id="vector-main-menu"
+	data-pinned-container-id="vector-main-menu-pinned-container"
+	data-unpinned-container-id="vector-main-menu-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Main menu</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-main-menu.pin" aria-label="Move Main menu to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-main-menu.unpin" aria-label="Hide Main menu">hide</button>
+</div>
+
+	
+<div id="p-navigation" class="vector-menu mw-portlet mw-portlet-navigation"  >
+	<div class="vector-menu-heading">
+		Navigation
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="n-mainpage-description" class="mw-list-item"><a href="/wiki/Main_Page" title="Visit the main page [z]" accesskey="z"><span>Main page</span></a></li><li id="n-contents" class="mw-list-item"><a href="/wiki/Wikipedia:Contents" title="Guides to browsing Wikipedia"><span>Contents</span></a></li><li id="n-currentevents" class="mw-list-item"><a href="/wiki/Portal:Current_events" title="Articles related to current events"><span>Current events</span></a></li><li id="n-randompage" class="mw-list-item"><a href="/wiki/Special:Random" title="Visit a randomly selected article [x]" accesskey="x"><span>Random article</span></a></li><li id="n-aboutsite" class="mw-list-item"><a href="/wiki/Wikipedia:About" title="Learn about Wikipedia and how it works"><span>About Wikipedia</span></a></li><li id="n-contactpage" class="mw-list-item"><a href="//en.wikipedia.org/wiki/Wikipedia:Contact_us" title="How to contact Wikipedia"><span>Contact us</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-interaction" class="vector-menu mw-portlet mw-portlet-interaction"  >
+	<div class="vector-menu-heading">
+		Contribute
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="n-help" class="mw-list-item"><a href="/wiki/Help:Contents" title="Guidance on how to use and edit Wikipedia"><span>Help</span></a></li><li id="n-introduction" class="mw-list-item"><a href="/wiki/Help:Introduction" title="Learn how to edit Wikipedia"><span>Learn to edit</span></a></li><li id="n-portal" class="mw-list-item"><a href="/wiki/Wikipedia:Community_portal" title="The hub for editors"><span>Community portal</span></a></li><li id="n-recentchanges" class="mw-list-item"><a href="/wiki/Special:RecentChanges" title="A list of recent changes to Wikipedia [r]" accesskey="r"><span>Recent changes</span></a></li><li id="n-upload" class="mw-list-item"><a href="/wiki/Wikipedia:File_upload_wizard" title="Add images or other media for use on Wikipedia"><span>Upload file</span></a></li><li id="n-specialpages" class="mw-list-item"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q"><span>Special pages</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+</div>
+
+				</div>
+
+	</div>
+</div>
+
+		</nav>
+			
+<a href="/wiki/Main_Page" class="mw-logo">
+	<img class="mw-logo-icon" src="/static/images/icons/enwiki-25.svg" alt="" aria-hidden="true" height="50" width="50">
+	<span class="mw-logo-container skin-invert">
+		<img class="mw-logo-wordmark" alt="Wikipedia" src="/static/images/mobile/copyright/wikipedia-wordmark-en-25.svg" style="width: 8.75em; height: 1.375em;">
+		<img class="mw-logo-tagline" alt="The Free Encyclopedia" src="/static/images/mobile/copyright/wikipedia-tagline-en-25.svg" width="140" height="11" style="width: 8.75em; height: 0.6875em;">
+	</span>
+</a>
+
+		</div>
+		<div class="vector-header-end">
+			
+<div id="p-search" role="search" class="vector-search-box-vue  vector-search-box-collapses vector-search-box-show-thumbnail vector-search-box-auto-expand-width vector-search-box">
+	<a href="/wiki/Special:Search" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only search-toggle" title="Search Wikipedia [f]" accesskey="f"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search cdx-button__icon"></span>
+
+<span>Search</span>
+	</a>
+	<div class="vector-typeahead-search-container">
+		<div class="cdx-typeahead-search cdx-typeahead-search--show-thumbnail cdx-typeahead-search--auto-expand-width">
+			<form action="/w/index.php" id="searchform" class="cdx-search-input cdx-search-input--has-end-button">
+				<div id="simpleSearch" class="cdx-search-input__input-wrapper"  data-search-loc="header-moved">
+					<div class="cdx-text-input cdx-text-input--has-start-icon">
+						<input
+							class="cdx-text-input__input mw-searchInput" autocomplete="off"
+							 type="search" name="search" placeholder="Search Wikipedia" aria-label="Search Wikipedia" autocapitalize="none" spellcheck="false" title="Search Wikipedia [f]" accesskey="f" id="searchInput"
+							>
+						<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+					</div>
+					<input type="hidden" name="title" value="Special:Search">
+				</div>
+				<button class="cdx-button cdx-search-input__end-button">Search</button>
+			</form>
+		</div>
+	</div>
+</div>
+
+			<nav class="vector-user-links vector-user-links-wide" aria-label="Personal tools">
+	<div class="vector-user-links-main">
+	
+<div id="p-vector-user-menu-preferences" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-vector-user-menu-userpage" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	<nav class="vector-appearance-landmark" aria-label="Appearance">
+		
+<div id="vector-appearance-dropdown" class="vector-dropdown "  title="Change the appearance of the page&#039;s font size, width, and color" >
+	<input type="checkbox" id="vector-appearance-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-appearance-dropdown" class="vector-dropdown-checkbox "  aria-label="Appearance"   >
+	<label id="vector-appearance-dropdown-label" for="vector-appearance-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-appearance mw-ui-icon-wikimedia-appearance cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Appearance</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+			<div id="vector-appearance-unpinned-container" class="vector-unpinned-container">
+				
+			</div>
+		
+	</div>
+</div>
+
+	</nav>
+	
+<div id="p-vector-user-menu-notifications" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-vector-user-menu-overflow" class="vector-menu mw-portlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="pt-sitesupport-2" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="https://donate.wikimedia.org/?wmf_source=donate&amp;wmf_medium=sidebar&amp;wmf_campaign=en.wikipedia.org&amp;uselang=en" data-mw-donate-attempt="top_link" class=""><span>Donate</span></a>
+</li>
+<li id="pt-createaccount-2" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Special:CreateAccount&amp;returnto=Dependency+inversion+principle" title="You are encouraged to create an account and log in; however, it is not mandatory" class=""><span>Create account</span></a>
+</li>
+<li id="pt-login-2" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Special:UserLogin&amp;returnto=Dependency+inversion+principle" title="You&#039;re encouraged to log in; however, it&#039;s not mandatory. [o]" accesskey="o" class=""><span>Log in</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+	</div>
+	
+<div id="vector-user-links-dropdown" class="vector-dropdown vector-user-menu vector-button-flush-right vector-user-menu-logged-out vector-user-links-dropdown--collapsible"  title="Log in and more options" >
+	<input type="checkbox" id="vector-user-links-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-user-links-dropdown" class="vector-dropdown-checkbox "  aria-label="Personal tools"   >
+	<label id="vector-user-links-dropdown-label" for="vector-user-links-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-userAvatar mw-ui-icon-wikimedia-userAvatar cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Personal tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+		
+<div id="p-personal" class="vector-menu mw-portlet mw-portlet-personal"  title="User menu" >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="pt-sitesupport" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="https://donate.wikimedia.org/?wmf_source=donate&amp;wmf_medium=sidebar&amp;wmf_campaign=en.wikipedia.org&amp;uselang=en" data-mw-donate-attempt="top_link" class=""><span class="vector-icon mw-ui-icon-heart mw-ui-icon-wikimedia-heart cdx-button__icon"></span>
+
+<span>Donate</span></a>
+</li>
+<li id="pt-createaccount" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Special:CreateAccount&amp;returnto=Dependency+inversion+principle" title="You are encouraged to create an account and log in; however, it is not mandatory" class=""><span class="vector-icon mw-ui-icon-userAvatar mw-ui-icon-wikimedia-userAvatar cdx-button__icon"></span>
+
+<span>Create account</span></a>
+</li>
+<li id="pt-login" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Special:UserLogin&amp;returnto=Dependency+inversion+principle" title="You&#039;re encouraged to log in; however, it&#039;s not mandatory. [o]" accesskey="o" class=""><span class="vector-icon mw-ui-icon-logIn mw-ui-icon-wikimedia-logIn cdx-button__icon"></span>
+
+<span>Log in</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+	</div>
+</div>
+
+</nav>
+
+		</div>
+	</header>
+</div>
+<div class="mw-page-container">
+	<div class="mw-page-container-inner">
+		<div class="vector-sitenotice-container">
+			<div id="siteNotice"><!-- CentralNotice --></div>
+		</div>
+		<div class="vector-column-start">
+			<div class="vector-main-menu-container">
+		<div id="mw-navigation">
+			<nav id="mw-panel" class="vector-main-menu-landmark" aria-label="Site">
+				<div id="vector-main-menu-pinned-container" class="vector-pinned-container">
+				
+				</div>
+		</nav>
+		</div>
+	</div>
+	<div class="vector-sticky-pinned-container">
+				<nav id="mw-panel-toc" aria-label="Contents" data-event-name="ui.sidebar-toc" class="mw-table-of-contents-container vector-toc-landmark">
+					<div id="vector-toc-pinned-container" class="vector-pinned-container">
+					<div id="vector-toc" class="vector-toc vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-toc-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="toc-pinned"
+	data-pinnable-element-id="vector-toc"
+	data-pinned-container-id="vector-toc-pinned-container"
+	data-unpinned-container-id="vector-page-titlebar-toc-unpinned-container"
+>
+	<h2 class="vector-pinnable-header-label">Contents</h2>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-toc.pin" aria-label="Move Contents to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-toc.unpin" aria-label="Hide Contents">hide</button>
+</div>
+
+
+	<ul class="vector-toc-contents" id="mw-panel-toc-list">
+		<li id="toc-mw-content-text"
+			class="vector-toc-list-item vector-toc-level-1">
+			<a href="#" class="vector-toc-link">
+				<div class="vector-toc-text">(Top)</div>
+			</a>
+		</li>
+		<li id="toc-Traditional_layers_pattern"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Traditional_layers_pattern">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">1</span>
+				<span>Traditional layers pattern</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Traditional_layers_pattern-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Dependency_inversion_pattern"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Dependency_inversion_pattern">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">2</span>
+				<span>Dependency inversion pattern</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Dependency_inversion_pattern-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Dependency_inversion_pattern_generalization"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Dependency_inversion_pattern_generalization">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">3</span>
+				<span>Dependency inversion pattern generalization</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-Dependency_inversion_pattern_generalization-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Dependency inversion pattern generalization subsection</span>
+			</button>
+		
+		<ul id="toc-Dependency_inversion_pattern_generalization-sublist" class="vector-toc-list">
+			<li id="toc-Generalization_restrictions"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Generalization_restrictions">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">3.1</span>
+					<span>Generalization restrictions</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Generalization_restrictions-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Interface_mocking_restrictions"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Interface_mocking_restrictions">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">3.2</span>
+					<span>Interface mocking restrictions</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Interface_mocking_restrictions-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-Implementations"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Implementations">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">4</span>
+				<span>Implementations</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Implementations-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Examples"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Examples">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">5</span>
+				<span>Examples</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-Examples-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Examples subsection</span>
+			</button>
+		
+		<ul id="toc-Examples-sublist" class="vector-toc-list">
+			<li id="toc-Genealogical_module"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Genealogical_module">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">5.1</span>
+					<span>Genealogical module</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Genealogical_module-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Remote_file_server_client"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Remote_file_server_client">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">5.2</span>
+					<span>Remote file server client</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Remote_file_server_client-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Model–view–controller"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Model–view–controller">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">5.3</span>
+					<span>Model–view–controller</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Model–view–controller-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-Related_patterns"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Related_patterns">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">6</span>
+				<span>Related patterns</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-Related_patterns-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Related patterns subsection</span>
+			</button>
+		
+		<ul id="toc-Related_patterns-sublist" class="vector-toc-list">
+			<li id="toc-Implementation"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Implementation">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">6.1</span>
+					<span>Implementation</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Implementation-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-History"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#History">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">7</span>
+				<span>History</span>
+			</div>
+		</a>
+		
+		<ul id="toc-History-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-See_also"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#See_also">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">8</span>
+				<span>See also</span>
+			</div>
+		</a>
+		
+		<ul id="toc-See_also-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-References"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#References">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">9</span>
+				<span>References</span>
+			</div>
+		</a>
+		
+		<ul id="toc-References-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-External_links"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#External_links">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">10</span>
+				<span>External links</span>
+			</div>
+		</a>
+		
+		<ul id="toc-External_links-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+</ul>
+</div>
+
+					</div>
+		</nav>
+			</div>
+		</div>
+		<div class="mw-content-container">
+			<main id="content" class="mw-body">
+				<header class="mw-body-header vector-page-titlebar no-font-mode-scale">
+					<nav aria-label="Contents" class="vector-toc-landmark">
+						
+<div id="vector-page-titlebar-toc" class="vector-dropdown vector-page-titlebar-toc vector-button-flush-left"  title="Table of Contents" >
+	<input type="checkbox" id="vector-page-titlebar-toc-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-titlebar-toc" class="vector-dropdown-checkbox "  aria-label="Toggle the table of contents"   >
+	<label id="vector-page-titlebar-toc-label" for="vector-page-titlebar-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+							<div id="vector-page-titlebar-toc-unpinned-container" class="vector-unpinned-container">
+			</div>
+		
+	</div>
+</div>
+
+					</nav>
+					<h1 id="firstHeading" class="firstHeading mw-first-heading"><span lang="en" dir="ltr"><span class="mw-page-title-main">Dependency inversion principle</span></span></h1>
+			
+<div id="p-lang-btn" class="vector-dropdown mw-portlet mw-portlet-lang"  >
+	<input type="checkbox" id="p-lang-btn-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-p-lang-btn" class="vector-dropdown-checkbox mw-interlanguage-selector"  aria-label="14 languages" aria-description="Go to an article in another language. Available in 14 languages"  >
+	<label id="p-lang-btn-label" for="p-lang-btn-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--action-progressive mw-portlet-lang-heading-14" aria-hidden="true"  ><span class="vector-icon mw-ui-icon-language-progressive mw-ui-icon-wikimedia-language-progressive cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">14 languages</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+		<div class="vector-menu-content">
+			
+			<ul class="vector-menu-content-list">
+				
+				<li class="interlanguage-link interwiki-ca mw-list-item"><a href="https://ca.wikipedia.org/wiki/Principi_d%27inversi%C3%B3_de_depend%C3%A8ncies" title="Principi d&#039;inversió de dependències – Catalan" lang="ca" hreflang="ca" data-title="Principi d&#039;inversió de dependències" data-language-autonym="Català" data-language-local-name="Catalan" class="interlanguage-link-target"><span>Català</span></a></li><li class="interlanguage-link interwiki-de mw-list-item"><a href="https://de.wikipedia.org/wiki/Dependency-Inversion-Prinzip" title="Dependency-Inversion-Prinzip – German" lang="de" hreflang="de" data-title="Dependency-Inversion-Prinzip" data-language-autonym="Deutsch" data-language-local-name="German" class="interlanguage-link-target"><span>Deutsch</span></a></li><li class="interlanguage-link interwiki-es mw-list-item"><a href="https://es.wikipedia.org/wiki/Principio_de_inversi%C3%B3n_de_la_dependencia" title="Principio de inversión de la dependencia – Spanish" lang="es" hreflang="es" data-title="Principio de inversión de la dependencia" data-language-autonym="Español" data-language-local-name="Spanish" class="interlanguage-link-target"><span>Español</span></a></li><li class="interlanguage-link interwiki-fa mw-list-item"><a href="https://fa.wikipedia.org/wiki/%D8%A7%D8%B5%D9%84_%D9%88%D8%A7%D8%B1%D9%88%D9%86%DA%AF%DB%8C_%D9%88%D8%A7%D8%A8%D8%B3%D8%AA%DA%AF%DB%8C" title="اصل وارونگی وابستگی – Persian" lang="fa" hreflang="fa" data-title="اصل وارونگی وابستگی" data-language-autonym="فارسی" data-language-local-name="Persian" class="interlanguage-link-target"><span>فارسی</span></a></li><li class="interlanguage-link interwiki-fr mw-list-item"><a href="https://fr.wikipedia.org/wiki/Inversion_des_d%C3%A9pendances" title="Inversion des dépendances – French" lang="fr" hreflang="fr" data-title="Inversion des dépendances" data-language-autonym="Français" data-language-local-name="French" class="interlanguage-link-target"><span>Français</span></a></li><li class="interlanguage-link interwiki-hu mw-list-item"><a href="https://hu.wikipedia.org/wiki/A_f%C3%BCgg%C5%91s%C3%A9g_megford%C3%ADt%C3%A1s%C3%A1nak_elve" title="A függőség megfordításának elve – Hungarian" lang="hu" hreflang="hu" data-title="A függőség megfordításának elve" data-language-autonym="Magyar" data-language-local-name="Hungarian" class="interlanguage-link-target"><span>Magyar</span></a></li><li class="interlanguage-link interwiki-it mw-list-item"><a href="https://it.wikipedia.org/wiki/Principio_di_inversione_delle_dipendenze" title="Principio di inversione delle dipendenze – Italian" lang="it" hreflang="it" data-title="Principio di inversione delle dipendenze" data-language-autonym="Italiano" data-language-local-name="Italian" class="interlanguage-link-target"><span>Italiano</span></a></li><li class="interlanguage-link interwiki-ja mw-list-item"><a href="https://ja.wikipedia.org/wiki/%E4%BE%9D%E5%AD%98%E6%80%A7%E9%80%86%E8%BB%A2%E3%81%AE%E5%8E%9F%E5%89%87" title="依存性逆転の原則 – Japanese" lang="ja" hreflang="ja" data-title="依存性逆転の原則" data-language-autonym="日本語" data-language-local-name="Japanese" class="interlanguage-link-target"><span>日本語</span></a></li><li class="interlanguage-link interwiki-ko mw-list-item"><a href="https://ko.wikipedia.org/wiki/%EC%9D%98%EC%A1%B4%EA%B4%80%EA%B3%84_%EC%97%AD%EC%A0%84_%EC%9B%90%EC%B9%99" title="의존관계 역전 원칙 – Korean" lang="ko" hreflang="ko" data-title="의존관계 역전 원칙" data-language-autonym="한국어" data-language-local-name="Korean" class="interlanguage-link-target"><span>한국어</span></a></li><li class="interlanguage-link interwiki-pt mw-list-item"><a href="https://pt.wikipedia.org/wiki/Princ%C3%ADpio_da_invers%C3%A3o_de_depend%C3%AAncia" title="Princípio da inversão de dependência – Portuguese" lang="pt" hreflang="pt" data-title="Princípio da inversão de dependência" data-language-autonym="Português" data-language-local-name="Portuguese" class="interlanguage-link-target"><span>Português</span></a></li><li class="interlanguage-link interwiki-ru mw-list-item"><a href="https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF_%D0%B8%D0%BD%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8_%D0%B7%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B5%D0%B9" title="Принцип инверсии зависимостей – Russian" lang="ru" hreflang="ru" data-title="Принцип инверсии зависимостей" data-language-autonym="Русский" data-language-local-name="Russian" class="interlanguage-link-target"><span>Русский</span></a></li><li class="interlanguage-link interwiki-tr mw-list-item"><a href="https://tr.wikipedia.org/wiki/Ba%C4%9F%C4%B1ml%C4%B1l%C4%B1%C4%9F%C4%B1n_tersine_%C3%A7evrilmesi_ilkesi" title="Bağımlılığın tersine çevrilmesi ilkesi – Turkish" lang="tr" hreflang="tr" data-title="Bağımlılığın tersine çevrilmesi ilkesi" data-language-autonym="Türkçe" data-language-local-name="Turkish" class="interlanguage-link-target"><span>Türkçe</span></a></li><li class="interlanguage-link interwiki-uk mw-list-item"><a href="https://uk.wikipedia.org/wiki/%D0%9F%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF_%D1%96%D0%BD%D0%B2%D0%B5%D1%80%D1%81%D1%96%D1%97_%D0%B7%D0%B0%D0%BB%D0%B5%D0%B6%D0%BD%D0%BE%D1%81%D1%82%D0%B5%D0%B9" title="Принцип інверсії залежностей – Ukrainian" lang="uk" hreflang="uk" data-title="Принцип інверсії залежностей" data-language-autonym="Українська" data-language-local-name="Ukrainian" class="interlanguage-link-target"><span>Українська</span></a></li><li class="interlanguage-link interwiki-zh mw-list-item"><a href="https://zh.wikipedia.org/wiki/%E4%BE%9D%E8%B5%96%E5%8F%8D%E8%BD%AC%E5%8E%9F%E5%88%99" title="依赖反转原则 – Chinese" lang="zh" hreflang="zh" data-title="依赖反转原则" data-language-autonym="中文" data-language-local-name="Chinese" class="interlanguage-link-target"><span>中文</span></a></li>
+			</ul>
+			<div class="after-portlet after-portlet-lang"><span class="wb-langlinks-edit wb-langlinks-link"><a href="https://www.wikidata.org/wiki/Special:EntityPage/Q392035#sitelinks-wikipedia" title="Edit interlanguage links" class="wbc-editpage">Edit links</a></span></div>
+		</div>
+
+	</div>
+</div>
+</header>
+				<div class="vector-page-toolbar">
+					<div class="vector-page-toolbar-container">
+						<div id="left-navigation">
+							<nav aria-label="Namespaces">
+								
+<div id="p-associated-pages" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-associated-pages"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="ca-nstab-main" class="selected mw-list-item vector-tab-noicon"><a data-mw-interface  href="/wiki/Dependency_inversion_principle" title="View the content page [c]" accesskey="c" class=""><span>Article</span></a>
+</li>
+<li id="ca-talk" class="mw-list-item vector-tab-noicon"><a data-mw-interface  href="/wiki/Talk:Dependency_inversion_principle" rel="discussion" title="Discuss improvements to the content page [t]" accesskey="t" class=""><span>Talk</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+								
+<div id="vector-variants-dropdown" class="vector-dropdown emptyPortlet"  >
+	<input type="checkbox" id="vector-variants-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-variants-dropdown" class="vector-dropdown-checkbox " aria-label="Change language variant"    >
+	<label id="vector-variants-dropdown-label" for="vector-variants-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" aria-hidden="true"  ><span class="vector-dropdown-label-text">English</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+					
+<div id="p-variants" class="vector-menu mw-portlet mw-portlet-variants emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+				
+	</div>
+</div>
+
+							</nav>
+						</div>
+						<div id="right-navigation" class="vector-collapsible">
+							<nav aria-label="Views">
+			    
+<div id="p-views" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-views"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="ca-view" class="selected mw-list-item vector-menu-item--collapsible vector-tab-noicon"><a data-mw-interface  href="/wiki/Dependency_inversion_principle" class=""><span>Read</span></a>
+</li>
+<li id="ca-edit" class="mw-list-item vector-menu-item--collapsible vector-tab-noicon"><a data-mw-interface  href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit" title="Edit the source code of this page [e]" accesskey="e" class=""><span>Edit</span></a>
+</li>
+<li id="ca-history" class="mw-list-item vector-menu-item--collapsible vector-tab-noicon"><a data-mw-interface  href="/w/index.php?title=Dependency_inversion_principle&amp;action=history" title="Past revisions of this page [h]" accesskey="h" class=""><span>View history</span></a>
+</li>
+<li id="ca-bookmark" class="mw-list-item vector-menu-item--collapsible"><a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only reading-lists-bookmark" id="" title="Add this page to your saved items"><span class="vector-icon mw-ui-icon-bookmarkOutline mw-ui-icon-wikimedia-bookmarkOutline cdx-button__icon"></span>
+
+<span>Save</span>
+</a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+			</nav>
+
+							<nav class="vector-page-tools-landmark" aria-label="Page tools">
+								
+<div id="vector-page-tools-dropdown" class="vector-dropdown vector-page-tools-dropdown"  >
+	<input type="checkbox" id="vector-page-tools-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-tools-dropdown" class="vector-dropdown-checkbox "  aria-label="Tools"   >
+	<label id="vector-page-tools-dropdown-label" for="vector-page-tools-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-verticalEllipsis mw-ui-icon-wikimedia-verticalEllipsis cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+									<div id="vector-page-tools-unpinned-container" class="vector-unpinned-container">
+						
+<div id="vector-page-tools" class="vector-page-tools vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-page-tools-pinnable-header vector-pinnable-header-unpinned"
+	data-feature-name="page-tools-pinned"
+	data-pinnable-element-id="vector-page-tools"
+	data-pinned-container-id="vector-page-tools-pinned-container"
+	data-unpinned-container-id="vector-page-tools-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Tools</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-page-tools.pin" aria-label="Move Tools to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-page-tools.unpin" aria-label="Hide Tools">hide</button>
+</div>
+
+	
+<div id="p-cactions" class="vector-menu mw-portlet mw-portlet-cactions emptyPortlet vector-has-collapsible-items"  >
+	<div class="vector-menu-heading">
+		Actions
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="ca-view-more" class="selected mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/wiki/Dependency_inversion_principle" class=""><span class="vector-icon mw-ui-icon-eye mw-ui-icon-wikimedia-eye cdx-button__icon"></span>
+
+<span>Read</span></a>
+</li>
+<li id="ca-edit-more" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit" title="Edit the source code of this page [e]" class=""><span class="vector-icon mw-ui-icon-edit mw-ui-icon-wikimedia-edit cdx-button__icon"></span>
+
+<span>Edit</span></a>
+</li>
+<li id="ca-history-more" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Dependency_inversion_principle&amp;action=history" title="Past revisions of this page [h]" class=""><span class="vector-icon mw-ui-icon-history mw-ui-icon-wikimedia-history cdx-button__icon"></span>
+
+<span>View history</span></a>
+</li>
+<li id="ca-bookmark-more" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="#" class="reading-lists-bookmark" title="Add this page to your saved items"><span class="vector-icon mw-ui-icon-bookmarkOutline mw-ui-icon-wikimedia-bookmarkOutline cdx-button__icon"></span>
+
+<span>Save</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+<div id="p-tb" class="vector-menu mw-portlet mw-portlet-tb"  >
+	<div class="vector-menu-heading">
+		General
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="t-whatlinkshere" class="mw-list-item"><a href="/wiki/Special:WhatLinksHere/Dependency_inversion_principle" title="List of all English Wikipedia pages containing links to this page [j]" accesskey="j"><span>What links here</span></a></li><li id="t-recentchangeslinked" class="mw-list-item"><a href="/wiki/Special:RecentChangesLinked/Dependency_inversion_principle" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k"><span>Related changes</span></a></li><li id="t-upload" class="mw-list-item"><a href="//en.wikipedia.org/wiki/Wikipedia:File_Upload_Wizard" title="Upload files [u]" accesskey="u"><span>Upload file</span></a></li><li id="t-permalink" class="mw-list-item"><a href="/w/index.php?title=Dependency_inversion_principle&amp;oldid=1364737987" title="Permanent link to this revision of this page"><span>Permanent link</span></a></li><li id="t-info" class="mw-list-item"><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=info" title="More information about this page"><span>Page information</span></a></li><li id="t-cite" class="mw-list-item"><a href="/w/index.php?title=Special:CiteThisPage&amp;page=Dependency_inversion_principle&amp;id=1364737987&amp;wpFormIdentifier=titleform" title="Information on how to cite this page"><span>Cite this page</span></a></li><li id="t-urlshortener" class="mw-list-item"><a href="/w/index.php?title=Special:UrlShortener&amp;url=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FDependency_inversion_principle"><span>Get shortened URL</span></a></li><li id="parsermigration-switch-to-legacy" class="mw-list-item"><a href="/w/index.php?title=Dependency_inversion_principle&amp;useparsoid=0"><span>Switch to legacy parser</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+<div id="p-coll-print_export" class="vector-menu mw-portlet mw-portlet-coll-print_export"  >
+	<div class="vector-menu-heading">
+		Print/export
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="coll-download-as-rl" class="mw-list-item"><a href="/w/index.php?title=Special:DownloadAsPdf&amp;page=Dependency_inversion_principle&amp;action=show-download-screen" title="Download this page as a PDF file"><span>Download as PDF</span></a></li><li id="t-print" class="mw-list-item"><a href="javascript:print();" rel="alternate" title="Printable version of this page [p]" accesskey="p"><span>Printable version</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+<div id="p-wikibase-otherprojects" class="vector-menu mw-portlet mw-portlet-wikibase-otherprojects"  >
+	<div class="vector-menu-heading">
+		In other projects
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="t-wikibase" class="wb-otherproject-link wb-otherproject-wikibase-dataitem mw-list-item"><a href="https://www.wikidata.org/wiki/Special:EntityPage/Q392035" title="Structured data on this page hosted by Wikidata [g]" accesskey="g"><span>Wikidata item</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+</div>
+
+									</div>
+				
+	</div>
+</div>
+
+							</nav>
+						</div>
+					</div>
+				</div>
+				<div class="vector-column-end no-font-mode-scale">
+					<div class="vector-sticky-pinned-container">
+						<nav class="vector-page-tools-landmark" aria-label="Page tools">
+							<div id="vector-page-tools-pinned-container" class="vector-pinned-container">
+				
+							</div>
+		</nav>
+						<nav class="vector-appearance-landmark" aria-label="Appearance">
+							<div id="vector-appearance-pinned-container" class="vector-pinned-container">
+				<div id="vector-appearance" class="vector-appearance vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-appearance-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="appearance-pinned"
+	data-pinnable-element-id="vector-appearance"
+	data-pinned-container-id="vector-appearance-pinned-container"
+	data-unpinned-container-id="vector-appearance-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Appearance</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-appearance.pin" aria-label="Move Appearance to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-appearance.unpin" aria-label="Hide Appearance">hide</button>
+</div>
+
+
+</div>
+
+							</div>
+		</nav>
+					</div>
+				</div>
+				<div id="bodyContent" class="vector-body" aria-labelledby="firstHeading" data-mw-ve-target-container>
+					<div class="vector-body-before-content">
+							<div class="mw-indicators">
+		</div>
+
+						<div id="siteSub" class="noprint">From Wikipedia, the free encyclopedia</div>
+						<div id="contentSub"><div id="mw-content-subtitle"></div></div>
+						
+					</div>
+					
+					<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr" data-mw-parsoid-version="0.25.0.0-alpha4" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><div class="shortdescription nomobile noexcerpt noprint searchaux" style="display:none" about="#mwt1" typeof="mw:Transclusion" id="mwAg" data-mw='{"parts":[{"template":{"target":{"wt":"Short description","href":"./Template:Short_description"},"params":{"1":{"wt":"Software programming object-oriented design methodology"}},"i":0}}]}'>Software programming object-oriented design methodology</div><span class="mw-empty-elt" about="#mwt1"><link rel="mw:PageProp/Category" href="./Category:Articles_with_short_description"/><link rel="mw:PageProp/Category" href="./Category:Short_description_is_different_from_Wikidata"/></span>
+<span class="mw-empty-elt" about="#mwt2" typeof="mw:Transclusion" id="mwAw" data-mw='{"parts":[{"template":{"target":{"wt":"more footnotes","href":"./Template:More_footnotes"},"params":{"date":{"wt":"September 2018"}},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1384556748" typeof="mw:Extension/templatestyles" about="#mwt3" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Message box/ambox.css"},"body":{"extsrc":""}}'>.mw-parser-output .ambox{border:1px solid var(--border-color-base,#a2a9b1);border-left:10px solid #36c;background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .ambox+.mw-empty-elt+.ambox,.mw-parser-output .ambox+.mw-empty-elt+.mw-empty-elt+.ambox,.mw-parser-output .ambox+.mw-empty-elt+.mw-empty-elt+.mw-empty-elt+.ambox{margin-top:-1px}html body.mediawiki .mw-parser-output .ambox.mbox-small-left{margin:4px 1em 4px 0;overflow:hidden;width:238px;border-collapse:collapse;font-size:88%;line-height:1.25em}.mw-parser-output .ambox-speedy{border-left-color:#b32424;background-color:#fee7e6}.mw-parser-output .ambox-delete{border-left-color:#b32424}.mw-parser-output .ambox-content{border-left-color:#f28500}.mw-parser-output .ambox-style{border-left-color:#fc3}.mw-parser-output .ambox-move{border-left-color:#9932cc}.mw-parser-output .ambox-protection{border-left-color:var(--border-color-base,#a2a9b1)}.mw-parser-output .ambox .mbox-text{border:none;padding:0.25em 0.5em;width:100%}.mw-parser-output .ambox .mbox-image{border:none;padding:2px 0 2px 0.5em;text-align:center}.mw-parser-output .ambox .mbox-imageright{border:none;padding:2px 0.5em 2px 0;text-align:center}.mw-parser-output .ambox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .ambox .mbox-image-div{width:52px}@media(min-width:720px){.mw-parser-output .ambox{margin:0 10%}}@media print{body.ns-0 .mw-parser-output .ambox{display:none!important}}@media screen{html.skin-theme-clientpref-night .mw-parser-output .ambox-speedy{background-color:#310402}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .ambox-speedy{background-color:#310402}}</style></span><table class="box-More_footnotes_needed plainlinks metadata ambox ambox-style ambox-More_footnotes_needed" role="presentation" about="#mwt2"><tbody><tr><td class="mbox-image"><div class="mbox-image-div"><span typeof="mw:File"><span><img resource="https://en.wikipedia.org/wiki/File:Text_document_with_red_question_mark.svg" src="//thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Text_document_with_red_question_mark.svg/40px-Text_document_with_red_question_mark.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" decoding="async" loading="lazy" srcset="//thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Text_document_with_red_question_mark.svg/120px-Text_document_with_red_question_mark.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x" alt="" data-file-width="48" data-file-height="48" data-file-type="drawing" height="40" width="40" class="mw-file-element"/></span></span></div></td><td class="mbox-text"><div class="mbox-text-span">This article includes a list of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Citing_sources#General_references" title="Wikipedia:Citing sources">general references</a> <b>but lacks sufficient corresponding <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Citing_sources#Inline_citations" title="Wikipedia:Citing sources">inline citations</a></b>.<span class="hide-when-compact"> Please help <a rel="mw:ExtLink" href="https://en.wikipedia.org/w/index.php?title=Dependency_inversion_principle&amp;action=edit" class="external text" data-mw-original-href="//en.wikipedia.org/w/index.php?title=Dependency_inversion_principle&amp;action=edit">improve this article</a> by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:When_to_cite" title="Wikipedia:When to cite">introducing</a> more precise citations.</span>  <span class="date-container"><i>(<span class="date">September 2018</span>)</i></span><span class="hide-when-compact"><i> (<small><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Help:Maintenance_template_removal" title="Help:Maintenance template removal">Learn how and when to remove this message</a></small>)</i></span></div></td></tr></tbody></table><span class="mw-empty-elt" about="#mwt2"><link rel="mw:PageProp/Category" href="./Category:Articles_lacking_in-text_citations_from_September_2018"/><link rel="mw:PageProp/Category" href="./Category:All_articles_lacking_in-text_citations"/></span>
+<span class="mw-empty-elt" about="#mwt4" typeof="mw:Transclusion" id="mwBA" data-mw='{"parts":[{"template":{"target":{"wt":"refimprove","href":"./Template:Refimprove"},"params":{"date":{"wt":"September 2018"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1384556748" about="#mwt5" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Message box/ambox.css"},"body":{"extsrc":""}}'/></span><table class="box-More_citations_needed plainlinks metadata ambox ambox-content ambox-Refimprove" role="presentation" about="#mwt4"><tbody><tr><td class="mbox-image"><div class="mbox-image-div"><span typeof="mw:File"><a href="https://en.wikipedia.org/wiki/File:Question_book-new.svg" class="mw-file-description"><img resource="https://en.wikipedia.org/wiki/File:Question_book-new.svg" src="//thumb.wikimedia.org/wikipedia/en/thumb/9/99/Question_book-new.svg/60px-Question_book-new.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" decoding="async" loading="lazy" srcset="//thumb.wikimedia.org/wikipedia/en/thumb/9/99/Question_book-new.svg/120px-Question_book-new.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x" alt="icon" data-file-width="512" data-file-height="399" data-file-type="drawing" height="39" width="50" class="mw-file-element"/></a></span></div></td><td class="mbox-text"><div class="mbox-text-span">This article <b>needs <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Verifiability" title="Wikipedia:Verifiability">more citations</a></b>.<span class="hide-when-compact"> Please help <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:EditPage/Dependency_inversion_principle" title="Special:EditPage/Dependency inversion principle">improve this article</a> by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Help:Referencing_for_beginners" title="Help:Referencing for beginners">adding citations to reliable sources</a>. Unsourced material may be challenged and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Verifiability#Burden_of_evidence" title="Wikipedia:Verifiability">removed</a>.<br/><small><span class="plainlinks"><i>Find sources:</i><span typeof="mw:Entity"> </span><a rel="mw:ExtLink nofollow" href="https://www.google.com/search?as_eq=wikipedia&amp;q=%22Dependency+inversion+principle%22" class="external text">"Dependency inversion principle"</a><span typeof="mw:Entity"> </span>–<span typeof="mw:Entity"> </span><a rel="mw:ExtLink nofollow" href="https://www.google.com/search?tbm=nws&amp;q=%22Dependency+inversion+principle%22+-wikipedia&amp;tbs=ar:1" class="external text">news</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://www.google.com/search?&amp;q=%22Dependency+inversion+principle%22&amp;tbs=bkt:s&amp;tbm=bks" class="external text">newspapers</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://www.google.com/search?tbs=bks:1&amp;q=%22Dependency+inversion+principle%22+-wikipedia" class="external text">books</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://scholar.google.com/scholar?q=%22Dependency+inversion+principle%22" class="external text">scholar</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://www.jstor.org/action/doBasicSearch?Query=%22Dependency+inversion+principle%22&amp;acc=on&amp;wc=on" class="external text">JSTOR</a></span></small></span>  <span class="date-container"><i>(<span class="date">September 2018</span>)</i></span><span class="hide-when-compact"><i> (<small><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Help:Maintenance_template_removal" title="Help:Maintenance template removal">Learn how and when to remove this message</a></small>)</i></span></div></td></tr></tbody></table><span class="mw-empty-elt" about="#mwt4"><link rel="mw:PageProp/Category" href="./Category:Articles_needing_additional_references_from_September_2018"/><link rel="mw:PageProp/Category" href="./Category:All_articles_needing_additional_references"/></span>
+<span class="mw-empty-elt" about="#mwt6" typeof="mw:Transclusion" id="mwBQ" data-mw='{"parts":[{"template":{"target":{"wt":"Solid principles","href":"./Template:Solid_principles"},"params":{},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1374427404" typeof="mw:Extension/templatestyles" about="#mwt7" data-mw='{"name":"templatestyles","attrs":{"src":"Hlist/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .hlist dl,.mw-parser-output .hlist ol,.mw-parser-output .hlist ul{margin:0;padding:0}.mw-parser-output .hlist dd,.mw-parser-output .hlist dt,.mw-parser-output .hlist li{margin:0;display:inline}.mw-parser-output .hlist.inline,.mw-parser-output .hlist.inline dl,.mw-parser-output .hlist.inline ol,.mw-parser-output .hlist.inline ul,.mw-parser-output .hlist dl dl,.mw-parser-output .hlist dl ol,.mw-parser-output .hlist dl ul,.mw-parser-output .hlist ol dl,.mw-parser-output .hlist ol ol,.mw-parser-output .hlist ol ul,.mw-parser-output .hlist ul dl,.mw-parser-output .hlist ul ol,.mw-parser-output .hlist ul ul{display:inline}.mw-parser-output .hlist .mw-empty-li{display:none}.mw-parser-output .hlist dt::after{content:": "}.mw-parser-output .hlist dd::after,.mw-parser-output .hlist li::after{content:"\a0 · ";font-weight:bold}.mw-parser-output .hlist dd:last-child::after,.mw-parser-output .hlist dt:last-child::after,.mw-parser-output .hlist li:last-child::after{content:none}.mw-parser-output .hlist dd dd:first-child::before,.mw-parser-output .hlist dd dt:first-child::before,.mw-parser-output .hlist dd li:first-child::before,.mw-parser-output .hlist dt dd:first-child::before,.mw-parser-output .hlist dt dt:first-child::before,.mw-parser-output .hlist dt li:first-child::before,.mw-parser-output .hlist li dd:first-child::before,.mw-parser-output .hlist li dt:first-child::before,.mw-parser-output .hlist li li:first-child::before{content:" (";font-weight:normal}.mw-parser-output .hlist dd dd:last-child::after,.mw-parser-output .hlist dd dt:last-child::after,.mw-parser-output .hlist dd li:last-child::after,.mw-parser-output .hlist dt dd:last-child::after,.mw-parser-output .hlist dt dt:last-child::after,.mw-parser-output .hlist dt li:last-child::after,.mw-parser-output .hlist li dd:last-child::after,.mw-parser-output .hlist li dt:last-child::after,.mw-parser-output .hlist li li:last-child::after{content:")";font-weight:normal}.mw-parser-output .hlist ol{counter-reset:listitem}.mw-parser-output .hlist ol>li{counter-increment:listitem}.mw-parser-output .hlist ol>li::before{content:" "counter(listitem)"\a0 "}.mw-parser-output .hlist dd ol>li:first-child::before,.mw-parser-output .hlist dt ol>li:first-child::before,.mw-parser-output .hlist li ol>li:first-child::before{content:" ("counter(listitem)"\a0 "}</style><style data-mw-deduplicate="TemplateStyles:r1126788409" typeof="mw:Extension/templatestyles" about="#mwt8" data-mw='{"name":"templatestyles","attrs":{"src":"Plainlist/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .plainlist ol,.mw-parser-output .plainlist ul{line-height:inherit;list-style:none;margin:0;padding:0}.mw-parser-output .plainlist ol li,.mw-parser-output .plainlist ul li{margin-bottom:0}</style><style data-mw-deduplicate="TemplateStyles:r1378777972" typeof="mw:Extension/templatestyles" about="#mwt9" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Sidebar/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .sidebar{width:22em;float:right;clear:right;margin:0.5em 0 1em 1em;background:var(--background-color-neutral-subtle,#f8f9fa);border:1px solid var(--border-color-base,#a2a9b1);padding:0.2em;text-align:center;line-height:1.4em;font-size:88%;border-collapse:collapse;display:table}body.skin-minerva .mw-parser-output .sidebar{display:table!important;float:right!important;margin:0.5em 0 1em 1em!important}.mw-parser-output .sidebar-subgroup{width:100%;margin:0;border-spacing:0}.mw-parser-output .sidebar-left{float:left;clear:left;margin:0.5em 1em 1em 0}.mw-parser-output .sidebar-none{float:none;clear:both;margin:0.5em 1em 1em 0}.mw-parser-output .sidebar-outer-title{padding:0 0.4em 0.2em;font-size:125%;line-height:1.2em;font-weight:bold}.mw-parser-output .sidebar-top-image{padding:0.4em}.mw-parser-output .sidebar-top-caption,.mw-parser-output .sidebar-pretitle-with-top-image,.mw-parser-output .sidebar-caption{padding:0.2em 0.4em 0;line-height:1.2em}.mw-parser-output .sidebar-pretitle{padding:0.4em 0.4em 0;line-height:1.2em}.mw-parser-output .sidebar-title,.mw-parser-output .sidebar-title-with-pretitle{padding:0.2em 0.8em;font-size:145%;line-height:1.2em}.mw-parser-output .sidebar-title-with-pretitle{padding:0.1em 0.4em}.mw-parser-output .sidebar-image{padding:0.2em 0.4em 0.4em}.mw-parser-output .sidebar-heading{padding:0.1em 0.4em}.mw-parser-output .sidebar-content{padding:0 0.5em 0.4em}.mw-parser-output .sidebar-content-with-subgroup{padding:0.1em 0.4em 0.2em}.mw-parser-output .sidebar-above,.mw-parser-output .sidebar-below{padding:0.3em 0.8em;font-weight:bold}.mw-parser-output .sidebar-collapse .sidebar-above,.mw-parser-output .sidebar-collapse .sidebar-below{border-top:1px solid var(--border-color-base,#a2a9b1);border-bottom:1px solid var(--border-color-base,#a2a9b1)}.mw-parser-output .sidebar-navbar{text-align:right;font-size:115%;padding:0 0.4em 0.4em}.mw-parser-output .sidebar-list-title{padding:0 0.4em;text-align:left;font-weight:bold;line-height:1.6em;font-size:105%}.mw-parser-output .sidebar-list-title-c{padding:0 0.4em;text-align:center;margin:0 3.3em}@media(max-width:640px){body.mediawiki .mw-parser-output .sidebar{width:100%!important;clear:both;float:none!important;margin-left:0!important;margin-right:0!important}}body.skin--responsive .mw-parser-output .sidebar a>img{max-width:none!important}@media screen{html.skin-theme-clientpref-night .mw-parser-output .sidebar:not(.notheme) .sidebar-list-title,html.skin-theme-clientpref-night .mw-parser-output .sidebar:not(.notheme) .sidebar-title-with-pretitle{background:transparent!important}html.skin-theme-clientpref-night .mw-parser-output .sidebar:not(.notheme) .sidebar-title-with-pretitle a{color:var(--color-progressive)!important}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .sidebar:not(.notheme) .sidebar-list-title,html.skin-theme-clientpref-os .mw-parser-output .sidebar:not(.notheme) .sidebar-title-with-pretitle{background:transparent!important}html.skin-theme-clientpref-os .mw-parser-output .sidebar:not(.notheme) .sidebar-title-with-pretitle a{color:var(--color-progressive)!important}}@media print{body.ns-0 .mw-parser-output .sidebar{display:none!important}}</style></span><table class="sidebar nomobile nowraplinks" role="navigation" about="#mwt6" id="mwBg"><tbody><tr><th class="sidebar-title"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/SOLID" title="SOLID">SOLID</a></th></tr><tr><th class="sidebar-heading">
+Principles</th></tr><tr><td class="sidebar-content plainlist">
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Single-responsibility_principle" title="Single-responsibility principle">Single responsibility</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Open–closed_principle" title="Open–closed principle">Open–closed</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Liskov_substitution_principle" title="Liskov substitution principle">Liskov substitution</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Interface_segregation_principle" title="Interface segregation principle">Interface segregation</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Dependency_inversion_principle" class="mw-selflink selflink">Dependency inversion</a></li></ul></td>
+</tr><tr><td class="sidebar-navbar"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1374427404" about="#mwt10" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Hlist/styles.css"},"body":{"extsrc":""}}'/><style data-mw-deduplicate="TemplateStyles:r1239400231" typeof="mw:Extension/templatestyles" about="#mwt11" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Navbar/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .navbar{display:inline;font-size:88%;font-weight:normal}.mw-parser-output .navbar-collapse{float:left;text-align:left}.mw-parser-output .navbar-boxtext{word-spacing:0}.mw-parser-output .navbar ul{display:inline-block;white-space:nowrap;line-height:inherit}.mw-parser-output .navbar-brackets::before{margin-right:-0.125em;content:"[ "}.mw-parser-output .navbar-brackets::after{margin-left:-0.125em;content:" ]"}.mw-parser-output .navbar li{word-spacing:-0.125em}.mw-parser-output .navbar a>span,.mw-parser-output .navbar a>abbr{text-decoration:inherit}.mw-parser-output .navbar-mini abbr{font-variant:small-caps;border-bottom:none;text-decoration:none;cursor:inherit}.mw-parser-output .navbar-ct-full{font-size:114%;margin:0 7em}.mw-parser-output .navbar-ct-mini{font-size:114%;margin:0 4em}html.skin-theme-clientpref-night .mw-parser-output .navbar li a abbr{color:var(--color-base)!important}@media(prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .navbar li a abbr{color:var(--color-base)!important}}@media print{.mw-parser-output .navbar{display:none!important}}</style><div class="navbar plainlinks hlist navbar-mini"><ul><li class="nv-view"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Template:Solid_principles" title="Template:Solid principles"><abbr title="View this template">v</abbr></a></li><li class="nv-talk"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Template_talk:Solid_principles" title="Template talk:Solid principles"><abbr title="Discuss this template">t</abbr></a></li><li class="nv-edit"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:EditPage/Template:Solid_principles" title="Special:EditPage/Template:Solid principles"><abbr title="Edit this template">e</abbr></a></li></ul></div></td></tr></tbody></table>
+<p id="mwBw">In <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Object-oriented_design" title="Object-oriented design" class="mw-redirect" id="mwCA">object-oriented design</a>, the <b id="mwCQ">dependency inversion principle</b> is a specific methodology for <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Coupling_(computer_programming)" title="Coupling (computer programming)" id="mwCg">loosely coupled</a> software <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Modular_programming" title="Modular programming" id="mwCw">modules</a>. When following this principle, the conventional <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Dependency_(computer_science)" title="Dependency (computer science)" class="mw-redirect" id="mwDA">dependency</a> relationships established from high-level, policy-setting modules to low-level, dependency modules are reversed, thus rendering high-level modules independent of the low-level module implementation details. The principle states:<sup about="#mwt14" class="mw-ref reference" id="cite_ref-Martin2003_1-0" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{"name":"Martin2003"},"body":{"id":"mw-reference-text-cite_note-Martin2003-1"}}'><a href="#cite_note-Martin2003-1" class="mw-selflink-fragment" id="mwDQ"><span class="mw-reflink-text" id="mwDg"><span class="cite-bracket" id="mwDw">[</span>1<span class="cite-bracket" id="mwEA">]</span></span></a></sup></p>
+
+<div about="#mwt15" typeof="mw:Transclusion" id="mwEQ" data-mw='{"parts":[{"template":{"target":{"wt":"ordered list","href":"./Template:Ordered_list"},"params":{"list_style_type":{"wt":"upper-alpha"},"1":{"wt":"High-level modules should not import anything from low-level modules. Both should depend on abstractions (e.g., interfaces)."},"2":{"wt":"Abstractions should not depend on details. Details (concrete implementations) should depend on abstractions."}},"i":0}}]}'><ol style="list-style-type:upper-alpha"><li>High-level modules should not import anything from low-level modules. Both should depend on abstractions (e.g., interfaces).</li><li>Abstractions should not depend on details. Details (concrete implementations) should depend on abstractions.</li></ol></div>
+
+<p id="mwEg">By dictating that <em about="#mwt16" typeof="mw:Transclusion" id="mwEw" data-mw='{"parts":[{"template":{"target":{"wt":"em","href":"./Template:Em"},"params":{"1":{"wt":"both"}},"i":0}}]}'>both</em> high-level and low-level objects must depend on the same abstraction, this design principle <em about="#mwt17" typeof="mw:Transclusion" id="mwFA" data-mw='{"parts":[{"template":{"target":{"wt":"em","href":"./Template:Em"},"params":{"1":{"wt":"inverts"}},"i":0}}]}'>inverts</em> the way some people may think about object-oriented programming.<sup about="#mwt20" class="mw-ref reference" id="cite_ref-2" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-2"}}'><a href="#cite_note-2" class="mw-selflink-fragment" id="mwFQ"><span class="mw-reflink-text" id="mwFg"><span class="cite-bracket" id="mwFw">[</span>2<span class="cite-bracket" id="mwGA">]</span></span></a></sup></p>
+
+<p id="mwGQ">The idea behind points A and B of this principle is that when designing the interaction between a high-level module and a low-level one, the interaction should be thought of as an abstract interaction between them. This has implications for the design of both the high-level and the low-level modules: the low-level one should be designed with the interaction in mind and it may be necessary to change its usage interface.</p>
+
+<p id="mwGg">In many cases, thinking about the interaction itself as an abstract concept allows for reduction of the coupling between the components without introducing additional coding patterns and results in a lighter and less implementation-dependent interaction schema. When this abstract interaction schema is generic and clear, this design principle leads to the dependency inversion pattern described below.</p>
+
+<meta property="mw:PageProp/toc" id="mwGw" data-mw='{"autoGenerated":true}'/></section><section data-mw-section-id="1" id="mwHA" aria-labelledby="Traditional_layers_pattern"><div class="mw-heading mw-heading2"><h2 id="Traditional_layers_pattern">Traditional layers pattern</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=1" title="Edit section: Traditional layers pattern"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwHQ">In conventional application architecture, lower-level components (e.g., Utility Layer) are designed to be consumed by higher-level components (e.g., Policy Layer) which enable highly composite systems to be built. Here higher-level components depend directly upon lower-level components to achieve some task. This dependency upon lower-level components limits the reuse opportunities of the higher-level components.<sup about="#mwt21" class="mw-ref reference" id="cite_ref-Martin2003_1-1" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{"name":"Martin2003"}}'><a href="#cite_note-Martin2003-1" class="mw-selflink-fragment" id="mwHg"><span class="mw-reflink-text" id="mwHw"><span class="cite-bracket" id="mwIA">[</span>1<span class="cite-bracket" id="mwIQ">]</span></span></a></sup></p>
+
+<figure class="mw-default-size mw-halign-center" typeof="mw:File" id="mwIg"><a href="https://en.wikipedia.org/wiki/File:Traditional_Layers_Pattern.png" class="mw-file-description" id="mwIw"><img resource="https://en.wikipedia.org/wiki/File:Traditional_Layers_Pattern.png" src="//upload.wikimedia.org/wikipedia/commons/4/42/Traditional_Layers_Pattern.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail_unscaled" decoding="async" loading="lazy" data-file-width="521" data-file-height="108" data-file-type="bitmap" height="108" width="521" class="mw-file-element" id="mwJA"/></a><figcaption id="mwJQ"></figcaption></figure>
+
+<p id="mwJg">The goal of the dependency inversion pattern is to avoid this highly coupled distribution with the mediation of an abstract layer, and to  increase the reusability of higher and policy layers.</p>
+
+</section><section data-mw-section-id="2" id="mwJw" aria-labelledby="Dependency_inversion_pattern"><div class="mw-heading mw-heading2"><h2 id="Dependency_inversion_pattern">Dependency inversion pattern</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=2" title="Edit section: Dependency inversion pattern"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwKA">With the introduction of an abstract layer, both high- and lower-level layers reduce the traditional dependencies from top to bottom. Nevertheless, the "inversion" concept does not mean that lower-level layers <i id="mwKQ">directly</i> depend on higher-level layers. Rather, <i id="mwKg">both</i> layers should depend on abstractions (interfaces) that expose the behavior needed by higher-level layers.</p>
+
+<figure class="mw-default-size mw-halign-center" typeof="mw:File" id="mwKw"><a href="https://en.wikipedia.org/wiki/File:DIPLayersPattern.png" class="mw-file-description" id="mwLA"><img resource="https://en.wikipedia.org/wiki/File:DIPLayersPattern.png" src="//upload.wikimedia.org/wikipedia/commons/8/8d/DIPLayersPattern.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail_unscaled" decoding="async" loading="lazy" data-file-width="510" data-file-height="320" data-file-type="bitmap" height="320" width="510" class="mw-file-element" id="mwLQ"/></a><figcaption id="mwLg"></figcaption></figure>
+
+<p id="mwLw">In a direct application of dependency inversion, the abstracts are owned by the higher/policy layers. This architecture groups the higher/policy components and the abstractions that define lower services together in the same package. The lower-level layers are created by inheritance/implementation of these <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Abstract_class" title="Abstract class" class="mw-redirect" id="mwMA">abstract classes</a> or interfaces.<sup about="#mwt22" class="mw-ref reference" id="cite_ref-Martin2003_1-2" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{"name":"Martin2003"}}'><a href="#cite_note-Martin2003-1" class="mw-selflink-fragment" id="mwMQ"><span class="mw-reflink-text" id="mwMg"><span class="cite-bracket" id="mwMw">[</span>1<span class="cite-bracket" id="mwNA">]</span></span></a></sup></p>
+
+<p id="mwNQ">The inversion of the dependencies and ownership encourages reuse of the higher and policy layers. Upper layers could use other implementations of the lower services. When the lower-level layer components are closed or when the application requires the reuse of existing services, it is common that an <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Adapter_pattern" title="Adapter pattern" id="mwNg">Adapter</a> mediates between the services and the abstractions.</p>
+
+</section><section data-mw-section-id="3" id="mwNw" aria-labelledby="Dependency_inversion_pattern_generalization"><div class="mw-heading mw-heading2"><h2 id="Dependency_inversion_pattern_generalization">Dependency inversion pattern generalization</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=3" title="Edit section: Dependency inversion pattern generalization"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwOA">In many projects the dependency inversion principle and pattern are considered as a single concept that should be generalized, i.e., applied to all interfaces between software modules. There are at least two reasons for that:</p>
+<ol id="mwOQ"><li id="mwOg">It is simpler to see a good thinking principle as a coding pattern. Once an abstract class or an interface has been coded, the programmer may say: "I have done the job of abstraction".</li>
+<li id="mwOw">Because many <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Unit_testing" title="Unit testing" id="mwPA">unit testing</a> tools rely on inheritance to accomplish <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Mock_object" title="Mock object" id="mwPQ">mocking</a>, the usage of generic interfaces between classes (not only between modules when it makes sense to use generality) became the rule.</li></ol>
+<p id="mwPg">If the mocking tool used relies only on inheritance, it may become necessary to widely apply the dependency inversion pattern. This has major drawbacks:</p>
+<ol id="mwPw"><li id="mwQA">Merely implementing an interface over a class isn't sufficient to reduce coupling; only thinking about the potential abstraction of interactions can lead to a less coupled design.</li>
+<li id="mwQQ">Implementing generic interfaces everywhere in a project makes it harder to understand and maintain. At each step the reader will ask themself what are the other implementations of this interface and the response is generally: only mocks.</li>
+<li id="mwQg">The interface generalization requires more plumbing code, in particular factories that generally rely on a dependency-injection framework.</li>
+<li id="mwQw">Interface generalization also restricts the usage of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Programming_language" title="Programming language" id="mwRA">programming language</a>.</li></ol>
+
+<section data-mw-section-id="4" id="mwRQ" aria-labelledby="Generalization_restrictions"><div class="mw-heading mw-heading3"><h3 id="Generalization_restrictions">Generalization restrictions</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=4" title="Edit section: Generalization restrictions"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwRg">The presence of interfaces to accomplish the Dependency Inversion Pattern (DIP) has other design implications in an <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Object-oriented_programming" title="Object-oriented programming" id="mwRw">object-oriented program</a>:</p>
+
+<ul id="mwSA"><li id="mwSQ">All member variables in a class must be in interfaces or abstracts.</li>
+<li id="mwSg">All concrete class packages must connect only through interface or abstract class packages.</li>
+<li id="mwSw">No class should derive from a concrete class.</li>
+<li id="mwTA">No method should override an implemented method.<sup about="#mwt23" class="mw-ref reference" id="cite_ref-Martin2003_1-3" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{"name":"Martin2003"}}'><a href="#cite_note-Martin2003-1" class="mw-selflink-fragment" id="mwTQ"><span class="mw-reflink-text" id="mwTg"><span class="cite-bracket" id="mwTw">[</span>1<span class="cite-bracket" id="mwUA">]</span></span></a></sup></li>
+<li id="mwUQ">All variable instantiation requires the implementation of a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Creational_pattern" title="Creational pattern" id="mwUg">creational pattern</a> such as the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Factory_method_pattern" title="Factory method pattern" id="mwUw">factory method</a> or the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Factory_(object-oriented_programming)" title="Factory (object-oriented programming)" id="mwVA">factory</a> pattern, or the use of a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Dependency_injection" title="Dependency injection" id="mwVQ">dependency-injection</a> framework.</li></ul>
+
+</section><section data-mw-section-id="5" id="mwVg" aria-labelledby="Interface_mocking_restrictions"><div class="mw-heading mw-heading3"><h3 id="Interface_mocking_restrictions">Interface mocking restrictions</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=5" title="Edit section: Interface mocking restrictions"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwVw">Using inheritance-based mocking tools also introduces restrictions:</p>
+<ul id="mwWA"><li id="mwWQ">Static externally visible members should systematically rely on dependency injection making them far harder to implement.</li>
+<li id="mwWg">All testable methods should become an interface implementation or an override of an abstract definition.</li></ul>
+
+</section></section><section data-mw-section-id="6" id="mwWw" aria-labelledby="Implementations"><div class="mw-heading mw-heading2"><h2 id="Implementations">Implementations</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=6" title="Edit section: Implementations"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwXA">Two common implementations of DIP use similar logical architecture but with different implications.</p>
+
+<p id="mwXQ">A direct implementation packages the policy classes with service abstracts classes in one library. In this implementation high-level components and low-level components are distributed into separate packages/libraries, where the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Interface_(computer_science)" title="Interface (computer science)" class="mw-redirect" id="mwXg">interfaces</a> defining the behavior/services required by the high-level component are owned by, and exist within the high-level component's library. The implementation of the high-level component's interface by the low-level component requires that the low-level component package depend upon the high-level component for compilation, thus inverting the conventional dependency relationship.</p>
+
+<figure class="mw-default-size mw-halign-center" typeof="mw:File" id="mwXw"><a href="https://en.wikipedia.org/wiki/File:Dependency_inversion.png" class="mw-file-description" id="mwYA"><img resource="https://en.wikipedia.org/wiki/File:Dependency_inversion.png" src="//upload.wikimedia.org/wikipedia/commons/9/96/Dependency_inversion.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail_unscaled" decoding="async" loading="lazy" data-file-width="716" data-file-height="281" data-file-type="bitmap" height="281" width="716" class="mw-file-element" id="mwYQ"/></a><figcaption id="mwYg"></figcaption></figure>
+
+<p id="mwYw">Figures 1 and 2 illustrate code with the same functionality, however in Figure 2, an interface has been used to invert the dependency. The direction of dependency can be chosen to maximize policy <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Code_reuse" title="Code reuse" id="mwZA">code reuse</a>, and eliminate cyclic dependencies.</p>
+
+<p id="mwZQ">In this version of DIP, the lower layer component's dependency on the interfaces/abstracts in the higher-level layers makes reuse of the lower layer components difficult. This implementation instead "inverts" the traditional dependency from top-to-bottom to the opposite, bottom-to-top.</p>
+
+<p id="mwZg">A more flexible solution extracts the abstract components into an independent set of packages/libraries:</p>
+
+<figure class="mw-default-size mw-halign-center" typeof="mw:File" id="mwZw"><a href="https://en.wikipedia.org/wiki/File:DIPLayersPattern_v2.png" class="mw-file-description" id="mwaA"><img resource="https://en.wikipedia.org/wiki/File:DIPLayersPattern_v2.png" src="//upload.wikimedia.org/wikipedia/commons/a/ab/DIPLayersPattern_v2.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail_unscaled" decoding="async" loading="lazy" data-file-width="650" data-file-height="410" data-file-type="bitmap" height="410" width="650" class="mw-file-element" id="mwaQ"/></a><figcaption id="mwag"></figcaption></figure>
+
+<p id="mwaw">The separation of each layer into its own package encourages reuse of any layer, providing robustness and mobility.<sup about="#mwt24" class="mw-ref reference" id="cite_ref-Martin2003_1-4" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{"name":"Martin2003"}}'><a href="#cite_note-Martin2003-1" class="mw-selflink-fragment" id="mwbA"><span class="mw-reflink-text" id="mwbQ"><span class="cite-bracket" id="mwbg">[</span>1<span class="cite-bracket" id="mwbw">]</span></span></a></sup></p>
+
+</section><section data-mw-section-id="7" id="mwcA" aria-labelledby="Examples"><div class="mw-heading mw-heading2"><h2 id="Examples">Examples</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=7" title="Edit section: Examples"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+
+<section data-mw-section-id="8" id="mwcQ" aria-labelledby="Genealogical_module"><div class="mw-heading mw-heading3"><h3 id="Genealogical_module">Genealogical module</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=8" title="Edit section: Genealogical module"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwcg">A genealogical system may represent relationships between people as a graph of direct relationships between them (father-son, father-daughter, mother-son, mother-daughter, husband-wife, wife-husband, etc.). This is very efficient and extensible, as it is easy to add an ex-husband or a legal guardian.</p>
+
+<p id="mwcw">But some higher-level modules may require a simpler way to browse the system: any person may have children, parents, siblings (including half-brothers and -sisters or not), grandparents, cousins, and so on.</p>
+
+<p id="mwdA">Depending on the usage of the genealogical module, presenting common relationships as distinct direct properties (hiding the graph) will make the coupling between a higher-level module and the genealogical module much lighter and allow changing the internal representation of the direct relationships completely without any effect on the modules using them. It also permits embedding exact definitions of siblings or uncles in the genealogical module, thus enforcing the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Single_responsibility_principle" title="Single responsibility principle" class="mw-redirect" id="mwdQ">single responsibility principle</a>.</p>
+
+<p id="mwdg">Finally, if the first extensible generalized graph approach seems the most extensible, the usage of the genealogical module may show that a more specialized and simpler relationship implementation is sufficient for the application(s) and helps create a more efficient system.</p>
+
+<p id="mwdw">In this example, abstracting the interaction between the modules leads to a simplified interface of the lower-level module and may lead to a simpler implementation of it.</p>
+
+</section><section data-mw-section-id="9" id="mweA" aria-labelledby="Remote_file_server_client"><div class="mw-heading mw-heading3"><h3 id="Remote_file_server_client">Remote file server client</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=9" title="Edit section: Remote file server client"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mweQ">A remote file server (FTP, cloud storage ...) client can be modeled as a set of abstract interfaces:</p>
+<ol id="mweg"><li id="mwew">Connection/Disconnection (a connection persistence layer may be needed)</li>
+<li id="mwfA">Folder/tags creation/rename/delete/list interface</li>
+<li id="mwfQ">File creation/replacement/rename/delete/read interface</li>
+<li id="mwfg">File searching</li>
+<li id="mwfw">Concurrent replacement or delete resolution</li>
+<li id="mwgA">File history management ...</li></ol>
+
+<p id="mwgQ">If local and remote files offers the same abstract interfaces, high-level modules that implement the dependency inversion pattern can use them indiscriminately.  The application will be able to save its documents locally or remotely transparently.</p>
+
+<p id="mwgg">The level of service required by high level modules should be considered.</p>
+
+<p id="mwgw">Designing a module as a set of abstract interfaces, and adapting other modules to it, can provide a common interface for many systems.</p>
+
+</section><section data-mw-section-id="10" id="mwhA" aria-labelledby="Model–view–controller"><div class="mw-heading mw-heading3"><h3 id="Model–view–controller"><span id="Model.E2.80.93view.E2.80.93controller" typeof="mw:FallbackId"></span>Model–view–controller</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=10" title="Edit section: Model–view–controller"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<span class="mw-empty-elt" about="#mwt25" typeof="mw:Transclusion" id="mwhQ" data-mw='{"parts":[{"template":{"target":{"wt":"Main","href":"./Template:Main"},"params":{"1":{"wt":"Model–view–controller"}},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1368532237" typeof="mw:Extension/templatestyles" about="#mwt26" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Hatnote/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .hatnote{font-style:italic}.mw-parser-output div.hatnote{padding-left:1.6em;margin-bottom:0.5em}.mw-parser-output .hatnote i{font-style:normal}.mw-parser-output .hatnote+.mw-empty-elt+.hatnote{margin-top:-0.5em}@media print{body.ns-0 .mw-parser-output .hatnote{display:none!important}}</style></span><div role="note" class="hatnote navigation-not-searchable" about="#mwt25" id="mwhg">Main article: <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Model–view–controller" title="Model–view–controller">Model–view–controller</a></div>
+<figure class="mw-default-size mw-halign-center" typeof="mw:File" id="mwhw"><a href="https://en.wikipedia.org/wiki/File:DIP_concrete_example.png" class="mw-file-description" title="Example of DIP" id="mwiA"><img resource="https://en.wikipedia.org/wiki/File:DIP_concrete_example.png" src="//upload.wikimedia.org/wikipedia/commons/2/2f/DIP_concrete_example.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail_unscaled" decoding="async" loading="lazy" alt="Example of DIP" data-file-width="710" data-file-height="400" data-file-type="bitmap" height="400" width="710" class="mw-file-element" id="mwiQ"/></a><figcaption id="mwig">Example of DIP</figcaption></figure>
+
+<p id="mwiw">UI and ApplicationLayer packages contain mainly concrete classes. Controllers contains abstracts/interface types. UI has an instance of ICustomerHandler. All packages are physically separated.  In the ApplicationLayer there is a concrete implementation of CustomerHandler that Page class will use. Instances of the ICustomerHandler interface are created dynamically by a Factory (possibly in the same Controllers package). Concrete types Page and CustomerHandler depend on ICustomerHandler, not on each other.</p>
+
+<p id="mwjA">Since the UI doesn't reference the ApplicationLayer or any other concrete package implementing ICustomerHandler, the concrete implementation of CustomerHandler can be replaced without changing the UI class. Also, the Page class implements interface IPageViewer which could be passed as an argument to ICustomerHandler methods, allowing the concrete implementation of CustomerHandler to communicate with UI without a concrete dependency. Again, both are linked by interfaces.</p>
+
+</section></section><section data-mw-section-id="11" id="mwjQ" aria-labelledby="Related_patterns"><div class="mw-heading mw-heading2"><h2 id="Related_patterns">Related patterns</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=11" title="Edit section: Related patterns"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwjg">Applying the dependency inversion principle can also be seen as an example of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Adapter_pattern" title="Adapter pattern" id="mwjw">adapter pattern</a>. That is, the high-level class defines its own adapter interface which is the abstraction on which the other high-level classes depend. The adapted implementation also depends necessarily on the same adapter interface abstraction, while it can be implemented by using code from within its own low-level module. The high-level module does not depend on the low-level module, since it only uses the low-level functionality indirectly through the adapter interface by invoking polymorphic methods to the interface which are implemented by the adapted implementation and its low-level module.<link rel="mw:PageProp/Category" href="./Category:All_articles_with_unsourced_statements" about="#mwt27" typeof="mw:Transclusion" id="mwkA" data-mw='{"parts":[{"template":{"target":{"wt":"fact","href":"./Template:Fact"},"params":{"date":{"wt":"May 2021"}},"i":0}}]}'/><link rel="mw:PageProp/Category" href="./Category:Articles_with_unsourced_statements_from_May_2021" about="#mwt27"/><sup class="noprint Inline-Template Template-Fact" style="white-space:nowrap;" about="#mwt27" id="mwkQ"><span typeof="mw:Entity">[</span><i><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Citation_needed" title="Wikipedia:Citation needed"><span title="This claim needs references to reliable sources. (May 2021)">citation needed<span typeof="mw:Entity"> </span></span></a></i><span typeof="mw:Entity">]</span></sup></p>
+
+<p id="mwkg">Various patterns such as <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Plug-in_(computing)" title="Plug-in (computing)" id="mwkw">Plugin</a>, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Service_locator_pattern" title="Service locator pattern" id="mwlA">Service Locator</a>,<sup about="#mwt31" class="mw-ref reference" id="cite_ref-3" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-3"}}'><a href="#cite_note-3" class="mw-selflink-fragment" id="mwlQ"><span class="mw-reflink-text" id="mwlg"><span class="cite-bracket" id="mwlw">[</span>3<span class="cite-bracket" id="mwmA">]</span></span></a></sup> or <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Dependency_injection" title="Dependency injection" id="mwmQ">Dependency injection</a><sup about="#mwt34" class="mw-ref reference" id="cite_ref-4" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-4"}}'><a href="#cite_note-4" class="mw-selflink-fragment" id="mwmg"><span class="mw-reflink-text" id="mwmw"><span class="cite-bracket" id="mwnA">[</span>4<span class="cite-bracket" id="mwnQ">]</span></span></a></sup><sup about="#mwt37" class="mw-ref reference" id="cite_ref-5" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-5"}}'><a href="#cite_note-5" class="mw-selflink-fragment" id="mwng"><span class="mw-reflink-text" id="mwnw"><span class="cite-bracket" id="mwoA">[</span>5<span class="cite-bracket" id="mwoQ">]</span></span></a></sup> are employed to facilitate the run-time provisioning of the chosen low-level component implementation to the high-level component.<link rel="mw:PageProp/Category" href="./Category:All_articles_with_unsourced_statements" about="#mwt28" typeof="mw:Transclusion" id="mwog" data-mw='{"parts":[{"template":{"target":{"wt":"fact","href":"./Template:Fact"},"params":{"date":{"wt":"May 2021"}},"i":0}}]}'/><link rel="mw:PageProp/Category" href="./Category:Articles_with_unsourced_statements_from_May_2021" about="#mwt28"/><sup class="noprint Inline-Template Template-Fact" style="white-space:nowrap;" about="#mwt28" id="mwow"><span typeof="mw:Entity">[</span><i><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Citation_needed" title="Wikipedia:Citation needed"><span title="This claim needs references to reliable sources. (May 2021)">citation needed<span typeof="mw:Entity"> </span></span></a></i><span typeof="mw:Entity">]</span></sup></p>
+
+<section data-mw-section-id="12" id="mwpA" aria-labelledby="Implementation"><div class="mw-heading mw-heading3"><h3 id="Implementation">Implementation</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=12" title="Edit section: Implementation"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwpQ">This is an example of tightly-coupled classes (in <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Java_(programming_language)" title="Java (programming language)" id="mwpg">Java</a>:</p>
+
+<div class="mw-highlight mw-highlight-lang-java mw-content-ltr" dir="ltr" typeof="mw:Extension/syntaxhighlight" about="#mwt38" id="mwpw" data-mw='{"name":"syntaxhighlight","attrs":{"lang":"java"},"body":{"extsrc":"\nclass GasEngine {\n    public void start() {\n        System.out.println(\"Vroom! Gas engine started.\");\n    }\n}\n\nclass Car {\n    private GasEngine engine;\n\n    public Car() {\n        this.engine = new GasEngine(); \n    }\n\n    public void drive() {\n        engine.start();\n    }\n}\n"}}'><pre id="mwqA"><span id="mwqQ"></span><span class="kd" id="mwqg">class</span> <span class="nc" id="mwqw">GasEngine</span><span class="w" id="mwrA"> </span><span class="p" id="mwrQ">{</span>
+<span class="w" id="mwrg">    </span><span class="kd" id="mwrw">public</span><span class="w" id="mwsA"> </span><span class="kt" id="mwsQ">void</span><span class="w" id="mwsg"> </span><span class="nf" id="mwsw">start</span><span class="p" id="mwtA">()</span><span class="w" id="mwtQ"> </span><span class="p" id="mwtg">{</span>
+<span class="w" id="mwtw">        </span><span class="n" id="mwuA">System</span><span class="p" id="mwuQ">.</span><span class="na" id="mwug">out</span><span class="p" id="mwuw">.</span><span class="na" id="mwvA">println</span><span class="p" id="mwvQ">(</span><span class="s" id="mwvg">"Vroom! Gas engine started."</span><span class="p" id="mwvw">);</span>
+<span class="w" id="mwwA">    </span><span class="p" id="mwwQ">}</span>
+<span class="p" id="mwwg">}</span>
+
+<span class="kd" id="mwww">class</span> <span class="nc" id="mwxA">Car</span><span class="w" id="mwxQ"> </span><span class="p" id="mwxg">{</span>
+<span class="w" id="mwxw">    </span><span class="kd" id="mwyA">private</span><span class="w" id="mwyQ"> </span><span class="n" id="mwyg">GasEngine</span><span class="w" id="mwyw"> </span><span class="n" id="mwzA">engine</span><span class="p" id="mwzQ">;</span>
+
+<span class="w" id="mwzg">    </span><span class="kd" id="mwzw">public</span><span class="w" id="mw0A"> </span><span class="nf" id="mw0Q">Car</span><span class="p" id="mw0g">()</span><span class="w" id="mw0w"> </span><span class="p" id="mw1A">{</span>
+<span class="w" id="mw1Q">        </span><span class="k" id="mw1g">this</span><span class="p" id="mw1w">.</span><span class="na" id="mw2A">engine</span><span class="w" id="mw2Q"> </span><span class="o" id="mw2g">=</span><span class="w" id="mw2w"> </span><span class="k" id="mw3A">new</span><span class="w" id="mw3Q"> </span><span class="n" id="mw3g">GasEngine</span><span class="p" id="mw3w">();</span><span class="w" id="mw4A"> </span>
+<span class="w" id="mw4Q">    </span><span class="p" id="mw4g">}</span>
+
+<span class="w" id="mw4w">    </span><span class="kd" id="mw5A">public</span><span class="w" id="mw5Q"> </span><span class="kt" id="mw5g">void</span><span class="w" id="mw5w"> </span><span class="nf" id="mw6A">drive</span><span class="p" id="mw6Q">()</span><span class="w" id="mw6g"> </span><span class="p" id="mw6w">{</span>
+<span class="w" id="mw7A">        </span><span class="n" id="mw7Q">engine</span><span class="p" id="mw7g">.</span><span class="na" id="mw7w">start</span><span class="p" id="mw8A">();</span>
+<span class="w" id="mw8Q">    </span><span class="p" id="mw8g">}</span>
+<span class="p" id="mw8w">}</span>
+</pre></div>
+
+<p id="mw9A">Here, <code id="mw9Q">GasEngine</code> is tightly coupled to the <code id="mw9g">Car</code> class, which violates the dependency inversion principle. To fix this, we could instead use a <code id="mw9w">Engine</code> abstraction for the <code id="mw-A">Car</code> to depend on:</p>
+
+<div class="mw-highlight mw-highlight-lang-java mw-content-ltr" dir="ltr" typeof="mw:Extension/syntaxhighlight" about="#mwt39" id="mw-Q" data-mw='{"name":"syntaxhighlight","attrs":{"lang":"java"},"body":{"extsrc":"\ninterface Engine {\n    void start();\n}\n\nclass GasEngine implements Engine {\n    @Override\n    public void start() {\n        System.out.println(\"Vroom! Gas engine started.\");\n    }\n}\n\nclass ElectricEngine implements Engine {\n    @Override\n    public void start() {\n        System.out.println(\"Silent hum... Electric engine started.\");\n    }\n}\n\nclass Car {\n    private final Engine engine;\n\n    public Car(Engine engine) {\n        this.engine = engine;\n    }\n\n    public void drive() {\n        engine.start();\n    }\n}\n"}}'><pre id="mw-g"><span id="mw-w"></span><span class="kd" id="mw_A">interface</span> <span class="nc" id="mw_Q">Engine</span><span class="w" id="mw_g"> </span><span class="p" id="mw_w">{</span>
+<span class="w" id="mwAQA">    </span><span class="kt" id="mwAQE">void</span><span class="w" id="mwAQI"> </span><span class="nf" id="mwAQM">start</span><span class="p" id="mwAQQ">();</span>
+<span class="p" id="mwAQU">}</span>
+
+<span class="kd" id="mwAQY">class</span> <span class="nc" id="mwAQc">GasEngine</span><span class="w" id="mwAQg"> </span><span class="kd" id="mwAQk">implements</span><span class="w" id="mwAQo"> </span><span class="n" id="mwAQs">Engine</span><span class="w" id="mwAQw"> </span><span class="p" id="mwAQ0">{</span>
+<span class="w" id="mwAQ4">    </span><span class="nd" id="mwAQ8">@Override</span>
+<span class="w" id="mwARA">    </span><span class="kd" id="mwARE">public</span><span class="w" id="mwARI"> </span><span class="kt" id="mwARM">void</span><span class="w" id="mwARQ"> </span><span class="nf" id="mwARU">start</span><span class="p" id="mwARY">()</span><span class="w" id="mwARc"> </span><span class="p" id="mwARg">{</span>
+<span class="w" id="mwARk">        </span><span class="n" id="mwARo">System</span><span class="p" id="mwARs">.</span><span class="na" id="mwARw">out</span><span class="p" id="mwAR0">.</span><span class="na" id="mwAR4">println</span><span class="p" id="mwAR8">(</span><span class="s" id="mwASA">"Vroom! Gas engine started."</span><span class="p" id="mwASE">);</span>
+<span class="w" id="mwASI">    </span><span class="p" id="mwASM">}</span>
+<span class="p" id="mwASQ">}</span>
+
+<span class="kd" id="mwASU">class</span> <span class="nc" id="mwASY">ElectricEngine</span><span class="w" id="mwASc"> </span><span class="kd" id="mwASg">implements</span><span class="w" id="mwASk"> </span><span class="n" id="mwASo">Engine</span><span class="w" id="mwASs"> </span><span class="p" id="mwASw">{</span>
+<span class="w" id="mwAS0">    </span><span class="nd" id="mwAS4">@Override</span>
+<span class="w" id="mwAS8">    </span><span class="kd" id="mwATA">public</span><span class="w" id="mwATE"> </span><span class="kt" id="mwATI">void</span><span class="w" id="mwATM"> </span><span class="nf" id="mwATQ">start</span><span class="p" id="mwATU">()</span><span class="w" id="mwATY"> </span><span class="p" id="mwATc">{</span>
+<span class="w" id="mwATg">        </span><span class="n" id="mwATk">System</span><span class="p" id="mwATo">.</span><span class="na" id="mwATs">out</span><span class="p" id="mwATw">.</span><span class="na" id="mwAT0">println</span><span class="p" id="mwAT4">(</span><span class="s" id="mwAT8">"Silent hum... Electric engine started."</span><span class="p" id="mwAUA">);</span>
+<span class="w" id="mwAUE">    </span><span class="p" id="mwAUI">}</span>
+<span class="p" id="mwAUM">}</span>
+
+<span class="kd" id="mwAUQ">class</span> <span class="nc" id="mwAUU">Car</span><span class="w" id="mwAUY"> </span><span class="p" id="mwAUc">{</span>
+<span class="w" id="mwAUg">    </span><span class="kd" id="mwAUk">private</span><span class="w" id="mwAUo"> </span><span class="kd" id="mwAUs">final</span><span class="w" id="mwAUw"> </span><span class="n" id="mwAU0">Engine</span><span class="w" id="mwAU4"> </span><span class="n" id="mwAU8">engine</span><span class="p" id="mwAVA">;</span>
+
+<span class="w" id="mwAVE">    </span><span class="kd" id="mwAVI">public</span><span class="w" id="mwAVM"> </span><span class="nf" id="mwAVQ">Car</span><span class="p" id="mwAVU">(</span><span class="n" id="mwAVY">Engine</span><span class="w" id="mwAVc"> </span><span class="n" id="mwAVg">engine</span><span class="p" id="mwAVk">)</span><span class="w" id="mwAVo"> </span><span class="p" id="mwAVs">{</span>
+<span class="w" id="mwAVw">        </span><span class="k" id="mwAV0">this</span><span class="p" id="mwAV4">.</span><span class="na" id="mwAV8">engine</span><span class="w" id="mwAWA"> </span><span class="o" id="mwAWE">=</span><span class="w" id="mwAWI"> </span><span class="n" id="mwAWM">engine</span><span class="p" id="mwAWQ">;</span>
+<span class="w" id="mwAWU">    </span><span class="p" id="mwAWY">}</span>
+
+<span class="w" id="mwAWc">    </span><span class="kd" id="mwAWg">public</span><span class="w" id="mwAWk"> </span><span class="kt" id="mwAWo">void</span><span class="w" id="mwAWs"> </span><span class="nf" id="mwAWw">drive</span><span class="p" id="mwAW0">()</span><span class="w" id="mwAW4"> </span><span class="p" id="mwAW8">{</span>
+<span class="w" id="mwAXA">        </span><span class="n" id="mwAXE">engine</span><span class="p" id="mwAXI">.</span><span class="na" id="mwAXM">start</span><span class="p" id="mwAXQ">();</span>
+<span class="w" id="mwAXU">    </span><span class="p" id="mwAXY">}</span>
+<span class="p" id="mwAXc">}</span>
+</pre></div>
+
+</section></section><section data-mw-section-id="13" id="mwAXg" aria-labelledby="History"><div class="mw-heading mw-heading2"><h2 id="History">History</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=13" title="Edit section: History"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwAXk">The dependency inversion principle was postulated by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Robert_C._Martin" title="Robert C. Martin" id="mwAXo">Robert C. Martin</a> and described in several publications including the paper <i id="mwAXs">Object Oriented Design Quality Metrics: an analysis of dependencies</i>,<sup about="#mwt42" class="mw-ref reference" id="cite_ref-6" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-6"}}'><a href="#cite_note-6" class="mw-selflink-fragment" id="mwAXw"><span class="mw-reflink-text" id="mwAX0"><span class="cite-bracket" id="mwAX4">[</span>6<span class="cite-bracket" id="mwAX8">]</span></span></a></sup> an article appearing in the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/C++_Report" title="C++ Report" id="mwAYA">C++ Report</a> in June 1996 entitled <i id="mwAYE">The Dependency Inversion Principle</i>,<sup about="#mwt45" class="mw-ref reference" id="cite_ref-7" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{},"body":{"id":"mw-reference-text-cite_note-7"}}'><a href="#cite_note-7" class="mw-selflink-fragment" id="mwAYI"><span class="mw-reflink-text" id="mwAYM"><span class="cite-bracket" id="mwAYQ">[</span>7<span class="cite-bracket" id="mwAYU">]</span></span></a></sup> and the books <i id="mwAYY">Agile Software Development, Principles, Patterns, and Practices</i>,<sup about="#mwt46" class="mw-ref reference" id="cite_ref-Martin2003_1-5" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{"name":"Martin2003"}}'><a href="#cite_note-Martin2003-1" class="mw-selflink-fragment" id="mwAYc"><span class="mw-reflink-text" id="mwAYg"><span class="cite-bracket" id="mwAYk">[</span>1<span class="cite-bracket" id="mwAYo">]</span></span></a></sup> and <i id="mwAYs">Agile Principles, Patterns, and Practices in C#</i>.</p>
+
+</section><section data-mw-section-id="14" id="mwAYw" aria-labelledby="See_also"><div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=14" title="Edit section: See also"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<ul id="mwAY0"><li id="mwAY4"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Adapter_pattern" title="Adapter pattern" id="mwAY8">Adapter pattern</a></li>
+<li id="mwAZA"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Dependency_injection" title="Dependency injection" id="mwAZE">Dependency injection</a></li>
+<li id="mwAZI"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Design_by_contract" title="Design by contract" id="mwAZM">Design by contract</a></li>
+<li id="mwAZQ"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Interface_(computing)" title="Interface (computing)" id="mwAZU">Interface</a></li>
+<li id="mwAZY"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Inventor's_paradox" title="Inventor's paradox" id="mwAZc">Inventor's Paradox</a></li>
+<li id="mwAZg"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Inversion_of_control" title="Inversion of control" id="mwAZk">Inversion of control</a></li>
+<li id="mwAZo"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Plug-in_(computing)" title="Plug-in (computing)" id="mwAZs">Plug-in (computing)</a></li>
+<li id="mwAZw"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Service_locator_pattern" title="Service locator pattern" id="mwAZ0">Service locator pattern</a></li>
+<li id="mwAZ4"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)" title="SOLID (object-oriented design)" class="mw-redirect" id="mwAZ8">SOLID</a> <span typeof="mw:Entity" id="mwAaA">–</span> the "D" in "SOLID" stands for the dependency inversion principle</li></ul>
+
+</section><section data-mw-section-id="15" id="mwAaE" aria-labelledby="References"><div class="mw-heading mw-heading2"><h2 id="References">References</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=15" title="Edit section: References"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<span class="mw-empty-elt" about="#mwt47" typeof="mw:Transclusion" id="mwAaI" data-mw='{"parts":[{"template":{"target":{"wt":"Reflist","href":"./Template:Reflist"},"params":{},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1327269900" typeof="mw:Extension/templatestyles" about="#mwt48" data-mw='{"name":"templatestyles","attrs":{"src":"Reflist/styles.css"}}'>.mw-parser-output .reflist-columns-2{column-width:30em}.mw-parser-output .reflist-columns-3{column-width:25em}body.skin-vector-2022 .mw-parser-output .reflist-columns-2{column-width:27em}body.skin-vector-2022 .mw-parser-output .reflist-columns-3{column-width:22.5em}.mw-parser-output .references[data-mw-group=upper-alpha]{list-style-type:upper-alpha}.mw-parser-output .references[data-mw-group=upper-roman]{list-style-type:upper-roman}.mw-parser-output .references[data-mw-group=lower-alpha]{list-style-type:lower-alpha}.mw-parser-output .references[data-mw-group=lower-greek]{list-style-type:lower-greek}.mw-parser-output .references[data-mw-group=lower-roman]{list-style-type:lower-roman}.mw-parser-output div.reflist-liststyle-upper-alpha .references{list-style-type:upper-alpha}.mw-parser-output div.reflist-liststyle-upper-roman .references{list-style-type:upper-roman}.mw-parser-output div.reflist-liststyle-lower-alpha .references{list-style-type:lower-alpha}.mw-parser-output div.reflist-liststyle-lower-greek .references{list-style-type:lower-greek}.mw-parser-output div.reflist-liststyle-lower-roman .references{list-style-type:lower-roman}</style></span><div about="#mwt47" id="mwAaM">
+<div class="mw-references-wrap" typeof="mw:Extension/references" about="#mwt49" id="mwAaQ" data-mw='{"name":"references","attrs":{"group":"","responsive":"1"},"body":{"extsrc":""}}'><ol class="mw-references references" id="mwAaU"><li about="#cite_note-Martin2003-1" id="cite_note-Martin2003-1" data-mw-footnote-number="1"><span rel="mw:referencedBy" class="mw-cite-backlink" id="mwAaY"><a href="#cite_ref-Martin2003_1-0" class="mw-selflink-fragment" id="mwAac"><span class="mw-linkback-text" id="mwAag">1</span></a> <a href="#cite_ref-Martin2003_1-1" class="mw-selflink-fragment" id="mwAak"><span class="mw-linkback-text" id="mwAao">2</span></a> <a href="#cite_ref-Martin2003_1-2" class="mw-selflink-fragment" id="mwAas"><span class="mw-linkback-text" id="mwAaw">3</span></a> <a href="#cite_ref-Martin2003_1-3" class="mw-selflink-fragment" id="mwAa0"><span class="mw-linkback-text" id="mwAa4">4</span></a> <a href="#cite_ref-Martin2003_1-4" class="mw-selflink-fragment" id="mwAa8"><span class="mw-linkback-text" id="mwAbA">5</span></a> <a href="#cite_ref-Martin2003_1-5" class="mw-selflink-fragment" id="mwAbE"><span class="mw-linkback-text" id="mwAbI">6</span></a></span> <span id="mw-reference-text-cite_note-Martin2003-1" class="mw-reference-text reference-text"><style data-mw-deduplicate="TemplateStyles:r1333433106" typeof="mw:Extension/templatestyles mw:Transclusion" about="#mwt12" id="mwAbM" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite book\n","href":"./Template:Cite_book"},"params":{"last1":{"wt":"Martin"},"first1":{"wt":"Robert C."},"title":{"wt":"Agile Software Development, Principles, Patterns, and Practices"},"publisher":{"wt":"Prentice Hall"},"year":{"wt":"2003"},"isbn":{"wt":"978-0135974445"},"pages":{"wt":"127–131"},"url":{"wt":"https://books.google.com/books?id=0HYhAQAAIAAJ"}},"i":0}}]}'>.mw-parser-output cite.citation{font-style:inherit;word-wrap:break-word}.mw-parser-output .citation q{quotes:"\"""\"""'""'"}.mw-parser-output .citation:target{background-color:rgba(0,127,255,0.133)}.mw-parser-output .id-lock-free.id-lock-free a{background:url("//upload.wikimedia.org/wikipedia/commons/6/65/Lock-green.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-limited.id-lock-limited a,.mw-parser-output .id-lock-registration.id-lock-registration a{background:url("//upload.wikimedia.org/wikipedia/commons/d/d6/Lock-gray-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-subscription.id-lock-subscription a{background:url("//upload.wikimedia.org/wikipedia/commons/a/aa/Lock-red-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .cs1-ws-icon a{background:url("//upload.wikimedia.org/wikipedia/commons/4/4c/Wikisource-logo.svg")right 0.1em center/12px no-repeat}body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-free a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-limited a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-registration a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-subscription a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .cs1-ws-icon a{background-size:contain;padding:0 1em 0 0}.mw-parser-output .cs1-code{color:inherit;background:inherit;border:none;padding:inherit}.mw-parser-output .cs1-hidden-error{display:none;color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-visible-error{color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-maint{display:none;color:#085;margin-left:0.3em}.mw-parser-output .cs1-kern-left{padding-left:0.2em}.mw-parser-output .cs1-kern-right{padding-right:0.2em}.mw-parser-output .citation .mw-selflink{font-weight:inherit}@media screen{.mw-parser-output .cs1-format{font-size:95%}html.skin-theme-clientpref-night .mw-parser-output .cs1-maint{color:#18911f}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .cs1-maint{color:#18911f}}</style><cite id="CITEREFMartin2003" class="citation book cs1" about="#mwt12">Martin, Robert C. (2003). <a rel="mw:ExtLink nofollow" href="https://books.google.com/books?id=0HYhAQAAIAAJ" class="external text" id="mwAbQ"><i id="mwAbU">Agile Software Development, Principles, Patterns, and Practices</i></a>. Prentice Hall. pp.<span typeof="mw:Entity" id="mwAbY"> </span><span class="nowrap" id="mwAbc">127–</span>131. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ISBN_(identifier)" title="ISBN (identifier)" class="mw-redirect" id="mwAbg">ISBN</a><span typeof="mw:Entity" id="mwAbk"> </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:BookSources/978-0135974445" title="Special:BookSources/978-0135974445" id="mwAbo"><bdi id="mwAbs">978-0135974445</bdi></a>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=Agile+Software+Development%2C+Principles%2C+Patterns%2C+and+Practices&amp;rft.pages=127-131&amp;rft.pub=Prentice+Hall&amp;rft.date=2003&amp;rft.isbn=978-0135974445&amp;rft.aulast=Martin&amp;rft.aufirst=Robert+C.&amp;rft_id=https%3A%2F%2Fbooks.google.com%2Fbooks%3Fid%3D0HYhAQAAIAAJ&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3ADependency+inversion+principle" class="Z3988" about="#mwt12" id="mwAbw"></span></span></li>
+<li about="#cite_note-2" id="cite_note-2" data-mw-footnote-number="2"><span class="mw-cite-backlink" id="mwAb0"><a href="#cite_ref-2" class="mw-selflink-fragment" rel="mw:referencedBy" id="mwAb4"><span class="mw-linkback-text" id="mwAb8">↑</span></a></span> <span id="mw-reference-text-cite_note-2" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt18" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwAcA" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite book\n ","href":"./Template:Cite_book"},"params":{"last1":{"wt":"Freeman"},"first1":{"wt":"Eric"},"last2":{"wt":"Freeman"},"first2":{"wt":"Elisabeth"},"last3":{"wt":"Kathy"},"first3":{"wt":"Sierra"},"last4":{"wt":"Bert"},"first4":{"wt":"Bates"},"editor1-last":{"wt":"Hendrickson"},"editor1-first":{"wt":"Mike"},"editor2-last":{"wt":"Loukides"},"editor2-first":{"wt":"Mike"},"year":{"wt":"2004"},"title":{"wt":"Head First Design Patterns"},"volume":{"wt":"1"},"publisher":{"wt":"O&apos;REILLY"},"format":{"wt":"paperback"},"isbn":{"wt":"978-0-596-00712-6"},"access-date":{"wt":"2012-06-21"},"url":{"wt":"http://shop.oreilly.com/product/9780596007126.do"}},"i":0}}]}'/><cite id="CITEREFFreemanFreemanKathyBert2004" class="citation book cs1" about="#mwt18">Freeman, Eric; Freeman, Elisabeth; Kathy, Sierra; Bert, Bates (2004). Hendrickson, Mike; Loukides, Mike (eds.). <a rel="mw:ExtLink nofollow" href="http://shop.oreilly.com/product/9780596007126.do" class="external text" id="mwAcE"><i id="mwAcI">Head First Design Patterns</i></a> <span class="cs1-format" id="mwAcM">(paperback)</span>. Vol.<span typeof="mw:Entity" id="mwAcQ"> </span>1. O'REILLY. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ISBN_(identifier)" title="ISBN (identifier)" class="mw-redirect" id="mwAcU">ISBN</a><span typeof="mw:Entity" id="mwAcY"> </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:BookSources/978-0-596-00712-6" title="Special:BookSources/978-0-596-00712-6" id="mwAcc"><bdi id="mwAcg">978-0-596-00712-6</bdi></a><span class="reference-accessdate" id="mwAck">. Retrieved <span class="nowrap" id="mwAco">2012-06-21</span></span>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=book&amp;rft.btitle=Head+First+Design+Patterns&amp;rft.pub=O%27REILLY&amp;rft.date=2004&amp;rft.isbn=978-0-596-00712-6&amp;rft.aulast=Freeman&amp;rft.aufirst=Eric&amp;rft.au=Freeman%2C+Elisabeth&amp;rft.au=Kathy%2C+Sierra&amp;rft.au=Bert%2C+Bates&amp;rft_id=http%3A%2F%2Fshop.oreilly.com%2Fproduct%2F9780596007126.do&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3ADependency+inversion+principle" class="Z3988" about="#mwt18" id="mwAcs"></span></span></li>
+<li about="#cite_note-3" id="cite_note-3" data-mw-footnote-number="3"><span class="mw-cite-backlink" id="mwAcw"><a href="#cite_ref-3" class="mw-selflink-fragment" rel="mw:referencedBy" id="mwAc0"><span class="mw-linkback-text" id="mwAc4">↑</span></a></span> <span id="mw-reference-text-cite_note-3" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt29" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwAc8" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"Cite web ","href":"./Template:Cite_web"},"params":{"last":{"wt":"Aung"},"first":{"wt":"Nay Lin"},"date":{"wt":"2018-12-01"},"title":{"wt":"Service Locator vs Dependency Injection"},"url":{"wt":"https://medium.com/@naylinaung/service-locator-vs-dependency-injection-5e7e6427111d"},"access-date":{"wt":"2022-12-06"},"website":{"wt":"Medium"},"language":{"wt":"en"}},"i":0}}]}'/><cite id="CITEREFAung2018" class="citation web cs1" about="#mwt29">Aung, Nay Lin (2018-12-01). <a rel="mw:ExtLink nofollow" href="https://medium.com/@naylinaung/service-locator-vs-dependency-injection-5e7e6427111d" class="external text" id="mwAdA">"Service Locator vs Dependency Injection"</a>. <i id="mwAdE">Medium</i><span class="reference-accessdate" id="mwAdI">. Retrieved <span class="nowrap" id="mwAdM">2022-12-06</span></span>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=unknown&amp;rft.jtitle=Medium&amp;rft.atitle=Service+Locator+vs+Dependency+Injection&amp;rft.date=2018-12-01&amp;rft.aulast=Aung&amp;rft.aufirst=Nay+Lin&amp;rft_id=https%3A%2F%2Fmedium.com%2F%40naylinaung%2Fservice-locator-vs-dependency-injection-5e7e6427111d&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3ADependency+inversion+principle" class="Z3988" about="#mwt29" id="mwAdQ"></span></span></li>
+<li about="#cite_note-4" id="cite_note-4" data-mw-footnote-number="4"><span class="mw-cite-backlink" id="mwAdU"><a href="#cite_ref-4" class="mw-selflink-fragment" rel="mw:referencedBy" id="mwAdY"><span class="mw-linkback-text" id="mwAdc">↑</span></a></span> <span id="mw-reference-text-cite_note-4" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt32" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwAdg" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"Cite web ","href":"./Template:Cite_web"},"params":{"last":{"wt":"Mathews"},"first":{"wt":"Sasha"},"date":{"wt":"2021-03-25"},"title":{"wt":"You are Simply Injecting a Dependency, Thinking that You are Following the Dependency Inversion…"},"url":{"wt":"https://levelup.gitconnected.com/you-are-simply-injecting-a-dependency-thinking-that-you-are-following-the-dependency-inversion-32632954c208"},"access-date":{"wt":"2022-12-06"},"website":{"wt":"Medium"},"language":{"wt":"en"}},"i":0}}]}'/><cite id="CITEREFMathews2021" class="citation web cs1" about="#mwt32">Mathews, Sasha (2021-03-25). <a rel="mw:ExtLink nofollow" href="https://levelup.gitconnected.com/you-are-simply-injecting-a-dependency-thinking-that-you-are-following-the-dependency-inversion-32632954c208" class="external text" id="mwAdk">"You are Simply Injecting a Dependency, Thinking that You are Following the Dependency Inversion…"</a>. <i id="mwAdo">Medium</i><span class="reference-accessdate" id="mwAds">. Retrieved <span class="nowrap" id="mwAdw">2022-12-06</span></span>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=unknown&amp;rft.jtitle=Medium&amp;rft.atitle=You+are+Simply+Injecting+a+Dependency%2C+Thinking+that+You+are+Following+the+Dependency+Inversion%E2%80%A6&amp;rft.date=2021-03-25&amp;rft.aulast=Mathews&amp;rft.aufirst=Sasha&amp;rft_id=https%3A%2F%2Flevelup.gitconnected.com%2Fyou-are-simply-injecting-a-dependency-thinking-that-you-are-following-the-dependency-inversion-32632954c208&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3ADependency+inversion+principle" class="Z3988" about="#mwt32" id="mwAd0"></span></span></li>
+<li about="#cite_note-5" id="cite_note-5" data-mw-footnote-number="5"><span class="mw-cite-backlink" id="mwAd4"><a href="#cite_ref-5" class="mw-selflink-fragment" rel="mw:referencedBy" id="mwAd8"><span class="mw-linkback-text" id="mwAeA">↑</span></a></span> <span id="mw-reference-text-cite_note-5" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt35" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwAeE" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"Cite web ","href":"./Template:Cite_web"},"params":{"last":{"wt":"Erez"},"first":{"wt":"Guy"},"date":{"wt":"2022-03-09"},"title":{"wt":"Dependency Inversion vs. Dependency Injection"},"url":{"wt":"https://betterprogramming.pub/straightforward-simple-dependency-inversion-vs-dependency-injection-7d8c0d0ed28e"},"access-date":{"wt":"2022-12-06"},"website":{"wt":"Medium"},"language":{"wt":"en"}},"i":0}}]}'/><cite id="CITEREFErez2022" class="citation web cs1" about="#mwt35">Erez, Guy (2022-03-09). <a rel="mw:ExtLink nofollow" href="https://betterprogramming.pub/straightforward-simple-dependency-inversion-vs-dependency-injection-7d8c0d0ed28e" class="external text" id="mwAeI">"Dependency Inversion vs. Dependency Injection"</a>. <i id="mwAeM">Medium</i><span class="reference-accessdate" id="mwAeQ">. Retrieved <span class="nowrap" id="mwAeU">2022-12-06</span></span>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=unknown&amp;rft.jtitle=Medium&amp;rft.atitle=Dependency+Inversion+vs.+Dependency+Injection&amp;rft.date=2022-03-09&amp;rft.aulast=Erez&amp;rft.aufirst=Guy&amp;rft_id=https%3A%2F%2Fbetterprogramming.pub%2Fstraightforward-simple-dependency-inversion-vs-dependency-injection-7d8c0d0ed28e&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3ADependency+inversion+principle" class="Z3988" about="#mwt35" id="mwAeY"></span></span></li>
+<li about="#cite_note-6" id="cite_note-6" data-mw-footnote-number="6"><span class="mw-cite-backlink" id="mwAec"><a href="#cite_ref-6" class="mw-selflink-fragment" rel="mw:referencedBy" id="mwAeg"><span class="mw-linkback-text" id="mwAek">↑</span></a></span> <span id="mw-reference-text-cite_note-6" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt40" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwAeo" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"Cite web","href":"./Template:Cite_web"},"params":{"url":{"wt":"https://linux.ime.usp.br/~joaomm/mac499/arquivos/referencias/oodmetrics.pdf"},"title":{"wt":"Object Oriented Design Quality Metrics: An analysis of dependencies"},"last":{"wt":"Martin"},"first":{"wt":"Robert C."},"date":{"wt":"October 1994"},"access-date":{"wt":"2016-10-15"}},"i":0}}]}'/><cite id="CITEREFMartin1994" class="citation web cs1" about="#mwt40">Martin, Robert C. (October 1994). <a rel="mw:ExtLink nofollow" href="https://linux.ime.usp.br/~joaomm/mac499/arquivos/referencias/oodmetrics.pdf" class="external text" id="mwAes">"Object Oriented Design Quality Metrics: An analysis of dependencies"</a> <span class="cs1-format" id="mwAew">(PDF)</span><span class="reference-accessdate" id="mwAe0">. Retrieved <span class="nowrap" id="mwAe4">2016-10-15</span></span>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=unknown&amp;rft.btitle=Object+Oriented+Design+Quality+Metrics%3A+An+analysis+of+dependencies&amp;rft.date=1994-10&amp;rft.aulast=Martin&amp;rft.aufirst=Robert+C.&amp;rft_id=https%3A%2F%2Flinux.ime.usp.br%2F~joaomm%2Fmac499%2Farquivos%2Freferencias%2Foodmetrics.pdf&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3ADependency+inversion+principle" class="Z3988" about="#mwt40" id="mwAe8"></span></span></li>
+<li about="#cite_note-7" id="cite_note-7" data-mw-footnote-number="7"><span class="mw-cite-backlink" id="mwAfA"><a href="#cite_ref-7" class="mw-selflink-fragment" rel="mw:referencedBy" id="mwAfE"><span class="mw-linkback-text" id="mwAfI">↑</span></a></span> <span id="mw-reference-text-cite_note-7" class="mw-reference-text reference-text"><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1333433106" about="#mwt43" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwAfM" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"Cite news ","href":"./Template:Cite_news"},"params":{"last":{"wt":"Martin"},"first":{"wt":"Robert C."},"date":{"wt":"June 1996"},"title":{"wt":"The Dependency Inversion Principle"},"volume":{"wt":"8"},"pages":{"wt":"61–66"},"work":{"wt":"C++ Report"},"issue":{"wt":"6"},"url":{"wt":"http://www.objectmentor.com/resources/articles/dip.pdf"},"archive-url":{"wt":"https://web.archive.org/web/20110714224327/http://www.objectmentor.com/resources/articles/dip.pdf"},"archive-date":{"wt":"2011-07-14"},"issn":{"wt":"1040-6042"}},"i":0}}]}'/><cite id="CITEREFMartin1996" class="citation news cs1" about="#mwt43">Martin, Robert C. (June 1996). <a rel="mw:ExtLink nofollow" href="https://web.archive.org/web/20110714224327/http://www.objectmentor.com/resources/articles/dip.pdf" class="external text" id="mwAfQ">"The Dependency Inversion Principle"</a> <span class="cs1-format" id="mwAfU">(PDF)</span>. <i id="mwAfY">C++ Report</i>. Vol.<span typeof="mw:Entity" id="mwAfc"> </span>8, no.<span typeof="mw:Entity" id="mwAfg"> </span>6. pp.<span typeof="mw:Entity" id="mwAfk"> </span><span class="nowrap" id="mwAfo">61–</span>66. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/ISSN_(identifier)" title="ISSN (identifier)" class="mw-redirect" id="mwAfs">ISSN</a><span typeof="mw:Entity" id="mwAfw"> </span><a rel="mw:ExtLink nofollow" href="https://search.worldcat.org/issn/1040-6042" class="external text" id="mwAf0">1040-6042</a>. Archived from <a rel="mw:ExtLink nofollow" href="http://www.objectmentor.com/resources/articles/dip.pdf" class="external text" id="mwAf4">the original</a> <span class="cs1-format" id="mwAf8">(PDF)</span> on 2011-07-14.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=C%2B%2B+Report&amp;rft.atitle=The+Dependency+Inversion+Principle&amp;rft.volume=8&amp;rft.issue=6&amp;rft.pages=61-66&amp;rft.date=1996-06&amp;rft.issn=1040-6042&amp;rft.aulast=Martin&amp;rft.aufirst=Robert+C.&amp;rft_id=http%3A%2F%2Fwww.objectmentor.com%2Fresources%2Farticles%2Fdip.pdf&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3ADependency+inversion+principle" class="Z3988" about="#mwt43" id="mwAgA"></span></span></li>
+</ol></div></div>
+
+</section><section data-mw-section-id="16" id="mwAgE" aria-labelledby="External_links"><div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Dependency_inversion_principle&amp;action=edit&amp;section=16" title="Edit section: External links"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<ul id="mwAgI"><li id="mwAgM"><a rel="mw:ExtLink nofollow" href="https://linux.ime.usp.br/~joaomm/mac499/arquivos/referencias/oodmetrics.pdf" class="external text" id="mwAgQ">Object Oriented Design Quality Metrics: an analysis of dependencies Robert C. Martin, C++ Report, Sept/Oct 1995</a></li>
+<li id="mwAgU"><a rel="mw:ExtLink nofollow" href="https://web.archive.org/web/20110714224327/http://www.objectmentor.com/resources/articles/dip.pdf" class="external text" id="mwAgY">The Dependency Inversion Principle, Robert C. Martin, C++ Report, May 1996</a></li>
+<li id="mwAgc"><a rel="mw:ExtLink nofollow" href="https://web.archive.org/web/20110904131814/http://www.aspiringcraftsman.com/2008/12/28/examining-dependency-inversion/" about="#mwt50" typeof="mw:Transclusion" class="external text" id="mwAgg" data-mw='{"parts":[{"template":{"target":{"wt":"usurped","href":"./Template:Usurped"},"params":{"1":{"wt":"[https://web.archive.org/web/20110904131814/http://www.aspiringcraftsman.com/2008/12/28/examining-dependency-inversion/ Examining the Dependency Inversion Principle, Derek Greer]"}},"i":0}}]}'>Examining the Dependency Inversion Principle, Derek Greer</a></li>
+<li id="mwAgk"><a rel="mw:ExtLink nofollow" href="https://medium.com/@unclexo/dip-dependency-inversion-principle-77ef85e6f656" class="external text" id="mwAgo">DIP: The Dependency-Inversion Principle</a></li>
+<li id="mwAgs"><a rel="mw:ExtLink nofollow" href="http://martinfowler.com/articles/dipInTheWild.html" class="external text" id="mwAgw">DIP in the Wild, Brett L. Schuchert, May 2013</a></li>
+<li id="mwAg0"><a rel="mw:ExtLink nofollow" href="https://www.sebaslab.com/tag/dependency-injection/" class="external text" id="mwAg4">Dependency Inversion Principle</a></li>
+<li id="mwAg8"><a rel="mw:ExtLink nofollow" href="https://blog.cleancoder.com/uncle-bob/2016/01/04/ALittleArchitecture.html" class="external text" id="mwAhA">A Little Architecture, Robert C. Martin (Uncle Bob), Jan 2016 - a blog on significance of Dependency Inversion Principle in software architecture</a></li></ul>
+
+<!--Categories-->
+<link rel="mw:PageProp/Category" href="./Category:Software_design_patterns" id="mwAhE"/>
+<link rel="mw:PageProp/Category" href="./Category:Programming_principles" id="mwAhI"/></section>
+<!-- 
+NewPP limit report
+Parsed by mw‐web.eqiad.main‐58fbcd887‐hfwh6
+Cached time: 20261128000805
+Cache expiry: 2592000
+Cache expiry source: Module:Citation/CS1 (os.date(%Y))
+Reduced expiry: false
+Complications: [vary‐revision‐sha1, show‐toc, use‐parsoid]
+CPU time usage: 0.584 seconds
+Real time usage: 0.825 seconds
+Preprocessor visited node count: 1138/1000000
+Revision size: 18318/2097152 bytes
+Post‐expand include size: 38394/2097152 bytes
+Template argument size: 2241/2097152 bytes
+Highest expansion depth: 13/100
+Expensive parser function count: 5/500
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 31601/5000000 bytes
+Lua time usage: 0.139/10.000 seconds
+Lua memory usage: 6616861/52428800 bytes
+Number of Wikibase entities loaded: 0/500
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%  685.686      1 -total
+ 10.50%   71.968      2 Template:Cite_book
+  9.58%   65.702      1 Template:Short_description
+  6.42%   44.012      2 Template:Ambox
+  5.39%   36.945      2 Template:Pagetype
+  5.17%   35.473      1 Template:More_footnotes
+  4.09%   28.025      2 Template:Fact
+  2.98%   20.405      2 Template:Fix
+  2.95%   20.256      4 Template:Cite_web
+  2.83%   19.432      6 Template:Main_other
+-->
+
+<!-- Render ID c8943067-eabf-11f1-9fc2-6f8892dc1065 -->
+
+<!-- Saved in parser cache with key enwiki:parsoid-pcache:3158597:|#|:idhash:useParsoid=1 and timestamp 20261128000805 and revision id 1364737987. Rendering was triggered because: page_view
+ -->
+
+<!-- Parsoid 0.25.0.0-alpha4 -->
+</div><!--
+Post‐processing cache key enwiki:postproc‐parsoid‐pcache:3158597:|#|:idhash:injectTOC=0!postproc=1!skin=vector‐2022!useParsoid=1!visibleLinks=single, generated at 20261128000805
+--><noscript><img src="https://en.wikipedia.org/wiki/Special:CentralAutoLogin/start?useformat=desktop&amp;type=1x1&amp;usesul3=1" alt="" width="1" height="1" style="border: none; position: absolute;"></noscript>
+<div class="printfooter" data-nosnippet="">Retrieved from "<a dir="ltr" href="https://en.wikipedia.org/w/index.php?title=Dependency_inversion_principle&amp;oldid=1364737987">https://en.wikipedia.org/w/index.php?title=Dependency_inversion_principle&amp;oldid=1364737987</a>"</div></div>
+					<div id="catlinks" class="catlinks" data-mw-interface=""><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Help:Category" title="Help:Category">Categories</a>: <ul><li><a href="/wiki/Category:Software_design_patterns" title="Category:Software design patterns">Software design patterns</a></li><li><a href="/wiki/Category:Programming_principles" title="Category:Programming principles">Programming principles</a></li></ul></div><div id="mw-hidden-catlinks" class="mw-hidden-catlinks mw-hidden-cats-hidden">Hidden categories: <ul><li><a href="/wiki/Category:Articles_with_short_description" title="Category:Articles with short description">Articles with short description</a></li><li><a href="/wiki/Category:Short_description_is_different_from_Wikidata" title="Category:Short description is different from Wikidata">Short description is different from Wikidata</a></li><li><a href="/wiki/Category:Articles_lacking_in-text_citations_from_September_2018" title="Category:Articles lacking in-text citations from September 2018">Articles lacking in-text citations from September 2018</a></li><li><a href="/wiki/Category:All_articles_lacking_in-text_citations" title="Category:All articles lacking in-text citations">All articles lacking in-text citations</a></li><li><a href="/wiki/Category:Articles_needing_additional_references_from_September_2018" title="Category:Articles needing additional references from September 2018">Articles needing additional references from September 2018</a></li><li><a href="/wiki/Category:All_articles_needing_additional_references" title="Category:All articles needing additional references">All articles needing additional references</a></li><li><a href="/wiki/Category:All_articles_with_unsourced_statements" title="Category:All articles with unsourced statements">All articles with unsourced statements</a></li><li><a href="/wiki/Category:Articles_with_unsourced_statements_from_May_2021" title="Category:Articles with unsourced statements from May 2021">Articles with unsourced statements from May 2021</a></li></ul></div></div>
+				</div>
+			</main>
+			
+		</div>
+		<div class="mw-footer-container">
+			<footer id="footer" class="mw-footer" >
+				<ul id="footer-info" class="mw-portlet mw-portlet-footer-info">
+	<li id="footer-info-lastmod"> This page was last edited on 18 July 2026, at 06:14<span class="anonymous-show">&#160;(UTC)</span>.</li>
+	<li id="footer-info-renderedwith">Page was rendered with <a href="https://www.mediawiki.org/wiki/Special:MyLanguage/Parsoid" class="extiw" title="mw:Special:MyLanguage/Parsoid">Parsoid</a>.</li>
+	<li id="footer-info-copyright">Text is available under the <a class="external text" href="https://en.wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License">Creative Commons Attribution-ShareAlike 4.0 License</a>;
+additional terms may apply. By using this site, you agree to the <a class="external text" href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Terms_of_Use">Terms of Use</a> and <a class="external text" href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy">Privacy Policy</a>. Wikipedia® is a registered trademark of the <a rel="nofollow" class="external text" href="https://wikimediafoundation.org/">Wikimedia Foundation, Inc.</a>, a non-profit organization.</li>
+</ul>
+
+				<ul id="footer-places" class="mw-portlet mw-portlet-footer-places">
+	<li id="footer-places-privacy"><a href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy">Privacy policy</a></li>
+	<li id="footer-places-about"><a href="/wiki/Wikipedia:About">About Wikipedia</a></li>
+	<li id="footer-places-disclaimers"><a href="/wiki/Wikipedia:General_disclaimer">Disclaimers</a></li>
+	<li id="footer-places-contact"><a href="//en.wikipedia.org/wiki/Wikipedia:Contact_us">Contact Wikipedia</a></li>
+	<li id="footer-places-legal-safety-contacts"><a href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Legal:Wikimedia_Foundation_Legal_and_Safety_Contact_Information">Legal &amp; safety contacts</a></li>
+	<li id="footer-places-wm-codeofconduct"><a href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Universal_Code_of_Conduct">Code of Conduct</a></li>
+	<li id="footer-places-developers"><a href="https://developer.wikimedia.org">Developers</a></li>
+	<li id="footer-places-statslink"><a href="https://stats.wikimedia.org/#/en.wikipedia.org">Statistics</a></li>
+	<li id="footer-places-cookiestatement"><a href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Cookie_statement">Cookie statement</a></li>
+	<li id="footer-places-mobileview"><a href="//en.wikipedia.org/w/index.php?title=Dependency_inversion_principle&amp;mobileaction=toggle_view_mobile" class="noprint stopMobileRedirectToggle">Mobile view</a></li>
+</ul>
+
+				<ul id="footer-icons" class="mw-portlet mw-portlet-footer-icons noprint">
+	<li id="footer-copyrightico"><a href="https://www.wikimedia.org/" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><picture><source media="(min-width: 500px)" srcset="/static/images/footer/wikimedia-button.svg" width="84" height="29"><img src="/static/images/footer/wikimedia.svg" width="25" height="25" alt="Wikimedia Foundation" lang="en" loading="lazy"></picture></a></li>
+	<li id="footer-poweredbyico"><a href="https://www.mediawiki.org/" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><picture><source media="(min-width: 500px)" srcset="/w/resources/assets/poweredby_mediawiki.svg" width="88" height="31"><img src="/w/resources/assets/mediawiki_compact.svg" alt="Powered by MediaWiki" lang="en" width="25" height="25" loading="lazy"></picture></a></li>
+</ul>
+
+			</footer>
+		</div>
+	</div> 
+</div> 
+<div class="vector-header-container vector-sticky-header-container no-font-mode-scale">
+	<div id="vector-sticky-header" class="vector-sticky-header">
+		<div class="vector-sticky-header-start">
+			<div class="vector-sticky-header-icon-start vector-button-flush-left" aria-hidden="true">
+				<button class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-sticky-header-search-toggle" tabindex="-1" data-event-name="ui.vector-sticky-search-form.icon"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search cdx-button__icon"></span>
+
+<span>Search</span>
+			</button>
+		</div>
+			
+		<div role="search" class="vector-search-box-vue  vector-search-box-show-thumbnail vector-search-box">
+			<div class="vector-typeahead-search-container">
+				<div class="cdx-typeahead-search cdx-typeahead-search--show-thumbnail">
+					<form action="/w/index.php" id="vector-sticky-search-form" class="cdx-search-input cdx-search-input--has-end-button">
+						<div  class="cdx-search-input__input-wrapper"  data-search-loc="header-moved">
+							<div class="cdx-text-input cdx-text-input--has-start-icon">
+								<input
+									class="cdx-text-input__input mw-searchInput" autocomplete="off"
+									
+									type="search" name="search" placeholder="Search Wikipedia">
+								<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+							</div>
+							<input type="hidden" name="title" value="Special:Search">
+						</div>
+						<button class="cdx-button cdx-search-input__end-button">Search</button>
+					</form>
+				</div>
+			</div>
+		</div>
+		<div class="vector-sticky-header-context-bar">
+				<nav aria-label="Contents" class="vector-toc-landmark">
+						
+					<div id="vector-sticky-header-toc" class="vector-dropdown mw-portlet mw-portlet-sticky-header-toc vector-sticky-header-toc vector-button-flush-left"  >
+						<input type="checkbox" id="vector-sticky-header-toc-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-sticky-header-toc" class="vector-dropdown-checkbox "  aria-label="Toggle the table of contents"   >
+						<label id="vector-sticky-header-toc-label" for="vector-sticky-header-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+						</label>
+						<div class="vector-dropdown-content">
+					
+						<div id="vector-sticky-header-toc-unpinned-container" class="vector-unpinned-container">
+						</div>
+					
+						</div>
+					</div>
+			</nav>
+				<div class="vector-sticky-header-context-bar-primary" aria-hidden="true" ><span lang="en" dir="ltr"><span class="mw-page-title-main">Dependency inversion principle</span></span></div>
+			</div>
+		</div>
+		<div class="vector-sticky-header-end" aria-hidden="true">
+			<div class="vector-sticky-header-icons">
+				<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-talk-sticky-header" tabindex="-1" data-event-name="talk-sticky-header"><span class="vector-icon mw-ui-icon-speechBubbles mw-ui-icon-wikimedia-speechBubbles cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-subject-sticky-header" tabindex="-1" data-event-name="subject-sticky-header"><span class="vector-icon mw-ui-icon-article mw-ui-icon-wikimedia-article cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-history-sticky-header" tabindex="-1" data-event-name="history-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-history mw-ui-icon-wikimedia-wikimedia-history cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only mw-watchlink" id="ca-watchstar-sticky-header" tabindex="-1" data-event-name="watch-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-star mw-ui-icon-wikimedia-wikimedia-star cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-edit-sticky-header" tabindex="-1" data-event-name="wikitext-edit-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-wikiText mw-ui-icon-wikimedia-wikimedia-wikiText cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-ve-edit-sticky-header" tabindex="-1" data-event-name="ve-edit-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-edit mw-ui-icon-wikimedia-wikimedia-edit cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-viewsource-sticky-header" tabindex="-1" data-event-name="ve-edit-protected-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-editLock mw-ui-icon-wikimedia-wikimedia-editLock cdx-button__icon"></span>
+
+<span></span>
+			</a>
+		</div>
+			<div class="vector-sticky-header-buttons">
+				<button class="cdx-button cdx-button--weight-quiet mw-interlanguage-selector" id="p-lang-btn-sticky-header" tabindex="-1" data-event-name="ui.dropdown-p-lang-btn-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-language mw-ui-icon-wikimedia-wikimedia-language cdx-button__icon"></span>
+
+<span>14 languages</span>
+			</button>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--action-progressive" id="ca-addsection-sticky-header" tabindex="-1" data-event-name="addsection-sticky-header"><span class="vector-icon mw-ui-icon-speechBubbleAdd-progressive mw-ui-icon-wikimedia-speechBubbleAdd-progressive cdx-button__icon"></span>
+
+<span>Add topic</span>
+			</a>
+		</div>
+			<div class="vector-sticky-header-icon-end">
+				<div class="vector-user-links">
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="mw-portlet mw-portlet-dock-bottom emptyPortlet" id="p-dock-bottom">
+	<ul>
+		
+	</ul>
+</div>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgHostname":"mw-web.codfw.migration-6fb885c596-ftn9q","wgBackendResponseTime":77,"wgPageParseReport":{"limitreport":{"cputime":"0.584","walltime":"0.825","ppvisitednodes":{"value":1138,"limit":1000000},"revisionsize":{"value":18318,"limit":2097152},"postexpandincludesize":{"value":38394,"limit":2097152},"templateargumentsize":{"value":2241,"limit":2097152},"expansiondepth":{"value":13,"limit":100},"expensivefunctioncount":{"value":5,"limit":500},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":31601,"limit":5000000},"entityaccesscount":{"value":0,"limit":500},"timingprofile":["100.00%  685.686      1 -total"," 10.50%   71.968      2 Template:Cite_book","  9.58%   65.702      1 Template:Short_description","  6.42%   44.012      2 Template:Ambox","  5.39%   36.945      2 Template:Pagetype","  5.17%   35.473      1 Template:More_footnotes","  4.09%   28.025      2 Template:Fact","  2.98%   20.405      2 Template:Fix","  2.95%   20.256      4 Template:Cite_web","  2.83%   19.432      6 Template:Main_other"]},"scribunto":{"limitreport-timeusage":{"value":"0.139","limit":"10.000"},"limitreport-memusage":{"value":6616861,"limit":52428800}},"cachereport":{"origin":"mw-web.eqiad.main-58fbcd887-hfwh6","timestamp":"20261128000805","ttl":2592000,"transientcontent":false,"expiry-source":"Module:Citation/CS1 (os.date(%Y))"}}});});</script>
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Article","name":"Dependency inversion principle","url":"https:\/\/en.wikipedia.org\/wiki\/Dependency_inversion_principle","sameAs":"http:\/\/www.wikidata.org\/entity\/Q392035","mainEntity":"http:\/\/www.wikidata.org\/entity\/Q392035","author":{"@type":"Organization","name":"Contributors to Wikimedia projects"},"publisher":{"@type":"Organization","name":"Wikimedia Foundation, Inc.","logo":{"@type":"ImageObject","url":"https:\/\/www.wikimedia.org\/static\/images\/wmf-hor-googpub.png"}},"datePublished":"2005-11-14T15:18:15Z","dateModified":"2026-07-18T06:14:46Z","headline":"principle that result in a specific form of decoupling of software modules that results in reversing of the dependency relationships established from high-level, policy-setting modules to low-level, dependency modules"}</script>
+</body>
+</html>

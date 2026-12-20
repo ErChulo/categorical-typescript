@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 5,
+  "id": "M41.L2",
+  "moduleId": "M41",
+  "title": {
+    "en": "Verifying algebraic laws",
+    "es": "Verificación de leyes algebraicas"
+  },
+  "concepts": [
+    "C-LAW-VERIFICATION"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional pension boxes and the need to check functor laws in code"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M41; prerequisites.lessons: M41.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define the identity and composition laws and the law report"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain every type, function, domain, map and composition helper"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain generics, function composition and checks; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and 2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 and TS2345; the broken map is a composition counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.2 and 3 state finite-domain limits, sample evidence, proof limits and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M41.L2.P1 to M41.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, six of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects M22, M23 and M41.L1; sections.3 connects M22, M23, M41.L1, M42 and M43"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (three records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M41"
+    ],
+    "lessons": [
+      "M41.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "interfaces",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-FUNCTOR-LAWS-M41",
+        "locator": "7.1.2 Equational Reasoning",
+        "supportedClaim": "A functor must preserve identity and composition; preserving these two laws is what the functor laws require."
+      },
+      {
+        "sourceId": "SRC-WIKI-QUICKCHECK-SOFTWARE-M41",
+        "locator": "Software",
+        "supportedClaim": "Assertions describe logical properties a function should fulfill, and a failing generated case can be reduced to a smaller failing subset."
+      },
+      {
+        "sourceId": "SRC-NODE-TEST",
+        "locator": "Running tests from the command line",
+        "supportedClaim": "The Node.js test runner runs matching test files from the command line."
+      }
+    ],
+    "adaptationDescription": "The functor-law statement is adapted from section 7.1.2 of Category Theory for Programmers; the property and shrinking claim is adapted from the QuickCheck article; the test-runner claim is adapted from Node.js documentation. LawBox, LawReport, lawBox, lawMap, lawIdentity, lawCompose, lawDomain, lawDouble, lawIncrement, lawBrokenMap, the four checks and the six tests are fictional and written for this course. The finite-domain checks are samples, not a proof. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "State the identity and composition laws for a mapped box and check both laws over a finite domain.",
+      "es": "Enunciar las leyes de identidad y composición para una caja con map y comprobar ambas leyes sobre un dominio finito."
+    },
+    {
+      "en": "Build a broken map that passes one law and fails the other, and report its first counterexample.",
+      "es": "Construir un map roto que pasa una ley y falla la otra, e informar su primer contraejemplo."
+    },
+    {
+      "en": "Explain why finite law checks provide evidence but do not prove a law for every value.",
+      "es": "Explicar por qué las comprobaciones finitas de leyes dan evidencia pero no demuestran una ley para cada valor."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "From laws to checks",
+        "es": "De las leyes a las comprobaciones"
+      },
+      "paragraphs": [
+        {
+          "en": "Modules 22 and 23 introduced monoids and functors as structures with laws. A list of passing examples can miss a broken implementation, and TypeScript checks types, not equations. This lesson writes executable checks for the two functor laws on a small fictional pension box. It follows the seeded generators of lesson 41.1 and uses the same idea of a counterexample and a smaller failing value.",
+          "es": "Los módulos 22 y 23 presentaron los monoides y los funtores como estructuras con leyes. Una lista de ejemplos que pasan puede no detectar una implementación rota, y TypeScript comprueba tipos, no ecuaciones. Esta lección escribe comprobaciones ejecutables para las dos leyes de funtor en una caja pequeña y ficticia de pensiones. Sigue los generadores con semilla de la lección 41.1 y usa la misma idea de contraejemplo y valor más pequeño que falla."
+        },
+        {
+          "en": "The source book introduces the functor laws for `Maybe`: a functor must preserve identity and composition. In symbols, for a mapping function `map` on a box, identity is `map(id, box) = box`, and composition is `map(g ∘ f, box) = map(g, map(f, box))`. These are the same two rules that a lawful functor must satisfy: mapping the identity function changes nothing, and mapping a composite function equals mapping one function and then the other.",
+          "es": "El libro de la fuente presenta las leyes de funtor para `Maybe`: un funtor debe preservar la identidad y la composición. En símbolos, para una función de mapeo `map` sobre una caja, la identidad es `map(id, box) = box`, y la composición es `map(g ∘ f, box) = map(g, map(f, box))`. Son las mismas dos reglas que debe cumplir un funtor legal: mapear la función identidad no cambia nada, y mapear una función compuesta equivale a mapear una función y luego la otra."
+        },
+        {
+          "en": "A finite domain is a small explicit list of input values. This lesson uses `[-1, 0, 1]`, `lawDouble(x) = 2 * x` and `lawIncrement(x) = x + 1`. The finite checks test these values and these functions. They are executable evidence for those cases, not a proof for every number or every function. Property testing supplies the same kind of evidence with generated inputs; QuickCheck also tries to shrink a failing input.",
+          "es": "Un dominio finito es una lista pequeña y explícita de valores de entrada. Esta lección usa `[-1, 0, 1]`, `lawDouble(x) = 2 * x` y `lawIncrement(x) = x + 1`. Las comprobaciones finitas prueban estos valores y estas funciones. Son evidencia ejecutable para esos casos, no una demostración para cada número ni cada función. Las pruebas de propiedades aportan el mismo tipo de evidencia con entradas generadas; QuickCheck también intenta reducir una entrada que falla."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Box, map, composition and reports",
+        "es": "Caja, map, composición e informes"
+      },
+      "paragraphs": [
+        {
+          "en": "`LawBox<T>` is a generic wrapper with one `readonly value` field. `lawBox(value)` creates a box, and `lawMap(box, fn)` applies `fn` to the value and returns a new box. `lawIdentity` returns its input unchanged. `lawCompose(first, second)` takes two functions and returns a function that applies `first` and then `second`. The order matches the composite `second ∘ first`: the right-hand function runs first in mathematical notation.",
+          "es": "`LawBox<T>` es un envoltorio genérico con un campo `readonly value`. `lawBox(value)` crea una caja y `lawMap(box, fn)` aplica `fn` al valor y devuelve una caja nueva. `lawIdentity` devuelve su entrada sin cambios. `lawCompose(first, second)` toma dos funciones y devuelve una función que aplica `first` y luego `second`. El orden coincide con la composición `second ∘ first`: en notación matemática, la función de la derecha se ejecuta primero."
+        },
+        {
+          "en": "`LawReport` records the `law` name, the number of `checked` values, a boolean `ok` and an optional numeric `counterexample`. `checkFunctorIdentity(domain)` maps `lawIdentity` over each box and compares the result with the unboxed value. `checkFunctorComposition(domain)` compares `lawMap(lawBox(value), lawCompose(lawDouble, lawIncrement))` with `lawMap(lawMap(lawBox(value), lawDouble), lawIncrement)`. Both stop at the first failing value and return its position in `checked`.",
+          "es": "`LawReport` registra el nombre de la `law`, el número de valores `checked`, un booleano `ok` y un `counterexample` numérico opcional. `checkFunctorIdentity(domain)` aplica `lawIdentity` a cada caja y compara el resultado con el valor sin caja. `checkFunctorComposition(domain)` compara `lawMap(lawBox(value), lawCompose(lawDouble, lawIncrement))` con `lawMap(lawMap(lawBox(value), lawDouble), lawIncrement)`. Ambas se detienen en el primer valor que falla y devuelven su posición en `checked`."
+        },
+        {
+          "en": "`lawBrokenMap` applies a function twice. For the identity function it still returns the original value, so the broken map passes `checkBrokenIdentity`. For composition it applies the composite twice, which is not the same as mapping one function and then the other, so `checkBrokenComposition` fails at the first domain value `-1`. This counterexample shows why both laws matter: one passing law does not make a lawful map.",
+          "es": "`lawBrokenMap` aplica una función dos veces. Con la función identidad todavía devuelve el valor original, así que el mapa roto pasa `checkBrokenIdentity`. Para la composición aplica la función compuesta dos veces, lo que no es igual que mapear una función y luego la otra, así que `checkBrokenComposition` falla en el primer valor del dominio, `-1`. Este contraejemplo muestra por qué importan ambas leyes: una ley que pasa no convierte un mapa en legal."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Valid checks, counterexamples and limits",
+        "es": "Comprobaciones válidas, contraejemplos y límites"
+      },
+      "paragraphs": [
+        {
+          "en": "`checkFunctorIdentity(lawDomain)` returns `{ law: 'identity', checked: 3, ok: true }`. `checkFunctorComposition(lawDomain)` returns `{ law: 'composition', checked: 3, ok: true }`. `checkBrokenIdentity(lawDomain)` also passes with checked 3, while `checkBrokenComposition(lawDomain)` returns `ok: false`, checked 1 and counterexample `-1`. In `src/type-checks.ts`, putting a string in `LawBox<number>` gives TS2322, and passing a string to the composed number function gives TS2345.",
+          "es": "`checkFunctorIdentity(lawDomain)` devuelve `{ law: 'identity', checked: 3, ok: true }`. `checkFunctorComposition(lawDomain)` devuelve `{ law: 'composition', checked: 3, ok: true }`. `checkBrokenIdentity(lawDomain)` también pasa con checked 3, mientras que `checkBrokenComposition(lawDomain)` devuelve `ok: false`, checked 1 y counterexample `-1`. En `src/type-checks.ts`, poner un texto en `LawBox<number>` da TS2322, y pasar un texto a la función compuesta de números da TS2345."
+        },
+        {
+          "en": "An empty domain returns `ok: true` with `checked: 0` for both checks. That result is vacuous: no value was tested. A larger domain gives stronger sample evidence, but it still cannot cover all numbers. The checks also compare only the `value` field, because that is the only data the box holds. If a box stored history or metadata, a lawful map would need to preserve its structure too.",
+          "es": "Un dominio vacío devuelve `ok: true` con `checked: 0` para ambas comprobaciones. Ese resultado es vacuo: no se probó ningún valor. Un dominio más grande da más evidencia de muestra, pero sigue sin cubrir todos los números. Además, las comprobaciones comparan solo el campo `value`, porque es el único dato que guarda la caja. Si una caja guardara historial o metadatos, un map legal también tendría que preservar esa estructura."
+        },
+        {
+          "en": "The course checks are not a proof assistant. They do not prove the laws for every type parameter, every function or every box implementation. They run finite cases and give a clear counterexample when one fails. The QuickCheck source describes generated tests and shrinking; the TypeScript functions here are course code and do not add a library.",
+          "es": "Las comprobaciones del curso no son un asistente de demostración. No demuestran las leyes para cada parámetro de tipo, cada función ni cada implementación de caja. Ejecutan casos finitos y dan un contraejemplo claro cuando algo falla. La fuente de QuickCheck describe pruebas generadas y reducción; las funciones TypeScript de aquí son código del curso y no añaden una biblioteca."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler and tests check",
+        "es": "Lo que comprueban el compilador y las pruebas"
+      },
+      "paragraphs": [
+        {
+          "en": "`tsc --noEmit` checks the generic box, the function types, the report shape and the two expected errors. The six tests run the emitted JavaScript on the finite domain, an empty domain and the broken map. They check identity, composition, composition order, vacuous success and one failing counterexample.",
+          "es": "`tsc --noEmit` comprueba la caja genérica, los tipos de función, la forma del informe y los dos errores esperados. Las seis pruebas ejecutan el JavaScript emitido sobre el dominio finito, un dominio vacío y el mapa roto. Comprueban identidad, composición, orden de composición, éxito vacuo y un contraejemplo que falla."
+        },
+        {
+          "en": "The Node.js test runner executes the checked test files. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. The lesson makes no performance claim and adds no dependency. Passing tests are evidence for the listed finite cases, not a general proof.",
+          "es": "El ejecutor de pruebas de Node.js ejecuta los archivos de prueba indicados. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección no afirma rendimiento y no añade dependencias. Las pruebas que pasan son evidencia para los casos finitos enumerados, no una demostración general."
+        },
+        {
+          "en": "The box values, member context, amounts and counterexamples are fictional. This lesson follows the generated-test work of lesson 41.1 and connects to the monoids and functors of modules 22 and 23. Module 42 studies classes and functional architecture, and module 43 studies library choices, performance and packaging.",
+          "es": "Los valores de caja, el contexto de afiliado, los importes y los contraejemplos son ficticios. Esta lección sigue el trabajo de pruebas generadas de la lección 41.1 y conecta con los monoides y funtores de los módulos 22 y 23. El módulo 42 estudia clases y arquitectura funcional, y el módulo 43 estudia elecciones de bibliotecas, rendimiento y empaquetado."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 41.1. Add src/law-verification.ts, add an import and compile-only checks to src/type-checks.ts, and add test/law.test.js. Check the types, compile, then run six earlier tests and six new tests. The pension values are fictional.",
+      "es": "Abre pension-lab de la lección 41.1. Agrega src/law-verification.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/law.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Los valores de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 41.1.",
+          "es": "Entra en el proyecto de la lección 41.1."
+        }
+      },
+      {
+        "text": "export interface LawBox<T> {\n  readonly value: T;\n}\n\nexport interface LawReport {\n  readonly law: string;\n  readonly checked: number;\n  readonly ok: boolean;\n  readonly counterexample?: number;\n}\n\nexport const lawBox = <T>(value: T): LawBox<T> => ({ value });\n\nexport const lawMap = <A, B>(box: LawBox<A>, fn: (value: A) => B): LawBox<B> => ({\n  value: fn(box.value),\n});\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Create src/law-verification.ts with the box and report types, box constructor and map.",
+          "es": "Crea src/law-verification.ts con los tipos de caja e informe, el constructor de caja y map."
+        }
+      },
+      {
+        "text": "export const lawIdentity = <T>(value: T): T => value;\n\nexport const lawCompose = <A, B, C>(\n  first: (value: A) => B,\n  second: (value: B) => C,\n): ((value: A) => C) => (value) => second(first(value));\n\nexport const lawDomain: readonly number[] = [-1, 0, 1];\nexport const lawDouble = (value: number): number => value * 2;\nexport const lawIncrement = (value: number): number => value + 1;\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append identity, composition, the finite domain and the two sample functions to src/law-verification.ts.",
+          "es": "Agrega la identidad, la composición, el dominio finito y las dos funciones de muestra a src/law-verification.ts."
+        }
+      },
+      {
+        "text": "const lawBrokenMap = (box: LawBox<number>, fn: (value: number) => number): LawBox<number> => ({\n  value: fn(fn(box.value)),\n});\n\nexport const checkFunctorIdentity = (domain: readonly number[]): LawReport => {\n  let checked = 0;\n  for (const value of domain) {\n    checked += 1;\n    const left = lawMap(lawBox(value), lawIdentity);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append lawBrokenMap and the start of checkFunctorIdentity to src/law-verification.ts.",
+          "es": "Agrega lawBrokenMap y el inicio de checkFunctorIdentity a src/law-verification.ts."
+        }
+      },
+      {
+        "text": "    if (left.value !== value) return { law: 'identity', checked, ok: false, counterexample: value };\n  }\n  return { law: 'identity', checked, ok: true };\n};\n\nexport const checkFunctorComposition = (domain: readonly number[]): LawReport => {\n  let checked = 0;\n  for (const value of domain) {\n    checked += 1;\n    const left = lawMap(lawBox(value), lawCompose(lawDouble, lawIncrement));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the rest of checkFunctorIdentity and the start of checkFunctorComposition.",
+          "es": "Agrega el resto de checkFunctorIdentity y el inicio de checkFunctorComposition."
+        }
+      },
+      {
+        "text": "    const right = lawMap(lawMap(lawBox(value), lawDouble), lawIncrement);\n    if (left.value !== right.value) {\n      return { law: 'composition', checked, ok: false, counterexample: value };\n    }\n  }\n  return { law: 'composition', checked, ok: true };\n};\n\nexport const checkBrokenIdentity = (domain: readonly number[]): LawReport => {\n  let checked = 0;\n  for (const value of domain) {\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the rest of checkFunctorComposition and the start of checkBrokenIdentity.",
+          "es": "Agrega el resto de checkFunctorComposition y el inicio de checkBrokenIdentity."
+        }
+      },
+      {
+        "text": "    checked += 1;\n    const left = lawBrokenMap(lawBox(value), lawIdentity);\n    if (left.value !== value) return { law: 'broken-identity', checked, ok: false, counterexample: value };\n  }\n  return { law: 'broken-identity', checked, ok: true };\n};\n\nexport const checkBrokenComposition = (domain: readonly number[]): LawReport => {\n  let checked = 0;\n  for (const value of domain) {\n    checked += 1;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the rest of checkBrokenIdentity and the start of checkBrokenComposition.",
+          "es": "Agrega el resto de checkBrokenIdentity y el inicio de checkBrokenComposition."
+        }
+      },
+      {
+        "text": "    const left = lawBrokenMap(lawBox(value), lawCompose(lawDouble, lawIncrement));\n    const right = lawBrokenMap(lawBrokenMap(lawBox(value), lawDouble), lawIncrement);\n    if (left.value !== right.value) {\n      return { law: 'broken-composition', checked, ok: false, counterexample: value };\n    }\n  }\n  return { law: 'broken-composition', checked, ok: true };\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish checkBrokenComposition, which reports the first failing value.",
+          "es": "Termina checkBrokenComposition, que informa el primer valor que falla."
+        }
+      },
+      {
+        "text": "import {\n  checkBrokenComposition,\n  checkFunctorComposition,\n  checkFunctorIdentity,\n  lawBox,\n  lawCompose,\n  lawDomain,\n  lawDouble,\n  lawIncrement,\n  type LawBox,\n  type LawReport,\n} from './law-verification.js';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts junto a las importaciones existentes. El archivo se comprueba pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst lawIdentityReport: LawReport = checkFunctorIdentity(lawDomain);\nconst lawCompositionReport: LawReport = checkFunctorComposition(lawDomain);\nconst lawBrokenReport: LawReport = checkBrokenComposition(lawDomain);\nconst lawMapped: LawBox<number> = lawBox(3);\nconst lawComposedFunction = lawCompose(lawDouble, lawIncrement);\n\n// @ts-expect-error a string is not a number box.\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the law reports, a boxed value and a composed function to src/type-checks.ts.",
+          "es": "Agrega los informes de leyes, un valor en caja y una función compuesta a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const lawBadBox: LawBox<number> = lawBox('three');\n\n// @ts-expect-error lawCompose needs a number input for these functions.\nconst lawBadCall = lawCompose(lawDouble, lawIncrement)('three');\n\nexport const lawVerificationChecks = [\n  lawIdentityReport,\n  lawCompositionReport,\n  lawBrokenReport,\n  lawMapped,\n  lawComposedFunction,\n  lawBadBox,\n  lawBadCall,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export array that uses every law check value.",
+          "es": "Agrega el arreglo exportado que usa cada valor de comprobación de leyes."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  checkBrokenComposition,\n  checkBrokenIdentity,\n  checkFunctorComposition,\n  checkFunctorIdentity,\n  lawBox,\n  lawCompose,\n  lawDomain,\n  lawDouble,\n  lawIncrement,\n  lawMap,\n} from '../dist/law-verification.js';\n\ntest('the identity law holds on the finite domain', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Create test/law.test.js with the emitted imports.",
+          "es": "Crea test/law.test.js con las importaciones emitidas."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(checkFunctorIdentity(lawDomain), { law: 'identity', checked: 3, ok: true });\n});\n\ntest('the composition law holds on the finite domain', () => {\n  assert.deepEqual(checkFunctorComposition(lawDomain), { law: 'composition', checked: 3, ok: true });\n});\n\ntest('lawCompose applies its first function and then its second', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests for the identity law, composition law, compose order and empty domain.",
+          "es": "Agrega pruebas de la ley de identidad, la ley de composición, el orden de compose y el dominio vacío."
+        }
+      },
+      {
+        "text": "  const composed = lawCompose(lawDouble, lawIncrement);\n  assert.equal(composed(3), 7);\n  assert.equal(lawMap(lawBox(3), composed).value, 7);\n});\n\ntest('an empty domain checks zero values and passes', () => {\n  assert.deepEqual(checkFunctorIdentity([]), { law: 'identity', checked: 0, ok: true });\n  assert.deepEqual(checkFunctorComposition([]), { law: 'composition', checked: 0, ok: true });\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests for the identity law, composition law, compose order and empty domain.",
+          "es": "Agrega pruebas de la ley de identidad, la ley de composición, el orden de compose y el dominio vacío."
+        }
+      },
+      {
+        "text": "test('a broken map can still satisfy the identity law', () => {\n  assert.deepEqual(checkBrokenIdentity(lawDomain), { law: 'broken-identity', checked: 3, ok: true });\n});\n\ntest('the broken map fails composition at the first domain value', () => {\n  assert.deepEqual(checkBrokenComposition(lawDomain), {\n    law: 'broken-composition',\n    checked: 1,\n    ok: false,\n    counterexample: -1,\n  });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the broken-map tests for identity and composition.",
+          "es": "Agrega las pruebas del mapa roto para identidad y composición."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks both lessons and writes nothing. Each // @ts-expect-error line is expected; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba ambas lecciones y no escribe nada. Cada línea // @ts-expect-error es esperada; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/law-verification.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/law-verification.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/property.test.js test/law.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier from M41.L1 and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores de M41.L1 y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The source steps make src/law-verification.ts. The import step and check steps extend src/type-checks.ts. The test steps make test/law.test.js. The law names avoid a clash with earlier lessons.",
+        "es": "Los pasos de código fuente forman src/law-verification.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. Los pasos de prueba forman test/law.test.js. Los nombres de leyes evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2322 for the string box and TS2345 for the string argument to the composed function. tsc fails if one of these errors disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por la caja de texto y TS2345 por el argumento de texto a la función compuesta. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/law-verification.js. Run npx tsc after each source change, or the test checks an old build. The six tests check finite cases, not every value.",
+        "es": "La prueba importa dist/law-verification.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban casos finitos, no cada valor."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0 and 12 tests passed, six of them new. Without the directives, the two marked lines give TS2322 once and TS2345 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las dos líneas marcadas dan TS2322 una vez y TS2345 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The values and counterexamples are fictional. A check over a finite domain is evidence for those cases, not a proof for every value.",
+        "es": "Los valores y contraejemplos son ficticios. Una comprobación sobre un dominio finito es evidencia para esos casos, no una demostración para cada valor."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M41.L2.P1",
+      "question": {
+        "en": "State the identity and composition laws for `lawMap` on `LawBox`.",
+        "es": "Enuncia las leyes de identidad y composición para `lawMap` sobre `LawBox`."
+      },
+      "answer": {
+        "en": "Identity: `lawMap(lawBox(value), lawIdentity)` has the same value as `lawBox(value)`. Composition: `lawMap(lawBox(value), lawCompose(f, g))` has the same value as `lawMap(lawMap(lawBox(value), f), g)`, where `lawCompose(f, g)` applies `f` and then `g`. In the lesson, `f` is `lawDouble` and `g` is `lawIncrement`.",
+        "es": "Identidad: `lawMap(lawBox(value), lawIdentity)` tiene el mismo valor que `lawBox(value)`. Composición: `lawMap(lawBox(value), lawCompose(f, g))` tiene el mismo valor que `lawMap(lawMap(lawBox(value), f), g)`, donde `lawCompose(f, g)` aplica `f` y luego `g`. En la lección, `f` es `lawDouble` y `g` es `lawIncrement`."
+      }
+    },
+    {
+      "id": "M41.L2.P2",
+      "question": {
+        "en": "Why does `checkBrokenComposition(lawDomain)` fail at `-1`, while `checkBrokenIdentity(lawDomain)` passes?",
+        "es": "¿Por qué `checkBrokenComposition(lawDomain)` falla en `-1`, mientras que `checkBrokenIdentity(lawDomain)` pasa?"
+      },
+      "answer": {
+        "en": "`lawBrokenMap` applies its function twice. For `lawIdentity`, applying it twice still returns the input, so the identity check passes. For composition, the left side applies `lawCompose(lawDouble, lawIncrement)` twice, giving `4x + 3`, while the right side maps `lawDouble` twice and then `lawIncrement` twice, giving `4x + 2`. At `x = -1` the results are `-1` and `-2`, so the first value is a counterexample.",
+        "es": "`lawBrokenMap` aplica su función dos veces. Con `lawIdentity`, aplicarla dos veces todavía devuelve la entrada, así que la comprobación de identidad pasa. Para la composición, el lado izquierdo aplica `lawCompose(lawDouble, lawIncrement)` dos veces y da `4x + 3`, mientras que el lado derecho mapea `lawDouble` dos veces y luego `lawIncrement` dos veces y da `4x + 2`. En `x = -1` los resultados son `-1` y `-2`, así que el primer valor es un contraejemplo."
+      }
+    },
+    {
+      "id": "M41.L2.P3",
+      "question": {
+        "en": "Explain how the finite-domain checks support the functor laws, and state two limits of this verification.",
+        "es": "Explica cómo las comprobaciones de dominio finito apoyan las leyes de funtor y enuncia dos límites de esta verificación."
+      },
+      "answer": {
+        "en": "`checkFunctorIdentity` and `checkFunctorComposition` run `lawMap` on the explicit values `-1`, `0` and `1` with identity, `lawDouble` and `lawIncrement`, and report the checked count or the first counterexample. They give executable evidence for those values and the failing broken map. Limits: the domain and function set are finite samples, not a proof for every number or function; both checks compare only `value`, and an empty domain passes vacuously with checked 0.",
+        "es": "`checkFunctorIdentity` y `checkFunctorComposition` ejecutan `lawMap` con los valores explícitos `-1`, `0` y `1` con la identidad, `lawDouble` y `lawIncrement`, e informan el número comprobado o el primer contraejemplo. Dan evidencia ejecutable para esos valores y para el mapa roto que falla. Límites: el dominio y el conjunto de funciones son muestras finitas, no una demostración para cada número o función; ambas comprobaciones comparan solo `value`, y un dominio vacío pasa de forma vacua con checked 0."
+      }
+    }
+  ]
+}

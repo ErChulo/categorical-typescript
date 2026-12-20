@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 5,
+  "id": "M37.L2",
+  "moduleId": "M37",
+  "title": {
+    "en": "From specification to code",
+    "es": "De la especificación al código"
+  },
+  "concepts": [
+    "C-SPEC-TO-CODE"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional pension eligibility rules in prose that need precise boundaries and rule ids"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M37; prerequisites.lessons: M37.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define formal specification, EligibilityInput, Eligibility, RuleId and SpecCase"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain the predicates, rule table, runSpecCases, specCoverage and case fields"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain types and functions; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 twice and TS2741 once; practice P2 asks for a failing or missing case"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.2 and 3 state finite-sample limits, specification limits, runtime limits and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M37.L2.P1 to M37.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects M37.L1 and M9.2; sections.3 adds M38 and M40"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (four records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M37"
+    ],
+    "lessons": [
+      "M37.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-FORMAL-SPEC-M37",
+        "locator": "Formal specification",
+        "supportedClaim": "Formal specifications are mathematically based techniques used to help with implementation and to describe a system and analyze its behavior."
+      },
+      {
+        "sourceId": "SRC-WIKI-FORMAL-SPEC-ROLE-M37",
+        "locator": "Formal specification",
+        "supportedClaim": "A formal specification is not an implementation; it describes what a system should do, not how the system should do it."
+      },
+      {
+        "sourceId": "SRC-WIKI-FORMAL-SPEC-LIMITS-M37",
+        "locator": "Limitations",
+        "supportedClaim": "An implementation can be correct only with respect to a given specification, and the specification may describe the problem incorrectly."
+      },
+      {
+        "sourceId": "SRC-NODE-TEST",
+        "locator": "Running tests from the command line",
+        "supportedClaim": "Node.js can run test files from the command line with node --test."
+      }
+    ],
+    "adaptationDescription": "The formal specification definition, role and limitation are adapted from the Wikipedia page Formal specification, sections Formal specification and Limitations. The node --test command is adapted from the Node.js test runner documentation. RuleId, Eligibility, EligibilityInput, SpecCase, CoverageRow, SpecResult, evaluateEligibility, specCoverage, runSpecCases, the fictional thresholds 65, 30, 60 and 20, all ids and the six tests are written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Write a small formal specification for fictional pension eligibility rules with typed inputs, outputs and rule ids.",
+      "es": "Escribir una especificación formal pequeña para reglas ficticias de elegibilidad de pensión con entradas, salidas e identificadores de regla tipados."
+    },
+    {
+      "en": "Implement the eligibility predicate in TypeScript and connect each rule id to executable test cases.",
+      "es": "Implementar el predicado de elegibilidad en TypeScript y conectar cada identificador de regla con casos de prueba ejecutables."
+    },
+    {
+      "en": "Detect missing rule coverage and failing cases, and state why finite tests do not prove a specification.",
+      "es": "Detectar cobertura faltante de reglas y casos fallidos, y enunciar por qué las pruebas finitas no demuestran una especificación."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "From a rule in words to a checked rule",
+        "es": "De una regla en palabras a una regla comprobada"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension plan describes eligibility in prose: a member can retire normally at 65 with 30 contribution years, or early at 60 with 20 years; otherwise the result is none. Prose hides boundaries and missing cases. The team needs a precise input, a precise output and a rule id for every branch, then code and tests tied to those ids. This lesson continues the traceability records from lesson 37.1 and the predicate logic from lesson 9.2.",
+          "es": "Un plan ficticio de pensiones describe la elegibilidad en prosa: un afiliado puede jubilarse de forma normal a los 65 con 30 años de cotización, o de forma anticipada a los 60 con 20 años; si no, el resultado es ninguno. La prosa oculta límites y casos faltantes. El equipo necesita una entrada precisa, una salida precisa y un identificador de regla para cada rama, y luego código y pruebas ligados a esos identificadores. Esta lección continúa los registros de trazabilidad de la lección 37.1 y la lógica de predicados de la lección 9.2."
+        },
+        {
+          "en": "A formal specification is a mathematically based description used to implement and analyze a system. It describes what a system should do, not how it should do it. It can state properties and support reasoning before or during implementation. Here the specification is small: `EligibilityInput` has `age` and `contributionYears`; `Eligibility` is the literal union `normal | early | none`; each rule has a `RuleId` from `REQ-PEN-010` to `REQ-PEN-012`.",
+          "es": "Una especificación formal es una descripción matemáticamente basada que se usa para implementar y analizar un sistema. Describe qué debe hacer un sistema, no cómo debe hacerlo. Puede enunciar propiedades y apoyar el razonamiento antes o durante la implementación. Aquí la especificación es pequeña: `EligibilityInput` tiene `age` y `contributionYears`; `Eligibility` es la unión literal `normal | early | none`; cada regla tiene un `RuleId` de `REQ-PEN-010` a `REQ-PEN-012`."
+        },
+        {
+          "en": "The rule table has three requirements. `REQ-PEN-010`: age at least 65 and contribution years at least 30 gives `normal`. `REQ-PEN-011`: age at least 60 and contribution years at least 20 gives `early`, checked only when normal does not apply. `REQ-PEN-012`: all other inputs give `none`. The thresholds are fictional course constants, not pension law or actuarial advice.",
+          "es": "La tabla de reglas tiene tres requisitos. `REQ-PEN-010`: edad al menos 65 y años de cotización al menos 30 da `normal`. `REQ-PEN-011`: edad al menos 60 y años de cotización al menos 20 da `early`, comprobado solo cuando normal no se aplica. `REQ-PEN-012`: todas las demás entradas dan `none`. Los umbrales son constantes ficticias del curso, no derecho de pensiones ni asesoramiento actuarial."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Predicate, code and linked cases",
+        "es": "Predicado, código y casos enlazados"
+      },
+      "paragraphs": [
+        {
+          "en": "`evaluateEligibility(input)` implements the predicate. The first `if` returns `normal` when both conditions hold. The second returns `early` when its two conditions hold. Otherwise it returns `none`. Order matters: an input with age 66 and 31 years satisfies both age tests, and the normal branch must run first. A predicate is a function that returns a truth value; this function returns one of three classification tags, which is the same idea with a finite result set.",
+          "es": "`evaluateEligibility(input)` implementa el predicado. El primer `if` devuelve `normal` cuando se cumplen ambas condiciones. El segundo devuelve `early` cuando se cumplen sus dos condiciones. Si no, devuelve `none`. El orden importa: una entrada con edad 66 y 31 años satisface ambas pruebas de edad, y la rama normal debe ejecutarse primero. Un predicado es una función que devuelve un valor de verdad; esta función devuelve una de tres etiquetas de clasificación, que es la misma idea con un conjunto finito de resultados."
+        },
+        {
+          "en": "A `SpecCase` links a `ruleId` to an input and an expected result. `runSpecCases(cases)` calls `evaluateEligibility` for each case and returns `{ ruleId, passed }`. `specCoverage(cases)` returns one `CoverageRow` for each of the three rule ids and sets `covered` to true when at least one case names the rule. These functions do not modify their arrays, and the rule list is local to the coverage function.",
+          "es": "Un `SpecCase` enlaza un `ruleId` con una entrada y un resultado esperado. `runSpecCases(cases)` llama a `evaluateEligibility` para cada caso y devuelve `{ ruleId, passed }`. `specCoverage(cases)` devuelve una `CoverageRow` para cada uno de los tres identificadores de regla y fija `covered` en verdadero cuando al menos un caso nombra la regla. Estas funciones no modifican sus arreglos, y la lista de reglas es local a la función de cobertura."
+        },
+        {
+          "en": "Valid samples: `{ age: 65, contributionYears: 30 }` gives `normal`; `{ age: 60, contributionYears: 20 }` gives `early`; `{ age: 59, contributionYears: 40 }` and `{ age: 64, contributionYears: 19 }` give `none`. Two sample cases cover `REQ-PEN-010` and `REQ-PEN-011`; the coverage report marks `REQ-PEN-012` missing until a third case is added. A deliberately wrong expected value shows a failed case, not a thrown exception.",
+          "es": "Muestras válidas: `{ age: 65, contributionYears: 30 }` da `normal`; `{ age: 60, contributionYears: 20 }` da `early`; `{ age: 59, contributionYears: 40 }` y `{ age: 64, contributionYears: 19 }` dan `none`. Dos casos de muestra cubren `REQ-PEN-010` y `REQ-PEN-011`; el informe de cobertura marca `REQ-PEN-012` como faltante hasta que se añade un tercer caso. Un valor esperado incorrecto a propósito muestra un caso fallido, no una excepción lanzada."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Coverage, mismatches and honest status",
+        "es": "Cobertura, desajustes y estado honesto"
+      },
+      "paragraphs": [
+        {
+          "en": "`specCoverage` loops over the fixed rules list and checks `cases.some((item) => item.ruleId === ruleId)`. A rule with no case is marked `covered: false`. That does not prove the rule is implemented correctly; it only says no case names it. A rule with one case is marked covered even if that case is weak, so coverage and test quality are separate questions.",
+          "es": "`specCoverage` recorre la lista fija de reglas y comprueba `cases.some((item) => item.ruleId === ruleId)`. Una regla sin caso se marca `covered: false`. Eso no demuestra que la regla esté implementada correctamente; solo dice que ningún caso la nombra. Una regla con un caso se marca cubierta aunque el caso sea débil, así que la cobertura y la calidad de las pruebas son preguntas separadas."
+        },
+        {
+          "en": "`runSpecCases` compares `evaluateEligibility(item.input)` with `item.expected`. A mismatch gives `passed: false` for that case; it does not throw. The tests include a wrong expected value to show the difference between an implementation defect and a wrong expectation. The implementation could be right and the case wrong, or the reverse. A failed case is a signal to inspect both the rule and the code.",
+          "es": "`runSpecCases` compara `evaluateEligibility(item.input)` con `item.expected`. Un desajuste da `passed: false` para ese caso; no lanza una excepción. Las pruebas incluyen un valor esperado incorrecto para mostrar la diferencia entre un defecto de implementación y una expectativa incorrecta. La implementación podría ser correcta y el caso incorrecto, o al revés. Un caso fallido es una señal para revisar tanto la regla como el código."
+        },
+        {
+          "en": "The limits matter. A design or implementation is correct only with respect to a given specification; the specification itself may describe the problem incorrectly. The lesson tests finite samples at boundaries and inside ranges. They do not prove the code for every possible integer, do not check negative ages unless a case does, and do not establish that the rule is lawful or fair. The threshold values 65, 30, 60 and 20 are fictional course constants.",
+          "es": "Los límites importan. Un diseño o una implementación son correctos solo respecto a una especificación dada; la propia especificación puede describir mal el problema. La lección prueba muestras finitas en los límites y dentro de los rangos. No demuestran el código para todo entero posible, no comprueban edades negativas salvo que un caso lo haga y no establecen que la regla sea legal o justa. Los umbrales 65, 30, 60 y 20 son constantes ficticias del curso."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks key facts on samples: valid input, result, case and coverage values type-check, `runSpecCases` returns typed rows, and three invalid lines fail as expected. An unknown rule id `'REQ-PEN-999'` gives TS2322; an unknown expected value `'full'` gives TS2322; an input without `contributionYears` gives TS2741. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if the error disappears.",
+          "es": "El bloque de solo compilación comprueba hechos clave sobre muestras: los valores válidos de entrada, resultado, caso y cobertura pasan el tipo, `runSpecCases` devuelve filas tipadas y tres líneas inválidas fallan como se espera. Un identificador de regla desconocido `'REQ-PEN-999'` da TS2322; un valor esperado desconocido `'full'` da TS2322; una entrada sin `contributionYears` da TS2741. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si el error desaparece."
+        },
+        {
+          "en": "The compiler checks declared types, not runtime data. The emitted JavaScript contains functions and plain objects, not the specification. A JSON value with age as text or a missing field can enter through a JavaScript caller or an `as` assertion. The tests run emitted JavaScript on samples; they do not call a theorem prover, a model checker or a database. The browser page has no TypeScript compiler (OI-035), and the recorded run uses Node with TypeScript 7.0.2 and Node.js 24.22.1.",
+          "es": "El compilador comprueba tipos declarados, no datos en tiempo de ejecución. El JavaScript emitido contiene funciones y objetos simples, no la especificación. Un valor JSON con la edad como texto o un campo faltante puede entrar por un llamador de JavaScript o una aserción `as`. Las pruebas ejecutan JavaScript emitido con muestras; no llaman a un demostrador de teoremas, a un comprobador de modelos ni a una base de datos. La página del navegador no tiene compilador de TypeScript (OI-035), y la ejecución registrada usa Node con TypeScript 7.0.2 y Node.js 24.22.1."
+        },
+        {
+          "en": "The requirement ids, pension thresholds, member cases and results are fictional and synthetic. They are not legal, actuarial or financial advice. Lesson 38 handles missing and failed values with Option, Result and a wider error taxonomy, and lesson 40 moves runtime validation to external boundaries. This lesson claims only the checks that ran for the listed samples.",
+          "es": "Los identificadores de requisito, umbrales de pensión, casos de afiliados y resultados son ficticios y sintéticos. No son asesoramiento legal, actuarial ni financiero. La lección 38 trata valores faltantes y fallidos con Option, Result y una taxonomía de errores más amplia, y la lección 40 mueve la validación en tiempo de ejecución a las fronteras externas. Esta lección solo afirma las comprobaciones que se ejecutaron para las muestras indicadas."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 37.1. Add src/specCode.ts, add an import and compile-only checks to src/type-checks.ts, and add test/specCode.test.js. Check the types, compile, then run six earlier tests and six new tests. The eligibility rules and thresholds are fictional.",
+      "es": "Abre pension-lab de la lección 37.1. Agrega src/specCode.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/specCode.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Las reglas de elegibilidad y los umbrales son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 37.1.",
+          "es": "Entra en el proyecto de la lección 37.1."
+        }
+      },
+      {
+        "text": "export type RuleId = 'REQ-PEN-010' | 'REQ-PEN-011' | 'REQ-PEN-012';\nexport type Eligibility = 'normal' | 'early' | 'none';\n\nexport interface EligibilityInput { readonly age: number; readonly contributionYears: number; }\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/specCode.ts. The literal unions name the three rule ids and the three eligibility results.",
+          "es": "Guarda esto como el inicio de src/specCode.ts. Las uniones literales nombran los tres identificadores de regla y los tres resultados de elegibilidad."
+        }
+      },
+      {
+        "text": "export interface SpecCase { readonly ruleId: RuleId; readonly input: EligibilityInput; readonly expected: Eligibility; }\nexport interface CoverageRow { readonly ruleId: RuleId; readonly covered: boolean; }\nexport interface SpecResult { readonly ruleId: RuleId; readonly passed: boolean; }\n\nexport const evaluateEligibility = (input: EligibilityInput): Eligibility => {\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the input, case, coverage and result interfaces.",
+          "es": "Agrega las interfaces de entrada, caso, cobertura y resultado."
+        }
+      },
+      {
+        "text": "  if (input.age >= 65 && input.contributionYears >= 30) return 'normal';\n  if (input.age >= 60 && input.contributionYears >= 20) return 'early';\n  return 'none';\n};\n\nexport const specCoverage = (cases: readonly SpecCase[]): readonly CoverageRow[] => {\n  const rules: readonly RuleId[] = ['REQ-PEN-010', 'REQ-PEN-011', 'REQ-PEN-012'];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the start of evaluateEligibility, including the normal and early thresholds.",
+          "es": "Agrega el inicio de evaluateEligibility, incluidos los umbrales normal y anticipado."
+        }
+      },
+      {
+        "text": "  return rules.map((ruleId) => ({\n    ruleId,\n    covered: cases.some((item) => item.ruleId === ruleId),\n  }));\n};\n\nexport const runSpecCases = (cases: readonly SpecCase[]): readonly SpecResult[] =>\n  cases.map((item) => ({\n    ruleId: item.ruleId,\n    passed: evaluateEligibility(item.input) === item.expected,\n  }));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the end of evaluateEligibility, specCoverage and runSpecCases.",
+          "es": "Agrega el final de evaluateEligibility, specCoverage y runSpecCases."
+        }
+      },
+      {
+        "text": "import {\n  evaluateEligibility,\n  runSpecCases,\n  specCoverage,\n  type Eligibility,\n  type EligibilityInput,\n  type RuleId,\n  type SpecCase,\n  type SpecResult,\n} from './specCode.js';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst specInput: EligibilityInput = { age: 65, contributionYears: 30 };\nconst specNormal: Eligibility = evaluateEligibility(specInput);\nconst specCase: SpecCase = { ruleId: 'REQ-PEN-010', input: specInput, expected: 'normal' };\nconst specCoverageRows = specCoverage([specCase]);\nconst specResults: readonly SpecResult[] = runSpecCases([specCase]);\nconst specRuleId: RuleId = 'REQ-PEN-011';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid input, eligibility, case, coverage and result values, plus a rule id.",
+          "es": "Agrega valores válidos de entrada, elegibilidad, caso, cobertura y resultado, más un identificador de regla."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error an unknown rule id is rejected.\nconst specBadRule: RuleId = 'REQ-PEN-999';\n// @ts-expect-error expected must be normal, early or none.\nconst specBadExpected: SpecCase = { ruleId: 'REQ-PEN-010', input: specInput, expected: 'full' };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: an unknown rule id and an unknown expected result.",
+          "es": "Agrega dos errores esperados: un identificador de regla desconocido y un resultado esperado desconocido."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error input needs contributionYears.\nconst specBadInput: EligibilityInput = { age: 65 };\nexport const specChecks = [specInput, specNormal, specCase, specCoverageRows, specResults, specRuleId, specBadRule, specBadExpected, specBadInput];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the expected error for a missing contributionYears and the export of all check values.",
+          "es": "Agrega el error esperado por un contributionYears faltante y la exportación de todos los valores de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { evaluateEligibility, runSpecCases, specCoverage } from '../dist/specCode.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/specCode.test.js. It imports the emitted specCode module.",
+          "es": "Guarda esto como el inicio de test/specCode.test.js. Importa el módulo emitido specCode."
+        }
+      },
+      {
+        "text": "\nconst normalCase = { ruleId: 'REQ-PEN-010', input: { age: 65, contributionYears: 30 }, expected: 'normal' };\nconst earlyCase = { ruleId: 'REQ-PEN-011', input: { age: 60, contributionYears: 20 }, expected: 'early' };\nconst noneCase = { ruleId: 'REQ-PEN-012', input: { age: 59, contributionYears: 40 }, expected: 'none' };\n\ntest('the normal boundary returns normal', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the normal, early and none case fixtures.",
+          "es": "Agrega los casos de ejemplo normal, anticipado y ninguno."
+        }
+      },
+      {
+        "text": "  assert.equal(evaluateEligibility(normalCase.input), 'normal');\n});\n\ntest('the early boundary returns early', () => {\n  assert.equal(evaluateEligibility(earlyCase.input), 'early');\n});\n\ntest('just below the early boundary returns none', () => {\n  assert.equal(evaluateEligibility(noneCase.input), 'none');\n  assert.equal(evaluateEligibility({ age: 64, contributionYears: 19 }), 'none');\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the normal and early boundary tests and the start of the none test.",
+          "es": "Agrega las pruebas de límite normal y anticipado y el inicio de la prueba de ninguno."
+        }
+      },
+      {
+        "text": "});\n\ntest('coverage marks every rule when each has a case', () => {\n  assert.deepEqual(specCoverage([normalCase, earlyCase, noneCase]).map((row) => row.covered), [true, true, true]);\n});\n\ntest('coverage marks a rule missing when no case names it', () => {\n  const rows = specCoverage([normalCase, earlyCase]);\n  assert.deepEqual(rows.map((row) => row.covered), [true, true, false]);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the rest of the none test and the two coverage tests.",
+          "es": "Agrega el resto de la prueba de ninguno y las dos pruebas de cobertura."
+        }
+      },
+      {
+        "text": "  assert.equal(rows[2].ruleId, 'REQ-PEN-012');\n});\n\ntest('a wrong expected value is reported as a failed case', () => {\n  const wrongCase = { ...normalCase, expected: 'none' };\n  assert.deepEqual(runSpecCases([normalCase, wrongCase]), [\n    { ruleId: 'REQ-PEN-010', passed: true },\n    { ruleId: 'REQ-PEN-010', passed: false },\n  ]);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the missing-rule assertion and the failing-case test. It ends the file.",
+          "es": "Agrega la aserción de regla faltante y la prueba de caso fallido. Termina el archivo."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the TypeScript files and writes nothing. The three // @ts-expect-error lines are expected errors; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los archivos de TypeScript y no escribe nada. Las tres líneas // @ts-expect-error son errores esperados; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/specCode.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/specCode.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/traceability.test.js test/specCode.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The four code steps at the start make src/specCode.ts. The import step and the three check steps extend src/type-checks.ts. The import step and the five test steps make test/specCode.test.js; several tests span two steps.",
+        "es": "Los cuatro pasos de código del inicio forman src/specCode.ts. El paso de importación y los tres pasos de comprobación amplían src/type-checks.ts. El paso de importación y los cinco pasos de prueba forman test/specCode.test.js; varias pruebas ocupan dos pasos."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2322 for the unknown rule id, TS2322 for the unknown expected result, and TS2741 for the missing contributionYears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 para el identificador de regla desconocido, TS2322 para el resultado esperado desconocido y TS2741 para el contributionYears faltante."
+      },
+      {
+        "en": "The tests import dist/specCode.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every possible age or contribution history.",
+        "es": "Las pruebas importan dist/specCode.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada edad o historial de cotización posible."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the three marked lines give TS2322 twice and TS2741 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las tres líneas marcadas dan TS2322 dos veces y TS2741 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The requirement ids, thresholds, cases and results are fictional. A passed row checks one sample against one expectation; coverage checks that a rule id appears in a case. Neither is a proof of the specification or of pension law.",
+        "es": "Los identificadores de requisito, umbrales, casos y resultados son ficticios. Una fila aprobada comprueba una muestra contra una expectativa; la cobertura comprueba que un identificador de regla aparece en un caso. Ninguna de las dos es una prueba de la especificación ni de la ley de pensiones."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M37.L2.P1",
+      "question": {
+        "en": "State the three fiction rules for eligibility and give one boundary input for each.",
+        "es": "Enuncia las tres reglas ficticias de elegibilidad y da una entrada de límite para cada una."
+      },
+      "answer": {
+        "en": "`REQ-PEN-010` gives normal when age is at least 65 and contribution years are at least 30; boundary `{ age: 65, contributionYears: 30 }` gives `normal`. `REQ-PEN-011` gives early when normal does not apply and age is at least 60 and years at least 20; boundary `{ age: 60, contributionYears: 20 }` gives `early`. `REQ-PEN-012` gives none for all other inputs; `{ age: 64, contributionYears: 19 }` gives `none`.",
+        "es": "`REQ-PEN-010` da normal cuando la edad es al menos 65 y los años de cotización al menos 30; el límite `{ age: 65, contributionYears: 30 }` da `normal`. `REQ-PEN-011` da anticipado cuando normal no se aplica y la edad es al menos 60 y los años al menos 20; el límite `{ age: 60, contributionYears: 20 }` da `early`. `REQ-PEN-012` da ninguno para todas las demás entradas; `{ age: 64, contributionYears: 19 }` da `none`."
+      }
+    },
+    {
+      "id": "M37.L2.P2",
+      "question": {
+        "en": "Give one example that leaves a coverage row false and one example that makes a spec case fail. Explain the difference.",
+        "es": "Da un ejemplo que deje una fila de cobertura en falso y otro que haga fallar un caso de especificación. Explica la diferencia."
+      },
+      "answer": {
+        "en": "Passing only cases for `REQ-PEN-010` and `REQ-PEN-011` leaves `REQ-PEN-012` with `covered: false`; no case names that rule. Passing `{ ruleId: 'REQ-PEN-010', input: { age: 65, contributionYears: 30 }, expected: 'none' }` makes `runSpecCases` return `passed: false` for that case because the code returns `normal`. Missing coverage means no test names the rule; a failed case means a named rule got the wrong result for that input.",
+        "es": "Pasar solo casos de `REQ-PEN-010` y `REQ-PEN-011` deja `REQ-PEN-012` con `covered: false`; ningún caso nombra esa regla. Pasar `{ ruleId: 'REQ-PEN-010', input: { age: 65, contributionYears: 30 }, expected: 'none' }` hace que `runSpecCases` devuelva `passed: false` para ese caso porque el código devuelve `normal`. Cobertura faltante significa que ninguna prueba nombra la regla; un caso fallido significa que una regla nombrada obtuvo el resultado incorrecto para esa entrada."
+      }
+    },
+    {
+      "id": "M37.L2.P3",
+      "question": {
+        "en": "Explain why a specification and a passing traceability check do not prove the code correct. What would still need checking?",
+        "es": "Explica por qué una especificación y una comprobación de trazabilidad aprobada no demuestran que el código sea correcto. ¿Qué habría que comprobar todavía?"
+      },
+      "answer": {
+        "en": "A specification describes what should happen, but it can be incomplete or describe the wrong problem; an implementation is correct only relative to it. Traceability checks that rule ids, types and test cases are linked, not that the tests pass or cover every input. Still needed: test runs on boundary and invalid inputs, runtime validation of external data, review that the rules match the intended policy, and checks for arithmetic, authorization and legal constraints. The tests in this lesson are finite samples.",
+        "es": "Una especificación describe qué debería suceder, pero puede estar incompleta o describir el problema equivocado; una implementación es correcta solo en relación con ella. La trazabilidad comprueba que los identificadores de regla, tipos y casos de prueba están enlazados, no que las pruebas aprueben o cubran cada entrada. Todavía se necesitan: ejecuciones de prueba con entradas de límite e inválidas, validación en tiempo de ejecución de datos externos, revisión de que las reglas coincidan con la política prevista y comprobaciones de aritmética, autorización y restricciones legales. Las pruebas de esta lección son muestras finitas."
+      }
+    }
+  ]
+}

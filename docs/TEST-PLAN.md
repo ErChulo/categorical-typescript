@@ -65,7 +65,7 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs 62 Chromium tests. `npm run check:counts` lists the same tests with
+`npm run test:e2e` runs 64 Chromium tests. `npm run check:counts` lists the same tests with
 `playwright test --list --reporter=json` and fails when a documented Chromium total or per-spec
 count disagrees with the real test list; it needs no browser binary. `tests/e2e/responsive.spec.ts`
 holds 25 tests: the 15-size viewport matrix (18 routes in each of four language/theme combinations
@@ -77,7 +77,10 @@ M09 are locked in the matrix, so their routes check the locked page stays inside
 M14.L2 is not in the matrix; it is covered by the orientation test with a valid reviewed M13 pass
 in the localStorage mirror (no fabricated pass stamps), the smoke preview layout test and the
 text-fit checks. The composition harness `apps/web/visual-harness.html` renders the real
-`CompositionLab` with the real M08.L1 data and app CSS; it is not part of either production build.
+`CompositionLab` with the real M08.L1 data and app CSS; the lesson harness
+`apps/web/lesson-harness.html` renders the real `LessonBody` for any authored lesson, because the
+M08 previews and later authored modules stay locked; neither harness is part of either production
+build.
 
 `tests/e2e/a11y.spec.ts` holds two tests: text contrast meets WCAG AA in both themes and
 languages, and pages have valid landmarks, names, headings, ids and skip links while mobile
@@ -109,11 +112,13 @@ build with `vite preview` while opening `dist-offline/index.html` from `file:`. 
 compares 14 routes at four viewports in English light and at 1920 and 390 px in Spanish dark:
 heading text, normalized main text, no page overflow, and header/main/block geometry within 2 px.
 The second test checks offline navigation from the drawer, theme persistence across reload and an
-editor draft across reload. It is not part of the 62-test Chromium count.
+editor draft across reload. It is not part of the 64-test Chromium count.
 
-`tests/e2e/smoke.spec.ts` holds twenty-nine smoke tests: the dashboard and its seven routes,
+`tests/e2e/smoke.spec.ts` holds thirty-one smoke tests: the dashboard and its seven routes,
 the stored M13 selector assignment with reload reuse and two non-graded practice sets,
-both module 01 lessons and the references of lesson 1.1, a failed exercise check, the documented
+both module 01 lessons and the references of lesson 1.1, a lesson-harness sweep of all 61 new
+lessons in English and Spanish with lesson 8.2 detail, the 254-card Sources panel in both
+languages, a failed exercise check, the documented
 answer, the language switch with a kept draft, an export/import round trip, forged imports
 rejected with the current record unchanged, locked preview routes and forged pass stamps
 rejected, a hand-edited M13/M14 pass rejected with M14 locked and no reference answers or preview
@@ -166,7 +171,7 @@ trigger is removed. A separate mobile
 run-history check restarts the course after a completed lesson, then checks the run history at
 390 px and 320 px in English and Spanish: every date in the active-run summary, run lines and
 archive timestamp stays on one line and the page has no horizontal overflow.
-CI installs the system libraries and runs all 62 Chromium tests. The `browser` job in
+CI installs the system libraries and runs all 64 Chromium tests. The `browser` job in
 `.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
 push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
 including the six tests that existed then (2026-12-11). This container has no browser system

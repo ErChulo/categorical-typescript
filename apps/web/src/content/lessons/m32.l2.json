@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 5,
+  "id": "M32.L2",
+  "moduleId": "M32",
+  "title": {
+    "en": "Effect order in a monad stack",
+    "es": "Orden de efectos en una pila de mónadas"
+  },
+  "concepts": [
+    "C-EFFECT-INTERACTION"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension batch entry that may fail and counts processed entries"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M32; prerequisites.lessons: M32.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 defines Option, StateBox and both stack orders; sections.2 sequences two entries in both orders"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain Option, StateBox, the two stack types and the sequence functions"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the syntax; example.steps explain the imports and expected-error comments"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 twice; TS2554 once; practice M32.L2.P2 asks for invalid or contrasting cases"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states what the compiler checks, the limits of the model and tests, and the fictional-data label"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M32.L2.P1 to M32.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new."
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 32.1; sections.3 adds lesson 33"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (3 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M32"
+    ],
+    "lessons": [
+      "M32.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "generics",
+      "union-types",
+      "literal-types",
+      "discriminated-unions"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-MONAD-ORDER-M32",
+        "locator": "Examples",
+        "supportedClaim": "Monad transformations are usually not commutative: the state transformer over option may fail without a final state, while the reverse order keeps a final state and an optional value."
+      },
+      {
+        "sourceId": "SRC-WIKI-MONAD-STATE-M32",
+        "locator": "The state monad transformer",
+        "supportedClaim": "The state transformer applied to a monad M has the form S→M(A×S), carrying a state S and a result A inside M."
+      },
+      {
+        "sourceId": "SRC-CTFP-MONAD-COMPOSE-M32",
+        "locator": "21.3 Conclusion",
+        "supportedClaim": "Monads do not easily compose; a monad transformer library combines many basic monads, but there is no generic formula for stacking arbitrary monads together."
+      }
+    ],
+    "adaptationDescription": "The non-commutativity comparison between S→(A×S)? and S→(A?×S) is adapted from the Wikipedia Monad transformer page, and the state transformer shape is adapted from that page. The composition limit is adapted from section 21.3 of Category Theory for Programmers. Option, StateBox, the two stack types, sequence functions, values and six tests are fictional course code. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Distinguish option-over-state from state-over-option and predict whether state survives a failure.",
+      "es": "Distinguir opción sobre estado de estado sobre opción y predecir si el estado sobrevive a un fallo."
+    },
+    {
+      "en": "Implement and test a two-step fictional pension sequence in both stack orders.",
+      "es": "Implementar y probar una secuencia ficticia de pensión de dos pasos en ambos órdenes de pila."
+    },
+    {
+      "en": "Explain why stack order is a requirements choice and why arbitrary monad stacking has no general formula.",
+      "es": "Explicar por qué el orden de la pila es una decisión de requisitos y por qué el apilado arbitrario de mónadas no tiene fórmula general."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Two effects, two orders",
+        "es": "Dos efectos, dos órdenes"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension entry can fail, and the batch also counts how many entries it processed. Lesson 32.1 introduced the reader transformer; this lesson keeps the transformer idea and compares the order of two effects. The failure is an optional value: it is either present or absent. The count is state that each step updates. When both effects appear in one stack, the order decides what survives a failure. In one order, a failed entry loses the final count; in the other order, the count still advances.",
+          "es": "Un asiento ficticio de pensión puede fallar, y el lote también cuenta cuántos asientos procesó. La lección 32.1 presentó el transformador de lectura; esta lección mantiene la idea de transformador y compara el orden de dos efectos. El fallo es un valor opcional: está presente o ausente. El contador es estado que cada paso actualiza. Cuando ambos efectos aparecen en una pila, el orden decide qué sobrevive a un fallo. En un orden, un asiento fallido pierde el contador final; en el otro orden, el contador sigue avanzando."
+        },
+        {
+          "en": "The source says monad transformations are usually not commutative. It compares the state transformer applied to the option monad, which has the form `S -> (A × S)?`, with the converse order, which has the form `S -> (A? × S)`. The first can fail and yield no final state. The second yields a final state and an optional return value. The source also notes that monads do not compose easily in general and that there is no formula for stacking arbitrary monads together.",
+          "es": "La fuente dice que las transformaciones de mónadas normalmente no son conmutativas. Compara el transformador de estado aplicado a la mónada de opción, que tiene la forma `S -> (A × S)?`, con el orden inverso, que tiene la forma `S -> (A? × S)`. El primero puede fallar y no dar estado final. El segundo da un estado final y un valor de retorno opcional. La fuente también señala que las mónadas no se componen fácilmente en general y que no hay una fórmula para apilar mónadas arbitrarias."
+        },
+        {
+          "en": "This lesson turns that comparison into a small TypeScript model. `Option` carries `some` or `none`, and `StateBox<A>` carries a value and a numeric state. The two stack types differ only in which effect is outside. The names and the two-step sequence are course code; the non-commutativity example is adapted from the source.",
+          "es": "Esta lección convierte esa comparación en un modelo pequeño de TypeScript. `Option` lleva `some` o `none`, y `StateBox<A>` lleva un valor y un estado numérico. Los dos tipos de pila difieren solo en qué efecto está fuera. Los nombres y la secuencia de dos pasos son código del curso; el ejemplo de no conmutatividad está adaptado de la fuente."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Option over state and state over option",
+        "es": "Opción sobre estado y estado sobre opción"
+      },
+      "paragraphs": [
+        {
+          "en": "`Option<T>` is a tagged union: `{ kind: 'some', value: T }` or `{ kind: 'none' }`. `StateBox<A>` is a record with `value: A` and `state: number`. `OptionOverState<A>` is a function `(state: number) => Option<StateBox<A>>`. A failure returns `none` and has no `StateBox`, so no final state is available. `StateOverOption<A>` is a function `(state: number) => StateBox<Option<A>>`. A failure returns `{ value: none, state: nextState }`, so the state survives.",
+          "es": "`Option<T>` es una unión etiquetada: `{ kind: 'some', value: T }` o `{ kind: 'none' }`. `StateBox<A>` es un registro con `value: A` y `state: number`. `OptionOverState<A>` es una función `(state: number) => Option<StateBox<A>>`. Un fallo devuelve `none` y no tiene `StateBox`, así que no hay estado final disponible. `StateOverOption<A>` es una función `(state: number) => StateBox<Option<A>>`. Un fallo devuelve `{ value: none, state: nextState }`, así que el estado sobrevive."
+        },
+        {
+          "en": "`optionOverState(amount)` returns a computation that adds one to the state and returns `some({ value: amount, state })` when `amount` is not negative. For a negative amount it returns `none`. `stateOverOption(amount)` always adds one to the state; it returns `none` as the inner value when `amount` is negative. The two functions have similar inputs but different observable results on failure.",
+          "es": "`optionOverState(amount)` devuelve un cálculo que suma uno al estado y devuelve `some({ value: amount, state })` cuando `amount` no es negativo. Para un importe negativo devuelve `none`. `stateOverOption(amount)` siempre suma uno al estado; devuelve `none` como valor interno cuando `amount` es negativo. Las dos funciones tienen entradas parecidas pero resultados observables distintos ante un fallo."
+        },
+        {
+          "en": "The lesson uses `someOption` and `noneOption` to build values, just as lessons 10 and 11 used constructors for products and sums. `sequenceOptionOverState(first, second)` stops at the first `none` and returns `none`. `sequenceStateOverOption(first, second)` runs both steps, advances the state twice, and returns `none` as the value if either step was invalid. That difference is the interaction between the two effects.",
+          "es": "La lección usa `someOption` y `noneOption` para construir valores, igual que las lecciones 10 y 11 usaron constructores para productos y sumas. `sequenceOptionOverState(first, second)` se detiene en el primer `none` y devuelve `none`. `sequenceStateOverOption(first, second)` ejecuta ambos pasos, avanza el estado dos veces y devuelve `none` como valor si algún paso fue inválido. Esa diferencia es la interacción entre los dos efectos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Sequencing two entries",
+        "es": "Secuenciar dos asientos"
+      },
+      "paragraphs": [
+        {
+          "en": "With `optionOverState`, a negative first amount stops the sequence: `sequenceOptionOverState(-1, 20)(0)` returns `none`, not a box with state 1. A negative second amount also returns `none`; `sequenceOptionOverState(10, -1)(0)` returns `none`, and the state from the first step is discarded with the failure. With two valid amounts, `sequenceOptionOverState(10, 20)(0)` returns `some({ value: 20, state: 2 })`.",
+          "es": "Con `optionOverState`, un primer importe negativo detiene la secuencia: `sequenceOptionOverState(-1, 20)(0)` devuelve `none`, no una caja con estado 1. Un segundo importe negativo también devuelve `none`; `sequenceOptionOverState(10, -1)(0)` devuelve `none`, y el estado del primer paso se descarta con el fallo. Con dos importes válidos, `sequenceOptionOverState(10, 20)(0)` devuelve `some({ value: 20, state: 2 })`."
+        },
+        {
+          "en": "With `stateOverOption`, both steps run. `sequenceStateOverOption(10, -1)(0)` returns `{ value: none, state: 2 }`: the batch still processed two entries, but the final value is absent. `sequenceStateOverOption(10, 20)(0)` returns `{ value: some(20), state: 2 }`. Choose the first order when state must not change after a rejected entry. Choose the second when an audit count must record every attempted entry.",
+          "es": "Con `stateOverOption`, ambos pasos se ejecutan. `sequenceStateOverOption(10, -1)(0)` devuelve `{ value: none, state: 2 }`: el lote procesó dos asientos, pero el valor final está ausente. `sequenceStateOverOption(10, 20)(0)` devuelve `{ value: some(20), state: 2 }`. Elige el primer orden cuando el estado no debe cambiar después de un asiento rechazado. Elige el segundo cuando un contador de auditoría debe registrar cada intento de asiento."
+        },
+        {
+          "en": "The compile-only checks test that the two stack types are not interchangeable. Assigning a `StateOverOption<number>` to an `OptionOverState<number>` fails because the return shapes differ. Calling an `OptionOverState` without a state fails. Treating an `Option<number>` as a plain number fails. The three `// @ts-expect-error` lines keep those failures in the build.",
+          "es": "Las comprobaciones de solo compilación verifican que los dos tipos de pila no son intercambiables. Asignar un `StateOverOption<number>` a un `OptionOverState<number>` falla porque las formas de retorno difieren. Llamar a un `OptionOverState` sin estado falla. Tratar un `Option<number>` como un número simple falla. Las tres líneas `// @ts-expect-error` mantienen esos fallos en la compilación."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only run checks the types of the imports, values, calls and expected errors. The expected diagnostics are TS2322 twice; TS2554 once. TypeScript does not know that one stack type means \"state survives\" and the other means \"state is lost\"; those are meanings this lesson assigns to the types and checks with tests. The compiler also does not prove that a sequence obeys a monad law.",
+          "es": "La ejecución de solo compilación comprueba los tipos de las importaciones, valores, llamadas y errores esperados. Los diagnósticos esperados son TS2322 dos veces; TS2554 una vez. TypeScript no sabe que un tipo de pila significa \"el estado sobrevive\" y el otro \"el estado se pierde\"; esos son significados que esta lección asigna a los tipos y comprueba con pruebas. El compilador tampoco demuestra que una secuencia obedezca una ley de mónada."
+        },
+        {
+          "en": "The twelve runtime tests in this module run the emitted JavaScript on small inputs. They show the chosen behavior for negative and positive amounts and for two-step sequences. They do not prove behavior for every input or every stack. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2 and Node.js 24.22.1.",
+          "es": "Las doce pruebas de ejecución de este módulo ejecutan el JavaScript emitido con entradas pequeñas. Muestran el comportamiento elegido para importes negativos y positivos y para secuencias de dos pasos. No demuestran el comportamiento para toda entrada ni para toda pila. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2 y Node.js 24.22.1."
+        },
+        {
+          "en": "The amounts, state counts and labels are fictional and synthetic. The practical benefit of the comparison is that a team can state whether a rejected entry may update a count before writing code. The limitation is that monad transformers do not compose arbitrarily; section 21.3 of the source says there is no formula for stacking arbitrary monads together. Lesson 33 starts the requirements sequence with controlled language and annotation.",
+          "es": "Los importes, contadores de estado y etiquetas son ficticios y sintéticos. El beneficio práctico de la comparación es que un equipo puede decir si un asiento rechazado puede actualizar un contador antes de escribir código. La limitación es que los transformadores de mónadas no se componen de forma arbitraria; la sección 21.3 de la fuente dice que no hay una fórmula para apilar mónadas arbitrarias. La lección 33 empieza la secuencia de requisitos con lenguaje controlado y anotación."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 32.1. Add src/effect-order.ts, add an import and compile-only checks to src/type-checks.ts, and add test/effect-order.test.js. Check the types, compile, then run the six earlier tests and six new tests. The pension amounts and state counts are fictional.",
+      "es": "Abre pension-lab de la lección 32.1. Agrega src/effect-order.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/effect-order.test.js. Comprueba los tipos, compila y ejecuta las seis pruebas anteriores y seis nuevas. Los importes de pensión y los contadores de estado son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 32.1.",
+          "es": "Entra en el proyecto de la lección 32.1."
+        }
+      },
+      {
+        "text": "export type Option<T> =\n  | { readonly kind: 'some'; readonly value: T }\n  | { readonly kind: 'none' };\n\nexport const someOption = <T>(value: T): Option<T> => ({ kind: 'some', value });\nexport const noneOption = <T>(): Option<T> => ({ kind: 'none' });\n\nexport interface StateBox<A> {\n  readonly value: A;\n  readonly state: number;\n}\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/effect-order.ts; it defines the course types and functions.",
+          "es": "Guarda esto como el inicio de src/effect-order.ts; define los tipos y funciones del curso."
+        }
+      },
+      {
+        "text": "export type OptionOverState<A> = (state: number) => Option<StateBox<A>>;\nexport type StateOverOption<A> = (state: number) => StateBox<Option<A>>;\n\nexport const optionOverState = (amount: number): OptionOverState<number> =>\n  (state) =>\n    amount < 0\n      ? noneOption<StateBox<number>>()\n      : someOption({ value: amount, state: state + 1 });\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/effect-order.ts.",
+          "es": "Agrega la siguiente parte de src/effect-order.ts."
+        }
+      },
+      {
+        "text": "export const stateOverOption = (amount: number): StateOverOption<number> =>\n  (state) => ({\n    value: amount < 0 ? noneOption<number>() : someOption(amount),\n    state: state + 1,\n  });\n\nexport const sequenceOptionOverState = (\n  first: number,\n  second: number,\n): OptionOverState<number> =>\n  (state) => {\n    const firstStep = optionOverState(first)(state);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/effect-order.ts.",
+          "es": "Agrega la siguiente parte de src/effect-order.ts."
+        }
+      },
+      {
+        "text": "    if (firstStep.kind === 'none') return noneOption<StateBox<number>>();\n    const secondStep = optionOverState(second)(firstStep.value.state);\n    if (secondStep.kind === 'none') return noneOption<StateBox<number>>();\n    return someOption({\n      value: secondStep.value.value,\n      state: secondStep.value.state,\n    });\n  };\n\nexport const sequenceStateOverOption = (\n  first: number,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/effect-order.ts.",
+          "es": "Agrega la siguiente parte de src/effect-order.ts."
+        }
+      },
+      {
+        "text": "  second: number,\n): StateOverOption<number> =>\n  (state) => {\n    const firstStep = stateOverOption(first)(state);\n    const secondStep = stateOverOption(second)(firstStep.state);\n    const valid =\n      firstStep.value.kind === 'some' && secondStep.value.kind === 'some';\n    return {\n      value: valid ? secondStep.value : noneOption<number>(),\n      state: secondStep.state,\n    };\n  };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/effect-order.ts.",
+          "es": "Agrega la siguiente parte de src/effect-order.ts."
+        }
+      },
+      {
+        "text": "import {\n  noneOption,\n  optionOverState,\n  sequenceOptionOverState,\n  sequenceStateOverOption,\n  someOption,\n  stateOverOption,\n  type OptionOverState,\n  type StateOverOption,\n} from './effect-order.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst effectOptionStack: OptionOverState<number> = optionOverState(25);\nconst effectOptionResult = effectOptionStack(0);\nconst effectStateStack: StateOverOption<number> = stateOverOption(25);\nconst effectStateResult = effectStateStack(0);\nconst effectBadOption = sequenceOptionOverState(10, -1)(0);\nconst effectBadState = sequenceStateOverOption(10, -1)(0);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid compile-only checks and the first expected errors to src/type-checks.ts for src/effect-order.ts.",
+          "es": "Agrega comprobaciones válidas de solo compilación y los primeros errores esperados a src/type-checks.ts para src/effect-order.ts."
+        }
+      },
+      {
+        "text": "const effectOptionValue = someOption(25);\nconst effectNone = noneOption<number>();\n\n// @ts-expect-error an OptionOverState result needs a numeric state argument.\nconst effectMissingState = effectOptionStack();\n\n// @ts-expect-error a StateOverOption result cannot be used as an OptionOverState.\nconst effectWrongOrder: OptionOverState<number> = effectStateStack;\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only check block to src/type-checks.ts for src/effect-order.ts.",
+          "es": "Agrega el siguiente bloque de comprobación de solo compilación a src/type-checks.ts para src/effect-order.ts."
+        }
+      },
+      {
+        "text": "// @ts-expect-error an Option<number> is not a number.\nconst effectUnwrapped: number = effectNone;\n\nexport const effectOrderChecks = [\n  effectOptionStack,\n  effectOptionResult,\n  effectStateStack,\n  effectStateResult,\n  effectBadOption,\n  effectBadState,\n  effectOptionValue,\n  effectNone,\n  effectMissingState,\n  effectWrongOrder,\n  effectUnwrapped,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only check block to src/type-checks.ts for src/effect-order.ts.",
+          "es": "Agrega el siguiente bloque de comprobación de solo compilación a src/type-checks.ts para src/effect-order.ts."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  noneOption,\n  optionOverState,\n  sequenceOptionOverState,\n  sequenceStateOverOption,\n  someOption,\n  stateOverOption,\n} from '../dist/effect-order.js';\n\ntest('option over state returns none for a negative amount', () => {\n  assert.deepEqual(optionOverState(-5)(0), noneOption());\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/effect-order.test.js; the tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/effect-order.test.js; las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('option over state keeps the new state for a valid amount', () => {\n  assert.deepEqual(optionOverState(25)(0), someOption({ value: 25, state: 1 }));\n});\n\ntest('state over option keeps the state and marks the value absent', () => {\n  assert.deepEqual(stateOverOption(-5)(0), { value: noneOption(), state: 1 });\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/effect-order.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/effect-order.test.js."
+        }
+      },
+      {
+        "text": "test('state over option returns the value and state for a valid amount', () => {\n  assert.deepEqual(stateOverOption(25)(0), { value: someOption(25), state: 1 });\n});\n\ntest('option over state loses value and state after a failed step', () => {\n  assert.deepEqual(sequenceOptionOverState(10, 20)(0), someOption({ value: 20, state: 2 }));\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/effect-order.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/effect-order.test.js."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(sequenceOptionOverState(10, -1)(0), noneOption());\n});\n\ntest('state over option keeps advancing state after a failed step', () => {\n  assert.deepEqual(sequenceStateOverOption(10, -1)(0), { value: noneOption(), state: 2 });\n  assert.deepEqual(sequenceStateOverOption(10, 20)(0), { value: someOption(20), state: 2 });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/effect-order.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/effect-order.test.js."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los archivos TypeScript y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes the emitted JavaScript files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe los archivos JavaScript emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/monad-transformers.test.js test/effect-order.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier tests and six new tests. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The first five code steps make src/effect-order.ts. The import step and the next check steps extend src/type-checks.ts. The test steps make test/effect-order.test.js. The names avoid clashes with the M32.L1 file.",
+        "es": "Los primeros cinco pasos de código forman src/effect-order.ts. El paso de importación y los siguientes pasos de comprobación amplían src/type-checks.ts. Los pasos de prueba forman test/effect-order.test.js. Los nombres evitan choques con el archivo de M32.L1."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2322 twice; TS2554 once. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 dos veces; TS2554 una vez. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The tests import dist/effect-order.js. Run npx tsc after each source change, or the tests check an old build. The tests cover finite positive and negative samples.",
+        "es": "Las pruebas importan dist/effect-order.js. Ejecuta npx tsc después de cada cambio en el código, o las pruebas comprueban una compilación antigua. Las pruebas cubren muestras finitas positivas y negativas."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests in the two M32 files passed, six of them new. Without the directives, the marked lines give TS2322 twice; TS2554 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas de los dos archivos de M32 pasaron, seis de ellas nuevas. Sin las directivas, las líneas marcadas dan TS2322 dos veces; TS2554 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The amounts and counts are fictional. The emitted JavaScript contains functions and values only; the tests check the chosen stack behavior, not a general monad-transformer law.",
+        "es": "Los importes y los contadores son ficticios. El JavaScript emitido contiene solo funciones y valores; las pruebas comprueban el comportamiento de pila elegido, no una ley general de transformadores de mónadas."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M32.L2.P1",
+      "question": {
+        "en": "What does `OptionOverState<number>` mean, and what happens to the state when the amount is negative?",
+        "es": "¿Qué significa `OptionOverState<number>` y qué pasa con el estado cuando el importe es negativo?"
+      },
+      "answer": {
+        "en": "It is a function from a numeric state to an `Option<StateBox<number>>`. On a negative amount, `optionOverState` returns `none`, so there is no final state box and the state update is lost.",
+        "es": "Es una función de un estado numérico a `Option<StateBox<number>>`. Con un importe negativo, `optionOverState` devuelve `none`, así que no hay caja de estado final y la actualización del estado se pierde."
+      }
+    },
+    {
+      "id": "M32.L2.P2",
+      "question": {
+        "en": "Give the result of `sequenceStateOverOption(10, -1)(0)` and contrast it with `sequenceOptionOverState(10, -1)(0)`.",
+        "es": "Da el resultado de `sequenceStateOverOption(10, -1)(0)` y contrástalo con `sequenceOptionOverState(10, -1)(0)`."
+      },
+      "answer": {
+        "en": "`sequenceStateOverOption(10, -1)(0)` returns `{ value: none, state: 2 }`: both steps advance the state, but the final value is absent. `sequenceOptionOverState(10, -1)(0)` returns `none`: the second step fails and no final state is kept.",
+        "es": "`sequenceStateOverOption(10, -1)(0)` devuelve `{ value: none, state: 2 }`: ambos pasos avanzan el estado, pero el valor final está ausente. `sequenceOptionOverState(10, -1)(0)` devuelve `none`: el segundo paso falla y no se conserva estado final."
+      }
+    },
+    {
+      "id": "M32.L2.P3",
+      "question": {
+        "en": "Why does the order of Option and State change behavior, and how do you choose between the two stacks?",
+        "es": "¿Por qué el orden de Option y State cambia el comportamiento y cómo eliges entre las dos pilas?"
+      },
+      "answer": {
+        "en": "The order decides whether a failure removes the state or the state stays outside the optional value. Choose Option-over-State when a rejected entry must leave no state change. Choose State-over-Option when the state must record every attempt, including failures. The source notes that monad transformations are usually not commutative and that arbitrary monad stacks have no general formula.",
+        "es": "El orden decide si un fallo elimina el estado o si el estado queda fuera del valor opcional. Elige Option sobre State cuando un asiento rechazado no debe dejar cambio de estado. Elige State sobre Option cuando el estado debe registrar cada intento, incluidos los fallos. La fuente señala que las transformaciones de mónadas normalmente no son conmutativas y que las pilas arbitrarias de mónadas no tienen fórmula general."
+      }
+    }
+  ]
+}

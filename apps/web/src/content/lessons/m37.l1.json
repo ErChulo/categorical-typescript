@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 5,
+  "id": "M37.L1",
+  "moduleId": "M37",
+  "title": {
+    "en": "Requirement traceability",
+    "es": "Trazabilidad de requisitos"
+  },
+  "concepts": [
+    "C-TRACEABILITY"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension requirement whose links go stale after code changes"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M36; prerequisites.lessons: M36.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define traceability, Requirement, TraceLink, TraceResult, TraceReport and LinkStatus"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain the ids, artifact keys, map/filter/every and status literals"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain interfaces and functions; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 twice and TS2741 once; practice P2 asks for a stale link"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states what the compiler checks, runtime limits, supplied-set limits and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M37.L1.P1 to M37.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects M36; sections.3 adds M37.L2"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (three records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M36"
+    ],
+    "lessons": [
+      "M36.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-TRACEABILITY-M37",
+        "locator": "Requirements traceability",
+        "supportedClaim": "Requirements traceability describes and follows a requirement forwards and backwards through its life, connecting requirements to development artifacts."
+      },
+      {
+        "sourceId": "SRC-WIKI-TRACEABILITY-POST-M37",
+        "locator": "Tracing towards and beyond the requirements",
+        "supportedClaim": "Traceability extends beyond requirement text to models, analysis results, test cases, test procedures, test results and documentation."
+      },
+      {
+        "sourceId": "SRC-TS-LITERAL-TYPES",
+        "locator": "Literal Types",
+        "supportedClaim": "A literal union such as linked, stale or missing restricts a status field to a finite set of string values."
+      }
+    ],
+    "adaptationDescription": "The requirements traceability definition and the list of traced artifacts are adapted from the Wikipedia page Requirements traceability, sections Requirements traceability and Tracing towards and beyond the requirements. The literal status union is adapted from the TypeScript Everyday Types page. Requirement ids, artifact ids, names, links, checkTraceability and the six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Record trace links from fictional pension requirement ids to types, functions and tests.",
+      "es": "Registrar enlaces de trazabilidad desde identificadores de requisitos ficticios de pensión hasta tipos, funciones y pruebas."
+    },
+    {
+      "en": "Classify each requirement as linked, stale or missing with a typed report.",
+      "es": "Clasificar cada requisito como enlazado, obsoleto o faltante con un informe tipado."
+    },
+    {
+      "en": "Explain what a trace report proves and what stale links and external data still require.",
+      "es": "Explicar qué demuestra un informe de trazabilidad y qué siguen requiriendo los enlaces obsoletos y los datos externos."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Following a requirement to its evidence",
+        "es": "Seguir un requisito hasta su evidencia"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension rule says that vesting input must exist and that vesting units must be tested. Months later, a developer changes a function name and a test moves to a new file. A spreadsheet row still points to the old name. The requirement is not covered by working evidence, even if some code exists. This lesson records requirement ids, artifact ids and link status in code, continuing the invariants and state models from lesson 36.",
+          "es": "Una regla ficticia de pensiones dice que debe existir la entrada de consolidación y que las unidades de consolidación deben probarse. Meses después, un desarrollador cambia el nombre de una función y una prueba se mueve a otro archivo. Una fila de hoja de cálculo todavía apunta al nombre anterior. El requisito no está cubierto por evidencia vigente, aunque exista algo de código. Esta lección registra identificadores de requisito, identificadores de artefactos y estado del enlace en código, a partir de los invariantes y modelos de estado de la lección 36."
+        },
+        {
+          "en": "Requirements traceability is the ability to describe and follow a requirement through its life, forwards and backwards, from origin through specification, implementation, verification and use. It records relationships between development artifacts. Beyond the requirement text, it connects analysis results, models, test cases, test procedures, test results and documentation. The traceability matrix is one common representation of those links.",
+          "es": "La trazabilidad de requisitos es la capacidad de describir y seguir un requisito durante su vida, hacia adelante y hacia atrás, desde su origen pasando por la especificación, la implementación, la verificación y el uso. Registra relaciones entre artefactos de desarrollo. Más allá del texto del requisito, conecta resultados de análisis, modelos, casos de prueba, procedimientos de prueba, resultados de prueba y documentación. La matriz de trazabilidad es una representación común de esos enlaces."
+        },
+        {
+          "en": "The lesson defines several small types: `RequirementId` names a requirement, `ArtifactKind` says whether an artifact is a `type`, a `function` or a `test`, and `TraceLink` joins a requirement id to one artifact id. A `TraceResult` holds one requirement id, a `LinkStatus` and the artifact keys found for it. A `TraceReport` holds every result and two convenience lists: `stale` and `missing`.",
+          "es": "La lección define varios tipos pequeños: `RequirementId` nombra un requisito, `ArtifactKind` dice si un artefacto es un `type`, una `function` o un `test`, y `TraceLink` une un identificador de requisito con un identificador de artefacto. Un `TraceResult` contiene un identificador de requisito, un `LinkStatus` y las claves de artefacto encontradas. Un `TraceReport` contiene todos los resultados y dos listas de conveniencia: `stale` y `missing`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Linked, stale and missing",
+        "es": "Enlazado, obsoleto y faltante"
+      },
+      "paragraphs": [
+        {
+          "en": "`checkTraceability(requirements, links, knownArtifacts)` takes the requirements, the links and the set of artifact keys that currently exist. The key format is `kind:id`, such as `type:VestingInput`, `function:vestingUnits` or `test:vesting boundary`. For each requirement, the function collects its matching links. If there are none, the status is `missing` and `artifactIds` is empty.",
+          "es": "`checkTraceability(requirements, links, knownArtifacts)` recibe los requisitos, los enlaces y el conjunto de claves de artefacto que existen actualmente. El formato de la clave es `kind:id`, como `type:VestingInput`, `function:vestingUnits` o `test:vesting boundary`. Para cada requisito, la función recopila sus enlaces coincidentes. Si no hay ninguno, el estado es `missing` y `artifactIds` está vacío."
+        },
+        {
+          "en": "If at least one link exists, the function builds the artifact keys and checks every key against `knownArtifacts`. All known means `linked`. Any unknown key means `stale`, and the requirement stays stale even when its other links are valid. A stale link is not ignored or deleted: the report names the requirement so a person can update the link or the artifact. The two summary lists come from the same result rows, so they cannot disagree with the status field.",
+          "es": "Si existe al menos un enlace, la función construye las claves de artefacto y comprueba cada clave contra `knownArtifacts`. Todas conocidas significa `linked`. Cualquier clave desconocida significa `stale`, y el requisito sigue obsoleto aunque sus otros enlaces sean válidos. Un enlace obsoleto no se ignora ni se borra: el informe nombra el requisito para que una persona actualice el enlace o el artefacto. Las dos listas de resumen salen de las mismas filas de resultado, así que no pueden contradecir el campo de estado."
+        },
+        {
+          "en": "The status is a literal union: `'linked' | 'stale' | 'missing'`. TypeScript accepts only those three strings. The function maps each requirement to a `TraceResult` using `map`, and the report filters the results to build `stale` and `missing`. The fictional ids use the prefix `REQ-PEN-`; the examples use `REQ-PEN-001` and `REQ-PEN-002`.",
+          "es": "El estado es una unión literal: `'linked' | 'stale' | 'missing'`. TypeScript acepta solo esos tres textos. La función transforma cada requisito en un `TraceResult` usando `map`, y el informe filtra los resultados para construir `stale` y `missing`. Los identificadores ficticios usan el prefijo `REQ-PEN-`; los ejemplos usan `REQ-PEN-001` y `REQ-PEN-002`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Building the trace report",
+        "es": "Construir el informe de trazabilidad"
+      },
+      "paragraphs": [
+        {
+          "en": "`checkTraceability` uses `requirements.map` to create one `TraceResult` per requirement. `links.filter` finds links with the same `requirementId`. `matching.map` builds `kind:id` keys. `artifactIds.every((id) => knownArtifacts.has(id))` is true only when every linked artifact exists. The return expression sets `status: current ? 'linked' : 'stale'`. A requirement with no links returns early with `status: 'missing'`.",
+          "es": "`checkTraceability` usa `requirements.map` para crear un `TraceResult` por requisito. `links.filter` encuentra los enlaces con el mismo `requirementId`. `matching.map` construye claves `kind:id`. `artifactIds.every((id) => knownArtifacts.has(id))` es verdadero solo cuando todos los artefactos enlazados existen. La expresión de retorno fija `status: current ? 'linked' : 'stale'`. Un requisito sin enlaces retorna antes con `status: 'missing'`."
+        },
+        {
+          "en": "The report then builds `stale` and `missing` by filtering `results`. Because `stale` and `missing` are derived from `results`, every id in either list also has a matching row with that status. The known set is passed `ReadonlySet<string>`, so the function only reads it. The links and requirements are `readonly` arrays, so the function does not modify its inputs.",
+          "es": "El informe construye después `stale` y `missing` filtrando `results`. Como `stale` y `missing` se derivan de `results`, cada identificador de cualquiera de las listas también tiene una fila coincidente con ese estado. El conjunto conocido se pasa como `ReadonlySet<string>`, así que la función solo lo lee. Los enlaces y requisitos son arreglos `readonly`, así que la función no modifica sus entradas."
+        },
+        {
+          "en": "Valid samples: a requirement with known type and function keys is linked; a requirement with a known test key is linked; a requirement with no links is missing. Counterexamples: a link to `test:old test` makes the requirement stale; a mix of one known and one unknown link still makes the whole requirement stale. The tests also cover a mixed report and an empty requirement list. Sample inputs are synthetic and do not describe real pension records.",
+          "es": "Muestras válidas: un requisito con claves conocidas de tipo y función queda enlazado; un requisito con una clave conocida de prueba queda enlazado; un requisito sin enlaces queda faltante. Contraejemplos: un enlace a `test:old test` hace que el requisito quede obsoleto; una mezcla de un enlace conocido y otro desconocido sigue haciendo obsoleto todo el requisito. Las pruebas también cubren un informe mixto y una lista vacía de requisitos. Las entradas de muestra son sintéticas y no describen registros reales de pensión."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks key facts on samples: valid requirement, link and known-set values type-check, `checkTraceability` returns a `TraceReport`, and three invalid lines fail as expected. The bad artifact kind `'screen'` gives TS2322; the bad status `'done'` gives TS2322; a `TraceResult` without `requirementId` gives TS2741. Each expected failure has a `// @ts-expect-error` directive, so `tsc --noEmit` fails if the error disappears.",
+          "es": "El bloque de solo compilación comprueba hechos clave sobre muestras: los valores válidos de requisito, enlace y conjunto conocido pasan el tipo, `checkTraceability` devuelve un `TraceReport` y tres líneas inválidas fallan como se espera. El tipo de artefacto incorrecto `'screen'` da TS2322; el estado incorrecto `'done'` da TS2322; un `TraceResult` sin `requirementId` da TS2741. Cada fallo esperado tiene una directiva `// @ts-expect-error`, así que `tsc --noEmit` falla si el error desaparece."
+        },
+        {
+          "en": "The compiler checks declared types, not runtime data. The emitted JavaScript contains plain objects and arrays, not the link model. A value read from JSON or a spreadsheet has no guaranteed shape. The function checks membership in the `knownArtifacts` set that the caller supplies; it does not inspect files, call a test runner or prove that an artifact id really names the claimed type, function or test. The tests check samples, not every input.",
+          "es": "El compilador comprueba tipos declarados, no datos en tiempo de ejecución. El JavaScript emitido contiene objetos y arreglos simples, no el modelo de enlaces. Un valor leído de JSON o de una hoja de cálculo no tiene forma garantizada. La función comprueba la pertenencia al conjunto `knownArtifacts` que suministra quien llama; no inspecciona archivos, no ejecuta un corredor de pruebas ni demuestra que un identificador de artefacto nombre realmente el tipo, la función o la prueba indicados. Las pruebas comprueban muestras, no cada entrada."
+        },
+        {
+          "en": "The browser page has no TypeScript compiler (OI-035), so the recorded run uses Node with TypeScript 7.0.2 and Node.js 24.22.1. The requirement ids, artifact ids, names and links are fictional and synthetic. Lesson 37.2 turns a formal rule into a typed function and linked test cases, and adds coverage for missing rules. A green trace check shows that links resolve in the supplied set, not that the requirement is useful or correct.",
+          "es": "La página del navegador no tiene compilador de TypeScript (OI-035), así que la ejecución registrada usa Node con TypeScript 7.0.2 y Node.js 24.22.1. Los identificadores de requisito, artefactos, nombres y enlaces son ficticios y sintéticos. La lección 37.2 convierte una regla formal en una función tipada y casos de prueba enlazados, y añade cobertura para reglas faltantes. Una comprobación de trazabilidad aprobada muestra que los enlaces resuelven en el conjunto suministrado, no que el requisito sea útil o correcto."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/traceability.ts, add an import and compile-only checks to src/type-checks.ts, and add test/traceability.test.js. Check the types, compile, then run six tests. The requirement and artifact ids are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/traceability.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/traceability.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los identificadores de requisito y artefactos son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export type RequirementId = string;\nexport type ArtifactKind = 'type' | 'function' | 'test';\nexport type LinkStatus = 'linked' | 'stale' | 'missing';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/traceability.ts. The literal unions name artifact kinds and link statuses.",
+          "es": "Guarda esto como el inicio de src/traceability.ts. Las uniones literales nombran tipos de artefacto y estados de enlace."
+        }
+      },
+      {
+        "text": "\nexport interface Requirement { readonly id: RequirementId; readonly statement: string; }\nexport interface TraceLink { readonly requirementId: RequirementId; readonly artifactKind: ArtifactKind; readonly artifactId: string; }\nexport interface TraceResult { readonly requirementId: RequirementId; readonly status: LinkStatus; readonly artifactIds: readonly string[]; }\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the requirement, link, result and report interfaces.",
+          "es": "Agrega las interfaces de requisito, enlace, resultado e informe."
+        }
+      },
+      {
+        "text": "export interface TraceReport { readonly results: readonly TraceResult[]; readonly stale: readonly RequirementId[]; readonly missing: readonly RequirementId[]; }\n\nexport const checkTraceability = (\n  requirements: readonly Requirement[],\n  links: readonly TraceLink[],\n  knownArtifacts: ReadonlySet<string>,\n): TraceReport => {\n  const results = requirements.map((requirement): TraceResult => {\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the TraceReport interface and the start of checkTraceability.",
+          "es": "Agrega la interfaz TraceReport y el inicio de checkTraceability."
+        }
+      },
+      {
+        "text": "    const matching = links.filter((link) => link.requirementId === requirement.id);\n    if (matching.length === 0) {\n      return { requirementId: requirement.id, status: 'missing', artifactIds: [] };\n    }\n    const artifactIds = matching.map((link) => `${link.artifactKind}:${link.artifactId}`);\n    const current = artifactIds.every((id) => knownArtifacts.has(id));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append link filtering, the missing case, artifact keys, the known-set check and the status rule.",
+          "es": "Agrega el filtrado de enlaces, el caso faltante, las claves de artefacto, la comprobación del conjunto conocido y la regla de estado."
+        }
+      },
+      {
+        "text": "    return { requirementId: requirement.id, status: current ? 'linked' : 'stale', artifactIds };\n  });\n  return {\n    results,\n    stale: results.filter((item) => item.status === 'stale').map((item) => item.requirementId),\n    missing: results.filter((item) => item.status === 'missing').map((item) => item.requirementId),\n  };\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the current result return and the summary lists in the returned report.",
+          "es": "Agrega el retorno del resultado actual y las listas de resumen del informe devuelto."
+        }
+      },
+      {
+        "text": "import {\n  checkTraceability,\n  type Requirement,\n  type TraceLink,\n  type TraceReport,\n  type TraceResult,\n} from './traceability.js';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst traceRequirements: readonly Requirement[] = [{ id: 'REQ-PEN-001', statement: 'Vesting input exists' }];\nconst traceLinks: readonly TraceLink[] = [{ requirementId: 'REQ-PEN-001', artifactKind: 'type', artifactId: 'VestingInput' }];\nconst traceKnown = new Set(['type:VestingInput']);\nconst traceReport: TraceReport = checkTraceability(traceRequirements, traceLinks, traceKnown);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid requirements, links and a known set, then call checkTraceability.",
+          "es": "Agrega requisitos, enlaces y un conjunto conocido válidos, y llama a checkTraceability."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error artifactKind must be type, function or test.\nconst traceBadKind: TraceLink = { requirementId: 'REQ-PEN-001', artifactKind: 'screen', artifactId: 'VestingPage' };\n// @ts-expect-error status is a literal union and a typo is rejected.\nconst traceBadStatus: TraceResult = { requirementId: 'REQ-PEN-001', status: 'done', artifactIds: [] };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a bad artifact kind and a bad link status.",
+          "es": "Agrega dos errores esperados: un tipo de artefacto incorrecto y un estado de enlace incorrecto."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error requirementId is required in TraceResult.\nconst traceMissingId: TraceResult = { status: 'linked', artifactIds: [] };\nexport const traceabilityChecks = [traceRequirements, traceLinks, traceKnown, traceReport, traceBadKind, traceBadStatus, traceMissingId];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the expected error for a missing requirementId and the export of all check values.",
+          "es": "Agrega el error esperado por un requirementId faltante y la exportación de todos los valores de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { checkTraceability } from '../dist/traceability.js';\n\nconst reqs = [\n  { id: 'REQ-PEN-001', statement: 'Vesting input exists' },\n  { id: 'REQ-PEN-002', statement: 'Vesting units are tested' },\n];\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/traceability.test.js. It starts the synthetic requirements.",
+          "es": "Guarda esto como el inicio de test/traceability.test.js. Empieza los requisitos sintéticos."
+        }
+      },
+      {
+        "text": "const known = new Set(['type:VestingInput', 'function:vestingUnits', 'test:vesting boundary']);\n\ntest('a requirement with only known artifacts is linked', () => {\n  const report = checkTraceability(reqs.slice(0, 1), [\n    { requirementId: 'REQ-PEN-001', artifactKind: 'type', artifactId: 'VestingInput' },\n    { requirementId: 'REQ-PEN-001', artifactKind: 'function', artifactId: 'vestingUnits' },\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the known artifact set and the start of the linked-requirement test.",
+          "es": "Agrega el conjunto de artefactos conocidos y el inicio de la prueba de requisito enlazado."
+        }
+      },
+      {
+        "text": "  ], known);\n  assert.equal(report.results[0].status, 'linked');\n  assert.deepEqual(report.results[0].artifactIds, ['type:VestingInput', 'function:vestingUnits']);\n});\n\ntest('a requirement with no links is missing', () => {\n  const report = checkTraceability(reqs.slice(1), [], known);\n  assert.equal(report.results[0].status, 'missing');\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the linked-requirement assertions and the missing-requirement test.",
+          "es": "Agrega las aserciones del requisito enlazado y la prueba de requisito faltante."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(report.missing, ['REQ-PEN-002']);\n});\n\ntest('a link to an unknown artifact is stale', () => {\n  const report = checkTraceability(reqs.slice(1), [\n    { requirementId: 'REQ-PEN-002', artifactKind: 'test', artifactId: 'old test' },\n  ], known);\n  assert.equal(report.results[0].status, 'stale');\n  assert.deepEqual(report.stale, ['REQ-PEN-002']);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the missing assertions and the stale-link test.",
+          "es": "Agrega las aserciones de faltante y la prueba de enlace obsoleto."
+        }
+      },
+      {
+        "text": "});\n\ntest('one stale link marks the whole requirement stale', () => {\n  const report = checkTraceability(reqs.slice(0, 1), [\n    { requirementId: 'REQ-PEN-001', artifactKind: 'type', artifactId: 'VestingInput' },\n    { requirementId: 'REQ-PEN-001', artifactKind: 'test', artifactId: 'missing test' },\n  ], known);\n  assert.equal(report.results[0].status, 'stale');\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the stale assertions and the whole-requirement stale test.",
+          "es": "Agrega las aserciones de obsoleto y la prueba de requisito completo obsoleto."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(report.stale, ['REQ-PEN-001']);\n  assert.deepEqual(report.missing, []);\n});\n\ntest('a mixed report classifies every requirement', () => {\n  const report = checkTraceability(reqs, [\n    { requirementId: 'REQ-PEN-001', artifactKind: 'type', artifactId: 'VestingInput' },\n    { requirementId: 'REQ-PEN-002', artifactKind: 'test', artifactId: 'vesting boundary' },\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the stale-test assertions and the mixed-report test.",
+          "es": "Agrega las aserciones de la prueba de obsoleto y la prueba de informe mixto."
+        }
+      },
+      {
+        "text": "  ], known);\n  assert.deepEqual(report.results.map((item) => item.status), ['linked', 'linked']);\n  assert.deepEqual(report.stale, []);\n  assert.deepEqual(report.missing, []);\n});\n\ntest('an empty requirement list produces an empty report', () => {\n  const report = checkTraceability([], [], known);\n  assert.deepEqual(report, { results: [], stale: [], missing: [] });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the mixed-report assertions and the empty-list test. It ends the file.",
+          "es": "Agrega las aserciones del informe mixto y la prueba de lista vacía. Termina el archivo."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the TypeScript files and writes nothing. The three // @ts-expect-error lines are expected errors; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los archivos de TypeScript y no escribe nada. Las tres líneas // @ts-expect-error son errores esperados; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/traceability.js. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/traceability.js. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/traceability.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The five code steps at the start make src/traceability.ts. The import step and the three check steps extend src/type-checks.ts. The import step and the seven test steps make test/traceability.test.js; several tests span two steps.",
+        "es": "Los cinco pasos de código del inicio forman src/traceability.ts. El paso de importación y los tres pasos de comprobación amplían src/type-checks.ts. El paso de importación y los siete pasos de prueba forman test/traceability.test.js; varias pruebas ocupan dos pasos."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2322 for the bad artifact kind, TS2322 for the bad link status, and TS2741 for the missing requirementId.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 para el tipo de artefacto incorrecto, TS2322 para el estado de enlace incorrecto y TS2741 para el requirementId faltante."
+      },
+      {
+        "en": "The tests import dist/traceability.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every possible requirement set.",
+        "es": "Las pruebas importan dist/traceability.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada conjunto posible de requisitos."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the three marked lines give TS2322 twice and TS2741 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las tres líneas marcadas dan TS2322 dos veces y TS2741 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The requirement ids, artifact ids, names and links are fictional. The emitted JavaScript contains plain values; the trace report checks membership in a supplied set, not real files or business correctness.",
+        "es": "Los identificadores de requisito, artefactos, nombres y enlaces son ficticios. El JavaScript emitido contiene valores simples; el informe de trazabilidad comprueba la pertenencia a un conjunto suministrado, no archivos reales ni corrección de negocio."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M37.L1.P1",
+      "question": {
+        "en": "What three statuses can a requirement receive in the trace report, and what condition produces each one?",
+        "es": "¿Qué tres estados puede recibir un requisito en el informe de trazabilidad y qué condición produce cada uno?"
+      },
+      "answer": {
+        "en": "`missing` means the requirement has no trace links. `linked` means it has at least one link and every linked artifact key exists in knownArtifacts. `stale` means it has at least one link and at least one linked artifact key is absent from knownArtifacts.",
+        "es": "`missing` significa que el requisito no tiene enlaces de trazabilidad. `linked` significa que tiene al menos un enlace y todas las claves de artefacto enlazadas existen en knownArtifacts. `stale` significa que tiene al menos un enlace y al menos una clave de artefacto enlazada falta en knownArtifacts."
+      }
+    },
+    {
+      "id": "M37.L1.P2",
+      "question": {
+        "en": "Give one requirement and links that make it stale, and explain why the requirement is not marked linked or missing.",
+        "es": "Da un requisito y enlaces que lo hagan obsoleto, y explica por qué el requisito no se marca como enlazado ni faltante."
+      },
+      "answer": {
+        "en": "Requirement `REQ-PEN-001` with links `type:VestingInput` and `test:missing test`, while knownArtifacts contains `type:VestingInput` but not `test:missing test`. It is not missing because it has links. It is stale because one linked artifact is unknown; every link must resolve before the requirement is linked. The old link is reported, not silently dropped.",
+        "es": "El requisito `REQ-PEN-001` con enlaces `type:VestingInput` y `test:missing test`, mientras knownArtifacts contiene `type:VestingInput` pero no `test:missing test`. No está faltante porque tiene enlaces. Está obsoleto porque un artefacto enlazado es desconocido; cada enlace debe resolver antes de que el requisito esté enlazado. El enlace antiguo se informa, no se descarta en silencio."
+      }
+    },
+    {
+      "id": "M37.L1.P3",
+      "question": {
+        "en": "What does a trace report with no stale or missing ids prove, and what does it not prove about the requirement?",
+        "es": "¿Qué demuestra un informe de trazabilidad sin identificadores obsoletos ni faltantes y qué no demuestra sobre el requisito?"
+      },
+      "answer": {
+        "en": "It proves that every traced requirement in the supplied list has at least one link and that every linked key exists in the supplied knownArtifacts set. It does not prove that knownArtifacts is complete or accurate, that a linked test passes or covers the rule, that the requirement is correct, or that external data matches the types. Those checks need separate test runs, review and business validation.",
+        "es": "Demuestra que cada requisito trazado en la lista suministrada tiene al menos un enlace y que cada clave enlazada existe en el conjunto conocido suministrado. No demuestra que knownArtifacts sea completo o exacto, que una prueba enlazada apruebe o cubra la regla, que el requisito sea correcto o que los datos externos coincidan con los tipos. Esas comprobaciones necesitan ejecuciones de prueba, revisión y validación de negocio separadas."
+      }
+    }
+  ]
+}

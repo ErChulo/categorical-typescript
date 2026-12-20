@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 5,
+  "id": "M18.L1",
+  "moduleId": "M18",
+  "title": {
+    "en": "Variance and function assignability",
+    "es": "Varianza y asignabilidad de funciones"
+  },
+  "concepts": [
+    "C-VARIANCE"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional pension summary and audited records whose readers, consumers and boxes have different variance"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M17; prerequisites.lessons: M17.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and 1 define subtype, covariance, contravariance, bivariance and invariance; sections.2 and 3 apply and limit them"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to 2 explain type arguments, readonly members, reader and consumer types, strictFunctionTypes and invariant boxes"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.0 to 2 explain the syntax; example.steps explain the imports, type aliases and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 three times; practice M18.L1.P2 and P3 ask for a counterexample and assignments"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that assignability is erased, strict mode limits checks, tests use samples and business rules are not checked"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M18.L1.P1 to M18.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lessons 15.1 and 17; sections.1 and 3 connect lesson 18.2; sections.3 adds M19"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (two records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M17"
+    ],
+    "lessons": [
+      "M17.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "generics",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-VARIANCE-M18",
+        "locator": "Formal definition",
+        "supportedClaim": "Variance describes how a type constructor preserves or reverses type order: covariant preserves it, contravariant reverses it, bivariant does both, and invariant does neither."
+      },
+      {
+        "sourceId": "SRC-TS-BIVARIANCE-M18",
+        "locator": "Function Parameter Bivariance",
+        "supportedClaim": "TypeScript compares function parameters bivariantly: assignment succeeds if either parameter is assignable to the other, which the handbook calls unsound but useful, and strictFunctionTypes can raise errors."
+      }
+    ],
+    "adaptationDescription": "The variance definitions are adapted from the Formal definition section of the Wikipedia Type variance page. The function parameter bivariance rule and the strictFunctionTypes note are adapted from the Function Parameter Bivariance section of the TypeScript Type Compatibility page. ContributionSummary, AuditedContribution, the reader, consumer and box types, the functions and the six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Classify a type constructor as covariant, contravariant, bivariant or invariant from its use of a type parameter.",
+      "es": "Clasificar un constructor de tipos como covariante, contravariante, bivariante o invariante según el uso de su parámetro de tipo."
+    },
+    {
+      "en": "Use TypeScript assignability checks to show safe reader and consumer substitutions in a fictional pension record.",
+      "es": "Usar comprobaciones de asignabilidad de TypeScript para mostrar sustituciones seguras de lectores y consumidores en un registro ficticio de pensión."
+    },
+    {
+      "en": "State which variance assignments fail under strict and why a compile result is not a runtime guarantee.",
+      "es": "Enunciar qué asignaciones de varianza fallan con strict y por qué un resultado de compilación no es una garantía en tiempo de ejecución."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Which substitution is safe?",
+        "es": "¿Qué sustitución es segura?"
+      },
+      "paragraphs": [
+        {
+          "en": "Two teams review fictional pension records. `ContributionSummary` holds a `memberId`. `AuditedContribution` extends it with an `auditedAmount`. Every audited contribution is also a summary, so `AuditedContribution` is a subtype of `ContributionSummary`. A report reads summaries, and another step consumes audited records. If one function or box replaces another, the replacement must keep the promise of the declared type. This lesson continues structural assignability from lesson 15.1 and generic type parameters from lesson 17.",
+          "es": "Dos equipos revisan registros ficticios de pensión. `ContributionSummary` contiene un `memberId`. `AuditedContribution` lo extiende con un `auditedAmount`. Toda contribución auditada también es un resumen, así que `AuditedContribution` es un subtipo de `ContributionSummary`. Un informe lee resúmenes y otro paso consume registros auditados. Si una función o una caja sustituye a otra, la sustitución debe mantener la promesa del tipo declarado. Esta lección continúa la asignabilidad estructural de la lección 15.1 y los parámetros de tipo genéricos de la lección 17."
+        },
+        {
+          "en": "Write `A ≤ B` when every value of `A` is also a value of `B`. For a type constructor `I<T>`, variance describes how `I` treats this order. `I` is covariant when `A ≤ B` implies `I<A> ≤ I<B>`. It is contravariant when `A ≤ B` implies `I<B> ≤ I<A>`. It is bivariant when both directions hold, and invariant when neither direction holds. The symbol `≤` here means subtyping or assignability, not numeric order. In the lab, `AuditedContribution ≤ ContributionSummary`.",
+          "es": "Escribe `A ≤ B` cuando todo valor de `A` también es un valor de `B`. Para un constructor de tipos `I<T>`, la varianza describe cómo trata `I` ese orden. `I` es covariante cuando `A ≤ B` implica `I<A> ≤ I<B>`. Es contravariante cuando `A ≤ B` implica `I<B> ≤ I<A>`. Es bivariante cuando se cumplen ambas direcciones, e invariante cuando no se cumple ninguna. El símbolo `≤` significa aquí subtipado o asignabilidad, no orden numérico. En el laboratorio, `AuditedContribution ≤ ContributionSummary`."
+        },
+        {
+          "en": "A `ReadBox<T>` holds a `readonly value: T`, so it only produces a `T`; it is covariant. An `InvariantBox<T>` both returns a `T` through `get` and accepts a `T` through `set`; it is invariant, because moving it in either direction breaks one operation. A function type `(A) => B` is contravariant in `A` and covariant in `B`. A consumer that accepts every `ContributionSummary` can safely accept an `AuditedContribution`, because the audited value has every summary field. We read variance from where `T` appears in a declaration; the type parameter name alone does not state a rule.",
+          "es": "Una `ReadBox<T>` contiene un `readonly value: T`, así que solo produce un `T`; es covariante. Una `InvariantBox<T>` devuelve un `T` mediante `get` y acepta un `T` mediante `set`; es invariante, porque moverla en cualquier dirección rompe una operación. Un tipo de función `(A) => B` es contravariante en `A` y covariante en `B`. Un consumidor que acepta todo `ContributionSummary` puede aceptar con seguridad un `AuditedContribution`, porque el valor auditado tiene todos los campos del resumen. Leemos la varianza según dónde aparece `T` en una declaración; el nombre del parámetro de tipo por sí solo no enuncia una regla."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Reading positions in TypeScript",
+        "es": "Leer las posiciones en TypeScript"
+      },
+      "paragraphs": [
+        {
+          "en": "The reader types show covariance in the return position. `AuditedReader` is `() => AuditedContribution`, and `SummaryReader` is `() => ContributionSummary`. The assignment `const summaryReader: SummaryReader = auditReader` compiles, because the returned audited record has every summary field. The reverse assignment, `const bad: AuditedReader = summaryReader`, fails with TS2322: a summary reader does not promise `auditedAmount`.",
+          "es": "Los tipos de lector muestran covarianza en la posición de retorno. `AuditedReader` es `() => AuditedContribution` y `SummaryReader` es `() => ContributionSummary`. La asignación `const summaryReader: SummaryReader = auditReader` compila, porque el registro auditado devuelto tiene todos los campos del resumen. La asignación inversa, `const bad: AuditedReader = summaryReader`, falla con TS2322: un lector de resumen no promete `auditedAmount`."
+        },
+        {
+          "en": "The consumer types show contravariance in the parameter position. `SummaryConsumer` accepts a `ContributionSummary`; `AuditedConsumer` accepts an `AuditedContribution`. The assignment `const auditedConsumer: AuditedConsumer = summaryConsumer` compiles, because a function that accepts every summary also accepts an audited contribution. The reverse assignment fails with TS2322 under `strict`. The handbook section Function Parameter Bivariance says parameter assignment succeeds if either parameter is assignable to the other, calls this unsound, and notes that `strictFunctionTypes` lets TypeScript raise errors. The `strict` option in this lab enables that check.",
+          "es": "Los tipos de consumidor muestran contravarianza en la posición del parámetro. `SummaryConsumer` acepta un `ContributionSummary`; `AuditedConsumer` acepta un `AuditedContribution`. La asignación `const auditedConsumer: AuditedConsumer = summaryConsumer` compila, porque una función que acepta todo resumen también acepta una contribución auditada. La asignación inversa falla con TS2322 con `strict`. La sección Function Parameter Bivariance del manual dice que la asignación de parámetros se acepta si cualquiera de los dos parámetros es asignable al otro, la llama insegura y señala que `strictFunctionTypes` permite que TypeScript informe errores. La opción `strict` de este laboratorio activa esa comprobación."
+        },
+        {
+          "en": "The box types show how member positions combine. `ReadBox<AuditedContribution>` assigns to `ReadBox<ContributionSummary>`, because the only member is a readonly output. In this lab, `MutableBox<AuditedContribution>` also assigns to `MutableBox<ContributionSummary>`; TypeScript checks the property covariantly, and lesson 18.2 shows how a write through that alias breaks the promise. `InvariantBox<AuditedContribution>` does not assign to `InvariantBox<ContributionSummary>`: the `set` parameter points the other way, so the compiler reports TS2322. The syntax uses a type parameter `<T>`, a type argument `ReadBox<AuditedContribution>`, a `readonly` member and a function type `(value: T) => R`.",
+          "es": "Los tipos de caja muestran cómo se combinan las posiciones de los miembros. `ReadBox<AuditedContribution>` se asigna a `ReadBox<ContributionSummary>`, porque el único miembro es una salida de solo lectura. En este laboratorio, `MutableBox<AuditedContribution>` también se asigna a `MutableBox<ContributionSummary>`; TypeScript comprueba la propiedad de forma covariante, y la lección 18.2 muestra cómo una escritura a través de ese alias rompe la promesa. `InvariantBox<AuditedContribution>` no se asigna a `InvariantBox<ContributionSummary>`: el parámetro de `set` apunta en la otra dirección, así que el compilador informa TS2322. La sintaxis usa un parámetro de tipo `<T>`, un argumento de tipo `ReadBox<AuditedContribution>`, un miembro `readonly` y un tipo de función `(value: T) => R`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The compile-only block",
+        "es": "El bloque de solo compilación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks six facts. A summary reader accepts the audited reader; an audited consumer accepts the summary consumer; a read box and a mutable box accept the audited box; and an invariant value keeps its audited type. Three lines fail with TS2322: a summary reader used as an audited reader, a detailed consumer used as a summary consumer, and an invariant box used as a summary box. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if one of those errors disappears.",
+          "es": "El bloque de solo compilación comprueba seis hechos. Un lector de resumen acepta el lector auditado; un consumidor auditado acepta el consumidor de resumen; una caja de lectura y una caja mutable aceptan la caja auditada; y un valor invariante conserva su tipo auditado. Tres líneas fallan con TS2322: un lector de resumen usado como lector auditado, un consumidor detallado usado como consumidor de resumen y una caja invariante usada como caja de resumen. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si uno de esos errores desaparece."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks declared types, not runtime data. Assignability is erased: the emitted JavaScript contains values and functions, not variance annotations. A type assertion `as` can bypass a check, and `strict` changes which assignments compile. The six tests run emitted JavaScript on samples; they check returned fields, shared references and the invariant box, not every possible input. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. Lesson 18.2 studies soundness limits; lesson 19 studies `keyof`, `typeof` and indexed access types.",
+          "es": "El compilador comprueba tipos declarados, no datos en tiempo de ejecución. La asignabilidad se borra: el JavaScript emitido contiene valores y funciones, no anotaciones de varianza. Una aserción de tipo `as` puede saltar una comprobación, y `strict` cambia qué asignaciones compilan. Las seis pruebas ejecutan JavaScript emitido con muestras; comprueban campos devueltos, referencias compartidas y la caja invariante, no todas las entradas posibles. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 18.2 estudia los límites de solidez; la lección 19 estudia `keyof`, `typeof` y los tipos de acceso indexado."
+        },
+        {
+          "en": "The contribution records, member ids and amounts are fictional and synthetic. The variance rules are properties of the type checker; they do not check whether an amount is positive or whether a record is authorized. A successful compile does not prove that the program is sound or that the business rule is correct.",
+          "es": "Los registros de contribución, identificadores de afiliado e importes son ficticios y sintéticos. Las reglas de varianza son propiedades del comprobador de tipos; no comprueban si un importe es positivo ni si un registro está autorizado. Una compilación correcta no demuestra que el programa sea sólido ni que la regla de negocio sea correcta."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 17.2. Add src/variance.ts, add imports and compile-only checks to src/type-checks.ts, and add test/variance.test.js. Check the types, compile, then run six tests. The contribution records are fictional.",
+      "es": "Abre pension-lab de la lección 17.2. Agrega src/variance.ts, añade importaciones y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/variance.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los registros de contribución son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 17.2.",
+          "es": "Entra en el proyecto de la lección 17.2."
+        }
+      },
+      {
+        "text": "export interface ContributionSummary {\n  readonly memberId: string;\n}\n\nexport interface AuditedContribution extends ContributionSummary {\n  readonly auditedAmount: number;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/variance.ts. It defines the summary and audited contribution shapes.",
+          "es": "Guarda esto como el inicio de src/variance.ts. Define las formas de contribución resumida y auditada."
+        }
+      },
+      {
+        "text": "\nexport type SummaryReader = () => ContributionSummary;\nexport type AuditedReader = () => AuditedContribution;\nexport type SummaryConsumer = (value: ContributionSummary) => string;\nexport type AuditedConsumer = (value: AuditedContribution) => string;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the reader and consumer function types. Readers return a value; consumers accept one.",
+          "es": "Agrega los tipos de función de lector y consumidor. Los lectores devuelven un valor; los consumidores lo aceptan."
+        }
+      },
+      {
+        "text": "\nexport type ReadBox<T> = { readonly value: T };\nexport type MutableBox<T> = { value: T };\nexport type InvariantBox<T> = {\n  get: () => T;\n  set: (value: T) => void;\n};\n\nexport const varianceAudited: AuditedContribution = {\n  memberId: 'P-0001',\n  auditedAmount: 1200,\n};\n\nexport const auditReader: AuditedReader = () => varianceAudited;\nexport const summaryReader: SummaryReader = auditReader;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the box types and the audited value. ReadBox only reads; MutableBox writes; InvariantBox reads and writes.",
+          "es": "Agrega los tipos de caja y el valor auditado. ReadBox solo lee; MutableBox escribe; InvariantBox lee y escribe."
+        }
+      },
+      {
+        "text": "\nexport const summaryConsumer: SummaryConsumer = (value) => value.memberId;\nexport const auditedConsumer: AuditedConsumer = summaryConsumer;\n\nexport const detailedConsumer: AuditedConsumer = (value) =>\n  `${value.memberId}:${value.auditedAmount}`;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the audited reader and a summary reader built from it. The return type is covariant.",
+          "es": "Agrega el lector auditado y un lector de resumen construido a partir de él. El tipo de retorno es covariante."
+        }
+      },
+      {
+        "text": "\nexport const auditedBox: ReadBox<AuditedContribution> = { value: varianceAudited };\nexport const summaryBox: ReadBox<ContributionSummary> = auditedBox;\nexport const mutableAuditedBox: MutableBox<AuditedContribution> = { value: varianceAudited };\nexport const mutableSummaryBox: MutableBox<ContributionSummary> = mutableAuditedBox;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the summary consumer, the audited consumer and a detailed consumer.",
+          "es": "Agrega el consumidor de resumen, el consumidor auditado y un consumidor detallado."
+        }
+      },
+      {
+        "text": "\nlet varianceBoxValue: AuditedContribution = varianceAudited;\nexport const invariantBox: InvariantBox<AuditedContribution> = {\n  get: () => varianceBoxValue,\n  set: (value) => {\n    varianceBoxValue = value;\n  },\n};\nexport const readInvariant = (): AuditedContribution => invariantBox.get();\nexport const writeInvariant = (value: AuditedContribution): void => {\n  invariantBox.set(value);\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the read boxes, mutable boxes and the invariant box with its read and write helpers.",
+          "es": "Agrega las cajas de lectura, las cajas mutables y la caja invariante con sus ayudantes de lectura y escritura."
+        }
+      },
+      {
+        "text": "import {\n  auditedBox,\n  auditReader,\n  auditedConsumer,\n  detailedConsumer,\n  invariantBox,\n  mutableAuditedBox,\n  mutableSummaryBox,\n  readInvariant,\n  summaryBox,\n  summaryConsumer,\n  summaryReader,\n  varianceAudited,\n} from './variance.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "import type {\n  AuditedConsumer,\n  AuditedReader,\n  ContributionSummary,\n  InvariantBox,\n  MutableBox,\n  ReadBox,\n  SummaryConsumer,\n  SummaryReader,\n} from './variance.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this type-only import beside the value import. Type-only imports are removed when the file is emitted.",
+          "es": "Añade esta importación de solo tipos junto a la importación de valores. Las importaciones de solo tipos se eliminan al emitir el archivo."
+        }
+      },
+      {
+        "text": "\nconst varianceSummary: ContributionSummary = varianceAudited;\nconst varianceRead: SummaryReader = auditReader;\nconst varianceAuditedRead: AuditedReader = auditReader;\nconst varianceConsume: AuditedConsumer = auditedConsumer;\nconst varianceDetailed: AuditedConsumer = detailedConsumer;\nconst varianceSummaryConsumer: SummaryConsumer = summaryConsumer;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid subtype, reader and consumer assignments. They compile under strict.",
+          "es": "Agrega asignaciones válidas de subtipo, lector y consumidor. Compilan con strict."
+        }
+      },
+      {
+        "text": "const varianceReadBox: ReadBox<ContributionSummary> = auditedBox;\nconst varianceMutableBox: MutableBox<ContributionSummary> = mutableAuditedBox;\nconst varianceMutableAlias: MutableBox<ContributionSummary> = mutableSummaryBox;\nconst varianceSummaryBoxCheck: ReadBox<ContributionSummary> = summaryBox;\nconst varianceInvariantValue = readInvariant();\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid box assignments and one invariant value. The type aliases make each position visible.",
+          "es": "Agrega asignaciones válidas de cajas y un valor invariante. Los alias de tipo hacen visible cada posición."
+        }
+      },
+      {
+        "text": "// @ts-expect-error reader cannot return audited details.\nconst varianceBadReader: AuditedReader = summaryReader;\n\n// @ts-expect-error consumer cannot accept a summary.\nconst varianceBadConsumer: SummaryConsumer = detailedConsumer;\n\n// @ts-expect-error invariant box cannot widen.\nconst varianceBadInvariant: InvariantBox<ContributionSummary> = invariantBox;\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append three expected errors for the unsafe reader, consumer and invariant box directions.",
+          "es": "Agrega tres errores esperados para las direcciones inseguras de lector, consumidor y caja invariante."
+        }
+      },
+      {
+        "text": "export const varianceChecks = [\n  varianceSummary,\n  varianceRead,\n  varianceAuditedRead,\n  varianceConsume,\n  varianceDetailed,\n  varianceSummaryConsumer,\n  varianceReadBox,\n  varianceMutableBox,\n  varianceMutableAlias,\n  varianceSummaryBoxCheck,\n  varianceInvariantValue,\n  varianceBadReader,\n  varianceBadConsumer,\n  varianceBadInvariant,\n];\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. It uses every check value.",
+          "es": "Agrega la exportación. Usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  auditedConsumer,\n  detailedConsumer,\n  invariantBox,\n  mutableAuditedBox,\n  mutableSummaryBox,\n  readInvariant,\n  summaryBox,\n  summaryReader,\n  varianceAudited,\n  writeInvariant,\n} from '../dist/variance.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/variance.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/variance.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('summaryReader returns the audited record as a summary', () => {\n  assert.equal(summaryReader().memberId, 'P-0001');\n  assert.equal(summaryReader(), varianceAudited);\n  assert.equal(summaryReader().auditedAmount, 1200);\n});\n\ntest('auditedConsumer reads the shared memberId', () => {\n  assert.equal(auditedConsumer(varianceAudited), 'P-0001');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 1 and 2. They check the covariant reader and the contravariant consumer.",
+          "es": "Agrega las pruebas 1 y 2. Comprueban el lector covariante y el consumidor contravariante."
+        }
+      },
+      {
+        "text": "\ntest('detailedConsumer reads the audited amount', () => {\n  assert.equal(detailedConsumer(varianceAudited), 'P-0001:1200');\n});\n\ntest('summaryBox keeps the same contribution reference', () => {\n  assert.equal(summaryBox.value, varianceAudited);\n  assert.equal(summaryBox.value.memberId, 'P-0001');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 3 and 4. They check the detailed consumer and the read box reference.",
+          "es": "Agrega las pruebas 3 y 4. Comprueban el consumidor detallado y la referencia de la caja de lectura."
+        }
+      },
+      {
+        "text": "\ntest('mutableSummaryBox shares its box', () => {\n  assert.equal(mutableSummaryBox, mutableAuditedBox);\n});\n\ntest('invariantBox reads and writes its type', () => {\n  const first = readInvariant();\n  writeInvariant({ memberId: 'P-0003', auditedAmount: 300 });\n  assert.equal(readInvariant().auditedAmount, 300);\n  writeInvariant(first);\n  assert.equal(invariantBox.get().memberId, 'P-0001');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 5 and 6. They check the mutable box alias and the invariant box.",
+          "es": "Agrega las pruebas 5 y 6. Comprueban el alias de la caja mutable y la caja invariante."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the lessons and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba las lecciones y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/variance.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/variance.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/variance.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The six code steps at the start make src/variance.ts. The two import steps and the four check steps extend src/type-checks.ts. The import step and the three test steps make test/variance.test.js. The variance names avoid a clash with earlier lessons.",
+        "es": "Los seis pasos de código del inicio forman src/variance.ts. Los dos pasos de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los tres pasos de prueba forman test/variance.test.js. Los nombres variance evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected TS2322 failures: a summary reader used as an audited reader, a detailed consumer used as a summary consumer, and an invariant box used as a summary box. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos esperados TS2322: un lector de resumen usado como lector auditado, un consumidor detallado usado como consumidor de resumen y una caja invariante usada como caja de resumen. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/variance.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/variance.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the three marked lines give TS2322 three times. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las tres líneas marcadas dan TS2322 tres veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, amounts and records are fictional. The emitted JavaScript contains values and functions only; the tests check runtime results, not type-level guarantees.",
+        "es": "Los identificadores de afiliado, importes y registros son ficticios. El JavaScript emitido contiene solo valores y funciones; las pruebas comprueban resultados en tiempo de ejecución, no garantías de tipo."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M18.L1.P1",
+      "question": {
+        "en": "Define covariance, contravariance, invariance and bivariance for a type constructor `I<A>` when `A ≤ B`.",
+        "es": "Define covarianza, contravarianza, invarianza y bivarianza para un constructor de tipos `I<A>` cuando `A ≤ B`."
+      },
+      "answer": {
+        "en": "Covariant: `A ≤ B` implies `I<A> ≤ I<B>`. Contravariant: `A ≤ B` implies `I<B> ≤ I<A>`. Invariant: neither direction holds. Bivariant: both directions hold.",
+        "es": "Covariante: `A ≤ B` implica `I<A> ≤ I<B>`. Contravariante: `A ≤ B` implica `I<B> ≤ I<A>`. Invariante: no se cumple ninguna dirección. Bivariante: se cumplen ambas direcciones."
+      }
+    },
+    {
+      "id": "M18.L1.P2",
+      "question": {
+        "en": "Why does `const bad: SummaryConsumer = detailedConsumer` fail under `strict`, while `const good: AuditedConsumer = summaryConsumer` compiles?",
+        "es": "¿Por qué `const bad: SummaryConsumer = detailedConsumer` falla con `strict`, mientras que `const good: AuditedConsumer = summaryConsumer` compila?"
+      },
+      "answer": {
+        "en": "A consumer is contravariant in its parameter. `summaryConsumer` accepts every `ContributionSummary`, so it also accepts an `AuditedContribution`; the safe assignment compiles. `detailedConsumer` needs `auditedAmount`, so it cannot accept every summary; under `strict` the unsafe assignment gives TS2322.",
+        "es": "Un consumidor es contravariante en su parámetro. `summaryConsumer` acepta todo `ContributionSummary`, así que también acepta un `AuditedContribution`; la asignación segura compila. `detailedConsumer` necesita `auditedAmount`, así que no puede aceptar todo resumen; con `strict` la asignación insegura da TS2322."
+      }
+    },
+    {
+      "id": "M18.L1.P3",
+      "question": {
+        "en": "Classify `SummaryReader`, `SummaryConsumer`, `ReadBox` and `InvariantBox` by variance, and give one valid and one invalid assignment from the lesson.",
+        "es": "Clasifica `SummaryReader`, `SummaryConsumer`, `ReadBox` e `InvariantBox` por varianza y da una asignación válida y una inválida de la lección."
+      },
+      "answer": {
+        "en": "`SummaryReader` is covariant in its return type; `AuditedReader` assigns to it. `SummaryConsumer` is contravariant in its parameter; `SummaryConsumer` assigns to `AuditedConsumer`. `ReadBox` is covariant; `ReadBox<AuditedContribution>` assigns to `ReadBox<ContributionSummary>`. `InvariantBox` is invariant; `InvariantBox<AuditedContribution>` does not assign to `InvariantBox<ContributionSummary>` (TS2322).",
+        "es": "`SummaryReader` es covariante en su tipo de retorno; `AuditedReader` se le asigna. `SummaryConsumer` es contravariante en su parámetro; `SummaryConsumer` se asigna a `AuditedConsumer`. `ReadBox` es covariante; `ReadBox<AuditedContribution>` se asigna a `ReadBox<ContributionSummary>`. `InvariantBox` es invariante; `InvariantBox<AuditedContribution>` no se asigna a `InvariantBox<ContributionSummary>` (TS2322)."
+      }
+    }
+  ]
+}

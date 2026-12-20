@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 5,
+  "id": "M39.L1",
+  "moduleId": "M39",
+  "title": {
+    "en": "Promises, tasks and cancellation",
+    "es": "Promesas, tareas y cancelación"
+  },
+  "concepts": [
+    "C-PROMISES-CANCELLATION"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension batch that needs asynchronous lookups and cancellation"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M38; prerequisites.lessons: M38.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define Promise states, tasks, signals and cancellation"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain Promise, controller, signal, abort and each helper function"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the syntax; example.steps explain imports, async types and narrowing"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2740 once, TS2322 once and TS2345 once; practice M39.L1.P2 asks for a non-cancelling mistake"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that types do not prove settlement or cancellation, rejects can go unhandled and tests use samples"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M39.L1.P1 to M39.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects M38.L2 and M36; sections.3 adds M39.L2 and M40"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (8 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M38"
+    ],
+    "lessons": [
+      "M38.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "union-types",
+      "literal-types",
+      "strict-null-checks",
+      "unknown"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-MDN-PROMISE-DESCRIPTION-M39",
+        "locator": "Description",
+        "supportedClaim": "A Promise is a proxy for an eventual value; it is pending, fulfilled or rejected, and it is settled when fulfilled or rejected."
+      },
+      {
+        "sourceId": "SRC-MDN-PROMISE-CHAINING-M39",
+        "locator": "Chained Promises",
+        "supportedClaim": "The then(), catch() and finally() methods associate further action with a promise that becomes settled."
+      },
+      {
+        "sourceId": "SRC-MDN-ABORT-CONTROLLER-M39",
+        "locator": "AbortController",
+        "supportedClaim": "An AbortController aborts asynchronous work, and its AbortSignal communicates with the operation."
+      },
+      {
+        "sourceId": "SRC-MDN-ABORT-SIGNAL-M39",
+        "locator": "AbortSignal",
+        "supportedClaim": "An AbortSignal communicates with an asynchronous operation and can abort it through an AbortController."
+      },
+      {
+        "sourceId": "SRC-MDN-ABORT-SIGNAL-METHODS-M39",
+        "locator": "Instance methods",
+        "supportedClaim": "AbortSignal.throwIfAborted() throws the abort reason if the signal is aborted and otherwise does nothing."
+      },
+      {
+        "sourceId": "SRC-NODE-EVENT-LOOP-M39",
+        "locator": "What is the Event Loop?",
+        "supportedClaim": "The Node.js event loop lets one JavaScript thread perform non-blocking I/O by offloading work to the system kernel when possible."
+      },
+      {
+        "sourceId": "SRC-MDN-ASYNC-FUNCTION-M39",
+        "locator": "Description",
+        "supportedClaim": "Calling an async function returns a new Promise; await suspends execution until the awaited promise is fulfilled or rejected."
+      },
+      {
+        "sourceId": "SRC-MDN-ABORT-SIGNAL-PROPERTIES-M39",
+        "locator": "Instance properties",
+        "supportedClaim": "AbortSignal.aborted is a Boolean that says whether the signal is aborted, and AbortSignal.reason provides the abort reason once aborted."
+      }
+    ],
+    "adaptationDescription": "The Promise states, chaining methods and cancellation interfaces are adapted from the cited MDN Promise, AbortController and AbortSignal pages. The event loop description is adapted from the Node.js Learn event-loop page. The PensionTask, Outcome, abortWith, runAbortableTask, outcomeOf, delay and startLedgerJob helpers, the compile checks and six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Describe Promise states, chaining and the Node.js event loop in a fictional pension task.",
+      "es": "Describir los estados de Promise, el encadenamiento y el bucle de eventos de Node.js en una tarea ficticia de pensiones."
+    },
+    {
+      "en": "Use AbortController and AbortSignal to cancel cooperative asynchronous work with an explicit reason.",
+      "es": "Usar AbortController y AbortSignal para cancelar trabajo asíncrono cooperativo con una razón explícita."
+    },
+    {
+      "en": "State what the compiler checks and what it cannot prove about settlement, timing and cancellation.",
+      "es": "Enunciar qué comprueba el compilador y qué no puede demostrar sobre resolución, tiempos y cancelación."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Waiting without blocking",
+        "es": "Esperar sin bloquear"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension batch reads valuations for several members. Each lookup takes time, and one slow lookup must not stop the program from doing other work. A `Promise` represents a value that will arrive later, or a failure reason. This lesson continues the Result values from lesson 38.2 and the state machines from module 36, and it prepares the bounded worker pool in lesson 39.2.",
+          "es": "Un lote ficticio de pensiones lee valoraciones de varios afiliados. Cada búsqueda tarda un tiempo y una búsqueda lenta no debe impedir que el programa haga otro trabajo. Una `Promise` representa un valor que llegará más tarde o una razón de fallo. Esta lección continúa los valores Result de la lección 38.2 y las máquinas de estado del módulo 36, y prepara el grupo acotado de trabajadores de la lección 39.2."
+        },
+        {
+          "en": "In Node.js, the event loop lets one JavaScript thread perform non-blocking I/O by offloading work to the system kernel. A Promise starts in the `pending` state. It becomes `fulfilled` with a value when the operation succeeds, or `rejected` with a reason when it fails. A Promise is `settled` when it is either fulfilled or rejected. A state cannot change after settlement.",
+          "es": "En Node.js, el bucle de eventos permite que un hilo de JavaScript haga E/S sin bloqueo delegando trabajo en el núcleo del sistema. Una Promise empieza en el estado `pending`. Pasa a `fulfilled` con un valor cuando la operación tiene éxito, o a `rejected` con una razón cuando falla. Una Promise está `settled` cuando está cumplida o rechazada. Un estado no puede cambiar después de quedar settled."
+        },
+        {
+          "en": "`then` registers handlers for success and failure, `catch` handles a rejection and `finally` runs for either outcome. These methods return new promises, so calls can be chained. `async` and `await` are syntax over promises: an `async` function returns a promise, and `await` pauses that function until the awaited promise settles. The code in the example is original; the state and chaining rules come from MDN.",
+          "es": "`then` registra manejadores para el éxito y el fallo, `catch` trata un rechazo y `finally` se ejecuta en cualquiera de los dos resultados. Estos métodos devuelven nuevas promesas, así que las llamadas se pueden encadenar. `async` y `await` son sintaxis sobre promesas: una función `async` devuelve una promesa y `await` pausa esa función hasta que la promesa esperada se resuelve o se rechaza. El código del ejemplo es original; las reglas de estados y encadenamiento vienen de MDN."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Completing a task and cancelling it",
+        "es": "Completar una tarea y cancelarla"
+      },
+      "paragraphs": [
+        {
+          "en": "A `PensionTask<A>` is a function that receives an `AbortSignal` and returns `Promise<A>`. An `AbortController` creates a controller object. Its `signal` property is an `AbortSignal` that you pass to an asynchronous operation. Calling `controller.abort(reason)` sets `signal.aborted` to `true` and records `signal.reason`. `signal.throwIfAborted()` throws that reason if the signal is aborted; otherwise it does nothing.",
+          "es": "Una `PensionTask<A>` es una función que recibe un `AbortSignal` y devuelve `Promise<A>`. Un `AbortController` crea un objeto controlador. Su propiedad `signal` es un `AbortSignal` que pasas a una operación asíncrona. Llamar a `controller.abort(reason)` pone `signal.aborted` en `true` y guarda `signal.reason`. `signal.throwIfAborted()` lanza esa razón si la señal está abortada; si no, no hace nada."
+        },
+        {
+          "en": "Cancellation is cooperative. A signal does not stop a promise or interrupt arbitrary code by itself. The task must check the signal, listen for its `abort` event or check the signal between steps. `runAbortableTask` checks before the task starts and again after it resolves. `delay` clears its timer and rejects when the signal aborts. If a task ignores the signal, `abort` cannot force it to stop.",
+          "es": "La cancelación es cooperativa. Una señal no detiene una promesa ni interrumpe código arbitrario por sí sola. La tarea debe comprobar la señal, escuchar su evento `abort` o comprobar la señal entre pasos. `runAbortableTask` comprueba antes de empezar la tarea y otra vez después de que se resuelve. `delay` borra su temporizador y rechaza cuando la señal se aborta. Si una tarea ignora la señal, `abort` no puede obligarla a detenerse."
+        },
+        {
+          "en": "`outcomeOf` turns a promise into an `Outcome<A>` value: `fulfilled` with a value or `rejected` with a message. `startLedgerJob` checks the signal, waits for one promise turn and checks again before it returns a label. A pre-aborted signal makes `runAbortableTask` reject before the task body runs. A signal aborted during the task makes it reject after the task resolves.",
+          "es": "`outcomeOf` convierte una promesa en un valor `Outcome<A>`: `fulfilled` con un valor o `rejected` con un mensaje. `startLedgerJob` comprueba la señal, espera un turno de promesa y vuelve a comprobar antes de devolver una etiqueta. Una señal ya abortada hace que `runAbortableTask` rechace antes de ejecutar el cuerpo de la tarea. Una señal abortada durante la tarea hace que rechace después de que la tarea se resuelve."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Building the async helpers",
+        "es": "Construir los ayudantes asíncronos"
+      },
+      "paragraphs": [
+        {
+          "en": "The example defines `PensionTask<A>`, `Outcome<A>` and `abortWith`. `abortWith` creates an `Error` with name `AbortError`. `runAbortableTask` is an `async` function with a generic result type `A`. `outcomeOf` uses `try` and `catch`; under `strict`, the catch variable is `unknown`, so it narrows with `instanceof Error` before it reads `message`.",
+          "es": "El ejemplo define `PensionTask<A>`, `Outcome<A>` y `abortWith`. `abortWith` crea un `Error` con nombre `AbortError`. `runAbortableTask` es una función `async` con un tipo de resultado genérico `A`. `outcomeOf` usa `try` y `catch`; con `strict`, la variable de catch es `unknown`, así que la estrecha con `instanceof Error` antes de leer `message`."
+        },
+        {
+          "en": "`delay` returns a new `Promise<void>`. If the signal is already aborted, it rejects immediately. Otherwise it sets a timer and adds an `abort` listener that clears the timer and rejects with the signal reason. The timer callback removes the listener before it resolves. `startLedgerJob` returns a promise of a string label. The recorded test uses a 1000 ms delay and aborts it immediately, so the timer is cleared and the test does not wait.",
+          "es": "`delay` devuelve una nueva `Promise<void>`. Si la señal ya está abortada, rechaza de inmediato. Si no, crea un temporizador y añade un oyente de `abort` que borra el temporizador y rechaza con la razón de la señal. La función del temporizador elimina el oyente antes de resolver. `startLedgerJob` devuelve una promesa de una etiqueta de texto. La prueba registrada usa un retraso de 1000 ms y lo aborta de inmediato, así que el temporizador se borra y la prueba no espera."
+        },
+        {
+          "en": "The compile checks also show invalid programs. Assigning an `AbortController` to an `AbortSignal` variable gives TS2740 because the controller is missing the signal properties. A task that returns a number instead of a promise gives TS2322. Passing a number to `outcomeOf` instead of a promise gives TS2345. The directives make `tsc` fail if one of those errors disappears.",
+          "es": "Las comprobaciones de compilación también muestran programas inválidos. Asignar un `AbortController` a una variable `AbortSignal` da TS2740 porque al controlador le faltan propiedades de la señal. Una tarea que devuelve un número en vez de una promesa da TS2322. Pasar un número a `outcomeOf` en vez de una promesa da TS2345. Las directivas hacen que `tsc` falle si uno de esos errores desaparece."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler and runtime check",
+        "es": "Lo que comprueban el compilador y el entorno"
+      },
+      "paragraphs": [
+        {
+          "en": "TypeScript checks that task callbacks return promises, that signals have the declared type and that result values match their unions. It does not prove that a promise ever settles, that a task honours a signal or that a rejection is handled. An ignored rejection can become an unhandled rejection warning or process failure. The tests use immediate microtasks and an immediately aborted timer; they do not use a network or a real pension service.",
+          "es": "TypeScript comprueba que las funciones de tarea devuelvan promesas, que las señales tengan el tipo declarado y que los valores de resultado coincidan con sus uniones. No demuestra que una promesa se resuelva alguna vez, que una tarea respete una señal ni que un rechazo esté tratado. Un rechazo ignorado puede convertirse en un aviso de rechazo no tratado o en un fallo del proceso. Las pruebas usan microtareas inmediatas y un temporizador abortado de inmediato; no usan una red ni un servicio real de pensiones."
+        },
+        {
+          "en": "The English and Spanish labels in the text are translations, not separate runtime behavior; the code identifiers and emitted JavaScript stay the same. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. Lesson 39.2 uses these primitives to build a bounded worker pool; module 40 applies dependency injection and boundary validation.",
+          "es": "Las etiquetas en inglés y español del texto son traducciones, no un comportamiento distinto en tiempo de ejecución; los identificadores del código y el JavaScript emitido siguen iguales. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 39.2 usa estas primitivas para construir un grupo acotado de trabajadores; el módulo 40 aplica inyección de dependencias y validación en la frontera."
+        },
+        {
+          "en": "The member ids, labels, delays and tasks are synthetic and fictional. The example does not prove that a real operation can be cancelled: it shows the cooperative checks that the operation must implement. No speedup is claimed.",
+          "es": "Los identificadores de afiliado, las etiquetas, los retrasos y las tareas son sintéticos y ficticios. El ejemplo no demuestra que una operación real pueda cancelarse: muestra las comprobaciones cooperativas que la operación debe implementar. No se afirma ninguna mejora de velocidad."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/promises-cancellation.ts, add an import and compile-only checks to src/type-checks.ts, and add test/promises-cancellation.test.js. Check the types, compile, then run six tests. The tasks and labels are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/promises-cancellation.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/promises-cancellation.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Las tareas y etiquetas son ficticias."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export type PensionTask<A> = (signal: AbortSignal) => Promise<A>;\n\nexport type Outcome<A> =\n  | { readonly status: 'fulfilled'; readonly value: A }\n  | { readonly status: 'rejected'; readonly reason: string };\n\nexport const abortWith = (reason: string): Error => {\n  const error = new Error(reason);\n  error.name = 'AbortError';\n  return error;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/promises-cancellation.ts. It defines the task type, the outcome union and the abort error helper.",
+          "es": "Guarda esto como el inicio de src/promises-cancellation.ts. Define el tipo de tarea, la unión de resultados y el ayudante de error de cancelación."
+        }
+      },
+      {
+        "text": "\nexport const runAbortableTask = async <A>(\n  task: PensionTask<A>,\n  signal: AbortSignal,\n): Promise<A> => {\n  signal.throwIfAborted();\n  const value = await task(signal);\n  signal.throwIfAborted();\n  return value;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append runAbortableTask. It checks the signal before and after the awaited task.",
+          "es": "Agrega runAbortableTask. Comprueba la señal antes y después de la tarea esperada."
+        }
+      },
+      {
+        "text": "\nexport const outcomeOf = async <A>(promise: Promise<A>): Promise<Outcome<A>> => {\n  try {\n    return { status: 'fulfilled', value: await promise };\n  } catch (error: unknown) {\n    return {\n      status: 'rejected',\n      reason: error instanceof Error ? error.message : String(error),\n    };\n  }\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append outcomeOf. It narrows a caught unknown error and turns either settlement into a value.",
+          "es": "Agrega outcomeOf. Estrecha un error unknown capturado y convierte cualquiera de los dos resultados en un valor."
+        }
+      },
+      {
+        "text": "\nexport const delay = (ms: number, signal?: AbortSignal): Promise<void> =>\n  new Promise((resolve, reject) => {\n    if (signal?.aborted) {\n      reject(signal.reason ?? abortWith('aborted'));\n      return;\n    }\n    const onAbort = (): void => {\n      clearTimeout(timer);\n      reject(signal?.reason ?? abortWith('aborted'));\n    };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the start of delay. A pre-aborted signal rejects immediately; onAbort clears the timer and rejects.",
+          "es": "Agrega el inicio de delay. Una señal ya abortada rechaza de inmediato; onAbort borra el temporizador y rechaza."
+        }
+      },
+      {
+        "text": "    const timer = setTimeout(() => {\n      signal?.removeEventListener('abort', onAbort);\n      resolve();\n    }, ms);\n    signal?.addEventListener('abort', onAbort, { once: true });\n  });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish delay. The timer resolves and removes its abort listener; the listener runs once if the signal aborts.",
+          "es": "Termina delay. El temporizador resuelve y elimina su oyente de cancelación; el oyente se ejecuta una vez si la señal se aborta."
+        }
+      },
+      {
+        "text": "\nexport const startLedgerJob = async (\n  label: string,\n  signal: AbortSignal,\n): Promise<string> => {\n  signal.throwIfAborted();\n  await Promise.resolve();\n  signal.throwIfAborted();\n  return `settled:${label}`;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append startLedgerJob. It waits for one promise turn and checks for cancellation on both sides.",
+          "es": "Agrega startLedgerJob. Espera un turno de promesa y comprueba la cancelación en ambos lados."
+        }
+      },
+      {
+        "text": "import {\n  delay,\n  outcomeOf,\n  runAbortableTask,\n  startLedgerJob,\n  type Outcome,\n  type PensionTask,\n} from './promises-cancellation.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst promiseCheckController = new AbortController();\nconst promiseCheckTask: PensionTask<number> = async () => 120;\nconst promiseCheckRun = runAbortableTask(promiseCheckTask, promiseCheckController.signal);\nconst promiseCheckOutcome: Promise<Outcome<string>> = outcomeOf(Promise.resolve('P-0001'));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid controller, task and promise calls. The task and outcome match their declared types.",
+          "es": "Agrega un controlador, una tarea y llamadas de promesa válidos. La tarea y el resultado coinciden con sus tipos declarados."
+        }
+      },
+      {
+        "text": "\nconst promiseCheckDelay = delay(0, promiseCheckController.signal);\nconst promiseCheckJob = startLedgerJob('P-0002', promiseCheckController.signal);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid delay and startLedgerJob calls with the same controller signal.",
+          "es": "Agrega llamadas válidas a delay y startLedgerJob con la misma señal del controlador."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error an AbortController is not an AbortSignal.\nconst promiseCheckWrongSignal: AbortSignal = promiseCheckController;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the first expected error: TS2740 for using a controller as a signal.",
+          "es": "Agrega el primer error esperado: TS2740 por usar un controlador como señal."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error the task must return a Promise, not a number.\nconst promiseCheckWrongTask = runAbortableTask((): number => 120, promiseCheckController.signal);\n\n// @ts-expect-error outcomeOf expects a Promise.\nconst promiseCheckWrongOutcome = outcomeOf(120);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: TS2322 for a task that returns a number and TS2345 for a non-promise outcome input.",
+          "es": "Agrega dos errores esperados: TS2322 por una tarea que devuelve un número y TS2345 por una entrada que no es promesa en outcomeOf."
+        }
+      },
+      {
+        "text": "\nexport const promiseChecks = [\n  promiseCheckController,\n  promiseCheckTask,\n  promiseCheckRun,\n  promiseCheckOutcome,\n  promiseCheckDelay,\n  promiseCheckJob,\n  promiseCheckWrongSignal,\n  promiseCheckWrongTask,\n  promiseCheckWrongOutcome,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  delay,\n  outcomeOf,\n  runAbortableTask,\n  startLedgerJob,\n} from '../dist/promises-cancellation.js';",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/promises-cancellation.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/promises-cancellation.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('runAbortableTask resolves when the signal is active', async () => {\n  const controller = new AbortController();\n  const value = await runAbortableTask(async () => 'P-0001', controller.signal);\n  assert.equal(value, 'P-0001');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. An active signal lets the task resolve with its value.",
+          "es": "Agrega la prueba 1. Una señal activa permite que la tarea resuelva con su valor."
+        }
+      },
+      {
+        "text": "\ntest('runAbortableTask rejects before starting when already aborted', async () => {\n  const controller = new AbortController();\n  controller.abort(new Error('stopped'));\n  let started = false;\n  const task = async () => { started = true; return 'P-0002'; };\n  await assert.rejects(runAbortableTask(task, controller.signal), /stopped/);\n  assert.equal(started, false);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. A pre-aborted signal rejects before the task body runs.",
+          "es": "Agrega la prueba 2. Una señal ya abortada rechaza antes de ejecutar el cuerpo de la tarea."
+        }
+      },
+      {
+        "text": "\ntest('runAbortableTask rejects after cancellation during the task', async () => {\n  const controller = new AbortController();\n  const task = async () => {\n    controller.abort(new Error('cancelled'));\n    return 'P-0003';\n  };\n  await assert.rejects(runAbortableTask(task, controller.signal), /cancelled/);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. A signal aborted inside the task causes a rejection after the task resolves.",
+          "es": "Agrega la prueba 3. Una señal abortada dentro de la tarea provoca un rechazo después de que la tarea resuelve."
+        }
+      },
+      {
+        "text": "\ntest('outcomeOf turns fulfillment and rejection into values', async () => {\n  assert.deepEqual(await outcomeOf(Promise.resolve(120)), { status: 'fulfilled', value: 120 });\n  assert.deepEqual(await outcomeOf(Promise.reject(new Error('bad units'))), { status: 'rejected', reason: 'bad units' });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks the fulfilled and rejected Outcome values.",
+          "es": "Agrega la prueba 4. Comprueba los valores Outcome fulfilled y rejected."
+        }
+      },
+      {
+        "text": "\ntest('Promise handlers keep registration order', async () => {\n  const order = [];\n  const first = Promise.resolve().then(() => order.push('first'));\n  const second = Promise.resolve().then(() => order.push('second'));\n  await Promise.all([first, second]);\n  assert.deepEqual(order, ['first', 'second']);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. Two handlers registered in order run in that order.",
+          "es": "Agrega la prueba 5. Dos manejadores registrados en orden se ejecutan en ese orden."
+        }
+      },
+      {
+        "text": "\ntest('delay rejects with its abort reason and startLedgerJob settles', async () => {\n  const controller = new AbortController();\n  const pending = delay(1000, controller.signal);\n  const rejected = assert.rejects(pending, /stopped wait/);\n  controller.abort(new Error('stopped wait'));\n  await rejected;\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the start of test 6. It starts a 1000 ms delay and aborts it at once.",
+          "es": "Agrega el inicio de la prueba 6. Inicia un retraso de 1000 ms y lo aborta de inmediato."
+        }
+      },
+      {
+        "text": "  const finished = await startLedgerJob('P-0004', new AbortController().signal);\n  assert.equal(finished, 'settled:P-0004');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish test 6. It checks the rejection and that startLedgerJob returns its label.",
+          "es": "Termina la prueba 6. Comprueba el rechazo y que startLedgerJob devuelve su etiqueta."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes nothing. The three // @ts-expect-error lines are expected errors; a clean run exits with code 0.",
+          "es": "Comprueba los tipos y no escribe nada. Las tres líneas // @ts-expect-error son errores esperados; una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/promises-cancellation.js and the other emitted files. A clean run exits with code 0.",
+          "es": "Escribe dist/promises-cancellation.js y los demás archivos emitidos. Una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/promises-cancellation.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 6 passing tests and exits with code 0.",
+          "es": "Informa 6 pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The six code steps after cd make src/promises-cancellation.ts. The import step and the five check steps extend src/type-checks.ts. The import step and the seven test steps make test/promises-cancellation.test.js.",
+        "es": "Los seis pasos de código después de cd forman src/promises-cancellation.ts. El paso de importación y los cinco pasos de comprobación amplían src/type-checks.ts. El paso de importación y los siete pasos de prueba forman test/promises-cancellation.test.js."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected failures: TS2740 once for assigning a controller to a signal, TS2322 once for a non-promise task result and TS2345 once for a non-promise input to outcomeOf.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos esperados: TS2740 una vez por asignar un controlador a una señal, TS2322 una vez por un resultado de tarea que no es promesa y TS2345 una vez por una entrada que no es promesa en outcomeOf."
+      },
+      {
+        "en": "The tests import dist/promises-cancellation.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "Las pruebas importan dist/promises-cancellation.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1: tsc --noEmit exited 0, tsc exited 0 and six tests passed. Without the directives, the marked lines give TS2740 once, TS2322 once and TS2345 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1: tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las líneas marcadas dan TS2740 una vez, TS2322 una vez y TS2345 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, labels and delays are fictional. Cancellation is cooperative; an operation that ignores its signal continues to run.",
+        "es": "Los identificadores de afiliado, las etiquetas y los retrasos son ficticios. La cancelación es cooperativa; una operación que ignora su señal sigue ejecutándose."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M39.L1.P1",
+      "question": {
+        "en": "What are the three Promise states, and when is a Promise settled?",
+        "es": "¿Cuáles son los tres estados de una Promise y cuándo está settled?"
+      },
+      "answer": {
+        "en": "A Promise is pending, fulfilled or rejected. It is settled when it is fulfilled with a value or rejected with a reason. A settled Promise does not change state again.",
+        "es": "Una Promise está pending, fulfilled o rejected. Está settled cuando está cumplida con un valor o rechazada con una razón. Una Promise settled no cambia de estado de nuevo."
+      }
+    },
+    {
+      "id": "M39.L1.P2",
+      "question": {
+        "en": "A task ignores its `AbortSignal` and keeps running after `controller.abort()`. Does the signal stop it? Explain.",
+        "es": "Una tarea ignora su `AbortSignal` y sigue ejecutándose después de `controller.abort()`. ¿La señal la detiene? Explica."
+      },
+      "answer": {
+        "en": "No. `abort()` sets `signal.aborted` to true and fires the abort event, but cancellation is cooperative. The task must check `signal.aborted`, call `signal.throwIfAborted()` or listen for the abort event. A task that ignores the signal continues to run; the signal does not interrupt arbitrary code.",
+        "es": "No. `abort()` pone `signal.aborted` en true y dispara el evento abort, pero la cancelación es cooperativa. La tarea debe comprobar `signal.aborted`, llamar a `signal.throwIfAborted()` o escuchar el evento abort. Una tarea que ignora la señal sigue ejecutándose; la señal no interrumpe código arbitrario."
+      }
+    },
+    {
+      "id": "M39.L1.P3",
+      "question": {
+        "en": "Explain how `runAbortableTask` uses `throwIfAborted` before and after the task, and what happens when the signal is already aborted.",
+        "es": "Explica cómo `runAbortableTask` usa `throwIfAborted` antes y después de la tarea y qué ocurre cuando la señal ya está abortada."
+      },
+      "answer": {
+        "en": "`runAbortableTask` calls `signal.throwIfAborted()` before it calls the task, so a pre-aborted signal rejects before the task body runs. It calls `throwIfAborted()` again after the awaited task resolves, so if the signal was aborted during the task, the returned promise rejects instead of returning the value. If the signal is not aborted at either check, the promise resolves with the task value.",
+        "es": "`runAbortableTask` llama a `signal.throwIfAborted()` antes de llamar a la tarea, así que una señal ya abortada rechaza antes de ejecutar el cuerpo de la tarea. Vuelve a llamar a `throwIfAborted()` después de que la tarea esperada se resuelve, así que si la señal se abortó durante la tarea, la promesa devuelta rechaza en vez de devolver el valor. Si la señal no está abortada en ninguna de las dos comprobaciones, la promesa se resuelve con el valor de la tarea."
+      }
+    }
+  ]
+}

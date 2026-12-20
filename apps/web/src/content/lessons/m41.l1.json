@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 5,
+  "id": "M41.L1",
+  "moduleId": "M41",
+  "title": {
+    "en": "Property tests and shrinking",
+    "es": "Pruebas de propiedades y reducción"
+  },
+  "concepts": [
+    "C-PROPERTY-TESTS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional pension samples and the cost of checking only fixed examples"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M40; prerequisites.lessons: M40.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define property, generator, seed, oracle, counterexample and shrinking"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the seed function, sample shape, reports and helpers"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain Math.imul, remainder, Set and sort; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and 2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 twice; sections.2 and 3 give a failing limit property and limits"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.2 and 3 state finite samples, heuristic shrinking, seed scope and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M41.L1.P1 to M41.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and six passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects M40; sections.3 connects M22, M23, M41.L2 and M43"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (three records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M40"
+    ],
+    "lessons": [
+      "M40.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "literal-types",
+      "discriminated-unions"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-QUICKCHECK-INTRO-M41",
+        "locator": "QuickCheck",
+        "supportedClaim": "QuickCheck is a software library designed to assist software testing by generating test cases for test suites, an approach known as property testing."
+      },
+      {
+        "sourceId": "SRC-WIKI-QUICKCHECK-SOFTWARE-M41",
+        "locator": "Software",
+        "supportedClaim": "In QuickCheck, assertions are written about logical properties a function should fulfill; QuickCheck attempts to generate a falsifying case, and a found case can be reduced to a minimal failing subset."
+      },
+      {
+        "sourceId": "SRC-NODE-TEST",
+        "locator": "Running tests from the command line",
+        "supportedClaim": "The Node.js test runner runs matching test files from the command line."
+      }
+    ],
+    "adaptationDescription": "The property-testing, generator and shrinking descriptions are adapted from the QuickCheck article on Wikipedia. The test-runner claim is adapted from the Node.js test runner documentation. PropertySample, PropertyReport, propertyNextSeed, generatePropertySamples, totalByReduce, totalByLoop, checkOrderProperty, checkLimitProperty, shrinkAmount, all ids, amounts and the six tests are fictional and written for this course. The deterministic generator is a small course LCG, not QuickCheck. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Generate reproducible fictional pension samples from a seed and check a logical property over them.",
+      "es": "Generar muestras ficticias de pensiones reproducibles a partir de una semilla y comprobar una propiedad lógica sobre ellas."
+    },
+    {
+      "en": "Use a second implementation as an oracle and report a counterexample when a property fails.",
+      "es": "Usar una segunda implementación como oráculo e informar un contraejemplo cuando falla una propiedad."
+    },
+    {
+      "en": "Explain what seeds, shrinking and finite generated samples prove and do not prove.",
+      "es": "Explicar qué demuestran y qué no demuestran las semillas, la reducción y las muestras generadas finitas."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Many examples from one property",
+        "es": "Muchos ejemplos de una propiedad"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension calculation adds a list of contribution amounts. Example tests usually check one or two fixed lists. A property test states a rule that should hold for many inputs, then a generator makes inputs and the test looks for a counterexample. QuickCheck, the source library, generates test cases for test suites and is an example of this approach known as property testing. This lesson follows validation in module 40 and turns the same careful data handling toward generated tests.",
+          "es": "Un cálculo ficticio de pensiones suma una lista de importes de contribución. Las pruebas de ejemplo suelen comprobar una o dos listas fijas. Una prueba de propiedades enuncia una regla que debe cumplirse para muchas entradas, luego un generador crea entradas y la prueba busca un contraejemplo. QuickCheck, la biblioteca de la fuente, genera casos de prueba para conjuntos de pruebas y es un ejemplo de este enfoque conocido como pruebas de propiedades. Esta lección sigue la validación del módulo 40 y orienta el mismo cuidado con los datos hacia pruebas generadas."
+        },
+        {
+          "en": "A property is a statement about all generated inputs, such as \"the total of a list of integer amounts does not depend on the order of the list\". A generator is a function that produces inputs. A seed is the starting value for the generator; the same seed and count must produce the same samples, so a failure can be repeated. An oracle is an independent way to compute the expected answer. A counterexample is a generated input that makes the property false. Shrinking tries smaller inputs to find a simpler failure.",
+          "es": "Una propiedad es una afirmación sobre todas las entradas generadas, como \"el total de una lista de importes enteros no depende del orden de la lista\". Un generador es una función que produce entradas. Una semilla es el valor inicial del generador; la misma semilla y cantidad deben producir las mismas muestras, para que un fallo se pueda repetir. Un oráculo es una forma independiente de calcular la respuesta esperada. Un contraejemplo es una entrada generada que hace falsa la propiedad. La reducción prueba entradas más pequeñas para encontrar un fallo más simple."
+        },
+        {
+          "en": "The QuickCheck article says that assertions describe logical properties a function should fulfill, that the tool tries to generate a failing case, and that once a case is found it tries to reduce it to a minimal failing subset. This course does not add a property-testing library. The generator and shrinking helper below are small deterministic course functions, and the Node.js test runner runs the six ordinary tests that call them.",
+          "es": "El artículo de QuickCheck indica que las aserciones describen propiedades lógicas que una función debe cumplir, que la herramienta intenta generar un caso que falle y que, cuando lo encuentra, intenta reducirlo a un subconjunto mínimo que falle. Este curso no añade una biblioteca de pruebas de propiedades. El generador y el ayudante de reducción de abajo son funciones pequeñas y deterministas del curso, y el ejecutor de pruebas de Node.js ejecuta las seis pruebas ordinarias que los llaman."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Seed, generator, report and shrink helper",
+        "es": "Semilla, generador, informe y ayudante de reducción"
+      },
+      "paragraphs": [
+        {
+          "en": "`PropertySample` has a `memberId` string and an integer `amount`. `PropertyReport` has a boolean `ok`, the `seed`, the number `checked` and an optional `counterexample`. `propertyNextSeed(seed)` updates the state with `Math.imul(seed, 1664525) + 1013904223` and `>>> 0`, which keeps an unsigned 32-bit integer. `generatePropertySamples(seed, count)` calls it for each sample, builds an id with `P-` and four digits, and takes `state % 901` as an amount from 0 to 900. The generator is a linear congruential generator chosen for simplicity, not for statistical quality.",
+          "es": "`PropertySample` tiene un texto `memberId` y un entero `amount`. `PropertyReport` tiene un booleano `ok`, la `seed`, el número `checked` y un `counterexample` opcional. `propertyNextSeed(seed)` actualiza el estado con `Math.imul(seed, 1664525) + 1013904223` y `>>> 0`, que mantiene un entero sin signo de 32 bits. `generatePropertySamples(seed, count)` lo llama para cada muestra, construye un identificador con `P-` y cuatro dígitos, y toma `state % 901` como importe de 0 a 900. El generador es un generador congruencial lineal elegido por simplicidad, no por calidad estadística."
+        },
+        {
+          "en": "`totalByReduce` adds amounts with `Array.prototype.reduce`. `totalByLoop` adds them with a `for...of` loop. They are two simple implementations used as an oracle pair: the property checks that both agree and that the order of the list does not change the result. `checkOrderProperty(seed, count)` compares the forward total with the reversed total and returns a report. `checkLimitProperty(seed, count, limit)` scans samples and returns the first sample with `amount > limit`, with `checked` set to the number of samples examined.",
+          "es": "`totalByReduce` suma importes con `Array.prototype.reduce`. `totalByLoop` los suma con un bucle `for...of`. Son dos implementaciones simples usadas como par de oráculos: la propiedad comprueba que ambas coinciden y que el orden de la lista no cambia el resultado. `checkOrderProperty(seed, count)` compara el total hacia adelante con el total invertido y devuelve un informe. `checkLimitProperty(seed, count, limit)` recorre las muestras y devuelve la primera con `amount > limit`, con `checked` igual al número de muestras examinadas."
+        },
+        {
+          "en": "`shrinkAmount(amount)` returns smaller non-negative candidates: 0, half the amount rounded down, and `amount - 1`. It removes duplicates and values that are not smaller, sorts the result and returns an empty list for zero or a negative amount. For 100 the candidates are `[0, 50, 99]`; for 1 the result is `[0]`. This is a small heuristic that proposes simpler amounts. It does not run a full shrinking search and does not promise a minimal counterexample.",
+          "es": "`shrinkAmount(amount)` devuelve candidatos más pequeños no negativos: 0, la mitad del importe redondeada hacia abajo y `amount - 1`. Elimina duplicados y valores que no son más pequeños, ordena el resultado y devuelve una lista vacía para cero o un importe negativo. Para 100 los candidatos son `[0, 50, 99]`; para 1 el resultado es `[0]`. Es una heurística pequeña que propone importes más simples. No ejecuta una búsqueda completa de reducción ni promete un contraejemplo mínimo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Valid checks, a failing property and limits",
+        "es": "Comprobaciones válidas, una propiedad que falla y límites"
+      },
+      "paragraphs": [
+        {
+          "en": "With the same seed and count, `generatePropertySamples` returns the same list. Different seeds usually give different lists, as the test for seeds 7 and 8 shows. Every generated amount is an integer from 0 to 900. `checkOrderProperty(42, 25)` returns `ok: true` and `checked: 25`; the two totals agree. `checkLimitProperty(1, 20, 500)` returns `ok: false` at checked 3 because the third generated sample has an amount above 500. The report keeps the seed, so the failure can be reproduced. In `src/type-checks.ts`, a text amount and a text `checked` count each give TS2322.",
+          "es": "Con la misma semilla y cantidad, `generatePropertySamples` devuelve la misma lista. Semillas distintas suelen dar listas distintas, como muestra la prueba con las semillas 7 y 8. Cada importe generado es un entero de 0 a 900. `checkOrderProperty(42, 25)` devuelve `ok: true` y `checked: 25`; los dos totales coinciden. `checkLimitProperty(1, 20, 500)` devuelve `ok: false` en checked 3 porque la tercera muestra generada tiene un importe mayor que 500. El informe conserva la semilla, así el fallo se puede reproducir. En `src/type-checks.ts`, un importe de texto y un contador `checked` de texto dan TS2322 cada uno."
+        },
+        {
+          "en": "A property test is not a proof. Passing 25 generated samples shows only that those 25 inputs satisfied the rule. The generator covers a small range and may never produce an edge case you did not imagine. The deterministic generator in this lesson is useful because it is easy to repeat and inspect; it is not a replacement for a mature property-testing library. The oracle is also course code: if both total functions had the same bug, the property could pass and still be wrong.",
+          "es": "Una prueba de propiedades no es una demostración. Pasar 25 muestras generadas muestra solo que esas 25 entradas cumplieron la regla. El generador cubre un rango pequeño y puede no producir nunca un caso límite que no imaginaste. El generador determinista de esta lección es útil porque es fácil de repetir e inspeccionar; no reemplaza a una biblioteca madura de pruebas de propiedades. El oráculo también es código del curso: si ambas funciones de total tuvieran el mismo error, la propiedad podría pasar y seguir equivocada."
+        },
+        {
+          "en": "The shrinking helper returns candidates; it does not test them. A caller would run the property again on each smaller candidate to find the smallest failure. The limit property fails by design because limit 500 is below the generated maximum 900. That failure demonstrates the report shape; it is not a defect in the fictional pension calculation.",
+          "es": "El ayudante de reducción devuelve candidatos; no los prueba. Quien llama ejecutaría la propiedad otra vez con cada candidato más pequeño para encontrar el fallo más pequeño. La propiedad de límite falla por diseño porque el límite 500 está por debajo del máximo generado 900. Ese fallo demuestra la forma del informe; no es un defecto del cálculo ficticio de pensiones."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler and tests check",
+        "es": "Lo que comprueban el compilador y las pruebas"
+      },
+      "paragraphs": [
+        {
+          "en": "`tsc --noEmit` checks the declared types, the generic-free helpers and the two expected errors. The six tests run the emitted JavaScript with chosen seeds and counts. They check reproducibility, range, order independence, one failing limit property and shrinking candidates. They do not prove the property for all amounts or all lists.",
+          "es": "`tsc --noEmit` comprueba los tipos declarados, los ayudantes sin genéricos y los dos errores esperados. Las seis pruebas ejecutan el JavaScript emitido con semillas y cantidades elegidas. Comprueban reproducibilidad, rango, independencia del orden, una propiedad de límite que falla y candidatos de reducción. No demuestran la propiedad para todos los importes ni todas las listas."
+        },
+        {
+          "en": "The Node.js test runner runs the files passed on the command line. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. No timing or speed measurement is made, and no performance claim is attached to generators, shrinking or the reduce loop.",
+          "es": "El ejecutor de pruebas de Node.js ejecuta los archivos pasados en la línea de comandos. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. No se hace ninguna medición de tiempo o velocidad, y no se atribuye ninguna afirmación de rendimiento a los generadores, la reducción ni el bucle de reduce."
+        },
+        {
+          "en": "The member ids, amounts, seeds and limits are fictional. Lesson 41.2 applies this testing style to algebraic laws from modules 22 and 23. Module 43 studies packaging and measurable performance. The source article describes QuickCheck, a Haskell library, not this TypeScript lab; the lab is a course adaptation.",
+          "es": "Los identificadores de afiliado, importes, semillas y límites son ficticios. La lección 41.2 aplica este estilo de prueba a leyes algebraicas de los módulos 22 y 23. El módulo 43 estudia empaquetado y rendimiento medible. El artículo de la fuente describe QuickCheck, una biblioteca de Haskell, no este laboratorio de TypeScript; el laboratorio es una adaptación del curso."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/property-tests.ts, add an import and compile-only checks to src/type-checks.ts, and add test/property.test.js. Check the types, compile, then run six tests. The pension samples and seeds are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/property-tests.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/property.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Las muestras y semillas de pensiones son ficticias."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export interface PropertySample {\n  readonly memberId: string;\n  readonly amount: number;\n}\n\nexport interface PropertyReport {\n  readonly ok: boolean;\n  readonly seed: number;\n  readonly checked: number;\n  readonly counterexample?: PropertySample;\n}\n\nexport const propertyNextSeed = (seed: number): number =>\n  (Math.imul(seed, 1664525) + 1013904223) >>> 0;\n\nexport const generatePropertySamples = (\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Create src/property-tests.ts with the sample, report and deterministic seed function.",
+          "es": "Crea src/property-tests.ts con la muestra, el informe y la función determinista de semilla."
+        }
+      },
+      {
+        "text": "  seed: number,\n  count: number,\n): readonly PropertySample[] => {\n  const samples: PropertySample[] = [];\n  let state = seed;\n  for (let index = 0; index < count; index += 1) {\n    state = propertyNextSeed(state);\n    samples.push({\n      memberId: `P-${String(state % 10000).padStart(4, '0')}`,\n      amount: state % 901,\n    });\n  }\n  return samples;\n};\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the sample generator body to src/property-tests.ts.",
+          "es": "Agrega el cuerpo del generador de muestras a src/property-tests.ts."
+        }
+      },
+      {
+        "text": "export const totalByReduce = (samples: readonly PropertySample[]): number =>\n  samples.reduce((total, sample) => total + sample.amount, 0);\n\nexport const totalByLoop = (samples: readonly PropertySample[]): number => {\n  let total = 0;\n  for (const sample of samples) total += sample.amount;\n  return total;\n};\n\nexport const checkOrderProperty = (seed: number, count: number): PropertyReport => {\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the two total functions and the start of checkOrderProperty to src/property-tests.ts.",
+          "es": "Agrega las dos funciones de total y el inicio de checkOrderProperty a src/property-tests.ts."
+        }
+      },
+      {
+        "text": "  const samples = generatePropertySamples(seed, count);\n  const forward = totalByReduce(samples);\n  const reversed = totalByLoop([...samples].reverse());\n  if (forward !== reversed) return { ok: false, seed, checked: samples.length, counterexample: samples[0] };\n  return { ok: true, seed, checked: samples.length };\n};\n\nexport const checkLimitProperty = (\n  seed: number,\n  count: number,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the rest of checkOrderProperty and the start of checkLimitProperty.",
+          "es": "Agrega el resto de checkOrderProperty y el inicio de checkLimitProperty."
+        }
+      },
+      {
+        "text": "  limit: number,\n): PropertyReport => {\n  const samples = generatePropertySamples(seed, count);\n  for (let index = 0; index < samples.length; index += 1) {\n    const sample = samples[index];\n    if (sample !== undefined && sample.amount > limit) {\n      return { ok: false, seed, checked: index + 1, counterexample: sample };\n    }\n  }\n  return { ok: true, seed, checked: samples.length };\n};\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the rest of checkLimitProperty.",
+          "es": "Agrega el resto de checkLimitProperty."
+        }
+      },
+      {
+        "text": "export const shrinkAmount = (amount: number): readonly number[] => {\n  if (amount <= 0) return [];\n  const candidates = [0, Math.floor(amount / 2), amount - 1];\n  const unique = [...new Set(candidates)].filter((value) => value >= 0 && value < amount);\n  return unique.sort((left, right) => left - right);\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the shrinking helper that proposes smaller non-negative amounts.",
+          "es": "Agrega el ayudante de reducción que propone importes más pequeños no negativos."
+        }
+      },
+      {
+        "text": "import {\n  checkLimitProperty,\n  checkOrderProperty,\n  generatePropertySamples,\n  shrinkAmount,\n  type PropertyReport,\n  type PropertySample,\n} from './property-tests.js';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts junto a las importaciones existentes. El archivo se comprueba pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst propertySeedSample: PropertySample = generatePropertySamples(7, 1)[0];\nconst propertyOrderReport: PropertyReport = checkOrderProperty(42, 10);\nconst propertyLimitReport: PropertyReport = checkLimitProperty(1, 10, 500);\nconst propertySmaller = shrinkAmount(100);\n\n// @ts-expect-error amount must be a number.\nconst propertyBadSample: PropertySample = { memberId: 'P-9001', amount: '100' };\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a generated sample, both reports and a shrink result to src/type-checks.ts.",
+          "es": "Agrega una muestra generada, ambos informes y un resultado de reducción a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "// @ts-expect-error checked is a number in every report.\nconst propertyBadReport: PropertyReport = { ok: true, seed: 1, checked: '10' };\n\nexport const propertyTestChecks = [\n  propertySeedSample,\n  propertyOrderReport,\n  propertyLimitReport,\n  propertySmaller,\n  propertyBadSample,\n  propertyBadReport,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export array that uses every property check value.",
+          "es": "Agrega el arreglo exportado que usa cada valor de comprobación de propiedades."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  checkLimitProperty,\n  checkOrderProperty,\n  generatePropertySamples,\n  shrinkAmount,\n  totalByLoop,\n  totalByReduce,\n} from '../dist/property-tests.js';\n\ntest('the same seed gives the same sample sequence', () => {\n  assert.deepEqual(generatePropertySamples(7, 4), generatePropertySamples(7, 4));\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Create test/property.test.js with the emitted imports and the first test.",
+          "es": "Crea test/property.test.js con las importaciones emitidas y la primera prueba."
+        }
+      },
+      {
+        "text": "test('different seeds give different sequences', () => {\n  assert.notDeepEqual(generatePropertySamples(7, 4), generatePropertySamples(8, 4));\n});\n\ntest('generated samples keep integer amounts in range', () => {\n  for (const sample of generatePropertySamples(11, 30)) {\n    assert.equal(Number.isInteger(sample.amount), true);\n    assert.equal(sample.amount >= 0 && sample.amount <= 900, true);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the different-seeds test and the start of the range test to test/property.test.js.",
+          "es": "Agrega la prueba de semillas distintas y el inicio de la prueba de rango a test/property.test.js."
+        }
+      },
+      {
+        "text": "    assert.match(sample.memberId, /^P-[0-9]{4}$/);\n  }\n});\n\ntest('the generated total does not depend on order', () => {\n  const samples = generatePropertySamples(42, 25);\n  const report = checkOrderProperty(42, 25);\n  assert.equal(report.ok, true);\n  assert.equal(report.checked, 25);\n  assert.equal(totalByReduce(samples), totalByLoop([...samples].reverse()));\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the rest of the range test, the order test and the start of the limit test.",
+          "es": "Agrega el resto de la prueba de rango, la prueba de orden y el inicio de la prueba de límite."
+        }
+      },
+      {
+        "text": "test('the limit property reports a counterexample for its seed', () => {\n  const report = checkLimitProperty(1, 20, 500);\n  assert.equal(report.ok, false);\n  assert.equal(report.seed, 1);\n  assert.equal(report.checked, 3);\n  assert.equal(report.counterexample.amount > 500, true);\n});\n\ntest('shrinkAmount proposes smaller non-negative amounts', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the rest of the limit test and the start of the shrink test.",
+          "es": "Agrega el resto de la prueba de límite y el inicio de la prueba de reducción."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(shrinkAmount(100), [0, 50, 99]);\n  assert.deepEqual(shrinkAmount(1), [0]);\n  assert.deepEqual(shrinkAmount(0), []);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish the shrink-helper test.",
+          "es": "Termina la prueba del ayudante de reducción."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks all TypeScript files and writes nothing. Each // @ts-expect-error line is expected; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba todos los archivos TypeScript y no escribe nada. Cada línea // @ts-expect-error es esperada; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/property-tests.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/property-tests.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/property.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The source steps make src/property-tests.ts. The import step and check steps extend src/type-checks.ts. The test steps make test/property.test.js. The property names avoid a clash with earlier lessons.",
+        "es": "Los pasos de código fuente forman src/property-tests.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. Los pasos de prueba forman test/property.test.js. Los nombres de propiedades evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2322 for the text amount and TS2322 for the text checked count. tsc fails if one of these errors disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por el importe de texto y TS2322 por el contador checked de texto. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/property-tests.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/property-tests.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0 and six tests passed. Without the directives, the two marked lines give TS2322 twice. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las dos líneas marcadas dan TS2322 dos veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, amounts, seeds and limits are fictional. Passing generated samples is evidence for those samples, not a proof for all inputs.",
+        "es": "Los identificadores de afiliado, importes, semillas y límites son ficticios. Pasar muestras generadas es evidencia para esas muestras, no una demostración para todas las entradas."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M41.L1.P1",
+      "question": {
+        "en": "Define seed, property, counterexample and shrinking in the context of this lesson.",
+        "es": "Define semilla, propiedad, contraejemplo y reducción en el contexto de esta lección."
+      },
+      "answer": {
+        "en": "A seed is the starting number for `generatePropertySamples`; the same seed and count reproduce the same samples. A property is a rule that should hold for every generated input, such as the total being independent of order. A counterexample is a generated input that makes the rule false, as `checkLimitProperty(1, 20, 500)` reports for its third sample. Shrinking proposes smaller related inputs, such as `shrinkAmount(100)` returning `[0, 50, 99]`, but it does not test them automatically.",
+        "es": "Una semilla es el número inicial de `generatePropertySamples`; la misma semilla y cantidad reproducen las mismas muestras. Una propiedad es una regla que debe cumplirse para cada entrada generada, como que el total no dependa del orden. Un contraejemplo es una entrada generada que hace falsa la regla, como informa `checkLimitProperty(1, 20, 500)` para su tercera muestra. La reducción propone entradas relacionadas más pequeñas, como `shrinkAmount(100)` devolviendo `[0, 50, 99]`, pero no las prueba automáticamente."
+      }
+    },
+    {
+      "id": "M41.L1.P2",
+      "question": {
+        "en": "Why can a property test pass on 25 samples and still miss a bug?",
+        "es": "¿Por qué una prueba de propiedades puede pasar con 25 muestras y aun así no detectar un error?"
+      },
+      "answer": {
+        "en": "The test checks only the 25 generated inputs. The generator covers a limited range and might never produce a specific edge case. The oracle could also share the same bug as the implementation. A passing run is evidence for those samples, not a proof for all inputs; add targeted examples, widen generators or use a specified proof where needed.",
+        "es": "La prueba comprueba solo las 25 entradas generadas. El generador cubre un rango limitado y podría no producir nunca un caso límite concreto. El oráculo también podría compartir el mismo error que la implementación. Una ejecución que pasa es evidencia para esas muestras, no una demostración para todas las entradas; añade ejemplos dirigidos, amplía los generadores o usa una demostración especificada cuando haga falta."
+      }
+    },
+    {
+      "id": "M41.L1.P3",
+      "question": {
+        "en": "Explain how the lesson uses a seed, a generator, an oracle and a report to test the fictional contribution total.",
+        "es": "Explica cómo la lección usa una semilla, un generador, un oráculo y un informe para probar el total ficticio de contribuciones."
+      },
+      "answer": {
+        "en": "`generatePropertySamples(seed, count)` uses the deterministic `propertyNextSeed` to build contribution samples with member ids and integer amounts. Two implementations, `totalByReduce` and `totalByLoop`, act as an oracle pair; `checkOrderProperty` compares the forward and reversed totals and returns a `PropertyReport`. The report records `ok`, `seed`, `checked` and an optional `counterexample`, so a failure can be repeated. Limits remain: finite samples, a small generator and an oracle that is also course code.",
+        "es": "`generatePropertySamples(seed, count)` usa `propertyNextSeed` determinista para construir muestras de contribuciones con identificadores de afiliado e importes enteros. Dos implementaciones, `totalByReduce` y `totalByLoop`, actúan como par de oráculos; `checkOrderProperty` compara los totales hacia adelante e invertido y devuelve un `PropertyReport`. El informe registra `ok`, `seed`, `checked` y un `counterexample` opcional, así un fallo se puede repetir. Quedan límites: muestras finitas, un generador pequeño y un oráculo que también es código del curso."
+      }
+    }
+  ]
+}

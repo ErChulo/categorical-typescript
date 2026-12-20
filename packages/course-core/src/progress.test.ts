@@ -64,7 +64,7 @@ function reviewedAssessment(moduleId: string): AssessmentDefinition {
 
 const baseContext: ProgressImportContext = {
   modules,
-  assessments: [reviewedAssessment('M13'), reviewedAssessment('M14')],
+  assessments: [reviewedAssessment('M13'), reviewedAssessment('M14'), reviewedAssessment('M15'), reviewedAssessment('M16')],
   capstones: CAPSTONES,
   capstoneAssessments: [],
   courseRevision: COURSE_REVISION,
@@ -516,8 +516,38 @@ describe('next module step', () => {
     expect(step?.lessonId).toBeNull();
   });
 
-  it('skips the empty M15 after M14 and falls back to the next written lesson', () => {
-    let record = passModule(passModule(empty(), 'M13'), 'M14');
+  it('points to the first written lesson of M15 after M14', () => {
+    const record = passModule(passModule(empty(), 'M13'), 'M14');
+    const step = nextModuleStep(record, modules, reviewed);
+    expect(step?.module.id).toBe('M15');
+    expect(step?.state).toBe('AVAILABLE');
+    expect(step?.lessonId).toBe('M15.L1');
+  });
+
+  it('points to the first written lesson of M16 after M15', () => {
+    const record = passModule(passModule(passModule(empty(), 'M13'), 'M14'), 'M15');
+    const step = nextModuleStep(record, modules, reviewed);
+    expect(step?.module.id).toBe('M16');
+    expect(step?.state).toBe('AVAILABLE');
+    expect(step?.lessonId).toBe('M16.L1');
+  });
+
+  it('points to the first written lesson of M17 after M16', () => {
+    const record = passModule(passModule(passModule(passModule(empty(), 'M13'), 'M14'), 'M15'), 'M16');
+    const step = nextModuleStep(record, modules, reviewed);
+    expect(step?.module.id).toBe('M17');
+    expect(step?.state).toBe('AVAILABLE');
+    expect(step?.lessonId).toBe('M17.L1');
+  });
+
+  it('skips a completed M15 with no reviewed assessment and falls back to M01 lessons', () => {
+    const m15 = modules.find((module) => module.id === 'M15')!;
+    const pilotOnly: ProgressImportContext = {
+      ...baseContext,
+      assessments: [reviewedAssessment('M13'), reviewedAssessment('M14')],
+    };
+    let record = passModule(passModule(empty(), 'M13', pilotOnly), 'M14', pilotOnly);
+    record = completeLessons(record, m15, pilotOnly);
     let step = nextModuleStep(record, modules, reviewed);
     expect(step?.module.id).toBe('M01');
     expect(step?.lessonId).toBe('M01.L1');
@@ -531,7 +561,13 @@ describe('next module step', () => {
   });
 
   it('returns null when no written module remains', () => {
-    let record = passModule(passModule(empty(), 'M13'), 'M14');
+    const m15 = modules.find((module) => module.id === 'M15')!;
+    const pilotOnly: ProgressImportContext = {
+      ...baseContext,
+      assessments: [reviewedAssessment('M13'), reviewedAssessment('M14')],
+    };
+    let record = passModule(passModule(empty(), 'M13', pilotOnly), 'M14', pilotOnly);
+    record = completeLessons(record, m15, pilotOnly);
     for (const lessonId of ['M01.L1', 'M01.L2']) {
       const completed = markLessonComplete(record, m01, lessonId, NOW, baseContext);
       if (!completed.ok) throw new Error(completed.error);

@@ -9,7 +9,17 @@
       "oldRevision": "e0",
       "newRevision": "e3",
       "prerequisites": [],
-      "sourceRefs": [],
+      "sourceRefs": [
+        "SRC-BASH-PROMPT",
+        "SRC-BASH-TILDE",
+        "SRC-BASH-BUILTINS",
+        "SRC-BASH-QUOTING",
+        "SRC-BASH-LISTS",
+        "SRC-BASH-EXIT-STATUS",
+        "SRC-COREUTILS-MKDIR",
+        "SRC-COREUTILS-TOUCH",
+        "SRC-COREUTILS-LS"
+      ],
       "reviewerType": "separate-agent",
       "reviewState": "reviewed",
       "semanticReview": "pass",
@@ -48,7 +58,18 @@
       "prerequisites": [
         "M01.L1"
       ],
-      "sourceRefs": [],
+      "sourceRefs": [
+        "SRC-COREUTILS-MKDIR",
+        "SRC-COREUTILS-TOUCH",
+        "SRC-COREUTILS-CP",
+        "SRC-COREUTILS-MV",
+        "SRC-COREUTILS-RM",
+        "SRC-COREUTILS-HEAD",
+        "SRC-COREUTILS-TAIL",
+        "SRC-COREUTILS-WC",
+        "SRC-COREUTILS-CAT",
+        "SRC-COREUTILS-LS"
+      ],
       "reviewerType": "separate-agent",
       "reviewState": "reviewed",
       "semanticReview": "pass",
@@ -84,10 +105,10 @@
       "title": "Composition and identity",
       "oldRevision": "e0",
       "newRevision": "e3",
-      "prerequisites": [
-        "M07"
+      "prerequisites": [],
+      "sourceRefs": [
+        "SRC-FUNCTION-COMPOSITION"
       ],
-      "sourceRefs": [],
       "reviewerType": "separate-agent",
       "reviewState": "reviewed",
       "semanticReview": "pass",
@@ -115,6 +136,57 @@
         "apps/web/src/content/lessons/m08.l1.json"
       ],
       "disposition": "Final separate-agent review 2026-12-12: pass, no material defect. Earlier rounds moved the need first, stated the A/B/C types, corrected the caption and replaced the tests claim with a testable-function claim."
+    },
+    {
+      "contentId": "M08.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Laws and tests",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M08.L1"
+      ],
+      "sourceRefs": [
+        "SRC-FUNCTION-COMPOSITION",
+        "SRC-TS-FUNCTION-TYPES",
+        "SRC-CTFP-KLEISLI-MONAD-M26",
+        "SRC-CTFP-PURE-FUNCTIONS-M07",
+        "SRC-NODE-TEST",
+        "SRC-NODE-ASSERT"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 87 lessons, 322 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/composition.test.js test/composition-laws.test.js (12 pass: 6 lesson 8.1 checks + 6 law checks)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, delta over the M15+M16 baseline: TS2322 once, TS2345 once; matches recorded expectation"
+        },
+        {
+          "name": "bilingual review",
+          "status": "pass",
+          "evidence": "English/Spanish review and re-review in docs/PEDAGOGICAL-EDITORIAL-AUDIT.md"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m08.l2.json"
+      ],
+      "disposition": "Separate-agent re-review 2026-12-20: semantic, prose and parity pass. All findings fixed: identity test labels, P3 NaN claim, P2 diagnostics, note 5, IC08/IC10/IC15, A-D number note, existing CTFP 20.1 source support; lab tsc 0, 12 tests pass, TS2322 once and TS2345 once without directives."
     },
     {
       "contentId": "M09.L1",
@@ -1403,6 +1475,2788 @@
         "apps/web/src/content/lessons/m14.l2.json"
       ],
       "disposition": "Separate-agent audit 2026-12-14 fixed P1's curry order, step boundaries, unused import, finite counts and IC15. tsc 0; 14 tests pass; all 35 browser tests pass on 2026-12-15, including M14.L2 and 82 cards. Agent review, not human."
+    },
+    {
+      "contentId": "M15.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Structural typing and assignability",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M14.L2"
+      ],
+      "sourceRefs": [
+        "SRC-TS-COMPATIBILITY",
+        "SRC-TS-OBJECT-TYPES"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (74 sources, 24 lessons, 100 references)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "tsc --noEmit 0; tsc 0; node --test test/structural.test.js (6 pass); freshly rebuilt from the lesson step bytes"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without the directives: TS2353 once, TS2741 once and TS2322 once"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m15.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20 fixed the argument rule, attribution, bivariance wording and counts. tsc 0; 6 tests pass; step bytes equal the scratch files. Agent review, not human."
+    },
+    {
+      "contentId": "M15.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Inference, contextual typing and narrowing",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M15.L1"
+      ],
+      "sourceRefs": [
+        "SRC-TS-INFERENCE",
+        "SRC-TS-NARROWING",
+        "SRC-TS-LITERAL-TYPES",
+        "SRC-TS-SATISFIES"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (74 sources, 24 lessons, 100 references)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "tsc --noEmit 0; tsc 0; node --test test/structural.test.js test/inference.test.js (13 pass, 7 new); freshly rebuilt from the lesson step bytes"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without the directives: TS2322 twice and TS2345 once"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m15.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20 fixed comments, citations, IC evidence and syntax. tsc 0; 13 tests pass (7 new); step bytes equal the scratch files. Agent review, not human."
+    },
+    {
+      "contentId": "M16.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Union and intersection types",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M15.L2"
+      ],
+      "sourceRefs": [
+        "SRC-TS-UNIONS",
+        "SRC-TS-INTERSECTIONS"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (review-time: 79 sources, 26 lessons, 105 references)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "tsc --noEmit 0; tsc 0; node --test test/structural.test.js test/inference.test.js test/unions.test.js (19 pass cumulative, 6 new); freshly rebuilt from the lesson step bytes"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without the directives: TS2339 once and TS2322 twice"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m16.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20 fixed IC15 evidence, erasure and boolean wording, and Spanish practice wording. tsc 0; 25 cumulative tests pass (6 new); step bytes equal scratch files. Agent review, not human."
+    },
+    {
+      "contentId": "M16.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Interfaces, type aliases and declaration merging",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M16.L1"
+      ],
+      "sourceRefs": [
+        "SRC-TS-INTERFACES",
+        "SRC-TS-TYPE-ALIASES",
+        "SRC-TS-DECLARATION-MERGING"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (review-time: 79 sources, 26 lessons, 105 references)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "tsc --noEmit 0; tsc 0; node --test test/structural.test.js test/inference.test.js test/unions.test.js test/interfaces.test.js (25 pass cumulative, 6 new); freshly rebuilt from the lesson step bytes"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without the directives: TS2300 twice, TS2741 twice and TS2717 once"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m16.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20 fixed the dangling example, section 2.0 link, error-message and erasure wording, and IC15 evidence. tsc 0; 12 M16 tests pass; step bytes equal scratch files. Agent review, not human."
+    },
+    {
+      "contentId": "M05.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Value equality and coercion",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M04.L2"
+      ],
+      "sourceRefs": [
+        "SRC-MDN-STRICT-EQUALITY-M05",
+        "SRC-MDN-LOOSE-EQUALITY-M05",
+        "SRC-MDN-OBJECT-IS-M05"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/equality.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x1, TS2345 x1, TS2741 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m05.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: replaced unverified Number.isNaN API claim with lab observation; fixed step-comment grammar. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M05.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Closures, iterators and numeric limits",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M05.L1"
+      ],
+      "sourceRefs": [
+        "SRC-MDN-CLOSURES-M05",
+        "SRC-MDN-ITERABLE-M05",
+        "SRC-MDN-ITERATOR-M05",
+        "SRC-MDN-MAX-SAFE-INTEGER-M05"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/equality.test.js test/iteration.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x1, TS2345 x2; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m05.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed step-comment grammar. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M06.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Types as sets of values",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M05.L2"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-SET-M06",
+        "SRC-WIKI-SET-UNION-M06",
+        "SRC-WIKI-SET-INTERSECTION-M06",
+        "SRC-WIKI-SET-CARDINALITY-M06",
+        "SRC-TS-LITERAL-TYPES",
+        "SRC-TS-UNIONS",
+        "SRC-TS-INTERSECTIONS"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/type-sets.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x3; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m06.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed step-comment grammar. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M06.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "unknown, any, void and never",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M06.L1"
+      ],
+      "sourceRefs": [
+        "SRC-TS-UNKNOWN-M06",
+        "SRC-TS-ANY-M06",
+        "SRC-TS-NEVER",
+        "SRC-TS-VOID",
+        "SRC-TS-NULL-UNDEFINED"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/type-sets.test.js test/special-types.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS18046 x1, TS2322 x2; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m06.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: tightened unknown and null/undefined source claims, IC15 evidence and Spanish assertion wording; fixed step-comment grammar. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M07.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Typed functions as morphisms",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M06.L2"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-COMPOSABILITY-M07",
+        "SRC-CTFP-PURE-FUNCTIONS-M07"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/morphisms.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x1, TS2741 x2; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m07.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed lab opening reference from lesson 4.2 to 6.2 in intro and step comment. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M07.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Function types and function values",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M07.L1"
+      ],
+      "sourceRefs": [
+        "SRC-TS-FUNCTION-TYPES",
+        "SRC-CTFP-CURRYING",
+        "SRC-CTFP-EXPONENTIALS",
+        "SRC-CTFP-PURE-FUNCTIONS-M07"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/morphisms.test.js test/function-types.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x2, TS2345 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m07.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed IC11 evidence to match section text. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M17.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Generic types and inference",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M16.L2"
+      ],
+      "sourceRefs": [
+        "SRC-TS-GENERIC-FUNCTIONS-M17",
+        "SRC-TS-GENERIC-TYPES-M17"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/generics.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x1, TS2345 x2; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m17.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: no material defect found. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M17.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Generic constraints and defaults",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M17.L1"
+      ],
+      "sourceRefs": [
+        "SRC-TS-GENERIC-CONSTRAINTS-M17",
+        "SRC-TS-GENERIC-DEFAULTS-M17",
+        "SRC-TS-INTERSECTIONS"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/generics.test.js test/generic-constraints.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x2, TS2344 x1, TS2345 x1, TS2353 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m17.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: changed 'lower bound on type argument' to 'minimum capability'; fixed IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M18.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Variance and function assignability",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M17.L2"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-VARIANCE-M18",
+        "SRC-TS-BIVARIANCE-M18"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/variance.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x3; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m18.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M18.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Soundness limits",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M18.L1"
+      ],
+      "sourceRefs": [
+        "SRC-TS-SOUNDNESS-M18",
+        "SRC-WIKI-TYPE-SAFETY-M18",
+        "SRC-TS-ANY-M18",
+        "SRC-TS-ASSERTIONS-M18",
+        "SRC-TS-BIVARIANCE-M18"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/variance.test.js test/soundness.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS18046 x1, TS2322 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m18.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed Spanish 'insólido' to 'no sólido'; fixed IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M19.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Keys and indexed access",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M18.L2"
+      ],
+      "sourceRefs": [
+        "SRC-TS-KEYOF-M19",
+        "SRC-TS-TYPEOF-M19",
+        "SRC-TS-INDEXED-ACCESS-M19"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/keys.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x2, TS2339 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m19.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: no material defect found. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M19.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Mapped types and key remapping",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M19.L1"
+      ],
+      "sourceRefs": [
+        "SRC-TS-MAPPED-TYPES-M19",
+        "SRC-TS-MAPPING-MODIFIERS-M19",
+        "SRC-TS-KEY-REMAPPING-M19"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/keys.test.js test/mapped.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x1, TS2339 x1, TS2540 x1, TS2741 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m19.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: practice P1 now asks for five mapped-type operations and lists the aliased form. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M20.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Conditional types and distribution",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M19.L2"
+      ],
+      "sourceRefs": [
+        "SRC-TS-CONDITIONAL-TYPES-M20",
+        "SRC-TS-CONDITIONAL-CONSTRAINTS-M20",
+        "SRC-TS-CONDITIONAL-INFER-M20",
+        "SRC-TS-CONDITIONAL-DISTRIBUTE-M20"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/conditional.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x4, TS2741 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m20.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: separated generic constraint from conditional true-branch wording; tightened supportedClaim. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M20.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Template literal types and inference",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M20.L1"
+      ],
+      "sourceRefs": [
+        "SRC-TS-TEMPLATE-LITERALS-M20",
+        "SRC-TS-TEMPLATE-UNIONS-M20",
+        "SRC-TS-TEMPLATE-INFERENCE-M20",
+        "SRC-TS-TEMPLATE-INTRINSIC-M20",
+        "SRC-TS-CONDITIONAL-INFER-M20"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/conditional.test.js test/templates.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x3, TS2820 x2; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m20.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: no material defect found. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M21.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Recursive and utility types",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M20.L2"
+      ],
+      "sourceRefs": [
+        "SRC-TS-RECURSIVE-ALIASES-M21",
+        "SRC-TS-UTILITY-PARTIAL-M21",
+        "SRC-TS-UTILITY-REQUIRED-M21",
+        "SRC-TS-UTILITY-READONLY-M21",
+        "SRC-TS-UTILITY-PICK-M21",
+        "SRC-TS-UTILITY-OMIT-M21",
+        "SRC-TS-UTILITY-RECORD-M21"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/utilities.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x1, TS2353 x1, TS2456 x1, TS2540 x1, TS2741 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m21.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: practice P2 now limits rejection to excess-property checks on object literals. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M21.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Branded types and higher-kinded emulation",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M21.L1"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-NOMINAL-M21",
+        "SRC-WIKI-KIND-M21",
+        "SRC-TS-GENERIC-OBJECT-TYPES-M21"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/utilities.test.js test/brands.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x3, TS2741 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m21.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: clarified Box.label is absent from static HKT type, not removed at run time. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M22.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Semigroups and associative operations",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M21.L2"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-MONOID-SET-M22",
+        "SRC-CTFP-MONOID-CATEGORY-M22"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/semigroups.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x2; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m22.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: no material defect found. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M22.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Monoids, identity and folding",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M22.L1"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-MONOID-SET-M22",
+        "SRC-CTFP-MONOID-CATEGORY-M22",
+        "SRC-CTFP-MONOID-OBJECT-M22",
+        "SRC-CTFP-FREE-MONOID-M22"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/semigroups.test.js test/monoids.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x2; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m22.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: no material defect found. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M23.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Functors and the functor laws",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M22.L2"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-FUNCTORS-M23",
+        "SRC-CTFP-FUNCTOR-LAWS-M23",
+        "SRC-CTFP-FUNCTOR-CONTAINERS-M23"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/functors.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x1, TS2740 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m23.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: no material defect found. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M23.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Bifunctors and contravariant positions",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M23.L1"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-BIFUNCTORS-M23",
+        "SRC-CTFP-CONTRAVARIANT-M23",
+        "SRC-CTFP-FUNCTOR-LAWS-M23"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/functors.test.js test/bifunctors.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x1, TS2339 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m23.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: no material defect found. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M24.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Natural transformations",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M23.L2"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-NATURAL-TRANSFORMATIONS-M24",
+        "SRC-CTFP-POLYMORPHIC-M24"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/natural.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x2; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m24.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M24.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Naturality squares",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M24.L1"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-NATURAL-TRANSFORMATIONS-M24",
+        "SRC-CTFP-POLYMORPHIC-M24",
+        "SRC-CTFP-BEYOND-NATURALITY-M24"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/natural.test.js test/naturality.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x2; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m24.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed IC15 evidence; replaced top/left path wording with map-then-transform wording. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M25.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Applicative functors",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M24.L2"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-APPLICATIVE-OVERVIEW-M25",
+        "SRC-WIKI-APPLICATIVE-DEFINITION-M25",
+        "SRC-WIKI-APPLICATIVE-EXAMPLES-M25"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/applicative.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x1, TS2345 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m25.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M25.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Independent validation",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M25.L1"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-DATA-VALIDATION-M25",
+        "SRC-WIKI-DATA-VALIDATION-GUARANTEES-M25",
+        "SRC-WIKI-APPLICATIVE-DEFINITION-M25"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/applicative.test.js test/validation.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x1, TS2345 x2; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m25.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M26.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Monads and their laws",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M25.L2"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-KLEISLI-MONAD-M26",
+        "SRC-CTFP-BIND-M26"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/monads.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x3; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m26.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed contradictory mapAttempt/chainAttempt failure sentence; clarified right-identity practice; fixed IC05/IC08/IC14/IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M26.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Kleisli composition",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M26.L1"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-KLEISLI-COMPOSITION-M26",
+        "SRC-CTFP-KLEISLI-MONAD-M26",
+        "SRC-CTFP-BIND-M26"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/monads.test.js test/kleisli.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x1, TS2345 x2; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m26.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed IC05/IC08 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M27.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Comonads and context",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M26.L2"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-COMONADS-M27",
+        "SRC-CTFP-COMONAD-EXTRACT-M27",
+        "SRC-CTFP-COMONAD-PRODUCT-M27",
+        "SRC-CTFP-COMONAD-EXTEND-M27",
+        "SRC-CTFP-COMONAD-LAWS-M27"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/comonads.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x3; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m27.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed IC05/IC08/IC14/IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M27.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Cokleisli composition",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M27.L1"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-COMONAD-EXTEND-M27",
+        "SRC-CTFP-COMONAD-STORE-M27",
+        "SRC-CTFP-COMONAD-STREAM-M27",
+        "SRC-CTFP-COMONAD-LAWS-M27"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/comonads.test.js test/cokleisli.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x2, TS2345 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m27.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed IC05/IC08/IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M28.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Foldable structures and order",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M27.L2"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-FOLD-OVERVIEW-M28",
+        "SRC-WIKI-FOLD-ORDER-M28"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/foldable.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x3; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m28.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed left-fold argument order; removed unsupported subsection reference; normalized IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M28.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Traversable structures and effects",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M28.L1"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-APPLICATIVE-DEFINITION-M28",
+        "SRC-WIKI-APPLICATIVE-EXAMPLES-M28"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/foldable.test.js test/traversable.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x2, TS2345 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m28.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M29.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "F-algebras and catamorphisms",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M28.L2"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-F-ALGEBRAS-M29",
+        "SRC-CTFP-CATAMORPHISMS-M29"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/falg.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x2, TS2339 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m29.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: replaced five facts with valid uses and three errors; fixed lesson references to 22.2 and 28.1 and IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M29.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Coalgebras and recursion schemes",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M29.L1"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-COALGEBRAS-M29",
+        "SRC-CTFP-CATAMORPHISMS-M29"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/falg.test.js test/coalgebra.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x2, TS2741 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m29.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed objective grammar, initial-algebra wording, five facts, 28.1 reference and IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M30.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Adjunctions and unit-counit pairs",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M29.L2"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-ADJUNCTIONS-M30",
+        "SRC-CTFP-ADJUNCTION-UNIT-M30",
+        "SRC-CTFP-ADJUNCTION-HOM-M30"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/adjunctions.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x1, TS2345 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m30.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed lab opening reference from 16.2 to 29.2; fixed IC15 references, IC10 evidence and Spanish practice grammar. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M30.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Yoneda, representables and profunctors",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M30.L1"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-YONEDA-M30",
+        "SRC-CTFP-YONEDA-HASKELL-M30",
+        "SRC-CTFP-PROFUNCTORS-M30"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/adjunctions.test.js test/yoneda.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x1, TS2345 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m30.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M31.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Lenses and immutable updates",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M30.L2"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-LENSES-M31",
+        "SRC-WIKI-BIDIRECTIONAL-LENS-M31"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/lenses.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2345 x2; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m31.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: moved Spanish punctuation out of code spans; fixed 30.1/30.2 references and IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M31.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Prisms, traversals and optic laws",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M31.L1"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-LENSES-M31",
+        "SRC-WIKI-BIDIRECTIONAL-OPTICS-M31"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/lenses.test.js test/optics.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2345 x1, TS2532 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m31.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: removed nested code spans around modify; fixed IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M32.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Monad transformers and lifted effects",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M31.L2"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-MONAD-TRANSFORMER-M32",
+        "SRC-WIKI-MONAD-LIFT-M32",
+        "SRC-WIKI-MONAD-OPTION-M32",
+        "SRC-CTFP-MONAD-COMPOSE-M32"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/monad-transformers.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x1, TS2345 x1, TS2554 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m32.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed Spanish diagnostic and transformer wording; IC05 evidence; step comments now name src/type-checks.ts. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M32.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Effect order in a monad stack",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M32.L1"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-MONAD-ORDER-M32",
+        "SRC-WIKI-MONAD-STATE-M32",
+        "SRC-CTFP-MONAD-COMPOSE-M32"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/monad-transformers.test.js test/effect-order.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x2, TS2554 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m32.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed lesson references, Spanish diagnostic wording and IC01/IC04/IC05/IC10 evidence; step comments now name src/type-checks.ts. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M33.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Controlled language for business rules",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M32.L2"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-CNL-M33",
+        "SRC-WIKI-SRS-QUALITY-M33"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/controlled-language.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x2, TS2554 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m33.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed step-count note, Spanish diagnostic wording and IC04/IC05/IC10/IC11 evidence; step comments now name src/type-checks.ts. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M33.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Semantic annotation of rules",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M33.L1"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-ANNOTATION-M33",
+        "SRC-WIKI-MARKUP-ANNOTATION-M33",
+        "SRC-LOGIC-QUANTIFIERS"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/controlled-language.test.js test/rule-annotation.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x2, TS2554 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m33.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed lesson references, step-count note, Spanish diagnostic wording and IC01/IC04/IC05/IC10/IC11 evidence; step comments now name src/type-checks.ts. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M34.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Predicates, axioms and specifications",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M33.L2"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-FORMAL-SPEC-M34",
+        "SRC-WIKI-FORMAL-SPEC-LIMITS-M34",
+        "SRC-LOGIC-QUANTIFIERS"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/formal-spec.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x2, TS2741 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m34.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: changed boundary example to name age 65 and contributionYears 30. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M34.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Commutative diagrams and universal properties",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M34.L1"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-COMMUTATIVE-DIAGRAM-M34",
+        "SRC-WIKI-COMMUTATIVE-DIAGRAM-VERIFY-M34",
+        "SRC-CTFP-COMMUTING-DIAGRAMS-M34",
+        "SRC-WIKI-FORMAL-SPEC-LIMITS-M34"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/formal-spec.test.js test/commuting.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x2, TS2741 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m34.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M35.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Limits and colimits",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M34.L2"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-LIMIT-ISOMORPHISM-M35",
+        "SRC-CTFP-COLIMITS-M35",
+        "SRC-CT4P-PRODUCTS",
+        "SRC-CT4P-COPRODUCTS"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/limits.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x1, TS2741 x2; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m35.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: clarified product is a limit and coproduct is a colimit; fixed Spanish wording; removed five facts count. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M35.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Pullbacks, joins and bag semantics",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M35.L1"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-LIMIT-EXAMPLES-M35",
+        "SRC-WIKI-PULLBACK-M35",
+        "SRC-WIKI-JOIN-M35",
+        "SRC-WIKI-JOIN-NULL-M35",
+        "SRC-WIKI-NULL-SQL-M35"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/limits.test.js test/pullbacks.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x1, TS2741 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m35.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: no material defect found. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M36.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Invariants and algebraic modeling",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M35.L2"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-INVARIANT-DEFINITION-M36",
+        "SRC-WIKI-INVARIANT-M36",
+        "SRC-WIKI-ADT-M36",
+        "SRC-WIKI-ADT-PATTERN-M36",
+        "SRC-TS-UNIONS",
+        "SRC-TS-LITERAL-TYPES"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/invariants.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x1, TS2339 x1, TS2353 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m36.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed prerequisite sentence to cite explicit model assumptions from 35.2. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M36.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "State machines and transitions",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M36.L1"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-FSM-M36",
+        "SRC-WIKI-FSM-CONCEPTS-M36",
+        "SRC-TS-LITERAL-TYPES",
+        "SRC-TS-NARROWING"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/invariants.test.js test/state-machines.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x1, TS2345 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m36.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: attributed never-guard claim to code plus compile-only block. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M37.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Requirement traceability",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M36.L2"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-TRACEABILITY-M37",
+        "SRC-WIKI-TRACEABILITY-POST-M37",
+        "SRC-TS-LITERAL-TYPES"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/traceability.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x2, TS2741 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m37.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: removed false uses three types count. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M37.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "From specification to code",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M37.L1"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-FORMAL-SPEC-M37",
+        "SRC-WIKI-FORMAL-SPEC-ROLE-M37",
+        "SRC-WIKI-FORMAL-SPEC-LIMITS-M37",
+        "SRC-NODE-TEST"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/traceability.test.js test/specCode.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x2, TS2741 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m37.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: no material defect found. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M38.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Option, Result and Either",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M37.L2"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-OPTION-TYPE-M38",
+        "SRC-WIKI-RESULT-TYPE-M38",
+        "SRC-WIKI-TAGGED-UNION-M38"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/option-result.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x2, TS2339 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m38.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: replaced parseUnits style code with actual parseAnnualUnits('0') result. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M38.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Error taxonomy and unknown values",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M38.L1"
+      ],
+      "sourceRefs": [
+        "SRC-TS-UNKNOWN-M38",
+        "SRC-MDN-ERROR-M38",
+        "SRC-WIKI-RESULT-TYPE-M38"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/option-result.test.js test/error-taxonomy.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS18046 x1, TS2322 x2; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m38.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: no material defect found. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M39.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Promises, tasks and cancellation",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M38.L2"
+      ],
+      "sourceRefs": [
+        "SRC-MDN-PROMISE-DESCRIPTION-M39",
+        "SRC-MDN-PROMISE-CHAINING-M39",
+        "SRC-MDN-ABORT-CONTROLLER-M39",
+        "SRC-MDN-ABORT-SIGNAL-M39",
+        "SRC-MDN-ABORT-SIGNAL-METHODS-M39",
+        "SRC-NODE-EVENT-LOOP-M39",
+        "SRC-MDN-ASYNC-FUNCTION-M39",
+        "SRC-MDN-ABORT-SIGNAL-PROPERTIES-M39"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/promises-cancellation.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x1, TS2345 x1, TS2740 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m39.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed XS typo and Spanish settles and state wording. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M39.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Bounded concurrency and worker pools",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M39.L1"
+      ],
+      "sourceRefs": [
+        "SRC-MDN-PROMISE-CONCURRENCY-M39",
+        "SRC-NODE-EVENT-LOOP-PHASES-M39"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/promises-cancellation.test.js test/bounded-concurrency.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x1, TS2345 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m39.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: corrected false items[index] as A explanation and what errors escape try. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M40.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Dependency injection and immutable updates",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M39.L2"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-DEPENDENCY-INJECTION-M40",
+        "SRC-WIKI-PERSISTENT-DATA-M40",
+        "SRC-MDN-STRUCTURED-CLONE-M40"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/injection.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x1, TS2345 x1, TS2741 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m40.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: replaced workbench of module 39 wording; fixed grammar, test precision and final step comment. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M40.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Runtime validation at boundaries",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M40.L1"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-JSON-SCHEMA-M40",
+        "SRC-MDN-JSON-PARSE",
+        "SRC-TS-NARROWING"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/injection.test.js test/boundary.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x1, TS2339 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m40.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: removed false object guard claim; fixed parser and test step comments and IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M41.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Property tests and shrinking",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M40.L2"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-QUICKCHECK-INTRO-M41",
+        "SRC-WIKI-QUICKCHECK-SOFTWARE-M41",
+        "SRC-NODE-TEST"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/property.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x2; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m41.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: removed unsupported early QuickCheck claim; fixed step comments, IC15 evidence and one source claim. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M41.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Verifying algebraic laws",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M41.L1"
+      ],
+      "sourceRefs": [
+        "SRC-CTFP-FUNCTOR-LAWS-M41",
+        "SRC-WIKI-QUICKCHECK-SOFTWARE-M41",
+        "SRC-NODE-TEST"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/property.test.js test/law.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x1, TS2345 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m41.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: removed Spanish-only semigrupos; fixed step comments and IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M42.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Classes, interfaces and decorators",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M41.L2"
+      ],
+      "sourceRefs": [
+        "SRC-TS-CLASSES-M42",
+        "SRC-TS-CLASS-FIELDS-M42",
+        "SRC-TS-CLASS-PARAMETER-PROPERTIES-M42",
+        "SRC-TS-CLASS-IMPLEMENTS-M42",
+        "SRC-TS-CLASS-PRIVATE-M42",
+        "SRC-TS-DECORATORS-M42"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/classes.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2341 x1, TS2420 x1, TS2540 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m42.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed Spanish logging and registration wording, type-erasure wording, IC05/IC10 evidence and final step comment. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M42.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Functional core and imperative shell",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M42.L1"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-HEXAGONAL-M42",
+        "SRC-WIKI-DEPENDENCY-INVERSION-M42",
+        "SRC-WIKI-PURE-FUNCTIONS-M42",
+        "SRC-TS-CLASS-IMPLEMENTS-M42"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/classes.test.js test/architecture.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x1, TS2741 x1, TS2820 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m42.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed IC15/IC10 evidence and step comments. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M43.L1",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Choosing libraries and measuring work",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M42.L2"
+      ],
+      "sourceRefs": [
+        "SRC-WIKI-FUNCTIONAL-M43",
+        "SRC-WIKI-EFFICIENCY-M43",
+        "SRC-NPM-PACKAGE-JSON-DEPS",
+        "SRC-NODE-PERF-HOOKS-M43",
+        "SRC-WIKI-TS-FEATURES-M43"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/libraries.test.js (6 pass)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L1-only delta: TS2322 x3; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m43.l1.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: reviewer fixed wording, step comments, IC05/IC10/IC15 evidence and one source claim; central fix made fp-ts/Effect placeholder labels only. 6/12 tests pass; diagnostics match. Agent review, not human."
+    },
+    {
+      "contentId": "M43.L2",
+      "kind": "lesson",
+      "language": "both",
+      "title": "Shipping a typed package",
+      "oldRevision": "e0",
+      "newRevision": "e1",
+      "prerequisites": [
+        "M43.L1"
+      ],
+      "sourceRefs": [
+        "SRC-TS-DECLARATION-PUBLISHING-M43",
+        "SRC-NPM-PACKAGE-JSON-FILES-M43",
+        "SRC-NPM-PACKAGE-JSON-EXPORTS-M43",
+        "SRC-NPM-PACKAGE-JSON-TYPE-M43",
+        "SRC-NPM-PACKAGE-JSON-MAIN-M43",
+        "SRC-NODE-PERF-HOOKS-M43"
+      ],
+      "reviewerType": "separate-agent",
+      "reviewState": "reviewed",
+      "semanticReview": "pass",
+      "proseReview": "pass",
+      "parityReview": "pass",
+      "checks": [
+        {
+          "name": "content schema and provenance",
+          "status": "pass",
+          "evidence": "npm run validate:content; npm run validate:provenance (244 sources, 86 lessons, 316 references, 0 unused)"
+        },
+        {
+          "name": "compiler and tests",
+          "status": "pass",
+          "evidence": "Rebuilt from lesson step bytes on the M15+M16 lab; tsc --noEmit 0; tsc 0; node --test test/libraries.test.js test/packaging.test.js (12 pass cumulative, 6 new)"
+        },
+        {
+          "name": "expected diagnostics",
+          "status": "pass",
+          "evidence": "without directives, L2 delta over L1: TS2322 x2, TS2741 x1; matches recorded expectation"
+        }
+      ],
+      "evidencePaths": [
+        "docs/PEDAGOGICAL-EDITORIAL-AUDIT.md",
+        "apps/web/src/content/lessons/m43.l2.json"
+      ],
+      "disposition": "Separate-agent review 2026-12-20: fixed step 1 comment and IC05/IC10/IC15 evidence. 6/12 tests pass; diagnostics match. Agent review, not human."
     }
   ]
 }

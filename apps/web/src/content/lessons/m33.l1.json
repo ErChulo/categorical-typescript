@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 5,
+  "id": "M33.L1",
+  "moduleId": "M33",
+  "title": {
+    "en": "Controlled language for business rules",
+    "es": "Lenguaje controlado para reglas de negocio"
+  },
+  "concepts": [
+    "C-CONTROLLED-LANGUAGE"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension rule with ambiguous wording that needs one reading"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M32; prerequisites.lessons: M32.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 defines controlled natural language; sections.2 shows the rule template and scanner"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain formatControlledRule, scanControlledRule, RuleFinding and the template"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the syntax; example.steps explain the imports and expected-error comments"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 twice; TS2554 once; practice M33.L1.P2 and P3 ask for a rewrite and scanner limits"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states what the code checks, scanner limits and the fictional-data label"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M33.L1.P1 to M33.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests."
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 32 on effect order; sections.3 adds lesson 33.2 and lesson 34"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (2 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M32"
+    ],
+    "lessons": [
+      "M32.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "literal-types",
+      "discriminated-unions"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-CNL-M33",
+        "locator": "Controlled natural language",
+        "supportedClaim": "Controlled natural languages restrict grammar and vocabulary to reduce or eliminate ambiguity and complexity; two broad kinds serve human readability or formal semantic analysis."
+      },
+      {
+        "sourceId": "SRC-WIKI-SRS-QUALITY-M33",
+        "locator": "Requirement quality",
+        "supportedClaim": "Requirements should state what is needed rather than how to design it, and individual requirements should be necessary, appropriate and unambiguous; subjective language and ambiguous modifiers are requirements smells."
+      }
+    ],
+    "adaptationDescription": "The controlled-language definition and its two broad kinds are adapted from the Wikipedia Controlled natural language page. The requirement-quality rules and requirements-smell examples are adapted from the Requirement quality section of Software requirements specification. The pension rule, template, scanner, findings, values and six tests are fictional course code. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Explain how controlled natural language restricts grammar and vocabulary to reduce ambiguity.",
+      "es": "Explicar cómo el lenguaje natural controlado restringe la gramática y el vocabulario para reducir la ambigüedad."
+    },
+    {
+      "en": "Rewrite a fictional pension rule with one condition and one required action.",
+      "es": "Reescribir una regla ficticia de pensión con una condición y una acción obligatoria."
+    },
+    {
+      "en": "Use and limit a small TypeScript scanner for ambiguous terms and missing obligations.",
+      "es": "Usar y limitar un pequeño analizador de TypeScript para términos ambiguos y obligaciones ausentes."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "One rule, one reading",
+        "es": "Una regla, una lectura"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension rule says: \"A member may normally receive an appropriate pension.\" Two readers can disagree about who decides, when the rule applies and what \"appropriate\" means. Before a team writes types or code, it needs one reading. Lesson 32 showed why the order of effects changes behavior. This lesson moves to the requirements side and shows how a controlled sentence reduces room for interpretation.",
+          "es": "Una regla ficticia de pensión dice: \"Un afiliado puede recibir normalmente una pensión apropiada.\" Dos lectores pueden discrepar sobre quién decide, cuándo se aplica la regla y qué significa \"apropiada\". Antes de que un equipo escriba tipos o código, necesita una sola lectura. La lección 32 mostró por qué el orden de los efectos cambia el comportamiento. Esta lección pasa al lado de los requisitos y muestra cómo una oración controlada reduce el margen de interpretación."
+        },
+        {
+          "en": "The source defines controlled natural languages as subsets of natural languages that restrict grammar and vocabulary to reduce or eliminate ambiguity and complexity. It names two broad kinds: simplified or technical languages for human readability, and languages with a formal syntax and semantics that can be mapped to a formal language such as first-order logic. The course uses the first idea for prose rules and keeps formal logic for lesson 34.",
+          "es": "La fuente define los lenguajes naturales controlados como subconjuntos de los lenguajes naturales que restringen la gramática y el vocabulario para reducir o eliminar la ambigüedad y la complejidad. Distingue dos grandes tipos: lenguajes simplificados o técnicos para la legibilidad humana, y lenguajes con sintaxis y semántica formales que se pueden asignar a un lenguaje formal como la lógica de primer orden. El curso usa la primera idea para reglas en prosa y reserva la lógica formal para la lección 34."
+        },
+        {
+          "en": "The rule and the plan values are fictional and synthetic. They are not legal pension wording. The lesson shows a small editing method and a small TypeScript scanner. Neither one replaces review by the rule owner, and the scanner does not understand pension law.",
+          "es": "La regla y los valores del plan son ficticios y sintéticos. No son texto legal de pensiones. La lección muestra un método pequeño de edición y un pequeño analizador en TypeScript. Ninguno sustituye la revisión de quien posee la regla, y el analizador no entiende la ley de pensiones."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Controlled natural language",
+        "es": "Lenguaje natural controlado"
+      },
+      "paragraphs": [
+        {
+          "en": "A controlled natural language (CNL) is a restricted part of a natural language. It limits words and sentence forms so a sentence has fewer readings. In a business rule, use one actor, one condition and one required action. Put the condition before the action and use \"must\" for an obligation. \"May\" can mean permission, possibility or uncertainty, so the method treats it as ambiguous. Words such as \"appropriate\", \"normally\" and \"reasonable\" are also flagged because they need a judge or a hidden standard.",
+          "es": "Un lenguaje natural controlado (CNL) es una parte restringida de un lenguaje natural. Limita las palabras y las formas de oración para que una oración tenga menos lecturas. En una regla de negocio, usa un actor, una condición y una acción obligatoria. Pon la condición antes de la acción y usa \"must\" para una obligación. \"May\" puede significar permiso, posibilidad o incertidumbre, así que el método lo trata como ambiguo. Palabras como \"appropriate\", \"normally\" y \"reasonable\" también se marcan porque necesitan un juez o un criterio oculto."
+        },
+        {
+          "en": "The source on requirement quality says that requirements should state what is needed, independently of the system design, and not how the software should do it. It also says individual requirements should be necessary, appropriate and unambiguous. It calls subjective language, ambiguous adverbs and adjectives, superlatives and negative statements \"requirements smells\". A smell is not always an error, but it gives a reviewer a reason to ask a question.",
+          "es": "La fuente sobre la calidad de requisitos dice que los requisitos deben enunciar qué se necesita, independientemente del diseño del sistema, y no cómo debe hacerlo el software. También dice que cada requisito debe ser necesario, apropiado e inequívoco. Llama \"olores de requisitos\" al lenguaje subjetivo, a los adverbios y adjetivos ambiguos, a los superlativos y a las afirmaciones negativas. Un olor no siempre es un error, pero da al revisor una razón para preguntar."
+        },
+        {
+          "en": "Controlled prose is not a formal proof. \"If a member is at least 65, the plan must pay the fictional pension\" still needs a definition of \"member\", \"plan\" and \"pay\". It removes some ambiguity in grammar and vocabulary, not every ambiguity in meaning. This lesson keeps those limits visible and does not claim certification in any controlled-language standard.",
+          "es": "La prosa controlada no es una prueba formal. \"Si un afiliado tiene al menos 65 años, el plan debe pagar la pensión ficticia\" todavía necesita una definición de \"afiliado\", \"plan\" y \"pagar\". Elimina parte de la ambigüedad en la gramática y el vocabulario, no toda la ambigüedad de significado. Esta lección mantiene visibles esos límites y no afirma certificación en ninguna norma de lenguaje controlado."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Rewriting and scanning a rule",
+        "es": "Reescribir y analizar una regla"
+      },
+      "paragraphs": [
+        {
+          "en": "Use the template `If <condition>, <subject> must <action>.` The function `formatControlledRule(subject, condition, action)` fills the template. For example, `formatControlledRule('the plan', 'a member is at least 65', 'pay the fictional pension')` returns `If a member is at least 65, the plan must pay the fictional pension.` The template has one reading for the condition and one required action. It does not define the business terms.",
+          "es": "Usa la plantilla `If <condition>, <subject> must <action>.` La función `formatControlledRule(subject, condition, action)` llena la plantilla. Por ejemplo, `formatControlledRule('the plan', 'a member is at least 65', 'pay the fictional pension')` devuelve `If a member is at least 65, the plan must pay the fictional pension.` La plantilla tiene una lectura para la condición y una acción obligatoria. No define los términos de negocio."
+        },
+        {
+          "en": "`scanControlledRule(rule)` returns a list of `RuleFinding` values. A finding is either `{ kind: 'ambiguous-term', term }` or `{ kind: 'unclear-condition', clause }`. The scanner checks a short term list: `appropriate`, `may`, `normally` and `reasonable`. It splits the rule on semicolons and flags a clause that does not contain `must`. A clear rule returns an empty list. A rule with `may` and no `must` in its first clause returns two findings.",
+          "es": "`scanControlledRule(rule)` devuelve una lista de valores `RuleFinding`. Un hallazgo es `{ kind: 'ambiguous-term', term }` o `{ kind: 'unclear-condition', clause }`. El analizador comprueba una lista corta de términos: `appropriate`, `may`, `normally` y `reasonable`. Divide la regla por punto y coma y marca una cláusula que no contiene `must`. Una regla clara devuelve una lista vacía. Una regla con `may` y sin `must` en su primera cláusula devuelve dos hallazgos."
+        },
+        {
+          "en": "The compile-only checks test valid values and three invalid lines. A finding with an undeclared `kind` fails. Assigning the array from `scanControlledRule` to one `RuleFinding` fails. Calling `formatControlledRule` with two arguments fails. The runtime tests check the empty list, both finding kinds, the template output and the stable order of findings.",
+          "es": "Las comprobaciones de solo compilación prueban valores válidos y tres líneas inválidas. Un hallazgo con un `kind` no declarado falla. Asignar la lista de `scanControlledRule` a un solo `RuleFinding` falla. Llamar a `formatControlledRule` con dos argumentos falla. Las pruebas en tiempo de ejecución comprueban la lista vacía, ambos tipos de hallazgo, la salida de la plantilla y el orden estable de los hallazgos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the scanner checks",
+        "es": "Lo que comprueba el analizador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only run checks the types of the findings, the calls and the exports. The expected diagnostics are TS2322 twice; TS2554 once. TypeScript does not know whether a sentence is a good business rule, and the scanner only looks for four substrings and for the word `must`. It can miss a vague verb such as \"handle\" or flag a word inside a longer word. It is a small editing aid, not a full grammar.",
+          "es": "La ejecución de solo compilación comprueba los tipos de los hallazgos, las llamadas y las exportaciones. Los diagnósticos esperados son TS2322 dos veces; TS2554 una vez. TypeScript no sabe si una oración es una buena regla de negocio, y el analizador solo busca cuatro subcadenas y la palabra `must`. Puede pasar por alto un verbo vago como \"handle\" o marcar una palabra dentro de otra palabra más larga. Es una ayuda pequeña de edición, no una gramática completa."
+        },
+        {
+          "en": "The six tests run the emitted JavaScript on small sample rules. They show that the code behaves as described for those samples. They do not prove that every ambiguous rule is caught or that a clean rule is correct. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2 and Node.js 24.22.1.",
+          "es": "Las seis pruebas ejecutan el JavaScript emitido con reglas de muestra pequeñas. Muestran que el código se comporta como se describe para esas muestras. No demuestran que toda regla ambigua se detecte ni que una regla limpia sea correcta. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2 y Node.js 24.22.1."
+        },
+        {
+          "en": "The member, plan, age and pension amounts are fictional and synthetic. The practical benefit of the rewrite is a sentence that a reader, a test author and a rule owner can discuss with fewer hidden choices. Lesson 33.2 adds semantic annotation to mark entities, conditions, predicates and ambiguity. Lesson 34 turns selected rules into formal predicates and diagrams.",
+          "es": "El afiliado, el plan, la edad y los importes de pensión son ficticios y sintéticos. El beneficio práctico de la reescritura es una oración que un lector, quien escribe pruebas y quien posee la regla pueden discutir con menos elecciones ocultas. La lección 33.2 añade anotación semántica para marcar entidades, condiciones, predicados y ambigüedad. La lección 34 convierte reglas seleccionadas en predicados y diagramas formales."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/controlled-language.ts, add an import and compile-only checks to src/type-checks.ts, and add test/controlled-language.test.js. Check the types, compile, then run six tests. The pension rules are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/controlled-language.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/controlled-language.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Las reglas de pensión son ficticias."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export type RuleFinding =\n  | { readonly kind: 'ambiguous-term'; readonly term: string }\n  | { readonly kind: 'unclear-condition'; readonly clause: string };\n\nconst AMBIGUOUS_TERMS = ['appropriate', 'may', 'normally', 'reasonable'] as const;\n\nexport const scanControlledRule = (rule: string): readonly RuleFinding[] => {\n  const findings: RuleFinding[] = [];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/controlled-language.ts; it defines the course types and functions.",
+          "es": "Guarda esto como el inicio de src/controlled-language.ts; define los tipos y funciones del curso."
+        }
+      },
+      {
+        "text": "  const lower = rule.toLowerCase();\n  for (const term of AMBIGUOUS_TERMS) {\n    if (lower.includes(term)) findings.push({ kind: 'ambiguous-term', term });\n  }\n  const clauses = rule\n    .split(';')\n    .map((part) => part.trim())\n    .filter((part) => part.length > 0);\n  for (const clause of clauses) {\n    if (!clause.toLowerCase().includes('must')) {\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/controlled-language.ts.",
+          "es": "Agrega la siguiente parte de src/controlled-language.ts."
+        }
+      },
+      {
+        "text": "      findings.push({ kind: 'unclear-condition', clause });\n    }\n  }\n  return findings;\n};\n\nexport const formatControlledRule = (\n  subject: string,\n  condition: string,\n  action: string,\n): string => `If ${condition}, ${subject} must ${action}.`;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/controlled-language.ts.",
+          "es": "Agrega la siguiente parte de src/controlled-language.ts."
+        }
+      },
+      {
+        "text": "import {\n  formatControlledRule,\n  scanControlledRule,\n  type RuleFinding,\n} from './controlled-language.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst controlledAmbiguous = scanControlledRule('A member may receive an appropriate pension.');\nconst controlledClear = scanControlledRule(\n  'If a member is at least 65, a member must receive the fictional pension.',\n);\nconst controlledFormatted = formatControlledRule(\n  'the plan',\n  'a member is at least 65',\n  'pay the fictional pension',\n);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid compile-only checks and the first expected errors to src/type-checks.ts for src/controlled-language.ts.",
+          "es": "Agrega comprobaciones válidas de solo compilación y los primeros errores esperados a src/type-checks.ts para src/controlled-language.ts."
+        }
+      },
+      {
+        "text": "const controlledFindingCount = controlledAmbiguous.length;\n\n// @ts-expect-error RuleFinding only allows the two declared kinds.\nconst controlledWrongKind: RuleFinding = { kind: 'other', term: 'may' };\n\n// @ts-expect-error scanControlledRule returns a list, not one finding.\nconst controlledSingleFinding: RuleFinding = controlledClear;\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only check block to src/type-checks.ts for src/controlled-language.ts.",
+          "es": "Agrega el siguiente bloque de comprobación de solo compilación a src/type-checks.ts para src/controlled-language.ts."
+        }
+      },
+      {
+        "text": "// @ts-expect-error formatControlledRule needs three strings.\nconst controlledMissingAction = formatControlledRule('the plan', 'a member is at least 65');\n\nexport const controlledLanguageChecks = [\n  controlledAmbiguous,\n  controlledClear,\n  controlledFormatted,\n  controlledFindingCount,\n  controlledWrongKind,\n  controlledSingleFinding,\n  controlledMissingAction,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only check block to src/type-checks.ts for src/controlled-language.ts.",
+          "es": "Agrega el siguiente bloque de comprobación de solo compilación a src/type-checks.ts para src/controlled-language.ts."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { formatControlledRule, scanControlledRule } from '../dist/controlled-language.js';\n\ntest('a clear controlled rule has no findings', () => {\n  assert.deepEqual(scanControlledRule('A member must receive the fictional pension.'), []);\n});\n\ntest('may is flagged and a clause without must is unclear', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/controlled-language.test.js; the tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/controlled-language.test.js; las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(scanControlledRule('A member may retire; a member must wait.'), [\n    { kind: 'ambiguous-term', term: 'may' },\n    { kind: 'unclear-condition', clause: 'A member may retire' },\n  ]);\n});\n\ntest('appropriate is flagged as ambiguous', () => {\n  assert.deepEqual(scanControlledRule('A member must receive an appropriate pension.'), [\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/controlled-language.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/controlled-language.test.js."
+        }
+      },
+      {
+        "text": "    { kind: 'ambiguous-term', term: 'appropriate' },\n  ]);\n});\n\ntest('a clause without must is flagged', () => {\n  assert.deepEqual(\n    scanControlledRule('A member receives a pension; a member must report a change.'),\n    [{ kind: 'unclear-condition', clause: 'A member receives a pension' }],\n  );\n});\n\ntest('formatControlledRule produces one sentence', () => {\n  assert.equal(\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/controlled-language.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/controlled-language.test.js."
+        }
+      },
+      {
+        "text": "    formatControlledRule('the plan', 'a member is at least 65', 'pay the fictional pension'),\n    'If a member is at least 65, the plan must pay the fictional pension.',\n  );\n});\n\ntest('ambiguous terms are reported in a stable order', () => {\n  assert.deepEqual(\n    scanControlledRule('A member must receive an appropriate pension; a member normally must wait.'),\n    [\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/controlled-language.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/controlled-language.test.js."
+        }
+      },
+      {
+        "text": "      { kind: 'ambiguous-term', term: 'appropriate' },\n      { kind: 'ambiguous-term', term: 'normally' },\n    ],\n  );\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next test cases to test/controlled-language.test.js.",
+          "es": "Agrega los siguientes casos de prueba a test/controlled-language.test.js."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los archivos TypeScript y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes the emitted JavaScript files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe los archivos JavaScript emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/controlled-language.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The first 3 code steps make src/controlled-language.ts. The import step and the next 3 check steps extend src/type-checks.ts. The 5 test steps make test/controlled-language.test.js. The names avoid a clash with earlier labs.",
+        "es": "Los primeros 3 pasos de código forman src/controlled-language.ts. El paso de importación y los siguientes 3 pasos de comprobación amplían src/type-checks.ts. Los 5 pasos de prueba forman test/controlled-language.test.js. Los nombres evitan un choque con los laboratorios anteriores."
+      },
+      {
+        "en": "The // @ts-expect-error directives mark expected compile failures: TS2322 twice; TS2554 once. tsc fails if one of these errors disappears.",
+        "es": "Las directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 dos veces; TS2554 una vez. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The tests import dist/controlled-language.js. Run npx tsc after each source change, or the tests check an old build. The six tests check sample rules, not every sentence.",
+        "es": "Las pruebas importan dist/controlled-language.js. Ejecuta npx tsc después de cada cambio en el código, o las pruebas comprueban una compilación antigua. Las seis pruebas comprueban reglas de muestra, no toda oración."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the marked lines give TS2322 twice; TS2554 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las líneas marcadas dan TS2322 dos veces; TS2554 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The rules, roles and pension amounts are fictional. The emitted JavaScript contains functions and values only; the scanner is an editing aid, not a proof of a business rule.",
+        "es": "Las reglas, roles e importes de pensión son ficticios. El JavaScript emitido contiene solo funciones y valores; el analizador es una ayuda de edición, no una prueba de una regla de negocio."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M33.L1.P1",
+      "question": {
+        "en": "What is a controlled natural language, and which two broad kinds does the source name?",
+        "es": "¿Qué es un lenguaje natural controlado y qué dos grandes tipos distingue la fuente?"
+      },
+      "answer": {
+        "en": "It is a subset of a natural language that restricts grammar and vocabulary to reduce or eliminate ambiguity and complexity. The source names simplified or technical languages for human readability, and languages with formal syntax and semantics that can be mapped to a formal language.",
+        "es": "Es un subconjunto de un lenguaje natural que restringe la gramática y el vocabulario para reducir o eliminar la ambigüedad y la complejidad. La fuente distingue lenguajes simplificados o técnicos para la legibilidad humana, y lenguajes con sintaxis y semántica formales que se pueden asignar a un lenguaje formal."
+      }
+    },
+    {
+      "id": "M33.L1.P2",
+      "question": {
+        "en": "Rewrite \"A member may normally receive an appropriate pension\" with one condition and one required action, and name two ambiguous terms you removed.",
+        "es": "Reescribe \"Un afiliado puede recibir normalmente una pensión apropiada\" con una condición y una acción obligatoria, y nombra dos términos ambiguos que eliminaste."
+      },
+      "answer": {
+        "en": "One rewrite is: \"If a member is at least 65, the plan must pay the fictional pension.\" The rewrite removes `may`, `normally` and `appropriate` and states the age condition and the required action. The age 65 is a fictional course rule; the rewrite still needs definitions for member, plan and pay.",
+        "es": "Una reescritura es: \"Si un afiliado tiene al menos 65 años, el plan debe pagar la pensión ficticia.\" La reescritura elimina `may`, `normally` y `appropriate` y enuncia la condición de edad y la acción obligatoria. La edad de 65 es una regla ficticia del curso; la reescritura todavía necesita definiciones de afiliado, plan y pagar."
+      }
+    },
+    {
+      "id": "M33.L1.P3",
+      "question": {
+        "en": "What does `scanControlledRule` report for \"A member may retire; a member must wait.\" and what does it fail to check?",
+        "es": "¿Qué informa `scanControlledRule` para \"A member may retire; a member must wait.\" y qué no comprueba?"
+      },
+      "answer": {
+        "en": "It reports an ambiguous term `may` and an unclear condition for the first clause because that clause has no `must`. It does not parse the sentence, check the meaning of retire or wait, or prove the rule correct; it only checks four listed terms and the presence of `must` in each semicolon-separated clause.",
+        "es": "Informa del término ambiguo `may` y de una condición poco clara para la primera cláusula porque esa cláusula no tiene `must`. No analiza la oración, no comprueba el significado de retire o wait ni demuestra que la regla sea correcta; solo comprueba cuatro términos listados y la presencia de `must` en cada cláusula separada por punto y coma."
+      }
+    }
+  ]
+}

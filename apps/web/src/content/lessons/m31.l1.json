@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 5,
+  "id": "M31.L1",
+  "moduleId": "M31",
+  "title": {
+    "en": "Lenses and immutable updates",
+    "es": "Lentes y actualizaciones inmutables"
+  },
+  "concepts": [
+    "C-LENSES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension account with a nested city field that needs a safe immutable update"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M30; prerequisites.lessons: M30.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and 1 define lens, get, set, composition and the three lens laws"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain Lens, lensMake, lensView, lensSet, lensOver, lensCompose and accountCityLens"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain the type syntax; example.steps explain imports, checks and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2345 twice; practice M31.L1.P2 and P3 ask for an unlawful lens and a nested update"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that TypeScript checks types, tests check samples, readonly is compile-time and lens laws are not proved for all inputs"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M31.L1.P1 to M31.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lessons 30.1 and 30.2; sections.3 adds lesson 31.2"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (2 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M30"
+    ],
+    "lessons": [
+      "M30.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-LENSES-M31",
+        "locator": "25.4 Lenses",
+        "supportedClaim": "A lens can be expressed as a pair of functions set and get for a whole structure and a small part; the lens laws express that setting the previous value changes nothing, setting twice equals setting once, and getting a just-set value returns that value."
+      },
+      {
+        "sourceId": "SRC-WIKI-BIDIRECTIONAL-LENS-M31",
+        "locator": "Definition",
+        "supportedClaim": "A lens is a pair of functions get and put between a source and a view; a lens that obeys PutGet, GetPut and PutPut is called well-behaved, and lenses focus on part of a product type."
+      }
+    ],
+    "adaptationDescription": "The lens definition and the three lens laws are adapted from section 25.4 of Category Theory for Programmers and from the Definition section of the Wikipedia article Bidirectional transformation. PensionAccountM31, Lens, lensMake, lensView, lensSet, lensOver, lensCompose, annualUnitsLens, addressLens, cityLens, accountCityLens, the fictional member id, units, city, postcode and the six tests are written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define a lens, its get and set functions, and the three lens laws.",
+      "es": "Definir una lente, sus funciones get y set, y las tres leyes de lente."
+    },
+    {
+      "en": "Compose lenses to view and update a nested fictional pension account without mutation.",
+      "es": "Componer lentes para ver y actualizar una cuenta ficticia de pensión anidada sin mutación."
+    },
+    {
+      "en": "State what the compiler checks, why readonly is not a runtime freeze, and what the tests do not prove.",
+      "es": "Enunciar qué comprueba el compilador, por qué readonly no es una congelación en tiempo de ejecución y qué no demuestran las pruebas."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Updating one field without copying mistakes",
+        "es": "Actualizar un campo sin errores de copia"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension account has a member id, annual units and a nested address with city and postcode. A review task changes only the city. Rebuilding the whole account by hand is easy to get wrong, and mutating it in place destroys the old value. A lens packages a read and an update for one part of a larger value. This lesson continues the hom-set ideas from lesson 30.2 and the currying idea from lesson 30.1.",
+          "es": "Una cuenta ficticia de pensión tiene un identificador de afiliado, unidades anuales y una dirección anidada con ciudad y código postal. Una tarea de revisión cambia solo la ciudad. Reconstruir toda la cuenta a mano es fácil de equivocar, y mutarla en el mismo lugar destruye el valor anterior. Una lente empaqueta una lectura y una actualización para una parte de un valor mayor. Esta lección continúa las ideas de hom-sets de la lección 30.2 y la idea de currificación de la lección 30.1."
+        },
+        {
+          "en": "A lens between a source `S` and a view `V` is a pair of functions `get: S → V` and `set: V × S → S`. The source says a lens can be written with `get` and `set` for a large structure and a small part of it. The Wikipedia article describes a lens as a pair of functions `get` and `put` between a source and a view, and says lenses focus on part of a product type. In the lab, `set` takes the new value first and the source second: `set(value, source)`.",
+          "es": "Una lente entre una fuente `S` y una vista `V` es un par de funciones `get: S → V` y `set: V × S → S`. La fuente dice que una lente se puede escribir con `get` y `set` para una estructura grande y una parte pequeña de ella. El artículo de Wikipedia describe una lente como un par de funciones `get` y `put` entre una fuente y una vista, y dice que las lentes enfocan parte de un tipo producto. En el laboratorio, `set` toma primero el valor nuevo y después la fuente: `set(value, source)`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Composition, laws and immutable updates",
+        "es": "Composición, leyes y actualizaciones inmutables"
+      },
+      "paragraphs": [
+        {
+          "en": "A well-behaved lens obeys three laws. PutGet: `get(set(value, source)) = value`. GetPut: `set(get(source), source) = source`. PutPut: `set(next, set(first, source)) = set(next, source)`. The source calls them the lens laws and says a well-behaved lens is a coalgebra for the Store comonad. This lesson uses the laws as equations to test, not as a proof for every value.",
+          "es": "Una lente bien comportada cumple tres leyes. PutGet: `get(set(value, source)) = value`. GetPut: `set(get(source), source) = source`. PutPut: `set(next, set(first, source)) = set(next, source)`. La fuente las llama leyes de lente y dice que una lente bien comportada es una coálgebra para la comonada Store. Esta lección usa las leyes como ecuaciones para probar, no como una prueba para todo valor."
+        },
+        {
+          "en": "`lensCompose(outer, inner)` reads `inner.get(outer.get(source))` and writes `outer.set(inner.set(value, outer.get(source)), source)`. `lensOver(lens, f, source)` derives an update by reading, applying `f` and setting the result. The lab defines `annualUnitsLens`, `addressLens`, `cityLens` and `accountCityLens = lensCompose(addressLens, cityLens)`. Each setter copies the object or nested address and leaves the original unchanged; `readonly` in TypeScript is a compile-time restriction, not a runtime freeze.",
+          "es": "`lensCompose(outer, inner)` lee `inner.get(outer.get(source))` y escribe `outer.set(inner.set(value, outer.get(source)), source)`. `lensOver(lens, f, source)` deriva una actualización leyendo, aplicando `f` y fijando el resultado. El laboratorio define `annualUnitsLens`, `addressLens`, `cityLens` y `accountCityLens = lensCompose(addressLens, cityLens)`. Cada setter copia el objeto o la dirección anidada y deja el original sin cambios; `readonly` en TypeScript es una restricción de compilación, no una congelación en tiempo de ejecución."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Lens checks and expected errors",
+        "es": "Comprobaciones de lentes y errores esperados"
+      },
+      "paragraphs": [
+        {
+          "en": "The lab reads `120` units, sets `150` and applies `lensOver` with `units => units + 10` to get `130`. It views the city `'Ardenford'`, sets it to `'Brampton'`, keeps the postcode `'A1 1AA'` and confirms the old account still has `'Ardenford'`. The tests also check GetPut, PutGet and PutPut on account samples. Two lines are expected to fail: `lensSet(accountCityLens, 42, lensAccount)` gives TS2345 because the city must be a string, and `lensCompose(accountCityLens, annualUnitsLens)` gives TS2345 because the inner lens must start from a string.",
+          "es": "El laboratorio lee `120` unidades, fija `150` y aplica `lensOver` con `units => units + 10` para obtener `130`. Ve la ciudad `'Ardenford'`, la fija en `'Brampton'`, conserva el código postal `'A1 1AA'` y confirma que la cuenta antigua sigue con `'Ardenford'`. Las pruebas también comprueban GetPut, PutGet y PutPut con muestras de la cuenta. Se espera que dos líneas fallen: `lensSet(accountCityLens, 42, lensAccount)` da TS2345 porque la ciudad debe ser un texto, y `lensCompose(accountCityLens, annualUnitsLens)` da TS2345 porque la lente interior debe partir de un texto."
+        },
+        {
+          "en": "Each expected error has `// @ts-expect-error`, so `tsc --noEmit` fails if the error disappears. The six tests check samples, not all possible accounts. A lens can be unlawful: if its setter ignores the new value, PutGet fails, and no type error reports that because the types still match. The lab does not add runtime checks for the laws.",
+          "es": "Cada error esperado tiene `// @ts-expect-error`, así que `tsc --noEmit` falla si el error desaparece. Las seis pruebas comprueban muestras, no todas las cuentas posibles. Una lente puede ser ilícita: si su setter ignora el valor nuevo, PutGet falla, y ningún error de tipo lo informa porque los tipos siguen coincidiendo. El laboratorio no añade comprobaciones en tiempo de ejecución para las leyes."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Limits and the next step",
+        "es": "Límites y el siguiente paso"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks declared types, imports and the two expected errors. It does not prove the lens laws, purity or identity. The emitted JavaScript contains objects and functions, not the type parameters or the laws. The recorded commands used TypeScript 7.0.2 and Node.js 24.22.1; the browser page has no TypeScript compiler (OI-035).",
+          "es": "El compilador comprueba tipos declarados, importaciones y los dos errores esperados. No demuestra las leyes de lente, la pureza ni la identidad. El JavaScript emitido contiene objetos y funciones, no los parámetros de tipo ni las leyes. Los comandos registrados usaron TypeScript 7.0.2 y Node.js 24.22.1; la página del navegador no tiene compilador de TypeScript (OI-035)."
+        },
+        {
+          "en": "A lens always focuses one present part. It cannot represent a missing sum alternative or a search that may find zero or many targets. Lesson 31.2 adds prisms for sum types and traversals for zero or more targets. The member id, units, city and postcode in this lab are fictional and synthetic; the compiler does not check a real pension rule.",
+          "es": "Una lente siempre enfoca una parte presente. No puede representar una alternativa ausente de una suma ni una búsqueda que puede encontrar cero o muchos objetivos. La lección 31.2 agrega prismas para tipos suma y recorridos para cero o más objetivos. El identificador de afiliado, las unidades, la ciudad y el código postal de este laboratorio son ficticios y sintéticos; el compilador no comprueba una regla real de pensión."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 30.2. Add src/lenses.ts, add an import and compile-only checks to src/type-checks.ts, and add test/lenses.test.js. Check the types, compile, then run six tests. The account data are fictional.",
+      "es": "Abre pension-lab de la lección 30.2. Agrega src/lenses.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/lenses.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los datos de la cuenta son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 30.2.",
+          "es": "Entra en el proyecto de la lección 30.2."
+        }
+      },
+      {
+        "text": "export interface PensionAccountM31 {\n  readonly memberId: string;\n  readonly annualUnits: number;\n  readonly address: {\n    readonly city: string;\n    readonly postcode: string;\n  };\n}\n\nexport interface Lens<S, A> {\n  readonly get: (source: S) => A;\n  readonly set: (value: A, source: S) => S;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/lenses.ts. PensionAccountM31 is a fictional nested record; Lens is a get/set pair.",
+          "es": "Guarda esto como el inicio de src/lenses.ts. PensionAccountM31 es un registro ficticio anidado; Lens es un par get/set."
+        }
+      },
+      {
+        "text": "\nexport const lensMake = <S, A>(get: (s: S) => A, set: (v: A, s: S) => S): Lens<S, A> => ({ get, set });\nexport const lensView = <S, A>(lens: Lens<S, A>, s: S): A => lens.get(s);\nexport const lensSet = <S, A>(lens: Lens<S, A>, v: A, s: S): S => lens.set(v, s);\nexport const lensOver = <S, A>(lens: Lens<S, A>, f: (v: A) => A, s: S): S => lens.set(f(lens.get(s)), s);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append lensMake, lensView, lensSet and lensOver. They build a lens, read it, set it and derive an update.",
+          "es": "Agrega lensMake, lensView, lensSet y lensOver. Construyen una lente, la leen, la fijan y derivan una actualización."
+        }
+      },
+      {
+        "text": "\nexport const lensCompose = <S, A, B>(\n  outer: Lens<S, A>,\n  inner: Lens<A, B>,\n): Lens<S, B> => ({\n  get: (source) => inner.get(outer.get(source)),\n  set: (value, source) => outer.set(inner.set(value, outer.get(source)), source),\n});\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append lensCompose. It reads inner after outer and sets inner before outer.",
+          "es": "Agrega lensCompose. Lee inner después de outer y fija inner antes de outer."
+        }
+      },
+      {
+        "text": "\nexport const annualUnitsLens: Lens<PensionAccountM31, number> = lensMake(\n  (account) => account.annualUnits,\n  (annualUnits, account) => ({ ...account, annualUnits }),\n);\n\nexport const addressLens: Lens<PensionAccountM31, PensionAccountM31['address']> = lensMake(\n  (account) => account.address,\n  (address, account) => ({ ...account, address }),\n);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append annualUnitsLens and addressLens. Both return new objects and leave the original unchanged.",
+          "es": "Agrega annualUnitsLens y addressLens. Ambas devuelven objetos nuevos y dejan el original sin cambios."
+        }
+      },
+      {
+        "text": "\nexport const cityLens: Lens<PensionAccountM31['address'], string> = lensMake(\n  (address) => address.city,\n  (city, address) => ({ ...address, city }),\n);\n\nexport const accountCityLens = lensCompose(addressLens, cityLens);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append cityLens and accountCityLens. The composed lens focuses the nested city through the address.",
+          "es": "Agrega cityLens y accountCityLens. La lente compuesta enfoca la ciudad anidada a través de la dirección."
+        }
+      },
+      {
+        "text": "import {\n  accountCityLens,\n  annualUnitsLens,\n  lensCompose,\n  lensOver,\n  lensSet,\n  lensView,\n  type PensionAccountM31,\n} from './lenses.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst lensAccount: PensionAccountM31 = { memberId: 'P-0001', annualUnits: 120, address: { city: 'Ardenford', postcode: 'A1 1AA' } };\nconst lensUnits = lensView(annualUnitsLens, lensAccount);\nconst lensUpdated = lensSet(annualUnitsLens, 150, lensAccount);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a fictional account, a view and a set on annual units.",
+          "es": "Agrega una cuenta ficticia, una vista y un conjunto sobre las unidades anuales."
+        }
+      },
+      {
+        "text": "\nconst lensIncremented = lensOver(annualUnitsLens, (units: number) => units + 10, lensAccount);\nconst lensCity = lensView(accountCityLens, lensAccount);\nconst lensMoved = lensSet(accountCityLens, 'Brampton', lensAccount);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append an over update, a nested view and a nested set on the account city.",
+          "es": "Agrega una actualización over, una vista anidada y un conjunto anidado sobre la ciudad de la cuenta."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error the city must be a string, not a number.\nconst lensBadCity = lensSet(accountCityLens, 42, lensAccount);\n\n// @ts-expect-error composing needs an inner lens from string to B.\nconst lensBadCompose = lensCompose(accountCityLens, annualUnitsLens);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a number passed as a city and a mismatched inner lens.",
+          "es": "Agrega dos errores esperados: un número pasado como ciudad y una lente interior incompatible."
+        }
+      },
+      {
+        "text": "\nexport const lensChecks = [\n  lensAccount,\n  lensUnits,\n  lensUpdated,\n  lensIncremented,\n  lensCity,\n  lensMoved,\n  lensBadCity,\n  lensBadCompose,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  accountCityLens,\n  annualUnitsLens,\n  lensOver,\n  lensSet,\n  lensView,\n} from '../dist/lenses.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/lenses.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/lenses.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\nconst makeAccount = () => ({\n  memberId: 'P-0001',\n  annualUnits: 120,\n  address: { city: 'Ardenford', postcode: 'A1 1AA' },\n});\n\ntest('lensView reads annualUnits', () => {\n  assert.equal(lensView(annualUnitsLens, makeAccount()), 120);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks reading the focused annual units.",
+          "es": "Agrega la prueba 1. Comprueba la lectura de las unidades anuales enfocadas."
+        }
+      },
+      {
+        "text": "\ntest('lensSet returns a new account and leaves the old one unchanged', () => {\n  const account = makeAccount();\n  const updated = lensSet(annualUnitsLens, 150, account);\n  assert.equal(updated.annualUnits, 150);\n  assert.equal(account.annualUnits, 120);\n  assert.notEqual(updated, account);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks immutability and a new object.",
+          "es": "Agrega la prueba 2. Comprueba la inmutabilidad y un objeto nuevo."
+        }
+      },
+      {
+        "text": "\ntest('lensOver adds ten units', () => {\n  assert.equal(lensOver(annualUnitsLens, (u) => u + 10, makeAccount()).annualUnits, 130);\n});\ntest('composed lens updates a city', () => {\n  const a = makeAccount();\n  const m = lensSet(accountCityLens, 'Brampton', a);\n  assert.equal(m.address.city, 'Brampton');\n  assert.equal(a.address.city, 'Ardenford');\n  assert.equal(m.address.postcode, 'A1 1AA');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 3 and 4. They check lensOver and the composed nested city update.",
+          "es": "Agrega las pruebas 3 y 4. Comprueban lensOver y la actualización anidada de la ciudad con la lente compuesta."
+        }
+      },
+      {
+        "text": "\ntest('lens GetPut and PutGet hold on a sample', () => {\n  const account = makeAccount();\n  assert.deepEqual(lensSet(annualUnitsLens, lensView(annualUnitsLens, account), account), account);\n  assert.equal(lensView(annualUnitsLens, lensSet(annualUnitsLens, 200, account)), 200);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks two lens laws on a sample.",
+          "es": "Agrega la prueba 5. Comprueba dos leyes de lente con una muestra."
+        }
+      },
+      {
+        "text": "\ntest('lens PutPut holds for two sets', () => {\n  const account = makeAccount();\n  const twice = lensSet(annualUnitsLens, 180, lensSet(annualUnitsLens, 150, account));\n  const once = lensSet(annualUnitsLens, 180, account);\n  assert.deepEqual(twice, once);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks the PutPut law on a sample.",
+          "es": "Agrega la prueba 6. Comprueba la ley PutPut con una muestra."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba el proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/lenses.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/lenses.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/lenses.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The five code steps at the start make src/lenses.ts. The import step and the four check steps extend src/type-checks.ts. The import step and five test steps make test/lenses.test.js; the five test steps hold six tests. The lens names avoid a clash with earlier lessons.",
+        "es": "Los cinco pasos de código del inicio forman src/lenses.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y cinco pasos de prueba forman test/lenses.test.js; los cinco pasos de prueba contienen seis pruebas. Los nombres lens evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2345 for a number passed as a city and TS2345 for a mismatched inner lens. tsc fails if either error disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2345 por un número pasado como ciudad y TS2345 por una lente interior incompatible. tsc falla si cualquiera de los errores desaparece."
+      },
+      {
+        "en": "The test imports dist/lenses.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not the lens laws for every account.",
+        "es": "La prueba importa dist/lenses.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no las leyes de lente para toda cuenta."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the two marked lines give TS2345 twice. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las dos líneas marcadas dan TS2345 dos veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member id, units, city and postcode are fictional. The account, lenses, helpers and tests are course code; the tests check runtime values and samples of the laws, not a proof for all inputs.",
+        "es": "El identificador de afiliado, las unidades, la ciudad y el código postal son ficticios. La cuenta, las lentes, los ayudantes y las pruebas son código del curso; las pruebas comprueban valores en tiempo de ejecución y muestras de las leyes, no una prueba para toda entrada."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M31.L1.P1",
+      "question": {
+        "en": "Define a lens between `S` and `V` and state the three lens laws in the argument order used by `lensSet`.",
+        "es": "Define una lente entre `S` y `V` y enuncia las tres leyes de lente en el orden de argumentos que usa `lensSet`."
+      },
+      "answer": {
+        "en": "A lens is a pair `get: S → V` and `set: V × S → S` (in code `set(value, source)`). PutGet: `get(set(value, source)) = value`. GetPut: `set(get(source), source) = source`. PutPut: `set(next, set(first, source)) = set(next, source)`.",
+        "es": "Una lente es un par `get: S → V` y `set: V × S → S` (en código `set(value, source)`). PutGet: `get(set(value, source)) = value`. GetPut: `set(get(source), source) = source`. PutPut: `set(next, set(first, source)) = set(next, source)`."
+      }
+    },
+    {
+      "id": "M31.L1.P2",
+      "question": {
+        "en": "Give a lens that violates PutGet and a TypeScript call to `lensSet` that fails type checking.",
+        "es": "Da una lente que viole PutGet y una llamada a `lensSet` en TypeScript que falle la comprobación de tipos."
+      },
+      "answer": {
+        "en": "A lens with `get: account => account.annualUnits` and `set: (_value, account) => account` keeps the old value, so `get(set(150, account))` is `120`, not `150`; PutGet fails. `lensSet(accountCityLens, 42, account)` reports TS2345 because the city lens expects a string.",
+        "es": "Una lente con `get: account => account.annualUnits` y `set: (_value, account) => account` conserva el valor anterior, así que `get(set(150, account))` es `120`, no `150`; PutGet falla. `lensSet(accountCityLens, 42, account)` informa TS2345 porque la lente de ciudad espera un texto."
+      }
+    },
+    {
+      "id": "M31.L1.P3",
+      "question": {
+        "en": "Explain how `accountCityLens` is built and why updating the city leaves the original account unchanged.",
+        "es": "Explica cómo se construye `accountCityLens` y por qué actualizar la ciudad deja la cuenta original sin cambios."
+      },
+      "answer": {
+        "en": "`accountCityLens = lensCompose(addressLens, cityLens)` reads `cityLens.get(addressLens.get(account))` and sets `addressLens.set(cityLens.set(city, addressLens.get(account)), account)`. `cityLens.set` spreads the address, `addressLens.set` spreads the account, so new objects are returned and the original nested objects are not modified. This checks one nested update, not a proof for every lens.",
+        "es": "`accountCityLens = lensCompose(addressLens, cityLens)` lee `cityLens.get(addressLens.get(account))` y fija `addressLens.set(cityLens.set(city, addressLens.get(account)), account)`. `cityLens.set` copia la dirección, `addressLens.set` copia la cuenta, así que se devuelven objetos nuevos y los objetos anidados originales no se modifican. Esto comprueba una actualización anidada, no una prueba para toda lente."
+      }
+    }
+  ]
+}

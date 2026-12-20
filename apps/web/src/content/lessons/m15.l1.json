@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 5,
+  "id": "M15.L1",
+  "moduleId": "M15",
+  "title": {
+    "en": "Structural typing and assignability",
+    "es": "Tipado estructural y asignabilidad"
+  },
+  "concepts": [
+    "C-STRUCTURAL-TYPING"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents two pension record shapes from different sources and one summary function"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M14; prerequisites.lessons: M14.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.1 states the structural assignability rule, the excess property rule and the function direction; sections.2 shows the types"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 to sections.3 explain members, target type, fresh object literal, intersection, readonly and variance direction"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain interface, type intersection, readonly members, function types and the expected TS2353, TS2741 and TS2322 lines"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2353, TS2741 and TS2322 errors; practice M15.L1.P2 and P3 ask for counterexamples"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that the compiler checks types only, not runtime shape, business rules or soundness, and that any is outside the model"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M15.L1.P1 to M15.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and six passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects M14.L2; sections.2 repeats M10 and M11; sections.3 adds M16"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M14"
+    ],
+    "lessons": [
+      "M14.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "intersection-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-COMPATIBILITY",
+        "locator": "Type Compatibility",
+        "supportedClaim": "Type compatibility in TypeScript is based on structural subtyping: the source must have the members the target requires, function return types are checked in the same direction and parameters in the opposite direction under strictFunctionTypes, and the page names unsound cases such as function parameter bivariance."
+      },
+      {
+        "sourceId": "SRC-TS-OBJECT-TYPES",
+        "locator": "Object Types",
+        "supportedClaim": "Object type members can be optional or readonly; a fresh object literal assigned to an object type receives excess property checks for unknown properties."
+      }
+    ],
+    "adaptationDescription": "The structural subtyping rule, the member-by-member comparison, the function parameter and return direction and the note on unsoundness with function parameter bivariance are adapted from the TypeScript handbook page Type Compatibility. The excess property check for fresh object literals, readonly members and optional members are adapted from the Object Types page. The PensionRecord, ContributionRecord, BenefitSummary, the fictional ten-year eligibility rule, summarize, formatRecord and the six tests are written for this course and are fictional. The lesson separates one-directional assignability from the isomorphism of lesson 14.2. The compiler checks declared types; it does not validate runtime shape or business rules. any is outside the model. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "State the structural assignability rule and tell an allowed variable assignment from a rejected fresh object literal.",
+      "es": "Enunciar la regla de asignabilidad estructural y distinguir una asignación permitida desde una variable de un literal de objeto nuevo rechazado."
+    },
+    {
+      "en": "Explain why a function that needs fewer parameters or a more general parameter is assignable to a stricter function type.",
+      "es": "Explicar por qué una función que necesita menos parámetros o un parámetro más general es asignable a un tipo de función más estricto."
+    },
+    {
+      "en": "Use structural types for fictional pension records and state the limits of the compiler check.",
+      "es": "Usar tipos estructurales para registros ficticios de pensión y enunciar los límites de la comprobación del compilador."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Shapes before names",
+        "es": "Formas antes que nombres"
+      },
+      "paragraphs": [
+        {
+          "en": "Two teams send pension records. The first has a member id and years of service. The second adds a salary. The function `summarize` needs only the member id and the years, so it can accept both records without a common class or a shared interface name. TypeScript compares the members of the types, not their declarations. This is structural typing. It follows lesson 14.2, where two representations were related by explicit maps.",
+          "es": "Dos equipos envían registros de pensión. El primero tiene un identificador de afiliado y años de servicio. El segundo añade un salario. La función `summarize` solo necesita el identificador y los años, así que puede aceptar ambos registros sin una clase común ni un nombre de interfaz compartido. TypeScript compara los miembros de los tipos, no sus declaraciones. Esto es tipado estructural. Continúa la lección 14.2, donde dos representaciones se relacionaban con mapas explícitos."
+        },
+        {
+          "en": "An assignment is allowed when the source type has every member that the target type requires, with compatible member types. Extra members in the source are allowed when the value is a variable or another typed expression. A fresh object literal passed directly as an argument also receives the excess property check. The rule compares members again at each level, so a nested object must also have the required shape. The target type is the one that sets the requirements.",
+          "es": "Una asignación se permite cuando el tipo de origen tiene cada miembro que requiere el tipo de destino, con tipos de miembro compatibles. Los miembros extra del origen se permiten cuando el valor es una variable u otra expresión tipada. Un literal de objeto nuevo pasado directamente como argumento también recibe la comprobación de propiedades extra. La regla compara los miembros otra vez en cada nivel, así que un objeto anidado también debe tener la forma requerida. El tipo de destino es el que fija los requisitos."
+        },
+        {
+          "en": "Assignability is not isomorphism. Assignability goes in one direction: every value of the source type can be used where the target type is expected. An isomorphism needs two maps and two round-trip equations, as in lesson 14.2. Two structural types can be assignable in both directions and still represent different runtime objects, because structural typing compares the declared members and adds no converter.",
+          "es": "La asignabilidad no es un isomorfismo. La asignabilidad va en una dirección: cada valor del tipo de origen se puede usar donde se espera el tipo de destino. Un isomorfismo necesita dos mapas y dos ecuaciones de ida y vuelta, como en la lección 14.2. Dos tipos estructurales pueden ser asignables en ambas direcciones y aun así representar objetos distintos en tiempo de ejecución, porque el tipado estructural compara los miembros declarados y no añade ningún conversor."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The assignability rule in detail",
+        "es": "La regla de asignabilidad en detalle"
+      },
+      "paragraphs": [
+        {
+          "en": "Consider `PensionRecord` with `memberId: string` and `serviceYears: number`, and `ContributionRecord` with those two members plus `salary: number`. A value of type `ContributionRecord` can be assigned to a variable of type `PensionRecord` and passed to `summarize`. The extra `salary` member is ignored by the target type. The reverse assignment fails: a `PensionRecord` value has no declared `salary`.",
+          "es": "Considera `PensionRecord` con `memberId: string` y `serviceYears: number`, y `ContributionRecord` con esos dos miembros más `salary: number`. Un valor de tipo `ContributionRecord` se puede asignar a una variable de tipo `PensionRecord` y pasar a `summarize`. El miembro extra `salary` se ignora en el tipo de destino. La asignación inversa falla: un valor `PensionRecord` no tiene `salary` declarado."
+        },
+        {
+          "en": "A fresh object literal gets one extra check. `const record: PensionRecord = { memberId: 'P-0002', serviceYears: 4, salary: 2800 }` fails with TS2353 because `salary` is not a known property of `PensionRecord`. The check stops a direct spelling mistake in a literal. It does not forbid extra members in general: the same object stored in a variable first assigns to `PensionRecord` without an error.",
+          "es": "Un literal de objeto nuevo recibe una comprobación extra. `const record: PensionRecord = { memberId: 'P-0002', serviceYears: 4, salary: 2800 }` falla con TS2353 porque `salary` no es una propiedad conocida de `PensionRecord`. La comprobación detiene un error de escritura directo en un literal. No prohíbe los miembros extra en general: el mismo objeto guardado antes en una variable se asigna a `PensionRecord` sin error."
+        },
+        {
+          "en": "Functions compare parameters and return types with care. A source function may require fewer parameters than the target type, because JavaScript callers often pass extra arguments that the callback ignores. The return type of the source must be assignable to the return type of the target. Under `strictFunctionTypes`, a parameter of the source must accept every value that the target may pass, so the parameter relation runs in the opposite direction from the return relation. In the example, `(record: PensionRecord) => string` can replace a formatter that receives a `ContributionRecord`, but `(record: ContributionRecord) => string` cannot replace a formatter of every `PensionRecord`: `salary` is missing from `PensionRecord`, and the compiler reports TS2322.",
+          "es": "Las funciones comparan parámetros y tipos de retorno con cuidado. Una función de origen puede requerir menos parámetros que el tipo de destino, porque quien llama en JavaScript suele pasar argumentos extra que la función de retorno ignora. El tipo de retorno del origen debe ser asignable al tipo de retorno del destino. Con `strictFunctionTypes`, un parámetro del origen debe aceptar cada valor que el destino puede pasar, así que la relación de parámetros va en dirección opuesta a la relación de retorno. En el ejemplo, `(record: PensionRecord) => string` puede sustituir a un formateador que recibe un `ContributionRecord`, pero `(record: ContributionRecord) => string` no puede sustituir a un formateador de todo `PensionRecord`: falta `salary` en `PensionRecord`, y el compilador informa TS2322."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Pension records as structural types",
+        "es": "Registros de pensión como tipos estructurales"
+      },
+      "paragraphs": [
+        {
+          "en": "`PensionRecord` is an interface with two readonly members. `ContributionRecord` is an intersection type of `PensionRecord` with `{ readonly salary: number }`. It repeats the intersection idea from M11: a value must satisfy both shapes. `BenefitSummary` is the smaller output type with `memberId` and `eligible`. The fictional eligibility rule is `serviceYears >= 10`. `summarize` reads only the two members of `PensionRecord`, so it accepts either record shape.",
+          "es": "`PensionRecord` es una interfaz con dos miembros de solo lectura. `ContributionRecord` es un tipo de intersección de `PensionRecord` con `{ readonly salary: number }`. Repite la idea de intersección de M11: un valor debe satisfacer ambas formas. `BenefitSummary` es el tipo de salida más pequeño con `memberId` y `eligible`. La regla ficticia de elegibilidad es `serviceYears >= 10`. `summarize` lee solo los dos miembros de `PensionRecord`, así que acepta cualquiera de las dos formas de registro."
+        },
+        {
+          "en": "`readonly` is a compile-time promise that the function does not assign to the member. It does not freeze the object at run time. `strictNullChecks` keeps `null` and `undefined` out of `string` and `number`, which makes the required-member rule mean what it says. An optional member has type `string | undefined` when read, and a missing optional member still counts as absent. These rules repeat the optional records from lesson 10.2.",
+          "es": "`readonly` es una promesa de tiempo de compilación de que la función no asigna al miembro. No congela el objeto en tiempo de ejecución. `strictNullChecks` mantiene `null` y `undefined` fuera de `string` y `number`, lo que hace que la regla de miembros requeridos signifique lo que dice. Un miembro opcional tiene tipo `string | undefined` al leerse, y un miembro opcional ausente sigue contando como ausente. Estas reglas repiten los registros opcionales de la lección 10.2."
+        },
+        {
+          "en": "`Formatter` is the function type `(record: PensionRecord) => string`. `formatRecord` implements it. A function that takes a `PensionRecord` can also be called with a `ContributionRecord`, because the extra `salary` member is allowed. The compiler does not compare function bodies or names. It checks the declared parameter and return types. Two functions with the same type can behave differently on the same input, so assignability does not prove that they compute the same result.",
+          "es": "`Formatter` es el tipo de función `(record: PensionRecord) => string`. `formatRecord` lo implementa. Una función que toma un `PensionRecord` también se puede llamar con un `ContributionRecord`, porque el miembro extra `salary` se permite. El compilador no compara cuerpos ni nombres de funciones. Comprueba los tipos declarados de parámetros y retorno. Dos funciones con el mismo tipo pueden comportarse distinto con la misma entrada, así que la asignabilidad no demuestra que calculen el mismo resultado."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks four facts. A `ContributionRecord` variable assigns to `PensionRecord`; a fresh literal with `salary` gives TS2353; a literal without `serviceYears` gives TS2741; and a formatter that requires `ContributionRecord` gives TS2322 against `Formatter`. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if a line stops being an error. A clean run prints nothing and exits with code 0.",
+          "es": "El bloque de solo compilación comprueba cuatro hechos. Una variable `ContributionRecord` se asigna a `PensionRecord`; un literal nuevo con `salary` da TS2353; un literal sin `serviceYears` da TS2741; y un formateador que requiere `ContributionRecord` da TS2322 frente a `Formatter`. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si una línea deja de ser un error. Una ejecución limpia no imprime nada y termina con el código 0."
+        },
+        {
+          "en": "The compiler checks declared types. It does not check that a value read from JSON has those members at run time, that a number lies in a valid range, or that the ten-year rule is correct policy. A type assertion `as PensionRecord` can bypass the check, and `any` turns checking off. TypeScript also accepts some unsound programs; the Type Compatibility page names function parameter bivariance, where a parameter check succeeds in either direction. Structural assignability is a useful static check, not a proof of safety.",
+          "es": "El compilador comprueba tipos declarados. No comprueba que un valor leído de JSON tenga esos miembros en tiempo de ejecución, que un número esté en un rango válido ni que la regla de diez años sea política correcta. Una aserción de tipo `as PensionRecord` puede saltar la comprobación, y `any` apaga la comprobación. TypeScript también acepta algunos programas no sólidos; la página Type Compatibility nombra la bivarianza de parámetros de función, donde la comprobación de un parámetro tiene éxito en cualquiera de las dos direcciones. La asignabilidad estructural es una comprobación estática útil, no una prueba de seguridad."
+        },
+        {
+          "en": "The six tests run the emitted JavaScript on samples. They check the summary, the fictional rule at 9 and 10 years, the formatting output and that extra runtime members survive the assignment. They do not prove anything about every input. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. M15.L2 studies inference and control-flow narrowing; M16 studies unions, intersections and interfaces.",
+          "es": "Las seis pruebas ejecutan el JavaScript emitido con muestras. Comprueban el resumen, la regla ficticia en 9 y 10 años, el texto de formato y que los miembros extra sobreviven a la asignación. No demuestran nada sobre cada entrada. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 15.2 estudia la inferencia y el estrechamiento por flujo; M16 estudia uniones, intersecciones e interfaces."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 14.2. Add src/structural.ts, add an import and compile-only checks to src/type-checks.ts, and add test/structural.test.js. Check the types, compile, then run six tests. The record values and the eligibility rule are fictional.",
+      "es": "Abre pension-lab de la lección 14.2. Agrega src/structural.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/structural.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los valores de los registros y la regla de elegibilidad son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 14.2.",
+          "es": "Entra en el proyecto de la lección 14.2."
+        }
+      },
+      {
+        "text": "export interface PensionRecord {\n  readonly memberId: string;\n  readonly serviceYears: number;\n}\n\nexport type ContributionRecord = PensionRecord & {\n  readonly salary: number;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/structural.ts. It defines the base record and a derived record with one extra member.",
+          "es": "Guarda esto como el inicio de src/structural.ts. Define el registro base y un registro derivado con un miembro extra."
+        }
+      },
+      {
+        "text": "\nexport interface BenefitSummary {\n  readonly memberId: string;\n  readonly eligible: boolean;\n}\n\nexport const isEligible = (record: PensionRecord): boolean =>\n  record.serviceYears >= 10;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the summary type and the fictional ten-year eligibility rule.",
+          "es": "Agrega el tipo de resumen y la regla ficticia de elegibilidad de diez años."
+        }
+      },
+      {
+        "text": "\nexport const summarize = (record: PensionRecord): BenefitSummary => ({\n  memberId: record.memberId,\n  eligible: isEligible(record),\n});\n\nexport type Formatter = (record: PensionRecord) => string;\n\nexport const formatRecord: Formatter = (record) =>\n  `${record.memberId}: ${record.serviceYears} years`;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append summarize, the Formatter type and formatRecord. Both functions read only members of PensionRecord.",
+          "es": "Agrega summarize, el tipo Formatter y formatRecord. Ambas funciones leen solo miembros de PensionRecord."
+        }
+      },
+      {
+        "text": "import {\n  formatRecord,\n  summarize,\n  type ContributionRecord,\n  type Formatter,\n  type PensionRecord,\n} from './structural.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, above the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, antes de las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst structuralContribution: ContributionRecord = {\n  memberId: 'P-0001',\n  serviceYears: 12,\n  salary: 3200,\n};\nconst structuralBase: PensionRecord = structuralContribution;\nconst structuralSummary = summarize(structuralContribution);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the first valid assignments. A ContributionRecord value assigns to PensionRecord because it has both required members.",
+          "es": "Agrega las primeras asignaciones válidas. Un valor ContributionRecord se asigna a PensionRecord porque tiene ambos miembros requeridos."
+        }
+      },
+      {
+        "text": "\nconst structuralFormatter: Formatter = (record) => formatRecord(record);\n\nexport const structuralBasicChecks = [\n  structuralBase,\n  structuralSummary,\n  structuralFormatter,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the formatter assignment and the export. The export uses every value.",
+          "es": "Agrega la asignación del formateador y la exportación. La exportación usa cada valor."
+        }
+      },
+      {
+        "text": "\nconst structuralExcess: PensionRecord = {\n  memberId: 'P-0002',\n  serviceYears: 4,\n  // @ts-expect-error a fresh object literal cannot carry an extra property.\n  salary: 2800,\n};\n\n// @ts-expect-error a required property is missing.\nconst structuralMissing: PensionRecord = { memberId: 'P-0003' };\n\nexport const structuralErrorChecks = [structuralExcess, structuralMissing];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: an extra property in a fresh object literal and a missing required property.",
+          "es": "Agrega dos errores esperados: una propiedad extra en un literal de objeto nuevo y una propiedad requerida ausente."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error a formatter that needs salary cannot accept every PensionRecord.\nconst structuralTooSpecific: Formatter = (record: ContributionRecord) =>\n  `${record.salary}`;\n\nexport const structuralFunctionChecks = [structuralTooSpecific];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the function check. A formatter that needs salary cannot stand in for a formatter of every PensionRecord.",
+          "es": "Agrega la comprobación de función. Un formateador que necesita salary no puede sustituir a un formateador de todo PensionRecord."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { formatRecord, isEligible, summarize } from '../dist/structural.js';\n\nconst base = { memberId: 'P-0001', serviceYears: 12 };\nconst contribution = { ...base, salary: 3200 };\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/structural.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/structural.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('summarize accepts a variable with extra members', () => {\n  assert.deepEqual(summarize(contribution), { memberId: 'P-0001', eligible: true });\n});\n\ntest('summarize accepts the smaller structural type', () => {\n  assert.deepEqual(summarize(base), { memberId: 'P-0001', eligible: true });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 1 and 2. They check that an extra member and a missing extra member both work at runtime.",
+          "es": "Agrega las pruebas 1 y 2. Comprueban que un miembro extra y la ausencia de un miembro extra funcionan en tiempo de ejecución."
+        }
+      },
+      {
+        "text": "\ntest('isEligible checks the fictional ten-year rule at the boundary', () => {\n  assert.equal(isEligible({ memberId: 'P-0002', serviceYears: 9 }), false);\n  assert.equal(isEligible({ memberId: 'P-0002', serviceYears: 10 }), true);\n});\n\ntest('formatRecord uses only the members in PensionRecord', () => {\n  assert.equal(formatRecord(contribution), 'P-0001: 12 years');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 3 and 4. They check the fictional rule at 9 and 10 years and the format output.",
+          "es": "Agrega las pruebas 3 y 4. Comprueban la regla ficticia en 9 y 10 años y el texto de formato."
+        }
+      },
+      {
+        "text": "\ntest('a derived record can add a field without changing the base type', () => {\n  const derived = { ...base, salary: 3200 };\n  assert.equal('salary' in derived, true);\n  assert.equal(summarize(derived).eligible, true);\n});\n\ntest('structural checks keep extra runtime members', () => {\n  const viaVariable = contribution;\n  assert.equal(viaVariable.salary, 3200);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 5 and 6. They show that TypeScript allows the assignment but keeps the extra runtime member.",
+          "es": "Agrega las pruebas 5 y 6. Muestran que TypeScript permite la asignación pero conserva el miembro extra en tiempo de ejecución."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los archivos de TypeScript y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/structural.js. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/structural.js. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/structural.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The three code steps at the start make src/structural.ts. The import step and the four check steps extend src/type-checks.ts. The four test steps make test/structural.test.js. The structural names avoid a clash with the names from earlier lessons.",
+        "es": "Los tres pasos de código del inicio forman src/structural.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. Los cuatro pasos de prueba forman test/structural.test.js. Los nombres structural evitan un choque con los nombres de lecciones anteriores."
+      },
+      {
+        "en": "The // @ts-expect-error directives mark expected compile failures: TS2353 for the extra salary property, TS2741 for missing serviceYears, and TS2322 for the too-specific formatter. tsc fails if one of these errors disappears, so the directives guard the lesson claims.",
+        "es": "Las directivas // @ts-expect-error marcan fallos de compilación esperados: TS2353 por la propiedad salary extra, TS2741 por serviceYears ausente y TS2322 por el formateador demasiado específico. tsc falla si uno de estos errores desaparece, así que las directivas protegen las afirmaciones de la lección."
+      },
+      {
+        "en": "The test imports dist/structural.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/structural.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the three marked lines give TS2353, TS2741 and TS2322 once each. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las tres líneas marcadas dan TS2353, TS2741 y TS2322 una vez cada una. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The ten-year rule is fictional and labelled. The compiler checks the declared types, not the rule. Extra members survive at runtime because no code deletes them; the target type only hides them from the type checker.",
+        "es": "La regla de diez años es ficticia y está etiquetada. El compilador comprueba los tipos declarados, no la regla. Los miembros extra sobreviven en tiempo de ejecución porque ningún código los borra; el tipo de destino solo los oculta al comprobador de tipos."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M15.L1.P1",
+      "question": {
+        "en": "State the structural assignability rule. Use `PensionRecord` and `ContributionRecord` to explain why an extra member is allowed through a variable and rejected in a fresh object literal.",
+        "es": "Enuncia la regla de asignabilidad estructural. Usa `PensionRecord` y `ContributionRecord` para explicar por qué un miembro extra se permite a través de una variable y se rechaza en un literal de objeto nuevo."
+      },
+      "answer": {
+        "en": "A source type S is assignable to a target type T when S has every member that T requires and each member type is compatible, recursively. `ContributionRecord` has `memberId`, `serviceYears` and `salary`, so it satisfies `PensionRecord` (`memberId` and `serviceYears`) and a `ContributionRecord` variable assigns to `PensionRecord`. A fresh literal typed as `PensionRecord` cannot spell `salary`, because the compiler checks unknown properties in fresh object literals (TS2353). The same object stored in a variable first is allowed, because excess property checking applies only to fresh literals.",
+        "es": "Un tipo de origen S es asignable a un tipo de destino T cuando S tiene cada miembro que T requiere y cada tipo de miembro es compatible, de forma recursiva. `ContributionRecord` tiene `memberId`, `serviceYears` y `salary`, así que satisface `PensionRecord` (`memberId` y `serviceYears`) y una variable `ContributionRecord` se asigna a `PensionRecord`. Un literal nuevo tipado como `PensionRecord` no puede escribir `salary`, porque el compilador comprueba propiedades desconocidas en literales de objeto nuevos (TS2353). El mismo objeto guardado antes en una variable se permite, porque la comprobación de propiedades extra solo se aplica a literales nuevos."
+      }
+    },
+    {
+      "id": "M15.L1.P2",
+      "question": {
+        "en": "A formatter type is `Formatter = (record: PensionRecord) => string`. Explain why `(record: PensionRecord) => string` is assignable to a function type `(record: ContributionRecord) => string`, but `(record: ContributionRecord) => string` is not assignable to `Formatter`. Name the diagnostic.",
+        "es": "Un tipo de formateador es `Formatter = (record: PensionRecord) => string`. Explica por qué `(record: PensionRecord) => string` es asignable a un tipo de función `(record: ContributionRecord) => string`, pero `(record: ContributionRecord) => string` no es asignable a `Formatter`. Nombra el diagnóstico."
+      },
+      "answer": {
+        "en": "A function that accepts `PensionRecord` can be called with any `ContributionRecord`, because the extra `salary` member is allowed for an argument. So it can replace a function expected to accept `ContributionRecord`. A function that requires `ContributionRecord` needs `salary`, and a `PensionRecord` value may not have it. Under `strictFunctionTypes`, the parameter type is checked in the opposite direction, so `(record: ContributionRecord) => string` cannot stand in for `Formatter`. The compiler reports TS2322: Type '(record: ContributionRecord) => string' is not assignable to type 'Formatter'.",
+        "es": "Una función que acepta `PensionRecord` se puede llamar con cualquier `ContributionRecord`, porque el miembro extra `salary` se permite en un argumento. Así que puede sustituir a una función que se espera que acepte `ContributionRecord`. Una función que requiere `ContributionRecord` necesita `salary`, y un valor `PensionRecord` puede no tenerlo. Con `strictFunctionTypes`, el tipo del parámetro se comprueba en dirección opuesta, así que `(record: ContributionRecord) => string` no puede sustituir a `Formatter`. El compilador informa TS2322: Type '(record: ContributionRecord) => string' is not assignable to type 'Formatter'."
+      }
+    },
+    {
+      "id": "M15.L1.P3",
+      "question": {
+        "en": "Let `Base = { id: string }`, `Extra = { id: string; note?: string }` and `Wide = { id: string; note: string }`. State which assignments compile in both directions, which compile in one direction, and whether any pair is an isomorphism. Explain.",
+        "es": "Sean `Base = { id: string }`, `Extra = { id: string; note?: string }` y `Wide = { id: string; note: string }`. Indica qué asignaciones compilan en ambas direcciones, cuáles compilan en una sola dirección y si algún par es un isomorfismo. Explica."
+      },
+      "answer": {
+        "en": "`Base` and `Extra` are assignable in both directions: a value of either type has `id: string`, and an optional `note` does not add a required member. `Wide` is assignable to `Base` and to `Extra`, but `Base` is not assignable to `Wide` and `Extra` is not assignable to `Wide`, because `Wide` requires `note`. The `Base` and `Extra` pair is not an isomorphism: an `Extra` value may have `note`, and a `Base` value may lack it, so no declared pair of maps proves two round-trip equations. Assignability in both directions compares required members at the type level; it does not supply converters or prove equal values.",
+        "es": "`Base` y `Extra` son asignables en ambas direcciones: un valor de cualquiera de los dos tipos tiene `id: string`, y un `note` opcional no añade un miembro requerido. `Wide` es asignable a `Base` y a `Extra`, pero `Base` no es asignable a `Wide` y `Extra` no es asignable a `Wide`, porque `Wide` requiere `note`. El par `Base` y `Extra` no es un isomorfismo: un valor `Extra` puede tener `note`, y un valor `Base` puede no tenerlo, así que ningún par de mapas declarado demuestra dos ecuaciones de ida y vuelta. La asignabilidad en ambas direcciones compara miembros requeridos a nivel de tipo; no aporta conversores ni demuestra valores iguales."
+      }
+    }
+  ]
+}

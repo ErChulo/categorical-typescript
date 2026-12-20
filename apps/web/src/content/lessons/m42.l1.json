@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 5,
+  "id": "M42.L1",
+  "moduleId": "M42",
+  "title": {
+    "en": "Classes, interfaces and decorators",
+    "es": "Clases, interfaces y decoradores"
+  },
+  "concepts": [
+    "C-CLASSES-DECORATORS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension case that needs this engineering idea"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M41; prerequisites.lessons: M41.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define class, field, constructor, method, getter, private, readonly, implements and parameter property"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain new, fields, constructor, methods, getters, extends, super, implements, private, readonly, parameter properties and decorators"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain the syntax; example.steps explain the imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2341, TS2540 and TS2420; practice M42.L1.P2 asks for a class with a missing member"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states what the compiler checks and does not check, runtime limits and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M42.L1.P1 to M42.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests, all 6 new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 41.2 and lesson 16.2; sections.3 adds lesson 42.2 and M43"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (6 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M41"
+    ],
+    "lessons": [
+      "M41.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-CLASSES-M42",
+        "locator": "Classes",
+        "supportedClaim": "TypeScript supports the class keyword introduced in ES2015 and adds type annotations and syntax for relationships between classes and other types."
+      },
+      {
+        "sourceId": "SRC-TS-CLASS-FIELDS-M42",
+        "locator": "Fields",
+        "supportedClaim": "A field declaration creates a public writeable property on a class."
+      },
+      {
+        "sourceId": "SRC-TS-CLASS-PARAMETER-PROPERTIES-M42",
+        "locator": "Parameter Properties",
+        "supportedClaim": "Prefixing a constructor parameter with a visibility modifier or readonly creates a class property with the same name and value."
+      },
+      {
+        "sourceId": "SRC-TS-CLASS-IMPLEMENTS-M42",
+        "locator": "implements Clauses",
+        "supportedClaim": "An implements clause checks that a class satisfies a particular interface and reports an error when a required member is missing."
+      },
+      {
+        "sourceId": "SRC-TS-CLASS-PRIVATE-M42",
+        "locator": "private",
+        "supportedClaim": "A private class member is not accessible from outside the class even from subclasses."
+      },
+      {
+        "sourceId": "SRC-TS-DECORATORS-M42",
+        "locator": "Decorators",
+        "supportedClaim": "Decorators are an upcoming ECMAScript feature that customize classes and their members in a reusable way; TypeScript 5.0 documents standard decorators without the experimental flag."
+      }
+    ],
+    "adaptationDescription": "The class, field, parameter property, implements and private rules are adapted from the TypeScript Classes page. The decorator definition is adapted from the TypeScript 5.0 release notes. BenefitCaseClass, ReviewedBenefitCase, CaseReporter, BenefitCaseRecord, asCaseReporter, toBenefitRecord, labelledCase and the six tests are fictional and written for this course. The course does not use decorator syntax in the lab and explains that choice. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Declare a class with typed fields, a constructor, a method, a getter and private or readonly members.",
+      "es": "Declarar una clase con campos tipados, un constructor, un método, un getter y miembros privados o de solo lectura."
+    },
+    {
+      "en": "Make a class implement an interface and extend a base class with reviewed behavior.",
+      "es": "Hacer que una clase implemente una interfaz y extienda una clase base con comportamiento revisado."
+    },
+    {
+      "en": "Explain what decorators do in TypeScript 5.0 and why this course uses explicit wrapper functions instead.",
+      "es": "Explicar qué hacen los decoradores en TypeScript 5.0 y por qué este curso usa funciones envoltorio explícitas."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A case object with behavior",
+        "es": "Un objeto de caso con comportamiento"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension office tracks review cases. Each case has a case id, a member id and annual units. Earlier lessons modeled records with interfaces and functions. A case also needs behavior: report its label, read its units, add units under a rule and record a reviewer. A class groups typed data and methods in one declaration. This lesson continues the structural view from lesson 16.2 and the law checks from lesson 41.2.",
+          "es": "Una oficina de pensiones ficticia gestiona casos de revisión. Cada caso tiene un identificador de caso, un identificador de afiliado y unidades anuales. Las lecciones anteriores modelaron registros con interfaces y funciones. Un caso también necesita comportamiento: informar su etiqueta, leer sus unidades, agregar unidades según una regla y registrar un revisor. Una clase agrupa datos tipados y métodos en una declaración. Esta lección continúa la vista estructural de la lección 16.2 y las comprobaciones de leyes de la lección 41.2."
+        },
+        {
+          "en": "A class declaration is a blueprint for objects. `new BenefitCaseClass(...)` creates an instance. A field stores data on each instance, a constructor initializes it, and a method is a function property. A getter reads a computed value with property syntax. TypeScript adds type annotations and visibility rules to JavaScript classes; the JavaScript runtime still executes the emitted class code. Interfaces describe a shape, while a class can both describe and implement behavior.",
+          "es": "Una declaración de clase es un plano para objetos. `new BenefitCaseClass(...)` crea una instancia. Un campo almacena datos en cada instancia, un constructor los inicializa y un método es una propiedad de función. Un getter lee un valor calculado con sintaxis de propiedad. TypeScript agrega anotaciones de tipo y reglas de visibilidad a las clases de JavaScript; el tiempo de ejecución de JavaScript sigue ejecutando el código de clase emitido. Las interfaces describen una forma, mientras que una clase puede describir e implementar comportamiento."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Defining classes and interfaces",
+        "es": "Definir clases e interfaces"
+      },
+      "paragraphs": [
+        {
+          "en": "`BenefitCaseClass` implements `CaseReporter`. The `implements` clause asks the compiler to check that the class has a compatible `label(): string` method. A missing member gives TS2420. The class has `readonly caseId` and `readonly memberId`, which cannot be reassigned after construction, and `private annualUnits`, which the compiler does not allow code outside the class to read. The getter `units` exposes a read-only view, and `addUnits` changes the private value through a method.",
+          "es": "`BenefitCaseClass` implementa `CaseReporter`. La cláusula `implements` pide al compilador que compruebe que la clase tiene un método `label(): string` compatible. Si falta un miembro, aparece TS2420. La clase tiene `readonly caseId` y `readonly memberId`, que no se pueden reasignar después de construirla, y `private annualUnits`, que el compilador no permite leer fuera de la clase. El getter `units` expone una vista de solo lectura, y `addUnits` cambia el valor privado mediante un método."
+        },
+        {
+          "en": "`ReviewedBenefitCase` extends `BenefitCaseClass`. The `extends` clause inherits the fields and methods, and `super(...)` calls the base constructor. The parameter `readonly reviewer: string` is a parameter property: the modifier creates a field with the same name and assigns the argument. `toBenefitRecord` returns a plain `BenefitCaseRecord`, showing that a class instance can satisfy an interface structurally. `asCaseReporter` accepts any `CaseReporter`, so the caller depends on the interface, not the concrete class.",
+          "es": "`ReviewedBenefitCase` extiende `BenefitCaseClass`. La cláusula `extends` hereda los campos y métodos, y `super(...)` llama al constructor base. El parámetro `readonly reviewer: string` es una propiedad de parámetro: el modificador crea un campo con el mismo nombre y asigna el argumento. `toBenefitRecord` devuelve un `BenefitCaseRecord` simple, lo que muestra que una instancia de clase puede satisfacer una interfaz estructuralmente. `asCaseReporter` acepta cualquier `CaseReporter`, así que quien llama depende de la interfaz, no de la clase concreta."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Classes, wrappers and decorators",
+        "es": "Clases, envoltorios y decoradores"
+      },
+      "paragraphs": [
+        {
+          "en": "TypeScript 5.0 documents standard decorators as an upcoming ECMAScript feature for reusable customization of classes and members. A decorator is a function that receives a class or member and can replace or annotate it. Decorators can add logging or registration without editing every method, but a well-typed decorator needs careful generic types for `this`, arguments and the return value. Their type rules and output differ from legacy experimental decorators.",
+          "es": "TypeScript 5.0 documenta los decoradores estándar como una característica próxima de ECMAScript para personalizar clases y miembros de forma reutilizable. Un decorador es una función que recibe una clase o un miembro y puede reemplazarlo o anotarlo. Los decoradores pueden agregar registro de actividad o registrar componentes sin editar cada método, pero un decorador bien tipado necesita tipos genéricos cuidadosos para `this`, los argumentos y el valor de retorno. Sus reglas de tipos y su salida difieren de los decoradores experimentales heredados."
+        },
+        {
+          "en": "This course excludes decorator syntax from its feature inventory and does not depend on it. `labelledCase` shows the alternative: an explicit wrapper function that calls `label()` and adds a prefix. The wrapper is easy to read, easy to test and has no hidden transformation. Use a class when instances own state and behavior; use an interface when callers only need a contract. The lab keeps decorator syntax out of the code and explains the tradeoff instead of pretending that decorators are required.",
+          "es": "Este curso excluye la sintaxis de decoradores de su inventario de características y no depende de ella. `labelledCase` muestra la alternativa: una función envoltorio explícita que llama a `label()` y agrega un prefijo. El envoltorio es fácil de leer, fácil de probar y no tiene transformación oculta. Usa una clase cuando las instancias poseen estado y comportamiento; usa una interfaz cuando quien llama solo necesita un contrato. El laboratorio deja fuera del código la sintaxis de decoradores y explica la disyuntiva en vez de fingir que los decoradores son obligatorios."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks six facts. A class instance assigns to its interface; a subclass inherits fields and methods; a class can become a plain record; reading a private field gives TS2341; assigning to a readonly property gives TS2540; and a class with an unimplemented interface member gives TS2420. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if a line stops being an error.",
+          "es": "El bloque de solo compilación comprueba seis hechos. Una instancia de clase se asigna a su interfaz; una subclase hereda campos y métodos; una clase puede convertirse en un registro simple; leer un campo privado da TS2341; asignar a una propiedad de solo lectura da TS2540; y una clase con un miembro de interfaz sin implementar da TS2420. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si una línea deja de ser un error."
+        },
+        {
+          "en": "The compiler checks declared types, not runtime behavior. `private` and `readonly` are static checks; JavaScript still has the runtime object and its methods. Interfaces and type annotations disappear from the emitted code, so a value read from JSON needs runtime validation (lesson 40.2). Tests check samples, not every input. The browser page has no TypeScript compiler (OI-035), so commands run on Node with TypeScript 7.0.2. Lesson 42.2 moves the pure decision out of class state into a functional core. Lesson 43 packs and measures code.",
+          "es": "El compilador comprueba tipos declarados, no comportamiento en tiempo de ejecución. `private` y `readonly` son comprobaciones estáticas; JavaScript conserva el objeto en tiempo de ejecución y sus métodos. Las interfaces y las anotaciones de tipo desaparecen del código emitido, así que un valor leído de JSON necesita validación en tiempo de ejecución (lección 40.2). Las pruebas comprueban muestras, no cada entrada. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 42.2 saca la decisión pura del estado de clase hacia un núcleo funcional. La lección 43 empaqueta y mide el código."
+        },
+        {
+          "en": "The case ids, member ids, annual units, reviewers, labels and tests are fictional and synthetic. The annual units are not real pension data, and the formatting rules are course examples, not pension law. The compiler checks shapes and visibility; it does not check that a case exists or that a reviewer is authorized.",
+          "es": "Los identificadores de caso, identificadores de afiliado, unidades anuales, revisores, etiquetas y pruebas son ficticios y sintéticos. Las unidades anuales no son datos reales de pensión, y las reglas de formato son ejemplos del curso, no derecho de pensiones. El compilador comprueba formas y visibilidad; no comprueba que un caso exista ni que un revisor esté autorizado."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/classes.ts, add an import and compile-only checks to src/type-checks.ts, and add test/classes.test.js. Check the types, compile, then run six new tests. The pension cases are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/classes.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/classes.test.js. Comprueba los tipos, compila y ejecuta seis pruebas nuevas. Los casos de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export interface CaseReporter {\n  label(): string;\n}\n\nexport interface BenefitCaseRecord {\n  readonly caseId: string;\n  readonly memberId: string;\n}\n\nexport class BenefitCaseClass implements CaseReporter {\n  readonly caseId: string;\n  readonly memberId: string;\n  private annualUnits: number;\n\n  constructor(caseId: string, memberId: string, annualUnits: number) {\n    this.caseId = caseId;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/classes.ts. It defines the interfaces and the base class.",
+          "es": "Guarda esto como el inicio de src/classes.ts. Define las interfaces y la clase base."
+        }
+      },
+      {
+        "text": "    this.memberId = memberId;\n    this.annualUnits = annualUnits;\n  }\n\n  get units(): number {\n    return this.annualUnits;\n  }\n\n  label(): string {\n    return `${this.caseId}:${this.memberId}`;\n  }\n\n  addUnits(delta: number): void {\n    this.annualUnits += delta;\n  }\n}\n\nexport class ReviewedBenefitCase extends BenefitCaseClass {\n  constructor(\n    caseId: string,\n    memberId: string,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/classes.ts.",
+          "es": "Agrega la siguiente parte de src/classes.ts."
+        }
+      },
+      {
+        "text": "    annualUnits: number,\n    readonly reviewer: string,\n  ) {\n    super(caseId, memberId, annualUnits);\n  }\n\n  reviewLabel(): string {\n    return `${this.label()} by ${this.reviewer}`;\n  }\n}\n\nexport const asCaseReporter = (reporter: CaseReporter): string => reporter.label();\nexport const toBenefitRecord = (item: BenefitCaseClass): BenefitCaseRecord => ({\n  caseId: item.caseId,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/classes.ts.",
+          "es": "Agrega la siguiente parte de src/classes.ts."
+        }
+      },
+      {
+        "text": "  memberId: item.memberId,\n});\nexport const labelledCase = (item: BenefitCaseClass): string => `[case] ${item.label()}`;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/classes.ts.",
+          "es": "Agrega la siguiente parte de src/classes.ts."
+        }
+      },
+      {
+        "text": "import {\n  BenefitCaseClass,\n  ReviewedBenefitCase,\n  asCaseReporter,\n  labelledCase,\n  toBenefitRecord,\n  type BenefitCaseRecord,\n  type CaseReporter,\n} from './classes.js';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst classCheckCase = new BenefitCaseClass('C-0001', 'P-0001', 120);\nconst classCheckReporter: CaseReporter = classCheckCase;\nconst classCheckText = asCaseReporter(classCheckReporter);\nconst classCheckLabel = labelledCase(classCheckCase);\nconst classCheckRecord: BenefitCaseRecord = toBenefitRecord(classCheckCase);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append these compile-only checks to src/type-checks.ts.",
+          "es": "Agrega estas comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const classCheckReviewed = new ReviewedBenefitCase('C-0002', 'P-0002', 80, 'R-0001');\nconst classCheckReviewText = classCheckReviewed.reviewLabel();\nconst classCheckUnits = classCheckCase.units;\nclassCheckCase.addUnits(30);\n\n// @ts-expect-error annualUnits is private to BenefitCaseClass.\nconst classCheckPrivate = classCheckCase.annualUnits;\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks to src/type-checks.ts.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "// @ts-expect-error readonly caseId cannot be reassigned.\nclassCheckCase.caseId = 'C-9999';\n\n// @ts-expect-error a class that implements CaseReporter needs label.\nclass MissingCaseLabel implements CaseReporter {\n  readonly caseId = 'C-0003';\n}\n\nexport const classChecks = [\n  classCheckCase,\n  classCheckReporter,\n  classCheckText,\n  classCheckLabel,\n  classCheckRecord,\n  classCheckReviewed,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks to src/type-checks.ts.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "  classCheckReviewText,\n  classCheckUnits,\n  classCheckPrivate,\n  MissingCaseLabel,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export array that uses every class check value.",
+          "es": "Agrega el arreglo exportado que usa cada valor de comprobación de clases."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  BenefitCaseClass,\n  ReviewedBenefitCase,\n  asCaseReporter,\n  labelledCase,\n  toBenefitRecord,\n} from '../dist/classes.js';\n\ntest('BenefitCaseClass labels a fictional case and member', () => {\n  const item = new BenefitCaseClass('C-0001', 'P-0001', 120);\n  assert.equal(item.label(), 'C-0001:P-0001');\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/classes.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/classes.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "test('units returns the constructor value and addUnits changes it', () => {\n  const item = new BenefitCaseClass('C-0002', 'P-0002', 100);\n  item.addUnits(25);\n  assert.equal(item.units, 125);\n});\n\ntest('ReviewedBenefitCase extends label with a reviewer', () => {\n  const item = new ReviewedBenefitCase('C-0003', 'P-0003', 90, 'R-0009');\n  assert.equal(item.units, 90);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/classes.test.js.",
+          "es": "Agrega las siguientes pruebas a test/classes.test.js."
+        }
+      },
+      {
+        "text": "  assert.equal(item.reviewLabel(), 'C-0003:P-0003 by R-0009');\n});\n\ntest('a class instance satisfies CaseReporter through an interface', () => {\n  const item = new BenefitCaseClass('C-0004', 'P-0004', 60);\n  assert.equal(asCaseReporter(item), 'C-0004:P-0004');\n});\n\ntest('toBenefitRecord keeps only caseId and memberId', () => {\n  const item = new BenefitCaseClass('C-0005', 'P-0005', 70);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/classes.test.js.",
+          "es": "Agrega las siguientes pruebas a test/classes.test.js."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(toBenefitRecord(item), { caseId: 'C-0005', memberId: 'P-0005' });\n});\n\ntest('labelledCase wraps a report without decorator syntax', () => {\n  const item = new ReviewedBenefitCase('C-0006', 'P-0006', 50, 'R-0002');\n  assert.equal(labelledCase(item), '[case] C-0006:P-0006');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/classes.test.js.",
+          "es": "Agrega las siguientes pruebas a test/classes.test.js."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba el proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/classes.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/classes.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/classes.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The code steps at the start make src/classes.ts. The import step and the check steps extend src/type-checks.ts. The import step and the test steps make test/classes.test.js.",
+        "es": "Los pasos de código del inicio forman src/classes.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. El paso de importación y los pasos de prueba forman test/classes.test.js."
+      },
+      {
+        "en": "The // @ts-expect-error directives mark expected compile failures: TS2341 for the private field, TS2540 for the readonly property and TS2420 for the missing interface member. tsc fails if one of these errors disappears.",
+        "es": "Las directivas // @ts-expect-error marcan fallos de compilación esperados: TS2341 para el campo privado, TS2540 para la propiedad de solo lectura y TS2420 para el miembro de interfaz ausente. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/classes.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/classes.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The ids, units, reviewers and labels are fictional. JavaScript still has the instance and its methods at run time; private and readonly are compile-time restrictions. The lab uses an explicit wrapper instead of decorator syntax.",
+        "es": "Los identificadores, unidades, revisores y etiquetas son ficticios. JavaScript todavía tiene la instancia y sus métodos en tiempo de ejecución; private y readonly son restricciones de compilación. El laboratorio usa un envoltorio explícito en vez de sintaxis de decoradores."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M42.L1.P1",
+      "question": {
+        "en": "What is the difference between `private` and `readonly` on a class member?",
+        "es": "¿Cuál es la diferencia entre `private` y `readonly` en un miembro de clase?"
+      },
+      "answer": {
+        "en": "`private` controls where the member can be accessed: code outside the class gets TS2341. `readonly` controls reassignment: it can be read where visible but not assigned after construction; reassignment gives TS2540. Both are static checks in this lab.",
+        "es": "`private` controla desde dónde se puede acceder al miembro: el código fuera de la clase recibe TS2341. `readonly` controla la reasignación: se puede leer donde sea visible pero no asignar después de construir; la reasignación da TS2540. Ambas son comprobaciones estáticas en este laboratorio."
+      }
+    },
+    {
+      "id": "M42.L1.P2",
+      "question": {
+        "en": "Give a class that does not satisfy `CaseReporter` and name the compiler error you expect.",
+        "es": "Da una clase que no satisface `CaseReporter` y nombra el error del compilador que esperas."
+      },
+      "answer": {
+        "en": "`class MissingCaseLabel implements CaseReporter { readonly caseId = 'C-0003'; }` has no `label(): string` method. The compiler reports TS2420: the class incorrectly implements `CaseReporter`.",
+        "es": "`class MissingCaseLabel implements CaseReporter { readonly caseId = 'C-0003'; }` no tiene método `label(): string`. El compilador informa TS2420: la clase implementa `CaseReporter` de forma incorrecta."
+      }
+    },
+    {
+      "id": "M42.L1.P3",
+      "question": {
+        "en": "When do you choose a class, when an interface, and why does this course keep decorators out of the core?",
+        "es": "¿Cuándo eliges una clase, cuándo una interfaz y por qué este curso deja los decoradores fuera del núcleo?"
+      },
+      "answer": {
+        "en": "Use a class when instances own typed state and behavior; use an interface when callers only need a contract that several classes or values can satisfy. Decorators can customize classes and members, but their TypeScript typing can be complex and hides a transformation. This course excludes decorator syntax from its feature inventory and uses explicit wrapper functions such as `labelledCase` in the core.",
+        "es": "Usa una clase cuando las instancias poseen estado y comportamiento tipados; usa una interfaz cuando quien llama solo necesita un contrato que varias clases o valores pueden satisfacer. Los decoradores pueden personalizar clases y miembros, pero su tipado en TypeScript puede ser complejo y ocultar una transformación. Este curso excluye la sintaxis de decoradores de su inventario de características y usa funciones envoltorio explícitas como `labelledCase` en el núcleo."
+      }
+    }
+  ]
+}

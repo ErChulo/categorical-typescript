@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 5,
+  "id": "M42.L2",
+  "moduleId": "M42",
+  "title": {
+    "en": "Functional core and imperative shell",
+    "es": "Núcleo funcional y cáscara imperativa"
+  },
+  "concepts": [
+    "C-FUNCTIONAL-ARCHITECTURE"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension case that needs this engineering idea"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M42; prerequisites.lessons: M42.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define port, adapter, pure core, shell, dependency inversion and hexagonal architecture"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain ReviewPorts, ReviewStore, decideReview, runReview, InMemoryReviewStore and fake ports"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain the syntax; example.steps explain the imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2820, TS2741 and TS2322; practice P2 asks for a fake port and a time-coupling reason"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states what the compiler checks and does not check, runtime limits and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M42.L2.P1 to M42.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc, 6 new tests and 12 module tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 41.2; sections.2 connects lessons 40.1 and 42.1; sections.3 connects lessons 43.1 and 43.2"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (4 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M42"
+    ],
+    "lessons": [
+      "M42.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-HEXAGONAL-M42",
+        "locator": "Principle",
+        "supportedClaim": "Hexagonal architecture divides a system into interchangeable components such as an application core, database and user interface, connected through exposed ports whose protocols define an abstract API."
+      },
+      {
+        "sourceId": "SRC-WIKI-DEPENDENCY-INVERSION-M42",
+        "locator": "Dependency inversion pattern",
+        "supportedClaim": "With an abstract layer, high-level and lower-level layers depend on abstractions or interfaces that expose the behavior needed by higher-level layers."
+      },
+      {
+        "sourceId": "SRC-WIKI-PURE-FUNCTIONS-M42",
+        "locator": "Pure functions",
+        "supportedClaim": "Pure functions or expressions have no side effects such as memory or I/O."
+      },
+      {
+        "sourceId": "SRC-TS-CLASS-IMPLEMENTS-M42",
+        "locator": "implements Clauses",
+        "supportedClaim": "An implements clause checks that a class satisfies an interface, which supports a class adapter at the boundary."
+      }
+    ],
+    "adaptationDescription": "The ports-and-adapters description and dependency-direction rule are adapted from Wikipedia articles on hexagonal architecture and the dependency inversion principle. The pure-function definition is adapted from the Functional programming article. The class-implements rule is adapted from the TypeScript Classes page. ReviewInput, ReviewDecision, ReviewOutcome, ReviewPorts, ReviewStore, decideReview, runReview, InMemoryReviewStore and the twelve tests are fictional and written for this course. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Separate a pure review decision from ports for time, storage and notification.",
+      "es": "Separar una decisión de revisión pura de los puertos para tiempo, almacenamiento y notificación."
+    },
+    {
+      "en": "Implement a class adapter that satisfies a port interface and test the shell with fake ports.",
+      "es": "Implementar un adaptador de clase que satisface una interfaz de puerto y probar la cáscara con puertos falsos."
+    },
+    {
+      "en": "Explain hexagonal architecture and dependency inversion and their practical limits.",
+      "es": "Explicar la arquitectura hexagonal y la inversión de dependencias y sus límites prácticos."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A review that talks to the outside world",
+        "es": "Una revisión que habla con el exterior"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension office must decide whether a review case is approved, sent for review or rejected. The decision depends only on service years and age. The same step also saves the decision, reads today's date and sends a notification. Those actions touch the outside world. If they sit inside the decision function, every test needs a real clock, store and notifier. Lesson 41.2 checked laws on pure functions; this lesson keeps the decision pure and moves the side effects to a thin shell.",
+          "es": "Una oficina de pensiones ficticia debe decidir si un caso de revisión se aprueba, se envía a revisión o se rechaza. La decisión depende solo de los años de servicio y la edad. El mismo paso también guarda la decisión, lee la fecha de hoy y envía una notificación. Esas acciones tocan el mundo exterior. Si están dentro de la función de decisión, cada prueba necesita un reloj, un almacén y un notificador reales. La lección 41.2 comprobó leyes en funciones puras; esta lección mantiene pura la decisión y mueve los efectos secundarios a una cáscara delgada."
+        },
+        {
+          "en": "The hexagonal architecture, also called ports and adapters, separates an application core from external components such as storage, a user interface and other systems. The core talks to the outside through ports: small contracts that describe what the core needs. An adapter implements a port for one technology. Dependency inversion says high-level policy and low-level details should depend on abstractions, not on each other. The core owns the interface it needs; the adapter depends on that interface.",
+          "es": "La arquitectura hexagonal, también llamada puertos y adaptadores, separa un núcleo de aplicación de componentes externos como almacenamiento, interfaz de usuario y otros sistemas. El núcleo habla con el exterior mediante puertos: contratos pequeños que describen lo que el núcleo necesita. Un adaptador implementa un puerto para una tecnología concreta. La inversión de dependencias dice que la política de alto nivel y los detalles de bajo nivel deben depender de abstracciones, no entre sí. El núcleo posee la interfaz que necesita; el adaptador depende de esa interfaz."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Ports, adapters and pure decisions",
+        "es": "Puertos, adaptadores y decisiones puras"
+      },
+      "paragraphs": [
+        {
+          "en": "`ReviewInput` carries the case id, member id, service years and age. `ReviewOutcome` is a literal union of `approve`, `review` and `reject`, and `ReviewDecision` pairs an outcome with a reason. `decideReview` reads only its input and returns a new decision. It has no clock, no storage and no notification. The tests can call it with boundary values: 9 years gives `reject`, 20 years and age 59 gives `review`, and 10 years with age 60 gives `approve`.",
+          "es": "`ReviewInput` lleva el identificador de caso, el identificador de afiliado, los años de servicio y la edad. `ReviewOutcome` es una unión de literales `approve`, `review` y `reject`, y `ReviewDecision` empareja un resultado con un motivo. `decideReview` lee solo su entrada y devuelve una decisión nueva. No tiene reloj, almacenamiento ni notificación. Las pruebas pueden llamarla con valores límite: 9 años da `reject`, 20 años con edad 59 da `review`, y 10 años con edad 60 da `approve`."
+        },
+        {
+          "en": "`ReviewPorts` is the shell's contract: `today` returns a date string, `save` receives a decision and `notify` receives a message. `runReview` calls `decideReview`, passes the decision to `save`, formats a message with `today` and passes it to `notify`. The shell contains the order of effects; the core contains the rule. `ReviewStore` is another port for stored decisions, and `InMemoryReviewStore` is a class adapter that implements it. A test can pass fake functions or an in-memory store instead of a database.",
+          "es": "`ReviewPorts` es el contrato de la cáscara: `today` devuelve una fecha como texto, `save` recibe una decisión y `notify` recibe un mensaje. `runReview` llama a `decideReview`, pasa la decisión a `save`, formatea un mensaje con `today` y lo pasa a `notify`. La cáscara contiene el orden de los efectos; el núcleo contiene la regla. `ReviewStore` es otro puerto para decisiones guardadas, e `InMemoryReviewStore` es un adaptador de clase que lo implementa. Una prueba puede pasar funciones falsas o un almacén en memoria en vez de una base de datos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Putting the shell around the core",
+        "es": "Poner la cáscara alrededor del núcleo"
+      },
+      "paragraphs": [
+        {
+          "en": "The class adapter `InMemoryReviewStore` implements `ReviewStore` and keeps an array of decisions. It is an imperative detail, so it sits at the boundary. A database adapter would implement the same interface later without changing `decideReview`. The ports also keep time and notification explicit, which is the dependency-injection idea from lesson 40.1 applied to architecture. `runReview` accepts ports as arguments, so a test can record the call order without patching global objects.",
+          "es": "El adaptador de clase `InMemoryReviewStore` implementa `ReviewStore` y mantiene un arreglo de decisiones. Es un detalle imperativo, así que está en la frontera. Un adaptador de base de datos implementaría la misma interfaz más adelante sin cambiar `decideReview`. Los puertos también hacen explícitos el tiempo y la notificación, que es la idea de inyección de dependencias de la lección 40.1 aplicada a la arquitectura. `runReview` acepta puertos como argumentos, así que una prueba puede registrar el orden de llamadas sin modificar objetos globales."
+        },
+        {
+          "en": "The tradeoff is more wiring. Every new effect needs a port and a fake in tests, and a port can drift from the real adapter if the adapter is not covered. A class adapter at the boundary is fine; a class that hides business rules in mutable state is harder to test and reuse. Decorators from lesson 42.1 are another boundary tool, but explicit functions still keep the call order visible. For a small script, one pure function plus one caller may be enough; the architecture earns its keep when effects multiply.",
+          "es": "La disyuntiva es más cableado. Cada efecto nuevo necesita un puerto y un falso en las pruebas, y un puerto puede separarse del adaptador real si el adaptador no está cubierto. Un adaptador de clase en la frontera está bien; una clase que esconde reglas de negocio en estado mutable es más difícil de probar y reutilizar. Los decoradores de la lección 42.1 son otra herramienta de frontera, pero las funciones explícitas mantienen visible el orden de llamadas. Para un script pequeño, una función pura y un llamador pueden bastar; la arquitectura se justifica cuando los efectos se multiplican."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks valid core and port values. It expects TS2820 when an outcome uses the invalid literal `approved`, TS2741 when a `ReviewInput` omits `serviceYears`, and TS2322 when a port returns a number where `today` promises a string. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if a line stops being an error.",
+          "es": "El bloque de solo compilación comprueba valores válidos del núcleo y de los puertos. Espera TS2820 cuando un resultado usa el literal inválido `approved`, TS2741 cuando un `ReviewInput` omite `serviceYears` y TS2322 cuando un puerto devuelve un número donde `today` promete un texto. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si una línea deja de ser un error."
+        },
+        {
+          "en": "The compiler checks types, not purity. A function typed with no side-effect information can still write to a global or a file; only review, discipline and tests support the claim that `decideReview` is pure. The shell can still fail when an adapter throws. The tests cover six samples, not every case. The browser page has no TypeScript compiler (OI-035), so commands run on Node with TypeScript 7.0.2. Lesson 43.1 chooses libraries and measures work, and lesson 43.2 packages the result.",
+          "es": "El compilador comprueba tipos, no pureza. Una función tipada sin información de efectos secundarios todavía puede escribir en un global o en un archivo; solo la revisión, la disciplina y las pruebas sostienen la afirmación de que `decideReview` es pura. La cáscara todavía puede fallar cuando un adaptador lanza una excepción. Las pruebas cubren seis muestras, no cada caso. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 43.1 elige bibliotecas y mide trabajo, y la lección 43.2 empaqueta el resultado."
+        },
+        {
+          "en": "The case ids, member ids, service years, ages, dates and decisions are fictional and synthetic. The 10-year and 60-year thresholds are course rules, not pension law. The compiler checks port shapes; it does not check that a reviewer is authorized, that a date is real or that a notification was delivered.",
+          "es": "Los identificadores de caso, identificadores de afiliado, años de servicio, edades, fechas y decisiones son ficticios y sintéticos. Los umbrales de 10 y 60 años son reglas del curso, no derecho de pensiones. El compilador comprueba formas de puertos; no comprueba que un revisor esté autorizado, que una fecha sea real ni que una notificación se haya entregado."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 42.1. Add src/architecture.ts, add an import and compile-only checks to src/type-checks.ts, and add test/architecture.test.js. Check the types, compile, then run six earlier tests and six new tests. The review rules are fictional.",
+      "es": "Abre pension-lab de la lección 42.1. Agrega src/architecture.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/architecture.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Las reglas de revisión son ficticias."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 42.1.",
+          "es": "Entra en el proyecto de la lección 42.1."
+        }
+      },
+      {
+        "text": "export interface ReviewInput {\n  readonly caseId: string;\n  readonly memberId: string;\n  readonly serviceYears: number;\n  readonly age: number;\n}\n\nexport type ReviewOutcome = 'approve' | 'review' | 'reject';\n\nexport interface ReviewDecision {\n  readonly caseId: string;\n  readonly outcome: ReviewOutcome;\n  readonly reason: string;\n}\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/architecture.ts. It defines the review input, outcome and decision types.",
+          "es": "Guarda esto como el inicio de src/architecture.ts. Define la entrada de revisión y los tipos de resultado y decisión."
+        }
+      },
+      {
+        "text": "export const decideReview = (input: ReviewInput): ReviewDecision => {\n  if (input.serviceYears < 10) {\n    return { caseId: input.caseId, outcome: 'reject', reason: 'short-service' };\n  }\n  if (input.age < 60) {\n    return { caseId: input.caseId, outcome: 'review', reason: 'age-review' };\n  }\n  return { caseId: input.caseId, outcome: 'approve', reason: 'eligible' };\n};\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/architecture.ts.",
+          "es": "Agrega la siguiente parte de src/architecture.ts."
+        }
+      },
+      {
+        "text": "export interface ReviewStore {\n  save(decision: ReviewDecision): void;\n  list(): readonly ReviewDecision[];\n}\n\nexport interface ReviewPorts {\n  readonly today: () => string;\n  readonly save: (decision: ReviewDecision) => void;\n  readonly notify: (message: string) => void;\n}\n\nexport const runReview = (input: ReviewInput, ports: ReviewPorts): ReviewDecision => {\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/architecture.ts.",
+          "es": "Agrega la siguiente parte de src/architecture.ts."
+        }
+      },
+      {
+        "text": "  const decision = decideReview(input);\n  ports.save(decision);\n  ports.notify(`${ports.today()} ${decision.caseId} ${decision.outcome}`);\n  return decision;\n};\n\nexport class InMemoryReviewStore implements ReviewStore {\n  private readonly items: ReviewDecision[] = [];\n  save(decision: ReviewDecision): void { this.items.push(decision); }\n  list(): readonly ReviewDecision[] { return this.items; }\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/architecture.ts.",
+          "es": "Agrega la siguiente parte de src/architecture.ts."
+        }
+      },
+      {
+        "text": "import {\n  InMemoryReviewStore,\n  decideReview,\n  runReview,\n  type ReviewDecision,\n  type ReviewInput,\n  type ReviewPorts,\n  type ReviewStore,\n} from './architecture.js';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst architectureInput: ReviewInput = {\n  caseId: 'C-0101',\n  memberId: 'P-0101',\n  serviceYears: 12,\n  age: 61,\n};\nconst architectureDecision: ReviewDecision = decideReview(architectureInput);\nconst architectureStore: ReviewStore = new InMemoryReviewStore();\nconst architectureOrder: string[] = [];\nconst architecturePorts: ReviewPorts = {\n  today: () => '2026-12-20',\n  save: (decision) => {\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append these compile-only checks to src/type-checks.ts.",
+          "es": "Agrega estas comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "    architectureOrder.push('save');\n    architectureStore.save(decision);\n  },\n  notify: (message) => {\n    architectureOrder.push(`notify:${message}`);\n  },\n};\nconst architectureResult = runReview(architectureInput, architecturePorts);\n\nconst architectureBadDecision: ReviewDecision = {\n  caseId: 'C-0102',\n  // @ts-expect-error outcome must be approve, review or reject.\n  outcome: 'approved',\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks to src/type-checks.ts.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "  reason: 'none',\n};\n\n// @ts-expect-error ReviewInput requires serviceYears.\nconst architectureBadInput: ReviewInput = { caseId: 'C-0103', memberId: 'P-0103', age: 61 };\n\nconst architectureBadPorts: ReviewPorts = {\n  // @ts-expect-error a port must return a string date.\n  today: () => 20261220,\n  save: () => {},\n  notify: () => {},\n};\n\nexport const architectureChecks = [\n  architectureInput,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks to src/type-checks.ts.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "  architectureDecision,\n  architectureStore,\n  architectureOrder,\n  architecturePorts,\n  architectureResult,\n  architectureBadDecision,\n  architectureBadInput,\n  architectureBadPorts,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export array that uses every architecture check value.",
+          "es": "Agrega el arreglo exportado que usa cada valor de comprobación de arquitectura."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  InMemoryReviewStore,\n  decideReview,\n  runReview,\n} from '../dist/architecture.js';\n\ntest('decideReview rejects short service even at age 70', () => {\n  const decision = decideReview({ caseId: 'C-0101', memberId: 'P-0101', serviceYears: 9, age: 70 });\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/architecture.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/architecture.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(decision, { caseId: 'C-0101', outcome: 'reject', reason: 'short-service' });\n});\n\ntest('decideReview asks for review below age 60 with long service', () => {\n  const decision = decideReview({ caseId: 'C-0102', memberId: 'P-0102', serviceYears: 20, age: 59 });\n  assert.deepEqual(decision, { caseId: 'C-0102', outcome: 'review', reason: 'age-review' });\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/architecture.test.js.",
+          "es": "Agrega las siguientes pruebas a test/architecture.test.js."
+        }
+      },
+      {
+        "text": "test('decideReview approves at the 10-year and 60-year boundary', () => {\n  const decision = decideReview({ caseId: 'C-0103', memberId: 'P-0103', serviceYears: 10, age: 60 });\n  assert.deepEqual(decision, { caseId: 'C-0103', outcome: 'approve', reason: 'eligible' });\n});\n\ntest('decideReview is deterministic and leaves the input unchanged', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/architecture.test.js.",
+          "es": "Agrega las siguientes pruebas a test/architecture.test.js."
+        }
+      },
+      {
+        "text": "  const input = { caseId: 'C-0104', memberId: 'P-0104', serviceYears: 12, age: 64 };\n  const first = decideReview(input);\n  const second = decideReview(input);\n  assert.deepEqual(first, second);\n  assert.deepEqual(input, { caseId: 'C-0104', memberId: 'P-0104', serviceYears: 12, age: 64 });\n});\n\ntest('runReview saves then notifies with the injected date', () => {\n  const order = [];\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/architecture.test.js.",
+          "es": "Agrega las siguientes pruebas a test/architecture.test.js."
+        }
+      },
+      {
+        "text": "  const ports = {\n    today: () => { order.push('today'); return '2026-12-20'; },\n    save: () => { order.push('save'); },\n    notify: (message) => { order.push(`notify:${message}`); },\n  };\n  const decision = runReview({ caseId: 'C-0105', memberId: 'P-0105', serviceYears: 15, age: 61 }, ports);\n  assert.equal(decision.outcome, 'approve');\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/architecture.test.js.",
+          "es": "Agrega las siguientes pruebas a test/architecture.test.js."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(order, ['save', 'today', 'notify:2026-12-20 C-0105 approve']);\n});\n\ntest('InMemoryReviewStore stores decisions at the boundary', () => {\n  const store = new InMemoryReviewStore();\n  store.save({ caseId: 'C-0106', outcome: 'review', reason: 'age-review' });\n  store.save({ caseId: 'C-0107', outcome: 'reject', reason: 'short-service' });\n  assert.equal(store.list().length, 2);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/architecture.test.js.",
+          "es": "Agrega las siguientes pruebas a test/architecture.test.js."
+        }
+      },
+      {
+        "text": "  assert.equal(store.list()[1].outcome, 'reject');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/architecture.test.js.",
+          "es": "Agrega las siguientes pruebas a test/architecture.test.js."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks both lessons and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba ambas lecciones y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/architecture.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/architecture.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/classes.test.js test/architecture.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The code steps at the start make src/architecture.ts. The import step and the check steps extend src/type-checks.ts. The import step and the test steps make test/architecture.test.js.",
+        "es": "Los pasos de código del inicio forman src/architecture.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. El paso de importación y los pasos de prueba forman test/architecture.test.js."
+      },
+      {
+        "en": "The // @ts-expect-error directives mark expected compile failures: TS2820 for the invalid outcome, TS2741 for the missing serviceYears field and TS2322 for the numeric today port. tsc fails if one of these errors disappears.",
+        "es": "Las directivas // @ts-expect-error marcan fallos de compilación esperados: TS2820 para el resultado inválido, TS2741 para el campo serviceYears ausente y TS2322 para el puerto today numérico. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/architecture.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/architecture.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The ids, dates and thresholds are fictional. The core is pure by construction and review, not by a compiler guarantee. The in-memory store is a test adapter, not durable storage.",
+        "es": "Los identificadores, fechas y umbrales son ficticios. El núcleo es puro por construcción y revisión, no por una garantía del compilador. El almacén en memoria es un adaptador de prueba, no almacenamiento duradero."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M42.L2.P1",
+      "question": {
+        "en": "Which part of `runReview` is the functional core and which part is the imperative shell?",
+        "es": "¿Qué parte de `runReview` es el núcleo funcional y qué parte es la cáscara imperativa?"
+      },
+      "answer": {
+        "en": "`decideReview` is the functional core: it reads only `ReviewInput` and returns a `ReviewDecision`. `runReview` is the shell: it calls `save`, `today` and `notify` through ports and controls their order. The output decision comes from the core; the side effects live in the shell.",
+        "es": "`decideReview` es el núcleo funcional: lee solo `ReviewInput` y devuelve un `ReviewDecision`. `runReview` es la cáscara: llama a `save`, `today` y `notify` mediante puertos y controla su orden. La decisión de salida viene del núcleo; los efectos secundarios viven en la cáscara."
+      }
+    },
+    {
+      "id": "M42.L2.P2",
+      "question": {
+        "en": "Give one port that is easy to fake in a test and one reason to keep time out of `decideReview`.",
+        "es": "Da un puerto fácil de simular en una prueba y una razón para mantener el tiempo fuera de `decideReview`."
+      },
+      "answer": {
+        "en": "`today` is easy to fake: a test returns a fixed string such as `'2026-12-20'`. If `decideReview` read a real clock, the same input could produce different decisions on different days, so tests would not be repeatable and the rule would be harder to reason about. `ReviewPorts.today` keeps the clock in the shell.",
+        "es": "`today` es fácil de simular: una prueba devuelve un texto fijo como `'2026-12-20'`. Si `decideReview` leyera un reloj real, la misma entrada podría producir decisiones distintas en días distintos, así que las pruebas no serían repetibles y la regla sería más difícil de razonar. `ReviewPorts.today` mantiene el reloj en la cáscara."
+      }
+    },
+    {
+      "id": "M42.L2.P3",
+      "question": {
+        "en": "Explain ports and adapters and dependency inversion, and why a class adapter belongs at the boundary.",
+        "es": "Explica puertos y adaptadores y la inversión de dependencias, y por qué un adaptador de clase pertenece a la frontera."
+      },
+      "answer": {
+        "en": "The core defines ports: interfaces for what it needs from storage, time or notifications. Adapters implement those interfaces for concrete technologies, so the core does not import details. Dependency inversion makes both policy and detail depend on the abstraction. `InMemoryReviewStore` is a class adapter because it holds mutable state and implements `ReviewStore`; it belongs at the boundary, not inside `decideReview`. More ports mean more wiring, and a fake store is not durable storage.",
+        "es": "El núcleo define puertos: interfaces para lo que necesita de almacenamiento, tiempo o notificaciones. Los adaptadores implementan esas interfaces para tecnologías concretas, así que el núcleo no importa detalles. La inversión de dependencias hace que tanto la política como el detalle dependan de la abstracción. `InMemoryReviewStore` es un adaptador de clase porque mantiene estado mutable e implementa `ReviewStore`; pertenece a la frontera, no dentro de `decideReview`. Más puertos significan más cableado, y un almacén falso no es almacenamiento duradero."
+      }
+    }
+  ]
+}

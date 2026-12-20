@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 5,
+  "id": "M31.L2",
+  "moduleId": "M31",
+  "title": {
+    "en": "Prisms, traversals and optic laws",
+    "es": "Prismas, recorridos y leyes de ópticas"
+  },
+  "concepts": [
+    "C-OPTIC-LAWS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional open and closed pension cases where a safe focus may be absent"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M31; prerequisites.lessons: M31.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and 1 define prism, preview, review, traversal, collect, modify and the course optic laws"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain the sum type, optional view, PrismM31, TraversalM31, openCasePrism and caseIdsTraversal"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain the type syntax; example.steps explain imports, checks and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2532 and TS2345; practice M31.L2.P2 and P3 ask for a missing case and the laws"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that TypeScript checks types, tests use samples, optic laws and runtime shapes are not proved and data are fictional"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M31.L2.P1 to M31.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 31.1; sections.3 adds lesson 32 and module 40"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (2 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M31"
+    ],
+    "lessons": [
+      "M31.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "interfaces",
+      "union-types",
+      "literal-types",
+      "discriminated-unions"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-LENSES-M31",
+        "locator": "25.4 Lenses",
+        "supportedClaim": "A lens is a pair of functions set and get for a whole structure and a small part; the lens laws express that setting the previous value changes nothing, getting a just-set value returns that value, and setting twice equals setting once."
+      },
+      {
+        "sourceId": "SRC-WIKI-BIDIRECTIONAL-OPTICS-M31",
+        "locator": "Definition",
+        "supportedClaim": "A prism focuses on part of a sum type; it may fail to produce a view, and a view is sufficient to construct a source; lenses, prisms and traversals are optics."
+      }
+    ],
+    "adaptationDescription": "The prism focus on a sum type, the possible view and the optics grouping are adapted from the Definition section of the Wikipedia article Bidirectional transformation. The lens laws are adapted from section 25.4 of Category Theory for Programmers. PensionCaseM31, OpenCaseM31, ClosedCaseM31, PrismM31, prismPreview, prismReview, openCasePrism, TraversalM31, caseIdsTraversal, the prism and traversal laws, the fictional case ids, dates and six tests are written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Distinguish a prism, a traversal and a lens, and define preview, review, collect and modify.",
+      "es": "Distinguir un prisma, un recorrido y una lente, y definir preview, review, collect y modify."
+    },
+    {
+      "en": "Implement an open-case prism and a case-id traversal for a fictional pension case union.",
+      "es": "Implementar un prisma de caso abierto y un recorrido de identificadores de caso para una unión ficticia de casos de pensión."
+    },
+    {
+      "en": "State the course optic laws, test them on samples, and explain what the compiler and tests do not prove.",
+      "es": "Enunciar las leyes de ópticas del curso, probarlas con muestras y explicar qué no demuestran el compilador y las pruebas."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Optics for sums and many targets",
+        "es": "Ópticas para sumas y múltiples objetivos"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension case is either open, with an opening date, or closed, with a closing date. A review step needs to focus on an open case only, and some cases are closed. A lens from lesson 31.1 always finds one present part, so it cannot represent a focus that may be absent. A prism focuses on one alternative of a sum type; a traversal focuses on zero or more targets. The Wikipedia article groups lenses, prisms and traversals as optics.",
+          "es": "Un caso ficticio de pensión está abierto, con una fecha de apertura, o cerrado, con una fecha de cierre. Un paso de revisión necesita enfocarse solo en un caso abierto, y algunos casos están cerrados. Una lente de la lección 31.1 siempre encuentra una parte presente, así que no puede representar un enfoque que puede faltar. Un prisma enfoca una alternativa de un tipo suma; un recorrido enfoca cero o más objetivos. El artículo de Wikipedia agrupa lentes, prismas y recorridos como ópticas."
+        },
+        {
+          "en": "The source says a prism has a possible view `get: S → V + 1` and a constructor `put: V → S`: unlike a lens, a prism may not give a view, and a view is sufficient to construct a source. It says lenses focus on part of a product type and prisms focus on part of a sum type. In `PensionCaseM31`, `openCasePrism.preview` returns an `OpenCaseM31` or `undefined`, and `openCasePrism.review` turns an open case value back into a source.",
+          "es": "La fuente dice que un prisma tiene una vista posible `get: S → V + 1` y un constructor `put: V → S`: a diferencia de una lente, un prisma puede no dar una vista, y una vista es suficiente para construir una fuente. Dice que las lentes enfocan parte de un tipo producto y los prismas enfocan parte de un tipo suma. En `PensionCaseM31`, `openCasePrism.preview` devuelve un `OpenCaseM31` o `undefined`, y `openCasePrism.review` convierte un valor de caso abierto de nuevo en una fuente."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Prisms and traversals in TypeScript",
+        "es": "Prismas y recorridos en TypeScript"
+      },
+      "paragraphs": [
+        {
+          "en": "The lab defines the tagged union `PensionCaseM31 = OpenCaseM31 | ClosedCaseM31`, with `kind` as the tag. `PrismM31<S, A>` has `preview: S → A | undefined` and `review: A → S`; `prismPreview` and `prismReview` call them. `TraversalM31<S, A>` has `collect: S → readonly A[]` and `modify: (A → A) × S → S`. `caseIdsTraversal` focuses on every `caseId` in a list, preserving order and rebuilding each case. The type syntax uses generic parameters and union types from earlier lessons.",
+          "es": "El laboratorio define la unión etiquetada `PensionCaseM31 = OpenCaseM31 | ClosedCaseM31`, con `kind` como etiqueta. `PrismM31<S, A>` tiene `preview: S → A | undefined` y `review: A → S`; `prismPreview` y `prismReview` las llaman. `TraversalM31<S, A>` tiene `collect: S → readonly A[]` y `modify: (A → A) × S → S`. `caseIdsTraversal` enfoca cada `caseId` de una lista, conserva el orden y reconstruye cada caso. La sintaxis de tipos usa parámetros genéricos y tipos unión de lecciones anteriores."
+        },
+        {
+          "en": "Two course laws guide the prism: `preview(review(value)) = value` for every open value, and if `preview(source)` is an open value then `review(preview(source)) = source`. The source states the lens laws in section 25.4 but does not state these prism laws; they are course requirements checked by tests here. For the traversal, collect and modify must preserve length and order and not change unrelated fields. The lab checks valid preview, missing preview, review, both round trips, collection order and renaming.",
+          "es": "Dos leyes del curso guían el prisma: `preview(review(value)) = value` para todo valor abierto, y si `preview(source)` es un valor abierto, entonces `review(preview(source)) = source`. La fuente enuncia las leyes de lente en la sección 25.4 pero no enuncia estas leyes de prisma; son requisitos del curso comprobados por las pruebas. Para el recorrido, collect y modify deben conservar longitud y orden y no cambiar campos no relacionados. El laboratorio comprueba preview válido, preview ausente, review, ambos viajes, orden de recogida y renombrado."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Optic checks and expected errors",
+        "es": "Comprobaciones de ópticas y errores esperados"
+      },
+      "paragraphs": [
+        {
+          "en": "`prismPreview(openCasePrism, opticsOpen)` returns the open case; on `opticsClosed` it returns `undefined`. `prismReview(openCasePrism, opticsOpen)` returns the open case. `caseIdsTraversal.collect` returns `['C-0001', 'C-0002']`, and `modify` with a function that adds an `X-` prefix returns ids `['X-C-0001', 'X-C-0002']` while the original array still has `C-0001` and the open case keeps `openedOn`. Two lines are expected to fail: reading `.caseId` from a preview that may be `undefined` gives TS2532, and returning a number from `modify` gives TS2345 because each focus is a string.",
+          "es": "`prismPreview(openCasePrism, opticsOpen)` devuelve el caso abierto; en `opticsClosed` devuelve `undefined`. `prismReview(openCasePrism, opticsOpen)` devuelve el caso abierto. `caseIdsTraversal.collect` devuelve `['C-0001', 'C-0002']`, y `modify` con una función que añade el prefijo `X-` devuelve identificadores `['X-C-0001', 'X-C-0002']` mientras el arreglo original sigue con `C-0001` y el caso abierto conserva `openedOn`. Se espera que dos líneas fallen: leer `.caseId` de un preview que puede ser `undefined` da TS2532, y devolver un número desde `modify` da TS2345 porque cada enfoque es un texto."
+        },
+        {
+          "en": "Each expected error has `// @ts-expect-error`, so `tsc --noEmit` fails if the error disappears. A closed case is not an error; it is a normal alternative with no open focus. A traversal over an empty list collects no ids and modifies nothing, which is consistent with zero targets. External JSON still needs runtime validation before it can be treated as `PensionCaseM31`; lesson 40 studies boundary validation.",
+          "es": "Cada error esperado tiene `// @ts-expect-error`, así que `tsc --noEmit` falla si el error desaparece. Un caso cerrado no es un error; es una alternativa normal sin enfoque abierto. Un recorrido sobre una lista vacía no recoge identificadores y no modifica nada, lo que concuerda con cero objetivos. El JSON externo todavía necesita validación en tiempo de ejecución antes de tratarse como `PensionCaseM31`; la lección 40 estudia la validación en fronteras."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Limits and connections",
+        "es": "Límites y conexiones"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks declared types, imports and the two expected errors. It does not prove the prism laws, the traversal order guarantees or that runtime objects match the union. The six tests check samples; a larger prism or traversal needs its own tests. The emitted JavaScript contains objects and functions, not the type tags as runtime proofs.",
+          "es": "El compilador comprueba tipos declarados, importaciones y los dos errores esperados. No demuestra las leyes de prisma, las garantías de orden del recorrido ni que los objetos en tiempo de ejecución coincidan con la unión. Las seis pruebas comprueban muestras; un prisma o recorrido mayor necesita sus propias pruebas. El JavaScript emitido contiene objetos y funciones, no las etiquetas de tipo como pruebas en tiempo de ejecución."
+        },
+        {
+          "en": "Optics are a design tool, not a rule. A single direct conditional or array map can be simpler than a prism or traversal. Use optics when composition and reuse pay for the extra structure; this lesson makes no speed claim. Lesson 32 studies monad transformers and interacting effects; module 40 applies validation at external boundaries. The recorded commands used TypeScript 7.0.2 and Node.js 24.22.1; the browser page has no TypeScript compiler (OI-035); all case ids, dates and notes are fictional.",
+          "es": "Las ópticas son una herramienta de diseño, no una regla. Un condicional directo o un map de arreglo puede ser más simple que un prisma o un recorrido. Usa ópticas cuando la composición y la reutilización compensen la estructura extra; esta lección no hace afirmaciones de rendimiento. La lección 32 estudia transformadores de mónadas y efectos que interactúan; el módulo 40 aplica validación en fronteras externas. Los comandos registrados usaron TypeScript 7.0.2 y Node.js 24.22.1; la página del navegador no tiene compilador de TypeScript (OI-035); todos los identificadores de caso, fechas y notas son ficticios."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 31.1. Add src/optics.ts, add an import and compile-only checks to src/type-checks.ts, and add test/optics.test.js. Check the types, compile, then run 12 tests: 6 earlier and 6 new. The cases are fictional.",
+      "es": "Abre pension-lab de la lección 31.1. Agrega src/optics.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/optics.test.js. Comprueba los tipos, compila y ejecuta 12 pruebas: 6 anteriores y 6 nuevas. Los casos son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 31.1.",
+          "es": "Entra en el proyecto de la lección 31.1."
+        }
+      },
+      {
+        "text": "export interface OpenCaseM31 {\n  readonly kind: 'open';\n  readonly caseId: string;\n  readonly openedOn: string;\n}\n\nexport interface ClosedCaseM31 {\n  readonly kind: 'closed';\n  readonly caseId: string;\n  readonly closedOn: string;\n}\n\nexport type PensionCaseM31 = OpenCaseM31 | ClosedCaseM31;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/optics.ts. The fictional pension case is a tagged union with open and closed alternatives.",
+          "es": "Guarda esto como el inicio de src/optics.ts. El caso ficticio de pensión es una unión etiquetada con alternativas abierta y cerrada."
+        }
+      },
+      {
+        "text": "\nexport interface PrismM31<S, A> {\n  readonly preview: (source: S) => A | undefined;\n  readonly review: (value: A) => S;\n}\n\nexport const prismPreview = <S, A>(prism: PrismM31<S, A>, source: S): A | undefined => prism.preview(source);\n\nexport const prismReview = <S, A>(prism: PrismM31<S, A>, value: A): S => prism.review(value);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append PrismM31, prismPreview and prismReview. A prism can fail to find its focus, and review builds a source from a focus.",
+          "es": "Agrega PrismM31, prismPreview y prismReview. Un prisma puede no encontrar su enfoque, y review construye una fuente desde un enfoque."
+        }
+      },
+      {
+        "text": "\nexport const openCasePrism: PrismM31<PensionCaseM31, OpenCaseM31> = {\n  preview: (source) => (source.kind === 'open' ? source : undefined),\n  review: (value) => value,\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append openCasePrism. It focuses an open case and returns undefined for a closed case.",
+          "es": "Agrega openCasePrism. Enfoca un caso abierto y devuelve undefined para un caso cerrado."
+        }
+      },
+      {
+        "text": "\nexport interface TraversalM31<S, A> {\n  readonly collect: (source: S) => readonly A[];\n  readonly modify: (f: (value: A) => A, source: S) => S;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append TraversalM31. It collects zero or more focuses and modifies all of them in one pass.",
+          "es": "Agrega TraversalM31. Recoge cero o más enfoques y modifica todos en una pasada."
+        }
+      },
+      {
+        "text": "\nexport const caseIdsTraversal: TraversalM31<readonly PensionCaseM31[], string> = {\n  collect: (cases) => cases.map((item) => item.caseId),\n  modify: (f, cases) =>\n    cases.map((item) =>\n      item.kind === 'open'\n        ? { kind: 'open', caseId: f(item.caseId), openedOn: item.openedOn }\n        : { kind: 'closed', caseId: f(item.caseId), closedOn: item.closedOn },\n    ),\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append caseIdsTraversal. It collects every case id in order and rebuilds each case with a modified id.",
+          "es": "Agrega caseIdsTraversal. Recoge cada identificador de caso en orden y reconstruye cada caso con un identificador modificado."
+        }
+      },
+      {
+        "text": "import {\n  caseIdsTraversal,\n  openCasePrism,\n  prismPreview,\n  prismReview,\n  type OpenCaseM31,\n  type PensionCaseM31,\n} from './optics.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst opticsOpen: OpenCaseM31 = { kind: 'open', caseId: 'C-0001', openedOn: '2026-01-10' };\nconst opticsClosed: PensionCaseM31 = { kind: 'closed', caseId: 'C-0002', closedOn: '2026-02-01' };\nconst opticsCases: readonly PensionCaseM31[] = [opticsOpen, opticsClosed];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two fictional cases and a list with both alternatives.",
+          "es": "Agrega dos casos ficticios y una lista con ambas alternativas."
+        }
+      },
+      {
+        "text": "\nconst opticsPreview = prismPreview(openCasePrism, opticsOpen);\nconst opticsMissing = prismPreview(openCasePrism, opticsClosed);\nconst opticsReviewed = prismReview(openCasePrism, opticsOpen);\nconst opticsIds = caseIdsTraversal.collect(opticsCases);\nconst opticsRenamed = caseIdsTraversal.modify((caseId: string) => `X-${caseId}`, opticsCases);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append prism preview, review and traversal collect and modify checks.",
+          "es": "Agrega comprobaciones de preview y review del prisma y de collect y modify del recorrido."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error preview can be undefined for a closed case.\nconst opticsBadAccess = prismPreview(openCasePrism, opticsClosed).caseId;\n\n// @ts-expect-error modify must return the same focused type, a string.\nconst opticsBadModify = caseIdsTraversal.modify((caseId: string) => caseId.length, opticsCases);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: reading a possible absence without a check and returning a number from modify.",
+          "es": "Agrega dos errores esperados: leer una ausencia posible sin comprobación y devolver un número desde modify."
+        }
+      },
+      {
+        "text": "\nexport const opticsChecks = [opticsOpen, opticsClosed, opticsCases, opticsPreview, opticsMissing, opticsReviewed, opticsIds, opticsRenamed, opticsBadAccess, opticsBadModify];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  caseIdsTraversal,\n  openCasePrism,\n  prismPreview,\n  prismReview,\n} from '../dist/optics.js';\n\nconst makeOpen = () => ({ kind: 'open', caseId: 'C-0001', openedOn: '2026-01-10' });\nconst makeClosed = () => ({ kind: 'closed', caseId: 'C-0002', closedOn: '2026-02-01' });\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/optics.test.js. The helper functions build fictional open and closed cases.",
+          "es": "Guarda esto como el inicio de test/optics.test.js. Las funciones auxiliares construyen casos ficticios abiertos y cerrados."
+        }
+      },
+      {
+        "text": "\ntest('prismPreview returns the open case', () => {\n  assert.deepEqual(prismPreview(openCasePrism, makeOpen()), makeOpen());\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks a successful preview on an open case.",
+          "es": "Agrega la prueba 1. Comprueba un preview exitoso en un caso abierto."
+        }
+      },
+      {
+        "text": "\ntest('prismPreview returns undefined for a closed case', () => {\n  assert.equal(prismPreview(openCasePrism, makeClosed()), undefined);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks the missing focus on a closed case.",
+          "es": "Agrega la prueba 2. Comprueba el enfoque ausente en un caso cerrado."
+        }
+      },
+      {
+        "text": "\ntest('review rebuilds the open case', () => {\n  assert.deepEqual(prismReview(openCasePrism, makeOpen()), makeOpen());\n});\ntest('preview and review round trip', () => {\n  const c = makeOpen();\n  assert.deepEqual(prismPreview(openCasePrism, prismReview(openCasePrism, c)), c);\n  assert.deepEqual(prismReview(openCasePrism, prismPreview(openCasePrism, c)), c);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 3 and 4. They check review and both preview/review round trips on the open case.",
+          "es": "Agrega las pruebas 3 y 4. Comprueban review y ambos viajes de preview/review en el caso abierto."
+        }
+      },
+      {
+        "text": "\ntest('caseIdsTraversal collects every id in order', () => {\n  assert.deepEqual(caseIdsTraversal.collect([makeOpen(), makeClosed()]), ['C-0001', 'C-0002']);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks collection order for zero or more case ids.",
+          "es": "Agrega la prueba 5. Comprueba el orden de recogida de cero o más identificadores de caso."
+        }
+      },
+      {
+        "text": "\ntest('modify renames every id and keeps order', () => {\n  const cases = [makeOpen(), makeClosed()];\n  const renamed = caseIdsTraversal.modify((id) => `X-${id}`, cases);\n  assert.deepEqual(caseIdsTraversal.collect(renamed), ['X-C-0001', 'X-C-0002']);\n  assert.equal(renamed[0].openedOn, '2026-01-10');\n  assert.equal(cases[0].caseId, 'C-0001');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks renaming, preserved fields, order and the unchanged original array.",
+          "es": "Agrega la prueba 6. Comprueba el renombrado, los campos conservados, el orden y el arreglo original sin cambios."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba el proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/optics.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/optics.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/lenses.test.js test/optics.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: 6 earlier and 6 new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: 6 anteriores y 6 nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The five code steps at the start make src/optics.ts. The import step and the four check steps extend src/type-checks.ts. The import step and five test steps make test/optics.test.js; the five test steps hold six tests. The optics names avoid a clash with earlier lessons.",
+        "es": "Los cinco pasos de código del inicio forman src/optics.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y cinco pasos de prueba forman test/optics.test.js; los cinco pasos de prueba contienen seis pruebas. Los nombres optics evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2532 for reading caseId from a possibly undefined preview, and TS2345 for a modify function that returns a number instead of a string. tsc fails if either error disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2532 al leer caseId de un preview posiblemente undefined, y TS2345 por una función modify que devuelve un número en vez de un texto. tsc falla si cualquiera de los errores desaparece."
+      },
+      {
+        "en": "The test imports dist/optics.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not the prism or traversal laws for every case.",
+        "es": "La prueba importa dist/optics.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no las leyes de prisma o recorrido para todo caso."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the two marked lines give TS2532 once and TS2345 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las dos líneas marcadas dan TS2532 una vez y TS2345 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The case ids, dates and notes are fictional. The prism, traversal and tests are course code; the tests check runtime samples, not a proof of optic laws for all cases.",
+        "es": "Los identificadores de caso, las fechas y las notas son ficticios. El prisma, el recorrido y las pruebas son código del curso; las pruebas comprueban muestras en tiempo de ejecución, no una prueba de leyes de ópticas para todos los casos."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M31.L2.P1",
+      "question": {
+        "en": "Explain the difference between a lens, a prism and a traversal.",
+        "es": "Explica la diferencia entre una lente, un prisma y un recorrido."
+      },
+      "answer": {
+        "en": "A lens focuses exactly one present part of a product-like source with total `get` and `set`. A prism focuses on one alternative of a sum type: `preview` may return `undefined`, and `review` builds a source from a focus. A traversal focuses on zero or more targets, with `collect` returning a list and `modify` updating all targets while preserving structure.",
+        "es": "Una lente enfoca exactamente una parte presente de una fuente tipo producto con `get` y `set` totales. Un prisma enfoca una alternativa de un tipo suma: `preview` puede devolver `undefined`, y `review` construye una fuente desde un enfoque. Un recorrido enfoca cero o más objetivos, con `collect` devolviendo una lista y `modify` actualizando todos los objetivos mientras conserva la estructura."
+      }
+    },
+    {
+      "id": "M31.L2.P2",
+      "question": {
+        "en": "What does `prismPreview(openCasePrism, closedCase)` return? Why must you check the result before reading `caseId`?",
+        "es": "¿Qué devuelve `prismPreview(openCasePrism, closedCase)`? ¿Por qué debes comprobar el resultado antes de leer `caseId`?"
+      },
+      "answer": {
+        "en": "It returns `undefined`, because a closed case is not an open case. Without a check, reading `.caseId` gives TS2532 because the preview type is `OpenCaseM31 | undefined`; the compiler forces you to narrow the value first.",
+        "es": "Devuelve `undefined`, porque un caso cerrado no es un caso abierto. Sin una comprobación, leer `.caseId` da TS2532 porque el tipo de preview es `OpenCaseM31 | undefined`; el compilador obliga a estrechar el valor primero."
+      }
+    },
+    {
+      "id": "M31.L2.P3",
+      "question": {
+        "en": "State the course prism laws and one property the traversal tests check. What do the tests not prove?",
+        "es": "Enuncia las leyes de prisma del curso y una propiedad que comprueban las pruebas del recorrido. ¿Qué no demuestran las pruebas?"
+      },
+      "answer": {
+        "en": "For open values, `preview(review(value)) = value`; for a source with an open preview, `review(preview(source)) = source`. The traversal tests check that collect and modify preserve order and length, rebuild each case and leave the original array unchanged. The six tests check samples only; they do not prove the optic laws for every possible case or validate external runtime data.",
+        "es": "Para valores abiertos, `preview(review(value)) = value`; para una fuente con preview abierto, `review(preview(source)) = source`. Las pruebas del recorrido comprueban que collect y modify conservan orden y longitud, reconstruyen cada caso y dejan el arreglo original sin cambios. Las seis pruebas comprueban solo muestras; no demuestran las leyes de ópticas para todo caso posible ni validan datos externos en tiempo de ejecución."
+      }
+    }
+  ]
+}

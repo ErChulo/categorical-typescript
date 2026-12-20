@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 5,
+  "id": "M17.L1",
+  "moduleId": "M17",
+  "title": {
+    "en": "Generic types and inference",
+    "es": "Tipos genéricos e inferencia"
+  },
+  "concepts": [
+    "C-GENERICS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional labelled boxes for a contribution amount and a member record"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M16; prerequisites.lessons: M16.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and 1 define type parameter, type argument and generic interface; section 2 applies them; section 3 states limits"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain <T>, type parameter, type argument, inference and generic interface syntax"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and 2 explain the syntax; example.steps explain the import, checks and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2345 twice and TS2322 once; practice M17.L1.P2 and P3 ask for counterexamples"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states generics check type relationships, not runtime data, ranges or business rules; tests use samples"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M17.L1.P1 to M17.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and six passing tests (6 new)"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 16.2; sections.3 connects lesson 15.2, lesson 17.2 and module 18"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (2 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M16"
+    ],
+    "lessons": [
+      "M16.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "generics",
+      "union-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-GENERIC-FUNCTIONS-M17",
+        "locator": "Hello World of Generics",
+        "supportedClaim": "A generic function uses a type variable to capture the argument type and use it in the return type; type argument inference sets the variable from an argument, while angle brackets can set it explicitly."
+      },
+      {
+        "sourceId": "SRC-TS-GENERIC-TYPES-M17",
+        "locator": "Generic Types",
+        "supportedClaim": "A generic interface can take a type parameter on the whole interface, and a caller supplies the corresponding type argument when using the interface."
+      }
+    ],
+    "adaptationDescription": "Generic function syntax, type variables, type argument inference and generic interfaces are adapted from the Hello World of Generics and Generic Types sections of the TypeScript Generics handbook page. The `any` comparison is adapted from the same page. PensionBox, genericIdentity, genericBox, firstPensionItem, the fictional member and amount samples, check values and six tests are written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Declare a generic function and a generic interface with a type parameter, and explain type arguments.",
+      "es": "Declarar una función genérica y una interfaz genérica con un parámetro de tipo, y explicar los argumentos de tipo."
+    },
+    {
+      "en": "Rely on type argument inference at call sites and state when an explicit type argument is useful.",
+      "es": "Usar la inferencia de argumentos de tipo en las llamadas y enunciar cuándo es útil un argumento de tipo explícito."
+    },
+    {
+      "en": "Explain the relationship a generic preserves that `any` loses, with a failing call.",
+      "es": "Explicar la relación que conserva un genérico y que `any` pierde, con una llamada que falla."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "One shape for many value types",
+        "es": "Una forma para muchos tipos de valor"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension reporting team needs a labelled box for a contribution amount and another labelled box for a member record. The amount is a number, and the member record has a `memberId` string. Copying the box code for each value type causes duplication. Using `any` removes the duplication but also removes the relationship between the stored value and the value read back. Generics solve this problem: one declaration works over a variety of types rather than a single type. This lesson continues the interfaces and aliases from lesson 16.2.",
+          "es": "Un equipo ficticio de informes de pensiones necesita una caja etiquetada para un importe de contribución y otra caja etiquetada para un registro de afiliado. El importe es un número, y el registro de afiliado tiene un texto `memberId`. Copiar el código de la caja para cada tipo de valor provoca duplicación. Usar `any` elimina la duplicación pero también elimina la relación entre el valor guardado y el valor leído. Los genéricos resuelven este problema: una declaración sirve para varios tipos en vez de uno solo. Esta lección continúa las interfaces y alias de la lección 16.2."
+        },
+        {
+          "en": "A type parameter is a placeholder for a type. Write `PensionBox<T>` for a box whose `value` has the unknown type `T`. The name `T` is a type variable: it ranges over types, not over run-time values. When you write `PensionBox<number>`, you supply a type argument and get a concrete type with `value: number`. When you write `PensionBox<string>`, `value` is a string. One generic interface describes both shapes.",
+          "es": "Un parámetro de tipo es un marcador de posición para un tipo. Escribe `PensionBox<T>` para una caja cuyo `value` tiene el tipo desconocido `T`. El nombre `T` es una variable de tipo: varía sobre tipos, no sobre valores en tiempo de ejecución. Cuando escribes `PensionBox<number>`, aportas un argumento de tipo y obtienes un tipo concreto con `value: number`. Cuando escribes `PensionBox<string>`, `value` es un texto. Una interfaz genérica describe ambas formas."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Type parameters and type arguments",
+        "es": "Parámetros de tipo y argumentos de tipo"
+      },
+      "paragraphs": [
+        {
+          "en": "`genericIdentity` has the signature `<T>(value: T): T`. The type parameter `T` captures the type of the argument so the return type can use the same type. At a call such as `genericIdentity('P-0201')`, type argument inference sets `T` to `string` from the argument. You can also supply the type argument explicitly: `genericIdentity<number>(3200)` sets `T` to `number` and returns a number. The source notes that inference keeps calls short, while explicit arguments help when inference cannot determine a type.",
+          "es": "`genericIdentity` tiene la firma `<T>(value: T): T`. El parámetro de tipo `T` captura el tipo del argumento para que el tipo de retorno pueda usar el mismo tipo. En una llamada como `genericIdentity('P-0201')`, la inferencia de argumentos de tipo fija `T` en `string` a partir del argumento. También puedes aportar el argumento de tipo de forma explícita: `genericIdentity<number>(3200)` fija `T` en `number` y devuelve un número. La fuente señala que la inferencia mantiene cortas las llamadas, mientras que los argumentos explícitos ayudan cuando la inferencia no puede determinar un tipo."
+        },
+        {
+          "en": "Compare a generic identity with an `any` identity. A function `(value: any): any` accepts every value and returns `any`; the compiler no longer knows that the output has the same type as the input. The generic version keeps that relationship. If you write `genericIdentity<number>('P-0202')`, the argument is a string but the explicit type argument requires a number, so the compiler reports TS2345. `any` would accept the call and hide the mismatch.",
+          "es": "Compara una identidad genérica con una identidad `any`. Una función `(value: any): any` acepta cualquier valor y devuelve `any`; el compilador ya no sabe que la salida tiene el mismo tipo que la entrada. La versión genérica conserva esa relación. Si escribes `genericIdentity<number>('P-0202')`, el argumento es un texto pero el argumento de tipo explícito requiere un número, así que el compilador informa TS2345. `any` aceptaría la llamada y ocultaría el desajuste."
+        },
+        {
+          "en": "`PensionBox<T>` is a generic interface, and `genericBox<T>(label: string, value: T): PensionBox<T>` creates one. The `label` stays a string while `value` follows `T`. `genericBox('contribution', 3200)` infers `T` as `number`; `genericBox('member', { memberId: 'P-0201' })` infers `T` as the object type. `genericBox<number>('amount', '3200')` gives TS2345 because the explicit number type argument rejects a string value. A second helper, `firstPensionItem<T>(items: readonly T[]): T | undefined`, returns the first item or `undefined` when the list is empty.",
+          "es": "`PensionBox<T>` es una interfaz genérica, y `genericBox<T>(label: string, value: T): PensionBox<T>` crea una. El `label` sigue siendo un texto mientras `value` sigue a `T`. `genericBox('contribution', 3200)` infiere `T` como `number`; `genericBox('member', { memberId: 'P-0201' })` infiere `T` como el tipo de objeto. `genericBox<number>('amount', '3200')` da TS2345 porque el argumento de tipo explícito `number` rechaza un valor de texto. Un segundo ayudante, `firstPensionItem<T>(items: readonly T[]): T | undefined`, devuelve el primer elemento o `undefined` cuando la lista está vacía."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Declaring and calling generic code",
+        "es": "Declarar y llamar código genérico"
+      },
+      "paragraphs": [
+        {
+          "en": "Write `<T>` after the function name or after the interface name. The type parameter is in scope inside that declaration. Use it in parameter types, return types and properties, and add more parameters with commas when a type needs several, such as `Pair<A, B>`. A type parameter is not a value; it cannot be passed to a function or printed at run time.",
+          "es": "Escribe `<T>` después del nombre de la función o de la interfaz. El parámetro de tipo está en alcance dentro de esa declaración. Úsalo en tipos de parámetros, tipos de retorno y propiedades, y añade más parámetros separados por comas cuando un tipo necesite varios, como `Pair<A, B>`. Un parámetro de tipo no es un valor; no se puede pasar a una función ni imprimir en tiempo de ejecución."
+        },
+        {
+          "en": "At a call, the type argument goes in angle brackets before the argument list: `genericIdentity<number>(3200)`. If you omit the angle brackets, the compiler infers the type argument from the arguments you pass. Inference is convenient, so most calls stay short; explicit arguments document a decision or resolve ambiguity. The generic interface `PensionBox<T>` uses the same angle-bracket syntax at the type level.",
+          "es": "En una llamada, el argumento de tipo va entre corchetes angulares antes de la lista de argumentos: `genericIdentity<number>(3200)`. Si omites los corchetes angulares, el compilador infiere el argumento de tipo a partir de los argumentos que pasas. La inferencia es cómoda, así que la mayoría de las llamadas son cortas; los argumentos explícitos documentan una decisión o resuelven una ambigüedad. La interfaz genérica `PensionBox<T>` usa la misma sintaxis de corchetes angulares en el nivel de tipo."
+        },
+        {
+          "en": "The compile-only block checks valid and invalid uses. A string call and a number call both compile; a box infers a number value and a box infers a member record; `firstPensionItem` returns a number or `undefined`. Three expected errors use `// @ts-expect-error`: TS2345 for an explicit number type argument with a string argument, TS2345 for a number box with a string value, and TS2322 for assigning `firstPensionItem([1, 2])` to a string.",
+          "es": "El bloque de solo compilación comprueba usos válidos e inválidos. Una llamada con texto y una llamada con número compilan; una caja infiere un valor numérico y otra caja infiere un registro de afiliado; `firstPensionItem` devuelve un número o `undefined`. Tres errores esperados usan `// @ts-expect-error`: TS2345 por un argumento de tipo `number` explícito con un argumento de texto, TS2345 por una caja de números con un valor de texto y TS2322 por asignar `firstPensionItem([1, 2])` a un texto."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What generics guarantee",
+        "es": "Qué garantizan los genéricos"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler guarantees that each call matches its inferred or explicit type argument and that every use of `T` in the signature agrees. It does not prove that an amount is positive, that a member id exists or that a report rule is correct. An assertion can bypass a check, and data parsed from JSON still needs runtime validation. Generics describe relationships between types; they do not validate runtime data.",
+          "es": "El compilador garantiza que cada llamada coincide con su argumento de tipo inferido o explícito y que cada uso de `T` en la firma concuerda. No demuestra que un importe sea positivo, que exista un identificador de afiliado ni que una regla de informe sea correcta. Una aserción puede saltar una comprobación, y los datos leídos de JSON todavía necesitan validación en tiempo de ejecución. Los genéricos describen relaciones entre tipos; no validan datos en tiempo de ejecución."
+        },
+        {
+          "en": "The emitted JavaScript contains ordinary functions and values; type arguments do not appear at run time. The six tests call `genericIdentity`, `genericBox` and `firstPensionItem` on samples and compare results. The recorded run used TypeScript 7.0.2 and Node.js 24.22.1: `tsc --noEmit` exited 0, `tsc` exited 0 and six tests passed. The browser page has no TypeScript compiler (OI-035).",
+          "es": "El JavaScript emitido contiene funciones y valores normales; los argumentos de tipo no aparecen en tiempo de ejecución. Las seis pruebas llaman a `genericIdentity`, `genericBox` y `firstPensionItem` con muestras y comparan resultados. La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1: `tsc --noEmit` terminó con 0, `tsc` terminó con 0 y seis pruebas pasaron. La página del navegador no tiene compilador de TypeScript (OI-035)."
+        },
+        {
+          "en": "The member ids, labels, amounts and lists are fictional. Lesson 17.2 adds constraints and default type arguments so a generic body can require members such as `amount`. Module 18 studies variance in generic types. The generic interface here builds on lesson 16.2, and the inference at calls builds on lesson 15.2.",
+          "es": "Los identificadores de afiliado, etiquetas, importes y listas son ficticios. La lección 17.2 añade restricciones y argumentos de tipo por defecto para que un cuerpo genérico pueda exigir miembros como `amount`. El módulo 18 estudia la varianza en tipos genéricos. La interfaz genérica de esta lección se apoya en la lección 16.2, y la inferencia en las llamadas se apoya en la lección 15.2."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/generics.ts, add an import and compile-only checks to src/type-checks.ts, and add test/generics.test.js. Check the types, compile, then run six tests. The pension values are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/generics.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/generics.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los valores de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export interface PensionBox<T> {\n  readonly label: string;\n  readonly value: T;\n}\n\nexport const genericIdentity = <T>(value: T): T => value;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/generics.ts. It defines the generic interface and the identity function.",
+          "es": "Guarda esto como el inicio de src/generics.ts. Define la interfaz genérica y la función de identidad."
+        }
+      },
+      {
+        "text": "\nexport const genericBox = <T>(label: string, value: T): PensionBox<T> => ({\n  label,\n  value,\n});\n\nexport const firstPensionItem = <T>(items: readonly T[]): T | undefined =>\n  items.length > 0 ? items[0] : undefined;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append genericBox and firstPensionItem. Both preserve the relationship to the type argument.",
+          "es": "Agrega genericBox y firstPensionItem. Ambos conservan la relación con el argumento de tipo."
+        }
+      },
+      {
+        "text": "import {\n  firstPensionItem,\n  genericBox,\n  genericIdentity,\n  type PensionBox,\n} from './generics.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst genericsCheckText = genericIdentity('P-0201');\nconst genericsCheckAmount = genericIdentity<number>(3200);\nconst genericsCheckBox = genericBox('contribution', 3200);\nconst genericsCheckMemberBox = genericBox('member', { memberId: 'P-0201' });\nconst genericsCheckItems: readonly number[] = [10, 20];\nconst genericsCheckFirst = firstPensionItem(genericsCheckItems);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid generic calls with inferred and explicit type arguments.",
+          "es": "Agrega llamadas genéricas válidas con argumentos de tipo inferidos y explícitos."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error an explicit number type argument rejects a string value.\nconst genericsCheckWrongArgument = genericIdentity<number>('P-0202');\n// @ts-expect-error genericBox of number does not accept a string value.\nconst genericsCheckWrongBox: PensionBox<number> = genericBox<number>('amount', '3200');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: a mismatched explicit type argument and a mismatched box value.",
+          "es": "Agrega dos errores esperados: un argumento de tipo explícito que no coincide y un valor de caja que no coincide."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error firstPensionItem of number returns number or undefined, not string.\nconst genericsCheckWrongFirst: string = firstPensionItem([1, 2]);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append one expected error: a number or undefined result assigned to a string.",
+          "es": "Agrega un error esperado: un resultado número o undefined asignado a un texto."
+        }
+      },
+      {
+        "text": "\nexport const genericsTypeChecks = [\n  genericsCheckText, genericsCheckAmount, genericsCheckBox,\n  genericsCheckMemberBox, genericsCheckItems, genericsCheckFirst,\n  genericsCheckWrongArgument, genericsCheckWrongBox, genericsCheckWrongFirst,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value of this lesson.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación de esta lección."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  firstPensionItem,\n  genericBox,\n  genericIdentity,\n} from '../dist/generics.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/generics.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/generics.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('genericIdentity returns a string sample', () => {\n  assert.equal(genericIdentity('P-0201'), 'P-0201');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks the string identity sample.",
+          "es": "Agrega la prueba 1. Comprueba la muestra de identidad con texto."
+        }
+      },
+      {
+        "text": "\ntest('genericIdentity returns a number sample', () => {\n  assert.equal(genericIdentity(3200), 3200);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 2. It checks the number identity sample.",
+          "es": "Agrega la prueba 2. Comprueba la muestra de identidad con número."
+        }
+      },
+      {
+        "text": "\ntest('genericBox keeps the label and a number value', () => {\n  assert.deepEqual(genericBox('contribution', 3200), { label: 'contribution', value: 3200 });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks a box with a number value.",
+          "es": "Agrega la prueba 3. Comprueba una caja con un valor numérico."
+        }
+      },
+      {
+        "text": "\ntest('genericBox keeps a member record', () => {\n  assert.deepEqual(genericBox('member', { memberId: 'P-0202' }), {\n    label: 'member',\n    value: { memberId: 'P-0202' },\n  });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks a box with a member record value.",
+          "es": "Agrega la prueba 4. Comprueba una caja con un valor de registro de afiliado."
+        }
+      },
+      {
+        "text": "\ntest('firstPensionItem returns the first item', () => {\n  assert.equal(firstPensionItem([10, 20, 30]), 10);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks the first item of a non-empty list.",
+          "es": "Agrega la prueba 5. Comprueba el primer elemento de una lista no vacía."
+        }
+      },
+      {
+        "text": "\ntest('firstPensionItem returns undefined for an empty list', () => {\n  assert.equal(firstPensionItem([]), undefined);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks the empty list result.",
+          "es": "Agrega la prueba 6. Comprueba el resultado de una lista vacía."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los archivos de TypeScript y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/generics.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/generics.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/generics.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The two code steps at the start make src/generics.ts. The import step and the four check steps extend src/type-checks.ts. The import step and the six test steps make test/generics.test.js. The generic names avoid a clash with earlier lessons.",
+        "es": "Los dos pasos de código del inicio forman src/generics.ts. El paso de importación y los cuatro pasos de comprobación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/generics.test.js. Los nombres genéricos evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2345 twice for a mismatched explicit type argument or box value, and TS2322 once for a number-or-undefined result assigned to a string. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2345 dos veces por un argumento de tipo explícito o un valor de caja que no coincide, y TS2322 una vez por un resultado número o undefined asignado a un texto. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/generics.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input or type argument.",
+        "es": "La prueba importa dist/generics.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada ni cada argumento de tipo."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the three marked lines give TS2345 twice and TS2322 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las tres líneas marcadas dan TS2345 dos veces y TS2322 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, labels, amounts and lists are fictional. Generics check type relationships, not runtime data or pension rules; the six tests check samples.",
+        "es": "Los identificadores de afiliado, etiquetas, importes y listas son ficticios. Los genéricos comprueban relaciones de tipos, no datos en tiempo de ejecución ni reglas de pensión; las seis pruebas comprueban muestras."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M17.L1.P1",
+      "question": {
+        "en": "What is the type of `genericIdentity('P-0210')` and what type argument does TypeScript infer? What happens with `genericIdentity<number>('P-0210')`?",
+        "es": "¿Cuál es el tipo de `genericIdentity('P-0210')` y qué argumento de tipo infiere TypeScript? ¿Qué ocurre con `genericIdentity<number>('P-0210')`?"
+      },
+      "answer": {
+        "en": "The call infers `T` as `string` from the argument, so the result has type `string`. With `genericIdentity<number>('P-0210')`, the explicit type argument sets `T` to `number`, but the argument is a string; the compiler reports TS2345.",
+        "es": "La llamada infiere `T` como `string` a partir del argumento, así que el resultado tiene tipo `string`. Con `genericIdentity<number>('P-0210')`, el argumento de tipo explícito fija `T` en `number`, pero el argumento es un texto; el compilador informa TS2345."
+      }
+    },
+    {
+      "id": "M17.L1.P2",
+      "question": {
+        "en": "Explain the difference between `genericBox('amount', 3200)` and `genericBox<number>('amount', '3200')`.",
+        "es": "Explica la diferencia entre `genericBox('amount', 3200)` y `genericBox<number>('amount', '3200')`."
+      },
+      "answer": {
+        "en": "`genericBox('amount', 3200)` infers `T` as `number` and returns `PensionBox<number>` with value `3200`. `genericBox<number>('amount', '3200')` requires a number value because of the explicit type argument, so the string `'3200'` fails with TS2345.",
+        "es": "`genericBox('amount', 3200)` infiere `T` como `number` y devuelve `PensionBox<number>` con valor `3200`. `genericBox<number>('amount', '3200')` requiere un valor numérico por el argumento de tipo explícito, así que el texto `'3200'` falla con TS2345."
+      }
+    },
+    {
+      "id": "M17.L1.P3",
+      "question": {
+        "en": "Why is `<T>` safer than `any` for an identity function? Include the relationship it preserves.",
+        "es": "¿Por qué `<T>` es más seguro que `any` para una función de identidad? Incluye la relación que conserva."
+      },
+      "answer": {
+        "en": "With `any`, the parameter and return types are both `any`; the compiler forgets what type went in, so a number can flow out where a string is expected without an error at the call. With `<T>`, the same type parameter appears in the parameter and the return type: a string goes in and a string comes out, a number goes in and a number comes out. An explicit mismatch such as `genericIdentity<number>('P-0202')` is rejected with TS2345.",
+        "es": "Con `any`, los tipos del parámetro y del retorno son ambos `any`; el compilador olvida qué tipo entró, así que un número puede salir donde se espera un texto sin un error en la llamada. Con `<T>`, el mismo parámetro de tipo aparece en el parámetro y en el tipo de retorno: entra un texto y sale un texto, entra un número y sale un número. Un desajuste explícito como `genericIdentity<number>('P-0202')` se rechaza con TS2345."
+      }
+    }
+  ]
+}

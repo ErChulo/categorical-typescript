@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import type { ModuleProgress, ProgressRecord } from '@ct/course-core';
+import { COURSE_MODULES, type ModuleProgress, type ProgressRecord } from '@ct/course-core';
 import { seedPreviewProgress } from './preview.ts';
 
 /**
@@ -10,6 +10,15 @@ import { seedPreviewProgress } from './preview.ts';
 
 const CHAPTER = '/en/chapter/M01';
 const NOW = '2026-12-15T00:00:00.000Z';
+
+/** Lessons added after the initial draft: M05 to M07, M08.L2, and M17 to M43. */
+const NEW_LESSON_IDS = COURSE_MODULES.flatMap((module) => {
+  const number = Number(module.id.slice(1));
+  const added = (number >= 5 && number <= 7) || number >= 17;
+  return module.lessons
+    .filter((lesson) => lesson.authored && (added || lesson.id === 'M08.L2'))
+    .map((lesson) => lesson.id);
+});
 
 /** Replace the whole editor text the way a learner would: select all, delete, type. */
 async function setEditorText(page: Page, text: string): Promise<void> {
@@ -112,11 +121,11 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
   await expect(page.getByText('Certificates are not issued in this revision.')).toBeVisible();
   await expect(page.getByText('Before the certificate')).toHaveCount(0);
 
-  // The Sources panel reads the local manifest: 72 records, grouped by document.
+  // The Sources panel reads the local manifest: 244 records, grouped by document.
   // The page is opened by URL because the topbar nav moves into the drawer below 1000 px.
   await page.goto('/en/sources');
   await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
-  await expect(page.locator('li.source-card')).toHaveCount(82); // 72 sources and 10 licences
+  await expect(page.locator('li.source-card')).toHaveCount(254); // 244 sources and 10 licences
   await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeVisible();
 });
 
@@ -135,6 +144,71 @@ test('module 01 shows both written lessons', async ({ page }) => {
   await firstLesson.getByRole('link', { name: 'Open in the Sources panel' }).first().click();
   await expect(page).toHaveURL(/\/en\/sources#source-SRC-BASH-PROMPT$/);
   await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeVisible();
+});
+
+test('the lesson harness renders every new lesson in both languages', async ({ context }) => {
+  test.setTimeout(240_000);
+  expect(NEW_LESSON_IDS).toHaveLength(61);
+  for (const lang of ['en', 'es'] as const) {
+    for (const lessonId of NEW_LESSON_IDS) {
+      // A fresh page per lesson keeps each renderer process small during this long sweep.
+      const page = await context.newPage();
+      try {
+        await page.goto(`/lesson-harness.html?lesson=${lessonId}&lang=${lang}&theme=light`);
+        await expect(page.getByRole('heading', { level: 1, name: new RegExp(lessonId.replace('.', '\\.')) })).toBeVisible();
+        await expect(page.locator('.lesson-body')).toBeVisible();
+        await expect(page.locator('.lesson-body > section').first().locator('li')).toHaveCount(3);
+        await expect(page.locator('ol.example-steps > li').first()).toBeVisible();
+        await expect(page.locator('ol.practice > li')).toHaveCount(3);
+        await expect(page.locator('.source-ref-list > li').first()).toBeVisible();
+        await expect(page.locator('.warn-text')).toHaveCount(0);
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+          `${lessonId} ${lang} overflow`,
+        ).toBe(true);
+      } finally {
+        await page.close();
+      }
+    }
+  }
+
+  // Lesson 8.2 has 19 steps, six source records and two expected-error lines in one code step.
+  for (const lang of ['en', 'es'] as const) {
+    const page = await context.newPage();
+    try {
+      await page.goto(`/lesson-harness.html?lesson=M08.L2&lang=${lang}&theme=light`);
+      const title = lang === 'en' ? 'M08.L2 Laws and tests' : 'M08.L2 Leyes y pruebas';
+      await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+      await expect(page.locator('ol.example-steps > li')).toHaveCount(19);
+      await expect(page.locator('.source-ref-list > li')).toHaveCount(6);
+      const errorCode = page.locator('.example-code').filter({ hasText: '@ts-expect-error' });
+      await expect(errorCode).toHaveCount(1);
+      expect(((await errorCode.textContent()) ?? '').match(/@ts-expect-error/g)?.length).toBe(2);
+      const third = page.locator('ol.practice > li').nth(2);
+      await expect(third.locator('p').first()).toContainText('NaN');
+      await third.locator('summary').click();
+      await expect(third.locator('details > p')).toContainText('assert.equal(NaN, NaN)');
+    } finally {
+      await page.close();
+    }
+  }
+});
+
+test('the sources panel shows 254 cards in both languages', async ({ page }) => {
+  await page.goto('/en/sources');
+  await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
+  await expect(page.locator('li.source-card')).toHaveCount(254); // 244 records and 10 licences
+  await expect(page.locator('#source-SRC-CTFP-KLEISLI-MONAD-M26')).toBeVisible();
+  await expect(page.locator('#source-SRC-CTFP-KLEISLI-MONAD-M26')).toContainText(
+    'identity arrow for every object',
+  );
+
+  await page.goto('/es/sources');
+  await expect(page.getByRole('heading', { level: 1, name: 'Fuentes' })).toBeVisible();
+  await expect(page.locator('li.source-card')).toHaveCount(254);
+  await expect(page.locator('#source-SRC-CTFP-KLEISLI-MONAD-M26')).toContainText(
+    'identity arrow for every object',
+  );
 });
 
 test('the exercise check reports a wrong answer', async ({ page }) => {
@@ -229,17 +303,19 @@ test('a forged M07 pass does not unlock the M08 composition preview', async ({ p
 
 test('locked lesson previews are blocked and store no progress', async ({ page }) => {
   for (const lang of ['en', 'es'] as const) {
-    await page.goto(`/${lang}/preview/M08.L1`);
-    const heading = lang === 'en' ? 'Lesson preview locked' : 'Vista previa de lección bloqueada';
-    const message =
-      lang === 'en'
-        ? 'This lesson is locked. Pass M07 first.'
-        : 'Esta lección está bloqueada. Aprueba M07 primero.';
-    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
-    await expect(page.getByRole('status')).toHaveText(message);
-    await expect(page.locator('.composition-lab')).toHaveCount(0);
-    await expect(page.locator('.lesson-body')).toHaveCount(0);
-    await expect(page.getByRole('heading', { level: 1, name: /M08\.L1/ })).toHaveCount(0);
+    for (const lessonId of ['M08.L1', 'M08.L2'] as const) {
+      await page.goto(`/${lang}/preview/${lessonId}`);
+      const heading = lang === 'en' ? 'Lesson preview locked' : 'Vista previa de lección bloqueada';
+      const message =
+        lang === 'en'
+          ? 'This lesson is locked. Pass M07 first.'
+          : 'Esta lección está bloqueada. Aprueba M07 primero.';
+      await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+      await expect(page.getByRole('status')).toHaveText(message);
+      await expect(page.locator('.composition-lab')).toHaveCount(0);
+      await expect(page.locator('.lesson-body')).toHaveCount(0);
+      await expect(page.getByRole('heading', { level: 1, name: new RegExp(lessonId.replace('.', '\\.')) })).toHaveCount(0);
+    }
   }
 
   const stored = await page.evaluate(async () => ({
@@ -937,8 +1013,8 @@ test('the dashboard links to the assessment when all M13 lessons are done', asyn
   await expect(page.getByRole('heading', { name: 'Assessment' })).toBeVisible();
 });
 
-test('the dashboard skips the empty M15 after M14 and shows when no written module remains', async ({ page }) => {
-  // Finish only M01.L1 before the reviewed passes, so the fallback points to a later lesson.
+test('the dashboard continues to M15 after M14 and falls back to M01 after M15 lessons', async ({ page }) => {
+  // Finish only M01.L1 before the reviewed passes, so the later fallback points to a later lesson.
   await page.goto('/en/chapter/M01');
   await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
   await expect(page.getByRole('button', { name: 'Mark lesson complete' })).toHaveCount(1);
@@ -949,10 +1025,28 @@ test('the dashboard skips the empty M15 after M14 and shows when no written modu
   const nextSection = page.locator('section', {
     has: page.getByRole('heading', { name: 'Continue where you stopped' }),
   });
-  await expect(nextSection.getByRole('heading', { level: 3 })).toContainText('M01');
-  await expect(nextSection.getByRole('link', { name: 'M01.L2 →' })).toBeVisible();
+  await expect(nextSection.getByRole('heading', { level: 3 })).toContainText('M15');
+  await expect(nextSection).toContainText('Next incomplete lesson: M15.L1.');
+  await expect(nextSection.getByRole('link', { name: 'M15.L1 →' })).toBeVisible();
+  await expect(nextSection.getByRole('link', { name: /^M01/ })).toHaveCount(0);
+  await nextSection.getByRole('link', { name: 'M15.L1 →' }).click();
+  await expect(page).toHaveURL(/\/en\/chapter\/M15#lesson-M15\.L1$/);
+  await expectLessonInView(page, 'M15.L1');
+
+  // Finish both written M15 lessons. M15 has no reviewed assessment, so M01.L2 is next.
+  await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
+  await expect(page.getByRole('button', { name: 'Mark lesson complete' })).toHaveCount(1);
+  await page.getByRole('button', { name: 'Mark lesson complete' }).click();
+  await expect(page.locator('.lesson-actions')).toContainText(['Lesson complete', 'Lesson complete']);
+
+  await page.goto('/en/dashboard');
+  const fallbackSection = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Continue where you stopped' }),
+  });
+  await expect(fallbackSection.getByRole('heading', { level: 3 })).toContainText('M01');
+  await expect(fallbackSection.getByRole('link', { name: 'M01.L2 →' })).toBeVisible();
   await expect(page.getByRole('link', { name: /M15/ })).toHaveCount(0);
-  await nextSection.getByRole('link', { name: 'M01.L2 →' }).click();
+  await fallbackSection.getByRole('link', { name: 'M01.L2 →' }).click();
   await expect(page).toHaveURL(/\/en\/chapter\/M01#lesson-M01\.L2$/);
   await expectLessonInView(page, 'M01.L2');
 
@@ -967,7 +1061,6 @@ test('the dashboard skips the empty M15 after M14 and shows when no written modu
       'You completed every written lesson and every reviewed assessment in this revision.',
     ),
   ).toBeVisible();
-  await expect(page.getByRole('link', { name: /M15/ })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Continue where you stopped' })).toHaveCount(0);
   await page.getByRole('link', { name: 'View the curriculum' }).click();
   await expect(page).toHaveURL(/\/en\/curriculum$/);

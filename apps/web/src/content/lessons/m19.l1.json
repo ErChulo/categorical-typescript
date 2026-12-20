@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 5,
+  "id": "M19.L1",
+  "moduleId": "M19",
+  "title": {
+    "en": "Keys and indexed access",
+    "es": "Claves y acceso indexado"
+  },
+  "concepts": [
+    "C-KEYS-INDEXED"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension member record whose field names and value types must stay in sync"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M18; prerequisites.lessons: M18.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and 1 define keyof, typeof in type position and indexed access; sections.2 and 3 apply and limit them"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to 2 explain keyof, typeof, indexed access, literal unions, type queries and generic key constraints"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.0 to 2 explain the syntax; example.steps explain the imports, type aliases and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 twice and TS2339 once; practice M19.L1.P2 and P3 ask for a counterexample and the generic return type"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that type operators are erased, tests use samples, runtime objects can have extra fields and business rules are not checked"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M19.L1.P1 to M19.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lessons 15.1 and 16.2; sections.1 and 2 connect lessons 17 and 18; sections.3 adds lesson 19.2 and M20"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (three records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M18"
+    ],
+    "lessons": [
+      "M18.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "generics",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-KEYOF-M19",
+        "locator": "The keyof type operator",
+        "supportedClaim": "The keyof operator takes an object type and produces a string or numeric literal union of its keys; index signatures change the resulting key types."
+      },
+      {
+        "sourceId": "SRC-TS-TYPEOF-M19",
+        "locator": "The typeof type operator",
+        "supportedClaim": "TypeScript adds a typeof operator for type contexts that refers to the type of a variable or property; it is limited to identifiers and their properties."
+      },
+      {
+        "sourceId": "SRC-TS-INDEXED-ACCESS-M19",
+        "locator": "Indexed Access Types",
+        "supportedClaim": "An indexed access type T[K] reads the type of a property; the index can be a union, keyof or another type, and an unknown key is an error."
+      }
+    ],
+    "adaptationDescription": "The keyof, typeof and indexed access rules are adapted from the TypeScript handbook pages Keyof Type Operator, Typeof Type Operator and Indexed Access Types. PensionMember, MemberKey, sampleMember, the aliases, the helpers and the six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Use keyof to obtain the key union of a fictional pension record and use it to type a generic field reader.",
+      "es": "Usar keyof para obtener la unión de claves de un registro ficticio de pensión y usarla para tipar un lector genérico de campos."
+    },
+    {
+      "en": "Use typeof in a type position and indexed access types to derive field and value unions without repeating field names.",
+      "es": "Usar typeof en posición de tipo y tipos de acceso indexado para derivar uniones de campos y valores sin repetir nombres de campos."
+    },
+    {
+      "en": "Name the keys and values that TypeScript rejects and explain what keyof, typeof and indexed access do not check at run time.",
+      "es": "Nombrar las claves y valores que TypeScript rechaza y explicar qué no comprueban keyof, typeof y el acceso indexado en tiempo de ejecución."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Read fields without repeating their names",
+        "es": "Leer campos sin repetir sus nombres"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension report reads a `PensionMember` with four fields: `memberId`, `serviceYears`, `annualSalary` and `plan`. The report needs a list of allowed field names and a helper that reads one field by name. If the field names are written again in the helper, a later change to the interface can leave the helper out of date. TypeScript can derive the key names and value types from the interface. This lesson continues interfaces from lesson 16.2, generics from lesson 17 and assignability from lessons 15.1 and 18.",
+          "es": "Un informe ficticio de pensiones lee un `PensionMember` con cuatro campos: `memberId`, `serviceYears`, `annualSalary` y `plan`. El informe necesita una lista de nombres de campo permitidos y un ayudante que lea un campo por su nombre. Si los nombres de campo se escriben otra vez en el ayudante, un cambio posterior en la interfaz puede dejar el ayudante desactualizado. TypeScript puede derivar los nombres de clave y los tipos de valor de la interfaz. Esta lección continúa las interfaces de la lección 16.2, los genéricos de la lección 17 y la asignabilidad de las lecciones 15.1 y 18."
+        },
+        {
+          "en": "`keyof T` takes an object type `T` and produces a union of its keys. For `PensionMember`, `type MemberKey = keyof PensionMember` is the union `'memberId' | 'serviceYears' | 'annualSalary' | 'plan'`. The handbook says `keyof` produces a string or numeric literal union of the keys. `typeof` in a type position refers to the type of a variable or property; `typeof sampleMember` uses the value `sampleMember`, not a runtime `typeof` expression. The handbook limits type queries to identifiers and their properties.",
+          "es": "`keyof T` toma un tipo de objeto `T` y produce una unión de sus claves. Para `PensionMember`, `type MemberKey = keyof PensionMember` es la unión `'memberId' | 'serviceYears' | 'annualSalary' | 'plan'`. El manual dice que `keyof` produce una unión de literales de texto o número de las claves. `typeof` en una posición de tipo se refiere al tipo de una variable o propiedad; `typeof sampleMember` usa el valor `sampleMember`, no una expresión `typeof` en tiempo de ejecución. El manual limita las consultas de tipo a identificadores y sus propiedades."
+        },
+        {
+          "en": "An indexed access type `T[K]` reads the type of the property `K` in `T`. `PensionMember['memberId']` is `string`, `PensionMember['plan']` is `'basic' | 'plus'`, and `PensionMember[keyof PensionMember]` is the union of all property types: `string | number | 'basic' | 'plus'`. The index can be a union, `keyof` or another type. In `memberField<K extends keyof PensionMember>(member: PensionMember, key: K): PensionMember[K]`, the type parameter `K` is constrained to the keys, and the return type depends on the key passed at the call site.",
+          "es": "Un tipo de acceso indexado `T[K]` lee el tipo de la propiedad `K` en `T`. `PensionMember['memberId']` es `string`, `PensionMember['plan']` es `'basic' | 'plus'` y `PensionMember[keyof PensionMember]` es la unión de todos los tipos de propiedad: `string | number | 'basic' | 'plus'`. El índice puede ser una unión, `keyof` u otro tipo. En `memberField<K extends keyof PensionMember>(member: PensionMember, key: K): PensionMember[K]`, el parámetro de tipo `K` está restringido a las claves y el tipo de retorno depende de la clave pasada en la llamada."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Applying the three operators",
+        "es": "Aplicar los tres operadores"
+      },
+      "paragraphs": [
+        {
+          "en": "The sample value uses `as const` so its literal types stay narrow. `sampleMember.plan` has type `'basic'`, not `string`. `type SampleMember = typeof sampleMember` therefore keeps the literal plan type, while `PensionMember` declares `plan` as the wider union `'basic' | 'plus'`. `sampleMember` still assigns to `PensionMember`, because `'basic'` is a member of the union. The type query reads the value type; it does not create a runtime object or a runtime check.",
+          "es": "El valor de muestra usa `as const` para que sus tipos literales sigan siendo estrechos. `sampleMember.plan` tiene tipo `'basic'`, no `string`. Por eso `type SampleMember = typeof sampleMember` conserva el tipo literal del plan, mientras que `PensionMember` declara `plan` como la unión más amplia `'basic' | 'plus'`. `sampleMember` sigue asignándose a `PensionMember`, porque `'basic'` es un miembro de la unión. La consulta de tipo lee el tipo del valor; no crea un objeto ni una comprobación en tiempo de ejecución."
+        },
+        {
+          "en": "`MemberId` is `PensionMember['memberId']`, which is `string`. `PlanName` is `PensionMember['plan']`, which is `'basic' | 'plus'`. `MemberValue` is `PensionMember[keyof PensionMember]`, the union of all four property types. `memberField` returns `PensionMember[K]`: passing `'serviceYears'` gives `number`, and passing `'memberId'` gives `string`. `memberSummary` accepts a `readonly MemberKey[]` and formats each key and value. The key list is checked against the interface, so a misspelled key fails at compile time.",
+          "es": "`MemberId` es `PensionMember['memberId']`, que es `string`. `PlanName` es `PensionMember['plan']`, que es `'basic' | 'plus'`. `MemberValue` es `PensionMember[keyof PensionMember]`, la unión de los cuatro tipos de propiedad. `memberField` devuelve `PensionMember[K]`: pasar `'serviceYears'` da `number` y pasar `'memberId'` da `string`. `memberSummary` acepta un `readonly MemberKey[]` y formatea cada clave y valor. La lista de claves se comprueba contra la interfaz, así que una clave mal escrita falla en la compilación."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Rejected keys and values",
+        "es": "Claves y valores rechazados"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block shows three invalid cases. `const keysBadKey: KeysMemberKey = 'pension'` fails with TS2322 because `'pension'` is not a key of `PensionMember`. `type KeysBadIndex = PensionMember['pension']` fails with TS2339 because the property does not exist. `const keysBadValue: MemberValue = true` fails with TS2322 because `boolean` is not one of the property types. The valid checks include the full key list, a `SampleMember` value, a `MemberValue` number, a `PlanName`, a generic field read and a summary call.",
+          "es": "El bloque de solo compilación muestra tres casos inválidos. `const keysBadKey: KeysMemberKey = 'pension'` falla con TS2322 porque `'pension'` no es una clave de `PensionMember`. `type KeysBadIndex = PensionMember['pension']` falla con TS2339 porque la propiedad no existe. `const keysBadValue: MemberValue = true` falla con TS2322 porque `boolean` no es uno de los tipos de propiedad. Las comprobaciones válidas incluyen la lista completa de claves, un valor `SampleMember`, un número `MemberValue`, un `PlanName`, una lectura genérica de campo y una llamada al resumen."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks the three expected errors and the valid assignments. `keyof`, `typeof` in a type position and indexed access are type operators; they are erased and produce no JavaScript. The emitted file contains the sample object, the helper functions and their runtime string formatting. The six tests run emitted JavaScript on samples: they check the member id, plan, numeric field reads and two summary strings. They do not prove that every key list or every runtime object is valid.",
+          "es": "El compilador comprueba los tres errores esperados y las asignaciones válidas. `keyof`, `typeof` en posición de tipo y el acceso indexado son operadores de tipo; se borran y no producen JavaScript. El archivo emitido contiene el objeto de muestra, las funciones ayudantes y su formato de texto en tiempo de ejecución. Las seis pruebas ejecutan JavaScript emitido con muestras: comprueban el identificador de afiliado, el plan, lecturas de campos numéricos y dos textos de resumen. No demuestran que toda lista de claves o todo objeto en tiempo de ejecución sea válido."
+        },
+        {
+          "en": "At run time, an object can have extra properties that its declared type does not list. `keyof` describes the declared type, not the runtime keys of every value. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. Lesson 19.2 builds mapped types from `keyof` and indexed access; lesson 20 studies conditional and template literal types. The member ids, salaries and plan values are fictional and synthetic; the type operators do not check a pension rule.",
+          "es": "En tiempo de ejecución, un objeto puede tener propiedades extra que su tipo declarado no enumera. `keyof` describe el tipo declarado, no las claves en tiempo de ejecución de cada valor. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 19.2 construye tipos mapeados a partir de `keyof` y del acceso indexado; la lección 20 estudia los tipos condicionales y literales de plantilla. Los identificadores de afiliado, salarios y valores de plan son ficticios y sintéticos; los operadores de tipo no comprueban una regla de pensión."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 18.2. Add src/keys.ts, add imports and compile-only checks to src/type-checks.ts, and add test/keys.test.js. Check the types, compile, then run six tests. The member records are fictional.",
+      "es": "Abre pension-lab de la lección 18.2. Agrega src/keys.ts, añade importaciones y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/keys.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los registros de afiliado son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 18.2.",
+          "es": "Entra en el proyecto de la lección 18.2."
+        }
+      },
+      {
+        "text": "export interface PensionMember {\n  readonly memberId: string;\n  readonly serviceYears: number;\n  readonly annualSalary: number;\n  readonly plan: 'basic' | 'plus';\n}\n\nexport type MemberKey = keyof PensionMember;\n\nexport const sampleMember = {\n  memberId: 'P-0001',\n  serviceYears: 12,\n  annualSalary: 48000,\n  plan: 'basic',\n} as const;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/keys.ts. It defines the pension member shape, its key union and a literal sample value.",
+          "es": "Guarda esto como el inicio de src/keys.ts. Define la forma de afiliado de pensión, su unión de claves y un valor de muestra literal."
+        }
+      },
+      {
+        "text": "\nexport type SampleMember = typeof sampleMember;\nexport type MemberId = PensionMember['memberId'];\nexport type MemberValue = PensionMember[keyof PensionMember];\nexport type PlanName = PensionMember['plan'];\n\nexport const memberField = <K extends keyof PensionMember>(\n  member: PensionMember,\n  key: K,\n): PensionMember[K] => member[key];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the type queries, indexed access aliases and the generic field reader.",
+          "es": "Agrega las consultas de tipo, los alias de acceso indexado y el lector genérico de campos."
+        }
+      },
+      {
+        "text": "\nexport const memberIdOf = (member: PensionMember): MemberId => member.memberId;\nexport const planOf = (member: PensionMember): PlanName => member.plan;\n\nexport const memberSummary = (\n  member: PensionMember,\n  keys: readonly MemberKey[],\n): string => keys.map((key) => `${key}=${String(member[key])}`).join(';');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the field helpers and the summary formatter. They read fields through the key union.",
+          "es": "Agrega los ayudantes de campo y el formateador de resumen. Leen campos mediante la unión de claves."
+        }
+      },
+      {
+        "text": "import {\n  memberField,\n  memberIdOf,\n  memberSummary,\n  planOf,\n  sampleMember,\n} from './keys.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "import type {\n  MemberId,\n  MemberKey as KeysMemberKey,\n  MemberValue,\n  PensionMember,\n  PlanName,\n  SampleMember,\n} from './keys.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this type-only import beside the value import. The alias avoids a clash with the earlier MemberKey type.",
+          "es": "Añade esta importación de solo tipos junto a la importación de valores. El alias evita un choque con el tipo MemberKey anterior."
+        }
+      },
+      {
+        "text": "\nconst keysMember: PensionMember = sampleMember;\nconst keysSample: SampleMember = sampleMember;\nconst keysList: KeysMemberKey[] = ['memberId', 'serviceYears', 'annualSalary', 'plan'];\nconst keysId: MemberId = memberIdOf(keysMember);\nconst keysValue: MemberValue = 48000;\nconst keysPlan: PlanName = planOf(keysMember);\nconst keysField = memberField(keysMember, 'serviceYears');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid key, type query, indexed access and field checks. They compile under strict.",
+          "es": "Agrega comprobaciones válidas de clave, consulta de tipo, acceso indexado y campo. Compilan con strict."
+        }
+      },
+      {
+        "text": "const keysText = memberSummary(keysMember, ['memberId', 'plan']);\n\n// @ts-expect-error pension is not a key of PensionMember.\nconst keysBadKey: KeysMemberKey = 'pension';\n\n// @ts-expect-error indexing with an unknown key gives TS2339.\ntype KeysBadIndex = PensionMember['pension'];\n\n// @ts-expect-error a boolean is not a MemberValue.\nconst keysBadValue: MemberValue = true;\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the three expected errors: an unknown key, an unknown indexed key and a boolean value.",
+          "es": "Agrega los tres errores esperados: una clave desconocida, una clave indexada desconocida y un valor booleano."
+        }
+      },
+      {
+        "text": "export const keysChecks = [\n  keysMember,\n  keysSample,\n  keysList,\n  keysId,\n  keysValue,\n  keysPlan,\n  keysField,\n  keysText,\n  keysBadKey,\n  keysBadValue,\n];\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. It uses every check value.",
+          "es": "Agrega la exportación. Usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  memberField,\n  memberIdOf,\n  memberSummary,\n  planOf,\n  sampleMember,\n} from '../dist/keys.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/keys.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/keys.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('memberIdOf reads the memberId field', () => {\n  assert.equal(memberIdOf(sampleMember), 'P-0001');\n});\n\ntest('planOf reads the plan field', () => {\n  assert.equal(planOf(sampleMember), 'basic');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 1 and 2. They check the member id and plan helpers.",
+          "es": "Agrega las pruebas 1 y 2. Comprueban los ayudantes de identificador y plan."
+        }
+      },
+      {
+        "text": "\ntest('memberField reads a numeric key', () => {\n  assert.equal(memberField(sampleMember, 'serviceYears'), 12);\n});\n\ntest('memberField reads the salary key', () => {\n  assert.equal(memberField(sampleMember, 'annualSalary'), 48000);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 3 and 4. They check the generic field reader with numeric keys.",
+          "es": "Agrega las pruebas 3 y 4. Comprueban el lector genérico de campos con claves numéricas."
+        }
+      },
+      {
+        "text": "\ntest('memberSummary formats two member keys', () => {\n  assert.equal(memberSummary(sampleMember, ['memberId', 'plan']), 'memberId=P-0001;plan=basic');\n});\n\ntest('memberSummary formats numeric member keys', () => {\n  assert.equal(\n    memberSummary(sampleMember, ['serviceYears', 'annualSalary']),\n    'serviceYears=12;annualSalary=48000',\n  );\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 5 and 6. They check the summary formatter with two key lists.",
+          "es": "Agrega las pruebas 5 y 6. Comprueban el formateador de resumen con dos listas de claves."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the lessons and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba las lecciones y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/keys.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/keys.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/keys.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The three code steps at the start make src/keys.ts. The two import steps and the three check steps extend src/type-checks.ts. The import step and the three test steps make test/keys.test.js. The keys names avoid a clash with earlier lessons.",
+        "es": "Los tres pasos de código del inicio forman src/keys.ts. Los dos pasos de importación y los tres pasos de comprobación amplían src/type-checks.ts. El paso de importación y los tres pasos de prueba forman test/keys.test.js. Los nombres keys evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected failures: TS2322 for the unknown key, TS2339 for the unknown indexed property, and TS2322 for the boolean value. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos esperados: TS2322 para la clave desconocida, TS2339 para la propiedad indexada desconocida y TS2322 para el valor booleano. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/keys.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "La prueba importa dist/keys.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. Without the directives, the three marked lines give TS2322 twice and TS2339 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las tres líneas marcadas dan TS2322 dos veces y TS2339 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, salaries and plan values are fictional. The emitted JavaScript contains values and functions only; the tests check runtime results, not type-level guarantees.",
+        "es": "Los identificadores de afiliado, salarios y valores de plan son ficticios. El JavaScript emitido contiene solo valores y funciones; las pruebas comprueban resultados en tiempo de ejecución, no garantías de tipo."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M19.L1.P1",
+      "question": {
+        "en": "What is `keyof PensionMember` for the four-field interface, and what is `PensionMember['plan']`?",
+        "es": "¿Cuál es `keyof PensionMember` para la interfaz de cuatro campos y cuál es `PensionMember['plan']`?"
+      },
+      "answer": {
+        "en": "`keyof PensionMember` is `'memberId' | 'serviceYears' | 'annualSalary' | 'plan'`. `PensionMember['plan']` is `'basic' | 'plus'`.",
+        "es": "`keyof PensionMember` es `'memberId' | 'serviceYears' | 'annualSalary' | 'plan'`. `PensionMember['plan']` es `'basic' | 'plus'`."
+      }
+    },
+    {
+      "id": "M19.L1.P2",
+      "question": {
+        "en": "Why does `const bad: MemberKey = 'pension'` fail, and what error does `PensionMember['pension']` produce?",
+        "es": "¿Por qué falla `const bad: MemberKey = 'pension'` y qué error produce `PensionMember['pension']`?"
+      },
+      "answer": {
+        "en": "`'pension'` is not one of the four declared keys, so the assignment gives TS2322. Indexing with the unknown property name gives TS2339 because `pension` does not exist on `PensionMember`.",
+        "es": "`'pension'` no es una de las cuatro claves declaradas, así que la asignación da TS2322. Indexar con el nombre de propiedad desconocido da TS2339 porque `pension` no existe en `PensionMember`."
+      }
+    },
+    {
+      "id": "M19.L1.P3",
+      "question": {
+        "en": "Explain how `memberField<K extends keyof PensionMember>(member, key): PensionMember[K]` uses `keyof` and indexed access, and why the return type changes with `K`.",
+        "es": "Explica cómo `memberField<K extends keyof PensionMember>(member, key): PensionMember[K]` usa `keyof` y el acceso indexado, y por qué el tipo de retorno cambia con `K`."
+      },
+      "answer": {
+        "en": "`K extends keyof PensionMember` restricts `K` to the four keys. `PensionMember[K]` is an indexed access type that selects the property type for that key. Passing `'serviceYears'` makes `K` that literal and the return type `number`; passing `'memberId'` makes it `string`.",
+        "es": "`K extends keyof PensionMember` restringe `K` a las cuatro claves. `PensionMember[K]` es un tipo de acceso indexado que selecciona el tipo de propiedad para esa clave. Pasar `'serviceYears'` hace que `K` sea ese literal y el tipo de retorno `number`; pasar `'memberId'` lo hace `string`."
+      }
+    }
+  ]
+}

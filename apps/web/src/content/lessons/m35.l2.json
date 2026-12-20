@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 5,
+  "id": "M35.L2",
+  "moduleId": "M35",
+  "title": {
+    "en": "Pullbacks, joins and bag semantics",
+    "es": "Retrocesos, joins y semántica de bolsa"
+  },
+  "concepts": [
+    "C-PULLBACKS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional plan and payment tables that need matching row pairs by member key"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M35; prerequisites.lessons: M35.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define cospan, pullback, projections, universal property, inner join and bag behavior"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain cospan, pullback, PlanRow, PaymentRow, JoinedRow, sqlKeyMatches, pullbackJoin, leftProjection and rightProjection"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain interfaces and null unions; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.3"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 once and TS2741 once; practice M35.L2.P2 and P3 ask for a duplicate case and a limitation"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that no SQL engine ran, tests cover finite arrays, categorical and SQL models differ, emitted JavaScript lacks annotations and browser has no compiler"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M35.L2.P1 to M35.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 35.1, lesson 34.2 and lesson 10.1; sections.3 adds M36"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (5 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M35"
+    ],
+    "lessons": [
+      "M35.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "literal-types",
+      "strict-null-checks"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "databases",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-LIMIT-EXAMPLES-M35",
+        "locator": "12.2 Examples of Limits",
+        "supportedClaim": "A pullback is a universal cone over a cospan with the commutativity condition between its two paths."
+      },
+      {
+        "sourceId": "SRC-WIKI-PULLBACK-M35",
+        "locator": "Pullback (category theory)",
+        "supportedClaim": "A pullback is the limit of a diagram of two morphisms with a common codomain; it comes with two projections and is unique up to isomorphism when it exists."
+      },
+      {
+        "sourceId": "SRC-WIKI-JOIN-M35",
+        "locator": "Inner join",
+        "supportedClaim": "An inner join compares every row of one table with every row of the other and keeps all row pairs that satisfy the join predicate; duplicates in the inputs can produce multiple result rows."
+      },
+      {
+        "sourceId": "SRC-WIKI-JOIN-NULL-M35",
+        "locator": "Inner join and NULL values",
+        "supportedClaim": "In an inner join, NULL never matches any other value, not even NULL itself, unless the join condition explicitly handles NULL."
+      },
+      {
+        "sourceId": "SRC-WIKI-NULL-SQL-M35",
+        "locator": "Null (SQL)",
+        "supportedClaim": "In SQL, null is a special marker for a missing data value and is not the same as numeric zero."
+      }
+    ],
+    "adaptationDescription": "The pullback definition, universal property and SQL inner-join/null behavior are adapted from the Wikipedia Pullback (category theory), Join (SQL) and Null (SQL) articles. The universal-cone wording for pullbacks is adapted from section 12.2 of Category Theory for Programmers. The fictional PlanRow, PaymentRow, JoinedRow, sqlKeyMatches, pullbackJoin, projections and six tests are course material, not a SQL engine. No SQL database ran. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define a pullback as a universal cone over a cospan of two morphisms with a common codomain.",
+      "es": "Definir un retroceso como un cono universal sobre un cospan de dos morfismos con un codominio común."
+    },
+    {
+      "en": "Model an inner-join-like pullback in TypeScript, including duplicate row pairs and null keys.",
+      "es": "Modelar en TypeScript un retroceso tipo join interno, incluidas filas duplicadas y claves nulas."
+    },
+    {
+      "en": "Distinguish the finite row model from a real SQL engine and state what tests do not prove.",
+      "es": "Distinguir el modelo finito de filas de un motor SQL real y enunciar qué no demuestran las pruebas."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The same key from two sources",
+        "es": "La misma clave desde dos fuentes"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension office keeps plan records in one table and payment records in another. Both tables have an optional member id. A report needs pairs where the two ids agree. That operation is a pullback: the plan rows map to a member key, the payment rows map to a member key, and the result keeps pairs with the same key. This lesson continues the limits of lesson 35.1, the equations of lesson 34.2 and the products of lesson 10.1.",
+          "es": "Una oficina de pensiones ficticia guarda registros de planes en una tabla y registros de pagos en otra. Ambas tablas tienen un identificador de afiliado opcional. Un informe necesita pares donde los dos identificadores coincidan. Esa operación es un retroceso: las filas de plan se asignan a una clave de afiliado, las filas de pago se asignan a una clave de afiliado y el resultado conserva los pares con la misma clave. Esta lección continúa los límites de la lección 35.1, las ecuaciones de la lección 34.2 y los productos de la lección 10.1."
+        },
+        {
+          "en": "The pullback article defines a pullback of `f : X → Z` and `g : Y → Z` as a limit of that two-arrow diagram. It is an object `P` with projections `p1 : P → X` and `p2 : P → Y` such that `f ∘ p1 = g ∘ p2`. For every other object `Q` with maps `q1` and `q2` satisfying `f ∘ q1 = g ∘ q2`, there is a unique map `u : Q → P` with `p1 ∘ u = q1` and `p2 ∘ u = q2`. The pullback is unique up to isomorphism when it exists.",
+          "es": "El artículo sobre retrocesos define el retroceso de `f : X → Z` y `g : Y → Z` como un límite de ese diagrama de dos flechas. Es un objeto `P` con proyecciones `p1 : P → X` y `p2 : P → Y` tales que `f ∘ p1 = g ∘ p2`. Para todo otro objeto `Q` con funciones `q1` y `q2` que satisfacen `f ∘ q1 = g ∘ q2`, existe una función única `u : Q → P` con `p1 ∘ u = q1` y `p2 ∘ u = q2`. El retroceso es único salvo isomorfismo cuando existe."
+        },
+        {
+          "en": "An SQL inner join has a related row-pair definition. It compares each row of one table with each row of the other and keeps all pairs that satisfy the join predicate. That is the same as taking the Cartesian product of the rows and filtering it. Duplicate input rows can therefore produce several result rows; this is multiset or bag behavior, not set behavior. The SQL articles also state that NULL never matches any value, not even NULL itself, in a join predicate.",
+          "es": "Un join interno de SQL tiene una definición relacionada de pares de filas. Compara cada fila de una tabla con cada fila de la otra y conserva todos los pares que satisfacen el predicado de join. Eso es lo mismo que tomar el producto cartesiano de las filas y filtrarlo. Las filas de entrada duplicadas pueden producir varias filas de resultado; esto es comportamiento de multiconjunto o bolsa, no de conjunto. Los artículos de SQL también afirman que NULL nunca coincide con ningún valor, ni siquiera con NULL, en un predicado de join."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Pullback, join and the row-pair model",
+        "es": "Retroceso, join y el modelo de pares de filas"
+      },
+      "paragraphs": [
+        {
+          "en": "The cospan consists of two arrows into one common key set: a plan row gives its optional `memberId`, and a payment row gives its optional `memberId`. A pullback cone adds a candidate row pair and projections to each source. The code models the candidate with `JoinedRow`, a row with both source ids, a non-null key, the plan name and the amount. The two projections `leftProjection` and `rightProjection` return the plan side and the payment side.",
+          "es": "El cospan consta de dos flechas hacia un conjunto común de claves: una fila de plan da su `memberId` opcional y una fila de pago da su `memberId` opcional. Un cono de retroceso añade un par de filas candidato y proyecciones hacia cada fuente. El código modela el candidato con `JoinedRow`, una fila con ambos identificadores de origen, una clave no nula, el nombre del plan y el importe. Las dos proyecciones `leftProjection` y `rightProjection` devuelven el lado del plan y el lado del pago."
+        },
+        {
+          "en": "`sqlKeyMatches` returns true only when both keys are non-null and equal. `pullbackJoin` loops over every plan and every payment, skips null keys, and keeps each pair whose keys match. This follows the cited inner-join definition: form all row pairs and keep those that satisfy the predicate. It is a pure in-memory model of that rule, not a SQL engine. It does not parse SQL, choose join algorithms, model transactions or cover outer joins.",
+          "es": "`sqlKeyMatches` devuelve verdadero solo cuando ambas claves son no nulas e iguales. `pullbackJoin` recorre cada plan y cada pago, omite las claves nulas y conserva cada par cuyas claves coinciden. Esto sigue la definición citada de join interno: formar todos los pares de filas y conservar los que satisfacen el predicado. Es un modelo puro en memoria de esa regla, no un motor SQL. No analiza SQL, no elige algoritmos de join, no modela transacciones ni cubre joins externos."
+        },
+        {
+          "en": "A pullback has a universal property. Any other source of pairs with a map to plans and a map to payments that agree on the key factors uniquely through the matched row pairs. The finite model tests that every emitted `JoinedRow` has projections that return matching source fields. It does not prove the universal property for every possible table or prove that the TypeScript model equals every SQL implementation.",
+          "es": "Un retroceso tiene una propiedad universal. Cualquier otra fuente de pares con una función hacia planes y una función hacia pagos que coinciden en la clave se factoriza de forma única a través de los pares de filas emparejados. El modelo finito comprueba que cada `JoinedRow` emitido tiene proyecciones que devuelven campos de origen coincidentes. No demuestra la propiedad universal para cada tabla posible ni que el modelo TypeScript coincida con cada implementación de SQL."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Valid, duplicated and null cases",
+        "es": "Casos válidos, duplicados y nulos"
+      },
+      "paragraphs": [
+        {
+          "en": "A plan row `{ rowId: 1, memberId: 'P-0401', plan: 'basic' }` and a payment row `{ rowId: 10, memberId: 'P-0401', amount: 500 }` produce one joined row with plan id 1, payment id 10, member id `P-0401`, plan `basic` and amount 500. The projections return `[1, 'P-0401', 'basic']` and `[10, 'P-0401', 500]`.",
+          "es": "Una fila de plan `{ rowId: 1, memberId: 'P-0401', plan: 'basic' }` y una fila de pago `{ rowId: 10, memberId: 'P-0401', amount: 500 }` producen una fila unida con identificador de plan 1, identificador de pago 10, identificador de afiliado `P-0401`, plan `basic` e importe 500. Las proyecciones devuelven `[1, 'P-0401', 'basic']` y `[10, 'P-0401', 500]`."
+        },
+        {
+          "en": "Two plan rows with the same key and one payment row produce two joined rows, one per plan copy. Two plan rows and two payment rows with the same key produce four joined rows: the pairs `(1, 10)`, `(1, 11)`, `(2, 10)` and `(2, 11)`. This is the bag effect of keeping every row pair. A null key in a plan or a payment matches nothing, so two null keys produce no row. Rows with different non-null keys also produce no row.",
+          "es": "Dos filas de plan con la misma clave y una fila de pago producen dos filas unidas, una por copia de plan. Dos filas de plan y dos filas de pago con la misma clave producen cuatro filas unidas: los pares `(1, 10)`, `(1, 11)`, `(2, 10)` y `(2, 11)`. Este es el efecto de bolsa de conservar cada par de filas. Una clave nula en un plan o en un pago no coincide con nada, así que dos claves nulas no producen fila. Filas con claves no nulas diferentes tampoco producen fila."
+        },
+        {
+          "en": "The TypeScript checks reject a `JoinedRow` whose `memberId` is null with TS2322. They also reject passing a payment row where a plan row is expected with TS2741, because the payment row has no `plan` property. The compiler accepts null in `PlanRow.memberId` and `PaymentRow.memberId`, and the runtime `sqlKeyMatches` handles it. Types describe shapes; they do not enforce which rows should match or whether a key is present.",
+          "es": "Las comprobaciones de TypeScript rechazan un `JoinedRow` cuyo `memberId` es nulo con TS2322. También rechazan pasar una fila de pago donde se espera una fila de plan con TS2741, porque la fila de pago no tiene la propiedad `plan`. El compilador acepta nulo en `PlanRow.memberId` y `PaymentRow.memberId`, y `sqlKeyMatches` lo trata en tiempo de ejecución. Los tipos describen formas; no imponen qué filas deben coincidir ni si una clave está presente."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the model checks and does not check",
+        "es": "Qué comprueba el modelo y qué no"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block includes two expected errors: TS2322 for `memberId: null` in `JoinedRow` and TS2741 for a payment row in the plan array. The six tests check a match, both projections, duplicate plans, duplicate rows on both sides, null keys and unmatched or empty inputs. No SQL engine ran; the tests execute emitted JavaScript on finite arrays.",
+          "es": "El bloque de solo compilación incluye dos errores esperados: TS2322 por `memberId: null` en `JoinedRow` y TS2741 por una fila de pago en el arreglo de planes. Las seis pruebas comprueban una coincidencia, ambas proyecciones, planes duplicados, filas duplicadas en ambos lados, claves nulas y entradas sin coincidencia o vacías. Ningún motor SQL se ejecutó; las pruebas ejecutan JavaScript emitido con arreglos finitos."
+        },
+        {
+          "en": "The categorical pullback and the SQL inner join are not automatically the same construction. The categorical definition uses sets and a universal property; a SQL table can keep duplicate rows and has three-valued logic around NULL. The model makes its assumptions explicit and tests the row-pair rule. It does not prove equivalence for every query or database. Formal specification limits still apply: correctness is relative to the chosen model.",
+          "es": "El retroceso categórico y el join interno de SQL no son automáticamente la misma construcción. La definición categórica usa conjuntos y una propiedad universal; una tabla SQL puede conservar filas duplicadas y tiene lógica de tres valores alrededor de NULL. El modelo hace explícitos sus supuestos y prueba la regla de pares de filas. No demuestra equivalencia para cada consulta o base de datos. Los límites de la especificación formal siguen aplicándose: la corrección es relativa al modelo elegido."
+        },
+        {
+          "en": "The emitted JavaScript contains arrays, objects and functions, not type annotations. Type assertions can bypass compile checks, browser code has no TypeScript compiler (OI-035), and JSON input has no guaranteed shape. The member ids, row ids, plans and amounts are fictional. M36 studies invariants, algebraic modeling and state machines.",
+          "es": "El JavaScript emitido contiene arreglos, objetos y funciones, no anotaciones de tipo. Las aserciones de tipo pueden saltar las comprobaciones de compilación, el código del navegador no tiene compilador de TypeScript (OI-035) y la entrada JSON no tiene forma garantizada. Los identificadores de afiliado, identificadores de fila, planes e importes son ficticios. M36 estudia invariantes, modelado algebraico y máquinas de estado."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 35.1. Add src/pullbacks.ts, add an import and compile-only checks to src/type-checks.ts, and add test/pullbacks.test.js. Check the types, compile, then run six earlier tests and six new tests. The pension rows are fictional; the code is a model, not a SQL engine.",
+      "es": "Abre pension-lab de la lección 35.1. Agrega src/pullbacks.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/pullbacks.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Las filas de pensión son ficticias; el código es un modelo, no un motor SQL."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from the previous lesson.",
+          "es": "Entra en el proyecto desde la lección anterior."
+        }
+      },
+      {
+        "text": "export interface PlanRow {\n  readonly rowId: number;\n  readonly memberId: string | null;\n  readonly plan: string;\n}\n\nexport interface PaymentRow {\n  readonly rowId: number;\n  readonly memberId: string | null;\n  readonly amount: number;\n}\n\nexport interface JoinedRow {\n  readonly planId: number;\n  readonly paymentId: number;\n  readonly memberId: string;\n  readonly plan: string;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/pullbacks.ts. It defines the plan, payment and joined row shapes.",
+          "es": "Guarda esto como el inicio de src/pullbacks.ts. Define las formas de fila de plan, pago y fila unida."
+        }
+      },
+      {
+        "text": "  readonly amount: number;\n}\n\nexport const sqlKeyMatches = (\n  left: string | null,\n  right: string | null,\n): boolean => left !== null && right !== null && left === right;\n\nexport const pullbackJoin = (\n  plans: readonly PlanRow[],\n  payments: readonly PaymentRow[],\n): readonly JoinedRow[] => {\n  const rows: JoinedRow[] = [];\n  for (const plan of plans) {\n    const key = plan.memberId;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue src/pullbacks.ts with the key match, row-pair function and projections.",
+          "es": "Continúa src/pullbacks.ts con la coincidencia de clave, la función de pares de filas y las proyecciones."
+        }
+      },
+      {
+        "text": "    if (key === null) continue;\n    for (const payment of payments) {\n      if (payment.memberId !== null && sqlKeyMatches(key, payment.memberId)) {\n        rows.push({\n          planId: plan.rowId,\n          paymentId: payment.rowId,\n          memberId: key,\n          plan: plan.plan,\n          amount: payment.amount,\n        });\n      }\n    }\n  }\n  return rows;\n};\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue src/pullbacks.ts with the key match, row-pair function and projections.",
+          "es": "Continúa src/pullbacks.ts con la coincidencia de clave, la función de pares de filas y las proyecciones."
+        }
+      },
+      {
+        "text": "export const leftProjection = (\n  row: JoinedRow,\n): readonly [number, string, string] => [row.planId, row.memberId, row.plan];\n\nexport const rightProjection = (\n  row: JoinedRow,\n): readonly [number, string, number] => [row.paymentId, row.memberId, row.amount];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue src/pullbacks.ts with the key match, row-pair function and projections.",
+          "es": "Continúa src/pullbacks.ts con la coincidencia de clave, la función de pares de filas y las proyecciones."
+        }
+      },
+      {
+        "text": "import {\n  leftProjection,\n  pullbackJoin,\n  rightProjection,\n  sqlKeyMatches,\n  type JoinedRow,\n  type PaymentRow,\n  type PlanRow,\n} from './pullbacks.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import to the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "const pullbackPlan: PlanRow = { rowId: 1, memberId: 'P-0401', plan: 'basic' };\nconst pullbackPayment: PaymentRow = { rowId: 2, memberId: 'P-0401', amount: 500 };\nconst pullbackPlanNull: PlanRow = { rowId: 3, memberId: null, plan: 'plus' };\nconst pullbackPaymentNull: PaymentRow = { rowId: 4, memberId: null, amount: 100 };\nconst pullbackRows: readonly JoinedRow[] = pullbackJoin(\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append these compile-only values and expected errors to src/type-checks.ts.",
+          "es": "Agrega estos valores de solo compilación y errores esperados a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "  [pullbackPlan, pullbackPlanNull],\n  [pullbackPayment, pullbackPaymentNull],\n);\nconst pullbackLeft: readonly [number, string, string] = leftProjection(pullbackRows[0]);\nconst pullbackRight: readonly [number, string, number] = rightProjection(pullbackRows[0]);\nconst pullbackMatch: boolean = sqlKeyMatches('P-0401', 'P-0401');\nconst pullbackNullMatch: boolean = sqlKeyMatches(null, null);\n\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue the compile-only values and expected errors in src/type-checks.ts.",
+          "es": "Continúa los valores de solo compilación y errores esperados en src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const pullbackBadJoined: JoinedRow = {\n  planId: 1,\n  paymentId: 2,\n  // @ts-expect-error JoinedRow.memberId is a non-null string.\n  memberId: null,\n  plan: 'basic',\n  amount: 500,\n};\n// @ts-expect-error pullbackJoin expects PlanRow rows first and PaymentRow rows second.\nconst pullbackBadJoin = pullbackJoin([pullbackPayment], [pullbackPlan]);\n\nexport const pullbackChecks = [\n  pullbackPlan,\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue the compile-only values and expected errors in src/type-checks.ts.",
+          "es": "Continúa los valores de solo compilación y errores esperados en src/type-checks.ts."
+        }
+      },
+      {
+        "text": "  pullbackPayment,\n  pullbackPlanNull,\n  pullbackPaymentNull,\n  pullbackRows,\n  pullbackLeft,\n  pullbackRight,\n  pullbackMatch,\n  pullbackNullMatch,\n  pullbackBadJoined,\n  pullbackBadJoin,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue the compile-only values and expected errors in src/type-checks.ts.",
+          "es": "Continúa los valores de solo compilación y errores esperados en src/type-checks.ts."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  leftProjection,\n  pullbackJoin,\n  rightProjection,\n  sqlKeyMatches,\n} from '../dist/pullbacks.js';\n\nconst plan = { rowId: 1, memberId: 'P-0401', plan: 'basic' };\nconst payment = { rowId: 10, memberId: 'P-0401', amount: 500 };\n\ntest('pullbackJoin matches rows with the same non-null key', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/pullbacks.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/pullbacks.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "  const rows = pullbackJoin([plan], [payment]);\n  assert.equal(rows.length, 1);\n  assert.deepEqual(rows[0], {\n    planId: 1, paymentId: 10, memberId: 'P-0401', plan: 'basic', amount: 500,\n  });\n});\n\ntest('left and right projections recover the original row fields', () => {\n  const [row] = pullbackJoin([plan], [payment]);\n  assert.deepEqual(leftProjection(row), [1, 'P-0401', 'basic']);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/pullbacks.test.js with the next test cases.",
+          "es": "Continúa test/pullbacks.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(rightProjection(row), [10, 'P-0401', 500]);\n});\n\ntest('duplicate plan rows keep every matching payment copy', () => {\n  const plans = [\n    { rowId: 1, memberId: 'P-0401', plan: 'basic' },\n    { rowId: 2, memberId: 'P-0401', plan: 'basic' },\n  ];\n  const rows = pullbackJoin(plans, [payment]);\n  assert.deepEqual(rows.map((row) => row.planId), [1, 2]);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/pullbacks.test.js with the next test cases.",
+          "es": "Continúa test/pullbacks.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "test('duplicate rows on both sides produce the full row-pair product', () => {\n  const plans = [\n    { rowId: 1, memberId: 'P-0401', plan: 'basic' },\n    { rowId: 2, memberId: 'P-0401', plan: 'basic' },\n  ];\n  const payments = [\n    { rowId: 10, memberId: 'P-0401', amount: 500 },\n    { rowId: 11, memberId: 'P-0401', amount: 250 },\n  ];\n  const rows = pullbackJoin(plans, payments);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/pullbacks.test.js with the next test cases.",
+          "es": "Continúa test/pullbacks.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "  assert.equal(rows.length, 4);\n  assert.deepEqual(rows.map((row) => [row.planId, row.paymentId]),\n    [[1, 10], [1, 11], [2, 10], [2, 11]]);\n});\n\ntest('null keys never match another null or a string', () => {\n  assert.equal(sqlKeyMatches(null, null), false);\n  assert.equal(sqlKeyMatches(null, 'P-0401'), false);\n  assert.equal(sqlKeyMatches('P-0401', null), false);\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/pullbacks.test.js with the next test cases.",
+          "es": "Continúa test/pullbacks.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(pullbackJoin(\n    [{ rowId: 3, memberId: null, plan: 'plus' }],\n    [{ rowId: 4, memberId: null, amount: 100 }],\n  ), []);\n});\n\ntest('pullbackJoin omits unmatched rows and handles empty inputs', () => {\n  assert.deepEqual(pullbackJoin(\n    [{ rowId: 5, memberId: 'P-0402', plan: 'plus' }],\n    [payment],\n  ), []);\n  assert.deepEqual(pullbackJoin([], []), []);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/pullbacks.test.js with the next test cases.",
+          "es": "Continúa test/pullbacks.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba el proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/ and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/ y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/limits.test.js test/pullbacks.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier from this module and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores de este módulo y seis nuevas. Termina con código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The source steps make src/pullbacks.ts. The import step and check steps extend src/type-checks.ts. The test steps make test/pullbacks.test.js. The pullback names avoid clashes with earlier lessons.",
+        "es": "Los pasos de código forman src/pullbacks.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. Los pasos de prueba forman test/pullbacks.test.js. Los nombres de retroceso evitan choques con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected compile failures: TS2322 for a null memberId in JoinedRow and TS2741 for passing a payment row where a plan row is expected. tsc fails if one expected error disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por un memberId nulo en JoinedRow y TS2741 por pasar una fila de pago donde se espera una fila de plan. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The six tests check a matching pair, projections, duplicate plans, duplicate rows on both sides, null keys and unmatched or empty inputs. They model row pairs in memory; no SQL engine ran.",
+        "es": "Las seis pruebas comprueban un par coincidente, las proyecciones, planes duplicados, filas duplicadas en ambos lados, claves nulas y entradas sin coincidencia o vacías. Modelan pares de filas en memoria; ningún motor SQL se ejecutó."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 cumulative tests passed, six of them new. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas acumuladas pasaron, seis de ellas nuevas. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, plan names, amounts and row ids are fictional. The null behavior is a model of the SQL join predicate described in the cited article, not a claim about every database engine.",
+        "es": "Los identificadores de afiliado, nombres de plan, importes e identificadores de fila son ficticios. El comportamiento de nulos es un modelo del predicado de join SQL descrito en el artículo citado, no una afirmación sobre cada motor de base de datos."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M35.L2.P1",
+      "question": {
+        "en": "What is a cospan, and what is the universal property of its pullback?",
+        "es": "¿Qué es un cospan y cuál es la propiedad universal de su retroceso?"
+      },
+      "answer": {
+        "en": "A cospan is a diagram with two arrows into a common object, such as plan and payment rows mapping to a member key. A pullback is an object `P` with projections to the two sources that makes the square commute. Every other commuting source factors through `P` by a unique arrow; if a pullback exists, it is unique up to isomorphism.",
+        "es": "Un cospan es un diagrama con dos flechas hacia un objeto común, como filas de plan y de pago que se asignan a una clave de afiliado. Un retroceso es un objeto `P` con proyecciones hacia las dos fuentes que hace conmutar el cuadrado. Toda otra fuente conmutativa se factoriza a través de `P` por una flecha única; si existe un retroceso, es único salvo isomorfismo."
+      }
+    },
+    {
+      "id": "M35.L2.P2",
+      "question": {
+        "en": "With two plan rows and two payment rows all sharing the same member id, how many joined rows does the model return, and why?",
+        "es": "Con dos filas de plan y dos filas de pago que comparten el mismo identificador de afiliado, ¿cuántas filas unidas devuelve el modelo y por qué?"
+      },
+      "answer": {
+        "en": "It returns four rows. `pullbackJoin` checks every plan row against every payment row, so each of the two plans pairs with each of the two payments. The four pairs are kept because all satisfy the key predicate; the duplicate rows model bag behavior.",
+        "es": "Devuelve cuatro filas. `pullbackJoin` comprueba cada fila de plan contra cada fila de pago, así que cada uno de los dos planes se empareja con cada uno de los dos pagos. Los cuatro pares se conservan porque todos satisfacen el predicado de clave; las filas duplicadas modelan el comportamiento de bolsa."
+      }
+    },
+    {
+      "id": "M35.L2.P3",
+      "question": {
+        "en": "Explain why null keys do not match another null in the inner-join model, and name one way the TypeScript model is not a SQL engine.",
+        "es": "Explica por qué las claves nulas no coinciden con otra clave nula en el modelo de join interno y nombra una forma en que el modelo TypeScript no es un motor SQL."
+      },
+      "answer": {
+        "en": "The cited join rule says NULL never matches any value, not even NULL itself, so `sqlKeyMatches` requires both keys to be non-null before comparing them. The TypeScript code is only an in-memory row-pair filter: it does not parse SQL, choose join algorithms, run transactions, model outer joins or prove query equivalence for a database engine.",
+        "es": "La regla de join citada dice que NULL nunca coincide con ningún valor, ni siquiera con NULL, así que `sqlKeyMatches` exige que ambas claves sean no nulas antes de compararlas. El código TypeScript es solo un filtro en memoria de pares de filas: no analiza SQL, no elige algoritmos de join, no ejecuta transacciones, no modela joins externos ni demuestra equivalencia de consultas para un motor de base de datos."
+      }
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 5,
+  "id": "M43.L2",
+  "moduleId": "M43",
+  "title": {
+    "en": "Shipping a typed package",
+    "es": "Publicar un paquete tipado"
+  },
+  "concepts": [
+    "C-PACKAGING-PERFORMANCE"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension library choice that needs this engineering idea"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M43; prerequisites.lessons: M43.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define package manifest, main, types, exports, files, public entry and measurement sample"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain PackageManifest, pensionPackage, publicEntry, isIncludedInPackage, countMeasureSteps and measureSamples; example steps define PackageExport"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain the syntax; example.steps explain the imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2322 twice and TS2741 once; practice P2 asks why a file may not ship and P3 asks how to measure a performance claim"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states what the compiler checks and does not check, runtime limits and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M43.L2.P1 to M43.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc, 6 new tests and 12 module tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lessons 43.1 and 42.2; sections.3 closes M43 and the authored module sequence"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (6 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M43"
+    ],
+    "lessons": [
+      "M43.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-DECLARATION-PUBLISHING-M43",
+        "locator": "Including declarations in your npm package",
+        "supportedClaim": "A package with a main JavaScript file indicates the main declaration file in package.json with the types property, pointing to the bundled declaration file; typings is a synonym."
+      },
+      {
+        "sourceId": "SRC-NPM-PACKAGE-JSON-FILES-M43",
+        "locator": "files",
+        "supportedClaim": "The optional files field is an array of file patterns that describes entries included when the package is installed as a dependency; omitting it defaults to all files."
+      },
+      {
+        "sourceId": "SRC-NPM-PACKAGE-JSON-EXPORTS-M43",
+        "locator": "exports",
+        "supportedClaim": "The exports field is a modern alternative to main that allows multiple entry points, conditional resolution and encapsulation of the public interface."
+      },
+      {
+        "sourceId": "SRC-NPM-PACKAGE-JSON-TYPE-M43",
+        "locator": "type",
+        "supportedClaim": "The type field defines how Node.js interprets .js files in a package and is not used by npm."
+      },
+      {
+        "sourceId": "SRC-NPM-PACKAGE-JSON-MAIN-M43",
+        "locator": "main",
+        "supportedClaim": "The main field is the primary entry point to a program; if not set it defaults to index.js."
+      },
+      {
+        "sourceId": "SRC-NODE-PERF-HOOKS-M43",
+        "locator": "Performance measurement APIs",
+        "supportedClaim": "Node.js perf_hooks provides Web Performance APIs and additional APIs for Node.js-specific performance measurements."
+      }
+    ],
+    "adaptationDescription": "The types-field publishing rule is adapted from the TypeScript Publishing page. The files, exports, type and main field rules are adapted from the npm package.json documentation stored in the existing snapshot. The performance-measurement description is adapted from the Node.js perf_hooks documentation. PackageExport, PackageManifest, pensionPackage, publicEntry, isIncludedInPackage, countMeasureSteps, measureSamples and the twelve tests are fictional and written for this course. The package is not published and no speedup is claimed. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Build a typed package manifest with type, main, types, exports and files fields.",
+      "es": "Construir un manifiesto de paquete tipado con los campos type, main, types, exports y files."
+    },
+    {
+      "en": "Check public entry points and package file inclusion with pure functions and tests.",
+      "es": "Comprobar puntos de entrada públicos e inclusión de archivos del paquete con funciones puras y pruebas."
+    },
+    {
+      "en": "Measure elapsed work with Node perf_hooks and explain why one timing sample is not a speedup proof.",
+      "es": "Medir trabajo transcurrido con perf_hooks de Node y explicar por qué una muestra de tiempo no demuestra una aceleración."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "A package other projects can import",
+        "es": "Un paquete que otros proyectos pueden importar"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension team prepares `pension-lab-kit`, a small typed package that other projects can import. Consumers need compiled JavaScript and TypeScript declaration files. They also need clear public entry points, so internal tests and source files do not become accidental API. A package manifest describes these choices. Lesson 43.1 chose a local helper instead of an external dependency; this lesson packages the result and checks what will ship.",
+          "es": "Un equipo de pensiones ficticio prepara `pension-lab-kit`, un paquete tipado pequeño que otros proyectos pueden importar. Quien consume necesita JavaScript compilado y archivos de declaración de TypeScript. También necesita puntos de entrada públicos claros, para que las pruebas internas y los archivos fuente no se conviertan en API accidental. Un manifiesto de paquete describe estas elecciones. La lección 43.1 eligió un ayudante local en vez de una dependencia externa; esta lección empaqueta el resultado y comprueba qué se publica."
+        },
+        {
+          "en": "The lab uses an in-memory `PackageManifest` object rather than running npm. `type`, `main`, `types`, `exports` and `files` mirror key package.json fields. A declaration file ends in `.d.ts` and describes types without runtime code. The package name and version in the lab are fictional; no package is published. The boundary idea from lesson 42.2 still applies: the manifest is data, while the packaging tool and registry are external adapters.",
+          "es": "El laboratorio usa un objeto `PackageManifest` en memoria en vez de ejecutar npm. `type`, `main`, `types`, `exports` y `files` reflejan campos clave de package.json. Un archivo de declaración termina en `.d.ts` y describe tipos sin código en tiempo de ejecución. El nombre y la versión del paquete en el laboratorio son ficticios; no se publica ningún paquete. La idea de frontera de la lección 42.2 sigue aplicando: el manifiesto es dato, mientras que la herramienta de empaquetado y el registro son adaptadores externos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Manifest fields that define the package",
+        "es": "Campos del manifiesto que definen el paquete"
+      },
+      "paragraphs": [
+        {
+          "en": "The npm package.json page says `type` defines how Node.js interprets `.js` files in the package, `main` is the primary entry point, `files` lists patterns included in the tarball, and `exports` is a modern alternative to `main` that allows multiple entry points, conditional resolution and encapsulation. The TypeScript Publishing page says a package with a main JavaScript file sets `types` to its bundled declaration file. `pensionPackage` sets `type: 'module'`, `main: './dist/index.js'`, `types: './dist/index.d.ts'`, `files: ['dist', 'README.md']` and an `exports` condition for `.` with `types` and `import` paths.",
+          "es": "La página package.json de npm dice que `type` define cómo Node.js interpreta los archivos `.js` del paquete, `main` es el punto de entrada principal, `files` enumera patrones incluidos en el archivo comprimido y `exports` es una alternativa moderna a `main` que permite múltiples puntos de entrada, resolución condicional y encapsulación. La página Publishing de TypeScript dice que un paquete con un archivo JavaScript principal fija `types` en su archivo de declaración incluido. `pensionPackage` fija `type: 'module'`, `main: './dist/index.js'`, `types: './dist/index.d.ts'`, `files: ['dist', 'README.md']` y una condición `exports` para `.` con rutas `types` e `import`."
+        },
+        {
+          "en": "`publicEntry` returns the `.` export object. `isIncludedInPackage` checks whether a path equals a `files` entry or starts with `entry/`. These helper functions are course code, not npm internals. A valid manifest has a literal `type` and matching paths. An invalid manifest can use `commonjs`, omit `main`, or set `files` to a string; the compiler rejects each one. The compiler checks this in-memory shape, not the real package tarball; an actual release also needs a build, a package check and declaration consistency.",
+          "es": "`publicEntry` devuelve el objeto de exportación `.`. `isIncludedInPackage` comprueba si una ruta es igual a una entrada de `files` o empieza con `entry/`. Estas funciones auxiliares son código del curso, no internos de npm. Un manifiesto válido tiene un `type` literal y rutas coherentes. Un manifiesto inválido puede usar `commonjs`, omitir `main` o fijar `files` como texto; el compilador rechaza cada uno. El compilador comprueba esta forma en memoria, no el archivo comprimido real; una publicación real también necesita compilación, comprobación del paquete y coherencia de declaraciones."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Checking the package shape before publishing",
+        "es": "Comprobar la forma del paquete antes de publicar"
+      },
+      "paragraphs": [
+        {
+          "en": "The tests check six facts: `pensionPackage` points `main` and `types` into `dist`; `publicEntry` exposes `types` and `import`; `files` includes `dist` and `README.md`; `isIncludedInPackage` accepts `dist/index.js` and `README.md` but rejects `test/classes.test.js`; `countMeasureSteps` returns deterministic counts; and `measureSamples` maps inputs. The last test imports `performance` from `node:perf_hooks`, measures `measureSamples((value) => value * 2, [1, 2, 3])`, checks the output `[2, 4, 6]` and checks that elapsed time is a nonnegative number.",
+          "es": "Las pruebas comprueban seis hechos: `pensionPackage` apunta `main` y `types` dentro de `dist`; `publicEntry` expone `types` e `import`; `files` incluye `dist` y `README.md`; `isIncludedInPackage` acepta `dist/index.js` y `README.md` pero rechaza `test/classes.test.js`; `countMeasureSteps` devuelve conteos deterministas; y `measureSamples` transforma entradas. La última prueba importa `performance` de `node:perf_hooks`, mide `measureSamples((value) => value * 2, [1, 2, 3])`, comprueba la salida `[2, 4, 6]` y comprueba que el tiempo transcurrido es un número no negativo."
+        },
+        {
+          "en": "That timing test only proves that the API returns a number in this run. It does not compare two implementations or prove a speedup; elapsed time changes with the machine, Node version, load and input. `countMeasureSteps` is a deterministic operation count for the same reason as lesson 43.1: it models work without claiming wall-clock speed. For a real release, check that `files` includes every runtime file, `exports` does not expose tests, `types` matches the emitted `.d.ts`, and an offline consumer can install or load the package without hidden network fetches.",
+          "es": "Esa prueba de tiempo solo demuestra que la API devuelve un número en esta ejecución. No compara dos implementaciones ni demuestra una aceleración; el tiempo transcurrido cambia con la máquina, la versión de Node, la carga y la entrada. `countMeasureSteps` es un conteo determinista de operaciones por la misma razón que en la lección 43.1: modela trabajo sin afirmar velocidad de reloj. Para una publicación real, comprueba que `files` incluye cada archivo de ejecución, que `exports` no expone pruebas, que `types` coincide con el `.d.ts` emitido y que un consumidor sin conexión puede instalar o cargar el paquete sin descargas de red ocultas."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks valid manifest, export, inclusion and sample values. It expects TS2322 when `type` is `commonjs`, TS2741 when `main` is missing and TS2322 when `files` is a string. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if a line stops being an error.",
+          "es": "El bloque de solo compilación comprueba valores válidos de manifiesto, exportación, inclusión y muestra. Espera TS2322 cuando `type` es `commonjs`, TS2741 cuando falta `main` y TS2322 cuando `files` es un texto. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si una línea deja de ser un error."
+        },
+        {
+          "en": "The compiler checks types, not the actual package.json, declaration drift, npm publishing or elapsed time. A `.d.ts` file can drift from the JavaScript it describes. The tests check samples, not every consumer. The browser page has no TypeScript compiler (OI-035), so commands run on Node with TypeScript 7.0.2. This closes the M43 module and the authored module sequence: the course started with shell paths and now packages a typed pure core behind explicit boundaries.",
+          "es": "El compilador comprueba tipos, no el package.json real, la deriva de declaraciones, la publicación en npm ni el tiempo transcurrido. Un archivo `.d.ts` puede separarse del JavaScript que describe. Las pruebas comprueban muestras, no cada consumidor. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. Esto cierra el módulo M43 y la secuencia de módulos escritos: el curso comenzó con rutas de terminal y ahora empaqueta un núcleo puro tipado detrás de fronteras explícitas."
+        },
+        {
+          "en": "The package name, version, paths and sample values are fictional and synthetic. They are not a real npm package, and the lab does not publish anything. The compiler and tests do not check registry availability, package signatures, licence compliance or production performance.",
+          "es": "El nombre del paquete, la versión, las rutas y los valores de muestra son ficticios y sintéticos. No son un paquete real de npm, y el laboratorio no publica nada. El compilador y las pruebas no comprueban disponibilidad del registro, firmas del paquete, cumplimiento de licencias ni rendimiento en producción."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 43.1. Add src/packaging.ts, add an import and compile-only checks to src/type-checks.ts, and add test/packaging.test.js. Check the types, compile, then run six earlier tests and six new tests. The package is fictional and is not published.",
+      "es": "Abre pension-lab de la lección 43.1. Agrega src/packaging.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/packaging.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. El paquete es ficticio y no se publica."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 43.1.",
+          "es": "Entra en el proyecto de la lección 43.1."
+        }
+      },
+      {
+        "text": "export interface PackageExport {\n  readonly types: string;\n  readonly import: string;\n}\n\nexport interface PackageManifest {\n  readonly name: string;\n  readonly version: string;\n  readonly type: 'module';\n  readonly main: string;\n  readonly types: string;\n  readonly files: readonly string[];\n  readonly exports: { readonly '.': PackageExport };\n}\n\nexport const pensionPackage: PackageManifest = {\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/packaging.ts. It defines the package export and manifest types and the start of the fictional package record.",
+          "es": "Guarda esto como el inicio de src/packaging.ts. Define los tipos de exportación y manifiesto del paquete y el inicio del registro ficticio del paquete."
+        }
+      },
+      {
+        "text": "  name: 'pension-lab-kit',\n  version: '0.1.0',\n  type: 'module',\n  main: './dist/index.js',\n  types: './dist/index.d.ts',\n  files: ['dist', 'README.md'],\n  exports: { '.': { types: './dist/index.d.ts', import: './dist/index.js' } },\n};\n\nexport const isIncludedInPackage = (manifest: PackageManifest, file: string): boolean =>\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/packaging.ts.",
+          "es": "Agrega la siguiente parte de src/packaging.ts."
+        }
+      },
+      {
+        "text": "  manifest.files.some((entry) => file === entry || file.startsWith(`${entry}/`));\n\nexport const publicEntry = (manifest: PackageManifest): PackageExport => manifest.exports['.'];\n\nexport const countMeasureSteps = (count: number): number => {\n  let steps = 0;\n  for (let index = 0; index < count; index += 1) steps += 1;\n  return steps;\n};\n\nexport const measureSamples = (\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/packaging.ts.",
+          "es": "Agrega la siguiente parte de src/packaging.ts."
+        }
+      },
+      {
+        "text": "  fn: (value: number) => number,\n  samples: readonly number[],\n): readonly number[] => samples.map(fn);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next part of src/packaging.ts.",
+          "es": "Agrega la siguiente parte de src/packaging.ts."
+        }
+      },
+      {
+        "text": "import {\n  countMeasureSteps,\n  isIncludedInPackage,\n  measureSamples,\n  pensionPackage,\n  publicEntry,\n  type PackageExport,\n  type PackageManifest,\n} from './packaging.js';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst packagingManifest: PackageManifest = pensionPackage;\nconst packagingEntry: PackageExport = publicEntry(packagingManifest);\nconst packagingIncluded = isIncludedInPackage(packagingManifest, 'dist/index.js');\nconst packagingExcluded = isIncludedInPackage(packagingManifest, 'test/classes.test.js');\nconst packagingSteps = countMeasureSteps(4);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append these compile-only checks to src/type-checks.ts.",
+          "es": "Agrega estas comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const packagingSamples = measureSamples((value) => value + 1, [1, 2, 3]);\n\n// @ts-expect-error type must be module.\nconst packagingBadType: PackageManifest = { ...pensionPackage, type: 'commonjs' };\n\n// @ts-expect-error main is required.\nconst packagingMissingMain: PackageManifest = {\n  name: 'pension-lab-kit',\n  version: '0.1.0',\n  type: 'module',\n  types: './dist/index.d.ts',\n  files: ['dist'],\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks to src/type-checks.ts.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "  exports: pensionPackage.exports,\n};\n\n// @ts-expect-error files must be a string array.\nconst packagingBadFiles: PackageManifest = { ...pensionPackage, files: 'dist' };\n\nexport const packagingChecks = [\n  packagingManifest,\n  packagingEntry,\n  packagingIncluded,\n  packagingExcluded,\n  packagingSteps,\n  packagingSamples,\n  packagingBadType,\n  packagingMissingMain,\n  packagingBadFiles,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next compile-only checks to src/type-checks.ts.",
+          "es": "Agrega las siguientes comprobaciones de solo compilación a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { performance } from 'node:perf_hooks';\nimport {\n  countMeasureSteps,\n  isIncludedInPackage,\n  measureSamples,\n  pensionPackage,\n  publicEntry,\n} from '../dist/packaging.js';\n\ntest('pensionPackage points main and types into dist', () => {\n  assert.equal(pensionPackage.type, 'module');\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/packaging.test.js. The tests import the emitted file and node:perf_hooks.",
+          "es": "Guarda esto como el inicio de test/packaging.test.js. Las pruebas importan el archivo emitido y node:perf_hooks."
+        }
+      },
+      {
+        "text": "  assert.equal(pensionPackage.main, './dist/index.js');\n  assert.equal(pensionPackage.types, './dist/index.d.ts');\n});\n\ntest('publicEntry exposes types and import conditions', () => {\n  assert.deepEqual(publicEntry(pensionPackage), {\n    types: './dist/index.d.ts',\n    import: './dist/index.js',\n  });\n});\n\ntest('files lists dist and README', () => {\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/packaging.test.js.",
+          "es": "Agrega las siguientes pruebas a test/packaging.test.js."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(pensionPackage.files, ['dist', 'README.md']);\n});\n\ntest('isIncludedInPackage accepts dist files and rejects test files', () => {\n  assert.equal(isIncludedInPackage(pensionPackage, 'dist/index.js'), true);\n  assert.equal(isIncludedInPackage(pensionPackage, 'README.md'), true);\n  assert.equal(isIncludedInPackage(pensionPackage, 'test/classes.test.js'), false);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/packaging.test.js.",
+          "es": "Agrega las siguientes pruebas a test/packaging.test.js."
+        }
+      },
+      {
+        "text": "test('countMeasureSteps counts operations deterministically', () => {\n  assert.equal(countMeasureSteps(0), 0);\n  assert.equal(countMeasureSteps(5), 5);\n});\n\ntest('measureSamples maps inputs and perf_hooks returns a number', () => {\n  const start = performance.now();\n  const values = measureSamples((value) => value * 2, [1, 2, 3]);\n  const elapsed = performance.now() - start;\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/packaging.test.js.",
+          "es": "Agrega las siguientes pruebas a test/packaging.test.js."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(values, [2, 4, 6]);\n  assert.equal(typeof elapsed, 'number');\n  assert.ok(elapsed >= 0);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the next tests to test/packaging.test.js.",
+          "es": "Agrega las siguientes pruebas a test/packaging.test.js."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks both lessons and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba ambas lecciones y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/packaging.js and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/packaging.js y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/libraries.test.js test/packaging.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: six earlier and six new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: seis anteriores y seis nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The code steps at the start make src/packaging.ts. The import step and the check steps extend src/type-checks.ts. The import step and the test steps make test/packaging.test.js.",
+        "es": "Los pasos de código del inicio forman src/packaging.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. El paso de importación y los pasos de prueba forman test/packaging.test.js."
+      },
+      {
+        "en": "The // @ts-expect-error directives mark expected compile failures: TS2322 for the commonjs type, TS2741 for the missing main field and TS2322 for the string files field. tsc fails if one of these errors disappears.",
+        "es": "Las directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 para el tipo commonjs, TS2741 para el campo main ausente y TS2322 para el campo files de texto. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/packaging.js and performance from node:perf_hooks. Run npx tsc after each source change, or the test checks an old build. The timing test checks a number, not a speedup.",
+        "es": "La prueba importa dist/packaging.js y performance de node:perf_hooks. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. La prueba de tiempo comprueba un número, no una aceleración."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The package name, version and paths are fictional. No npm publish runs. The timing sample is not a benchmark, and the compiler does not verify the real package tarball or declaration drift.",
+        "es": "El nombre del paquete, la versión y las rutas son ficticios. No se ejecuta npm publish. La muestra de tiempo no es un banco de pruebas, y el compilador no verifica el archivo comprimido real ni la deriva de declaraciones."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M43.L2.P1",
+      "question": {
+        "en": "Which package.json fields tell Node and TypeScript where the built code and its declarations live?",
+        "es": "¿Qué campos de package.json dicen a Node y TypeScript dónde vive el código compilado y sus declaraciones?"
+      },
+      "answer": {
+        "en": "`main` names the primary JavaScript entry point, `types` points to the bundled declaration file, and `exports` defines modern conditional entry points and encapsulates the public interface. `type` tells Node.js how to interpret `.js` files, and `files` lists what enters the tarball. In the lab, `main` is `./dist/index.js` and `types` is `./dist/index.d.ts`.",
+        "es": "`main` nombra el punto de entrada principal de JavaScript, `types` apunta al archivo de declaración incluido y `exports` define puntos de entrada condicionales modernos y encapsula la interfaz pública. `type` dice a Node.js cómo interpretar los archivos `.js`, y `files` enumera lo que entra en el archivo comprimido. En el laboratorio, `main` es `./dist/index.js` y `types` es `./dist/index.d.ts`."
+      }
+    },
+    {
+      "id": "M43.L2.P2",
+      "question": {
+        "en": "Give one reason a file in the project might not ship in the npm package.",
+        "es": "Da una razón por la que un archivo del proyecto podría no incluirse en el paquete de npm."
+      },
+      "answer": {
+        "en": "The `files` field lists the patterns included in the tarball. A file outside those patterns, such as `test/classes.test.js` when only `dist` and `README.md` are listed, is not selected by `isIncludedInPackage`. The `exports` field also hides paths outside the declared public entry points.",
+        "es": "El campo `files` enumera los patrones incluidos en el archivo comprimido. Un archivo fuera de esos patrones, como `test/classes.test.js` cuando solo se listan `dist` y `README.md`, no es seleccionado por `isIncludedInPackage`. El campo `exports` también oculta rutas fuera de los puntos de entrada públicos declarados."
+      }
+    },
+    {
+      "id": "M43.L2.P3",
+      "question": {
+        "en": "How do you check that a typed package exposes the right interface and that a performance claim is measured rather than guessed?",
+        "es": "¿Cómo compruebas que un paquete tipado expone la interfaz correcta y que una afirmación de rendimiento se mide en vez de suponerse?"
+      },
+      "answer": {
+        "en": "Check `main`, `types`, `exports` and `files` against tests, compile declaration files with the package, and verify included and excluded paths. For performance, use Node `perf_hooks` or another stated measurement on representative inputs, record the environment and repeat enough samples; one `performance.now()` reading only proves the API returned a number, not a speedup.",
+        "es": "Comprueba `main`, `types`, `exports` y `files` con pruebas, compila los archivos de declaración con el paquete y verifica rutas incluidas y excluidas. Para rendimiento, usa `perf_hooks` de Node u otra medición declarada con entradas representativas, registra el entorno y repite suficientes muestras; una lectura de `performance.now()` solo demuestra que la API devolvió un número, no una aceleración."
+      }
+    }
+  ]
+}

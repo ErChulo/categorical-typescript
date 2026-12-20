@@ -134,8 +134,9 @@ The contract is the AMD-007 §7 checklist. Every element is one of two states:
 | IC16 | Authoritative source references |
 
 A `pending` or `blocked` lesson may plan an element. A `verified` lesson may not: the schema rejects
-a planned element at `instructionalContract.ICxx`. The draft lessons mark most elements
-`planned`; lessons 8.1, 9.1, 9.2, 10.1, 10.2, 11.1, 11.2, 12.1, 12.2, 13.1 and 13.2 present all but one.
+a planned element at `instructionalContract.ICxx`. Lessons M05 to M07, M08.L2 and M17 to M43 present
+every element except IC06, which stays planned. Earlier draft lessons, including M08.L1, mark
+other planned elements where their content does not yet exist.
 
 ## Concepts (version 5)
 
@@ -174,9 +175,7 @@ A `pending` item is not published evidence. Draft and blocked items cannot count
 gate (AMD-002 §5). The grading rules exist, but no graded assessment is published yet, so no item
 can pass a module.
 
-Lessons 1.1 and 1.2 are `EX-002` drafts with GNU manual references. Lessons 2.1 to 3.3 are
-`EX-002` drafts with Node.js, npm and TypeScript references. Lessons 4.1 and 4.2 are `EX-002`
-drafts with TypeScript, Node.js and Git references. Lesson 8.1 is an `EX-003` and `EX-004` draft with one reference. Lessons 9.1 and 9.2 are `EX-003` and `EX-004` drafts with six references in total. Lessons 10.1 and 10.2 are `EX-003` and `EX-004` drafts with five references in total. Lessons 11.1 and 11.2 are `EX-003` and `EX-004` drafts with five references in total. Lesson 12.1 is an `EX-003` and `EX-004` draft with four references. Lesson 12.2 is an `EX-003` and `EX-004` draft with four references. Lesson 13.1 is an `EX-003` and `EX-004` draft with two references. Lesson 13.2 is an `EX-003` and `EX-004` draft with two references. Lesson 14.1 is an `EX-003` and `EX-004` draft with three references. Every lesson is `pending`.
+Lessons 1.1 to 4.2 are nine `EX-002` drafts with GNU, Node.js, npm, TypeScript and Git references. Lesson 8.1, lesson 8.2, the rest of M09 to M16 and all lessons in M05 to M07 and M17 to M43 are 78 `EX-003` and `EX-004` drafts. Every lesson cites at least one source record, and every lesson is `pending` with `reviewStatus: "draft"`. `docs/CURRENT-STATE.md` gives the record and reference counts.
 
 ## Cross-checks
 

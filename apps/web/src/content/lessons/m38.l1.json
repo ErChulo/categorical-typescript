@@ -1,0 +1,535 @@
+{
+  "schemaVersion": 5,
+  "id": "M38.L1",
+  "moduleId": "M38",
+  "title": {
+    "en": "Option, Result and Either",
+    "es": "Option, Result y Either"
+  },
+  "concepts": [
+    "C-OPTION-RESULT"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional pension lookups that must keep absence, zero and failure apart"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M37; prerequisites.lessons: M37.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define Option, Result, Either and their tags; sections.2 shows the constructors"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain the type parameters, tags, combinators and helper functions"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain the syntax; example.steps explain the imports, generics and narrowing"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected TS2339 once and TS2322 twice; practice M38.L1.P2 asks for an invalid value"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that types do not enforce runtime shape, assertions bypass checks, tests use samples and business rules remain unchecked"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M38.L1.P1 to M38.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 6 passing tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lesson 11.2 and M37; sections.3 adds M38.L2 and M39"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (3 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M37"
+    ],
+    "lessons": [
+      "M37.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "union-types",
+      "literal-types",
+      "discriminated-unions"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-OPTION-TYPE-M38",
+        "locator": "Option type",
+        "supportedClaim": "An option type represents an optional value: it is either empty (None or Nothing) or it holds a value of type A (Some or Just)."
+      },
+      {
+        "sourceId": "SRC-WIKI-RESULT-TYPE-M38",
+        "locator": "Result type",
+        "supportedClaim": "A result type holds a returned value or an error code; when a fallible function returns a result, the caller must consider success and failure paths."
+      },
+      {
+        "sourceId": "SRC-WIKI-TAGGED-UNION-M38",
+        "locator": "Description",
+        "supportedClaim": "A tagged union holds a value that can be one of several fixed types, and a tag field states which alternative is active."
+      }
+    ],
+    "adaptationDescription": "The option and result definitions are adapted from the Wikipedia Option type and Result type articles. The tagged-union description is adapted from the Tagged union article. The pension account names, values, helper functions, combinators, compile checks and six tests are fictional and written for this course. The commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Build Option, Result and Either values with generics, and keep absence, failure and zero distinct.",
+      "es": "Construir valores Option, Result y Either con genéricos y mantener separadas la ausencia, el fallo y el cero."
+    },
+    {
+      "en": "Use map and flatMap to transform present values and chain fallible steps without nesting.",
+      "es": "Usar map y flatMap para transformar valores presentes y encadenar pasos falibles sin anidar."
+    },
+    {
+      "en": "State what the types guarantee at compile time and what still needs runtime parsing.",
+      "es": "Enunciar qué garantizan los tipos en tiempo de compilación y qué sigue necesitando análisis en tiempo de ejecución."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Absence, failure and zero",
+        "es": "Ausencia, fallo y cero"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension service looks up a member and reads annual units. Three outcomes must stay separate: the member is absent, the value is invalid, or the value is a valid zero. A sentinel such as `-1` or a nullable number conflates those cases. This lesson continues the tagged alternatives from lesson 11.2 and the requirement-to-test work of module 37.",
+          "es": "Un servicio ficticio de pensiones busca a un afiliado y lee unidades anuales. Tres resultados deben seguir separados: el afiliado no existe, el valor no es válido o el valor es un cero válido. Un centinela como `-1` o un número anulable mezcla esos casos. Esta lección continúa las alternativas etiquetadas de la lección 11.2 y el trabajo de requisitos a pruebas del módulo 37."
+        },
+        {
+          "en": "`Option<A>` has two cases: `{ kind: 'none' }` for absence and `{ kind: 'some'; value: A }` for a present value. `Result<A, E>` also has two cases: `{ kind: 'ok'; value: A }` for success and `{ kind: 'err'; error: E }` for a failure with a reason. `Either<L, R>` is the same two-case shape with a left value and a right value. The letters `A`, `E`, `L` and `R` are type parameters from module 17.",
+          "es": "`Option<A>` tiene dos casos: `{ kind: 'none' }` para la ausencia y `{ kind: 'some'; value: A }` para un valor presente. `Result<A, E>` también tiene dos casos: `{ kind: 'ok'; value: A }` para el éxito y `{ kind: 'err'; error: E }` para un fallo con una razón. `Either<L, R>` es la misma forma de dos casos con un valor izquierdo y un valor derecho. Las letras `A`, `E`, `L` y `R` son parámetros de tipo del módulo 17."
+        },
+        {
+          "en": "These are tagged unions: the `kind` field states which case is active, and TypeScript narrows the value when you test that field. They are course types, not built-in types. `undefined` can itself be a valid value, so wrapping absence in its own tag keeps a missing member different from a member whose stored value is `undefined`.",
+          "es": "Son uniones etiquetadas: el campo `kind` indica qué caso está activo y TypeScript estrecha el valor cuando compruebas ese campo. Son tipos del curso, no tipos incorporados. `undefined` puede ser un valor válido, así que envolver la ausencia en su propia etiqueta mantiene a un afiliado ausente distinto de uno cuyo valor almacenado es `undefined`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Map and chain without unwrapping",
+        "es": "Mapear y encadenar sin desenvolver"
+      },
+      "paragraphs": [
+        {
+          "en": "`optionMap` applies a function to the value inside `some` and returns the original `none` case unchanged. `optionFlatMap` applies a function that already returns an `Option`, so the result is not nested as `Option<Option<B>>`. `resultMap` and `resultFlatMap` do the same for `Result`, but keep the error type `E` on the error branch.",
+          "es": "`optionMap` aplica una función al valor dentro de `some` y devuelve el caso `none` original sin cambios. `optionFlatMap` aplica una función que ya devuelve un `Option`, así que el resultado no queda anidado como `Option<Option<B>>`. `resultMap` y `resultFlatMap` hacen lo mismo para `Result`, pero conservan el tipo de error `E` en la rama de error."
+        },
+        {
+          "en": "The conversion functions connect the two shapes. `eitherToResult` turns `left` into `err` and `right` into `ok`. `resultToEither` turns `ok` into `right` and `err` into `left`. The fictional helpers use these types: `findAccount` returns `Option<PensionAccount>` and `parseAnnualUnits` returns `Result<number, string>`.",
+          "es": "Las funciones de conversión conectan las dos formas. `eitherToResult` convierte `left` en `err` y `right` en `ok`. `resultToEither` convierte `ok` en `right` y `err` en `left`. Los ayudantes ficticios usan estos tipos: `findAccount` devuelve `Option<PensionAccount>` y `parseAnnualUnits` devuelve `Result<number, string>`."
+        },
+        {
+          "en": "A valid zero is present, not absent. `optionSome(0)` is `some` with value `0`, and `parseAnnualUnits('0')` returns `ok(0)`. Reading `.value` on an `Option` without narrowing is a compile error because the `none` case has no `value` property. Narrow with `option.kind === 'some'` or use `optionMap` and friends first.",
+          "es": "Un cero válido está presente, no ausente. `optionSome(0)` es `some` con valor `0`, y `parseAnnualUnits('0')` devuelve `ok(0)`. Leer `.value` en un `Option` sin estrechar es un error de compilación porque el caso `none` no tiene la propiedad `value`. Estrecha con `option.kind === 'some'` o usa antes `optionMap` y sus compañeros."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Building the pension code",
+        "es": "Construir el código de pensiones"
+      },
+      "paragraphs": [
+        {
+          "en": "The example defines each union with literal `kind` tags and `readonly` fields. A constructor returns a fresh object with one tag, for example `resultOk<number, string>(120)`. The mapping functions take a callback as a parameter. In `optionMap`, the callback receives `A` only inside the `some` branch, so the compiler proves the value exists. In `resultFlatMap`, the callback returns a new `Result<B, E>` and can choose either branch.",
+          "es": "El ejemplo define cada unión con etiquetas literales `kind` y campos `readonly`. Un constructor devuelve un objeto nuevo con una etiqueta, por ejemplo `resultOk<number, string>(120)`. Las funciones de mapeo reciben una función de retorno como parámetro. En `optionMap`, la función recibe `A` solo dentro de la rama `some`, así que el compilador demuestra que el valor existe. En `resultFlatMap`, la función devuelve un nuevo `Result<B, E>` y puede elegir cualquiera de las dos ramas."
+        },
+        {
+          "en": "`findAccount` searches the fictional list for `memberId` and returns `none` when no record matches. `parseAnnualUnits` checks for an empty string, a non-finite number or a negative number, then returns `err` with the text `'invalid annual units'`. The string `'0'` returns `ok(0)`. The account `P-0002` in the tests stores zero units, which is a valid value and not absence.",
+          "es": "`findAccount` busca en la lista ficticia por `memberId` y devuelve `none` cuando ningún registro coincide. `parseAnnualUnits` comprueba si la cadena está vacía, si el número no es finito o si es negativo; entonces devuelve `err` con el texto `'invalid annual units'`. La cadena `'0'` devuelve `ok(0)`. La cuenta `P-0002` de las pruebas guarda cero unidades, que es un valor válido y no ausencia."
+        },
+        {
+          "en": "The compile checks also show invalid programs. Reading `optionNone<number>().value` gives TS2339. A literal with `kind: 'some'` and a string `value` assigned to `Option<number>` gives TS2322. A `resultFlatMap` callback that returns a plain number instead of a `Result` gives TS2322 because a number is not a `Result`. The directives make `tsc` fail if one of those errors disappears.",
+          "es": "Las comprobaciones de compilación también muestran programas inválidos. Leer `optionNone<number>().value` da TS2339. Un literal con `kind: 'some'` y un `value` de texto asignado a `Option<number>` da TS2322. Una función de `resultFlatMap` que devuelve un número simple en vez de un `Result` da TS2322 porque un número no es un `Result`. Las directivas hacen que `tsc` falle si uno de esos errores desaparece."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler checks",
+        "es": "Lo que comprueba el compilador"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks the declared tags, field types and callback types. It does not check that a JSON value really has the declared shape at run time; a type assertion `as` can bypass the check. The tests call the emitted JavaScript with samples and compare structures. They do not prove that every possible input is handled.",
+          "es": "El compilador comprueba las etiquetas declaradas, los tipos de campo y los tipos de las funciones. No comprueba que un valor JSON tenga realmente la forma declarada en tiempo de ejecución; una aserción de tipo `as` puede saltar la comprobación. Las pruebas llaman al JavaScript emitido con muestras y comparan estructuras. No demuestran que toda entrada posible esté tratada."
+        },
+        {
+          "en": "Option and Result are ordinary objects. They add a small allocation and do not enforce business rules such as a maximum annual units value. They also do not replace a runtime parser at a boundary. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2. Lesson 38.2 adds an error taxonomy and `unknown`; module 39 adds Promises and cancellation.",
+          "es": "Option y Result son objetos normales. Añaden una pequeña asignación de memoria y no imponen reglas de negocio como un máximo de unidades anuales. Tampoco sustituyen a un analizador en tiempo de ejecución en una frontera. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2. La lección 38.2 añade una taxonomía de errores y `unknown`; el módulo 39 añade promesas y cancelación."
+        },
+        {
+          "en": "The member ids, units and rules are synthetic and fictional. The formatting and validation choices are course examples, not pension law. The types check declared code paths; they do not prove that a member exists in a real system or that a payment is correct.",
+          "es": "Los identificadores de afiliado, las unidades y las reglas son sintéticos y ficticios. Las decisiones de formato y validación son ejemplos del curso, no derecho de pensiones. Los tipos comprueban las rutas declaradas del código; no demuestran que un afiliado exista en un sistema real ni que un pago sea correcto."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/option-result.ts, add an import and compile-only checks to src/type-checks.ts, and add test/option-result.test.js. Check the types, compile, then run six tests. The accounts and values are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/option-result.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/option-result.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Las cuentas y los valores son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 16.2.",
+          "es": "Entra en el proyecto de la lección 16.2."
+        }
+      },
+      {
+        "text": "export type Option<A> =\n  | { readonly kind: 'none' }\n  | { readonly kind: 'some'; readonly value: A };\n\nexport const optionSome = <A>(value: A): Option<A> => ({ kind: 'some', value });\nexport const optionNone = <A>(): Option<A> => ({ kind: 'none' });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/option-result.ts. Option has a none case and a some case that holds a value of type A.",
+          "es": "Guarda esto como el inicio de src/option-result.ts. Option tiene un caso none y un caso some que contiene un valor de tipo A."
+        }
+      },
+      {
+        "text": "\nexport type Result<A, E> =\n  | { readonly kind: 'ok'; readonly value: A }\n  | { readonly kind: 'err'; readonly error: E };\n\nexport const resultOk = <A, E>(value: A): Result<A, E> => ({ kind: 'ok', value });\nexport const resultErr = <A, E>(error: E): Result<A, E> => ({ kind: 'err', error });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append Result and its two constructors. The error branch carries a value of type E.",
+          "es": "Agrega Result y sus dos constructores. La rama de error lleva un valor de tipo E."
+        }
+      },
+      {
+        "text": "\nexport type Either<L, R> =\n  | { readonly kind: 'left'; readonly value: L }\n  | { readonly kind: 'right'; readonly value: R };\n\nexport const eitherLeft = <L, R>(value: L): Either<L, R> => ({ kind: 'left', value });\nexport const eitherRight = <L, R>(value: R): Either<L, R> => ({ kind: 'right', value });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append Either and its constructors. Left usually carries an error and right a value in this lesson.",
+          "es": "Agrega Either y sus constructores. En esta lección, left suele llevar un error y right un valor."
+        }
+      },
+      {
+        "text": "\nexport const eitherToResult = <L, R>(either: Either<L, R>): Result<R, L> =>\n  either.kind === 'left' ? resultErr(either.value) : resultOk(either.value);\n\nexport const resultToEither = <A, E>(result: Result<A, E>): Either<E, A> =>\n  result.kind === 'ok' ? eitherRight(result.value) : eitherLeft(result.error);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the two conversion functions. Each one narrows the tag and preserves the stored value.",
+          "es": "Agrega las dos funciones de conversión. Cada una estrecha la etiqueta y conserva el valor guardado."
+        }
+      },
+      {
+        "text": "\nexport const optionMap = <A, B>(option: Option<A>, f: (value: A) => B): Option<B> =>\n  option.kind === 'none' ? option : optionSome(f(option.value));\n\nexport const optionFlatMap = <A, B>(\n  option: Option<A>,\n  f: (value: A) => Option<B>,\n): Option<B> => (option.kind === 'none' ? option : f(option.value));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append optionMap and optionFlatMap. The first maps a present value; the second chains an optional step.",
+          "es": "Agrega optionMap y optionFlatMap. El primero mapea un valor presente; el segundo encadena un paso opcional."
+        }
+      },
+      {
+        "text": "\nexport const resultMap = <A, B, E>(result: Result<A, E>, f: (value: A) => B): Result<B, E> =>\n  result.kind === 'ok' ? resultOk(f(result.value)) : result;\n\nexport const resultFlatMap = <A, B, E>(\n  result: Result<A, E>,\n  f: (value: A) => Result<B, E>,\n): Result<B, E> => (result.kind === 'ok' ? f(result.value) : result);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append resultMap and resultFlatMap. Both leave an error branch unchanged and keep its type E.",
+          "es": "Agrega resultMap y resultFlatMap. Ambos dejan sin cambios la rama de error y conservan su tipo E."
+        }
+      },
+      {
+        "text": "\nexport interface PensionAccount {\n  readonly memberId: string;\n  readonly annualUnits: number;\n}\n\nexport const findAccount = (\n  accounts: readonly PensionAccount[],\n  memberId: string,\n): Option<PensionAccount> => {\n  const found = accounts.find((account) => account.memberId === memberId);\n  return found === undefined ? optionNone() : optionSome(found);\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the fictional PensionAccount record and findAccount. A missing record returns none; a found record returns some.",
+          "es": "Agrega el registro ficticio PensionAccount y findAccount. Un registro ausente devuelve none; uno encontrado devuelve some."
+        }
+      },
+      {
+        "text": "\nexport const parseAnnualUnits = (raw: string): Result<number, string> => {\n  const value = Number(raw);\n  if (raw.trim() === '' || !Number.isFinite(value) || value < 0) {\n    return resultErr('invalid annual units');\n  }\n  return resultOk(value);\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append parseAnnualUnits. Empty, non-finite and negative inputs return err; zero and positive values return ok.",
+          "es": "Agrega parseAnnualUnits. Las entradas vacías, no finitas y negativas devuelven err; cero y los valores positivos devuelven ok."
+        }
+      },
+      {
+        "text": "import {\n  eitherLeft,\n  eitherRight,\n  eitherToResult,\n  findAccount,\n  optionMap,\n  optionFlatMap,\n  optionNone,\n  optionSome,\n  parseAnnualUnits,\n  resultFlatMap,\n  resultMap,\n  resultOk,\n  resultToEither,\n  type Option,\n  type Result,\n} from './option-result.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "\nconst optionResultAccount: Option<{ readonly memberId: string; readonly annualUnits: number }> =\n  optionSome({ memberId: 'P-0001', annualUnits: 120 });\nconst optionResultLabel = optionMap(optionResultAccount, (account) => account.memberId);\nconst optionResultLookup = findAccount([{ memberId: 'P-0002', annualUnits: 0 }], 'P-0002');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append valid Option values and calls. The lookup also proves that zero units are a present value.",
+          "es": "Agrega valores y llamadas válidos de Option. La búsqueda también demuestra que cero unidades son un valor presente."
+        }
+      },
+      {
+        "text": "\nconst optionResultUnits = optionFlatMap(optionResultLookup, (account) => optionSome(account.annualUnits));\nconst optionResultParsed: Result<number, string> = parseAnnualUnits('120');\nconst optionResultMapped = resultMap(optionResultParsed, (units) => units * 2);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the flatMap use, a parsed value and a mapped value. All three calls compile.",
+          "es": "Agrega el uso de flatMap, un valor analizado y un valor mapeado. Las tres llamadas compilan."
+        }
+      },
+      {
+        "text": "\nconst optionResultChained = resultFlatMap(parseAnnualUnits('0'), (units) => resultOk(units + 1));\nconst optionResultEither = resultToEither(resultOk(7));\nconst optionResultBack = eitherToResult(eitherLeft('missing'));\nconst optionResultRight = eitherRight(42);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a chained zero parse and both Either conversion directions.",
+          "es": "Agrega un análisis encadenado de cero y ambas direcciones de conversión de Either."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error value is not present on the none case.\nconst optionResultMissingValue = optionNone<number>().value;\n\n// @ts-expect-error an Option<number> cannot hold a string value.\nconst optionResultWrongValue: Option<number> = { kind: 'some', value: '120' };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: TS2339 for reading value on none and TS2322 for a wrong value type.",
+          "es": "Agrega dos errores esperados: TS2339 al leer value en none y TS2322 por un tipo de valor incorrecto."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error flatMap needs a Result from the callback.\nconst optionResultWrongChain = resultFlatMap(parseAnnualUnits('120'), (units) => units);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the third expected error: TS2322 when the callback returns a number instead of a Result.",
+          "es": "Agrega el tercer error esperado: TS2322 cuando la función devuelve un número en vez de un Result."
+        }
+      },
+      {
+        "text": "\nexport const optionResultChecks = [\n  optionResultAccount,\n  optionResultLabel,\n  optionResultLookup,\n  optionResultUnits,\n  optionResultParsed,\n  optionResultMapped,\n  optionResultChained,\n  optionResultEither,\n  optionResultBack,\n  optionResultRight,\n  optionResultMissingValue,\n  optionResultWrongValue,\n  optionResultWrongChain,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the export. The export uses every check value.",
+          "es": "Agrega la exportación. La exportación usa cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  eitherLeft,\n  eitherRight,\n  eitherToResult,\n  findAccount,\n  optionFlatMap,\n  optionMap,\n  optionNone,\n  optionSome,\n  parseAnnualUnits,\n  resultErr,\n  resultFlatMap,\n  resultMap,\n  resultOk,\n  resultToEither,\n} from '../dist/option-result.js';",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/option-result.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/option-result.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('optionMap changes only a present value', () => {\n  assert.deepEqual(optionMap(optionSome(2), (n) => n * 10), optionSome(20));\n  assert.deepEqual(optionMap(optionNone(), (n) => n * 10), optionNone());\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 1. It checks that optionMap changes some and leaves none unchanged.",
+          "es": "Agrega la prueba 1. Comprueba que optionMap cambia some y deja none sin cambios."
+        }
+      },
+      {
+        "text": "\ntest('optionFlatMap chains optional lookups and keeps zero', () => {\n  const accounts = [{ memberId: 'P-0001', annualUnits: 120 }, { memberId: 'P-0002', annualUnits: 0 }];\n  assert.deepEqual(findAccount(accounts, 'P-0001'), optionSome(accounts[0]));\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the start of test 2. It looks up a present member and compares the result.",
+          "es": "Agrega el inicio de la prueba 2. Busca un afiliado presente y compara el resultado."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(findAccount(accounts, 'P-0009'), optionNone());\n  assert.deepEqual(optionFlatMap(findAccount(accounts, 'P-0002'), (a) => optionSome(a.annualUnits)), optionSome(0));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Finish test 2. It checks a missing member and a valid zero value through optionFlatMap.",
+          "es": "Termina la prueba 2. Comprueba un afiliado ausente y un cero válido mediante optionFlatMap."
+        }
+      },
+      {
+        "text": "\ntest('resultMap changes only ok values', () => {\n  assert.deepEqual(resultMap(resultOk(10), (n) => n + 5), resultOk(15));\n  assert.deepEqual(resultMap(resultErr('bad'), (n) => n + 5), resultErr('bad'));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks that resultMap changes ok and leaves err unchanged.",
+          "es": "Agrega la prueba 3. Comprueba que resultMap cambia ok y deja err sin cambios."
+        }
+      },
+      {
+        "text": "\ntest('resultFlatMap chains a fallible parse', () => {\n  assert.deepEqual(resultFlatMap(parseAnnualUnits('120'), (n) => resultOk(n * 2)), resultOk(240));\n  assert.deepEqual(resultFlatMap(parseAnnualUnits('-1'), (n) => resultOk(n * 2)), resultErr('invalid annual units'));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks that resultFlatMap follows the success branch and stops on the error branch.",
+          "es": "Agrega la prueba 4. Comprueba que resultFlatMap sigue la rama de éxito y se detiene en la rama de error."
+        }
+      },
+      {
+        "text": "\ntest('Either converts to Result and back', () => {\n  assert.deepEqual(eitherToResult(eitherLeft('missing')), resultErr('missing'));\n  assert.deepEqual(eitherToResult(eitherRight(42)), resultOk(42));\n  assert.deepEqual(resultToEither(resultErr('bad')), eitherLeft('bad'));\n  assert.deepEqual(resultToEither(resultOk(7)), eitherRight(7));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks both conversion directions for the left and right cases.",
+          "es": "Agrega la prueba 5. Comprueba ambas direcciones de conversión para los casos left y right."
+        }
+      },
+      {
+        "text": "\ntest('absence, zero and failure remain distinct', () => {\n  assert.notDeepEqual(optionNone(), optionSome(0));\n  assert.deepEqual(parseAnnualUnits('0'), resultOk(0));\n  assert.deepEqual(parseAnnualUnits(''), resultErr('invalid annual units'));\n  assert.notDeepEqual(resultOk(0), resultErr('invalid annual units'));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks that zero is not absence and not failure.",
+          "es": "Agrega la prueba 6. Comprueba que cero no es ausencia ni fallo."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes nothing. The three // @ts-expect-error lines are expected errors; a clean run exits with code 0.",
+          "es": "Comprueba los tipos y no escribe nada. Las tres líneas // @ts-expect-error son errores esperados; una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/option-result.js and the other emitted files. A clean run exits with code 0.",
+          "es": "Escribe dist/option-result.js y los demás archivos emitidos. Una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/option-result.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 6 passing tests and exits with code 0.",
+          "es": "Informa 6 pruebas aprobadas y termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The 8 code steps after cd make src/option-result.ts. The import step and the 6 check steps extend src/type-checks.ts. The import step and the 7 test steps make test/option-result.test.js. The names avoid a clash with earlier lessons.",
+        "es": "Los 8 pasos de código después de cd forman src/option-result.ts. El paso de importación y los 6 pasos de comprobación amplían src/type-checks.ts. El paso de importación y los 7 pasos de prueba forman test/option-result.test.js. Los nombres evitan un choque con lecciones anteriores."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected failures: TS2339 once for value on none and TS2322 twice, once for a wrong value type and once for a callback that does not return a Result.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos esperados: TS2339 una vez por value en none y TS2322 dos veces, una por un tipo de valor incorrecto y otra por una función que no devuelve un Result."
+      },
+      {
+        "en": "The tests import dist/option-result.js. Run npx tsc after each source change, or the test checks an old build. The six tests check samples, not every input.",
+        "es": "Las pruebas importan dist/option-result.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1: tsc --noEmit exited 0, tsc exited 0 and six tests passed. Without the directives, the marked lines give TS2339 once and TS2322 twice. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1: tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. Sin las directivas, las líneas marcadas dan TS2339 una vez y TS2322 dos veces. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, annual units and validation rules are fictional. The emitted JavaScript contains ordinary objects; the tests check runtime values, not type-level guarantees.",
+        "es": "Los identificadores de afiliado, las unidades anuales y las reglas de validación son ficticios. El JavaScript emitido contiene objetos normales; las pruebas comprueban valores en tiempo de ejecución, no garantías de tipo."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M38.L1.P1",
+      "question": {
+        "en": "Why are `optionNone()` and `optionSome(0)` different, and why is `0` not a failure?",
+        "es": "¿Por qué `optionNone()` y `optionSome(0)` son distintos, y por qué `0` no es un fallo?"
+      },
+      "answer": {
+        "en": "`optionNone()` means the value is absent. `optionSome(0)` means a value is present and that value is the number zero. `parseAnnualUnits('0')` returns `resultOk(0)` because zero is a valid non-negative annual units value; failure is a separate `err` branch with a reason.",
+        "es": "`optionNone()` significa que el valor está ausente. `optionSome(0)` significa que hay un valor presente y ese valor es el número cero. `parseAnnualUnits('0')` devuelve `resultOk(0)` porque cero es un valor válido de unidades anuales no negativo; el fallo es una rama `err` separada con una razón."
+      }
+    },
+    {
+      "id": "M38.L1.P2",
+      "question": {
+        "en": "Give one value that TypeScript rejects for `Option<number>` and one rejected for `Result<number, string>`. State the reason for each.",
+        "es": "Da un valor que TypeScript rechaza para `Option<number>` y otro rechazado para `Result<number, string>`. Indica la razón de cada uno."
+      },
+      "answer": {
+        "en": "`{ kind: 'some', value: '120' }` fails for `Option<number>` because `value` must be a number (TS2322). `{ kind: 'err', error: 400 }` fails for `Result<number, string>` because the error branch needs a string, not a number (TS2322). A literal with only `{ kind: 'none' }` is not valid for `Result` because `Result` has no `none` branch.",
+        "es": "`{ kind: 'some', value: '120' }` falla para `Option<number>` porque `value` debe ser un número (TS2322). `{ kind: 'err', error: 400 }` falla para `Result<number, string>` porque la rama de error necesita un texto, no un número (TS2322). Un literal con solo `{ kind: 'none' }` no es válido para `Result` porque `Result` no tiene rama `none`."
+      }
+    },
+    {
+      "id": "M38.L1.P3",
+      "question": {
+        "en": "Explain how `resultFlatMap` chains a fallible parse, and what it returns when the first result is an error.",
+        "es": "Explica cómo `resultFlatMap` encadena un análisis falible y qué devuelve cuando el primer resultado es un error."
+      },
+      "answer": {
+        "en": "`resultFlatMap` takes a `Result<A, E>` and a callback from `A` to `Result<B, E>`. If the input is `ok`, it calls the callback with the value and returns the callback result. If the input is `err`, it returns the original error without calling the callback. This avoids a nested `Result<Result<B, E>, E>` and keeps the error type `E`.",
+        "es": "`resultFlatMap` recibe un `Result<A, E>` y una función de `A` a `Result<B, E>`. Si la entrada es `ok`, llama a la función con el valor y devuelve el resultado de la función. Si la entrada es `err`, devuelve el error original sin llamar a la función. Esto evita un `Result<Result<B, E>, E>` anidado y conserva el tipo de error `E`."
+      }
+    }
+  ]
+}

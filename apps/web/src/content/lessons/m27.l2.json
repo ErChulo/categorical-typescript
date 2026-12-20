@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 5,
+  "id": "M27.L2",
+  "moduleId": "M27",
+  "title": {
+    "en": "Cokleisli composition",
+    "es": "Composición de cokleisli"
+  },
+  "concepts": [
+    "C-COKLEISLI"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents a fictional pension audit that needs a value together with its context"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M27; prerequisites.lessons: M27.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 define PensionStore, index, read, extractStore, duplicateStore, extendStore, StoreArrow and cokleisliStore"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 to sections.2 explain StoreArrow, cokleisliStore, extendStore, extractStore, mapStore and duplicateStore"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain store arrows and generic signatures; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.1 and sections.2"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include TS2322 twice and TS2345 once; practice P2 asks for a mismatched arrow counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states what the compiler and tests check, finite-sample limits and fictional labels"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M27.L2.P1 to M27.L2.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and 12 passing tests, 6 of them new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 connect lessons 26.2 and 27.1; sections.2 and sections.3 connect module 31; sections.3 adds lesson 28"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (4 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M27"
+    ],
+    "lessons": [
+      "M27.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "union-types",
+      "literal-types",
+      "discriminated-unions",
+      "strict-null-checks"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-COMONAD-EXTEND-M27",
+        "locator": "23.3 Dissecting the Composition",
+        "supportedClaim": "A comonad can be defined with extend or duplicate; co-Kleisli composition is g after extend f, and extend applies an arrow to each focus."
+      },
+      {
+        "sourceId": "SRC-CTFP-COMONAD-STORE-M27",
+        "locator": "23.6 The Store Comonad",
+        "supportedClaim": "Store s a pairs a function s -> a with a focus s; extract applies the function to the focus and duplicate creates a store of stores focused at each position."
+      },
+      {
+        "sourceId": "SRC-CTFP-COMONAD-STREAM-M27",
+        "locator": "23.4 The Stream Comonad",
+        "supportedClaim": "A stream comonad focuses on its first element, duplicate produces a stream of shifted streams, and extend applies a co-Kleisli arrow over every focus."
+      },
+      {
+        "sourceId": "SRC-CTFP-COMONAD-LAWS-M27",
+        "locator": "23.5 Comonad Categorically",
+        "supportedClaim": "Comonad laws mirror monad laws; extract and duplicate are the natural transformations corresponding to the counit and comultiplication."
+      }
+    ],
+    "adaptationDescription": "The store comonad, extend, duplicate, co-Kleisli composition and dual laws are adapted from sections 23.3, 23.4, 23.5 and 23.6 of Category Theory for Programmers. Period, PensionStore, StoreArrow, balances, balanceStore, currentBalance, addYearEndBonus, adjustedBalance, describeBalance, labelAfterBonus and the six tests are fictional course material. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Compose store arrows with cokleisliStore and preserve the focused period.",
+      "es": "Componer flechas de store con cokleisliStore y conservar el periodo enfocado."
+    },
+    {
+      "en": "State the co-Kleisli identity and associativity laws and test them on finite store samples.",
+      "es": "Enunciar las leyes co-Kleisli de identidad y asociatividad y probarlas en muestras finitas de store."
+    },
+    {
+      "en": "Explain how Store pairs a lookup function with a focus and why comonads are a rare, deliberate choice.",
+      "es": "Explicar cómo Store empareja una función de consulta con un foco y por qué las comónadas son una elección rara y deliberada."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Composing focused computations",
+        "es": "Componer cálculos enfocados"
+      },
+      "paragraphs": [
+        {
+          "en": "A pension ledger can be modelled as a table of balances indexed by period, plus a current focus on one period. A calculation needs the focused value and may also look at other positions. Lesson 27.1 built `Contextful`; this lesson uses the Store comonad, which pairs a lookup function with a focus. It composes context-aware functions called co-Kleisli arrows. The source calls this structure the dual of the state monad, also named the costate or store comonad.",
+          "es": "Un libro de pensiones se puede modelar como una tabla de saldos indexada por periodo, más un foco actual en un periodo. Un cálculo necesita el valor enfocado y también puede mirar otras posiciones. La lección 27.1 construyó `Contextful`; esta lección usa la comónada Store, que empareja una función de consulta con un foco. Compone funciones conscientes del contexto llamadas flechas co-Kleisli. La fuente llama a esta estructura el dual de la mónada de estado, también llamada comónada costate o store."
+        },
+        {
+          "en": "A `PensionStore<S, A>` has `index: S` and `read: (index: S) => A`. The index is the focus. `extractStore(store)` calls `store.read(store.index)`. `mapStore(store, change)` changes every value produced by `read` and keeps the focus. `duplicateStore(store)` builds a store whose positions contain smaller stores focused at those positions. `extendStore(store, change)` applies a context-aware arrow to every focus and keeps the outer focus.",
+          "es": "Un `PensionStore<S, A>` tiene `index: S` y `read: (index: S) => A`. El índice es el foco. `extractStore(store)` llama a `store.read(store.index)`. `mapStore(store, change)` cambia cada valor producido por `read` y conserva el foco. `duplicateStore(store)` construye un store cuyas posiciones contienen stores más pequeños enfocados en esas posiciones. `extendStore(store, change)` aplica una flecha consciente del contexto a cada foco y conserva el foco exterior."
+        },
+        {
+          "en": "A `StoreArrow<S, A, B>` is a function `(store: PensionStore<S, A>) => B`. `cokleisliStore(first, second)` composes two store arrows: it extends `first` over the input store, then passes that extended store to `second`. The source defines the co-Kleisli composition of arrows as `g` after `extend f`, and says the identity arrow is `extract`. The TypeScript name `cokleisliStore` avoids claiming that the fish symbol is a built-in operator.",
+          "es": "Un `StoreArrow<S, A, B>` es una función `(store: PensionStore<S, A>) => B`. `cokleisliStore(first, second)` compone dos flechas de store: extiende `first` sobre el store de entrada y luego pasa ese store extendido a `second`. La fuente define la composición co-Kleisli de flechas como `g` después de `extend f`, y dice que la flecha identidad es `extract`. El nombre TypeScript `cokleisliStore` evita afirmar que el símbolo pez sea un operador incorporado."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Store arrows and the co-Kleisli laws",
+        "es": "Flechas de store y las leyes co-Kleisli"
+      },
+      "paragraphs": [
+        {
+          "en": "For any `S`, `extractStore` is the identity arrow: composing it with an arrow `f` on the left or right gives the same result as `f`. Composition is associative: composing `f` with `g`, then with `h`, equals composing `f` with the composition of `g` and `h`. These are the co-Kleisli category laws from the source, dual to the Kleisli laws of lesson 26.2.",
+          "es": "Para cualquier `S`, `extractStore` es la flecha identidad: componerla con una flecha `f` por la izquierda o por la derecha da el mismo resultado que `f`. La composición es asociativa: componer `f` con `g` y luego con `h` es igual a componer `f` con la composición de `g` y `h`. Estas son las leyes de la categoría co-Kleisli de la fuente, duales de las leyes de Kleisli de la lección 26.2."
+        },
+        {
+          "en": "`extendStore(source, change)` uses the same idea as `extendContext` from lesson 27.1. It builds `read: (index) => change({ index, read: source.read })` and keeps `source.index` as the outer focus. Every position of the extended store applies `change` with that position as focus. `cokleisliStore(first, second)` then returns `second(extendStore(store, first))`. This is the same formula as `g . extend f` in the source.",
+          "es": "`extendStore(source, change)` usa la misma idea que `extendContext` de la lección 27.1. Construye `read: (index) => change({ index, read: source.read })` y conserva `source.index` como foco exterior. Cada posición del store extendido aplica `change` con esa posición como foco. `cokleisliStore(first, second)` devuelve entonces `second(extendStore(store, first))`. Es la misma fórmula que `g . extend f` en la fuente."
+        },
+        {
+          "en": "`balanceStore(period)` builds a store from a fictional table: period `'2025'` reads 1200 and period `'2026'` reads 1300. The focus is the selected period. `currentBalance` extracts the focused value. `addYearEndBonus` reads the focused value and adds 50 only when the focus is `'2026'`. `describeBalance` formats the focus and its focus value. All values are fictional course units.",
+          "es": "`balanceStore(period)` construye un store a partir de una tabla ficticia: el periodo `'2025'` lee 1200 y el periodo `'2026'` lee 1300. El foco es el periodo seleccionado. `currentBalance` extrae el valor enfocado. `addYearEndBonus` lee el valor enfocado y suma 50 solo cuando el foco es `'2026'`. `describeBalance` formatea el foco y su valor enfocado. Todos los valores son unidades ficticias del curso."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A fictional store of period balances",
+        "es": "Un store ficticio de saldos por periodo"
+      },
+      "paragraphs": [
+        {
+          "en": "`adjustedBalance = cokleisliStore(currentBalance, addYearEndBonus)`. On a store focused at `'2025'`, it returns 1200. On a store focused at `'2026'`, it returns 1350. `labelAfterBonus = cokleisliStore(addYearEndBonus, describeBalance)` returns `'2025: 1200'` for the first store and `'2026: 1350'` for the second. The focus does not move during composition.",
+          "es": "`adjustedBalance = cokleisliStore(currentBalance, addYearEndBonus)`. En un store enfocado en `'2025'`, devuelve 1200. En un store enfocado en `'2026'`, devuelve 1350. `labelAfterBonus = cokleisliStore(addYearEndBonus, describeBalance)` devuelve `'2025: 1200'` para el primer store y `'2026: 1350'` para el segundo. El foco no se mueve durante la composición."
+        },
+        {
+          "en": "The Store comonad gives a precise idea of focus: a value under a position, with access to the whole lookup function. The source also describes the stream comonad, where the focus is the first element of an infinite stream and `extend` produces a stream of results. This lesson uses the finite Store because a finite table of periods is easier to test with exact values.",
+          "es": "La comónada Store da una idea precisa de foco: un valor bajo una posición, con acceso a toda la función de consulta. La fuente también describe la comónada de flujos, donde el foco es el primer elemento de un flujo infinito y `extend` produce un flujo de resultados. Esta lección usa el Store finito porque una tabla finita de periodos es más fácil de probar con valores exactos."
+        },
+        {
+          "en": "The source says the Store comonad is the theoretical basis for lenses. Module 31 builds on that idea when it reads and updates nested records without mutation. For most application code, a small lookup table and a direct function are enough; the comonadic form helps when several composed operations must share the same focus and context.",
+          "es": "La fuente dice que la comónada Store es la base teórica de las lentes. El módulo 31 retoma esa idea cuando lee y actualiza registros anidados sin mutación. Para la mayoría del código de aplicación, una tabla pequeña de consulta y una función directa son suficientes; la forma comonádica ayuda cuando varias operaciones compuestas deben compartir el mismo foco y contexto."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the compiler and tests check",
+        "es": "Lo que comprueban el compilador y las pruebas"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that the store index has type `Period`, that `extractStore` returns the store value type and that both arrows passed to `cokleisliStore` have matching types. The tests check six fixed samples: focused reads, mapping, duplication, composition of balance arrows, the two identity laws and associativity. These samples verify the implementation on finite inputs only.",
+          "es": "El compilador comprueba que el índice del store tiene tipo `Period`, que `extractStore` devuelve el tipo de valor del store y que ambas flechas pasadas a `cokleisliStore` tienen tipos compatibles. Las pruebas comprueban seis muestras fijas: lecturas enfocadas, mapeo, duplicación, composición de flechas de saldo, las dos leyes de identidad y asociatividad. Estas muestras verifican la implementación solo en entradas finitas."
+        },
+        {
+          "en": "The compiler does not execute the store, verify the co-Kleisli laws or check real balances. The test inputs are synthetic. The Store comonad does not mutate the table; it builds new read functions. Lesson 28 studies Foldable and Traversable, and module 31 studies lenses and prisms that use the same focus idea.",
+          "es": "El compilador no ejecuta el store, no verifica las leyes co-Kleisli ni comprueba saldos reales. Las entradas de prueba son sintéticas. La comónada Store no muta la tabla; construye funciones de lectura nuevas. La lección 28 estudia Foldable y Traversable, y el módulo 31 estudia lentes y prismas que usan la misma idea de foco."
+        },
+        {
+          "en": "Periods, amounts, balances and labels are fictional and synthetic. The browser page has no TypeScript compiler (OI-035), so the commands run on Node with TypeScript 7.0.2 and Node.js 24.22.1. The lesson makes no performance claim.",
+          "es": "Los periodos, importes, saldos y etiquetas son ficticios y sintéticos. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node con TypeScript 7.0.2 y Node.js 24.22.1. La lección no hace afirmaciones de rendimiento."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 27.1. Add src/cokleisli.ts, add an import and compile-only checks to src/type-checks.ts, and add test/cokleisli.test.js. Check the types, compile, then run six earlier tests and six new tests. The pension values and rules are fictional.",
+      "es": "Abre pension-lab de la lección 27.1. Agrega src/cokleisli.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/cokleisli.test.js. Comprueba los tipos, compila y ejecuta seis pruebas anteriores y seis nuevas. Los valores y reglas de pensión son ficticios."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from lesson 27.1.",
+          "es": "Entra en el proyecto de la lección 27.1."
+        }
+      },
+      {
+        "text": "export type Period = '2025' | '2026';\n\nexport type PensionStore<S, A> = { readonly index: S; readonly read: (index: S) => A };\n\nexport const extractStore = <S, A>(s: PensionStore<S, A>): A => s.read(s.index);\n\nexport const mapStore = <S, A, B>(\n  store: PensionStore<S, A>,\n  change: (value: A) => B,\n): PensionStore<S, B> => ({ index: store.index, read: (index) => change(store.read(index)) });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/cokleisli.ts. It defines Period, PensionStore, extractStore and mapStore.",
+          "es": "Guarda esto como el inicio de src/cokleisli.ts. Define Period, PensionStore, extractStore y mapStore."
+        }
+      },
+      {
+        "text": "\nexport const duplicateStore = <S, A>(s: PensionStore<S, A>): PensionStore<S, PensionStore<S, A>> => ({\n  index: s.index,\n  read: (index) => ({ index, read: s.read }),\n});\n\nexport const extendStore = <S, A, B>(s: PensionStore<S, A>, f: (source: PensionStore<S, A>) => B): PensionStore<S, B> => ({\n  index: s.index,\n  read: (index) => f({ index, read: s.read }),\n});\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append duplicateStore and extendStore.",
+          "es": "Agrega duplicateStore y extendStore."
+        }
+      },
+      {
+        "text": "\nexport type StoreArrow<S, A, B> = (source: PensionStore<S, A>) => B;\n\nexport const cokleisliStore = <S, A, B, C>(\n  first: StoreArrow<S, A, B>,\n  second: StoreArrow<S, B, C>,\n): StoreArrow<S, A, C> => (store) => second(extendStore(store, first));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append StoreArrow and cokleisliStore. It composes two store arrows through extendStore.",
+          "es": "Agrega StoreArrow y cokleisliStore. Compone dos flechas de store mediante extendStore."
+        }
+      },
+      {
+        "text": "\nconst balances: Record<Period, number> = { '2025': 1200, '2026': 1300 };\n\nexport const balanceStore = (period: Period): PensionStore<Period, number> => ({\n  index: period,\n  read: (key) => balances[key],\n});\n\nexport const currentBalance: StoreArrow<Period, number, number> = (store) => extractStore(store);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a fictional balance table, balanceStore and currentBalance.",
+          "es": "Agrega una tabla ficticia de saldos, balanceStore y currentBalance."
+        }
+      },
+      {
+        "text": "\nexport const addYearEndBonus: StoreArrow<Period, number, number> = (s) => s.read(s.index) + (s.index === '2026' ? 50 : 0);\nexport const adjustedBalance = cokleisliStore(currentBalance, addYearEndBonus);\nexport const describeBalance: StoreArrow<Period, number, string> = (s) => `${s.index}: ${s.read(s.index)}`;\nexport const labelAfterBonus = cokleisliStore(addYearEndBonus, describeBalance);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append the bonus arrow, the composed balance arrow, the label arrow and their composition.",
+          "es": "Agrega la flecha de bonificación, la flecha de saldo compuesta, la flecha de etiqueta y su composición."
+        }
+      },
+      {
+        "text": "import {\n  addYearEndBonus,\n  adjustedBalance,\n  balanceStore,\n  cokleisliStore,\n  describeBalance,\n  extractStore,\n  labelAfterBonus,\n  type PensionStore,\n  type Period,\n  type StoreArrow,\n} from './cokleisli.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import at the top of src/type-checks.ts, beside existing imports.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes."
+        }
+      },
+      {
+        "text": "\nconst cokleisliCheckPeriod: Period = '2025';\nconst cokleisliCheckStore = balanceStore(cokleisliCheckPeriod);\nconst cokleisliCheckValue: number = extractStore(cokleisliCheckStore);\nconst cokleisliCheckAdjusted: number = adjustedBalance(cokleisliCheckStore);\nconst cokleisliCheckLabel: string = labelAfterBonus(cokleisliCheckStore);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a valid period, store, extracted value, adjusted balance and label.",
+          "es": "Agrega un periodo válido, un store, un valor extraído, un saldo ajustado y una etiqueta."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error a store index must be a valid Period.\nconst cokleisliCheckBadPeriod: PensionStore<Period, number> = { index: '2024', read: () => 0 };\n\n// @ts-expect-error extractStore returns the store value type.\nconst cokleisliCheckBadExtract: string = extractStore(cokleisliCheckStore);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append two expected errors: an invalid period and a wrong extracted type.",
+          "es": "Agrega dos errores esperados: un periodo inválido y un tipo extraído incorrecto."
+        }
+      },
+      {
+        "text": "\n// @ts-expect-error cokleisliStore needs matching arrow types.\nconst cokleisliCheckBadArrow = cokleisliStore(addYearEndBonus, (s: PensionStore<Period, string>) => s.index);\n\nexport const cokleisliChecks = [cokleisliCheckPeriod, cokleisliCheckStore, cokleisliCheckValue, cokleisliCheckAdjusted, cokleisliCheckLabel, cokleisliCheckBadPeriod, cokleisliCheckBadExtract, cokleisliCheckBadArrow];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append a third expected error for mismatched arrow types and export every check value.",
+          "es": "Agrega un tercer error esperado por tipos de flecha incompatibles y exporta cada valor de comprobación."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  addYearEndBonus,\n  adjustedBalance,\n  balanceStore,\n  cokleisliStore,\n  currentBalance,\n  describeBalance,\n  duplicateStore,\n  extractStore,\n  labelAfterBonus,\n  mapStore,\n} from '../dist/cokleisli.js';\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/cokleisli.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/cokleisli.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "\ntest('extractStore reads the focused balance', () => {\n  assert.equal(extractStore(balanceStore('2025')), 1200);\n  assert.equal(extractStore(balanceStore('2026')), 1300);\n});\n\ntest('mapStore changes reads and keeps the focus', () => {\n  const mapped = mapStore(balanceStore('2026'), (amount) => amount + 10);\n  assert.equal(mapped.index, '2026');\n  assert.equal(extractStore(mapped), 1310);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append tests 1 and 2. They check focused reads and mapping.",
+          "es": "Agrega las pruebas 1 y 2. Comprueban lecturas enfocadas y mapeo."
+        }
+      },
+      {
+        "text": "\ntest('duplicateStore focuses every position', () => {\n  const duplicated = duplicateStore(balanceStore('2025'));\n  assert.equal(duplicated.index, '2025');\n  assert.equal(extractStore(duplicated.read('2025')), 1200);\n  assert.equal(extractStore(duplicated.read('2026')), 1300);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 3. It checks the nested focus at both periods.",
+          "es": "Agrega la prueba 3. Comprueba el foco anidado en ambos periodos."
+        }
+      },
+      {
+        "text": "\ntest('cokleisliStore composes balance arrows and keeps focus', () => {\n  assert.equal(adjustedBalance(balanceStore('2025')), 1200);\n  assert.equal(adjustedBalance(balanceStore('2026')), 1350);\n  assert.equal(labelAfterBonus(balanceStore('2025')), '2025: 1200');\n  assert.equal(labelAfterBonus(balanceStore('2026')), '2026: 1350');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 4. It checks composed arrows and preserved focus.",
+          "es": "Agrega la prueba 4. Comprueba flechas compuestas y foco conservado."
+        }
+      },
+      {
+        "text": "\ntest('co-Kleisli identity laws hold on samples', () => {\n  const store = balanceStore('2026');\n  const extractArrow = (source) => extractStore(source);\n  assert.equal(cokleisliStore(extractArrow, addYearEndBonus)(store), addYearEndBonus(store));\n  assert.equal(cokleisliStore(addYearEndBonus, extractArrow)(store), addYearEndBonus(store));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 5. It checks both identity laws with extract.",
+          "es": "Agrega la prueba 5. Comprueba ambas leyes de identidad con extract."
+        }
+      },
+      {
+        "text": "\ntest('co-Kleisli associativity holds on samples', () => {\n  const store = balanceStore('2026');\n  const left = cokleisliStore(cokleisliStore(currentBalance, addYearEndBonus), describeBalance)(store);\n  const right = cokleisliStore(currentBalance, (inner) => cokleisliStore(addYearEndBonus, describeBalance)(inner))(store);\n  assert.equal(left, right);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Append test 6. It checks associativity of three store arrows.",
+          "es": "Agrega la prueba 6. Comprueba la asociatividad de tres flechas de store."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the TypeScript files and writes nothing. Each // @ts-expect-error line is an expected error; a clean run exits with code 0.",
+          "es": "Comprueba los archivos TypeScript y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/cokleisli.js and the other emitted files. A clean run exits with code 0.",
+          "es": "Escribe dist/cokleisli.js y los demás archivos emitidos. Una ejecución limpia termina con el código 0."
+        }
+      },
+      {
+        "text": "node --test test/comonads.test.js test/cokleisli.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports 12 passing tests: 6 earlier and 6 new. Exits with code 0.",
+          "es": "Informa 12 pruebas aprobadas: 6 anteriores y 6 nuevas. Termina con el código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The five code steps after cd make src/cokleisli.ts. The import step and the three check steps extend src/type-checks.ts. The import step and the six test steps make test/cokleisli.test.js.",
+        "es": "Los cinco pasos de código después de cd forman src/cokleisli.ts. El paso de importación y los tres pasos de comprobación amplían src/type-checks.ts. El paso de importación y los seis pasos de prueba forman test/cokleisli.test.js."
+      },
+      {
+        "en": "The three // @ts-expect-error directives mark expected compile failures: TS2322 for an invalid period, TS2322 for a wrong extracted type, and TS2345 for mismatched store arrows. tsc fails if one of these errors disappears.",
+        "es": "Las tres directivas // @ts-expect-error marcan fallos de compilación esperados: TS2322 por un periodo inválido, TS2322 por un tipo extraído incorrecto y TS2345 por flechas de store incompatibles. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The test imports dist/cokleisli.js. Run npx tsc after each source change, or the test checks an old build. The six tests check finite samples, not every input.",
+        "es": "La prueba importa dist/cokleisli.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las seis pruebas comprueban muestras finitas, no cada entrada."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 12 tests passed, six of them new. Without the directives, the marked lines give TS2322 twice and TS2345 once. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 12 pruebas pasaron, seis de ellas nuevas. Sin las directivas, las líneas marcadas dan TS2322 dos veces y TS2345 una vez. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "Periods, balances, bonuses and labels are fictional. The emitted JavaScript contains values only; the tests check runtime values and samples of the laws, not a general proof.",
+        "es": "Los periodos, saldos, bonificaciones y etiquetas son ficticios. El JavaScript emitido contiene solo valores; las pruebas comprueban valores en tiempo de ejecución y muestras de las leyes, no una prueba general."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M27.L2.P1",
+      "question": {
+        "en": "What is a StoreArrow, and how does cokleisliStore combine two of them?",
+        "es": "¿Qué es un StoreArrow y cómo combina cokleisliStore dos de ellos?"
+      },
+      "answer": {
+        "en": "A `StoreArrow<S, A, B>` is a function `(store: PensionStore<S, A>) => B`. `cokleisliStore(first, second)` returns a store arrow that calls `extendStore(store, first)`, then passes that extended store to `second`. The outer focus `store.index` stays the same.",
+        "es": "Un `StoreArrow<S, A, B>` es una función `(store: PensionStore<S, A>) => B`. `cokleisliStore(first, second)` devuelve una flecha de store que llama a `extendStore(store, first)` y luego pasa ese store extendido a `second`. El foco exterior `store.index` permanece igual."
+      }
+    },
+    {
+      "id": "M27.L2.P2",
+      "question": {
+        "en": "Give two store arrows that cokleisliStore must reject, and name the TypeScript error.",
+        "es": "Da dos flechas de store que cokleisliStore debe rechazar y nombra el error de TypeScript."
+      },
+      "answer": {
+        "en": "Passing `addYearEndBonus` (which returns `number` from a `PensionStore<Period, number>`) as the first arrow and `(store: PensionStore<Period, string>) => store.index` as the second gives TS2345: the extended store holds `number`, so the second arrow must accept `PensionStore<Period, number>`, not `PensionStore<Period, string>`. The compiler rejects the mismatch at the second argument.",
+        "es": "Pasar `addYearEndBonus` (que devuelve `number` desde un `PensionStore<Period, number>`) como primera flecha y `(store: PensionStore<Period, string>) => store.index` como segunda da TS2345: el store extendido contiene `number`, así que la segunda flecha debe aceptar `PensionStore<Period, number>`, no `PensionStore<Period, string>`. El compilador rechaza la incompatibilidad en el segundo argumento."
+      }
+    },
+    {
+      "id": "M27.L2.P3",
+      "question": {
+        "en": "State the co-Kleisli identity and associativity laws for cokleisliStore and explain what extendStore does.",
+        "es": "Enuncia las leyes co-Kleisli de identidad y asociatividad para cokleisliStore y explica qué hace extendStore."
+      },
+      "answer": {
+        "en": "`extractStore` is the identity arrow: `cokleisliStore(extractArrow, f)` equals `f`, and `cokleisliStore(f, extractArrow)` equals `f`. Composition is associative: `cokleisliStore(cokleisliStore(f, g), h)` equals `cokleisliStore(f, (store) => cokleisliStore(g, h)(store))`. `extendStore(source, change)` builds a new store with the same outer index and a read function that applies `change` to a store focused at the requested index. The tests check samples, not every store.",
+        "es": "`extractStore` es la flecha identidad: `cokleisliStore(extractArrow, f)` es igual a `f`, y `cokleisliStore(f, extractArrow)` es igual a `f`. La composición es asociativa: `cokleisliStore(cokleisliStore(f, g), h)` es igual a `cokleisliStore(f, (store) => cokleisliStore(g, h)(store))`. `extendStore(source, change)` construye un store nuevo con el mismo índice exterior y una función de lectura que aplica `change` a un store enfocado en el índice pedido. Las pruebas comprueban muestras, no todo store."
+      }
+    }
+  ]
+}

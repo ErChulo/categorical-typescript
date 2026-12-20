@@ -108,8 +108,8 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
   tamper-proof guarantee is claimed. Certificates are not built in this revision. Fresh learner progress
   reaches the M13 pilot from the dashboard start card. The dashboard next card links to the next
   incomplete written lesson, or to the assessment when all written lessons are done in a reviewed
-  module. It skips empty modules such as M15 after M14 passes, and shows a clear state when no
-  written module remains. Capstone workspaces exist at `/:lang/capstone/:capstoneId`. C01 opens
+  module. It skips authored modules whose lessons are complete but which have no reviewed assessment,
+  and shows a clear state when no open written module remains. Capstone workspaces exist at `/:lang/capstone/:capstoneId`. C01 opens
   after M13 and M14 pass; C02 opens after C01; C03 opens after C02; C04 opens after C03;
   C05 opens after C04 and C06 chains after C05, and the optional projects share the pilot
   prerequisite; optional D01, D02, D03, D04, D05 and D06 are all reviewed. The workspace stores TypeScript source and evidence

@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 5,
+  "id": "M35.L1",
+  "moduleId": "M35",
+  "title": {
+    "en": "Limits and colimits",
+    "es": "Límites y colimits"
+  },
+  "concepts": [
+    "C-LIMITS-COLIMITS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 presents fictional pension name and service tables that need product and coproduct operations"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M34; prerequisites.lessons: M34.L2"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.3"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1 define diagram, cone, co-cone, limit, colimit, product and coproduct"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain diagram, apex, cone, co-cone, limit, colimit, projection, injection, MemberPair, SourceRow and each function"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 and sections.2 explain interfaces, tuples, tagged unions and functions; example.steps explain imports and directives"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps and sections.0 to sections.3"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "example.steps include expected tuple errors (TS2322 once, TS2741 twice); practice M35.L1.P2 asks about empty and finite products"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 states that emitted JavaScript has arrays and functions not annotations, tests cover finite arrays, universal properties are not proved and browser lacks compiler"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice M35.L1.P1 to M35.L1.P3"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps records tsc --noEmit, tsc and six passing tests, all six new"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 connects lessons 10.1, 11.2 and 14.1; sections.3 adds lesson 35.2"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs (4 records)"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M34"
+    ],
+    "lessons": [
+      "M34.L2"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces",
+      "union-types",
+      "literal-types",
+      "discriminated-unions"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "databases",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-LIMIT-ISOMORPHISM-M35",
+        "locator": "12.1 Limit as a Natural Isomorphism",
+        "supportedClaim": "A limit is a universal cone: if it exists, every other cone has a unique factorizing morphism to the universal cone, and the limit need not exist."
+      },
+      {
+        "sourceId": "SRC-CTFP-COLIMITS-M35",
+        "locator": "12.3 Colimits",
+        "supportedClaim": "A colimit is the dual of a limit: inverting the arrows of a cone gives a co-cone, and a coproduct is an example of a colimit."
+      },
+      {
+        "sourceId": "SRC-CT4P-PRODUCTS",
+        "locator": "5.3 (Binary) Products",
+        "supportedClaim": "A binary product has two projections and a unique pairing morphism for every pair of morphisms into its factors."
+      },
+      {
+        "sourceId": "SRC-CT4P-COPRODUCTS",
+        "locator": "5.4 (Binary) Coproducts",
+        "supportedClaim": "A binary coproduct has two injections and a unique morphism out for every pair of morphisms from its factors."
+      }
+    ],
+    "adaptationDescription": "The limit, cone and colimit definitions are adapted from sections 12.1 and 12.3 of Category Theory for Programmers. The product and coproduct comparison reuses Category Theory for Programming sections 5.3 and 5.4. The fictional NameRow, ServiceRow, MemberPair, SourceRow, memberPairs, projections, injections, sourceLabel and six tests are course material, not database records. Commands ran in a scratch pension-lab with TypeScript 7.0.2 and Node.js 24.22.1.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Define a limit as a universal cone and a colimit as the dual universal co-cone.",
+      "es": "Definir un límite como un cono universal y un colimit como el co-cono universal dual."
+    },
+    {
+      "en": "Build a finite product of fictional pension rows as a limit and a tagged union as a coproduct (a colimit).",
+      "es": "Construir un producto finito de filas ficticias de pensión como límite y una unión etiquetada como un coproducto, que es un colimit."
+    },
+    {
+      "en": "State what finite tests and TypeScript types prove and do not prove about limits.",
+      "es": "Enunciar qué prueban y qué no prueban las pruebas finitas y los tipos de TypeScript sobre límites."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "Combining tables with one pattern",
+        "es": "Combinar tablas con un patrón"
+      },
+      "paragraphs": [
+        {
+          "en": "A fictional pension office keeps names in one table and service years in another. A report needs every name row paired with every service row. Another report keeps either a name row or a service row as an alternative. The first operation is a product; the second is a coproduct. The product is a limit; the coproduct is a colimit. This lesson continues the products of lesson 10.1, the coproducts of lesson 11.2 and the universal properties of lesson 14.1.",
+          "es": "Una oficina de pensiones ficticia guarda nombres en una tabla y años de servicio en otra. Un informe necesita cada fila de nombre emparejada con cada fila de servicio. Otro informe conserva una fila de nombre o una fila de servicio como alternativa. La primera operación es un producto; la segunda es un coproducto. El producto es un límite; el coproducto es un colimit. Esta lección continúa los productos de la lección 10.1, los coproductos de la lección 11.2 y las propiedades universales de la lección 14.1."
+        },
+        {
+          "en": "A limit is a universal cone over a diagram. A cone has an apex object and arrows from the apex to every object in the diagram, and every triangle in the diagram commutes. The limit is the universal cone: every other cone factors through it by a unique arrow. The source warns that a limit may not exist. The dual notion is a colimit: reverse every arrow in a cone to get a co-cone, and take the universal co-cone. A coproduct is a colimit.",
+          "es": "Un límite es un cono universal sobre un diagrama. Un cono tiene un objeto ápice y flechas desde el ápice hacia cada objeto del diagrama, y cada triángulo del diagrama conmuta. El límite es el cono universal: todo otro cono se factoriza a través de él por una flecha única. La fuente advierte que un límite puede no existir. La noción dual es un colimit: invierte cada flecha de un cono para obtener un co-cono y toma el co-cono universal. Un coproducto es un colimit."
+        },
+        {
+          "en": "In the finite model, `NameRow` has a member id and a name, and `ServiceRow` has a member id and years. The two tables are fictional. The product does not match ids; it forms every pair. Matching by key is a pullback, studied in lesson 35.2. The product and coproduct here are finite to keep the tests exact.",
+          "es": "En el modelo finito, `NameRow` tiene un identificador de afiliado y un nombre, y `ServiceRow` tiene un identificador de afiliado y años. Las dos tablas son ficticias. El producto no empareja por identificador; forma cada par. El emparejamiento por clave es un retroceso, que se estudia en la lección 35.2. El producto y el coproducto son finitos aquí para mantener las pruebas exactas."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Cones, products and coproducts",
+        "es": "Conos, productos y coproductos"
+      },
+      "paragraphs": [
+        {
+          "en": "A diagram is a drawing of objects and arrows. A cone over it adds an apex and one arrow from the apex to each object, so all triangles commute. A limit is the universal cone: for every other cone there is exactly one arrow from its apex to the limit apex that makes all triangles commute. Dually, a co-cone has arrows from each object to its apex. A colimit is the universal co-cone: every other co-cone has exactly one arrow from the colimit apex to its apex.",
+          "es": "Un diagrama es un dibujo de objetos y flechas. Un cono sobre él añade un ápice y una flecha desde el ápice hacia cada objeto, de modo que todos los triángulos conmutan. Un límite es el cono universal: para todo otro cono hay exactamente una flecha desde su ápice hasta el ápice del límite que hace conmutar todos los triángulos. Dualmente, un co-cono tiene flechas desde cada objeto hacia su ápice. Un colimit es el co-cono universal: todo otro co-cono tiene exactamente una flecha desde el ápice del colimit hacia su ápice."
+        },
+        {
+          "en": "The product of two objects has two projections, `firstProjection` and `secondProjection`. For any pair of rows, the tuple `[name, service]` is an element of `MemberPair`. Any pair of functions into names and services factors through the product by exactly one pairing function; `memberPairs` builds the list of those tuples. The coproduct `SourceRow` has a tag `kind` and one payload. `injectName` and `injectService` are the two injections. `sourceLabel` is the eliminator: it handles a name case and a service case and returns a string.",
+          "es": "El producto de dos objetos tiene dos proyecciones, `firstProjection` y `secondProjection`. Para cualquier par de filas, la tupla `[name, service]` es un elemento de `MemberPair`. Cualquier par de funciones hacia nombres y servicios se factoriza a través del producto por exactamente una función de emparejamiento; `memberPairs` construye la lista de esas tuplas. El coproducto `SourceRow` tiene una etiqueta `kind` y una carga útil. `injectName` e `injectService` son las dos inyecciones. `sourceLabel` es el eliminador: atiende un caso de nombre y un caso de servicio y devuelve un texto."
+        },
+        {
+          "en": "For finite sets, the product has `|A| * |B|` values and the coproduct has `|A| + |B|` values. Two names and two services give four pairs; an empty table gives zero pairs. A plain union can overlap, but the tagged union has a separate `kind` for each alternative, so the two cases are disjoint. The test samples check these counts; they are not a proof for infinite sets.",
+          "es": "Para conjuntos finitos, el producto tiene `|A| * |B|` valores y el coproducto tiene `|A| + |B|` valores. Dos nombres y dos servicios dan cuatro pares; una tabla vacía da cero pares. Una unión simple puede solaparse, pero la unión etiquetada tiene un `kind` separado para cada alternativa, así que los dos casos son disjuntos. Las muestras de prueba comprueban estos conteos; no son una prueba para conjuntos infinitos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The finite TypeScript model",
+        "es": "El modelo finito de TypeScript"
+      },
+      "paragraphs": [
+        {
+          "en": "`MemberPair` is a readonly tuple of a `NameRow` and a `ServiceRow`. `memberPairs` takes two readonly arrays and returns a new array of every pair. `firstProjection` and `secondProjection` return the two components. `SourceRow` is a discriminated union with `kind: 'name'` or `kind: 'service'`. `injectName` and `injectService` wrap a row with its tag. `sourceLabel` narrows on `kind` and formats the payload.",
+          "es": "`MemberPair` es una tupla de solo lectura de un `NameRow` y un `ServiceRow`. `memberPairs` toma dos arreglos de solo lectura y devuelve un arreglo nuevo con cada par. `firstProjection` y `secondProjection` devuelven los dos componentes. `SourceRow` es una unión discriminada con `kind: 'name'` o `kind: 'service'`. `injectName` e `injectService` envuelven una fila con su etiqueta. `sourceLabel` estrecha por `kind` y formatea la carga útil."
+        },
+        {
+          "en": "With two names and two services, `memberPairs` returns four pairs. With one name and one service, it returns one pair. With an empty table, it returns no pairs. `injectName(names[0])` produces `{ kind: 'name', name: names[0] }`, and `injectService(services[0])` produces `{ kind: 'service', service: services[0] }`. The labels are `P-0301: Ada Example` and `P-0302: 31 years`.",
+          "es": "Con dos nombres y dos servicios, `memberPairs` devuelve cuatro pares. Con un nombre y un servicio, devuelve un par. Con una tabla vacía, no devuelve pares. `injectName(names[0])` produce `{ kind: 'name', name: names[0] }`, e `injectService(services[0])` produce `{ kind: 'service', service: services[0] }`. Las etiquetas son `P-0301: Ada Example` y `P-0302: 31 years`."
+        },
+        {
+          "en": "The compiler rejects a `MemberPair` with one position and a `MemberPair` with the service row first. The tests do not prove the universal property; they check that projections recover rows, that the pair count matches the finite formula and that the eliminator handles both tags. A pairing function that adds extra data would still be a function, but it would not be the unique product pairing described by the universal property.",
+          "es": "El compilador rechaza un `MemberPair` con una sola posición y un `MemberPair` con la fila de servicio primero. Las pruebas no demuestran la propiedad universal; comprueban que las proyecciones recuperan filas, que el conteo de pares coincide con la fórmula finita y que el eliminador atiende ambas etiquetas. Una función de emparejamiento que añadiera datos extra seguiría siendo una función, pero no sería el emparejamiento único del producto descrito por la propiedad universal."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What the model checks and does not check",
+        "es": "Qué comprueba el modelo y qué no"
+      },
+      "paragraphs": [
+        {
+          "en": "The compile-only block checks valid values and expected failures. A `MemberPair`, projections, product list, injections and labels compile; a one-position pair gives TS2322; and a reversed pair gives TS2741 twice because each property is missing from the wrong row shape. Each expected failure uses `// @ts-expect-error`, so `tsc --noEmit` fails if one stops being an error.",
+          "es": "El bloque de solo compilación comprueba valores válidos y fallos esperados. Un `MemberPair`, las proyecciones, la lista de productos, las inyecciones y las etiquetas compilan; un par de una posición da TS2322; y un par invertido da TS2741 dos veces porque cada propiedad falta en la forma de fila equivocada. Cada fallo esperado usa `// @ts-expect-error`, así que `tsc --noEmit` falla si uno deja de ser error."
+        },
+        {
+          "en": "The six tests run emitted JavaScript on finite arrays. They do not prove that every cone factors uniquely, that an infinite product exists, or that the two tables describe a real pension system. The source establishes the categorical definitions; the code is a finite model. A plain array of pairs is not a category library.",
+          "es": "Las seis pruebas ejecutan JavaScript emitido con arreglos finitos. No demuestran que todo cono se factorice de forma única, que exista un producto infinito ni que las dos tablas describan un sistema real de pensiones. La fuente establece las definiciones categóricas; el código es un modelo finito. Un arreglo simple de pares no es una biblioteca de categorías."
+        },
+        {
+          "en": "The emitted JavaScript contains arrays, objects and functions, not type annotations. Type assertions can bypass compile checks, browser code has no TypeScript compiler (OI-035), and JSON input has no guaranteed shape. The member ids, names, years and labels are fictional. Lesson 35.2 adds a pullback that matches rows by key, models duplicate rows and handles null keys explicitly.",
+          "es": "El JavaScript emitido contiene arreglos, objetos y funciones, no anotaciones de tipo. Las aserciones de tipo pueden saltar las comprobaciones de compilación, el código del navegador no tiene compilador de TypeScript (OI-035) y la entrada JSON no tiene forma garantizada. Los identificadores de afiliado, nombres, años y etiquetas son ficticios. La lección 35.2 añade un retroceso que empareja filas por clave, modela filas duplicadas y trata las claves nulas de forma explícita."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Open pension-lab from lesson 16.2. Add src/limits.ts, add an import and compile-only checks to src/type-checks.ts, and add test/limits.test.js. Check the types, compile, then run six tests. The pension rows are fictional.",
+      "es": "Abre pension-lab de la lección 16.2. Agrega src/limits.ts, añade una importación y comprobaciones de solo compilación a src/type-checks.ts, y agrega test/limits.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Las filas de pensión son ficticias."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project from the baseline.",
+          "es": "Entra en el proyecto desde la línea base."
+        }
+      },
+      {
+        "text": "export interface NameRow {\n  readonly memberId: string;\n  readonly name: string;\n}\n\nexport interface ServiceRow {\n  readonly memberId: string;\n  readonly years: number;\n}\n\nexport type MemberPair = readonly [NameRow, ServiceRow];\n\nexport const memberPairs = (\n  names: readonly NameRow[],\n  services: readonly ServiceRow[],\n): readonly MemberPair[] => {\n  const pairs: MemberPair[] = [];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of src/limits.ts. It defines the two row shapes and the product pair.",
+          "es": "Guarda esto como el inicio de src/limits.ts. Define las dos formas de fila y el par producto."
+        }
+      },
+      {
+        "text": "  for (const name of names) {\n    for (const service of services) {\n      pairs.push([name, service]);\n    }\n  }\n  return pairs;\n};\n\nexport const firstProjection = (pair: MemberPair): NameRow => pair[0];\nexport const secondProjection = (pair: MemberPair): ServiceRow => pair[1];\n\nexport type SourceRow =\n  | { readonly kind: 'name'; readonly name: NameRow }\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue src/limits.ts with the product, projections, coproduct and eliminator.",
+          "es": "Continúa src/limits.ts con el producto, las proyecciones, el coproducto y el eliminador."
+        }
+      },
+      {
+        "text": "  | { readonly kind: 'service'; readonly service: ServiceRow };\n\nexport const injectName = (name: NameRow): SourceRow => ({ kind: 'name', name });\nexport const injectService = (service: ServiceRow): SourceRow => ({ kind: 'service', service });\n\nexport const sourceLabel = (row: SourceRow): string => {\n  if (row.kind === 'name') return `${row.name.memberId}: ${row.name.name}`;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue src/limits.ts with the product, projections, coproduct and eliminator.",
+          "es": "Continúa src/limits.ts con el producto, las proyecciones, el coproducto y el eliminador."
+        }
+      },
+      {
+        "text": "  return `${row.service.memberId}: ${row.service.years} years`;\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue src/limits.ts with the product, projections, coproduct and eliminator.",
+          "es": "Continúa src/limits.ts con el producto, las proyecciones, el coproducto y el eliminador."
+        }
+      },
+      {
+        "text": "import {\n  firstProjection,\n  injectName,\n  injectService,\n  memberPairs,\n  secondProjection,\n  sourceLabel,\n  type MemberPair,\n  type NameRow,\n  type ServiceRow,\n  type SourceRow,\n} from './limits.js';",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Add this import to the top of src/type-checks.ts, beside the existing imports. The file is checked but not run.",
+          "es": "Añade esta importación al inicio de src/type-checks.ts, junto a las importaciones existentes. El archivo se comprueba, pero no se ejecuta."
+        }
+      },
+      {
+        "text": "const limitName: NameRow = { memberId: 'P-0301', name: 'Ada Example' };\nconst limitService: ServiceRow = { memberId: 'P-0301', years: 24 };\nconst limitPair: MemberPair = [limitName, limitService];\nconst limitFirst: NameRow = firstProjection(limitPair);\nconst limitSecond: ServiceRow = secondProjection(limitPair);\nconst limitPairs: readonly MemberPair[] = memberPairs([limitName], [limitService]);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Append these compile-only values and expected errors to src/type-checks.ts.",
+          "es": "Agrega estos valores de solo compilación y errores esperados a src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const limitRows: readonly SourceRow[] = [injectName(limitName), injectService(limitService)];\nconst limitLabels: readonly string[] = limitRows.map(sourceLabel);\nconst limitCount: number = limitPairs.length;\n\n// @ts-expect-error a product pair has exactly two positions.\nconst limitBadPair: MemberPair = [limitName];\n// @ts-expect-error the first position of a MemberPair is a NameRow.\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue the compile-only values and expected errors in src/type-checks.ts.",
+          "es": "Continúa los valores de solo compilación y errores esperados en src/type-checks.ts."
+        }
+      },
+      {
+        "text": "const limitBadOrder: MemberPair = [limitService, limitName];\n\nexport const limitChecks = [\n  limitName,\n  limitService,\n  limitPair,\n  limitFirst,\n  limitSecond,\n  limitPairs,\n  limitRows,\n  limitLabels,\n  limitCount,\n  limitBadPair,\n  limitBadOrder,\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue the compile-only values and expected errors in src/type-checks.ts.",
+          "es": "Continúa los valores de solo compilación y errores esperados en src/type-checks.ts."
+        }
+      },
+      {
+        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  firstProjection,\n  injectName,\n  injectService,\n  memberPairs,\n  secondProjection,\n  sourceLabel,\n} from '../dist/limits.js';\n\nconst names = [\n  { memberId: 'P-0301', name: 'Ada Example' },\n  { memberId: 'P-0302', name: 'Ben Example' },\n];\nconst services = [\n  { memberId: 'P-0301', years: 24 },\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as the start of test/limits.test.js. The tests import the emitted file.",
+          "es": "Guarda esto como el inicio de test/limits.test.js. Las pruebas importan el archivo emitido."
+        }
+      },
+      {
+        "text": "  { memberId: 'P-0302', years: 31 },\n];\n\ntest('memberPairs returns every ordered pair', () => {\n  assert.equal(memberPairs(names, services).length, 4);\n});\n\ntest('projections recover a name row and a service row', () => {\n  const [pair] = memberPairs([names[0]], [services[0]]);\n  assert.deepEqual(firstProjection(pair), names[0]);\n  assert.deepEqual(secondProjection(pair), services[0]);\n});\n\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/limits.test.js with the next test cases.",
+          "es": "Continúa test/limits.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "test('memberPairs with an empty table returns no pairs', () => {\n  assert.deepEqual(memberPairs(names, []), []);\n  assert.deepEqual(memberPairs([], services), []);\n});\n\ntest('injectName and injectService keep both alternatives', () => {\n  assert.deepEqual(injectName(names[0]), { kind: 'name', name: names[0] });\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/limits.test.js with the next test cases.",
+          "es": "Continúa test/limits.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "  assert.deepEqual(injectService(services[0]), { kind: 'service', service: services[0] });\n});\n\ntest('sourceLabel handles name rows', () => {\n  assert.equal(sourceLabel(injectName(names[0])), 'P-0301: Ada Example');\n});\n\ntest('sourceLabel handles service rows', () => {\n  assert.equal(sourceLabel(injectService(services[1])), 'P-0302: 31 years');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Continue test/limits.test.js with the next test cases.",
+          "es": "Continúa test/limits.test.js con los siguientes casos de prueba."
+        }
+      },
+      {
+        "text": "npx tsc --noEmit",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the project and writes nothing. Each // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
+          "es": "Comprueba el proyecto y no escribe nada. Cada línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con código 0."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Writes dist/ and the other emitted files. A clean run prints nothing and exits with code 0.",
+          "es": "Escribe dist/ y los demás archivos emitidos. Una ejecución limpia no imprime nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/limits.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Reports six passing tests and exits with code 0.",
+          "es": "Informa seis pruebas aprobadas y termina con código 0."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "The source steps make src/limits.ts. The import step and check steps extend src/type-checks.ts. The test steps make test/limits.test.js. The limit names avoid clashes with earlier lessons.",
+        "es": "Los pasos de código forman src/limits.ts. El paso de importación y los pasos de comprobación amplían src/type-checks.ts. Los pasos de prueba forman test/limits.test.js. Los nombres de límites evitan choques con lecciones anteriores."
+      },
+      {
+        "en": "The two // @ts-expect-error directives mark expected tuple failures: a pair with one position is rejected, and a pair with the service row first is rejected. tsc fails if one expected error disappears.",
+        "es": "Las dos directivas // @ts-expect-error marcan fallos esperados de tupla: se rechaza un par con una sola posición y se rechaza un par con la fila de servicio primero. tsc falla si uno de estos errores desaparece."
+      },
+      {
+        "en": "The six tests check the number of pairs, both projections, the empty product, both coproduct injections and both labels. They use finite arrays.",
+        "es": "Las seis pruebas comprueban el número de pares, ambas proyecciones, el producto vacío, ambas inyecciones del coproducto y ambas etiquetas. Usan arreglos finitos."
+      },
+      {
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. The browser page has no TypeScript compiler (OI-035).",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. La página del navegador no tiene compilador de TypeScript (OI-035)."
+      },
+      {
+        "en": "The member ids, names, years and labels are fictional. The code models finite sets of rows; it does not connect to a database.",
+        "es": "Los identificadores de afiliado, nombres, años y etiquetas son ficticios. El código modela conjuntos finitos de filas; no se conecta a una base de datos."
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "M35.L1.P1",
+      "question": {
+        "en": "What is the difference between a cone and a co-cone?",
+        "es": "¿Cuál es la diferencia entre un cono y un co-cono?"
+      },
+      "answer": {
+        "en": "A cone has an apex with arrows from the apex to every object of the diagram, and its triangles commute. A co-cone reverses those arrows: they go from each object of the diagram to the apex. A limit is a universal cone; a colimit is a universal co-cone.",
+        "es": "Un cono tiene un ápice con flechas desde el ápice hacia cada objeto del diagrama, y sus triángulos conmutan. Un co-cono invierte esas flechas: van desde cada objeto del diagrama hacia el ápice. Un límite es un cono universal; un colimit es un co-cono universal."
+      }
+    },
+    {
+      "id": "M35.L1.P2",
+      "question": {
+        "en": "How many pairs does `memberPairs` return for two name rows and three service rows? What does it return when one table is empty?",
+        "es": "¿Cuántos pares devuelve `memberPairs` para dos filas de nombre y tres filas de servicio? ¿Qué devuelve cuando una tabla está vacía?"
+      },
+      "answer": {
+        "en": "It returns `2 * 3 = 6` pairs. If either table is empty, it returns an empty array because every ordered pair needs one row from each table.",
+        "es": "Devuelve `2 * 3 = 6` pares. Si cualquiera de las tablas está vacía, devuelve un arreglo vacío porque cada par ordenado necesita una fila de cada tabla."
+      }
+    },
+    {
+      "id": "M35.L1.P3",
+      "question": {
+        "en": "Explain why `memberPairs` models a product limit and `SourceRow` with `injectName` and `injectService` models a coproduct (a colimit). Name one limit of the six tests.",
+        "es": "Explica por qué `memberPairs` modela un producto límite y `SourceRow` con `injectName` e `injectService` modela un coproducto, que es un colimit. Nombra un límite de las seis pruebas."
+      },
+      "answer": {
+        "en": "`MemberPair` carries a name and a service together, and the two projections recover them; every pair of rows maps to one pair, matching the product universal property. `SourceRow` keeps exactly one of the two alternatives with a tag, and the two injections build each case; `sourceLabel` eliminates both cases, matching the coproduct universal property. The six tests check finite samples only; they do not prove the universal properties or cover infinite sets.",
+        "es": "`MemberPair` lleva un nombre y un servicio juntos, y las dos proyecciones los recuperan; cada par de filas se asigna a un par, como en la propiedad universal del producto. `SourceRow` conserva exactamente una de las dos alternativas con una etiqueta, y las dos inyecciones construyen cada caso; `sourceLabel` elimina ambos casos, como en la propiedad universal del coproducto. Las seis pruebas solo comprueban muestras finitas; no demuestran las propiedades universales ni cubren conjuntos infinitos."
+      }
+    }
+  ]
+}
