@@ -11,6 +11,18 @@ import { seedPreviewProgress } from './preview.ts';
 const CHAPTER = '/en/chapter/M01';
 const NOW = '2026-12-15T00:00:00.000Z';
 
+/**
+ * Timeout budgets in milliseconds, shared by the tests with the same cost. Firefox and WebKit
+ * need more time than the 30-second Playwright default on these flows.
+ */
+const HARNESS_SWEEP_TIMEOUT_MS = 1_200_000; // 61 lessons in both languages, one fresh page each
+const CAPSTONE_PILOTS_TIMEOUT_MS = 360_000; // C01 to C06 in one test
+const OPTIONAL_CAPSTONE_PILOTS_TIMEOUT_MS = 300_000; // D01 to D06 on a small screen in one test
+const REVIEWED_ASSESSMENT_TIMEOUT_MS = 120_000; // reviewed M13/M14 passes and the M15 dashboard flow
+const PROGRESS_FLOW_TIMEOUT_MS = 90_000; // forged record checks and the M14 dashboard flow
+const SHORT_FLOW_TIMEOUT_MS = 60_000; // Sources panel and the fresh M13 assessment
+const SOURCES_HEADING_VISIBLE_TIMEOUT_MS = 15_000; // first heading after navigating to Sources
+
 /** Lessons added after the initial draft: M05 to M07, M08.L2, and M17 to M43. */
 const NEW_LESSON_IDS = COURSE_MODULES.flatMap((module) => {
   const number = Number(module.id.slice(1));
@@ -148,7 +160,7 @@ test('module 01 shows both written lessons', async ({ page }) => {
 
 test('the lesson harness renders every new lesson in both languages', async ({ context }) => {
   // The sweep visits 122 pages in a fresh page per lesson; Firefox and WebKit need more time.
-  test.setTimeout(1_200_000);
+  test.setTimeout(HARNESS_SWEEP_TIMEOUT_MS);
   expect(NEW_LESSON_IDS).toHaveLength(61);
   for (const lang of ['en', 'es'] as const) {
     for (const lessonId of NEW_LESSON_IDS) {
@@ -196,9 +208,11 @@ test('the lesson harness renders every new lesson in both languages', async ({ c
 });
 
 test('the sources panel shows 254 cards in both languages', async ({ page }) => {
-  test.setTimeout(60_000);
+  test.setTimeout(SHORT_FLOW_TIMEOUT_MS);
   await page.goto('/en/sources');
-  await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible({
+    timeout: SOURCES_HEADING_VISIBLE_TIMEOUT_MS,
+  });
   await expect(page.locator('li.source-card')).toHaveCount(254); // 244 records and 10 licences
   await expect(page.locator('#source-SRC-CTFP-KLEISLI-MONAD-M26')).toBeVisible();
   await expect(page.locator('#source-SRC-CTFP-KLEISLI-MONAD-M26')).toContainText(
@@ -206,7 +220,9 @@ test('the sources panel shows 254 cards in both languages', async ({ page }) => 
   );
 
   await page.goto('/es/sources');
-  await expect(page.getByRole('heading', { level: 1, name: 'Fuentes' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('heading', { level: 1, name: 'Fuentes' })).toBeVisible({
+    timeout: SOURCES_HEADING_VISIBLE_TIMEOUT_MS,
+  });
   await expect(page.locator('li.source-card')).toHaveCount(254);
   await expect(page.locator('#source-SRC-CTFP-KLEISLI-MONAD-M26')).toContainText(
     'identity arrow for every object',
@@ -441,7 +457,7 @@ test('the preview stores no progress', async ({ page }) => {
 });
 
 test('forged pass stamps do not unlock later lesson previews', async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(PROGRESS_FLOW_TIMEOUT_MS);
   const cases = [
     { target: 'M09.L2', prerequisite: 'M08' },
     { target: 'M10.L2', prerequisite: 'M09' },
@@ -690,7 +706,7 @@ async function passReviewedModule(page: Page, scenario: ReviewedAssessmentScenar
 }
 
 test('the fresh M13 assessment hides reference answers until all three attempts are used', async ({ page }) => {
-  test.setTimeout(60_000);
+  test.setTimeout(SHORT_FLOW_TIMEOUT_MS);
   await page.goto('/en/assessment/M13');
   await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
@@ -852,7 +868,7 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
   const { moduleId, prerequisiteId } = scenario;
 
   test(`the reviewed ${moduleId} assessment records a module pass end to end`, async ({ page }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(REVIEWED_ASSESSMENT_TIMEOUT_MS);
     if (prerequisiteId === null) {
       // M13 is the reviewed pilot entry: the dashboard links to its first lesson, then the
       // chapter links to its assessment.
@@ -970,7 +986,7 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
 }
 
 test('the dashboard continues to M14 after an M13 pass', async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(PROGRESS_FLOW_TIMEOUT_MS);
   // Prior M01 lesson work must not pull the post-pass dashboard back to M01.
   await page.goto('/en/chapter/M01');
   await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
@@ -1020,7 +1036,7 @@ test('the dashboard links to the assessment when all M13 lessons are done', asyn
 });
 
 test('the dashboard continues to M15 after M14 and falls back to M01 after M15 lessons', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(REVIEWED_ASSESSMENT_TIMEOUT_MS);
   // Finish only M01.L1 before the reviewed passes, so the later fallback points to a later lesson.
   await page.goto('/en/chapter/M01');
   await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
@@ -1074,7 +1090,7 @@ test('the dashboard continues to M15 after M14 and falls back to M01 after M15 l
 });
 
 test('the reviewed C01 through C06 pilots are locked, open after their prerequisites and record passes with exact answers', async ({ page }, testInfo) => {
-  test.setTimeout(360_000);
+  test.setTimeout(CAPSTONE_PILOTS_TIMEOUT_MS);
   await page.goto('/en/capstone/C06');
   await expect(
     page.getByRole('heading', { level: 1, name: /C06 Complete offline actuarial SPA/ }),
@@ -2076,7 +2092,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 });
 
 test('a forged capstone pass in browser storage cannot open the workspace', async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(PROGRESS_FLOW_TIMEOUT_MS);
   await page.addInitScript(
     ({ at, key }: { at: string; key: string }) => {
       const record = {
@@ -2123,7 +2139,7 @@ test('a forged capstone pass in browser storage cannot open the workspace', asyn
 });
 
 test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a small screen and record passes', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(OPTIONAL_CAPSTONE_PILOTS_TIMEOUT_MS);
   await page.setViewportSize({ width: 390, height: 844 });
 
   // D02 is also optional and shares the M13 and M14 prerequisites; it stays locked on a fresh record.
