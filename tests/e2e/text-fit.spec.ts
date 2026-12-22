@@ -103,7 +103,7 @@ async function textFitIssues(page: Page): Promise<string[]> {
           }
           let clipped = false;
           for (
-            let ancestor = parent;
+            let ancestor: HTMLElement | null = parent;
             ancestor !== null && ancestor !== root;
             ancestor = ancestor.parentElement
           ) {

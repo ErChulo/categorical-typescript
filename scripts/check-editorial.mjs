@@ -36,7 +36,7 @@ function readInventory() {
   try {
     return { raw: JSON.parse(readFileSync(file, 'utf8')), error: null };
   } catch (error) {
-    return { raw: null, error: `${file}: ${error.message}` };
+    return { raw: null, error: `${file}: ${error instanceof Error ? error.message : String(error)}` };
   }
 }
 

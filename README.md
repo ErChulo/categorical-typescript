@@ -29,7 +29,7 @@ are gates G21 to G30; AMD-011 to AMD-014 add gates G31 to G34. See `docs/amendme
 ```bash
 npm install            # install from the lockfile
 npm run dev            # start the dev server on http://localhost:3000
-npm run typecheck      # type-check the core package and the web app
+npm run typecheck      # type-check core, web, test specs and check scripts
 npm test               # run the core unit tests
 npm run test:e2e       # Playwright browser tests; first run: npx playwright install --with-deps chromium
 npm run validate:content   # curriculum graph, lesson files, editorial inventory, doc versions, counts

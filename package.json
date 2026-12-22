@@ -31,13 +31,16 @@
     "test:e2e:firefox": "playwright test --config=playwright.cross-browser.config.ts --project=firefox",
     "test:e2e:webkit": "playwright test --config=playwright.cross-browser.config.ts --project=webkit",
     "test:e2e:offline": "npm run build && npm run build:offline && playwright test --config=playwright.offline.config.ts",
-    "typecheck": "npm run typecheck -w @ct/course-core && npm run typecheck -w @ct/web",
+    "typecheck": "npm run typecheck -w @ct/course-core && npm run typecheck -w @ct/web && npm run typecheck:tests && npm run typecheck:scripts",
+    "typecheck:tests": "tsc -p tsconfig.tests.json",
+    "typecheck:scripts": "tsc -p tsconfig.scripts.json",
     "validate:content": "npm run check:docs && npm run check:counts && npm run check:timeouts && npm run check:editorial && npm run validate:content -w @ct/web && npm run validate:content -w @ct/course-core",
     "report:bank": "node --experimental-strip-types scripts/report-exercise-bank.mjs",
     "check:bank": "node --experimental-strip-types scripts/report-exercise-bank.mjs --check"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
+    "@types/node": "22.20.8",
     "typescript": "7.0.2"
   }
 }

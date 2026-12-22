@@ -28,6 +28,7 @@ let changed = false;
 let problems = 0;
 
 for (const source of manifest.sources) {
+  /** @type {Buffer | null} */
   let buffer = null;
   try {
     buffer = await readFile(source.snapshot);

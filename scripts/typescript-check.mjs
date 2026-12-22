@@ -54,8 +54,10 @@ try {
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const body = await response.json();
-  if (typeof body.version !== 'string') throw new Error('No version in the registry response.');
-  latest = body.version;
+  const version =
+    typeof body === 'object' && body !== null && 'version' in body ? body.version : undefined;
+  if (typeof version !== 'string') throw new Error('No version in the registry response.');
+  latest = version;
 } catch (error) {
   console.error(`Lookup failed: ${error instanceof Error ? error.message : String(error)}`);
   console.error(`Source: ${source}`);

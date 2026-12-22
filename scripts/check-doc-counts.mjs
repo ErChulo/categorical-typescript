@@ -116,7 +116,9 @@ if (currentState !== '') {
       );
     }
   } catch (error) {
-    failures.push(`${CURRENT_STATE_FILE}: ${error.message}`);
+    failures.push(
+      `${CURRENT_STATE_FILE}: ${error instanceof Error ? error.message : String(error)}`,
+    );
   }
 }
 

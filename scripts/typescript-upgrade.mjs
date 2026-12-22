@@ -40,7 +40,9 @@ try {
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const body = await response.json();
-  if (body.version !== target) throw new Error(`Registry answered ${body.version}.`);
+  const version =
+    typeof body === 'object' && body !== null && 'version' in body ? body.version : undefined;
+  if (version !== target) throw new Error(`Registry answered ${String(version)}.`);
 } catch (error) {
   console.error(`Upgrade stopped: ${error instanceof Error ? error.message : String(error)}`);
   console.error(`Source: ${registryUrl}`);
