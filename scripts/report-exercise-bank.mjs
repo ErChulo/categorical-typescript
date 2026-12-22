@@ -24,6 +24,28 @@ const bankPath = `${root}apps/web/src/content/exercise-bank.json`;
 const reportPath = `${root}docs/EXERCISE-BANK-REPORT.md`;
 const checkOnly = process.argv.includes('--check');
 
+/** @typedef {typeof import('../apps/web/src/content/exercise-bank.json')} ExerciseBankJson */
+/** @typedef {import('../packages/course-core/src/exerciseBank.ts').BankDocument} BankDocument */
+/** @typedef {import('../packages/course-core/src/exerciseBank.ts').BankItem} BankItem */
+/** @typedef {ExerciseBankJson['items'][number]} ExerciseBankItemJson */
+
+// Compile-time guards: a renamed JSON key fails the typecheck.
+/** @type {Exclude<keyof ExerciseBankJson, keyof BankDocument> extends never ? true : never} */
+const bankKeysMatch = true;
+/** @type {Exclude<keyof ExerciseBankItemJson, keyof BankItem> extends never ? true : never} */
+const bankItemKeysMatch = true;
+/** @type {Exclude<keyof ExerciseBankItemJson['provenance'], keyof BankItem['provenance']> extends never ? true : never} */
+const bankProvenanceKeysMatch = true;
+/** @type {Exclude<keyof ExerciseBankItemJson['prompt'], keyof BankItem['prompt']> extends never ? true : never} */
+const bankPromptKeysMatch = true;
+/** @type {Exclude<keyof ExerciseBankItemJson['solution'], keyof BankItem['solution']> extends never ? true : never} */
+const bankSolutionKeysMatch = true;
+/** @type {Exclude<keyof ExerciseBankItemJson['rubric'], keyof BankItem['rubric']> extends never ? true : never} */
+const bankRubricKeysMatch = true;
+/** @type {Exclude<keyof ExerciseBankItemJson['hints'][number], keyof BankItem['hints'][number]> extends never ? true : never} */
+const bankHintKeysMatch = true;
+
+/** @type {ExerciseBankJson} */
 const raw = JSON.parse(readFileSync(bankPath, 'utf8'));
 const parsed = parseExerciseBank(raw);
 if (!parsed.ok) {

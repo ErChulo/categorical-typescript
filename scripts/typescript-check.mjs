@@ -25,6 +25,9 @@ import { listPackageFiles } from './package-files.mjs';
 
 const root = new URL('..', import.meta.url);
 const manifestPath = new URL('version.json', root);
+/** @typedef {typeof import('../version.json')} VersionJson */
+/** @typedef {typeof import('../node_modules/typescript/package.json') & { browser?: unknown, exports?: unknown }} InstalledPackageJson */
+/** @type {VersionJson} */
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const write = process.argv.includes('--write');
 
@@ -63,6 +66,7 @@ try {
     signal: AbortSignal.timeout(15_000),
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  /** @type {unknown} */
   const body = await response.json();
   const version =
     typeof body === 'object' && body !== null && 'version' in body ? body.version : undefined;
@@ -110,6 +114,7 @@ console.log(`Release notes are not machine-checked. Read ${manifest.releaseNotes
 
 /** Read the installed package and say what a browser could load from it. */
 function probeInstalledCompiler() {
+  /** @type {InstalledPackageJson} */
   let pkg;
   try {
     pkg = JSON.parse(readFileSync(join(installedRoot, 'package.json'), 'utf8'));

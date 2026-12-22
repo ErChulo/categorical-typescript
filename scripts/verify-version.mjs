@@ -10,13 +10,30 @@
 import { readFileSync } from 'node:fs';
 
 const root = new URL('..', import.meta.url);
+// Shapes come from the JSON files, so a renamed field fails the typecheck.
+/** @typedef {typeof import('../version.json')} VersionJson */
+/** @typedef {import('../packages/course-core/src/version.ts').VersionManifest} VersionManifest */
+/** @typedef {typeof import('../docs/typescript-features.json')} FeaturesJson */
+/** @typedef {typeof import('../node_modules/typescript/package.json')} InstalledPackageJson */
+/** @typedef {typeof import('../package.json')} RootPackageJson */
+/** @typedef {typeof import('../packages/course-core/package.json')} CorePackageJson */
+/** @typedef {typeof import('../apps/web/package.json')} WebPackageJson */
+/** @typedef {typeof import('../tsconfig.base.json')} BaseConfigJson */
 /**
  * @param {string} path
  * @returns {string}
  */
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
-/** @param {string} path */
+/**
+ * @template T
+ * @param {string} path
+ * @returns {T}
+ */
 const readJson = (path) => JSON.parse(read(path));
+
+// Compile-time guard: a renamed version.json key fails the typecheck.
+/** @type {Exclude<keyof VersionJson, keyof VersionManifest> extends never ? true : never} */
+const versionKeysMatch = true;
 
 /** @type {string[]} */
 const problems = [];
@@ -28,11 +45,18 @@ const check = (ok, message) => {
   if (!ok) problems.push(message);
 };
 
+/** @type {VersionJson} */
 const manifest = readJson('version.json');
-const installed = readJson('node_modules/typescript/package.json').version;
+/** @type {InstalledPackageJson} */
+const installedPackage = readJson('node_modules/typescript/package.json');
+const installed = installedPackage.version;
+/** @type {RootPackageJson} */
 const rootPackage = readJson('package.json');
+/** @type {CorePackageJson} */
 const corePackage = readJson('packages/course-core/package.json');
+/** @type {WebPackageJson} */
 const webPackage = readJson('apps/web/package.json');
+/** @type {BaseConfigJson} */
 const baseConfig = readJson('tsconfig.base.json');
 
 check(manifest.schemaVersion === 1, 'version.json: schemaVersion must be 1.');
@@ -53,6 +77,7 @@ check(
   `Installed TypeScript is ${installed}, but version.json records compilerVersion ${manifest.compilerVersion}. Run npm ci or update version.json.`,
 );
 
+/** @type {Array<[string, string | undefined]>} */
 const pins = [
   ['package.json', rootPackage.devDependencies?.typescript],
   ['packages/course-core/package.json', corePackage.devDependencies?.typescript],
@@ -67,6 +92,7 @@ for (const [file, pin] of pins) {
   );
 }
 
+/** @type {FeaturesJson} */
 let features;
 try {
   features = readJson(manifest.featuresFile);

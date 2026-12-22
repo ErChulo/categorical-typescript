@@ -58,6 +58,7 @@ const HISTORY_NOT_SCANNED = [
   'docs/version-reports/',
 ];
 
+/** @type {typeof import('../version.json')} */
 const manifest = JSON.parse(readFileSync(`${root}version.json`, 'utf8'));
 const targetVersion = manifest.targetVersion;
 if (typeof targetVersion !== 'string') {

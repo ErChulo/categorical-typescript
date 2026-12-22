@@ -17,6 +17,19 @@ import { join } from 'node:path';
 
 const MANIFEST = 'sources/manifest.json';
 const LESSON_DIR = 'apps/web/src/content/lessons';
+/** @typedef {typeof import('../sources/manifest.json')} ManifestJson */
+/** @typedef {import('../packages/course-core/src/sources.ts').SourceManifest} SourceManifestSchema */
+/** @typedef {import('../packages/course-core/src/sources.ts').SourceLicense} SourceLicenseSchema */
+/** @typedef {import('../packages/course-core/src/sources.ts').SourceRecord} SourceRecordSchema */
+/** @typedef {typeof import('../apps/web/src/content/lessons/m05.l1.json')} LessonJson */
+
+// Compile-time guards: a renamed manifest key fails the typecheck.
+/** @type {Exclude<keyof ManifestJson, keyof SourceManifestSchema> extends never ? true : never} */
+const manifestKeysMatch = true;
+/** @type {Exclude<keyof ManifestJson['licenses'][number], keyof SourceLicenseSchema> extends never ? true : never} */
+const licenseKeysMatch = true;
+/** @type {Exclude<keyof ManifestJson['sources'][number], keyof SourceRecordSchema> extends never ? true : never} */
+const sourceKeysMatch = true;
 
 /** @type {string[]} */
 const problems = [];
@@ -37,6 +50,7 @@ const nonEmpty = (value) => typeof value === 'string' && value.trim() !== '';
  */
 const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
 
+/** @type {ManifestJson} */
 const manifest = JSON.parse(await readFile(MANIFEST, 'utf8'));
 
 if (manifest.schemaVersion !== 1) fail(MANIFEST, 'schemaVersion must be 1');
@@ -44,6 +58,7 @@ if (!Array.isArray(manifest.sources) || manifest.sources.length === 0) {
   fail(MANIFEST, 'sources must be a non-empty array');
 }
 
+/** @type {Set<string>} */
 const licenseIds = new Set();
 for (const [index, license] of (manifest.licenses ?? []).entries()) {
   const where = `${MANIFEST} licenses[${index}]`;
@@ -58,6 +73,7 @@ for (const [index, license] of (manifest.licenses ?? []).entries()) {
   licenseIds.add(license.id);
 }
 
+/** @type {Map<string, ManifestJson['sources'][number]>} */
 const byId = new Map();
 for (const [index, source] of (manifest.sources ?? []).entries()) {
   const where = `${MANIFEST} sources[${index}]${source.id ? ` (${source.id})` : ''}`;
@@ -66,7 +82,16 @@ for (const [index, source] of (manifest.sources ?? []).entries()) {
   if (byId.has(source.id)) fail(where, 'id is used twice');
   byId.set(source.id, source);
 
-  for (const field of ['publisher', 'title', 'section', 'anchor', 'snapshot', 'method', 'attribution', 'excerpt']) {
+  for (const field of /** @type {(keyof ManifestJson['sources'][number])[]} */ ([
+    'publisher',
+    'title',
+    'section',
+    'anchor',
+    'snapshot',
+    'method',
+    'attribution',
+    'excerpt',
+  ])) {
     if (!nonEmpty(source[field])) fail(where, `${field} is required`);
   }
   if (!/^https:\/\//.test(source.url ?? '')) fail(where, 'url must use https');
@@ -110,12 +135,14 @@ for (const license of manifest.licenses ?? []) {
 }
 
 const files = (await readdir(LESSON_DIR)).filter((name) => name.endsWith('.json'));
+/** @type {Map<string, number>} */
 const used = new Map();
 let references = 0;
 let lessons = 0;
 
 for (const file of files.sort()) {
   const path = `${LESSON_DIR}/${file}`;
+  /** @type {LessonJson} */
   const lesson = JSON.parse(await readFile(path, 'utf8'));
   lessons += 1;
   const provenance = lesson.provenance ?? {};

@@ -27,6 +27,8 @@ const today = new Date().toISOString().slice(0, 10);
  */
 const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
 
+/** @typedef {typeof import('../sources/manifest.json')} ManifestJson */
+/** @type {ManifestJson} */
 const manifest = JSON.parse(await readFile(MANIFEST, 'utf8'));
 let changed = false;
 let problems = 0;

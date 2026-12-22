@@ -68,7 +68,7 @@ export function loadBrowserTestCounts(root) {
   }
 
   try {
-    const counts = countPlaywrightTests(JSON.parse(output));
+    const counts = countPlaywrightTests(/** @type {unknown} */ (JSON.parse(output)));
     return { counts, failures: browserProjectProblems(counts) };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

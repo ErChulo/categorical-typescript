@@ -16,7 +16,13 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const root = new URL('..', import.meta.url);
 const rootPath = new URL('.', root).pathname;
-/** @param {string} path */
+// The manifest type comes from version.json, so a renamed field fails the typecheck.
+/** @typedef {typeof import('../version.json')} VersionJson */
+/**
+ * @template T
+ * @param {string} path
+ * @returns {T}
+ */
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
 /**
  * @param {string} path
@@ -34,6 +40,7 @@ if (target === undefined || !/^\d+\.\d+\.\d+$/.test(target)) {
   process.exit(1);
 }
 
+/** @type {VersionJson} */
 const manifest = readJson('version.json');
 const previous = manifest.targetVersion;
 const registryUrl = `https://registry.npmjs.org/typescript/${target}`;
@@ -44,6 +51,7 @@ try {
     signal: AbortSignal.timeout(15_000),
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  /** @type {unknown} */
   const body = await response.json();
   const version =
     typeof body === 'object' && body !== null && 'version' in body ? body.version : undefined;

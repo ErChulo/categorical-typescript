@@ -26,22 +26,11 @@ const MANIFEST = 'sources/manifest.json';
 const LESSON_DIR = 'apps/web/src/content/lessons';
 const REPORT_DIR = 'docs/version-reports';
 
-/**
- * @typedef {{
- *   id: string,
- *   feature: string,
- *   introducedIn: string,
- *   chapter?: string | null,
- *   status: string,
- * }} FeatureRow
- * @typedef {{
- *   id: string,
- *   title: string,
- *   publisher: string,
- *   version: string,
- *   concepts?: string[],
- * }} SourceRow
- */
+// Shapes come from the JSON files, so a renamed field fails the typecheck.
+/** @typedef {typeof import('../version.json')} VersionJson */
+/** @typedef {typeof import('../docs/typescript-features.json')} FeaturesJson */
+/** @typedef {typeof import('../sources/manifest.json')} ManifestJson */
+/** @typedef {typeof import('../apps/web/src/content/lessons/m05.l1.json')} LessonJson */
 
 /**
  * @param {string} flag
@@ -60,6 +49,7 @@ const fail = (message) => {
 
 const semver = /^\d+\.\d+\.\d+$/;
 
+/** @type {VersionJson} */
 const manifestVersion = JSON.parse(await readFile(VERSION_FILE, 'utf8'));
 const requested = valueOf('--version') ?? manifestVersion.latestKnownVersion;
 const note = valueOf('--note');
@@ -67,14 +57,17 @@ const note = valueOf('--note');
 if (!semver.test(requested ?? '')) {
   fail(`--version needs an exact stable version like 7.1.0, not ${JSON.stringify(requested)}`);
 } else {
+  /** @type {FeaturesJson} */
   const featuresFile = JSON.parse(await readFile(manifestVersion.featuresFile, 'utf8'));
-  const featureRows = /** @type {FeatureRow[]} */ (featuresFile.features ?? []);
+  const featureRows = featuresFile.features ?? [];
+  /** @type {ManifestJson} */
   const sourceManifest = JSON.parse(await readFile(MANIFEST, 'utf8'));
-  const sourceRows = /** @type {SourceRow[]} */ (sourceManifest.sources ?? []);
+  const sourceRows = sourceManifest.sources ?? [];
 
   const lessonFiles = (await readdir(LESSON_DIR)).filter((name) => name.endsWith('.json')).sort();
   const lessons = [];
   for (const file of lessonFiles) {
+    /** @type {LessonJson} */
     const lesson = JSON.parse(await readFile(join(LESSON_DIR, file), 'utf8'));
     lessons.push({
       id: lesson.id,

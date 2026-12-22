@@ -16,21 +16,32 @@ export const CURRENT_STATE_FILE = 'docs/CURRENT-STATE.md';
 export const COUNTS_BLOCK_START = '<!-- counts:start -->';
 export const COUNTS_BLOCK_END = '<!-- counts:end -->';
 
-/**
- * @typedef {{ id: string, publisher: string, license: string, snapshot: string }} ManifestSource
- * @typedef {{ id: string, evidence: string }} ManifestLicence
- * @typedef {{
- *   id: string,
- *   provenance: {
- *     sourceRefs: Array<string | { sourceId: string }>,
- *     classification?: string[],
- *   },
- * }} LessonRecord
- * @typedef {{ contentId: string, kind: string, reviewState: string }} InventoryEntry
- * @typedef {{ status: string, introducedIn?: string | null, plannedModule?: string | null }} ConceptRecord
- */
+// Shapes come from the JSON files, so a renamed field fails the typecheck.
+/** @typedef {typeof import('../../sources/manifest.json')} SourceManifestJson */
+/** @typedef {SourceManifestJson['sources'][number]} ManifestSource */
+/** @typedef {typeof import('../../docs/editorial-inventory.json')} EditorialInventoryJson */
+/** @typedef {typeof import('../../apps/web/src/content/concepts.json')} ConceptRegistryJson */
+/** @typedef {import('../../packages/course-core/src/concepts.ts').Concept} ConceptSchema */
+/** @typedef {ConceptRegistryJson['concepts'][number]} ConceptJson */
+/** @typedef {ConceptJson['assessments'][number]} ConceptAssessmentJson */
+/** @typedef {typeof import('../../apps/web/src/content/lessons/m05.l1.json')} LessonRecord */
 
-/** @param {string} root @param {string} file */
+// Compile-time guards: a renamed registry key fails the typecheck.
+/** @type {Exclude<keyof ConceptRegistryJson, 'version' | 'concepts'> extends never ? true : never} */
+const conceptRegistryKeysMatch = true;
+/** @type {Exclude<keyof ConceptJson, keyof ConceptSchema> extends never ? true : never} */
+const conceptKeysMatch = true;
+/** @type {Exclude<keyof ConceptJson['title'], keyof ConceptSchema['title']> extends never ? true : never} */
+const conceptTitleKeysMatch = true;
+/** @type {Exclude<keyof ConceptAssessmentJson, keyof ConceptSchema['assessments'][number]> extends never ? true : never} */
+const conceptAssessmentKeysMatch = true;
+
+/**
+ * @template T
+ * @param {string} root
+ * @param {string} file
+ * @returns {T}
+ */
 const readJson = (root, file) => JSON.parse(readFileSync(path.join(root, file), 'utf8'));
 
 /**
@@ -41,11 +52,11 @@ export function loadCourseCounts(root) {
   const failures = [];
   const lessonFolder = path.join(root, 'apps', 'web', 'src', 'content', 'lessons');
 
-  /** @type {{ sources: ManifestSource[], licenses: ManifestLicence[] }} */
+  /** @type {SourceManifestJson} */
   const manifest = readJson(root, 'sources/manifest.json');
-  /** @type {{ entries: InventoryEntry[] }} */
+  /** @type {EditorialInventoryJson} */
   const inventory = readJson(root, 'docs/editorial-inventory.json');
-  /** @type {{ concepts: ConceptRecord[] }} */
+  /** @type {ConceptRegistryJson} */
   const registry = readJson(root, 'apps/web/src/content/concepts.json');
   /** @type {LessonRecord[]} */
   const lessons = readdirSync(lessonFolder)
@@ -87,9 +98,10 @@ export function loadCourseCounts(root) {
   const m03NodeIds = m03.filter((id) => sourceById.get(id)?.publisher === 'OpenJS Foundation');
   const conceptModuleIds = new Set(
     registry.concepts
-      .map((concept) =>
-        concept.status === 'reviewed' ? concept.introducedIn : concept.plannedModule,
-      )
+      .map((concept) => {
+        if (concept.status === 'reviewed') return concept.introducedIn;
+        return 'plannedModule' in concept ? concept.plannedModule : undefined;
+      })
       .filter((value) => value !== undefined)
       .map((value) => String(value).split('.')[0] ?? ''),
   );

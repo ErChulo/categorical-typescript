@@ -21,6 +21,23 @@ import {
 } from '../packages/course-core/src/editorial.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+/** @typedef {typeof import('../docs/editorial-inventory.json')} InventoryJson */
+/** @typedef {import('../packages/course-core/src/editorial.ts').EditorialInventory} EditorialInventory */
+/** @typedef {import('../packages/course-core/src/editorial.ts').EditorialEntry} EditorialEntry */
+/** @typedef {InventoryJson['entries'][number]} InventoryEntryJson */
+/** @typedef {InventoryEntryJson['checks'][number]} InventoryCheckJson */
+
+// Compile-time guards: a renamed JSON key fails the typecheck.
+/** @type {Exclude<keyof InventoryJson, keyof EditorialInventory> extends never ? true : never} */
+const inventoryKeysMatch = true;
+/** @type {Exclude<keyof InventoryEntryJson, keyof EditorialEntry> extends never ? true : never} */
+const inventoryEntryKeysMatch = true;
+/**
+ * @type {Exclude<keyof InventoryCheckJson, keyof EditorialEntry['checks'][number]> extends never
+ *   ? true
+ *   : never}
+ */
+const inventoryCheckKeysMatch = true;
 
 function lessonIds() {
   const folder = path.join(root, 'apps', 'web', 'src', 'content', 'lessons');
@@ -31,10 +48,16 @@ function lessonIds() {
     .sort();
 }
 
+/**
+ * @returns {{ raw: InventoryJson, error: null } | { raw: null, error: string }}
+ */
 function readInventory() {
   const file = path.join(root, 'docs', 'editorial-inventory.json');
   try {
-    return { raw: JSON.parse(readFileSync(file, 'utf8')), error: null };
+    return {
+      raw: /** @type {InventoryJson} */ (JSON.parse(readFileSync(file, 'utf8'))),
+      error: null,
+    };
   } catch (error) {
     return { raw: null, error: `${file}: ${error instanceof Error ? error.message : String(error)}` };
   }
