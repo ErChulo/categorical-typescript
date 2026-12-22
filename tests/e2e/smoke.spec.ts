@@ -2,6 +2,19 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { COURSE_MODULES, type ModuleProgress, type ProgressRecord } from '@ct/course-core';
 import { seedPreviewProgress } from './preview.ts';
+import {
+  CAPSTONE_PILOTS_TIMEOUT_MS,
+  CLEARED_NOTES_WAIT_MS,
+  DRAFT_AUTOSAVE_WAIT_MS,
+  FORM_AUTOSAVE_WAIT_MS,
+  HARNESS_SWEEP_TIMEOUT_MS,
+  LONG_SWEEP_TIMEOUT_MS,
+  MEDIUM_FLOW_TIMEOUT_MS,
+  MULTI_STEP_FLOW_TIMEOUT_MS,
+  NOTES_AUTOSAVE_WAIT_MS,
+  PAGE_READY_TIMEOUT_MS,
+  SHORT_FLOW_TIMEOUT_MS,
+} from './timeouts.ts';
 
 /**
  * Browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
@@ -10,18 +23,6 @@ import { seedPreviewProgress } from './preview.ts';
 
 const CHAPTER = '/en/chapter/M01';
 const NOW = '2026-12-15T00:00:00.000Z';
-
-/**
- * Timeout budgets in milliseconds, shared by the tests with the same cost. Firefox and WebKit
- * need more time than the 30-second Playwright default on these flows.
- */
-const HARNESS_SWEEP_TIMEOUT_MS = 1_200_000; // 61 lessons in both languages, one fresh page each
-const CAPSTONE_PILOTS_TIMEOUT_MS = 360_000; // C01 to C06 in one test
-const OPTIONAL_CAPSTONE_PILOTS_TIMEOUT_MS = 300_000; // D01 to D06 on a small screen in one test
-const REVIEWED_ASSESSMENT_TIMEOUT_MS = 120_000; // reviewed M13/M14 passes and the M15 dashboard flow
-const PROGRESS_FLOW_TIMEOUT_MS = 90_000; // forged record checks and the M14 dashboard flow
-const SHORT_FLOW_TIMEOUT_MS = 60_000; // Sources panel and the fresh M13 assessment
-const SOURCES_HEADING_VISIBLE_TIMEOUT_MS = 15_000; // first heading after navigating to Sources
 
 /** Lessons added after the initial draft: M05 to M07, M08.L2, and M17 to M43. */
 const NEW_LESSON_IDS = COURSE_MODULES.flatMap((module) => {
@@ -211,7 +212,7 @@ test('the sources panel shows 254 cards in both languages', async ({ page }) => 
   test.setTimeout(SHORT_FLOW_TIMEOUT_MS);
   await page.goto('/en/sources');
   await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible({
-    timeout: SOURCES_HEADING_VISIBLE_TIMEOUT_MS,
+    timeout: PAGE_READY_TIMEOUT_MS,
   });
   await expect(page.locator('li.source-card')).toHaveCount(254); // 244 records and 10 licences
   await expect(page.locator('#source-SRC-CTFP-KLEISLI-MONAD-M26')).toBeVisible();
@@ -221,7 +222,7 @@ test('the sources panel shows 254 cards in both languages', async ({ page }) => 
 
   await page.goto('/es/sources');
   await expect(page.getByRole('heading', { level: 1, name: 'Fuentes' })).toBeVisible({
-    timeout: SOURCES_HEADING_VISIBLE_TIMEOUT_MS,
+    timeout: PAGE_READY_TIMEOUT_MS,
   });
   await expect(page.locator('li.source-card')).toHaveCount(254);
   await expect(page.locator('#source-SRC-CTFP-KLEISLI-MONAD-M26')).toContainText(
@@ -457,7 +458,7 @@ test('the preview stores no progress', async ({ page }) => {
 });
 
 test('forged pass stamps do not unlock later lesson previews', async ({ page }) => {
-  test.setTimeout(PROGRESS_FLOW_TIMEOUT_MS);
+  test.setTimeout(MEDIUM_FLOW_TIMEOUT_MS);
   const cases = [
     { target: 'M09.L2', prerequisite: 'M08' },
     { target: 'M10.L2', prerequisite: 'M09' },
@@ -712,7 +713,7 @@ test('the fresh M13 assessment hides reference answers until all three attempts 
   await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
 
   for (let attempt = 0; attempt < 3; attempt += 1) {
-    if (attempt > 0) await page.waitForTimeout(1100);
+    if (attempt > 0) await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
     await fillAssessmentAttempt(page, CRITICAL_ERROR_FACTS, 'Attempt with wrong exact answers.');
     await expect(page.getByText(/This part scores/)).toHaveCount(0);
     await page.getByRole('button', { name: 'Submit attempt' }).click();
@@ -868,7 +869,7 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
   const { moduleId, prerequisiteId } = scenario;
 
   test(`the reviewed ${moduleId} assessment records a module pass end to end`, async ({ page }) => {
-    test.setTimeout(REVIEWED_ASSESSMENT_TIMEOUT_MS);
+    test.setTimeout(MULTI_STEP_FLOW_TIMEOUT_MS);
     if (prerequisiteId === null) {
       // M13 is the reviewed pilot entry: the dashboard links to its first lesson, then the
       // chapter links to its assessment.
@@ -937,7 +938,7 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
 
     // The retry with the exact answers passes, pending the last lesson. No retries remain, so
     // the reference answers appear now.
-    await page.waitForTimeout(1100);
+    await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
     await fillAssessmentAttempt(page, scenario.goodFacts, scenario.evidenceText);
     await expect(page.getByText(/This part scores/)).toHaveCount(0);
     await page.getByRole('button', { name: 'Submit attempt' }).click();
@@ -986,7 +987,7 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
 }
 
 test('the dashboard continues to M14 after an M13 pass', async ({ page }) => {
-  test.setTimeout(PROGRESS_FLOW_TIMEOUT_MS);
+  test.setTimeout(MEDIUM_FLOW_TIMEOUT_MS);
   // Prior M01 lesson work must not pull the post-pass dashboard back to M01.
   await page.goto('/en/chapter/M01');
   await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
@@ -1036,7 +1037,7 @@ test('the dashboard links to the assessment when all M13 lessons are done', asyn
 });
 
 test('the dashboard continues to M15 after M14 and falls back to M01 after M15 lessons', async ({ page }) => {
-  test.setTimeout(REVIEWED_ASSESSMENT_TIMEOUT_MS);
+  test.setTimeout(MULTI_STEP_FLOW_TIMEOUT_MS);
   // Finish only M01.L1 before the reviewed passes, so the later fallback points to a later lesson.
   await page.goto('/en/chapter/M01');
   await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
@@ -1286,7 +1287,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 
   // A wrong exact answer on the shipped C01 registry records a failed variant 1 attempt.
   await factInputs.nth(0).fill('999');
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
@@ -1308,7 +1309,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
       passedAt: null,
       attempts: [{ variant: 1, score: 80, status: 'CRITICAL_ERROR' }],
     });
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
 
   // A stored attempt resets the form, so variant 2 needs fresh exact answers, part evidence and notes.
   for (let index = 0; index < answers.length; index += 1) {
@@ -1322,7 +1323,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   const evidenceText =
     'Local npx tsc --noEmit and core tests passed; this browser checks exact answers only.';
   await page.getByLabel('Evidence and notes').fill(evidenceText);
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(NOTES_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Capstone C01 is passed.')).toBeVisible();
   await expect
@@ -1438,7 +1439,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await c02Inputs.nth(0).fill('9999');
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
@@ -1460,7 +1461,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
       passedAt: null,
       attempts: [{ variant: 1, score: 80, status: 'CRITICAL_ERROR' }],
     });
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
 
   // A stored attempt resets the form, so variant 2 needs fresh exact answers, evidence and notes.
   for (let index = 0; index < c02Answers.length; index += 1) {
@@ -1474,7 +1475,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   const c02EvidenceText =
     'Local npx tsc --noEmit and core tests passed for C02; this browser checks exact answers only.';
   await page.getByLabel('Evidence and notes').fill(c02EvidenceText);
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(NOTES_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Capstone C02 is passed.')).toBeVisible();
   await expect
@@ -1583,7 +1584,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await c03Inputs.nth(0).fill('999');
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
@@ -1605,7 +1606,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
       passedAt: null,
       attempts: [{ variant: 1, score: 80, status: 'CRITICAL_ERROR' }],
     });
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
 
   // A stored attempt resets the form, so variant 2 needs fresh exact answers, evidence and notes.
   for (let index = 0; index < c03Answers.length; index += 1) {
@@ -1619,7 +1620,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   const c03EvidenceText =
     'Local npx tsc --noEmit and core tests passed for C03; this browser checks exact answers only.';
   await page.getByLabel('Evidence and notes').fill(c03EvidenceText);
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(NOTES_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Capstone C03 is passed.')).toBeVisible();
   await expect
@@ -1728,7 +1729,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await c04Inputs.nth(0).fill('9999');
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
@@ -1750,7 +1751,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
       passedAt: null,
       attempts: [{ variant: 1, score: 80, status: 'CRITICAL_ERROR' }],
     });
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
 
   // A stored attempt resets the form, so variant 2 needs fresh exact answers, evidence and notes.
   for (let index = 0; index < c04Answers.length; index += 1) {
@@ -1764,7 +1765,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   const c04EvidenceText =
     'Local npx tsc --noEmit and core tests passed for C04; this browser checks exact answers only.';
   await page.getByLabel('Evidence and notes').fill(c04EvidenceText);
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(NOTES_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Capstone C04 is passed.')).toBeVisible();
   await expect
@@ -1873,7 +1874,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await c05Inputs.nth(0).fill('0');
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
@@ -1895,7 +1896,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
       passedAt: null,
       attempts: [{ variant: 1, score: 80, status: 'CRITICAL_ERROR' }],
     });
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
 
   // A stored attempt resets the form, so variant 2 needs fresh exact answers, evidence and notes.
   for (let index = 0; index < c05Answers.length; index += 1) {
@@ -1909,7 +1910,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   const c05EvidenceText =
     'Local npx tsc --noEmit and core tests passed for C05; this browser checks exact answers only.';
   await page.getByLabel('Evidence and notes').fill(c05EvidenceText);
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(NOTES_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Capstone C05 is passed.')).toBeVisible();
   await expect
@@ -2021,7 +2022,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await c06Inputs.nth(0).fill('0');
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
@@ -2043,7 +2044,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
       passedAt: null,
       attempts: [{ variant: 1, score: 80, status: 'CRITICAL_ERROR' }],
     });
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
 
   // A stored attempt resets the form, so variant 2 needs fresh exact answers, evidence and notes.
   for (let index = 0; index < c06Answers.length; index += 1) {
@@ -2057,7 +2058,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   const c06EvidenceText =
     'Local npx tsc --noEmit, builds and tests passed for C06; this browser checks exact answers only.';
   await page.getByLabel('Evidence and notes').fill(c06EvidenceText);
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(NOTES_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Capstone C06 is passed.')).toBeVisible();
   await expect
@@ -2092,7 +2093,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 });
 
 test('a forged capstone pass in browser storage cannot open the workspace', async ({ page }) => {
-  test.setTimeout(PROGRESS_FLOW_TIMEOUT_MS);
+  test.setTimeout(MEDIUM_FLOW_TIMEOUT_MS);
   await page.addInitScript(
     ({ at, key }: { at: string; key: string }) => {
       const record = {
@@ -2139,7 +2140,7 @@ test('a forged capstone pass in browser storage cannot open the workspace', asyn
 });
 
 test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a small screen and record passes', async ({ page }) => {
-  test.setTimeout(OPTIONAL_CAPSTONE_PILOTS_TIMEOUT_MS);
+  test.setTimeout(LONG_SWEEP_TIMEOUT_MS);
   await page.setViewportSize({ width: 390, height: 844 });
 
   // D02 is also optional and shares the M13 and M14 prerequisites; it stays locked on a fresh record.
@@ -2243,7 +2244,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   const draftNote = 'D01 draft notes before the reviewed attempt.';
   const notesField = page.getByRole('textbox', { name: 'Evidence and notes' });
   await notesField.fill(draftNote);
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(DRAFT_AUTOSAVE_WAIT_MS);
   await page.reload();
   await expect(page.locator('.capstone-editor .cm-content')).toContainText('type Band');
   await expect(page.locator('.capstone-editor .cm-content')).toContainText('readonly Band[]');
@@ -2252,7 +2253,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
   ).toBeLessThanOrEqual(1);
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill('');
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(CLEARED_NOTES_WAIT_MS);
 
   await expect(page.getByRole('heading', { name: 'Capstone assessment' })).toBeVisible();
   await expect(page.locator('.assessment-part')).toHaveCount(5);
@@ -2295,7 +2296,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await d01Inputs.nth(0).fill('0');
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
@@ -2317,7 +2318,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
       passedAt: null,
       attempts: [{ variant: 1, score: 80, status: 'CRITICAL_ERROR' }],
     });
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
 
   // A stored attempt resets the form, so variant 2 needs fresh exact answers, evidence and notes.
   for (let index = 0; index < d01Answers.length; index += 1) {
@@ -2331,7 +2332,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   const d01EvidenceText =
     'Local npx tsc --noEmit and core tests passed for D01; this browser checks exact answers only.';
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d01EvidenceText);
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(NOTES_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Capstone D01 is passed.')).toBeVisible();
   await expect
@@ -2400,7 +2401,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   const d02DraftNote = 'D02 draft notes before the reviewed attempt.';
   const d02NotesField = page.getByRole('textbox', { name: 'Evidence and notes' });
   await d02NotesField.fill(d02DraftNote);
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(DRAFT_AUTOSAVE_WAIT_MS);
   await page.reload();
   await expect(page.locator('.capstone-editor .cm-content')).toContainText('type Frequency');
   await expect(page.locator('.capstone-editor .cm-content')).toContainText('quarterly: 4');
@@ -2409,7 +2410,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
   ).toBeLessThanOrEqual(1);
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill('');
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(CLEARED_NOTES_WAIT_MS);
 
   await expect(page.getByRole('heading', { name: 'Capstone assessment' })).toBeVisible();
   await expect(page.locator('.assessment-part')).toHaveCount(5);
@@ -2452,7 +2453,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await d02Inputs.nth(0).fill('0');
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
@@ -2474,7 +2475,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
       passedAt: null,
       attempts: [{ variant: 1, score: 80, status: 'CRITICAL_ERROR' }],
     });
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
 
   // A stored attempt resets the form, so variant 2 needs fresh exact answers, evidence and notes.
   for (let index = 0; index < d02Answers.length; index += 1) {
@@ -2488,7 +2489,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   const d02EvidenceText =
     'Local npx tsc --noEmit and core tests passed for D02; this browser checks exact answers only.';
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d02EvidenceText);
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(NOTES_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Capstone D02 is passed.')).toBeVisible();
   await expect
@@ -2557,7 +2558,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   const d03DraftNote = 'D03 draft notes before the reviewed attempt.';
   const d03NotesField = page.getByRole('textbox', { name: 'Evidence and notes' });
   await d03NotesField.fill(d03DraftNote);
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(DRAFT_AUTOSAVE_WAIT_MS);
   await page.reload();
   await expect(page.locator('.capstone-editor .cm-content')).toContainText('type AccountType');
   await expect(page.locator('.capstone-editor .cm-content')).toContainText('normalSides');
@@ -2566,7 +2567,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
   ).toBeLessThanOrEqual(1);
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill('');
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(CLEARED_NOTES_WAIT_MS);
 
   await expect(page.getByRole('heading', { name: 'Capstone assessment' })).toBeVisible();
   await expect(page.locator('.assessment-part')).toHaveCount(5);
@@ -2609,7 +2610,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await d03Inputs.nth(0).fill('0');
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
@@ -2631,7 +2632,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
       passedAt: null,
       attempts: [{ variant: 1, score: 80, status: 'CRITICAL_ERROR' }],
     });
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
 
   // A stored attempt resets the form, so variant 2 needs fresh exact answers, evidence and notes.
   for (let index = 0; index < d03Answers.length; index += 1) {
@@ -2645,7 +2646,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   const d03EvidenceText =
     'Local npx tsc --noEmit and core tests passed for D03; this browser checks exact answers only.';
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d03EvidenceText);
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(NOTES_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Capstone D03 is passed.')).toBeVisible();
   await expect
@@ -2714,7 +2715,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   const d04DraftNote = 'D04 draft notes before the reviewed attempt.';
   const d04NotesField = page.getByRole('textbox', { name: 'Evidence and notes' });
   await d04NotesField.fill(d04DraftNote);
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(DRAFT_AUTOSAVE_WAIT_MS);
   await page.reload();
   await expect(page.locator('.capstone-editor .cm-content')).toContainText('type Channel');
   await expect(page.locator('.capstone-editor .cm-content')).toContainText('readonly Channel[]');
@@ -2723,7 +2724,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
   ).toBeLessThanOrEqual(1);
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill('');
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(CLEARED_NOTES_WAIT_MS);
 
   await expect(page.getByRole('heading', { name: 'Capstone assessment' })).toBeVisible();
   await expect(page.locator('.assessment-part')).toHaveCount(5);
@@ -2766,7 +2767,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await d04Inputs.nth(0).fill('0');
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
@@ -2788,7 +2789,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
       passedAt: null,
       attempts: [{ variant: 1, score: 80, status: 'CRITICAL_ERROR' }],
     });
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
 
   // A stored attempt resets the form, so variant 2 needs fresh exact answers, evidence and notes.
   for (let index = 0; index < d04Answers.length; index += 1) {
@@ -2802,7 +2803,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   const d04EvidenceText =
     'Local npx tsc --noEmit and core tests passed for D04; this browser checks exact answers only.';
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d04EvidenceText);
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(NOTES_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Capstone D04 is passed.')).toBeVisible();
   await expect
@@ -2871,7 +2872,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   const d05DraftNote = 'D05 draft notes before the reviewed attempt.';
   const d05NotesField = page.getByRole('textbox', { name: 'Evidence and notes' });
   await d05NotesField.fill(d05DraftNote);
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(DRAFT_AUTOSAVE_WAIT_MS);
   await page.reload();
   await expect(page.locator('.capstone-editor .cm-content')).toContainText('type Region');
   await expect(page.locator('.capstone-editor .cm-content')).toContainText('const region: Region');
@@ -2880,7 +2881,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
   ).toBeLessThanOrEqual(1);
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill('');
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(CLEARED_NOTES_WAIT_MS);
 
   await expect(page.getByRole('heading', { name: 'Capstone assessment' })).toBeVisible();
   await expect(page.locator('.assessment-part')).toHaveCount(5);
@@ -2923,7 +2924,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await d05Inputs.nth(0).fill('0');
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
@@ -2945,7 +2946,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
       passedAt: null,
       attempts: [{ variant: 1, score: 80, status: 'CRITICAL_ERROR' }],
     });
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
 
   // A stored attempt resets the form, so variant 2 needs fresh exact answers, evidence and notes.
   for (let index = 0; index < d05Answers.length; index += 1) {
@@ -2959,7 +2960,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   const d05EvidenceText =
     'Local npx tsc --noEmit and core tests passed for D05; this browser checks exact answers only.';
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d05EvidenceText);
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(NOTES_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Capstone D05 is passed.')).toBeVisible();
   await expect
@@ -3031,7 +3032,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   const d06DraftNote = 'D06 draft notes before the reviewed attempt.';
   const d06NotesField = page.getByRole('textbox', { name: 'Evidence and notes' });
   await d06NotesField.fill(d06DraftNote);
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(DRAFT_AUTOSAVE_WAIT_MS);
   await page.reload();
   await expect(page.locator('.capstone-editor .cm-content')).toContainText('type Dimension');
   await expect(page.locator('.capstone-editor .cm-content')).toContainText(
@@ -3042,7 +3043,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
   ).toBeLessThanOrEqual(1);
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill('');
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(CLEARED_NOTES_WAIT_MS);
 
   await expect(page.getByRole('heading', { name: 'Capstone assessment' })).toBeVisible();
   await expect(page.locator('.assessment-part')).toHaveCount(5);
@@ -3085,7 +3086,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await d06Inputs.nth(3).fill('0');
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
@@ -3107,7 +3108,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
       passedAt: null,
       attempts: [{ variant: 1, score: 80, status: 'CRITICAL_ERROR' }],
     });
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(FORM_AUTOSAVE_WAIT_MS);
 
   // A stored attempt resets the form, so variant 2 needs fresh exact answers, evidence and notes.
   for (let index = 0; index < d06Answers.length; index += 1) {
@@ -3121,7 +3122,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   const d06EvidenceText =
     'Local npx tsc --noEmit and core tests passed for D06; this browser checks exact answers only.';
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d06EvidenceText);
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(NOTES_AUTOSAVE_WAIT_MS);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   await expect(page.getByText('Capstone D06 is passed.')).toBeVisible();
   await expect

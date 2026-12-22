@@ -1,5 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { seedPreviewProgress } from './preview.ts';
+import {
+  EXTENDED_FLOW_TIMEOUT_MS,
+  LONG_SWEEP_TIMEOUT_MS,
+  MULTI_STEP_FLOW_TIMEOUT_MS,
+  PAGE_READY_TIMEOUT_MS,
+  PLAYBACK_STEP_TIMEOUT_MS,
+  PLAYBACK_TICK_WAIT_MS,
+} from './timeouts.ts';
 
 /**
  * The responsive matrix from AMD-010-R1 §11 and the responsive interaction checks for RL01 to
@@ -58,8 +66,8 @@ async function pageOverflow(page: Page): Promise<number> {
 
 /** Wait until the route rendered and any storage-backed loading placeholder is gone. */
 async function settle(page: Page): Promise<void> {
-  await expect(page.locator('#main')).toBeVisible({ timeout: 15_000 });
-  await expect(page.locator('#main .loading')).toHaveCount(0, { timeout: 15_000 });
+  await expect(page.locator('#main')).toBeVisible({ timeout: PAGE_READY_TIMEOUT_MS });
+  await expect(page.locator('#main .loading')).toHaveCount(0, { timeout: PAGE_READY_TIMEOUT_MS });
   await page.evaluate(
     () =>
       new Promise<void>((resolve) => {
@@ -122,7 +130,7 @@ for (const vp of VIEWPORTS) {
   test(`${vp.id} ${vp.name} keeps every route inside the viewport in both languages and themes`, async ({
     page,
   }) => {
-    test.setTimeout(300_000);
+    test.setTimeout(LONG_SWEEP_TIMEOUT_MS);
     await page.setViewportSize({ width: vp.width, height: vp.height });
     await page.goto('/en/dashboard');
     await settle(page);
@@ -205,7 +213,7 @@ test('an orientation change keeps the preview lesson visible', async ({ page }) 
 test('the wide workspace exceeds 1200 px and prose stays between 60 and 75 characters', async ({
   page,
 }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(MULTI_STEP_FLOW_TIMEOUT_MS);
   for (const viewport of [
     { width: 1920, height: 1080 },
     { width: 2560, height: 1440 },
@@ -290,7 +298,7 @@ test('the wide workspace exceeds 1200 px and prose stays between 60 and 75 chara
 });
 
 test('the mobile drawer and the short-height header keep content reachable', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(MULTI_STEP_FLOW_TIMEOUT_MS);
   const cases = [
     { width: 568, height: 320 },
     { width: 844, height: 390 },
@@ -397,7 +405,7 @@ test('the mobile drawer and the short-height header keep content reachable', asy
 test('the composition panel resizes by pointer and keyboard and keeps the layout', async ({
   page,
 }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(MULTI_STEP_FLOW_TIMEOUT_MS);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(HARNESS);
   const lab = page.locator('.composition-lab');
@@ -570,7 +578,7 @@ test.describe('composition panel on touch screens', () => {
       });
 
       test(`touch taps operate the composition panel at ${viewport.name}`, async ({ page }) => {
-      test.setTimeout(120_000);
+      test.setTimeout(MULTI_STEP_FLOW_TIMEOUT_MS);
       for (const lang of ['en', 'es'] as const) {
         const labels = LABELS[lang];
         await page.goto(`/visual-harness.html?lang=${lang}&theme=light`);
@@ -654,7 +662,7 @@ test.describe('composition panel on touch screens', () => {
 });
 
 test('composition values, diagram and playback survive resizing', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(MULTI_STEP_FLOW_TIMEOUT_MS);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(HARNESS);
   const lab = page.locator('.composition-lab');
@@ -748,7 +756,7 @@ test('composition values, diagram and playback survive resizing', async ({ page 
     'aria-pressed',
     'true',
   );
-  await page.waitForTimeout(250);
+  await page.waitForTimeout(PLAYBACK_TICK_WAIT_MS);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(lab).not.toHaveClass(/is-two-column/);
   await expect(page.getByRole('button', { name: 'Pause', exact: true })).toHaveAttribute(
@@ -756,12 +764,12 @@ test('composition values, diagram and playback survive resizing', async ({ page 
     'true',
   );
   await expect(page.locator('.composition-trace')).toContainText('Step 2: f sends 8 to 16.', {
-    timeout: 4_000,
+    timeout: PLAYBACK_STEP_TIMEOUT_MS,
   });
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(page.locator('.composition-trace')).toContainText(
     'Step 3: g sends 16 to 26. The composition gives 26.',
-    { timeout: 4_000 },
+    { timeout: PLAYBACK_STEP_TIMEOUT_MS },
   );
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeDisabled();
 
@@ -784,7 +792,7 @@ test('composition values, diagram and playback survive resizing', async ({ page 
 test('editor drafts, workbench entries and assessment answers survive viewport resizes', async ({
   page,
 }) => {
-  test.setTimeout(150_000);
+  test.setTimeout(EXTENDED_FLOW_TIMEOUT_MS);
   const sizes = [
     { width: 390, height: 844 },
     { width: 820, height: 1180 },
@@ -885,7 +893,7 @@ test.describe('reduced motion', () => {
   test('reduced motion keeps key routes usable and turns off composition motion', async ({
     page,
   }) => {
-    test.setTimeout(150_000);
+    test.setTimeout(EXTENDED_FLOW_TIMEOUT_MS);
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto(HARNESS);
     const lab = page.locator('.composition-lab');

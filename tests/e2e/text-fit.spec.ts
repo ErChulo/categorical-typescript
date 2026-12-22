@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { MEDIUM_FLOW_TIMEOUT_MS, MULTI_STEP_FLOW_TIMEOUT_MS } from './timeouts.ts';
 
 /**
  * Automatic mobile text-fit checks (OI-038, RL12). The viewport-overflow matrix in
@@ -140,7 +141,7 @@ for (const lang of ['en', 'es'] as const) {
   test(`mobile text fits at 320 px and 390 px in ${lang === 'en' ? 'English' : 'Spanish'}`, async ({
     page,
   }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(MULTI_STEP_FLOW_TIMEOUT_MS);
     for (const width of [320, 390] as const) {
       await page.setViewportSize({ width, height: width === 320 ? 568 : 844 });
       for (const route of ROUTES) {
@@ -154,7 +155,7 @@ for (const lang of ['en', 'es'] as const) {
 }
 
 test('M13 assignment, practice set and run history details fit at 320 px', async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(MEDIUM_FLOW_TIMEOUT_MS);
   await page.setViewportSize({ width: 320, height: 568 });
   for (const lang of ['en', 'es'] as const) {
     const url = `/${lang}/assessment/M13`;

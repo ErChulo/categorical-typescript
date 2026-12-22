@@ -1,6 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { gradeAttempt, type Attempt } from '@ct/course-core';
 import { PREVIEW_NOW, PROGRESS_KEY } from './preview.ts';
+import {
+  CONTRAST_AUDIT_TIMEOUT_MS,
+  DOM_AUDIT_TIMEOUT_MS,
+  PAGE_READY_TIMEOUT_MS,
+  RENDER_SETTLE_WAIT_MS,
+  THEME_SETTLE_WAIT_MS,
+} from './timeouts.ts';
 
 /**
  * Automated accessibility audit (OI-010, G18, RL13).
@@ -117,9 +124,9 @@ async function withPreviewMirror<T>(page: Page, run: () => Promise<T>): Promise<
 async function openRoute(page: Page, lang: Lang, route: string, theme: Theme): Promise<void> {
   const open = async (): Promise<void> => {
     await page.goto(`/${lang}${route}`, { waitUntil: 'domcontentloaded' });
-    await page.locator('#main').waitFor({ state: 'visible', timeout: 15_000 });
+    await page.locator('#main').waitFor({ state: 'visible', timeout: PAGE_READY_TIMEOUT_MS });
     await page.waitForFunction(() => document.fonts.status === 'loaded').catch(() => undefined);
-    await page.waitForTimeout(40);
+    await page.waitForTimeout(RENDER_SETTLE_WAIT_MS);
     if (route !== '/preview/M14.L2') {
       const current = await page.locator('html').getAttribute('data-theme');
       if (current !== theme) {
@@ -129,7 +136,7 @@ async function openRoute(page: Page, lang: Lang, route: string, theme: Theme): P
         };
         await page.getByRole('button', { name: name[lang][theme], exact: true }).first().click();
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-        await page.waitForTimeout(30);
+        await page.waitForTimeout(THEME_SETTLE_WAIT_MS);
       }
     }
   };
@@ -483,7 +490,7 @@ async function mobileTargetFindings(page: Page): Promise<TargetFinding[]> {
 }
 
 test('text contrast meets WCAG AA in both themes and languages', async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(CONTRAST_AUDIT_TIMEOUT_MS);
   await page.setViewportSize({ width: 1280, height: 900 });
   const failures: string[] = [];
   const aggregate = new Map<string, { finding: ContrastFinding; route: string; theme: Theme; lang: Lang }>();
@@ -494,7 +501,7 @@ test('text contrast meets WCAG AA in both themes and languages', async ({ page }
     await page.evaluate(() => {
       for (const details of Array.from(document.querySelectorAll('details'))) details.open = true;
     });
-    await page.waitForTimeout(40);
+    await page.waitForTimeout(RENDER_SETTLE_WAIT_MS);
     const report = await contrastReport(page);
     checked += report.checkedTextNodes;
     for (const finding of report.findings) {
@@ -540,7 +547,7 @@ test('text contrast meets WCAG AA in both themes and languages', async ({ page }
 test('pages have valid landmarks, names, headings, ids and skip links; mobile controls are 24 px', async ({
   page,
 }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(DOM_AUDIT_TIMEOUT_MS);
   await page.setViewportSize({ width: 1280, height: 900 });
   const findings: string[] = [];
   const aggregate = new Set<string>();
@@ -593,7 +600,7 @@ test('pages have valid landmarks, names, headings, ids and skip links; mobile co
   for (const route of ['/dashboard', '/settings', '/assessment/M13', '/workbench', '/chapter/M01'] as const) {
     await page.goto(`/en${route}`, { waitUntil: 'domcontentloaded' });
     await page.locator('#main').waitFor({ state: 'visible' });
-    await page.waitForTimeout(40);
+    await page.waitForTimeout(RENDER_SETTLE_WAIT_MS);
     for (const finding of await mobileTargetFindings(page)) {
       aggregate.add(
         `mobile ${route}: small target ${finding.selector} (${finding.width}x${finding.height}) "${finding.text}"`,
