@@ -17,9 +17,13 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   source support; the editorial row is reviewed (99 rows, 99 reviewed). Counts are 244 sources,
   10 licences, 322 references, 87 lessons, 99 editorial rows (99 reviewed), 91 reviewed and 0
   planned concepts, 0 modules without content, 109 document groups and 254 source cards. A
-  dev-only lesson harness renders `LessonBody`; focused Chromium checks passed for all 61 new
-  lessons in both languages, the 254-card Sources panel in both languages and the locked M08.L2
-  previews; the full 64-test browser suite was not rerun. Agent review, not human.
+  dev-only lesson harness renders `LessonBody`; the full 64-test suite passed in Firefox on
+  2026-12-20 (64 passed, 34.8m, exit 0) and in Chromium on 2026-12-20 (64 passed, 49.4m, exit 0).
+  After timeout-only edits in `tests/e2e/smoke.spec.ts`, the full 64-test suite passed again on
+  2026-12-21 in Chromium (64 passed, 39.2m, exit 0) and in WebKit (64 passed, 50.6m, exit 0); no
+  assertion changed. These runs include all 61 new lessons in both languages, the 254-card
+  Sources panel in both languages and the locked M08.L1 and M08.L2 previews. Agent review, not
+  human.
 - **Modules 05–07 and 17–43 draft lessons (OI-049).** All 30 module pairs now have two authored
   lessons in English and Spanish (60 new lessons; 86 total across 43 modules). They add 165 source
   records (244 total) from the existing publishers and ten licences, 211 references (316 total)

@@ -219,7 +219,12 @@ reviewed-attempt jsdom tests are in `apps/web/src/pages/CapstonePage.test.tsx` (
 2026-12-19 the expanded 62-test Chromium suite passed (62 passed, 7.2m); the full Firefox
 suite passed (62 passed, 15.5m) and the full WebKit suite passed (62 passed, 12.5m), run
 alongside each other. The separate offline comparison passed 2/2 in Chromium (29.4s), Firefox
-(53.8s) and WebKit (49.6s).
+(53.8s) and WebKit (49.6s). On 2026-12-20 the full 64-test Chromium suite passed (64 passed,
+49.4m, exit 0) and the full Firefox suite passed (64 passed, 34.8m, exit 0). After timeout-only
+edits in `tests/e2e/smoke.spec.ts` (no assertion changed), on 2026-12-21 the full Chromium suite
+passed (64 passed, 39.2m, exit 0) and the full WebKit suite passed (64 passed, 50.6m, exit 0),
+run alongside each other with separate `--output` directories. These runs include the
+lesson-harness sweep of 61 new lessons, the 254-card Sources panel and the locked M08 previews.
 
 `npm run report:bank` writes `docs/EXERCISE-BANK-REPORT.md` from
 `apps/web/src/content/exercise-bank.json`. It counts verified items toward targets, reports draft and

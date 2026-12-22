@@ -1405,8 +1405,11 @@ the licence evidence files. Separate-agent reviews passed after the fixes.
     warnings, no overflow), the 254-card Sources panel passes in both languages, and the locked
     M08.L1 and M08.L2 previews pass. Counts are 244 sources, 10 licences, 322 references, 87
     lessons, 99 rows (99 reviewed), 91 reviewed and 0 planned concepts, 0 modules without content,
-    109 document groups and 254 source cards; the file defines 64 browser tests (31 smoke), but
-    the full suite was not rerun. Only M13 and M14 have reviewed assessments.
+    109 document groups and 254 source cards; the file defines 64 browser tests (31 smoke); the full 64-test suite passed in Firefox
+    (64 passed, 34.8m, exit 0) and Chromium (64 passed, 49.4m, exit 0) on 2026-12-20, and after
+    timeout-only edits in tests/e2e/smoke.spec.ts (no assertion changed) in Chromium (64 passed,
+    39.2m, exit 0) and WebKit (64 passed, 50.6m, exit 0) on 2026-12-21. Only M13
+    and M14 have reviewed assessments.
 
 ## 13. Done when
 
@@ -1434,7 +1437,9 @@ A green build alone is not done. It proves the schema, not the teaching.
   and 12.2 are written; 12.2 is reviewed. M13 lessons 13.1 and 13.2 are written; both rows are
   reviewed. M14 lessons 14.1 and 14.2 are written; both rows are reviewed. The algebra record is
   cited. M05 to M07, M08.L2 and M17 to M43 are written drafts with reviewed rows, so every module
-  has both lessons. The file defines 64 browser tests (31 smoke); focused Chromium checks passed
-  for the 61 new lessons and the 254-card Sources panel on 2026-12-20, and the last full browser
-  runs predate this content wave. The chapter route unlocks modules in prerequisite order; only
+  has both lessons. The file defines 64 browser tests (31 smoke); the full 64-test suite passed in Firefox
+  (64 passed, 34.8m, exit 0) and Chromium (64 passed, 49.4m, exit 0) on 2026-12-20, and after
+  timeout-only edits in tests/e2e/smoke.spec.ts (no assertion changed) in Chromium (64 passed,
+  39.2m, exit 0) and WebKit (64 passed, 50.6m, exit 0) on 2026-12-21, covering the 61 new lessons
+  and the 254-card Sources panel. The chapter route unlocks modules in prerequisite order; only
   M13 and M14 have reviewed assessments, so course completion remains unreachable.

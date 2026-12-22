@@ -97,7 +97,7 @@ does not require a skip link there. The app-shell routes have one and it works f
 
 ## Limits
 
-- Automated runs passed all 62 tests in Chromium (7.2m), Firefox (15.5m) and WebKit (12.5m), including the two accessibility tests (see `docs/CROSS-BROWSER.md`; Firefox and WebKit ran alongside each other). Earlier, all 54 tests passed in Chromium, Firefox and WebKit on 2026-12-18 and again after D06 on 2026-12-19. The capstone audit covers C01 only in its locked state, not the reviewed C01 through C06, D01, D02, D03, D04, D05 and D06 workspaces added later.
+- Automated runs passed all 64 tests in Chromium (49.4m on 2026-12-20; 39.2m on 2026-12-21 after timeout-only test edits), Firefox (34.8m on 2026-12-20) and WebKit (50.6m on 2026-12-21, alongside Chromium with a separate output directory), including the two accessibility tests (see `docs/CROSS-BROWSER.md`). Earlier on 2026-12-19, all 62 tests passed in Chromium (7.2m), Firefox (15.5m) and WebKit (12.5m), with Firefox and WebKit run alongside each other. Earlier, all 54 tests passed in Chromium, Firefox and WebKit on 2026-12-18 and again after D06 on 2026-12-19. The capstone audit covers C01 only in its locked state, not the reviewed C01 through C06, D01, D02, D03, D04, D05 and D06 workspaces added later.
 - No physical screen-reader pass (NVDA, VoiceOver or TalkBack). This audit checks names and
   structure, not reading order in assistive technology or live announcements.
 - SVG text in diagrams is excluded from the measured contrast pass.

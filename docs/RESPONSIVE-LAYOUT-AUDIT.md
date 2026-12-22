@@ -130,7 +130,7 @@ reload in the offline file.
 | VP14 | 568 x 320 | Small mobile landscape | PASS |
 | VP15 | 320 x 568 | Small mobile portrait | PASS |
 
-Firefox and WebKit full-run results are recorded under Results and in `docs/CROSS-BROWSER.md`.
+Full-run results for Chromium, Firefox and WebKit are recorded under Results and in `docs/CROSS-BROWSER.md`.
 
 ## Results (2026-12-19)
 
@@ -161,6 +161,23 @@ npx playwright test --config=playwright.offline.config.ts --project=chromium
 npx playwright test --config=playwright.offline.config.ts --project=firefox
 npx playwright test --config=playwright.offline.config.ts --project=webkit
 ```
+
+## Results (2026-12-20 and 2026-12-21, 64-test suite)
+
+After M08.L2 registration the suite had 64 tests: 31 smoke, 25 responsive, 3 workbench, 2
+accessibility and 3 text-fit.
+
+- **Full Firefox suite:** **64 passed (34.8m)**, exit 0, run alone on 2026-12-20.
+- **Full Chromium suite:** **64 passed (39.2m)**, exit 0, run on 2026-12-21 alongside WebKit
+  with a separate output directory, after timeout-only edits in `tests/e2e/smoke.spec.ts`
+  (no assertion changed). An earlier run alone on 2026-12-20 passed **64 passed (49.4m)**.
+- **Full WebKit suite:** **64 passed (50.6m)**, exit 0, run on 2026-12-21 alongside Chromium
+  with a separate output directory.
+- **Project checks** on the final tree: `npm run typecheck`, `npm run check:counts`,
+  `npm run check:editorial`, `npm run validate:content`, `npm test` (796 unit tests: 653 core,
+  143 web), `npm run build` and `npm run build:offline` exited 0.
+
+The VM environment and per-test details are in `docs/CROSS-BROWSER.md`.
 
 ## Measurements
 
@@ -217,7 +234,7 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 |---|---|---|---|
 | RL01 | PASS | Dev harness renders the real CompositionLab with M08.L1 data; the lab is 1712 px at 1920 and 2560 px (main cap 1792 px), above 1200 px with no overflow; the M14.L2 preview test also passes | The M08 route itself stays locked; the harness is dev-only |
 | RL02 | PASS | At 1920 px the longest visible non-banner paragraph is at most 75.5ch on 10 routes and lesson columns are 59.5–75.5ch on chapter M01, chapter M13 and preview M13.L2; `--prose: 68ch` | Not every route has a lesson-column measurement; banners, code and editor text are excluded |
-| RL03 | PASS | 15 sizes x 18 routes in each of four language/theme combinations pass the overflow and navigation checks in Chromium (62 passed, 7.2m), Firefox (62 passed, 15.5m) and WebKit (62 passed, 12.5m) on 2026-12-19, with drawer, panel, touch, resize, state and reduced-motion tests | No physical device; matrix checks layout, navigation and the listed interactions, not every feature on every route |
+| RL03 | PASS | 15 sizes x 18 routes in each of four language/theme combinations pass the overflow and navigation checks in Chromium (64 passed, 39.2m on 2026-12-21 after timeout-only test edits; 64 passed, 49.4m on 2026-12-20), Firefox (64 passed, 34.8m on 2026-12-20) and WebKit (64 passed, 50.6m on 2026-12-21 alongside Chromium), with drawer, panel, touch, resize, state and reduced-motion tests | No physical device; matrix checks layout, navigation and the listed interactions, not every feature on every route |
 | RL04 | PARTIAL | Orientation test 820 x 1180 -> 1180 x 820 keeps the M14.L2 preview heading, lesson body and no overflow | One route; no virtual keyboard or safe-area check |
 | RL05 | PASS | 15 sizes x 18 routes in English and Spanish, light and dark: page overflow at most 1 px; XL04 portrait overflow fixed earlier with `min-width: 0` | No physical device |
 | RL06 | PASS | Header at most 64 px and main below it at 7 sizes; drawer opens below header, stays inside the viewport, scrolls to its 7 links, closes on Escape with focus return, closes on navigation; anchored M01.L2 target below header at 568 x 320 | No physical device |
@@ -226,11 +243,11 @@ The composition panel has three buttons: `Expand panel` / `Collapse panel`, `Foc
 | RL09 | PASS | Composition input/trace/nodes, editor draft (wrapped at 320 px without overflow), workbench title/requirement and assessment evidence/self-check/exact answer keep values across 1440, 820, 390, 320 and 1440 px; drafts and assessment values reload | No physical device |
 | RL10 | PASS | Play continues across 1440 -> 390 -> 1440 px resize and reaches step 3 in order, then disables; reduced motion turns motion off and keeps step state | No physical device |
 | RL11 | PARTIAL | Composition touch tests at 390/320 px in English and Spanish tap Next, Reset, Expand/Collapse, Focus/Exit and Restore with 44 px targets; resizer hit area reaches 15 px each side at 1024 px and takes focus; keyboard focus trap, Escape, Home/End/Arrow; workbench touch tests cover the predicate stage | No physical touch device and no screen-reader pass |
-| RL12 | PASS | 15 sizes x 18 routes in English and Spanish, light and dark pass the overflow check in Chromium, Firefox and WebKit on 2026-12-19; text-fit checks visible text and controls at 320 and 390 px in both languages on twelve routes; workbench long identifiers pass at 1440/390/320 px (English) and the duplicate-name alert wraps at 390/320 px | The clipped-text scan covers limited routes (text-fit twelve routes at 320/390 px; workbench identifiers in English); long strings beyond the dictionaries and the permission banner are not covered |
-| RL13 | PARTIAL | `tests/e2e/a11y.spec.ts` measures WCAG AA text contrast in both themes and languages (all 62 tests pass in Chromium, Firefox and WebKit on 2026-12-19); DOM names, landmarks, headings, ids, skip links and 24 px mobile targets pass | Hover, active, focus-ring and non-text contrast are not measured; physical screen-reader pass open (OI-010) |
+| RL12 | PASS | 15 sizes x 18 routes in English and Spanish, light and dark pass the overflow check in Chromium (2026-12-20 and 2026-12-21), Firefox (2026-12-20) and WebKit (2026-12-21); text-fit checks visible text and controls at 320 and 390 px in both languages on twelve routes; workbench long identifiers pass at 1440/390/320 px (English) and the duplicate-name alert wraps at 390/320 px | The clipped-text scan covers limited routes (text-fit twelve routes at 320/390 px; workbench identifiers in English); long strings beyond the dictionaries and the permission banner are not covered |
+| RL13 | PARTIAL | `tests/e2e/a11y.spec.ts` measures WCAG AA text contrast in both themes and languages (all 64 tests pass in Chromium on 2026-12-20 and 2026-12-21, Firefox on 2026-12-20 and WebKit on 2026-12-21); DOM names, landmarks, headings, ids, skip links and 24 px mobile targets pass | Hover, active, focus-ring and non-text contrast are not measured; physical screen-reader pass open (OI-010) |
 | RL14 | PASS | Reduced motion: harness shows "Motion is off", Play disabled, transition durations at most 0.01 s, step survives resize to 390 px; 17 routes have no overflow and no transition or animation over 0.01 s; drawer Escape works | No physical device |
 | RL15 | PARTIAL | `tests/offline/offline-layout.spec.ts` compares 14 routes in four English-light cases and two Spanish-dark cases between hosted `dist` and single-file `file:` builds in Chromium (2 passed, 29.4s), Firefox (2 passed, 53.8s) and WebKit (2 passed, 49.6s): heading and normalized main text match, geometry within 2 px, no overflow; offline navigation, dark theme reload and editor draft reload work | The layout comparison and three persistence flows pass; other offline functionality (for example grading, capstone attempts, export/import and a request audit) is not compared with hosted; normalized differences are documented |
-| RL16 | PASS | Typecheck, 793 unit tests (650 core, 143 web), content validation, builds and documentation counts pass; Chromium 62/62 (7.2m), Firefox 62/62 (15.5m, alongside WebKit) and WebKit 62/62 (12.5m, alongside Firefox) pass on 2026-12-19; offline comparison 2/2 per engine; existing tests were not weakened: the 3-width language/theme test was replaced by the full matrix, M14.L2 moved to the orientation and existing smoke preview checks, and the 4 teardown-only failures from concurrent artifact writes were rerun cleanly | No physical device; Firefox/WebKit times include concurrent execution |
+| RL16 | PASS | Typecheck, 796 unit tests (653 core, 143 web), content validation, builds and documentation counts pass; Chromium 64/64 (49.4m on 2026-12-20; 39.2m on 2026-12-21 after timeout-only test edits), Firefox 64/64 (34.8m on 2026-12-20) and WebKit 64/64 (50.6m on 2026-12-21, alongside Chromium with a separate output directory) pass; offline comparison 2/2 per engine; existing tests were not weakened: the 3-width language/theme test was replaced by the full matrix, M14.L2 moved to the orientation and existing smoke preview checks, and the 4 teardown-only failures from concurrent artifact writes were rerun cleanly | No physical device; Chromium and WebKit times include concurrent execution |
 
 ## Not verified
 

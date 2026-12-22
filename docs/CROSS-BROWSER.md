@@ -193,6 +193,39 @@ and its loading placeholder. Targeted Firefox and WebKit runs of VP14 and the th
 passed (4 passed, 36.4s and 4 passed, 26.2s) before the full reruns above. No assertion was
 weakened.
 
+### Results in this VM (2026-12-20 and 2026-12-21, 64-test suite)
+
+After M08.L2 registration the suite had 64 tests (31 smoke, 25 responsive, 3 workbench, 2
+accessibility, 3 text-fit); the Firefox and WebKit projects run the same `tests/e2e` specs.
+
+- Firefox: **64 passed (34.8m)**, exit 0, run alone on 2026-12-20 with Playwright build 1586
+  and `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1` set. The lesson-harness sweep passed in
+  3.0m, the 254-card Sources panel test in 3.7s, the C01 through C06 smoke test in 1.2m and the
+  optional D01 through D06 smoke test in 1.2m.
+- WebKit: **64 passed (50.6m)**, exit 0, run on 2026-12-21 with the VM launcher
+  `/tmp/wk2405-pw-run.sh` (rebuilt on 2026-12-20 with `/tmp/avif/root/usr/lib/x86_64-linux-gnu`
+  first in `LD_LIBRARY_PATH` for `libavif.so.16`, `libgav1.so.1` and `libyuv.so.0`),
+  `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1`, Playwright build 2405 and `--output=/tmp/pw-wk-64`.
+  It ran alongside the Chromium rerun and shared the Vite server on `127.0.0.1:3100`. The
+  lesson-harness sweep passed in 5.2m, the Sources panel test in 6.8s, C01 through C06 in 1.4m
+  and D01 through D06 in 1.1m.
+- Chromium rerun: **64 passed (39.2m)**, exit 0, run on 2026-12-21 alongside WebKit with
+  `--output=/tmp/pw-cr-64`. It ran after the timeout edits in `tests/e2e/smoke.spec.ts` listed
+  below. The lesson-harness sweep passed in 3.1m, the Sources panel test in 5.0s, C01 through C06
+  in 1.3m and D01 through D06 in 1.3m.
+- Earlier Chromium run: **64 passed (49.4m)**, exit 0, run alone on 2026-12-20 before those
+  timeout edits.
+
+An earlier concurrent Firefox and WebKit attempt on the 64-test tree had 8 timeout failures in
+this VM (Firefox 58 passed, 6 failed; WebKit 62 passed, 2 failed), and an attempt without isolated
+`--output` directories produced false `browserContext.close: ENOENT` errors in the shared
+`test-results` artifacts. To address the timeouts, `tests/e2e/smoke.spec.ts` now allows more time
+for the slowest checks: the lesson-harness sweep 20m (was 4m), the Sources panel test 60s with a
+15s wait for its heading, the M13, M14, forged-pass and dashboard checks 60s to 120s, the C01
+through C06 capstone flow 6m (was 2.5m) and the optional D01 through D06 flow 5m (was 3m). No
+assertion changed. With these timeouts, Firefox passed alone, and Chromium and WebKit passed
+alongside each other with isolated output directories.
+
 The offline hosted-vs-offline comparison is in the next section.
 
 ## Offline hosted comparison (RL15)

@@ -1318,7 +1318,10 @@ Node.js 24.22.1: `tsc --noEmit` exited 0, `tsc` exited 0, and
 baseline is TS2322 once and TS2345 once. The dev-only lesson harness
 `apps/web/lesson-harness.html` renders the real `LessonBody`: focused Chromium checks passed for
 all 61 new lessons in both languages, the 254-card Sources panel in both languages, and the
-locked M08.L1 and M08.L2 previews. The full 64-test browser suite was not rerun. The row in
+locked M08.L1 and M08.L2 previews. The full 64-test suite passed in Firefox (64 passed, 34.8m, exit 0) and Chromium (64 passed,
+49.4m, exit 0) on 2026-12-20, and after timeout-only edits in `tests/e2e/smoke.spec.ts` (no
+assertion changed) in Chromium (64 passed, 39.2m, exit 0) and WebKit (64 passed, 50.6m, exit 0)
+on 2026-12-21. The row in
 `docs/editorial-inventory.json` is reviewed with `reviewerType: "separate-agent"`. This is agent
 review, not human review or Spanish certification.
 
