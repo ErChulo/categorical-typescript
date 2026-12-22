@@ -8,14 +8,19 @@
  * with a name that is not imported from `tests/e2e/timeouts.ts`. Every spec timeout budget
  * lives in that one module. Config files are not specs and stay outside this check.
  *
- * The script reads local files only and writes no file.
+ * The script reads local files only and writes no file. Pass `--root=<dir>` to check another
+ * tree; the self-test in `scripts/check-test-timeouts.test.mjs` uses that option.
  */
 
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
+const rootArg = process.argv.find((arg) => arg.startsWith('--root='));
+const root =
+  rootArg === undefined
+    ? fileURLToPath(new URL('..', import.meta.url))
+    : path.resolve(rootArg.slice('--root='.length));
 const testsDir = path.join(root, 'tests');
 const sharedModule = path.join(root, 'tests', 'e2e', 'timeouts.ts');
 
