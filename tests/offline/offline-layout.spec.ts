@@ -1,6 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import {
+  CAPSTONE_AND_OFFLINE_TIMEOUT_MS,
+  DOM_AND_OFFLINE_TIMEOUT_MS,
+} from '../e2e/timeouts.ts';
 
 /**
  * RL15: compare the hosted static build (apps/web/dist served by `vite preview`) with the
@@ -188,7 +192,7 @@ function compareLayouts(hosted: Layout, offline: Layout, label: string): void {
 test('the offline single file matches the hosted build layout across routes, sizes, languages and themes', async ({
   page,
 }) => {
-  test.setTimeout(360_000);
+  test.setTimeout(CAPSTONE_AND_OFFLINE_TIMEOUT_MS);
   const cases: readonly { width: number; height: number; lang: 'en' | 'es'; theme: Theme }[] = [
     { width: 1920, height: 1080, lang: 'en', theme: 'light' },
     { width: 1024, height: 768, lang: 'en', theme: 'light' },
@@ -235,7 +239,7 @@ test('the offline single file matches the hosted build layout across routes, siz
 test('the offline single file keeps navigation, theme and editor draft persistence', async ({
   page,
 }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(DOM_AND_OFFLINE_TIMEOUT_MS);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(buildUrl('offline', 'en', '/dashboard'));
   await settle(page);

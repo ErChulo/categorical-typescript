@@ -3,7 +3,7 @@ import { gradeAttempt, type Attempt } from '@ct/course-core';
 import { PREVIEW_NOW, PROGRESS_KEY } from './preview.ts';
 import {
   CONTRAST_AUDIT_TIMEOUT_MS,
-  DOM_AUDIT_TIMEOUT_MS,
+  DOM_AND_OFFLINE_TIMEOUT_MS,
   PAGE_READY_TIMEOUT_MS,
   RENDER_SETTLE_WAIT_MS,
   THEME_SETTLE_WAIT_MS,
@@ -547,7 +547,7 @@ test('text contrast meets WCAG AA in both themes and languages', async ({ page }
 test('pages have valid landmarks, names, headings, ids and skip links; mobile controls are 24 px', async ({
   page,
 }) => {
-  test.setTimeout(DOM_AUDIT_TIMEOUT_MS);
+  test.setTimeout(DOM_AND_OFFLINE_TIMEOUT_MS);
   await page.setViewportSize({ width: 1280, height: 900 });
   const findings: string[] = [];
   const aggregate = new Set<string>();

@@ -6,10 +6,10 @@
 
 // Per-test budgets.
 export const HARNESS_SWEEP_TIMEOUT_MS = 1_200_000; // 61 lessons in both languages, one fresh page each
-export const CAPSTONE_PILOTS_TIMEOUT_MS = 360_000; // C01 to C06 in one test
+export const CAPSTONE_AND_OFFLINE_TIMEOUT_MS = 360_000; // C01 to C06 capstone pilots, and the hosted-vs-offline layout comparison
 export const LONG_SWEEP_TIMEOUT_MS = 300_000; // optional capstone pilots D01 to D06, and every route at one viewport
 export const CONTRAST_AUDIT_TIMEOUT_MS = 240_000; // contrast audit across both themes, both languages and ten routes
-export const DOM_AUDIT_TIMEOUT_MS = 180_000; // landmarks, names, headings, skip link and mobile targets
+export const DOM_AND_OFFLINE_TIMEOUT_MS = 180_000; // accessibility DOM audit, and the offline navigation and draft persistence check
 export const EXTENDED_FLOW_TIMEOUT_MS = 150_000; // resize state checks and the reduced-motion route sweep
 export const MULTI_STEP_FLOW_TIMEOUT_MS = 120_000; // reviewed assessments, layout and panel flows, and mobile text fit
 export const MEDIUM_FLOW_TIMEOUT_MS = 90_000; // forged record checks, M14 dashboard, and M13 details fit at 320 px

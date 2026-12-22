@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { COURSE_MODULES, type ModuleProgress, type ProgressRecord } from '@ct/course-core';
 import { seedPreviewProgress } from './preview.ts';
 import {
-  CAPSTONE_PILOTS_TIMEOUT_MS,
+  CAPSTONE_AND_OFFLINE_TIMEOUT_MS,
   CLEARED_NOTES_WAIT_MS,
   DRAFT_AUTOSAVE_WAIT_MS,
   FORM_AUTOSAVE_WAIT_MS,
@@ -1091,7 +1091,7 @@ test('the dashboard continues to M15 after M14 and falls back to M01 after M15 l
 });
 
 test('the reviewed C01 through C06 pilots are locked, open after their prerequisites and record passes with exact answers', async ({ page }, testInfo) => {
-  test.setTimeout(CAPSTONE_PILOTS_TIMEOUT_MS);
+  test.setTimeout(CAPSTONE_AND_OFFLINE_TIMEOUT_MS);
   await page.goto('/en/capstone/C06');
   await expect(
     page.getByRole('heading', { level: 1, name: /C06 Complete offline actuarial SPA/ }),
