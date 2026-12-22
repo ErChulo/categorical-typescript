@@ -17,6 +17,7 @@
     "verify:version": "node scripts/verify-version.mjs",
     "check:docs": "node scripts/check-doc-versions.mjs",
     "check:counts": "node --experimental-strip-types scripts/check-doc-counts.mjs",
+    "check:timeouts": "node scripts/check-test-timeouts.mjs",
     "report:counts": "node --experimental-strip-types scripts/report-doc-counts.mjs",
     "check:editorial": "node --experimental-strip-types scripts/check-editorial.mjs",
     "typescript:check": "node scripts/typescript-check.mjs",
@@ -31,7 +32,7 @@
     "test:e2e:webkit": "playwright test --config=playwright.cross-browser.config.ts --project=webkit",
     "test:e2e:offline": "npm run build && npm run build:offline && playwright test --config=playwright.offline.config.ts",
     "typecheck": "npm run typecheck -w @ct/course-core && npm run typecheck -w @ct/web",
-    "validate:content": "npm run check:docs && npm run check:counts && npm run check:editorial && npm run validate:content -w @ct/web && npm run validate:content -w @ct/course-core",
+    "validate:content": "npm run check:docs && npm run check:counts && npm run check:timeouts && npm run check:editorial && npm run validate:content -w @ct/web && npm run validate:content -w @ct/course-core",
     "report:bank": "node --experimental-strip-types scripts/report-exercise-bank.mjs",
     "check:bank": "node --experimental-strip-types scripts/report-exercise-bank.mjs --check"
   },
