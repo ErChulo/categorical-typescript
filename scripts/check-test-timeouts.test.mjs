@@ -20,13 +20,19 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const script = path.join(root, 'scripts', 'check-test-timeouts.mjs');
+/** @type {string[]} */
 const tempDirs = [];
 
 after(() => {
   for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true });
 });
 
-/** Write a fixture with a shared module and one spec, and return its root folder. */
+/**
+ * Write a fixture with a shared module and one spec, and return its root folder.
+ *
+ * @param {string[]} specLines
+ * @returns {string}
+ */
 function fixture(specLines) {
   const dir = mkdtempSync(path.join(os.tmpdir(), 'ct-test-timeouts-'));
   tempDirs.push(dir);
@@ -44,10 +50,18 @@ function fixture(specLines) {
   return dir;
 }
 
+/**
+ * @param {string} dir
+ * @returns {import('node:child_process').SpawnSyncReturns<string>}
+ */
 function runCheck(dir) {
   return spawnSync(process.execPath, [script, `--root=${dir}`], { encoding: 'utf8' });
 }
 
+/**
+ * @param {import('node:child_process').SpawnSyncReturns<string>} result
+ * @param {string} line
+ */
 function expectLine(result, line) {
   assert.ok(
     result.stderr.includes(`  ${line}`),

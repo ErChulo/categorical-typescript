@@ -37,7 +37,12 @@ const { counts } = report;
 const generatedAt = new Date().toISOString().slice(0, 10);
 const markdown = renderExerciseBankReport(report, generatedAt);
 
-/** Drop the date, so only the content decides whether the report is stale. */
+/**
+ * Drop the date, so only the content decides whether the report is stale.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
 const withoutDate = (text) => text.replace(/^Generated: \d{4}-\d{2}-\d{2}\./m, 'Generated: <date>.');
 
 if (checkOnly) {

@@ -21,6 +21,10 @@ const write = process.argv.includes('--write');
 const download = process.argv.includes('--download');
 const today = new Date().toISOString().slice(0, 10);
 
+/**
+ * @param {Buffer} buffer
+ * @returns {string}
+ */
 const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
 
 const manifest = JSON.parse(await readFile(MANIFEST, 'utf8'));

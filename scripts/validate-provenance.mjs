@@ -18,10 +18,23 @@ import { join } from 'node:path';
 const MANIFEST = 'sources/manifest.json';
 const LESSON_DIR = 'apps/web/src/content/lessons';
 
+/** @type {string[]} */
 const problems = [];
+/**
+ * @param {string} where
+ * @param {string} message
+ */
 const fail = (where, message) => problems.push(`${where}: ${message}`);
 
+/**
+ * @param {unknown} value
+ * @returns {boolean}
+ */
 const nonEmpty = (value) => typeof value === 'string' && value.trim() !== '';
+/**
+ * @param {Buffer} buffer
+ * @returns {string}
+ */
 const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
 
 const manifest = JSON.parse(await readFile(MANIFEST, 'utf8'));

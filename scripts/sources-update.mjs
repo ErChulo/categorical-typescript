@@ -26,11 +26,33 @@ const MANIFEST = 'sources/manifest.json';
 const LESSON_DIR = 'apps/web/src/content/lessons';
 const REPORT_DIR = 'docs/version-reports';
 
+/**
+ * @typedef {{
+ *   id: string,
+ *   feature: string,
+ *   introducedIn: string,
+ *   chapter?: string | null,
+ *   status: string,
+ * }} FeatureRow
+ * @typedef {{
+ *   id: string,
+ *   title: string,
+ *   publisher: string,
+ *   version: string,
+ *   concepts?: string[],
+ * }} SourceRow
+ */
+
+/**
+ * @param {string} flag
+ * @returns {string | null}
+ */
 const valueOf = (flag) => {
   const index = process.argv.indexOf(flag);
   return index === -1 ? null : (process.argv[index + 1] ?? null);
 };
 
+/** @param {string} message */
 const fail = (message) => {
   console.error(`sources-update: ${message}`);
   process.exitCode = 1;
@@ -46,7 +68,9 @@ if (!semver.test(requested ?? '')) {
   fail(`--version needs an exact stable version like 7.1.0, not ${JSON.stringify(requested)}`);
 } else {
   const featuresFile = JSON.parse(await readFile(manifestVersion.featuresFile, 'utf8'));
+  const featureRows = /** @type {FeatureRow[]} */ (featuresFile.features ?? []);
   const sourceManifest = JSON.parse(await readFile(MANIFEST, 'utf8'));
+  const sourceRows = /** @type {SourceRow[]} */ (sourceManifest.sources ?? []);
 
   const lessonFiles = (await readdir(LESSON_DIR)).filter((name) => name.endsWith('.json')).sort();
   const lessons = [];
@@ -68,7 +92,7 @@ if (!semver.test(requested ?? '')) {
     currentVersion: manifestVersion.targetVersion,
     nextVersion: requested,
     generatedAt: new Date().toISOString(),
-    features: (featuresFile.features ?? []).map((feature) => ({
+    features: featureRows.map((feature) => ({
       id: feature.id,
       feature: feature.feature,
       introducedIn: feature.introducedIn,
@@ -76,7 +100,7 @@ if (!semver.test(requested ?? '')) {
       status: feature.status,
     })),
     lessons,
-    sources: (sourceManifest.sources ?? []).map((source) => ({
+    sources: sourceRows.map((source) => ({
       id: source.id,
       title: source.title,
       publisher: source.publisher,

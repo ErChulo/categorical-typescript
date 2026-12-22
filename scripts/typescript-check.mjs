@@ -31,21 +31,31 @@ const write = process.argv.includes('--write');
 const source = 'https://registry.npmjs.org/typescript/latest';
 const installedRoot = fileURLToPath(new URL('../node_modules/typescript', import.meta.url));
 
+/**
+ * @param {string} version
+ * @returns {number[]}
+ */
 function parse(version) {
   return version.split('.').map((part) => Number.parseInt(part, 10));
 }
 
+/**
+ * @param {string} a
+ * @param {string} b
+ * @returns {number}
+ */
 function compare(a, b) {
   const left = parse(a);
   const right = parse(b);
   for (let index = 0; index < 3; index += 1) {
-    const x = Number.isFinite(left[index]) ? left[index] : 0;
-    const y = Number.isFinite(right[index]) ? right[index] : 0;
+    const x = Number.isFinite(left[index]) ? (left[index] ?? 0) : 0;
+    const y = Number.isFinite(right[index]) ? (right[index] ?? 0) : 0;
     if (x !== y) return x < y ? -1 : 1;
   }
   return 0;
 }
 
+/** @type {string} */
 let latest;
 try {
   const response = await fetch(source, {

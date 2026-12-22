@@ -13,8 +13,17 @@ import path from 'node:path';
 import { browserProjectProblems } from '../../packages/course-core/src/browserTestDocs.ts';
 import { countPlaywrightTests } from '../../packages/course-core/src/playwrightList.ts';
 
-/** Load the Playwright list report and return its counts and any failures. */
+/**
+ * Load the Playwright list report and return its counts and any failures.
+ *
+ * @param {string} root
+ * @returns {{
+ *   counts: import('../../packages/course-core/src/playwrightList.ts').PlaywrightTestCounts | null,
+ *   failures: string[],
+ * }}
+ */
 export function loadBrowserTestCounts(root) {
+  /** @type {string} */
   let cli;
   try {
     cli = createRequire(import.meta.url).resolve('@playwright/test/cli');
@@ -26,6 +35,7 @@ export function loadBrowserTestCounts(root) {
     };
   }
 
+  /** @type {string} */
   let output;
   try {
     output = execFileSync(
@@ -66,7 +76,12 @@ export function loadBrowserTestCounts(root) {
   }
 }
 
-/** One-line summary that the check prints. */
+/**
+ * One-line summary that the check prints.
+ *
+ * @param {import('../../packages/course-core/src/browserTestDocs.ts').BrowserTestCountFacts} facts
+ * @returns {string}
+ */
 export function formatBrowserTestCounts(facts) {
   const other =
     facts.chromiumTests -

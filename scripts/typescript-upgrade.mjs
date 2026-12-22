@@ -16,7 +16,12 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const root = new URL('..', import.meta.url);
 const rootPath = new URL('.', root).pathname;
+/** @param {string} path */
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
+/**
+ * @param {string} path
+ * @param {unknown} value
+ */
 const writeJson = (path, value) =>
   writeFileSync(new URL(path, root), `${JSON.stringify(value, null, 2)}\n`);
 

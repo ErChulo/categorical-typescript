@@ -10,10 +10,20 @@
 import { readFileSync } from 'node:fs';
 
 const root = new URL('..', import.meta.url);
+/**
+ * @param {string} path
+ * @returns {string}
+ */
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
+/** @param {string} path */
 const readJson = (path) => JSON.parse(read(path));
 
+/** @type {string[]} */
 const problems = [];
+/**
+ * @param {unknown} ok
+ * @param {string} message
+ */
 const check = (ok, message) => {
   if (!ok) problems.push(message);
 };

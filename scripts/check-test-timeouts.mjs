@@ -66,7 +66,17 @@ const SHARED_EXPORTS = new Set(
   ),
 );
 
+/**
+ * @typedef {{ file: string, line: number, message: string }} Problem
+ * @typedef {{ names: Set<string>, namespaces: Set<string> }} SharedImports
+ */
+
+/**
+ * @param {string} folder
+ * @returns {string[]}
+ */
 function specFiles(folder) {
+  /** @type {string[]} */
   const files = [];
   for (const entry of readdirSync(folder, { withFileTypes: true })) {
     const full = path.join(folder, entry.name);
@@ -76,6 +86,11 @@ function specFiles(folder) {
   return files.sort();
 }
 
+/**
+ * @param {string} text
+ * @param {number} index
+ * @returns {number}
+ */
 function lineAt(text, index) {
   let line = 1;
   for (let i = 0; i < index; i += 1) {
@@ -84,24 +99,37 @@ function lineAt(text, index) {
   return line;
 }
 
+/**
+ * @param {string} source
+ * @param {number} index
+ * @returns {boolean}
+ */
 function startsRegex(source, index) {
   let j = index - 1;
-  while (j >= 0 && /\s/.test(source[j])) j -= 1;
+  while (j >= 0 && /\s/.test(source[j] ?? '')) j -= 1;
   if (j < 0) return true;
-  if (/[A-Za-z0-9_$]/.test(source[j])) {
+  if (/[A-Za-z0-9_$]/.test(source[j] ?? '')) {
     let k = j;
-    while (k >= 0 && /[A-Za-z0-9_$]/.test(source[k])) k -= 1;
+    while (k >= 0 && /[A-Za-z0-9_$]/.test(source[k] ?? '')) k -= 1;
     return REGEX_KEYWORDS.has(source.slice(k + 1, j + 1));
   }
-  return REGEX_PRECEDERS.has(source[j]);
+  return REGEX_PRECEDERS.has(source[j] ?? '');
 }
 
 /**
  * Replace comments with spaces. When `maskStrings` is true, also replace string, template
  * and regex contents. Offsets and newlines stay in place so line numbers match the source.
+ *
+ * @param {string} source
+ * @param {boolean} maskStrings
+ * @returns {string}
  */
 function scrub(source, maskStrings) {
   const out = source.split('');
+  /**
+   * @param {number} start
+   * @param {number} end
+   */
   const blank = (start, end) => {
     for (let k = start; k < end; k += 1) {
       if (out[k] !== '\n' && out[k] !== '\r') out[k] = ' ';
@@ -155,7 +183,7 @@ function scrub(source, maskStrings) {
         }
         i += 1;
       }
-      while (i < source.length && /[a-z]/i.test(source[i])) i += 1;
+      while (i < source.length && /[a-z]/i.test(source[i] ?? '')) i += 1;
       if (maskStrings) blank(start, i);
       continue;
     }
@@ -164,30 +192,48 @@ function scrub(source, maskStrings) {
   return out.join('');
 }
 
+/**
+ * @param {string} file
+ * @param {string} text
+ * @returns {SharedImports}
+ */
 function sharedImports(file, text) {
+  /** @type {Set<string>} */
   const names = new Set();
+  /** @type {Set<string>} */
   const namespaces = new Set();
+  /**
+   * @param {string} specifier
+   * @returns {boolean}
+   */
   const resolvesToShared = (specifier) => {
     const target = path.resolve(path.dirname(file), specifier);
     return target === sharedModule || `${target}.ts` === sharedModule;
   };
   const named = /\bimport\s+(?:type\s+)?\{([\s\S]*?)\}\s+from\s+(['"])([^'"]+)\2/g;
   for (const match of text.matchAll(named)) {
-    if (!resolvesToShared(match[3])) continue;
-    for (const part of match[1].split(',')) {
+    if (!resolvesToShared(match[3] ?? '')) continue;
+    for (const part of (match[1] ?? '').split(',')) {
       const cleaned = part.trim().replace(/^type\s+/, '');
       if (cleaned === '') continue;
       const alias = cleaned.split(/\s+as\s+/);
-      names.add((alias[1] ?? alias[0]).trim());
+      names.add((alias[1] ?? alias[0] ?? '').trim());
     }
   }
   const namespace = /\bimport\s+\*\s+as\s+([A-Za-z_$][\w$]*)\s+from\s+(['"])([^'"]+)\2/g;
   for (const match of text.matchAll(namespace)) {
-    if (resolvesToShared(match[3])) namespaces.add(match[1]);
+    if (resolvesToShared(match[3] ?? '')) namespaces.add(match[1] ?? '');
   }
   return { names, namespaces };
 }
 
+/**
+ * @param {string} text
+ * @param {number} open
+ * @param {string} openChar
+ * @param {string} closeChar
+ * @returns {number}
+ */
 function findClose(text, open, openChar, closeChar) {
   let depth = 0;
   for (let i = open; i < text.length; i += 1) {
@@ -200,6 +246,11 @@ function findClose(text, open, openChar, closeChar) {
   return -1;
 }
 
+/**
+ * @param {string} text
+ * @param {number} start
+ * @returns {number}
+ */
 function valueEnd(text, start) {
   let depth = 0;
   for (let i = start; i < text.length; i += 1) {
@@ -216,13 +267,26 @@ function valueEnd(text, start) {
 }
 
 const files = specFiles(testsDir);
+/** @type {Problem[]} */
 const problems = [];
 let sites = 0;
 
+/**
+ * @param {string} file
+ * @param {number} line
+ * @param {string} message
+ */
 function report(file, line, message) {
   problems.push({ file, line, message });
 }
 
+/**
+ * @param {string} file
+ * @param {number} line
+ * @param {string} context
+ * @param {string} value
+ * @param {SharedImports} allowed
+ */
 function checkValue(file, line, context, value, allowed) {
   const text = value.trim();
   if (NUMBER.test(text)) {
@@ -235,7 +299,11 @@ function checkValue(file, line, context, value, allowed) {
   }
   if (SINGLE_IDENTIFIER.test(text) && allowed.names.has(text)) return;
   const member = MEMBER_IDENTIFIER.exec(text);
-  if (member !== null && allowed.namespaces.has(member[1]) && SHARED_EXPORTS.has(member[2])) {
+  if (
+    member !== null &&
+    allowed.namespaces.has(member[1] ?? '') &&
+    SHARED_EXPORTS.has(member[2] ?? '')
+  ) {
     return;
   }
   report(

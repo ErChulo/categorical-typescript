@@ -16,31 +16,69 @@ export const CURRENT_STATE_FILE = 'docs/CURRENT-STATE.md';
 export const COUNTS_BLOCK_START = '<!-- counts:start -->';
 export const COUNTS_BLOCK_END = '<!-- counts:end -->';
 
+/**
+ * @typedef {{ id: string, publisher: string, license: string, snapshot: string }} ManifestSource
+ * @typedef {{ id: string, evidence: string }} ManifestLicence
+ * @typedef {{
+ *   id: string,
+ *   provenance: {
+ *     sourceRefs: Array<string | { sourceId: string }>,
+ *     classification?: string[],
+ *   },
+ * }} LessonRecord
+ * @typedef {{ contentId: string, kind: string, reviewState: string }} InventoryEntry
+ * @typedef {{ status: string, introducedIn?: string | null, plannedModule?: string | null }} ConceptRecord
+ */
+
+/** @param {string} root @param {string} file */
 const readJson = (root, file) => JSON.parse(readFileSync(path.join(root, file), 'utf8'));
 
+/**
+ * @param {string} root
+ */
 export function loadCourseCounts(root) {
+  /** @type {string[]} */
   const failures = [];
   const lessonFolder = path.join(root, 'apps', 'web', 'src', 'content', 'lessons');
 
+  /** @type {{ sources: ManifestSource[], licenses: ManifestLicence[] }} */
   const manifest = readJson(root, 'sources/manifest.json');
+  /** @type {{ entries: InventoryEntry[] }} */
   const inventory = readJson(root, 'docs/editorial-inventory.json');
+  /** @type {{ concepts: ConceptRecord[] }} */
   const registry = readJson(root, 'apps/web/src/content/concepts.json');
+  /** @type {LessonRecord[]} */
   const lessons = readdirSync(lessonFolder)
     .filter((file) => /^m\d{2}\.l\d+\.json$/i.test(file))
     .sort()
     .map((file) => JSON.parse(readFileSync(path.join(lessonFolder, file), 'utf8')));
 
-  const sourceById = new Map(manifest.sources.map((source) => [source.id, source]));
+  /** @type {Map<string, ManifestSource>} */
+  const sourceById = new Map(
+    manifest.sources.map((source) => /** @type {[string, ManifestSource]} */ ([source.id, source])),
+  );
+  /**
+   * @param {LessonRecord} lesson
+   * @returns {string[]}
+   */
   const refIds = (lesson) =>
     lesson.provenance.sourceRefs.map((ref) => (typeof ref === 'string' ? ref : ref.sourceId));
   const allRefs = lessons.flatMap(refIds);
   const uniqueRefs = new Set(allRefs);
+  /**
+   * @param {string} prefix
+   * @returns {string[]}
+   */
   const idsFor = (prefix) => [
     ...new Set(lessons.filter((lesson) => lesson.id.startsWith(prefix)).flatMap(refIds)),
   ];
   const m02 = idsFor('M02');
   const m03 = idsFor('M03');
   const m04 = idsFor('M04');
+  /**
+   * @param {string[]} ids
+   * @returns {number}
+   */
   const licenceCount = (ids) =>
     new Set(ids.map((id) => sourceById.get(id)?.license).filter((value) => value !== undefined))
       .size;
@@ -53,13 +91,26 @@ export function loadCourseCounts(root) {
         concept.status === 'reviewed' ? concept.introducedIn : concept.plannedModule,
       )
       .filter((value) => value !== undefined)
-      .map((value) => String(value).split('.')[0]),
+      .map((value) => String(value).split('.')[0] ?? ''),
   );
+  /**
+   * @param {string[]} ids
+   * @returns {number}
+   */
   const snapshotCount = (ids) =>
     new Set(ids.map((id) => sourceById.get(id)?.snapshot).filter((value) => value !== undefined))
       .size;
+  /**
+   * @param {string[]} ids
+   * @param {string} publisher
+   * @returns {number}
+   */
   const publisherCount = (ids, publisher) =>
     ids.filter((id) => sourceById.get(id)?.publisher === publisher).length;
+  /**
+   * @param {string} publisher
+   * @returns {number}
+   */
   const publisherTotal = (publisher) =>
     manifest.sources.filter((source) => source.publisher === publisher).length;
 
@@ -71,7 +122,15 @@ export function loadCourseCounts(root) {
   const classifications = lessons.map((lesson) => lesson.provenance.classification ?? []);
   const lessonKind = inventory.entries.filter((entry) => entry.kind === 'lesson');
   const reviewedEntries = inventory.entries.filter((entry) => entry.reviewState === 'reviewed');
+  /**
+   * @param {string} kind
+   * @returns {number}
+   */
   const kindCount = (kind) => inventory.entries.filter((entry) => entry.kind === kind).length;
+  /**
+   * @param {string} status
+   * @returns {number}
+   */
   const statusCount = (status) =>
     registry.concepts.filter((concept) => concept.status === status).length;
 
@@ -137,6 +196,11 @@ export function loadCourseCounts(root) {
     ).length,
   };
 
+  /**
+   * @param {string[]} left
+   * @param {string[]} right
+   * @returns {boolean}
+   */
   const sameIds = (left, right) =>
     left.length === right.length && left.every((id, index) => id === right[index]);
   const inventoryLessonIds = lessonKind.map((entry) => entry.contentId).sort();
@@ -231,7 +295,12 @@ export function loadCourseCounts(root) {
   return { facts, failures };
 }
 
-/** The one-line summary that the check and the writer print. */
+/**
+ * The one-line summary that the check and the writer print.
+ *
+ * @param {ReturnType<typeof loadCourseCounts>['facts']} facts
+ * @returns {string}
+ */
 export function formatFacts(facts) {
   return (
     `${facts.sources} sources, ${facts.licences} licences, ${facts.references} references, ` +
