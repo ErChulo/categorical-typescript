@@ -22,7 +22,7 @@ Local browser run: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium npm
 - [x] A10 Browser test: every written lesson from fresh progress, then completion.
 - [x] A09b Stale documents.
 - [x] A11 Review by a fresh subagent; confirmed findings fixed.
-- [ ] A12 All checks exit 0; PR open.
+- [x] A12 All checks exit 0; PR open: #3.
 
 ## Phase B: `release/v1.1`
 
