@@ -86,4 +86,15 @@ describe('exercise check', () => {
     expect(check.submitted).toBe(0);
     expect(check.missing).toEqual([1, 2, 3, 4]);
   });
+
+  it('keeps the meaning of quotes and backslashes', () => {
+    const passes = (accepted: string, text: string): boolean =>
+      checkExerciseAnswers({ steps: [{ accepts: [accepted] }] }, text).passed;
+    expect(passes('cd ~', 'cd "~"')).toBe(false);
+    expect(passes('ls *.ts', 'ls "*.ts"')).toBe(false);
+    expect(passes('echo ab', 'echo "a\\b"')).toBe(false);
+    expect(passes('git add .', 'git add "."')).toBe(true);
+    expect(passes('cd ~', 'cd ~')).toBe(true);
+    expect(passes('ls *.ts', 'ls *.ts')).toBe(true);
+  });
 });

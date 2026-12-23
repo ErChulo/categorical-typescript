@@ -10,7 +10,12 @@
  * It does not say that a shell would accept every argument, and it changes no file.
  */
 
-import { compileCommands, sameWords, type CommandDiagnostic } from './compiler.ts';
+import {
+  compileCommands,
+  sameCommand,
+  type CommandDiagnostic,
+  type CompiledCommand,
+} from './compiler.ts';
 
 export interface ExerciseLineSpec {
   /** Every accepted form of this line, written in the exercise language. */
@@ -48,14 +53,14 @@ export interface ExerciseCheck {
   readonly diagnostics: readonly CommandDiagnostic[];
 }
 
-function wordsOf(answer: string): readonly string[] {
-  return compileCommands(answer).commands[0]?.words ?? [];
+function commandOf(answer: string): CompiledCommand {
+  return compileCommands(answer).commands[0] ?? { line: 1, words: [] };
 }
 
 /** Compare a submitted text with the accepted answers. The result holds no clock. */
 export function checkExerciseAnswers(grading: ExerciseGradingSpec, text: string): ExerciseCheck {
   const compiled = compileCommands(text);
-  const accepted = grading.steps.map((step) => step.accepts.map(wordsOf));
+  const accepted = grading.steps.map((step) => step.accepts.map(commandOf));
 
   const findings: ExerciseLineFinding[] = compiled.commands.map((command, index) => {
     const step = index + 1;
@@ -67,7 +72,7 @@ export function checkExerciseAnswers(grading: ExerciseGradingSpec, text: string)
       return { line: command.line, step, code: 'empty-command' };
     }
     const forms = accepted[index] ?? [];
-    const matched = forms.some((words) => sameWords(words, command.words));
+    const matched = forms.some((form) => sameCommand(form, command));
     return { line: command.line, step, code: matched ? 'match' : 'mismatch' };
   });
 

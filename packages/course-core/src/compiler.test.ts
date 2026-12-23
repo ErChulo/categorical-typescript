@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compileCommands, sameWords } from './compiler.ts';
+import { compileCommands, sameCommand, sameWords } from './compiler.ts';
 
 describe('command compiler', () => {
   it('splits a line into words and keeps the line number', () => {
@@ -80,5 +80,38 @@ describe('command compiler', () => {
     expect(sameWords(['ls', '-a'], ['ls'])).toBe(false);
     expect(sameWords(['ls'], ['ls', '-a'])).toBe(false);
     expect(sameWords(['LS'], ['ls'])).toBe(false);
+  });
+
+  // Bash Reference Manual 3.1.2.3 (Double Quotes): inside double quotes a backslash is an
+  // escape only before $, a backtick, a double quote, a backslash or a newline.
+  it('keeps a backslash inside double quotes before an ordinary character', () => {
+    expect(compileCommands('echo "a\\b"').commands[0]?.words).toEqual(['echo', 'a\\b']);
+    expect(compileCommands('echo "a\\\\b"').commands[0]?.words).toEqual(['echo', 'a\\b']);
+    expect(compileCommands('echo "\\$x"').commands[0]?.words).toEqual(['echo', '$x']);
+  });
+
+  it('separates a quoted special character from an unquoted one', () => {
+    const same = (left: string, right: string): boolean => {
+      const [first] = compileCommands(left).commands;
+      const [second] = compileCommands(right).commands;
+      return first !== undefined && second !== undefined && sameCommand(first, second);
+    };
+    // The shell expands the unquoted form only.
+    expect(same('cd "~"', 'cd ~')).toBe(false);
+    expect(same("cd '~'", 'cd ~')).toBe(false);
+    expect(same('cd \\~', 'cd ~')).toBe(false);
+    expect(same('cd ~"/x"', 'cd ~/x')).toBe(false);
+    expect(same('ls "*.ts"', 'ls *.ts')).toBe(false);
+    expect(same('ls \\*.ts', 'ls *.ts')).toBe(false);
+    expect(same('ls "a?"', 'ls a?')).toBe(false);
+    expect(same('echo "$HOME"', "echo '$HOME'")).toBe(false);
+    expect(same('echo a ">" b', 'echo a > b')).toBe(false);
+    // Two spellings of the same literal, or of the same expansion, stay equal.
+    expect(same('cd ~/"x"', 'cd ~/x')).toBe(true);
+    expect(same('cd "~"', "cd '~'")).toBe(true);
+    expect(same('ls "*.ts"', 'ls \\*.ts')).toBe(true);
+    expect(same('ls a~', 'ls "a~"')).toBe(true);
+    expect(same('echo "$HOME"', 'echo $HOME')).toBe(true);
+    expect(same('git add "."', 'git add .')).toBe(true);
   });
 });

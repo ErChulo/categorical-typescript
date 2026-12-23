@@ -8,7 +8,7 @@ Local browser run: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium npm
 ## Phase A: `release/v1.0`
 
 - [x] A00 Plan, ADR 0027 and the Chromium override for local browser runs.
-- [ ] A06 Shell checker keeps the meaning of quotes and backslashes.
+- [x] A06 Shell checker keeps the meaning of quotes and backslashes.
 - [ ] A08 M14: distributivity is a theorem in a CCC with coproducts.
 - [ ] A04 D02: duration in years, consistent with the linear factor and its floor.
 - [ ] A05 C04: benefit classification and weighting exercise.

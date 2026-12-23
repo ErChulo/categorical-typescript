@@ -377,7 +377,7 @@ const exerciseGradingSchema = z
 
         const command = compiled.commands[0];
         if (command === undefined) continue;
-        const key = JSON.stringify(command.words);
+        const key = JSON.stringify([command.words, command.live ?? []]);
         const firstStep = seenForms.get(key);
         if (firstStep === undefined) {
           seenForms.set(key, stepIndex);
