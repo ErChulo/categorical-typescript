@@ -453,7 +453,7 @@ describe('reviewed assessment registry', () => {
         'd02-ab-103-present-value-base': '2050',
         'd02-ab-103-present-value-up100': '2008',
         'd02-price-class-sequence': 'discount,premium,premium,discount,discount,premium',
-        'd02-weighted-modified-duration': '4972',
+        'd02-weighted-modified-duration': '2529',
         'd02-total-undiscounted-units': '7664',
         'd02-total-value-drop-up100': '171',
       },

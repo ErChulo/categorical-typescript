@@ -2305,7 +2305,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     '2050',
     '2008',
     'discount,premium,premium,discount,discount,premium',
-    '4972',
+    '2529',
     '7664',
     '171',
   ];

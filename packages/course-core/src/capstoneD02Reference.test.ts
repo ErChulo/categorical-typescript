@@ -36,8 +36,7 @@ type BondValuation = {
   readonly periodYieldBps: number;
   readonly undiscountedUnits: number;
   readonly presentValueUnits: number;
-  readonly macaulayDurationMilliPeriods: number;
-  readonly modifiedDurationMilliPeriods: number;
+  readonly durationMilliYears: number;
   readonly priceClass: PriceClass;
 };
 
@@ -53,8 +52,7 @@ type PortfolioSummary = {
   readonly totalFaceUnits: number;
   readonly totalUndiscountedUnits: number;
   readonly totalPresentValueUnits: number;
-  readonly weightedMacaulayMilliPeriods: number;
-  readonly weightedModifiedMilliPeriods: number;
+  readonly weightedDurationMilliYears: number;
 };
 
 type ParseCode =
@@ -315,27 +313,27 @@ function presentValueUnits(flows: readonly CashFlow[], periodYieldBpsValue: numb
   return total;
 }
 
-function macaulayDurationMilliPeriods(
+/**
+ * Duration in milli-years, D = sum((t / m) * CF) / PV, for the linear discount factor.
+ *
+ * The factor of period t is 1 - t * y / m. Its derivative in the annual yield y is -t / m, so
+ * the value lost per unit of yield is sum((t / m) * CF). There is no 1 / (1 + y) term: that
+ * term belongs to a compounding factor. A flow at the factor floor does not react to a higher
+ * yield, so it adds nothing to the sum.
+ */
+function durationMilliYears(
   flows: readonly CashFlow[],
   periodYieldBpsValue: number,
+  periodsPerYearValue: number,
 ): number {
-  let totalPresentValue = 0;
+  const totalPresentValue = presentValueUnits(flows, periodYieldBpsValue);
+  if (totalPresentValue === 0) return 0;
   let weighted = 0;
   for (const flow of flows) {
-    const discounted = discountedFlowUnits(flow, periodYieldBpsValue);
-    totalPresentValue += discounted;
-    weighted += discounted * flow.period * 1000;
+    if (discountFactorTenThousandths(flow.period, periodYieldBpsValue) === 1000) continue;
+    weighted += flow.period * flow.totalUnits * 1000;
   }
-  if (totalPresentValue === 0) return 0;
-  return Math.floor(weighted / totalPresentValue);
-}
-
-function modifiedDurationMilliPeriods(
-  flows: readonly CashFlow[],
-  periodYieldBpsValue: number,
-): number {
-  const macaulay = macaulayDurationMilliPeriods(flows, periodYieldBpsValue);
-  return Math.floor((macaulay * 10000) / (10000 + periodYieldBpsValue));
+  return Math.floor(weighted / (periodsPerYearValue * totalPresentValue));
 }
 
 function priceClass(presentValue: number, faceUnits: number): PriceClass {
@@ -358,8 +356,7 @@ function valueBond(terms: BondTerms, marketYieldBps: number): BondValuation {
     periodYieldBps: yieldBps,
     undiscountedUnits,
     presentValueUnits: presentValue,
-    macaulayDurationMilliPeriods: macaulayDurationMilliPeriods(cashFlows, yieldBps),
-    modifiedDurationMilliPeriods: modifiedDurationMilliPeriods(cashFlows, yieldBps),
+    durationMilliYears: durationMilliYears(cashFlows, yieldBps, periodsPerYear(terms.frequency)),
     priceClass: priceClass(presentValue, terms.faceUnits),
   };
 }
@@ -390,8 +387,7 @@ function portfolioSummary(valuations: readonly BondValuation[]): PortfolioSummar
   let totalFaceUnits = 0;
   let totalUndiscountedUnits = 0;
   let totalPresentValueUnits = 0;
-  let macaulayWeighted = 0;
-  let modifiedWeighted = 0;
+  let durationWeighted = 0;
 
   for (const valuation of valuations) {
     frequencyCounts[valuation.terms.frequency] += 1;
@@ -400,10 +396,7 @@ function portfolioSummary(valuations: readonly BondValuation[]): PortfolioSummar
     totalFaceUnits += valuation.terms.faceUnits;
     totalUndiscountedUnits += valuation.undiscountedUnits;
     totalPresentValueUnits += valuation.presentValueUnits;
-    macaulayWeighted +=
-      valuation.macaulayDurationMilliPeriods * valuation.presentValueUnits;
-    modifiedWeighted +=
-      valuation.modifiedDurationMilliPeriods * valuation.presentValueUnits;
+    durationWeighted += valuation.durationMilliYears * valuation.presentValueUnits;
   }
 
   return {
@@ -414,10 +407,8 @@ function portfolioSummary(valuations: readonly BondValuation[]): PortfolioSummar
     totalFaceUnits,
     totalUndiscountedUnits,
     totalPresentValueUnits,
-    weightedMacaulayMilliPeriods:
-      totalPresentValueUnits === 0 ? 0 : Math.floor(macaulayWeighted / totalPresentValueUnits),
-    weightedModifiedMilliPeriods:
-      totalPresentValueUnits === 0 ? 0 : Math.floor(modifiedWeighted / totalPresentValueUnits),
+    weightedDurationMilliYears:
+      totalPresentValueUnits === 0 ? 0 : Math.floor(durationWeighted / totalPresentValueUnits),
   };
 }
 
@@ -855,30 +846,52 @@ describe('D02 reference solution', () => {
     expect(ab103Up.presentValueUnits).toBe(2008);
   });
 
-  it('computes Macaulay-style and modified durations', () => {
-    expect(macaulayDurationMilliPeriods([], 100)).toBe(0);
-    expect(modifiedDurationMilliPeriods([], 100)).toBe(0);
+  it('computes the duration in years of the linear discount factor', () => {
+    expect(durationMilliYears([], 100, 1)).toBe(0);
 
     const baseValuations = valuePortfolio(SAMPLE_BONDS, BASE_MARKET_YIELD_BPS);
-    expect(baseValuations.map((valuation) => valuation.macaulayDurationMilliPeriods)).toEqual([
-      3768, 5585, 7485, 2000, 3858, 3903,
+    // floor(1000 * yearWeighted / PV): 4400/950, 3315/1004, 4360/2050, 1000/447, 3185/1496, 835/810.
+    expect(baseValuations.map((valuation) => valuation.durationMilliYears)).toEqual([
+      4631, 3301, 2126, 2237, 2129, 1030,
     ]);
-    expect(baseValuations.map((valuation) => valuation.modifiedDurationMilliPeriods)).toEqual([
-      3597, 5442, 7372, 1900, 3768, 3852,
-    ]);
-    const ab103 = valueBond(sampleBond('AB-103'), BASE_MARKET_YIELD_BPS);
-    expect(ab103.macaulayDurationMilliPeriods).toBe(7485);
-    expect(ab103.modifiedDurationMilliPeriods).toBe(7372);
-    const ab104 = valueBond(sampleBond('AB-104'), BASE_MARKET_YIELD_BPS);
-    expect(ab104.macaulayDurationMilliPeriods).toBe(2000);
-    expect(ab104.modifiedDurationMilliPeriods).toBe(1900);
 
     const frozenFlows = Object.freeze(
       buildCashFlows(sampleBond('AB-103')).map((flow) => Object.freeze({ ...flow })),
     );
     expect(presentValueUnits(frozenFlows, 152)).toBe(2050);
-    expect(macaulayDurationMilliPeriods(frozenFlows, 152)).toBe(7485);
-    expect(modifiedDurationMilliPeriods(frozenFlows, 152)).toBe(7372);
+    expect(durationMilliYears(frozenFlows, 152, 4)).toBe(2126);
+  });
+
+  it('agrees with the value that a +100 basis-point change removes', () => {
+    // Before floors: sum((t / m) * CF) over the sample is 17095 and PV is 6757.
+    const yearWeighted = SAMPLE_BONDS.flatMap((bond) =>
+      buildCashFlows(bond).map(
+        (flow) => (flow.period * flow.totalUnits) / periodsPerYear(bond.frequency),
+      ),
+    ).reduce((sum, value) => sum + value, 0);
+    expect(yearWeighted).toBe(17095);
+    const total = (marketYield: number): number =>
+      portfolioSummary(valuePortfolio(SAMPLE_BONDS, marketYield)).totalPresentValueUnits;
+    const base = total(BASE_MARKET_YIELD_BPS);
+    expect(yearWeighted / base).toBeCloseTo(2.53, 3);
+    // D * PV * 0.01 = 170.95 units. The rounded engine loses 171 units.
+    expect((yearWeighted / base) * base * 0.01).toBeCloseTo(170.95, 10);
+    expect(base - total(BASE_MARKET_YIELD_BPS + 100)).toBe(171);
+  });
+
+  it('gives a flow at the factor floor no weight', () => {
+    const flows: readonly CashFlow[] = [
+      { period: 1, couponUnits: 100, principalUnits: 0, totalUnits: 100 },
+      { period: 30, couponUnits: 100, principalUnits: 1000, totalUnits: 1100 },
+    ];
+    // Period yield 300: factors 9700 and max(10000 - 9000, 1000) = 1000, at the floor.
+    // PV = 97 + 110 = 207. Only the first flow reacts: floor(1 * 100 * 1000 / 207) = 483.
+    expect(presentValueUnits(flows, 300)).toBe(207);
+    expect(durationMilliYears(flows, 300, 1)).toBe(483);
+    // The floored flow keeps its value when the yield rises, so the loss is 1 unit for +100 bps.
+    expect(presentValueUnits(flows, 400)).toBe(206);
+    // Every flow at the floor: the value does not react and the duration is 0.
+    expect(durationMilliYears(flows, 9500, 1)).toBe(0);
   });
 
   it('classifies prices and summarizes the sample portfolio', () => {
@@ -911,8 +924,7 @@ describe('D02 reference solution', () => {
       totalFaceUnits: 6800,
       totalUndiscountedUnits: 7664,
       totalPresentValueUnits: 6757,
-      weightedMacaulayMilliPeriods: 5084,
-      weightedModifiedMilliPeriods: 4972,
+      weightedDurationMilliYears: 2529,
     });
     expect(portfolioSummary([])).toEqual({
       bondCount: 0,
@@ -922,8 +934,7 @@ describe('D02 reference solution', () => {
       totalFaceUnits: 0,
       totalUndiscountedUnits: 0,
       totalPresentValueUnits: 0,
-      weightedMacaulayMilliPeriods: 0,
-      weightedModifiedMilliPeriods: 0,
+      weightedDurationMilliYears: 0,
     });
   });
 
@@ -959,8 +970,7 @@ describe('D02 reference solution', () => {
     expect(extra.periodYieldBps).toBe(610);
     expect(extra.presentValueUnits).toBe(2347);
     expect(extra.priceClass).toBe('discount');
-    expect(extra.macaulayDurationMilliPeriods).toBe(1000);
-    expect(extra.modifiedDurationMilliPeriods).toBe(942);
+    expect(extra.durationMilliYears).toBe(1065);
     expect(extraBond).toEqual({
       bondId: 'AB-201',
       issuerId: 'IS-2030',
@@ -1006,7 +1016,7 @@ describe('D02 reference solution', () => {
       'd02-price-class-sequence': baseValuations
         .map((valuation) => valuation.priceClass)
         .join(','),
-      'd02-weighted-modified-duration': String(summary.weightedModifiedMilliPeriods),
+      'd02-weighted-modified-duration': String(summary.weightedDurationMilliYears),
       'd02-total-undiscounted-units': String(summary.totalUndiscountedUnits),
       'd02-total-value-drop-up100': String(baseTotal - upTotal),
     };
@@ -1020,7 +1030,7 @@ describe('D02 reference solution', () => {
       'd02-ab-103-present-value-base': '2050',
       'd02-ab-103-present-value-up100': '2008',
       'd02-price-class-sequence': 'discount,premium,premium,discount,discount,premium',
-      'd02-weighted-modified-duration': '4972',
+      'd02-weighted-modified-duration': '2529',
       'd02-total-undiscounted-units': '7664',
       'd02-total-value-drop-up100': '171',
     });

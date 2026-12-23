@@ -60,7 +60,7 @@ Dentro del alcance:
   un orden fijo, normalización de identificadores y comprobación de claves extra.
 - Periodos por año, diferenciales de crédito, rendimientos por periodo, cupón por periodo,
   calendario de flujos de caja y factor de descuento entero deterministas.
-- Valor presente, duración tipo Macaulay, duración modificada, clasificación de precio y
+- Valor presente, duración en años para el factor lineal, clasificación de precio y
   valoración determinista con un rendimiento de mercado base y después de un cambio sintético de
   +100 puntos básicos.
 - Valoración de cartera en el orden guardado y un resumen con conteos, totales y duraciones
@@ -117,8 +117,7 @@ export type BondValuation = {
   readonly periodYieldBps: number;
   readonly undiscountedUnits: number;
   readonly presentValueUnits: number;
-  readonly macaulayDurationMilliPeriods: number;
-  readonly modifiedDurationMilliPeriods: number;
+  readonly durationMilliYears: number;
   readonly priceClass: PriceClass;
 };
 ```
@@ -346,13 +345,10 @@ Define estas funciones:
 
 ```ts
 export function presentValueUnits(flows: readonly CashFlow[], periodYieldBps: number): number;
-export function macaulayDurationMilliPeriods(
+export function durationMilliYears(
   flows: readonly CashFlow[],
   periodYieldBps: number,
-): number;
-export function modifiedDurationMilliPeriods(
-  flows: readonly CashFlow[],
-  periodYieldBps: number,
+  periodsPerYear: number,
 ): number;
 export function priceClass(presentValueUnits: number, faceUnits: number): PriceClass;
 export function valueBond(terms: BondTerms, marketYieldBps: number): BondValuation;
@@ -364,19 +360,28 @@ La semántica es exacta:
   `Math.floor((flow.totalUnits * discountFactorTenThousandths(flow.period, periodYieldBps)) / 10000)`.
 - `presentValueUnits(flows, periodYieldBps)` suma las unidades descontadas de cada flujo en orden
   y devuelve `0` para una lista vacía. Nunca muta `flows`.
-- `macaulayDurationMilliPeriods(flows, periodYieldBps)` usa las mismas unidades descontadas. Sea
-  `totalPresentValue` su suma y sea `weighted` la suma de
-  `discountedUnits * flow.period * 1000`. Si `totalPresentValue` es `0`, devuelve `0`. En otro
-  caso devuelve `Math.floor(weighted / totalPresentValue)`.
-- `modifiedDurationMilliPeriods(flows, periodYieldBps)` devuelve
-  `Math.floor((macaulayDurationMilliPeriods(flows, periodYieldBps) * 10000) / (10000 + periodYieldBps))`.
+- `durationMilliYears(flows, periodYieldBps, periodsPerYear)` mide la parte del valor presente que
+  quita una unidad de rendimiento anual, `D = sum((t / m) * CF) / PV`. Aquí `t` es el periodo,
+  `m` es `periodsPerYear` y `CF` es `flow.totalUnits`. Sea `totalPresentValue` el valor de
+  `presentValueUnits(flows, periodYieldBps)`. Si es `0`, devuelve `0`. Sea `weighted` la suma de
+  `flow.period * flow.totalUnits * 1000` sobre los flujos cuyo factor de descuento está por encima
+  del piso `1000`. Devuelve `Math.floor(weighted / (periodsPerYear * totalPresentValue))`.
+- Por qué esta fórmula: el factor es una recta, `1 - t * y / m`, así que su pendiente en el
+  rendimiento anual `y` es `-t / m`. Una división por `1 + y / m` corresponde a un factor
+  compuesto. Aquí es incorrecta.
+- El piso del factor: un flujo en el piso conserva su valor cuando sube el rendimiento. Suma `0` a
+  `weighted` y permanece en `totalPresentValue`. Si todos los flujos están en el piso, la duración
+  es `0`.
+- Comprueba tu fórmula antes de los pisos: `D * PV * 0.01` debe estar cerca del valor presente que
+  quita un cambio de +100 puntos básicos. Es una estimación de primer orden, no una igualdad,
+  porque cada flujo descontado y cada rendimiento por periodo se redondea hacia abajo.
 - `priceClass(presentValue, faceUnits)` devuelve `'premium'` cuando `presentValue > faceUnits`,
   `'par'` cuando son iguales y `'discount'` cuando `presentValue < faceUnits`.
 - `valueBond(terms, marketYieldBps)` construye los flujos de caja con `buildCashFlows(terms)`,
-  calcula `periodYieldBps(terms, marketYieldBps)`, el valor presente, ambas duraciones y la clase
+  calcula `periodYieldBps(terms, marketYieldBps)`, el valor presente, la duración y la clase
   de precio, y devuelve un `BondValuation` con los `terms` de entrada, los `cashFlows` nuevos, el
   rendimiento por periodo, `undiscountedUnits` como la suma de cada `flow.totalUnits`, el valor
-  presente, ambos valores de duración y la clase de precio. Nunca muta `terms`.
+  presente, la duración y la clase de precio. Nunca muta `terms`.
 - Un escenario sintético de +100 puntos básicos valora los mismos términos en
   `marketYieldBps + 100`. Por ejemplo, el escenario de muestra usa `BASE_MARKET_YIELD_BPS` y
   `BASE_MARKET_YIELD_BPS + 100`.
@@ -398,8 +403,7 @@ export type PortfolioSummary = {
   readonly totalFaceUnits: number;
   readonly totalUndiscountedUnits: number;
   readonly totalPresentValueUnits: number;
-  readonly weightedMacaulayMilliPeriods: number;
-  readonly weightedModifiedMilliPeriods: number;
+  readonly weightedDurationMilliYears: number;
 };
 
 export function valuePortfolio(
@@ -424,10 +428,8 @@ La semántica es exacta:
   - `totalFaceUnits`: la suma de `valuation.terms.faceUnits`.
   - `totalUndiscountedUnits`: la suma de `valuation.undiscountedUnits`.
   - `totalPresentValueUnits`: la suma de `valuation.presentValueUnits`.
-  - `weightedMacaulayMilliPeriods`: `0` cuando `totalPresentValueUnits` es `0`; en otro caso
-    `Math.floor((sum over valuations of macaulayDurationMilliPeriods * presentValueUnits) / totalPresentValueUnits)`.
-  - `weightedModifiedMilliPeriods`: `0` cuando `totalPresentValueUnits` es `0`; en otro caso
-    `Math.floor((sum over valuations of modifiedDurationMilliPeriods * presentValueUnits) / totalPresentValueUnits)`.
+  - `weightedDurationMilliYears`: `0` cuando `totalPresentValueUnits` es `0`; en otro caso
+    `Math.floor((suma sobre valoraciones de durationMilliYears * presentValueUnits) / totalPresentValueUnits)`.
   - Una lista vacía de valoraciones devuelve todos los conteos, totales, duraciones y `bondCount`
     en `0`.
 
@@ -467,8 +469,7 @@ export type BondValuation = {
   readonly periodYieldBps: number;
   readonly undiscountedUnits: number;
   readonly presentValueUnits: number;
-  readonly macaulayDurationMilliPeriods: number;
-  readonly modifiedDurationMilliPeriods: number;
+  readonly durationMilliYears: number;
   readonly priceClass: PriceClass;
 };
 export type FrequencyCounts = Readonly<Record<CouponFrequency, number>>;
@@ -482,8 +483,7 @@ export type PortfolioSummary = {
   readonly totalFaceUnits: number;
   readonly totalUndiscountedUnits: number;
   readonly totalPresentValueUnits: number;
-  readonly weightedMacaulayMilliPeriods: number;
-  readonly weightedModifiedMilliPeriods: number;
+  readonly weightedDurationMilliYears: number;
 };
 export type ParseCode =
   | 'not-object'
@@ -511,13 +511,10 @@ export function periodYieldBps(terms: BondTerms, marketYieldBps: number): number
 export function discountFactorTenThousandths(period: number, periodYieldBps: number): number;
 export function buildCashFlows(terms: BondTerms): readonly CashFlow[];
 export function presentValueUnits(flows: readonly CashFlow[], periodYieldBps: number): number;
-export function macaulayDurationMilliPeriods(
+export function durationMilliYears(
   flows: readonly CashFlow[],
   periodYieldBps: number,
-): number;
-export function modifiedDurationMilliPeriods(
-  flows: readonly CashFlow[],
-  periodYieldBps: number,
+  periodsPerYear: number,
 ): number;
 export function priceClass(presentValueUnits: number, faceUnits: number): PriceClass;
 export function valueBond(terms: BondTerms, marketYieldBps: number): BondValuation;
@@ -539,27 +536,27 @@ export function portfolioSummary(valuations: readonly BondValuation[]): Portfoli
 | Valor presente de AB-103 en el rendimiento base | `2050` | Trimestral especulativo: rendimiento de descuento `450+160=610`, rendimiento por periodo `floor(610/4)=152`, cupón `floor(2000*800/(10000*4))=40`, flujo final `2040`, factores `9848,9696,9544,9392,9240,9088,8936,8784`, flujos descontados `39,38,38,37,36,36,35,1791`, suma `2050`. |
 | Valor presente de AB-103 después de +100 pb | `2008` | Rendimiento de mercado `450+100=550`, rendimiento de descuento `550+160=710`, rendimiento por periodo `floor(710/4)=177`, factores `9823,9646,9469,9292,9115,8938,8761,8584`, flujos descontados `39,38,37,37,36,35,35,1751`, suma `2008`. |
 | Secuencia de clase de precio | `discount,premium,premium,discount,discount,premium` | Los valores presentes base son `950,1004,2050,447,1496,810`; compáralos con los nominales `1000,1000,2000,500,1500,800`: menor es `discount`, mayor es `premium`. |
-| Duración modificada ponderada | `4972` | Las duraciones modificadas por fila son `3597,5442,7372,1900,3768,3852` mili-periodos con pesos de valor presente `950,1004,2050,447,1496,810`; suma ponderada `33599866`, valor presente total `6757`, `floor(33599866/6757)=4972`. |
+| Duración ponderada en mili-años | `2529` | Los flujos ponderados por años `4400,3315,4360,1000,3185,835` divididos por `950,1004,2050,447,1496,810` dan las duraciones por fila `4631,3301,2126,2237,2129,1030`; suma ponderada `17091177`, `floor(17091177/6757)=2529`. |
 | Total de unidades sin descontar | `7664` | Los nominales suman `1000+1000+2000+500+1500+800=6800`; los cupones suman `864`; `6800+864=7664`. Los totales por fila son `1160,1180,2320,500,1648,856`. |
 | Caída total de valor presente tras +100 pb | `171` | El valor presente total base es `950+1004+2050+447+1496+810=6757`; los totales a +100 son `905+972+2008+437+1462+802=6586`; `6757-6586=171`. |
 
 Tabla de bonos de muestra:
 
-| Bono | Periodos | Cupón por periodo | Rendimiento de descuento pb | Rendimiento por periodo pb | Sin descontar | VP a 450 | VP a 550 | Clase de precio | Mili-periodos Macaulay | Mili-periodos modificada |
-|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| `AB-101` | 4 | 40 | 475 | 475 | 1160 | 950 | 905 | `discount` | 3768 | 3597 |
-| `AB-102` | 6 | 30 | 525 | 262 | 1180 | 1004 | 972 | `premium` | 5585 | 5442 |
-| `AB-103` | 8 | 40 | 610 | 152 | 2320 | 2050 | 2008 | `premium` | 7485 | 7372 |
-| `AB-104` | 2 | 0 | 525 | 525 | 500 | 447 | 437 | `discount` | 2000 | 1900 |
-| `AB-105` | 4 | 37 | 475 | 237 | 1648 | 1496 | 1462 | `discount` | 3858 | 3768 |
-| `AB-106` | 4 | 14 | 525 | 131 | 856 | 810 | 802 | `premium` | 3903 | 3852 |
+| Bono | Periodos | Cupón por periodo | Rendimiento de descuento pb | Rendimiento por periodo pb | Sin descontar | VP a 450 | VP a 550 | Clase de precio | Duración en mili-años |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| `AB-101` | 4 | 40 | 475 | 475 | 1160 | 950 | 905 | `discount` | 4631 |
+| `AB-102` | 6 | 30 | 525 | 262 | 1180 | 1004 | 972 | `premium` | 3301 |
+| `AB-103` | 8 | 40 | 610 | 152 | 2320 | 2050 | 2008 | `premium` | 2126 |
+| `AB-104` | 2 | 0 | 525 | 525 | 500 | 447 | 437 | `discount` | 2237 |
+| `AB-105` | 4 | 37 | 475 | 237 | 1648 | 1496 | 1462 | `discount` | 2129 |
+| `AB-106` | 4 | 14 | 525 | 131 | 856 | 810 | 802 | `premium` | 1030 |
 
 El resumen de la cartera de muestra en `BASE_MARKET_YIELD_BPS` tiene `bondCount: 6`,
 `frequencyCounts: { annual: 2, semiannual: 2, quarterly: 2 }`,
 `tierCounts: { prime: 2, seasoned: 3, speculative: 1 }`,
 `priceClassCounts: { premium: 3, par: 0, discount: 3 }`, `totalFaceUnits: 6800`,
 `totalUndiscountedUnits: 7664`, `totalPresentValueUnits: 6757`,
-`weightedMacaulayMilliPeriods: 5084` y `weightedModifiedMilliPeriods: 4972`. En
+y `weightedDurationMilliYears: 2529`. En
 `BASE_MARKET_YIELD_BPS + 100`, `totalPresentValueUnits` es `6586`.
 
 ### Verificación y límites honestos
@@ -578,7 +575,7 @@ cada comando real y su código de salida. Las pruebas deben cubrir:
   rendimiento por periodo, diferenciales de crédito, longitud del calendario, ubicación de cupón
   y principal, totales de unidades, piso del factor de descuento e inmutabilidad de entradas.
 - Valoración y duración: piso por flujo, entradas vacías, clases de precio, valores presentes
-  base y a +100, pisos de duración tipo Macaulay y modificada, guardas de valor presente cero y
+  base y a +100, el piso de duración, un flujo en el piso del factor, la guarda de valor presente cero y
   entradas congeladas.
 - Cartera: orden guardado, conteos de frecuencia/nivel/clase de precio, totales de nominal, sin
   descontar y VP, duraciones ponderadas por valor presente, resumen vacío y sin mutación.
@@ -603,7 +600,7 @@ tus notas; no verifica tu código de biblioteca ni tus pruebas por ti.
 | AC-03 | `parseBondTerms` valida cada campo en el orden indicado, rechaza objetos que no son planos, normaliza identificadores, ordena claves extra, acumula cada problema independiente y nunca lanza una excepción ni devuelve términos parciales. |
 | AC-04 | `periodsPerYear` y `creditSpreadBps` usan `switch` exhaustivo con `assertNever`; `couponPerPeriodUnits`, `periodYieldBps`, `discountFactorTenThousandths` y `buildCashFlows` cumplen la aritmética entera, los pisos, la ubicación en el calendario y las reglas de inmutabilidad exactas. |
 | AC-05 | `presentValueUnits` descuenta cada flujo con el factor y el piso exactos, suma los flujos en orden, devuelve cero para flujos vacíos y nunca muta las entradas. |
-| AC-06 | `macaulayDurationMilliPeriods` y `modifiedDurationMilliPeriods` implementan los promedios ponderados y pisos exactos con guardas de cero; `valueBond` devuelve cada campo declarado de valoración sin mutar los términos. |
+| AC-06 | `durationMilliYears` implementa la suma exacta ponderada por años, la regla del piso del factor, el piso entero y la guarda de cero; `valueBond` devuelve cada campo declarado de valoración sin mutar los términos. |
 | AC-07 | `priceClass` distingue con exactitud premium, par y discount; `valuePortfolio` conserva el orden guardado y `portfolioSummary` devuelve cada conteo, total y duración ponderada por valor presente, incluidos ceros para una lista vacía. |
 | AC-08 | Pruebas deterministas derivan cada valor de muestra, incluidos los valores presentes base y a +100, la secuencia de clases de precio, la duración ponderada, el total sin descontar y la caída de valor presente, con aritmética intermedia. |
 | AC-09 | Las pruebas cubren cada código de análisis, cada rama auxiliar, valores límite, clases de precio, entradas insuficientes o vacías, entradas congeladas, llamadas repetidas y pureza de la cartera. |

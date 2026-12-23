@@ -2558,8 +2558,8 @@
               "id": "d02-p3-value-bond",
               "points": 5,
               "text": {
-                "en": "`valueBond` computes cash flows, period yield, undiscounted total, present value, both durations and price class and returns every declared `BondValuation` field with the input terms unchanged and no mutation.",
-                "es": "`valueBond` calcula los flujos de caja, el rendimiento por periodo, el total sin descontar, el valor presente, ambas duraciones y la clase de precio y devuelve cada campo declarado de `BondValuation` con los términos de entrada sin cambios y sin mutación."
+                "en": "`valueBond` computes cash flows, period yield, undiscounted total, present value, the duration and the price class and returns every declared `BondValuation` field with the input terms unchanged and no mutation.",
+                "es": "`valueBond` calcula los flujos de caja, el rendimiento por periodo, el total sin descontar, el valor presente, la duración y la clase de precio y devuelve cada campo declarado de `BondValuation` con los términos de entrada sin cambios y sin mutación."
               }
             },
             {
@@ -2605,20 +2605,20 @@
         {
           "id": "duration-and-portfolio-summary",
           "title": {
-            "en": "Macaulay-style duration, modified duration and portfolio summary",
-            "es": "Duración tipo Macaulay, duración modificada y resumen de cartera"
+            "en": "Duration in years and portfolio summary",
+            "es": "Duración en años y resumen de cartera"
           },
           "prompt": {
-            "en": "Define `macaulayDurationMilliPeriods`, `modifiedDurationMilliPeriods`, `priceClass`, `valuePortfolio` and `portfolioSummary` with the exact semantics from the brief. Explain milli-period scaling, the present-value weighted average, integer floors, the zero present-value guard, the price-class rules, stored portfolio order, counts, totals, present-value weighted durations and the empty summary. For `SAMPLE_BONDS` at `BASE_MARKET_YIELD_BPS`, derive the price-class sequence and the weighted modified duration of the portfolio with row-level arithmetic.",
-            "es": "Define `macaulayDurationMilliPeriods`, `modifiedDurationMilliPeriods`, `priceClass`, `valuePortfolio` y `portfolioSummary` con la semántica exacta del brief. Explica la escala en mili-periodos, el promedio ponderado por valor presente, los pisos enteros, la guarda de valor presente cero, las reglas de clase de precio, el orden guardado de la cartera, los conteos, los totales, las duraciones ponderadas por valor presente y el resumen vacío. Para `SAMPLE_BONDS` en `BASE_MARKET_YIELD_BPS`, deriva la secuencia de clases de precio y la duración modificada ponderada de la cartera con aritmética por fila."
+            "en": "Define `durationMilliYears`, `priceClass`, `valuePortfolio` and `portfolioSummary` with the exact semantics from the brief. Explain why the linear factor gives `sum((t / m) * CF) / PV`, the milli-year scale, a flow at the factor floor, integer floors, the zero present-value guard, the price-class rules, stored portfolio order, counts, totals, present-value weighted durations and the empty summary. For `SAMPLE_BONDS` at `BASE_MARKET_YIELD_BPS`, derive the price-class sequence and the weighted duration of the portfolio with row-level arithmetic.",
+            "es": "Define `durationMilliYears`, `priceClass`, `valuePortfolio` y `portfolioSummary` con la semántica exacta del brief. Explica por qué el factor lineal da `sum((t / m) * CF) / PV`, la escala en mili-años, un flujo en el piso del factor, los pisos enteros, la guarda de valor presente cero, las reglas de clase de precio, el orden guardado de la cartera, los conteos, los totales, las duraciones ponderadas por valor presente y el resumen vacío. Para `SAMPLE_BONDS` en `BASE_MARKET_YIELD_BPS`, deriva la secuencia de clases de precio y la duración ponderada de la cartera con aritmética por fila."
           },
           "rubric": [
             {
               "id": "d02-p4-duration-rules",
               "points": 5,
               "text": {
-                "en": "Implements the exact present-value weighted Macaulay-style duration in milli-periods, the zero total-present-value guard and the exact modified duration floor formula in the stated integer order.",
-                "es": "Implementa la duración tipo Macaulay exacta ponderada por valor presente en mili-periodos, la guarda de valor presente total cero y la fórmula exacta con piso de duración modificada en el orden entero indicado."
+                "en": "Implements the exact year-weighted duration in milli-years, the zero weight of a flow at the factor floor, the zero total-present-value guard and the floor in the stated integer order.",
+                "es": "Implementa la duración exacta ponderada por años en mili-años, el peso cero de un flujo en el piso del factor, la guarda de valor presente total cero y el piso en el orden entero indicado."
               }
             },
             {
@@ -2633,16 +2633,16 @@
               "id": "d02-p4-portfolio-summary",
               "points": 5,
               "text": {
-                "en": "`portfolioSummary` returns bond count, frequency, tier and price-class counts, face, undiscounted and present-value totals, present-value weighted Macaulay-style and modified durations, and all zeros for an empty list.",
-                "es": "`portfolioSummary` devuelve la cantidad de bonos, los conteos de frecuencia, nivel y clase de precio, los totales de nominal, sin descontar y de valor presente, las duraciones tipo Macaulay y modificada ponderadas por valor presente y todo en cero para una lista vacía."
+                "en": "`portfolioSummary` returns bond count, frequency, tier and price-class counts, face, undiscounted and present-value totals, the present-value weighted duration, and all zeros for an empty list.",
+                "es": "`portfolioSummary` devuelve la cantidad de bonos, los conteos de frecuencia, nivel y clase de precio, los totales de nominal, sin descontar y de valor presente, la duración ponderada por valor presente y todo en cero para una lista vacía."
               }
             },
             {
               "id": "d02-p4-sample-derivation",
               "points": 5,
               "text": {
-                "en": "Derives the sample price-class sequence and weighted modified duration with row-level present value and duration arithmetic, labels all data and formulas fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
-                "es": "Deriva la secuencia de clases de precio y la duración modificada ponderada de muestra con valor presente y duración por fila, etiqueta todos los datos y fórmulas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+                "en": "Derives the sample price-class sequence and weighted duration with row-level present value and duration arithmetic, labels all data and formulas fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva la secuencia de clases de precio y la duración ponderada de muestra con valor presente y duración por fila, etiqueta todos los datos y fórmulas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
               }
             }
           ],
@@ -2660,11 +2660,11 @@
             {
               "id": "d02-weighted-modified-duration",
               "prompt": {
-                "en": "What is `weightedModifiedMilliPeriods` reported by `portfolioSummary` for the sample bonds at `BASE_MARKET_YIELD_BPS`? Give the number with digits only.",
-                "es": "¿Cuál es `weightedModifiedMilliPeriods` que informa `portfolioSummary` para los bonos de muestra en `BASE_MARKET_YIELD_BPS`? Da el número solo con dígitos."
+                "en": "What is `weightedDurationMilliYears` reported by `portfolioSummary` for the sample bonds at `BASE_MARKET_YIELD_BPS`? Give the number with digits only.",
+                "es": "¿Cuál es `weightedDurationMilliYears` que informa `portfolioSummary` para los bonos de muestra en `BASE_MARKET_YIELD_BPS`? Da el número solo con dígitos."
               },
               "answers": [
-                "4972"
+                "2529"
               ]
             }
           ]
