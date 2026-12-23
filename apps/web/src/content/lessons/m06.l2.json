@@ -264,7 +264,7 @@
         }
       },
       {
-        "text": "// test/age.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { ageFrom } from '../dist/age-simple.js';\nimport { explain, readAge } from '../dist/age.js';\n\ntest('the simple reader returns values that are not numbers', () => {\n  assert.equal(ageFrom('{\"agee\":40}'), undefined);\n  assert.equal(ageFrom('{\"age\":\"40\"}'), '40');\n});\n\ntest('the reader accepts the limits', () => {\n  assert.equal(readAge('{\"age\":18}'), 18);\n  assert.equal(readAge('{\"age\":75}'), 75);\n});\n\ntest('the reader rejects one step outside the limits', () => {\n  assert.equal(readAge('{\"age\":17}'), 'out-of-range');\n  assert.equal(readAge('{\"age\":76}'), 'out-of-range');\n});\n\ntest('the reader gives a reason for a wrong shape', () => {\n  assert.equal(readAge('hello'), 'not-json');\n  assert.equal(readAge('null'), 'no-age');\n  assert.equal(readAge('{\"agee\":40}'), 'no-age');\n  assert.equal(readAge('{\"age\":\"40\"}'), 'no-age');\n  assert.equal(readAge('{\"age\":40.5}'), 'no-age');\n});\n\ntest('each reason has a sentence', () => {\n  assert.equal(explain('out-of-range'), 'The age is not from 18 to 75.');\n});\n",
+        "text": "// test/age.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { ageFrom } from '../dist/age-simple.js';\nimport { explain, readAge } from '../dist/age.js';\n\ntest('the simple reader returns values that are not numbers', () => {\n  assert.equal(ageFrom('{\"agee\":40}'), undefined);\n  assert.equal(ageFrom('{\"age\":\"40\"}'), '40');\n});\n\ntest('the reader accepts the limits', () => {\n  assert.equal(readAge('{\"age\":18}'), 18);\n  assert.equal(readAge('{\"age\":75}'), 75);\n});\n\ntest('the reader rejects one step outside the limits', () => {\n  assert.equal(readAge('{\"age\":17}'), 'out-of-range');\n  assert.equal(readAge('{\"age\":76}'), 'out-of-range');\n});\n\ntest('the reader gives a reason for a wrong shape', () => {\n  assert.equal(readAge('hello'), 'not-json');\n  assert.equal(readAge('null'), 'no-age');\n  assert.equal(readAge('{\"agee\":40}'), 'no-age');\n  assert.equal(readAge('{\"age\":\"40\"}'), 'no-age');\n  assert.equal(readAge('{\"age\":40.5}'), 'no-age');\n});\n\ntest('each reason has a sentence', () => {\n  assert.equal(explain('not-json'), 'The text is not JSON.');\n  assert.equal(explain('no-age'), 'The age is missing or is not a whole number.');\n  assert.equal(explain('out-of-range'), 'The age is not from 18 to 75.');\n});\n",
         "language": "javascript",
         "kind": "code",
         "comment": {
@@ -319,12 +319,12 @@
     {
       "id": "M06.L2.P3",
       "question": {
-        "en": "New fictional rule: \"The office can send the age as a text of digits.\" Say which line of `readAge` changes. Then say which new question the owner of the rule must answer.",
-        "es": "Regla ficticia nueva: «La oficina puede enviar la edad como un texto de dígitos». Di qué línea de `readAge` cambia. Después di qué pregunta nueva debe responder el dueño de la regla."
+        "en": "New fictional rule: \"The office can send the age as a text of digits.\" Say which lines of `readAge` change. Then say which new question the owner of the rule must answer.",
+        "es": "Regla ficticia nueva: «La oficina puede enviar la edad como un texto de dígitos». Di qué líneas de `readAge` cambian. Después di qué pregunta nueva debe responder el dueño de la regla."
       },
       "answer": {
-        "en": "The line that checks `typeof age !== 'number'` changes: it must accept a text that matches `/^\\d+$/` and convert it with `Number`. The rule is not complete. For example, does it accept `\"040\"` or a text with spaces? The compiler cannot answer. Write the question, get the answer and add one test for each case.",
-        "es": "Cambia la línea que comprueba `typeof age !== 'number'`: debe aceptar un texto que cumpla `/^\\d+$/` y convertirlo con `Number`. La regla no está completa. Por ejemplo, ¿acepta `\"040\"` o un texto con espacios? El compilador no puede responder. Escribe la pregunta, consigue la respuesta y añade una prueba para cada caso."
+        "en": "The line that checks `typeof age !== 'number'` changes: it must accept a text that matches `/^\\d+$/`. The line `const age = value.age` changes too, because the check of the limits needs the converted number. The rule is not complete. For example, does it accept `\"040\"` or a text with spaces? The compiler cannot answer. Write the question, get the answer and add one test for each case.",
+        "es": "Cambia la línea que comprueba `typeof age !== 'number'`: debe aceptar un texto que cumpla `/^\\d+$/`. También cambia la línea `const age = value.age`, porque la comprobación de los límites necesita el número convertido. La regla no está completa. Por ejemplo, ¿acepta `\"040\"` o un texto con espacios? El compilador no puede responder. Escribe la pregunta, consigue la respuesta y añade una prueba para cada caso."
       }
     }
   ]

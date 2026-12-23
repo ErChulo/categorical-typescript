@@ -60,9 +60,9 @@ test list. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Rows | 50 |
-| Reviewed | 34 |
+| Reviewed | 50 |
 | Blocked | 0 |
-| Not reviewed | 16 |
+| Not reviewed | 0 |
 
 | Kind | Rows |
 | --- | ---: |

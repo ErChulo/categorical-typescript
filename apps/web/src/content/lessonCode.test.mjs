@@ -105,4 +105,42 @@ describe('lessons with complete files', () => {
       },
     );
   });
+
+  it('compiles one pension-lab folder after each lesson, with the files of modules 03 and 04', () => {
+    // Lesson 3.3 leaves main.ts, and lesson 4.2 commits it with rate.ts and its test.
+    const lab = new Map([
+      ['src/rate.ts', 'export function rate(x: number): number { return x * 2; }\n'],
+      ['src/main.ts', "import { rate } from './rate.js';\nconsole.log(rate(21));\n"],
+      [
+        'test/rate.test.js',
+        [
+          "import test from 'node:test';",
+          "import assert from 'node:assert/strict';",
+          "import { rate } from '../dist/rate.js';",
+          "test('rate doubles its input', () => assert.equal(rate(2), 4));",
+          '',
+        ].join('\n'),
+      ],
+    ]);
+    const problems = [];
+    for (const lesson of [...lessons].sort((a, b) => a.id.localeCompare(b.id))) {
+      for (const step of lesson.example.steps) {
+        const path = FILE_LINE.exec(step.text)?.[1];
+        if (path !== undefined) lab.set(path, step.text);
+      }
+      const output = inLab(lab, (folder) => compile(folder).stdout);
+      if (output !== '') problems.push(`${lesson.id}: ${output}`);
+    }
+    expect(problems).toEqual([]);
+
+    inLab(lab, (folder) => {
+      compile(folder);
+      const run = spawnSync(process.execPath, ['--test'], {
+        cwd: folder,
+        encoding: 'utf8',
+        env: { ...process.env, NODE_TEST_CONTEXT: undefined, NODE_OPTIONS: '' },
+      });
+      expect(run.status, run.stdout).toBe(0);
+    });
+  }, 60_000);
 });

@@ -181,8 +181,8 @@
           "es": "Una mónada sobre tipos es un constructor de tipos con `ok` y `flatMap` que cumplen tres leyes. Identidad izquierda: `flatMap(ok(x), f) = f(x)`. Identidad derecha: `flatMap(r, ok) = r`. Asociatividad: `flatMap(flatMap(r, f), g) = flatMap(r, (x) => flatMap(f(x), g))`. Aquí el constructor de tipos es `Result` con un tipo de error fijo."
         },
         {
-          "en": "The laws let you move code without a change of the result. Associativity lets you give a name to two steps in the middle: `readYears` joins the first two checks, and the second rule uses it.",
-          "es": "Las leyes permiten mover código sin cambiar el resultado. La asociatividad permite dar un nombre a dos pasos: `readYears` une las dos primeras comprobaciones, y la segunda regla la usa."
+          "en": "The laws let you move code without a change of the result. You can name the first two steps without a law: `readYears` joins them, and the second rule uses it. Associativity also lets you name the last two steps as one function.",
+          "es": "Las leyes permiten mover código sin cambiar el resultado. Puedes dar nombre a los dos primeros pasos sin ninguna ley: `readYears` los une, y la segunda regla la usa. La asociatividad permite además dar nombre a los dos últimos pasos como una sola función."
         }
       ]
     },
@@ -209,8 +209,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. If you have result.ts from lesson 23.2, replace it with this version.",
-      "es": "Continúa en pension-lab. Si tienes result.ts de la lección 23.2, sustitúyelo por esta versión."
+      "en": "Continue in pension-lab. Replace result.ts from lesson 23.2 with this version. It keeps all the functions of that lesson and adds three.",
+      "es": "Continúa en pension-lab. Sustituye result.ts de la lección 23.2 por esta versión. Conserva todas las funciones de esa lección y añade tres."
     },
     "steps": [
       {
@@ -232,12 +232,12 @@
         }
       },
       {
-        "text": "// src/result.ts\nexport type Result<E, A> =\n  | { readonly tag: 'error'; readonly error: E }\n  | { readonly tag: 'ok'; readonly value: A };\n\nexport function ok<A>(value: A): Result<never, A> {\n  return { tag: 'ok', value };\n}\n\nexport function error<E>(reason: E): Result<E, never> {\n  return { tag: 'error', error: reason };\n}\n\nexport function flatMap<E, A, B>(\n  result: Result<E, A>,\n  f: (value: A) => Result<E, B>,\n): Result<E, B> {\n  return result.tag === 'error' ? result : f(result.value);\n}\n",
+        "text": "// src/result.ts\nexport type Result<E, A> =\n  | { readonly tag: 'error'; readonly error: E }\n  | { readonly tag: 'ok'; readonly value: A };\n\nexport function ok<A>(value: A): Result<never, A> {\n  return { tag: 'ok', value };\n}\n\nexport function error<E>(reason: E): Result<E, never> {\n  return { tag: 'error', error: reason };\n}\n\nexport function flatMap<E, A, B>(\n  result: Result<E, A>,\n  f: (value: A) => Result<E, B>,\n): Result<E, B> {\n  return result.tag === 'error' ? result : f(result.value);\n}\n\nexport function bimap<E, F, A, B>(\n  f: (error: E) => F,\n  g: (value: A) => B,\n  result: Result<E, A>,\n): Result<F, B> {\n  return result.tag === 'error'\n    ? { tag: 'error', error: f(result.error) }\n    : { tag: 'ok', value: g(result.value) };\n}\n\nexport type Predicate<A> = (a: A) => boolean;\n\nexport function contramap<A, B>(f: (a: A) => B, predicate: Predicate<B>): Predicate<A> {\n  return (a) => predicate(f(a));\n}\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/result.ts. It has ok, error and flatMap.",
-          "es": "Guarda esto como src/result.ts. Tiene ok, error y flatMap."
+          "en": "Save this as src/result.ts. The new functions are ok, error and flatMap.",
+          "es": "Guarda esto como src/result.ts. Las funciones nuevas son ok, error y flatMap."
         }
       },
       {

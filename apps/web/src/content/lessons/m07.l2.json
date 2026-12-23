@@ -195,16 +195,16 @@
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that each user of `Rate` treats the text before it calculates. `rateRule(1, 2) + 1` compiles, because `+` also joins texts, but `rateRule(1, 2) * 2` gives TS2362. The compiler does not check that you wrote the test for a salary of 0.",
-          "es": "El compilador comprueba que cada usuario de `Rate` trate el texto antes de calcular. `rateRule(1, 2) + 1` compila, porque `+` también une textos, pero `rateRule(1, 2) * 2` da TS2362. El compilador no comprueba que hayas escrito la comprobación del salario 0."
+          "en": "The compiler checks that each user of `Rate` treats the text before it calculates. `standardRate(1, 2) + 1` gives TS2365, and `standardRate(1, 2) * 2` gives TS2362. The compiler does not check that you wrote the test for a salary of 0.",
+          "es": "El compilador comprueba que cada usuario de `Rate` trate el texto antes de calcular. `standardRate(1, 2) + 1` da TS2365, y `standardRate(1, 2) * 2` da TS2362. El compilador no comprueba que hayas escrito la comprobación del salario 0."
         },
         {
           "en": "The tests sample a normal salary, a salary of 0 and a negative salary.",
           "es": "Las pruebas muestrean un salario normal, un salario de 0 y un salario negativo."
         },
         {
-          "en": "The function has two branches. For a salary that is not greater than 0, or that is `NaN`, it gives the text. For each other finite salary, the divisor is positive, so the quotient is not `NaN` for a finite contribution. The rule assumes finite amounts, and lesson 5.1 gives the predicate for them.",
-          "es": "La función tiene dos ramas. Con un salario que no es mayor que 0, o que es `NaN`, da el texto. Con cualquier otro salario finito, el divisor es positivo, así que el cociente no es `NaN` con una aportación finita. La regla supone importes finitos, y la lección 5.1 da el predicado para ellos."
+          "en": "The function has two branches. For a salary that is not greater than 0, or that is `NaN`, it gives the text. The rule assumes that the two amounts pass `isCents` of lesson 5.1. Then each other salary is 1 or more, so the quotient is a finite number and is not more than `contribution * 100`.",
+          "es": "La función tiene dos ramas. Con un salario que no es mayor que 0, o que es `NaN`, da el texto. La regla supone que los dos importes cumplen `isCents` de la lección 5.1. Entonces cualquier otro salario es 1 o más, así que el cociente es un número finito y no es mayor que `contribution * 100`."
         }
       ]
     }
@@ -234,16 +234,16 @@
         }
       },
       {
-        "text": "// src/rate.ts\nexport type Rate = number | 'no-rate';\nexport type RateRule = (contribution: number, salary: number) => Rate;\n\nexport const standardRate: RateRule = (contribution, salary) =>\n  salary > 0 ? (contribution * 100) / salary : 'no-rate';\n\nexport function reportLine(rule: RateRule, contribution: number, salary: number): string {\n  const rate = rule(contribution, salary);\n  return rate === 'no-rate' ? 'no rate' : `${rate} percent`;\n}\n",
+        "text": "// src/contribution-rate.ts\nexport type Rate = number | 'no-rate';\nexport type RateRule = (contribution: number, salary: number) => Rate;\n\nexport const standardRate: RateRule = (contribution, salary) =>\n  salary > 0 ? (contribution * 100) / salary : 'no-rate';\n\nexport function reportLine(rule: RateRule, contribution: number, salary: number): string {\n  const rate = rule(contribution, salary);\n  return rate === 'no-rate' ? 'no rate' : `${rate} percent`;\n}\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/rate.ts. RateRule is the type of the rule. reportLine takes the rule as its first input.",
-          "es": "Guarda esto como src/rate.ts. RateRule es el tipo de la regla. reportLine recibe la regla como primera entrada."
+          "en": "Save this as src/contribution-rate.ts. RateRule is the type of the rule. reportLine takes the rule as its first input.",
+          "es": "Guarda esto como src/contribution-rate.ts. RateRule es el tipo de la regla. reportLine recibe la regla como primera entrada."
         }
       },
       {
-        "text": "// src/rate-checks.ts\nimport { standardRate, type RateRule } from './rate.js';\n\n// @ts-expect-error the text 'no-rate' cannot be multiplied.\nexport const doubled = standardRate(5000, 100000) * 2;\n\n// @ts-expect-error a rule must return a Rate.\nexport const wrongRule: RateRule = () => 'none';\n",
+        "text": "// src/rate-checks.ts\nimport { standardRate, type RateRule } from './contribution-rate.js';\n\n// @ts-expect-error the text 'no-rate' cannot be multiplied.\nexport const doubled = standardRate(5000, 100000) * 2;\n\n// @ts-expect-error a rule must return a Rate.\nexport const wrongRule: RateRule = () => 'none';\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
@@ -252,12 +252,12 @@
         }
       },
       {
-        "text": "// test/rate.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { rate } from '../dist/rate-simple.js';\nimport { reportLine, standardRate } from '../dist/rate.js';\n\ntest('the simple solution has no valid answer for a salary of zero', () => {\n  assert.equal(rate(5000, 0), Infinity);\n  assert.equal(Number.isNaN(rate(0, 0)), true);\n});\n\ntest('the rule gives a rate for a positive salary', () => {\n  assert.equal(standardRate(5000, 100000), 5);\n});\n\ntest('the rule gives no rate in the other cases', () => {\n  assert.equal(standardRate(5000, 0), 'no-rate');\n  assert.equal(standardRate(0, 0), 'no-rate');\n  assert.equal(standardRate(5000, -1), 'no-rate');\n});\n\ntest('the report takes the rule as a value', () => {\n  const flatRate = () => 3;\n  assert.equal(reportLine(standardRate, 5000, 100000), '5 percent');\n  assert.equal(reportLine(standardRate, 5000, 0), 'no rate');\n  assert.equal(reportLine(flatRate, 5000, 0), '3 percent');\n});\n",
+        "text": "// test/contribution-rate.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { rate } from '../dist/rate-simple.js';\nimport { reportLine, standardRate } from '../dist/contribution-rate.js';\n\ntest('the simple solution has no valid answer for a salary of zero', () => {\n  assert.equal(rate(5000, 0), Infinity);\n  assert.equal(Number.isNaN(rate(0, 0)), true);\n});\n\ntest('the rule gives a rate for a positive salary', () => {\n  assert.equal(standardRate(5000, 100000), 5);\n});\n\ntest('the rule gives no rate in the other cases', () => {\n  assert.equal(standardRate(5000, 0), 'no-rate');\n  assert.equal(standardRate(0, 0), 'no-rate');\n  assert.equal(standardRate(5000, -1), 'no-rate');\n});\n\ntest('the report takes the rule as a value', () => {\n  const flatRate = () => 3;\n  assert.equal(reportLine(standardRate, 5000, 100000), '5 percent');\n  assert.equal(reportLine(standardRate, 5000, 0), 'no rate');\n  assert.equal(reportLine(flatRate, 5000, 0), '3 percent');\n});\n",
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/rate.test.js. The last test gives two different rules to the same report.",
-          "es": "Guarda esto como test/rate.test.js. La última prueba da dos reglas distintas al mismo informe."
+          "en": "Save this as test/contribution-rate.test.js. The last test gives two different rules to the same report.",
+          "es": "Guarda esto como test/contribution-rate.test.js. La última prueba da dos reglas distintas al mismo informe."
         }
       },
       {
@@ -270,7 +270,7 @@
         }
       },
       {
-        "text": "node --test test/rate.test.js",
+        "text": "node --test test/contribution-rate.test.js",
         "language": "bash",
         "kind": "command",
         "comment": {
