@@ -4,9 +4,9 @@
  * The Zod schema checks shape only. This module checks that the record could have been
  * produced by the app: the course revision matches, every module and lesson exists, every
  * attempt agrees with its parts and status, a module pass has a reviewed assessment, a passing
- * attempt, all authored lessons and passed prerequisites, and capstone and run records are
- * sound. Every capstone check comes from the one shared capstone gate. Pure: no browser, no
- * storage, no clock.
+ * attempt, its lessons (except those that a later release added) and passed prerequisites, and
+ * capstone and run records are sound. Every capstone check comes from the one shared capstone
+ * gate. Pure: no browser, no storage, no clock.
  */
 
 import type { AssessmentDefinition, CapstoneAssessmentDefinition } from './assessment.ts';
@@ -16,6 +16,7 @@ import { makeCycleId, validateRunState } from './courseRun.ts';
 import {
   authoredLessons,
   chapterResetScope,
+  LESSONS_ADDED_LATER,
   type Capstone,
   type CourseModule,
 } from './curriculum.ts';
@@ -41,6 +42,10 @@ export interface ProgressValidationOptions {
   /** Internal transitions may hold a valid passing attempt until its pass transition runs. */
   readonly allowPendingPass?: boolean;
 }
+
+/** The lessons that a stored pass needs. A lesson from a later release does not cancel a pass. */
+const missingForPass = (authored: ReadonlySet<string>, completed: ReadonlySet<string>): string[] =>
+  [...authored].filter((id) => !completed.has(id) && !LESSONS_ADDED_LATER.includes(id));
 
 function validateModule(
   moduleId: string,
@@ -94,7 +99,7 @@ function validateModule(
           problems.push(`${moduleId} has a pass date before its passing attempt.`);
         }
       }
-      const missing = [...authored].filter((lessonId) => !completed.has(lessonId));
+      const missing = missingForPass(authored, completed);
       if (missing.length > 0) {
         problems.push(`${moduleId} is marked passed but is missing lessons: ${missing.join(', ')}.`);
       }
@@ -261,7 +266,7 @@ export function progressImportProblems(
             problems.push(`Archived ${moduleId} has a pass date before its passing attempt.`);
           }
         }
-        const missing = [...authored].filter((lessonId) => !completed.has(lessonId));
+        const missing = missingForPass(authored, completed);
         if (missing.length > 0) {
           problems.push(
             `Archived ${moduleId} is marked passed but is missing lessons: ${missing.join(', ')}.`,

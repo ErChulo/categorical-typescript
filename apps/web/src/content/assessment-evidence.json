@@ -852,5 +852,55 @@
     "module": "M26",
     "kind": "typescript",
     "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};type Band='none'|'full';type G=(n:number)=>Result<string,Band>;type End=ReturnType<G> extends Result<string,infer B>?B:never;type Name=[End] extends [Band]?'Band':'other';const n:Name='Band';console.log(n)"
+  },
+  "bank-variable-compiles": {
+    "module": "M15",
+    "kind": "typescript",
+    "source": "type Has<S,T>=[S] extends [T]?'yes':'no';const r:Has<{id:string;amount:number;note:string},{readonly amount:number}>='yes';console.log(r)"
+  },
+  "limit-is-large": {
+    "module": "M15",
+    "kind": "typescript",
+    "source": "const isLarge=(t:{readonly amount:number})=>t.amount>50000;console.log(isLarge({amount:50000}))"
+  },
+  "all-members-accept-salary": {
+    "module": "M15",
+    "kind": "typescript",
+    "source": "type Has<S,T>=[S] extends [T]?'yes':'no';const r:Has<(m:{id:string;salary:number})=>string,(m:{id:string})=>string>='no';console.log(r)"
+  },
+  "paid-screen-function-count": {
+    "module": "M15",
+    "kind": "typescript",
+    "source": "type Has<S,T>=[S] extends [T]?'yes':'no';type Need=(m:{id:string;salary:number})=>string;const a:Has<(m:{id:string})=>string,Need>='yes',b:Has<Need,Need>='yes';console.log([a,b].length)"
+  },
+  "leak-field-count": {
+    "module": "M15",
+    "kind": "typescript",
+    "source": "type PlanRow={plan:string;members:number;deficit:number};type PublicRow={plan:string;members:number};const publicRow=(row:PlanRow):PublicRow=>({...row});console.log(Object.keys(publicRow({plan:'basic',members:40,deficit:900})).length)"
+  },
+  "leak-compiles": {
+    "module": "M15",
+    "kind": "typescript",
+    "source": "type PlanRow={plan:string;members:number;deficit:number};type PublicRow={plan:string;members:number};const publicRow=(row:PlanRow):PublicRow=>({...row});console.log(typeof publicRow==='function'?'yes':'no')"
+  },
+  "fee-total": {
+    "module": "M15",
+    "kind": "typescript",
+    "source": "const fees={paper:150,email:0} satisfies Record<'paper'|'email',number>;const list:('paper'|'email')[]=['paper','email','paper'];console.log(list.map((c)=>fees[c]).reduce((a,b)=>a+b,0))"
+  },
+  "fee-unknown-sum": {
+    "module": "M15",
+    "kind": "typescript",
+    "source": "const fees:Record<string,number>={paper:150,email:0};console.log(150+fees['fax']!)"
+  },
+  "loose-status-count": {
+    "module": "M15",
+    "kind": "typescript",
+    "source": "const isStatus=(text:string):text is 'open'|'closed'=>text.length>3;console.log(['open','closed','lost','new'].filter(isStatus).length)"
+  },
+  "wrong-status-text": {
+    "module": "M15",
+    "kind": "typescript",
+    "source": "const loose=(text:string):text is 'open'|'closed'=>text.length>3;const good=(text:string)=>text==='open'||text==='closed';console.log(['open','closed','lost','new'].find((t)=>loose(t)&&!good(t)))"
   }
 }

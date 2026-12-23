@@ -10,7 +10,7 @@ today.
 
 ## Status
 
-**Release 1.1.** The course has 19 written modules (M01 to M14, M17, M22 to M24, M26) with one
+**Release 1.2.** The course has 20 written modules (M01 to M15, M17, M22 to M24, M26) with one
 assessment each, and 12 capstones. The other modules are on the roadmap. `docs/CURRENT-STATE.md` gives the counts and
 `docs/V1-PLAN.md` gives the plan. ADR 0027 records the owner decisions for this release.
 
@@ -94,7 +94,8 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
 - A capstone pass means: answers checked, code not verified. The browser does not compile or run
   TypeScript (OI-006, OI-035). Run `npx tsc --noEmit` and your tests in your terminal. C01 has a test
   file for download.
-- Agents wrote and reviewed the lessons, the assessments and the briefs. No human expert reviewed
+- Agents wrote the lessons, the assessments and the briefs. A second agent reviewed them, but not yet
+  the new content of release 1.2 (M08.L2 and M15). No human expert reviewed
   them. No person certified the Spanish text.
 - The client contains the answers. It refuses a record that is not consistent, but it cannot stop a
   person who controls the browser.

@@ -4331,6 +4331,229 @@
           "es": "Omite `Result` cuando nombres el final de una flecha."
         }
       ]
+    },
+    {
+      "id": "B-TS11-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS11",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-COMPATIBILITY",
+          "SRC-TS-OBJECT-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M15.L1",
+      "conceptIds": [
+        "C-STRUCTURAL-TYPING"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Fictional rule: \"A transfer is large when its amount is more than 50 000 cents.\" The bank sends records of type `{ id: string; amount: number; note: string }`. Write a type `Transfer` with only the necessary field, and write `isLarge(transfer: Transfer)`. Say which calls compile: with a bank record in a variable, with an object that has no amount, and with a literal that has an extra field.",
+        "es": "Regla ficticia: «Una transferencia es grande cuando su importe es mayor que 50 000 céntimos». El banco envía registros de tipo `{ id: string; amount: number; note: string }`. Escribe un tipo `Transfer` con solo el campo necesario y escribe `isLarge(transfer: Transfer)`. Di qué llamadas compilan: con un registro del banco en una variable, con un objeto sin importe y con un literal que tiene un campo extra."
+      },
+      "solution": {
+        "en": "`interface Transfer { readonly amount: number }` and `isLarge = (t: Transfer) => t.amount > 50000`. The variable compiles, because it has `amount` and extra fields are allowed. The object with no amount does not compile. The literal in the call does not compile: the compiler reports TS2353 for the unknown field.",
+        "es": "`interface Transfer { readonly amount: number }` y `isLarge = (t: Transfer) => t.amount > 50000`. La variable compila, porque tiene `amount` y se permiten campos extra. El objeto sin importe no compila. El literal en la llamada no compila: el compilador informa de TS2353 por el campo desconocido."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes a type with one field. Writes the comparison with the correct limit. Explains why the variable compiles. Explains the special check of a literal.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe un tipo con un campo. Escribe la comparación con el límite correcto. Explica por qué compila la variable. Explica la comprobación especial de un literal."
+      },
+      "fixtures": [
+        "M15-BANK-VARIABLE-COMPILES",
+        "M15-LIMIT-IS-LARGE"
+      ],
+      "hints": [
+        {
+          "en": "Which field does the rule read?",
+          "es": "¿Qué campo lee la regla?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS11-0002",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS11",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-COMPATIBILITY"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M15.L1",
+      "conceptIds": [
+        "C-STRUCTURAL-TYPING"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Let `type Member = { id: string }` and `type Paid = { id: string; salary: number }`. A screen for paid members needs a function of type `(member: Paid) => string`. A screen for all members needs a function of type `(member: Member) => string`. You have `idOf(member: Member)` and `salaryText(member: Paid)`, and both return a text. Say which function each screen accepts. Explain the direction with one member that has no salary.",
+        "es": "Sean `type Member = { id: string }` y `type Paid = { id: string; salary: number }`. Una pantalla de miembros con salario necesita una función de tipo `(member: Paid) => string`. Una pantalla de todos los miembros necesita una función de tipo `(member: Member) => string`. Tienes `idOf(member: Member)` y `salaryText(member: Paid)`, y las dos devuelven un texto. Di qué función acepta cada pantalla. Explica la dirección con un miembro que no tiene salario."
+      },
+      "solution": {
+        "en": "The screen for paid members accepts both functions, because each paid member has an `id` and a `salary`. The screen for all members accepts only `idOf`. For a member with no salary, `salaryText` would read a field that does not exist. So `Paid` is assignable to `Member`, but functions on `Member` are assignable to functions on `Paid`. The direction is inverted.",
+        "es": "La pantalla de miembros con salario acepta las dos funciones, porque cada uno de esos miembros tiene `id` y `salary`. La pantalla de todos los miembros acepta solo `idOf`. Con un miembro sin salario, `salaryText` leería un campo que no existe. Por eso `Paid` es asignable a `Member`, pero las funciones sobre `Member` son asignables a las funciones sobre `Paid`. La dirección se invierte."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Accepts both functions on the screen for paid members. Accepts only `idOf` on the screen for all members. Uses a member with no salary. Says that the direction is inverted.",
+        "es": "Una respuesta completa cumple cuatro criterios. Acepta las dos funciones en la pantalla de miembros con salario. Acepta solo `idOf` en la pantalla de todos los miembros. Usa un miembro sin salario. Dice que la dirección se invierte."
+      },
+      "fixtures": [
+        "M15-ALL-MEMBERS-ACCEPT-SALARY",
+        "M15-PAID-SCREEN-FUNCTION-COUNT"
+      ],
+      "hints": [
+        {
+          "en": "Which fields does the screen promise to give?",
+          "es": "¿Qué campos promete dar la pantalla?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS05-0002",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-COMPATIBILITY"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M15.L1",
+      "conceptIds": [
+        "C-STRUCTURAL-TYPING"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"The public list shows only the name of the plan and the number of members.\" The code is `const publicRow = (row: PlanRow): PublicRow => ({ ...row })`. `PublicRow` has the fields `plan` and `members`. `PlanRow` has these two fields and also `deficit`. Say what the compiler reports. Give the result for `{ plan: 'basic', members: 40, deficit: 900 }`. Write a correct function and a test that finds the leak.",
+        "es": "Regla ficticia: «La lista pública muestra solo el nombre del plan y el número de miembros». El código es `const publicRow = (row: PlanRow): PublicRow => ({ ...row })`. `PublicRow` tiene los campos `plan` y `members`. `PlanRow` tiene estos dos campos y también `deficit`. Di qué informa el compilador. Da el resultado con `{ plan: 'basic', members: 40, deficit: 900 }`. Escribe una función correcta y una prueba que encuentre la fuga."
+      },
+      "solution": {
+        "en": "The compiler reports nothing, because the result has the two required fields. The result also has `deficit: 900`. The correct function is `({ plan: row.plan, members: row.members })`. The test compares the complete object with `assert.deepEqual`, so an extra field makes it fail.",
+        "es": "El compilador no informa de nada, porque el resultado tiene los dos campos requeridos. El resultado tiene también `deficit: 900`. La función correcta es `({ plan: row.plan, members: row.members })`. La prueba compara el objeto completo con `assert.deepEqual`, así que un campo extra la hace fallar."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the code compiles. Shows `deficit` in the result. Names the two public fields in the correct function. Compares the complete object.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que el código compila. Muestra `deficit` en el resultado. Nombra los dos campos públicos en la función correcta. Compara el objeto completo."
+      },
+      "fixtures": [
+        "M15-LEAK-FIELD-COUNT",
+        "M15-LEAK-COMPILES"
+      ],
+      "hints": [
+        {
+          "en": "The three points copy each field that the object has at run time.",
+          "es": "Los tres puntos copian cada campo que tiene el objeto en ejecución."
+        }
+      ]
+    },
+    {
+      "id": "B-TS10-0004",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS10",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-INFERENCE",
+          "SRC-TS-CONTEXTUAL-TYPING",
+          "SRC-TS-SATISFIES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M15.L2",
+      "conceptIds": [
+        "C-INFERENCE-NARROWING"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional fees in cents: `const fees = { paper: 150, email: 0 } satisfies Record<'paper' | 'email', number>`. The total fee for a list is `list.map((channel) => fees[channel])` and then a sum, where `list` has the type `('paper' | 'email')[]`. Say where the type of `channel` comes from. Calculate the total for `['paper', 'email', 'paper']`. Say what changes if the annotation is `Record<string, number>` and a text `fax` arrives.",
+        "es": "Comisiones ficticias en céntimos: `const fees = { paper: 150, email: 0 } satisfies Record<'paper' | 'email', number>`. La comisión total de una lista es `list.map((channel) => fees[channel])` y después una suma, donde `list` tiene el tipo `('paper' | 'email')[]`. Di de dónde viene el tipo de `channel`. Calcula el total con `['paper', 'email', 'paper']`. Di qué cambia si la anotación es `Record<string, number>` y llega un texto `fax`."
+      },
+      "solution": {
+        "en": "The type of `channel` comes from its position: `map` gives each element of `list`, so it is `'paper' | 'email'`. The total is 150 + 0 + 150 = 300. With `Record<string, number>` the compiler accepts `fees['fax']` as a number. The value is `undefined`, and the sum becomes `NaN`. With `satisfies` and a `list` of the two channels, `fax` is an error.",
+        "es": "El tipo de `channel` viene de su posición: `map` da cada elemento de `list`, así que es `'paper' | 'email'`. El total es 150 + 0 + 150 = 300. Con `Record<string, number>` el compilador acepta `fees['fax']` como un número. El valor es `undefined`, y la suma pasa a `NaN`. Con `satisfies` y una `list` de los dos canales, `fax` es un error."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the position gives the type of `channel`. Calculates the total. Finds the false claim of `Record<string, number>`. Names the result `NaN`.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que la posición da el tipo de `channel`. Calcula el total. Encuentra la afirmación falsa de `Record<string, number>`. Nombra el resultado `NaN`."
+      },
+      "fixtures": [
+        "M15-FEE-TOTAL",
+        "M15-FEE-UNKNOWN-SUM"
+      ],
+      "hints": [
+        {
+          "en": "Look at the type of `list` first.",
+          "es": "Mira primero el tipo de `list`."
+        }
+      ]
+    },
+    {
+      "id": "B-TS09-0005",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS09",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-INFERRED-PREDICATES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M15.L2",
+      "conceptIds": [
+        "C-INFERENCE-NARROWING"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"A claim status is open or closed.\" A colleague writes `const isStatus = (text: string): text is 'open' | 'closed' => text.length > 3`. Say if it compiles. For the texts `open`, `closed`, `lost` and `new`, say which ones it accepts. Write a function for which the compiler infers the correct predicate. Say what the two cases, true and false, prove for that function.",
+        "es": "Regla ficticia: «El estado de una reclamación es open o closed». Una persona del equipo escribe `const isStatus = (text: string): text is 'open' | 'closed' => text.length > 3`. Di si compila. Con los textos `open`, `closed`, `lost` y `new`, di cuáles acepta. Escribe una función para la que el compilador infiera el predicado correcto. Di qué demuestran los dos casos, verdadero y falso, para esa función."
+      },
+      "solution": {
+        "en": "It compiles, because the compiler believes a declared predicate. It accepts `open`, `closed` and `lost`, and `lost` is wrong. The correct function is `const isStatus = (text: string) => text === 'open' || text === 'closed'`. The compiler infers `text is 'open' | 'closed'`. If the result is true, the text is one of the two. If it is false, the text is neither. So each text has one correct case.",
+        "es": "Compila, porque el compilador cree un predicado declarado. Acepta `open`, `closed` y `lost`, y `lost` es incorrecto. La función correcta es `const isStatus = (text: string) => text === 'open' || text === 'closed'`. El compilador infiere `text is 'open' | 'closed'`. Si el resultado es verdadero, el texto es uno de los dos. Si es falso, no es ninguno. Así, cada texto tiene un solo caso correcto."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the declared predicate compiles. Finds the wrong accepted text. Writes the two comparisons. Explains both cases.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que el predicado declarado compila. Encuentra el texto aceptado por error. Escribe las dos comparaciones. Explica los dos casos."
+      },
+      "fixtures": [
+        "M15-LOOSE-STATUS-COUNT",
+        "M15-WRONG-STATUS-TEXT"
+      ],
+      "hints": [
+        {
+          "en": "Count the letters of each text.",
+          "es": "Cuenta las letras de cada texto."
+        }
+      ]
     }
   ]
 }

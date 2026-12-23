@@ -110,8 +110,23 @@ function finishCourse(context: ProgressImportContext): ProgressRecord {
   return record;
 }
 
-/** The modules that got their lessons in v1.1. */
-const NEW_IN_V11 = ['M05', 'M06', 'M07', 'M17', 'M22', 'M23', 'M24', 'M26'];
+/** Each release, the revision it stored, and the content that it did not have yet. */
+const RELEASES = [
+  {
+    release: 'v1.0',
+    revision: '2026.2',
+    newModules: ['M05', 'M06', 'M07', 'M15', 'M17', 'M22', 'M23', 'M24', 'M26'],
+    newLessons: ['M08.L2'],
+    next: 'M05.L1',
+  },
+  {
+    release: 'v1.1',
+    revision: '2026.3',
+    newModules: ['M15'],
+    newLessons: ['M08.L2'],
+    next: 'M15.L1',
+  },
+];
 
 describe('course completion', () => {
   it('is reachable from fresh progress with the shipped lessons and assessments', () => {
@@ -122,34 +137,39 @@ describe('course completion', () => {
     expect(validateImportedProgress(parsed.record, PROGRESS_VALIDATION_CONTEXT).ok).toBe(true);
   });
 
-  it('keeps every pass of a learner who finished v1.0 and asks only for the new modules', () => {
-    // In v1.0 the new modules had no lessons, and the course revision was 2026.2.
-    const old = finishCourse({
-      ...PROGRESS_VALIDATION_CONTEXT,
-      modules: COURSE_MODULES.map((module, index, all) => {
-        const before = all
-          .slice(0, index)
-          .filter((item) => item.lessons.length > 0 && !NEW_IN_V11.includes(item.id))
-          .at(-1);
-        return {
-          ...module,
-          prerequisites: before === undefined ? [] : [before.id],
-          lessons: NEW_IN_V11.includes(module.id) ? [] : module.lessons,
-        };
-      }),
-    });
-    const parsed = parseProgressText(serializeProgress({ ...old, courseRevision: '2026.2' }));
-    if (!parsed.ok) throw new Error(parsed.error);
+  it.each(RELEASES)(
+    'keeps every pass of a learner who finished $release and asks only for the new modules',
+    ({ revision, newModules, newLessons, next }) => {
+      // In the old release the new modules had no lessons.
+      const old = finishCourse({
+        ...PROGRESS_VALIDATION_CONTEXT,
+        modules: COURSE_MODULES.map((module, index, all) => {
+          const before = all
+            .slice(0, index)
+            .filter((item) => item.lessons.length > 0 && !newModules.includes(item.id))
+            .at(-1);
+          return {
+            ...module,
+            prerequisites: before === undefined ? [] : [before.id],
+            lessons: newModules.includes(module.id)
+              ? []
+              : module.lessons.filter((lesson) => !newLessons.includes(lesson.id)),
+          };
+        }),
+      });
+      const parsed = parseProgressText(serializeProgress({ ...old, courseRevision: revision }));
+      if (!parsed.ok) throw new Error(parsed.error);
 
-    expect(parsed.record.modules).toEqual(old.modules);
-    expect(parsed.record.capstones).toEqual(old.capstones);
-    const checked = validateImportedProgress(parsed.record, PROGRESS_VALIDATION_CONTEXT);
-    expect(checked).toMatchObject({ ok: true });
-    expect(completionState(parsed.record, COURSE_MODULES)).toMatchObject({
-      complete: false,
-      missingModules: NEW_IN_V11,
-      missingCapstones: [],
-    });
-    expect(nextModuleStep(parsed.record, COURSE_MODULES)).toMatchObject({ lessonId: 'M05.L1' });
-  });
+      expect(parsed.record.modules).toEqual(old.modules);
+      expect(parsed.record.capstones).toEqual(old.capstones);
+      const checked = validateImportedProgress(parsed.record, PROGRESS_VALIDATION_CONTEXT);
+      expect(checked).toMatchObject({ ok: true });
+      expect(completionState(parsed.record, COURSE_MODULES)).toMatchObject({
+        complete: false,
+        missingModules: newModules,
+        missingCapstones: [],
+      });
+      expect(nextModuleStep(parsed.record, COURSE_MODULES)).toMatchObject({ lessonId: next });
+    },
+  );
 });

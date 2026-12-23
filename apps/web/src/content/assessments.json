@@ -5419,6 +5419,396 @@
     },
     {
       "version": 1,
+      "moduleId": "M15",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M15-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-STRUCTURAL-TYPING",
+          "C-INFERENCE-NARROWING"
+        ],
+        "difficulties": [
+          2,
+          3
+        ],
+        "codes": [
+          "TS05",
+          "TS09",
+          "TS10",
+          "TS11"
+        ]
+      },
+      "parts": [
+        {
+          "id": "ask-for-less",
+          "title": {
+            "en": "Ask for the fields that the rule reads",
+            "es": "Pide los campos que lee la regla"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A transfer is large when its amount is more than 50 000 cents.\" The bank sends records of type `{ id: string; amount: number; note: string }`. Write a type `Transfer` with only the necessary field, and write `isLarge(transfer: Transfer)`. Say which calls compile: with a bank record in a variable, with an object that has no amount, and with a literal that has an extra field.",
+            "es": "Regla ficticia: «Una transferencia es grande cuando su importe es mayor que 50 000 céntimos». El banco envía registros de tipo `{ id: string; amount: number; note: string }`. Escribe un tipo `Transfer` con solo el campo necesario y escribe `isLarge(transfer: Transfer)`. Di qué llamadas compilan: con un registro del banco en una variable, con un objeto sin importe y con un literal que tiene un campo extra."
+          },
+          "bankItemIds": [
+            "B-TS11-0001"
+          ],
+          "rubric": [
+            {
+              "id": "type",
+              "points": 5,
+              "text": {
+                "en": "Writes a type with one field.",
+                "es": "Escribe un tipo con un campo."
+              }
+            },
+            {
+              "id": "function",
+              "points": 5,
+              "text": {
+                "en": "Writes the comparison with the correct limit.",
+                "es": "Escribe la comparación con el límite correcto."
+              }
+            },
+            {
+              "id": "variable",
+              "points": 5,
+              "text": {
+                "en": "Explains why the variable compiles.",
+                "es": "Explica por qué compila la variable."
+              }
+            },
+            {
+              "id": "literal",
+              "points": 5,
+              "text": {
+                "en": "Explains the special check of a literal.",
+                "es": "Explica la comprobación especial de un literal."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "bank-variable-compiles",
+              "prompt": {
+                "en": "`bank` is a variable of the bank record type. Does `isLarge(bank)` compile? Answer yes or no.",
+                "es": "`bank` es una variable del tipo de registro del banco. ¿Compila `isLarge(bank)`? Responde sí o no."
+              },
+              "answers": [
+                "yes",
+                "sí",
+                "si"
+              ]
+            },
+            {
+              "id": "limit-is-large",
+              "prompt": {
+                "en": "Give the result of `isLarge({ amount: 50000 })`.",
+                "es": "Da el resultado de `isLarge({ amount: 50000 })`."
+              },
+              "answers": [
+                "false",
+                "falso"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "function-direction",
+          "title": {
+            "en": "Find the direction for functions",
+            "es": "Encuentra la dirección en las funciones"
+          },
+          "prompt": {
+            "en": "Let `type Member = { id: string }` and `type Paid = { id: string; salary: number }`. A screen for paid members needs a function of type `(member: Paid) => string`. A screen for all members needs a function of type `(member: Member) => string`. You have `idOf(member: Member)` and `salaryText(member: Paid)`, and both return a text. Say which function each screen accepts. Explain the direction with one member that has no salary.",
+            "es": "Sean `type Member = { id: string }` y `type Paid = { id: string; salary: number }`. Una pantalla de miembros con salario necesita una función de tipo `(member: Paid) => string`. Una pantalla de todos los miembros necesita una función de tipo `(member: Member) => string`. Tienes `idOf(member: Member)` y `salaryText(member: Paid)`, y las dos devuelven un texto. Di qué función acepta cada pantalla. Explica la dirección con un miembro que no tiene salario."
+          },
+          "bankItemIds": [
+            "B-TS11-0002"
+          ],
+          "rubric": [
+            {
+              "id": "paid-screen",
+              "points": 5,
+              "text": {
+                "en": "Accepts both functions on the screen for paid members.",
+                "es": "Acepta las dos funciones en la pantalla de miembros con salario."
+              }
+            },
+            {
+              "id": "all-screen",
+              "points": 5,
+              "text": {
+                "en": "Accepts only `idOf` on the screen for all members.",
+                "es": "Acepta solo `idOf` en la pantalla de todos los miembros."
+              }
+            },
+            {
+              "id": "member",
+              "points": 5,
+              "text": {
+                "en": "Uses a member with no salary.",
+                "es": "Usa un miembro sin salario."
+              }
+            },
+            {
+              "id": "direction",
+              "points": 5,
+              "text": {
+                "en": "Says that the direction is inverted.",
+                "es": "Dice que la dirección se invierte."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "all-members-accept-salary",
+              "prompt": {
+                "en": "The program uses `strict`. Does the screen for all members accept `salaryText`? Answer yes or no.",
+                "es": "El programa usa `strict`. ¿Acepta la pantalla de todos los miembros `salaryText`? Responde sí o no."
+              },
+              "answers": [
+                "no"
+              ]
+            },
+            {
+              "id": "paid-screen-function-count",
+              "prompt": {
+                "en": "How many of the two functions does the screen for paid members accept?",
+                "es": "¿Cuántas de las dos funciones acepta la pantalla de miembros con salario?"
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "find-the-leak",
+          "title": {
+            "en": "Find data that leaves the program",
+            "es": "Encuentra datos que salen del programa"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"The public list shows only the name of the plan and the number of members.\" The code is `const publicRow = (row: PlanRow): PublicRow => ({ ...row })`. `PublicRow` has the fields `plan` and `members`. `PlanRow` has these two fields and also `deficit`. Say what the compiler reports. Give the result for `{ plan: 'basic', members: 40, deficit: 900 }`. Write a correct function and a test that finds the leak.",
+            "es": "Regla ficticia: «La lista pública muestra solo el nombre del plan y el número de miembros». El código es `const publicRow = (row: PlanRow): PublicRow => ({ ...row })`. `PublicRow` tiene los campos `plan` y `members`. `PlanRow` tiene estos dos campos y también `deficit`. Di qué informa el compilador. Da el resultado con `{ plan: 'basic', members: 40, deficit: 900 }`. Escribe una función correcta y una prueba que encuentre la fuga."
+          },
+          "bankItemIds": [
+            "B-TS05-0002"
+          ],
+          "rubric": [
+            {
+              "id": "compiler",
+              "points": 5,
+              "text": {
+                "en": "Says that the code compiles.",
+                "es": "Dice que el código compila."
+              }
+            },
+            {
+              "id": "result",
+              "points": 5,
+              "text": {
+                "en": "Shows `deficit` in the result.",
+                "es": "Muestra `deficit` en el resultado."
+              }
+            },
+            {
+              "id": "function",
+              "points": 5,
+              "text": {
+                "en": "Names the two public fields in the correct function.",
+                "es": "Nombra los dos campos públicos en la función correcta."
+              }
+            },
+            {
+              "id": "test",
+              "points": 5,
+              "text": {
+                "en": "Compares the complete object.",
+                "es": "Compara el objeto completo."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "leak-field-count",
+              "prompt": {
+                "en": "How many fields does `publicRow({ plan: 'basic', members: 40, deficit: 900 })` have at run time?",
+                "es": "¿Cuántos campos tiene `publicRow({ plan: 'basic', members: 40, deficit: 900 })` en ejecución?"
+              },
+              "answers": [
+                "3",
+                "three",
+                "tres"
+              ]
+            },
+            {
+              "id": "leak-compiles",
+              "prompt": {
+                "en": "Does the given code for `publicRow` compile? Answer yes or no.",
+                "es": "¿Compila el código dado de `publicRow`? Responde sí o no."
+              },
+              "answers": [
+                "yes",
+                "sí",
+                "si"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "follow-the-inference",
+          "title": {
+            "en": "Follow the inferred types",
+            "es": "Sigue los tipos inferidos"
+          },
+          "prompt": {
+            "en": "Fictional fees in cents: `const fees = { paper: 150, email: 0 } satisfies Record<'paper' | 'email', number>`. The total fee for a list is `list.map((channel) => fees[channel])` and then a sum, where `list` has the type `('paper' | 'email')[]`. Say where the type of `channel` comes from. Calculate the total for `['paper', 'email', 'paper']`. Say what changes if the annotation is `Record<string, number>` and a text `fax` arrives.",
+            "es": "Comisiones ficticias en céntimos: `const fees = { paper: 150, email: 0 } satisfies Record<'paper' | 'email', number>`. La comisión total de una lista es `list.map((channel) => fees[channel])` y después una suma, donde `list` tiene el tipo `('paper' | 'email')[]`. Di de dónde viene el tipo de `channel`. Calcula el total con `['paper', 'email', 'paper']`. Di qué cambia si la anotación es `Record<string, number>` y llega un texto `fax`."
+          },
+          "bankItemIds": [
+            "B-TS10-0004"
+          ],
+          "rubric": [
+            {
+              "id": "context",
+              "points": 5,
+              "text": {
+                "en": "Says that the position gives the type of `channel`.",
+                "es": "Dice que la posición da el tipo de `channel`."
+              }
+            },
+            {
+              "id": "total",
+              "points": 5,
+              "text": {
+                "en": "Calculates the total.",
+                "es": "Calcula el total."
+              }
+            },
+            {
+              "id": "claim",
+              "points": 5,
+              "text": {
+                "en": "Finds the false claim of `Record<string, number>`.",
+                "es": "Encuentra la afirmación falsa de `Record<string, number>`."
+              }
+            },
+            {
+              "id": "nan",
+              "points": 5,
+              "text": {
+                "en": "Names the result `NaN`.",
+                "es": "Nombra el resultado `NaN`."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "fee-total",
+              "prompt": {
+                "en": "Give the total fee, in cents, for `['paper', 'email', 'paper']`.",
+                "es": "Da la comisión total, en céntimos, con `['paper', 'email', 'paper']`."
+              },
+              "answers": [
+                "300"
+              ]
+            },
+            {
+              "id": "fee-unknown-sum",
+              "prompt": {
+                "en": "With the annotation `Record<string, number>`, what does JavaScript give for `150 + fees['fax']`?",
+                "es": "Con la anotación `Record<string, number>`, ¿qué da JavaScript para `150 + fees['fax']`?"
+              },
+              "answers": [
+                "NaN"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wrong-declared-predicate",
+          "title": {
+            "en": "Test a declared predicate",
+            "es": "Prueba un predicado declarado"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A claim status is open or closed.\" A colleague writes `const isStatus = (text: string): text is 'open' | 'closed' => text.length > 3`. Say if it compiles. For the texts `open`, `closed`, `lost` and `new`, say which ones it accepts. Write a function for which the compiler infers the correct predicate. Say what the two cases, true and false, prove for that function.",
+            "es": "Regla ficticia: «El estado de una reclamación es open o closed». Una persona del equipo escribe `const isStatus = (text: string): text is 'open' | 'closed' => text.length > 3`. Di si compila. Con los textos `open`, `closed`, `lost` y `new`, di cuáles acepta. Escribe una función para la que el compilador infiera el predicado correcto. Di qué demuestran los dos casos, verdadero y falso, para esa función."
+          },
+          "bankItemIds": [
+            "B-TS09-0005"
+          ],
+          "rubric": [
+            {
+              "id": "compiles",
+              "points": 5,
+              "text": {
+                "en": "Says that the declared predicate compiles.",
+                "es": "Dice que el predicado declarado compila."
+              }
+            },
+            {
+              "id": "wrong",
+              "points": 5,
+              "text": {
+                "en": "Finds the wrong accepted text.",
+                "es": "Encuentra el texto aceptado por error."
+              }
+            },
+            {
+              "id": "function",
+              "points": 5,
+              "text": {
+                "en": "Writes the two comparisons.",
+                "es": "Escribe las dos comparaciones."
+              }
+            },
+            {
+              "id": "cases",
+              "points": 5,
+              "text": {
+                "en": "Explains both cases.",
+                "es": "Explica los dos casos."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "loose-status-count",
+              "prompt": {
+                "en": "How many of the four texts does the function of the colleague accept?",
+                "es": "¿Cuántos de los cuatro textos acepta la función de esa persona?"
+              },
+              "answers": [
+                "3",
+                "three",
+                "tres"
+              ]
+            },
+            {
+              "id": "wrong-status-text",
+              "prompt": {
+                "en": "Which accepted text is not a status?",
+                "es": "¿Qué texto aceptado no es un estado?"
+              },
+              "answers": [
+                "lost",
+                "'lost'",
+                "\"lost\"",
+                "`lost`"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
       "moduleId": "M17",
       "status": "reviewed",
       "blueprint": {

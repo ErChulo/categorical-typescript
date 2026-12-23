@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 95 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(95);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(95);
+  it('holds the 100 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(100);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(100);
   });
 
   it('resolves every licence id', () => {
@@ -76,7 +76,10 @@ describe('sources panel data', () => {
       ['Generics', 'TypeScript-Website commit 0f42ac73308b'],
       ['Array.prototype.reduce()', 'MDN Web Docs, mdn/content commit bf3ae29c8390'],
       ['Array.prototype.every()', 'MDN Web Docs, mdn/content commit bf3ae29c8390'],
+      ['Type Compatibility', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Type Inference', 'TypeScript-Website commit 0f42ac73308b'],
+      ['TypeScript 5.5', 'TypeScript-Website commit 0f42ac73308b'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(95);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(100);
   });
 });

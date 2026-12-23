@@ -8,11 +8,11 @@ count targets, examples, hints or variants as items.
 
 | Measure | Target | Actual | Met |
 |---|---:|---:|---|
-| Verified exercises (counted) | 1025 | 97 | no |
-| Pure mechanics | 580 | 47 | no |
+| Verified exercises (counted) | 1025 | 102 | no |
+| Pure mechanics | 580 | 52 | no |
 | Mathematical, categorical, applied | 445 | 50 | no |
 | Draft or blocked items (not counted) | — | 0 | — |
-| All authored items | — | 97 | — |
+| All authored items | — | 102 | — |
 
 Only verified items count toward G29. A draft or blocked item cannot close a gap or meet a floor.
 
@@ -24,13 +24,13 @@ Only verified items count toward G29. A draft or blocked item cannot close a gap
 | TS02 | Operators, expressions, precedence and evaluation | 25 | 1 | 24 |
 | TS03 | Control flow and iteration | 25 | 1 | 24 |
 | TS04 | Functions, parameters, overloads and return types | 40 | 2 | 38 |
-| TS05 | Objects, arrays, tuples, destructuring and spread | 40 | 1 | 39 |
+| TS05 | Objects, arrays, tuples, destructuring and spread | 40 | 2 | 38 |
 | TS06 | Literal, union and intersection types | 30 | 3 | 27 |
 | TS07 | Type aliases and interfaces | 25 | 0 | 25 |
 | TS08 | Nullability, optional properties and special types | 30 | 6 | 24 |
-| TS09 | Narrowing, guards and exhaustive handling | 30 | 4 | 26 |
-| TS10 | Generics, constraints and inference | 40 | 3 | 37 |
-| TS11 | Structural typing, assignability and variance | 25 | 0 | 25 |
+| TS09 | Narrowing, guards and exhaustive handling | 30 | 5 | 25 |
+| TS10 | Generics, constraints and inference | 40 | 4 | 36 |
+| TS11 | Structural typing, assignability and variance | 25 | 2 | 23 |
 | TS12 | Higher-order functions and closures | 30 | 1 | 29 |
 | TS13 | Mapped and conditional types, infer, keyof | 35 | 1 | 34 |
 | TS14 | Utility types and their semantics | 25 | 2 | 23 |
@@ -65,8 +65,8 @@ Only verified items count toward G29. A draft or blocked item cannot close a gap
 | Level | Actual |
 |---|---:|
 | L1 | 0 |
-| L2 | 33 |
-| L3 | 64 |
+| L2 | 34 |
+| L3 | 68 |
 | L4 | 0 |
 | L5 | 0 |
 | L6 | 0 |
@@ -81,13 +81,13 @@ floor. Current result: level floor not met; applied L5–L6 not met.
 - TS02: 24 more
 - TS03: 24 more
 - TS04: 38 more
-- TS05: 39 more
+- TS05: 38 more
 - TS06: 27 more
 - TS07: 25 more
 - TS08: 24 more
-- TS09: 26 more
-- TS10: 37 more
-- TS11: 25 more
+- TS09: 25 more
+- TS10: 36 more
+- TS11: 23 more
 - TS12: 29 more
 - TS13: 34 more
 - TS14: 23 more

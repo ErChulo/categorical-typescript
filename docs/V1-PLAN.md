@@ -41,6 +41,14 @@ Two lessons and one assessment for each module.
 - [x] B28 Review by a fresh subagent; confirmed findings fixed.
 - [x] B29 All checks exit 0; PR open: #4.
 
+## After v1.1
+
+The topics come from pull request #1. Each lesson is written again in the v1.1 form.
+
+- [x] C08 M08.L2 Laws and tests.
+- [x] C15 M15 Structural typing, inference and narrowing, with an assessment.
+- [ ] Next: M16. Then M18 to M21, M25 and M27 to M43, one module at a time.
+
 ## Evidence for blocked items
 
 None.

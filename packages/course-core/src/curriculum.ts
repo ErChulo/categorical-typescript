@@ -275,8 +275,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Identity and composition', es: 'Identidad y composición' },
     summary: {
-      en: 'Identity, composition, associativity and unit laws. The tests for the laws are planned.',
-      es: 'Identidad, composición, asociatividad y leyes de unidad. Las pruebas de las leyes están previstas.',
+      en: 'Identity, composition, associativity and unit laws. Tests of the laws.',
+      es: 'Identidad, composición, asociatividad y leyes de unidad. Pruebas de las leyes.',
     },
     lessons: [
       {
@@ -286,7 +286,7 @@ const moduleSeeds: readonly ModuleSeed[] = [
       },
       {
         id: 'M08.L2',
-        authored: false,
+        authored: true,
         title: { en: 'Laws and tests', es: 'Leyes y pruebas' },
       },
     ],
@@ -439,6 +439,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Why assignment compiles, how inference fills gaps, and how control flow narrows a union.',
       es: 'Por qué compila una asignación, cómo la inferencia llena huecos y cómo el flujo de control estrecha una unión.',
     },
+    lessons: [
+      {
+        id: 'M15.L1',
+        authored: true,
+        title: { en: 'Ask only for the fields that the rule reads', es: 'Pide solo los campos que lee la regla' },
+      },
+      {
+        id: 'M15.L2',
+        authored: true,
+        title: { en: 'Let the compiler follow your check', es: 'Deja que el compilador siga tu comprobación' },
+      },
+    ],
   },
   {
     id: 'M16',
@@ -915,7 +927,7 @@ export function chapterResetScope(
   };
 }
 
-export const COURSE_REVISION = '2026.3';
+export const COURSE_REVISION = '2026.4';
 
 /**
  * Older course revisions that still load, oldest first. `gated` lists the modules that got a new
@@ -929,4 +941,12 @@ export const EARLIER_REVISIONS: readonly {
   { revision: '2026.1', gated: ['M13'] },
   // Version 1.1 adds M05, M06 and M07 before M08.
   { revision: '2026.2', gated: ['M08'] },
+  // Version 1.2 adds M15 before M17.
+  { revision: '2026.3', gated: ['M17'] },
 ];
+
+/**
+ * Lessons that a later release added to a module that had an assessment before. An older pass of
+ * the module stays valid without them. A new pass needs them.
+ */
+export const LESSONS_ADDED_LATER: readonly string[] = ['M08.L2'];
