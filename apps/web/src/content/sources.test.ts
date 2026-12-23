@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 118 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(118);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(118);
+  it('holds the 144 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(144);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(144);
   });
 
   it('resolves every licence id', () => {
@@ -92,7 +92,12 @@ describe('sources panel data', () => {
       ['TypeScript 3.7', 'TypeScript-Website commit 0f42ac73308b'],
       ['Utility Types', 'TypeScript-Website commit 0f42ac73308b'],
       ['Symbols', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Applicative functor', 'Wikipedia, retrieved 2026-12-20'],
+      ['Data validation', 'Wikipedia, retrieved 2026-12-20'],
+      ['Fold (higher-order function)', 'Wikipedia, retrieved 2026-12-20'],
+      ['Bidirectional transformation', 'Wikipedia, retrieved 2026-12-20'],
+      ['Monad transformer', 'Wikipedia, retrieved 2026-12-20'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(118);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(144);
   });
 });

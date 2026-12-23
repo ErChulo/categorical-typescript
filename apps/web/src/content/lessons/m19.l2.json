@@ -231,8 +231,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/form-simple.ts. It writes each field name many times. It gives only the errors.",
-          "es": "Guarda esto como src/form-simple.ts. Escribe cada nombre de campo muchas veces. Da solo los errores."
+          "en": "Save this as src/form-simple.ts. It writes each field name many times. It gives only the errors. The pattern `/^[0-9]{1,12}$/` accepts a text of 1 to 12 digits and nothing more.",
+          "es": "Guarda esto como src/form-simple.ts. Escribe cada nombre de campo muchas veces. Da solo los errores. El patrón `/^[0-9]{1,12}$/` acepta un texto de 1 a 12 cifras y nada más."
         }
       },
       {
@@ -240,8 +240,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/form.ts. `Partial<T>` is a type of the language that makes each field optional. The loop is the same for each record type.",
-          "es": "Guarda esto como src/form.ts. `Partial<T>` es un tipo del lenguaje que hace opcional cada campo. El bucle es el mismo para cada tipo de registro."
+          "en": "Save this as src/form.ts. `Partial<T>` is a type of the language that makes each field optional. `for (const key in parsers)` visits each key of the table, so the loop is the same for each record type.",
+          "es": "Guarda esto como src/form.ts. `Partial<T>` es un tipo del lenguaje que hace opcional cada campo. `for (const key in parsers)` visita cada clave de la tabla, así que el bucle es el mismo para cada tipo de registro."
         }
       },
       {
@@ -310,11 +310,11 @@
       "id": "M19.L2.P3",
       "question": {
         "en": "New fictional rule: \"The form also has a plan, basic or plus.\" Write the change in the type and in the table. What does the compiler report if you change only the type?",
-        "es": "Regla ficticia nueva: «El formulario tiene además un plan, basic o plus». Escribe el cambio en el tipo y en la tabla. ¿Qué informa el compilador si cambias solo el tipo?"
+        "es": "Regla ficticia nueva: «El formulario tiene además un plan, basic o plus». Escribe el cambio en el tipo y en la tabla. ¿De qué informa el compilador si cambias solo el tipo?"
       },
       "answer": {
-        "en": "Add `readonly plan: 'basic' | 'plus'` to `NewMember`, and add `plan: (text) => (text === 'basic' || text === 'plus' ? text : undefined)` to `memberParsers`. If you change only the type, the compiler reports TS2741 at the table: the property `plan` is missing. Nothing changes in `parseForm`.",
-        "es": "Añade `readonly plan: 'basic' | 'plus'` a `NewMember` y añade `plan: (text) => (text === 'basic' || text === 'plus' ? text : undefined)` a `memberParsers`. Si cambias solo el tipo, el compilador informa de TS2741 en la tabla: falta la propiedad `plan`. Nada cambia en `parseForm`."
+        "en": "Add `readonly plan: 'basic' | 'plus'` to `NewMember`, and add `plan: (text) => (text === 'basic' || text === 'plus' ? text : undefined)` to `memberParsers`. If you change only the type, the compiler reports TS2741 at the table: the property `plan` is missing. The compiler also reports TS2741 at `shown` in `form-checks.ts`, so add `plan: 'basic'` there. Add a plan to the texts and to the expected results in the tests. Nothing changes in `parseForm`.",
+        "es": "Añade `readonly plan: 'basic' | 'plus'` a `NewMember` y añade `plan: (text) => (text === 'basic' || text === 'plus' ? text : undefined)` a `memberParsers`. Si cambias solo el tipo, el compilador informa de TS2741 en la tabla: falta la propiedad `plan`. El compilador informa también de TS2741 en `shown` de `form-checks.ts`, así que añade ahí `plan: 'basic'`. Añade un plan a los textos y a los resultados esperados de las pruebas. Nada cambia en `parseForm`."
       }
     }
   ]

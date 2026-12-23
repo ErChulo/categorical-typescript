@@ -14,18 +14,18 @@ test list. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Curriculum modules | 43 |
-| Modules with no content | 18 |
-| Authored lessons | 51 |
-| Source references in lessons | 166 |
+| Modules with no content | 11 |
+| Authored lessons | 65 |
+| Source references in lessons | 197 |
 
 ## Source records
 
 | Measure | Value |
 | --- | ---: |
-| Source records | 118 |
+| Source records | 144 |
 | Licences | 10 |
-| Snapshot files | 98 |
-| Source snapshots | 87 |
+| Snapshot files | 103 |
+| Source snapshots | 92 |
 | Licence evidence files | 10 |
 | GitHub API licence records | 1 |
 
@@ -36,11 +36,11 @@ test list. Do not edit the block by hand.
 | Microsoft (TypeScript) | 45 |
 | OpenJS Foundation (Node.js) | 8 |
 | Git project (manual pages) | 5 |
-| Wikimedia Foundation | 1 |
+| Wikimedia Foundation | 13 |
 | University of Calgary (forall x: Calgary) | 3 |
 | Mozilla (MDN) | 10 |
 | arXiv | 4 |
-| Bartosz Milewski | 15 |
+| Bartosz Milewski | 29 |
 
 ## Module evidence
 
@@ -59,14 +59,14 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Rows | 63 |
-| Reviewed | 53 |
+| Rows | 77 |
+| Reviewed | 63 |
 | Blocked | 0 |
-| Not reviewed | 10 |
+| Not reviewed | 14 |
 
 | Kind | Rows |
 | --- | ---: |
-| Lessons | 51 |
+| Lessons | 65 |
 | Glossary terms | 8 |
 | Interface dictionaries | 2 |
 | Excel track | 1 |
@@ -76,8 +76,8 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Reviewed concepts | 55 |
-| Planned concepts | 36 |
+| Reviewed concepts | 69 |
+| Planned concepts | 22 |
 | Modules with a concept record | 43 |
 
 ## Provenance classes
@@ -85,7 +85,7 @@ test list. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Lessons classified `EX-002` | 9 |
-| Lessons classified `EX-003` or `EX-004` | 42 |
+| Lessons classified `EX-003` or `EX-004` | 56 |
 | References in lesson 1.1 | 9 |
 <!-- counts:end -->
 
@@ -93,7 +93,7 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Modules with lessons and an assessment | 25 (M01 to M24, M26) |
+| Modules with lessons and an assessment | 32 (M01 to M32) |
 | Capstones with a brief and an assessment | 12 (6 required, 6 optional) |
 | Exact answers in each assessment | 10 (5 parts, 2 for each part) |
 | Chromium browser tests | 62 |

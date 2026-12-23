@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 5,
+  "id": "M25.L2",
+  "moduleId": "M25",
+  "title": {
+    "en": "Show all the errors together",
+    "es": "Muestra todos los errores juntos"
+  },
+  "concepts": [
+    "C-INDEPENDENT-VALIDATION"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M24"
+    ],
+    "lessons": [
+      "M25.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "discriminated-unions",
+      "generics"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-APPLICATIVE-DEFINITION",
+        "locator": "Definition",
+        "supportedClaim": "Applicatives must satisfy four laws."
+      },
+      {
+        "sourceId": "SRC-WIKI-DATA-VALIDATION",
+        "locator": "Data validation",
+        "supportedClaim": "Data validation confirms that data has the necessary quality."
+      }
+    ],
+    "adaptationDescription": "The laws come from the article on applicative functors, and the purpose of validation comes from the article on data validation. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Collect the errors of independent checks.",
+      "es": "Reunir los errores de comprobaciones independientes."
+    },
+    {
+      "en": "Use a chain for a check that needs earlier results.",
+      "es": "Usar una cadena en una comprobación que necesita resultados anteriores."
+    },
+    {
+      "en": "Explain why the errors need an associative operation.",
+      "es": "Explicar por qué los errores necesitan una operación asociativa."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"A leave period has a first day and a last day. The first day is a whole number from 1. The last day is a whole number up to 365. Show all the errors of the two days together. The last day must not be before the first day. Check this only when the two days are correct.\"",
+          "es": "Esta regla de pensiones es ficticia: «Un periodo de baja tiene un primer día y un último día. El primer día es un número entero desde 1. El último día es un número entero hasta 365. Muestra juntos todos los errores de los dos días. El último día no debe ser anterior al primero. Comprueba esto solo cuando los dos días son correctos»."
+        },
+        {
+          "en": "The rule has two independent checks and then one check that depends on both.",
+          "es": "La regla tiene dos comprobaciones independientes y después una comprobación que depende de las dos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution returns at the first error. The code is short. The clerk corrects the first day, sends the form again, and only then sees the second error. The rule does not permit this.",
+          "es": "La solución simple termina en el primer error. El código es corto. La persona de la oficina corrige el primer día, envía otra vez el formulario, y solo entonces ve el segundo error. La regla no lo permite."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Two ways to join checks",
+        "es": "Dos formas de unir comprobaciones"
+      },
+      "paragraphs": [
+        {
+          "en": "A `Checked<A>` is a value or a list of errors. `both` runs the two checks and joins the two lists of errors. This is an applicative: no check sees the result of the other. `then` gives the correct value to the next check. This is a chain: after an error there is no value, so the next check cannot run.",
+          "es": "Un `Checked<A>` es un valor o una lista de errores. `both` ejecuta las dos comprobaciones y une las dos listas de errores. Es un aplicativo: ninguna comprobación ve el resultado de la otra. `then` da el valor correcto a la comprobación siguiente. Es una cadena: después de un error no hay valor, así que la comprobación siguiente no puede ejecutarse."
+        },
+        {
+          "en": "The rule uses the two forms: `both` for the days, and `then` for their order. Select the form from the rule. If check B needs the value from A, use `then`. If it does not, use `both`.",
+          "es": "La regla usa las dos formas: `both` para los días, y `then` para su orden. Elige la forma a partir de la regla. Si la comprobación B necesita el valor de A, usa `then`. Si no, usa `both`."
+        },
+        {
+          "en": "With three checks you can write `both(both(a, b), c)` or `both(a, both(b, c))`. The clerk must see the same list of errors. This is true because the join of lists is associative: it is a monoid.",
+          "es": "Con tres comprobaciones puedes escribir `both(both(a, b), c)` o `both(a, both(b, c))`. La persona de la oficina debe ver la misma lista de errores. Es verdad porque unir listas es asociativo: es un monoide."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler does not let you read `value` before you check `ok`. It cannot see that an error is lost: a wrong `both` that keeps only the first list has the same type.",
+          "es": "El compilador no te deja leer `value` antes de comprobar `ok`. No puede ver que se pierde un error: un `both` incorrecto que conserva solo la primera lista tiene el mismo tipo."
+        },
+        {
+          "en": "The tests sample no error, one error, two errors and a wrong order. They compare the complete list.",
+          "es": "Las pruebas muestrean ningún error, un error, dos errores y un orden incorrecto. Comparan la lista completa."
+        },
+        {
+          "en": "A proof reads `both`. If one or two checks fail, the result is the first list and then the second list, where a correct value has the empty list. So each error of each check is in the result, one time and in order.",
+          "es": "Una demostración lee `both`. Si fallan una o dos comprobaciones, el resultado es la primera lista y después la segunda, donde un valor correcto tiene la lista vacía. Por eso cada error de cada comprobación está en el resultado, una vez y en orden."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare the first error with all the errors.",
+      "es": "Continúa en pension-lab. Compara el primer error con todos los errores."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/span-simple.ts\nexport function firstError(first: number, last: number): string | undefined {\n  if (!Number.isInteger(first) || first < 1) return 'wrong first day';\n  if (!Number.isInteger(last) || last > 365) return 'wrong last day';\n  if (last < first) return 'wrong order';\n  return undefined;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/span-simple.ts. It stops at the first error.",
+          "es": "Guarda esto como src/span-simple.ts. Termina en el primer error."
+        }
+      },
+      {
+        "text": "// src/span.ts\nexport type Checked<A> =\n  | { readonly ok: true; readonly value: A }\n  | { readonly ok: false; readonly errors: readonly string[] };\n\nexport const good = <A>(value: A): Checked<A> => ({ ok: true, value });\nexport const bad = (error: string): Checked<never> => ({ ok: false, errors: [error] });\nconst errorsOf = <A>(x: Checked<A>): readonly string[] => (x.ok ? [] : x.errors);\n\nexport function both<A, B>(x: Checked<A>, y: Checked<B>): Checked<readonly [A, B]> {\n  if (x.ok && y.ok) return good([x.value, y.value] as const);\n  return { ok: false, errors: [...errorsOf(x), ...errorsOf(y)] };\n}\n\nexport function then<A, B>(x: Checked<A>, next: (value: A) => Checked<B>): Checked<B> {\n  return x.ok ? next(x.value) : x;\n}\n\nconst firstDay = (day: number): Checked<number> =>\n  Number.isInteger(day) && day >= 1 ? good(day) : bad('wrong first day');\nconst lastDay = (day: number): Checked<number> =>\n  Number.isInteger(day) && day <= 365 ? good(day) : bad('wrong last day');\n\nexport interface Span {\n  readonly first: number;\n  readonly last: number;\n}\n\nexport function checkSpan(first: number, last: number): Checked<Span> {\n  return then(both(firstDay(first), lastDay(last)), ([from, to]) =>\n    to < from ? bad('wrong order') : good({ first: from, last: to }),\n  );\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/span.ts. `both` joins independent checks. `then` starts a check that needs the values.",
+          "es": "Guarda esto como src/span.ts. `both` une comprobaciones independientes. `then` empieza una comprobación que necesita los valores."
+        }
+      },
+      {
+        "text": "// src/span-checks.ts\nimport { checkSpan, type Checked } from './span.js';\n\n// @ts-expect-error the value exists only when ok is true.\nexport const early = (): unknown => checkSpan(1, 10).value;\n\n// This function has the type of both for one type, and it loses errors.\nexport const loses = <A>(x: Checked<A>, y: Checked<A>): Checked<readonly [A, A]> =>\n  !x.ok ? x : !y.ok ? y : { ok: true, value: [x.value, y.value] };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/span-checks.ts. One line is an expected error. `loses` compiles.",
+          "es": "Guarda esto como src/span-checks.ts. Una línea es un error esperado. `loses` compila."
+        }
+      },
+      {
+        "text": "// test/span.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { firstError } from '../dist/span-simple.js';\nimport { bad, both, checkSpan, good } from '../dist/span.js';\nimport { loses } from '../dist/span-checks.js';\n\nconst errors = (...list) => ({ ok: false, errors: list });\n\ntest('a correct period', () => {\n  assert.deepEqual(checkSpan(1, 365), good({ first: 1, last: 365 }));\n  assert.deepEqual(checkSpan(5, 5), good({ first: 5, last: 5 }));\n});\n\ntest('the two errors come together', () => {\n  assert.equal(firstError(0, 400), 'wrong first day');\n  assert.deepEqual(checkSpan(0, 400), errors('wrong first day', 'wrong last day'));\n});\n\ntest('the order is checked only for correct days', () => {\n  assert.deepEqual(checkSpan(20, 10), errors('wrong order'));\n  assert.deepEqual(checkSpan(400.5, 10), errors('wrong first day'));\n});\n\ntest('the groups do not change the list of errors', () => {\n  const [a, b, c] = [bad('a'), good(1), bad('c')];\n  assert.deepEqual(both(both(a, b), c), errors('a', 'c'));\n  assert.deepEqual(both(a, both(b, c)), errors('a', 'c'));\n  assert.deepEqual(loses(a, c), errors('a'));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/span.test.js. The last test shows the lost error.",
+          "es": "Guarda esto como test/span.test.js. La última prueba muestra el error perdido."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/span.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M25.L2.P1",
+      "question": {
+        "en": "Which form do you use: `both` or `then`? (a) The name is not empty, and the salary is more than 0. (b) The employer exists, and its contract covers the plan.",
+        "es": "¿Qué forma usas: `both` o `then`? (a) El nombre no está vacío, y el salario es mayor que 0. (b) El empleador existe, y su contrato cubre el plan."
+      },
+      "answer": {
+        "en": "(a) `both`, because no check needs the other. (b) `then`, because you read the contract of the employer that you found.",
+        "es": "(a) `both`, porque ninguna comprobación necesita la otra. (b) `then`, porque lees el contrato del empleador que encontraste."
+      }
+    },
+    {
+      "id": "M25.L2.P2",
+      "question": {
+        "en": "Can you write `both(x, y)` with `then` only: `then(x, (a) => then(y, (b) => good([a, b])))`? Which test fails?",
+        "es": "¿Puedes escribir `both(x, y)` solo con `then`: `then(x, (a) => then(y, (b) => good([a, b])))`? ¿Qué prueba falla?"
+      },
+      "answer": {
+        "en": "It compiles, but it gives only the errors of `x`. The test \"the two errors come together\" fails. The chain cannot look at `y` when there is no value `a`.",
+        "es": "Compila, pero da solo los errores de `x`. Falla la prueba «the two errors come together». La cadena no puede mirar `y` cuando no hay un valor `a`."
+      }
+    },
+    {
+      "id": "M25.L2.P3",
+      "question": {
+        "en": "New fictional rule: \"The period also has a reason, and the reason must not be empty. Show this error together with the errors of the days.\" Write the new part of the code.",
+        "es": "Regla ficticia nueva: «El periodo tiene además un motivo, y el motivo no debe estar vacío. Muestra este error junto con los errores de los días». Escribe la parte nueva del código."
+      },
+      "answer": {
+        "en": "Write `const reasonOf = (text: string): Checked<string> => (text === '' ? bad('no reason') : good(text))`. Then join it: `both(both(firstDay(first), lastDay(last)), reasonOf(reason))`. The value is `[[from, to], reason]`, and the check of the order stays in `then`. Test a form with three errors.",
+        "es": "Escribe `const reasonOf = (text: string): Checked<string> => (text === '' ? bad('no reason') : good(text))`. Después únela: `both(both(firstDay(first), lastDay(last)), reasonOf(reason))`. El valor es `[[from, to], reason]`, y la comprobación del orden se queda en `then`. Prueba un formulario con tres errores."
+      }
+    }
+  ]
+}

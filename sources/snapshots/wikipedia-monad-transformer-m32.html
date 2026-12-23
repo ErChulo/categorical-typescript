@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html class="client-nojs vector-feature-language-in-header-enabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-1 vector-feature-appearance-pinned-clientpref-1 skin-theme-clientpref-day vector-sticky-header-enabled vector-toc-available skin-thumbsize-clientpref-standard skin-underline-clientpref-browser" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Monad transformer - Wikipedia</title>
+<script>(function(){var className="client-js vector-feature-language-in-header-enabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-1 vector-feature-appearance-pinned-clientpref-1 skin-theme-clientpref-day vector-sticky-header-enabled vector-toc-available skin-thumbsize-clientpref-standard skin-underline-clientpref-browser";var cookie=document.cookie.match(/(?:^|; )enwikimwclientpreferences=([^;]+)/);if(cookie){cookie[1].split('%2C').forEach(function(pref){className=className.replace(new RegExp('(^| )'+pref.replace(/-clientpref-\w+$|[^\w-]+/g,'')+'-clientpref-\\w+( |$)'),'$1'+pref+'$2');});}document.documentElement.className=className;}());RLCONF={"wgBreakFrames":false,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgRequestId":"1035debe-bbd7-4431-8d60-772b1a719fb4","wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Monad_transformer","wgTitle":"Monad transformer","wgCurRevisionId":1317810155,"wgRevisionId":1317810155,"wgArticleId":14643334,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Articles needing additional references from November 2023","All articles needing additional references","Articles to be expanded from May 2008","All articles to be expanded","Functional programming"],"wgPageViewLanguage":"en","wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"Monad_transformer","wgRelevantArticleId":14643334,"wgTempUserName":null,"wgIsProbablyEditable":true,"wgRelevantPageIsProbablyEditable":true,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgNoticeProject":"wikipedia","wgFlaggedRevsParams":{"tags":{"status":{"levels":1}},"namespaces":[0,4]},"wgConfirmEditCaptchaNeededForGenericEdit":"hcaptcha","wgConfirmEditForceShowCaptcha":false,"wgConfirmEditHCaptchaSiteKey":"5d0c670e-a5f4-4258-ad16-1f42792c9c62","wgMediaViewerOnClick":true,"wgMediaViewerEnabledByDefault":true,"wgMediaViewerDesktopVue":false,"wgPopupsFlags":0,"wgVisualEditor":{"pageLanguageCode":"en","pageLanguageDir":"ltr","pageVariantFallbacks":"en","editCheckSuggestionsAvailable":false},"wgWMESchemaEditAttemptStepOversample":false,"wgWMEPageLength":7000,"wgParsoidHtmlVersion":"2.8.0","parsermigration-parsoid":true,"wgPageAssessments":{"Computing":{"class":"Start","importance":"Low"},"Computing/WikiProject Computer science":{"class":"Start","importance":"Low"},"Project-independent assessment":{"class":"Start","importance":""}},"wgTestKitchenUserExperiments":{"overrides":[],"enrolled":[],"assigned":[],"subject_ids":[]},"wgEditSubmitButtonLabelPublish":true,"wgVisualEditorPageIsDisambiguation":false,"wgULSPosition":"interlanguage","wgULSisCompactLinksEnabled":false,"wgULSContentLanguageSelectorEnabled":true,"wgULSLanguageSelectorV2Enabled":true,"wgWikibaseItemId":"Q6897853","wgCheckUserClientHintsHeadersJsApi":["brands","architecture","bitness","fullVersionList","mobile","model","platform","platformVersion"],"wgCheckUserClientHintsInEditRequest":true,"wgModeratorToolkitMenuVisible":false};
+RLSTATE={"ext.globalCssJs.user.styles":"ready","site.styles":"ready","user.styles":"ready","ext.globalCssJs.user":"ready","user":"ready","user.options":"loading","ext.math.styles":"ready","ext.cite.parsoid.styles":"ready","ext.cite.styles":"ready","ext.wikimediamessages.styles":"ready","skins.vector.search.codex.styles":"ready","skins.vector.styles":"ready","skins.vector.icons":"ready","ext.visualEditor.desktopArticleTarget.noscript":"ready","ext.uls.interlanguage":"ready","wikibase.client.init":"ready","ext.readingLists.bookmark.icons":"ready","ext.readingLists.bookmark.styles":"ready"};RLPAGEMODULES=["ext.math.polyfills","ext.math.mathjax","ext.cite.ux-enhancements","site","mediawiki.page.ready","mediawiki.toc","skins.vector.js","ext.centralNotice.geoIP","ext.centralNotice.startUp","ext.gadget.ReferenceTooltips","ext.gadget.switcher","ext.urlShortener.toolbar","ext.centralauth.centralautologin","ext.testKitchen","ext.wikimediaCustomizations.discordSurvey","ext.wikimediaCustomizations.donorAccountCreation","mmv.bootstrap","ext.popups","ext.visualEditor.desktopArticleTarget.init","ext.echo.centralauth","ext.eventLogging","ext.wikimediaEvents","ext.navigationTiming","ext.uls.interface","ext.cx.eventlogging.campaigns","ext.cx.uls.quick.actions","wikibase.client.vector-2022","wikibase.databox.fromWikidata","ext.checkUser.clientHints","ext.quicksurveys.init","ext.readerExperiments/preferredSources","ext.readingLists.bookmark.anonymous"];</script>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.loader.impl(function(){return["user.options@12s5i",function($,jQuery,require,module){mw.user.tokens.set({"patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});mw.user.options.set({"usecodemirror":1});
+}];});});</script>
+<link rel="stylesheet" href="/w/load.php?lang=en&amp;modules=ext.cite.parsoid.styles%7Cext.cite.styles%7Cext.math.styles%7Cext.readingLists.bookmark.icons%2Cstyles%7Cext.uls.interlanguage%7Cext.visualEditor.desktopArticleTarget.noscript%7Cext.wikimediamessages.styles%7Cskins.vector.icons%2Cstyles%7Cskins.vector.search.codex.styles%7Cwikibase.client.init&amp;only=styles&amp;skin=vector-2022">
+<script async="" src="/w/load.php?lang=en&amp;modules=startup&amp;only=scripts&amp;raw=1&amp;skin=vector-2022"></script>
+<meta name="ResourceLoaderDynamicStyles" content="">
+<link rel="stylesheet" href="/w/load.php?lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=vector-2022">
+<meta name="generator" content="MediaWiki 1.48.0-wmf.8">
+<meta name="referrer" content="origin">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="robots" content="max-image-preview:standard">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=1120">
+<meta property="og:title" content="Monad transformer - Wikipedia">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="//thumb.wikimedia.org">
+<link rel="discord:component-embed" type="application/json" href="https://en.wikipedia.org/w/rest.php/discord/v0-internal/discord-preview?title=Monad+transformer&amp;db=enwiki&amp;lang=en">
+<link rel="alternate" type="application/x-wiki" title="Edit this page" href="/w/index.php?title=Monad_transformer&amp;action=edit">
+<link rel="apple-touch-icon" href="/static/apple-touch/wikipedia.png">
+<link rel="icon" href="/static/favicon/wikipedia.ico">
+<link rel="search" type="application/opensearchdescription+xml" href="/w/rest.php/v1/search" title="Wikipedia (en)">
+<link rel="EditURI" type="application/rsd+xml" href="//en.wikipedia.org/w/api.php?action=rsd">
+<link rel="canonical" href="https://en.wikipedia.org/wiki/Monad_transformer">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">
+<link rel="alternate" type="application/atom+xml" title="Wikipedia Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom">
+<link rel="dns-prefetch" href="//meta.wikimedia.org" />
+<link rel="dns-prefetch" href="auth.wikimedia.org">
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt action-view skin-vector-2022 ns-0 ns-subject mw-editable page-Monad_transformer rootpage-Monad_transformer skin--responsive skin-vector skin-vector-search-vue">
+<div id="mw-aria-live-region" class="mw-aria-live-region" aria-live="polite"></div><a class="mw-jump-link" href="#bodyContent">Jump to content</a>
+<div class="vector-header-container">
+	<header class="vector-header mw-header no-font-mode-scale">
+		<div class="vector-header-start">
+			<nav class="vector-main-menu-landmark" aria-label="Site">
+				
+<div id="vector-main-menu-dropdown" class="vector-dropdown vector-main-menu-dropdown vector-button-flush-left vector-button-flush-right"  title="Main menu" >
+	<input type="checkbox" id="vector-main-menu-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-main-menu-dropdown" class="vector-dropdown-checkbox "  aria-label="Main menu"   >
+	<label id="vector-main-menu-dropdown-label" for="vector-main-menu-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-menu mw-ui-icon-wikimedia-menu cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Main menu</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+				<div id="vector-main-menu-unpinned-container" class="vector-unpinned-container">
+		
+<div id="vector-main-menu" class="vector-main-menu vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-main-menu-pinnable-header vector-pinnable-header-unpinned"
+	data-feature-name="main-menu-pinned"
+	data-pinnable-element-id="vector-main-menu"
+	data-pinned-container-id="vector-main-menu-pinned-container"
+	data-unpinned-container-id="vector-main-menu-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Main menu</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-main-menu.pin" aria-label="Move Main menu to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-main-menu.unpin" aria-label="Hide Main menu">hide</button>
+</div>
+
+	
+<div id="p-navigation" class="vector-menu mw-portlet mw-portlet-navigation"  >
+	<div class="vector-menu-heading">
+		Navigation
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="n-mainpage-description" class="mw-list-item"><a href="/wiki/Main_Page" title="Visit the main page [z]" accesskey="z"><span>Main page</span></a></li><li id="n-contents" class="mw-list-item"><a href="/wiki/Wikipedia:Contents" title="Guides to browsing Wikipedia"><span>Contents</span></a></li><li id="n-currentevents" class="mw-list-item"><a href="/wiki/Portal:Current_events" title="Articles related to current events"><span>Current events</span></a></li><li id="n-randompage" class="mw-list-item"><a href="/wiki/Special:Random" title="Visit a randomly selected article [x]" accesskey="x"><span>Random article</span></a></li><li id="n-aboutsite" class="mw-list-item"><a href="/wiki/Wikipedia:About" title="Learn about Wikipedia and how it works"><span>About Wikipedia</span></a></li><li id="n-contactpage" class="mw-list-item"><a href="//en.wikipedia.org/wiki/Wikipedia:Contact_us" title="How to contact Wikipedia"><span>Contact us</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-interaction" class="vector-menu mw-portlet mw-portlet-interaction"  >
+	<div class="vector-menu-heading">
+		Contribute
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="n-help" class="mw-list-item"><a href="/wiki/Help:Contents" title="Guidance on how to use and edit Wikipedia"><span>Help</span></a></li><li id="n-introduction" class="mw-list-item"><a href="/wiki/Help:Introduction" title="Learn how to edit Wikipedia"><span>Learn to edit</span></a></li><li id="n-portal" class="mw-list-item"><a href="/wiki/Wikipedia:Community_portal" title="The hub for editors"><span>Community portal</span></a></li><li id="n-recentchanges" class="mw-list-item"><a href="/wiki/Special:RecentChanges" title="A list of recent changes to Wikipedia [r]" accesskey="r"><span>Recent changes</span></a></li><li id="n-upload" class="mw-list-item"><a href="/wiki/Wikipedia:File_upload_wizard" title="Add images or other media for use on Wikipedia"><span>Upload file</span></a></li><li id="n-specialpages" class="mw-list-item"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q"><span>Special pages</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+</div>
+
+				</div>
+
+	</div>
+</div>
+
+		</nav>
+			
+<a href="/wiki/Main_Page" class="mw-logo">
+	<img class="mw-logo-icon" src="/static/images/icons/enwiki-25.svg" alt="" aria-hidden="true" height="50" width="50">
+	<span class="mw-logo-container skin-invert">
+		<img class="mw-logo-wordmark" alt="Wikipedia" src="/static/images/mobile/copyright/wikipedia-wordmark-en-25.svg" style="width: 8.75em; height: 1.375em;">
+		<img class="mw-logo-tagline" alt="The Free Encyclopedia" src="/static/images/mobile/copyright/wikipedia-tagline-en-25.svg" width="140" height="11" style="width: 8.75em; height: 0.6875em;">
+	</span>
+</a>
+
+		</div>
+		<div class="vector-header-end">
+			
+<div id="p-search" role="search" class="vector-search-box-vue  vector-search-box-collapses vector-search-box-show-thumbnail vector-search-box-auto-expand-width vector-search-box">
+	<a href="/wiki/Special:Search" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only search-toggle" title="Search Wikipedia [f]" accesskey="f"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search cdx-button__icon"></span>
+
+<span>Search</span>
+	</a>
+	<div class="vector-typeahead-search-container">
+		<div class="cdx-typeahead-search cdx-typeahead-search--show-thumbnail cdx-typeahead-search--auto-expand-width">
+			<form action="/w/index.php" id="searchform" class="cdx-search-input cdx-search-input--has-end-button">
+				<div id="simpleSearch" class="cdx-search-input__input-wrapper"  data-search-loc="header-moved">
+					<div class="cdx-text-input cdx-text-input--has-start-icon">
+						<input
+							class="cdx-text-input__input mw-searchInput" autocomplete="off"
+							 type="search" name="search" placeholder="Search Wikipedia" aria-label="Search Wikipedia" autocapitalize="none" spellcheck="false" title="Search Wikipedia [f]" accesskey="f" id="searchInput"
+							>
+						<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+					</div>
+					<input type="hidden" name="title" value="Special:Search">
+				</div>
+				<button class="cdx-button cdx-search-input__end-button">Search</button>
+			</form>
+		</div>
+	</div>
+</div>
+
+			<nav class="vector-user-links vector-user-links-wide" aria-label="Personal tools">
+	<div class="vector-user-links-main">
+	
+<div id="p-vector-user-menu-preferences" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-vector-user-menu-userpage" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	<nav class="vector-appearance-landmark" aria-label="Appearance">
+		
+<div id="vector-appearance-dropdown" class="vector-dropdown "  title="Change the appearance of the page&#039;s font size, width, and color" >
+	<input type="checkbox" id="vector-appearance-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-appearance-dropdown" class="vector-dropdown-checkbox "  aria-label="Appearance"   >
+	<label id="vector-appearance-dropdown-label" for="vector-appearance-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-appearance mw-ui-icon-wikimedia-appearance cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Appearance</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+			<div id="vector-appearance-unpinned-container" class="vector-unpinned-container">
+				
+			</div>
+		
+	</div>
+</div>
+
+	</nav>
+	
+<div id="p-vector-user-menu-notifications" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-vector-user-menu-overflow" class="vector-menu mw-portlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="pt-sitesupport-2" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="https://donate.wikimedia.org/?wmf_source=donate&amp;wmf_medium=sidebar&amp;wmf_campaign=en.wikipedia.org&amp;uselang=en" data-mw-donate-attempt="top_link" class=""><span>Donate</span></a>
+</li>
+<li id="pt-createaccount-2" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Special:CreateAccount&amp;returnto=Monad+transformer" title="You are encouraged to create an account and log in; however, it is not mandatory" class=""><span>Create account</span></a>
+</li>
+<li id="pt-login-2" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Special:UserLogin&amp;returnto=Monad+transformer" title="You&#039;re encouraged to log in; however, it&#039;s not mandatory. [o]" accesskey="o" class=""><span>Log in</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+	</div>
+	
+<div id="vector-user-links-dropdown" class="vector-dropdown vector-user-menu vector-button-flush-right vector-user-menu-logged-out vector-user-links-dropdown--collapsible"  title="Log in and more options" >
+	<input type="checkbox" id="vector-user-links-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-user-links-dropdown" class="vector-dropdown-checkbox "  aria-label="Personal tools"   >
+	<label id="vector-user-links-dropdown-label" for="vector-user-links-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-userAvatar mw-ui-icon-wikimedia-userAvatar cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Personal tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+		
+<div id="p-personal" class="vector-menu mw-portlet mw-portlet-personal"  title="User menu" >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="pt-sitesupport" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="https://donate.wikimedia.org/?wmf_source=donate&amp;wmf_medium=sidebar&amp;wmf_campaign=en.wikipedia.org&amp;uselang=en" data-mw-donate-attempt="top_link" class=""><span class="vector-icon mw-ui-icon-heart mw-ui-icon-wikimedia-heart cdx-button__icon"></span>
+
+<span>Donate</span></a>
+</li>
+<li id="pt-createaccount" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Special:CreateAccount&amp;returnto=Monad+transformer" title="You are encouraged to create an account and log in; however, it is not mandatory" class=""><span class="vector-icon mw-ui-icon-userAvatar mw-ui-icon-wikimedia-userAvatar cdx-button__icon"></span>
+
+<span>Create account</span></a>
+</li>
+<li id="pt-login" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Special:UserLogin&amp;returnto=Monad+transformer" title="You&#039;re encouraged to log in; however, it&#039;s not mandatory. [o]" accesskey="o" class=""><span class="vector-icon mw-ui-icon-logIn mw-ui-icon-wikimedia-logIn cdx-button__icon"></span>
+
+<span>Log in</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+	</div>
+</div>
+
+</nav>
+
+		</div>
+	</header>
+</div>
+<div class="mw-page-container">
+	<div class="mw-page-container-inner">
+		<div class="vector-sitenotice-container">
+			<div id="siteNotice"><!-- CentralNotice --></div>
+		</div>
+		<div class="vector-column-start">
+			<div class="vector-main-menu-container">
+		<div id="mw-navigation">
+			<nav id="mw-panel" class="vector-main-menu-landmark" aria-label="Site">
+				<div id="vector-main-menu-pinned-container" class="vector-pinned-container">
+				
+				</div>
+		</nav>
+		</div>
+	</div>
+	<div class="vector-sticky-pinned-container">
+				<nav id="mw-panel-toc" aria-label="Contents" data-event-name="ui.sidebar-toc" class="mw-table-of-contents-container vector-toc-landmark">
+					<div id="vector-toc-pinned-container" class="vector-pinned-container">
+					<div id="vector-toc" class="vector-toc vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-toc-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="toc-pinned"
+	data-pinnable-element-id="vector-toc"
+	data-pinned-container-id="vector-toc-pinned-container"
+	data-unpinned-container-id="vector-page-titlebar-toc-unpinned-container"
+>
+	<h2 class="vector-pinnable-header-label">Contents</h2>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-toc.pin" aria-label="Move Contents to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-toc.unpin" aria-label="Hide Contents">hide</button>
+</div>
+
+
+	<ul class="vector-toc-contents" id="mw-panel-toc-list">
+		<li id="toc-mw-content-text"
+			class="vector-toc-list-item vector-toc-level-1">
+			<a href="#" class="vector-toc-link">
+				<div class="vector-toc-text">(Top)</div>
+			</a>
+		</li>
+		<li id="toc-Definition"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Definition">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">1</span>
+				<span>Definition</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Definition-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Examples"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Examples">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">2</span>
+				<span>Examples</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-Examples-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Examples subsection</span>
+			</button>
+		
+		<ul id="toc-Examples-sublist" class="vector-toc-list">
+			<li id="toc-The_option_monad_transformer"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#The_option_monad_transformer">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.1</span>
+					<span>The option monad transformer</span>
+				</div>
+			</a>
+			
+			<ul id="toc-The_option_monad_transformer-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-The_exception_monad_transformer"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#The_exception_monad_transformer">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.2</span>
+					<span>The exception monad transformer</span>
+				</div>
+			</a>
+			
+			<ul id="toc-The_exception_monad_transformer-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-The_reader_monad_transformer"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#The_reader_monad_transformer">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.3</span>
+					<span>The reader monad transformer</span>
+				</div>
+			</a>
+			
+			<ul id="toc-The_reader_monad_transformer-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-The_state_monad_transformer"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#The_state_monad_transformer">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.4</span>
+					<span>The state monad transformer</span>
+				</div>
+			</a>
+			
+			<ul id="toc-The_state_monad_transformer-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-The_writer_monad_transformer"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#The_writer_monad_transformer">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.5</span>
+					<span>The writer monad transformer</span>
+				</div>
+			</a>
+			
+			<ul id="toc-The_writer_monad_transformer-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-The_continuation_monad_transformer"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#The_continuation_monad_transformer">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.6</span>
+					<span>The continuation monad transformer</span>
+				</div>
+			</a>
+			
+			<ul id="toc-The_continuation_monad_transformer-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-See_also"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#See_also">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">3</span>
+				<span>See also</span>
+			</div>
+		</a>
+		
+		<ul id="toc-See_also-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-References"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#References">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">4</span>
+				<span>References</span>
+			</div>
+		</a>
+		
+		<ul id="toc-References-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-External_links"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#External_links">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">5</span>
+				<span>External links</span>
+			</div>
+		</a>
+		
+		<ul id="toc-External_links-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+</ul>
+</div>
+
+					</div>
+		</nav>
+			</div>
+		</div>
+		<div class="mw-content-container">
+			<main id="content" class="mw-body">
+				<header class="mw-body-header vector-page-titlebar no-font-mode-scale">
+					<nav aria-label="Contents" class="vector-toc-landmark">
+						
+<div id="vector-page-titlebar-toc" class="vector-dropdown vector-page-titlebar-toc vector-button-flush-left"  title="Table of Contents" >
+	<input type="checkbox" id="vector-page-titlebar-toc-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-titlebar-toc" class="vector-dropdown-checkbox "  aria-label="Toggle the table of contents"   >
+	<label id="vector-page-titlebar-toc-label" for="vector-page-titlebar-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+							<div id="vector-page-titlebar-toc-unpinned-container" class="vector-unpinned-container">
+			</div>
+		
+	</div>
+</div>
+
+					</nav>
+					<h1 id="firstHeading" class="firstHeading mw-first-heading"><span lang="en" dir="ltr"><span class="mw-page-title-main">Monad transformer</span></span></h1>
+			
+<div id="p-lang-btn" class="vector-dropdown mw-portlet mw-portlet-lang"  >
+	<input type="checkbox" id="p-lang-btn-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-p-lang-btn" class="vector-dropdown-checkbox mw-interlanguage-selector"  aria-label="1 language" aria-description="Go to an article in another language. Available in 1 language"  >
+	<label id="p-lang-btn-label" for="p-lang-btn-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--action-progressive mw-portlet-lang-heading-1" aria-hidden="true"  ><span class="vector-icon mw-ui-icon-language-progressive mw-ui-icon-wikimedia-language-progressive cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">1 language</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+		<div class="vector-menu-content">
+			
+			<ul class="vector-menu-content-list">
+				
+				<li class="interlanguage-link interwiki-cs mw-list-item"><a href="https://cs.wikipedia.org/wiki/Monadick%C3%BD_oper%C3%A1tor" title="Monadický operátor – Czech" lang="cs" hreflang="cs" data-title="Monadický operátor" data-language-autonym="Čeština" data-language-local-name="Czech" class="interlanguage-link-target"><span>Čeština</span></a></li>
+			</ul>
+			<div class="after-portlet after-portlet-lang"><span class="wb-langlinks-edit wb-langlinks-link"><a href="https://www.wikidata.org/wiki/Special:EntityPage/Q6897853#sitelinks-wikipedia" title="Edit interlanguage links" class="wbc-editpage">Edit links</a></span></div>
+		</div>
+
+	</div>
+</div>
+</header>
+				<div class="vector-page-toolbar">
+					<div class="vector-page-toolbar-container">
+						<div id="left-navigation">
+							<nav aria-label="Namespaces">
+								
+<div id="p-associated-pages" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-associated-pages"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="ca-nstab-main" class="selected mw-list-item vector-tab-noicon"><a data-mw-interface  href="/wiki/Monad_transformer" title="View the content page [c]" accesskey="c" class=""><span>Article</span></a>
+</li>
+<li id="ca-talk" class="mw-list-item vector-tab-noicon"><a data-mw-interface  href="/wiki/Talk:Monad_transformer" rel="discussion" title="Discuss improvements to the content page [t]" accesskey="t" class=""><span>Talk</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+								
+<div id="vector-variants-dropdown" class="vector-dropdown emptyPortlet"  >
+	<input type="checkbox" id="vector-variants-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-variants-dropdown" class="vector-dropdown-checkbox " aria-label="Change language variant"    >
+	<label id="vector-variants-dropdown-label" for="vector-variants-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" aria-hidden="true"  ><span class="vector-dropdown-label-text">English</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+					
+<div id="p-variants" class="vector-menu mw-portlet mw-portlet-variants emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+				
+	</div>
+</div>
+
+							</nav>
+						</div>
+						<div id="right-navigation" class="vector-collapsible">
+							<nav aria-label="Views">
+			    
+<div id="p-views" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-views"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="ca-view" class="selected mw-list-item vector-menu-item--collapsible vector-tab-noicon"><a data-mw-interface  href="/wiki/Monad_transformer" class=""><span>Read</span></a>
+</li>
+<li id="ca-edit" class="mw-list-item vector-menu-item--collapsible vector-tab-noicon"><a data-mw-interface  href="/w/index.php?title=Monad_transformer&amp;action=edit" title="Edit the source code of this page [e]" accesskey="e" class=""><span>Edit</span></a>
+</li>
+<li id="ca-history" class="mw-list-item vector-menu-item--collapsible vector-tab-noicon"><a data-mw-interface  href="/w/index.php?title=Monad_transformer&amp;action=history" title="Past revisions of this page [h]" accesskey="h" class=""><span>View history</span></a>
+</li>
+<li id="ca-bookmark" class="mw-list-item vector-menu-item--collapsible"><a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only reading-lists-bookmark" id="" title="Add this page to your saved items"><span class="vector-icon mw-ui-icon-bookmarkOutline mw-ui-icon-wikimedia-bookmarkOutline cdx-button__icon"></span>
+
+<span>Save</span>
+</a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+			</nav>
+
+							<nav class="vector-page-tools-landmark" aria-label="Page tools">
+								
+<div id="vector-page-tools-dropdown" class="vector-dropdown vector-page-tools-dropdown"  >
+	<input type="checkbox" id="vector-page-tools-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-tools-dropdown" class="vector-dropdown-checkbox "  aria-label="Tools"   >
+	<label id="vector-page-tools-dropdown-label" for="vector-page-tools-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-verticalEllipsis mw-ui-icon-wikimedia-verticalEllipsis cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+									<div id="vector-page-tools-unpinned-container" class="vector-unpinned-container">
+						
+<div id="vector-page-tools" class="vector-page-tools vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-page-tools-pinnable-header vector-pinnable-header-unpinned"
+	data-feature-name="page-tools-pinned"
+	data-pinnable-element-id="vector-page-tools"
+	data-pinned-container-id="vector-page-tools-pinned-container"
+	data-unpinned-container-id="vector-page-tools-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Tools</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-page-tools.pin" aria-label="Move Tools to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-page-tools.unpin" aria-label="Hide Tools">hide</button>
+</div>
+
+	
+<div id="p-cactions" class="vector-menu mw-portlet mw-portlet-cactions emptyPortlet vector-has-collapsible-items"  >
+	<div class="vector-menu-heading">
+		Actions
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="ca-view-more" class="selected mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/wiki/Monad_transformer" class=""><span class="vector-icon mw-ui-icon-eye mw-ui-icon-wikimedia-eye cdx-button__icon"></span>
+
+<span>Read</span></a>
+</li>
+<li id="ca-edit-more" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Monad_transformer&amp;action=edit" title="Edit the source code of this page [e]" accesskey="e" class=""><span class="vector-icon mw-ui-icon-edit mw-ui-icon-wikimedia-edit cdx-button__icon"></span>
+
+<span>Edit</span></a>
+</li>
+<li id="ca-history-more" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Monad_transformer&amp;action=history" title="Past revisions of this page [h]" accesskey="h" class=""><span class="vector-icon mw-ui-icon-history mw-ui-icon-wikimedia-history cdx-button__icon"></span>
+
+<span>View history</span></a>
+</li>
+<li id="ca-bookmark-more" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="#" class="reading-lists-bookmark" title="Add this page to your saved items"><span class="vector-icon mw-ui-icon-bookmarkOutline mw-ui-icon-wikimedia-bookmarkOutline cdx-button__icon"></span>
+
+<span>Save</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+<div id="p-tb" class="vector-menu mw-portlet mw-portlet-tb"  >
+	<div class="vector-menu-heading">
+		General
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="t-whatlinkshere" class="mw-list-item"><a href="/wiki/Special:WhatLinksHere/Monad_transformer" title="List of all English Wikipedia pages containing links to this page [j]" accesskey="j"><span>What links here</span></a></li><li id="t-recentchangeslinked" class="mw-list-item"><a href="/wiki/Special:RecentChangesLinked/Monad_transformer" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k"><span>Related changes</span></a></li><li id="t-upload" class="mw-list-item"><a href="//en.wikipedia.org/wiki/Wikipedia:File_Upload_Wizard" title="Upload files [u]" accesskey="u"><span>Upload file</span></a></li><li id="t-permalink" class="mw-list-item"><a href="/w/index.php?title=Monad_transformer&amp;oldid=1317810155" title="Permanent link to this revision of this page"><span>Permanent link</span></a></li><li id="t-info" class="mw-list-item"><a href="/w/index.php?title=Monad_transformer&amp;action=info" title="More information about this page"><span>Page information</span></a></li><li id="t-cite" class="mw-list-item"><a href="/w/index.php?title=Special:CiteThisPage&amp;page=Monad_transformer&amp;id=1317810155&amp;wpFormIdentifier=titleform" title="Information on how to cite this page"><span>Cite this page</span></a></li><li id="t-urlshortener" class="mw-list-item"><a href="/w/index.php?title=Special:UrlShortener&amp;url=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMonad_transformer"><span>Get shortened URL</span></a></li><li id="parsermigration-switch-to-legacy" class="mw-list-item"><a href="/w/index.php?title=Monad_transformer&amp;useparsoid=0"><span>Switch to legacy parser</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+<div id="p-coll-print_export" class="vector-menu mw-portlet mw-portlet-coll-print_export"  >
+	<div class="vector-menu-heading">
+		Print/export
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="coll-download-as-rl" class="mw-list-item"><a href="/w/index.php?title=Special:DownloadAsPdf&amp;page=Monad_transformer&amp;action=show-download-screen" title="Download this page as a PDF file"><span>Download as PDF</span></a></li><li id="t-print" class="mw-list-item"><a href="javascript:print();" rel="alternate" title="Printable version of this page [p]" accesskey="p"><span>Printable version</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+<div id="p-wikibase-otherprojects" class="vector-menu mw-portlet mw-portlet-wikibase-otherprojects"  >
+	<div class="vector-menu-heading">
+		In other projects
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li class="wb-otherproject-link wb-otherproject-wikibooks mw-list-item"><a href="https://en.wikibooks.org/wiki/Haskell/Monad_transformers" hreflang="en"><span>Wikibooks</span></a></li><li id="t-wikibase" class="wb-otherproject-link wb-otherproject-wikibase-dataitem mw-list-item"><a href="https://www.wikidata.org/wiki/Special:EntityPage/Q6897853" title="Structured data on this page hosted by Wikidata [g]" accesskey="g"><span>Wikidata item</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+</div>
+
+									</div>
+				
+	</div>
+</div>
+
+							</nav>
+						</div>
+					</div>
+				</div>
+				<div class="vector-column-end no-font-mode-scale">
+					<div class="vector-sticky-pinned-container">
+						<nav class="vector-page-tools-landmark" aria-label="Page tools">
+							<div id="vector-page-tools-pinned-container" class="vector-pinned-container">
+				
+							</div>
+		</nav>
+						<nav class="vector-appearance-landmark" aria-label="Appearance">
+							<div id="vector-appearance-pinned-container" class="vector-pinned-container">
+				<div id="vector-appearance" class="vector-appearance vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-appearance-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="appearance-pinned"
+	data-pinnable-element-id="vector-appearance"
+	data-pinned-container-id="vector-appearance-pinned-container"
+	data-unpinned-container-id="vector-appearance-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Appearance</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-appearance.pin" aria-label="Move Appearance to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-appearance.unpin" aria-label="Hide Appearance">hide</button>
+</div>
+
+
+</div>
+
+							</div>
+		</nav>
+					</div>
+				</div>
+				<div id="bodyContent" class="vector-body" aria-labelledby="firstHeading" data-mw-ve-target-container>
+					<div class="vector-body-before-content">
+							<div class="mw-indicators">
+		</div>
+
+						<div id="siteSub" class="noprint">From Wikipedia, the free encyclopedia</div>
+						<div id="contentSub"><div id="mw-content-subtitle"></div></div>
+						
+					</div>
+					
+					<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr" data-mw-parsoid-version="0.25.0.0-alpha6" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><span class="mw-empty-elt" about="#mwt1" typeof="mw:Transclusion" id="mwAg" data-mw='{"parts":[{"template":{"target":{"wt":"One source","href":"./Template:One_source"},"params":{"date":{"wt":"November 2023"}},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1384556748" typeof="mw:Extension/templatestyles" about="#mwt2" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Message box/ambox.css"},"body":{"extsrc":""}}'>.mw-parser-output .ambox{border:1px solid var(--border-color-base,#a2a9b1);border-left:10px solid #36c;background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .ambox+.mw-empty-elt+.ambox,.mw-parser-output .ambox+.mw-empty-elt+.mw-empty-elt+.ambox,.mw-parser-output .ambox+.mw-empty-elt+.mw-empty-elt+.mw-empty-elt+.ambox{margin-top:-1px}html body.mediawiki .mw-parser-output .ambox.mbox-small-left{margin:4px 1em 4px 0;overflow:hidden;width:238px;border-collapse:collapse;font-size:88%;line-height:1.25em}.mw-parser-output .ambox-speedy{border-left-color:#b32424;background-color:#fee7e6}.mw-parser-output .ambox-delete{border-left-color:#b32424}.mw-parser-output .ambox-content{border-left-color:#f28500}.mw-parser-output .ambox-style{border-left-color:#fc3}.mw-parser-output .ambox-move{border-left-color:#9932cc}.mw-parser-output .ambox-protection{border-left-color:var(--border-color-base,#a2a9b1)}.mw-parser-output .ambox .mbox-text{border:none;padding:0.25em 0.5em;width:100%}.mw-parser-output .ambox .mbox-image{border:none;padding:2px 0 2px 0.5em;text-align:center}.mw-parser-output .ambox .mbox-imageright{border:none;padding:2px 0.5em 2px 0;text-align:center}.mw-parser-output .ambox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .ambox .mbox-image-div{width:52px}@media(min-width:720px){.mw-parser-output .ambox{margin:0 10%}}@media print{body.ns-0 .mw-parser-output .ambox{display:none!important}}@media screen{html.skin-theme-clientpref-night .mw-parser-output .ambox-speedy{background-color:#310402}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .ambox-speedy{background-color:#310402}}</style></span><table class="box-One_source plainlinks metadata ambox ambox-content ambox-one_source" role="presentation" about="#mwt1"><tbody><tr><td class="mbox-image"><div class="mbox-image-div"><span typeof="mw:File"><a href="https://en.wikipedia.org/wiki/File:Question_book-new.svg" class="mw-file-description"><img resource="https://en.wikipedia.org/wiki/File:Question_book-new.svg" src="//thumb.wikimedia.org/wikipedia/en/thumb/9/99/Question_book-new.svg/60px-Question_book-new.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" decoding="async" loading="lazy" srcset="//thumb.wikimedia.org/wikipedia/en/thumb/9/99/Question_book-new.svg/120px-Question_book-new.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x" alt="icon" data-file-width="512" data-file-height="399" data-file-type="drawing" height="39" width="50" class="mw-file-element"/></a></span></div></td><td class="mbox-text"><div class="mbox-text-span">This article <b>relies largely or entirely on a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Articles_with_a_single_source" title="Wikipedia:Articles with a single source">single source</a></b>.<span class="hide-when-compact"> Please help <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Special:EditPage/Monad_transformer" title="Special:EditPage/Monad transformer">improve this article</a> by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Help:Referencing_for_beginners" title="Help:Referencing for beginners">adding citations to reliable sources</a>. Unsourced material may be challenged and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Verifiability#Burden_of_evidence" title="Wikipedia:Verifiability">removed</a>.<br/><small><span class="plainlinks"><i>Find sources:</i><span typeof="mw:Entity"> </span><a rel="mw:ExtLink nofollow" href="https://www.google.com/search?as_eq=wikipedia&amp;q=%22Monad+transformer%22" class="external text">"Monad transformer"</a><span typeof="mw:Entity"> </span>–<span typeof="mw:Entity"> </span><a rel="mw:ExtLink nofollow" href="https://www.google.com/search?tbm=nws&amp;q=%22Monad+transformer%22+-wikipedia&amp;tbs=ar:1" class="external text">news</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://www.google.com/search?&amp;q=%22Monad+transformer%22&amp;tbs=bkt:s&amp;tbm=bks" class="external text">newspapers</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://www.google.com/search?tbs=bks:1&amp;q=%22Monad+transformer%22+-wikipedia" class="external text">books</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://scholar.google.com/scholar?q=%22Monad+transformer%22" class="external text">scholar</a> <b>·</b> <a rel="mw:ExtLink nofollow" href="https://www.jstor.org/action/doBasicSearch?Query=%22Monad+transformer%22&amp;acc=on&amp;wc=on" class="external text">JSTOR</a></span></small></span>  <span class="date-container"><i>(<span class="date">November 2023</span>)</i></span><span class="hide-when-compact"><i> (<small><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Help:Maintenance_template_removal" title="Help:Maintenance template removal">Learn how and when to remove this message</a></small>)</i></span></div></td></tr></tbody></table><span class="mw-empty-elt" about="#mwt1"><link rel="mw:PageProp/Category" href="./Category:Articles_needing_additional_references_from_November_2023"/><link rel="mw:PageProp/Category" href="./Category:All_articles_needing_additional_references"/></span>
+<p id="mwAw">In <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Functional_programming" title="Functional programming" id="mwBA">functional programming</a>, a <b id="mwBQ">monad transformer</b> is a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Type_constructor" title="Type constructor" id="mwBg">type constructor</a> which takes a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Monads_in_functional_programming" title="Monads in functional programming" class="mw-redirect" id="mwBw">monad</a> as an argument and returns a monad as a result.</p>
+
+<p id="mwCA">Monad transformers can be used to compose features encapsulated by monads – such as state, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Exception_handling" title="Exception handling" id="mwCQ">exception handling</a>, and I/O – in a modular way. Typically, a monad transformer is created by generalising an existing monad; applying the resulting monad transformer to the identity monad yields a monad which is equivalent to the original monad (ignoring any necessary boxing and unboxing).</p>
+
+<meta property="mw:PageProp/toc" id="mwCg" data-mw='{"autoGenerated":true}'/></section><section data-mw-section-id="1" id="mwCw" aria-labelledby="Definition"><div class="mw-heading mw-heading2"><h2 id="Definition">Definition</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Monad_transformer&amp;action=edit&amp;section=1" title="Edit section: Definition"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwDA">A monad transformer consists of:</p>
+<ol id="mwDQ"><li id="mwDg">A type constructor <code id="mwDw">t</code> of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Kind_(type_theory)" title="Kind (type theory)" id="mwEA">kind</a> <code id="mwEQ">(* -> *) -> * -> *</code></li>
+<li id="mwEg">Monad operations <code id="mwEw">return</code> and <code id="mwFA">bind</code> (or an equivalent formulation) for all <code id="mwFQ">t m</code> where <code id="mwFg">m</code> is a monad, satisfying the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Monad_(functional_programming)#Monad_laws" title="Monad (functional programming)" id="mwFw">monad laws</a></li>
+<li id="mwGA">An additional operation, <code id="mwGQ">lift<span typeof="mw:DisplaySpace" id="mwGg"> </span>:: m a -> t m a</code>, satisfying the following laws:<sup about="#mwt5" class="mw-ref reference" id="cite_ref-modular-interpreters_1-0" rel="dc:references" typeof="mw:Extension/ref" data-mw='{"name":"ref","attrs":{"name":"modular-interpreters"},"body":{"id":"mw-reference-text-cite_note-modular-interpreters-1"}}'><a href="#cite_note-modular-interpreters-1" class="mw-selflink-fragment" id="mwGw"><span class="mw-reflink-text" id="mwHA"><span class="cite-bracket" id="mwHQ">[</span>1<span class="cite-bracket" id="mwHg">]</span></span></a></sup> (the notation <code id="mwHw">`bind`</code> below indicates infix application):
+<ol id="mwIA"><li id="mwIQ"><code id="mwIg">lift . return = return</code></li>
+<li id="mwIw"><code id="mwJA">lift (m `bind` k) = (lift m) `bind` (lift . k)</code></li></ol></li></ol>
+
+</section><section data-mw-section-id="2" id="mwJQ" aria-labelledby="Examples"><div class="mw-heading mw-heading2"><h2 id="Examples">Examples</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Monad_transformer&amp;action=edit&amp;section=2" title="Edit section: Examples"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<section data-mw-section-id="3" id="mwJg" aria-labelledby="The_option_monad_transformer"><div class="mw-heading mw-heading3"><h3 id="The_option_monad_transformer">The option monad transformer</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Monad_transformer&amp;action=edit&amp;section=3" title="Edit section: The option monad transformer"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwJw">Given any monad <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt6" id="mwKA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathrm{M} \\, A"}}'><mrow data-mjx-texclass="ORD" id="mwKQ"><mstyle displaystyle="true" scriptlevel="0" id="mwKg"><mrow data-mjx-texclass="ORD" id="mwKw"><mi mathvariant="normal" id="mwLA">M</mi></mrow><mspace width="0.167em" id="mwLQ"></mspace><mi id="mwLg">A</mi></mstyle></mrow></math>, the option monad transformer <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt7" id="mwLw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathrm{M} \\left( A^{?} \\right)"}}'><mrow data-mjx-texclass="ORD" id="mwMA"><mstyle displaystyle="true" scriptlevel="0" id="mwMQ"><mrow data-mjx-texclass="ORD" id="mwMg"><mi mathvariant="normal" id="mwMw">M</mi></mrow><mrow data-mjx-texclass="INNER" id="mwNA"><mo data-mjx-texclass="OPEN" id="mwNQ">(</mo><msup id="mwNg"><mi id="mwNw">A</mi><mrow data-mjx-texclass="ORD" id="mwOA"><mo stretchy="false" lspace="0" rspace="0" id="mwOQ">?</mo></mrow></msup><mo data-mjx-texclass="CLOSE" id="mwOg">)</mo></mrow></mstyle></mrow></math> (where <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt8" id="mwOw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"A^{?}"}}'><mrow data-mjx-texclass="ORD" id="mwPA"><mstyle displaystyle="true" scriptlevel="0" id="mwPQ"><msup id="mwPg"><mi id="mwPw">A</mi><mrow data-mjx-texclass="ORD" id="mwQA"><mo stretchy="false" lspace="0" rspace="0" id="mwQQ">?</mo></mrow></msup></mstyle></mrow></math> denotes the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Option_type" title="Option type" id="mwQg">option type</a>) is defined by:</p>
+<dl id="mwQw"><dd id="mwRA"><math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt9" id="mwRQ" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\begin{array}{ll}\n\\mathrm{return}: &amp; A \\rarr \\mathrm{M} \\left( A^{?} \\right)\\\\\n&amp; a \\mapsto \\mathrm{return} (\\mathrm{Just}\\,a) \\\\\n\\mathrm{bind}: &amp; \\mathrm{M} \\left( A^{?} \\right) \\rarr \\left( A \\rarr \\mathrm{M} \\left( B^{?} \\right) \\right) \\rarr \\mathrm{M} \\left( B^{?} \\right)\\\\\n&amp; m \\mapsto f \\mapsto \\mathrm{bind} \\, m \\, \\left(a \\mapsto \\begin{cases} \\mbox{return Nothing} &amp; \\mbox{if } a = \\mathrm{Nothing}\\\\ f \\, a&apos; &amp; \\mbox{if } a = \\mathrm{Just} \\, a&apos; \\end{cases} \\right) \\\\\n\\mathrm{lift}: &amp; \\mathrm{M} (A) \\rarr \\mathrm{M} \\left( A^{?} \\right)\\\\\n&amp; m \\mapsto \\mathrm{bind} \\, m \\, (a \\mapsto \\mathrm{return} (\\mathrm{Just} \\, a)) \\end{array}"}}'><mrow data-mjx-texclass="ORD" id="mwRg"><mstyle displaystyle="true" scriptlevel="0" id="mwRw"><mtable displaystyle="true" id="mwSA"><mtr id="mwSQ"><mtd class="mwe-math-columnalign-l" id="mwSg"><mrow data-mjx-texclass="ORD" id="mwSw"><mrow data-mjx-texclass="ORD" id="mwTA"><mi mathvariant="normal" id="mwTQ">r</mi><mi mathvariant="normal" id="mwTg">e</mi><mi mathvariant="normal" id="mwTw">t</mi><mi mathvariant="normal" id="mwUA">u</mi><mi mathvariant="normal" id="mwUQ">r</mi><mi mathvariant="normal" id="mwUg">n</mi></mrow></mrow><mo stretchy="false" id="mwUw">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwVA"><mi id="mwVQ">A</mi><mo stretchy="false" id="mwVg">→</mo><mrow data-mjx-texclass="ORD" id="mwVw"><mi mathvariant="normal" id="mwWA">M</mi></mrow><mrow data-mjx-texclass="INNER" id="mwWQ"><mo data-mjx-texclass="OPEN" id="mwWg">(</mo><msup id="mwWw"><mi id="mwXA">A</mi><mrow data-mjx-texclass="ORD" id="mwXQ"><mo stretchy="false" lspace="0" rspace="0" id="mwXg">?</mo></mrow></msup><mo data-mjx-texclass="CLOSE" id="mwXw">)</mo></mrow></mtd></mtr><mtr id="mwYA"><mtd class="mwe-math-columnalign-l" id="mwYQ"></mtd><mtd class="mwe-math-columnalign-l" id="mwYg"><mi id="mwYw">a</mi><mo stretchy="false" id="mwZA">↦</mo><mrow data-mjx-texclass="ORD" id="mwZQ"><mrow data-mjx-texclass="ORD" id="mwZg"><mi mathvariant="normal" id="mwZw">r</mi><mi mathvariant="normal" id="mwaA">e</mi><mi mathvariant="normal" id="mwaQ">t</mi><mi mathvariant="normal" id="mwag">u</mi><mi mathvariant="normal" id="mwaw">r</mi><mi mathvariant="normal" id="mwbA">n</mi></mrow></mrow><mo stretchy="false" id="mwbQ">(</mo><mrow data-mjx-texclass="ORD" id="mwbg"><mrow data-mjx-texclass="ORD" id="mwbw"><mi mathvariant="normal" id="mwcA">J</mi><mi mathvariant="normal" id="mwcQ">u</mi><mi mathvariant="normal" id="mwcg">s</mi><mi mathvariant="normal" id="mwcw">t</mi></mrow></mrow><mspace width="0.167em" id="mwdA"></mspace><mi id="mwdQ">a</mi><mo stretchy="false" id="mwdg">)</mo></mtd></mtr><mtr id="mwdw"><mtd class="mwe-math-columnalign-l" id="mweA"><mrow data-mjx-texclass="ORD" id="mweQ"><mrow data-mjx-texclass="ORD" id="mweg"><mi mathvariant="normal" id="mwew">b</mi><mi mathvariant="normal" id="mwfA">i</mi><mi mathvariant="normal" id="mwfQ">n</mi><mi mathvariant="normal" id="mwfg">d</mi></mrow></mrow><mo stretchy="false" id="mwfw">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwgA"><mrow data-mjx-texclass="ORD" id="mwgQ"><mi mathvariant="normal" id="mwgg">M</mi></mrow><mrow data-mjx-texclass="INNER" id="mwgw"><mo data-mjx-texclass="OPEN" id="mwhA">(</mo><msup id="mwhQ"><mi id="mwhg">A</mi><mrow data-mjx-texclass="ORD" id="mwhw"><mo stretchy="false" lspace="0" rspace="0" id="mwiA">?</mo></mrow></msup><mo data-mjx-texclass="CLOSE" id="mwiQ">)</mo></mrow><mo stretchy="false" id="mwig">→</mo><mrow data-mjx-texclass="INNER" id="mwiw"><mo data-mjx-texclass="OPEN" id="mwjA">(</mo><mi id="mwjQ">A</mi><mo stretchy="false" id="mwjg">→</mo><mrow data-mjx-texclass="ORD" id="mwjw"><mi mathvariant="normal" id="mwkA">M</mi></mrow><mrow data-mjx-texclass="INNER" id="mwkQ"><mo data-mjx-texclass="OPEN" id="mwkg">(</mo><msup id="mwkw"><mi id="mwlA">B</mi><mrow data-mjx-texclass="ORD" id="mwlQ"><mo stretchy="false" lspace="0" rspace="0" id="mwlg">?</mo></mrow></msup><mo data-mjx-texclass="CLOSE" id="mwlw">)</mo></mrow><mo data-mjx-texclass="CLOSE" id="mwmA">)</mo></mrow><mo stretchy="false" id="mwmQ">→</mo><mrow data-mjx-texclass="ORD" id="mwmg"><mi mathvariant="normal" id="mwmw">M</mi></mrow><mrow data-mjx-texclass="INNER" id="mwnA"><mo data-mjx-texclass="OPEN" id="mwnQ">(</mo><msup id="mwng"><mi id="mwnw">B</mi><mrow data-mjx-texclass="ORD" id="mwoA"><mo stretchy="false" lspace="0" rspace="0" id="mwoQ">?</mo></mrow></msup><mo data-mjx-texclass="CLOSE" id="mwog">)</mo></mrow></mtd></mtr><mtr id="mwow"><mtd class="mwe-math-columnalign-l" id="mwpA"></mtd><mtd class="mwe-math-columnalign-l" id="mwpQ"><mi id="mwpg">m</mi><mo stretchy="false" id="mwpw">↦</mo><mi id="mwqA">f</mi><mo stretchy="false" id="mwqQ">↦</mo><mrow data-mjx-texclass="ORD" id="mwqg"><mrow data-mjx-texclass="ORD" id="mwqw"><mi mathvariant="normal" id="mwrA">b</mi><mi mathvariant="normal" id="mwrQ">i</mi><mi mathvariant="normal" id="mwrg">n</mi><mi mathvariant="normal" id="mwrw">d</mi></mrow></mrow><mspace width="0.167em" id="mwsA"></mspace><mi id="mwsQ">m</mi><mspace width="0.167em" id="mwsg"></mspace><mrow data-mjx-texclass="INNER" id="mwsw"><mo data-mjx-texclass="OPEN" id="mwtA">(</mo><mi id="mwtQ">a</mi><mo stretchy="false" id="mwtg">↦</mo><mrow data-mjx-texclass="ORD" id="mwtw"><mo data-mjx-texclass="OPEN" id="mwuA">{</mo><mtable id="mwuQ"><mtr id="mwug"><mtd class="mwe-math-columnalign-l" id="mwuw"><mrow data-mjx-texclass="ORD" id="mwvA"><mtext id="mwvQ">return Nothing</mtext></mrow></mtd><mtd class="mwe-math-columnalign-l" id="mwvg"><mrow data-mjx-texclass="ORD" id="mwvw"><mtext id="mwwA">if </mtext></mrow><mi id="mwwQ">a</mi><mo stretchy="false" id="mwwg">=</mo><mrow data-mjx-texclass="ORD" id="mwww"><mrow data-mjx-texclass="ORD" id="mwxA"><mi mathvariant="normal" id="mwxQ">N</mi><mi mathvariant="normal" id="mwxg">o</mi><mi mathvariant="normal" id="mwxw">t</mi><mi mathvariant="normal" id="mwyA">h</mi><mi mathvariant="normal" id="mwyQ">i</mi><mi mathvariant="normal" id="mwyg">n</mi><mi mathvariant="normal" id="mwyw">g</mi></mrow></mrow></mtd></mtr><mtr id="mwzA"><mtd class="mwe-math-columnalign-l" id="mwzQ"><mi id="mwzg">f</mi><mspace width="0.167em" id="mwzw"></mspace><msup id="mw0A"><mi id="mw0Q">a</mi><mo id="mw0g">′</mo></msup></mtd><mtd class="mwe-math-columnalign-l" id="mw0w"><mrow data-mjx-texclass="ORD" id="mw1A"><mtext id="mw1Q">if </mtext></mrow><mi id="mw1g">a</mi><mo stretchy="false" id="mw1w">=</mo><mrow data-mjx-texclass="ORD" id="mw2A"><mrow data-mjx-texclass="ORD" id="mw2Q"><mi mathvariant="normal" id="mw2g">J</mi><mi mathvariant="normal" id="mw2w">u</mi><mi mathvariant="normal" id="mw3A">s</mi><mi mathvariant="normal" id="mw3Q">t</mi></mrow></mrow><mspace width="0.167em" id="mw3g"></mspace><msup id="mw3w"><mi id="mw4A">a</mi><mo id="mw4Q">′</mo></msup></mtd></mtr></mtable><mo data-mwe-fence="true" stretchy="true" symmetric="true" data-mjx-texclass="CLOSE" id="mw4g"></mo></mrow><mo data-mjx-texclass="CLOSE" id="mw4w">)</mo></mrow></mtd></mtr><mtr id="mw5A"><mtd class="mwe-math-columnalign-l" id="mw5Q"><mrow data-mjx-texclass="ORD" id="mw5g"><mrow data-mjx-texclass="ORD" id="mw5w"><mi mathvariant="normal" id="mw6A">l</mi><mi mathvariant="normal" id="mw6Q">i</mi><mi mathvariant="normal" id="mw6g">f</mi><mi mathvariant="normal" id="mw6w">t</mi></mrow></mrow><mo stretchy="false" id="mw7A">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mw7Q"><mrow data-mjx-texclass="ORD" id="mw7g"><mi mathvariant="normal" id="mw7w">M</mi></mrow><mo stretchy="false" id="mw8A">(</mo><mi id="mw8Q">A</mi><mo stretchy="false" id="mw8g">)</mo><mo stretchy="false" id="mw8w">→</mo><mrow data-mjx-texclass="ORD" id="mw9A"><mi mathvariant="normal" id="mw9Q">M</mi></mrow><mrow data-mjx-texclass="INNER" id="mw9g"><mo data-mjx-texclass="OPEN" id="mw9w">(</mo><msup id="mw-A"><mi id="mw-Q">A</mi><mrow data-mjx-texclass="ORD" id="mw-g"><mo stretchy="false" lspace="0" rspace="0" id="mw-w">?</mo></mrow></msup><mo data-mjx-texclass="CLOSE" id="mw_A">)</mo></mrow></mtd></mtr><mtr id="mw_Q"><mtd class="mwe-math-columnalign-l" id="mw_g"></mtd><mtd class="mwe-math-columnalign-l" id="mw_w"><mi id="mwAQA">m</mi><mo stretchy="false" id="mwAQE">↦</mo><mrow data-mjx-texclass="ORD" id="mwAQI"><mrow data-mjx-texclass="ORD" id="mwAQM"><mi mathvariant="normal" id="mwAQQ">b</mi><mi mathvariant="normal" id="mwAQU">i</mi><mi mathvariant="normal" id="mwAQY">n</mi><mi mathvariant="normal" id="mwAQc">d</mi></mrow></mrow><mspace width="0.167em" id="mwAQg"></mspace><mi id="mwAQk">m</mi><mspace width="0.167em" id="mwAQo"></mspace><mo stretchy="false" id="mwAQs">(</mo><mi id="mwAQw">a</mi><mo stretchy="false" id="mwAQ0">↦</mo><mrow data-mjx-texclass="ORD" id="mwAQ4"><mrow data-mjx-texclass="ORD" id="mwAQ8"><mi mathvariant="normal" id="mwARA">r</mi><mi mathvariant="normal" id="mwARE">e</mi><mi mathvariant="normal" id="mwARI">t</mi><mi mathvariant="normal" id="mwARM">u</mi><mi mathvariant="normal" id="mwARQ">r</mi><mi mathvariant="normal" id="mwARU">n</mi></mrow></mrow><mo stretchy="false" id="mwARY">(</mo><mrow data-mjx-texclass="ORD" id="mwARc"><mrow data-mjx-texclass="ORD" id="mwARg"><mi mathvariant="normal" id="mwARk">J</mi><mi mathvariant="normal" id="mwARo">u</mi><mi mathvariant="normal" id="mwARs">s</mi><mi mathvariant="normal" id="mwARw">t</mi></mrow></mrow><mspace width="0.167em" id="mwAR0"></mspace><mi id="mwAR4">a</mi><mo stretchy="false" id="mwAR8">)</mo><mo stretchy="false" id="mwASA">)</mo></mtd></mtr></mtable></mstyle></mrow></math></dd></dl>
+</section><section data-mw-section-id="4" id="mwASE" aria-labelledby="The_exception_monad_transformer"><div class="mw-heading mw-heading3"><h3 id="The_exception_monad_transformer">The exception monad transformer</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Monad_transformer&amp;action=edit&amp;section=4" title="Edit section: The exception monad transformer"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwASI">Given any monad <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt12" id="mwASM" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathrm{M} \\, A"}}'><mrow data-mjx-texclass="ORD" id="mwASQ"><mstyle displaystyle="true" scriptlevel="0" id="mwASU"><mrow data-mjx-texclass="ORD" id="mwASY"><mi mathvariant="normal" id="mwASc">M</mi></mrow><mspace width="0.167em" id="mwASg"></mspace><mi id="mwASk">A</mi></mstyle></mrow></math>, the exception monad transformer <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt13" id="mwASo" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathrm{M} (A + E)"}}'><mrow data-mjx-texclass="ORD" id="mwASs"><mstyle displaystyle="true" scriptlevel="0" id="mwASw"><mrow data-mjx-texclass="ORD" id="mwAS0"><mi mathvariant="normal" id="mwAS4">M</mi></mrow><mo stretchy="false" id="mwAS8">(</mo><mi id="mwATA">A</mi><mo stretchy="false" id="mwATE">+</mo><mi id="mwATI">E</mi><mo stretchy="false" id="mwATM">)</mo></mstyle></mrow></math> (where <style data-mw-deduplicate="TemplateStyles:r1384732841" typeof="mw:Extension/templatestyles mw:Transclusion" about="#mwt10" id="mwATQ" data-mw='{"name":"templatestyles","attrs":{"src":"Math/styles.css"},"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"E"}},"i":0}}]}'>.mw-parser-output .texhtml{font-family:"Nimbus Roman No9 L","Times New Roman",Times,serif;font-size:118%;line-height:1;font-variant-numeric:lining-nums tabular-nums;font-kerning:none}.mw-parser-output .texhtml .texhtml{font-size:100%}.mw-parser-output .texhtml-big{font-size:165%}.mw-parser-output .mvar{font-style:italic}@media(min-width:420px){.mw-parser-output .texhtml{white-space:nowrap}}</style><span class="texhtml mvar" about="#mwt10" id="mwATU">E</span> is the type of exceptions) is defined by:</p>
+<dl id="mwATY"><dd id="mwATc"><math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt14" id="mwATg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\begin{array}{ll}\n\\mathrm{return}: &amp; A \\rarr \\mathrm{M} (A + E)\\\\\n&amp; a \\mapsto \\mathrm{return} (\\mathrm{value}\\,a) \\\\\n\\mathrm{bind}: &amp; \\mathrm{M} (A + E) \\rarr (A \\rarr \\mathrm{M} (B + E)) \\rarr \\mathrm{M} (B + E)\\\\\n&amp; m \\mapsto f \\mapsto \\mathrm{bind} \\, m \\,\\left( a \\mapsto \\begin{cases} \\mbox{return err } e &amp; \\mbox{if } a = \\mathrm{err} \\, e\\\\ f \\, a&apos; &amp; \\mbox{if } a = \\mathrm{value} \\, a&apos; \\end{cases} \\right) \\\\\n\\mathrm{lift}: &amp; \\mathrm{M} \\, A \\rarr \\mathrm{M} (A + E)\\\\\n&amp; m \\mapsto \\mathrm{bind} \\, m \\, (a \\mapsto \\mathrm{return} (\\mathrm{value} \\, a)) \\\\\n\\end{array}"}}'><mrow data-mjx-texclass="ORD" id="mwATk"><mstyle displaystyle="true" scriptlevel="0" id="mwATo"><mtable displaystyle="true" id="mwATs"><mtr id="mwATw"><mtd class="mwe-math-columnalign-l" id="mwAT0"><mrow data-mjx-texclass="ORD" id="mwAT4"><mrow data-mjx-texclass="ORD" id="mwAT8"><mi mathvariant="normal" id="mwAUA">r</mi><mi mathvariant="normal" id="mwAUE">e</mi><mi mathvariant="normal" id="mwAUI">t</mi><mi mathvariant="normal" id="mwAUM">u</mi><mi mathvariant="normal" id="mwAUQ">r</mi><mi mathvariant="normal" id="mwAUU">n</mi></mrow></mrow><mo stretchy="false" id="mwAUY">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwAUc"><mi id="mwAUg">A</mi><mo stretchy="false" id="mwAUk">→</mo><mrow data-mjx-texclass="ORD" id="mwAUo"><mi mathvariant="normal" id="mwAUs">M</mi></mrow><mo stretchy="false" id="mwAUw">(</mo><mi id="mwAU0">A</mi><mo stretchy="false" id="mwAU4">+</mo><mi id="mwAU8">E</mi><mo stretchy="false" id="mwAVA">)</mo></mtd></mtr><mtr id="mwAVE"><mtd class="mwe-math-columnalign-l" id="mwAVI"></mtd><mtd class="mwe-math-columnalign-l" id="mwAVM"><mi id="mwAVQ">a</mi><mo stretchy="false" id="mwAVU">↦</mo><mrow data-mjx-texclass="ORD" id="mwAVY"><mrow data-mjx-texclass="ORD" id="mwAVc"><mi mathvariant="normal" id="mwAVg">r</mi><mi mathvariant="normal" id="mwAVk">e</mi><mi mathvariant="normal" id="mwAVo">t</mi><mi mathvariant="normal" id="mwAVs">u</mi><mi mathvariant="normal" id="mwAVw">r</mi><mi mathvariant="normal" id="mwAV0">n</mi></mrow></mrow><mo stretchy="false" id="mwAV4">(</mo><mrow data-mjx-texclass="ORD" id="mwAV8"><mrow data-mjx-texclass="ORD" id="mwAWA"><mi mathvariant="normal" id="mwAWE">v</mi><mi mathvariant="normal" id="mwAWI">a</mi><mi mathvariant="normal" id="mwAWM">l</mi><mi mathvariant="normal" id="mwAWQ">u</mi><mi mathvariant="normal" id="mwAWU">e</mi></mrow></mrow><mspace width="0.167em" id="mwAWY"></mspace><mi id="mwAWc">a</mi><mo stretchy="false" id="mwAWg">)</mo></mtd></mtr><mtr id="mwAWk"><mtd class="mwe-math-columnalign-l" id="mwAWo"><mrow data-mjx-texclass="ORD" id="mwAWs"><mrow data-mjx-texclass="ORD" id="mwAWw"><mi mathvariant="normal" id="mwAW0">b</mi><mi mathvariant="normal" id="mwAW4">i</mi><mi mathvariant="normal" id="mwAW8">n</mi><mi mathvariant="normal" id="mwAXA">d</mi></mrow></mrow><mo stretchy="false" id="mwAXE">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwAXI"><mrow data-mjx-texclass="ORD" id="mwAXM"><mi mathvariant="normal" id="mwAXQ">M</mi></mrow><mo stretchy="false" id="mwAXU">(</mo><mi id="mwAXY">A</mi><mo stretchy="false" id="mwAXc">+</mo><mi id="mwAXg">E</mi><mo stretchy="false" id="mwAXk">)</mo><mo stretchy="false" id="mwAXo">→</mo><mo stretchy="false" id="mwAXs">(</mo><mi id="mwAXw">A</mi><mo stretchy="false" id="mwAX0">→</mo><mrow data-mjx-texclass="ORD" id="mwAX4"><mi mathvariant="normal" id="mwAX8">M</mi></mrow><mo stretchy="false" id="mwAYA">(</mo><mi id="mwAYE">B</mi><mo stretchy="false" id="mwAYI">+</mo><mi id="mwAYM">E</mi><mo stretchy="false" id="mwAYQ">)</mo><mo stretchy="false" id="mwAYU">)</mo><mo stretchy="false" id="mwAYY">→</mo><mrow data-mjx-texclass="ORD" id="mwAYc"><mi mathvariant="normal" id="mwAYg">M</mi></mrow><mo stretchy="false" id="mwAYk">(</mo><mi id="mwAYo">B</mi><mo stretchy="false" id="mwAYs">+</mo><mi id="mwAYw">E</mi><mo stretchy="false" id="mwAY0">)</mo></mtd></mtr><mtr id="mwAY4"><mtd class="mwe-math-columnalign-l" id="mwAY8"></mtd><mtd class="mwe-math-columnalign-l" id="mwAZA"><mi id="mwAZE">m</mi><mo stretchy="false" id="mwAZI">↦</mo><mi id="mwAZM">f</mi><mo stretchy="false" id="mwAZQ">↦</mo><mrow data-mjx-texclass="ORD" id="mwAZU"><mrow data-mjx-texclass="ORD" id="mwAZY"><mi mathvariant="normal" id="mwAZc">b</mi><mi mathvariant="normal" id="mwAZg">i</mi><mi mathvariant="normal" id="mwAZk">n</mi><mi mathvariant="normal" id="mwAZo">d</mi></mrow></mrow><mspace width="0.167em" id="mwAZs"></mspace><mi id="mwAZw">m</mi><mspace width="0.167em" id="mwAZ0"></mspace><mrow data-mjx-texclass="INNER" id="mwAZ4"><mo data-mjx-texclass="OPEN" id="mwAZ8">(</mo><mi id="mwAaA">a</mi><mo stretchy="false" id="mwAaE">↦</mo><mrow data-mjx-texclass="ORD" id="mwAaI"><mo data-mjx-texclass="OPEN" id="mwAaM">{</mo><mtable id="mwAaQ"><mtr id="mwAaU"><mtd class="mwe-math-columnalign-l" id="mwAaY"><mrow data-mjx-texclass="ORD" id="mwAac"><mtext id="mwAag">return err </mtext></mrow><mi id="mwAak">e</mi></mtd><mtd class="mwe-math-columnalign-l" id="mwAao"><mrow data-mjx-texclass="ORD" id="mwAas"><mtext id="mwAaw">if </mtext></mrow><mi id="mwAa0">a</mi><mo stretchy="false" id="mwAa4">=</mo><mrow data-mjx-texclass="ORD" id="mwAa8"><mrow data-mjx-texclass="ORD" id="mwAbA"><mi mathvariant="normal" id="mwAbE">e</mi><mi mathvariant="normal" id="mwAbI">r</mi><mi mathvariant="normal" id="mwAbM">r</mi></mrow></mrow><mspace width="0.167em" id="mwAbQ"></mspace><mi id="mwAbU">e</mi></mtd></mtr><mtr id="mwAbY"><mtd class="mwe-math-columnalign-l" id="mwAbc"><mi id="mwAbg">f</mi><mspace width="0.167em" id="mwAbk"></mspace><msup id="mwAbo"><mi id="mwAbs">a</mi><mo id="mwAbw">′</mo></msup></mtd><mtd class="mwe-math-columnalign-l" id="mwAb0"><mrow data-mjx-texclass="ORD" id="mwAb4"><mtext id="mwAb8">if </mtext></mrow><mi id="mwAcA">a</mi><mo stretchy="false" id="mwAcE">=</mo><mrow data-mjx-texclass="ORD" id="mwAcI"><mrow data-mjx-texclass="ORD" id="mwAcM"><mi mathvariant="normal" id="mwAcQ">v</mi><mi mathvariant="normal" id="mwAcU">a</mi><mi mathvariant="normal" id="mwAcY">l</mi><mi mathvariant="normal" id="mwAcc">u</mi><mi mathvariant="normal" id="mwAcg">e</mi></mrow></mrow><mspace width="0.167em" id="mwAck"></mspace><msup id="mwAco"><mi id="mwAcs">a</mi><mo id="mwAcw">′</mo></msup></mtd></mtr></mtable><mo data-mwe-fence="true" stretchy="true" symmetric="true" data-mjx-texclass="CLOSE" id="mwAc0"></mo></mrow><mo data-mjx-texclass="CLOSE" id="mwAc4">)</mo></mrow></mtd></mtr><mtr id="mwAc8"><mtd class="mwe-math-columnalign-l" id="mwAdA"><mrow data-mjx-texclass="ORD" id="mwAdE"><mrow data-mjx-texclass="ORD" id="mwAdI"><mi mathvariant="normal" id="mwAdM">l</mi><mi mathvariant="normal" id="mwAdQ">i</mi><mi mathvariant="normal" id="mwAdU">f</mi><mi mathvariant="normal" id="mwAdY">t</mi></mrow></mrow><mo stretchy="false" id="mwAdc">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwAdg"><mrow data-mjx-texclass="ORD" id="mwAdk"><mi mathvariant="normal" id="mwAdo">M</mi></mrow><mspace width="0.167em" id="mwAds"></mspace><mi id="mwAdw">A</mi><mo stretchy="false" id="mwAd0">→</mo><mrow data-mjx-texclass="ORD" id="mwAd4"><mi mathvariant="normal" id="mwAd8">M</mi></mrow><mo stretchy="false" id="mwAeA">(</mo><mi id="mwAeE">A</mi><mo stretchy="false" id="mwAeI">+</mo><mi id="mwAeM">E</mi><mo stretchy="false" id="mwAeQ">)</mo></mtd></mtr><mtr id="mwAeU"><mtd class="mwe-math-columnalign-l" id="mwAeY"></mtd><mtd class="mwe-math-columnalign-l" id="mwAec"><mi id="mwAeg">m</mi><mo stretchy="false" id="mwAek">↦</mo><mrow data-mjx-texclass="ORD" id="mwAeo"><mrow data-mjx-texclass="ORD" id="mwAes"><mi mathvariant="normal" id="mwAew">b</mi><mi mathvariant="normal" id="mwAe0">i</mi><mi mathvariant="normal" id="mwAe4">n</mi><mi mathvariant="normal" id="mwAe8">d</mi></mrow></mrow><mspace width="0.167em" id="mwAfA"></mspace><mi id="mwAfE">m</mi><mspace width="0.167em" id="mwAfI"></mspace><mo stretchy="false" id="mwAfM">(</mo><mi id="mwAfQ">a</mi><mo stretchy="false" id="mwAfU">↦</mo><mrow data-mjx-texclass="ORD" id="mwAfY"><mrow data-mjx-texclass="ORD" id="mwAfc"><mi mathvariant="normal" id="mwAfg">r</mi><mi mathvariant="normal" id="mwAfk">e</mi><mi mathvariant="normal" id="mwAfo">t</mi><mi mathvariant="normal" id="mwAfs">u</mi><mi mathvariant="normal" id="mwAfw">r</mi><mi mathvariant="normal" id="mwAf0">n</mi></mrow></mrow><mo stretchy="false" id="mwAf4">(</mo><mrow data-mjx-texclass="ORD" id="mwAf8"><mrow data-mjx-texclass="ORD" id="mwAgA"><mi mathvariant="normal" id="mwAgE">v</mi><mi mathvariant="normal" id="mwAgI">a</mi><mi mathvariant="normal" id="mwAgM">l</mi><mi mathvariant="normal" id="mwAgQ">u</mi><mi mathvariant="normal" id="mwAgU">e</mi></mrow></mrow><mspace width="0.167em" id="mwAgY"></mspace><mi id="mwAgc">a</mi><mo stretchy="false" id="mwAgg">)</mo><mo stretchy="false" id="mwAgk">)</mo></mtd></mtr></mtable></mstyle></mrow></math></dd></dl>
+</section><section data-mw-section-id="5" id="mwAgo" aria-labelledby="The_reader_monad_transformer"><div class="mw-heading mw-heading3"><h3 id="The_reader_monad_transformer">The reader monad transformer</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Monad_transformer&amp;action=edit&amp;section=5" title="Edit section: The reader monad transformer"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwAgs">Given any monad <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt17" id="mwAgw" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathrm{M} \\, A"}}'><mrow data-mjx-texclass="ORD" id="mwAg0"><mstyle displaystyle="true" scriptlevel="0" id="mwAg4"><mrow data-mjx-texclass="ORD" id="mwAg8"><mi mathvariant="normal" id="mwAhA">M</mi></mrow><mspace width="0.167em" id="mwAhE"></mspace><mi id="mwAhI">A</mi></mstyle></mrow></math>, the reader monad transformer <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt18" id="mwAhM" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"E \\rarr \\mathrm{M}\\,A"}}'><mrow data-mjx-texclass="ORD" id="mwAhQ"><mstyle displaystyle="true" scriptlevel="0" id="mwAhU"><mi id="mwAhY">E</mi><mo stretchy="false" id="mwAhc">→</mo><mrow data-mjx-texclass="ORD" id="mwAhg"><mi mathvariant="normal" id="mwAhk">M</mi></mrow><mspace width="0.167em" id="mwAho"></mspace><mi id="mwAhs">A</mi></mstyle></mrow></math> (where <link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1384732841" about="#mwt15" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwAhw" data-mw='{"name":"templatestyles","attrs":{"src":"Math/styles.css"},"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"E"}},"i":0}}]}'/><span class="texhtml mvar" about="#mwt15" id="mwAh0">E</span> is the environment type) is defined by:</p>
+<dl id="mwAh4"><dd id="mwAh8"><math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt19" id="mwAiA" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\begin{array}{ll}\n\\mathrm{return}: &amp; A \\rarr E \\rarr \\mathrm{M} \\, A\\\\\n&amp; a \\mapsto e \\mapsto \\mathrm{return} \\, a \\\\\n\\mathrm{bind}: &amp; (E \\rarr \\mathrm{M} \\, A) \\rarr (A \\rarr E \\rarr \\mathrm{M}\\,B) \\rarr E \\rarr \\mathrm{M}\\,B\\\\\n&amp; m \\mapsto k \\mapsto e \\mapsto \\mathrm{bind} \\, (m \\, e) \\,( a \\mapsto k \\, a \\, e) \\\\\n\\mathrm{lift}: &amp; \\mathrm{M} \\, A \\rarr E \\rarr \\mathrm{M} \\, A\\\\\n&amp; a \\mapsto e \\mapsto a \\\\\n\\end{array}"}}'><mrow data-mjx-texclass="ORD" id="mwAiE"><mstyle displaystyle="true" scriptlevel="0" id="mwAiI"><mtable displaystyle="true" id="mwAiM"><mtr id="mwAiQ"><mtd class="mwe-math-columnalign-l" id="mwAiU"><mrow data-mjx-texclass="ORD" id="mwAiY"><mrow data-mjx-texclass="ORD" id="mwAic"><mi mathvariant="normal" id="mwAig">r</mi><mi mathvariant="normal" id="mwAik">e</mi><mi mathvariant="normal" id="mwAio">t</mi><mi mathvariant="normal" id="mwAis">u</mi><mi mathvariant="normal" id="mwAiw">r</mi><mi mathvariant="normal" id="mwAi0">n</mi></mrow></mrow><mo stretchy="false" id="mwAi4">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwAi8"><mi id="mwAjA">A</mi><mo stretchy="false" id="mwAjE">→</mo><mi id="mwAjI">E</mi><mo stretchy="false" id="mwAjM">→</mo><mrow data-mjx-texclass="ORD" id="mwAjQ"><mi mathvariant="normal" id="mwAjU">M</mi></mrow><mspace width="0.167em" id="mwAjY"></mspace><mi id="mwAjc">A</mi></mtd></mtr><mtr id="mwAjg"><mtd class="mwe-math-columnalign-l" id="mwAjk"></mtd><mtd class="mwe-math-columnalign-l" id="mwAjo"><mi id="mwAjs">a</mi><mo stretchy="false" id="mwAjw">↦</mo><mi id="mwAj0">e</mi><mo stretchy="false" id="mwAj4">↦</mo><mrow data-mjx-texclass="ORD" id="mwAj8"><mrow data-mjx-texclass="ORD" id="mwAkA"><mi mathvariant="normal" id="mwAkE">r</mi><mi mathvariant="normal" id="mwAkI">e</mi><mi mathvariant="normal" id="mwAkM">t</mi><mi mathvariant="normal" id="mwAkQ">u</mi><mi mathvariant="normal" id="mwAkU">r</mi><mi mathvariant="normal" id="mwAkY">n</mi></mrow></mrow><mspace width="0.167em" id="mwAkc"></mspace><mi id="mwAkg">a</mi></mtd></mtr><mtr id="mwAkk"><mtd class="mwe-math-columnalign-l" id="mwAko"><mrow data-mjx-texclass="ORD" id="mwAks"><mrow data-mjx-texclass="ORD" id="mwAkw"><mi mathvariant="normal" id="mwAk0">b</mi><mi mathvariant="normal" id="mwAk4">i</mi><mi mathvariant="normal" id="mwAk8">n</mi><mi mathvariant="normal" id="mwAlA">d</mi></mrow></mrow><mo stretchy="false" id="mwAlE">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwAlI"><mo stretchy="false" id="mwAlM">(</mo><mi id="mwAlQ">E</mi><mo stretchy="false" id="mwAlU">→</mo><mrow data-mjx-texclass="ORD" id="mwAlY"><mi mathvariant="normal" id="mwAlc">M</mi></mrow><mspace width="0.167em" id="mwAlg"></mspace><mi id="mwAlk">A</mi><mo stretchy="false" id="mwAlo">)</mo><mo stretchy="false" id="mwAls">→</mo><mo stretchy="false" id="mwAlw">(</mo><mi id="mwAl0">A</mi><mo stretchy="false" id="mwAl4">→</mo><mi id="mwAl8">E</mi><mo stretchy="false" id="mwAmA">→</mo><mrow data-mjx-texclass="ORD" id="mwAmE"><mi mathvariant="normal" id="mwAmI">M</mi></mrow><mspace width="0.167em" id="mwAmM"></mspace><mi id="mwAmQ">B</mi><mo stretchy="false" id="mwAmU">)</mo><mo stretchy="false" id="mwAmY">→</mo><mi id="mwAmc">E</mi><mo stretchy="false" id="mwAmg">→</mo><mrow data-mjx-texclass="ORD" id="mwAmk"><mi mathvariant="normal" id="mwAmo">M</mi></mrow><mspace width="0.167em" id="mwAms"></mspace><mi id="mwAmw">B</mi></mtd></mtr><mtr id="mwAm0"><mtd class="mwe-math-columnalign-l" id="mwAm4"></mtd><mtd class="mwe-math-columnalign-l" id="mwAm8"><mi id="mwAnA">m</mi><mo stretchy="false" id="mwAnE">↦</mo><mi id="mwAnI">k</mi><mo stretchy="false" id="mwAnM">↦</mo><mi id="mwAnQ">e</mi><mo stretchy="false" id="mwAnU">↦</mo><mrow data-mjx-texclass="ORD" id="mwAnY"><mrow data-mjx-texclass="ORD" id="mwAnc"><mi mathvariant="normal" id="mwAng">b</mi><mi mathvariant="normal" id="mwAnk">i</mi><mi mathvariant="normal" id="mwAno">n</mi><mi mathvariant="normal" id="mwAns">d</mi></mrow></mrow><mspace width="0.167em" id="mwAnw"></mspace><mo stretchy="false" id="mwAn0">(</mo><mi id="mwAn4">m</mi><mspace width="0.167em" id="mwAn8"></mspace><mi id="mwAoA">e</mi><mo stretchy="false" id="mwAoE">)</mo><mspace width="0.167em" id="mwAoI"></mspace><mo stretchy="false" id="mwAoM">(</mo><mi id="mwAoQ">a</mi><mo stretchy="false" id="mwAoU">↦</mo><mi id="mwAoY">k</mi><mspace width="0.167em" id="mwAoc"></mspace><mi id="mwAog">a</mi><mspace width="0.167em" id="mwAok"></mspace><mi id="mwAoo">e</mi><mo stretchy="false" id="mwAos">)</mo></mtd></mtr><mtr id="mwAow"><mtd class="mwe-math-columnalign-l" id="mwAo0"><mrow data-mjx-texclass="ORD" id="mwAo4"><mrow data-mjx-texclass="ORD" id="mwAo8"><mi mathvariant="normal" id="mwApA">l</mi><mi mathvariant="normal" id="mwApE">i</mi><mi mathvariant="normal" id="mwApI">f</mi><mi mathvariant="normal" id="mwApM">t</mi></mrow></mrow><mo stretchy="false" id="mwApQ">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwApU"><mrow data-mjx-texclass="ORD" id="mwApY"><mi mathvariant="normal" id="mwApc">M</mi></mrow><mspace width="0.167em" id="mwApg"></mspace><mi id="mwApk">A</mi><mo stretchy="false" id="mwApo">→</mo><mi id="mwAps">E</mi><mo stretchy="false" id="mwApw">→</mo><mrow data-mjx-texclass="ORD" id="mwAp0"><mi mathvariant="normal" id="mwAp4">M</mi></mrow><mspace width="0.167em" id="mwAp8"></mspace><mi id="mwAqA">A</mi></mtd></mtr><mtr id="mwAqE"><mtd class="mwe-math-columnalign-l" id="mwAqI"></mtd><mtd class="mwe-math-columnalign-l" id="mwAqM"><mi id="mwAqQ">a</mi><mo stretchy="false" id="mwAqU">↦</mo><mi id="mwAqY">e</mi><mo stretchy="false" id="mwAqc">↦</mo><mi id="mwAqg">a</mi></mtd></mtr></mtable></mstyle></mrow></math></dd></dl>
+</section><section data-mw-section-id="6" id="mwAqk" aria-labelledby="The_state_monad_transformer"><div class="mw-heading mw-heading3"><h3 id="The_state_monad_transformer">The state monad transformer</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Monad_transformer&amp;action=edit&amp;section=6" title="Edit section: The state monad transformer"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwAqo">Given any monad <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt22" id="mwAqs" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathrm{M} \\, A"}}'><mrow data-mjx-texclass="ORD" id="mwAqw"><mstyle displaystyle="true" scriptlevel="0" id="mwAq0"><mrow data-mjx-texclass="ORD" id="mwAq4"><mi mathvariant="normal" id="mwAq8">M</mi></mrow><mspace width="0.167em" id="mwArA"></mspace><mi id="mwArE">A</mi></mstyle></mrow></math>, the state monad transformer <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt23" id="mwArI" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"S \\rarr \\mathrm{M}(A \\times S)"}}'><mrow data-mjx-texclass="ORD" id="mwArM"><mstyle displaystyle="true" scriptlevel="0" id="mwArQ"><mi id="mwArU">S</mi><mo stretchy="false" id="mwArY">→</mo><mrow data-mjx-texclass="ORD" id="mwArc"><mi mathvariant="normal" id="mwArg">M</mi></mrow><mo stretchy="false" id="mwArk">(</mo><mi id="mwAro">A</mi><mo stretchy="false" id="mwArs">×</mo><mi id="mwArw">S</mi><mo stretchy="false" id="mwAr0">)</mo></mstyle></mrow></math> (where <link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1384732841" about="#mwt20" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwAr4" data-mw='{"name":"templatestyles","attrs":{"src":"Math/styles.css"},"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"S"}},"i":0}}]}'/><span class="texhtml mvar" about="#mwt20" id="mwAr8">S</span> is the state type) is defined by:</p>
+<dl id="mwAsA"><dd id="mwAsE"><math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt24" id="mwAsI" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\begin{array}{ll}\n\\mathrm{return}: &amp; A \\rarr S \\rarr \\mathrm{M} (A \\times S)\\\\\n&amp; a \\mapsto s \\mapsto \\mathrm{return} \\, (a, s) \\\\\n\\mathrm{bind}: &amp; (S \\rarr \\mathrm{M}(A \\times S)) \\rarr (A \\rarr S \\rarr \\mathrm{M}(B \\times S)) \\rarr S \\rarr \\mathrm{M}(B \\times S)\\\\\n&amp; m \\mapsto k \\mapsto s \\mapsto \\mathrm{bind} \\, (m \\, s) \\,((a, s&apos;) \\mapsto k \\, a \\, s&apos;) \\\\\n\\mathrm{lift}: &amp; \\mathrm{M} \\, A \\rarr S \\rarr \\mathrm{M}(A \\times S)\\\\\n&amp; m \\mapsto s \\mapsto \\mathrm{bind} \\, m \\, (a \\mapsto \\mathrm{return} \\, (a, s)) \\end{array}"}}'><mrow data-mjx-texclass="ORD" id="mwAsM"><mstyle displaystyle="true" scriptlevel="0" id="mwAsQ"><mtable displaystyle="true" id="mwAsU"><mtr id="mwAsY"><mtd class="mwe-math-columnalign-l" id="mwAsc"><mrow data-mjx-texclass="ORD" id="mwAsg"><mrow data-mjx-texclass="ORD" id="mwAsk"><mi mathvariant="normal" id="mwAso">r</mi><mi mathvariant="normal" id="mwAss">e</mi><mi mathvariant="normal" id="mwAsw">t</mi><mi mathvariant="normal" id="mwAs0">u</mi><mi mathvariant="normal" id="mwAs4">r</mi><mi mathvariant="normal" id="mwAs8">n</mi></mrow></mrow><mo stretchy="false" id="mwAtA">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwAtE"><mi id="mwAtI">A</mi><mo stretchy="false" id="mwAtM">→</mo><mi id="mwAtQ">S</mi><mo stretchy="false" id="mwAtU">→</mo><mrow data-mjx-texclass="ORD" id="mwAtY"><mi mathvariant="normal" id="mwAtc">M</mi></mrow><mo stretchy="false" id="mwAtg">(</mo><mi id="mwAtk">A</mi><mo stretchy="false" id="mwAto">×</mo><mi id="mwAts">S</mi><mo stretchy="false" id="mwAtw">)</mo></mtd></mtr><mtr id="mwAt0"><mtd class="mwe-math-columnalign-l" id="mwAt4"></mtd><mtd class="mwe-math-columnalign-l" id="mwAt8"><mi id="mwAuA">a</mi><mo stretchy="false" id="mwAuE">↦</mo><mi id="mwAuI">s</mi><mo stretchy="false" id="mwAuM">↦</mo><mrow data-mjx-texclass="ORD" id="mwAuQ"><mrow data-mjx-texclass="ORD" id="mwAuU"><mi mathvariant="normal" id="mwAuY">r</mi><mi mathvariant="normal" id="mwAuc">e</mi><mi mathvariant="normal" id="mwAug">t</mi><mi mathvariant="normal" id="mwAuk">u</mi><mi mathvariant="normal" id="mwAuo">r</mi><mi mathvariant="normal" id="mwAus">n</mi></mrow></mrow><mspace width="0.167em" id="mwAuw"></mspace><mo stretchy="false" id="mwAu0">(</mo><mi id="mwAu4">a</mi><mo id="mwAu8">,</mo><mi id="mwAvA">s</mi><mo stretchy="false" id="mwAvE">)</mo></mtd></mtr><mtr id="mwAvI"><mtd class="mwe-math-columnalign-l" id="mwAvM"><mrow data-mjx-texclass="ORD" id="mwAvQ"><mrow data-mjx-texclass="ORD" id="mwAvU"><mi mathvariant="normal" id="mwAvY">b</mi><mi mathvariant="normal" id="mwAvc">i</mi><mi mathvariant="normal" id="mwAvg">n</mi><mi mathvariant="normal" id="mwAvk">d</mi></mrow></mrow><mo stretchy="false" id="mwAvo">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwAvs"><mo stretchy="false" id="mwAvw">(</mo><mi id="mwAv0">S</mi><mo stretchy="false" id="mwAv4">→</mo><mrow data-mjx-texclass="ORD" id="mwAv8"><mi mathvariant="normal" id="mwAwA">M</mi></mrow><mo stretchy="false" id="mwAwE">(</mo><mi id="mwAwI">A</mi><mo stretchy="false" id="mwAwM">×</mo><mi id="mwAwQ">S</mi><mo stretchy="false" id="mwAwU">)</mo><mo stretchy="false" id="mwAwY">)</mo><mo stretchy="false" id="mwAwc">→</mo><mo stretchy="false" id="mwAwg">(</mo><mi id="mwAwk">A</mi><mo stretchy="false" id="mwAwo">→</mo><mi id="mwAws">S</mi><mo stretchy="false" id="mwAww">→</mo><mrow data-mjx-texclass="ORD" id="mwAw0"><mi mathvariant="normal" id="mwAw4">M</mi></mrow><mo stretchy="false" id="mwAw8">(</mo><mi id="mwAxA">B</mi><mo stretchy="false" id="mwAxE">×</mo><mi id="mwAxI">S</mi><mo stretchy="false" id="mwAxM">)</mo><mo stretchy="false" id="mwAxQ">)</mo><mo stretchy="false" id="mwAxU">→</mo><mi id="mwAxY">S</mi><mo stretchy="false" id="mwAxc">→</mo><mrow data-mjx-texclass="ORD" id="mwAxg"><mi mathvariant="normal" id="mwAxk">M</mi></mrow><mo stretchy="false" id="mwAxo">(</mo><mi id="mwAxs">B</mi><mo stretchy="false" id="mwAxw">×</mo><mi id="mwAx0">S</mi><mo stretchy="false" id="mwAx4">)</mo></mtd></mtr><mtr id="mwAx8"><mtd class="mwe-math-columnalign-l" id="mwAyA"></mtd><mtd class="mwe-math-columnalign-l" id="mwAyE"><mi id="mwAyI">m</mi><mo stretchy="false" id="mwAyM">↦</mo><mi id="mwAyQ">k</mi><mo stretchy="false" id="mwAyU">↦</mo><mi id="mwAyY">s</mi><mo stretchy="false" id="mwAyc">↦</mo><mrow data-mjx-texclass="ORD" id="mwAyg"><mrow data-mjx-texclass="ORD" id="mwAyk"><mi mathvariant="normal" id="mwAyo">b</mi><mi mathvariant="normal" id="mwAys">i</mi><mi mathvariant="normal" id="mwAyw">n</mi><mi mathvariant="normal" id="mwAy0">d</mi></mrow></mrow><mspace width="0.167em" id="mwAy4"></mspace><mo stretchy="false" id="mwAy8">(</mo><mi id="mwAzA">m</mi><mspace width="0.167em" id="mwAzE"></mspace><mi id="mwAzI">s</mi><mo stretchy="false" id="mwAzM">)</mo><mspace width="0.167em" id="mwAzQ"></mspace><mo stretchy="false" id="mwAzU">(</mo><mo stretchy="false" id="mwAzY">(</mo><mi id="mwAzc">a</mi><mo id="mwAzg">,</mo><msup id="mwAzk"><mi id="mwAzo">s</mi><mo id="mwAzs">′</mo></msup><mo stretchy="false" id="mwAzw">)</mo><mo stretchy="false" id="mwAz0">↦</mo><mi id="mwAz4">k</mi><mspace width="0.167em" id="mwAz8"></mspace><mi id="mwA0A">a</mi><mspace width="0.167em" id="mwA0E"></mspace><msup id="mwA0I"><mi id="mwA0M">s</mi><mo id="mwA0Q">′</mo></msup><mo stretchy="false" id="mwA0U">)</mo></mtd></mtr><mtr id="mwA0Y"><mtd class="mwe-math-columnalign-l" id="mwA0c"><mrow data-mjx-texclass="ORD" id="mwA0g"><mrow data-mjx-texclass="ORD" id="mwA0k"><mi mathvariant="normal" id="mwA0o">l</mi><mi mathvariant="normal" id="mwA0s">i</mi><mi mathvariant="normal" id="mwA0w">f</mi><mi mathvariant="normal" id="mwA00">t</mi></mrow></mrow><mo stretchy="false" id="mwA04">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwA08"><mrow data-mjx-texclass="ORD" id="mwA1A"><mi mathvariant="normal" id="mwA1E">M</mi></mrow><mspace width="0.167em" id="mwA1I"></mspace><mi id="mwA1M">A</mi><mo stretchy="false" id="mwA1Q">→</mo><mi id="mwA1U">S</mi><mo stretchy="false" id="mwA1Y">→</mo><mrow data-mjx-texclass="ORD" id="mwA1c"><mi mathvariant="normal" id="mwA1g">M</mi></mrow><mo stretchy="false" id="mwA1k">(</mo><mi id="mwA1o">A</mi><mo stretchy="false" id="mwA1s">×</mo><mi id="mwA1w">S</mi><mo stretchy="false" id="mwA10">)</mo></mtd></mtr><mtr id="mwA14"><mtd class="mwe-math-columnalign-l" id="mwA18"></mtd><mtd class="mwe-math-columnalign-l" id="mwA2A"><mi id="mwA2E">m</mi><mo stretchy="false" id="mwA2I">↦</mo><mi id="mwA2M">s</mi><mo stretchy="false" id="mwA2Q">↦</mo><mrow data-mjx-texclass="ORD" id="mwA2U"><mrow data-mjx-texclass="ORD" id="mwA2Y"><mi mathvariant="normal" id="mwA2c">b</mi><mi mathvariant="normal" id="mwA2g">i</mi><mi mathvariant="normal" id="mwA2k">n</mi><mi mathvariant="normal" id="mwA2o">d</mi></mrow></mrow><mspace width="0.167em" id="mwA2s"></mspace><mi id="mwA2w">m</mi><mspace width="0.167em" id="mwA20"></mspace><mo stretchy="false" id="mwA24">(</mo><mi id="mwA28">a</mi><mo stretchy="false" id="mwA3A">↦</mo><mrow data-mjx-texclass="ORD" id="mwA3E"><mrow data-mjx-texclass="ORD" id="mwA3I"><mi mathvariant="normal" id="mwA3M">r</mi><mi mathvariant="normal" id="mwA3Q">e</mi><mi mathvariant="normal" id="mwA3U">t</mi><mi mathvariant="normal" id="mwA3Y">u</mi><mi mathvariant="normal" id="mwA3c">r</mi><mi mathvariant="normal" id="mwA3g">n</mi></mrow></mrow><mspace width="0.167em" id="mwA3k"></mspace><mo stretchy="false" id="mwA3o">(</mo><mi id="mwA3s">a</mi><mo id="mwA3w">,</mo><mi id="mwA30">s</mi><mo stretchy="false" id="mwA34">)</mo><mo stretchy="false" id="mwA38">)</mo></mtd></mtr></mtable></mstyle></mrow></math></dd></dl>
+</section><section data-mw-section-id="7" id="mwA4A" aria-labelledby="The_writer_monad_transformer"><div class="mw-heading mw-heading3"><h3 id="The_writer_monad_transformer">The writer monad transformer</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Monad_transformer&amp;action=edit&amp;section=7" title="Edit section: The writer monad transformer"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwA4E">Given any monad <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt29" id="mwA4I" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathrm{M} \\, A"}}'><mrow data-mjx-texclass="ORD" id="mwA4M"><mstyle displaystyle="true" scriptlevel="0" id="mwA4Q"><mrow data-mjx-texclass="ORD" id="mwA4U"><mi mathvariant="normal" id="mwA4Y">M</mi></mrow><mspace width="0.167em" id="mwA4c"></mspace><mi id="mwA4g">A</mi></mstyle></mrow></math>, the writer monad transformer <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt30" id="mwA4k" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathrm{M}(W \\times A)"}}'><mrow data-mjx-texclass="ORD" id="mwA4o"><mstyle displaystyle="true" scriptlevel="0" id="mwA4s"><mrow data-mjx-texclass="ORD" id="mwA4w"><mi mathvariant="normal" id="mwA40">M</mi></mrow><mo stretchy="false" id="mwA44">(</mo><mi id="mwA48">W</mi><mo stretchy="false" id="mwA5A">×</mo><mi id="mwA5E">A</mi><mo stretchy="false" id="mwA5I">)</mo></mstyle></mrow></math> (where <link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1384732841" about="#mwt25" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwA5M" data-mw='{"name":"templatestyles","attrs":{"src":"Math/styles.css"},"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"W"}},"i":0}}]}'/><span class="texhtml mvar" about="#mwt25" id="mwA5Q">W</span> is endowed with a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Monoid" title="Monoid" id="mwA5U">monoid</a> operation <link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1384732841" about="#mwt27" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwA5Y" data-mw='{"name":"templatestyles","attrs":{"src":"Math/styles.css"},"parts":[{"template":{"target":{"wt":"math","href":"./Template:Math"},"params":{"1":{"wt":"&amp;lowast;"}},"i":0}}]}'/><span class="texhtml " about="#mwt27" id="mwA5c"><span typeof="mw:Entity">∗</span></span> with identity element <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt31" id="mwA5g" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\varepsilon"}}'><mrow data-mjx-texclass="ORD" id="mwA5k"><mstyle displaystyle="true" scriptlevel="0" id="mwA5o"><mi id="mwA5s">ε</mi></mstyle></mrow></math>) is defined by:</p>
+<dl id="mwA5w"><dd id="mwA50"><math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt32" id="mwA54" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\begin{array}{ll}\n\\mathrm{return}: &amp; A \\rarr \\mathrm{M} (W \\times A)\\\\\n&amp; a \\mapsto \\mathrm{return} \\, (\\varepsilon, a) \\\\\n\\mathrm{bind}: &amp; \\mathrm{M}(W \\times A) \\rarr (A \\rarr \\mathrm{M}(W \\times B)) \\rarr \\mathrm{M}(W \\times B)\\\\\n&amp; m \\mapsto f \\mapsto \\mathrm{bind} \\, m \\,((w, a) \\mapsto \\mathrm{bind} \\, (f \\, a) \\, ((w&apos;, b) \\mapsto \\mathrm{return} \\, (w * w&apos;, b))) \\\\\n\\mathrm{lift}: &amp; \\mathrm{M} \\, A \\rarr \\mathrm{M}(W \\times A)\\\\\n&amp; m \\mapsto \\mathrm{bind} \\, m \\, (a \\mapsto \\mathrm{return} \\, (\\varepsilon, a)) \\\\\n\\end{array}"}}'><mrow data-mjx-texclass="ORD" id="mwA58"><mstyle displaystyle="true" scriptlevel="0" id="mwA6A"><mtable displaystyle="true" id="mwA6E"><mtr id="mwA6I"><mtd class="mwe-math-columnalign-l" id="mwA6M"><mrow data-mjx-texclass="ORD" id="mwA6Q"><mrow data-mjx-texclass="ORD" id="mwA6U"><mi mathvariant="normal" id="mwA6Y">r</mi><mi mathvariant="normal" id="mwA6c">e</mi><mi mathvariant="normal" id="mwA6g">t</mi><mi mathvariant="normal" id="mwA6k">u</mi><mi mathvariant="normal" id="mwA6o">r</mi><mi mathvariant="normal" id="mwA6s">n</mi></mrow></mrow><mo stretchy="false" id="mwA6w">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwA60"><mi id="mwA64">A</mi><mo stretchy="false" id="mwA68">→</mo><mrow data-mjx-texclass="ORD" id="mwA7A"><mi mathvariant="normal" id="mwA7E">M</mi></mrow><mo stretchy="false" id="mwA7I">(</mo><mi id="mwA7M">W</mi><mo stretchy="false" id="mwA7Q">×</mo><mi id="mwA7U">A</mi><mo stretchy="false" id="mwA7Y">)</mo></mtd></mtr><mtr id="mwA7c"><mtd class="mwe-math-columnalign-l" id="mwA7g"></mtd><mtd class="mwe-math-columnalign-l" id="mwA7k"><mi id="mwA7o">a</mi><mo stretchy="false" id="mwA7s">↦</mo><mrow data-mjx-texclass="ORD" id="mwA7w"><mrow data-mjx-texclass="ORD" id="mwA70"><mi mathvariant="normal" id="mwA74">r</mi><mi mathvariant="normal" id="mwA78">e</mi><mi mathvariant="normal" id="mwA8A">t</mi><mi mathvariant="normal" id="mwA8E">u</mi><mi mathvariant="normal" id="mwA8I">r</mi><mi mathvariant="normal" id="mwA8M">n</mi></mrow></mrow><mspace width="0.167em" id="mwA8Q"></mspace><mo stretchy="false" id="mwA8U">(</mo><mi id="mwA8Y">ε</mi><mo id="mwA8c">,</mo><mi id="mwA8g">a</mi><mo stretchy="false" id="mwA8k">)</mo></mtd></mtr><mtr id="mwA8o"><mtd class="mwe-math-columnalign-l" id="mwA8s"><mrow data-mjx-texclass="ORD" id="mwA8w"><mrow data-mjx-texclass="ORD" id="mwA80"><mi mathvariant="normal" id="mwA84">b</mi><mi mathvariant="normal" id="mwA88">i</mi><mi mathvariant="normal" id="mwA9A">n</mi><mi mathvariant="normal" id="mwA9E">d</mi></mrow></mrow><mo stretchy="false" id="mwA9I">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwA9M"><mrow data-mjx-texclass="ORD" id="mwA9Q"><mi mathvariant="normal" id="mwA9U">M</mi></mrow><mo stretchy="false" id="mwA9Y">(</mo><mi id="mwA9c">W</mi><mo stretchy="false" id="mwA9g">×</mo><mi id="mwA9k">A</mi><mo stretchy="false" id="mwA9o">)</mo><mo stretchy="false" id="mwA9s">→</mo><mo stretchy="false" id="mwA9w">(</mo><mi id="mwA90">A</mi><mo stretchy="false" id="mwA94">→</mo><mrow data-mjx-texclass="ORD" id="mwA98"><mi mathvariant="normal" id="mwA-A">M</mi></mrow><mo stretchy="false" id="mwA-E">(</mo><mi id="mwA-I">W</mi><mo stretchy="false" id="mwA-M">×</mo><mi id="mwA-Q">B</mi><mo stretchy="false" id="mwA-U">)</mo><mo stretchy="false" id="mwA-Y">)</mo><mo stretchy="false" id="mwA-c">→</mo><mrow data-mjx-texclass="ORD" id="mwA-g"><mi mathvariant="normal" id="mwA-k">M</mi></mrow><mo stretchy="false" id="mwA-o">(</mo><mi id="mwA-s">W</mi><mo stretchy="false" id="mwA-w">×</mo><mi id="mwA-0">B</mi><mo stretchy="false" id="mwA-4">)</mo></mtd></mtr><mtr id="mwA-8"><mtd class="mwe-math-columnalign-l" id="mwA_A"></mtd><mtd class="mwe-math-columnalign-l" id="mwA_E"><mi id="mwA_I">m</mi><mo stretchy="false" id="mwA_M">↦</mo><mi id="mwA_Q">f</mi><mo stretchy="false" id="mwA_U">↦</mo><mrow data-mjx-texclass="ORD" id="mwA_Y"><mrow data-mjx-texclass="ORD" id="mwA_c"><mi mathvariant="normal" id="mwA_g">b</mi><mi mathvariant="normal" id="mwA_k">i</mi><mi mathvariant="normal" id="mwA_o">n</mi><mi mathvariant="normal" id="mwA_s">d</mi></mrow></mrow><mspace width="0.167em" id="mwA_w"></mspace><mi id="mwA_0">m</mi><mspace width="0.167em" id="mwA_4"></mspace><mo stretchy="false" id="mwA_8">(</mo><mo stretchy="false" id="mwBAA">(</mo><mi id="mwBAE">w</mi><mo id="mwBAI">,</mo><mi id="mwBAM">a</mi><mo stretchy="false" id="mwBAQ">)</mo><mo stretchy="false" id="mwBAU">↦</mo><mrow data-mjx-texclass="ORD" id="mwBAY"><mrow data-mjx-texclass="ORD" id="mwBAc"><mi mathvariant="normal" id="mwBAg">b</mi><mi mathvariant="normal" id="mwBAk">i</mi><mi mathvariant="normal" id="mwBAo">n</mi><mi mathvariant="normal" id="mwBAs">d</mi></mrow></mrow><mspace width="0.167em" id="mwBAw"></mspace><mo stretchy="false" id="mwBA0">(</mo><mi id="mwBA4">f</mi><mspace width="0.167em" id="mwBA8"></mspace><mi id="mwBBA">a</mi><mo stretchy="false" id="mwBBE">)</mo><mspace width="0.167em" id="mwBBI"></mspace><mo stretchy="false" id="mwBBM">(</mo><mo stretchy="false" id="mwBBQ">(</mo><msup id="mwBBU"><mi id="mwBBY">w</mi><mo id="mwBBc">′</mo></msup><mo id="mwBBg">,</mo><mi id="mwBBk">b</mi><mo stretchy="false" id="mwBBo">)</mo><mo stretchy="false" id="mwBBs">↦</mo><mrow data-mjx-texclass="ORD" id="mwBBw"><mrow data-mjx-texclass="ORD" id="mwBB0"><mi mathvariant="normal" id="mwBB4">r</mi><mi mathvariant="normal" id="mwBB8">e</mi><mi mathvariant="normal" id="mwBCA">t</mi><mi mathvariant="normal" id="mwBCE">u</mi><mi mathvariant="normal" id="mwBCI">r</mi><mi mathvariant="normal" id="mwBCM">n</mi></mrow></mrow><mspace width="0.167em" id="mwBCQ"></mspace><mo stretchy="false" id="mwBCU">(</mo><mi id="mwBCY">w</mi><mo stretchy="false" id="mwBCc">∗</mo><msup id="mwBCg"><mi id="mwBCk">w</mi><mo id="mwBCo">′</mo></msup><mo id="mwBCs">,</mo><mi id="mwBCw">b</mi><mo stretchy="false" id="mwBC0">)</mo><mo stretchy="false" id="mwBC4">)</mo><mo stretchy="false" id="mwBC8">)</mo></mtd></mtr><mtr id="mwBDA"><mtd class="mwe-math-columnalign-l" id="mwBDE"><mrow data-mjx-texclass="ORD" id="mwBDI"><mrow data-mjx-texclass="ORD" id="mwBDM"><mi mathvariant="normal" id="mwBDQ">l</mi><mi mathvariant="normal" id="mwBDU">i</mi><mi mathvariant="normal" id="mwBDY">f</mi><mi mathvariant="normal" id="mwBDc">t</mi></mrow></mrow><mo stretchy="false" id="mwBDg">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwBDk"><mrow data-mjx-texclass="ORD" id="mwBDo"><mi mathvariant="normal" id="mwBDs">M</mi></mrow><mspace width="0.167em" id="mwBDw"></mspace><mi id="mwBD0">A</mi><mo stretchy="false" id="mwBD4">→</mo><mrow data-mjx-texclass="ORD" id="mwBD8"><mi mathvariant="normal" id="mwBEA">M</mi></mrow><mo stretchy="false" id="mwBEE">(</mo><mi id="mwBEI">W</mi><mo stretchy="false" id="mwBEM">×</mo><mi id="mwBEQ">A</mi><mo stretchy="false" id="mwBEU">)</mo></mtd></mtr><mtr id="mwBEY"><mtd class="mwe-math-columnalign-l" id="mwBEc"></mtd><mtd class="mwe-math-columnalign-l" id="mwBEg"><mi id="mwBEk">m</mi><mo stretchy="false" id="mwBEo">↦</mo><mrow data-mjx-texclass="ORD" id="mwBEs"><mrow data-mjx-texclass="ORD" id="mwBEw"><mi mathvariant="normal" id="mwBE0">b</mi><mi mathvariant="normal" id="mwBE4">i</mi><mi mathvariant="normal" id="mwBE8">n</mi><mi mathvariant="normal" id="mwBFA">d</mi></mrow></mrow><mspace width="0.167em" id="mwBFE"></mspace><mi id="mwBFI">m</mi><mspace width="0.167em" id="mwBFM"></mspace><mo stretchy="false" id="mwBFQ">(</mo><mi id="mwBFU">a</mi><mo stretchy="false" id="mwBFY">↦</mo><mrow data-mjx-texclass="ORD" id="mwBFc"><mrow data-mjx-texclass="ORD" id="mwBFg"><mi mathvariant="normal" id="mwBFk">r</mi><mi mathvariant="normal" id="mwBFo">e</mi><mi mathvariant="normal" id="mwBFs">t</mi><mi mathvariant="normal" id="mwBFw">u</mi><mi mathvariant="normal" id="mwBF0">r</mi><mi mathvariant="normal" id="mwBF4">n</mi></mrow></mrow><mspace width="0.167em" id="mwBF8"></mspace><mo stretchy="false" id="mwBGA">(</mo><mi id="mwBGE">ε</mi><mo id="mwBGI">,</mo><mi id="mwBGM">a</mi><mo stretchy="false" id="mwBGQ">)</mo><mo stretchy="false" id="mwBGU">)</mo></mtd></mtr></mtable></mstyle></mrow></math></dd></dl>
+
+</section><section data-mw-section-id="8" id="mwBGY" aria-labelledby="The_continuation_monad_transformer"><div class="mw-heading mw-heading3"><h3 id="The_continuation_monad_transformer">The continuation monad transformer</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Monad_transformer&amp;action=edit&amp;section=8" title="Edit section: The continuation monad transformer"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p id="mwBGc">Given any monad <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt37" id="mwBGg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\mathrm{M} \\, A"}}'><mrow data-mjx-texclass="ORD" id="mwBGk"><mstyle displaystyle="true" scriptlevel="0" id="mwBGo"><mrow data-mjx-texclass="ORD" id="mwBGs"><mi mathvariant="normal" id="mwBGw">M</mi></mrow><mspace width="0.167em" id="mwBG0"></mspace><mi id="mwBG4">A</mi></mstyle></mrow></math>, the continuation monad transformer maps an arbitrary type <link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1384732841" about="#mwt33" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwBG8" data-mw='{"name":"templatestyles","attrs":{"src":"Math/styles.css"},"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"R"}},"i":0}}]}'/><span class="texhtml mvar" about="#mwt33" id="mwBHA">R</span> into functions of type <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt38" id="mwBHE" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"(A \\rarr \\mathrm{M} \\, R) \\rarr \\mathrm{M} \\, R"}}'><mrow data-mjx-texclass="ORD" id="mwBHI"><mstyle displaystyle="true" scriptlevel="0" id="mwBHM"><mo stretchy="false" id="mwBHQ">(</mo><mi id="mwBHU">A</mi><mo stretchy="false" id="mwBHY">→</mo><mrow data-mjx-texclass="ORD" id="mwBHc"><mi mathvariant="normal" id="mwBHg">M</mi></mrow><mspace width="0.167em" id="mwBHk"></mspace><mi id="mwBHo">R</mi><mo stretchy="false" id="mwBHs">)</mo><mo stretchy="false" id="mwBHw">→</mo><mrow data-mjx-texclass="ORD" id="mwBH0"><mi mathvariant="normal" id="mwBH4">M</mi></mrow><mspace width="0.167em" id="mwBH8"></mspace><mi id="mwBIA">R</mi></mstyle></mrow></math>, where <link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1384732841" about="#mwt35" typeof="mw:Extension/templatestyles mw:Transclusion" id="mwBIE" data-mw='{"name":"templatestyles","attrs":{"src":"Math/styles.css"},"parts":[{"template":{"target":{"wt":"mvar","href":"./Template:Mvar"},"params":{"1":{"wt":"R"}},"i":0}}]}'/><span class="texhtml mvar" about="#mwt35" id="mwBII">R</span> is the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Result_type" title="Result type" id="mwBIM">result type</a> of the continuation.  It is defined by:</p>
+<dl id="mwBIQ"><dd id="mwBIU"><math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt39" id="mwBIY" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"\\begin{array}{ll}\n\\mathrm{return} \\colon &amp; A \\rarr \\left( A \\rarr \\mathrm{M} \\, R \\right) \\rarr \\mathrm{M} \\, R\\\\\n&amp; a \\mapsto k \\mapsto k \\, a \\\\\n\\mathrm{bind} \\colon &amp; \\left( \\left( A \\rarr \\mathrm{M} \\, R \\right) \\rarr \\mathrm{M} \\, R \\right) \\rarr \\left( A \\rarr \\left( B \\rarr \\mathrm{M} \\, R \\right) \\rarr \\mathrm{M} \\, R \\right) \\rarr \\left( B \\rarr \\mathrm{M} \\, R \\right) \\rarr \\mathrm{M} \\, R\\\\\n&amp; c \\mapsto f \\mapsto k \\mapsto c \\, \\left( a \\mapsto f \\, a \\, k \\right) \\\\\n\\mathrm{lift} \\colon &amp; \\mathrm{M} \\, A \\rarr (A \\rarr \\mathrm{M} \\, R) \\rarr \\mathrm{M} \\, R\\\\\n&amp; \\mathrm{bind} \n\\end{array}"}}'><mrow data-mjx-texclass="ORD" id="mwBIc"><mstyle displaystyle="true" scriptlevel="0" id="mwBIg"><mtable displaystyle="true" id="mwBIk"><mtr id="mwBIo"><mtd class="mwe-math-columnalign-l" id="mwBIs"><mrow data-mjx-texclass="ORD" id="mwBIw"><mrow data-mjx-texclass="ORD" id="mwBI0"><mi mathvariant="normal" id="mwBI4">r</mi><mi mathvariant="normal" id="mwBI8">e</mi><mi mathvariant="normal" id="mwBJA">t</mi><mi mathvariant="normal" id="mwBJE">u</mi><mi mathvariant="normal" id="mwBJI">r</mi><mi mathvariant="normal" id="mwBJM">n</mi></mrow></mrow><mo stretchy="false" data-mjx-texclass="PUNCT" id="mwBJQ">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwBJU"><mi id="mwBJY">A</mi><mo stretchy="false" id="mwBJc">→</mo><mrow data-mjx-texclass="INNER" id="mwBJg"><mo data-mjx-texclass="OPEN" id="mwBJk">(</mo><mi id="mwBJo">A</mi><mo stretchy="false" id="mwBJs">→</mo><mrow data-mjx-texclass="ORD" id="mwBJw"><mi mathvariant="normal" id="mwBJ0">M</mi></mrow><mspace width="0.167em" id="mwBJ4"></mspace><mi id="mwBJ8">R</mi><mo data-mjx-texclass="CLOSE" id="mwBKA">)</mo></mrow><mo stretchy="false" id="mwBKE">→</mo><mrow data-mjx-texclass="ORD" id="mwBKI"><mi mathvariant="normal" id="mwBKM">M</mi></mrow><mspace width="0.167em" id="mwBKQ"></mspace><mi id="mwBKU">R</mi></mtd></mtr><mtr id="mwBKY"><mtd class="mwe-math-columnalign-l" id="mwBKc"></mtd><mtd class="mwe-math-columnalign-l" id="mwBKg"><mi id="mwBKk">a</mi><mo stretchy="false" id="mwBKo">↦</mo><mi id="mwBKs">k</mi><mo stretchy="false" id="mwBKw">↦</mo><mi id="mwBK0">k</mi><mspace width="0.167em" id="mwBK4"></mspace><mi id="mwBK8">a</mi></mtd></mtr><mtr id="mwBLA"><mtd class="mwe-math-columnalign-l" id="mwBLE"><mrow data-mjx-texclass="ORD" id="mwBLI"><mrow data-mjx-texclass="ORD" id="mwBLM"><mi mathvariant="normal" id="mwBLQ">b</mi><mi mathvariant="normal" id="mwBLU">i</mi><mi mathvariant="normal" id="mwBLY">n</mi><mi mathvariant="normal" id="mwBLc">d</mi></mrow></mrow><mo stretchy="false" data-mjx-texclass="PUNCT" id="mwBLg">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwBLk"><mrow data-mjx-texclass="INNER" id="mwBLo"><mo data-mjx-texclass="OPEN" id="mwBLs">(</mo><mrow data-mjx-texclass="INNER" id="mwBLw"><mo data-mjx-texclass="OPEN" id="mwBL0">(</mo><mi id="mwBL4">A</mi><mo stretchy="false" id="mwBL8">→</mo><mrow data-mjx-texclass="ORD" id="mwBMA"><mi mathvariant="normal" id="mwBME">M</mi></mrow><mspace width="0.167em" id="mwBMI"></mspace><mi id="mwBMM">R</mi><mo data-mjx-texclass="CLOSE" id="mwBMQ">)</mo></mrow><mo stretchy="false" id="mwBMU">→</mo><mrow data-mjx-texclass="ORD" id="mwBMY"><mi mathvariant="normal" id="mwBMc">M</mi></mrow><mspace width="0.167em" id="mwBMg"></mspace><mi id="mwBMk">R</mi><mo data-mjx-texclass="CLOSE" id="mwBMo">)</mo></mrow><mo stretchy="false" id="mwBMs">→</mo><mrow data-mjx-texclass="INNER" id="mwBMw"><mo data-mjx-texclass="OPEN" id="mwBM0">(</mo><mi id="mwBM4">A</mi><mo stretchy="false" id="mwBM8">→</mo><mrow data-mjx-texclass="INNER" id="mwBNA"><mo data-mjx-texclass="OPEN" id="mwBNE">(</mo><mi id="mwBNI">B</mi><mo stretchy="false" id="mwBNM">→</mo><mrow data-mjx-texclass="ORD" id="mwBNQ"><mi mathvariant="normal" id="mwBNU">M</mi></mrow><mspace width="0.167em" id="mwBNY"></mspace><mi id="mwBNc">R</mi><mo data-mjx-texclass="CLOSE" id="mwBNg">)</mo></mrow><mo stretchy="false" id="mwBNk">→</mo><mrow data-mjx-texclass="ORD" id="mwBNo"><mi mathvariant="normal" id="mwBNs">M</mi></mrow><mspace width="0.167em" id="mwBNw"></mspace><mi id="mwBN0">R</mi><mo data-mjx-texclass="CLOSE" id="mwBN4">)</mo></mrow><mo stretchy="false" id="mwBN8">→</mo><mrow data-mjx-texclass="INNER" id="mwBOA"><mo data-mjx-texclass="OPEN" id="mwBOE">(</mo><mi id="mwBOI">B</mi><mo stretchy="false" id="mwBOM">→</mo><mrow data-mjx-texclass="ORD" id="mwBOQ"><mi mathvariant="normal" id="mwBOU">M</mi></mrow><mspace width="0.167em" id="mwBOY"></mspace><mi id="mwBOc">R</mi><mo data-mjx-texclass="CLOSE" id="mwBOg">)</mo></mrow><mo stretchy="false" id="mwBOk">→</mo><mrow data-mjx-texclass="ORD" id="mwBOo"><mi mathvariant="normal" id="mwBOs">M</mi></mrow><mspace width="0.167em" id="mwBOw"></mspace><mi id="mwBO0">R</mi></mtd></mtr><mtr id="mwBO4"><mtd class="mwe-math-columnalign-l" id="mwBO8"></mtd><mtd class="mwe-math-columnalign-l" id="mwBPA"><mi id="mwBPE">c</mi><mo stretchy="false" id="mwBPI">↦</mo><mi id="mwBPM">f</mi><mo stretchy="false" id="mwBPQ">↦</mo><mi id="mwBPU">k</mi><mo stretchy="false" id="mwBPY">↦</mo><mi id="mwBPc">c</mi><mspace width="0.167em" id="mwBPg"></mspace><mrow data-mjx-texclass="INNER" id="mwBPk"><mo data-mjx-texclass="OPEN" id="mwBPo">(</mo><mi id="mwBPs">a</mi><mo stretchy="false" id="mwBPw">↦</mo><mi id="mwBP0">f</mi><mspace width="0.167em" id="mwBP4"></mspace><mi id="mwBP8">a</mi><mspace width="0.167em" id="mwBQA"></mspace><mi id="mwBQE">k</mi><mo data-mjx-texclass="CLOSE" id="mwBQI">)</mo></mrow></mtd></mtr><mtr id="mwBQM"><mtd class="mwe-math-columnalign-l" id="mwBQQ"><mrow data-mjx-texclass="ORD" id="mwBQU"><mrow data-mjx-texclass="ORD" id="mwBQY"><mi mathvariant="normal" id="mwBQc">l</mi><mi mathvariant="normal" id="mwBQg">i</mi><mi mathvariant="normal" id="mwBQk">f</mi><mi mathvariant="normal" id="mwBQo">t</mi></mrow></mrow><mo stretchy="false" data-mjx-texclass="PUNCT" id="mwBQs">:</mo></mtd><mtd class="mwe-math-columnalign-l" id="mwBQw"><mrow data-mjx-texclass="ORD" id="mwBQ0"><mi mathvariant="normal" id="mwBQ4">M</mi></mrow><mspace width="0.167em" id="mwBQ8"></mspace><mi id="mwBRA">A</mi><mo stretchy="false" id="mwBRE">→</mo><mo stretchy="false" id="mwBRI">(</mo><mi id="mwBRM">A</mi><mo stretchy="false" id="mwBRQ">→</mo><mrow data-mjx-texclass="ORD" id="mwBRU"><mi mathvariant="normal" id="mwBRY">M</mi></mrow><mspace width="0.167em" id="mwBRc"></mspace><mi id="mwBRg">R</mi><mo stretchy="false" id="mwBRk">)</mo><mo stretchy="false" id="mwBRo">→</mo><mrow data-mjx-texclass="ORD" id="mwBRs"><mi mathvariant="normal" id="mwBRw">M</mi></mrow><mspace width="0.167em" id="mwBR0"></mspace><mi id="mwBR4">R</mi></mtd></mtr><mtr id="mwBR8"><mtd class="mwe-math-columnalign-l" id="mwBSA"></mtd><mtd class="mwe-math-columnalign-l" id="mwBSE"><mrow data-mjx-texclass="ORD" id="mwBSI"><mrow data-mjx-texclass="ORD" id="mwBSM"><mi mathvariant="normal" id="mwBSQ">b</mi><mi mathvariant="normal" id="mwBSU">i</mi><mi mathvariant="normal" id="mwBSY">n</mi><mi mathvariant="normal" id="mwBSc">d</mi></mrow></mrow></mtd></mtr></mtable></mstyle></mrow></math></dd></dl>
+<p id="mwBSg">Note that monad transformations are usually not <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Commutative" title="Commutative" class="mw-redirect" id="mwBSk">commutative</a>: for instance, applying the state transformer to the option monad yields a type <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt40" id="mwBSo" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"S \\rarr \\left(A \\times S \\right)^{?}"}}'><mrow data-mjx-texclass="ORD" id="mwBSs"><mstyle displaystyle="true" scriptlevel="0" id="mwBSw"><mi id="mwBS0">S</mi><mo stretchy="false" id="mwBS4">→</mo><msup id="mwBS8"><mrow data-mjx-texclass="INNER" id="mwBTA"><mo data-mjx-texclass="OPEN" id="mwBTE">(</mo><mi id="mwBTI">A</mi><mo stretchy="false" id="mwBTM">×</mo><mi id="mwBTQ">S</mi><mo data-mjx-texclass="CLOSE" id="mwBTU">)</mo></mrow><mrow data-mjx-texclass="ORD" id="mwBTY"><mo stretchy="false" lspace="0" rspace="0" id="mwBTc">?</mo></mrow></msup></mstyle></mrow></math> (a computation which may fail and yield no final state), whereas the converse transformation has type <math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML" typeof="mw:Extension/math" about="#mwt41" id="mwBTg" data-mw='{"name":"math","attrs":{},"body":{"extsrc":"S \\rarr \\left(A^{?} \\times S \\right)"}}'><mrow data-mjx-texclass="ORD" id="mwBTk"><mstyle displaystyle="true" scriptlevel="0" id="mwBTo"><mi id="mwBTs">S</mi><mo stretchy="false" id="mwBTw">→</mo><mrow data-mjx-texclass="INNER" id="mwBT0"><mo data-mjx-texclass="OPEN" id="mwBT4">(</mo><msup id="mwBT8"><mi id="mwBUA">A</mi><mrow data-mjx-texclass="ORD" id="mwBUE"><mo stretchy="false" lspace="0" rspace="0" id="mwBUI">?</mo></mrow></msup><mo stretchy="false" id="mwBUM">×</mo><mi id="mwBUQ">S</mi><mo data-mjx-texclass="CLOSE" id="mwBUU">)</mo></mrow></mstyle></mrow></math> (a computation which yields a final state and an optional return value).</p>
+
+</section></section><section data-mw-section-id="9" id="mwBUY" aria-labelledby="See_also"><div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Monad_transformer&amp;action=edit&amp;section=9" title="Edit section: See also"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<ul id="mwBUc"><li id="mwBUg"><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Monads_in_functional_programming" title="Monads in functional programming" class="mw-redirect" id="mwBUk">Monads in functional programming</a></li></ul>
+
+</section><section data-mw-section-id="10" id="mwBUo" aria-labelledby="References"><div class="mw-heading mw-heading2"><h2 id="References">References</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Monad_transformer&amp;action=edit&amp;section=10" title="Edit section: References"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<span class="mw-empty-elt" about="#mwt42" typeof="mw:Transclusion" id="mwBUs" data-mw='{"parts":[{"template":{"target":{"wt":"Reflist","href":"./Template:Reflist"},"params":{},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1327269900" typeof="mw:Extension/templatestyles" about="#mwt43" data-mw='{"name":"templatestyles","attrs":{"src":"Reflist/styles.css"}}'>.mw-parser-output .reflist-columns-2{column-width:30em}.mw-parser-output .reflist-columns-3{column-width:25em}body.skin-vector-2022 .mw-parser-output .reflist-columns-2{column-width:27em}body.skin-vector-2022 .mw-parser-output .reflist-columns-3{column-width:22.5em}.mw-parser-output .references[data-mw-group=upper-alpha]{list-style-type:upper-alpha}.mw-parser-output .references[data-mw-group=upper-roman]{list-style-type:upper-roman}.mw-parser-output .references[data-mw-group=lower-alpha]{list-style-type:lower-alpha}.mw-parser-output .references[data-mw-group=lower-greek]{list-style-type:lower-greek}.mw-parser-output .references[data-mw-group=lower-roman]{list-style-type:lower-roman}.mw-parser-output div.reflist-liststyle-upper-alpha .references{list-style-type:upper-alpha}.mw-parser-output div.reflist-liststyle-upper-roman .references{list-style-type:upper-roman}.mw-parser-output div.reflist-liststyle-lower-alpha .references{list-style-type:lower-alpha}.mw-parser-output div.reflist-liststyle-lower-greek .references{list-style-type:lower-greek}.mw-parser-output div.reflist-liststyle-lower-roman .references{list-style-type:lower-roman}</style></span><div about="#mwt42" id="mwBUw">
+<div class="mw-references-wrap" typeof="mw:Extension/references" about="#mwt44" id="mwBU0" data-mw='{"name":"references","attrs":{"group":"","responsive":"1"},"body":{"extsrc":""}}'><ol class="mw-references references" id="mwBU4"><li about="#cite_note-modular-interpreters-1" id="cite_note-modular-interpreters-1" data-mw-footnote-number="1"><span class="mw-cite-backlink" id="mwBU8"><a href="#cite_ref-modular-interpreters_1-0" class="mw-selflink-fragment" rel="mw:referencedBy" id="mwBVA"><span class="mw-linkback-text" id="mwBVE">↑</span></a></span> <span id="mw-reference-text-cite_note-modular-interpreters-1" class="mw-reference-text reference-text">
+<style data-mw-deduplicate="TemplateStyles:r1333433106" typeof="mw:Extension/templatestyles mw:Transclusion" about="#mwt3" id="mwBVI" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Citation/CS1/styles.css"},"body":{"extsrc":""},"parts":[{"template":{"target":{"wt":"cite conference\n ","href":"./Template:Cite_conference"},"params":{"first":{"wt":"Sheng"},"last":{"wt":"Liang"},"author2":{"wt":"Hudak, Paul"},"author3":{"wt":"Jones, Mark"},"title":{"wt":"Monad transformers and modular interpreters"},"book-title":{"wt":"Proceedings of the 22nd ACM SIGPLAN-SIGACT symposium on Principles of programming languages"},"pages":{"wt":"333–343"},"publisher":{"wt":"ACM"},"year":{"wt":"1995"},"location":{"wt":"New York, NY"},"url":{"wt":"http://portal.acm.org/citation.cfm?id=199528"},"format":{"wt":"PDF"},"doi":{"wt":"10.1145/199448.199528"},"doi-access":{"wt":"free"}},"i":0}}]}'>.mw-parser-output cite.citation{font-style:inherit;word-wrap:break-word}.mw-parser-output .citation q{quotes:"\"""\"""'""'"}.mw-parser-output .citation:target{background-color:rgba(0,127,255,0.133)}.mw-parser-output .id-lock-free.id-lock-free a{background:url("//upload.wikimedia.org/wikipedia/commons/6/65/Lock-green.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-limited.id-lock-limited a,.mw-parser-output .id-lock-registration.id-lock-registration a{background:url("//upload.wikimedia.org/wikipedia/commons/d/d6/Lock-gray-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .id-lock-subscription.id-lock-subscription a{background:url("//upload.wikimedia.org/wikipedia/commons/a/aa/Lock-red-alt-2.svg")right 0.1em center/9px no-repeat}.mw-parser-output .cs1-ws-icon a{background:url("//upload.wikimedia.org/wikipedia/commons/4/4c/Wikisource-logo.svg")right 0.1em center/12px no-repeat}body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-free a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-limited a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-registration a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .id-lock-subscription a,body:not(.skin-timeless):not(.skin-minerva) .mw-parser-output .cs1-ws-icon a{background-size:contain;padding:0 1em 0 0}.mw-parser-output .cs1-code{color:inherit;background:inherit;border:none;padding:inherit}.mw-parser-output .cs1-hidden-error{display:none;color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-visible-error{color:var(--color-error,#bf3c2c)}.mw-parser-output .cs1-maint{display:none;color:#085;margin-left:0.3em}.mw-parser-output .cs1-kern-left{padding-left:0.2em}.mw-parser-output .cs1-kern-right{padding-right:0.2em}.mw-parser-output .citation .mw-selflink{font-weight:inherit}@media screen{.mw-parser-output .cs1-format{font-size:95%}html.skin-theme-clientpref-night .mw-parser-output .cs1-maint{color:#18911f}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .cs1-maint{color:#18911f}}</style><cite id="CITEREFLiangHudak,_PaulJones,_Mark1995" class="citation conference cs1" about="#mwt3">Liang, Sheng; Hudak, Paul; Jones, Mark (1995). <a rel="mw:ExtLink nofollow" href="http://portal.acm.org/citation.cfm?id=199528" class="external text" id="mwBVM">"Monad transformers and modular interpreters"</a> <span class="cs1-format" id="mwBVQ">(PDF)</span>. <i id="mwBVU">Proceedings of the 22nd ACM SIGPLAN-SIGACT symposium on Principles of programming languages</i>. New York, NY: ACM. pp.<span typeof="mw:Entity" id="mwBVY"> </span><span class="nowrap" id="mwBVc">333–</span>343. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Doi_(identifier)" title="Doi (identifier)" class="mw-redirect" id="mwBVg">doi</a>:<span class="id-lock-free" title="Freely accessible" id="mwBVk"><a rel="mw:ExtLink nofollow" href="https://doi.org/10.1145%2F199448.199528" class="external text" id="mwBVo">10.1145/199448.199528</a></span>.</cite><span title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=conference&amp;rft.atitle=Monad+transformers+and+modular+interpreters&amp;rft.btitle=Proceedings+of+the+22nd+ACM+SIGPLAN-SIGACT+symposium+on+Principles+of+programming+languages&amp;rft.place=New+York%2C+NY&amp;rft.pages=333-343&amp;rft.pub=ACM&amp;rft.date=1995&amp;rft_id=info%3Adoi%2F10.1145%2F199448.199528&amp;rft.aulast=Liang&amp;rft.aufirst=Sheng&amp;rft.au=Hudak%2C+Paul&amp;rft.au=Jones%2C+Mark&amp;rft_id=http%3A%2F%2Fportal.acm.org%2Fcitation.cfm%3Fid%3D199528&amp;rfr_id=info%3Asid%2Fen.wikipedia.org%3AMonad+transformer" class="Z3988" about="#mwt3" id="mwBVs"></span>
+</span></li>
+</ol></div></div>
+
+</section><section data-mw-section-id="11" id="mwBVw" aria-labelledby="External_links"><div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="/w/index.php?title=Monad_transformer&amp;action=edit&amp;section=11" title="Edit section: External links"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<span class="mw-empty-elt" about="#mwt45" typeof="mw:Transclusion" id="mwBV0" data-mw='{"parts":[{"template":{"target":{"wt":"Wikibooks","href":"./Template:Wikibooks"},"params":{"1":{"wt":"Haskell"},"2":{"wt":"Monad transformers"}},"i":0}}]}'><style data-mw-deduplicate="TemplateStyles:r1378947174" typeof="mw:Extension/templatestyles" about="#mwt46" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Side box/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .side-box{margin:4px 0;box-sizing:border-box;border:1px solid var(--border-color-base,#a2a9b1);font-size:88%;line-height:1.25em;background-color:var(--background-color-interactive-subtle,#f8f9fa);color:inherit;display:flow-root}.mw-parser-output .infobox .side-box{font-size:100%}.mw-parser-output .side-box-abovebelow,.mw-parser-output .side-box-text{padding:0.25em 0.9em}.mw-parser-output .side-box-image{padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .side-box-imageright{padding:2px 0.9em 2px 0;text-align:center}@media(min-width:500px){.mw-parser-output .side-box-flex{display:flex;align-items:center}.mw-parser-output .side-box-text{flex:1;min-width:0}}@media(min-width:640px){.mw-parser-output .side-box{width:238px}.mw-parser-output .side-box-right{clear:right;float:right;margin-left:1em}.mw-parser-output .side-box-left{margin-right:1em}}</style><style data-mw-deduplicate="TemplateStyles:r1384333369" typeof="mw:Extension/templatestyles" about="#mwt47" data-mw='{"name":"templatestyles","attrs":{"src":"Sister project/styles.css"},"body":{"extsrc":""}}'>@media print{body.ns-0 .mw-parser-output .sistersitebox{display:none!important}}</style></span><div class="side-box side-box-right plainlinks sistersitebox" about="#mwt45" id="mwBV4"><style data-mw-deduplicate="TemplateStyles:r1126788409" typeof="mw:Extension/templatestyles" about="#mwt48" data-mw='{"name":"templatestyles","attrs":{"src":"Plainlist/styles.css"},"body":{"extsrc":""}}'>.mw-parser-output .plainlist ol,.mw-parser-output .plainlist ul{line-height:inherit;list-style:none;margin:0;padding:0}.mw-parser-output .plainlist ol li,.mw-parser-output .plainlist ul li{margin-bottom:0}</style>
+<div class="side-box-flex">
+<div class="side-box-image"><span class="noviewer sister-project-logo" typeof="mw:File"><a href="https://en.wikipedia.org/wiki/File:Wikibooks-logo.svg" class="mw-file-description"><img resource="https://en.wikipedia.org/wiki/File:Wikibooks-logo.svg" src="//thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Wikibooks-logo.svg/40px-Wikibooks-logo.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" decoding="async" loading="lazy" srcset="//thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Wikibooks-logo.svg/120px-Wikibooks-logo.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x" alt="Wikibooks logo" data-file-width="300" data-file-height="300" data-file-type="drawing" height="40" width="40" class="mw-file-element"/></a></span></div>
+<div class="side-box-text plainlist">The Wikibook <i><a rel="mw:WikiLink/Interwiki" href="https://en.wikibooks.org/wiki/Haskell" title="wikibooks:Haskell" class="extiw">Haskell</a></i> has a page on the topic of: <i><b><a rel="mw:WikiLink/Interwiki" href="https://en.wikibooks.org/wiki/Haskell/Monad%20transformers" title="wikibooks:Haskell/Monad transformers" class="extiw">Monad transformers</a></b></i></div></div>
+</div>
+<ul id="mwBV8"><li id="mwBWA"><a rel="mw:ExtLink nofollow" href="http://conway.rutgers.edu/~ccshan/wiki/blog/posts/Monad_transformers/" class="external text" id="mwBWE">A blog post briefly reviewing some of the literature on monad transformers and related concepts, with a focus on categorical-theoretic treatment</a></li></ul>
+<span class="mw-empty-elt" about="#mwt49" typeof="mw:Transclusion" id="mwBWI" data-mw='{"parts":[{"template":{"target":{"wt":"Expand section","href":"./Template:Expand_section"},"params":{"date":{"wt":"May 2008"}},"i":0}}]}'><link rel="mw-deduplicated-inline-style" href="mw-data:TemplateStyles:r1384556748" about="#mwt50" typeof="mw:Extension/templatestyles" data-mw='{"name":"templatestyles","attrs":{"src":"Module:Message box/ambox.css"},"body":{"extsrc":""}}'/></span><table class="box-Expand_section plainlinks metadata ambox mbox-small-left ambox-content" role="presentation" about="#mwt49"><tbody><tr><td class="mbox-image"><span typeof="mw:File mw:ExpandedAttrs" about="#mwt51" data-mw='{"attribs":[["alt",{"html":"alt=&lt;span typeof=\"mw:Entity\" id=\"mwBWM\">[&lt;/span>icon&lt;span typeof=\"mw:Entity\" id=\"mwBWQ\">]&lt;/span>","txt":"[icon]"}]]}'><a href="https://en.wikipedia.org/wiki/File:Wiki_letter_w_cropped.svg" class="mw-file-description"><img resource="https://en.wikipedia.org/wiki/File:Wiki_letter_w_cropped.svg" src="//thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Wiki_letter_w_cropped.svg/20px-Wiki_letter_w_cropped.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" decoding="async" loading="lazy" srcset="//thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Wiki_letter_w_cropped.svg/40px-Wiki_letter_w_cropped.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x" alt="[icon]" data-file-width="44" data-file-height="31" data-file-type="drawing" height="14" width="20" class="mw-file-element"/></a></span></td><td class="mbox-text"><div class="mbox-text-span">This section <b>needs expansion</b>. You can help by <a rel="mw:ExtLink" href="https://en.wikipedia.org/w/index.php?title=Monad_transformer&amp;action=edit&amp;section=" class="external text" data-mw-original-href="//en.wikipedia.org/w/index.php?title=Monad_transformer&amp;action=edit&amp;section=">adding missing information</a>.  <span class="date-container"><i>(<span class="date">May 2008</span>)</i></span></div></td></tr></tbody></table><span class="mw-empty-elt" about="#mwt49"><link rel="mw:PageProp/Category" href="./Category:Articles_to_be_expanded_from_May_2008"/><link rel="mw:PageProp/Category" href="./Category:All_articles_to_be_expanded"/></span>
+
+<link rel="mw:PageProp/Category" href="./Category:Functional_programming" id="mwBWU"/></section>
+<!-- 
+NewPP limit report
+Parsed by mw‐web.eqiad.main‐cfb87847b‐fxrvm
+Cached time: 20261212213407
+Cache expiry: 1650362
+Cache expiry source: Module:Citation/CS1 (os.date(%Y))
+Reduced expiry: true
+Complications: [vary‐revision‐sha1, show‐toc, use‐parsoid]
+CPU time usage: 0.229 seconds
+Real time usage: 0.279 seconds
+Preprocessor visited node count: 477/1000000
+Revision size: 7448/2097152 bytes
+Post‐expand include size: 18508/2097152 bytes
+Template argument size: 626/2097152 bytes
+Highest expansion depth: 13/100
+Expensive parser function count: 2/500
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 12853/5000000 bytes
+Lua time usage: 0.025/10.000 seconds
+Lua memory usage: 3976433/52428800 bytes
+Number of Wikibase entities loaded: 0/500
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%  164.945      1 -total
+ 12.83%   21.154      1 Template:Cite_conference
+ 12.04%   19.855      1 Template:One_source
+  9.08%   14.972      2 Template:Ambox
+  3.56%    5.864      1 Template:Wikibooks
+  3.08%    5.074      1 Template:Sister_project
+  2.56%    4.223      1 Template:Side_box
+  2.47%    4.074      1 Template:Find_sources_mainspace
+  2.25%    3.713      1 Template:Math
+  1.66%    2.741      1 Template:Expand_section
+-->
+
+<!-- Render ID c27f7b99-f673-11f1-a760-73be693f499d -->
+
+<!-- Saved in parser cache with key enwiki:parsoid-pcache:14643334:|#|:idhash:useParsoid=1 and timestamp 20261212213407 and revision id 1317810155. Rendering was triggered because: page_view
+ -->
+
+<!-- Parsoid 0.25.0.0-alpha6 -->
+</div><!--
+Post‐processing cache key enwiki:postproc‐parsoid‐pcache:14643334:|#|:idhash:injectTOC=0!postproc=1!skin=vector‐2022!useParsoid=1!visibleLinks=single, generated at 20261212214214
+--><noscript><img src="https://en.wikipedia.org/wiki/Special:CentralAutoLogin/start?useformat=desktop&amp;type=1x1&amp;usesul3=1" alt="" width="1" height="1" style="border: none; position: absolute;"></noscript>
+<div class="printfooter" data-nosnippet="">Retrieved from "<a dir="ltr" href="https://en.wikipedia.org/w/index.php?title=Monad_transformer&amp;oldid=1317810155">https://en.wikipedia.org/w/index.php?title=Monad_transformer&amp;oldid=1317810155</a>"</div></div>
+					<div id="catlinks" class="catlinks" data-mw-interface=""><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Help:Category" title="Help:Category">Category</a>: <ul><li><a href="/wiki/Category:Functional_programming" title="Category:Functional programming">Functional programming</a></li></ul></div><div id="mw-hidden-catlinks" class="mw-hidden-catlinks mw-hidden-cats-hidden">Hidden categories: <ul><li><a href="/wiki/Category:Articles_needing_additional_references_from_November_2023" title="Category:Articles needing additional references from November 2023">Articles needing additional references from November 2023</a></li><li><a href="/wiki/Category:All_articles_needing_additional_references" title="Category:All articles needing additional references">All articles needing additional references</a></li><li><a href="/wiki/Category:Articles_to_be_expanded_from_May_2008" title="Category:Articles to be expanded from May 2008">Articles to be expanded from May 2008</a></li><li><a href="/wiki/Category:All_articles_to_be_expanded" title="Category:All articles to be expanded">All articles to be expanded</a></li></ul></div></div>
+				</div>
+			</main>
+			
+		</div>
+		<div class="mw-footer-container">
+			<footer id="footer" class="mw-footer" >
+				<ul id="footer-info" class="mw-portlet mw-portlet-footer-info">
+	<li id="footer-info-lastmod"> This page was last edited on 20 October 2025, at 04:08<span class="anonymous-show">&#160;(UTC)</span>.</li>
+	<li id="footer-info-renderedwith">Page was rendered with <a href="https://www.mediawiki.org/wiki/Special:MyLanguage/Parsoid" class="extiw" title="mw:Special:MyLanguage/Parsoid">Parsoid</a>.</li>
+	<li id="footer-info-copyright">Text is available under the <a class="external text" href="https://en.wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License">Creative Commons Attribution-ShareAlike 4.0 License</a>;
+additional terms may apply. By using this site, you agree to the <a class="external text" href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Terms_of_Use">Terms of Use</a> and <a class="external text" href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy">Privacy Policy</a>. Wikipedia® is a registered trademark of the <a rel="nofollow" class="external text" href="https://wikimediafoundation.org/">Wikimedia Foundation, Inc.</a>, a non-profit organization.</li>
+</ul>
+
+				<ul id="footer-places" class="mw-portlet mw-portlet-footer-places">
+	<li id="footer-places-privacy"><a href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy">Privacy policy</a></li>
+	<li id="footer-places-about"><a href="/wiki/Wikipedia:About">About Wikipedia</a></li>
+	<li id="footer-places-disclaimers"><a href="/wiki/Wikipedia:General_disclaimer">Disclaimers</a></li>
+	<li id="footer-places-contact"><a href="//en.wikipedia.org/wiki/Wikipedia:Contact_us">Contact Wikipedia</a></li>
+	<li id="footer-places-legal-safety-contacts"><a href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Legal:Wikimedia_Foundation_Legal_and_Safety_Contact_Information">Legal &amp; safety contacts</a></li>
+	<li id="footer-places-wm-codeofconduct"><a href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Universal_Code_of_Conduct">Code of Conduct</a></li>
+	<li id="footer-places-developers"><a href="https://developer.wikimedia.org">Developers</a></li>
+	<li id="footer-places-statslink"><a href="https://stats.wikimedia.org/#/en.wikipedia.org">Statistics</a></li>
+	<li id="footer-places-cookiestatement"><a href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Cookie_statement">Cookie statement</a></li>
+	<li id="footer-places-mobileview"><a href="//en.wikipedia.org/w/index.php?title=Monad_transformer&amp;mobileaction=toggle_view_mobile" class="noprint stopMobileRedirectToggle">Mobile view</a></li>
+</ul>
+
+				<ul id="footer-icons" class="mw-portlet mw-portlet-footer-icons noprint">
+	<li id="footer-copyrightico"><a href="https://www.wikimedia.org/" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><picture><source media="(min-width: 500px)" srcset="/static/images/footer/wikimedia-button.svg" width="84" height="29"><img src="/static/images/footer/wikimedia.svg" width="25" height="25" alt="Wikimedia Foundation" lang="en" loading="lazy"></picture></a></li>
+	<li id="footer-poweredbyico"><a href="https://www.mediawiki.org/" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><picture><source media="(min-width: 500px)" srcset="/w/resources/assets/poweredby_mediawiki.svg" width="88" height="31"><img src="/w/resources/assets/mediawiki_compact.svg" alt="Powered by MediaWiki" lang="en" width="25" height="25" loading="lazy"></picture></a></li>
+</ul>
+
+			</footer>
+		</div>
+	</div> 
+</div> 
+<div class="vector-header-container vector-sticky-header-container no-font-mode-scale">
+	<div id="vector-sticky-header" class="vector-sticky-header">
+		<div class="vector-sticky-header-start">
+			<div class="vector-sticky-header-icon-start vector-button-flush-left" aria-hidden="true">
+				<button class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-sticky-header-search-toggle" tabindex="-1" data-event-name="ui.vector-sticky-search-form.icon"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search cdx-button__icon"></span>
+
+<span>Search</span>
+			</button>
+		</div>
+			
+		<div role="search" class="vector-search-box-vue  vector-search-box-show-thumbnail vector-search-box">
+			<div class="vector-typeahead-search-container">
+				<div class="cdx-typeahead-search cdx-typeahead-search--show-thumbnail">
+					<form action="/w/index.php" id="vector-sticky-search-form" class="cdx-search-input cdx-search-input--has-end-button">
+						<div  class="cdx-search-input__input-wrapper"  data-search-loc="header-moved">
+							<div class="cdx-text-input cdx-text-input--has-start-icon">
+								<input
+									class="cdx-text-input__input mw-searchInput" autocomplete="off"
+									
+									type="search" name="search" placeholder="Search Wikipedia">
+								<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+							</div>
+							<input type="hidden" name="title" value="Special:Search">
+						</div>
+						<button class="cdx-button cdx-search-input__end-button">Search</button>
+					</form>
+				</div>
+			</div>
+		</div>
+		<div class="vector-sticky-header-context-bar">
+				<nav aria-label="Contents" class="vector-toc-landmark">
+						
+					<div id="vector-sticky-header-toc" class="vector-dropdown mw-portlet mw-portlet-sticky-header-toc vector-sticky-header-toc vector-button-flush-left"  >
+						<input type="checkbox" id="vector-sticky-header-toc-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-sticky-header-toc" class="vector-dropdown-checkbox "  aria-label="Toggle the table of contents"   >
+						<label id="vector-sticky-header-toc-label" for="vector-sticky-header-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+						</label>
+						<div class="vector-dropdown-content">
+					
+						<div id="vector-sticky-header-toc-unpinned-container" class="vector-unpinned-container">
+						</div>
+					
+						</div>
+					</div>
+			</nav>
+				<div class="vector-sticky-header-context-bar-primary" aria-hidden="true" ><span lang="en" dir="ltr"><span class="mw-page-title-main">Monad transformer</span></span></div>
+			</div>
+		</div>
+		<div class="vector-sticky-header-end" aria-hidden="true">
+			<div class="vector-sticky-header-icons">
+				<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-talk-sticky-header" tabindex="-1" data-event-name="talk-sticky-header"><span class="vector-icon mw-ui-icon-speechBubbles mw-ui-icon-wikimedia-speechBubbles cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-subject-sticky-header" tabindex="-1" data-event-name="subject-sticky-header"><span class="vector-icon mw-ui-icon-article mw-ui-icon-wikimedia-article cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-history-sticky-header" tabindex="-1" data-event-name="history-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-history mw-ui-icon-wikimedia-wikimedia-history cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only mw-watchlink" id="ca-watchstar-sticky-header" tabindex="-1" data-event-name="watch-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-star mw-ui-icon-wikimedia-wikimedia-star cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-edit-sticky-header" tabindex="-1" data-event-name="wikitext-edit-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-wikiText mw-ui-icon-wikimedia-wikimedia-wikiText cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-ve-edit-sticky-header" tabindex="-1" data-event-name="ve-edit-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-edit mw-ui-icon-wikimedia-wikimedia-edit cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-viewsource-sticky-header" tabindex="-1" data-event-name="ve-edit-protected-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-editLock mw-ui-icon-wikimedia-wikimedia-editLock cdx-button__icon"></span>
+
+<span></span>
+			</a>
+		</div>
+			<div class="vector-sticky-header-buttons">
+				<button class="cdx-button cdx-button--weight-quiet mw-interlanguage-selector" id="p-lang-btn-sticky-header" tabindex="-1" data-event-name="ui.dropdown-p-lang-btn-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-language mw-ui-icon-wikimedia-wikimedia-language cdx-button__icon"></span>
+
+<span>1 language</span>
+			</button>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--action-progressive" id="ca-addsection-sticky-header" tabindex="-1" data-event-name="addsection-sticky-header"><span class="vector-icon mw-ui-icon-speechBubbleAdd-progressive mw-ui-icon-wikimedia-speechBubbleAdd-progressive cdx-button__icon"></span>
+
+<span>Add topic</span>
+			</a>
+		</div>
+			<div class="vector-sticky-header-icon-end">
+				<div class="vector-user-links">
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="mw-portlet mw-portlet-dock-bottom emptyPortlet" id="p-dock-bottom">
+	<ul>
+		
+	</ul>
+</div>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgHostname":"mw-web.codfw.migration-84b9fd98b-pr5kb","wgBackendResponseTime":76,"wgPageParseReport":{"limitreport":{"cputime":"0.229","walltime":"0.279","ppvisitednodes":{"value":477,"limit":1000000},"revisionsize":{"value":7448,"limit":2097152},"postexpandincludesize":{"value":18508,"limit":2097152},"templateargumentsize":{"value":626,"limit":2097152},"expansiondepth":{"value":13,"limit":100},"expensivefunctioncount":{"value":2,"limit":500},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":12853,"limit":5000000},"entityaccesscount":{"value":0,"limit":500},"timingprofile":["100.00%  164.945      1 -total"," 12.83%   21.154      1 Template:Cite_conference"," 12.04%   19.855      1 Template:One_source","  9.08%   14.972      2 Template:Ambox","  3.56%    5.864      1 Template:Wikibooks","  3.08%    5.074      1 Template:Sister_project","  2.56%    4.223      1 Template:Side_box","  2.47%    4.074      1 Template:Find_sources_mainspace","  2.25%    3.713      1 Template:Math","  1.66%    2.741      1 Template:Expand_section"]},"scribunto":{"limitreport-timeusage":{"value":"0.025","limit":"10.000"},"limitreport-memusage":{"value":3976433,"limit":52428800}},"cachereport":{"origin":"mw-web.eqiad.main-cfb87847b-fxrvm","timestamp":"20261212213407","ttl":1650362,"transientcontent":true,"expiry-source":"Module:Citation/CS1 (os.date(%Y))"}}});});</script>
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Article","name":"Monad transformer","url":"https:\/\/en.wikipedia.org\/wiki\/Monad_transformer","sameAs":"http:\/\/www.wikidata.org\/entity\/Q6897853","mainEntity":"http:\/\/www.wikidata.org\/entity\/Q6897853","author":{"@type":"Organization","name":"Contributors to Wikimedia projects"},"publisher":{"@type":"Organization","name":"Wikimedia Foundation, Inc.","logo":{"@type":"ImageObject","url":"https:\/\/www.wikimedia.org\/static\/images\/wmf-hor-googpub.png"}},"datePublished":"2007-12-10T14:27:29Z","dateModified":"2025-10-20T04:08:39Z","headline":"functional programming"}</script>
+</body>
+</html>

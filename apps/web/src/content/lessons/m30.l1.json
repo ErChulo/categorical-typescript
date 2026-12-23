@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 5,
+  "id": "M30.L1",
+  "moduleId": "M30",
+  "title": {
+    "en": "Join partial reports without an error",
+    "es": "Une informes parciales sin errores"
+  },
+  "concepts": [
+    "C-ADJUNCTIONS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M29"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-ADJUNCTIONS",
+        "locator": "18 Adjunctions",
+        "supportedClaim": "An adjunction is weaker than an equivalence of categories."
+      },
+      {
+        "sourceId": "SRC-CTFP-ADJUNCTION-HOM",
+        "locator": "18.2 Adjunctions and Hom-Sets",
+        "supportedClaim": "Two functors are adjoint when there is an isomorphism between their sets of morphisms."
+      }
+    ],
+    "adaptationDescription": "The definition of an adjunction with sets of morphisms comes from chapter 18 of Category Theory for Programmers. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Build the report of a list from the report of one item.",
+      "es": "Construir el informe de una lista a partir del informe de un elemento."
+    },
+    {
+      "en": "Say which reports you can join.",
+      "es": "Decir qué informes puedes unir."
+    },
+    {
+      "en": "Read an adjunction as a two-way translation of functions.",
+      "es": "Leer una adjunción como una traducción de funciones en dos direcciones."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"Each office sends a report of its payments. The report has the number of payments and their sum. The central office joins the reports. The joined report must be equal to the report of all the payments together. The central office also shows the mean payment.\"",
+          "es": "Esta regla de pensiones es ficticia: «Cada oficina envía un informe de sus pagos. El informe tiene el número de pagos y su suma. La oficina central une los informes. El informe unido debe ser igual al informe de todos los pagos juntos. La oficina central muestra también el pago medio»."
+        },
+        {
+          "en": "The central office does not receive the payments, only the reports.",
+          "es": "La oficina central no recibe los pagos, solo los informes."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is that each office sends its mean, and the central office calculates the mean of the means. The code is one line. It is correct only when all the offices have the same number of payments.",
+          "es": "La solución simple es que cada oficina envíe su media, y la oficina central calcule la media de las medias. El código es una línea. Es correcta solo cuando todas las oficinas tienen el mismo número de pagos."
+        },
+        {
+          "en": "For payments `[100]` and `[200, 300]`, the means are 100 and 250. The mean of these is 175, but the correct mean is 200.",
+          "es": "Con los pagos `[100]` y `[200, 300]`, las medias son 100 y 250. La media de estas es 175, pero la media correcta es 200."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "One function, two forms",
+        "es": "Una función, dos formas"
+      },
+      "paragraphs": [
+        {
+          "en": "A report can be joined when it is a homomorphism. This means that the empty list gives the empty report, and `report([...a, ...b])` is `combine(report(a), report(b))`.",
+          "es": "Un informe se puede unir cuando es un homomorfismo. Esto significa que la lista vacía da el informe vacío, y `report([...a, ...b])` es `combine(report(a), report(b))`."
+        },
+        {
+          "en": "Such a report has all its information in one small function: the report of one payment. `extend(monoid, one)` builds the homomorphism from this function. `restrict(report)` goes back: it gives the report of a list with one item.",
+          "es": "Un informe así tiene toda su información en una función pequeña: el informe de un pago. `extend(monoid, one)` construye el homomorfismo a partir de esta función. `restrict(report)` vuelve: da el informe de una lista con un elemento."
+        },
+        {
+          "en": "The two translations are inverse. So there are exactly as many homomorphisms `List<A> → M` as normal functions `A → M`. This is an adjunction. On one side is the functor that makes the list monoid from a type. On the other side is the functor that forgets the operation of a monoid.",
+          "es": "Las dos traducciones son inversas. Por eso hay exactamente tantos homomorfismos `List<A> → M` como funciones normales `A → M`. Es una adjunción. A un lado está el funtor que crea el monoide de listas a partir de un tipo. Al otro lado está el funtor que olvida la operación de un monoide."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks types only. `mean` has the type `(payments) => number`, but it is not a homomorphism, and the compiler does not see this.",
+          "es": "El compilador comprueba solo tipos. `mean` tiene el tipo `(payments) => number`, pero no es un homomorfismo, y el compilador no lo ve."
+        },
+        {
+          "en": "The tests sample three groups of payments and the round trip of the two translations. One test is the counterexample for the mean.",
+          "es": "Las pruebas muestrean tres grupos de pagos y la ida y vuelta de las dos traducciones. Una prueba es el contraejemplo de la media."
+        },
+        {
+          "en": "The proof has two directions. First, `extend(one)([a])` is `combine(empty, one(a))`, which is `one(a)`. Second, let `h` be a homomorphism. A list `[a, b, c]` is the join of `[a]`, `[b]` and `[c]`, so `h` gives the combination of `h([a])`, `h([b])` and `h([c])`. This is `extend(restrict(h))`. The empty list gives the empty value in both.",
+          "es": "La demostración tiene dos direcciones. Primero, `extend(one)([a])` es `combine(empty, one(a))`, que es `one(a)`. Segundo, sea `h` un homomorfismo. Una lista `[a, b, c]` es la unión de `[a]`, `[b]` y `[c]`, así que `h` da la combinación de `h([a])`, `h([b])` y `h([c])`. Esto es `extend(restrict(h))`. La lista vacía da el valor vacío en los dos."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare a mean of means with a report that you can join.",
+      "es": "Continúa en pension-lab. Compara una media de medias con un informe que puedes unir."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/office-report-simple.ts\nexport function mean(payments: readonly number[]): number {\n  return payments.reduce((sum, payment) => sum + payment, 0) / payments.length;\n}\n\nexport function meanOfMeans(offices: readonly (readonly number[])[]): number {\n  return mean(offices.map(mean));\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/office-report-simple.ts. The mean of the means is wrong for offices of different sizes.",
+          "es": "Guarda esto como src/office-report-simple.ts. La media de las medias es incorrecta con oficinas de tamaños distintos."
+        }
+      },
+      {
+        "text": "// src/office-report.ts\nexport interface Monoid<M> {\n  readonly empty: M;\n  readonly combine: (a: M, b: M) => M;\n}\n\nexport const extend =\n  <A, M>(monoid: Monoid<M>, one: (item: A) => M) =>\n  (items: readonly A[]): M =>\n    items.reduce((result, item) => monoid.combine(result, one(item)), monoid.empty);\n\nexport const restrict =\n  <A, M>(report: (items: readonly A[]) => M) =>\n  (item: A): M =>\n    report([item]);\n\nexport interface Report {\n  readonly count: number;\n  readonly sum: number;\n}\nexport const reports: Monoid<Report> = {\n  empty: { count: 0, sum: 0 },\n  combine: (a, b) => ({ count: a.count + b.count, sum: a.sum + b.sum }),\n};\n\nexport const report = extend(reports, (payment: number) => ({ count: 1, sum: payment }));\n\nexport const joined = (offices: readonly Report[]): Report =>\n  offices.reduce(reports.combine, reports.empty);\n\nexport const meanOf = ({ count, sum }: Report): number | undefined =>\n  count === 0 ? undefined : sum / count;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/office-report.ts. The report keeps the count and the sum. The mean comes last.",
+          "es": "Guarda esto como src/office-report.ts. El informe conserva el número y la suma. La media llega al final."
+        }
+      },
+      {
+        "text": "// src/office-report-checks.ts\nimport { extend, meanOf, reports } from './office-report.js';\nimport { mean } from './office-report-simple.js';\n\n// @ts-expect-error the report of one payment must also have the count.\nexport const noCount = extend(reports, (payment: number) => ({ sum: payment }));\n\n// @ts-expect-error the mean of an empty report can be undefined.\nexport const always: number = meanOf(reports.empty);\n\n// This type does not say that mean is not a homomorphism.\nexport const hidden: (payments: readonly number[]) => number = mean;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/office-report-checks.ts. Two lines are expected errors. The type of `hidden` is correct but says little.",
+          "es": "Guarda esto como src/office-report-checks.ts. Dos líneas son errores esperados. El tipo de `hidden` es correcto, pero dice poco."
+        }
+      },
+      {
+        "text": "// test/office-report.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { mean, meanOfMeans } from '../dist/office-report-simple.js';\nimport { extend, joined, meanOf, report, reports, restrict } from '../dist/office-report.js';\n\nconst offices = [[100], [200, 300], []];\n\ntest('the joined report is the report of all the payments', () => {\n  assert.deepEqual(joined(offices.map(report)), report(offices.flat()));\n  assert.deepEqual(report(offices.flat()), { count: 3, sum: 600 });\n});\n\ntest('the correct mean and the mean of the means', () => {\n  assert.equal(meanOf(joined(offices.map(report))), 200);\n  assert.equal(meanOfMeans([[100], [200, 300]]), 175);\n});\n\ntest('the two translations are inverse', () => {\n  const again = extend(reports, restrict(report));\n  for (const list of offices) assert.deepEqual(again(list), report(list));\n  assert.deepEqual(restrict(report)(100), { count: 1, sum: 100 });\n});\n\ntest('the mean is not a homomorphism for the sum', () => {\n  const add = { empty: 0, combine: (a, b) => a + b };\n  assert.notEqual(extend(add, restrict(mean))([200, 300]), mean([200, 300]));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/office-report.test.js. `flat` joins the lists of the offices in one list.",
+          "es": "Guarda esto como test/office-report.test.js. `flat` une las listas de las oficinas en una sola lista."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/office-report.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M30.L1.P1",
+      "question": {
+        "en": "Which reports can you join: the sum, the largest payment (0 for no payments), the median? Give a reason.",
+        "es": "¿Qué informes puedes unir: la suma, el pago más grande (0 sin pagos), la mediana? Da una razón."
+      },
+      "answer": {
+        "en": "You can join the sum and the largest payment. The sum uses `+` and 0, and the largest uses `Math.max` and 0 for payments from 0. You cannot join medians: `[1, 2, 9]` and `[1, 2, 3]` have the same median, but they give different medians after a join with `[9, 9]`.",
+        "es": "Puedes unir la suma y el pago más grande. La suma usa `+` y 0, y el más grande usa `Math.max` y 0 con pagos desde 0. No puedes unir medianas: `[1, 2, 9]` y `[1, 2, 3]` tienen la misma mediana, pero dan medianas distintas después de unirlas con `[9, 9]`."
+      }
+    },
+    {
+      "id": "M30.L1.P2",
+      "question": {
+        "en": "Let `h` be a homomorphism to numbers with `+`, and `h([a]) = 2` and `h([b]) = 5`. Calculate `h([a, b, a])` and `h([])`.",
+        "es": "Sea `h` un homomorfismo a los números con `+`, con `h([a]) = 2` y `h([b]) = 5`. Calcula `h([a, b, a])` y `h([])`."
+      },
+      "answer": {
+        "en": "`h([a, b, a])` is 2 + 5 + 2 = 9, and `h([])` is 0. The two values for one item decide the function for all the lists.",
+        "es": "`h([a, b, a])` es 2 + 5 + 2 = 9, y `h([])` es 0. Los dos valores de un elemento deciden la función en todas las listas."
+      }
+    },
+    {
+      "id": "M30.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"The central office also shows the largest payment of all the offices.\" Payments are not negative. What must each office send? Which lines change?",
+        "es": "Regla ficticia nueva: «La oficina central muestra también el pago más grande de todas las oficinas». Los pagos no son negativos. ¿Qué debe enviar cada oficina? ¿Qué líneas cambian?"
+      },
+      "answer": {
+        "en": "Each office adds its largest payment. Add `readonly largest: number` to `Report`, `largest: 0` to `empty`, `largest: Math.max(a.largest, b.largest)` to `combine` and `largest: payment` to the report of one payment. `extend`, `restrict` and `joined` do not change.",
+        "es": "Cada oficina añade su pago más grande. Añade `readonly largest: number` a `Report`, `largest: 0` a `empty`, `largest: Math.max(a.largest, b.largest)` a `combine` y `largest: payment` al informe de un pago. `extend`, `restrict` y `joined` no cambian."
+      }
+    }
+  ]
+}

@@ -5841,7 +5841,7 @@
             "es": "Regla ficticia: «Una reclamación llega por carta, por teléfono o desde una página web». Un registro tiene los campos opcionales `letterId?`, `phone?` y `url?`. Cada campo puede estar o faltar, sin otra condición. Cuenta los casos. Cuenta los casos que permite la regla. Después escribe una unión con una alternativa para cada origen."
           },
           "bankItemIds": [
-            "B-MA02-0030"
+            "B-MA02-0034"
           ],
           "rubric": [
             {
@@ -5986,7 +5986,7 @@
             "es": "Sean `type A = 'draft' | 'sent' | 'paid'`, `type B = 'sent' | 'paid' | 'late'` y `type C = 'late' | 'closed'`. Calcula `A | B`, `A & B` y `A & C`. Después calcula `(A | B) & C` y `(A & C) | (B & C)`, y compáralos."
           },
           "bankItemIds": [
-            "B-MA02-0031"
+            "B-MA02-0035"
           ],
           "rubric": [
             {
@@ -6620,7 +6620,7 @@
             "es": "Sea `Manager` una extensión de `Employee` con un campo más. Sean `Load<A> = () => A`, `Print<A> = (value: A) => string` y `Change<A> = (value: A) => A`. Con `strict`, di si cada tipo es covariante, contravariante o invariante en `A`. Da una asignación correcta de cada tipo que tiene una dirección."
           },
           "bankItemIds": [
-            "B-TS11-0003"
+            "B-TS11-0006"
           ],
           "rubric": [
             {
@@ -6692,7 +6692,7 @@
             "es": "Da a una posición de salida el signo + y a una posición de entrada el signo −. En una función dentro de una función, multiplica los signos. Encuentra el signo de `A` en estos tipos, con `strict`: `F1<A> = (done: (value: A) => void) => void`, `F2<A> = () => (value: A) => void` y `F3<A> = (make: () => A) => void`. Di qué tipos son covariantes."
           },
           "bankItemIds": [
-            "B-MA02-0032"
+            "B-MA02-0036"
           ],
           "rubric": [
             {
@@ -6767,7 +6767,7 @@
             "es": "Regla ficticia: «Cada reclamación tiene un importe de más de 0 céntimos. Una reclamación de viaje tiene además una distancia de más de 0 km». Sea `Check<A> = (value: A) => readonly string[]`. Escribe las dos comprobaciones y una función que dé todos los problemas de una reclamación de viaje. Di por qué la comprobación de todas las reclamaciones está permitida ahí."
           },
           "bankItemIds": [
-            "B-TS10-0005"
+            "B-TS10-0007"
           ],
           "rubric": [
             {
@@ -6819,8 +6819,8 @@
             {
               "id": "travel-check-on-all-claims",
               "prompt": {
-                "en": "With `strict`, does a list of type `Check<Claim>[]` accept `distanceCheck`? Answer yes or no.",
-                "es": "Con `strict`, ¿acepta una lista de tipo `Check<Claim>[]` la comprobación `distanceCheck`? Responde sí o no."
+                "en": "With `strict`, does a list of type `Check<Claim>[]` accept the check of the distance? Answer yes or no.",
+                "es": "Con `strict`, ¿acepta una lista de tipo `Check<Claim>[]` la comprobación de la distancia? Responde sí o no."
               },
               "answers": [
                 "no"
@@ -6839,7 +6839,7 @@
             "es": "El código es `const paid: { id: string; cents: number }[] = [{ id: 'a', cents: 100 }]; const all: { id: string }[] = paid; all.push({ id: 'b' });`. Di si compila con `strict`. Da la longitud de `paid` y el resultado de `paid[0].cents + paid[1].cents`. Después cambia un tipo para que el compilador encuentre el error."
           },
           "bankItemIds": [
-            "B-TS11-0004"
+            "B-TS11-0007"
           ],
           "rubric": [
             {
@@ -7008,7 +7008,7 @@
             "es": "Sea `interface Invoice { number: string; cents: number; paid: boolean }`. Da `keyof Invoice`, `Invoice['cents']` e `Invoice['number' | 'paid']`. Después escribe `read<K extends keyof Invoice>(invoice: Invoice, key: K): Invoice[K]` y da el tipo de retorno de `read(invoice, 'paid')`."
           },
           "bankItemIds": [
-            "B-TS13-0002"
+            "B-TS13-0010"
           ],
           "rubric": [
             {
@@ -7083,7 +7083,7 @@
             "es": "Regla ficticia: «Un documento es un contract, una letter o un form». Escribe una lista `documents` y obtén de ella un tipo `DocumentKind`, de modo que escribas cada nombre una vez. Escribe `isDocument(text: string): text is DocumentKind`. Explica qué cambia `as const`."
           },
           "bankItemIds": [
-            "B-TS13-0003"
+            "B-TS13-0011"
           ],
           "rubric": [
             {
@@ -7157,7 +7157,7 @@
             "es": "Sean `type Policy = { code: string; cents: number }` y `set<K extends keyof Policy>(policy: Policy, key: K, value: Policy[K]): Policy`. Mira tres llamadas: (1) `set(p, 'cents', 500)`, (2) `set(p, 'cents', '500')` y (3) `set(p, key, '500')`, donde `key` es un parámetro de tipo `keyof Policy`. Di qué llamadas compilan. Explica la llamada (3)."
           },
           "bankItemIds": [
-            "B-TS10-0006"
+            "B-TS10-0008"
           ],
           "rubric": [
             {
@@ -7232,7 +7232,7 @@
             "es": "Regla ficticia: «Un recibo tiene un código que no está vacío, un importe de más de 0 céntimos y un día de 1 a 31». Sea `interface Bill { code: string; cents: number; day: number }`. Escribe `Rules<T>` con una función `(value: T[K]) => boolean` para cada campo. Escribe la tabla y `failed`, que da los nombres de los campos incorrectos."
           },
           "bankItemIds": [
-            "B-TS13-0004"
+            "B-TS13-0012"
           ],
           "rubric": [
             {
@@ -7304,7 +7304,7 @@
             "es": "Sea `interface Person { name: string; city: string; health: string }`. Escribe un tipo mapeado `Public<T>` que quite la clave `health` y haga los demás campos de solo lectura. Da las claves de `Public<Person>`. Después mira `const show = (p: Person): Public<Person> => p`. Di si compila y si los datos de salud están en el resultado en ejecución. Escribe una función correcta."
           },
           "bankItemIds": [
-            "B-TS13-0005"
+            "B-TS13-0013"
           ],
           "rubric": [
             {
@@ -7402,7 +7402,7 @@
             "es": "Sea `type Notice = { kind: 'mail'; street: string } | { kind: 'sms'; phone: string } | { kind: 'call'; phone: string }`. Escribe `Of<N, K>`, que elige los avisos de la clase `K`. Calcula `Of<Notice, 'sms'>` con una pregunta para cada miembro. Después escribe `WithPhone<N>`, que conserva cada aviso que tiene un campo `phone: string`."
           },
           "bankItemIds": [
-            "B-TS13-0006"
+            "B-TS13-0014"
           ],
           "rubric": [
             {
@@ -7477,7 +7477,7 @@
             "es": "Sean `type Each<T> = T extends string ? 'text' : 'other'` y `type Whole<T> = [T] extends [string] ? 'text' : 'other'`. Calcula los dos tipos con `string`, con `string | number` y con `'a' | 'b'`. Explica cuál se distribuye y por qué."
           },
           "bankItemIds": [
-            "B-TS13-0007"
+            "B-TS13-0015"
           ],
           "rubric": [
             {
@@ -7552,7 +7552,7 @@
             "es": "Escribe `ElementOf<T>`, que da el tipo de los elementos de una lista, y `never` con un tipo que no es una lista. Usa `infer`. Calcúlalo con `readonly number[]`, `string[][]` y `boolean`. Explica qué hace `infer`."
           },
           "bankItemIds": [
-            "B-TS13-0008"
+            "B-TS13-0016"
           ],
           "rubric": [
             {
@@ -7590,16 +7590,19 @@
           ],
           "checks": [
             {
-              "id": "element-of-boolean",
+              "id": "element-of-nested",
               "prompt": {
-                "en": "Which type is `ElementOf<boolean>`? Give the name of the type.",
-                "es": "¿Qué tipo es `ElementOf<boolean>`? Da el nombre del tipo."
+                "en": "Which type is `ElementOf<string[][]>`? Give the type.",
+                "es": "¿Qué tipo es `ElementOf<string[][]>`? Da el tipo."
               },
               "answers": [
-                "never",
-                "'never'",
-                "\"never\"",
-                "`never`"
+                "string[]",
+                "'string[]'",
+                "\"string[]\"",
+                "`string[]`",
+                "Array<string>",
+                "`Array<string>`",
+                "string []"
               ]
             },
             {
@@ -7628,7 +7631,7 @@
             "es": "Regla ficticia: «El nombre de un informe es la oficina, un guion, el trimestre, un punto y el formato. Las oficinas son north y south. Los trimestres son q1, q2, q3 y q4. El formato es solo csv». Escribe el tipo literal de plantilla `ReportName`. Cuenta sus textos. Di cómo cambia la cuenta si hay un segundo formato."
           },
           "bankItemIds": [
-            "B-MA02-0033"
+            "B-MA02-0037"
           ],
           "rubric": [
             {
@@ -7700,7 +7703,7 @@
             "es": "Sea `` type First<C> = C extends `${infer P}-${string}` ? P : never ``. Calcula `First<'ES-2030'>`, `First<'ES'>` y `First<'north-west-7'>`. Una oficina regional tiene el nombre `north-west`. Explica el problema y cambia el separador en la regla."
           },
           "bankItemIds": [
-            "B-TS13-0009"
+            "B-TS13-0017"
           ],
           "rubric": [
             {
@@ -7852,8 +7855,8 @@
             {
               "id": "folder-two-level-size",
               "prompt": {
-                "en": "A wrong function adds only the pages of the folder and of the folders directly in it. Which result does it give?",
-                "es": "Una función incorrecta suma solo las páginas de la carpeta y de las carpetas que están directamente en ella. ¿Qué resultado da?"
+                "en": "A wrong function adds only the pages of the folder and of the folders directly in it. Which result does it give? Give a number.",
+                "es": "Una función incorrecta suma solo las páginas de la carpeta y de las carpetas que están directamente en ella. ¿Qué resultado da? Da un número."
               },
               "answers": [
                 "10"
@@ -8018,7 +8021,7 @@
             "es": "Regla ficticia: «Un día de pago es un número entero de 1 a 28. Un número de miembro es un número entero desde 1». Escribe dos tipos con marca y la puerta `payDay(value: number): PayDay | undefined`. Di cuáles compilan: un `PayDay` donde se requiere un `number`, un `number` donde se requiere un `PayDay`, y un número de miembro donde se requiere un `PayDay`. Da `typeof` de un `PayDay` en ejecución."
           },
           "bankItemIds": [
-            "B-TS11-0005"
+            "B-TS11-0008"
           ],
           "rubric": [
             {
@@ -9337,6 +9340,403 @@
     },
     {
       "version": 1,
+      "moduleId": "M25",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M25-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-APPLICATIVES",
+          "C-INDEPENDENT-VALIDATION"
+        ],
+        "difficulties": [
+          2,
+          3,
+          4
+        ],
+        "codes": [
+          "MA03",
+          "MA04",
+          "MA05",
+          "TS18"
+        ]
+      },
+      "parts": [
+        {
+          "id": "join-two-reads",
+          "title": {
+            "en": "Join two optional numbers",
+            "es": "Une dos números opcionales"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"The refund is the premium minus the used part. Each number comes from a different office and can be missing.\" Write `Option<A>`, `of` and `map2`. Write the calculation as a normal function, and make the refund function with `map2`. Give the result when the used part is missing.",
+            "es": "Regla ficticia: «El reembolso es la prima menos la parte usada. Cada número viene de una oficina distinta y puede faltar». Escribe `Option<A>`, `of` y `map2`. Escribe el cálculo como una función normal y crea la función de reembolso con `map2`. Da el resultado cuando falta la parte usada."
+          },
+          "bankItemIds": [
+            "B-MA05-0012"
+          ],
+          "rubric": [
+            {
+              "id": "option",
+              "points": 5,
+              "text": {
+                "en": "Writes the two cases of `Option`.",
+                "es": "Escribe los dos casos de `Option`."
+              }
+            },
+            {
+              "id": "map2",
+              "points": 5,
+              "text": {
+                "en": "Gives a value only when the two are present.",
+                "es": "Da un valor solo cuando los dos están presentes."
+              }
+            },
+            {
+              "id": "pure",
+              "points": 5,
+              "text": {
+                "en": "Keeps the calculation free of missing values.",
+                "es": "Mantiene el cálculo libre de valores que faltan."
+              }
+            },
+            {
+              "id": "missing",
+              "points": 5,
+              "text": {
+                "en": "Gives `none` and not 0 or the premium.",
+                "es": "Da `none` y no 0 ni la prima."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "refund-present",
+              "prompt": {
+                "en": "Give the refund, in cents, for a premium of 900 and a used part of 250.",
+                "es": "Da el reembolso, en céntimos, con una prima de 900 y una parte usada de 250."
+              },
+              "answers": [
+                "650"
+              ]
+            },
+            {
+              "id": "refund-present-cases",
+              "prompt": {
+                "en": "Each of the two inputs can be present or missing. In how many of the 4 cases does `refund` give a value? Give a number.",
+                "es": "Cada una de las dos entradas puede estar o faltar. ¿En cuántos de los 4 casos da `refund` un valor? Da un número."
+              },
+              "answers": [
+                "1",
+                "one",
+                "uno",
+                "una"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "all-combinations",
+          "title": {
+            "en": "Calculate all the scenarios",
+            "es": "Calcula todos los escenarios"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"Show the contribution for each salary and each rate.\" The salaries are 1000, 2000 and 3000 cents, and the rates are 5 and 10 percent. Write `listMap2` with `flatMap` and `map`. Give the full list, first by salary and then by rate. Say what occurs when the list of rates is empty.",
+            "es": "Regla ficticia: «Muestra la contribución para cada salario y cada tasa». Los salarios son 1000, 2000 y 3000 céntimos, y las tasas son 5 y 10 por ciento. Escribe `listMap2` con `flatMap` y `map`. Da la lista completa, primero por salario y después por tasa. Di qué ocurre cuando la lista de tasas está vacía."
+          },
+          "bankItemIds": [
+            "B-MA05-0013"
+          ],
+          "rubric": [
+            {
+              "id": "function",
+              "points": 5,
+              "text": {
+                "en": "Writes the two loops with list functions.",
+                "es": "Escribe los dos bucles con funciones de lista."
+              }
+            },
+            {
+              "id": "order",
+              "points": 5,
+              "text": {
+                "en": "Keeps the order of the rule.",
+                "es": "Conserva el orden de la regla."
+              }
+            },
+            {
+              "id": "count",
+              "points": 5,
+              "text": {
+                "en": "Calculates the number of results as a product.",
+                "es": "Calcula el número de resultados como un producto."
+              }
+            },
+            {
+              "id": "empty",
+              "points": 5,
+              "text": {
+                "en": "Gives an empty list for no rates.",
+                "es": "Da una lista vacía sin tasas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "scenario-count",
+              "prompt": {
+                "en": "How many results does the list have? Give a number.",
+                "es": "¿Cuántos resultados tiene la lista? Da un número."
+              },
+              "answers": [
+                "6",
+                "six",
+                "seis"
+              ]
+            },
+            {
+              "id": "scenario-sum",
+              "prompt": {
+                "en": "Give the sum, in cents, of all the results.",
+                "es": "Da la suma, en céntimos, de todos los resultados."
+              },
+              "answers": [
+                "900"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "independent-or-chain",
+          "title": {
+            "en": "Select the form of each check",
+            "es": "Elige la forma de cada comprobación"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A bank form has a country, an account and an amount. The country must be in a list. The amount must be more than 0. The format of the account depends on the country. Show the errors of the country and of the amount together. Check the account only when the country is correct.\" Say which checks are independent and which check is a chain. Write the plan of the code with `both` and `then`.",
+            "es": "Regla ficticia: «Un formulario bancario tiene un país, una cuenta y un importe. El país debe estar en una lista. El importe debe ser mayor que 0. El formato de la cuenta depende del país. Muestra juntos los errores del país y del importe. Comprueba la cuenta solo cuando el país es correcto». Di qué comprobaciones son independientes y cuál es una cadena. Escribe el plan del código con `both` y `then`."
+          },
+          "bankItemIds": [
+            "B-MA03-0013"
+          ],
+          "rubric": [
+            {
+              "id": "chain",
+              "points": 5,
+              "text": {
+                "en": "Uses `then` for the account.",
+                "es": "Usa `then` para la cuenta."
+              }
+            },
+            {
+              "id": "independent",
+              "points": 5,
+              "text": {
+                "en": "Uses `both` for the amount.",
+                "es": "Usa `both` para el importe."
+              }
+            },
+            {
+              "id": "errors",
+              "points": 5,
+              "text": {
+                "en": "Collects the errors of the country and the amount.",
+                "es": "Reúne los errores del país y del importe."
+              }
+            },
+            {
+              "id": "reason",
+              "points": 5,
+              "text": {
+                "en": "Gives the dependence as the reason.",
+                "es": "Da la dependencia como razón."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "bank-form-error-count",
+              "prompt": {
+                "en": "The country, the account and the amount are all wrong. How many errors does the rule show? Give a number.",
+                "es": "El país, la cuenta y el importe son todos incorrectos. ¿Cuántos errores muestra la regla? Da un número."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            },
+            {
+              "id": "bank-form-error-count-country-correct",
+              "prompt": {
+                "en": "The country is correct, but the account and the amount are wrong. How many errors does the rule show? Give a number.",
+                "es": "El país es correcto, pero la cuenta y el importe son incorrectos. ¿Cuántos errores muestra la regla? Da un número."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "collect-in-order",
+          "title": {
+            "en": "Collect errors in order",
+            "es": "Reúne los errores en orden"
+          },
+          "prompt": {
+            "en": "Let `Checked<A>` be `{ ok: true; value: A }` or `{ ok: false; errors: string[] }`. Write `both(x, y)`, which keeps all the errors, first those of `x`. Compare `both(both(a, b), c)` with `both(a, both(b, c))` when `a` has the error `A`, `b` is correct and `c` has the errors `C1` and `C2`. Say which property of the join of lists you use.",
+            "es": "Sea `Checked<A>` `{ ok: true; value: A }` o `{ ok: false; errors: string[] }`. Escribe `both(x, y)`, que conserva todos los errores, primero los de `x`. Compara `both(both(a, b), c)` con `both(a, both(b, c))` cuando `a` tiene el error `A`, `b` es correcto y `c` tiene los errores `C1` y `C2`. Di qué propiedad de la unión de listas usas."
+          },
+          "bankItemIds": [
+            "B-TS18-0001"
+          ],
+          "rubric": [
+            {
+              "id": "pair",
+              "points": 5,
+              "text": {
+                "en": "Gives the pair for two correct values.",
+                "es": "Da el par con dos valores correctos."
+              }
+            },
+            {
+              "id": "join",
+              "points": 5,
+              "text": {
+                "en": "Keeps the errors of the two.",
+                "es": "Conserva los errores de los dos."
+              }
+            },
+            {
+              "id": "groups",
+              "points": 5,
+              "text": {
+                "en": "Calculates the two groups.",
+                "es": "Calcula los dos grupos."
+              }
+            },
+            {
+              "id": "property",
+              "points": 5,
+              "text": {
+                "en": "Names associativity.",
+                "es": "Nombra la asociatividad."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "both-errors-count",
+              "prompt": {
+                "en": "How many errors does `both(both(a, b), c)` have? Give a number.",
+                "es": "¿Cuántos errores tiene `both(both(a, b), c)`? Da un número."
+              },
+              "answers": [
+                "3",
+                "three",
+                "tres"
+              ]
+            },
+            {
+              "id": "both-first-error",
+              "prompt": {
+                "en": "Give the first error of `both(c, a)`.",
+                "es": "Da el primer error de `both(c, a)`."
+              },
+              "answers": [
+                "C1",
+                "'C1'",
+                "\"C1\"",
+                "`C1`"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "then-loses-errors",
+          "title": {
+            "en": "Compare a chain with an applicative",
+            "es": "Compara una cadena con un aplicativo"
+          },
+          "prompt": {
+            "en": "A colleague writes `pair(x, y) = then(x, (a) => then(y, (b) => good([a, b])))` in place of `both`. The type is the same. Compare `pair` and `both` in the four cases: `x` correct or wrong, and `y` correct or wrong. Say in which case the results are different and why.",
+            "es": "Una persona del equipo escribe `pair(x, y) = then(x, (a) => then(y, (b) => good([a, b])))` en lugar de `both`. El tipo es el mismo. Compara `pair` y `both` en los cuatro casos: `x` correcto o incorrecto, e `y` correcto o incorrecto. Di en qué caso son distintos los resultados y por qué."
+          },
+          "bankItemIds": [
+            "B-MA04-0025"
+          ],
+          "rubric": [
+            {
+              "id": "correct",
+              "points": 5,
+              "text": {
+                "en": "Compares the case with two correct values.",
+                "es": "Compara el caso con dos valores correctos."
+              }
+            },
+            {
+              "id": "one",
+              "points": 5,
+              "text": {
+                "en": "Compares the cases with one wrong value.",
+                "es": "Compara los casos con un valor incorrecto."
+              }
+            },
+            {
+              "id": "two",
+              "points": 5,
+              "text": {
+                "en": "Finds the different case.",
+                "es": "Encuentra el caso distinto."
+              }
+            },
+            {
+              "id": "reason",
+              "points": 5,
+              "text": {
+                "en": "Explains that the chain needs a value.",
+                "es": "Explica que la cadena necesita un valor."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "pair-different-cases",
+              "prompt": {
+                "en": "In how many of the four cases do `pair` and `both` give different results? Give a number.",
+                "es": "¿En cuántos de los cuatro casos dan `pair` y `both` resultados distintos? Da un número."
+              },
+              "answers": [
+                "1",
+                "one",
+                "uno",
+                "una"
+              ]
+            },
+            {
+              "id": "pair-two-wrong-errors",
+              "prompt": {
+                "en": "`x` and `y` are both wrong, and each has one error. How many errors does `pair` give? Give a number.",
+                "es": "`x` e `y` son incorrectos, y cada uno tiene un error. ¿Cuántos errores da `pair`? Da un número."
+              },
+              "answers": [
+                "1",
+                "one",
+                "uno",
+                "una"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
       "moduleId": "M26",
       "status": "reviewed",
       "blueprint": {
@@ -9728,6 +10128,2351 @@
               },
               "answers": [
                 "Band"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M27",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M27-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-COMONADS",
+          "C-COKLEISLI"
+        ],
+        "difficulties": [
+          2,
+          3,
+          4
+        ],
+        "codes": [
+          "MA02",
+          "MA03",
+          "MA04",
+          "MA05"
+        ]
+      },
+      "parts": [
+        {
+          "id": "read-a-focus",
+          "title": {
+            "en": "Read a value and its neighbors",
+            "es": "Lee un valor y sus vecinos"
+          },
+          "prompt": {
+            "en": "Let `Focus<A>` be a list with a position from 0. Write `extract` and `neighbor(w, step)`. For the items `[8, 3, 5, 9]` with the position 2, give `extract(w)`, `neighbor(w, -2)` and `neighbor(w, 2)`. Say why an empty list has no focus.",
+            "es": "Sea `Focus<A>` una lista con una posición desde 0. Escribe `extract` y `neighbor(w, step)`. Con los elementos `[8, 3, 5, 9]` y la posición 2, da `extract(w)`, `neighbor(w, -2)` y `neighbor(w, 2)`. Di por qué una lista vacía no tiene foco."
+          },
+          "bankItemIds": [
+            "B-MA05-0014"
+          ],
+          "rubric": [
+            {
+              "id": "extract",
+              "points": 5,
+              "text": {
+                "en": "Reads the value at the position.",
+                "es": "Lee el valor de la posición."
+              }
+            },
+            {
+              "id": "neighbor",
+              "points": 5,
+              "text": {
+                "en": "Adds the step to the position.",
+                "es": "Suma el paso a la posición."
+              }
+            },
+            {
+              "id": "outside",
+              "points": 5,
+              "text": {
+                "en": "Gives `undefined` outside the list.",
+                "es": "Da `undefined` fuera de la lista."
+              }
+            },
+            {
+              "id": "empty",
+              "points": 5,
+              "text": {
+                "en": "Explains the empty list.",
+                "es": "Explica la lista vacía."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "focus-extract",
+              "prompt": {
+                "en": "Give `extract(w)`.",
+                "es": "Da `extract(w)`."
+              },
+              "answers": [
+                "5",
+                "five",
+                "cinco"
+              ]
+            },
+            {
+              "id": "focus-neighbor",
+              "prompt": {
+                "en": "Give `neighbor(w, -2)`.",
+                "es": "Da `neighbor(w, -2)`."
+              },
+              "answers": [
+                "8",
+                "eight",
+                "ocho"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rule-for-one-day",
+          "title": {
+            "en": "Write a rule for one position",
+            "es": "Escribe una regla para una posición"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A reading is a jump when it is more than 10 units larger than the reading before it. The first reading is not a jump.\" Write the rule as a function on a `Focus<number>`, and use `extend` to mark all the readings `[5, 20, 25, 40, 50]`. Say which part of the code has the loop.",
+            "es": "Regla ficticia: «Una lectura es un salto cuando es más de 10 unidades mayor que la lectura anterior. La primera lectura no es un salto». Escribe la regla como una función sobre un `Focus<number>` y usa `extend` para marcar todas las lecturas `[5, 20, 25, 40, 50]`. Di qué parte del código tiene el bucle."
+          },
+          "bankItemIds": [
+            "B-MA03-0014"
+          ],
+          "rubric": [
+            {
+              "id": "first",
+              "points": 5,
+              "text": {
+                "en": "Handles the missing neighbor.",
+                "es": "Trata el vecino que falta."
+              }
+            },
+            {
+              "id": "limit",
+              "points": 5,
+              "text": {
+                "en": "Uses `> 10`.",
+                "es": "Usa `> 10`."
+              }
+            },
+            {
+              "id": "marks",
+              "points": 5,
+              "text": {
+                "en": "Marks all the readings.",
+                "es": "Marca todas las lecturas."
+              }
+            },
+            {
+              "id": "loop",
+              "points": 5,
+              "text": {
+                "en": "Says that the loop is in `extend`.",
+                "es": "Dice que el bucle está en `extend`."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "jump-count",
+              "prompt": {
+                "en": "How many readings are jumps? Give a number.",
+                "es": "¿Cuántas lecturas son saltos? Da un número."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            },
+            {
+              "id": "jump-last",
+              "prompt": {
+                "en": "Is the last reading a jump? Answer yes or no.",
+                "es": "¿Es un salto la última lectura? Responde sí o no."
+              },
+              "answers": [
+                "no"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "test-comonad-law",
+          "title": {
+            "en": "Find a wrong extend",
+            "es": "Encuentra un extend incorrecto"
+          },
+          "prompt": {
+            "en": "The law says that `extract(extend(rule)(w))` is `rule(w)`. A wrong version of `extend` calculates the list correctly but always gives the position 0 in its result. Let `rule` read the double of the value at the position. Test the law for the items `[4, 7]` with the position 0 and with the position 1. Say which test finds the mistake.",
+            "es": "La ley dice que `extract(extend(rule)(w))` es `rule(w)`. Una versión incorrecta de `extend` calcula bien la lista, pero da siempre la posición 0 en su resultado. Sea `rule` el doble del valor de la posición. Prueba la ley con los elementos `[4, 7]` en la posición 0 y en la posición 1. Di qué prueba encuentra el error."
+          },
+          "bankItemIds": [
+            "B-MA04-0026"
+          ],
+          "rubric": [
+            {
+              "id": "list",
+              "points": 5,
+              "text": {
+                "en": "Calculates the new list.",
+                "es": "Calcula la lista nueva."
+              }
+            },
+            {
+              "id": "zero",
+              "points": 5,
+              "text": {
+                "en": "Says that the position 0 does not find the mistake.",
+                "es": "Dice que la posición 0 no encuentra el error."
+              }
+            },
+            {
+              "id": "one",
+              "points": 5,
+              "text": {
+                "en": "Finds the two different values at the position 1.",
+                "es": "Encuentra los dos valores distintos en la posición 1."
+              }
+            },
+            {
+              "id": "sample",
+              "points": 5,
+              "text": {
+                "en": "Concludes that one position is not sufficient.",
+                "es": "Concluye que una posición no es suficiente."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "law-correct-side",
+              "prompt": {
+                "en": "Give `rule(w)` for the position 1.",
+                "es": "Da `rule(w)` en la posición 1."
+              },
+              "answers": [
+                "14"
+              ]
+            },
+            {
+              "id": "law-wrong-side",
+              "prompt": {
+                "en": "Give `extract(extend(rule)(w))` with the wrong `extend`, for the position 1.",
+                "es": "Da `extract(extend(rule)(w))` con el `extend` incorrecto, en la posición 1."
+              },
+              "answers": [
+                "8",
+                "eight",
+                "ocho"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "compose-two-contexts",
+          "title": {
+            "en": "Compose two rules with context",
+            "es": "Compón dos reglas con contexto"
+          },
+          "prompt": {
+            "en": "Two rules read a `Focus<number>`. `pairSum` gives the value plus the value before it; for the first position it gives the value alone. `isUp` says if the value is more than the value before it; for the first position it gives false. For the items `[3, 1, 4, 2]`, calculate the list of `pairSum`, and then `compose(pairSum, isUp)` at each position. Compare it with `isUp` on the original items.",
+            "es": "Dos reglas leen un `Focus<number>`. `pairSum` da el valor más el valor anterior; en la primera posición da el valor solo. `isUp` dice si el valor es mayor que el anterior; en la primera posición da falso. Con los elementos `[3, 1, 4, 2]`, calcula la lista de `pairSum` y después `compose(pairSum, isUp)` en cada posición. Compáralo con `isUp` sobre los elementos originales."
+          },
+          "bankItemIds": [
+            "B-MA05-0015"
+          ],
+          "rubric": [
+            {
+              "id": "first",
+              "points": 5,
+              "text": {
+                "en": "Calculates the list of `pairSum`.",
+                "es": "Calcula la lista de `pairSum`."
+              }
+            },
+            {
+              "id": "second",
+              "points": 5,
+              "text": {
+                "en": "Uses `isUp` on the new list.",
+                "es": "Usa `isUp` sobre la lista nueva."
+              }
+            },
+            {
+              "id": "extend",
+              "points": 5,
+              "text": {
+                "en": "Uses `extend` in the composition.",
+                "es": "Usa `extend` en la composición."
+              }
+            },
+            {
+              "id": "compare",
+              "points": 5,
+              "text": {
+                "en": "Compares with the original items.",
+                "es": "Compara con los elementos originales."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "pair-sum-last",
+              "prompt": {
+                "en": "Give the last value of the list of `pairSum`.",
+                "es": "Da el último valor de la lista de `pairSum`."
+              },
+              "answers": [
+                "6",
+                "six",
+                "seis"
+              ]
+            },
+            {
+              "id": "composed-up-count",
+              "prompt": {
+                "en": "At how many positions does the composed rule give true? Give a number.",
+                "es": "¿En cuántas posiciones da verdadero la regla compuesta? Da un número."
+              },
+              "answers": [
+                "3",
+                "three",
+                "tres"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "direction-of-effects",
+          "title": {
+            "en": "Monad or comonad",
+            "es": "Mónada o comónada"
+          },
+          "prompt": {
+            "en": "Look at three functions: (1) `(id: string) => Option<Member>`, (2) `(w: Focus<number>) => number` and (3) `(text: string) => readonly number[]`. Say for each one if the container is in the input or in the output. Say which one you compose with `chain` of a monad, and which one with `extend` of a comonad.",
+            "es": "Mira tres funciones: (1) `(id: string) => Option<Member>`, (2) `(w: Focus<number>) => number` y (3) `(text: string) => readonly number[]`. Di en cada una si el contenedor está en la entrada o en la salida. Di cuál compones con `chain` de una mónada y cuál con `extend` de una comónada."
+          },
+          "bankItemIds": [
+            "B-MA02-0038"
+          ],
+          "rubric": [
+            {
+              "id": "one",
+              "points": 5,
+              "text": {
+                "en": "Finds the output container in (1).",
+                "es": "Encuentra el contenedor de salida en (1)."
+              }
+            },
+            {
+              "id": "two",
+              "points": 5,
+              "text": {
+                "en": "Finds the input container in (2).",
+                "es": "Encuentra el contenedor de entrada en (2)."
+              }
+            },
+            {
+              "id": "three",
+              "points": 5,
+              "text": {
+                "en": "Finds the output container in (3).",
+                "es": "Encuentra el contenedor de salida en (3)."
+              }
+            },
+            {
+              "id": "words",
+              "points": 5,
+              "text": {
+                "en": "Connects the sides with monad and comonad.",
+                "es": "Relaciona los lados con mónada y comónada."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "context-function-number",
+              "prompt": {
+                "en": "Which of the three functions do you compose with `extend`? Give its number.",
+                "es": "¿Cuál de las tres funciones compones con `extend`? Da su número."
+              },
+              "answers": [
+                "2",
+                "(2)",
+                "two",
+                "dos"
+              ]
+            },
+            {
+              "id": "effect-function-count",
+              "prompt": {
+                "en": "How many of the three functions have the container in the output? Give a number.",
+                "es": "¿Cuántas de las tres funciones tienen el contenedor en la salida? Da un número."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M28",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M28-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-FOLDABLE",
+          "C-TRAVERSABLE"
+        ],
+        "difficulties": [
+          3,
+          4
+        ],
+        "codes": [
+          "MA04",
+          "MA05"
+        ]
+      },
+      "parts": [
+        {
+          "id": "one-walk-three-reports",
+          "title": {
+            "en": "Use one walk for three answers",
+            "es": "Usa un recorrido para tres respuestas"
+          },
+          "prompt": {
+            "en": "Claims are in a list of offices, and each office has a list of claims in cents: `[[400, 100], [], [250]]`. For each question give the monoid and the function for one claim: (a) How many claims are there? (b) Are all the claims less than 500 cents? (c) What is the smallest claim? Calculate the answers.",
+            "es": "Las reclamaciones están en una lista de oficinas, y cada oficina tiene una lista de reclamaciones en céntimos: `[[400, 100], [], [250]]`. Para cada pregunta da el monoide y la función de una reclamación: (a) ¿Cuántas reclamaciones hay? (b) ¿Son todas las reclamaciones menores que 500 céntimos? (c) ¿Cuál es la reclamación más pequeña? Calcula las respuestas."
+          },
+          "bankItemIds": [
+            "B-MA05-0016"
+          ],
+          "rubric": [
+            {
+              "id": "count",
+              "points": 5,
+              "text": {
+                "en": "Uses 1 for each claim.",
+                "es": "Usa 1 en cada reclamación."
+              }
+            },
+            {
+              "id": "all",
+              "points": 5,
+              "text": {
+                "en": "Uses `&&` with `true`.",
+                "es": "Usa `&&` con `true`."
+              }
+            },
+            {
+              "id": "smallest",
+              "points": 5,
+              "text": {
+                "en": "Uses `Math.min` with `Infinity` or an option.",
+                "es": "Usa `Math.min` con `Infinity` o una opción."
+              }
+            },
+            {
+              "id": "walk",
+              "points": 5,
+              "text": {
+                "en": "Keeps the same walk.",
+                "es": "Conserva el mismo recorrido."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "claims-smallest",
+              "prompt": {
+                "en": "Give the smallest claim, in cents.",
+                "es": "Da la reclamación más pequeña, en céntimos."
+              },
+              "answers": [
+                "100"
+              ]
+            },
+            {
+              "id": "claims-all-empty",
+              "prompt": {
+                "en": "Give the answer to (b) when there are no claims: `true` or `false`.",
+                "es": "Da la respuesta a (b) cuando no hay reclamaciones: `true` o `false`."
+              },
+              "answers": [
+                "true",
+                "verdadero"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fold-direction",
+          "title": {
+            "en": "Combine from the left and from the right",
+            "es": "Combina desde la izquierda y desde la derecha"
+          },
+          "prompt": {
+            "en": "Combine the list `[10, 4, 3]` in two ways: from the left, `((10 ? 4) ? 3)`, and from the right, `(10 ? (4 ? 3))`. Do this with `+`, with `-` and with `Math.max`. Say for which operations the two results are equal, and which law gives this.",
+            "es": "Combina la lista `[10, 4, 3]` de dos formas: desde la izquierda, `((10 ? 4) ? 3)`, y desde la derecha, `(10 ? (4 ? 3))`. Hazlo con `+`, con `-` y con `Math.max`. Di en qué operaciones son iguales los dos resultados y qué ley lo da."
+          },
+          "bankItemIds": [
+            "B-MA04-0027"
+          ],
+          "rubric": [
+            {
+              "id": "plus",
+              "points": 5,
+              "text": {
+                "en": "Calculates the two sums.",
+                "es": "Calcula las dos sumas."
+              }
+            },
+            {
+              "id": "minus",
+              "points": 5,
+              "text": {
+                "en": "Calculates the two subtractions.",
+                "es": "Calcula las dos restas."
+              }
+            },
+            {
+              "id": "max",
+              "points": 5,
+              "text": {
+                "en": "Calculates the two maxima.",
+                "es": "Calcula los dos máximos."
+              }
+            },
+            {
+              "id": "law",
+              "points": 5,
+              "text": {
+                "en": "Names associativity.",
+                "es": "Nombra la asociatividad."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "minus-from-right",
+              "prompt": {
+                "en": "Give the result with `-` from the right.",
+                "es": "Da el resultado con `-` desde la derecha."
+              },
+              "answers": [
+                "9",
+                "nine",
+                "nueve"
+              ]
+            },
+            {
+              "id": "minus-from-left",
+              "prompt": {
+                "en": "Give the result with `-` from the left.",
+                "es": "Da el resultado con `-` desde la izquierda."
+              },
+              "answers": [
+                "3",
+                "three",
+                "tres"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "list-of-options",
+          "title": {
+            "en": "Change the place of two layers",
+            "es": "Cambia el lugar de dos capas"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A family plan starts only when each member of the family has a date.\" You have a list of optional days, `readonly (number | undefined)[]`. Write `allDays`, which gives the list of the days or `undefined`. Give the results for `[3, 8]`, `[3, undefined]` and `[]`. Compare the type with the type that `map` gives.",
+            "es": "Regla ficticia: «Un plan familiar empieza solo cuando cada miembro de la familia tiene una fecha». Tienes una lista de días opcionales, `readonly (number | undefined)[]`. Escribe `allDays`, que da la lista de los días o `undefined`. Da los resultados con `[3, 8]`, `[3, undefined]` y `[]`. Compara el tipo con el tipo que da `map`."
+          },
+          "bankItemIds": [
+            "B-MA05-0017"
+          ],
+          "rubric": [
+            {
+              "id": "function",
+              "points": 5,
+              "text": {
+                "en": "Writes the loop or the fold.",
+                "es": "Escribe el bucle o el plegado."
+              }
+            },
+            {
+              "id": "missing",
+              "points": 5,
+              "text": {
+                "en": "Gives `undefined` for one missing day.",
+                "es": "Da `undefined` con un día que falta."
+              }
+            },
+            {
+              "id": "empty",
+              "points": 5,
+              "text": {
+                "en": "Gives the empty list for the empty list.",
+                "es": "Da la lista vacía con la lista vacía."
+              }
+            },
+            {
+              "id": "types",
+              "points": 5,
+              "text": {
+                "en": "Compares the two types.",
+                "es": "Compara los dos tipos."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "all-days-empty",
+              "prompt": {
+                "en": "How many elements does `allDays([])` have? If the result is `undefined`, answer undefined.",
+                "es": "¿Cuántos elementos tiene `allDays([])`? Si el resultado es `undefined`, responde undefined."
+              },
+              "answers": [
+                "0",
+                "zero",
+                "cero"
+              ]
+            },
+            {
+              "id": "all-days-missing",
+              "prompt": {
+                "en": "Give the value of `allDays([3, undefined])`.",
+                "es": "Da el valor de `allDays([3, undefined])`."
+              },
+              "answers": [
+                "undefined"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "two-applicatives",
+          "title": {
+            "en": "Use the same walk for two readers",
+            "es": "Usa el mismo recorrido para dos lectores"
+          },
+          "prompt": {
+            "en": "The texts are `['12', 'a', '7', 'b']`, and a correct text has only digits. The function `traverse` receives an applicative. With the applicative `maybe` it gives the list or nothing. With the applicative `checked` it gives the list or all the wrong texts. Give the two results. Then give them for `['12', '7']`. Say which part of the code is common.",
+            "es": "Los textos son `['12', 'a', '7', 'b']`, y un texto correcto tiene solo cifras. La función `traverse` recibe un aplicativo. Con el aplicativo `maybe` da la lista o nada. Con el aplicativo `checked` da la lista o todos los textos incorrectos. Da los dos resultados. Después dalos con `['12', '7']`. Di qué parte del código es común."
+          },
+          "bankItemIds": [
+            "B-MA05-0018"
+          ],
+          "rubric": [
+            {
+              "id": "maybe",
+              "points": 5,
+              "text": {
+                "en": "Gives nothing for the first list.",
+                "es": "No da nada con la primera lista."
+              }
+            },
+            {
+              "id": "checked",
+              "points": 5,
+              "text": {
+                "en": "Gives the two wrong texts in order.",
+                "es": "Da los dos textos incorrectos en orden."
+              }
+            },
+            {
+              "id": "correct",
+              "points": 5,
+              "text": {
+                "en": "Gives the numbers for the second list.",
+                "es": "Da los números con la segunda lista."
+              }
+            },
+            {
+              "id": "common",
+              "points": 5,
+              "text": {
+                "en": "Names the walk as the common part.",
+                "es": "Nombra el recorrido como la parte común."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "wrong-text-count",
+              "prompt": {
+                "en": "How many errors does `checked` give for the first list? Give a number.",
+                "es": "¿Cuántos errores da `checked` con la primera lista? Da un número."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            },
+            {
+              "id": "traverse-correct-sum",
+              "prompt": {
+                "en": "Give the sum of the numbers that `maybe` gives for `['12', '7']`.",
+                "es": "Da la suma de los números que da `maybe` con `['12', '7']`."
+              },
+              "answers": [
+                "19"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "order-in-traverse",
+          "title": {
+            "en": "Find the mistake in the order",
+            "es": "Encuentra el error del orden"
+          },
+          "prompt": {
+            "en": "A version of `traverse` adds each new value at the start: `[next, ...done]`. Say if it compiles. Test the law `traverse(app, list, of)` = `of(list)` for `[]`, `[1]`, `[1, 1]` and `[1, 2]`. Say which lists find the mistake.",
+            "es": "Una versión de `traverse` añade cada valor nuevo al principio: `[next, ...done]`. Di si compila. Prueba la ley `traverse(app, list, of)` = `of(list)` con `[]`, `[1]`, `[1, 1]` y `[1, 2]`. Di qué listas encuentran el error."
+          },
+          "bankItemIds": [
+            "B-MA04-0028"
+          ],
+          "rubric": [
+            {
+              "id": "compiles",
+              "points": 5,
+              "text": {
+                "en": "Says that the version compiles.",
+                "es": "Dice que la versión compila."
+              }
+            },
+            {
+              "id": "equal",
+              "points": 5,
+              "text": {
+                "en": "Finds the lists that are equal to their reverse.",
+                "es": "Encuentra las listas iguales a su inversa."
+              }
+            },
+            {
+              "id": "finds",
+              "points": 5,
+              "text": {
+                "en": "Finds the mistake with `[1, 2]`.",
+                "es": "Encuentra el error con `[1, 2]`."
+              }
+            },
+            {
+              "id": "lesson",
+              "points": 5,
+              "text": {
+                "en": "Asks for two different values in a test.",
+                "es": "Pide dos valores distintos en una prueba."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "order-lists-that-find",
+              "prompt": {
+                "en": "How many of the four lists find the mistake? Give a number.",
+                "es": "¿Cuántas de las cuatro listas encuentran el error? Da un número."
+              },
+              "answers": [
+                "1",
+                "one",
+                "uno",
+                "una"
+              ]
+            },
+            {
+              "id": "order-first-value",
+              "prompt": {
+                "en": "Give the first value of the result of the wrong version for `[1, 2]`.",
+                "es": "Da el primer valor del resultado de la versión incorrecta con `[1, 2]`."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M29",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M29-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-F-ALGEBRAS",
+          "C-RECURSION-SCHEMES"
+        ],
+        "difficulties": [
+          3,
+          4
+        ],
+        "codes": [
+          "MA03",
+          "MA04",
+          "MA05"
+        ]
+      },
+      "parts": [
+        {
+          "id": "algebra-for-levels",
+          "title": {
+            "en": "Write an algebra for a fee",
+            "es": "Escribe un álgebra de una comisión"
+          },
+          "prompt": {
+            "en": "A fee formula has three kinds of level: `fixed` with `cents`, `double` with one part `of`, and `max` with two parts `left` and `right`. Write the algebra that calculates the fee, with parts of type `number`. Calculate the fee of `max(double(fixed 30), fixed 50)`. Say where the recursion is.",
+            "es": "Una fórmula de comisión tiene tres clases de nivel: `fixed` con `cents`, `double` con una parte `of`, y `max` con dos partes `left` y `right`. Escribe el álgebra que calcula la comisión, con partes de tipo `number`. Calcula la comisión de `max(double(fixed 30), fixed 50)`. Di dónde está la recursión."
+          },
+          "bankItemIds": [
+            "B-MA03-0015"
+          ],
+          "rubric": [
+            {
+              "id": "fixed",
+              "points": 5,
+              "text": {
+                "en": "Handles the level with no parts.",
+                "es": "Trata el nivel sin partes."
+              }
+            },
+            {
+              "id": "double",
+              "points": 5,
+              "text": {
+                "en": "Uses the part as a number.",
+                "es": "Usa la parte como un número."
+              }
+            },
+            {
+              "id": "max",
+              "points": 5,
+              "text": {
+                "en": "Joins two parts.",
+                "es": "Une dos partes."
+              }
+            },
+            {
+              "id": "recursion",
+              "points": 5,
+              "text": {
+                "en": "Puts the recursion in `cata`.",
+                "es": "Pone la recursión en `cata`."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "fee-formula-value",
+              "prompt": {
+                "en": "Give the fee, in cents.",
+                "es": "Da la comisión, en céntimos."
+              },
+              "answers": [
+                "60"
+              ]
+            },
+            {
+              "id": "fee-formula-calls",
+              "prompt": {
+                "en": "How many times does `cata` call the algebra for this formula? Give a number.",
+                "es": "¿Cuántas veces llama `cata` al álgebra con esta fórmula? Da un número."
+              },
+              "answers": [
+                "4",
+                "four",
+                "cuatro"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "two-meanings",
+          "title": {
+            "en": "Give two results from one formula",
+            "es": "Da dos resultados de una fórmula"
+          },
+          "prompt": {
+            "en": "A condition has the levels `test` with a `name`, `and` with `left` and `right`, and `not` with `of`. Write one algebra that gives a text, with parentheses for `and` and the prefix `not ` for `not`. Write a second algebra that counts the tests. Use the two on `not(and(test a, not(test b)))`.",
+            "es": "Una condición tiene los niveles `test` con un `name`, `and` con `left` y `right`, y `not` con `of`. Escribe un álgebra que dé un texto, con paréntesis en `and` y el prefijo `not ` en `not`. Escribe una segunda álgebra que cuente las pruebas. Usa las dos con `not(and(test a, not(test b)))`."
+          },
+          "bankItemIds": [
+            "B-MA05-0019"
+          ],
+          "rubric": [
+            {
+              "id": "text",
+              "points": 5,
+              "text": {
+                "en": "Writes the text for the three levels.",
+                "es": "Escribe el texto de los tres niveles."
+              }
+            },
+            {
+              "id": "result",
+              "points": 5,
+              "text": {
+                "en": "Gives the complete text.",
+                "es": "Da el texto completo."
+              }
+            },
+            {
+              "id": "count",
+              "points": 5,
+              "text": {
+                "en": "Counts the tests and not the levels.",
+                "es": "Cuenta las pruebas y no los niveles."
+              }
+            },
+            {
+              "id": "shared",
+              "points": 5,
+              "text": {
+                "en": "Uses the same `cata`.",
+                "es": "Usa el mismo `cata`."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "condition-text",
+              "prompt": {
+                "en": "Give the text of the condition.",
+                "es": "Da el texto de la condición."
+              },
+              "answers": [
+                "not (a and not b)",
+                "'not (a and not b)'",
+                "\"not (a and not b)\"",
+                "`not (a and not b)`"
+              ]
+            },
+            {
+              "id": "condition-test-count",
+              "prompt": {
+                "en": "Give the result of the algebra that counts the tests.",
+                "es": "Da el resultado del álgebra que cuenta las pruebas."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-and-state",
+          "title": {
+            "en": "Build a list of deadlines",
+            "es": "Construye una lista de plazos"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A notice goes out on the start day and then each 30 days. No notice goes out after the last day.\" The state is the next day. Write the step, which gives the value and the next state or `undefined`. Build the list for the start day 10 and the last day 100. Show that the list ends.",
+            "es": "Regla ficticia: «Un aviso sale el día de inicio y después cada 30 días. Ningún aviso sale después del último día». El estado es el día siguiente. Escribe el paso, que da el valor y el estado siguiente o `undefined`. Construye la lista con el día de inicio 10 y el último día 100. Muestra que la lista termina."
+          },
+          "bankItemIds": [
+            "B-MA03-0016"
+          ],
+          "rubric": [
+            {
+              "id": "step",
+              "points": 5,
+              "text": {
+                "en": "Gives the value and the next state.",
+                "es": "Da el valor y el estado siguiente."
+              }
+            },
+            {
+              "id": "limit",
+              "points": 5,
+              "text": {
+                "en": "Includes the last day.",
+                "es": "Incluye el último día."
+              }
+            },
+            {
+              "id": "list",
+              "points": 5,
+              "text": {
+                "en": "Builds the complete list.",
+                "es": "Construye la lista completa."
+              }
+            },
+            {
+              "id": "ends",
+              "points": 5,
+              "text": {
+                "en": "Finds a number that becomes smaller.",
+                "es": "Encuentra un número que disminuye."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "deadline-count",
+              "prompt": {
+                "en": "How many notices go out? Give a number.",
+                "es": "¿Cuántos avisos salen? Da un número."
+              },
+              "answers": [
+                "4",
+                "four",
+                "cuatro"
+              ]
+            },
+            {
+              "id": "deadline-count-99",
+              "prompt": {
+                "en": "How many notices go out when the last day is 99? Give a number.",
+                "es": "¿Cuántos avisos salen cuando el último día es 99? Da un número."
+              },
+              "answers": [
+                "3",
+                "three",
+                "tres"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unfold-then-fold",
+          "title": {
+            "en": "Build and then add",
+            "es": "Construye y después suma"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A bonus starts at 80 cents. Each year it is half of the bonus of the year before, and a part of a cent is removed. The bonuses end when the value is 0.\" Write the step for `unfold`. Then write the fold that gives the total. Calculate the list and the total.",
+            "es": "Regla ficticia: «Una prima empieza en 80 céntimos. Cada año es la mitad de la prima del año anterior, y se elimina la parte de un céntimo. Las primas terminan cuando el valor es 0». Escribe el paso para `unfold`. Después escribe el plegado que da el total. Calcula la lista y el total."
+          },
+          "bankItemIds": [
+            "B-MA05-0020"
+          ],
+          "rubric": [
+            {
+              "id": "step",
+              "points": 5,
+              "text": {
+                "en": "Halves the state and removes the part of a cent.",
+                "es": "Divide el estado y elimina la parte de un céntimo."
+              }
+            },
+            {
+              "id": "stop",
+              "points": 5,
+              "text": {
+                "en": "Stops at 0.",
+                "es": "Para en 0."
+              }
+            },
+            {
+              "id": "list",
+              "points": 5,
+              "text": {
+                "en": "Gives the seven values.",
+                "es": "Da los siete valores."
+              }
+            },
+            {
+              "id": "total",
+              "points": 5,
+              "text": {
+                "en": "Adds the values with a fold.",
+                "es": "Suma los valores con un plegado."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "bonus-year-count",
+              "prompt": {
+                "en": "How many values does the list have? Give a number.",
+                "es": "¿Cuántos valores tiene la lista? Da un número."
+              },
+              "answers": [
+                "7",
+                "seven",
+                "siete"
+              ]
+            },
+            {
+              "id": "bonus-total",
+              "prompt": {
+                "en": "Give the total, in cents.",
+                "es": "Da el total, en céntimos."
+              },
+              "answers": [
+                "158"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-that-never-ends",
+          "title": {
+            "en": "Find the step that never ends",
+            "es": "Encuentra el paso que no termina"
+          },
+          "prompt": {
+            "en": "Three steps for a state `n` give `{ value: n, next: … }` while a condition is true, and then `undefined`. (1) While `n > 0`, `next` is `n - 2`. (2) While `n !== 0`, `next` is `n - 2`. (3) While `n < 50`, `next` is `n * 2`. Say for which start values each step ends. Use the start values 0, 5 and 6.",
+            "es": "Tres pasos para un estado `n` dan `{ value: n, next: … }` mientras una condición es verdad, y después `undefined`. (1) Mientras `n > 0`, `next` es `n - 2`. (2) Mientras `n !== 0`, `next` es `n - 2`. (3) Mientras `n < 50`, `next` es `n * 2`. Di con qué valores de inicio termina cada paso. Usa los valores de inicio 0, 5 y 6."
+          },
+          "bankItemIds": [
+            "B-MA04-0029"
+          ],
+          "rubric": [
+            {
+              "id": "one",
+              "points": 5,
+              "text": {
+                "en": "Shows that step (1) always ends.",
+                "es": "Muestra que el paso (1) termina siempre."
+              }
+            },
+            {
+              "id": "two",
+              "points": 5,
+              "text": {
+                "en": "Finds the start value 5 for step (2).",
+                "es": "Encuentra el valor de inicio 5 en el paso (2)."
+              }
+            },
+            {
+              "id": "three",
+              "points": 5,
+              "text": {
+                "en": "Finds the start value 0 for step (3).",
+                "es": "Encuentra el valor de inicio 0 en el paso (3)."
+              }
+            },
+            {
+              "id": "reason",
+              "points": 5,
+              "text": {
+                "en": "Gives a reason and not only examples.",
+                "es": "Da una razón y no solo ejemplos."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "endless-start-step-two",
+              "prompt": {
+                "en": "For which of the three start values does step (2) never end?",
+                "es": "¿Con cuál de los tres valores de inicio no termina nunca el paso (2)?"
+              },
+              "answers": [
+                "5",
+                "five",
+                "cinco"
+              ]
+            },
+            {
+              "id": "endless-start-step-three",
+              "prompt": {
+                "en": "For which of the three start values does step (3) never end?",
+                "es": "¿Con cuál de los tres valores de inicio no termina nunca el paso (3)?"
+              },
+              "answers": [
+                "0",
+                "zero",
+                "cero"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M30",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M30-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-ADJUNCTIONS",
+          "C-YONEDA-PROFUNCTORS"
+        ],
+        "difficulties": [
+          3,
+          4
+        ],
+        "codes": [
+          "MA02",
+          "MA04",
+          "MA05",
+          "TS12"
+        ]
+      },
+      "parts": [
+        {
+          "id": "can-you-join",
+          "title": {
+            "en": "Select the reports that you can join",
+            "es": "Elige los informes que puedes unir"
+          },
+          "prompt": {
+            "en": "Three reports on a list of numbers are (1) the number of elements, (2) the mean and (3) the sum of the squares. For each one, say if the report of a joined list can be calculated only from the two reports. Test your answer with the lists `[2]` and `[4, 6]`.",
+            "es": "Tres informes sobre una lista de números son (1) el número de elementos, (2) la media y (3) la suma de los cuadrados. Di en cada uno si el informe de una lista unida se puede calcular solo a partir de los dos informes. Prueba tu respuesta con las listas `[2]` y `[4, 6]`."
+          },
+          "bankItemIds": [
+            "B-MA04-0030"
+          ],
+          "rubric": [
+            {
+              "id": "count",
+              "points": 5,
+              "text": {
+                "en": "Joins the numbers of elements.",
+                "es": "Une los números de elementos."
+              }
+            },
+            {
+              "id": "mean",
+              "points": 5,
+              "text": {
+                "en": "Gives a counterexample for the mean.",
+                "es": "Da un contraejemplo de la media."
+              }
+            },
+            {
+              "id": "squares",
+              "points": 5,
+              "text": {
+                "en": "Joins the sums of the squares.",
+                "es": "Une las sumas de los cuadrados."
+              }
+            },
+            {
+              "id": "test",
+              "points": 5,
+              "text": {
+                "en": "Uses the two given lists.",
+                "es": "Usa las dos listas dadas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "joined-square-sum",
+              "prompt": {
+                "en": "Give the sum of the squares of the joined list.",
+                "es": "Da la suma de los cuadrados de la lista unida."
+              },
+              "answers": [
+                "56"
+              ]
+            },
+            {
+              "id": "joined-mean",
+              "prompt": {
+                "en": "Give the correct mean of the joined list.",
+                "es": "Da la media correcta de la lista unida."
+              },
+              "answers": [
+                "4",
+                "four",
+                "cuatro"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "one-item-decides",
+          "title": {
+            "en": "Extend a function to lists",
+            "es": "Extiende una función a listas"
+          },
+          "prompt": {
+            "en": "Let `h` be a homomorphism from lists of texts to numbers with `+` and 0. You know `h(['a']) = 3` and `h(['b']) = 10`. Calculate `h([])`, `h(['a', 'a'])` and `h(['b', 'a', 'b'])`. Write `extend`, which builds `h` from its values on lists with one item. Say why there is no other homomorphism with these two values.",
+            "es": "Sea `h` un homomorfismo de listas de textos a los números con `+` y 0. Sabes que `h(['a']) = 3` y `h(['b']) = 10`. Calcula `h([])`, `h(['a', 'a'])` y `h(['b', 'a', 'b'])`. Escribe `extend`, que construye `h` a partir de sus valores en listas de un elemento. Di por qué no hay otro homomorfismo con estos dos valores."
+          },
+          "bankItemIds": [
+            "B-MA04-0031"
+          ],
+          "rubric": [
+            {
+              "id": "empty",
+              "points": 5,
+              "text": {
+                "en": "Gives 0 for the empty list.",
+                "es": "Da 0 con la lista vacía."
+              }
+            },
+            {
+              "id": "values",
+              "points": 5,
+              "text": {
+                "en": "Calculates the two longer lists.",
+                "es": "Calcula las dos listas más largas."
+              }
+            },
+            {
+              "id": "extend",
+              "points": 5,
+              "text": {
+                "en": "Writes the fold.",
+                "es": "Escribe el plegado."
+              }
+            },
+            {
+              "id": "unique",
+              "points": 5,
+              "text": {
+                "en": "Explains why the function is unique.",
+                "es": "Explica por qué la función es única."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "hom-three-items",
+              "prompt": {
+                "en": "Give `h(['b', 'a', 'b'])`.",
+                "es": "Da `h(['b', 'a', 'b'])`."
+              },
+              "answers": [
+                "23"
+              ]
+            },
+            {
+              "id": "hom-empty",
+              "prompt": {
+                "en": "Give `h([])`.",
+                "es": "Da `h([])`."
+              },
+              "answers": [
+                "0",
+                "zero",
+                "cero"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "round-trip",
+          "title": {
+            "en": "Test the round trip",
+            "es": "Prueba la ida y vuelta"
+          },
+          "prompt": {
+            "en": "`restrict(r)` is `(a) => r([a])`, and `extend(one)` adds the values `one(a)` of a list, from 0. Let `len(list)` be the length of the list, and `odd(list)` be 1 if the length is odd and 0 if it is even. Calculate `extend(restrict(len))` and `extend(restrict(odd))` for the list `['x', 'y']`. Say which function comes back, and why.",
+            "es": "`restrict(r)` es `(a) => r([a])`, y `extend(one)` suma los valores `one(a)` de una lista, desde 0. Sea `len(list)` la longitud de la lista, y sea `odd(list)` 1 si la longitud es impar y 0 si es par. Calcula `extend(restrict(len))` y `extend(restrict(odd))` con la lista `['x', 'y']`. Di qué función vuelve y por qué."
+          },
+          "bankItemIds": [
+            "B-MA02-0039"
+          ],
+          "rubric": [
+            {
+              "id": "restrict",
+              "points": 5,
+              "text": {
+                "en": "Finds the same value for one item.",
+                "es": "Encuentra el mismo valor en un elemento."
+              }
+            },
+            {
+              "id": "len",
+              "points": 5,
+              "text": {
+                "en": "Shows that `len` comes back.",
+                "es": "Muestra que `len` vuelve."
+              }
+            },
+            {
+              "id": "odd",
+              "points": 5,
+              "text": {
+                "en": "Shows that `odd` does not come back.",
+                "es": "Muestra que `odd` no vuelve."
+              }
+            },
+            {
+              "id": "reason",
+              "points": 5,
+              "text": {
+                "en": "Uses the word homomorphism correctly.",
+                "es": "Usa bien la palabra homomorfismo."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "extended-odd",
+              "prompt": {
+                "en": "Give the value of `extend(restrict(odd))` for `['x', 'y']`.",
+                "es": "Da el valor de `extend(restrict(odd))` con `['x', 'y']`."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            },
+            {
+              "id": "direct-odd",
+              "prompt": {
+                "en": "Give the value of `odd(['x', 'y'])`.",
+                "es": "Da el valor de `odd(['x', 'y'])`."
+              },
+              "answers": [
+                "0",
+                "zero",
+                "cero"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "count-the-lists",
+          "title": {
+            "en": "Join the steps before the walk",
+            "es": "Une los pasos antes del recorrido"
+          },
+          "prompt": {
+            "en": "The code `list.map(f).map(g).map(h)` works on a list of 4 items. Write it with `later`, `mapLater` and `now`. Count the new lists that the two versions make with `map`. Count the calls of `f` in each version. Give the order of the calls for the first item in the second version. Say which condition the steps must have.",
+            "es": "El código `list.map(f).map(g).map(h)` trabaja con una lista de 4 elementos. Escríbelo con `later`, `mapLater` y `now`. Cuenta las listas nuevas que crean las dos versiones con `map`. Cuenta las llamadas a `f` en cada versión. Da el orden de las llamadas con el primer elemento en la segunda versión. Di qué condición deben cumplir los pasos."
+          },
+          "bankItemIds": [
+            "B-MA05-0021"
+          ],
+          "rubric": [
+            {
+              "id": "code",
+              "points": 5,
+              "text": {
+                "en": "Writes the version with `mapLater`.",
+                "es": "Escribe la versión con `mapLater`."
+              }
+            },
+            {
+              "id": "lists",
+              "points": 5,
+              "text": {
+                "en": "Counts 3 lists and 1 list.",
+                "es": "Cuenta 3 listas y 1 lista."
+              }
+            },
+            {
+              "id": "calls",
+              "points": 5,
+              "text": {
+                "en": "Says that the number of calls is equal.",
+                "es": "Dice que el número de llamadas es igual."
+              }
+            },
+            {
+              "id": "pure",
+              "points": 5,
+              "text": {
+                "en": "Asks for pure steps.",
+                "es": "Pide pasos puros."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "later-list-count",
+              "prompt": {
+                "en": "How many new lists does the version with `later` make? Give a number.",
+                "es": "¿Cuántas listas nuevas crea la versión con `later`? Da un número."
+              },
+              "answers": [
+                "1",
+                "one",
+                "uno",
+                "una"
+              ]
+            },
+            {
+              "id": "later-f-calls",
+              "prompt": {
+                "en": "How many times does the version with `later` call `f`? Give a number.",
+                "es": "¿Cuántas veces llama a `f` la versión con `later`? Da un número."
+              },
+              "answers": [
+                "4",
+                "four",
+                "cuatro"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "two-ends-of-a-rule",
+          "title": {
+            "en": "Change the two ends of a rule",
+            "es": "Cambia los dos extremos de una regla"
+          },
+          "prompt": {
+            "en": "The rule `double = (cents: number) => cents * 2` works in cents. A screen gives whole euros as a number, and it wants a text such as `600 cents`. Write `dimap(before, after)(rule)`. Give `before` and `after`. Calculate the result for 3 euros. Say why `before` has the opposite direction from `after`.",
+            "es": "La regla `double = (cents: number) => cents * 2` trabaja en céntimos. Una pantalla da euros enteros como número y quiere un texto como `600 cents`. Escribe `dimap(before, after)(rule)`. Da `before` y `after`. Calcula el resultado con 3 euros. Di por qué `before` tiene la dirección contraria a `after`."
+          },
+          "bankItemIds": [
+            "B-TS12-0002"
+          ],
+          "rubric": [
+            {
+              "id": "dimap",
+              "points": 5,
+              "text": {
+                "en": "Writes the three calls in order.",
+                "es": "Escribe las tres llamadas en orden."
+              }
+            },
+            {
+              "id": "before",
+              "points": 5,
+              "text": {
+                "en": "Changes euros into cents.",
+                "es": "Cambia euros a céntimos."
+              }
+            },
+            {
+              "id": "after",
+              "points": 5,
+              "text": {
+                "en": "Makes the text.",
+                "es": "Crea el texto."
+              }
+            },
+            {
+              "id": "direction",
+              "points": 5,
+              "text": {
+                "en": "Explains the two directions.",
+                "es": "Explica las dos direcciones."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "dimap-three-euros",
+              "prompt": {
+                "en": "Give the text for 3 euros.",
+                "es": "Da el texto con 3 euros."
+              },
+              "answers": [
+                "600 cents",
+                "'600 cents'",
+                "\"600 cents\"",
+                "`600 cents`"
+              ]
+            },
+            {
+              "id": "dimap-identity-both",
+              "prompt": {
+                "en": "With the identity for `before` and for `after`, give the result of the new rule for 45.",
+                "es": "Con la identidad en `before` y en `after`, da el resultado de la regla nueva con 45."
+              },
+              "answers": [
+                "90"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M31",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M31-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-LENSES",
+          "C-OPTIC-LAWS"
+        ],
+        "difficulties": [
+          2,
+          3,
+          4
+        ],
+        "codes": [
+          "MA02",
+          "MA04",
+          "MA05",
+          "TS09"
+        ]
+      },
+      "parts": [
+        {
+          "id": "deep-policy-lens",
+          "title": {
+            "en": "Reach a deep field",
+            "es": "Llega a un campo profundo"
+          },
+          "prompt": {
+            "en": "A policy is `{ id: string; holder: { name: string; address: { city: string; zone: number } } }`. Write three lenses for `holder`, `address` and `zone`, and compose them. Use the composed lens to add 1 to the zone. Say which data stays the same, and how many new objects the change makes.",
+            "es": "Una póliza es `{ id: string; holder: { name: string; address: { city: string; zone: number } } }`. Escribe tres lentes para `holder`, `address` y `zone`, y compónlas. Usa la lente compuesta para sumar 1 a la zona. Di qué datos quedan iguales y cuántos objetos nuevos crea el cambio."
+          },
+          "bankItemIds": [
+            "B-MA05-0022"
+          ],
+          "rubric": [
+            {
+              "id": "lenses",
+              "points": 5,
+              "text": {
+                "en": "Writes one lens for each level.",
+                "es": "Escribe una lente para cada nivel."
+              }
+            },
+            {
+              "id": "compose",
+              "points": 5,
+              "text": {
+                "en": "Composes in the correct order.",
+                "es": "Compone en el orden correcto."
+              }
+            },
+            {
+              "id": "same",
+              "points": 5,
+              "text": {
+                "en": "Names the fields that stay the same.",
+                "es": "Nombra los campos que quedan iguales."
+              }
+            },
+            {
+              "id": "objects",
+              "points": 5,
+              "text": {
+                "en": "Counts the new objects.",
+                "es": "Cuenta los objetos nuevos."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "deep-lens-objects",
+              "prompt": {
+                "en": "How many new objects does the change make? Give a number.",
+                "es": "¿Cuántos objetos nuevos crea el cambio? Da un número."
+              },
+              "answers": [
+                "3",
+                "three",
+                "tres"
+              ]
+            },
+            {
+              "id": "deep-lens-old-zone",
+              "prompt": {
+                "en": "The old policy has the zone 4. Which zone does the old policy have after the change?",
+                "es": "La póliza antigua tiene la zona 4. ¿Qué zona tiene la póliza antigua después del cambio?"
+              },
+              "answers": [
+                "4",
+                "four",
+                "cuatro"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lens-laws-check",
+          "title": {
+            "en": "Check two lenses with the laws",
+            "es": "Comprueba dos lentes con las leyes"
+          },
+          "prompt": {
+            "en": "A record has a field `cents`. Lens (1) has `get` that reads `cents`, and `set` that writes `Math.max(0, cents)`. Lens (2) has `get` that reads `cents`, and `set` that writes the number with no change. For the record `{ cents: 5 }`, test the law `get(set(record, a)) = a` with `a = 7` and with `a = -3`. Say which lens is good, and correct the other one with a type or a check.",
+            "es": "Un registro tiene un campo `cents`. La lente (1) tiene un `get` que lee `cents` y un `set` que escribe `Math.max(0, cents)`. La lente (2) tiene un `get` que lee `cents` y un `set` que escribe el número sin cambio. Con el registro `{ cents: 5 }`, prueba la ley `get(set(record, a)) = a` con `a = 7` y con `a = -3`. Di qué lente es buena y corrige la otra con un tipo o una comprobación."
+          },
+          "bankItemIds": [
+            "B-MA04-0032"
+          ],
+          "rubric": [
+            {
+              "id": "seven",
+              "points": 5,
+              "text": {
+                "en": "Tests the two lenses with 7.",
+                "es": "Prueba las dos lentes con 7."
+              }
+            },
+            {
+              "id": "negative",
+              "points": 5,
+              "text": {
+                "en": "Finds the counterexample −3.",
+                "es": "Encuentra el contraejemplo −3."
+              }
+            },
+            {
+              "id": "good",
+              "points": 5,
+              "text": {
+                "en": "Selects lens (2).",
+                "es": "Elige la lente (2)."
+              }
+            },
+            {
+              "id": "correction",
+              "points": 5,
+              "text": {
+                "en": "Moves the check out of `set`.",
+                "es": "Saca la comprobación de `set`."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "lens-one-negative",
+              "prompt": {
+                "en": "For lens (1), give `get(set(record, -3))`.",
+                "es": "En la lente (1), da `get(set(record, -3))`."
+              },
+              "answers": [
+                "0",
+                "zero",
+                "cero"
+              ]
+            },
+            {
+              "id": "lens-two-seven",
+              "prompt": {
+                "en": "For lens (2), give `get(set(record, 7))`.",
+                "es": "En la lente (2), da `get(set(record, 7))`."
+              },
+              "answers": [
+                "7",
+                "seven",
+                "siete"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lens-or-prism",
+          "title": {
+            "en": "Select a lens or a prism",
+            "es": "Elige una lente o un prisma"
+          },
+          "prompt": {
+            "en": "Let `type Contact = { kind: 'mail'; address: string } | { kind: 'phone'; number: string }`, and let a member have the fields `name` and `contact`. For each path say if you need a lens, a prism or the two: (1) from the member to `name`, (2) from the contact to the phone case, (3) from the member to the phone number. Write `match` for (2).",
+            "es": "Sea `type Contact = { kind: 'mail'; address: string } | { kind: 'phone'; number: string }`, y tenga un miembro los campos `name` y `contact`. Di para cada ruta si necesitas una lente, un prisma o los dos: (1) del miembro a `name`, (2) del contacto al caso del teléfono, (3) del miembro al número de teléfono. Escribe `match` para (2)."
+          },
+          "bankItemIds": [
+            "B-MA02-0040"
+          ],
+          "rubric": [
+            {
+              "id": "one",
+              "points": 5,
+              "text": {
+                "en": "Uses a lens for (1).",
+                "es": "Usa una lente en (1)."
+              }
+            },
+            {
+              "id": "two",
+              "points": 5,
+              "text": {
+                "en": "Uses a prism for (2).",
+                "es": "Usa un prisma en (2)."
+              }
+            },
+            {
+              "id": "three",
+              "points": 5,
+              "text": {
+                "en": "Uses the two in order for (3).",
+                "es": "Usa los dos en orden en (3)."
+              }
+            },
+            {
+              "id": "match",
+              "points": 5,
+              "text": {
+                "en": "Gives the case or `undefined`.",
+                "es": "Da el caso o `undefined`."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "path-with-prism-count",
+              "prompt": {
+                "en": "How many of the three paths need a prism? Give a number.",
+                "es": "¿Cuántas de las tres rutas necesitan un prisma? Da un número."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            },
+            {
+              "id": "prism-match-mail",
+              "prompt": {
+                "en": "Give the result of `match` for `{ kind: 'mail', address: 'Calle 1' }`.",
+                "es": "Da el resultado de `match` con `{ kind: 'mail', address: 'Calle 1' }`."
+              },
+              "answers": [
+                "undefined"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "change-one-case",
+          "title": {
+            "en": "Change one case in a list",
+            "es": "Cambia un caso en una lista"
+          },
+          "prompt": {
+            "en": "The list is `[{ kind: 'fee', cents: 40 }, { kind: 'refund', cents: 90 }, { kind: 'fee', cents: 10 }]`. Fictional rule: \"Each fee doubles. A refund does not change.\" Write `overFees(change)`, which changes the cents of each fee and keeps the order. Use it for the rule. Then use it with the identity, and say which law you see.",
+            "es": "La lista es `[{ kind: 'fee', cents: 40 }, { kind: 'refund', cents: 90 }, { kind: 'fee', cents: 10 }]`. Regla ficticia: «Cada comisión se duplica. Un reembolso no cambia». Escribe `overFees(change)`, que cambia los céntimos de cada comisión y conserva el orden. Úsala para la regla. Después úsala con la identidad y di qué ley ves."
+          },
+          "bankItemIds": [
+            "B-TS09-0006"
+          ],
+          "rubric": [
+            {
+              "id": "path",
+              "points": 5,
+              "text": {
+                "en": "Separates the path from the change.",
+                "es": "Separa la ruta del cambio."
+              }
+            },
+            {
+              "id": "refund",
+              "points": 5,
+              "text": {
+                "en": "Does not change the refund.",
+                "es": "No cambia el reembolso."
+              }
+            },
+            {
+              "id": "order",
+              "points": 5,
+              "text": {
+                "en": "Keeps the order and the length.",
+                "es": "Conserva el orden y la longitud."
+              }
+            },
+            {
+              "id": "law",
+              "points": 5,
+              "text": {
+                "en": "Names the identity law.",
+                "es": "Nombra la ley de identidad."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "fees-doubled-sum",
+              "prompt": {
+                "en": "Give the sum, in cents, of the full list after the rule.",
+                "es": "Da la suma, en céntimos, de la lista completa después de la regla."
+              },
+              "answers": [
+                "190"
+              ]
+            },
+            {
+              "id": "fees-identity-sum",
+              "prompt": {
+                "en": "Give the sum, in cents, of the full original list after `overFees` with the identity.",
+                "es": "Da la suma, en céntimos, de la lista original completa después de `overFees` con la identidad."
+              },
+              "answers": [
+                "140"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "filter-breaks-law",
+          "title": {
+            "en": "Find a path that breaks a law",
+            "es": "Encuentra una ruta que rompe una ley"
+          },
+          "prompt": {
+            "en": "The path `overLow(change)` changes a number only if it is less than 100. Let `f` add 60 and `g` add 5. For the start value 50, calculate `overLow(g)(overLow(f)(50))` and `overLow((n) => g(f(n)))(50)`. Say which law fails. Then give a start value less than 100 for which the two results are equal.",
+            "es": "La ruta `overLow(change)` cambia un número solo si es menor que 100. Sea `f` sumar 60 y `g` sumar 5. Con el valor de inicio 50, calcula `overLow(g)(overLow(f)(50))` y `overLow((n) => g(f(n)))(50)`. Di qué ley falla. Después da un valor de inicio menor que 100 con el que los dos resultados sean iguales."
+          },
+          "bankItemIds": [
+            "B-MA04-0033"
+          ],
+          "rubric": [
+            {
+              "id": "steps",
+              "points": 5,
+              "text": {
+                "en": "Calculates the two separate changes.",
+                "es": "Calcula los dos cambios separados."
+              }
+            },
+            {
+              "id": "composed",
+              "points": 5,
+              "text": {
+                "en": "Calculates the composed change.",
+                "es": "Calcula el cambio compuesto."
+              }
+            },
+            {
+              "id": "law",
+              "points": 5,
+              "text": {
+                "en": "Names the composition law.",
+                "es": "Nombra la ley de composición."
+              }
+            },
+            {
+              "id": "example",
+              "points": 5,
+              "text": {
+                "en": "Gives a start value of less than 40.",
+                "es": "Da un valor de inicio menor que 40."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "low-two-changes",
+              "prompt": {
+                "en": "Give `overLow(g)(overLow(f)(50))`.",
+                "es": "Da `overLow(g)(overLow(f)(50))`."
+              },
+              "answers": [
+                "110"
+              ]
+            },
+            {
+              "id": "low-composed-change",
+              "prompt": {
+                "en": "Give `overLow((n) => g(f(n)))(50)`.",
+                "es": "Da `overLow((n) => g(f(n)))(50)`."
+              },
+              "answers": [
+                "115"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M32",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M32-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-MONAD-TRANSFORMERS",
+          "C-EFFECT-INTERACTION"
+        ],
+        "difficulties": [
+          3,
+          4
+        ],
+        "codes": [
+          "MA02",
+          "MA03",
+          "MA04",
+          "MA05"
+        ]
+      },
+      "parts": [
+        {
+          "id": "two-effects-type",
+          "title": {
+            "en": "Join a record and a missing value",
+            "es": "Une un registro y un valor que falta"
+          },
+          "prompt": {
+            "en": "`Logged<A>` is `{ value: A; log: string[] }`. Two steps are `findPlan: (id: string) => Logged<Option<string>>` and `findFee: (plan: string) => Logged<Option<number>>`. Explain why `chain` of `Logged` cannot join them directly. Write the chain for `Logged<Option<A>>`. Give the record when `findPlan` fails, if each step writes one line.",
+            "es": "`Logged<A>` es `{ value: A; log: string[] }`. Dos pasos son `findPlan: (id: string) => Logged<Option<string>>` y `findFee: (plan: string) => Logged<Option<number>>`. Explica por qué `chain` de `Logged` no puede unirlos directamente. Escribe el `chain` para `Logged<Option<A>>`. Da el registro cuando falla `findPlan`, si cada paso escribe una línea."
+          },
+          "bankItemIds": [
+            "B-MA05-0023"
+          ],
+          "rubric": [
+            {
+              "id": "types",
+              "points": 5,
+              "text": {
+                "en": "Finds the types that do not agree.",
+                "es": "Encuentra los tipos que no concuerdan."
+              }
+            },
+            {
+              "id": "present",
+              "points": 5,
+              "text": {
+                "en": "Calls the next step for a present value.",
+                "es": "Llama al paso siguiente con un valor presente."
+              }
+            },
+            {
+              "id": "absent",
+              "points": 5,
+              "text": {
+                "en": "Keeps the record after a failure.",
+                "es": "Conserva el registro después de un fallo."
+              }
+            },
+            {
+              "id": "join",
+              "points": 5,
+              "text": {
+                "en": "Joins the records in order.",
+                "es": "Une los registros en orden."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "log-after-first-failure",
+              "prompt": {
+                "en": "How many lines does the record have when `findPlan` fails? Give a number.",
+                "es": "¿Cuántas líneas tiene el registro cuando falla `findPlan`? Da un número."
+              },
+              "answers": [
+                "1",
+                "one",
+                "uno",
+                "una"
+              ]
+            },
+            {
+              "id": "log-after-second-failure",
+              "prompt": {
+                "en": "How many lines does the record have when `findPlan` succeeds and `findFee` fails? Give a number.",
+                "es": "¿Cuántas líneas tiene el registro cuando `findPlan` tiene éxito y `findFee` falla? Da un número."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lift-a-step",
+          "title": {
+            "en": "Lift a step that cannot fail",
+            "es": "Eleva un paso que no puede fallar"
+          },
+          "prompt": {
+            "en": "In a chain of `Logged<Option<A>>`, a step `addTax: (cents: number) => Logged<number>` adds 10 percent and writes the line `tax`. It cannot fail. Write `lift`, and use it to put `addTax` in the chain. Calculate the value for a first step that gives `some(200)` and the line `read`. Say what occurs if the first step gives `none`.",
+            "es": "En una cadena de `Logged<Option<A>>`, un paso `addTax: (cents: number) => Logged<number>` suma un 10 por ciento y escribe la línea `tax`. No puede fallar. Escribe `lift` y úsala para poner `addTax` en la cadena. Calcula el valor con un primer paso que da `some(200)` y la línea `read`. Di qué ocurre si el primer paso da `none`."
+          },
+          "bankItemIds": [
+            "B-MA05-0024"
+          ],
+          "rubric": [
+            {
+              "id": "lift",
+              "points": 5,
+              "text": {
+                "en": "Puts the value in `some`.",
+                "es": "Pone el valor en `some`."
+              }
+            },
+            {
+              "id": "record",
+              "points": 5,
+              "text": {
+                "en": "Keeps the line of the step.",
+                "es": "Conserva la línea del paso."
+              }
+            },
+            {
+              "id": "value",
+              "points": 5,
+              "text": {
+                "en": "Calculates the tax.",
+                "es": "Calcula el impuesto."
+              }
+            },
+            {
+              "id": "none",
+              "points": 5,
+              "text": {
+                "en": "Says that the step does not run after a failure.",
+                "es": "Dice que el paso no se ejecuta después de un fallo."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "lifted-tax-value",
+              "prompt": {
+                "en": "Give the number in the final `some`, in cents.",
+                "es": "Da el número del `some` final, en céntimos."
+              },
+              "answers": [
+                "220"
+              ]
+            },
+            {
+              "id": "lifted-tax-skipped",
+              "prompt": {
+                "en": "The first step gives `none`. Is the line `tax` in the record? Answer yes or no.",
+                "es": "El primer paso da `none`. ¿Está la línea `tax` en el registro? Responde sí o no."
+              },
+              "answers": [
+                "no"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "what-stays",
+          "title": {
+            "en": "Decide what stays after a failure",
+            "es": "Decide qué queda después de un fallo"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"Book the claims one after the other: 100, 250, −1 and 80 cents. A negative claim is wrong and stops the work. The budget must then have its old value. The number of the claims that the program looked at must stay.\" The budget is 1000 cents, and each booked claim is subtracted. Write the type of the result, and give the final budget and the number.",
+            "es": "Regla ficticia: «Registra las reclamaciones una después de otra: 100, 250, −1 y 80 céntimos. Una reclamación negativa es incorrecta y para el trabajo. Entonces el presupuesto debe tener su valor antiguo. El número de reclamaciones que miró el programa debe quedar». El presupuesto es 1000 céntimos, y cada reclamación registrada se resta. Escribe el tipo del resultado y da el presupuesto final y el número."
+          },
+          "bankItemIds": [
+            "B-MA03-0017"
+          ],
+          "rubric": [
+            {
+              "id": "type",
+              "points": 5,
+              "text": {
+                "en": "Puts only the budget inside the failure.",
+                "es": "Pone solo el presupuesto dentro del fallo."
+              }
+            },
+            {
+              "id": "seen",
+              "points": 5,
+              "text": {
+                "en": "Counts the wrong claim also.",
+                "es": "Cuenta también la reclamación incorrecta."
+              }
+            },
+            {
+              "id": "budget",
+              "points": 5,
+              "text": {
+                "en": "Gives the old budget.",
+                "es": "Da el presupuesto antiguo."
+              }
+            },
+            {
+              "id": "compare",
+              "points": 5,
+              "text": {
+                "en": "Compares with the simple loop.",
+                "es": "Compara con el bucle simple."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "budget-after-failure",
+              "prompt": {
+                "en": "Give the final budget, in cents.",
+                "es": "Da el presupuesto final, en céntimos."
+              },
+              "answers": [
+                "1000",
+                "1,000",
+                "1 000",
+                "1.000"
+              ]
+            },
+            {
+              "id": "claims-seen",
+              "prompt": {
+                "en": "Give the number of the claims that the program looked at.",
+                "es": "Da el número de reclamaciones que miró el programa."
+              },
+              "answers": [
+                "3",
+                "three",
+                "tres"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "count-two-orders",
+          "title": {
+            "en": "Count the results of two orders",
+            "es": "Cuenta los resultados de dos órdenes"
+          },
+          "prompt": {
+            "en": "The state is one of 3 colors, and the value is a `boolean`. The failure has no information. For one input state, the order (1) gives `Option<{ value, state }>`, and the order (2) gives `{ value: Option<boolean>, state }`. Count the possible results of each order. Say which order can show the state after a failure.",
+            "es": "El estado es uno de 3 colores, y el valor es un `boolean`. El fallo no tiene información. Con un estado de entrada, el orden (1) da `Option<{ value, state }>`, y el orden (2) da `{ value: Option<boolean>, state }`. Cuenta los resultados posibles de cada orden. Di qué orden puede mostrar el estado después de un fallo."
+          },
+          "bankItemIds": [
+            "B-MA02-0041"
+          ],
+          "rubric": [
+            {
+              "id": "one",
+              "points": 5,
+              "text": {
+                "en": "Calculates 1 + 2 × 3.",
+                "es": "Calcula 1 + 2 × 3."
+              }
+            },
+            {
+              "id": "two",
+              "points": 5,
+              "text": {
+                "en": "Calculates (1 + 2) × 3.",
+                "es": "Calcula (1 + 2) × 3."
+              }
+            },
+            {
+              "id": "isomorphism",
+              "points": 5,
+              "text": {
+                "en": "Concludes that there is no isomorphism.",
+                "es": "Concluye que no hay isomorfismo."
+              }
+            },
+            {
+              "id": "state",
+              "points": 5,
+              "text": {
+                "en": "Selects the order that keeps the state.",
+                "es": "Elige el orden que conserva el estado."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "order-one-count",
+              "prompt": {
+                "en": "How many results are possible in the order (1)? Give a number.",
+                "es": "¿Cuántos resultados son posibles en el orden (1)? Da un número."
+              },
+              "answers": [
+                "7",
+                "seven",
+                "siete"
+              ]
+            },
+            {
+              "id": "order-two-count",
+              "prompt": {
+                "en": "How many results are possible in the order (2)? Give a number.",
+                "es": "¿Cuántos resultados son posibles en el orden (2)? Da un número."
+              },
+              "answers": [
+                "9",
+                "nine",
+                "nueve"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "general-transformer",
+          "title": {
+            "en": "Use the transformer with a list",
+            "es": "Usa el transformador con una lista"
+          },
+          "prompt": {
+            "en": "The outer monad is the list: `of(a) = [a]`, and `chain` is `flatMap`. The option transformer gives a chain for `readonly Option<A>[]`. The first step gives `[some(1), none, some(5)]`. The next step for `n` gives `[some(n), some(n * 10)]`. Calculate the result. Say what occurs to the `none`.",
+            "es": "La mónada exterior es la lista: `of(a) = [a]`, y `chain` es `flatMap`. El transformador de opción da un `chain` para `readonly Option<A>[]`. El primer paso da `[some(1), none, some(5)]`. El paso siguiente con `n` da `[some(n), some(n * 10)]`. Calcula el resultado. Di qué ocurre con el `none`."
+          },
+          "bankItemIds": [
+            "B-MA04-0034"
+          ],
+          "rubric": [
+            {
+              "id": "chain",
+              "points": 5,
+              "text": {
+                "en": "Uses `flatMap` and looks at the option.",
+                "es": "Usa `flatMap` y mira la opción."
+              }
+            },
+            {
+              "id": "none",
+              "points": 5,
+              "text": {
+                "en": "Keeps the `none` as one element.",
+                "es": "Conserva el `none` como un elemento."
+              }
+            },
+            {
+              "id": "result",
+              "points": 5,
+              "text": {
+                "en": "Gives the complete list in order.",
+                "es": "Da la lista completa en orden."
+              }
+            },
+            {
+              "id": "general",
+              "points": 5,
+              "text": {
+                "en": "Uses only the operations of the outer monad.",
+                "es": "Usa solo las operaciones de la mónada exterior."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "transformed-list-length",
+              "prompt": {
+                "en": "How many elements does the result have, with each `none` included? Give a number.",
+                "es": "¿Cuántos elementos tiene el resultado, incluido cada `none`? Da un número."
+              },
+              "answers": [
+                "5",
+                "five",
+                "cinco"
+              ]
+            },
+            {
+              "id": "transformed-list-sum",
+              "prompt": {
+                "en": "Give the sum of all the present numbers in the result.",
+                "es": "Da la suma de todos los números presentes en el resultado."
+              },
+              "answers": [
+                "66"
               ]
             }
           ]

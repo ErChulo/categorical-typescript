@@ -9,7 +9,9 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 - Lesson 8.2: the identity laws and associativity as tests, and a mistake that they do not find.
 - Modules 15, 16 and 18 to 21, which complete the phase on the type system. Each has two lessons and
   one assessment.
-- 23 source records with snapshots.
+- Modules 25 and 27 to 32, which complete the phase on structures: applicatives, comonads, folds,
+  recursion schemes, adjunctions, optics and monad transformers.
+- 49 source records with snapshots.
 
 ### Changed
 

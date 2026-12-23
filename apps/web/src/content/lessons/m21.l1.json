@@ -180,16 +180,16 @@
       },
       "paragraphs": [
         {
-          "en": "`Company` has a field `parts: readonly Company[]`. The type contains itself, and this is permitted, because the list can be empty. An empty list ends the tree. `type Loop = Loop` is an error: it has no field and no list, so it does not describe a value.",
-          "es": "`Company` tiene un campo `parts: readonly Company[]`. El tipo se contiene a sí mismo, y está permitido, porque la lista puede estar vacía. Una lista vacía termina el árbol. `type Loop = Loop` es un error: no tiene ningún campo ni lista, así que no describe ningún valor."
+          "en": "`Company` has a field `parts: readonly Company[]`. The type contains itself inside a field, and the compiler permits this. The list can be empty, and an empty list ends the tree. `type Loop = Loop` is an error: it has no field and no list, so it does not describe a value.",
+          "es": "`Company` tiene un campo `parts: readonly Company[]`. El tipo se contiene a sí mismo dentro de un campo, y el compilador lo permite. La lista puede estar vacía, y una lista vacía termina el árbol. `type Loop = Loop` es un error: no tiene ningún campo ni lista, así que no describe ningún valor."
         },
         {
           "en": "The function has the form of the type. `foldCompany` first calculates the result of each part. Then it gives the company and the list of results to your function. For a sum, the result is a number. For the number of levels, the same fold works with a different function.",
           "es": "La función tiene la forma del tipo. `foldCompany` calcula primero el resultado de cada parte. Después da a tu función la empresa y la lista de resultados. En una suma, el resultado es un número. Para el número de niveles, el mismo plegado trabaja con una función distinta."
         },
         {
-          "en": "Utility types make a type from another type. `Pick<Company, 'name' | 'amount'>` has two fields. `Partial<…>` makes them optional. So `CompanyChange` is the type of a correction, and it follows each change of `Company`.",
-          "es": "Los tipos de utilidad crean un tipo a partir de otro. `Pick<Company, 'name' | 'amount'>` tiene dos campos. `Partial<…>` los hace opcionales. Así, `CompanyChange` es el tipo de una corrección, y sigue cada cambio de `Company`."
+          "en": "Utility types make a type from another type. `Pick<Company, 'name' | 'amount'>` has two fields. `Partial<…>` makes them optional. So `CompanyChange` is the type of a correction. If the type of `name` or `amount` changes in `Company`, it changes here too. A new field does not enter automatically. `Omit<Company, 'parts'>` has all the fields except `parts`.",
+          "es": "Los tipos de utilidad crean un tipo a partir de otro. `Pick<Company, 'name' | 'amount'>` tiene dos campos. `Partial<…>` los hace opcionales. Así, `CompanyChange` es el tipo de una corrección. Si el tipo de `name` o de `amount` cambia en `Company`, cambia también aquí. Un campo nuevo no entra automáticamente. `Omit<Company, 'parts'>` tiene todos los campos menos `parts`."
         }
       ]
     },
@@ -200,8 +200,8 @@
       },
       "paragraphs": [
         {
-          "en": "The compiler checks each level of the tree and the fields of a change. It also accepts `{ amount: undefined }` as a change, because `?` permits `undefined` in this project. Then the amount is lost. The function `edit` keeps the old value in this case.",
-          "es": "El compilador comprueba cada nivel del árbol y los campos de un cambio. También acepta `{ amount: undefined }` como cambio, porque `?` permite `undefined` en este proyecto. Entonces el importe se pierde. La función `edit` conserva el valor antiguo en este caso."
+          "en": "The compiler checks each level of the tree and the fields of a change. It also accepts `{ amount: undefined }` as a change, because `?` permits `undefined` in this project. With `{ ...company, ...change }`, this `undefined` replaces the amount. The function `edit` keeps the old value in this case.",
+          "es": "El compilador comprueba cada nivel del árbol y los campos de un cambio. También acepta `{ amount: undefined }` como cambio, porque `?` permite `undefined` en este proyecto. Con `{ ...company, ...change }`, este `undefined` reemplaza el importe. La función `edit` conserva el valor antiguo en este caso."
         },
         {
           "en": "The tests sample one, two and three levels, and a change with `undefined`.",
@@ -216,7 +216,7 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare a sum for two levels with a fold for each level.",
+      "en": "Continue in pension-lab. Compare a sum for two levels with one fold for all the levels.",
       "es": "Continúa en pension-lab. Compara una suma de dos niveles con un plegado de todos los niveles."
     },
     "steps": [

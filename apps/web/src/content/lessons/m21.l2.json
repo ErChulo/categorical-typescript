@@ -182,15 +182,15 @@
       },
       "paragraphs": [
         {
-          "en": "A brand is a field that exists only in the type: `type MonthCents = number & { readonly [unit]: 'month' }`. No program makes this field. `unit` is a `unique symbol`, so no other type has the same key. A normal number has no such field, so it is not a `MonthCents`. A `YearCents` has a different text at the key, so you cannot exchange them.",
-          "es": "Una marca es un campo que existe solo en el tipo: `type MonthCents = number & { readonly [unit]: 'month' }`. Ningún programa crea este campo. `unit` es un `unique symbol`, así que ningún otro tipo tiene la misma clave. Un número normal no tiene ese campo, así que no es un `MonthCents`. Un `YearCents` tiene un texto distinto en la clave, así que no puedes intercambiarlos."
+          "en": "A brand is a field that exists only in the type: `type MonthCents = number & { readonly [unit]: 'month' }`. No program makes this field. `unit` is a `unique symbol`, so no other declaration makes the same key. A normal number has no such field, so it is not a `MonthCents`. A `YearCents` has a different text at the key, so you cannot exchange them.",
+          "es": "Una marca es un campo que existe solo en el tipo: `type MonthCents = number & { readonly [unit]: 'month' }`. Ningún programa crea este campo. `unit` es un `unique symbol`, así que ninguna otra declaración crea la misma clave. Un número normal no tiene ese campo, así que no es un `MonthCents`. Un `YearCents` tiene un texto distinto en la clave, así que no puedes intercambiarlos."
         },
         {
           "en": "You need one function that checks a number and then gives it the brand with an assertion. This function is the door. The brand means: this value went through the door.",
           "es": "Necesitas una función que compruebe un número y después le dé la marca con una aserción. Esta función es la puerta. La marca significa: este valor pasó por la puerta."
         },
         {
-          "en": "The rule has two containers: a list and an optional value. Both have a `map`. In TypeScript you cannot write a type variable `F` and then `F<A>`. So this course uses a table: `Containers<A>` has one row for each container, and `Containers<A>[F]` means \"the container `F` of `A`\". Then `yearly` is one function for each row.",
+          "en": "The rule has two containers: a list and an optional value. Both have a `map`. In TypeScript you cannot write a type variable `F` and then `F<A>`. So this course uses a table: `Containers<A>` has one row for each container, and `Containers<A>[F]` means \"the container `F` of `A`\". Then `yearly` is one function for all the rows.",
           "es": "La regla tiene dos contenedores: una lista y un valor opcional. Los dos tienen un `map`. En TypeScript no puedes escribir una variable de tipo `F` y después `F<A>`. Por eso este curso usa una tabla: `Containers<A>` tiene una fila para cada contenedor, y `Containers<A>[F]` significa «el contenedor `F` de `A`». Entonces `yearly` es una función para todas las filas."
         }
       ]
@@ -206,12 +206,12 @@
           "es": "El compilador rechaza un número normal y un año en el lugar de un mes. Cree las aserciones de la puerta y de `toYear`. Un valor con marca es un número normal en ejecución, y `amount * 2` tiene otra vez el tipo `number`."
         },
         {
-          "en": "The tests sample the door and the two containers. They also test the identity law of each `map`.",
-          "es": "Las pruebas muestrean la puerta y los dos contenedores. También prueban la ley de identidad de cada `map`."
+          "en": "The tests sample the door and the two containers. They also test the identity law of each `map`. This law says that `map` with the function `(a) => a` gives back an equal value.",
+          "es": "Las pruebas muestrean la puerta y los dos contenedores. También prueban la ley de identidad de cada `map`. Esta ley dice que `map` con la función `(a) => a` devuelve un valor igual."
         },
         {
-          "en": "A proof about the door reads its one `return` with a brand. It is after the check, so each `MonthCents` from the door is a whole number from 0. This is true only when no other code writes `as MonthCents`. The compiler does not prevent this, so search for the text `as MonthCents`.",
-          "es": "Una demostración sobre la puerta lee su único `return` con marca. Está después de la comprobación, así que cada `MonthCents` de la puerta es un número entero desde 0. Esto es verdad solo cuando ningún otro código escribe `as MonthCents`. El compilador no lo impide, así que busca el texto `as MonthCents`."
+          "en": "A proof about the door reads its one `return` with a brand. It is after the check, so each `MonthCents` from the door is a whole number from 0. For every `MonthCents` in the program, this is true only when no other code makes one with an assertion. The compiler does not prevent this, so search for the text `as MonthCents`.",
+          "es": "Una demostración sobre la puerta lee su único `return` con marca. Está después de la comprobación, así que cada `MonthCents` de la puerta es un número entero desde 0. Para todos los `MonthCents` del programa, esto es verdad solo cuando ningún otro código crea uno con una aserción. El compilador no lo impide, así que busca el texto `as MonthCents`."
         }
       ]
     }

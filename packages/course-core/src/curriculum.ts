@@ -669,6 +669,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Combine independent computations and collect every error instead of stopping at the first.',
       es: 'Combina cálculos independientes y recoge todos los errores en vez de parar en el primero.',
     },
+    lessons: [
+      {
+        id: 'M25.L1',
+        authored: true,
+        title: { en: 'Join values that do not depend on each other', es: 'Une valores que no dependen entre sí' },
+      },
+      {
+        id: 'M25.L2',
+        authored: true,
+        title: { en: 'Show all the errors together', es: 'Muestra todos los errores juntos' },
+      },
+    ],
   },
   {
     id: 'M26',
@@ -703,6 +715,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'The dual picture: a value with context. Useful for audit and period control, rare elsewhere.',
       es: 'La imagen dual: un valor con contexto. Útil para auditoría y control de periodos, raro en otros sitios.',
     },
+    lessons: [
+      {
+        id: 'M27.L1',
+        authored: true,
+        title: { en: 'Calculate a value from its neighbors', es: 'Calcula un valor a partir de sus vecinos' },
+      },
+      {
+        id: 'M27.L2',
+        authored: true,
+        title: { en: 'Compose two rules that look at neighbors', es: 'Compón dos reglas que miran a los vecinos' },
+      },
+    ],
   },
   {
     id: 'M28',
@@ -714,6 +738,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Reduce to one value, or walk a structure while effects happen in a known order.',
       es: 'Reduce a un valor, o recorre una estructura mientras los efectos ocurren en un orden conocido.',
     },
+    lessons: [
+      {
+        id: 'M28.L1',
+        authored: true,
+        title: { en: 'Separate the walk from the calculation', es: 'Separa el recorrido del cálculo' },
+      },
+      {
+        id: 'M28.L2',
+        authored: true,
+        title: { en: 'Turn a list of results into one result', es: 'Convierte una lista de resultados en un resultado' },
+      },
+    ],
   },
   {
     id: 'M29',
@@ -725,6 +761,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'F-algebras, catamorphisms, coalgebras and anamorphisms, and when plain recursion is better.',
       es: 'F-álgebras, catamorfismos, coálgebras y anamorfismos, y cuándo la recursión simple es mejor.',
     },
+    lessons: [
+      {
+        id: 'M29.L1',
+        authored: true,
+        title: { en: 'Give one formula many meanings', es: 'Da muchos significados a una fórmula' },
+      },
+      {
+        id: 'M29.L2',
+        authored: true,
+        title: { en: 'Build a payment plan from a debt', es: 'Crea un plan de pagos a partir de una deuda' },
+      },
+    ],
   },
   {
     id: 'M30',
@@ -736,6 +784,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'The three ideas that explain why a refactor is safe, kept short and tied to code.',
       es: 'Las tres ideas que explican por qué una refactorización es segura, breves y ligadas al código.',
     },
+    lessons: [
+      {
+        id: 'M30.L1',
+        authored: true,
+        title: { en: 'Join partial reports without an error', es: 'Une informes parciales sin errores' },
+      },
+      {
+        id: 'M30.L2',
+        authored: true,
+        title: { en: 'Do three steps in one pass', es: 'Haz tres pasos en un recorrido' },
+      },
+    ],
   },
   {
     id: 'M31',
@@ -747,6 +807,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Lenses, prisms and traversals: read and update deep data without mutation.',
       es: 'Lentes, prismas y recorridos: lee y actualiza datos profundos sin mutación.',
     },
+    lessons: [
+      {
+        id: 'M31.L1',
+        authored: true,
+        title: { en: 'Change one deep field', es: 'Cambia un campo profundo' },
+      },
+      {
+        id: 'M31.L2',
+        authored: true,
+        title: { en: 'Change only the payments that match', es: 'Cambia solo los pagos que coinciden' },
+      },
+    ],
   },
   {
     id: 'M32',
@@ -758,6 +830,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Stack effects, lift between layers, and see why the stack order changes behaviour.',
       es: 'Apila efectos, eleva entre capas y observa por qué el orden de la pila cambia el comportamiento.',
     },
+    lessons: [
+      {
+        id: 'M32.L1',
+        authored: true,
+        title: { en: 'Search and keep a record', es: 'Busca y guarda un registro' },
+      },
+      {
+        id: 'M32.L2',
+        authored: true,
+        title: { en: 'Decide what stays after a failure', es: 'Decide qué queda después de un fallo' },
+      },
+    ],
   },
   {
     id: 'M33',
@@ -1001,8 +1085,8 @@ export const EARLIER_REVISIONS: readonly {
   { revision: '2026.1', gated: ['M13'] },
   // Version 1.1 adds M05, M06 and M07 before M08.
   { revision: '2026.2', gated: ['M08'] },
-  // Version 1.2 adds M15 and M16 before M17, and M18 to M21 before M22.
-  { revision: '2026.3', gated: ['M17', 'M22'] },
+  // Version 1.2 adds M15 and M16 before M17, M18 to M21 before M22, and M25 before M26.
+  { revision: '2026.3', gated: ['M17', 'M22', 'M26'] },
 ];
 
 /**

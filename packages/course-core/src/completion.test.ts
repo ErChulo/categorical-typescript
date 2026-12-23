@@ -255,7 +255,7 @@ describe('completion predicate', () => {
         (module) => module.id,
       ),
     );
-    expect(state.missingModules).not.toContain('M25');
+    expect(state.missingModules).not.toContain('M43');
     expect(state.missingCapstones).toEqual(['C01', 'C02', 'C03', 'C04', 'C05', 'C06']);
     expect(courseComplete(EMPTY, COURSE_MODULES)).toBe(false);
   });

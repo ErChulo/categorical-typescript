@@ -10,7 +10,7 @@ today.
 
 ## Status
 
-**Release 1.2.** The course has 25 written modules (M01 to M24, M26) with one
+**Release 1.2.** The course has 32 written modules (M01 to M32) with one
 assessment each, and 12 capstones. The other modules are on the roadmap. `docs/CURRENT-STATE.md` gives the counts and
 `docs/V1-PLAN.md` gives the plan. ADR 0027 records the owner decisions for this release.
 

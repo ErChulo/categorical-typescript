@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 5,
+  "id": "M30.L2",
+  "moduleId": "M30",
+  "title": {
+    "en": "Do three steps in one pass",
+    "es": "Haz tres pasos en un recorrido"
+  },
+  "concepts": [
+    "C-YONEDA-PROFUNCTORS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M29"
+    ],
+    "lessons": [
+      "M30.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-YONEDA",
+        "locator": "15 The Yoneda Lemma",
+        "supportedClaim": "There is a one-to-one relation between natural transformations from a hom-functor to F and the elements of F a."
+      },
+      {
+        "sourceId": "SRC-CTFP-YONEDA-HASKELL",
+        "locator": "15.1 Yoneda in Haskell",
+        "supportedClaim": "The two representations have the same information."
+      },
+      {
+        "sourceId": "SRC-CTFP-PROFUNCTORS",
+        "locator": "8.7 Profunctors",
+        "supportedClaim": "The function arrow is contravariant in its first argument and covariant in its second."
+      }
+    ],
+    "adaptationDescription": "The Yoneda lemma and profunctors come from chapters 8 and 15 of Category Theory for Programmers. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Represent a list by a function that waits for the last step.",
+      "es": "Representar una lista con una función que espera el último paso."
+    },
+    {
+      "en": "Join many `map` calls into one pass.",
+      "es": "Unir muchas llamadas a `map` en un solo recorrido."
+    },
+    {
+      "en": "Change the input and the output of a rule with `dimap`.",
+      "es": "Cambiar la entrada y la salida de una regla con `dimap`."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"For each pension in the list, add 2 percent, then subtract a fee of 150 cents, and then make a line of text in euros. A part of a cent is removed after the 2 percent. The list can have a million pensions.\"",
+          "es": "Esta regla de pensiones es ficticia: «A cada pensión de la lista, suma el 2 por ciento, después resta una comisión de 150 céntimos, y después crea una línea de texto en euros. Se elimina la parte de un céntimo después del 2 por ciento. La lista puede tener un millón de pensiones»."
+        },
+        {
+          "en": "The three steps are separate rules with separate tests. The program must not make two lists that nobody needs.",
+          "es": "Los tres pasos son reglas separadas con pruebas separadas. El programa no debe crear dos listas que nadie necesita."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is `list.map(raise).map(subtractFee).map(line)`. It is clear and correct, and it makes three lists. For most lists this is fine.",
+          "es": "La solución simple es `list.map(raise).map(subtractFee).map(line)`. Es clara y correcta, y crea tres listas. Con la mayoría de las listas está bien."
+        },
+        {
+          "en": "By hand you can write one `map` with the three calls inside. But if the steps come from different parts of the program, no place has all three.",
+          "es": "A mano puedes escribir un `map` con las tres llamadas dentro. Pero si los pasos vienen de partes distintas del programa, ningún lugar tiene los tres."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Yoneda in code",
+        "es": "Yoneda en código"
+      },
+      "paragraphs": [
+        {
+          "en": "A `Later<A>` is a function that asks: \"What is your last step `A → R`?\" Then it gives the list of `R`. It must work for each type `R`: `<R>(last: (a: A) => R) => readonly R[]`.",
+          "es": "Un `Later<A>` es una función que pregunta: «¿Cuál es tu último paso `A → R`?» Después da la lista de `R`. Debe trabajar con cualquier tipo `R`: `<R>(last: (a: A) => R) => readonly R[]`."
+        },
+        {
+          "en": "`later(list)` waits: it does not walk. `now(x)` gives the identity as the last step, and you get the list. The Yoneda lemma says that these two forms have the same information, for each functor and not only for lists.",
+          "es": "`later(list)` espera: no recorre. `now(x)` da la identidad como último paso, y recibes la lista. El lema de Yoneda dice que estas dos formas tienen la misma información, con cualquier funtor y no solo con listas."
+        },
+        {
+          "en": "`mapLater(x, f)` does not walk. It only puts `f` before the last step. After three calls, `now` walks one time with the composed function.",
+          "es": "`mapLater(x, f)` no recorre. Solo pone `f` antes del último paso. Después de tres llamadas, `now` recorre una vez con la función compuesta."
+        },
+        {
+          "en": "A function has two ends. `dimap(before, after)(rule)` changes the input with `before` and the output with `after`. The input goes backward and the output goes forward, as in lesson 18.1. So a rule in cents can serve a screen in euros.",
+          "es": "Una función tiene dos extremos. `dimap(before, after)(rule)` cambia la entrada con `before` y la salida con `after`. La entrada va hacia atrás y la salida va hacia delante, como en la lección 18.1. Por eso una regla en céntimos puede servir a una pantalla en euros."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that each step fits the step before it. It does not count the walks.",
+          "es": "El compilador comprueba que cada paso encaje con el anterior. No cuenta los recorridos."
+        },
+        {
+          "en": "The tests compare the results and record the order of the calls. With three `map` calls, step 1 runs for all the items first. With `Later`, each item goes through all the steps.",
+          "es": "Las pruebas comparan los resultados y registran el orden de las llamadas. Con tres `map`, el paso 1 se ejecuta primero con todos los elementos. Con `Later`, cada elemento pasa por todos los pasos."
+        },
+        {
+          "en": "The proof that the results are equal uses the composition law of module 23: `map(g)` after `map(f)` is `map` of the composition. `now(mapLater(mapLater(later(list), f), g))` is `list.map((a) => g(f(a)))`, and this is `list.map(f).map(g)`. The law needs pure steps. If a step writes to the screen, the order of the writes changes.",
+          "es": "La demostración de que los resultados son iguales usa la ley de composición del módulo 23: `map(g)` después de `map(f)` es `map` de la composición. `now(mapLater(mapLater(later(list), f), g))` es `list.map((a) => g(f(a)))`, y esto es `list.map(f).map(g)`. La ley necesita pasos puros. Si un paso escribe en la pantalla, cambia el orden de las escrituras."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare three lists with one pass.",
+      "es": "Continúa en pension-lab. Compara tres listas con un recorrido."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/later-simple.ts\nexport const raise = (cents: number): number => Math.floor((cents * 102) / 100);\nexport const subtractFee = (cents: number): number => cents - 150;\nexport const line = (cents: number): string => `${(cents / 100).toFixed(2)} EUR`;\n\nexport function simpleLines(pensions: readonly number[]): readonly string[] {\n  return pensions.map(raise).map(subtractFee).map(line);\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/later-simple.ts. `toFixed(2)` writes a number with two decimals. Each `map` makes a new list.",
+          "es": "Guarda esto como src/later-simple.ts. `toFixed(2)` escribe un número con dos decimales. Cada `map` crea una lista nueva."
+        }
+      },
+      {
+        "text": "// src/later.ts\nimport { line, raise, subtractFee } from './later-simple.js';\n\nexport type Later<A> = <R>(last: (a: A) => R) => readonly R[];\n\nexport const later =\n  <A>(items: readonly A[]): Later<A> =>\n  (last) =>\n    items.map((item) => last(item));\n\nexport const now = <A>(x: Later<A>): readonly A[] => x((a) => a);\n\nexport const mapLater =\n  <A, B>(x: Later<A>, f: (a: A) => B): Later<B> =>\n  (last) =>\n    x((a) => last(f(a)));\n\nexport function lines(pensions: readonly number[]): readonly string[] {\n  const raised = mapLater(later(pensions), raise);\n  const paid = mapLater(raised, subtractFee);\n  return now(mapLater(paid, line));\n}\n\nexport const dimap =\n  <A, B, C, D>(before: (a: A) => B, after: (c: C) => D) =>\n  (rule: (b: B) => C) =>\n  (a: A): D =>\n    after(rule(before(a)));\n\nconst toCents = (euros: number): number => Math.round(euros * 100);\nexport const raiseEuros = dimap(toCents, line)(raise);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/later.ts. Only `now` walks the list. `raiseEuros` uses the rule in cents.",
+          "es": "Guarda esto como src/later.ts. Solo `now` recorre la lista. `raiseEuros` usa la regla en céntimos."
+        }
+      },
+      {
+        "text": "// src/later-checks.ts\nimport { line, subtractFee } from './later-simple.js';\nimport { dimap, later, mapLater, type Later } from './later.js';\n\n// @ts-expect-error the fee step needs a number, and line gives a text.\nexport const wrongOrder = () => mapLater(mapLater(later([100]), line), subtractFee);\n\n// @ts-expect-error a Later must work for each type R, not only for numbers.\nexport const onlyNumbers: Later<number> = (last: (a: number) => number) => [last(1)];\n\n// @ts-expect-error the rule needs cents as a number.\nexport const textInput = dimap((text: string) => text, line)(subtractFee);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/later-checks.ts. The three marked lines are expected errors.",
+          "es": "Guarda esto como src/later-checks.ts. Las tres líneas marcadas son errores esperados."
+        }
+      },
+      {
+        "text": "// test/later.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { simpleLines } from '../dist/later-simple.js';\nimport { later, lines, mapLater, now, raiseEuros } from '../dist/later.js';\n\nconst pensions = [100000, 99999];\n\ntest('the lines agree with the simple solution', () => {\n  assert.deepEqual(lines(pensions), ['1018.50 EUR', '1018.48 EUR']);\n  for (const list of [pensions, []]) assert.deepEqual(lines(list), simpleLines(list));\n});\n\ntest('later and now are inverse', () => {\n  assert.deepEqual(now(later(pensions)), pensions);\n});\n\ntest('each item goes through all the steps', () => {\n  const calls = [];\n  const step = (name) => (x) => {\n    calls.push(`${name}${x}`);\n    return x;\n  };\n  [1, 2].map(step('a')).map(step('b'));\n  assert.deepEqual(calls.splice(0), ['a1', 'a2', 'b1', 'b2']);\n  now(mapLater(mapLater(later([1, 2]), step('a')), step('b')));\n  assert.deepEqual(calls, ['a1', 'b1', 'a2', 'b2']);\n});\n\ntest('dimap changes the two ends of a rule', () => {\n  assert.equal(raiseEuros(1000), '1020.00 EUR');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/later.test.js. `calls.splice(0)` gives the recorded calls and makes the list empty. This test shows the one pass.",
+          "es": "Guarda esto como test/later.test.js. `calls.splice(0)` da las llamadas registradas y vacía la lista. Esta prueba muestra el único recorrido."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/later.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M30.L2.P1",
+      "question": {
+        "en": "How many times does `mapLater(mapLater(later(list), f), g)` call `f` before you call `now`? And after, for a list of 3?",
+        "es": "¿Cuántas veces llama `mapLater(mapLater(later(list), f), g)` a `f` antes de llamar a `now`? ¿Y después, con una lista de 3?"
+      },
+      "answer": {
+        "en": "Before `now`: 0 times. `mapLater` only builds functions. After `now`: 3 times, one for each item.",
+        "es": "Antes de `now`: 0 veces. `mapLater` solo construye funciones. Después de `now`: 3 veces, una con cada elemento."
+      }
+    },
+    {
+      "id": "M30.L2.P2",
+      "question": {
+        "en": "You call `now(x)` two times for the same `x`. What occurs? Is this a problem for pure steps?",
+        "es": "Llamas dos veces a `now(x)` con la misma `x`. ¿Qué ocurre? ¿Es un problema con pasos puros?"
+      },
+      "answer": {
+        "en": "The program walks the list and runs all the steps again. The results are equal, but you pay the time two times. Keep the list from the first call.",
+        "es": "El programa recorre la lista y ejecuta otra vez todos los pasos. Los resultados son iguales, pero pagas el tiempo dos veces. Guarda la lista de la primera llamada."
+      }
+    },
+    {
+      "id": "M30.L2.P3",
+      "question": {
+        "en": "New fictional rule: \"A screen sends the pension as a text in cents, such as `100000`, and shows the raised pension as a number of cents.\" Use `dimap` with `raise`. What is missing for a wrong text?",
+        "es": "Regla ficticia nueva: «Una pantalla envía la pensión como texto en céntimos, como `100000`, y muestra la pensión aumentada como un número de céntimos». Usa `dimap` con `raise`. ¿Qué falta para un texto incorrecto?"
+      },
+      "answer": {
+        "en": "`dimap((text: string) => Number(text), (cents: number) => cents)(raise)`. For `100000` it gives 102 000. For a wrong text, `Number` gives `NaN`, and the rule gives `NaN`. So check the text first, as in lesson 28.2, and call the rule only with a correct number.",
+        "es": "`dimap((text: string) => Number(text), (cents: number) => cents)(raise)`. Con `100000` da 102 000. Con un texto incorrecto, `Number` da `NaN`, y la regla da `NaN`. Por eso comprueba primero el texto, como en la lección 28.2, y llama a la regla solo con un número correcto."
+      }
+    }
+  ]
+}

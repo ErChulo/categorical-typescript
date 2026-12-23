@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 5,
+  "id": "M32.L2",
+  "moduleId": "M32",
+  "title": {
+    "en": "Decide what stays after a failure",
+    "es": "Decide qué queda después de un fallo"
+  },
+  "concepts": [
+    "C-EFFECT-INTERACTION"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M31"
+    ],
+    "lessons": [
+      "M32.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "union-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-MONAD-ORDER",
+        "locator": "Examples",
+        "supportedClaim": "Monad transformations are usually not commutative."
+      },
+      {
+        "sourceId": "SRC-WIKI-MONAD-STATE",
+        "locator": "The state monad transformer",
+        "supportedClaim": "The state monad transformer puts a state in another monad."
+      }
+    ],
+    "adaptationDescription": "The two orders of state and option come from the article on monad transformers. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Write the two types for a state and a failure.",
+      "es": "Escribir los dos tipos para un estado y un fallo."
+    },
+    {
+      "en": "Say what each order keeps after a failure.",
+      "es": "Decir qué conserva cada orden después de un fallo."
+    },
+    {
+      "en": "Select the order from the rule.",
+      "es": "Elegir el orden a partir de la regla."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"Read the payments one after the other, and add them to the account. A payment of 0 cents or less is wrong. At a wrong payment, stop. The account must then be as it was before the first payment. But the counter of the payments that were read must keep its value for the audit.\"",
+          "es": "Esta regla de pensiones es ficticia: «Lee los pagos uno después de otro y súmalos a la cuenta. Un pago de 0 céntimos o menos es incorrecto. En un pago incorrecto, para. Entonces la cuenta debe quedar como antes del primer pago. Pero el contador de los pagos leídos debe conservar su valor para la auditoría»."
+        },
+        {
+          "en": "There are two states and one failure. The rule treats the two states differently.",
+          "es": "Hay dos estados y un fallo. La regla trata los dos estados de forma distinta."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is a loop that changes the account and the counter, and stops at a wrong payment. It returns the two numbers.",
+          "es": "La solución simple es un bucle que cambia la cuenta y el contador, y para en un pago incorrecto. Devuelve los dos números."
+        },
+        {
+          "en": "After a failure, this loop returns an account with a part of the payments. The rule does not permit this. You need a copy of the old account, and it is easy to forget it.",
+          "es": "Después de un fallo, este bucle devuelve una cuenta con una parte de los pagos. La regla no lo permite. Necesitas una copia de la cuenta antigua, y es fácil olvidarla."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The order of the effects",
+        "es": "El orden de los efectos"
+      },
+      "paragraphs": [
+        {
+          "en": "There are two orders for a state `S` and a failure. In `S → Option<{ value, state }>` the failure is on the outside: after a failure there is no state. In `S → { value: Option<A>, state }` the state is on the outside: after a failure the last state is still there.",
+          "es": "Hay dos órdenes para un estado `S` y un fallo. En `S → Option<{ value, state }>` el fallo está fuera: después de un fallo no hay estado. En `S → { value: Option<A>, state }` el estado está fuera: después de un fallo el último estado sigue ahí."
+        },
+        {
+          "en": "The first order is a transaction: all or nothing. The second is a record of what occurred. The two types are not isomorphic, so the order of the transformers is a decision of the rule and not of style.",
+          "es": "El primer orden es una transacción: todo o nada. El segundo es un registro de lo que ocurrió. Los dos tipos no son isomorfos, así que el orden de los transformadores es una decisión de la regla y no de estilo."
+        },
+        {
+          "en": "Our rule needs both. The counter is outside the failure, and the account is inside: `{ read: number, account: Option<number> }`.",
+          "es": "Nuestra regla necesita los dos. El contador está fuera del fallo, y la cuenta está dentro: `{ read: number, account: Option<number> }`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that you look at the option before you use the new account. The type says that a failure has no new account. It also says that the counter is always present.",
+          "es": "El compilador comprueba que mires la opción antes de usar la cuenta nueva. El tipo dice que un fallo no tiene una cuenta nueva. También dice que el contador está siempre."
+        },
+        {
+          "en": "The tests sample correct payments, a wrong payment in the middle and an empty list. They show the different result of the simple loop.",
+          "es": "Las pruebas muestrean pagos correctos, un pago incorrecto en medio y una lista vacía. Muestran el resultado distinto del bucle simple."
+        },
+        {
+          "en": "The proof that the old account is safe reads `applyPayments`: it never writes to the account, and after a failure `account` is `none`. `settle` then gives back the old number. This is true for each list of payments.",
+          "es": "La demostración de que la cuenta antigua está segura lee `applyPayments`: nunca escribe en la cuenta, y después de un fallo `account` es `none`. Entonces `settle` devuelve el número antiguo. Es verdad con cualquier lista de pagos."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare a loop with a type that says what stays.",
+      "es": "Continúa en pension-lab. Compara un bucle con un tipo que dice qué queda."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/settle-simple.ts\nexport function simpleSettle(start: number, payments: readonly number[]) {\n  let account = start;\n  let read = 0;\n  for (const cents of payments) {\n    read += 1;\n    if (cents <= 0) return { account, read };\n    account += cents;\n  }\n  return { account, read };\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/settle-simple.ts. After a wrong payment, the account has a part of the payments.",
+          "es": "Guarda esto como src/settle-simple.ts. Después de un pago incorrecto, la cuenta tiene una parte de los pagos."
+        }
+      },
+      {
+        "text": "// src/settle.ts\nexport type Option<A> = { readonly tag: 'none' } | { readonly tag: 'some'; readonly value: A };\n\nexport interface Outcome {\n  // The counter is outside the failure, so it always stays.\n  readonly read: number;\n  // The new account is inside the failure.\n  readonly account: Option<number>;\n}\n\nexport function applyPayments(start: number, payments: readonly number[]): Outcome {\n  return payments.reduce<Outcome>(\n    ({ read, account }, cents) => {\n      if (account.tag === 'none') return { read, account };\n      const next: Option<number> =\n        cents > 0 ? { tag: 'some', value: account.value + cents } : { tag: 'none' };\n      return { read: read + 1, account: next };\n    },\n    { read: 0, account: { tag: 'some', value: start } },\n  );\n}\n\nexport function settle(start: number, payments: readonly number[]) {\n  const { read, account } = applyPayments(start, payments);\n  return { account: account.tag === 'some' ? account.value : start, read };\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/settle.ts. After a failure, the function reads no more payments.",
+          "es": "Guarda esto como src/settle.ts. Después de un fallo, la función no lee más pagos."
+        }
+      },
+      {
+        "text": "// src/settle-checks.ts\nimport type { Option, Outcome } from './settle.js';\n\n// @ts-expect-error the new account can be absent.\nexport const direct = (outcome: Outcome): number => outcome.account.value;\n\n// The two orders for one state and one failure.\nexport type FailureOutside<S, A> = (state: S) => Option<{ readonly value: A; readonly state: S }>;\nexport type StateOutside<S, A> = (state: S) => { readonly value: Option<A>; readonly state: S };\n\n// This direction always works, but it needs the old state.\nexport const keepOld =\n  <S, A>(step: FailureOutside<S, A>): StateOutside<S, A> =>\n  (state) => {\n    const result = step(state);\n    return result.tag === 'none'\n      ? { value: result, state }\n      : { value: { tag: 'some', value: result.value.value }, state: result.value.state };\n  };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/settle-checks.ts. One line is an expected error. `keepOld` goes back to the old state after a failure.",
+          "es": "Guarda esto como src/settle-checks.ts. Una línea es un error esperado. `keepOld` vuelve al estado antiguo después de un fallo."
+        }
+      },
+      {
+        "text": "// test/settle.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { simpleSettle } from '../dist/settle-simple.js';\nimport { applyPayments, settle } from '../dist/settle.js';\nimport { keepOld } from '../dist/settle-checks.js';\n\ntest('correct payments agree with the loop', () => {\n  assert.deepEqual(settle(1000, [200, 300]), { account: 1500, read: 2 });\n  assert.deepEqual(settle(1000, [200, 300]), simpleSettle(1000, [200, 300]));\n  assert.deepEqual(settle(1000, []), { account: 1000, read: 0 });\n});\n\ntest('a wrong payment keeps the counter and not the account', () => {\n  assert.deepEqual(settle(1000, [200, 0, 300]), { account: 1000, read: 2 });\n  assert.deepEqual(simpleSettle(1000, [200, 0, 300]), { account: 1200, read: 2 });\n});\n\ntest('the type shows the failure', () => {\n  assert.deepEqual(applyPayments(1000, [200, 0, 300]), { read: 2, account: { tag: 'none' } });\n});\n\ntest('the failure on the outside loses the new state', () => {\n  const fail = (_state) => ({ tag: 'none' });\n  assert.deepEqual(keepOld(fail)(7), { value: { tag: 'none' }, state: 7 });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/settle.test.js. The second test compares the two solutions after a failure.",
+          "es": "Guarda esto como test/settle.test.js. La segunda prueba compara las dos soluciones después de un fallo."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/settle.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M32.L2.P1",
+      "question": {
+        "en": "Which order do you select? (a) A bank transfer between two accounts. (b) A list of the names of all the files that a program opened before it stopped.",
+        "es": "¿Qué orden eliges? (a) Una transferencia entre dos cuentas. (b) Una lista de los nombres de todos los archivos que abrió un programa antes de parar."
+      },
+      "answer": {
+        "en": "(a) The failure on the outside: after a failure no account may change. (b) The state on the outside: the list must stay after the failure.",
+        "es": "(a) El fallo fuera: después de un fallo no puede cambiar ninguna cuenta. (b) El estado fuera: la lista debe quedar después del fallo."
+      }
+    },
+    {
+      "id": "M32.L2.P2",
+      "question": {
+        "en": "Let the state have 2 possible values and the result have 1 value. For one fixed input state, how many results are there in each order? What does this say about an isomorphism?",
+        "es": "El estado tiene 2 valores posibles y el resultado tiene 1 valor. Con un estado de entrada fijo, ¿cuántos resultados hay en cada orden? ¿Qué dice esto de un isomorfismo?"
+      },
+      "answer": {
+        "en": "With the failure on the outside: 1 failure + 1 × 2 successes = 3. With the state on the outside: (1 + 1) × 2 = 4. The numbers are different, so there is no isomorphism.",
+        "es": "Con el fallo fuera: 1 fallo + 1 × 2 éxitos = 3. Con el estado fuera: (1 + 1) × 2 = 4. Los números son distintos, así que no hay isomorfismo."
+      }
+    },
+    {
+      "id": "M32.L2.P3",
+      "question": {
+        "en": "New fictional rule: \"The audit also needs the number of cents of all the correct payments before the failure.\" Where do you put this number: inside or outside the failure? Give the result for `[200, 0, 300]`.",
+        "es": "Regla ficticia nueva: «La auditoría necesita también la suma en céntimos de todos los pagos correctos antes del fallo». ¿Dónde pones este número: dentro o fuera del fallo? Da el resultado con `[200, 0, 300]`."
+      },
+      "answer": {
+        "en": "Outside, next to `read`, because it must stay after a failure: `readonly checked: number`. Add the cents only for a correct payment. For `[200, 0, 300]` the result is `{ read: 2, checked: 200, account: none }`, and the account of the member stays 1 000.",
+        "es": "Fuera, junto a `read`, porque debe quedar después de un fallo: `readonly checked: number`. Suma los céntimos solo en un pago correcto. Con `[200, 0, 300]` el resultado es `{ read: 2, checked: 200, account: none }`, y la cuenta del miembro queda en 1 000."
+      }
+    }
+  ]
+}

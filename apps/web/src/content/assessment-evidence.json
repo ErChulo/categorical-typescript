@@ -1073,11 +1073,6 @@
     "kind": "typescript",
     "source": "type Each<T>=T extends string?'text':'other';const k:Record<Each<string|number>,1>={text:1,other:1};console.log(Object.keys(k).length)"
   },
-  "element-of-boolean": {
-    "module": "M20",
-    "kind": "typescript",
-    "source": "type ElementOf<T>=T extends readonly (infer U)[]?U:never;type IsNever<T>=[T] extends [never]?'never':'other';const r:IsNever<ElementOf<boolean>>='never';console.log(r)"
-  },
   "element-of-numbers": {
     "module": "M20",
     "kind": "typescript",
@@ -1152,5 +1147,360 @@
     "module": "M21",
     "kind": "typescript",
     "source": "const f:<A,B>(l:readonly A[],c:(a:A)=>B)=>readonly B[]=(l,c)=>l.slice(1).map((a)=>c(a));console.log(typeof f==='function'?'yes':'no')"
+  },
+  "element-of-nested": {
+    "module": "M20",
+    "kind": "typescript",
+    "source": "type ElementOf<T>=T extends readonly (infer U)[]?U:never;type Is<T>=[T] extends [string[]]?[string[]] extends [T]?'string[]':'no':'no';const r:Is<ElementOf<string[][]>>='string[]';console.log(r)"
+  },
+  "refund-present": {
+    "module": "M25",
+    "kind": "typescript",
+    "source": "console.log(((p:number,u:number)=>p-u)(900,250))"
+  },
+  "refund-present-cases": {
+    "module": "M25",
+    "kind": "typescript",
+    "source": "type O<A>={t:'n'}|{t:'s';v:A};const none:O<never>={t:'n'};const some=<A>(v:A):O<A>=>({t:'s',v});const map2=<A,B,C>(f:(a:A,b:B)=>C)=>(x:O<A>,y:O<B>):O<C>=>x.t==='s'&&y.t==='s'?some(f(x.v,y.v)):none;const r=map2((p:number,u:number)=>p-u);const c:O<number>[]=[none,some(1)];console.log(c.flatMap((x)=>c.map((y)=>r(x,y))).filter((z)=>z.t==='s').length)"
+  },
+  "scenario-count": {
+    "module": "M25",
+    "kind": "typescript",
+    "source": "console.log([1000,2000,3000].flatMap((s)=>[5,10].map((r)=>s*r/100)).length)"
+  },
+  "scenario-sum": {
+    "module": "M25",
+    "kind": "typescript",
+    "source": "console.log([1000,2000,3000].flatMap((s)=>[5,10].map((r)=>s*r/100)).reduce((a,b)=>a+b,0))"
+  },
+  "bank-form-error-count": {
+    "module": "M25",
+    "kind": "typescript",
+    "source": "type C<A>={ok:true;v:A}|{ok:false;e:string[]};const bad=(s:string):C<never>=>({ok:false,e:[s]});const e=<A>(x:C<A>)=>x.ok?[]:x.e;const then=<A,B>(x:C<A>,f:(a:A)=>C<B>):C<B>=>x.ok?f(x.v):x;const both=<A,B>(x:C<A>,y:C<B>)=>[...e(x),...e(y)];console.log(both(then(bad('country'),()=>bad('account')),bad('amount')).length)"
+  },
+  "bank-form-error-count-country-correct": {
+    "module": "M25",
+    "kind": "typescript",
+    "source": "type C<A>={ok:true;v:A}|{ok:false;e:string[]};const bad=(s:string):C<never>=>({ok:false,e:[s]});const good=(v:string):C<string>=>({ok:true,v});const e=<A>(x:C<A>)=>x.ok?[]:x.e;const then=<A,B>(x:C<A>,f:(a:A)=>C<B>):C<B>=>x.ok?f(x.v):x;console.log([...e(then(good('ES'),()=>bad('account'))),...e(bad('amount'))].length)"
+  },
+  "both-errors-count": {
+    "module": "M25",
+    "kind": "typescript",
+    "source": "const a=['A'],b:string[]=[],c=['C1','C2'];console.log([...[...a,...b],...c].length)"
+  },
+  "both-first-error": {
+    "module": "M25",
+    "kind": "typescript",
+    "source": "const a=['A'],c=['C1','C2'];console.log([...c,...a][0])"
+  },
+  "pair-different-cases": {
+    "module": "M25",
+    "kind": "typescript",
+    "source": "type C={ok:true}|{ok:false;e:string[]};const g:C={ok:true},w=(s:string):C=>({ok:false,e:[s]});const e=(x:C)=>x.ok?[]:x.e;const both=(x:C,y:C)=>[...e(x),...e(y)].join();const pair=(x:C,y:C)=>x.ok?e(y).join():e(x).join();let n=0;for(const x of [g,w('x')])for(const y of [g,w('y')])if(both(x,y)!==pair(x,y))n+=1;console.log(n)"
+  },
+  "pair-two-wrong-errors": {
+    "module": "M25",
+    "kind": "typescript",
+    "source": "type C={ok:true}|{ok:false;e:string[]};const w=(s:string):C=>({ok:false,e:[s]});const e=(x:C)=>x.ok?[]:x.e;const pair=(x:C,y:C)=>x.ok?e(y):e(x);console.log(pair(w('x'),w('y')).length)"
+  },
+  "focus-extract": {
+    "module": "M27",
+    "kind": "typescript",
+    "source": "console.log([8,3,5,9][2])"
+  },
+  "focus-neighbor": {
+    "module": "M27",
+    "kind": "typescript",
+    "source": "console.log([8,3,5,9][2-2])"
+  },
+  "jump-count": {
+    "module": "M27",
+    "kind": "typescript",
+    "source": "const l=[5,20,25,40,50];console.log(l.filter((x,i)=>i>0&&x-l[i-1]!>10).length)"
+  },
+  "jump-last": {
+    "module": "M27",
+    "kind": "typescript",
+    "source": "const l=[5,20,25,40,50];console.log(l[4]!-l[3]!>10?'yes':'no')"
+  },
+  "law-correct-side": {
+    "module": "M27",
+    "kind": "typescript",
+    "source": "console.log([4,7][1]!*2)"
+  },
+  "law-wrong-side": {
+    "module": "M27",
+    "kind": "typescript",
+    "source": "const w={items:[4,7],at:1};const e={items:w.items.map((x)=>x*2),at:0};console.log(e.items[e.at])"
+  },
+  "pair-sum-last": {
+    "module": "M27",
+    "kind": "typescript",
+    "source": "const l=[3,1,4,2];console.log(l.map((x,i)=>i?x+l[i-1]!:x)[3])"
+  },
+  "composed-up-count": {
+    "module": "M27",
+    "kind": "typescript",
+    "source": "const l=[3,1,4,2];const s=l.map((x,i)=>i?x+l[i-1]!:x);console.log(s.filter((x,i)=>i>0&&x>s[i-1]!).length)"
+  },
+  "context-function-number": {
+    "module": "M27",
+    "kind": "typescript",
+    "source": "const input=[false,true,false];console.log(input.indexOf(true)+1)"
+  },
+  "effect-function-count": {
+    "module": "M27",
+    "kind": "typescript",
+    "source": "console.log([true,false,true].filter(Boolean).length)"
+  },
+  "claims-smallest": {
+    "module": "M28",
+    "kind": "typescript",
+    "source": "console.log([[400,100],[],[250]].flat().reduce((a,b)=>Math.min(a,b),Infinity))"
+  },
+  "claims-all-empty": {
+    "module": "M28",
+    "kind": "typescript",
+    "source": "const l:number[]=[];console.log(l.map((c)=>c<500).reduce((a,b)=>a&&b,true))"
+  },
+  "minus-from-right": {
+    "module": "M28",
+    "kind": "typescript",
+    "source": "console.log(10-(4-3))"
+  },
+  "minus-from-left": {
+    "module": "M28",
+    "kind": "typescript",
+    "source": "console.log((10-4)-3)"
+  },
+  "all-days-empty": {
+    "module": "M28",
+    "kind": "typescript",
+    "source": "const all=(l:readonly (number|undefined)[])=>l.reduce<readonly number[]|undefined>((r,d)=>r===undefined||d===undefined?undefined:[...r,d],[]);const r=all([]);console.log(r===undefined?'undefined':r.length)"
+  },
+  "all-days-missing": {
+    "module": "M28",
+    "kind": "typescript",
+    "source": "const all=(l:readonly (number|undefined)[])=>l.reduce<readonly number[]|undefined>((r,d)=>r===undefined||d===undefined?undefined:[...r,d],[]);console.log(all([3,undefined]))"
+  },
+  "wrong-text-count": {
+    "module": "M28",
+    "kind": "typescript",
+    "source": "console.log(['12','a','7','b'].filter((t)=>!/^[0-9]+$/.test(t)).length)"
+  },
+  "traverse-correct-sum": {
+    "module": "M28",
+    "kind": "typescript",
+    "source": "console.log(['12','7'].map(Number).reduce((a,b)=>a+b,0))"
+  },
+  "order-lists-that-find": {
+    "module": "M28",
+    "kind": "typescript",
+    "source": "console.log([[],[1],[1,1],[1,2]].filter((l)=>JSON.stringify([...l].reverse())!==JSON.stringify(l)).length)"
+  },
+  "order-first-value": {
+    "module": "M28",
+    "kind": "typescript",
+    "source": "console.log([1,2].reduce<number[]>((d,n)=>[n,...d],[])[0])"
+  },
+  "fee-formula-value": {
+    "module": "M29",
+    "kind": "typescript",
+    "source": "console.log(Math.max(30*2,50))"
+  },
+  "fee-formula-calls": {
+    "module": "M29",
+    "kind": "typescript",
+    "source": "type L<R>={k:'f';c:number}|{k:'d';of:R}|{k:'m';l:R;r:R};interface X{lv:L<X>}let n=0;const run=(x:X):number=>{const l=x.lv;const v=l.k==='f'?l.c:l.k==='d'?run(l.of)*2:Math.max(run(l.l),run(l.r));n+=1;return v};run({lv:{k:'m',l:{lv:{k:'d',of:{lv:{k:'f',c:30}}}},r:{lv:{k:'f',c:50}}}});console.log(n)"
+  },
+  "condition-text": {
+    "module": "M29",
+    "kind": "typescript",
+    "source": "const not=(x:string)=>`not ${x}`;const and=(l:string,r:string)=>`(${l} and ${r})`;console.log(not(and('a',not('b'))))"
+  },
+  "condition-test-count": {
+    "module": "M29",
+    "kind": "typescript",
+    "source": "const not=(x:number)=>x;const and=(l:number,r:number)=>l+r;console.log(not(and(1,not(1))))"
+  },
+  "deadline-count": {
+    "module": "M29",
+    "kind": "typescript",
+    "source": "let d=10,n=0;while(d<=100){n+=1;d+=30}console.log(n)"
+  },
+  "deadline-count-99": {
+    "module": "M29",
+    "kind": "typescript",
+    "source": "let d=10,n=0;while(d<=99){n+=1;d+=30}console.log(n)"
+  },
+  "bonus-year-count": {
+    "module": "M29",
+    "kind": "typescript",
+    "source": "let c=80,n=0;while(c>0){n+=1;c=Math.floor(c/2)}console.log(n)"
+  },
+  "bonus-total": {
+    "module": "M29",
+    "kind": "typescript",
+    "source": "let c=80,t=0;while(c>0){t+=c;c=Math.floor(c/2)}console.log(t)"
+  },
+  "endless-start-step-two": {
+    "module": "M29",
+    "kind": "typescript",
+    "source": "const ends=(s:number)=>{let n=s;for(let i=0;i<1000;i+=1){if(n===0)return true;n-=2}return false};console.log([0,5,6].find((s)=>!ends(s)))"
+  },
+  "endless-start-step-three": {
+    "module": "M29",
+    "kind": "typescript",
+    "source": "const ends=(s:number)=>{let n=s;for(let i=0;i<1000;i+=1){if(!(n<50))return true;n*=2}return false};console.log([0,5,6].find((s)=>!ends(s)))"
+  },
+  "joined-square-sum": {
+    "module": "M30",
+    "kind": "typescript",
+    "source": "console.log([2,4,6].reduce((s,x)=>s+x*x,0))"
+  },
+  "joined-mean": {
+    "module": "M30",
+    "kind": "typescript",
+    "source": "console.log([2,4,6].reduce((s,x)=>s+x,0)/3)"
+  },
+  "hom-three-items": {
+    "module": "M30",
+    "kind": "typescript",
+    "source": "const one:Record<string,number>={a:3,b:10};console.log(['b','a','b'].reduce((s,x)=>s+one[x]!,0))"
+  },
+  "hom-empty": {
+    "module": "M30",
+    "kind": "typescript",
+    "source": "const l:number[]=[];console.log(l.reduce((s,x)=>s+x,0))"
+  },
+  "extended-odd": {
+    "module": "M30",
+    "kind": "typescript",
+    "source": "const odd=(l:readonly string[])=>l.length%2;console.log(['x','y'].reduce((s,a)=>s+odd([a]),0))"
+  },
+  "direct-odd": {
+    "module": "M30",
+    "kind": "typescript",
+    "source": "const odd=(l:readonly string[])=>l.length%2;console.log(odd(['x','y']))"
+  },
+  "later-list-count": {
+    "module": "M30",
+    "kind": "typescript",
+    "source": "let n=0;const later=<A>(l:readonly A[])=><R>(k:(a:A)=>R):readonly R[]=>{n+=1;return l.map((a)=>k(a))};const x=later([1,2,3,4]);const y=<R>(k:(a:number)=>R)=>x((a)=>k(a+1));const z=<R>(k:(a:number)=>R)=>y((a)=>k(a*2));z((a)=>a);console.log(n)"
+  },
+  "later-f-calls": {
+    "module": "M30",
+    "kind": "typescript",
+    "source": "let n=0;const f=(a:number)=>{n+=1;return a};[1,2,3,4].map((a)=>f(a));console.log(n)"
+  },
+  "dimap-three-euros": {
+    "module": "M30",
+    "kind": "typescript",
+    "source": "const dimap=<A,B,C,D>(b:(a:A)=>B,a2:(c:C)=>D)=>(r:(b:B)=>C)=>(a:A)=>a2(r(b(a)));console.log(dimap((e:number)=>e*100,(c:number)=>`${c} cents`)((c:number)=>c*2)(3))"
+  },
+  "dimap-identity-both": {
+    "module": "M30",
+    "kind": "typescript",
+    "source": "const id=<A>(a:A)=>a;const dimap=<A,B,C,D>(b:(a:A)=>B,a2:(c:C)=>D)=>(r:(b:B)=>C)=>(a:A)=>a2(r(b(a)));console.log(dimap((x:number)=>id(x),(x:number)=>id(x))((c:number)=>c*2)(45))"
+  },
+  "deep-lens-objects": {
+    "module": "M31",
+    "kind": "typescript",
+    "source": "const p={id:'1',holder:{name:'A',address:{city:'L',zone:4}}};const q={...p,holder:{...p.holder,address:{...p.holder.address,zone:5}}};console.log([p!==q,p.holder!==q.holder,p.holder.address!==q.holder.address].filter(Boolean).length)"
+  },
+  "deep-lens-old-zone": {
+    "module": "M31",
+    "kind": "typescript",
+    "source": "const p={holder:{address:{zone:4}}};const q={...p,holder:{...p.holder,address:{...p.holder.address,zone:5}}};console.log(q&&p.holder.address.zone)"
+  },
+  "lens-one-negative": {
+    "module": "M31",
+    "kind": "typescript",
+    "source": "console.log(Math.max(0,-3))"
+  },
+  "lens-two-seven": {
+    "module": "M31",
+    "kind": "typescript",
+    "source": "const set=(r:{cents:number},a:number)=>({...r,cents:a});console.log(set({cents:5},7).cents)"
+  },
+  "path-with-prism-count": {
+    "module": "M31",
+    "kind": "typescript",
+    "source": "console.log([false,true,true].filter(Boolean).length)"
+  },
+  "prism-match-mail": {
+    "module": "M31",
+    "kind": "typescript",
+    "source": "type C={kind:'mail';address:string}|{kind:'phone';number:string};const match=(c:C)=>c.kind==='phone'?c:undefined;console.log(match({kind:'mail',address:'Calle 1'}))"
+  },
+  "fees-doubled-sum": {
+    "module": "M31",
+    "kind": "typescript",
+    "source": "const l=[{k:'fee',c:40},{k:'refund',c:90},{k:'fee',c:10}];console.log(l.map((e)=>e.k==='fee'?e.c*2:e.c).reduce((a,b)=>a+b,0))"
+  },
+  "fees-identity-sum": {
+    "module": "M31",
+    "kind": "typescript",
+    "source": "const l=[{k:'fee',c:40},{k:'refund',c:90},{k:'fee',c:10}];console.log(l.map((e)=>e.c).reduce((a,b)=>a+b,0))"
+  },
+  "low-two-changes": {
+    "module": "M31",
+    "kind": "typescript",
+    "source": "const o=(c:(n:number)=>number)=>(n:number)=>n<100?c(n):n;console.log(o((n)=>n+5)(o((n)=>n+60)(50)))"
+  },
+  "low-composed-change": {
+    "module": "M31",
+    "kind": "typescript",
+    "source": "const o=(c:(n:number)=>number)=>(n:number)=>n<100?c(n):n;console.log(o((n)=>n+60+5)(50))"
+  },
+  "log-after-first-failure": {
+    "module": "M32",
+    "kind": "typescript",
+    "source": "type O<A>={t:'n'}|{t:'s';v:A};const none:O<never>={t:'n'};const some=<A>(v:A):O<A>=>({t:'s',v});type L<A>={value:A;log:string[]};const chain=<A,B>(x:L<O<A>>,f:(a:A)=>L<O<B>>):L<O<B>>=>{if(x.value.t==='n')return {value:none,log:x.log};const y=f(x.value.v);return {value:y.value,log:[...x.log,...y.log]}};console.log(chain<string,number>({value:none,log:['plan']},()=>({value:some(1),log:['fee']})).log.length)"
+  },
+  "log-after-second-failure": {
+    "module": "M32",
+    "kind": "typescript",
+    "source": "type O<A>={t:'n'}|{t:'s';v:A};const none:O<never>={t:'n'};const some=<A>(v:A):O<A>=>({t:'s',v});type L<A>={value:A;log:string[]};const chain=<A,B>(x:L<O<A>>,f:(a:A)=>L<O<B>>):L<O<B>>=>{if(x.value.t==='n')return {value:none,log:x.log};const y=f(x.value.v);return {value:y.value,log:[...x.log,...y.log]}};console.log(chain<string,number>({value:some('a'),log:['plan']},()=>({value:none,log:['fee']})).log.length)"
+  },
+  "lifted-tax-value": {
+    "module": "M32",
+    "kind": "typescript",
+    "source": "console.log(200+200*10/100)"
+  },
+  "lifted-tax-skipped": {
+    "module": "M32",
+    "kind": "typescript",
+    "source": "type O<A>={t:'n'}|{t:'s';v:A};const none:O<never>={t:'n'};const some=<A>(v:A):O<A>=>({t:'s',v});type L<A>={value:A;log:string[]};const chain=<A,B>(x:L<O<A>>,f:(a:A)=>L<O<B>>):L<O<B>>=>{if(x.value.t==='n')return {value:none,log:x.log};const y=f(x.value.v);return {value:y.value,log:[...x.log,...y.log]}};console.log(chain<number,number>({value:none,log:['read']},(c)=>({value:some(c),log:['tax']})).log.includes('tax')?'yes':'no')"
+  },
+  "budget-after-failure": {
+    "module": "M32",
+    "kind": "typescript",
+    "source": "let b:number|undefined=1000;for(const c of [100,250,-1,80]){if(c<0){b=undefined;break}b-=c}console.log(b??1000)"
+  },
+  "claims-seen": {
+    "module": "M32",
+    "kind": "typescript",
+    "source": "let s=0;for(const c of [100,250,-1,80]){s+=1;if(c<0)break}console.log(s)"
+  },
+  "order-one-count": {
+    "module": "M32",
+    "kind": "typescript",
+    "source": "console.log(1+2*3)"
+  },
+  "order-two-count": {
+    "module": "M32",
+    "kind": "typescript",
+    "source": "console.log((1+2)*3)"
+  },
+  "transformed-list-length": {
+    "module": "M32",
+    "kind": "typescript",
+    "source": "type O<A>={t:'n'}|{t:'s';v:A};const none:O<never>={t:'n'};const some=<A>(v:A):O<A>=>({t:'s',v});const x:O<number>[]=[some(1),none,some(5)];console.log(x.flatMap((o):O<number>[]=>o.t==='s'?[some(o.v),some(o.v*10)]:[none]).length)"
+  },
+  "transformed-list-sum": {
+    "module": "M32",
+    "kind": "typescript",
+    "source": "type O<A>={t:'n'}|{t:'s';v:A};const none:O<never>={t:'n'};const some=<A>(v:A):O<A>=>({t:'s',v});const x:O<number>[]=[some(1),none,some(5)];console.log(x.flatMap((o):O<number>[]=>o.t==='s'?[some(o.v),some(o.v*10)]:[none]).reduce((s,o)=>o.t==='s'?s+o.v:s,0))"
   }
 }

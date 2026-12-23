@@ -65,7 +65,7 @@ offline.
 - Content must be source-grounded (G22) and each exercise classified (G23). The provenance
   pipeline exists with versioned source records, local snapshots and lesson references. Later
   unpublished content stays on hold (OI-014) until each claim has a source record.
-- Authored content: 51 draft lessons across modules 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 and 26.
+- Authored content: 65 draft lessons across modules 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 and 32.
   Each of these modules has one assessment. Agents wrote all of it. A second agent did not
   yet review M16 and M18 to M21. No human review or
   Spanish certification is claimed. The other modules are on the roadmap.

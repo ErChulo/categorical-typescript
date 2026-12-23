@@ -8,11 +8,11 @@ count targets, examples, hints or variants as items.
 
 | Measure | Target | Actual | Met |
 |---|---:|---:|---|
-| Verified exercises (counted) | 1025 | 127 | no |
-| Pure mechanics | 580 | 70 | no |
-| Mathematical, categorical, applied | 445 | 57 | no |
+| Verified exercises (counted) | 1025 | 162 | no |
+| Pure mechanics | 580 | 73 | no |
+| Mathematical, categorical, applied | 445 | 89 | no |
 | Draft or blocked items (not counted) | — | 0 | — |
-| All authored items | — | 127 | — |
+| All authored items | — | 162 | — |
 
 Only verified items count toward G29. A draft or blocked item cannot close a gap or meet a floor.
 
@@ -28,23 +28,23 @@ Only verified items count toward G29. A draft or blocked item cannot close a gap
 | TS06 | Literal, union and intersection types | 30 | 4 | 26 |
 | TS07 | Type aliases and interfaces | 25 | 2 | 23 |
 | TS08 | Nullability, optional properties and special types | 30 | 7 | 23 |
-| TS09 | Narrowing, guards and exhaustive handling | 30 | 5 | 25 |
+| TS09 | Narrowing, guards and exhaustive handling | 30 | 6 | 24 |
 | TS10 | Generics, constraints and inference | 40 | 6 | 34 |
 | TS11 | Structural typing, assignability and variance | 25 | 5 | 20 |
-| TS12 | Higher-order functions and closures | 30 | 1 | 29 |
+| TS12 | Higher-order functions and closures | 30 | 2 | 28 |
 | TS13 | Mapped and conditional types, infer, keyof | 35 | 9 | 26 |
 | TS14 | Utility types and their semantics | 25 | 3 | 22 |
 | TS15 | Classes and object-oriented features | 25 | 0 | 25 |
 | TS16 | Modules, namespaces and imports | 20 | 1 | 19 |
 | TS17 | Promises and asynchronous programming | 30 | 0 | 30 |
-| TS18 | Error handling and exception semantics | 20 | 0 | 20 |
+| TS18 | Error handling and exception semantics | 20 | 1 | 19 |
 | TS19 | Compiler configuration and diagnostics | 25 | 10 | 15 |
 | TS20 | Testing, debugging and refactoring | 35 | 11 | 24 |
 | MA01 | Dimensional and semantic reasoning | 60 | 1 | 59 |
-| MA02 | Type algebra, set theory and logical reasoning | 80 | 28 | 52 |
-| MA03 | Mathematical models into TypeScript | 80 | 8 | 72 |
-| MA04 | Categorical equations, laws and diagrams | 60 | 14 | 46 |
-| MA05 | Lifting and computational contexts | 60 | 6 | 54 |
+| MA02 | Type algebra, set theory and logical reasoning | 80 | 32 | 48 |
+| MA03 | Mathematical models into TypeScript | 80 | 13 | 67 |
+| MA04 | Categorical equations, laws and diagrams | 60 | 24 | 36 |
+| MA05 | Lifting and computational contexts | 60 | 19 | 41 |
 | MA06 | Complete engineering problems, S01–S08 | 70 | 0 | 70 |
 | MA07 | Requirement changes, S01–S08 | 35 | 0 | 35 |
 
@@ -65,9 +65,9 @@ Only verified items count toward G29. A draft or blocked item cannot close a gap
 | Level | Actual |
 |---|---:|
 | L1 | 0 |
-| L2 | 37 |
-| L3 | 84 |
-| L4 | 6 |
+| L2 | 40 |
+| L3 | 106 |
+| L4 | 16 |
 | L5 | 0 |
 | L6 | 0 |
 
@@ -85,23 +85,23 @@ floor. Current result: level floor not met; applied L5–L6 not met.
 - TS06: 26 more
 - TS07: 23 more
 - TS08: 23 more
-- TS09: 25 more
+- TS09: 24 more
 - TS10: 34 more
 - TS11: 20 more
-- TS12: 29 more
+- TS12: 28 more
 - TS13: 26 more
 - TS14: 22 more
 - TS15: 25 more
 - TS16: 19 more
 - TS17: 30 more
-- TS18: 20 more
+- TS18: 19 more
 - TS19: 15 more
 - TS20: 24 more
 - MA01: 59 more
-- MA02: 52 more
-- MA03: 72 more
-- MA04: 46 more
-- MA05: 54 more
+- MA02: 48 more
+- MA03: 67 more
+- MA04: 36 more
+- MA05: 41 more
 - MA06: 70 more
 - MA07: 35 more
 

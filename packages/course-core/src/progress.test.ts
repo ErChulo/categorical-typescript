@@ -871,7 +871,7 @@ describe('progress schema', () => {
     expect(parsed.record.waivedPrerequisites).toEqual(['M08']);
   });
 
-  it.each(['M17', 'M22'])('keeps the old rule for %s when new modules come before it', (id) => {
+  it.each(['M17', 'M22', 'M26'])('keeps the old rule for %s when new modules come before it', (id) => {
     const old = {
       ...fresh(),
       courseRevision: '2026.3',
