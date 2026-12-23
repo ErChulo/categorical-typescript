@@ -2,6 +2,32 @@
 
 All notable changes to this repository. Versions follow Keep a Changelog.
 
+## [1.0.0] - 2026-12-23
+
+ADR 0027 records the owner decisions.
+
+### Added
+
+- Assessments for M01 to M04 and M08 to M12. Course completion is all written modules + C01 to C06.
+- The project brief on each capstone page, also offline, and a test that no brief gives an answer.
+- A test file for C01 that the learner can download.
+- A browser test that opens every written lesson from fresh progress and reaches completion.
+
+### Changed
+
+- Every written lesson is open. The course starts at M01. Modules with no lessons show as "Roadmap".
+- D02 measures duration in years: `D = sum((t/m) * CF) / PV`. The factor floor is explicit.
+- C04 is a benefit classification and weighting exercise.
+- The screens state the real rule: 10 of 10 exact answers. A capstone pass says: answers checked, code
+  not verified.
+- M14: distributivity is a theorem in a Cartesian closed category with coproducts.
+- Progress schema 7 and course revision 2026.2. The migration keeps earlier work.
+
+### Fixed
+
+- The shell checker keeps the meaning of quotes and backslashes.
+- `npm audit` alerts.
+
 ## [Unreleased]
 
 ### Added

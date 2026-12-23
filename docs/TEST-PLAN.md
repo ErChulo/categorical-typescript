@@ -9,7 +9,7 @@ tests.
 |---|---|---|
 | Curriculum data | `packages/course-core/src/curriculum.test.ts` | every module, unique IDs, all 85 baseline IDs assigned, phases ordered |
 | Graph rules | `packages/course-core/src/validation.test.ts` | missing prerequisite rejected, cycle rejected, self-reference rejected, valid graph accepted |
-| Progress rules | `packages/course-core/src/progress.test.ts` | locked until prerequisites pass, M13 pilot entry available from fresh while M14 stays gated until M13 passes, no automatic pass, lesson completion recorded once, unknown module rejected, schema version checked, corrupted record rejected, shape-invalid candidate records refused |
+| Progress rules | `packages/course-core/src/progress.test.ts` | lessons open from fresh progress, passes gated by written prerequisites, roadmap modules skipped, waived prerequisites of earlier learners, no automatic pass, lesson completion recorded once, unknown module rejected, schema version checked, corrupted record rejected, shape-invalid candidate records refused |
 | Progress attempts | `packages/course-core/src/progress.test.ts` | an attempt is stored in order, survives a module pass, a version 1 file migrates with empty attempts, a malformed attempt is rejected on parse |
 | Import validation | `packages/course-core/src/importValidation.test.ts` | accepts fresh, pending, practice, valid reviewed and valid run records; rejects a bad shape, wrong revision, unknown module or lesson, duplicate lesson, unreviewed pass, missing pass evidence, missing lessons or prerequisites, inconsistent attempt score/status/reasons/variant sequence/order, partial self-marked reviewed parts, fabricated/unknown/mismatched/out-of-order reviewed critical errors, invalid capstone attempts and passes (no reviewed assessment, missing or failing passing attempt, pass before prerequisite or passing attempt, copied module attempt or mismatched parts, blank/oversized/whitespace-padded evidence, unknown capstone, bad pass date, missing prerequisites), bad run state, unknown run chapter, mismatched cycle id, unknown or out-of-assessment assignment items, wrong assignment blueprint, impossible assignment or cycle timing, an attempt after its run was archived and a run archived before completion; keeps reference answers locked for unfinished, forged and shape-bad records; a browser test uploads a forged file and confirms current progress is unchanged |
 | Workbench model | `packages/course-core/src/workbench.test.ts` | title and text caps, annotation add and remove, duplicate refused, stale per language, strict parse |
@@ -21,7 +21,10 @@ tests.
 | Integrity entry points | `apps/web/src/integrity.entrypoints.test.tsx` | direct calls with invalid, forged and hand-edited records: lesson and attempt gates, module and capstone gates including a test-only reviewed capstone that needs valid M13 and M14 passes and `addCapstoneAttempt` history, blank evidence refused, capstone attempt/pass serialization and export/import round trip, forged capstone storage and v3 migration rejection, dangling, invalid and archived-run transitions, reference-answer lock including shape-bad exhausted records, `validateImportedProgress` shape and semantics, storage load/save/mirror, preview status from the mirror, provider lesson marking, reviewed re-grade, duplicate and fourth-attempt refusal, forged capstone import rejection, and import revalidation |
 | Content schema | `packages/course-core/src/content.test.ts` | version 5 accepted, version 4 migrated, version 2 migrated, an unknown version rejected, missing Spanish rejected, unknown key rejected, the sixteen IC elements enforced, concept ids checked, authored mismatch and missing content reported |
 | Exercise bank | `packages/course-core/src/exerciseBank.test.ts` | schema groups and codes, the non-empty fixture-id rule, required rubric, duplicate id and prompt, unknown lesson, concept and variant, counting and target gaps |
-| Reviewed assessments | `packages/course-core/src/assessment.ts`, `apps/web/src/content/content.test.ts` | two reviewed module assessments (M13 and M14), five parts each, four five-point self-check criteria per part that add no points, six bank items per module used once, schema rejection, exact-answer checks, a part score of 20 only when both exact answers are correct and 0 otherwise, a critical error that blocks a pass, capstone assessment schema parser/validator tests (empty registry accepted, malformed, four-part and wrongly typed definitions rejected, direct validator enforces five parts, capstone membership, uniqueness and rubric totals), and the real-content import contract that accepts a fresh M13 pass and rejects M14 without M13; the shipped `capstone-assessments.json` registry holds the reviewed C01, C02, C03, C04, C05, C06 and optional D01, D02, D03, D04, D05 and D06 pilots (five parts, each part four five-point rubric criteria and two exact-answer checks, C02, C03, C04, C05, C06, D01, D02, D03, D04, D05 and D06 each have one accepted answer per check, with verified answers matching `capstoneC01Reference.test.ts`, `capstoneC02Reference.test.ts`, `capstoneC03Reference.test.ts`, `capstoneC04Reference.test.ts`, `capstoneC05Reference.test.ts`, `capstoneC06Reference.test.ts`, `capstoneD01Reference.test.ts`, `capstoneD02Reference.test.ts`, `capstoneD03Reference.test.ts`, `capstoneD04Reference.test.ts`, `capstoneD05Reference.test.ts` and `capstoneD06Reference.test.ts`; C02 through C06, D01, D02, D03, D04, D05 and D06 rubric and prompt answer disclosure is guarded), so all twelve curriculum capstones are reviewed |
+| Assessments | `packages/course-core/src/assessment.ts`, `apps/web/src/content/content.test.ts` | eleven module and twelve capstone assessments, five parts and 10 exact answers each, bank items used once, schema rejection, part score 20 or 0, critical errors, capstone registry against the reference tests in `packages/course-core/src/capstone*Reference.test.ts` |
+| Briefs | `apps/web/src/content/capstoneBriefs.test.mjs`, `Brief.test.tsx` | no brief of the 12 gives an assessment answer, both languages; the page shows the brief |
+| C01 test file | `apps/web/src/content/capstoneC01Tests.test.mjs` | the file passes on the reference solution, fails on three wrong solutions and gives no assessment answer |
+| Path to completion | `apps/web/src/content/completionPath.test.ts` | the dashboard steps lead from a fresh record to completion |
 | Content files | `apps/web/src/content/content.test.ts` | every file parses, the set agrees with the curriculum, a broken file maps to its file and field, module 01 lessons 1.1 and 1.2 load |
 | Seeded randomness | `packages/course-core/src/random.test.ts` | fixed xorshift32 vectors, the zero-seed replacement, stable seed hashing and a bounded float |
 | Exercise selection | `packages/course-core/src/selector.test.ts` | blueprint rules, verified/concept/difficulty/code filters, duplicate ids, objective coverage, no repeat, the three novelty tiers (unseen, unattempted variant, least recently seen), same inputs give the same set, and each explicit failure |
@@ -72,8 +75,8 @@ holds 25 tests: the 15-size viewport matrix (18 routes in each of four language/
 at each size), the orientation check on a valid M14 preview, a wide-workspace
 and prose check, a mobile drawer and short-height header check, composition panel pointer and
 keyboard tests, three composition touch tests, composition value/diagram/playback resize checks,
-editor/workbench/assessment state resize checks and a reduced-motion check on 17 routes. M08 and
-M09 are locked in the matrix, so their routes check the locked page stays inside the viewport.
+editor/workbench/assessment state resize checks and a reduced-motion check on 17 routes. The matrix starts as an
+earlier learner, so the M13 assessment route shows its form.
 M14.L2 is not in the matrix; it is covered by the orientation test with a valid reviewed M13 pass
 in the localStorage mirror (no fabricated pass stamps), the smoke preview layout test and the
 text-fit checks. The composition harness `apps/web/visual-harness.html` renders the real
@@ -98,10 +101,8 @@ name, tap Add predicate and check that the duplicate-name alert stays inside the
 
 The composition panel controls and resize logic also have four jsdom tests in
 `CompositionLab.interaction.test.tsx`: steps, reset, Play, reduced motion, expand and restore,
-focus dialog with Escape, keyboard resize and the 288 px display clamp. The former browser panel
-tests that used a forged M08 preview stay removed because that preview must stay locked until M07
-can be passed through a reviewed assessment; the new browser panel tests render the real
-component through the dev-only harness instead.
+focus dialog with Escape, keyboard resize and the 288 px display clamp. The browser panel tests render the real
+component through the dev-only harness.
 
 `tests/offline/offline-layout.spec.ts` holds two tests run by `npm run test:e2e:offline`
 (config `playwright.offline.config.ts`), which builds both targets and serves the hosted `dist`
@@ -111,116 +112,23 @@ heading text, normalized main text, no page overflow, and header/main/block geom
 The second test checks offline navigation from the drawer, theme persistence across reload and an
 editor draft across reload. It is not part of the 62-test Chromium count.
 
-`tests/e2e/smoke.spec.ts` holds twenty-nine smoke tests: the dashboard and its seven routes,
-the stored M13 selector assignment with reload reuse and two non-graded practice sets,
-both module 01 lessons and the references of lesson 1.1, a failed exercise check, the documented
-answer, the language switch with a kept draft, an export/import round trip, forged imports
-rejected with the current record unchanged, locked preview routes and forged pass stamps
-rejected, a hand-edited M13/M14 pass rejected with M14 locked and no reference answers or preview
-unlock, the valid M13 mirror that unlocks M14 with no stored write, bilingual M13.L2 and M14.L2
-previews, the optional Excel route with the core count unchanged, fresh M13 and M14 assessment
-paths with wrong/blank critical errors, retries, reconciled `passedAt` and reference-answer
-gating, dashboard next-step, assessment-link, empty-module skip and clear-end-state cases, and
-the M14 preview layout measurements. Capstone coverage includes the C03 workspace locked until C02 passes, C02 locked until C01,
-the workspaces locked and opened from the dashboard, disabled Run, source draft persistence
-across reload, a forged import with a C01 pass and no passing attempt rejected, the reviewed
-five-part forms (ten exact-answer checks and five part evidence fields each), correct answers
-with blank notes leaving no attempt or pass, a wrong exact answer recording an 80-point
-critical-error variant 1 attempt, and fresh answers with notes recording a 100-point variant 2
-pass that persists across reload for all C01, C02, C03, C04, C05, C06, D01, D02, D03, D04, D05 and D06; C02 opens from the
-dashboard after the C01 pass, C03 after the C02 pass, C04 after the C03 pass, C05 after the C04
-pass, C06 after the C05 pass, and D01, D02, D03, D04, D05 and D06 after M13 and M14 pass (with each locked until both);
-the C06 workspace shows its reviewed checks-only notice and form, passes variant 2 with exact
-answers and notes and persists after reload; the D01 workspace shows its reviewed checks-only
-notice and form, saves source and notes drafts across reload, refuses blank notes, records an
-80-point critical-error variant 1 attempt from a wrong exact answer, passes variant 2 with
-exact answers and notes, persists after reload and has no horizontal overflow at 390 px; the
-D02 workspace shows its reviewed checks-only notice and form, saves source and notes drafts
-across reload, refuses blank notes, records an 80-point critical-error variant 1 attempt from a
-wrong exact answer, passes variant 2 with exact answers and notes, persists after reload and
-has no horizontal overflow at 390 px; the D03 workspace shows its reviewed checks-only notice
-and form, saves source and notes drafts across reload, refuses blank notes, records an
-80-point critical-error variant 1 attempt from a wrong exact answer, passes variant 2 with
-exact answers and notes, persists after reload and has no horizontal overflow at 390 px; the
-D04 workspace shows its reviewed checks-only notice and form, saves source and notes drafts
-across reload, refuses blank notes, records an 80-point critical-error variant 1 attempt from a
-wrong exact answer, passes variant 2 with exact answers and notes, persists after reload and
-has no horizontal overflow at 390 px; the
-D05 workspace shows its reviewed checks-only notice and form, saves source and notes drafts
-across reload, refuses blank notes, records an 80-point critical-error variant 1 attempt from a
-wrong exact answer, passes variant 2 with exact answers and notes, persists after reload and
-has no horizontal overflow at 390 px; the D06 workspace shows its reviewed checks-only notice
-and form, saves source and notes drafts across reload, refuses blank notes, records an
-80-point critical-error variant 1 attempt from a wrong exact answer, passes variant 2 with
-exact answers and notes, persists after reload and has no horizontal overflow at 390 px; a
-forged C01 pass in browser storage is discarded with no workspace opened.
-The reviewed M13/M14 assessment browser tests also fill the shared form and confirm no part
-score is rendered before submit; the stored result card and history show the score afterward.
-Two run lifecycle tests cover Settings restart and chapter reset: each opens the confirmation,
-checks that focus moves to the confirm button, cancels and presses Escape while checking that
-focus returns to the trigger and the stored record stays unchanged, confirms, checks the result
-message, then checks the stored archive and the archived progress shown in the dashboard run
-history across a reload. The chapter reset test also checks the compact dependent scope summary, opens its
-collapsible list of affected items, and checks that the result notice takes focus when the reset
-trigger is removed. A separate mobile
-run-history check restarts the course after a completed lesson, then checks the run history at
-390 px and 320 px in English and Spanish: every date in the active-run summary, run lines and
-archive timestamp stays on one line and the page has no horizontal overflow.
-CI installs the system libraries and runs all 62 Chromium tests. The `browser` job in
-`.github/workflows/ci.yml` installs Chromium with its system libraries and runs the suite on every
-push to `main`, every pull request and a manual start. Run 48774889682 passed all three jobs,
-including the six tests that existed then (2026-12-11). This container has no browser system
-libraries by default. On 2026-12-11 the 29 tests also ran here (29 passed) after the Ubuntu noble
-libraries and fonts were extracted into a temporary directory; that workaround is not committed. On 2026-12-13 the 32 tests ran here (32 passed), including the M09.L2, M10.L2 and M11.L2 tests. On 2026-12-13 the 33 tests passed here (1.1m), including the M12.L2 preview test and the 77-card source count, using the same temporary library extraction.
-Run 48816263074 passed all three
-jobs with the 29 tests (browser job 51.4 seconds). Run 48816759783 passed after the docs commit
-(browser job 45.0 seconds). Run 48841150608 passed all three jobs on 2026-12-11. Those CI runs
-predate the M09 test. On 2026-12-17 all 45 tests passed here (45 passed, 2.9m) with the
-shared reviewed-attempt form, the capstone attempt screen path and the populated-workbench spec;
-on 2026-12-18 all 47 tests passed here (47 passed, 2.7m), including the two new run lifecycle tests;
-on 2026-12-18 the earlier 48-test suite passed here (48 passed, 2.9m), including the mobile
-run-history date-line test; the 54-test Chromium suite passed here on 2026-12-18 (54 passed,
-4.4m) and passed again on the final C01 tree (54 passed, 3.5m). The full Firefox project passed
-all 54 tests here on 2026-12-18 (54 passed, 8.1m) with temporary libraries/fonts and the VM
-font-sandbox workaround; the full WebKit project passed all 54 tests (54 passed, 4.6m) with the
-VM software-EGL launcher and the fixed `devices['Desktop Safari']` / `browserName: 'webkit'`
-project. After C01 registration the C01 smoke test passed on Chromium and WebKit (19.8s). After C02
-registration the combined C01/C02 smoke test passed on Chromium (27.7s) and WebKit (28.5s),
-and the full Chromium suite passed on the C01/C02 tree (54 passed, 4.9m); after C03 registration
-the combined C01/C02/C03 smoke test passed on Chromium (28.7s) and WebKit (36.8s), and the full
-Chromium suite passed on the C01/C02/C03 tree (54 passed, 4.3m); after C04 registration
-the combined C01/C02/C03/C04 smoke test passed on Chromium (44.4s) and WebKit (56.9s), and the
-full Chromium suite passed on the C01/C02/C03/C04 tree (54 passed, 5.1m); after C05 registration
-the combined C01/C02/C03/C04/C05 smoke test passed on Chromium (46.2s) and WebKit
-(53.6s), and the full Chromium suite passed on the C01/C02/C03/C04/C05 tree (54 passed,
-5.0m); after C06 registration the combined C01 through C06 smoke test passed on Chromium
-(55.0s) and WebKit (1.1m), and the full Chromium suite passed on the
-C01/C02/C03/C04/C05/C06 tree (54 passed, 5.9m); after D01 registration the focused D01 smoke
-test passed on Chromium (25.2s) and WebKit (30.6s), and the full browser suites were not rerun
-for D01; after D02 registration the focused D01/D02 smoke test passed on Chromium (24.6s), and
-the full browser suites were not rerun for D02; after D03 registration the focused
-D01/D02/D03 smoke test passed on Chromium (36.6s), and the full browser suites were not rerun
-for D03; after D04 registration the focused D01/D02/D03/D04 smoke test passed on Chromium
-(45.7s), and the full browser suites were not rerun for D04; after D05 registration the focused
-D01/D02/D03/D04/D05 smoke test passed on Chromium (45.1s), and the full browser suites were not
-rerun for D05; after D06 registration the focused D01/D02/D03/D04/D05/D06 smoke test passed on
-Chromium (49.4s), and the full Chromium, Firefox and WebKit suites then passed 54/54 each on 2026-12-19 (3.9m, 6.5m and 4.9m); the VM recipes and results are in
-`docs/CROSS-BROWSER.md`. The shared
-reviewed-attempt jsdom tests are in `apps/web/src/pages/CapstonePage.test.tsx` (eleven tests) and
-`apps/web/src/pages/AssessmentPage.test.tsx` (five tests). The accessibility audit is
-`tests/e2e/a11y.spec.ts` with `docs/A11Y-AUDIT.md`; mobile text-fit checks are in
-`tests/e2e/text-fit.spec.ts`; Firefox and WebKit projects and results are in
-`docs/CROSS-BROWSER.md`. The layout evidence is in `docs/RESPONSIVE-LAYOUT-AUDIT.md`. On
-2026-12-19 the expanded 62-test Chromium suite passed (62 passed, 7.2m); the full Firefox
-suite passed (62 passed, 15.5m) and the full WebKit suite passed (62 passed, 12.5m), run
-alongside each other. The separate offline comparison passed 2/2 in Chromium (29.4s), Firefox
-(53.8s) and WebKit (49.6s).
+`tests/e2e/completion.spec.ts` holds two tests from fresh progress with no seed: every written lesson
+opens in both languages, and a new learner follows the dashboard from M01 to course completion through
+all module assessments and C01 to C06.
+
+`tests/e2e/smoke.spec.ts` holds twenty-seven tests: the dashboard and its routes, module 01, exercise
+checks, language switch, export and import, forged records refused, open previews with no stored write,
+the M13 and M14 assessments with wrong, blank and correct answers, practice sets, the 12 capstones with
+drafts, failed attempts, passes and reload, course restart, chapter reset and run history dates. The
+tests that use the M13 form start as a learner from revision 2026.1, so they also run the migration.
+
+CI runs the 62 Chromium tests in the `browser` job of `.github/workflows/ci.yml` on every push to `main`
+and every pull request. `docs/CROSS-BROWSER.md` holds the runs of 2026-12-19 in Firefox and WebKit.
+Those two browsers were not run for release 1.0.
 
 `npm run report:bank` writes `docs/EXERCISE-BANK-REPORT.md` from
 `apps/web/src/content/exercise-bank.json`. It counts verified items toward targets, reports draft and
-blocked items separately, and names every group and domain gap. The twelve verified M13 and M14
-items put 4 at L2 and 8 at L3; the L1 and applied L5–L6 floors still fail, so the report shows 12
-of 1,025.
+blocked items separately, and names every group and domain gap. The targets of AMD-009 are not met.
 
 `npm run check:editorial` validates `docs/editorial-inventory.json` against the lesson files and
 fails when a lesson has no row, a row is malformed, or a reviewed row has no evidence. It runs inside

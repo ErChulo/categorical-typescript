@@ -1,5 +1,9 @@
 # Requirements register
 
+> **Release 1.0 note (ADR 0027).** ADR 0027 overrides this register where they conflict. The status texts
+> that name M13 and M14 as the only assessments, or twelve bank items, describe 2026-12-19.
+> `docs/CURRENT-STATE.md` gives the current state. No certificate is planned (section U).
+
 Baseline: **SPEC-v1**, the owner kickoff document `categorical-typescript-master-kickoff.md`
 (43,745 characters, 15 sections). The verbatim copy belongs at `docs/spec/` (see OI-001).
 
@@ -66,7 +70,7 @@ names a count only when the number is part of the criterion, such as the 1,025 e
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
 | R-E01 | States LOCKED / AVAILABLE / IN_PROGRESS / REVIEW_REQUIRED / PASSED | §9 | MET |
-| R-E02 | A chapter unlocks only when every prerequisite is PASSED | §9 | MET: `deriveModuleStatusFromMap` checks the full prerequisite chain; M13 is the reviewed pilot entry with no module prerequisite and M14 still requires M13; tested |
+| R-E02 | A chapter unlocks only when every prerequisite is PASSED | §9 | CHANGED by ADR 0027: every written lesson is open. Prerequisites gate module and capstone passes; tested |
 | R-E03 | Default 90/100 threshold, 20/20/20/20/20 weights, zero critical errors | §9 | MET: `packages/course-core/src/grading.ts` fixes 5 parts of 20, a pass mark of 90 and no pass with a critical error; tests cover each boundary, and the assessment screen runs the same rules |
 | R-E04 | Attempt history, hints used, retries kept | §9 | MET: progress stores `attempts` per module and, since schema 4, per capstone (up to three variants) with pass evidence; the screen grades with `recordAttempt` and stores module attempts with `addAttempt`, while capstone attempts are stored only through the gated core `addCapstoneAttempt`; `ProgressProvider.submitCapstoneAttempt` recomputes reviewed exact answers, records the attempt through `addCapstoneAttempt`, and when it passes calls `markCapstonePassed` with the evidence in one step; its unreviewed branch commits through `submitCapstone`, and all capstone writes use one commit helper. `AssessmentPage` and `CapstonePage` share `ReviewedAttempt.tsx` for the five-part form, submission grading, status keys, last-attempt result card and attempt history; the form renders no part score, running total or criterion credit before an attempt is stored. C01, C02, C03, C04, C05 and C06 are the reviewed required checks-only capstone pilots and optional D01, D02, D03, D04, D05 and D06 are reviewed optional domain pilots (ADR 0015, ADR 0016, ADR 0017, ADR 0018, ADR 0019, ADR 0020, ADR 0021, ADR 0022, ADR 0023, ADR 0024, ADR 0025, ADR 0026), so all twelve capstone pilots can record real attempts and passes. The validated history survives reload and export, and `progress.test.ts`, `completion.test.ts`, `integrity.entrypoints.test.tsx`, `progressStore.test.ts`, `CapstonePage.test.tsx` and `AssessmentPage.test.tsx` cover it |
 | R-E05 | Missing evidence never counts as a pass | §9 | MET: a part with blank evidence returns MISSING_EVIDENCE and cannot pass, even at full points; tested |

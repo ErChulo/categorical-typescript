@@ -38,7 +38,7 @@ audit, accounting, financial, legal, regulatory or compliance tool or advice.
   `referential-actions-and-delete-plans`, `integrity-report-and-limits`), each with four
   five-point rubric criteria and two exact-answer checks (ten answers total, with accepted
   answers in `apps/web/src/content/capstone-assessments.json`; the learner-facing briefs include
-  the derivation table).
+  the derivation table at that time. It is now in `DERIVATIONS.md`).
 - Reference implementation and tests: `packages/course-core/src/capstoneD05Reference.test.ts`.
   The tests cover the fictional Oakhollow model, readonly types and API, plain-object rejection,
   scalar field validation order, identifier normalization, exact option matching, range and

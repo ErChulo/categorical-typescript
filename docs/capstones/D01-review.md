@@ -35,7 +35,7 @@ fictional course pilot, not a credential.
   `batch-payments-and-pipeline-summary`, `verification-purity-and-limits`), each with four
   five-point rubric criteria and two exact-answer checks (ten answers total, with accepted
   answers in `apps/web/src/content/capstone-assessments.json`; the learner-facing briefs include
-  the derivation table).
+  the derivation table at that time. It is now in `DERIVATIONS.md`).
 - Reference implementation and tests: `packages/course-core/src/capstoneD01Reference.test.ts`.
   The tests cover the fictional Juniper Ridge notice model, normalization, every parse code and
   validation-order edge, plain-object rejection, extra-key sorting, reserve bands, tier

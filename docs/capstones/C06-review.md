@@ -36,7 +36,7 @@ course pilot, not a credential.
   `accessible-bilingual-workbench-ui`, `offline-persistence-build-and-verification`), each
   with four five-point rubric criteria and two exact-answer checks (ten answers total, with
   accepted answers in `apps/web/src/content/capstone-assessments.json`; the learner-facing
-  briefs include the derivation table).
+  briefs include the derivation table at that time. It is now in `DERIVATIONS.md`).
 - Reference implementation and tests:
   `packages/course-core/src/capstoneC06Reference.test.ts`. The tests cover the workbench model
   and trusted-row invariants, the sample workspace, every filter and action, selection repair,
