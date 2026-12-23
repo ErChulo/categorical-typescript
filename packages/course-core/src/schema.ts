@@ -9,7 +9,8 @@
  * assignment snapshots, and capstone passes (AMD-012, AMD-013). Schema version 4 adds capstone
  * attempt history and nullable capstone passes; schema version 5 adds archived module and
  * capstone progress for chapter resets and course restarts; schema version 6 adds explicit
- * chapter and run ids to archived progress entries. A version 1, 2, 3, 4 or 5 file migrates on
+ * chapter and run ids to archived progress entries; schema version 7 adds waived prerequisites
+ * and earlier practice. A version 1 to 6 file migrates on
  * read, so older progress still loads. A version 5 archive derives its chapter or run id from
  * the stored cycle or run dates once; later links read the explicit id. A legacy capstone pass
  * migrates with no attempts and is then rejected by the capstone gate, so a forged old pass
@@ -30,13 +31,16 @@ import {
   MAX_CYCLES,
   MAX_RUN_ATTEMPTS,
 } from './courseRun.ts';
-import { CAPSTONE_EVIDENCE_MAX } from './curriculum.ts';
-import type { ArchivedProgress, ProgressRecord } from './progress.ts';
+import { CAPSTONE_EVIDENCE_MAX, COURSE_REVISION, EARLIER_REVISIONS } from './curriculum.ts';
+import type { Attempt } from './grading.ts';
+import type { ArchivedProgress, ModuleProgress, ProgressRecord } from './progress.ts';
 
-export const PROGRESS_SCHEMA_VERSION = 6;
+export const PROGRESS_SCHEMA_VERSION = 7;
 export const MAX_IMPORT_BYTES = 1_000_000;
 /** Archived progress entries kept for chapter resets and course restarts. */
 export const MAX_ARCHIVED_PROGRESS = 2;
+/** Practice attempts kept for one module: the current and both archived histories. */
+export const MAX_EARLIER_PRACTICE = MAX_ATTEMPTS * (1 + MAX_ARCHIVED_PROGRESS);
 /** The engine allows three attempts, so a record with a fourth is not a record this app writes. */
 export const MAX_ATTEMPTS_PER_MODULE = MAX_ATTEMPTS;
 
@@ -154,6 +158,20 @@ const versionFiveRecordSchema = z
   })
   .strict();
 
+const versionSixRecordSchema = z
+  .object({
+    schemaVersion: z.literal(6),
+    courseRevision: z.string().min(1).max(32),
+    language: z.enum(['en', 'es']),
+    theme: z.enum(['dark', 'light']),
+    modules: z.record(z.string().min(1).max(16), moduleProgressSchema),
+    ...runRecordShape,
+    archived: z.array(archivedProgressSchema).max(MAX_ARCHIVED_PROGRESS),
+    createdAt: z.string().min(1).max(40),
+    updatedAt: z.string().min(1).max(40),
+  })
+  .strict();
+
 export const progressRecordSchema = z
   .object({
     schemaVersion: z.literal(PROGRESS_SCHEMA_VERSION),
@@ -163,6 +181,11 @@ export const progressRecordSchema = z
     modules: z.record(z.string().min(1).max(16), moduleProgressSchema),
     ...runRecordShape,
     archived: z.array(archivedProgressSchema).max(MAX_ARCHIVED_PROGRESS),
+    waivedPrerequisites: z.array(z.string().min(1).max(16)).max(100),
+    earlierPractice: z.record(
+      z.string().min(1).max(16),
+      z.array(attemptSchema).max(MAX_EARLIER_PRACTICE),
+    ),
     createdAt: z.string().min(1).max(40),
     updatedAt: z.string().min(1).max(40),
   })
@@ -279,7 +302,14 @@ function migratedRunId(
 /** Fields a record from before version 3 did not have, including the version 5 archive. */
 function emptyRunRecord(): Pick<
   ProgressRecord,
-  'activeRunId' | 'runs' | 'chapterCycles' | 'runAttempts' | 'capstones' | 'archived'
+  | 'activeRunId'
+  | 'runs'
+  | 'chapterCycles'
+  | 'runAttempts'
+  | 'capstones'
+  | 'archived'
+  | 'waivedPrerequisites'
+  | 'earlierPractice'
 > {
   return {
     activeRunId: null,
@@ -288,10 +318,77 @@ function emptyRunRecord(): Pick<
     runAttempts: [],
     capstones: {},
     archived: [],
+    ...NO_WAIVERS,
   };
 }
 
+const NO_WAIVERS = { waivedPrerequisites: [], earlierPractice: {} } as const;
+
+/** The five parts of the self-marked practice form that a module without an assessment had. */
+const SELF_MARKED_PARTS = ['explain', 'inputs', 'steps', 'check', 'failure'];
+
+const isSelfMarked = (attempt: Attempt): boolean =>
+  attempt.scores.every((score) => SELF_MARKED_PARTS.includes(score.part));
+
+/**
+ * Move a record from an older course revision to this one. Lessons, passes and archives stay.
+ * Self-marked practice moves to `earlierPractice`, because the module now has an assessment with
+ * other parts. A module with work keeps the prerequisite rule of its old revision. A revision
+ * that this course does not know stays as it is, and the validation then rejects it.
+ */
+export function migrateCourseRevision(record: ProgressRecord): ProgressRecord {
+  const from = EARLIER_REVISIONS.findIndex((item) => item.revision === record.courseRevision);
+  if (from === -1) return record;
+
+  const waived = new Set(record.waivedPrerequisites);
+  for (const { gated } of EARLIER_REVISIONS.slice(from)) {
+    for (const id of gated) if (record.modules[id] !== undefined) waived.add(id);
+  }
+
+  const earlierPractice: Record<string, readonly Attempt[]> = { ...record.earlierPractice };
+  const withoutPractice = (
+    modules: Readonly<Record<string, ModuleProgress>>,
+  ): Record<string, ModuleProgress> =>
+    Object.fromEntries(
+      Object.entries(modules).map(([id, module]) => {
+        const practice = module.attempts.filter(isSelfMarked);
+        if (practice.length === 0) return [id, module];
+        earlierPractice[id] = [...(earlierPractice[id] ?? []), ...practice];
+        return [
+          id,
+          { ...module, attempts: module.attempts.filter((attempt) => !isSelfMarked(attempt)) },
+        ];
+      }),
+    );
+
+  // Archives are older than the current history, so their practice comes first.
+  const archived = record.archived.map((entry) => ({
+    ...entry,
+    modules: withoutPractice(entry.modules),
+  }));
+  const modules = withoutPractice(record.modules);
+  return {
+    ...record,
+    courseRevision: COURSE_REVISION,
+    modules,
+    archived,
+    runs: record.runs.map((run) =>
+      run.courseRevision === record.courseRevision
+        ? { ...run, courseRevision: COURSE_REVISION }
+        : run,
+    ),
+    waivedPrerequisites: [...waived],
+    earlierPractice,
+  };
+}
+
+/** Read a stored or imported file: check its shape, then move it to the current versions. */
 export function parseProgressText(text: string): ParseResult {
+  const parsed = parseSchemaVersions(text);
+  return parsed.ok ? { ok: true, record: migrateCourseRevision(parsed.record) } : parsed;
+}
+
+function parseSchemaVersions(text: string): ParseResult {
   if (text.length > MAX_IMPORT_BYTES) {
     return { ok: false, error: 'File is too large. The limit is 1 MB.' };
   }
@@ -351,6 +448,7 @@ export function parseProgressText(text: string): ParseResult {
         schemaVersion: PROGRESS_SCHEMA_VERSION,
         capstones,
         archived: [],
+        ...NO_WAIVERS,
       },
     };
   }
@@ -364,6 +462,7 @@ export function parseProgressText(text: string): ParseResult {
         ...parsed.data,
         schemaVersion: PROGRESS_SCHEMA_VERSION,
         archived: [],
+        ...NO_WAIVERS,
       },
     };
   }
@@ -399,7 +498,17 @@ export function parseProgressText(text: string): ParseResult {
         ...parsed.data,
         schemaVersion: PROGRESS_SCHEMA_VERSION,
         archived,
+        ...NO_WAIVERS,
       },
+    };
+  }
+
+  if (version === 6) {
+    const parsed = versionSixRecordSchema.safeParse(raw);
+    if (!parsed.success) return rejected(parsed.error);
+    return {
+      ok: true,
+      record: { ...parsed.data, schemaVersion: PROGRESS_SCHEMA_VERSION, ...NO_WAIVERS },
     };
   }
 

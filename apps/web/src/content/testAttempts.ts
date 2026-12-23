@@ -1,5 +1,28 @@
-import { gradeAttempt, gradeReviewedAssessment, type Attempt } from '@ct/course-core';
+import {
+  COURSE_REVISION,
+  createEmptyRecord,
+  gradeAttempt,
+  gradeReviewedAssessment,
+  serializeProgress,
+  type Attempt,
+  type ProgressRecord,
+} from '@ct/course-core';
 import { getAssessment } from './index.ts';
+
+/**
+ * A learner from revision 2026.1, where M13 had no prerequisite. The migration waives the new
+ * M13 prerequisite for such a learner, so a test can work on M13 without twelve earlier passes.
+ */
+export function pilotLearner(record: ProgressRecord): ProgressRecord {
+  return { ...record, waivedPrerequisites: ['M13'] };
+}
+
+/** The stored text of a pilot learner with no work yet. */
+export function pilotLearnerText(at: string, language: 'en' | 'es' = 'en'): string {
+  return serializeProgress(
+    pilotLearner(createEmptyRecord(COURSE_REVISION, at, language, 'light')),
+  );
+}
 
 /**
  * A stored attempt for the real assessment of a module, for tests only.

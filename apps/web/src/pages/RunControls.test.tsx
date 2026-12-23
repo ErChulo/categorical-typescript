@@ -20,6 +20,7 @@ import { I18nProvider } from '../i18n/index.tsx';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import { STORAGE_KEY } from '../storage/progressStore.ts';
 import { CodeProvider } from '../state/CodeContext.tsx';
+import { pilotLearner } from '../content/testAttempts.ts';
 import { ProgressProvider, useProgress } from '../state/ProgressContext.tsx';
 import { ChapterPage } from './ChapterPage.tsx';
 import { SettingsPage } from './SettingsPage.tsx';
@@ -87,7 +88,7 @@ function passReviewedModule(record: ProgressRecord, moduleId: string, at: string
 }
 
 function pilotRecord(): ProgressRecord {
-  const base = createEmptyRecord(COURSE_REVISION, RECORD_AT, 'en', 'light');
+  const base = pilotLearner(createEmptyRecord(COURSE_REVISION, RECORD_AT, 'en', 'light'));
   const started = ensureCourseRun(base, { seed: SEED, at: RUN_AT }, PROGRESS_VALIDATION_CONTEXT);
   if (!started.ok) throw new Error(started.error);
   return passReviewedModule(passReviewedModule(started.record, 'M13', M13_AT), 'M14', M14_AT);

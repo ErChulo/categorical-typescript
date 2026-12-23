@@ -42,15 +42,15 @@ describe('PassingPolicy', () => {
     const html = render(EMPTY, 'en');
     expect(html).toContain('How to pass');
     expect(html).toContain('at least 90 of 100 points');
-    expect(html).toContain('all 43 modules and the 6 required capstones');
-    expect(html).toContain('0 of 43');
+    expect(html).toContain('all 11 written modules and the 6 required capstones');
+    expect(html).toContain('0 of 11');
     expect(html).toContain('0 of 6');
   });
 
-  it('calls it a completion checklist and says certificates are not issued', () => {
+  it('calls it a completion checklist and says that there is no certificate', () => {
     const html = render(EMPTY, 'en');
     expect(html).toContain('Course completion checklist');
-    expect(html).toContain('Certificates are not issued in this revision.');
+    expect(html).toContain('The course gives no certificate.');
     expect(html).not.toContain('Before the certificate');
     expect(html).toContain('not needed for course completion');
     expect(html).not.toContain('not needed for the certificate');
@@ -60,7 +60,7 @@ describe('PassingPolicy', () => {
     const html = render(EMPTY, 'en');
     expect(html).toContain('Some mandatory work is still outstanding.');
     expect(html).toContain('Outstanding');
-    expect(html).toContain('43 modules still open.');
+    expect(html).toContain('11 modules still open.');
     expect(html).toContain('6 required capstones still open.');
     expect(html).toContain('Excel extension');
     expect(html).not.toContain('C01');
@@ -70,7 +70,7 @@ describe('PassingPolicy', () => {
   it('shows every item met on a complete record', () => {
     const html = render(completeRecord(), 'en');
     expect(html).toContain('Every mandatory item is met.');
-    expect(html).toContain('43 of 43');
+    expect(html).toContain('11 of 11');
     expect(html).toContain('6 of 6');
     expect(html).not.toContain('Outstanding');
   });
@@ -82,7 +82,7 @@ describe('PassingPolicy', () => {
     expect(html).toContain('Pendiente');
     expect(html).toContain('Extensión de Excel');
     expect(html).toContain('Lista de finalización del curso');
-    expect(html).toContain('Esta revisión no emite certificados.');
+    expect(html).toContain('El curso no da ningún certificado.');
     expect(html).not.toContain('Antes del certificado');
   });
 });

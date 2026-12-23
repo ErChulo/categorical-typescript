@@ -18,6 +18,7 @@ export const es: Dictionary = {
   'nav.theme.dark': 'Oscuro',
   'nav.theme.light': 'Claro',
 
+  'status.ROADMAP': 'Previsto',
   'status.LOCKED': 'Bloqueado',
   'status.AVAILABLE': 'Disponible',
   'status.IN_PROGRESS': 'En curso',
@@ -28,18 +29,22 @@ export const es: Dictionary = {
   'dash.lead': 'Esta es la estructura del curso. Contiene el mapa curricular, el lector de capítulos y tu progreso.',
   'dash.progress': 'Módulos aprobados',
   'dash.progressValue': '{passed} de {total}',
+  'dash.start': 'Empieza aquí',
   'dash.continue': 'Continúa donde lo dejaste',
-  'dash.startPilot': 'Empezar el piloto revisado',
   'dash.lessonNext': 'Siguiente lección incompleta: {lesson}.',
   'dash.assessmentNext': 'Todas las lecciones escritas están completas. Sigue con la evaluación.',
   'dash.openAssessment': 'Evaluación {module} →',
-  'dash.noWrittenTitle': 'No queda ningún módulo escrito',
+  'dash.noWrittenTitle':
+    'Todos los módulos escritos están aprobados',
   'dash.noWrittenBody':
-    'Completaste todas las lecciones escritas y todas las evaluaciones revisadas de esta revisión. Los módulos nuevos aparecerán aquí cuando estén escritos y revisados.',
+    'Aprobaste todos los módulos escritos de esta revisión. Los módulos previstos todavía no tienen lecciones. Los proyectos finales están abajo.',
+  'dash.completeTitle': 'Curso completado',
+  'dash.completeBody':
+    'Aprobaste todos los módulos escritos y los seis proyectos finales obligatorios. El curso no da ningún certificado.',
   'dash.openCurriculum': 'Ver el plan de estudios',
   'dash.notice.title': 'Lo que esta revisión puede y no puede hacer',
   'dash.notice.body':
-    'Las evaluaciones revisadas de los módulos 13 y 14 pueden aprobar su módulo cuando las lecciones escritas requeridas están completas. M13 inicia el piloto revisado sin prerrequisito de módulo; M14 requiere M13. Las evaluaciones en borrador solo guardan intentos de práctica y no abren un módulo. Las lecciones se pueden marcar como completas y el progreso se conserva.',
+    'Todas las lecciones escritas están abiertas. Empieza en M01 y sigue el orden, porque las lecciones posteriores usan las anteriores. Para aprobar un módulo necesitas sus lecciones, su evaluación y el aprobado del módulo escrito anterior. Los módulos previstos todavía no tienen lecciones y no cuentan.',
   'dash.runsTitle': 'Ejecuciones del curso',
   'dash.runNone': 'Aún no hay ninguna ejecución guardada.',
   'dash.runActiveLead': 'Ejecución activa {id}, iniciada el',
@@ -80,14 +85,16 @@ export const es: Dictionary = {
     'Seis proyectos de pensión son obligatorios y seis proyectos de dominio son opcionales. Un proyecto final se abre cuando sus requisitos previos están aprobados. C01, C02, C03, C04, C05 y C06 son pilotos revisados con comprobación de respuestas, y los proyectos opcionales D01, D02, D03, D04, D05 y D06 también son pilotos revisados con comprobación de respuestas: necesitan respuestas exactas y evidencia escrita, y el navegador no compila ni ejecuta el código del proyecto.',
 
   'curriculum.title': 'Plan de estudios',
-  'curriculum.lead': '43 módulos en ocho fases y luego doce proyectos finales. Un módulo se abre cuando su requisito previo está aprobado.',
+  'curriculum.lead':
+    '43 módulos en ocho fases y después doce proyectos finales. Todas las lecciones escritas están abiertas. Un requisito previo es un consejo para una lección y una condición para una evaluación.',
   'curriculum.prerequisites': 'Requisitos previos',
   'curriculum.none': 'Ninguno',
   'curriculum.lessons': '{count} lecciones',
   'curriculum.lessonOne': '1 lección',
   'curriculum.authored': '{count} escritas',
   'curriculum.authoredOne': '1 escrita',
-  'curriculum.lockedHint': 'Bloqueado hasta aprobar {module}.',
+  'curriculum.advice':
+    'Consejo: termina antes {module}. Las lecciones están abiertas. La evaluación necesita ese aprobado.',
   'curriculum.baseline': 'Módulos base',
   'curriculum.emptyLessons': 'Aún no hay lecciones para este módulo.',
   'curriculum.capstones': 'Proyectos finales',
@@ -142,8 +149,6 @@ export const es: Dictionary = {
   'preview.banner': 'Vista previa. Esta página no guarda progreso.',
   'preview.note': 'Revisa la explicación y los pasos. Nada aquí abre el módulo ni cuenta como trabajo.',
   'preview.back': 'Volver al plan de estudios',
-  'preview.lockedTitle': 'Vista previa de lección bloqueada',
-  'preview.locked': 'Esta lección está bloqueada. Aprueba {module} primero.',
   'visual.input': 'Valor de entrada',
   'visual.previous': 'Anterior',
   'visual.next': 'Siguiente',
@@ -196,7 +201,10 @@ export const es: Dictionary = {
   'chapter.fiction': 'Todos los datos del dominio son sintéticos y las reglas son ficticias.',
   'chapter.terminalNote':
     'Los comandos se ejecutan en tu propia terminal; esta página no los ejecuta ni muestra salida.',
-  'chapter.prereqLocked': 'Este módulo está bloqueado. Aprueba {module} primero.',
+  'chapter.prereqAdvice':
+    'Consejo: termina antes {module}. Estas lecciones ya están abiertas. La evaluación se abre cuando apruebes {module}.',
+  'chapter.roadmap':
+    'Previsto. Este módulo todavía no tiene ninguna lección escrita. No bloquea otros módulos y no cuenta para completar el curso.',
   'chapter.sources': 'Fuentes de esta lección',
   'chapter.sourcesNote':
     'Cada afirmación de abajo nombra el registro que la respalda. El texto de la afirmación y de la adaptación se guarda en inglés.',
@@ -315,8 +323,6 @@ export const es: Dictionary = {
 
   'assessment.title': 'Evaluación',
   'assessment.back': 'Volver al capítulo',
-  'assessment.lead':
-    'Cinco partes, 20 puntos cada una. Tú mismo marcas tus respuestas con la rúbrica. El motor aplica la nota de aprobado, la regla de evidencia y el límite de tres variantes.',
   'assessment.leadBank':
     'Cinco partes, 20 puntos cada una. Cada parte suma 20 puntos solo cuando sus dos respuestas exactas son correctas. La rúbrica es una guía de autoevaluación y no añade puntos; el motor comprueba las respuestas exactas, la evidencia, la puntuación y el límite de intentos.',
   'assessment.reviewedNotice':
@@ -329,13 +335,13 @@ export const es: Dictionary = {
   'assessment.referenceLead':
     'Estas respuestas aparecen solo tras aprobar o agotar los tres intentos. Compara tu trabajo con ellas; no son un segundo calificador.',
   'assessment.referenceAnswer': 'Respuesta de referencia:',
-  'assessment.modulePassed': 'El módulo {module} está aprobado. El módulo siguiente está disponible.',
+  'assessment.modulePassed':
+    'El módulo {module} está aprobado.',
   'assessment.pendingPass':
     'El intento aprobó, pero el módulo aún no está aprobado. Completa todas las lecciones escritas y el prerrequisito.',
   'assessment.evidenceRule': 'Un intento con una parte sin evidencia no puede aprobarse.',
-  'assessment.draftNotice':
-    'Esto es una evaluación de práctica. Guarda intentos de práctica y no puede abrir un módulo (R-J14). El intento se califica y se guarda igual.',
-  'assessment.locked': 'Este módulo está bloqueado. Aprueba {module} primero.',
+  'assessment.locked':
+    'Aprueba primero {module}. Esta evaluación se abre después de ese aprobado. Las lecciones de este módulo ya están abiertas.',
   'assessment.lessonsLabel': 'Lecciones completas',
   'assessment.variantLabel': 'Intento',
   'assessment.bestLabel': 'Mejor puntuación',
@@ -343,58 +349,21 @@ export const es: Dictionary = {
   'assessment.lastAttempt': 'Último intento',
   'assessment.score': 'Puntuación: {score} de {max}.',
   'assessment.engineNote': 'Nota del motor (inglés):',
-  'assessment.practicePass':
-    'Aprobaste esta evaluación de práctica. No se permite otro intento. Esta evaluación no puede aprobar el módulo.',
-  'assessment.noAttempts': 'No quedan intentos. El límite es {max}.',
+  'assessment.noAttempts':
+    'No quedan intentos. El límite es {max}. Estudia las respuestas de referencia y luego reinicia el capítulo para empezar un ciclo nuevo con tres intentos nuevos.',
   'assessment.formTitle': 'Intento {variant} de {max}',
-  'assessment.part.explain': 'Explica la regla con tus palabras',
-  'assessment.part.inputs': 'Nombra las entradas, sus tipos y el rango válido',
-  'assessment.part.steps': 'Da los pasos o comandos exactos, en orden',
-  'assessment.part.check': 'Muestra cómo sabes que el resultado es correcto',
-  'assessment.part.failure': 'Nombra un caso de fallo y qué muestra',
   'assessment.evidence': 'Tu respuesta',
-  'assessment.mark': 'Puntos',
-  'assessment.mark.0': '0 — falta',
-  'assessment.mark.10': '10 — parcial',
-  'assessment.mark.20': '20 — completa',
   'assessment.rubricTitle': 'Rúbrica',
-  'assessment.rubricLead':
-    'Las cinco partes se marcan igual. Lee la fila antes de elegir los puntos.',
   'assessment.rubricPart': 'Parte',
   'assessment.rubricCriterion': 'Criterio',
-  'assessment.rubricPoints': 'Puntos',
-  'assessment.rubric20': '20 puntos — completa',
-  'assessment.rubric10': '10 puntos — parcial',
-  'assessment.rubric0': '0 puntos — falta',
-  'assessment.rubric.explain.20':
-    'Nombra la condición, el resultado y a quién aplica la regla, y define cada término que usa.',
-  'assessment.rubric.explain.10':
-    'Nombra el resultado pero deja la condición o el sujeto sin aclarar.',
-  'assessment.rubric.explain.0': 'Sin respuesta, o el enunciado repetido sin ninguna regla.',
-  'assessment.rubric.inputs.20':
-    'Nombra todas las entradas con su tipo y su rango válido, con la unidad cuando la regla usa una.',
-  'assessment.rubric.inputs.10':
-    'Nombra al menos una entrada con tipo, pero la respuesta está incompleta o tiene un tipo, un rango o una unidad incorrectos.',
-  'assessment.rubric.inputs.0': 'Sin respuesta, o ninguna entrada con tipo.',
-  'assessment.rubric.steps.20':
-    'Da todos los pasos en el orden en que se ejecutan, con cada comando o expresión completo.',
-  'assessment.rubric.steps.10': 'Da los pasos en otro orden, o deja uno fuera.',
-  'assessment.rubric.steps.0': 'Sin respuesta, o un resumen sin orden.',
-  'assessment.rubric.check.20':
-    'Muestra una comprobación con el resultado esperado y el resultado observado.',
-  'assessment.rubric.check.10': 'Nombra una comprobación pero no da el resultado esperado.',
-  'assessment.rubric.check.0':
-    'Sin respuesta, o afirma que el resultado es correcto sin ninguna comprobación.',
-  'assessment.rubric.failure.20':
-    'Nombra un caso de fallo, su entrada y lo que hace la regla entonces.',
-  'assessment.rubric.failure.10': 'Nombra un caso de fallo pero no su entrada ni su resultado.',
-  'assessment.rubric.failure.0': 'Sin respuesta, o un caso que no puede fallar.',
   'assessment.hints': 'Pistas usadas',
   'assessment.criticalNote':
     'Una respuesta exacta vacía o incorrecta se registra como error crítico. Aún no existe otro catálogo de errores críticos.',
   'assessment.submit': 'Enviar intento',
   'assessment.history': 'Historial de intentos',
   'assessment.none': 'Aún no hay intentos.',
+  'assessment.earlierPractice':
+    'Intentos de práctica de una revisión anterior del curso: {count}. Quedan en tu exportación y no cuentan.',
   'assessment.attemptLine': 'Variante {variant}: {score} de {max}',
   'assessment.status.PASSED': 'Aprobado',
   'assessment.status.BELOW_THRESHOLD': 'Bajo la nota de aprobado',
@@ -421,7 +390,8 @@ export const es: Dictionary = {
     'Los datos del banco verificado no son válidos para este intento.',
   'assessment.assignment.noActiveRun': 'Una asignación necesita una ejecución del curso activa.',
   'assessment.assignment.noAssessment': 'Este módulo no tiene una evaluación revisada.',
-  'assessment.assignment.lockedModule': 'Este módulo está bloqueado. Aprueba primero el prerrequisito.',
+  'assessment.assignment.lockedModule':
+    'Aprueba primero el módulo requerido.',
   'assessment.assignment.invalidRecord':
     'El registro de progreso guardado no pasó la validación.',
   'assessment.assignment.unknown': 'No se pudo sortear la asignación.',
@@ -608,7 +578,7 @@ export const es: Dictionary = {
   'policy.lead': 'Estas reglas vienen de la configuración de calificación, no de esta pantalla.',
   'policy.rule.score': 'Aprueba cada evaluación obligatoria con al menos {threshold} de {max} puntos.',
   'policy.rule.all':
-    'Aprueba los {modules} módulos y los {capstones} proyectos finales obligatorios. Esto no exige una puntuación perfecta en cada intento.',
+    'Aprueba los {modules} módulos escritos y los {capstones} proyectos finales obligatorios. Los módulos previstos no cuentan.',
   'policy.rule.critical':
     'Resuelve todos los errores críticos. Una puntuación de {threshold} o más no anula un error crítico.',
   'policy.rule.evidence': 'Da evidencia de verificación de cada proyecto final obligatorio.',
@@ -617,7 +587,8 @@ export const es: Dictionary = {
   'policy.check.title': 'Lista de finalización del curso',
   'policy.check.eligible': 'Todos los requisitos obligatorios están cumplidos.',
   'policy.check.pending': 'Todavía queda trabajo obligatorio pendiente.',
-  'policy.check.note': 'Esta revisión no emite certificados.',
+  'policy.check.note':
+    'El curso no da ningún certificado.',
   'policy.check.link': 'Abrir el plan de estudios',
   'policy.met': 'Cumplido',
   'policy.outstanding': 'Pendiente',

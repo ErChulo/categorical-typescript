@@ -1,25 +1,18 @@
 import { Link, useParams } from 'react-router-dom';
-import { COURSE_MODULES, deriveModuleStatusFromMap } from '@ct/course-core';
 import { getLesson } from '../content/index.ts';
-import { readProgressMirror } from '../storage/progressStore.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { LessonBody } from '../components/LessonBody.tsx';
 
 /**
- * A labelled read-only preview of one authored lesson. It opens only while the lesson's module
- * is not LOCKED, so a locked lesson cannot be read through this route. It reads the
- * localStorage mirror and writes no progress, no draft and no database.
+ * A labelled read-only preview of one authored lesson. It writes no progress, no draft and no
+ * database.
  */
 export function PreviewPage() {
   const { lessonId } = useParams();
   const { t, lang, pick } = useI18n();
   const content = getLesson(lessonId);
-  const module =
-    content === undefined
-      ? undefined
-      : COURSE_MODULES.find((item) => item.id === content.moduleId);
 
-  if (content === undefined || module === undefined) {
+  if (content === undefined) {
     return (
       <div className="stack">
         <h1>404</h1>
@@ -28,27 +21,6 @@ export function PreviewPage() {
           {t('preview.back')}
         </Link>
       </div>
-    );
-  }
-
-  const state = deriveModuleStatusFromMap(
-    readProgressMirror()?.modules ?? {},
-    module,
-    COURSE_MODULES,
-  );
-
-  if (state === 'LOCKED') {
-    return (
-      <article className="stack">
-        <nav className="small">
-          <Link to={`/${lang}/curriculum`}>{t('preview.back')}</Link>
-        </nav>
-
-        <h1>{t('preview.lockedTitle')}</h1>
-        <p className="banner banner-warn" role="status">
-          {t('preview.locked', { module: module.prerequisites[0] ?? '?' })}
-        </p>
-      </article>
     );
   }
 

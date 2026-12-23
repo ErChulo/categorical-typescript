@@ -23,6 +23,7 @@ import {
 } from '@ct/course-core';
 import manifestJson from '../../../../version.json';
 import featuresJson from '../../../../docs/typescript-features.json';
+import { pilotLearner } from './testAttempts.ts';
 import assessmentsJson from './assessments.json';
 import capstoneAssessmentsJson from './capstone-assessments.json';
 import bankJson from './exercise-bank.json';
@@ -302,7 +303,7 @@ const REVIEWED_ASSESSMENT_CASES: readonly ReviewedAssessmentCase[] = [
 ];
 
 describe('reviewed pilot import contract', () => {
-  it('accepts a fresh M13 pass and rejects M14 without a valid M13 pass', () => {
+  it('accepts a migrated M13 pass and rejects a fresh M13 or M14 pass without its prerequisite', () => {
     const NOW = '2026-12-15T00:00:00.000Z';
     const context = {
       modules: COURSE_MODULES,
@@ -345,7 +346,10 @@ describe('reviewed pilot import contract', () => {
         },
       },
     });
-    expect(progressImportProblems(recordFor('M13'), context)).toEqual([]);
+    expect(progressImportProblems(pilotLearner(recordFor('M13')), context)).toEqual([]);
+    expect(progressImportProblems(recordFor('M13'), context)).toContain(
+      'M13 is marked passed but needs prerequisites passed: M12.',
+    );
 
     const m14Problems = progressImportProblems(recordFor('M14'), context);
     expect(m14Problems).toContain('M14 has attempts while a prerequisite is not passed.');

@@ -23,6 +23,8 @@ import {
   ensureCourseRun,
   markCapstonePassed,
   markLessonComplete,
+  missingPrerequisites,
+  modulesFor,
   markModulePassed,
   resetChapterProgress,
   restartCourseRun,
@@ -31,6 +33,11 @@ import {
 import { PROGRESS_SCHEMA_VERSION, parseProgressText, serializeProgress } from './schema.ts';
 
 const T0 = '2026-12-18T10:00:00.000Z';
+/** A learner from revision 2026.1, where M13 had no prerequisite. */
+const migrated = (language: 'en' | 'es' = 'en'): ProgressRecord => ({
+  ...createEmptyRecord(COURSE_REVISION, T0, language, 'light'),
+  waivedPrerequisites: ['M13'],
+});
 const T1 = '2026-12-18T10:01:00.000Z';
 const T2 = '2026-12-18T10:02:00.000Z';
 const T3 = '2026-12-18T10:03:00.000Z';
@@ -112,7 +119,7 @@ const m14 = COURSE_MODULES.find((module) => module.id === 'M14')!;
 
 function started(record?: ProgressRecord): ProgressRecord {
   const ensured = ensureCourseRun(
-    record ?? createEmptyRecord(COURSE_REVISION, T0, 'en', 'light'),
+    record ?? migrated(),
     { seed: SEED_A, at: T1 },
     CONTEXT,
   );
@@ -237,20 +244,39 @@ describe('course run lifecycle', () => {
     expect(m01Scope.modules).toContain('M01');
     expect(m01Scope.modules).toContain('M02');
     expect(m01Scope.modules).toContain('M12');
-    expect(m01Scope.modules).not.toContain('M13');
-    expect(m01Scope.capstones).toEqual([]);
+    // M13 now follows M12, so the chain from M01 reaches it and the capstones.
+    expect(m01Scope.modules).toContain('M13');
+    expect(m01Scope.capstones).toEqual(CAPSTONES.map((capstone) => capstone.id));
+
+    // For a learner with a waived M13, the graph stops before M13 as it did in 2026.1.
+    const waivedScope = chapterResetScope(
+      modulesFor(migrated(), COURSE_MODULES),
+      CAPSTONES,
+      'M01',
+    );
+    expect(waivedScope.modules).toContain('M12');
+    expect(waivedScope.modules).not.toContain('M13');
+    expect(waivedScope.capstones).toEqual([]);
+
+    // Nothing depends on a roadmap module.
+    expect(chapterResetScope(COURSE_MODULES, CAPSTONES, 'M15')).toEqual({
+      modules: ['M15'],
+      capstones: [],
+    });
 
     const m13Scope = chapterResetScope(COURSE_MODULES, CAPSTONES, 'M13');
-    expect(m13Scope.modules).toEqual(COURSE_MODULES.slice(12).map((module) => module.id));
+    expect(m13Scope.modules.slice(0, 2)).toEqual(['M13', 'M14']);
+    expect(m13Scope.modules).not.toContain('M12');
     expect(m13Scope.capstones).toEqual(CAPSTONES.map((capstone) => capstone.id));
 
     const m14Scope = chapterResetScope(COURSE_MODULES, CAPSTONES, 'M14');
-    expect(m14Scope.modules).toEqual(COURSE_MODULES.slice(13).map((module) => module.id));
+    expect(m14Scope.modules).toContain('M14');
+    expect(m14Scope.modules).not.toContain('M13');
     expect(m14Scope.capstones).toEqual(CAPSTONES.map((capstone) => capstone.id));
   });
 
   it('restarts the course: archives the run and progress, keeps history and preferences', () => {
-    let record = started(createEmptyRecord(COURSE_REVISION, T0, 'es', 'light'));
+    let record = started(migrated('es'));
     record = passModule(record, 'M13', T1);
     record = addCycle(record, 'M01', T1);
 
@@ -325,7 +351,8 @@ describe('course run lifecycle', () => {
     expect(next.archived[0]?.modules['M14']?.passedAt).toBe(T1);
     expect(next.archived[0]?.capstones).toEqual({});
     expect(deriveModuleStatus(next, m13, COURSE_MODULES)).toBe('AVAILABLE');
-    expect(deriveModuleStatus(next, m14, COURSE_MODULES)).toBe('LOCKED');
+    expect(missingPrerequisites(next, m13)).toEqual([]);
+    expect(missingPrerequisites(next, m14)).toEqual(['M13']);
     expect(validateImportedProgress(next, CONTEXT).ok).toBe(true);
     expect(parseProgressText(serializeProgress(next)).ok).toBe(true);
 
@@ -364,7 +391,8 @@ describe('course run lifecycle', () => {
         {
           ...reset.record.archived[0]!,
           kind: 'chapter-reset',
-          chapterId: 'M01',
+          // No capstone depends on a roadmap chapter.
+          chapterId: 'M15',
           runId: null,
           modules: {},
         },
@@ -456,7 +484,7 @@ describe('course run lifecycle', () => {
         {
           ...entry,
           kind: 'chapter-reset',
-          chapterId: 'M01',
+          chapterId: 'M15',
           runId: null,
         },
       ],
@@ -681,8 +709,9 @@ describe('progress schema version 6', () => {
     if (!restarted.ok) throw new Error(restarted.error);
     record = restarted.record;
 
+    const { waivedPrerequisites: _waived, earlierPractice: _practice, ...older } = record;
     const v5 = {
-      ...record,
+      ...older,
       schemaVersion: 5,
       archived: record.archived.map(({ kind, at, modules, capstones }) => ({
         kind,
@@ -747,8 +776,9 @@ describe('progress schema version 6', () => {
       expect.objectContaining({ chapterId: 'M13', cycle: 1, startedAt: T4 }),
     );
 
+    const { waivedPrerequisites: _waived, earlierPractice: _practice, ...older } = record;
     const v5 = {
-      ...record,
+      ...older,
       schemaVersion: 5,
       archived: record.archived.map(({ kind, at, modules, capstones }) => ({
         kind,

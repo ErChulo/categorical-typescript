@@ -7,6 +7,8 @@ import {
   chapterResetScope,
   deriveModuleStatus,
   lessonProgress,
+  missingPrerequisites,
+  modulesFor,
   resolveSourceRefs,
   type LessonContent,
 } from '@ct/course-core';
@@ -123,11 +125,16 @@ export function ChapterPage() {
   }
 
   const state = deriveModuleStatus(record, module, COURSE_MODULES);
+  const needed = missingPrerequisites(record, module);
   const lessons = lessonProgress(record, module);
   const done = new Set(record.modules[module.id]?.lessonsCompleted ?? []);
   const moduleAttempts = record.modules[module.id]?.attempts ?? [];
   const passedAssessment = moduleAttempts.some((attempt) => attempt.passed);
-  const resetScope = chapterResetScope(COURSE_MODULES, CAPSTONES, module.id);
+  const resetScope = chapterResetScope(
+    modulesFor(record, COURSE_MODULES),
+    CAPSTONES,
+    module.id,
+  );
   const resetDependents = [
     ...resetScope.modules.filter((id) => id !== module.id),
     ...resetScope.capstones,
@@ -214,8 +221,7 @@ export function ChapterPage() {
               const isActive = activeLesson === lesson.id;
               return (
                 <li key={lesson.id}>
-                  {state !== 'LOCKED' ? (
-                    <a
+                  <a
                       className={isActive ? 'rail-link rail-link-current' : 'rail-link'}
                       href={`#lesson-${lesson.id}`}
                       aria-current={isActive ? 'true' : undefined}
@@ -227,11 +233,6 @@ export function ChapterPage() {
                       <span>{pick(lesson.title)}</span>
                       {isDone && <span className="tag tag-ok">{t('chapter.completed')}</span>}
                     </a>
-                  ) : (
-                    <span className="rail-plain">
-                      <span className="mono">{lesson.id}</span> {pick(lesson.title)}
-                    </span>
-                  )}
                 </li>
               );
             })}
@@ -246,12 +247,11 @@ export function ChapterPage() {
         </aside>
 
         <div className="chapter-body">
-          {state === 'LOCKED' ? (
-            <p className="banner banner-warn">
-              {t('chapter.prereqLocked', { module: module.prerequisites[0] ?? '?' })}
-            </p>
-          ) : contents.length === 0 ? (
-            <p className="banner">{t('curriculum.emptyLessons')}</p>
+          {contents.length > 0 && needed.length > 0 && (
+            <p className="banner">{t('chapter.prereqAdvice', { module: needed.join(', ') })}</p>
+          )}
+          {contents.length === 0 ? (
+            <p className="banner">{t('chapter.roadmap')}</p>
           ) : (
             contents.map((content, contentIndex) => {
               const isDone = done.has(content.id);
@@ -329,7 +329,7 @@ export function ChapterPage() {
             })
           )}
 
-          {state !== 'LOCKED' && (
+          {state !== 'ROADMAP' && (
             <section className="assessment-entry">
               <h2>{t('assessment.title')}</h2>
               <p className="muted">{t('assessment.entry.body')}</p>
@@ -345,7 +345,7 @@ export function ChapterPage() {
             </section>
           )}
 
-          {state !== 'LOCKED' && hasResetProgress && (
+          {state !== 'ROADMAP' && hasResetProgress && (
             <section className="assessment-entry">
               <h2>{t('chapter.resetTitle')}</h2>
               <p className="muted">{t('chapter.resetBody', { module: module.id })}</p>

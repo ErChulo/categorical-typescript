@@ -4,7 +4,8 @@ import {
   COURSE_MODULES,
   COURSE_REVISION,
   PHASE_TITLES,
-  PILOT_ENTRY_MODULE_ID,
+  authoredLessons,
+  writtenModules,
 } from './curriculum.ts';
 import { BASELINE_IDS, validateCurriculum } from './validation.ts';
 
@@ -33,13 +34,21 @@ describe('curriculum data', () => {
     expect(ids.at(-1)).toBe('M43');
   });
 
-  it('chains prerequisites and restarts at the reviewed pilot entry M13', () => {
-    expect(COURSE_MODULES[0]?.prerequisites).toEqual([]);
-    COURSE_MODULES.slice(1).forEach((module, index) => {
-      const expected = module.id === PILOT_ENTRY_MODULE_ID ? [] : [COURSE_MODULES[index]?.id];
-      expect(module.prerequisites).toEqual(expected);
+  it('chains the written modules from M01 and never needs a module with no written lesson', () => {
+    const written = writtenModules(COURSE_MODULES);
+    expect(written.map((module) => module.id)).toEqual([
+      ...new Set(COURSE_MODULES.flatMap(authoredLessons).map((id) => id.slice(0, 3))),
+    ]);
+    expect(written[0]?.id).toBe('M01');
+    written.forEach((module, index) => {
+      expect(module.prerequisites).toEqual(index === 0 ? [] : [written[index - 1]?.id]);
     });
-    expect(PILOT_ENTRY_MODULE_ID).toBe('M13');
+    const ids = written.map((module) => module.id);
+    for (const module of [...COURSE_MODULES, ...CAPSTONES]) {
+      for (const id of module.prerequisites) {
+        if (id.startsWith('M')) expect(ids).toContain(id);
+      }
+    }
   });
 
   it('has bilingual titles and summaries', () => {

@@ -3,6 +3,7 @@ import {
   CAPSTONES,
   COURSE_MODULES,
   COURSE_REVISION,
+  writtenModules,
   type Capstone,
 } from './curriculum.ts';
 import {
@@ -44,7 +45,8 @@ describe('passing policy', () => {
       maxScore: MAX_SCORE,
       parts: ASSESSMENT_PARTS,
       pointsPerPart: POINTS_PER_PART,
-      moduleCount: 43,
+      // 11 of 43 modules have a written lesson; the others are on the roadmap.
+      moduleCount: writtenModules(COURSE_MODULES).length,
       requiredCapstoneCount: 6,
     });
   });
@@ -98,7 +100,9 @@ describe('eligibility checklist', () => {
     const result = eligibility(EMPTY);
     expect(result.eligible).toBe(false);
     const byId = new Map(result.items.map((item) => [item.id, item] as const));
-    expect(byId.get('assessments')?.outstanding).toHaveLength(43);
+    expect(byId.get('assessments')?.outstanding).toEqual(
+      writtenModules(COURSE_MODULES).map((module) => module.id),
+    );
     expect(byId.get('capstones')?.outstanding).toEqual(['C01', 'C02', 'C03', 'C04', 'C05', 'C06']);
     expect(byId.get('verification')?.met).toBe(true);
     expect(byId.get('criticalErrors')?.met).toBe(true);

@@ -10,7 +10,13 @@
  */
 
 import { completionState, requiredCapstones, unresolvedCriticalErrors } from './completion.ts';
-import { CAPSTONES, COURSE_MODULES, type Capstone, type CourseModule } from './curriculum.ts';
+import {
+  CAPSTONES,
+  COURSE_MODULES,
+  writtenModules,
+  type Capstone,
+  type CourseModule,
+} from './curriculum.ts';
 import {
   ASSESSMENT_PARTS,
   GRADING_THRESHOLD,
@@ -26,6 +32,7 @@ export interface PassingPolicy {
   readonly maxScore: number;
   readonly parts: number;
   readonly pointsPerPart: number;
+  /** Written modules only. */
   readonly moduleCount: number;
   readonly requiredCapstoneCount: number;
 }
@@ -40,7 +47,7 @@ export function passingPolicy(
     maxScore: MAX_SCORE,
     parts: ASSESSMENT_PARTS,
     pointsPerPart: POINTS_PER_PART,
-    moduleCount: modules.length,
+    moduleCount: writtenModules(modules).length,
     requiredCapstoneCount: requiredCapstones(capstones).length,
   };
 }
@@ -69,7 +76,7 @@ export interface Eligibility {
 }
 
 /**
- * What is still outstanding before a certificate can be issued. The optional Excel extension is
+ * What is still outstanding before the course is complete. The optional Excel extension is
  * listed as met with a note in the interface: it never blocks completion.
  */
 export function eligibility(

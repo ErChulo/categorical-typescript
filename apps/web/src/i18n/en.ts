@@ -16,6 +16,7 @@ export const en = {
   'nav.theme.dark': 'Dark',
   'nav.theme.light': 'Light',
 
+  'status.ROADMAP': 'Roadmap',
   'status.LOCKED': 'Locked',
   'status.AVAILABLE': 'Available',
   'status.IN_PROGRESS': 'In progress',
@@ -26,18 +27,22 @@ export const en = {
   'dash.lead': 'This is the course shell. It holds the curriculum map, the chapter reader and your progress.',
   'dash.progress': 'Modules passed',
   'dash.progressValue': '{passed} of {total}',
+  'dash.start': 'Start here',
   'dash.continue': 'Continue where you stopped',
-  'dash.startPilot': 'Start the reviewed pilot',
   'dash.lessonNext': 'Next incomplete lesson: {lesson}.',
   'dash.assessmentNext': 'All written lessons are complete. Take the assessment next.',
   'dash.openAssessment': '{module} assessment →',
-  'dash.noWrittenTitle': 'No written module remains',
+  'dash.noWrittenTitle':
+    'Every written module is passed',
   'dash.noWrittenBody':
-    'You completed every written lesson and every reviewed assessment in this revision. New modules will appear here when they are written and reviewed.',
+    'You passed every written module in this revision. The modules on the roadmap have no lessons yet. The capstones are below.',
+  'dash.completeTitle': 'Course complete',
+  'dash.completeBody':
+    'You passed every written module and the six required capstones. The course gives no certificate.',
   'dash.openCurriculum': 'View the curriculum',
   'dash.notice.title': 'What this revision can and cannot do',
   'dash.notice.body':
-    'The reviewed assessments for modules 13 and 14 can pass their module when the required written lessons are complete. M13 starts the reviewed pilot without a module prerequisite; M14 requires M13. Draft assessments record practice attempts only and cannot unlock a module. Lessons can be marked complete and progress is kept.',
+    'Every written lesson is open. Start at M01 and follow the order, because later lessons use earlier ones. A module pass needs its lessons, its assessment and the pass of the written module before it. Modules on the roadmap have no lessons yet and do not count.',
   'dash.capstones': 'Capstones',
   'dash.capstonesBody':
     'Six pension projects are required and six domain projects are optional. A capstone opens when its prerequisites pass. C01, C02, C03, C04, C05 and C06 are reviewed checks-only pilots, and optional D01, D02, D03, D04, D05 and D06 are also reviewed checks-only pilots: they need exact answers and written evidence, and the browser does not compile or run project code.',
@@ -78,14 +83,15 @@ export const en = {
   'dash.archiveEvidence': 'Evidence: {evidence}',
 
   'curriculum.title': 'Curriculum',
-  'curriculum.lead': '43 modules in eight phases, then twelve capstones. A module opens when its prerequisite is passed.',
+  'curriculum.lead':
+    '43 modules in eight phases, then twelve capstones. Every written lesson is open. A prerequisite is advice for a lesson and a condition for an assessment.',
   'curriculum.prerequisites': 'Prerequisites',
   'curriculum.none': 'None',
   'curriculum.lessons': '{count} lessons',
   'curriculum.lessonOne': '1 lesson',
   'curriculum.authored': '{count} written',
   'curriculum.authoredOne': '1 written',
-  'curriculum.lockedHint': 'Locked until {module} is passed.',
+  'curriculum.advice': 'Advice: finish {module} first. The lessons are open. The assessment needs that pass.',
   'curriculum.baseline': 'Baseline modules',
   'curriculum.emptyLessons': 'No lessons yet for this module.',
   'curriculum.capstones': 'Capstones',
@@ -140,8 +146,6 @@ export const en = {
   'preview.banner': 'Preview. This page does not store progress.',
   'preview.note': 'Review the explanation and the steps. Nothing here unlocks the module or counts as work.',
   'preview.back': 'Back to the curriculum',
-  'preview.lockedTitle': 'Lesson preview locked',
-  'preview.locked': 'This lesson is locked. Pass {module} first.',
   'visual.input': 'Input value',
   'visual.previous': 'Previous',
   'visual.next': 'Next',
@@ -194,7 +198,10 @@ export const en = {
   'chapter.fiction': 'All domain data is synthetic and the rules are fictional.',
   'chapter.terminalNote':
     'Commands run in your own terminal; this page does not run them and shows no output.',
-  'chapter.prereqLocked': 'This module is locked. Pass {module} first.',
+  'chapter.prereqAdvice':
+    'Advice: finish {module} first. These lessons are open now. The assessment opens after {module} passes.',
+  'chapter.roadmap':
+    'Roadmap. This module has no written lesson yet. It does not block other modules and does not count toward course completion.',
   'chapter.sources': 'Sources for this lesson',
   'chapter.sourcesNote':
     'Each claim below names the record that supports it. The claim and the adaptation note are stored in English.',
@@ -313,8 +320,6 @@ export const en = {
 
   'assessment.title': 'Assessment',
   'assessment.back': 'Back to the chapter',
-  'assessment.lead':
-    'Five parts, 20 points each. You mark your own answers against the rubric. The engine applies the pass mark, the evidence rule and the three-variant limit.',
   'assessment.leadBank':
     'Five parts, 20 points each. Each part earns 20 points only when both exact answers are correct. The rubric is a self-check guide and adds no points; the engine checks the exact answers, evidence, score and attempt limit.',
   'assessment.reviewedNotice':
@@ -327,13 +332,13 @@ export const en = {
   'assessment.referenceLead':
     'These answers appear only after a pass or three attempts. Compare your work with them; they are not a second grader.',
   'assessment.referenceAnswer': 'Reference answer:',
-  'assessment.modulePassed': 'Module {module} is passed. The next module is available.',
+  'assessment.modulePassed':
+    'Module {module} is passed.',
   'assessment.pendingPass':
     'The attempt passed, but the module is not passed yet. Complete every written lesson and the prerequisite.',
   'assessment.evidenceRule': 'An attempt with a part that has no evidence cannot pass.',
-  'assessment.draftNotice':
-    'This is a practice assessment. It records practice attempts and cannot unlock a module (R-J14). The attempt is still graded and stored.',
-  'assessment.locked': 'This module is locked. Pass {module} first.',
+  'assessment.locked':
+    'Pass {module} first. This assessment opens after that pass. The lessons of this module are open now.',
   'assessment.lessonsLabel': 'Lessons complete',
   'assessment.variantLabel': 'Attempt',
   'assessment.bestLabel': 'Best score',
@@ -341,54 +346,21 @@ export const en = {
   'assessment.lastAttempt': 'Last attempt',
   'assessment.score': 'Score: {score} of {max}.',
   'assessment.engineNote': 'Engine note (English):',
-  'assessment.practicePass':
-    'You passed this practice assessment. No further attempt is allowed. This assessment cannot pass the module.',
-  'assessment.noAttempts': 'No attempts left. The limit is {max}.',
+  'assessment.noAttempts':
+    'No attempts left. The limit is {max}. Study the reference answers, then reset the chapter to start a new cycle with three new attempts.',
   'assessment.formTitle': 'Attempt {variant} of {max}',
-  'assessment.part.explain': 'Explain the rule in your own words',
-  'assessment.part.inputs': 'Name the inputs, their types and the valid range',
-  'assessment.part.steps': 'Give the exact steps or commands, in order',
-  'assessment.part.check': 'Show how you know the result is correct',
-  'assessment.part.failure': 'Name one failure case and what it shows',
   'assessment.evidence': 'Your answer',
-  'assessment.mark': 'Points',
-  'assessment.mark.0': '0 — missing',
-  'assessment.mark.10': '10 — partial',
-  'assessment.mark.20': '20 — complete',
   'assessment.rubricTitle': 'Rubric',
-  'assessment.rubricLead':
-    'The five parts are marked the same way. Read the row before you choose the points.',
   'assessment.rubricPart': 'Part',
   'assessment.rubricCriterion': 'Criterion',
-  'assessment.rubricPoints': 'Points',
-  'assessment.rubric20': '20 points — complete',
-  'assessment.rubric10': '10 points — partial',
-  'assessment.rubric0': '0 points — missing',
-  'assessment.rubric.explain.20':
-    'Names the condition, the result and who the rule applies to, and defines every term it uses.',
-  'assessment.rubric.explain.10': 'Names the result but leaves the condition or the subject unclear.',
-  'assessment.rubric.explain.0': 'No answer, or the prompt written again with no rule in it.',
-  'assessment.rubric.inputs.20':
-    'Names every input with its type and its valid range, with the unit where the rule uses one.',
-  'assessment.rubric.inputs.10':
-    'Names at least one input with a type, but the answer is incomplete or has a wrong type, range or unit.',
-  'assessment.rubric.inputs.0': 'No answer, or no input with a type.',
-  'assessment.rubric.steps.20':
-    'Gives every step in the order it runs, with each command or expression written in full.',
-  'assessment.rubric.steps.10': 'Gives the steps in a different order, or leaves one step out.',
-  'assessment.rubric.steps.0': 'No answer, or a summary with no order.',
-  'assessment.rubric.check.20': 'Shows a check with the expected result and the observed result.',
-  'assessment.rubric.check.10': 'Names a check but gives no expected result.',
-  'assessment.rubric.check.0': 'No answer, or a claim that the result is correct with no check.',
-  'assessment.rubric.failure.20': 'Names one failure case, its input and what the rule does then.',
-  'assessment.rubric.failure.10': 'Names a failure case but not its input or its outcome.',
-  'assessment.rubric.failure.0': 'No answer, or a case that cannot fail.',
   'assessment.hints': 'Hints used',
   'assessment.criticalNote':
     'A blank or wrong exact answer is listed as a critical error. No other critical-error catalogue exists yet.',
   'assessment.submit': 'Submit attempt',
   'assessment.history': 'Attempt history',
   'assessment.none': 'No attempts yet.',
+  'assessment.earlierPractice':
+    'Practice attempts from an older course revision: {count}. They stay in your export and do not count.',
   'assessment.attemptLine': 'Variant {variant}: {score} of {max}',
   'assessment.status.PASSED': 'Passed',
   'assessment.status.BELOW_THRESHOLD': 'Below the pass mark',
@@ -414,7 +386,8 @@ export const en = {
   'assessment.assignment.invalidBank': 'The verified bank data is not valid for this attempt.',
   'assessment.assignment.noActiveRun': 'An assignment needs an active course run.',
   'assessment.assignment.noAssessment': 'This module has no reviewed assessment.',
-  'assessment.assignment.lockedModule': 'This module is locked. Pass the prerequisite first.',
+  'assessment.assignment.lockedModule':
+    'Pass the prerequisite module first.',
   'assessment.assignment.invalidRecord': 'The stored progress record did not pass validation.',
   'assessment.assignment.unknown': 'The assignment could not be drawn.',
   'assessment.practiceTitle': 'Additional practice',
@@ -600,7 +573,7 @@ export const en = {
   'policy.lead': 'These rules come from the grading settings, not from this screen.',
   'policy.rule.score': 'Pass every mandatory assessment with at least {threshold} of {max} points.',
   'policy.rule.all':
-    'Pass all {modules} modules and the {capstones} required capstones. This does not mean a perfect score on every attempt.',
+    'Pass all {modules} written modules and the {capstones} required capstones. Modules on the roadmap do not count.',
   'policy.rule.critical':
     'Resolve every critical error. A score of {threshold} or more does not override a critical error.',
   'policy.rule.evidence': 'Give verification evidence for every required capstone.',
@@ -609,7 +582,8 @@ export const en = {
   'policy.check.title': 'Course completion checklist',
   'policy.check.eligible': 'Every mandatory item is met.',
   'policy.check.pending': 'Some mandatory work is still outstanding.',
-  'policy.check.note': 'Certificates are not issued in this revision.',
+  'policy.check.note':
+    'The course gives no certificate.',
   'policy.check.link': 'Open the curriculum',
   'policy.met': 'Met',
   'policy.outstanding': 'Outstanding',

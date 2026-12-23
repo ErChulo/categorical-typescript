@@ -5,6 +5,8 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import { I18nProvider } from '../i18n/index.tsx';
+import { STORAGE_KEY } from '../storage/progressStore.ts';
+import { pilotLearnerText } from '../content/testAttempts.ts';
 import { ProgressProvider, useProgress } from '../state/ProgressContext.tsx';
 import { AssessmentPage } from './AssessmentPage.tsx';
 
@@ -123,6 +125,7 @@ function expectNoPreSubmitCredit(form: Element | null | undefined): void {
 
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem(STORAGE_KEY, pilotLearnerText('2026-12-16T10:00:00.000Z'));
   latest = null;
   container = document.createElement('div');
   document.body.appendChild(container);
