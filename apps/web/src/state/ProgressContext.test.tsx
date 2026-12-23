@@ -12,6 +12,8 @@ import {
   type ProgressRecord,
 } from '@ct/course-core';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
+import { STORAGE_KEY } from '../storage/progressStore.ts';
+import { pilotLearnerText } from '../content/testAttempts.ts';
 import { ProgressProvider, useProgress } from './ProgressContext.tsx';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -96,6 +98,7 @@ async function renderProvider(): Promise<void> {
 
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem(STORAGE_KEY, pilotLearnerText('2026-12-16T10:00:00.000Z'));
   latest = null;
   container = document.createElement('div');
   document.body.appendChild(container);
@@ -173,7 +176,7 @@ describe('ProgressProvider entry points', () => {
       locked = api.submitAttempt('M02', { ...forgedInput, assessmentId: 'M02' }, {});
     });
     expect(locked).toMatchObject({ ok: false });
-    expect((locked as { error: string }).error).toContain('locked');
+    expect((locked as { error: string }).error).toContain('Pass M01 before the M02 assessment');
   });
 
   it('routes capstone submission through the shared core prerequisite and reviewed gates', async () => {

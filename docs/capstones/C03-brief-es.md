@@ -1,9 +1,6 @@
 # C03 — Biblioteca de validación y conciliación de datos de participantes de Larkspur (ficticia)
 
-Estado: enunciado de piloto revisado, 2026-12-18. La evaluación de cinco partes está
-registrada como `reviewed` en `apps/web/src/content/capstone-assessments.json`. El registro de
-revisión y los límites están en [`C03-review.md`](C03-review.md). Inglés:
-[`C03-brief-en.md`](C03-brief-en.md).
+Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó.
 
 ## Aviso de dominio ficticio
 
@@ -13,9 +10,7 @@ TypeScript C03**, escritas el 2026-12-18. No son reglas legales, fiscales, de n�
 privacidad, de identidad, de administración de pensiones ni de registros de participantes. No
 se describe ni se cita ningún plan, empleador, oficina, estatuto, reglamento ni registro real
 de participantes. Las unidades anuales son unidades ficticias del curso, no dinero, paga,
-beneficios, aportes ni horas. Este enunciado en español está emparejado con el enunciado en
-inglés de [`C03-brief-en.md`](C03-brief-en.md); ambos son para el estudiante y deben conservar
-el mismo significado.
+beneficios, aportes ni horas.
 
 ## Enunciado del proyecto
 
@@ -50,7 +45,7 @@ Dentro del alcance:
   exhaustiva.
 - Conciliación determinista por identificador, orden canónico de campos en conflicto, cuatro
   resultados de partición y un resumen con unidades anuales confirmadas.
-- Derivaciones finitas de los ejemplos, una tabla de verificación y pruebas deterministas.
+- Tus propias derivaciones de los resultados de ejemplo y pruebas deterministas.
 - Comprobación de tipos, comandos de prueba y evidencia escrita de verificación.
 
 Fuera del alcance:
@@ -60,7 +55,7 @@ Fuera del alcance:
 - Leer CSV, hojas de cálculo, archivos, formularios, almacenamiento, red o variables del
   entorno.
 - Dinero, unidades fraccionarias, redondeo, pesos ocultos, equivalencia actuarial o valoración
-  de beneficios. C04 es el proyecto final de valoración de beneficios definidos.
+  de beneficios. C04 clasifica beneficios y aplica pesos ficticios.
 - Adivinar o fusionar valores en conflicto automáticamente. Un conflicto se informa para que
   una persona lo resuelva.
 - React, almacenamiento, API del navegador, llamadas de red, aleatoriedad y lectura del reloj.
@@ -125,8 +120,7 @@ Los rangos canónicos permitidos son:
    un problema, usando la primera regla que coincida:
    - La clave falta o su valor es `undefined`: `missing-field`.
    - `participantId`: un valor que no es cadena es `invalid-type`; una cadena cuya forma
-     recortada y en mayúsculas no coincide con el patrón del identificador (incluida una cadena
-     en blanco) es `invalid-id`.
+     recortada y en mayúsculas no coincide con el patrón del identificador es `invalid-id`.
    - `ageYears`, `serviceMonths`, `annualUnits`: un valor que no es número o no es finito es
      `invalid-type`; un número finito que no es entero es `not-integer`; un entero fuera de su
      rango es `out-of-range`.

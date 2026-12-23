@@ -1,8 +1,6 @@
 # D03 — Briar Cove double-entry ledger balancing engine (fictional)
 
-Status: reviewed optional pilot brief, 2026-12-19. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`D03-review.md`](D03-review.md). Spanish: [`D03-brief-es.md`](D03-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -13,9 +11,7 @@ not real accounting, bookkeeping, double-entry, audit, tax, financial-reporting,
 regulatory data, rules or advice. No real business, ledger, account, accounting standard,
 statute, regulation or record is described or cited. `amountUnits`, opening balances, movement
 totals, closing balances and summary values are synthetic ledger units, not money. Period
-numbers 1 to 12 are synthetic course period labels, not months, quarters or dates. This
-English brief is paired with the Spanish brief in [`D03-brief-es.md`](D03-brief-es.md); both are
-learner-facing and must keep equal meaning.
+numbers 1 to 12 are synthetic course period labels, not months, quarters or dates.
 
 ## Project brief
 
@@ -39,7 +35,7 @@ parsing, entry checks, posting, period filtering, trial balance and summary. It 
 browser APIs, storage, network, clock, random calls, `any`, unchecked type assertion or
 unexpected suppressed error. The app workspace in this course keeps your source and notes only;
 you run TypeScript and tests in your own terminal or editor. D03 is an optional domain capstone,
-independent of C01 to C06, D01 and D02, and opens after the reviewed pilot modules M13 and M14.
+independent of C01 to C06, D01 and D02, and opens after modules M13 and M14.
 It does not depend on a pension library, claims library, bond library or a real accounting
 system.
 
@@ -55,7 +51,7 @@ In scope:
 - Deterministic posting validation in a fixed issue order and account balances in chart order.
 - Period filtering, a trial balance, account-type normal balance totals and a synthetic
   accounting-equation check.
-- Finite sample accounts and entries, a verification table, deterministic unit tests and
+- Finite sample accounts and entries, a table of the results that you derive, deterministic unit tests and
   written evidence.
 
 Out of scope:
@@ -70,7 +66,7 @@ Out of scope:
 - Tamper-proof enforcement or a security claim. C01 to C06 already cover a checks-only capstone
   gate; D03 reuses that gate without changing it.
 - Real accounting, audit or regulatory compliance, accessibility certification or Spanish
-  certification. Automated checks and author review are evidence, not certification.
+  certification. Automated checks and agent review are evidence, not certification.
 
 ### Model and sample ledger
 
@@ -286,18 +282,8 @@ const RAW_INVALID_ENTRY = {
 
 `parseJournalEntry(RAW_VALID_ENTRY)` returns `ok: true` with entry id `JE-301`, account ids
 `AC-101` and `AC-201`, period `4` and unchanged sides and amounts.
-`parseJournalEntry(RAW_INVALID_ENTRY)` returns `ok: false` with these nine issues in this exact
-order:
-
-- `entryId` (`invalid-id`)
-- `period` (`out-of-range`)
-- `lines[0].accountId` (`invalid-id`)
-- `lines[0].amountUnits` (`out-of-range`)
-- `lines[1].side` (`invalid-option`)
-- `lines[1].amountUnits` (`not-integer`)
-- `lines[2].memo` (`unknown-key`)
-- `alpha` (`unknown-key`)
-- `zeta` (`unknown-key`)
+`parseJournalEntry(RAW_INVALID_ENTRY)` returns `ok: false`. Derive every issue and
+its position in the order from the rules above.
 
 ### Normal sides, signed lines and entry totals
 
@@ -419,12 +405,8 @@ const INVALID_POSTING_ENTRIES: readonly JournalEntry[] = [
 ];
 ```
 
-`postEntries(SAMPLE_ACCOUNTS, INVALID_POSTING_ENTRIES)` returns `ok: false` with these three
-issues in this exact order:
-
-- `entries[0].lines[1].accountId` (`unknown-account`)
-- `entries[1].entryId` (`duplicate-entry`)
-- `entries[1]` (`unbalanced`)
+`postEntries(SAMPLE_ACCOUNTS, INVALID_POSTING_ENTRIES)` returns `ok: false`. Derive every issue and
+its position in the order from the rules above.
 
 ### Period filters and trial balance
 
@@ -629,39 +611,11 @@ export function summarizeLedger(
 ): LedgerSummary;
 ```
 
-### Sample derivations
+### Check your results
 
-| Check | Value | Derivation |
-|---|---|---|
-| Sample account count | `6` | `SAMPLE_ACCOUNTS` has six rows, `AC-101` to `AC-501`. |
-| Invalid entry issue count | `9` | `RAW_INVALID_ENTRY` gives `entryId` (`invalid-id`), `period` (`out-of-range`), `lines[0].accountId` (`invalid-id`), `lines[0].amountUnits` (`out-of-range`), `lines[1].side` (`invalid-option`), `lines[1].amountUnits` (`not-integer`), `lines[2].memo` (`unknown-key`), `alpha` (`unknown-key`) and `zeta` (`unknown-key`). |
-| Sample entry count | `6` | `SAMPLE_ENTRIES` has six rows, `JE-101` to `JE-106`. |
-| JE-106 debit units | `75` | Lines debit `AC-102` for `40` and `AC-501` for `35`, so `40 + 35 = 75`; credit `AC-201` for `75`; difference `0`. |
-| Invalid posting issue count | `3` | `INVALID_POSTING_ENTRIES` gives `entries[0].lines[1].accountId` (`unknown-account`), `entries[1].entryId` (`duplicate-entry`) and `entries[1]` (`unbalanced`). |
-| Total journal line count | `13` | Entry line counts are `2,2,2,2,2,3`: `2+2+2+2+2+3 = 13`. |
-| Period 2 debit units | `720` | `entriesInPeriod(SAMPLE_ENTRIES, 2)` returns `JE-104` (debit `300`) and `JE-105` (debit `420`): `300 + 420 = 720`. |
-| Closing trial-balance debit total | `3325` | Closing debits are `2220,590,300,0,0,215`: `2220+590+300+0+0+215 = 3325`; closing credits are `480,0,1025,800,1020,0 = 3325`. |
-| Cash closing normal balance | `1740` | `AC-101` is an asset with normal side debit: opening debit `1200`, debit movement `600+420=1020`, credit movement `180+300=480`, so `1200 + 1020 - 480 = 1740`. |
-| Accounting-equation difference | `0` | Type normal balances are asset `1740+590=2330`, liability `725`, equity `800`, revenue `1020` and expense `215`; `2330 - 725 - 800 - 1020 + 215 = 0`. |
-
-Per-account sample table after posting `SAMPLE_ENTRIES` to `SAMPLE_ACCOUNTS`:
-
-| Account | Type | Normal side | Opening debit | Opening credit | Debit movement | Credit movement | Closing debit | Closing credit | Normal balance |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| `AC-101` | `asset` | `debit` | 1200 | 0 | 1020 | 480 | 2220 | 480 | 1740 |
-| `AC-102` | `asset` | `debit` | 300 | 0 | 290 | 0 | 590 | 0 | 590 |
-| `AC-201` | `liability` | `credit` | 0 | 700 | 300 | 325 | 300 | 1025 | 725 |
-| `AC-301` | `equity` | `credit` | 0 | 800 | 0 | 0 | 0 | 800 | 800 |
-| `AC-401` | `revenue` | `credit` | 0 | 0 | 0 | 1020 | 0 | 1020 | 1020 |
-| `AC-501` | `expense` | `debit` | 0 | 0 | 215 | 0 | 215 | 0 | 215 |
-
-`postEntries(SAMPLE_ACCOUNTS, SAMPLE_ENTRIES)` returns `ok: true` with `entryCount: 6` and
-the six balances above in chart order. `trialBalance` gives `accountCount: 6`,
-`totalDebitUnits: 3325`, `totalCreditUnits: 3325`, `differenceUnits: 0` and `balanced: true`.
-`typeNormalBalanceUnits` gives the five type normal balances above (`asset` 2330, `liability`
-725, `equity` 800, `revenue` 1020, `expense` 215). `summarizeLedger` gives `accountCount: 6`, `entryCount: 6`, `lineCount: 13`,
-`totalDebitUnits: 3325`, `totalCreditUnits: 3325`, `differenceUnits: 0`, `balanced: true`,
-those type normal balances and `accountingEquationDifferenceUnits: 0`.
+The assessment asks for some results of the sample data. Derive each value by hand from the
+rules above. Then compare it with the output of your code. This brief does not list the values.
+If the two results differ, find the rule that you read or coded in a different way.
 
 ### Verification and honest limits
 
@@ -693,7 +647,7 @@ unit is synthetic and applies only to the sample. D03 makes no real accounting, 
 audit, tax, financial-reporting or legal decision or advice. The course app does not compile or
 run your project source (ADR 0014). The course checks-only gate checks your exact answers, five
 part evidence fields and notes; it does not verify your library code or tests for you. Automated
-checks and author review are not human review, Spanish certification or accounting compliance.
+checks and agent review are not human review, Spanish certification or accounting compliance.
 
 ## Acceptance criteria
 

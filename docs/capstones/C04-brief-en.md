@@ -1,8 +1,6 @@
-# C04 — Larkspur defined-benefit valuation engine (fictional)
+# C04 — Larkspur benefit classification and weighting exercise (fictional)
 
-Status: reviewed pilot brief, 2026-12-18. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`C04-review.md`](C04-review.md). Spanish: [`C04-brief-es.md`](C04-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -11,29 +9,27 @@ and rules in this brief are synthetic. The rules are **fictional course rules fo
 TypeScript C04**, written on 2026-12-18. They are not actuarial, pension, mortality, interest,
 discount, inflation, funding, accounting, legal, tax or plan-administration rules. No real
 plan, table, statute, regulation, employer or participant record is described or cited. The
-valuation units, annual units and present-value units are synthetic course units, not money.
-The payment weights are synthetic valuation factors, not discount factors, survival
-probabilities or present-value factors from a real table. This English brief is paired with the
-Spanish brief in [`C04-brief-es.md`](C04-brief-es.md); both are learner-facing and must keep
-equal meaning.
+annual units and weighted units are synthetic course units, not money.
+The payment weights are synthetic, not discount factors, survival probabilities or
+present-value factors from a real table. This exercise is not a valuation engine.
 
 ## Project brief
 
 ### Title
 
-C04 — Larkspur defined-benefit valuation engine (fictional)
+C04 — Larkspur benefit classification and weighting exercise (fictional)
 
 ### Situation
 
-The fictional Larkspur plan office values defined-benefit pensions in spreadsheets. Each sheet
-hides its accrual rate, retirement-age thresholds, reduction and augmentation factors, and
+The fictional Larkspur plan office classifies defined-benefit pensions and applies
+fictional weights to them in spreadsheets. Each sheet hides its accrual rate, retirement-age thresholds, reduction and augmentation factors, and
 payment weights, so two sheets can give different numbers for the same participant. The office
-needs one small pure TypeScript library where every valuation basis assumption is explicit data,
+needs one small pure TypeScript library where every benefit basis assumption is explicit data,
 every step is deterministic, and a missing case cannot fall through silently.
 
-You build a pure library that takes trusted validated participant records and a valuation basis,
+You build a pure library that takes trusted validated participant records and a benefit basis,
 computes accrued synthetic annual units, classifies the retirement outcome, applies the stated
-adjustment, computes a four-year present value, builds a sorted portfolio of tagged outcomes and
+adjustment, computes a four-year weighted total, builds a sorted portfolio of tagged outcomes and
 summarizes it. The app workspace keeps your source and notes only; you run TypeScript in your own
 terminal or editor. C03 is the prerequisite capstone: C04 takes the validated, reconciled
 participant shape from C03 (canonical `participantId`, `ageYears`, `serviceMonths`, `status` and
@@ -45,14 +41,14 @@ records.
 In scope:
 
 - Trusted readonly participant records matching the C03 `Participant` shape and two explicit
-  fictional valuation bases with integer fields and four-year payment weights.
+  fictional benefit bases with integer fields and four-year payment weights.
 - Exact integer accrual with one stated integer-floor step, basis-relative retirement
-  classification with a fixed priority order, and tagged valuation outcomes with early and
+  classification with a fixed priority order, and tagged benefit outcomes with early and
   deferred adjustments.
 - Exhaustive matching over every outcome tag with `assertNever`.
-- A four-year level payment stream, an exact integer weighted present value, a portfolio sorted
+- A four-year level payment stream, an exact integer weighted sum, a portfolio sorted
   by identifier, and a summary of counts and totals.
-- Finite sample derivations, a verification table, deterministic tests and written evidence.
+- Your own derivations of the sample results, deterministic tests and written evidence.
 
 Out of scope:
 
@@ -83,7 +79,7 @@ export type Participant = {
   readonly annualUnits: number;
 };
 
-export type ValuationBasis = {
+export type BenefitBasis = {
   readonly id: BasisId;
   readonly normalAgeYears: number;
   readonly earlyAgeYears: number;
@@ -103,7 +99,7 @@ integer ages from 0 to 120, integer service months from 0 to 720, both statuses 
 missing values. Callers pass a list with unique canonical identifiers where a portfolio is
 expected. `annualUnits` are synthetic course units, not money.
 
-A valuation basis is trusted configuration. Its fields obey these invariants:
+A benefit basis is trusted configuration. Its fields obey these invariants:
 
 - `earlyAgeYears < normalAgeYears`.
 - `vestingThresholdMonths <= earlyServiceMonths`.
@@ -116,7 +112,7 @@ A valuation basis is trusted configuration. Its fields obey these invariants:
 A permille is one thousandth (1/1000). Define these two exact fictional bases:
 
 ```ts
-export const BASIS_A: ValuationBasis = {
+export const BASIS_A: BenefitBasis = {
   id: 'larkspur-a',
   normalAgeYears: 65,
   earlyAgeYears: 55,
@@ -128,7 +124,7 @@ export const BASIS_A: ValuationBasis = {
   paymentWeights: [4, 3, 2, 1],
 };
 
-export const BASIS_B: ValuationBasis = {
+export const BASIS_B: BenefitBasis = {
   id: 'larkspur-b',
   normalAgeYears: 66,
   earlyAgeYears: 56,
@@ -141,8 +137,8 @@ export const BASIS_B: ValuationBasis = {
 };
 ```
 
-The two bases are different synthetic assumptions. Valuation is always relative to the stated
-basis; the engine must read the basis fields and must not hardcode the Larkspur numbers.
+The two bases are different synthetic assumptions. The result is always relative to the stated
+basis; the library must read the basis fields and must not hardcode the Larkspur numbers.
 
 ### Sample roster
 
@@ -161,7 +157,7 @@ const SAMPLE_ROSTER: readonly Participant[] = [
 
 ### Accrued annual units
 
-`accruedAnnualUnits(participant: Participant, basis: ValuationBasis): number` computes one
+`accruedAnnualUnits(participant: Participant, basis: BenefitBasis): number` computes one
 accrued synthetic annual amount with exact integer arithmetic:
 
 ```text
@@ -178,7 +174,7 @@ arguments.
 
 `RetirementTag` is `'normal' | 'early' | 'deferred' | 'not-eligible'`.
 
-`classify(participant: Participant, basis: ValuationBasis): RetirementTag` checks the rules in
+`classify(participant: Participant, basis: BenefitBasis): RetirementTag` checks the rules in
 this exact order. The first match wins:
 
 | Priority | Tag | Condition |
@@ -204,7 +200,7 @@ export type NormalOutcome = {
   readonly participantId: string;
   readonly accruedAnnualUnits: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
 };
 
 export type EarlyOutcome = {
@@ -214,7 +210,7 @@ export type EarlyOutcome = {
   readonly earlyMonths: number;
   readonly reductionPermille: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
 };
 
 export type DeferredOutcome = {
@@ -223,7 +219,7 @@ export type DeferredOutcome = {
   readonly accruedAnnualUnits: number;
   readonly augmentationPermille: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
 };
 
 export type NotEligibleOutcome = {
@@ -231,40 +227,40 @@ export type NotEligibleOutcome = {
   readonly participantId: string;
 };
 
-export type ValuationOutcome =
+export type BenefitOutcome =
   | NormalOutcome
   | EarlyOutcome
   | DeferredOutcome
   | NotEligibleOutcome;
 ```
 
-`valueParticipant(participant: Participant, basis: ValuationBasis): ValuationOutcome` uses
+`weighParticipant(participant: Participant, basis: BenefitBasis): BenefitOutcome` uses
 `classify` and `accruedAnnualUnits` and applies exactly these rules:
 
 - `normal`: `accruedAnnualUnits` is the accrued amount, `annualUnits` equals
-  `accruedAnnualUnits`, and `presentValueUnits` is the present value of `levelStream(annualUnits)`
+  `accruedAnnualUnits`, and `weightedUnits` is the weighted total of `levelStream(annualUnits)`
   under the basis.
 - `early`: `accruedAnnualUnits` is the accrued amount,
   `earlyMonths = (basis.normalAgeYears - participant.ageYears) * 12`,
   `reductionPermille = earlyMonths * basis.earlyReductionPermillePerMonth`,
   `annualUnits = Math.floor((accruedAnnualUnits * (1000 - reductionPermille)) / 1000)`, and
-  `presentValueUnits` is the present value of `levelStream(annualUnits)` under the basis. The
+  `weightedUnits` is the weighted total of `levelStream(annualUnits)` under the basis. The
   basis invariant keeps `1000 - reductionPermille` from 0 to 1000.
 - `deferred`: `accruedAnnualUnits` is the accrued amount,
   `augmentationPermille = basis.deferredAugmentationPermille`,
   `annualUnits = Math.floor((accruedAnnualUnits * (1000 + augmentationPermille)) / 1000)`, and
-  `presentValueUnits` is the present value of `levelStream(annualUnits)` under the basis.
+  `weightedUnits` is the weighted total of `levelStream(annualUnits)` under the basis.
 - `not-eligible`: return `{ tag: 'not-eligible', participantId: participant.participantId }`;
-  it has no annual units and no present value units.
+  it has no annual units and no weighted units.
 
 Each floor above is applied once at the stated step; do not round intermediate values
 elsewhere. The function never mutates its arguments.
 
-`matchValuation<A>(outcome, cases)` takes one outcome and a readonly handler object:
+`matchBenefit<A>(outcome, cases)` takes one outcome and a readonly handler object:
 
 ```ts
-export function matchValuation<A>(
-  outcome: ValuationOutcome,
+export function matchBenefit<A>(
+  outcome: BenefitOutcome,
   cases: {
     readonly normal: (outcome: NormalOutcome) => A;
     readonly early: (outcome: EarlyOutcome) => A;
@@ -279,7 +275,7 @@ outcome to the matching handler and use a default branch `assertNever(value: nev
 missing handler or a new unhandled tag must fail to compile. Do not use an unchecked cast or a
 silent fallback. The `not-eligible` tag uses the `notEligible` handler key.
 
-### Present value and sorted portfolio
+### Weighted total and sorted portfolio
 
 A `PaymentStream` is a readonly tuple of four synthetic integer annual payments:
 
@@ -287,21 +283,21 @@ A `PaymentStream` is a readonly tuple of four synthetic integer annual payments:
 export type PaymentStream = readonly [number, number, number, number];
 
 export function levelStream(annualUnits: number): PaymentStream;
-export function presentValueUnits(basis: ValuationBasis, stream: PaymentStream): number;
+export function weightedUnits(basis: BenefitBasis, stream: PaymentStream): number;
 ```
 
 `levelStream(annualUnits)` returns `[annualUnits, annualUnits, annualUnits, annualUnits]`.
 
-`presentValueUnits(basis, stream)` returns the exact integer weighted sum
+`weightedUnits(basis, stream)` returns the exact integer weighted sum
 `stream[0] * basis.paymentWeights[0] + stream[1] * basis.paymentWeights[1] + stream[2] * basis.paymentWeights[2] + stream[3] * basis.paymentWeights[3]`.
 It uses no floating point and no rounding. The weights belong to the basis; do not hardcode
 them.
 
-`valuePortfolio(participants: readonly Participant[], basis: ValuationBasis): readonly ValuationOutcome[]`
+`weighPortfolio(participants: readonly Participant[], basis: BenefitBasis): readonly BenefitOutcome[]`
 takes trusted validated participants with unique canonical identifiers and returns exactly one
 outcome for each participant, sorted by `participantId` in ascending default JavaScript string
 sort order (UTF-16 code units; do not use locale-dependent comparison). Compute each outcome
-with `valueParticipant`. The result must not depend on input array order: reversing the input
+with `weighParticipant`. The result must not depend on input array order: reversing the input
 returns an equal sorted list. Return an empty list for empty input. Do not validate, deduplicate
 or mutate the input, and do not change the outcome when the same input is passed again.
 
@@ -310,25 +306,25 @@ or mutate the input, and do not change the outcome when the same input is passed
 Define the readonly summary and function:
 
 ```ts
-export type ValuationSummary = {
+export type BenefitSummary = {
   readonly normal: number;
   readonly early: number;
   readonly deferred: number;
   readonly notEligible: number;
   readonly total: number;
   readonly totalAnnualUnits: number;
-  readonly totalPresentValueUnits: number;
+  readonly totalWeightedUnits: number;
 };
 
-export function summarizeValuation(
-  entries: readonly ValuationOutcome[],
-): ValuationSummary;
+export function summarizeBenefits(
+  entries: readonly BenefitOutcome[],
+): BenefitSummary;
 ```
 
-`summarizeValuation(entries)` traverses every entry with `matchValuation` exhaustively. It
+`summarizeBenefits(entries)` traverses every entry with `matchBenefit` exhaustively. It
 counts entries for each of the four tags and sets `total` to the number of entries.
 `totalAnnualUnits` adds `annualUnits` once for each `normal`, `early` and `deferred` entry, and
-adds zero for a `not-eligible` entry. `totalPresentValueUnits` adds `presentValueUnits` once for
+adds zero for a `not-eligible` entry. `totalWeightedUnits` adds `weightedUnits` once for
 each `normal`, `early` and `deferred` entry, and adds zero for a `not-eligible` entry. Do not
 double-count, do not count ineligible entries in the units totals, and do not mutate `entries`.
 An empty list returns all zeros.
@@ -348,7 +344,7 @@ export type Participant = {
   readonly status: Status;
   readonly annualUnits: number;
 };
-export type ValuationBasis = {
+export type BenefitBasis = {
   readonly id: BasisId;
   readonly normalAgeYears: number;
   readonly earlyAgeYears: number;
@@ -359,23 +355,23 @@ export type ValuationBasis = {
   readonly deferredAugmentationPermille: number;
   readonly paymentWeights: readonly [number, number, number, number];
 };
-export const BASIS_A: ValuationBasis;
-export const BASIS_B: ValuationBasis;
+export const BASIS_A: BenefitBasis;
+export const BASIS_B: BenefitBasis;
 
 export type RetirementTag = 'normal' | 'early' | 'deferred' | 'not-eligible';
 export type PaymentStream = readonly [number, number, number, number];
 
-export function accruedAnnualUnits(participant: Participant, basis: ValuationBasis): number;
-export function classify(participant: Participant, basis: ValuationBasis): RetirementTag;
+export function accruedAnnualUnits(participant: Participant, basis: BenefitBasis): number;
+export function classify(participant: Participant, basis: BenefitBasis): RetirementTag;
 export function levelStream(annualUnits: number): PaymentStream;
-export function presentValueUnits(basis: ValuationBasis, stream: PaymentStream): number;
+export function weightedUnits(basis: BenefitBasis, stream: PaymentStream): number;
 
 export type NormalOutcome = {
   readonly tag: 'normal';
   readonly participantId: string;
   readonly accruedAnnualUnits: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
 };
 export type EarlyOutcome = {
   readonly tag: 'early';
@@ -384,7 +380,7 @@ export type EarlyOutcome = {
   readonly earlyMonths: number;
   readonly reductionPermille: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
 };
 export type DeferredOutcome = {
   readonly tag: 'deferred';
@@ -392,24 +388,24 @@ export type DeferredOutcome = {
   readonly accruedAnnualUnits: number;
   readonly augmentationPermille: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
 };
 export type NotEligibleOutcome = {
   readonly tag: 'not-eligible';
   readonly participantId: string;
 };
-export type ValuationOutcome =
+export type BenefitOutcome =
   | NormalOutcome
   | EarlyOutcome
   | DeferredOutcome
   | NotEligibleOutcome;
 
-export function valueParticipant(
+export function weighParticipant(
   participant: Participant,
-  basis: ValuationBasis,
-): ValuationOutcome;
-export function matchValuation<A>(
-  outcome: ValuationOutcome,
+  basis: BenefitBasis,
+): BenefitOutcome;
+export function matchBenefit<A>(
+  outcome: BenefitOutcome,
   cases: {
     readonly normal: (outcome: NormalOutcome) => A;
     readonly early: (outcome: EarlyOutcome) => A;
@@ -417,23 +413,23 @@ export function matchValuation<A>(
     readonly notEligible: (outcome: NotEligibleOutcome) => A;
   },
 ): A;
-export function valuePortfolio(
+export function weighPortfolio(
   participants: readonly Participant[],
-  basis: ValuationBasis,
-): readonly ValuationOutcome[];
+  basis: BenefitBasis,
+): readonly BenefitOutcome[];
 
-export type ValuationSummary = {
+export type BenefitSummary = {
   readonly normal: number;
   readonly early: number;
   readonly deferred: number;
   readonly notEligible: number;
   readonly total: number;
   readonly totalAnnualUnits: number;
-  readonly totalPresentValueUnits: number;
+  readonly totalWeightedUnits: number;
 };
-export function summarizeValuation(
-  entries: readonly ValuationOutcome[],
-): ValuationSummary;
+export function summarizeBenefits(
+  entries: readonly BenefitOutcome[],
+): BenefitSummary;
 ```
 
 ### Verification and honest limits
@@ -454,21 +450,21 @@ and exit status. Tests must cover:
 - Outcomes and adjustments: normal, early and deferred formulas and fields, early months,
   reduction permille, deferred augmentation, both floor steps, the not-eligible outcome and
   every sample derivation.
-- Present value and portfolio: `PaymentStream`, `levelStream`, weighted sum with both bases,
-  present values for every valued tag, sorted identifiers, reverse-order independence, one
+- Weighted total and portfolio: `PaymentStream`, `levelStream`, weighted sum with both bases,
+  weighted totals for every weighted tag, sorted identifiers, reverse-order independence, one
   entry per participant, empty input, the sample entry count and no mutation.
 - Exhaustive matching: every handler, the narrowed handler value, a missing-handler compile-only
   test and `assertNever`.
-- Summary: counts for every tag, `total`, annual and present-value totals, empty input, no
+- Summary: counts for every tag, `total`, annual and weighted totals, empty input, no
   double counting, exclusion of not-eligible units and the sample summary values.
 - Purity and scope: repeated calls with frozen inputs return equal results, inputs are not
   mutated, and the library imports no React, storage, browser, network, clock or random API.
 
 The compiler checks the declared types. It does not prove that a function is total or pure for
-every input, and tests check samples, not every value. Every valuation rule, threshold and
+every input, and tests check samples, not every value. Every weighting rule, threshold and
 weight in this brief is synthetic and applies only to the samples above. C04 does not calculate
 real pensions, liabilities, contributions, funding, payments, tax, actuarial gains or losses,
-or any plan-administration result, and its present values are not real present values. The
+or any plan-administration result, and its weighted totals are not present values. The
 browser build has no TypeScript compiler or execution sandbox, so all execution evidence comes
 from your terminal or editor.
 
@@ -477,15 +473,15 @@ from your terminal or editor.
 | ID | Acceptance criterion |
 |---|---|
 | AC-01 | The required types, constants and API exist with readonly fields, literal unions, tagged sums, no `any` and no unchecked type assertion. |
-| AC-02 | `BASIS_A` and `BASIS_B` match the brief exactly and obey the basis invariants; accrual, classification and valuation read basis fields instead of hardcoding Larkspur numbers. |
+| AC-02 | `BASIS_A` and `BASIS_B` match the brief exactly and obey the basis invariants; accrual, classification and weighting read basis fields instead of hardcoding Larkspur numbers. |
 | AC-03 | `accruedAnnualUnits` computes the stated exact integer product with one integer-floor division by 12000, returns synthetic whole annual units, does not mutate inputs and matches the sample derivations under both bases. |
 | AC-04 | `classify` applies `normal`, `early`, `deferred` and `not-eligible` in the exact priority order, treats thresholds as inclusive, does not let status bypass an earlier band, uses the basis thresholds and handles both bases. |
-| AC-05 | `PaymentStream`, `levelStream` and `presentValueUnits` match the brief; `presentValueUnits` uses exact integer weighted sums with basis weights, no floating point and no hidden rounding. |
-| AC-06 | `NormalOutcome`, `EarlyOutcome`, `DeferredOutcome`, `NotEligibleOutcome` and `ValuationOutcome` match the brief; `valueParticipant` uses `classify` and `accruedAnnualUnits`, applies the stated adjustment and floor steps, computes present values for valued tags, omits value fields for `not-eligible` and does not mutate inputs. |
-| AC-07 | The evidence derives the early reduction permille, early annual units, deferred augmentation, normal values, not-eligible absence of value and present values from the sample roster; the derivations agree with the assessment checks. |
-| AC-08 | `valuePortfolio` returns exactly one outcome per trusted participant sorted by ascending default JavaScript string identifier order, is independent of input order, returns an empty list for empty input, does not validate or deduplicate and does not mutate inputs. |
-| AC-09 | `matchValuation` compiles with the declared generic handler type, uses an exhaustive `switch` over all four tags with `assertNever`, passes the narrowed outcome to the handler, and rejects a missing handler or new tag at compile time without unchecked casts or silent fallback. |
-| AC-10 | `summarizeValuation` uses `matchValuation` exhaustively, counts each tag, sets `total` to the number of entries, adds annual and present-value units once for valued outcomes, adds zero for `not-eligible`, handles empty input and does not mutate inputs. |
+| AC-05 | `PaymentStream`, `levelStream` and `weightedUnits` match the brief; `weightedUnits` uses exact integer weighted sums with basis weights, no floating point and no hidden rounding. |
+| AC-06 | `NormalOutcome`, `EarlyOutcome`, `DeferredOutcome`, `NotEligibleOutcome` and `BenefitOutcome` match the brief; `weighParticipant` uses `classify` and `accruedAnnualUnits`, applies the stated adjustment and floor steps, computes weighted totals for weighted tags, omits value fields for `not-eligible` and does not mutate inputs. |
+| AC-07 | The evidence derives the early reduction permille, early annual units, deferred augmentation, normal values, not-eligible absence of value and weighted totals from the sample roster; the derivations agree with the assessment checks. |
+| AC-08 | `weighPortfolio` returns exactly one outcome per trusted participant sorted by ascending default JavaScript string identifier order, is independent of input order, returns an empty list for empty input, does not validate or deduplicate and does not mutate inputs. |
+| AC-09 | `matchBenefit` compiles with the declared generic handler type, uses an exhaustive `switch` over all four tags with `assertNever`, passes the narrowed outcome to the handler, and rejects a missing handler or new tag at compile time without unchecked casts or silent fallback. |
+| AC-10 | `summarizeBenefits` uses `matchBenefit` exhaustively, counts each tag, sets `total` to the number of entries, adds annual and weighted units once for weighted outcomes, adds zero for `not-eligible`, handles empty input and does not mutate inputs. |
 | AC-11 | The library is deterministic and pure: no input mutation, no `Date`, `Math.random`, I/O, network, React, browser or storage APIs; repeated calls with frozen inputs return equal results. |
 | AC-12 | The project passes `npx tsc --noEmit` under TypeScript 7.0.2 with `strict`; no error is suppressed without an explicit, active negative-test directive and a comment. |
 | AC-13 | Deterministic tests cover AC-03 to AC-11, including both bases, every tag, all handlers, boundary values, both floor steps, sorting, order independence, empty input, all sample derivations and the negative compile check; the evidence records the actual test command and result. |

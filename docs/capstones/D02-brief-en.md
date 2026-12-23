@@ -1,8 +1,6 @@
 # D02 — Alder Basin bond cash-flow and duration engine (fictional)
 
-Status: reviewed optional pilot brief, 2026-12-19. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`D02-review.md`](D02-review.md). Spanish: [`D02-brief-es.md`](D02-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -15,9 +13,7 @@ advice. No real bond, issuer, bond desk, market, index, yield curve, statute, re
 or record is described or cited. `faceUnits`, `couponUnits`, `principalUnits`, `totalUnits`,
 `undiscountedUnits`, `presentValueUnits` and duration values are synthetic course units, not
 money. `couponRateBps`, `marketYieldBps`, spreads, yields and discount factors are fictional
-course basis-point or integer conventions, not real rates or market quotes. This English brief
-is paired with the Spanish brief in [`D02-brief-es.md`](D02-brief-es.md); both are
-learner-facing and must keep equal meaning.
+course basis-point or integer conventions, not real rates or market quotes.
 
 ## Project brief
 
@@ -40,7 +36,7 @@ coupon schedule, discount factor, valuation, duration, portfolio batch and summa
 React, browser APIs, storage, network, clock, random calls, `any`, unchecked type assertion or
 unexpected suppressed error. The app workspace in this course keeps your source and notes only;
 you run TypeScript and tests in your own terminal or editor. D02 is an optional domain capstone,
-independent of C01 to C06 and D01, and opens after the reviewed pilot modules M13 and M14. It
+independent of C01 to C06 and D01, and opens after modules M13 and M14. It
 does not depend on a pension library, claims library or a bond market system.
 
 ### Scope
@@ -53,11 +49,11 @@ In scope:
   order, identifier normalization and extra-key checks.
 - Deterministic periods per year, credit spreads, period yields, coupon per period, cash-flow
   schedule and integer discount factor.
-- Present value, Macaulay-style duration, modified duration, price classification and
+- Present value, duration in years for the linear factor, price classification and
   deterministic valuation at a base market yield and after a synthetic +100 basis-point shift.
 - Portfolio valuation in stored order and a summary with counts, totals and present-value
   weighted durations.
-- Finite sample bonds, a verification table, deterministic unit tests and written evidence.
+- Finite sample bonds, a table of the results that you derive, deterministic unit tests and written evidence.
 
 Out of scope:
 
@@ -71,7 +67,7 @@ Out of scope:
 - Tamper-proof enforcement or a security claim. C01 to C06 already cover a checks-only capstone
   gate; D02 reuses that gate without changing it.
 - Real financial, investment or regulatory compliance, accessibility certification or Spanish
-  certification. Automated checks and author review are evidence, not certification.
+  certification. Automated checks and agent review are evidence, not certification.
 
 ### Model and sample bonds
 
@@ -105,8 +101,7 @@ export type BondValuation = {
   readonly periodYieldBps: number;
   readonly undiscountedUnits: number;
   readonly presentValueUnits: number;
-  readonly macaulayDurationMilliPeriods: number;
-  readonly modifiedDurationMilliPeriods: number;
+  readonly durationMilliYears: number;
   readonly priceClass: PriceClass;
 };
 ```
@@ -181,7 +176,7 @@ export const SAMPLE_BONDS: readonly BondTerms[] = [
 ];
 ```
 
-The six bonds use bond ids `AB-101` to `AB-106`, unique inside the sample. They are synthetic
+The bonds use bond ids `AB-101` to `AB-106`, unique inside the sample. They are synthetic
 course rows and are not derived from a real bond, issuer or market.
 
 ### Intake validation and normalization
@@ -276,17 +271,8 @@ const RAW_INVALID_BOND = {
 ```
 
 `parseBondTerms(RAW_VALID_BOND)` returns `ok: true` with bond id `AB-107` and issuer id
-`IS-2030`. `parseBondTerms(RAW_INVALID_BOND)` returns `ok: false` with these eight issues in
-this exact order:
-
-- `bondId` (`invalid-id`)
-- `frequency` (`invalid-type`)
-- `creditTier` (`invalid-option`)
-- `faceUnits` (`out-of-range`)
-- `couponRateBps` (`not-integer`)
-- `yearsToMaturity` (`out-of-range`)
-- `alpha` (`unknown-key`)
-- `zeta` (`unknown-key`)
+`IS-2030`. `parseBondTerms(RAW_INVALID_BOND)` returns `ok: false`. Derive every issue and
+its position in the order from the rules above.
 
 ### Coupon schedule, credit spreads and discount factors
 
@@ -329,13 +315,10 @@ Define these functions:
 
 ```ts
 export function presentValueUnits(flows: readonly CashFlow[], periodYieldBps: number): number;
-export function macaulayDurationMilliPeriods(
+export function durationMilliYears(
   flows: readonly CashFlow[],
   periodYieldBps: number,
-): number;
-export function modifiedDurationMilliPeriods(
-  flows: readonly CashFlow[],
-  periodYieldBps: number,
+  periodsPerYear: number,
 ): number;
 export function priceClass(presentValueUnits: number, faceUnits: number): PriceClass;
 export function valueBond(terms: BondTerms, marketYieldBps: number): BondValuation;
@@ -347,19 +330,28 @@ The semantics are exact:
   `Math.floor((flow.totalUnits * discountFactorTenThousandths(flow.period, periodYieldBps)) / 10000)`.
 - `presentValueUnits(flows, periodYieldBps)` sums the discounted units of every flow in order
   and returns `0` for an empty list. It never mutates `flows`.
-- `macaulayDurationMilliPeriods(flows, periodYieldBps)` uses the same discounted units. Let
-  `totalPresentValue` be their sum and let `weighted` be the sum of
-  `discountedUnits * flow.period * 1000`. If `totalPresentValue` is `0`, return `0`.
-  Otherwise return `Math.floor(weighted / totalPresentValue)`.
-- `modifiedDurationMilliPeriods(flows, periodYieldBps)` returns
-  `Math.floor((macaulayDurationMilliPeriods(flows, periodYieldBps) * 10000) / (10000 + periodYieldBps))`.
+- `durationMilliYears(flows, periodYieldBps, periodsPerYear)` measures the share of the present
+  value that one unit of annual yield removes, `D = sum((t / m) * CF) / PV`. Here `t` is the
+  period, `m` is `periodsPerYear` and `CF` is `flow.totalUnits`. Let `totalPresentValue` be
+  `presentValueUnits(flows, periodYieldBps)`. If it is `0`, return `0`. Let `weighted` be the sum
+  of `flow.period * flow.totalUnits * 1000` over the flows whose discount factor is above the
+  floor `1000`. Return `Math.floor(weighted / (periodsPerYear * totalPresentValue))`.
+- Why this formula: the factor is a straight line, `1 - t * y / m`, so its slope in the annual
+  yield `y` is `-t / m`. A division by `1 + y / m` belongs to a compounding factor. It is wrong
+  here.
+- The factor floor: a flow at the floor keeps the same value when the yield rises. It adds `0` to
+  `weighted` and it stays in `totalPresentValue`. If every flow is at the floor, the duration is
+  `0`.
+- Check your formula before the floors: `D * PV * 0.01` must be close to the present value that a
+  +100 basis-point change removes. This is a first-order estimate, not an equality, because each
+  discounted flow and each period yield is rounded down.
 - `priceClass(presentValue, faceUnits)` returns `'premium'` when `presentValue > faceUnits`,
   `'par'` when they are equal and `'discount'` when `presentValue < faceUnits`.
 - `valueBond(terms, marketYieldBps)` builds the cash flows with `buildCashFlows(terms)`, computes
-  `periodYieldBps(terms, marketYieldBps)`, the present value, both durations and the price
+  `periodYieldBps(terms, marketYieldBps)`, the present value, the duration and the price
   class, and returns a `BondValuation` with the input `terms`, the new `cashFlows`, the period
-  yield, `undiscountedUnits` as the sum of every `flow.totalUnits`, the present value, both
-  duration values and the price class. It never mutates `terms`.
+  yield, `undiscountedUnits` as the sum of every `flow.totalUnits`, the present value, the
+  duration and the price class. It never mutates `terms`.
 - A synthetic +100 basis-point yield scenario values the same terms at
   `marketYieldBps + 100`. For example, the sample scenario uses `BASE_MARKET_YIELD_BPS` and
   `BASE_MARKET_YIELD_BPS + 100`.
@@ -381,8 +373,7 @@ export type PortfolioSummary = {
   readonly totalFaceUnits: number;
   readonly totalUndiscountedUnits: number;
   readonly totalPresentValueUnits: number;
-  readonly weightedMacaulayMilliPeriods: number;
-  readonly weightedModifiedMilliPeriods: number;
+  readonly weightedDurationMilliYears: number;
 };
 
 export function valuePortfolio(
@@ -407,10 +398,8 @@ The semantics are exact:
   - `totalFaceUnits`: the sum of `valuation.terms.faceUnits`.
   - `totalUndiscountedUnits`: the sum of `valuation.undiscountedUnits`.
   - `totalPresentValueUnits`: the sum of `valuation.presentValueUnits`.
-  - `weightedMacaulayMilliPeriods`: `0` when `totalPresentValueUnits` is `0`; otherwise
-    `Math.floor((sum over valuations of macaulayDurationMilliPeriods * presentValueUnits) / totalPresentValueUnits)`.
-  - `weightedModifiedMilliPeriods`: `0` when `totalPresentValueUnits` is `0`; otherwise
-    `Math.floor((sum over valuations of modifiedDurationMilliPeriods * presentValueUnits) / totalPresentValueUnits)`.
+  - `weightedDurationMilliYears`: `0` when `totalPresentValueUnits` is `0`; otherwise
+    `Math.floor((sum over valuations of durationMilliYears * presentValueUnits) / totalPresentValueUnits)`.
   - An empty valuation list returns all counts, totals, durations and `bondCount` as `0`.
 
 The sample portfolio starts with `valuePortfolio(SAMPLE_BONDS, BASE_MARKET_YIELD_BPS)`, is
@@ -449,8 +438,7 @@ export type BondValuation = {
   readonly periodYieldBps: number;
   readonly undiscountedUnits: number;
   readonly presentValueUnits: number;
-  readonly macaulayDurationMilliPeriods: number;
-  readonly modifiedDurationMilliPeriods: number;
+  readonly durationMilliYears: number;
   readonly priceClass: PriceClass;
 };
 export type FrequencyCounts = Readonly<Record<CouponFrequency, number>>;
@@ -464,8 +452,7 @@ export type PortfolioSummary = {
   readonly totalFaceUnits: number;
   readonly totalUndiscountedUnits: number;
   readonly totalPresentValueUnits: number;
-  readonly weightedMacaulayMilliPeriods: number;
-  readonly weightedModifiedMilliPeriods: number;
+  readonly weightedDurationMilliYears: number;
 };
 export type ParseCode =
   | 'not-object'
@@ -493,13 +480,10 @@ export function periodYieldBps(terms: BondTerms, marketYieldBps: number): number
 export function discountFactorTenThousandths(period: number, periodYieldBps: number): number;
 export function buildCashFlows(terms: BondTerms): readonly CashFlow[];
 export function presentValueUnits(flows: readonly CashFlow[], periodYieldBps: number): number;
-export function macaulayDurationMilliPeriods(
+export function durationMilliYears(
   flows: readonly CashFlow[],
   periodYieldBps: number,
-): number;
-export function modifiedDurationMilliPeriods(
-  flows: readonly CashFlow[],
-  periodYieldBps: number,
+  periodsPerYear: number,
 ): number;
 export function priceClass(presentValueUnits: number, faceUnits: number): PriceClass;
 export function valueBond(terms: BondTerms, marketYieldBps: number): BondValuation;
@@ -510,39 +494,11 @@ export function valuePortfolio(
 export function portfolioSummary(valuations: readonly BondValuation[]): PortfolioSummary;
 ```
 
-### Sample derivations
+### Check your results
 
-| Check | Value | Derivation |
-|---|---|---|
-| Sample bond count | `6` | `SAMPLE_BONDS` has six rows, `AB-101` to `AB-106`. |
-| Invalid term issue count | `8` | `RAW_INVALID_BOND` gives `bondId` (`invalid-id`), `frequency` (`invalid-type`), `creditTier` (`invalid-option`), `faceUnits` (`out-of-range`), `couponRateBps` (`not-integer`), `yearsToMaturity` (`out-of-range`), `alpha` (`unknown-key`) and `zeta` (`unknown-key`). |
-| Period count sequence | `4,6,8,2,4,4` | Rows use years times periods per year: `4*1=4`, `3*2=6`, `2*4=8`, `2*1=2`, `2*2=4`, `1*4=4`. |
-| Total coupon units | `864` | Coupon per period is `40,30,40,0,37,14`; multiply by periods `4,6,8,2,4,4`: `160+180+320+0+148+56=864`. |
-| AB-103 present value at base yield | `2050` | Quarterly speculative: discount yield `450+160=610`, period yield `floor(610/4)=152`, coupon `floor(2000*800/(10000*4))=40`, final flow `2040`, factors `9848,9696,9544,9392,9240,9088,8936,8784`, discounted flows `39,38,38,37,36,36,35,1791`, sum `2050`. |
-| AB-103 present value after +100 bps | `2008` | Market yield `450+100=550`, discount yield `550+160=710`, period yield `floor(710/4)=177`, factors `9823,9646,9469,9292,9115,8938,8761,8584`, discounted flows `39,38,37,37,36,35,35,1751`, sum `2008`. |
-| Price-class sequence | `discount,premium,premium,discount,discount,premium` | Base present values are `950,1004,2050,447,1496,810`; compare with faces `1000,1000,2000,500,1500,800`: less is `discount`, greater is `premium`. |
-| Weighted modified duration | `4972` | Row modified durations are `3597,5442,7372,1900,3768,3852` milli-periods with present-value weights `950,1004,2050,447,1496,810`; weighted sum `33599866`, total present value `6757`, `floor(33599866/6757)=4972`. |
-| Total undiscounted units | `7664` | Principal faces sum `1000+1000+2000+500+1500+800=6800`; coupons sum `864`; `6800+864=7664`. Row totals are `1160,1180,2320,500,1648,856`. |
-| Total present-value drop after +100 bps | `171` | Base total present value is `950+1004+2050+447+1496+810=6757`; +100 totals are `905+972+2008+437+1462+802=6586`; `6757-6586=171`. |
-
-Per-bond sample table:
-
-| Bond | Periods | Coupon per period | Discount yield bps | Period yield bps | Undiscounted | PV at 450 | PV at 550 | Price class | Macaulay milli-periods | Modified milli-periods |
-|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| `AB-101` | 4 | 40 | 475 | 475 | 1160 | 950 | 905 | `discount` | 3768 | 3597 |
-| `AB-102` | 6 | 30 | 525 | 262 | 1180 | 1004 | 972 | `premium` | 5585 | 5442 |
-| `AB-103` | 8 | 40 | 610 | 152 | 2320 | 2050 | 2008 | `premium` | 7485 | 7372 |
-| `AB-104` | 2 | 0 | 525 | 525 | 500 | 447 | 437 | `discount` | 2000 | 1900 |
-| `AB-105` | 4 | 37 | 475 | 237 | 1648 | 1496 | 1462 | `discount` | 3858 | 3768 |
-| `AB-106` | 4 | 14 | 525 | 131 | 856 | 810 | 802 | `premium` | 3903 | 3852 |
-
-The sample portfolio summary at `BASE_MARKET_YIELD_BPS` has `bondCount: 6`,
-`frequencyCounts: { annual: 2, semiannual: 2, quarterly: 2 }`,
-`tierCounts: { prime: 2, seasoned: 3, speculative: 1 }`,
-`priceClassCounts: { premium: 3, par: 0, discount: 3 }`, `totalFaceUnits: 6800`,
-`totalUndiscountedUnits: 7664`, `totalPresentValueUnits: 6757`,
-`weightedMacaulayMilliPeriods: 5084` and `weightedModifiedMilliPeriods: 4972`. At
-`BASE_MARKET_YIELD_BPS + 100`, `totalPresentValueUnits` is `6586`.
+The assessment asks for some results of the sample data. Derive each value by hand from the
+rules above. Then compare it with the output of your code. This brief does not list the values.
+If the two results differ, find the rule that you read or coded in a different way.
 
 ### Verification and honest limits
 
@@ -558,7 +514,7 @@ each actual command and exit status. Tests must cover:
   credit spreads, schedule length, coupon and principal placement, total units, discount factor
   floor and input immutability.
 - Valuation and duration: per-flow floor, empty inputs, price classes, base and +100 present
-  values, Macaulay-style and modified duration floors, zero present-value guards and frozen
+  values, the duration floor, a flow at the factor floor, the zero present-value guard and frozen
   inputs.
 - Portfolio: stored order, frequency/tier/price-class counts, face/undiscounted/PV totals,
   present-value weighted durations, empty summary and no mutation.
@@ -583,7 +539,7 @@ you.
 | AC-03 | `parseBondTerms` validates every field in the stated order, rejects non-plain objects, normalizes identifiers, sorts extra keys, accumulates every independent issue and never throws or returns partial terms. |
 | AC-04 | `periodsPerYear` and `creditSpreadBps` use exhaustive `switch` with `assertNever`; `couponPerPeriodUnits`, `periodYieldBps`, `discountFactorTenThousandths` and `buildCashFlows` match the exact integer arithmetic, floors, schedule placement and immutability rules. |
 | AC-05 | `presentValueUnits` discounts each flow with the exact factor and floor, sums flows in order, returns zero for empty flows and never mutates inputs. |
-| AC-06 | `macaulayDurationMilliPeriods` and `modifiedDurationMilliPeriods` implement the exact weighted averages and floors with zero guards; `valueBond` returns every declared valuation field without mutating terms. |
+| AC-06 | `durationMilliYears` implements the exact year-weighted sum, factor-floor rule, integer floor and zero guard; `valueBond` returns every declared valuation field without mutating terms. |
 | AC-07 | `priceClass` distinguishes premium, par and discount exactly; `valuePortfolio` preserves stored order and `portfolioSummary` returns every count, total and present-value weighted duration, including zeros for an empty list. |
 | AC-08 | Deterministic tests derive every sample value, including the base and +100 present values, price-class sequence, weighted duration, undiscounted total and present-value drop, with intermediate arithmetic. |
 | AC-09 | Tests cover every parse code, every helper branch, boundary values, price classes, insufficient or empty inputs, frozen inputs, repeated calls and portfolio purity. |

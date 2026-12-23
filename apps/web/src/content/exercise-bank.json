@@ -535,6 +535,2027 @@
           "es": "Aplica curry paso a paso: primero el plan, luego el salario."
         }
       ]
+    },
+    {
+      "id": "B-TS20-0010",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-BASH-BUILTINS",
+          "SRC-BASH-TILDE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M01.L1",
+      "conceptIds": [
+        "C-SHELL-PATHS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "You are in `/home/ada/pension-lab`. It contains the folders `data/2026` and `rules`. You run `cd data/2026` and then `cd ../../rules`. Explain what each `..` does. Give one absolute path for the same place. Say why a night job must check its folder before it writes.",
+        "es": "Estás en `/home/ada/pension-lab`. Contiene las carpetas `data/2026` y `rules`. Ejecutas `cd data/2026` y luego `cd ../../rules`. Explica qué hace cada `..`. Da una ruta absoluta para el mismo lugar. Di por qué un trabajo nocturno debe comprobar su carpeta antes de escribir."
+      },
+      "solution": {
+        "en": "`cd data/2026` goes down two levels. Each `..` goes up one level, so `../..` returns to `/home/ada/pension-lab`, and `rules` goes down one level. The absolute path is `/home/ada/pension-lab/rules`. A relative path depends on the current folder. In a wrong folder the job can still succeed and write the data in the wrong place.",
+        "es": "`cd data/2026` baja dos niveles. Cada `..` sube un nivel, así que `../..` vuelve a `/home/ada/pension-lab`, y `rules` baja un nivel. La ruta absoluta es `/home/ada/pension-lab/rules`. Una ruta relativa depende de la carpeta actual. En una carpeta equivocada, el trabajo todavía puede terminar bien y escribir los datos en el lugar incorrecto."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that each `..` goes up one level. Gives the absolute path from the root. Says that a relative path depends on the current folder. Names the damage of a write in the wrong folder.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que cada `..` sube un nivel. Da la ruta absoluta desde la raíz. Dice que una ruta relativa depende de la carpeta actual. Nombra el daño de una escritura en la carpeta equivocada."
+      },
+      "fixtures": [
+        "M01-PATH-AFTER-TWO-MOVES",
+        "M01-PATH-TWO-LEVELS-UP"
+      ],
+      "hints": [
+        {
+          "en": "Write the current folder after each command.",
+          "es": "Escribe la carpeta actual después de cada comando."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0011",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-BASH-EXIT-STATUS",
+          "SRC-BASH-LISTS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M01.L1",
+      "conceptIds": [
+        "C-EXIT-STATUS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A night job runs `mkdir -p week-52 && cd week-52 && touch report.txt`. Explain what `&&` does with an exit status and what `$?` holds. Say what can happen when you replace `&&` with `;`. Write one line that prints the exit status of `ls missing.txt`.",
+        "es": "Un trabajo nocturno ejecuta `mkdir -p week-52 && cd week-52 && touch report.txt`. Explica qué hace `&&` con un código de salida y qué contiene `$?`. Di qué puede pasar si reemplazas `&&` por `;`. Escribe una línea que imprima el código de salida de `ls missing.txt`."
+      },
+      "solution": {
+        "en": "Zero means success. `&&` runs the next command only when the previous status is 0. `$?` holds the status of the last command. With `;` the next command always runs, so after a failed `cd` the job writes `report.txt` in the wrong folder. The line is `ls missing.txt; echo $?`.",
+        "es": "Cero significa éxito. `&&` ejecuta el comando siguiente solo cuando el código anterior es 0. `$?` contiene el código del último comando. Con `;` el comando siguiente siempre se ejecuta, así que tras un `cd` fallido el trabajo escribe `report.txt` en la carpeta equivocada. La línea es `ls missing.txt; echo $?`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that 0 is success and another number is failure. Says that `&&` runs the next command only after success. Names the wrong write that `;` permits. Writes a line that prints `$?` immediately after `ls`.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que 0 es éxito y otro número es fallo. Dice que `&&` ejecuta el comando siguiente solo tras un éxito. Nombra la escritura incorrecta que `;` permite. Escribe una línea que imprime `$?` justo después de `ls`."
+      },
+      "fixtures": [
+        "M01-STATUS-OF-TRUE",
+        "M01-AND-LIST-OUTPUT"
+      ],
+      "hints": [
+        {
+          "en": "Ask which commands run after a failure.",
+          "es": "Pregunta qué comandos se ejecutan después de un fallo."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0012",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-BASH-QUOTING",
+          "SRC-COREUTILS-RM"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M01.L1",
+      "conceptIds": [
+        "C-COMMAND-SAFETY"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A folder holds one file with the name `member list.txt`. Compare `rm member list.txt` with `rm \"member list.txt\"`. Say how many file names each command passes to `rm` and which command deletes the file. Name two checks that you do before a delete.",
+        "es": "Una carpeta contiene un archivo con el nombre `member list.txt`. Compara `rm member list.txt` con `rm \"member list.txt\"`. Di cuántos nombres de archivo pasa cada comando a `rm` y qué comando borra el archivo. Nombra dos comprobaciones que haces antes de borrar."
+      },
+      "solution": {
+        "en": "A space separates two words. The first command passes `member` and `list.txt`; both names are absent, so it fails. The second command passes one name and deletes the file. Before a delete, read the whole command, run `ls` with the same names, or use `rm -i`, which asks for each file.",
+        "es": "Un espacio separa dos palabras. El primer comando pasa `member` y `list.txt`; los dos nombres no existen, así que falla. El segundo comando pasa un nombre y borra el archivo. Antes de borrar, lee todo el comando, ejecuta `ls` con los mismos nombres o usa `rm -i`, que pregunta por cada archivo."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the unquoted name gives two arguments. Says that the quoted name gives one argument. Says which command deletes the file. Names two checks before a delete.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que el nombre sin comillas da dos argumentos. Dice que el nombre entre comillas da un argumento. Dice qué comando borra el archivo. Nombra dos comprobaciones antes de borrar."
+      },
+      "fixtures": [
+        "M01-UNQUOTED-ARGUMENT-COUNT",
+        "M01-UNQUOTED-FOLDER-COUNT"
+      ],
+      "hints": [
+        {
+          "en": "Count the words that the shell makes.",
+          "es": "Cuenta las palabras que forma la shell."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0013",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-COREUTILS-CP",
+          "SRC-COREUTILS-MV",
+          "SRC-COREUTILS-MKDIR"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M01.L2",
+      "conceptIds": [
+        "C-CREATE-FILES",
+        "C-FILE-COPY"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Start in an empty folder and run these commands in order: `mkdir -p rules/2026`, `touch rules/2026/a.txt rules/2026/b.txt`, `cp rules/2026/a.txt rules/a-copy.txt`, `mv rules/2026/b.txt rules/`. Draw the final tree. Explain the difference between `cp` and `mv`, why `mkdir` needs `-p` here, and what `cp` does when the target exists.",
+        "es": "Empieza en una carpeta vacía y ejecuta estos comandos en orden: `mkdir -p rules/2026`, `touch rules/2026/a.txt rules/2026/b.txt`, `cp rules/2026/a.txt rules/a-copy.txt`, `mv rules/2026/b.txt rules/`. Dibuja el árbol final. Explica la diferencia entre `cp` y `mv`, por qué `mkdir` necesita `-p` aquí y qué hace `cp` cuando el destino existe."
+      },
+      "solution": {
+        "en": "The tree is `rules/a-copy.txt`, `rules/b.txt` and `rules/2026/a.txt`. `cp` keeps the original and makes a second file. `mv` keeps one file and changes its place. The parent `rules` does not exist at the start, so `mkdir` needs `-p`. `cp` overwrites an existing target without a question; `cp -i` asks first.",
+        "es": "El árbol es `rules/a-copy.txt`, `rules/b.txt` y `rules/2026/a.txt`. `cp` conserva el original y crea un segundo archivo. `mv` conserva un archivo y cambia su lugar. La carpeta superior `rules` no existe al inicio, así que `mkdir` necesita `-p`. `cp` sobrescribe un destino existente sin preguntar; `cp -i` pregunta primero."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Draws the correct final tree. Says that `cp` keeps the original and `mv` does not. Says that `-p` creates the missing parent. Says that `cp` overwrites without a question.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dibuja el árbol final correcto. Dice que `cp` conserva el original y `mv` no. Dice que `-p` crea la carpeta superior que falta. Dice que `cp` sobrescribe sin preguntar."
+      },
+      "fixtures": [
+        "M01-FILES-IN-2026",
+        "M01-FILES-UNDER-RULES"
+      ],
+      "hints": [
+        {
+          "en": "Update the tree after each command.",
+          "es": "Actualiza el árbol después de cada comando."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0014",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-COREUTILS-WC",
+          "SRC-COREUTILS-RM",
+          "SRC-COREUTILS-LS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M01.L2",
+      "conceptIds": [
+        "C-DELETE-COMMAND",
+        "C-FILE-INSPECTION"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "You run `echo one > log.txt`, `echo two >> log.txt` and `echo three > log.txt`. Explain the final content and what `wc -l` counts. Then a folder holds `data-1.txt`, `data-2.txt` and `rules.txt`. Write the safe two-command sequence that deletes only the two data files, and say why the order matters.",
+        "es": "Ejecutas `echo one > log.txt`, `echo two >> log.txt` y `echo three > log.txt`. Explica el contenido final y qué cuenta `wc -l`. Luego una carpeta contiene `data-1.txt`, `data-2.txt` y `rules.txt`. Escribe la secuencia segura de dos comandos que borra solo los dos archivos de datos y di por qué importa el orden."
+      },
+      "solution": {
+        "en": "`>` replaces the content and `>>` adds to it. The last `>` leaves one line, `three`. `wc -l` counts newline characters, here 1. The safe sequence is `ls data*` and then `rm data*`. The list shows the names that the pattern matches. There is no undo after `rm`.",
+        "es": "`>` reemplaza el contenido y `>>` agrega. El último `>` deja una línea, `three`. `wc -l` cuenta caracteres de nueva línea, aquí 1. La secuencia segura es `ls data*` y luego `rm data*`. La lista muestra los nombres que cumplen el patrón. No se puede deshacer después de `rm`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that `>` replaces and `>>` adds. Says that `wc -l` counts newline characters. Writes `ls data*` before `rm data*`. Says that `rm` has no undo.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que `>` reemplaza y `>>` agrega. Dice que `wc -l` cuenta caracteres de nueva línea. Escribe `ls data*` antes de `rm data*`. Dice que `rm` no se puede deshacer."
+      },
+      "fixtures": [
+        "M01-NEWLINE-COUNT",
+        "M01-FILE-AFTER-DELETE"
+      ],
+      "hints": [
+        {
+          "en": "Which operator replaces and which one adds?",
+          "es": "¿Qué operador reemplaza y cuál agrega?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0011",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NODE-LEARN-INTRO",
+          "SRC-NODE-LEARN-NPM",
+          "SRC-NPM-INIT"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M02.L1",
+      "conceptIds": [
+        "C-NODE-RUNTIME"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Say what Node.js, npm and the TypeScript compiler each do in this course. A machine prints `v22.9.0` for `node -v`, and the course needs 22.11.0 or newer. Compare the two versions and say what you do next. Say what `node -v` changes on the machine.",
+        "es": "Di qué hace cada uno en este curso: Node.js, npm y el compilador de TypeScript. Una máquina imprime `v22.9.0` con `node -v`, y el curso necesita 22.11.0 o posterior. Compara las dos versiones y di qué haces después. Di qué cambia `node -v` en la máquina."
+      },
+      "solution": {
+        "en": "Node.js runs JavaScript outside a browser. npm installs the packages that the project needs. The compiler checks types and writes JavaScript. The major numbers are equal; the minor number 9 is less than 11, so the version is too old. Stop and install a supported version. `node -v` only prints a version; it changes nothing.",
+        "es": "Node.js ejecuta JavaScript fuera de un navegador. npm instala los paquetes que el proyecto necesita. El compilador comprueba tipos y escribe JavaScript. Los números mayores son iguales; el número menor 9 es menor que 11, así que la versión es demasiado antigua. Detente e instala una versión compatible. `node -v` solo imprime una versión; no cambia nada."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that Node.js runs JavaScript. Says that npm installs packages. Compares 9 with 11 as numbers. Says that a version check changes nothing.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que Node.js ejecuta JavaScript. Dice que npm instala paquetes. Compara 9 con 11 como números. Dice que leer una versión no cambia nada."
+      },
+      "fixtures": [
+        "M02-VERSION-ACCEPTABLE",
+        "M02-INIT-FILE"
+      ],
+      "hints": [
+        {
+          "en": "Compare the minor numbers as numbers, not as text.",
+          "es": "Compara los números menores como números, no como texto."
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0012",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NPM-NPX",
+          "SRC-NODE-LEARN-NPM"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M02.L1",
+      "conceptIds": [
+        "C-NODE-RUNTIME"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Read `npx --yes typescript@7.0.2 --version`. Name the package, the version, and the meaning of `--yes`. Say what the command prints and whether it changes `package.json`. Then compare it with `npm install typescript@7.0.2`.",
+        "es": "Lee `npx --yes typescript@7.0.2 --version`. Nombra el paquete, la versión y el significado de `--yes`. Di qué imprime el comando y si cambia `package.json`. Luego compáralo con `npm install typescript@7.0.2`."
+      },
+      "solution": {
+        "en": "The package is `typescript` and the version is 7.0.2. `--yes` accepts the question about the download. The command prints `Version 7.0.2`. It runs a tool from the cache and does not change `package.json`. `npm install` puts the package in `node_modules` and records it in `package.json` and in the lockfile.",
+        "es": "El paquete es `typescript` y la versión es 7.0.2. `--yes` acepta la pregunta sobre la descarga. El comando imprime `Version 7.0.2`. Ejecuta una herramienta desde la caché y no cambia `package.json`. `npm install` coloca el paquete en `node_modules` y lo registra en `package.json` y en el archivo de bloqueo."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Names the package and its version. Explains `--yes`. Says that `npx` does not change `package.json`. Says where `npm install` puts and records the package.",
+        "es": "Una respuesta completa cumple cuatro criterios. Nombra el paquete y su versión. Explica `--yes`. Dice que `npx` no cambia `package.json`. Dice dónde `npm install` coloca y registra el paquete."
+      },
+      "fixtures": [
+        "M02-COMPILER-VERSION-LINE",
+        "M02-DEPENDENCY-FOLDER-NAME"
+      ],
+      "hints": [
+        {
+          "en": "One command runs a tool. The other records a dependency.",
+          "es": "Un comando ejecuta una herramienta. El otro registra una dependencia."
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0013",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NPM-PACKAGE-JSON-SCRIPTS",
+          "SRC-NPM-RUN"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M02.L2",
+      "conceptIds": [
+        "C-REPRODUCIBLE-INSTALL"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A team wants one command for the check of a pension rule. `package.json` has `\"scripts\": { \"check\": \"node -v\", \"total\": \"echo 42\" }`. Explain the key and the value of a script. Write the entry for a script with the key `rule` that runs `node rule.js`. Say why a named command is better than a command in the shell history.",
+        "es": "Un equipo quiere un solo comando para comprobar una regla de pensión. `package.json` tiene `\"scripts\": { \"check\": \"node -v\", \"total\": \"echo 42\" }`. Explica la clave y el valor de un script. Escribe la entrada de un script con la clave `rule` que ejecuta `node rule.js`. Di por qué un comando con nombre es mejor que un comando en el historial de la shell."
+      },
+      "solution": {
+        "en": "The key is the script name. The value is the command. The entry is `\"rule\": \"node rule.js\"`, and `npm run rule` runs it. The name is in `package.json`, so each machine and each teammate runs the same command. A shell history stays on one machine.",
+        "es": "La clave es el nombre del script. El valor es el comando. La entrada es `\"rule\": \"node rule.js\"`, y `npm run rule` la ejecuta. El nombre está en `package.json`, así que cada máquina y cada persona del equipo ejecuta el mismo comando. El historial de la shell queda en una sola máquina."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the key is the name. Says that the value is the command. Writes a valid JSON entry for `rule`. Says that the project records the command for all machines.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que la clave es el nombre. Dice que el valor es el comando. Escribe una entrada JSON válida para `rule`. Dice que el proyecto registra el comando para todas las máquinas."
+      },
+      "fixtures": [
+        "M02-RUN-CHECK-COMMAND",
+        "M02-TOTAL-SCRIPT-OUTPUT"
+      ],
+      "hints": [
+        {
+          "en": "npm run needs the key, not the value.",
+          "es": "npm run necesita la clave, no el valor."
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0014",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NPM-INSTALL",
+          "SRC-NPM-PACKAGE-LOCK",
+          "SRC-NPM-PACKAGE-JSON-DEPS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M02.L2",
+      "conceptIds": [
+        "C-REPRODUCIBLE-INSTALL"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`package.json` asks for `\"typescript\": \"^7.0.2\"`. The lockfile records 7.0.2. The registry then publishes 7.1.0. Explain what the caret permits, which version a plain `npm install` uses, and why the lockfile belongs in the project history.",
+        "es": "`package.json` pide `\"typescript\": \"^7.0.2\"`. El archivo de bloqueo registra 7.0.2. Después el registro publica 7.1.0. Explica qué permite el acento circunflejo, qué versión usa un `npm install` simple y por qué el archivo de bloqueo pertenece al historial del proyecto."
+      },
+      "solution": {
+        "en": "The caret permits 7.0.2 and later versions with the same major number 7, so 7.1.0 is in the range. The lockfile version satisfies the range, so `npm install` uses 7.0.2. The lockfile records the exact tree. With the file in the project history, each machine installs that same tree.",
+        "es": "El acento circunflejo permite 7.0.2 y versiones posteriores con el mismo número mayor 7, así que 7.1.0 está en el rango. La versión del archivo de bloqueo cumple el rango, así que `npm install` usa 7.0.2. El archivo de bloqueo registra el árbol exacto. Con el archivo en el historial del proyecto, cada máquina instala ese mismo árbol."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Explains what the caret permits. Says that the lockfile version wins when it satisfies the range. Says that the lockfile records an exact tree. Gives a reason to keep the lockfile with the project.",
+        "es": "Una respuesta completa cumple cuatro criterios. Explica qué permite el acento circunflejo. Dice que la versión bloqueada gana cuando cumple el rango. Dice que el archivo de bloqueo registra un árbol exacto. Da una razón para guardar el archivo de bloqueo con el proyecto."
+      },
+      "fixtures": [
+        "M02-INSTALLED-VERSION",
+        "M02-EXACT-TREE-FILE"
+      ],
+      "hints": [
+        {
+          "en": "First ask whether the locked version is in the range.",
+          "es": "Primero pregunta si la versión bloqueada está en el rango."
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0015",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NPM-CI"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M02.L2",
+      "conceptIds": [
+        "C-REPRODUCIBLE-INSTALL"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A build server must install the recorded tree and nothing else. Compare `npm install` with `npm ci` on three points: the lockfile that each needs, the folder that `npm ci` removes, and the result when the lockfile and `package.json` do not agree. Say which command changes the tree and which command rebuilds it.",
+        "es": "Un servidor de compilación debe instalar el árbol registrado y nada más. Compara `npm install` con `npm ci` en tres puntos: el archivo de bloqueo que necesita cada uno, la carpeta que `npm ci` elimina y el resultado cuando el archivo de bloqueo y `package.json` no coinciden. Di qué comando cambia el árbol y cuál lo reconstruye."
+      },
+      "solution": {
+        "en": "`npm ci` needs a lockfile. It removes `node_modules` first and does not write `package.json` or the lockfile. When the two files do not agree, it stops with an error. `npm install` can work without a lockfile and can update it. Use `npm install` to change the tree and `npm ci` to rebuild it.",
+        "es": "`npm ci` necesita un archivo de bloqueo. Elimina primero `node_modules` y no escribe `package.json` ni el archivo de bloqueo. Cuando los dos archivos no coinciden, se detiene con un error. `npm install` puede trabajar sin archivo de bloqueo y puede actualizarlo. Usa `npm install` para cambiar el árbol y `npm ci` para reconstruirlo."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that `npm ci` needs the lockfile. Names the folder that `npm ci` removes. Says that a mismatch gives an error. Says when to use each command.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que `npm ci` necesita el archivo de bloqueo. Nombra la carpeta que `npm ci` elimina. Dice que una diferencia da un error. Dice cuándo usar cada comando."
+      },
+      "fixtures": [
+        "M02-CI-WITHOUT-LOCKFILE",
+        "M02-CI-REMOVED-FOLDER"
+      ],
+      "hints": [
+        {
+          "en": "One command is frozen. Which one?",
+          "es": "Un comando está congelado. ¿Cuál?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0016",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-TSCONFIG",
+          "SRC-TS-STRICT"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M03.L1",
+      "conceptIds": [
+        "C-COMPILER-OPTIONS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A fictional rule says: the annual amount is twelve monthly amounts. A teammate writes `export function annual(monthly) { return monthly * 12; }`. Explain what `strict` reports and why. Write the typed function. Say why the options belong in `tsconfig.json` and not in one command.",
+        "es": "Una regla ficticia dice: el monto anual son doce montos mensuales. Una persona del equipo escribe `export function annual(monthly) { return monthly * 12; }`. Explica qué informa `strict` y por qué. Escribe la función con tipos. Di por qué las opciones pertenecen a `tsconfig.json` y no a un solo comando."
+      },
+      "solution": {
+        "en": "The parameter has no type, so TypeScript treats it as `any`. Under `strict`, that gives TS7006. The typed function is `export function annual(monthly: number): number { return monthly * 12; }`. `tsconfig.json` stays with the code, so each machine checks the same rules. An option in one command stays in one shell history.",
+        "es": "El parámetro no tiene tipo, así que TypeScript lo trata como `any`. Con `strict`, eso da TS7006. La función con tipos es `export function annual(monthly: number): number { return monthly * 12; }`. `tsconfig.json` queda junto al código, así que cada máquina comprueba las mismas reglas. Una opción en un comando queda en un solo historial de shell."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the parameter has an implicit `any` type. Writes the parameter type and the return type. Says that all machines read the same file. Keeps the factor 12 of the rule.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que el parámetro tiene un tipo `any` implícito. Escribe el tipo del parámetro y el del resultado. Dice que todas las máquinas leen el mismo archivo. Conserva el factor 12 de la regla."
+      },
+      "fixtures": [
+        "M03-IMPLICIT-ANY-CODE",
+        "M03-NULL-RATE-CODE"
+      ],
+      "hints": [
+        {
+          "en": "What type does the compiler give to a parameter with no annotation?",
+          "es": "¿Qué tipo da el compilador a un parámetro sin anotación?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0017",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-NOEMIT",
+          "SRC-TS-STRICT"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M03.L1",
+      "conceptIds": [
+        "C-COMPILER-OPTIONS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "The rule is: the annual amount is twelve monthly amounts. The code says `const annual = (monthly: number): number => monthly * 10;`. You run `npx tsc --noEmit` and it prints nothing. Say what the compiler checked, what it did not check, and which files it wrote. Write one test that catches the error.",
+        "es": "La regla es: el monto anual son doce montos mensuales. El código dice `const annual = (monthly: number): number => monthly * 10;`. Ejecutas `npx tsc --noEmit` y no imprime nada. Di qué comprobó el compilador, qué no comprobó y qué archivos escribió. Escribe una prueba que detecte el error."
+      },
+      "solution": {
+        "en": "The compiler checked that a number goes in and a number comes out. It did not compare the factor 10 with the rule. `--noEmit` writes no files. The test `assert.equal(annual(100), 1200)` fails, because the function returns 1000.",
+        "es": "El compilador comprobó que entra un número y sale un número. No comparó el factor 10 con la regla. `--noEmit` no escribe archivos. La prueba `assert.equal(annual(100), 1200)` falla, porque la función devuelve 1000."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the types agree. Says that the compiler does not know the business rule. Says that `--noEmit` writes no JavaScript. Writes a test with an expected value from the rule.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que los tipos coinciden. Dice que el compilador no conoce la regla de negocio. Dice que `--noEmit` no escribe JavaScript. Escribe una prueba con un valor esperado de la regla."
+      },
+      "fixtures": [
+        "M03-NOEMIT-FILE-COUNT",
+        "M03-WRONG-FACTOR-VALUE"
+      ],
+      "hints": [
+        {
+          "en": "The type of the function is correct. Is the value?",
+          "es": "El tipo de la función es correcto. ¿Lo es el valor?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0018",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-OUTDIR",
+          "SRC-TS-ROOTDIR",
+          "SRC-TS-SOURCEMAP"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M03.L2",
+      "conceptIds": [
+        "C-MODULES-SOURCE-MAPS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A project has `rootDir` `src`, `outDir` `dist` and `sourceMap` `true`. The source file is `src/rules/age.ts`. Name the two output files with their paths. Explain what each one is for. Say why you do not edit `dist` by hand.",
+        "es": "Un proyecto tiene `rootDir` `src`, `outDir` `dist` y `sourceMap` `true`. El archivo fuente es `src/rules/age.ts`. Nombra los dos archivos de salida con sus rutas. Explica para qué sirve cada uno. Di por qué no editas `dist` a mano."
+      },
+      "solution": {
+        "en": "The output files are `dist/rules/age.js` and `dist/rules/age.js.map`. Node.js runs the first file. The map relates each output position to a source position, so an error report can name `age.ts`. The next build writes `dist` again and removes a change made by hand.",
+        "es": "Los archivos de salida son `dist/rules/age.js` y `dist/rules/age.js.map`. Node.js ejecuta el primero. El mapa relaciona cada posición de salida con una posición fuente, así que un informe de error puede nombrar `age.ts`. La compilación siguiente vuelve a escribir `dist` y elimina un cambio hecho a mano."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that `dist` keeps the structure of `src`. Says which file Node.js runs. Says that the map points to the source position. Says that a new build replaces `dist`.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que `dist` conserva la estructura de `src`. Dice qué archivo ejecuta Node.js. Dice que el mapa apunta a la posición fuente. Dice que una compilación nueva reemplaza `dist`."
+      },
+      "fixtures": [
+        "M03-EMITTED-JS-PATH",
+        "M03-EMITTED-MAP-PATH"
+      ],
+      "hints": [
+        {
+          "en": "dist keeps the folder structure of src.",
+          "es": "dist conserva la estructura de carpetas de src."
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0019",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-NOEMIT",
+          "SRC-TS-SOURCEMAP"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M03.L2",
+      "conceptIds": [
+        "C-MODULES-SOURCE-MAPS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A form sends an age as text. A teammate writes `const age: number = \"65\"; console.log(age + 1);`. A fast tool removes the types and runs the program. Say what the program prints and why. Say what `npx tsc --noEmit` reports. Write one correct line that changes the text to a number.",
+        "es": "Un formulario envía una edad como texto. Una persona del equipo escribe `const age: number = \"65\"; console.log(age + 1);`. Una herramienta rápida quita los tipos y ejecuta el programa. Di qué imprime el programa y por qué. Di qué informa `npx tsc --noEmit`. Escribe una línea correcta que cambie el texto a número."
+      },
+      "solution": {
+        "en": "Without the types, the program is `const age = \"65\"; console.log(age + 1);`. `+` with a string joins text, so it prints `651`. The check reports TS2322, because a string is not a number. A correct line is `const age: number = Number(\"65\");`. The check and the removal of types are two different jobs.",
+        "es": "Sin los tipos, el programa es `const age = \"65\"; console.log(age + 1);`. `+` con una cadena une texto, así que imprime `651`. La comprobación informa TS2322, porque una cadena no es un número. Una línea correcta es `const age: number = Number(\"65\");`. Comprobar y quitar tipos son dos trabajos distintos."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the annotation has no runtime effect. Explains the text result of `+`. Says that the type check is a separate step. Writes a line that converts the text.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que la anotación no tiene efecto en ejecución. Explica el resultado de texto de `+`. Dice que la comprobación de tipos es un paso aparte. Escribe una línea que convierte el texto."
+      },
+      "fixtures": [
+        "M03-ERASED-OUTPUT",
+        "M03-ERASED-CODE"
+      ],
+      "hints": [
+        {
+          "en": "Write the program without the annotation first.",
+          "es": "Escribe primero el programa sin la anotación."
+        }
+      ]
+    },
+    {
+      "id": "B-TS16-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS16",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NODE-PACKAGES",
+          "SRC-TS-MODULE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M03.L3",
+      "conceptIds": [
+        "C-MODULES-SOURCE-MAPS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Under `module` `nodenext`, `src/main.ts` imports `rate` from `src/rate.ts`. Write the import line. Explain why the specifier ends in `.js`. Then say how Node.js decides the format of `rule.js` and of `rule.mjs`, and why a project must record its choice.",
+        "es": "Con `module` `nodenext`, `src/main.ts` importa `rate` desde `src/rate.ts`. Escribe la línea de importación. Explica por qué el especificador termina en `.js`. Luego di cómo decide Node.js el formato de `rule.js` y de `rule.mjs`, y por qué un proyecto debe registrar su elección."
+      },
+      "solution": {
+        "en": "The line is `import { rate } from './rate.js';`. Node.js loads the emitted file, and that file is `rate.js`. A `.mjs` file is always an ES module. A `.js` file follows the `type` field of the nearest `package.json`. Without the field, Node.js must inspect the file, so record the choice.",
+        "es": "La línea es `import { rate } from './rate.js';`. Node.js carga el archivo emitido, y ese archivo es `rate.js`. Un archivo `.mjs` siempre es un módulo ES. Un archivo `.js` sigue el campo `type` del `package.json` más cercano. Sin el campo, Node.js debe inspeccionar el archivo, así que registra la elección."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes a correct import line. Says that the specifier names the emitted file. Says that `.mjs` is always an ES module. Says that `.js` follows the `type` field.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe una línea de importación correcta. Dice que el especificador nombra el archivo emitido. Dice que `.mjs` siempre es un módulo ES. Dice que `.js` sigue el campo `type`."
+      },
+      "fixtures": [
+        "M03-IMPORT-SPECIFIER",
+        "M03-MJS-FORMAT"
+      ],
+      "hints": [
+        {
+          "en": "Think about the file that Node.js loads.",
+          "es": "Piensa en el archivo que carga Node.js."
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0020",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-UNDERSTANDING-ERRORS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M04.L1",
+      "conceptIds": [
+        "C-DIAGNOSTICS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "The compiler prints `src/rule.ts(7,10): error TS2322: Type 'string' is not assignable to type 'number'.` Name the four parts of the report. Then look at `const annual = (monthly: number): number => monthly * 12 + \" per year\";`. Say why the compiler rejects it and write a correction that keeps the number and the label apart.",
+        "es": "El compilador imprime `src/rule.ts(7,10): error TS2322: Type 'string' is not assignable to type 'number'.` Nombra las cuatro partes del informe. Luego mira `const annual = (monthly: number): number => monthly * 12 + \" per year\";`. Di por qué el compilador la rechaza y escribe una corrección que mantenga separados el número y la etiqueta."
+      },
+      "solution": {
+        "en": "The parts are the file `src/rule.ts`, the place (line 7, column 10), the code TS2322 and the text. In the second line, `+` with a string gives a string, but the function promises a number. A correction is `const annual = (monthly: number): number => monthly * 12;` and `const label = (amount: number): string => amount + \" per year\";`.",
+        "es": "Las partes son el archivo `src/rule.ts`, el lugar (línea 7, columna 10), el código TS2322 y el texto. En la segunda línea, `+` con una cadena da una cadena, pero la función promete un número. Una corrección es `const annual = (monthly: number): number => monthly * 12;` y `const label = (amount: number): string => amount + \" per year\";`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Names file, place, code and text. Compares the returned type with the promised type. Writes a function that returns the number. Gives the label to a second function.",
+        "es": "Una respuesta completa cumple cuatro criterios. Nombra archivo, lugar, código y texto. Compara el tipo devuelto con el tipo prometido. Escribe una función que devuelve el número. Da la etiqueta a una segunda función."
+      },
+      "fixtures": [
+        "M04-DIAGNOSTIC-LINE",
+        "M04-LABEL-CODE"
+      ],
+      "hints": [
+        {
+          "en": "Read the place first, then the code.",
+          "es": "Lee primero el lugar y luego el código."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0015",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NODE-DEBUGGING",
+          "SRC-NODE-CLI"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M04.L1",
+      "conceptIds": [
+        "C-DIAGNOSTICS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A program stops with `Error: age is missing`. The frames are, from the top: `at readAge (src/age.ts:4)`, `at checkMember (src/member.ts:9)`, `at src/main.ts:2`. Say where the error started and how the program arrived there. Say what a source map adds to this report. Say why the first frame can differ from the cause.",
+        "es": "Un programa se detiene con `Error: age is missing`. Los marcos son, desde arriba: `at readAge (src/age.ts:4)`, `at checkMember (src/member.ts:9)`, `at src/main.ts:2`. Di dónde empezó el error y cómo llegó allí el programa. Di qué agrega un mapa de código fuente a este informe. Di por qué el primer marco puede ser distinto de la causa."
+      },
+      "solution": {
+        "en": "The error started in `readAge`, `src/age.ts` line 4. `src/main.ts` called `checkMember`, and `checkMember` called `readAge`. With source maps the frames name `.ts` files and not the emitted files. The missing age came from an earlier step, for example the input, so the first frame shows where the program stopped and not always why.",
+        "es": "El error empezó en `readAge`, `src/age.ts` línea 4. `src/main.ts` llamó a `checkMember`, y `checkMember` llamó a `readAge`. Con mapas de código fuente, los marcos nombran archivos `.ts` y no los emitidos. La edad que falta vino de un paso anterior, por ejemplo la entrada, así que el primer marco muestra dónde se detuvo el programa y no siempre por qué."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Names the first frame as the start of the error. Gives the call path in the correct order. Says that a source map names the source lines. Separates the stop from the cause.",
+        "es": "Una respuesta completa cumple cuatro criterios. Nombra el primer marco como inicio del error. Da el camino de llamadas en el orden correcto. Dice que un mapa nombra las líneas fuente. Separa el lugar de la causa."
+      },
+      "fixtures": [
+        "M04-FIRST-FRAME-FILE",
+        "M04-CALLER-NAME"
+      ],
+      "hints": [
+        {
+          "en": "Read the frames from the top to the bottom.",
+          "es": "Lee los marcos de arriba hacia abajo."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0016",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NODE-ASSERT",
+          "SRC-TS-UNDERSTANDING-ERRORS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M04.L1",
+      "conceptIds": [
+        "C-DIAGNOSTICS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "The fictional rule says: the annual amount is twelve monthly amounts. The code is `const annual = (monthly: number): number => monthly + 12;`. Say what the compiler reports. Give the value for a monthly amount of 100 and the value that the rule needs. Write one assertion that fails now and passes after the correction.",
+        "es": "La regla ficticia dice: el monto anual son doce montos mensuales. El código es `const annual = (monthly: number): number => monthly + 12;`. Di qué informa el compilador. Da el valor para un monto mensual de 100 y el valor que necesita la regla. Escribe una aserción que falle ahora y pase después de la corrección."
+      },
+      "solution": {
+        "en": "The compiler reports nothing: `+` and `*` both give a number. `annual(100)` returns 112, but the rule needs 1200. The assertion is `assert.equal(annual(100), 1200)`. After the change to `monthly * 12` it passes. Types find a wrong kind of value. A test finds a wrong value.",
+        "es": "El compilador no informa nada: `+` y `*` dan un número. `annual(100)` devuelve 112, pero la regla necesita 1200. La aserción es `assert.equal(annual(100), 1200)`. Después del cambio a `monthly * 12`, pasa. Los tipos encuentran una clase de valor incorrecta. Una prueba encuentra un valor incorrecto."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the types agree and gives the reason. Gives the actual value and the expected value. Writes an assertion with the expected value from the rule. Separates the job of a type from the job of a test.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que los tipos coinciden y da la razón. Da el valor obtenido y el valor esperado. Escribe una aserción con el valor esperado de la regla. Separa el trabajo de un tipo del de una prueba."
+      },
+      "fixtures": [
+        "M04-WRONG-OPERATOR-ERRORS",
+        "M04-WRONG-OPERATOR-VALUE"
+      ],
+      "hints": [
+        {
+          "en": "Compute the expected value from the rule, not from the code.",
+          "es": "Calcula el valor esperado desde la regla, no desde el código."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0017",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NODE-TEST",
+          "SRC-NODE-TEST-EXIT",
+          "SRC-NODE-ASSERT"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M04.L2",
+      "conceptIds": [
+        "C-GIT-VERIFICATION"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A fictional rule says: a member can retire at age 65 or older. The code is `const oldEnough = (age: number): boolean => age > 65;`. Choose three whole ages for a test and say why you choose them. Say which age shows the error. Say how a build script knows that `node --test` found a failure.",
+        "es": "Una regla ficticia dice: una persona puede jubilarse a los 65 años o más. El código es `const oldEnough = (age: number): boolean => age > 65;`. Elige tres edades enteras para una prueba y di por qué las eliges. Di qué edad muestra el error. Di cómo sabe un script de compilación que `node --test` encontró un fallo."
+      },
+      "solution": {
+        "en": "Choose 64, 65 and 66: one below the limit, the limit and one above. Only 65 shows the error, because the rule says `>=` and the code says `>`. `node --test` exits with a code that is not 0, here 1, when a test fails. The script reads that exit status.",
+        "es": "Elige 64, 65 y 66: una por debajo del límite, el límite y una por encima. Solo 65 muestra el error, porque la regla dice `>=` y el código dice `>`. `node --test` termina con un código distinto de 0, aquí 1, cuando falla una prueba. El script lee ese código de salida."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Chooses values below, at and above the limit. Says that the limit value shows the error. Gives the correct operator. Says that the script reads the exit status.",
+        "es": "Una respuesta completa cumple cuatro criterios. Elige valores por debajo, en y por encima del límite. Dice que el valor límite muestra el error. Da el operador correcto. Dice que el script lee el código de salida."
+      },
+      "fixtures": [
+        "M04-BOUNDARY-AGE",
+        "M04-FAILED-TEST-EXIT"
+      ],
+      "hints": [
+        {
+          "en": "Compare > with >= at each age.",
+          "es": "Compara > con >= en cada edad."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0018",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-GIT-ADD",
+          "SRC-GIT-STATUS",
+          "SRC-GIT-COMMIT",
+          "SRC-GIT-DIFF"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M04.L2",
+      "conceptIds": [
+        "C-GIT-VERIFICATION"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A new repository has two new files, `rule.ts` and `notes.txt`. You run `git add rule.ts` and `git commit -m \"Add the retirement rule\"`. Then you edit `rule.ts`. Say what the commit holds, what `git status --short` shows for each file, and what `git diff` shows. Say why a small commit helps a reviewer and what a commit does not prove.",
+        "es": "Un repositorio nuevo tiene dos archivos nuevos, `rule.ts` y `notes.txt`. Ejecutas `git add rule.ts` y `git commit -m \"Add the retirement rule\"`. Luego editas `rule.ts`. Di qué contiene el commit, qué muestra `git status --short` para cada archivo y qué muestra `git diff`. Di por qué un commit pequeño ayuda a quien revisa y qué no demuestra un commit."
+      },
+      "solution": {
+        "en": "The commit holds only `rule.ts`, because only that file was in the index. `git status --short` shows ` M rule.ts` for the edit and `?? notes.txt` for the file that Git does not track. `git diff` shows the edit that is not in the index. A small commit has one idea, so a reviewer can compare it with one rule. A commit records content; it does not prove that the code is correct.",
+        "es": "El commit contiene solo `rule.ts`, porque solo ese archivo estaba en el índice. `git status --short` muestra ` M rule.ts` para la edición y `?? notes.txt` para el archivo que Git no sigue. `git diff` muestra la edición que no está en el índice. Un commit pequeño tiene una idea, así que quien revisa puede compararlo con una regla. Un commit registra contenido; no demuestra que el código sea correcto."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the commit takes the content of the index. Explains the two status lines. Says that `git diff` shows the change outside the index. Says that a commit does not prove correctness.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que el commit toma el contenido del índice. Explica las dos líneas de estado. Dice que `git diff` muestra el cambio fuera del índice. Dice que un commit no demuestra que el código sea correcto."
+      },
+      "fixtures": [
+        "M04-COMMIT-FILE-COUNT",
+        "M04-UNTRACKED-MARK"
+      ],
+      "hints": [
+        {
+          "en": "Only the index goes into the commit.",
+          "es": "Solo el índice entra en el commit."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0001",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-FUNCTION-COMPOSITION"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M08.L1",
+      "conceptIds": [
+        "C-FUNCTION-COMPOSITION"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A fictional rule says: subtract a monthly deduction of 100, then change the monthly amount to an annual amount. Let `d(x) = x - 100` and `a(x) = 12 * x`. Write the composition that follows the rule. Compute it for 1100. Then compute the other order and say what that second rule means in words.",
+        "es": "Una regla ficticia dice: resta un descuento mensual de 100 y luego cambia el monto mensual a un monto anual. Sean `d(x) = x - 100` y `a(x) = 12 * x`. Escribe la composición que sigue la regla. Calcúlala para 1100. Luego calcula el otro orden y di qué significa esa segunda regla en palabras."
+      },
+      "solution": {
+        "en": "The rule is `a ∘ d`: `d` runs first. `a(d(1100)) = 12 * 1000 = 12000`. The other order is `d(a(1100)) = 13200 - 100 = 13100`. That rule subtracts the deduction once for the year, not once for each month. Both compositions have type `number → number`, so the compiler accepts both.",
+        "es": "La regla es `a ∘ d`: `d` se ejecuta primero. `a(d(1100)) = 12 * 1000 = 12000`. El otro orden es `d(a(1100)) = 13200 - 100 = 13100`. Esa regla resta el descuento una vez al año, no una vez cada mes. Las dos composiciones tienen tipo `number → number`, así que el compilador acepta las dos."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes `a ∘ d` for the rule. Says that the right function runs first. Says in words what the other order computes. Says that the compiler accepts both orders.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe `a ∘ d` para la regla. Dice que la función de la derecha se ejecuta primero. Dice en palabras qué calcula el otro orden. Dice que el compilador acepta los dos órdenes."
+      },
+      "fixtures": [
+        "M08-DEDUCT-THEN-ANNUAL",
+        "M08-ANNUAL-THEN-DEDUCT"
+      ],
+      "hints": [
+        {
+          "en": "In `a ∘ d` the right function runs first.",
+          "es": "En `a ∘ d` la función de la derecha se ejecuta primero."
+        }
+      ]
+    },
+    {
+      "id": "B-TS04-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-FUNCTION-TYPES",
+          "SRC-FUNCTION-COMPOSITION"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M08.L1",
+      "conceptIds": [
+        "C-FUNCTION-COMPOSITION"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Let `type Member = { monthly: number }`, `annual: (member: Member) => number` and `label: (amount: number) => string`. Write the composition of the two functions with its type. Say which type is in the middle. Explain why `label(member)` does not compile.",
+        "es": "Sean `type Member = { monthly: number }`, `annual: (member: Member) => number` y `label: (amount: number) => string`. Escribe la composición de las dos funciones con su tipo. Di qué tipo está en el medio. Explica por qué `label(member)` no compila."
+      },
+      "solution": {
+        "en": "`const report = (member: Member): string => label(annual(member));` has type `Member → string`. The middle type is `number`: it is the output of `annual` and the input of `label`. `label(member)` skips the first step and gives a `Member` where the parameter needs a number, so the compiler reports TS2345.",
+        "es": "`const report = (member: Member): string => label(annual(member));` tiene tipo `Member → string`. El tipo del medio es `number`: es la salida de `annual` y la entrada de `label`. `label(member)` omite el primer paso y da un `Member` donde el parámetro necesita un número, así que el compilador informa TS2345."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the composition with input and output types. Names `number` as the middle type. Explains the parameter mismatch. Says that the wrong call skips a step.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la composición con tipos de entrada y salida. Nombra `number` como el tipo del medio. Explica la diferencia del parámetro. Dice que la llamada incorrecta omite un paso."
+      },
+      "fixtures": [
+        "M08-COMPOSITION-OUTPUT-TYPE",
+        "M08-COMPOSITION-TYPE-CODE"
+      ],
+      "hints": [
+        {
+          "en": "Write the arrows with their types: Member → number → string.",
+          "es": "Escribe las flechas con sus tipos: Member → number → string."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0002",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-FUNCTION-COMPOSITION"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M08.L1",
+      "conceptIds": [
+        "C-FUNCTION-COMPOSITION"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Let `p(x) = x + 5`, `q(x) = 2 * x` and `r(x) = x - 3`. Compute `(r ∘ (q ∘ p))(10)` and `((r ∘ q) ∘ p)(10)` with all steps. State the associative law. Say why the law lets you name `q ∘ p` as one function in a program. Say what one example does not prove.",
+        "es": "Sean `p(x) = x + 5`, `q(x) = 2 * x` y `r(x) = x - 3`. Calcula `(r ∘ (q ∘ p))(10)` y `((r ∘ q) ∘ p)(10)` con todos los pasos. Enuncia la ley asociativa. Di por qué la ley te permite nombrar `q ∘ p` como una función en un programa. Di qué no demuestra un ejemplo."
+      },
+      "solution": {
+        "en": "`p(10) = 15`, `q(15) = 30`, `r(30) = 27`. Both groupings run the same three calls in the same order, so both give 27. The law is `r ∘ (q ∘ p) = (r ∘ q) ∘ p`. You can put `q ∘ p` in one named function and the result does not change. One example checks one input. The proof expands both sides to `r(q(p(x)))` for each `x`.",
+        "es": "`p(10) = 15`, `q(15) = 30`, `r(30) = 27`. Las dos agrupaciones hacen las mismas tres llamadas en el mismo orden, así que las dos dan 27. La ley es `r ∘ (q ∘ p) = (r ∘ q) ∘ p`. Puedes poner `q ∘ p` en una función con nombre y el resultado no cambia. Un ejemplo comprueba una entrada. La demostración expande los dos lados a `r(q(p(x)))` para cada `x`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Shows the three intermediate values. States the associative law. Says that a group of steps can become one named function. Separates one example from the proof for each `x`.",
+        "es": "Una respuesta completa cumple cuatro criterios. Muestra los tres valores intermedios. Enuncia la ley asociativa. Dice que un grupo de pasos puede ser una función con nombre. Separa un ejemplo de la demostración para cada `x`."
+      },
+      "fixtures": [
+        "M08-INNER-GROUP-VALUE",
+        "M08-THREE-STEP-VALUE"
+      ],
+      "hints": [
+        {
+          "en": "Associativity changes the brackets, not the order.",
+          "es": "La asociatividad cambia los paréntesis, no el orden."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0003",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-FUNCTION-COMPOSITION"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M08.L1",
+      "conceptIds": [
+        "C-IDENTITY-LAW"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A plan has an optional adjustment step before the annual step `a(x) = 12 * x`. Some members have no adjustment. Write `id` in TypeScript and use it as the adjustment for those members. State the two identity laws. Say why `id` is better than an `if` around the pipeline, and why `x => x + 1` is not an identity.",
+        "es": "Un plan tiene un paso de ajuste opcional antes del paso anual `a(x) = 12 * x`. Algunas personas no tienen ajuste. Escribe `id` en TypeScript y úsala como ajuste para esas personas. Enuncia las dos leyes de identidad. Di por qué `id` es mejor que un `if` alrededor del flujo y por qué `x => x + 1` no es una identidad."
+      },
+      "solution": {
+        "en": "`const id = (x: number): number => x;`. For a member with no adjustment the pipeline is `a ∘ id`, and `a(id(250)) = 3000 = a(250)`. The laws are `f ∘ id = f` and `id ∘ f = f`. With `id`, each member uses the same pipeline and only the adjustment function differs. `x => x + 1` has the same type, but it changes 250 to 251, so it is not neutral.",
+        "es": "`const id = (x: number): number => x;`. Para una persona sin ajuste el flujo es `a ∘ id`, y `a(id(250)) = 3000 = a(250)`. Las leyes son `f ∘ id = f` y `id ∘ f = f`. Con `id`, cada persona usa el mismo flujo y solo cambia la función de ajuste. `x => x + 1` tiene el mismo tipo, pero cambia 250 a 251, así que no es neutra."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes `id` with its type. States both identity laws. Says that all members use one pipeline. Shows that `x + 1` changes a value.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe `id` con su tipo. Enuncia las dos leyes de identidad. Dice que todas las personas usan un solo flujo. Muestra que `x + 1` cambia un valor."
+      },
+      "fixtures": [
+        "M08-ANNUAL-AFTER-ID",
+        "M08-NOT-NEUTRAL-VALUE"
+      ],
+      "hints": [
+        {
+          "en": "A neutral step returns its input.",
+          "es": "Un paso neutro devuelve su entrada."
+        }
+      ]
+    },
+    {
+      "id": "B-MA03-0001",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-FUNCTION-COMPOSITION"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M08.L1",
+      "conceptIds": [
+        "C-FUNCTION-COMPOSITION",
+        "C-IDENTITY-LAW"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A fictional rule says: the liability is the annual amount times 8 years, and the annual amount is 12 monthly amounts. Write two typed functions and their composition. Then the plan changes 8 years to 10 years. Say which function changes, which test values change for a monthly amount of 250, and what the compiler cannot see.",
+        "es": "Una regla ficticia dice: el pasivo es el monto anual por 8 años, y el monto anual son 12 montos mensuales. Escribe dos funciones con tipos y su composición. Luego el plan cambia 8 años a 10 años. Di qué función cambia, qué valores de prueba cambian para un monto mensual de 250 y qué no puede ver el compilador."
+      },
+      "solution": {
+        "en": "`const toAnnual = (monthly: number): number => monthly * 12;` and `const toLiability = (annual: number): number => annual * 8;`. The composition is `toLiability(toAnnual(monthly))`: 250 gives 3000 and then 24000. With 10 years only `toLiability` changes, and the result is 30000. The test of `toAnnual` stays. The compiler sees `number → number` before and after, so only a test can find a wrong multiplier.",
+        "es": "`const toAnnual = (monthly: number): number => monthly * 12;` y `const toLiability = (annual: number): number => annual * 8;`. La composición es `toLiability(toAnnual(monthly))`: 250 da 3000 y luego 24000. Con 10 años solo cambia `toLiability`, y el resultado es 30000. La prueba de `toAnnual` se conserva. El compilador ve `number → number` antes y después, así que solo una prueba puede encontrar un multiplicador incorrecto."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes one function for each sentence part. Says that only `toLiability` changes. Says which test stays and which test changes. Says that the type does not show the multiplier.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe una función para cada parte de la oración. Dice que solo cambia `toLiability`. Dice qué prueba se conserva y cuál cambia. Dice que el tipo no muestra el multiplicador."
+      },
+      "fixtures": [
+        "M08-LIABILITY-EIGHT-YEARS",
+        "M08-LIABILITY-TEN-YEARS"
+      ],
+      "hints": [
+        {
+          "en": "Find the one function that holds the number 8.",
+          "es": "Encuentra la única función que contiene el número 8."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0013",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-LOGIC-TRUTH-TABLES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M09.L1",
+      "conceptIds": [
+        "C-PROPOSITIONS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A fictional rule says: a member can retire at age 60 or older with 20 or more service years, or at any age with 40 or more service years. Name each proposition. Write one typed predicate with parentheses. Test it at 58 years of age with 40 service years and at 60 with 19. Say which words of the sentence gave `&&` and `||`.",
+        "es": "Una regla ficticia dice: una persona puede jubilarse a los 60 años o más con 20 o más años de servicio, o a cualquier edad con 40 o más años de servicio. Nombra cada proposición. Escribe un predicado con tipos y paréntesis. Pruébalo con 58 años de edad y 40 de servicio, y con 60 y 19. Di qué palabras de la oración dieron `&&` y `||`."
+      },
+      "solution": {
+        "en": "Let `p` be `age >= 60`, `q` be `service >= 20` and `r` be `service >= 40`. The rule is `(p && q) || r`. In code: `const canRetire = (age: number, service: number): boolean => (age >= 60 && service >= 20) || service >= 40;`. 58/40 is true because of `r`. 60/19 is false because `q` and `r` are false. \"with\" gives `&&` and \"or at any age\" gives `||`.",
+        "es": "Sean `p` `age >= 60`, `q` `service >= 20` y `r` `service >= 40`. La regla es `(p && q) || r`. En código: `const canRetire = (age: number, service: number): boolean => (age >= 60 && service >= 20) || service >= 40;`. 58/40 es verdadero por `r`. 60/19 es falso porque `q` y `r` son falsas. \"con\" da `&&` y \"o a cualquier edad\" da `||`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Names three propositions. Writes `(p && q) || r` with parentheses. Writes a typed function that returns `boolean`. Relates the words to the connectives.",
+        "es": "Una respuesta completa cumple cuatro criterios. Nombra tres proposiciones. Escribe `(p && q) || r` con paréntesis. Escribe una función con tipos que devuelve `boolean`. Relaciona las palabras con los conectores."
+      },
+      "fixtures": [
+        "M09-RETIRE-58-40",
+        "M09-RETIRE-60-19"
+      ],
+      "hints": [
+        {
+          "en": "Each comparison is one proposition.",
+          "es": "Cada comparación es una proposición."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0014",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-LOGIC-DE-MORGAN",
+          "SRC-LOGIC-TRUTH-TABLES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M09.L1",
+      "conceptIds": [
+        "C-PROPOSITIONS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "The rule `age >= 60 && service >= 20` accepts a member. Write the rule that rejects a member, without `!` in front of parentheses. Name the law that you use. Show with one row why `age < 60 && service < 20` is wrong. State the domain that you assume for the two numbers.",
+        "es": "La regla `age >= 60 && service >= 20` acepta a una persona. Escribe la regla que la rechaza, sin `!` delante de paréntesis. Nombra la ley que usas. Muestra con una fila por qué `age < 60 && service < 20` es incorrecta. Indica el dominio que supones para los dos números."
+      },
+      "solution": {
+        "en": "De Morgan: `!(p && q)` equals `!p || !q`. The reject rule is `age < 60 || service < 20`. For age 60 and service 19 the accept rule is false, so the reject rule must be true. The version with `&&` gives false there, so it is wrong. The domain is finite whole numbers. For `NaN` each comparison is false, and `age < 60` is not the negation of `age >= 60`.",
+        "es": "De Morgan: `!(p && q)` es igual a `!p || !q`. La regla de rechazo es `age < 60 || service < 20`. Para edad 60 y servicio 19 la regla de aceptación es falsa, así que la de rechazo debe ser verdadera. La versión con `&&` da falso ahí, así que es incorrecta. El dominio es números enteros finitos. Para `NaN` cada comparación es falsa, y `age < 60` no es la negación de `age >= 60`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the reject rule with `||`. Names and states De Morgan. Gives a row that shows the error. States a domain without `NaN`.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la regla de rechazo con `||`. Nombra y enuncia De Morgan. Da una fila que muestra el error. Indica un dominio sin `NaN`."
+      },
+      "fixtures": [
+        "M09-NOT-AND-TRUE-ROWS",
+        "M09-REJECT-60-19"
+      ],
+      "hints": [
+        {
+          "en": "Negate each part and change the connective.",
+          "es": "Niega cada parte y cambia el conector."
+        }
+      ]
+    },
+    {
+      "id": "B-MA03-0002",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-LOGIC-QUANTIFIERS",
+          "SRC-TS-NARROWING"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M09.L2",
+      "conceptIds": [
+        "C-PREDICATES-GUARDS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A fictional rule says: a member meets the plan at age 65 or older with 30 or more contribution years. The list holds 66/35, 64/35, 66/29 and 70/30 (age/years). Write the predicate for one member. Write a loop that returns true only when all members meet the rule. Say at which member the loop stops. Say what the result means for a person who is not in the list.",
+        "es": "Una regla ficticia dice: una persona cumple el plan a los 65 años o más con 30 o más años de aporte. La lista contiene 66/35, 64/35, 66/29 y 70/30 (edad/años). Escribe el predicado para una persona. Escribe un ciclo que devuelva verdadero solo cuando todas cumplen la regla. Di en qué persona se detiene el ciclo. Di qué significa el resultado para una persona que no está en la lista."
+      },
+      "solution": {
+        "en": "`const meetsRule = (member: Member): boolean => member.age >= 65 && member.contributionYears >= 30;`. The loop is `for (const member of members) { if (!meetsRule(member)) return false; } return true;`. 66/35 and 70/30 meet the rule. The loop stops at the second member, 64/35, and returns false. The list is the domain, so the result says nothing about another person.",
+        "es": "`const meetsRule = (member: Member): boolean => member.age >= 65 && member.contributionYears >= 30;`. El ciclo es `for (const member of members) { if (!meetsRule(member)) return false; } return true;`. 66/35 y 70/30 cumplen la regla. El ciclo se detiene en la segunda persona, 64/35, y devuelve falso. La lista es el dominio, así que el resultado no dice nada sobre otra persona."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the predicate for one member. Writes a loop that returns false at the first failure. Names the member where the loop stops. Says that the list is the domain.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe el predicado para una persona. Escribe un ciclo que devuelve falso en el primer fallo. Nombra la persona donde se detiene el ciclo. Dice que la lista es el dominio."
+      },
+      "fixtures": [
+        "M09-MEMBERS-THAT-MEET",
+        "M09-LOOP-STOP-POSITION"
+      ],
+      "hints": [
+        {
+          "en": "Apply the predicate to each member first.",
+          "es": "Aplica primero el predicado a cada persona."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0015",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-LOGIC-QUANTIFIERS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M09.L2",
+      "conceptIds": [
+        "C-PREDICATES-GUARDS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A report says: all members of the plan meet the rule. The plan has no members yet. Say what `allMeetRule([])` and `anyMeetRule([])` return and why the loops give these values. Say why a first-order quantifier needs a non-empty domain. Write a guard line for the report so that an empty plan gives a clear message.",
+        "es": "Un informe dice: todas las personas del plan cumplen la regla. El plan todavía no tiene personas. Di qué devuelven `allMeetRule([])` y `anyMeetRule([])` y por qué los ciclos dan estos valores. Di por qué un cuantificador de primer orden necesita un dominio no vacío. Escribe una línea de guarda para el informe, de modo que un plan vacío dé un mensaje claro."
+      },
+      "solution": {
+        "en": "`allMeetRule([])` returns true, because no member fails. `anyMeetRule([])` returns false, because no member passes. The course book requires a first-order domain with at least one member, so these values are a loop boundary and not a statement about members. A guard is `if (members.length === 0) return 'no members';` before the report.",
+        "es": "`allMeetRule([])` devuelve verdadero, porque ninguna persona falla. `anyMeetRule([])` devuelve falso, porque ninguna persona pasa. El libro del curso exige un dominio de primer orden con al menos un miembro, así que estos valores son un límite del ciclo y no una afirmación sobre personas. Una guarda es `if (members.length === 0) return 'no members';` antes del informe."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives both results. Explains the results from the loops. Says that a first-order domain has at least one member. Writes a guard for the empty list.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da los dos resultados. Explica los resultados a partir de los ciclos. Dice que un dominio de primer orden tiene al menos un miembro. Escribe una guarda para la lista vacía."
+      },
+      "fixtures": [
+        "M09-ALL-ON-EMPTY",
+        "M09-ANY-ON-EMPTY"
+      ],
+      "hints": [
+        {
+          "en": "The body of the loop never runs.",
+          "es": "El cuerpo del ciclo nunca se ejecuta."
+        }
+      ]
+    },
+    {
+      "id": "B-TS09-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS09",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-NARROWING"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M09.L2",
+      "conceptIds": [
+        "C-PREDICATES-GUARDS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Let `type PaidCase = { status: 'paid'; monthlyAmount: number }` and `type OpenCase = { status: 'active'; age: number }`. Write `isPaid` as a type predicate for `PaidCase | OpenCase`. Explain why the code cannot read `monthlyAmount` before the guard. Then say what `isPaid` returns for untrusted data `{ status: 'paid' }` with no amount, and how you make the guard safe.",
+        "es": "Sean `type PaidCase = { status: 'paid'; monthlyAmount: number }` y `type OpenCase = { status: 'active'; age: number }`. Escribe `isPaid` como predicado de tipo para `PaidCase | OpenCase`. Explica por qué el código no puede leer `monthlyAmount` antes de la guarda. Luego di qué devuelve `isPaid` para datos no confiables `{ status: 'paid' }` sin monto, y cómo haces segura la guarda."
+      },
+      "solution": {
+        "en": "`const isPaid = (c: PaidCase | OpenCase): c is PaidCase => c.status === 'paid';`. Before the guard the value can be an `OpenCase`, which has no `monthlyAmount`, so the compiler reports TS2339. For `{ status: 'paid' }` the guard returns true, because it checks only the status. A type predicate is a promise by the programmer. A safe guard also checks `typeof c.monthlyAmount === 'number'`.",
+        "es": "`const isPaid = (c: PaidCase | OpenCase): c is PaidCase => c.status === 'paid';`. Antes de la guarda el valor puede ser un `OpenCase`, que no tiene `monthlyAmount`, así que el compilador informa TS2339. Para `{ status: 'paid' }` la guarda devuelve verdadero, porque comprueba solo el estado. Un predicado de tipo es una promesa de quien programa. Una guarda segura también comprueba `typeof c.monthlyAmount === 'number'`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the return type `c is PaidCase`. Says that the field is absent in one alternative. Says that the predicate is a promise, not a proof. Adds a check of the amount.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe el tipo de resultado `c is PaidCase`. Dice que el campo no existe en una alternativa. Dice que el predicado es una promesa, no una demostración. Agrega una comprobación del monto."
+      },
+      "fixtures": [
+        "M09-READ-BEFORE-GUARD-CODE",
+        "M09-GUARD-ON-MISSING-AMOUNT"
+      ],
+      "hints": [
+        {
+          "en": "Which fields do both alternatives have?",
+          "es": "¿Qué campos tienen las dos alternativas?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0016",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CT4P-PRODUCTS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M10.L1",
+      "conceptIds": [
+        "C-PRODUCTS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A fictional plan has 3 benefit levels and 4 payment schedules. Each member has one level and one schedule. Write the type of the pair as a record. Give the number of possible values. Name the two projections in mathematics and in TypeScript. Say why this rule needs a product and not a choice.",
+        "es": "Un plan ficticio tiene 3 niveles de beneficio y 4 calendarios de pago. Cada persona tiene un nivel y un calendario. Escribe el tipo del par como registro. Da la cantidad de valores posibles. Nombra las dos proyecciones en matemáticas y en TypeScript. Di por qué esta regla necesita un producto y no una elección."
+      },
+      "solution": {
+        "en": "`type Selection = { level: 'L1' | 'L2' | 'L3'; schedule: 'S1' | 'S2' | 'S3' | 'S4' };`. `|A × B| = 3 · 4 = 12`. The projections are `π1` and `π2`, in code `selection.level` and `selection.schedule`. The sentence says one level and one schedule, so both parts are present in each value. That is a product.",
+        "es": "`type Selection = { level: 'L1' | 'L2' | 'L3'; schedule: 'S1' | 'S2' | 'S3' | 'S4' };`. `|A × B| = 3 · 4 = 12`. Las proyecciones son `π1` y `π2`, en código `selection.level` y `selection.schedule`. La oración dice un nivel y un calendario, así que las dos partes están en cada valor. Eso es un producto."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes a record with two literal unions. Multiplies the two sizes. Names both projections in both notations. Says that both parts are always present.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe un registro con dos uniones literales. Multiplica los dos tamaños. Nombra las dos proyecciones en las dos notaciones. Dice que las dos partes siempre están presentes."
+      },
+      "fixtures": [
+        "M10-SELECTION-COUNT",
+        "M10-SECOND-PROJECTION"
+      ],
+      "hints": [
+        {
+          "en": "The word \"and\" joins two parts of one value.",
+          "es": "La palabra \"y\" une dos partes de un valor."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0004",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CT4P-PRODUCTS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M10.L1",
+      "conceptIds": [
+        "C-PRODUCTS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A report needs two numbers from one monthly amount `c`: the annual amount `q(c) = 12 * c` and the amount after tax `r(c) = c - 50`. Write the function `h` that returns both as a pair. State the two equations that `h` must satisfy. Explain why there is exactly one such `h`. Say what the compiler checks and what it does not check.",
+        "es": "Un informe necesita dos números a partir de un monto mensual `c`: el monto anual `q(c) = 12 * c` y el monto después de impuesto `r(c) = c - 50`. Escribe la función `h` que devuelve los dos como un par. Enuncia las dos ecuaciones que debe cumplir `h`. Explica por qué existe exactamente una `h` así. Di qué comprueba el compilador y qué no comprueba."
+      },
+      "solution": {
+        "en": "`const h = (c: number): readonly [number, number] => [q(c), r(c)];`. The equations are `π1 ∘ h = q` and `π2 ∘ h = r`. For each `c` they fix both parts of the pair, so no second function can satisfy them. `h(100) = [1200, 50]`. The compiler checks that `h` returns two numbers. It accepts `[r(c), q(c)]` too, so a test must check the equations.",
+        "es": "`const h = (c: number): readonly [number, number] => [q(c), r(c)];`. Las ecuaciones son `π1 ∘ h = q` y `π2 ∘ h = r`. Para cada `c` fijan las dos partes del par, así que ninguna segunda función puede cumplirlas. `h(100) = [1200, 50]`. El compilador comprueba que `h` devuelve dos números. También acepta `[r(c), q(c)]`, así que una prueba debe comprobar las ecuaciones."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes `h` as the pair of `q(c)` and `r(c)`. States both projection equations. Says that the equations fix both parts. Says that the compiler accepts swapped parts.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe `h` como el par de `q(c)` y `r(c)`. Enuncia las dos ecuaciones de proyección. Dice que las ecuaciones fijan las dos partes. Dice que el compilador acepta las partes intercambiadas."
+      },
+      "fixtures": [
+        "M10-PAIRING-FIRST",
+        "M10-PAIRING-SECOND"
+      ],
+      "hints": [
+        {
+          "en": "Apply each projection to h(c).",
+          "es": "Aplica cada proyección a h(c)."
+        }
+      ]
+    },
+    {
+      "id": "B-TS05-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-OBJECT-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M10.L1",
+      "conceptIds": [
+        "C-PRODUCTS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Let `type Member = { age: number; contributionYears: number }` and `type Pair = [number, number]`. Say what the compiler reports for `const m: Member = { age: 66, contributionYears: 35, name: 'Ada' };` and for `pair[2]` when `pair` is a `Pair`. Explain each error. Say why a variable with an extra field can still pass, and why a record is safer than a pair for these two numbers.",
+        "es": "Sean `type Member = { age: number; contributionYears: number }` y `type Pair = [number, number]`. Di qué informa el compilador para `const m: Member = { age: 66, contributionYears: 35, name: 'Ada' };` y para `pair[2]` cuando `pair` es un `Pair`. Explica cada error. Di por qué una variable con un campo extra todavía puede pasar y por qué un registro es más seguro que un par para estos dos números."
+      },
+      "solution": {
+        "en": "A fresh literal with an extra field gives TS2353, the excess-property check. `pair[2]` gives TS2493, because the tuple has length 2. A variable with an extra field passes, because the structural check needs only the required fields. In a pair, `[35, 66]` compiles with the parts swapped. In a record the names show which number is the age.",
+        "es": "Un literal nuevo con un campo extra da TS2353, la comprobación de propiedades sobrantes. `pair[2]` da TS2493, porque la tupla tiene longitud 2. Una variable con un campo extra pasa, porque la comprobación estructural necesita solo los campos obligatorios. En un par, `[35, 66]` compila con las partes intercambiadas. En un registro los nombres muestran qué número es la edad."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Explains the excess-property check. Says that a tuple knows its length. Explains why a variable can pass. Says that names prevent a swap.",
+        "es": "Una respuesta completa cumple cuatro criterios. Explica la comprobación de propiedades sobrantes. Dice que una tupla conoce su longitud. Explica por qué una variable puede pasar. Dice que los nombres evitan un intercambio."
+      },
+      "fixtures": [
+        "M10-EXTRA-FIELD-CODE",
+        "M10-TUPLE-INDEX-CODE"
+      ],
+      "hints": [
+        {
+          "en": "Compile the two lines, or remember the two checks from the lesson.",
+          "es": "Compila las dos líneas o recuerda las dos comprobaciones de la lección."
+        }
+      ]
+    },
+    {
+      "id": "B-TS08-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS08",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-OBJECT-TYPES",
+          "SRC-TS-NARROWING"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M10.L2",
+      "conceptIds": [
+        "C-OPTIONAL-RECORDS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A fictional rule says: a contribution is open until it has an end date. Let `type Contribution = { readonly id: string; endDate?: string }`. Write `isOpen` and `describe`, which returns the date or the word `open`. Explain what `contribution.endDate.length` gives in the compiler. Say why an empty string is a bad mark for an open contribution.",
+        "es": "Una regla ficticia dice: un aporte está abierto hasta que tiene fecha de cierre. Sea `type Contribution = { readonly id: string; endDate?: string }`. Escribe `isOpen` y `describe`, que devuelve la fecha o la palabra `open`. Explica qué da `contribution.endDate.length` en el compilador. Di por qué una cadena vacía es una mala marca para un aporte abierto."
+      },
+      "solution": {
+        "en": "`const isOpen = (c: Contribution): boolean => c.endDate === undefined;` and `const describe = (c: Contribution): string => c.endDate ?? 'open';`. The field has type `string | undefined`, so a direct read of `.length` gives TS18048. An empty string has type `string`, so the compiler cannot tell it from a date, and each reader must remember the special value.",
+        "es": "`const isOpen = (c: Contribution): boolean => c.endDate === undefined;` y `const describe = (c: Contribution): string => c.endDate ?? 'open';`. El campo tiene tipo `string | undefined`, así que una lectura directa de `.length` da TS18048. Una cadena vacía tiene tipo `string`, así que el compilador no puede distinguirla de una fecha, y cada lector debe recordar el valor especial."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Compares the date with `undefined`. Uses `??` or a check for the default word. Explains the type `string | undefined`. Says why an empty string hides the rule.",
+        "es": "Una respuesta completa cumple cuatro criterios. Compara la fecha con `undefined`. Usa `??` o una comprobación para la palabra predeterminada. Explica el tipo `string | undefined`. Dice por qué una cadena vacía oculta la regla."
+      },
+      "fixtures": [
+        "M10-OPTIONAL-READ-CODE",
+        "M10-DESCRIBE-OPEN"
+      ],
+      "hints": [
+        {
+          "en": "The question mark adds undefined to the type.",
+          "es": "El signo de interrogación agrega undefined al tipo."
+        }
+      ]
+    },
+    {
+      "id": "B-TS08-0002",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS08",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-OBJECT-TYPES",
+          "SRC-MDN-JSON-STRINGIFY",
+          "SRC-MDN-JSON-PARSE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M10.L2",
+      "conceptIds": [
+        "C-OPTIONAL-RECORDS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Use the `Contribution` type with `readonly id`. Write `close(contribution, endDate)` that returns a new record and does not change the old one. Say what the compiler reports for `contribution.id = 'C2'` and what `readonly` does at runtime. Give the JSON text for `{ id: 'C1', endDate: undefined }`. Say why you validate the value after `JSON.parse`.",
+        "es": "Usa el tipo `Contribution` con `readonly id`. Escribe `close(contribution, endDate)` que devuelve un registro nuevo y no cambia el anterior. Di qué informa el compilador para `contribution.id = 'C2'` y qué hace `readonly` en ejecución. Da el texto JSON de `{ id: 'C1', endDate: undefined }`. Di por qué validas el valor después de `JSON.parse`."
+      },
+      "solution": {
+        "en": "`const close = (c: Contribution, endDate: string): Contribution => ({ ...c, endDate });`. The assignment gives TS2540. `readonly` is a compile-time check and does nothing at runtime. The text is `{\"id\":\"C1\"}`, because JSON omits an undefined field. `JSON.parse` does not check a TypeScript type, so a field can be absent or can have a wrong type.",
+        "es": "`const close = (c: Contribution, endDate: string): Contribution => ({ ...c, endDate });`. La asignación da TS2540. `readonly` es una comprobación de compilación y no hace nada en ejecución. El texto es `{\"id\":\"C1\"}`, porque JSON omite un campo undefined. `JSON.parse` no comprueba un tipo de TypeScript, así que un campo puede faltar o tener un tipo incorrecto."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Returns a new record with the date. Says that `readonly` is only a compile-time check. Says that JSON omits an undefined field. Says that parsed data has no checked type.",
+        "es": "Una respuesta completa cumple cuatro criterios. Devuelve un registro nuevo con la fecha. Dice que `readonly` es solo una comprobación de compilación. Dice que JSON omite un campo undefined. Dice que los datos leídos no tienen un tipo comprobado."
+      },
+      "fixtures": [
+        "M10-READONLY-WRITE-CODE",
+        "M10-JSON-OF-OPEN"
+      ],
+      "hints": [
+        {
+          "en": "Spread copies the fields into a new record.",
+          "es": "El operador spread copia los campos en un registro nuevo."
+        }
+      ]
+    },
+    {
+      "id": "B-TS06-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS06",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-LITERAL-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M11.L1",
+      "conceptIds": [
+        "C-LITERAL-TAGS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A fictional rule says: a member is active, deferred or retired, and nothing else. Write the type as a union of literal types. Give the number of values. Explain why `string` is too wide. Say what the compiler reports for `'actve'`, and why `let state = 'retired'; const fixed: 'retired' = state;` fails.",
+        "es": "Una regla ficticia dice: una persona está activa, diferida o jubilada, y nada más. Escribe el tipo como unión de tipos literales. Da la cantidad de valores. Explica por qué `string` es demasiado amplio. Di qué informa el compilador para `'actve'` y por qué falla `let state = 'retired'; const fixed: 'retired' = state;`."
+      },
+      "solution": {
+        "en": "`type MemberState = 'active' | 'deferred' | 'retired';` has 3 values. `string` accepts each text, so a typing error compiles. For `'actve'` the compiler reports TS2820 and suggests `'active'`. `let` widens the type of `state` to `string`, because the variable can change. A `string` is not assignable to `'retired'`, so the second line gives TS2322.",
+        "es": "`type MemberState = 'active' | 'deferred' | 'retired';` tiene 3 valores. `string` acepta cualquier texto, así que un error de escritura compila. Para `'actve'` el compilador informa TS2820 y sugiere `'active'`. `let` amplía el tipo de `state` a `string`, porque la variable puede cambiar. Un `string` no se puede asignar a `'retired'`, así que la segunda línea da TS2322."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes a union of three literal types. Says that `string` accepts a wrong word. Says that the compiler finds the typing error. Explains that `let` widens the literal.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe una unión de tres tipos literales. Dice que `string` acepta una palabra incorrecta. Dice que el compilador encuentra el error de escritura. Explica que `let` amplía el literal."
+      },
+      "fixtures": [
+        "M11-TYPO-CODE",
+        "M11-WIDENED-LET-CODE"
+      ],
+      "hints": [
+        {
+          "en": "\"And nothing else\" asks for a finite type.",
+          "es": "\"Y nada más\" pide un tipo finito."
+        }
+      ]
+    },
+    {
+      "id": "B-TS06-0002",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS06",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-SATISFIES",
+          "SRC-TS-LITERAL-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M11.L1",
+      "conceptIds": [
+        "C-LITERAL-TAGS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A configuration has `{ kind: 'active', age: 66 }`. Compare three ways to write it: a plain `const` object, `as const`, and `satisfies { kind: 'active' | 'retired'; age: number }`. Give the type of `kind` in each case. Say which one rejects an extra field `years` and which one makes the fields readonly. Say what `satisfies` does not do at runtime.",
+        "es": "Una configuración tiene `{ kind: 'active', age: 66 }`. Compara tres formas de escribirla: un objeto `const` simple, `as const` y `satisfies { kind: 'active' | 'retired'; age: number }`. Da el tipo de `kind` en cada caso. Di cuál rechaza un campo extra `years` y cuál hace los campos de solo lectura. Di qué no hace `satisfies` en ejecución."
+      },
+      "solution": {
+        "en": "In the plain object `kind` has type `string`. With `as const` it has type `'active'` and is readonly; a write gives TS2540. With `satisfies` it keeps `'active'` and the shape is checked; an extra field gives TS2353. `satisfies` disappears after compilation, so it does not check JSON or a form.",
+        "es": "En el objeto simple `kind` tiene tipo `string`. Con `as const` tiene tipo `'active'` y es de solo lectura; una escritura da TS2540. Con `satisfies` conserva `'active'` y se comprueba la forma; un campo extra da TS2353. `satisfies` desaparece después de compilar, así que no comprueba JSON ni un formulario."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives the type of `kind` in the three cases. Says that `as const` makes the fields readonly. Says that `satisfies` checks the shape. Says that `satisfies` has no runtime effect.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da el tipo de `kind` en los tres casos. Dice que `as const` hace los campos de solo lectura. Dice que `satisfies` comprueba la forma. Dice que `satisfies` no tiene efecto en ejecución."
+      },
+      "fixtures": [
+        "M11-SATISFIES-EXTRA-CODE",
+        "M11-AS-CONST-WRITE-CODE"
+      ],
+      "hints": [
+        {
+          "en": "One form fixes the values. One form checks the shape.",
+          "es": "Una forma fija los valores. Otra comprueba la forma."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0017",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CT4P-COPRODUCTS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M11.L2",
+      "conceptIds": [
+        "C-COPRODUCTS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Set `A = {1, 2, 3}` holds codes for early retirement. Set `B = {3, 4}` holds codes for normal retirement. Give the size of the ordinary union `A ∪ B` and of the coproduct `A + B`. Explain the difference with the code 3. Name the two injections and write a TypeScript type that keeps the side of a code.",
+        "es": "El conjunto `A = {1, 2, 3}` contiene códigos de jubilación anticipada. El conjunto `B = {3, 4}` contiene códigos de jubilación normal. Da el tamaño de la unión ordinaria `A ∪ B` y del coproducto `A + B`. Explica la diferencia con el código 3. Nombra las dos inyecciones y escribe un tipo de TypeScript que conserve el lado de un código."
+      },
+      "solution": {
+        "en": "`A ∪ B = {1, 2, 3, 4}` has 4 values. `A + B` has `3 + 2 = 5`: it holds 3 two times, once for each side. The injections are `ιl: A → A + B` and `ιr: B → A + B`. In TypeScript: `type Code = { kind: 'early'; code: 1 | 2 | 3 } | { kind: 'normal'; code: 3 | 4 };`. Without the tag, the code 3 does not say which rule applies.",
+        "es": "`A ∪ B = {1, 2, 3, 4}` tiene 4 valores. `A + B` tiene `3 + 2 = 5`: contiene 3 dos veces, una por cada lado. Las inyecciones son `ιl: A → A + B` y `ιr: B → A + B`. En TypeScript: `type Code = { kind: 'early'; code: 1 | 2 | 3 } | { kind: 'normal'; code: 3 | 4 };`. Sin la etiqueta, el código 3 no dice qué regla se aplica."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives both sizes with a calculation. Explains what happens with the code 3. Names both injections. Writes a tagged union.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da los dos tamaños con un cálculo. Explica qué pasa con el código 3. Nombra las dos inyecciones. Escribe una unión con etiqueta."
+      },
+      "fixtures": [
+        "M11-UNION-SIZE",
+        "M11-COPRODUCT-SIZE"
+      ],
+      "hints": [
+        {
+          "en": "How many times does 3 appear in each construction?",
+          "es": "¿Cuántas veces aparece 3 en cada construcción?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS09-0002",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS09",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CT4P-COPRODUCTS",
+          "SRC-TS-NARROWING"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M11.L2",
+      "conceptIds": [
+        "C-COPRODUCTS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A fictional rule says: a payment is monthly, with an amount and a number of months, or annual, with an amount. Write the tagged union and `totalPaid` with a `switch` and a `never` default. Compute the total for 250 each month for 12 months. A plan then adds a third tag. Say what the compiler reports in the default branch and why that is useful. Relate `totalPaid` to the map `[f, g]`.",
+        "es": "Una regla ficticia dice: un pago es mensual, con un monto y un número de meses, o anual, con un monto. Escribe la unión con etiqueta y `totalPaid` con un `switch` y un default `never`. Calcula el total de 250 cada mes durante 12 meses. Luego un plan agrega una tercera etiqueta. Di qué informa el compilador en la rama default y por qué es útil. Relaciona `totalPaid` con el morfismo `[f, g]`."
+      },
+      "solution": {
+        "en": "`type Payment = { kind: 'monthly'; amount: number; months: number } | { kind: 'annual'; amount: number };`. The monthly case returns `amount * months`, here 3000. The annual case returns `amount`. The default holds `const unreachable: never = payment;`. A third tag reaches that line, so the compiler reports TS2322 and names the place to change. The two cases are `f` and `g`; `totalPaid` is the one map `[f, g]` that agrees with both.",
+        "es": "`type Payment = { kind: 'monthly'; amount: number; months: number } | { kind: 'annual'; amount: number };`. El caso mensual devuelve `amount * months`, aquí 3000. El caso anual devuelve `amount`. El default contiene `const unreachable: never = payment;`. Una tercera etiqueta llega a esa línea, así que el compilador informa TS2322 y nombra el lugar que debes cambiar. Los dos casos son `f` y `g`; `totalPaid` es el único morfismo `[f, g]` que coincide con los dos."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes one record for each alternative. Writes a `switch` with both cases. Explains the use of the `never` line. Relates the two cases to `[f, g]`.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe un registro para cada alternativa. Escribe un `switch` con los dos casos. Explica el uso de la línea `never`. Relaciona los dos casos con `[f, g]`."
+      },
+      "fixtures": [
+        "M11-MONTHLY-TOTAL",
+        "M11-MISSING-CASE-CODE"
+      ],
+      "hints": [
+        {
+          "en": "Write one case for each word of the choice.",
+          "es": "Escribe un caso para cada palabra de la elección."
+        }
+      ]
+    },
+    {
+      "id": "B-TS09-0003",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS09",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-NARROWING",
+          "SRC-MDN-JSON-PARSE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M11.L2",
+      "conceptIds": [
+        "C-COPRODUCTS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A fictional benefit is a lump sum with an amount, or an annuity with an amount and a number of months. Write the type `Benefit`. Say why the literal `{ kind: 'lump', amount: 5000, months: 12 }` is rejected. Then a file contains `{\"kind\":\"weekly\"}`, and the code says `const b: Benefit = JSON.parse(text)`. Say what the compiler and the program do. Write the parser steps.",
+        "es": "Un beneficio ficticio es una suma única con un monto, o una renta con un monto y un número de meses. Escribe el tipo `Benefit`. Di por qué se rechaza el literal `{ kind: 'lump', amount: 5000, months: 12 }`. Luego un archivo contiene `{\"kind\":\"weekly\"}`, y el código dice `const b: Benefit = JSON.parse(text)`. Di qué hacen el compilador y el programa. Escribe los pasos del analizador."
+      },
+      "solution": {
+        "en": "`type Benefit = { kind: 'lump'; amount: number } | { kind: 'annuity'; amount: number; months: number };`. The lump alternative has no `months`, so the literal gives TS2353. `JSON.parse` returns `any`, so the compiler accepts the annotation, and `b.kind` is `weekly` at runtime. A parser reads `unknown`, checks that it is an object, checks the tag, checks the fields of that tag, and then returns a `Benefit` or throws.",
+        "es": "`type Benefit = { kind: 'lump'; amount: number } | { kind: 'annuity'; amount: number; months: number };`. La alternativa de suma única no tiene `months`, así que el literal da TS2353. `JSON.parse` devuelve `any`, así que el compilador acepta la anotación, y `b.kind` es `weekly` en ejecución. Un analizador lee `unknown`, comprueba que es un objeto, comprueba la etiqueta, comprueba los campos de esa etiqueta y luego devuelve un `Benefit` o lanza un error."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes both alternatives with their own fields. Explains why `months` is rejected. Says that `JSON.parse` returns `any`. Lists the checks of a parser in order.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe las dos alternativas con sus propios campos. Explica por qué se rechaza `months`. Dice que `JSON.parse` devuelve `any`. Enumera las comprobaciones de un analizador en orden."
+      },
+      "fixtures": [
+        "M11-LUMP-MONTHS-CODE",
+        "M11-UNCHECKED-KIND"
+      ],
+      "hints": [
+        {
+          "en": "An annotation is not a runtime check.",
+          "es": "Una anotación no es una comprobación en ejecución."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0018",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CT4P-INITIAL"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M12.L1",
+      "conceptIds": [
+        "C-INITIAL-TERMINAL"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Let `A` be a set of 5 plan codes and `0` the empty set. Give the number of total functions `0 → A` and `A → 0`. Explain each count. State the definition of an initial object. Relate the empty set to `never` and say what the compiler does not prove.",
+        "es": "Sea `A` un conjunto de 5 códigos de plan y `0` el conjunto vacío. Da la cantidad de funciones totales `0 → A` y `A → 0`. Explica cada conteo. Enuncia la definición de objeto inicial. Relaciona el conjunto vacío con `never` y di qué no demuestra el compilador."
+      },
+      "solution": {
+        "en": "There is 1 function `0 → A`: it has no input, so there is no choice. There are 0 functions `A → 0`: a code needs an output, and `0` has none. An object is initial when there is exactly one map from it to each object. `never` is the type with no values. The compiler checks that `never` is assignable to each type. It does not prove that the map is unique.",
+        "es": "Hay 1 función `0 → A`: no tiene entrada, así que no hay elección. Hay 0 funciones `A → 0`: un código necesita una salida, y `0` no tiene ninguna. Un objeto es inicial cuando hay exactamente un morfismo desde él hacia cada objeto. `never` es el tipo sin valores. El compilador comprueba que `never` se puede asignar a cada tipo. No demuestra que el morfismo sea único."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Explains the count of `0 → A`. Explains the count of `A → 0`. States the definition of an initial object. Names the uniqueness that the compiler does not prove.",
+        "es": "Una respuesta completa cumple cuatro criterios. Explica el conteo de `0 → A`. Explica el conteo de `A → 0`. Enuncia la definición de objeto inicial. Nombra la unicidad que el compilador no demuestra."
+      },
+      "fixtures": [
+        "M12-MAPS-OUT-OF-EMPTY",
+        "M12-MAPS-INTO-EMPTY"
+      ],
+      "hints": [
+        {
+          "en": "A total function gives one output for each input.",
+          "es": "Una función total da una salida para cada entrada."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0019",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CT4P-TERMINAL"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M12.L1",
+      "conceptIds": [
+        "C-INITIAL-TERMINAL"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Let `A` be a set of 5 plan codes and `1` a set with one value. Give the number of functions `A → 1` and `1 → A`. Explain each count. State the definition of a terminal object. A fictional rule says: each payment gets the same acknowledgement. Write `acknowledge` in TypeScript and say what information it loses.",
+        "es": "Sea `A` un conjunto de 5 códigos de plan y `1` un conjunto con un valor. Da la cantidad de funciones `A → 1` y `1 → A`. Explica cada conteo. Enuncia la definición de objeto terminal. Una regla ficticia dice: cada pago recibe el mismo acuse. Escribe `acknowledge` en TypeScript y di qué información pierde."
+      },
+      "solution": {
+        "en": "There is 1 function `A → 1`: each code goes to the one value. There are 5 functions `1 → A`: each one chooses one code. An object is terminal when there is exactly one map from each object to it. `const acknowledge = (_payment: Payment): undefined => undefined;`. The result does not say which payment arrived.",
+        "es": "Hay 1 función `A → 1`: cada código va al único valor. Hay 5 funciones `1 → A`: cada una elige un código. Un objeto es terminal cuando hay exactamente un morfismo desde cada objeto hacia él. `const acknowledge = (_payment: Payment): undefined => undefined;`. El resultado no dice qué pago llegó."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Explains the count of `A → 1`. Explains the count of `1 → A`. States the definition of a terminal object. Says that the acknowledgement loses the payment.",
+        "es": "Una respuesta completa cumple cuatro criterios. Explica el conteo de `A → 1`. Explica el conteo de `1 → A`. Enuncia la definición de objeto terminal. Dice que el acuse pierde el pago."
+      },
+      "fixtures": [
+        "M12-MAPS-INTO-UNIT",
+        "M12-MAPS-OUT-OF-UNIT"
+      ],
+      "hints": [
+        {
+          "en": "Count the choices for each input.",
+          "es": "Cuenta las opciones para cada entrada."
+        }
+      ]
+    },
+    {
+      "id": "B-TS08-0003",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS08",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-NEVER"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M12.L2",
+      "conceptIds": [
+        "C-NEVER-UNIT"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Explain why `const x: never = 'x';` does not compile and why a value of type `never` can go where a `string` is needed. Simplify `string | never`. Write `failPayment(reason: string): never`. Say which event you see at runtime, and why the result type is not `void`.",
+        "es": "Explica por qué `const x: never = 'x';` no compila y por qué un valor de tipo `never` puede ir donde se necesita un `string`. Simplifica `string | never`. Escribe `failPayment(reason: string): never`. Di qué suceso ves en ejecución y por qué el tipo del resultado no es `void`."
+      },
+      "solution": {
+        "en": "No value has type `never`, so the string gives TS2322. `never` is assignable to each type, because it adds no value that could be wrong. `string | never` is `string`. `function failPayment(reason: string): never { throw new Error(reason); }`. At runtime you see a thrown error. The function does not return, and a `void` function does return.",
+        "es": "Ningún valor tiene tipo `never`, así que la cadena da TS2322. `never` se puede asignar a cada tipo, porque no agrega ningún valor que pueda ser incorrecto. `string | never` es `string`. `function failPayment(reason: string): never { throw new Error(reason); }`. En ejecución ves un error lanzado. La función no regresa, y una función `void` sí regresa."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that `never` has no values. Says that `never` is assignable to each type. Writes a function that throws and returns `never`. Separates `never` from `void`.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que `never` no tiene valores. Dice que `never` se puede asignar a cada tipo. Escribe una función que lanza un error y devuelve `never`. Separa `never` de `void`."
+      },
+      "fixtures": [
+        "M12-NEVER-ASSIGN-CODE",
+        "M12-UNION-WITH-NEVER"
+      ],
+      "hints": [
+        {
+          "en": "Count the values of never.",
+          "es": "Cuenta los valores de never."
+        }
+      ]
+    },
+    {
+      "id": "B-TS08-0004",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS08",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-VOID",
+          "SRC-MDN-UNDEFINED"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M12.L2",
+      "conceptIds": [
+        "C-NEVER-UNIT"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Compare `const bad: () => void = (): void => 42;` with `[1, 2].forEach((value) => value + 1);`. Say which line compiles and why. Say what a function `noReturn(): void {}` gives at runtime. Say why `void` is not the unit type in this course, and which type you choose when a caller must store the result.",
+        "es": "Compara `const bad: () => void = (): void => 42;` con `[1, 2].forEach((value) => value + 1);`. Di qué línea compila y por qué. Di qué da en ejecución una función `noReturn(): void {}`. Di por qué `void` no es el tipo unidad en este curso y qué tipo eliges cuando quien llama debe guardar el resultado."
+      },
+      "solution": {
+        "en": "The first line fails with TS2322: a function with the annotation `(): void` must not return a value. The second line compiles: the callback has a contextual `void` type, so its number is ignored. `noReturn()` gives `undefined` at runtime. `void` tells the caller not to use a result; it does not name one value. When the caller stores the result, use `undefined`, the one-value type.",
+        "es": "La primera línea falla con TS2322: una función con la anotación `(): void` no debe devolver un valor. La segunda línea compila: la función tiene un tipo `void` contextual, así que su número se ignora. `noReturn()` da `undefined` en ejecución. `void` dice a quien llama que no use el resultado; no nombra un valor. Cuando quien llama guarda el resultado, usa `undefined`, el tipo de un valor."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Explains the error in the first line. Explains why the callback compiles. Says that the runtime result is `undefined`. Chooses `undefined` for a stored result.",
+        "es": "Una respuesta completa cumple cuatro criterios. Explica el error de la primera línea. Explica por qué compila la función del forEach. Dice que el resultado en ejecución es `undefined`. Elige `undefined` para un resultado guardado."
+      },
+      "fixtures": [
+        "M12-VOID-RETURN-CODE",
+        "M12-NO-RETURN-VALUE"
+      ],
+      "hints": [
+        {
+          "en": "Is the void type written on the function itself, or does it come from the context?",
+          "es": "¿El tipo void está escrito en la función misma o viene del contexto?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS08-0005",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS08",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-NULL-UNDEFINED",
+          "SRC-MDN-UNDEFINED",
+          "SRC-MDN-JSON-PARSE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M12.L2",
+      "conceptIds": [
+        "C-NEVER-UNIT"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A fictional rule says: a payment with no amount is a data error, and a payment with amount `null` waits for approval. A file contains `{\"kind\":\"monthly\"}` and a second file contains `{\"kind\":\"monthly\",\"amount\":null}`. Say what the program reads for `amount` in each case. Write a type that keeps the two states apart. Explain the results of `null === undefined` and `typeof null`.",
+        "es": "Una regla ficticia dice: un pago sin monto es un error de datos, y un pago con monto `null` espera aprobación. Un archivo contiene `{\"kind\":\"monthly\"}` y un segundo archivo contiene `{\"kind\":\"monthly\",\"amount\":null}`. Di qué lee el programa para `amount` en cada caso. Escribe un tipo que mantenga separados los dos estados. Explica los resultados de `null === undefined` y `typeof null`."
+      },
+      "solution": {
+        "en": "The first file gives `undefined`, because the property is absent. The second gives `null`. The two values are different: `null === undefined` is false. `typeof null` is `object`, so `typeof` does not find null. A type with tags is clear: `type Amount = { kind: 'error' } | { kind: 'waiting' } | { kind: 'known'; value: number };`. The tag says why there is no number.",
+        "es": "El primer archivo da `undefined`, porque la propiedad no existe. El segundo da `null`. Los dos valores son distintos: `null === undefined` es falso. `typeof null` es `object`, así que `typeof` no detecta null. Un tipo con etiquetas es claro: `type Amount = { kind: 'error' } | { kind: 'waiting' } | { kind: 'known'; value: number };`. La etiqueta dice por qué no hay un número."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives the two values that the program reads. Explains `null === undefined`. Says that `typeof` does not identify null. Writes a type with one tag for each state.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da los dos valores que lee el programa. Explica `null === undefined`. Dice que `typeof` no identifica null. Escribe un tipo con una etiqueta para cada estado."
+      },
+      "fixtures": [
+        "M12-TYPEOF-NULL",
+        "M12-NULL-EQUALS-UNDEFINED"
+      ],
+      "hints": [
+        {
+          "en": "Read each property as the program does.",
+          "es": "Lee cada propiedad como lo hace el programa."
+        }
+      ]
     }
   ]
 }

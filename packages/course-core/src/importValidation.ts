@@ -65,19 +65,14 @@ function validateModule(
       problems.push(`${moduleId} lists ${lessonId}, which is not an authored lesson of that module.`);
     }
   }
-  if (
-    progress.lessonsCompleted.length > 0 &&
-    module.prerequisites.some((id) => record.modules[id]?.passedAt == null)
-  ) {
-    problems.push(`${moduleId} lists completed lessons while a prerequisite is not passed.`);
-  }
+  // Prerequisites are advice for lessons, so a completed lesson needs no pass (ADR 0027).
+  const needed = record.waivedPrerequisites.includes(moduleId)
+    ? []
+    : module.prerequisites.filter((id) => record.modules[id]?.passedAt == null);
 
   attemptHistoryProblems(moduleId, progress.attempts, assessment, problems, 'module');
 
-  if (
-    progress.attempts.length > 0 &&
-    module.prerequisites.some((id) => record.modules[id]?.passedAt == null)
-  ) {
+  if (progress.attempts.length > 0 && needed.length > 0) {
     problems.push(`${moduleId} has attempts while a prerequisite is not passed.`);
   }
 
@@ -103,12 +98,9 @@ function validateModule(
       if (missing.length > 0) {
         problems.push(`${moduleId} is marked passed but is missing lessons: ${missing.join(', ')}.`);
       }
-      const missingPrerequisites = module.prerequisites.filter(
-        (id) => record.modules[id]?.passedAt == null,
-      );
-      if (missingPrerequisites.length > 0) {
+      if (needed.length > 0) {
         problems.push(
-          `${moduleId} is marked passed but needs prerequisites passed: ${missingPrerequisites.join(', ')}.`,
+          `${moduleId} is marked passed but needs prerequisites passed: ${needed.join(', ')}.`,
         );
       }
     }
@@ -118,10 +110,7 @@ function validateModule(
     passing.length > 0
   ) {
     const lessonsDone = [...authored].every((lessonId) => completed.has(lessonId));
-    const prerequisitesDone = module.prerequisites.every(
-      (id) => record.modules[id]?.passedAt != null,
-    );
-    if (lessonsDone && prerequisitesDone) {
+    if (lessonsDone && needed.length === 0) {
       problems.push(`${moduleId} has a passing attempt and complete lessons but no pass record.`);
     }
   }
@@ -166,6 +155,13 @@ export function progressImportProblems(
       problems,
       options.allowPendingPass === true,
     );
+  }
+
+  for (const moduleId of [
+    ...record.waivedPrerequisites,
+    ...Object.keys(record.earlierPractice).sort(),
+  ]) {
+    if (!modules.has(moduleId)) problems.push(`Unknown module ${moduleId}.`);
   }
 
   const capstones = new Map(context.capstones.map((capstone) => [capstone.id, capstone] as const));
@@ -519,7 +515,12 @@ export function referenceAnswersUnlocked(
   context: ProgressImportContext,
 ): boolean {
   if (assessment?.status !== 'reviewed') return false;
-  if (module.prerequisites.some((id) => record.modules[id]?.passedAt == null)) return false;
+  if (
+    !record.waivedPrerequisites.includes(module.id) &&
+    module.prerequisites.some((id) => record.modules[id]?.passedAt == null)
+  ) {
+    return false;
+  }
   if (!validateImportedProgress(record, context).ok) return false;
   const history = record.modules[module.id]?.attempts ?? [];
   return history.length > 0 && nextVariant(history) === null;

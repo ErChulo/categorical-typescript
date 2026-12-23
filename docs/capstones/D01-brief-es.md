@@ -1,9 +1,6 @@
 # D01 — Flujo de siniestros y reservas de Juniper Ridge (ficticio)
 
-Estado: brief piloto opcional revisado, 2026-12-19. La evaluación de cinco partes está
-registrada como `reviewed` en `apps/web/src/content/capstone-assessments.json`. El registro de
-revisión y sus límites están en [`D01-review.md`](D01-review.md). Inglés:
-[`D01-brief-en.md`](D01-brief-en.md).
+Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó.
 
 ## Aviso de dominio ficticio
 
@@ -15,9 +12,7 @@ reservas, actuariales, contabilidad, impuestos, facturación, legales ni regulat
 describe ni se cita ninguna aseguradora, póliza, reclamante, siniestro, tabla de reservas,
 estatuto, regulación, oficina ni registro real. `claimedUnits`, `reserveUnits`, `paidUnits`,
 `deductibleUnits`, `payableUnits`, `appliedUnits` y `excessUnits` son unidades sintéticas del
-curso, no dinero. Este brief en español está emparejado con el brief en inglés
-[`D01-brief-en.md`](D01-brief-en.md); ambos son para el estudiante y deben mantener el mismo
-significado.
+curso, no dinero.
 
 ## Brief del proyecto
 
@@ -41,8 +36,7 @@ procesador de lotes y el resumen. No usa React, APIs del navegador, almacenamien
 llamadas aleatorias, `any`, conversiones de tipo no comprobadas ni errores suprimidos
 inesperados. El espacio de trabajo de la app de este curso guarda solo tu código fuente y tus
 notas; ejecutas TypeScript y las pruebas en tu propia terminal o editor. D01 es un capstone
-opcional de dominio, independiente de C01 a C06, y se abre después de los módulos piloto
-revisados M13 y M14. No depende de una biblioteca de pensiones ni de un sistema de siniestros.
+opcional de dominio, independiente de C01 a C06, y se abre después de los módulos M13 y M14. No depende de una biblioteca de pensiones ni de un sistema de siniestros.
 
 ### Alcance
 
@@ -60,7 +54,7 @@ Dentro del alcance:
   conserva el orden de los siniestros y suma las unidades aplicadas y en exceso.
 - Un resumen del flujo con cantidad de siniestros, conteos por banda, conteos por estado,
   totales de reserva, pagable, pagado y restante, y un conteo de liquidados.
-- Avisos de muestra finitos, pagos de muestra, una tabla de verificación, pruebas unitarias
+- Avisos de muestra finitos, pagos de muestra, una tabla de los resultados que derives, pruebas unitarias
   deterministas y evidencia escrita.
 
 Fuera del alcance:
@@ -76,7 +70,7 @@ Fuera del alcance:
 - Almacenamiento a prueba de manipulación o una afirmación de seguridad. C01 a C06 ya cubren una
   compuerta de capstone de solo comprobaciones; D01 reutiliza esa compuerta sin cambiarla.
 - Cumplimiento regulatorio real, certificación de accesibilidad o certificación de español.
-  Las comprobaciones automatizadas y la revisión del autor son evidencia, no certificación.
+  Las comprobaciones automatizadas y la revisión por agentes son evidencia, no certificación.
 
 ### Modelo y avisos de muestra
 
@@ -191,7 +185,7 @@ export const SAMPLE_NOTICES: readonly ClaimNotice[] = [
 ];
 ```
 
-Los seis avisos usan identificadores de siniestro `JR-101` a `JR-106`, únicos dentro de la
+Los avisos usan identificadores de siniestro `JR-101` a `JR-106`, únicos dentro de la
 muestra. Son filas sintéticas del curso y no se derivan de una aseguradora ni póliza real.
 
 ### Validación y normalización de recepción
@@ -283,17 +277,9 @@ const RAW_INVALID_NOTICE = {
 };
 ```
 
-`parseClaimNotice(RAW_VALID_NOTICE)` devuelve `ok: true` con el identificador de siniestro
-`JR-107` y el identificador de póliza `PL-2030`. `parseClaimNotice(RAW_INVALID_NOTICE)`
-devuelve `ok: false` con estos siete problemas en este orden exacto:
-
-- `claimId` (`invalid-id`)
-- `channel` (`invalid-type`)
-- `coverageTier` (`invalid-option`)
-- `reportedLagDays` (`not-integer`)
-- `claimedUnits` (`out-of-range`)
-- `alpha` (`unknown-key`)
-- `zeta` (`unknown-key`)
+`parseClaimNotice(RAW_VALID_NOTICE)` devuelve `ok: true` con el identificador de reclamación
+`JR-107` y el de póliza `PL-2030`. `parseClaimNotice(RAW_INVALID_NOTICE)` devuelve `ok: false`. Deriva cada
+problema y su posición en el orden con las reglas anteriores.
 
 ### Bandas de reserva, franquicias y reserva inicial
 
@@ -556,39 +542,11 @@ export function processPayments(
 export function pipelineSummary(claims: readonly ClaimRecord[]): PipelineSummary;
 ```
 
-### Derivaciones de muestra
+### Comprueba tus resultados
 
-| Comprobación | Valor | Derivación |
-|---|---|---|
-| Cantidad de avisos de muestra | `6` | `SAMPLE_NOTICES` tiene seis filas, `JR-101` a `JR-106`. |
-| Cantidad de problemas del aviso inválido | `7` | `RAW_INVALID_NOTICE` da `claimId` (`invalid-id`), `channel` (`invalid-type`), `coverageTier` (`invalid-option`), `reportedLagDays` (`not-integer`), `claimedUnits` (`out-of-range`), `alpha` (`unknown-key`) y `zeta` (`unknown-key`). |
-| Secuencia de bandas | `small,medium,medium,large,medium,small` | Umbrales `<= 500` small, `<= 2000` medium, luego large sobre `400, 900, 1500, 2600, 650, 500`. |
-| Reservas iniciales por fila | `240, 885, 1540, 3072, 590, 345` | `JR-101`: `floor((400-100)*800/1000)+0=240`; `JR-102`: `floor((900-40)*1000/1000)+25=885`; `JR-103`: `floor((1500-0)*1000/1000)+40=1540`; `JR-104`: `floor((2600-40)*1200/1000)+0=3072`; `JR-105`: `floor((650-100)*1000/1000)+40=590`; `JR-106`: `floor((500-100)*800/1000)+25=345`. |
-| Reserva inicial total | `6672` | `240 + 885 + 1540 + 3072 + 590 + 345 = 6672`. |
-| Total pagable | `7052` | Las franquicias son `100 + 40 + 0 + 40 + 100 + 100 = 380`; `6672 + 380 = 7052`. |
-| Asignación a reserva de JR-102 | `885` | El siniestro aprobado `JR-102` tiene franquicia 40, reserva 885 y pagable 925. Un pago de 1000 llena la franquicia (40), llena la reserva (885) y deja 75 en exceso; la asignación a reserva es 885. |
-| Unidades en exceso de JR-104 | `88` | El siniestro aprobado `JR-104` tiene franquicia 40, reserva 3072 y pagable 3112. Un pago de 3200 aplica 3112 y deja `3200 - 3112 = 88` en exceso. |
-| Cantidad de liquidados tras los pagos | `3` | El lote de muestra paga por completo `JR-102`, `JR-104` y `JR-106`; `JR-101`, `JR-103` y `JR-105` quedan parcialmente pagados. |
-| Reserva restante tras los pagos | `1820` | A `JR-101` le quedan `240 - 50 = 190`; `JR-103` tiene `1540 - 500 = 1040`; `JR-105` pagó solo su franquicia de 100, así que su reserva sigue en 590; `190 + 1040 + 590 = 1820`. |
-| Total de unidades aplicadas tras los pagos | `5232` | `150 + 925 + 500 + 3112 + 100 + 445 = 5232`. |
-| Total de unidades en exceso tras los pagos | `218` | `0 + 75 + 0 + 88 + 0 + 55 = 218`. |
-
-Tabla de pagos de muestra:
-
-| Siniestro | Pago | Franquicia asignada | Reserva asignada | Exceso | Aplicado | Siguiente pagado | Siguiente estado |
-|---|---:|---:|---:|---:|---:|---:|---|
-| `JR-101` | 150 | 100 | 50 | 0 | 150 | 150 | `partial-paid` |
-| `JR-102` | 1000 | 40 | 885 | 75 | 925 | 925 | `settled` |
-| `JR-103` | 500 | 0 | 500 | 0 | 500 | 500 | `partial-paid` |
-| `JR-104` | 3200 | 40 | 3072 | 88 | 3112 | 3112 | `settled` |
-| `JR-105` | 100 | 100 | 0 | 0 | 100 | 100 | `partial-paid` |
-| `JR-106` | 500 | 100 | 345 | 55 | 445 | 445 | `settled` |
-
-El resumen del lote de muestra tiene `claimCount: 6`,
-`bandCounts: { small: 2, medium: 3, large: 1 }`,
-`statusCounts: { intake: 0, review: 0, approved: 0, 'partial-paid': 3, settled: 3, closed: 0, denied: 0 }`,
-`totalReserveUnits: 6672`, `totalPayableUnits: 7052`, `totalPaidUnits: 5232`,
-`remainingReserveUnits: 1820`, `remainingPayableUnits: 1820` y `settledCount: 3`.
+La evaluación pide algunos resultados de los datos de ejemplo. Deriva a mano cada valor con las
+reglas anteriores. Después compáralo con la salida de tu código. Esta guía no muestra los valores.
+Si los dos resultados son distintos, busca la regla que leíste o programaste de otra manera.
 
 ### Verificación y límites honestos
 

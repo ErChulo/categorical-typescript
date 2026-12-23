@@ -36,7 +36,7 @@ course pilot, not a credential.
   `accessible-bilingual-workbench-ui`, `offline-persistence-build-and-verification`), each
   with four five-point rubric criteria and two exact-answer checks (ten answers total, with
   accepted answers in `apps/web/src/content/capstone-assessments.json`; the learner-facing
-  briefs include the derivation table).
+  briefs include the derivation table at that time. It is now in `DERIVATIONS.md`).
 - Reference implementation and tests:
   `packages/course-core/src/capstoneC06Reference.test.ts`. The tests cover the workbench model
   and trusted-row invariants, the sample workspace, every filter and action, selection repair,
@@ -57,7 +57,7 @@ this review:
   brief, including the paired-brief notice, fictional-domain notice and identical code blocks,
   sample, tables and limits.
 - Kept every identifier, sample value, validation order, issue code, API type, table and check
-  answer identical in both languages. C06 explicitly treats trusted C04 valuation rows and
+  answer identical in both languages. C06 explicitly treats trusted C04 weighting rows and
   trusted C05 rule-run results as case rows; it does not recompute valuations or rules, validate
   raw participant records or run rule sets.
 - Guarded every C06 prompt and rubric against exact-answer disclosure, and added C06 to the
@@ -86,8 +86,8 @@ this review:
   - `c06-empty-state-value` is `no-review-matches`: clearing all review rows under the review
     filter leaves no visible case while `filter` stays `'review'`.
   - `c06-total-final-units` is `1120`: `250 + 250 + 120 + 250 + 0 + 250`.
-  - `c06-export-char-count` is `980`: the compact JSON of
-    `serializeWorkspace(SAMPLE_WORKSPACE)` has 980 UTF-16 code units.
+  - `c06-export-char-count` is `956`: the compact JSON of
+    `serializeWorkspace(SAMPLE_WORKSPACE)` has 956 UTF-16 code units.
 - Updated C06 content, the dashboard copy in both languages and the curriculum comments to
   show C01 through C06 as the six reviewed required pilots and leave the six optional domain
   capstones D01–D06 review-pending. The combined smoke test now covers C06 locked until C05,

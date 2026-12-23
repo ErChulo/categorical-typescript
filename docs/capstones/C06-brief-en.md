@@ -1,8 +1,6 @@
 # C06 — Larkspur offline actuarial workbench (fictional)
 
-Status: reviewed pilot brief, 2026-12-18. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`C06-review.md`](C06-review.md). Spanish: [`C06-brief-es.md`](C06-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -11,10 +9,8 @@ reasons, numbers, dates and rules in this brief are synthetic. The data and rule
 **fictional course data for Categorical TypeScript C06**, written on 2026-12-18. They are not
 pension, actuarial, claims, underwriting, billing, tax, legal, accounting or
 plan-administration data or rules. No real plan, policy, table, statute, regulation, employer,
-office or participant record is described or cited. `annualUnits`, `presentValueUnits` and
-`finalUnits` are synthetic course units, not money. This English brief is paired with the
-Spanish brief in [`C06-brief-es.md`](C06-brief-es.md); both are learner-facing and must keep
-equal meaning.
+office or participant record is described or cited. `annualUnits`, `weightedUnits` and
+`finalUnits` are synthetic course units, not money.
 
 ## Project brief
 
@@ -25,7 +21,7 @@ C06 — Larkspur offline actuarial workbench (fictional): complete offline actua
 ### Situation
 
 The fictional Larkspur plan office has separate pure libraries from C01 to C05: eligibility,
-actuarial equivalence, participant reconciliation, defined-benefit valuation and configurable
+actuarial equivalence, participant reconciliation, benefit classification and configurable
 business rules. Reviewers can run each library in isolation, but they cannot review a whole
 portfolio in one browser application without a network connection. They need a local-first
 single-page application that keeps trusted case rows, lets them filter cases and clear or
@@ -40,7 +36,7 @@ IndexedDB and `localStorage` adapters, file import and download, language select
 the offline build. The app workspace in this course keeps your source and notes only; you run
 TypeScript, tests and builds in your own terminal or editor. C05 is the prerequisite capstone:
 C06 treats the validated participant shape and the C04 outcome units and C05 rule-run results
-as trusted case rows. It does not recompute valuation formulas, reconcile raw participant
+as trusted case rows. It does not recompute weighting formulas, reconcile raw participant
 records or run C05 rules again, and it does not validate untrusted participant or rule input.
 
 ### Scope
@@ -59,12 +55,12 @@ In scope:
   and alert regions, focus visibility, text wrapping and mobile layout from 320 px wide.
 - A hosted static build and a single-file offline build that opens from `file:` with all assets
   local and no network requests.
-- Finite sample derivations, a verification table, deterministic unit and browser tests and
+- Your own derivations of the sample results, deterministic unit and browser tests and
   written evidence.
 
 Out of scope:
 
-- Recomputing C03 reconciliation, C04 valuation, C05 rules, C01 eligibility or C02
+- Recomputing C03 reconciliation, C04 weighting, C05 rules, C01 eligibility or C02
   equivalence in C06. The rows are trusted inputs from those capstones or equivalent fixtures.
 - Parsing raw participant records, normalizing identifiers, validating rule sets or merging
   conflicting records.
@@ -77,7 +73,7 @@ Out of scope:
   and can be inspected or edited; C06 rejects malformed input visibly and never claims to stop
   a determined local user.
 - Real regulatory compliance, accessibility certification or Spanish certification. Automated
-  checks and author review are evidence, not certification.
+  checks and agent review are evidence, not certification.
 
 ### Trusted model and sample workspace
 
@@ -95,7 +91,7 @@ export type WorkbenchCase = {
   readonly caseId: string;
   readonly retirementTag: RetirementTag;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
   readonly finalUnits: number;
   readonly reviewReasons: readonly ReviewReason[];
 };
@@ -130,14 +126,14 @@ invariants:
 - `filter` is `'all'`, `'review'` or `'eligible'`.
 - `cases` preserves its stored order. Each `caseId` matches `/^LK-\d{3}$/` and is unique
   inside the workspace. `retirementTag` is one of the four literal tags. `annualUnits`,
-  `presentValueUnits` and `finalUnits` are non-negative integers; the import bounds are 0 to
-  2000 for `annualUnits`, 0 to 20000 for `presentValueUnits` and 0 to 10000 for `finalUnits`.
+  `weightedUnits` and `finalUnits` are non-negative integers; the import bounds are 0 to
+  2000 for `annualUnits`, 0 to 20000 for `weightedUnits` and 0 to 10000 for `finalUnits`.
   `reviewReasons` is an array of zero or more valid `ReviewReason` literals; duplicate reasons
   are allowed and kept in order.
 - `selectedCaseId` is `null` or matches one of the case identifiers.
 - `clearedReviewIds` is an array of unique case identifiers, and each listed case has at least
   one review reason. Order is kept in action order.
-- Case rows are trusted assembled records: `annualUnits` and `presentValueUnits` come from a
+- Case rows are trusted assembled records: `annualUnits` and `weightedUnits` come from a
   C04 outcome (0 for `not-eligible`), while `finalUnits` and `reviewReasons` have the shape of a
   C05 rule-run result. C06 does not derive those values again and never hardcodes sample values
   inside functions.
@@ -157,7 +153,7 @@ export const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-101',
       retirementTag: 'normal',
       annualUnits: 560,
-      presentValueUnits: 5600,
+      weightedUnits: 5600,
       finalUnits: 250,
       reviewReasons: [],
     },
@@ -165,7 +161,7 @@ export const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-102',
       retirementTag: 'early',
       annualUnits: 258,
-      presentValueUnits: 2580,
+      weightedUnits: 2580,
       finalUnits: 250,
       reviewReasons: ['low-service'],
     },
@@ -173,7 +169,7 @@ export const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-103',
       retirementTag: 'deferred',
       annualUnits: 210,
-      presentValueUnits: 2100,
+      weightedUnits: 2100,
       finalUnits: 120,
       reviewReasons: [],
     },
@@ -181,7 +177,7 @@ export const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-104',
       retirementTag: 'early',
       annualUnits: 252,
-      presentValueUnits: 2520,
+      weightedUnits: 2520,
       finalUnits: 250,
       reviewReasons: [],
     },
@@ -189,7 +185,7 @@ export const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-105',
       retirementTag: 'not-eligible',
       annualUnits: 0,
-      presentValueUnits: 0,
+      weightedUnits: 0,
       finalUnits: 0,
       reviewReasons: ['manual-review'],
     },
@@ -197,7 +193,7 @@ export const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-106',
       retirementTag: 'normal',
       annualUnits: 180,
-      presentValueUnits: 1800,
+      weightedUnits: 1800,
       finalUnits: 250,
       reviewReasons: ['manual-review', 'low-service'],
     },
@@ -206,8 +202,8 @@ export const SAMPLE_WORKSPACE: Workspace = {
 };
 ```
 
-The six rows pair the fictional C04 `BASIS_A` outcome units for `LK-101` to `LK-106` with
-C05-shaped review results. `LK-102` matches the C05 `SAMPLE_CASE` annual units, present-value
+The rows pair the fictional C04 `BASIS_A` outcome units for `LK-101` to `LK-106` with
+C05-shaped review results. `LK-102` matches the C05 `SAMPLE_CASE` annual units, weighted
 units and rule run result; the other rows use extra synthetic workbench review results and are
 not produced by running C05 `SAMPLE_RULES`. C06 treats every row as trusted input.
 `clearedReviewIds` starts empty and no filter is cleared or hidden.
@@ -369,10 +365,10 @@ independent issue and no partial workspace, or `ok: true` with the validated wor
      replace the earlier registration.
    - `retirementTag`: `missing-field`; `invalid-type` for a non-string; `invalid-option` for a
      string other than the four tags.
-   - `annualUnits`, `presentValueUnits`, `finalUnits` in this order: `missing-field` when
+   - `annualUnits`, `weightedUnits`, `finalUnits` in this order: `missing-field` when
      absent or `undefined`; `invalid-type` for a non-number or non-finite number;
      `not-integer` for a finite non-integer; `out-of-range` outside 0 to 2000 for
-     `annualUnits`, 0 to 20000 for `presentValueUnits` and 0 to 10000 for `finalUnits`.
+     `annualUnits`, 0 to 20000 for `weightedUnits` and 0 to 10000 for `finalUnits`.
    - `reviewReasons`: absent or `undefined` gives `missing-field`; a non-array gives
      `invalid-type`. For an array, visit elements in index order: a non-string gives
      `invalid-type` at `cases.<index>.reviewReasons.<reasonIndex>`; a string that is not one of
@@ -411,7 +407,7 @@ const RAW_V1_IMPORT = {
       caseId: 'LK-101',
       retirementTag: 'normal',
       annualUnits: 560,
-      presentValueUnits: 5600,
+      weightedUnits: 5600,
       finalUnits: 250,
       reviewReasons: [],
     },
@@ -419,7 +415,7 @@ const RAW_V1_IMPORT = {
       caseId: 'LK-102',
       retirementTag: 'early',
       annualUnits: 258,
-      presentValueUnits: 2580,
+      weightedUnits: 2580,
       finalUnits: 250,
       reviewReasons: ['low-service'],
     },
@@ -427,7 +423,7 @@ const RAW_V1_IMPORT = {
       caseId: 'LK-103',
       retirementTag: 'deferred',
       annualUnits: 210,
-      presentValueUnits: 2100,
+      weightedUnits: 2100,
       finalUnits: 120,
       reviewReasons: [],
     },
@@ -445,7 +441,7 @@ const RAW_INVALID_IMPORT = {
       caseId: 'LK-101',
       retirementTag: 'normal',
       annualUnits: 560,
-      presentValueUnits: 5600,
+      weightedUnits: 5600,
       finalUnits: 250,
       reviewReasons: [],
     },
@@ -453,7 +449,7 @@ const RAW_INVALID_IMPORT = {
       caseId: 'LK-102',
       retirementTag: 'early',
       annualUnits: 258,
-      presentValueUnits: 2580,
+      weightedUnits: 2580,
       finalUnits: 250,
       reviewReasons: ['low-service'],
       extra: true,
@@ -462,7 +458,7 @@ const RAW_INVALID_IMPORT = {
       caseId: 'LK-102',
       retirementTag: 'unknown',
       annualUnits: 258,
-      presentValueUnits: 2580,
+      weightedUnits: 2580,
       finalUnits: 250,
       reviewReasons: [],
     },
@@ -476,7 +472,7 @@ const RAW_INVALID_IMPORT = {
 `serializeWorkspace(state)` returns compact JSON with no whitespace, using this fixed top-level
 key order: `format`, `version`, `workspaceId`, `basisId`, `selectedCaseId`, `filter`, `cases`,
 `clearedReviewIds`. Each case uses the fixed key order `caseId`, `retirementTag`,
-`annualUnits`, `presentValueUnits`, `finalUnits`, `reviewReasons`. Preserve the order of
+`annualUnits`, `weightedUnits`, `finalUnits`, `reviewReasons`. Preserve the order of
 `cases`, `reviewReasons` and `clearedReviewIds`. Write `version: 2` and the format literal.
 Do not add derived fields. Repeated calls return the same string; parsing the serialized
 string with `parseWorkspaceImport` returns `ok: true`, `migratedFrom: null` and a workspace
@@ -502,7 +498,7 @@ The SPA must include these user-visible capabilities in both languages:
   name for each row or button that includes its case identifier and status. Selecting a row
   dispatches `select-case`; the selected row is identifiable by text or an ARIA state, not
   colour alone.
-- A selected-case detail panel showing identifier, retirement tag, annual units, present-value
+- A selected-case detail panel showing identifier, retirement tag, annual units, weighted
   units, final units, review reasons and a text status (`review-open`, `review-cleared` or
   `no-review` translated into both languages). When the selected case has review reasons, show
   a clear-review action or a restore-review action as appropriate. Clearing the selected case
@@ -582,7 +578,7 @@ export type WorkbenchCase = {
   readonly caseId: string;
   readonly retirementTag: RetirementTag;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
   readonly finalUnits: number;
   readonly reviewReasons: readonly ReviewReason[];
 };
@@ -648,21 +644,11 @@ export function parseWorkspaceImport(raw: unknown): ImportResult;
 export function serializeWorkspace(state: Workspace): string;
 ```
 
-### Sample derivations
+### Check your results
 
-| Check | Value | Derivation |
-|---|---|---|
-| Case count | `6` | `SAMPLE_WORKSPACE.cases` has six rows, `LK-101` to `LK-106`. |
-| Review reason entries | `4` | `LK-102` has one, `LK-105` has one and `LK-106` has two; the other rows add zero. |
-| Open review cases | `3` | `LK-102`, `LK-105` and `LK-106` have review reasons and `clearedReviewIds` is empty. |
-| Review filter identifiers | `LK-102,LK-105,LK-106` | The review filter keeps cases with an open review in stored order. |
-| Selection after clearing | `LK-105` | Under the review filter with `LK-102` selected, clearing `LK-102` hides it; `LK-105` is the first remaining visible case. |
-| Review filter visible final units | `500` | `LK-102` (`250`) + `LK-105` (`0`) + `LK-106` (`250`). |
-| Empty state after clearing all reviews | `no-review-matches` | Clearing `LK-102`, `LK-105` and `LK-106` under the review filter leaves no visible case and keeps `filter: 'review'`. |
-| Invalid import issue count | `7` | `workspaceId` (`invalid-id`), `cases.1.extra` (`unknown-key`), `cases.2.caseId` (`duplicate-id`), `cases.2.retirementTag` (`invalid-option`), `clearedReviewIds.1` (`duplicate-id`), `clearedReviewIds.2` (`unknown-case`) and `extra` (`unknown-key`). |
-| Migrated version 1 cases | `3` | `RAW_V1_IMPORT` has valid `LK-101`, `LK-102` and `LK-103` rows; migration adds `filter: 'all'`, `clearedReviewIds: []` and `version: 2`. |
-| Total final units | `1120` | `250 + 250 + 120 + 250 + 0 + 250`. |
-| Canonical export length | `980` | The compact JSON of `serializeWorkspace(SAMPLE_WORKSPACE)` has 980 UTF-16 code units. |
+The assessment asks for some results of the sample data. Derive each value by hand from the
+rules above. Then compare it with the output of your code. This brief does not list the values.
+If the two results differ, find the rule that you read or coded in a different way.
 
 ### Verification and honest limits
 

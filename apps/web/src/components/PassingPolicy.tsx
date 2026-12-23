@@ -39,19 +39,14 @@ export function PassingPolicy({ record }: { record: ProgressRecord }) {
       <p className="muted small">{t('policy.lead')}</p>
 
       <ul className="policy-rules">
-        <li>
-          {t('policy.rule.score', {
-            threshold: policy.threshold,
-            max: policy.maxScore,
-          })}
-        </li>
+        <li>{t('policy.rule.score')}</li>
         <li>
           {t('policy.rule.all', {
             modules: policy.moduleCount,
             capstones: policy.requiredCapstoneCount,
           })}
         </li>
-        <li>{t('policy.rule.critical', { threshold: policy.threshold })}</li>
+        <li>{t('policy.rule.critical')}</li>
         <li>{t('policy.rule.evidence')}</li>
         <li>{t('policy.rule.excel')}</li>
       </ul>

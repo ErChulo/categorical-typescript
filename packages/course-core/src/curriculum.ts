@@ -2,10 +2,10 @@
  * Curriculum graph data. Pure data, no browser imports, no clock reads.
  *
  * Source: docs/CURRICULUM-COVERAGE.md (crosswalk of the 85 baseline modules).
- * Prerequisites are a straight chain, except that M13 starts the reviewed pilot band with no
- * module prerequisite because M01 to M12 have no reviewed assessment. M14 still requires M13.
- * Later content may add cross-links when an exercise needs one, and validateCurriculum rejects
- * a cycle.
+ * Prerequisites are a chain through the written modules. A module with no written lesson is on
+ * the roadmap: nobody can pass it, so it is not a prerequisite (ADR 0027). Prerequisites are
+ * advice for lessons and a gate for module and capstone passes. validateCurriculum rejects a
+ * cycle.
  */
 
 export type PhaseId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
@@ -714,14 +714,13 @@ const moduleSeeds: readonly ModuleSeed[] = [
   },
 ];
 
-/** M13 starts the reviewed pilot; M01 to M12 have no reviewed assessment, so M13 has no gate. */
-export const PILOT_ENTRY_MODULE_ID = 'M13';
+const isWritten = (module: { readonly lessons?: readonly LessonRef[] }): boolean =>
+  (module.lessons ?? []).some((lesson) => lesson.authored);
 
-/** Prerequisites form a chain, restarted at the reviewed pilot entry M13. */
+/** Each module needs the last written module before it. The chain skips the roadmap modules. */
 export const COURSE_MODULES: readonly CourseModule[] = moduleSeeds.map((seed, index) => {
-  const previous = index === 0 ? undefined : moduleSeeds[index - 1];
-  const prerequisites =
-    previous === undefined || seed.id === PILOT_ENTRY_MODULE_ID ? [] : [previous.id];
+  const previous = moduleSeeds.slice(0, index).filter(isWritten).at(-1);
+  const prerequisites = previous === undefined ? [] : [previous.id];
   return {
     id: seed.id,
     phase: seed.phase,
@@ -735,10 +734,8 @@ export const COURSE_MODULES: readonly CourseModule[] = moduleSeeds.map((seed, in
 });
 
 /**
- * C01 is the pilot capstone entry: it opens after the two reviewed pilot modules (M13, M14),
- * because M01 to M12 and M15 to M43 have no reviewed assessments. C02 opens after C01, C03
- * opens after C02, C04 opens after C03, C05 opens after C04 and C06 chains after C05.
- * The optional projects open after the same reviewed pilot modules.
+ * C01 opens after M13 and M14. C02 opens after C01, C03 opens after C02, C04 opens after C03,
+ * C05 opens after C04 and C06 chains after C05. The optional projects open after M13 and M14.
  *
  * C01 through C06 and all optional D01 through D06 have reviewed pilot assessments in
  * `apps/web/src/content/capstone-assessments.json` (ADR 0015 through ADR 0026). Every
@@ -749,7 +746,7 @@ export const CAPSTONES: readonly Capstone[] = [
   { id: 'C01', title: { en: 'Pension eligibility and vesting engine', es: 'Motor de elegibilidad y consolidación de pensión' }, domain: 'pensions', required: true, baseline: ['85'], prerequisites: ['M13', 'M14'] },
   { id: 'C02', title: { en: 'Actuarial equivalence library', es: 'Biblioteca de equivalencia actuarial' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C01'] },
   { id: 'C03', title: { en: 'Participant data validation and reconciliation', es: 'Validación y conciliación de datos de participantes' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C02'] },
-  { id: 'C04', title: { en: 'DB pension valuation engine', es: 'Motor de valoración de pensión de beneficio definido' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C03'] },
+  { id: 'C04', title: { en: 'Benefit classification and weighting exercise', es: 'Ejercicio de clasificación y ponderación de beneficios' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C03'] },
   { id: 'C05', title: { en: 'Configurable business-rule engine', es: 'Motor configurable de reglas de negocio' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C04'] },
   { id: 'C06', title: { en: 'Complete offline actuarial SPA', es: 'Aplicación actuarial sin conexión' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C05'] },
   { id: 'D01', title: { en: 'Claims and reserve pipeline', es: 'Flujo de siniestros y reservas' }, domain: 'insurance', required: false, baseline: [], prerequisites: ['M13', 'M14'] },
@@ -766,6 +763,11 @@ export const CAPSTONE_EVIDENCE_MAX = 2000;
 /** Ids of the lessons in one module that have a written body. */
 export function authoredLessons(module: CourseModule): readonly string[] {
   return module.lessons.filter((lesson) => lesson.authored).map((lesson) => lesson.id);
+}
+
+/** The modules with at least one written lesson. Course completion counts only these modules. */
+export function writtenModules(modules: readonly CourseModule[]): readonly CourseModule[] {
+  return modules.filter(isWritten);
 }
 
 /**
@@ -817,4 +819,14 @@ export function chapterResetScope(
   };
 }
 
-export const COURSE_REVISION = '2026.1';
+export const COURSE_REVISION = '2026.2';
+
+/**
+ * Older course revisions that still load, oldest first. `gated` lists the modules that got a new
+ * prerequisite in the next revision. A learner who already has work in such a module keeps the
+ * old rule for it: the migration adds the module to `waivedPrerequisites`.
+ */
+export const EARLIER_REVISIONS: readonly {
+  readonly revision: string;
+  readonly gated: readonly string[];
+}[] = [{ revision: '2026.1', gated: ['M13'] }];

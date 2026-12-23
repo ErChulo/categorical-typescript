@@ -1,0 +1,115 @@
+import {
+  CAPSTONES,
+  COURSE_MODULES,
+  COURSE_REVISION,
+  addAttempt,
+  addCapstoneAttempt,
+  completionState,
+  createEmptyRecord,
+  gradeAttempt,
+  gradeReviewedAssessment,
+  markCapstonePassed,
+  markLessonComplete,
+  markModulePassed,
+  nextModuleStep,
+  parseProgressText,
+  requiredCapstones,
+  serializeProgress,
+  validateImportedProgress,
+} from '@ct/course-core';
+import { describe, expect, it } from 'vitest';
+import { CAPSTONE_ASSESSMENTS } from './index.ts';
+import { PROGRESS_VALIDATION_CONTEXT } from './progressContext.ts';
+import { moduleAttemptForTest } from './testAttempts.ts';
+
+const START = Date.parse('2026-12-20T08:00:00.000Z');
+
+describe('course completion', () => {
+  it('is reachable from fresh progress with the shipped lessons and assessments', () => {
+    let clock = START;
+    const tick = (): string => new Date((clock += 60_000)).toISOString();
+    let record = createEmptyRecord(COURSE_REVISION, new Date(START).toISOString(), 'en', 'light');
+    const visited: string[] = [];
+
+    // Follow only the step that the dashboard shows.
+    for (let step = nextModuleStep(record, COURSE_MODULES); step !== null; ) {
+      const { module, lessonId } = step;
+      const at = tick();
+      if (lessonId !== null) {
+        const done = markLessonComplete(record, module, lessonId, at, PROGRESS_VALIDATION_CONTEXT);
+        if (!done.ok) throw new Error(done.error);
+        record = done.record;
+      } else {
+        const attempt = moduleAttemptForTest(module.id, at);
+        const added = addAttempt(record, module.id, attempt, at, PROGRESS_VALIDATION_CONTEXT);
+        if (!added.ok) throw new Error(added.error);
+        const passed = markModulePassed(
+          added.record,
+          module,
+          attempt,
+          at,
+          PROGRESS_VALIDATION_CONTEXT,
+        );
+        if (!passed.ok) throw new Error(passed.error);
+        record = passed.record;
+        visited.push(module.id);
+      }
+      step = nextModuleStep(record, COURSE_MODULES);
+    }
+    expect(visited[0]).toBe('M01');
+    expect(completionState(record, COURSE_MODULES)).toMatchObject({
+      complete: false,
+      missingModules: [],
+      missingCapstones: ['C01', 'C02', 'C03', 'C04', 'C05', 'C06'],
+    });
+
+    for (const capstone of requiredCapstones(CAPSTONES)) {
+      const assessment = CAPSTONE_ASSESSMENTS.get(capstone.id);
+      if (assessment === undefined) throw new Error(`missing ${capstone.id} assessment`);
+      const grade = gradeReviewedAssessment(
+        assessment.parts,
+        Object.fromEntries(
+          assessment.parts.flatMap((part) =>
+            part.checks.map((check) => [check.id, check.answers[0] ?? '']),
+          ),
+        ),
+      );
+      const at = tick();
+      const graded = gradeAttempt({
+        assessmentId: capstone.id,
+        at,
+        variant: 1,
+        hintsUsed: 0,
+        scores: assessment.parts.map((part, index) => ({
+          part: part.id,
+          points: grade.scores[index]?.points ?? 0,
+          evidence: 'Work shown.',
+        })),
+        criticalErrors: grade.criticalErrors,
+      });
+      if (!graded.ok) throw new Error(graded.error);
+      const added = addCapstoneAttempt(
+        record,
+        capstone.id,
+        graded.attempt,
+        at,
+        PROGRESS_VALIDATION_CONTEXT,
+      );
+      if (!added.ok) throw new Error(added.error);
+      const passed = markCapstonePassed(
+        added.record,
+        capstone.id,
+        'Work shown.',
+        at,
+        PROGRESS_VALIDATION_CONTEXT,
+      );
+      if (!passed.ok) throw new Error(passed.error);
+      record = passed.record;
+    }
+
+    expect(completionState(record, COURSE_MODULES).complete).toBe(true);
+    const parsed = parseProgressText(serializeProgress(record));
+    if (!parsed.ok) throw new Error(parsed.error);
+    expect(validateImportedProgress(parsed.record, PROGRESS_VALIDATION_CONTEXT).ok).toBe(true);
+  });
+});

@@ -34,8 +34,8 @@ that the project code exists or passes. C04 is a fictional course pilot, not a c
 - Reference implementation and tests:
   `packages/course-core/src/capstoneC04Reference.test.ts`. The tests derive all ten answers,
   exact integer accrual and adjustment floors under both fictional bases, fixed-priority
-  classification, tagged outcomes, exhaustive `matchValuation` handlers, level streams and
-  weighted present values, sorted portfolio order, both-base summaries and frozen-input
+  classification, tagged outcomes, exhaustive `matchBenefit` handlers, level streams and
+  weighted totals, sorted portfolio order, both-base summaries and frozen-input
   determinism.
 - Capstone registration, prerequisite chain (C04 opens after C03), workspace flows and browser
   coverage extended in the existing C01/C02/C03/C04 smoke test.
@@ -65,7 +65,7 @@ Pass after fixes, with no known material defect in the pilot. Fixes made during 
     `earlyMonths = (65 - 58) * 12 = 84` and `reductionPermille = 84 * 5 = 420`.
   - `c04-early-annual-units` is `258`: `LK-102` accrues `floor(720 * 372 * 20 / 12000) =
     floor(446.4) = 446`, then floors `floor(446 * (1000 - 420) / 1000) = floor(258.68) = 258`.
-  - `c04-entry-count` is `6`: `valuePortfolio` returns all six sorted entries `LK-101` to
+  - `c04-entry-count` is `6`: `weighPortfolio` returns all six sorted entries `LK-101` to
     `LK-106`; reversed input gives the same order.
   - `c04-early-present-value` is `2580`: `levelStream(258)` weighted by `[4, 3, 2, 1]` gives
     `258 * 10 = 2580`.
@@ -89,7 +89,7 @@ Pass after fixes, with no known material defect in the pilot. Fixes made during 
   tests are not executed by the app. The checks-only gate does not independently verify that
   the learner's library compiles, passes tests, or stays pure.
 - C04 is fictional: its participant identifiers, bases, accrual and adjustment rules, payment
-  weights and valuation units are synthetic Larkspur course rules, not actuarial, pension,
+  weights and weighted units are synthetic Larkspur course rules, not actuarial, pension,
   mortality, interest, discount, inflation, funding, accounting, legal, tax or
   plan-administration rules, and no real plan, table, statute or rule is cited.
 - At the time of this review C01, C02, C03 and C04 were the only reviewed capstone pilots. C05

@@ -135,6 +135,8 @@ function fullRun(): ProgressRecord {
     chapterCycles,
     runAttempts,
     archived: [],
+    waivedPrerequisites: [],
+    earlierPractice: {},
     capstones: {
       C01: {
         passedAt: NOW,
@@ -209,6 +211,8 @@ function cappedRun(): ProgressRecord {
     chapterCycles,
     runAttempts,
     archived: [],
+    waivedPrerequisites: [],
+    earlierPractice: {},
     capstones: {},
     createdAt: NOW,
     updatedAt: NOW,

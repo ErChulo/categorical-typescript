@@ -111,10 +111,9 @@ and acceptance criteria are in `docs/capstones/`, all twelve five-part assessmen
 `CAPSTONE_ASSESSMENTS`, and the checks-only gate records real attempts and a pass from exact
 answers, part evidence and notes without compiling or running project source.
 
-M13 is the reviewed pilot entry (`PILOT_ENTRY_MODULE_ID`): it has no module prerequisite because
-M01 to M12 have no reviewed assessment, while M14 still requires M13. Its lesson metadata has no
-M12 prerequisite; M13.L1 recalls M12.L2 as background, and the concept registry keeps
-`C-NEVER-UNIT` before `C-EXPONENTIALS` in teaching order.
+Every written lesson is open. Prerequisites gate module and capstone passes, and the gate skips
+modules with no lessons (`writtenModules` in `curriculum.ts`). `modulesFor` applies the prerequisites
+that the migration waived for an earlier learner (ADR 0027).
 
 Each module record also holds the attempt history (schema 2). `/:lang/assessment/:moduleId` grades one
 attempt with the pure rules and appends it; a version 1 record is migrated on load or import.
@@ -152,7 +151,7 @@ current module and capstone progress, closes open chapter cycles with the archiv
 starts the next run with a new seed. The chapter page calls `resetChapterProgress`, which closes
 the open chapter cycle, starts the next, archives and clears the chapter and every transitive
 dependent returned by `chapterResetScope`, and shows a result notice; derived status re-evaluates
-and dependent modules show as locked while their archived attempts and passes stay in the
+and the passes of dependent modules reset while their archived attempts and passes stay in the
 record. Both actions ask for confirmation, show the scope, and move focus to the confirm button;
 Escape or Cancel changes nothing and returns focus to the trigger. A successful chapter reset
 removes the trigger and moves focus to its result notice; a successful restart returns focus to

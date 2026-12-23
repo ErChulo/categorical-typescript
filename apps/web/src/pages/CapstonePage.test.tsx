@@ -24,6 +24,7 @@ import { I18nProvider } from '../i18n/index.tsx';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import { STORAGE_KEY } from '../storage/progressStore.ts';
 import { CodeProvider } from '../state/CodeContext.tsx';
+import { pilotLearner } from '../content/testAttempts.ts';
 import { ProgressProvider, useProgress } from '../state/ProgressContext.tsx';
 import { CapstonePage } from './CapstonePage.tsx';
 
@@ -139,7 +140,7 @@ function passReviewedModule(record: ProgressRecord, moduleId: string, at: string
 }
 
 function pilotRecord(): ProgressRecord {
-  const base = createEmptyRecord(COURSE_REVISION, RECORD_AT, 'en', 'light');
+  const base = pilotLearner(createEmptyRecord(COURSE_REVISION, RECORD_AT, 'en', 'light'));
   return passReviewedModule(passReviewedModule(base, 'M13', M13_AT), 'M14', M14_AT);
 }
 
@@ -644,7 +645,7 @@ describe('capstone attempt screen path', () => {
     expect(stored?.evidence).toBe('Local tests pass; the evidence file is in the notes.');
     expect(stored?.attempts).toHaveLength(1);
     expect(stored?.attempts[0]).toMatchObject({ score: 100, passed: true });
-    expect(container.textContent).toContain('Capstone C01 is passed.');
+    expect(container.textContent).toContain('Capstone C01 is passed: answers checked, code not verified.');
     expect(findButton('Submit capstone attempt')).toBeUndefined();
   });
 
@@ -678,7 +679,7 @@ describe('capstone attempt screen path', () => {
     ]);
     expect(stored?.passedAt).not.toBeNull();
     expect(stored?.evidence).toBe('Second attempt notes with local tests.');
-    expect(container.textContent).toContain('Capstone C01 is passed.');
+    expect(container.textContent).toContain('Capstone C01 is passed: answers checked, code not verified.');
   });
 
   it('stores at most one attempt when submit is clicked twice within one second', async () => {
@@ -703,6 +704,9 @@ describe('capstone attempt screen path', () => {
   it('shows the exhausted state and offers no attempt form after three stored attempts', async () => {
     await renderCapstonePage({ record: exhaustedCapstoneRecord() });
     expect(container.textContent).toContain('No attempts left. The limit is 3.');
+    // A capstone page has no reference answers and no chapter, so the text names the real way out.
+    expect(container.textContent).toContain('reset chapter M13 or M14, or restart the course');
+    expect(container.textContent).not.toContain('Study the reference answers');
     expect(findButton('Submit capstone attempt')).toBeUndefined();
     expect(container.querySelectorAll('.fact-check-input')).toHaveLength(0);
     expect(container.querySelectorAll('.attempt-list li')).toHaveLength(3);
@@ -713,7 +717,7 @@ describe('capstone attempt screen path', () => {
     await renderCapstonePage({ lang: 'es' });
     expect(container.textContent).toContain('Evaluación del proyecto final');
     expect(container.textContent).toContain(
-      'Cada parte necesita una respuesta de evidencia no vacía y las cinco partes necesitan 20 puntos para aprobar.',
+      'Cada parte también necesita evidencia escrita que no esté vacía.',
     );
     expect(container.textContent).toContain(
       'Para aprobar se necesita una respuesta de evidencia no vacía en las cinco partes y notas de evidencia no vacías aquí.',

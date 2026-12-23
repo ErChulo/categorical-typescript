@@ -38,7 +38,7 @@ real random-number standard.
   `linear-regression-fit-and-diagnostics`, `study-summary-and-limits`), each with four
   five-point rubric criteria and two exact-answer checks (ten answers total, with accepted
   answers in `apps/web/src/content/capstone-assessments.json`; the learner-facing briefs include
-  the derivation table).
+  the derivation table at that time. It is now in `DERIVATIONS.md`).
 - Reference implementation and tests: `packages/course-core/src/capstoneD04Reference.test.ts`.
   The tests cover the fictional Fernhill model, `runId` normalization, plain-object rejection,
   every parse code and validation-order edge, explicit `undefined`, weight holes and extra-key

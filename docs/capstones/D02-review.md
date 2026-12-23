@@ -35,12 +35,12 @@ fictional course pilot, not a credential or financial advice.
   `verification-purity-and-limits`), each with four five-point rubric criteria and two
   exact-answer checks (ten answers total, with accepted answers in
   `apps/web/src/content/capstone-assessments.json`; the learner-facing briefs include the
-  derivation table).
+  derivation table at that time. It is now in `DERIVATIONS.md`).
 - Reference implementation and tests: `packages/course-core/src/capstoneD02Reference.test.ts`.
   The tests cover the fictional Alder Basin bond terms, normalization, every parse code and
   validation-order edge, plain-object rejection, extra-key sorting, boundary values, exhaustive
   frequency and credit-tier helpers, coupon and period-yield floors, discount factor floor,
-  cash-flow schedules, per-flow present-value floors, Macaulay-style and modified durations,
+  cash-flow schedules, per-flow present-value floors, the duration in years of the linear factor and its floor,
   the zero present-value guard, premium/par/discount classes, portfolio counts and totals,
   present-value weighted durations, explicit empty inputs, frozen-input purity, the +100
   basis-point scenario and all ten sample derivations. The content test separately validates the
@@ -82,10 +82,14 @@ review:
   - `d02-price-class-sequence` is `discount,premium,premium,discount,discount,premium`: base
     present values `950,1004,2050,447,1496,810` compared with faces
     `1000,1000,2000,500,1500,800`.
-  - `d02-weighted-modified-duration` is `4972`: modified durations
-    `3597,5442,7372,1900,3768,3852` milli-periods weighted by present values
-    `950,1004,2050,447,1496,810`; weighted sum `33599866`, total present value `6757`,
-    `floor(33599866/6757)=4972`.
+  - `d02-weighted-modified-duration` is `2529` (the check id is historical; the value is
+    `weightedDurationMilliYears`). Year-weighted flows `4400,3315,4360,1000,3185,835` divided by
+    present values `950,1004,2050,447,1496,810` give row durations
+    `4631,3301,2126,2237,2129,1030` milli-years; weighted sum `17091177`, total present value
+    `6757`, `floor(17091177/6757)=2529`. Check before floors: the year-weighted sum is `17095`,
+    `17095/6757 = 2.530`, so +100 basis points removes `170.95`; the engine loses `171`.
+    The earlier answer `4972` mixed periods of different lengths and divided by `1 + y`, which
+    does not match a linear factor (owner decision, ADR 0027).
   - `d02-total-undiscounted-units` is `7664`: face total `6800` plus coupon total `864`, or row
     totals `1160+1180+2320+500+1648+856`.
   - `d02-total-value-drop-up100` is `171`: base total present value

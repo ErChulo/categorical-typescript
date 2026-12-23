@@ -36,7 +36,7 @@ fictional course pilot, not a credential, accounting advice or an accounting sta
   `ledger-summary-and-limits`), each with four five-point rubric criteria and two exact-answer
   checks (ten answers total, with accepted answers in
   `apps/web/src/content/capstone-assessments.json`; the learner-facing briefs include the
-  derivation table).
+  derivation table at that time. It is now in `DERIVATIONS.md`).
 - Reference implementation and tests: `packages/course-core/src/capstoneD03Reference.test.ts`.
   The tests cover the fictional Briar Cove ledger model, normalization, every parse code and
   validation-order edge, plain-object rejection, extra-key sorting for lines and top-level

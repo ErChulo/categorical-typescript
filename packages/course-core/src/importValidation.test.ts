@@ -366,15 +366,20 @@ describe('progress import validation', () => {
     ).toContain('lists lesson M01.L1 twice');
   });
 
-  it('rejects completed lessons while a prerequisite is not passed', () => {
+  it('accepts completed lessons before the prerequisite passes, because it is advice', () => {
     expect(
       problems({
         ...empty(),
         modules: {
           M02: { lessonsCompleted: ['M02.L1'], passedAt: null, attempts: [] },
         },
-      }).join(' '),
-    ).toContain('M02 lists completed lessons while a prerequisite is not passed');
+      }),
+    ).toEqual([]);
+  });
+
+  it('rejects a waiver or earlier practice for an unknown module', () => {
+    expect(problems({ ...empty(), waivedPrerequisites: ['M99'] })).toEqual(['Unknown module M99.']);
+    expect(problems({ ...empty(), earlierPractice: { M98: [] } })).toEqual(['Unknown module M98.']);
   });
 
   it('rejects a pass when its assessment is draft or blocked', () => {

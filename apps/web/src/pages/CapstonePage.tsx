@@ -20,6 +20,7 @@ import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { useCode } from '../state/CodeContext.tsx';
 import { codeHighlight } from '../highlight/theme.ts';
+import { Brief } from '../components/Brief.tsx';
 import {
   AttemptHistory,
   AttemptResultCard,
@@ -83,6 +84,8 @@ export function CapstonePage() {
           </span>
         </div>
       </header>
+
+      <Brief capstoneId={capstone.id} />
 
       {locked ? (
         <p className="banner banner-warn" role="status">
@@ -309,7 +312,7 @@ function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
 
           {variant === null ? (
             <p className="banner banner-warn" role="status">
-              {t('assessment.noAttempts', { max: MAX_ATTEMPTS })}
+              {t('capstone.noAttempts', { max: MAX_ATTEMPTS })}
             </p>
           ) : (
             <ReviewedAttemptForm

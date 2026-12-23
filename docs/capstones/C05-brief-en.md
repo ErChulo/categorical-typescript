@@ -1,8 +1,6 @@
 # C05 — Larkspur configurable business-rule engine (fictional)
 
-Status: reviewed pilot brief, 2026-12-18. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`C05-review.md`](C05-review.md). Spanish: [`C05-brief-es.md`](C05-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -10,11 +8,9 @@ All case records, rule identifiers, priorities, thresholds, effects, values, num
 and rules in this brief are synthetic. The rules are **fictional course rules for Categorical
 TypeScript C05**, written on 2026-12-18. They are not pension, claims, underwriting, billing,
 tax, legal, accounting or plan-administration rules. No real plan, policy, table, statute,
-regulation, employer or case record is described or cited. The annual units and present-value
+regulation, employer or case record is described or cited. The annual units and weighted
 units are synthetic course units, not money. The rule identifiers and rule set are synthetic
-examples, not a real rule language or vendor product. This English brief is paired with the
-Spanish brief in [`C05-brief-es.md`](C05-brief-es.md); both are learner-facing and must keep
-equal meaning.
+examples, not a real rule language or vendor product.
 
 ## Project brief
 
@@ -35,20 +31,20 @@ You build a pure library that takes a trusted rule set and trusted case facts, e
 conditions, selects enabled matching rules in priority order, applies exact integer effects
 with stated floors and returns a trace of every decision. The app workspace keeps your source
 and notes only; you run TypeScript in your own terminal or editor. C04 is the prerequisite
-capstone: C05 takes trusted case facts mapped from a C04 valuation outcome and its participant
+capstone: C05 takes trusted case facts mapped from a C04 benefit outcome and its participant
 record, plus a trusted rule set. The mapping reads `participantId` as `caseId`, the outcome
 `tag` as `retirementTag`, the participant `serviceMonths` as `serviceMonths`, and the outcome
-`annualUnits` and `presentValueUnits` as the same fields (use 0 for `not-eligible`, whose
+`annualUnits` and `weightedUnits` as the same fields (use 0 for `not-eligible`, whose
 outcome has neither field). `dependentCount` is an additional trusted synthetic input from the
-case fixture, not a C04 valuation field. C05 defines no C04 converter and does not validate
-untrusted input, classify retirement, compute accrued units, or calculate present values.
+case fixture, not a C04 field. C05 defines no C04 converter and does not validate
+untrusted input, classify retirement, compute accrued units, or calculate weighted totals.
 
 ### Scope
 
 In scope:
 
 - Trusted readonly case facts with a `RetirementTag` from C04, a canonical case identifier,
-  integer service months, annual units, present-value units and dependent count.
+  integer service months, annual units, weighted units and dependent count.
 - A trusted rule-set configuration: readonly rules with a unique identifier, non-negative
   integer priority, enabled flag, tagged condition and tagged effect.
 - Tagged conditions with exact tags, inclusive numeric comparisons, `all`, `any` and `not`
@@ -57,7 +53,7 @@ In scope:
   identifier in default JavaScript string order.
 - Exact integer effects with one stated floor step for scaling, a full decision trace and
   ordered review reasons.
-- Finite sample derivations, a verification table, deterministic tests and written evidence.
+- Your own derivations of the sample results, deterministic tests and written evidence.
 
 Out of scope:
 
@@ -68,7 +64,7 @@ Out of scope:
 - Real pension, claims, underwriting, billing, tax, legal, accounting or plan-administration
   rules, rates, limits or decisions.
 - Money, currency, fractional units or rounding beyond the one stated integer floor.
-- C04 valuation formulas (C04), a complete offline actuarial SPA (C06), persistence, React,
+- C04 weighting formulas (C04), a complete offline actuarial SPA (C06), persistence, React,
   browser APIs, dates, clocks, network or randomness.
 - Compiling or running learner code in the browser (ADR 0014).
 
@@ -82,7 +78,7 @@ export type RetirementTag = 'normal' | 'early' | 'deferred' | 'not-eligible';
 export type NumericField =
   | 'serviceMonths'
   | 'annualUnits'
-  | 'presentValueUnits'
+  | 'weightedUnits'
   | 'dependentCount';
 
 export type CaseFacts = {
@@ -90,7 +86,7 @@ export type CaseFacts = {
   readonly retirementTag: RetirementTag;
   readonly serviceMonths: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
   readonly dependentCount: number;
 };
 
@@ -129,15 +125,15 @@ export type RuleSet = {
 };
 ```
 
-Case facts are trusted validated values mapped from a C04 valuation outcome and participant
+Case facts are trusted validated values mapped from a C04 benefit outcome and participant
 record, or equivalent test fixtures. `caseId` is the C04 `participantId`, a canonical
 non-empty identifier such as `LK-102`; `retirementTag` is one of the four C04 outcome tags;
 `serviceMonths` comes from the trusted participant record and is an integer from 0 to 720;
-`annualUnits` and `presentValueUnits` come from the C04 outcome (use 0 for `not-eligible`) and
+`annualUnits` and `weightedUnits` come from the C04 outcome (use 0 for `not-eligible`) and
 are integers from 0 to 2000 and 0 to 20000; and `dependentCount` is an additional trusted
-synthetic fixture input that C04 does not produce, an integer from 0 to 10. A `not-eligible` case is allowed and normally has zero annual and present-value units. C05
+synthetic fixture input that C04 does not produce, an integer from 0 to 10. A `not-eligible` case is allowed and normally has zero annual and weighted units. C05
 does not parse unknown values, emit validation issues or guess missing values. `annualUnits`
-and `presentValueUnits` are synthetic course units, not money.
+and `weightedUnits` are synthetic course units, not money.
 
 A rule set is trusted configuration. Its fields obey these invariants:
 
@@ -161,7 +157,7 @@ export const SAMPLE_CASE: CaseFacts = {
   retirementTag: 'early',
   serviceMonths: 372,
   annualUnits: 258,
-  presentValueUnits: 2580,
+  weightedUnits: 2580,
   dependentCount: 2,
 };
 
@@ -212,7 +208,7 @@ export const SAMPLE_RULES: RuleSet = {
       id: 'R05',
       priority: 40,
       enabled: true,
-      when: { kind: 'at-most', field: 'presentValueUnits', value: 3000 },
+      when: { kind: 'at-most', field: 'weightedUnits', value: 3000 },
       then: { kind: 'cap-units', maximum: 280 },
     },
     {
@@ -318,8 +314,8 @@ non-negative integer:
   floor is the only rounding step.
 - `flag-review`: returns `units` unchanged.
 
-The function does not mutate its arguments. For example, scaling 258 by 900 permille gives
-`Math.floor(232.2) = 232`, and scaling 5 by 333 permille gives `Math.floor(1.665) = 1`.
+The function does not mutate its arguments. For example, scaling 100 by 125 permille gives
+`Math.floor(12.5) = 12`, and scaling 5 by 333 permille gives `Math.floor(1.665) = 1`.
 
 ### Run trace and deterministic execution
 
@@ -357,27 +353,14 @@ is the last `unitsAfter`, or `initialUnits` when there are no decisions. With no
 mutate `ruleSet` or `facts`; repeated calls with equal or frozen inputs return equal results,
 and reversing `ruleSet.rules` returns the same run.
 
-For `SAMPLE_CASE`, only `R02`, `R04`, `R05`, `R06`, `R07` and `R08` have matching conditions.
-`R08` is disabled, so five rules run in this order: `R02` (priority 20), `R04` (30), `R05`
-(40), `R06` (40) and `R07` (50). `R05` runs before `R06` because `R05` is lexicographically
-smaller. The units trace is 258 → 232 (scale by 900 permille) → 262 (add 30) → 262 (cap at 280)
-→ 262 (flag `low-service`) → 250 (cap at 250).
+For `SAMPLE_CASE`, derive the selected rules, their order and the units before and after each
+rule from the rules above.
 
-### Sample derivations
+### Check your results
 
-| Check | Value | Derivation |
-|---|---|---|
-| Rule count | `9` | `SAMPLE_RULES.rules` has nine entries (`R01` to `R09`). |
-| Enabled rule count | `8` | Only `R08` has `enabled: false`. |
-| Condition match count | `6` | `R02`, `R04`, `R05`, `R06`, `R07` and `R08` match `SAMPLE_CASE`, including disabled `R08`. |
-| Smallest matching priority | `5` | Disabled `R08` has priority `5`; it still counts because its condition matches. |
-| Selected rule identifiers | `R02,R04,R05,R06,R07` | Enabled matches sorted by priority then identifier. |
-| Equal-priority order | `R05,R06` | Both have priority `40`; `R05` is before `R06`. |
-| Units after scaling | `232` | `Math.floor((258 * 900) / 1000) = Math.floor(232.2)`. |
-| Units after adding | `262` | `232 + 30`. |
-| Decision count | `5` | The five selected rules each add one decision. |
-| Final units | `250` | `262` stays `262` at cap `280`, flag-review changes no units, then cap `250` returns `250`. |
-| Review reasons | `low-service` | Only `R06` flags a review (`R03` does not match). |
+The assessment asks for some results of the sample data. Derive each value by hand from the
+rules above. Then compare it with the output of your code. This brief does not list the values.
+If the two results differ, find the rule that you read or coded in a different way.
 
 ### Required API and file layout
 
@@ -389,14 +372,14 @@ export type RetirementTag = 'normal' | 'early' | 'deferred' | 'not-eligible';
 export type NumericField =
   | 'serviceMonths'
   | 'annualUnits'
-  | 'presentValueUnits'
+  | 'weightedUnits'
   | 'dependentCount';
 export type CaseFacts = {
   readonly caseId: string;
   readonly retirementTag: RetirementTag;
   readonly serviceMonths: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
   readonly dependentCount: number;
 };
 export type Condition =
@@ -504,7 +487,7 @@ all execution evidence comes from your terminal or editor.
 | AC-08 | `runRules` selects rules with `selectRules`, starts at `facts.annualUnits`, applies effects in order, records `ruleId`, `priority`, effect, `unitsBefore` and `unitsAfter`, and computes `finalUnits`. |
 | AC-09 | `RuleDecision` and `RuleRun` match the brief; `reviewReasons` lists one reason per flag-review decision in order, duplicates are kept, and no-match runs have empty decisions and reasons with unchanged units. |
 | AC-10 | The engine is deterministic and pure: no mutation of rules or facts, no `eval`, `new Function`, generated code, I/O, network, React, browser, storage, clock or random API; frozen inputs return equal results. |
-| AC-11 | The evidence derives all sample values in the verification table, including condition match count, minimum matching priority, selected order, identifier tie order, both scale and add units, decision count and final units, and agrees with the assessment checks. |
+| AC-11 | The evidence derives all sample values of your project, including condition match count, minimum matching priority, selected order, identifier tie order, both scale and add units, decision count and final units, and agrees with the assessment checks. |
 | AC-12 | The project passes `npx tsc --noEmit` under TypeScript 7.0.2 with `strict`; no error is suppressed without an explicit, active negative-test directive and a comment. |
 | AC-13 | Deterministic tests cover AC-03 to AC-11, including every condition and effect variant, boundaries, empty combinators, tie-breaks, reversed input, no matches, all sample derivations and the negative compile check; the evidence records the actual test command and result. |
 | AC-14 | The required API exports compile with the declared signatures and helper files stay inside the pure library scope. The evidence notes fit within the 2,000-character capstone limit and the five part evidence fields are non-blank. They list files, actual commands, observed results, design decisions, all derivations and limits, do not claim results that did not occur, label all data and rules fictional with the source and date above, and stay inside C05 scope. |

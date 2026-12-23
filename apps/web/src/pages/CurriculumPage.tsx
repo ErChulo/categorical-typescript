@@ -4,6 +4,7 @@ import {
   PHASE_TITLES,
   deriveModuleStatus,
   lessonProgress,
+  missingPrerequisites,
   type PhaseId,
   type ProgressState,
 } from '@ct/course-core';
@@ -35,10 +36,10 @@ export function CurriculumPage() {
               {modules.map((module) => {
                 const state: ProgressState = deriveModuleStatus(record, module, COURSE_MODULES);
                 const lessons = lessonProgress(record, module);
-                const locked = state === 'LOCKED';
-                const prerequisite = module.prerequisites[0];
+                const planned = state === 'ROADMAP';
+                const needed = missingPrerequisites(record, module);
                 return (
-                  <li key={module.id} className={locked ? 'module-card-locked' : undefined}>
+                  <li key={module.id} className={planned ? 'module-card-locked' : undefined}>
                     <div className="module-row">
                       <div>
                         <h3 className="module-title">
@@ -59,17 +60,16 @@ export function CurriculumPage() {
                               }`
                             : t('curriculum.emptyLessons')}
                         </p>
+                        {!planned && needed.length > 0 && (
+                          <p className="meta">{t('curriculum.advice', { module: needed.join(', ') })}</p>
+                        )}
                         <p className="meta">
                           {t('curriculum.baseline')}: {module.baseline.join(', ')}
                         </p>
                       </div>
                       <div className="module-actions">
                         <StatusBadge state={state} />
-                        {locked ? (
-                          <span className="small muted">
-                            {t('curriculum.lockedHint', { module: prerequisite ?? '?' })}
-                          </span>
-                        ) : (
+                        {planned ? null : (
                           <Link className="button button-small" to={`/${lang}/chapter/${module.id}`}>
                             {lang === 'es' ? 'Abrir' : 'Open'}
                           </Link>

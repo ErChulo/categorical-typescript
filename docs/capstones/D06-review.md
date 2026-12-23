@@ -39,7 +39,7 @@ mechanics, safety, environmental, industrial, metrology, legal or regulatory too
   `mechanical-energy-and-state-checks`, `registry-audit-evidence-and-limits`), each with four
   five-point rubric criteria and two exact-answer checks (ten answers total, with accepted
   answers in `apps/web/src/content/capstone-assessments.json`; the learner-facing briefs include
-  the derivation table).
+  the derivation table at that time. It is now in `DERIVATIONS.md`).
 - Reference implementation and tests: `packages/course-core/src/capstoneD06Reference.test.ts`.
   The tests cover the fictional Brindlemoor model, readonly types and API, plain-object
   rejection, quantity row validation order, identifier normalization, exact option matching,

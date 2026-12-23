@@ -18,12 +18,12 @@ import {
   capstoneAttemptsFor,
   closeRunAttempt,
   createEmptyRecord,
-  deriveModuleStatus,
   ensureCourseRun,
   markCapstonePassed,
   markLessonComplete,
   markModulePassed,
   openRunAttempt,
+  missingPrerequisites,
   recordAttempt,
   resetChapterProgress,
   restartCourseRun,
@@ -121,14 +121,12 @@ function freshRecord(language: Language, theme: Theme): ProgressRecord {
 }
 
 /**
- * Concept ids the learner can currently meet: concepts from the authored lessons of every
- * unlocked module. The reviewed pilot has no prerequisite, so its lesson concepts are eligible
- * when the fresh assessment opens before the lessons are marked complete.
+ * Concept ids the learner can meet: the concepts of every written lesson, because every written
+ * lesson is open.
  */
-function masterySnapshot(record: ProgressRecord): string[] {
+function masterySnapshot(): string[] {
   const concepts = new Set<string>();
   for (const module of COURSE_MODULES) {
-    if (deriveModuleStatus(record, module, COURSE_MODULES) === 'LOCKED') continue;
     for (const lesson of module.lessons) {
       if (!lesson.authored) continue;
       const content = getLesson(lesson.id);
@@ -309,22 +307,23 @@ export function ProgressProvider({
       const current = recordRef.current;
       const module = COURSE_MODULES.find((item) => item.id === moduleId);
       if (module === undefined) return { ok: false, error: `Unknown module ${moduleId}.` };
-      if (deriveModuleStatus(current, module, COURSE_MODULES) === 'LOCKED') {
-        return { ok: false, error: `Module ${moduleId} is locked.` };
+      const needed = missingPrerequisites(current, module);
+      if (needed.length > 0) {
+        return { ok: false, error: `Pass ${needed.join(', ')} before the ${moduleId} assessment.` };
       }
       const assessment = getAssessment(moduleId);
-      let gradedInput = input;
-      if (assessment?.status === 'reviewed') {
-        if (responses === undefined) {
-          return {
-            ok: false,
-            error: `The reviewed ${moduleId} assessment needs its exact answers.`,
-          };
-        }
-        // Recompute the reviewed score and critical errors here, so a caller cannot send
-        // self-awarded part scores that bypass the exact-answer checks.
-        gradedInput = reviewedAttemptInput(assessment, input, responses);
+      if (assessment?.status !== 'reviewed') {
+        return { ok: false, error: `Module ${moduleId} has no assessment.` };
       }
+      if (responses === undefined) {
+        return {
+          ok: false,
+          error: `The reviewed ${moduleId} assessment needs its exact answers.`,
+        };
+      }
+      // Recompute the reviewed score and critical errors here, so a caller cannot send
+      // self-awarded part scores that bypass the exact-answer checks.
+      const gradedInput = reviewedAttemptInput(assessment, input, responses);
       const outcome = recordAttempt(gradedInput, attemptsFor(current, moduleId));
       if (!outcome.ok) return outcome;
       const at = now();
@@ -340,7 +339,7 @@ export function ProgressProvider({
       // Record the module pass first: a passing attempt with complete lessons needs its pass
       // record before strict validation accepts the closed run attempt. If lessons or
       // prerequisites are incomplete, the passing attempt stays pending and closes as such.
-      if (outcome.attempt.passed && assessment?.status === 'reviewed') {
+      if (outcome.attempt.passed) {
         const passed = markModulePassed(
           next,
           module,
@@ -544,7 +543,7 @@ export function ProgressProvider({
           blueprint,
           items,
           bankVersion: EXERCISE_BANK_VERSION,
-          mastery: masterySnapshot(current),
+          mastery: masterySnapshot(),
           at: now(),
           ...(options.fresh === true ? { fresh: true } : {}),
         },

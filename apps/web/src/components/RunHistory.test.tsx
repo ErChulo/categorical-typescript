@@ -21,6 +21,7 @@ import {
   formatLocalDateTime,
   formatLocalTimeZone,
 } from '../format/date.ts';
+import { pilotLearner } from '../content/testAttempts.ts';
 import { RunHistory } from './RunHistory.tsx';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -68,7 +69,7 @@ function completedLesson(record: ProgressRecord, moduleId: string, lessonId: str
 }
 
 function resetAndRestartRecord(): ProgressRecord {
-  const empty = createEmptyRecord(COURSE_REVISION, T0, 'en', 'light');
+  const empty = pilotLearner(createEmptyRecord(COURSE_REVISION, T0, 'en', 'light'));
   const started = ensureCourseRun(empty, { seed: SEED_A, at: T1 }, PROGRESS_VALIDATION_CONTEXT);
   if (!started.ok) throw new Error(started.error);
   const m01Done = completedLesson(started.record, 'M01', 'M01.L1', T2);
@@ -131,7 +132,7 @@ describe('run history archived progress', () => {
   });
 
   it('links archived entries by their explicit chapter and run ids, not timestamps', () => {
-    const base = createEmptyRecord(COURSE_REVISION, T0, 'en', 'light');
+    const base = pilotLearner(createEmptyRecord(COURSE_REVISION, T0, 'en', 'light'));
     const record: ProgressRecord = {
       ...base,
       activeRunId: 'RUN-0003',
@@ -219,7 +220,7 @@ describe('run history archived progress', () => {
   });
 
   it('explains an earlier restart that had no module or capstone progress to archive', () => {
-    const empty = createEmptyRecord(COURSE_REVISION, T0, 'en', 'light');
+    const empty = pilotLearner(createEmptyRecord(COURSE_REVISION, T0, 'en', 'light'));
     const started = ensureCourseRun(empty, { seed: SEED_A, at: T1 }, PROGRESS_VALIDATION_CONTEXT);
     if (!started.ok) throw new Error(started.error);
     const restarted = restartCourseRun(
@@ -257,7 +258,7 @@ describe('run history archived progress', () => {
       criticalErrors: [],
     });
     if (!graded.ok) throw new Error(graded.error);
-    const base = createEmptyRecord(COURSE_REVISION, T0, 'es', 'light');
+    const base = pilotLearner(createEmptyRecord(COURSE_REVISION, T0, 'es', 'light'));
     const record: ProgressRecord = {
       ...base,
       archived: [

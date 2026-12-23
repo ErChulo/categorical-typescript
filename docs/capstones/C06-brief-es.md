@@ -1,9 +1,6 @@
 # C06 — Mesa de trabajo actuarial sin conexión Larkspur (ficticia)
 
-Estado: brief piloto revisado, 2026-12-18. La evaluación de cinco partes está registrada
-como `reviewed` en `apps/web/src/content/capstone-assessments.json`. El registro de revisión
-y sus límites están en [`C06-review.md`](C06-review.md). Inglés:
-[`C06-brief-en.md`](C06-brief-en.md).
+Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó.
 
 ## Aviso de dominio ficticio
 
@@ -13,10 +10,8 @@ este brief son sintéticos. Los datos y las reglas son **datos ficticios del cur
 TypeScript C06**, escritos el 2026-12-18. No son datos ni reglas de pensiones, actuariales,
 reclamaciones, suscripción, facturación, impuestos, legales, contables ni de administración de
 planes. No se describe ni se cita ningún plan, póliza, tabla, estatuto, regulación, empleador,
-oficina ni registro real de participantes. `annualUnits`, `presentValueUnits` y `finalUnits`
-son unidades sintéticas del curso, no dinero. Este brief en español está emparejado con el
-brief en inglés [`C06-brief-en.md`](C06-brief-en.md); ambos son para el estudiante y deben
-mantener el mismo significado.
+oficina ni registro real de participantes. `annualUnits`, `weightedUnits` y `finalUnits`
+son unidades sintéticas del curso, no dinero.
 
 ## Brief del proyecto
 
@@ -28,8 +23,8 @@ conexión
 ### Situación
 
 La oficina ficticia del plan Larkspur tiene bibliotecas puras separadas de C01 a C05:
-elegibilidad, equivalencia actuarial, conciliación de participantes, valoración de beneficios
-definidos y reglas de negocio configurables. Los revisores pueden ejecutar cada biblioteca de
+elegibilidad, equivalencia actuarial, conciliación de participantes, clasificación de beneficios
+y reglas de negocio configurables. Los revisores pueden ejecutar cada biblioteca de
 forma aislada, pero no pueden revisar una cartera completa en una sola aplicación de navegador
 sin conexión de red. Necesitan una aplicación de página única local-first que conserve filas
 de casos confiables, permita filtrar casos y limpiar o restaurar marcas de revisión, registre
@@ -46,7 +41,7 @@ idioma, el foco y la compilación sin conexión. El espacio de trabajo de la app
 guarda solo tu código fuente y tus notas; ejecutas TypeScript, las pruebas y las compilaciones
 en tu propia terminal o editor. C05 es el capstone prerrequisito: C06 trata la forma de
 participante validada y las unidades de resultado de C04 y los resultados de ejecución de
-reglas de C05 como filas de casos confiables. No recalcula fórmulas de valoración, no concilia
+reglas de C05 como filas de casos confiables. No recalcula fórmulas de ponderación, no concilia
 registros crudos de participantes ni vuelve a ejecutar reglas de C05, y no valida entradas no
 confiables de participantes o reglas.
 
@@ -70,12 +65,12 @@ Dentro del alcance:
   de ancho.
 - Una compilación estática alojada y una compilación sin conexión de un solo archivo que se
   abre desde `file:` con todos los recursos locales y sin peticiones de red.
-- Derivaciones de muestra finitas, una tabla de verificación, pruebas unitarias y de navegador
+- Tus propias derivaciones de los resultados de ejemplo, pruebas unitarias y de navegador
   deterministas y evidencia escrita.
 
 Fuera del alcance:
 
-- Recalcular la conciliación de C03, la valoración de C04, las reglas de C05, la elegibilidad
+- Recalcular la conciliación de C03, la ponderación de C04, las reglas de C05, la elegibilidad
   de C01 o la equivalencia de C02 en C06. Las filas son entradas confiables de esos capstones
   o fixtures equivalentes.
 - Analizar registros crudos de participantes, normalizar identificadores, validar conjuntos de
@@ -92,7 +87,7 @@ Fuera del alcance:
   rechaza visiblemente una entrada malformada y nunca afirma impedir que un usuario local
   decidido la modifique.
 - Cumplimiento regulatorio real, certificación de accesibilidad o certificación de español.
-  Las comprobaciones automatizadas y la revisión del autor son evidencia, no certificación.
+  Las comprobaciones automatizadas y la revisión por agentes son evidencia, no certificación.
 
 ### Modelo confiable y espacio de trabajo de muestra
 
@@ -110,7 +105,7 @@ export type WorkbenchCase = {
   readonly caseId: string;
   readonly retirementTag: RetirementTag;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
   readonly finalUnits: number;
   readonly reviewReasons: readonly ReviewReason[];
 };
@@ -146,15 +141,15 @@ valores válidos cumplen estas invariantes:
 - `filter` es `'all'`, `'review'` o `'eligible'`.
 - `cases` conserva su orden guardado. Cada `caseId` coincide con `/^LK-\d{3}$/` y es único
   dentro del espacio de trabajo. `retirementTag` es una de las cuatro etiquetas literales.
-  `annualUnits`, `presentValueUnits` y `finalUnits` son enteros no negativos; los límites de
-  importación son 0 a 2000 para `annualUnits`, 0 a 20000 para `presentValueUnits` y 0 a 10000
+  `annualUnits`, `weightedUnits` y `finalUnits` son enteros no negativos; los límites de
+  importación son 0 a 2000 para `annualUnits`, 0 a 20000 para `weightedUnits` y 0 a 10000
   para `finalUnits`. `reviewReasons` es un arreglo de cero o más literales `ReviewReason`
   válidos; se permiten motivos duplicados y se conservan en orden.
 - `selectedCaseId` es `null` o coincide con uno de los identificadores de caso.
 - `clearedReviewIds` es un arreglo de identificadores de caso únicos, y cada caso listado
   tiene al menos un motivo de revisión. El orden se conserva en el orden de las acciones.
 - Las filas de casos son registros ensamblados confiables: `annualUnits` y
-  `presentValueUnits` provienen de un resultado de C04 (0 para `not-eligible`), mientras que
+  `weightedUnits` provienen de un resultado de C04 (0 para `not-eligible`), mientras que
   `finalUnits` y `reviewReasons` tienen la forma de un resultado de ejecución de reglas de C05.
   C06 no vuelve a derivar esos valores y nunca codifica valores de muestra dentro de las
   funciones.
@@ -174,7 +169,7 @@ export const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-101',
       retirementTag: 'normal',
       annualUnits: 560,
-      presentValueUnits: 5600,
+      weightedUnits: 5600,
       finalUnits: 250,
       reviewReasons: [],
     },
@@ -182,7 +177,7 @@ export const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-102',
       retirementTag: 'early',
       annualUnits: 258,
-      presentValueUnits: 2580,
+      weightedUnits: 2580,
       finalUnits: 250,
       reviewReasons: ['low-service'],
     },
@@ -190,7 +185,7 @@ export const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-103',
       retirementTag: 'deferred',
       annualUnits: 210,
-      presentValueUnits: 2100,
+      weightedUnits: 2100,
       finalUnits: 120,
       reviewReasons: [],
     },
@@ -198,7 +193,7 @@ export const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-104',
       retirementTag: 'early',
       annualUnits: 252,
-      presentValueUnits: 2520,
+      weightedUnits: 2520,
       finalUnits: 250,
       reviewReasons: [],
     },
@@ -206,7 +201,7 @@ export const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-105',
       retirementTag: 'not-eligible',
       annualUnits: 0,
-      presentValueUnits: 0,
+      weightedUnits: 0,
       finalUnits: 0,
       reviewReasons: ['manual-review'],
     },
@@ -214,7 +209,7 @@ export const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-106',
       retirementTag: 'normal',
       annualUnits: 180,
-      presentValueUnits: 1800,
+      weightedUnits: 1800,
       finalUnits: 250,
       reviewReasons: ['manual-review', 'low-service'],
     },
@@ -223,9 +218,9 @@ export const SAMPLE_WORKSPACE: Workspace = {
 };
 ```
 
-Las seis filas emparejan las unidades de resultado ficticias de C04 `BASIS_A` para `LK-101` a
+Las filas emparejan las unidades de resultado ficticias de C04 `BASIS_A` para `LK-101` a
 `LK-106` con resultados de revisión con forma de C05. `LK-102` coincide con las unidades
-anuales, las unidades de valor presente y el resultado de ejecución de reglas de `SAMPLE_CASE`
+anuales, las unidades ponderadas y el resultado de ejecución de reglas de `SAMPLE_CASE`
 de C05; las otras filas usan resultados de revisión sintéticos adicionales de la mesa de
 trabajo y no se producen ejecutando `SAMPLE_RULES` de C05. C06 trata cada fila como entrada
 confiable. `clearedReviewIds` empieza vacío y ningún filtro se limpia ni se oculta.
@@ -393,10 +388,10 @@ reglas exactas:
      fila duplicada no reemplaza el registro anterior.
    - `retirementTag`: `missing-field`; `invalid-type` para un valor que no es cadena;
      `invalid-option` para una cadena distinta de las cuatro etiquetas.
-   - `annualUnits`, `presentValueUnits`, `finalUnits` en este orden: `missing-field` cuando
+   - `annualUnits`, `weightedUnits`, `finalUnits` en este orden: `missing-field` cuando
      está ausente o es `undefined`; `invalid-type` para un valor que no es número o no es
      finito; `not-integer` para un valor finito no entero; `out-of-range` fuera de 0 a 2000
-     para `annualUnits`, 0 a 20000 para `presentValueUnits` y 0 a 10000 para `finalUnits`.
+     para `annualUnits`, 0 a 20000 para `weightedUnits` y 0 a 10000 para `finalUnits`.
    - `reviewReasons`: ausente o `undefined` da `missing-field`; un valor que no es arreglo da
      `invalid-type`. Para un arreglo, visita los elementos en orden de índice: un valor que no
      es cadena da `invalid-type` en `cases.<index>.reviewReasons.<reasonIndex>`; una cadena
@@ -437,7 +432,7 @@ const RAW_V1_IMPORT = {
       caseId: 'LK-101',
       retirementTag: 'normal',
       annualUnits: 560,
-      presentValueUnits: 5600,
+      weightedUnits: 5600,
       finalUnits: 250,
       reviewReasons: [],
     },
@@ -445,7 +440,7 @@ const RAW_V1_IMPORT = {
       caseId: 'LK-102',
       retirementTag: 'early',
       annualUnits: 258,
-      presentValueUnits: 2580,
+      weightedUnits: 2580,
       finalUnits: 250,
       reviewReasons: ['low-service'],
     },
@@ -453,7 +448,7 @@ const RAW_V1_IMPORT = {
       caseId: 'LK-103',
       retirementTag: 'deferred',
       annualUnits: 210,
-      presentValueUnits: 2100,
+      weightedUnits: 2100,
       finalUnits: 120,
       reviewReasons: [],
     },
@@ -471,7 +466,7 @@ const RAW_INVALID_IMPORT = {
       caseId: 'LK-101',
       retirementTag: 'normal',
       annualUnits: 560,
-      presentValueUnits: 5600,
+      weightedUnits: 5600,
       finalUnits: 250,
       reviewReasons: [],
     },
@@ -479,7 +474,7 @@ const RAW_INVALID_IMPORT = {
       caseId: 'LK-102',
       retirementTag: 'early',
       annualUnits: 258,
-      presentValueUnits: 2580,
+      weightedUnits: 2580,
       finalUnits: 250,
       reviewReasons: ['low-service'],
       extra: true,
@@ -488,7 +483,7 @@ const RAW_INVALID_IMPORT = {
       caseId: 'LK-102',
       retirementTag: 'unknown',
       annualUnits: 258,
-      presentValueUnits: 2580,
+      weightedUnits: 2580,
       finalUnits: 250,
       reviewReasons: [],
     },
@@ -502,7 +497,7 @@ const RAW_INVALID_IMPORT = {
 `serializeWorkspace(state)` devuelve JSON compacto sin espacios en blanco, usando este orden
 fijo de claves de nivel superior: `format`, `version`, `workspaceId`, `basisId`,
 `selectedCaseId`, `filter`, `cases`, `clearedReviewIds`. Cada caso usa el orden fijo de claves
-`caseId`, `retirementTag`, `annualUnits`, `presentValueUnits`, `finalUnits`,
+`caseId`, `retirementTag`, `annualUnits`, `weightedUnits`, `finalUnits`,
 `reviewReasons`. Conserva el orden de `cases`, `reviewReasons` y `clearedReviewIds`. Escribe
 `version: 2` y el literal de formato. No agregues campos derivados. Llamadas repetidas
 devuelven la misma cadena; analizar la cadena serializada con `parseWorkspaceImport` devuelve
@@ -531,7 +526,7 @@ La SPA debe incluir estas capacidades visibles para el usuario en ambos idiomas:
   una fila despacha `select-case`; la fila seleccionada se identifica por texto o un estado
   ARIA, no solo por color.
 - Un panel de detalle del caso seleccionado que muestra identificador, etiqueta de retiro,
-  unidades anuales, unidades de valor presente, unidades finales, motivos de revisión y un
+  unidades anuales, unidades ponderadas, unidades finales, motivos de revisión y un
   estado textual (`review-open`, `review-cleared` o `no-review` traducido a ambos idiomas).
   Cuando el caso seleccionado tiene motivos de revisión, muestra una acción para limpiar la
   revisión o una acción para restaurarla según corresponda. Limpiar el caso seleccionado bajo
@@ -619,7 +614,7 @@ export type WorkbenchCase = {
   readonly caseId: string;
   readonly retirementTag: RetirementTag;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
   readonly finalUnits: number;
   readonly reviewReasons: readonly ReviewReason[];
 };
@@ -685,21 +680,11 @@ export function parseWorkspaceImport(raw: unknown): ImportResult;
 export function serializeWorkspace(state: Workspace): string;
 ```
 
-### Derivaciones de muestra
+### Comprueba tus resultados
 
-| Comprobación | Valor | Derivación |
-|---|---|---|
-| Cantidad de casos | `6` | `SAMPLE_WORKSPACE.cases` tiene seis filas, `LK-101` a `LK-106`. |
-| Entradas de motivos de revisión | `4` | `LK-102` tiene uno, `LK-105` tiene uno y `LK-106` tiene dos; las otras filas suman cero. |
-| Casos con revisión abierta | `3` | `LK-102`, `LK-105` y `LK-106` tienen motivos de revisión y `clearedReviewIds` está vacío. |
-| Identificadores del filtro de revisión | `LK-102,LK-105,LK-106` | El filtro de revisión conserva los casos con revisión abierta en el orden guardado. |
-| Selección tras limpiar | `LK-105` | Bajo el filtro de revisión con `LK-102` seleccionado, limpiar `LK-102` lo oculta; `LK-105` es el primer caso visible restante. |
-| Unidades finales visibles del filtro de revisión | `500` | `LK-102` (`250`) + `LK-105` (`0`) + `LK-106` (`250`). |
-| Estado vacío tras limpiar todas las revisiones | `no-review-matches` | Limpiar `LK-102`, `LK-105` y `LK-106` bajo el filtro de revisión no deja ningún caso visible y mantiene `filter: 'review'`. |
-| Cantidad de problemas de importación inválida | `7` | `workspaceId` (`invalid-id`), `cases.1.extra` (`unknown-key`), `cases.2.caseId` (`duplicate-id`), `cases.2.retirementTag` (`invalid-option`), `clearedReviewIds.1` (`duplicate-id`), `clearedReviewIds.2` (`unknown-case`) y `extra` (`unknown-key`). |
-| Casos migrados de versión 1 | `3` | `RAW_V1_IMPORT` tiene filas válidas `LK-101`, `LK-102` y `LK-103`; la migración agrega `filter: 'all'`, `clearedReviewIds: []` y `version: 2`. |
-| Total de unidades finales | `1120` | `250 + 250 + 120 + 250 + 0 + 250`. |
-| Longitud de exportación canónica | `980` | El JSON compacto de `serializeWorkspace(SAMPLE_WORKSPACE)` tiene 980 unidades de código UTF-16. |
+La evaluación pide algunos resultados de los datos de ejemplo. Deriva a mano cada valor con las
+reglas anteriores. Después compáralo con la salida de tu código. Esta guía no muestra los valores.
+Si los dos resultados son distintos, busca la regla que leíste o programaste de otra manera.
 
 ### Verificación y límites honestos
 

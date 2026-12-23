@@ -1,12 +1,10 @@
 /**
  * The completion predicate (AMD-013 §2, shared with AMD-012).
  *
- * One rule decides completion: every core module passed, every required capstone passed, and
- * no unresolved critical error. The optional Excel extension is not in the list, so it cannot
- * make a learner complete or incomplete.
- *
- * This module holds the rule and nothing else. Certificates, the name dialog and print are
- * later work; they must read this rule instead of inventing a second one.
+ * One rule decides completion: every written module passed, every required capstone passed, and
+ * no unresolved critical error. A module with no written lesson is on the roadmap and does not
+ * count (ADR 0027). The optional Excel extension is not in the list, so it cannot make a learner
+ * complete or incomplete. The course gives no certificate.
  *
  * Pure: no browser, no storage, no clock. The caller passes the time.
  */
@@ -14,6 +12,7 @@
 import {
   CAPSTONES,
   CAPSTONE_EVIDENCE_MAX,
+  writtenModules,
   type Capstone,
   type CourseModule,
 } from './curriculum.ts';
@@ -76,7 +75,7 @@ export function completionState(
   modules: readonly CourseModule[],
   capstones: readonly Capstone[] = CAPSTONES,
 ): CompletionState {
-  const missingModules = modules
+  const missingModules = writtenModules(modules)
     .filter((module) => record.modules[module.id]?.passedAt == null)
     .map((module) => module.id);
 

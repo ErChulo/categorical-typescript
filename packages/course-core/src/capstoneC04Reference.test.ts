@@ -20,7 +20,7 @@ type Participant = {
   readonly annualUnits: number;
 };
 
-type ValuationBasis = {
+type BenefitBasis = {
   readonly id: BasisId;
   readonly normalAgeYears: number;
   readonly earlyAgeYears: number;
@@ -41,7 +41,7 @@ type NormalOutcome = {
   readonly participantId: string;
   readonly accruedAnnualUnits: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
 };
 
 type EarlyOutcome = {
@@ -51,7 +51,7 @@ type EarlyOutcome = {
   readonly earlyMonths: number;
   readonly reductionPermille: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
 };
 
 type DeferredOutcome = {
@@ -60,7 +60,7 @@ type DeferredOutcome = {
   readonly accruedAnnualUnits: number;
   readonly augmentationPermille: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
 };
 
 type NotEligibleOutcome = {
@@ -68,19 +68,19 @@ type NotEligibleOutcome = {
   readonly participantId: string;
 };
 
-type ValuationOutcome = NormalOutcome | EarlyOutcome | DeferredOutcome | NotEligibleOutcome;
+type BenefitOutcome = NormalOutcome | EarlyOutcome | DeferredOutcome | NotEligibleOutcome;
 
-type ValuationSummary = {
+type BenefitSummary = {
   readonly normal: number;
   readonly early: number;
   readonly deferred: number;
   readonly notEligible: number;
   readonly total: number;
   readonly totalAnnualUnits: number;
-  readonly totalPresentValueUnits: number;
+  readonly totalWeightedUnits: number;
 };
 
-const BASIS_A: ValuationBasis = {
+const BASIS_A: BenefitBasis = {
   id: 'larkspur-a',
   normalAgeYears: 65,
   earlyAgeYears: 55,
@@ -92,7 +92,7 @@ const BASIS_A: ValuationBasis = {
   paymentWeights: [4, 3, 2, 1],
 };
 
-const BASIS_B: ValuationBasis = {
+const BASIS_B: BenefitBasis = {
   id: 'larkspur-b',
   normalAgeYears: 66,
   earlyAgeYears: 56,
@@ -108,13 +108,13 @@ function assertNever(value: never): never {
   throw new Error(`Unexpected value: ${String(value)}`);
 }
 
-function accruedAnnualUnits(participant: Participant, basis: ValuationBasis): number {
+function accruedAnnualUnits(participant: Participant, basis: BenefitBasis): number {
   return Math.floor(
     (participant.annualUnits * participant.serviceMonths * basis.accrualPermille) / 12000,
   );
 }
 
-function classify(participant: Participant, basis: ValuationBasis): RetirementTag {
+function classify(participant: Participant, basis: BenefitBasis): RetirementTag {
   if (
     participant.ageYears >= basis.normalAgeYears &&
     participant.serviceMonths >= basis.vestingThresholdMonths
@@ -141,13 +141,13 @@ function levelStream(annualUnits: number): PaymentStream {
   return [annualUnits, annualUnits, annualUnits, annualUnits];
 }
 
-function presentValueUnits(basis: ValuationBasis, stream: PaymentStream): number {
+function weightedUnits(basis: BenefitBasis, stream: PaymentStream): number {
   const [w0, w1, w2, w3] = basis.paymentWeights;
   const [p0, p1, p2, p3] = stream;
   return p0 * w0 + p1 * w1 + p2 * w2 + p3 * w3;
 }
 
-function valueParticipant(participant: Participant, basis: ValuationBasis): ValuationOutcome {
+function weighParticipant(participant: Participant, basis: BenefitBasis): BenefitOutcome {
   const tag = classify(participant, basis);
   switch (tag) {
     case 'normal': {
@@ -158,7 +158,7 @@ function valueParticipant(participant: Participant, basis: ValuationBasis): Valu
         participantId: participant.participantId,
         accruedAnnualUnits: accrued,
         annualUnits,
-        presentValueUnits: presentValueUnits(basis, levelStream(annualUnits)),
+        weightedUnits: weightedUnits(basis, levelStream(annualUnits)),
       };
     }
     case 'early': {
@@ -173,7 +173,7 @@ function valueParticipant(participant: Participant, basis: ValuationBasis): Valu
         earlyMonths,
         reductionPermille,
         annualUnits,
-        presentValueUnits: presentValueUnits(basis, levelStream(annualUnits)),
+        weightedUnits: weightedUnits(basis, levelStream(annualUnits)),
       };
     }
     case 'deferred': {
@@ -186,7 +186,7 @@ function valueParticipant(participant: Participant, basis: ValuationBasis): Valu
         accruedAnnualUnits: accrued,
         augmentationPermille,
         annualUnits,
-        presentValueUnits: presentValueUnits(basis, levelStream(annualUnits)),
+        weightedUnits: weightedUnits(basis, levelStream(annualUnits)),
       };
     }
     case 'not-eligible':
@@ -196,8 +196,8 @@ function valueParticipant(participant: Participant, basis: ValuationBasis): Valu
   }
 }
 
-function matchValuation<A>(
-  outcome: ValuationOutcome,
+function matchBenefit<A>(
+  outcome: BenefitOutcome,
   cases: {
     readonly normal: (outcome: NormalOutcome) => A;
     readonly early: (outcome: EarlyOutcome) => A;
@@ -219,12 +219,12 @@ function matchValuation<A>(
   }
 }
 
-function valuePortfolio(
+function weighPortfolio(
   participants: readonly Participant[],
-  basis: ValuationBasis,
-): readonly ValuationOutcome[] {
+  basis: BenefitBasis,
+): readonly BenefitOutcome[] {
   return participants
-    .map((participant) => valueParticipant(participant, basis))
+    .map((participant) => weighParticipant(participant, basis))
     .sort((first, second) =>
       first.participantId < second.participantId
         ? -1
@@ -234,17 +234,17 @@ function valuePortfolio(
     );
 }
 
-function summarizeValuation(entries: readonly ValuationOutcome[]): ValuationSummary {
+function summarizeBenefits(entries: readonly BenefitOutcome[]): BenefitSummary {
   const totals = entries.reduce(
     (current, outcome) => {
-      const part = matchValuation(outcome, {
+      const part = matchBenefit(outcome, {
         normal: (value) => ({
           normal: 1,
           early: 0,
           deferred: 0,
           notEligible: 0,
           totalAnnualUnits: value.annualUnits,
-          totalPresentValueUnits: value.presentValueUnits,
+          totalWeightedUnits: value.weightedUnits,
         }),
         early: (value) => ({
           normal: 0,
@@ -252,7 +252,7 @@ function summarizeValuation(entries: readonly ValuationOutcome[]): ValuationSumm
           deferred: 0,
           notEligible: 0,
           totalAnnualUnits: value.annualUnits,
-          totalPresentValueUnits: value.presentValueUnits,
+          totalWeightedUnits: value.weightedUnits,
         }),
         deferred: (value) => ({
           normal: 0,
@@ -260,7 +260,7 @@ function summarizeValuation(entries: readonly ValuationOutcome[]): ValuationSumm
           deferred: 1,
           notEligible: 0,
           totalAnnualUnits: value.annualUnits,
-          totalPresentValueUnits: value.presentValueUnits,
+          totalWeightedUnits: value.weightedUnits,
         }),
         notEligible: () => ({
           normal: 0,
@@ -268,7 +268,7 @@ function summarizeValuation(entries: readonly ValuationOutcome[]): ValuationSumm
           deferred: 0,
           notEligible: 1,
           totalAnnualUnits: 0,
-          totalPresentValueUnits: 0,
+          totalWeightedUnits: 0,
         }),
       });
       return {
@@ -277,7 +277,7 @@ function summarizeValuation(entries: readonly ValuationOutcome[]): ValuationSumm
         deferred: current.deferred + part.deferred,
         notEligible: current.notEligible + part.notEligible,
         totalAnnualUnits: current.totalAnnualUnits + part.totalAnnualUnits,
-        totalPresentValueUnits: current.totalPresentValueUnits + part.totalPresentValueUnits,
+        totalWeightedUnits: current.totalWeightedUnits + part.totalWeightedUnits,
       };
     },
     {
@@ -286,7 +286,7 @@ function summarizeValuation(entries: readonly ValuationOutcome[]): ValuationSumm
       deferred: 0,
       notEligible: 0,
       totalAnnualUnits: 0,
-      totalPresentValueUnits: 0,
+      totalWeightedUnits: 0,
     },
   );
   return { ...totals, total: entries.length };
@@ -372,33 +372,33 @@ describe('C04 reference solution', () => {
   });
 
   it('adjusts early and deferred outcomes and derives the early sample values', () => {
-    const early = valueParticipant(rosterParticipant('LK-102'), BASIS_A);
+    const early = weighParticipant(rosterParticipant('LK-102'), BASIS_A);
     if (early.tag !== 'early') throw new Error('LK-102 must classify as early');
     expect(early.accruedAnnualUnits).toBe(446);
     expect(early.earlyMonths).toBe(84);
     expect(early.reductionPermille).toBe(420);
     expect(early.annualUnits).toBe(258);
-    expect(early.presentValueUnits).toBe(2580);
+    expect(early.weightedUnits).toBe(2580);
 
-    const deferred = valueParticipant(rosterParticipant('LK-103'), BASIS_A);
+    const deferred = weighParticipant(rosterParticipant('LK-103'), BASIS_A);
     if (deferred.tag !== 'deferred') throw new Error('LK-103 must classify as deferred');
     expect(deferred.accruedAnnualUnits).toBe(200);
     expect(deferred.augmentationPermille).toBe(50);
     expect(deferred.annualUnits).toBe(210);
-    expect(deferred.presentValueUnits).toBe(2100);
+    expect(deferred.weightedUnits).toBe(2100);
 
-    const normal = valueParticipant(rosterParticipant('LK-106'), BASIS_A);
+    const normal = weighParticipant(rosterParticipant('LK-106'), BASIS_A);
     if (normal.tag !== 'normal') throw new Error('LK-106 must classify as normal under BASIS_A');
     expect(normal.accruedAnnualUnits).toBe(180);
     expect(normal.annualUnits).toBe(180);
-    expect(normal.presentValueUnits).toBe(1800);
+    expect(normal.weightedUnits).toBe(1800);
 
-    const notEligible = valueParticipant(rosterParticipant('LK-105'), BASIS_A);
+    const notEligible = weighParticipant(rosterParticipant('LK-105'), BASIS_A);
     expect(notEligible).toEqual({ tag: 'not-eligible', participantId: 'LK-105' });
   });
 
-  it('values the sorted portfolio and derives present values and the entry count', () => {
-    const entries = valuePortfolio(SAMPLE_ROSTER, BASIS_A);
+  it('values the sorted portfolio and derives weighted totals and the entry count', () => {
+    const entries = weighPortfolio(SAMPLE_ROSTER, BASIS_A);
     expect(entries.map((entry) => entry.participantId)).toEqual([
       'LK-101',
       'LK-102',
@@ -420,29 +420,29 @@ describe('C04 reference solution', () => {
     if (early === undefined || early.tag !== 'early') {
       throw new Error('the sample needs the early LK-102 entry');
     }
-    expect(early.presentValueUnits).toBe(2580);
-    expect(valuePortfolio([...SAMPLE_ROSTER].reverse(), BASIS_A)).toEqual(entries);
+    expect(early.weightedUnits).toBe(2580);
+    expect(weighPortfolio([...SAMPLE_ROSTER].reverse(), BASIS_A)).toEqual(entries);
     expect(levelStream(258)).toEqual([258, 258, 258, 258]);
-    expect(presentValueUnits(BASIS_A, [1, 2, 3, 4])).toBe(20);
-    expect(presentValueUnits(BASIS_B, [1, 2, 3, 4])).toBe(14);
+    expect(weightedUnits(BASIS_A, [1, 2, 3, 4])).toBe(20);
+    expect(weightedUnits(BASIS_B, [1, 2, 3, 4])).toBe(14);
   });
 
   it('summarizes the sample roster and uses every exhaustive handler', () => {
-    const entries = valuePortfolio(SAMPLE_ROSTER, BASIS_A);
-    expect(summarizeValuation(entries)).toEqual({
+    const entries = weighPortfolio(SAMPLE_ROSTER, BASIS_A);
+    expect(summarizeBenefits(entries)).toEqual({
       normal: 2,
       early: 2,
       deferred: 1,
       notEligible: 1,
       total: 6,
       totalAnnualUnits: 1460,
-      totalPresentValueUnits: 14600,
+      totalWeightedUnits: 14600,
     });
-    expect(summarizeValuation(entries).totalAnnualUnits).toBe(1460);
-    expect(summarizeValuation(entries).totalPresentValueUnits).toBe(14600);
+    expect(summarizeBenefits(entries).totalAnnualUnits).toBe(1460);
+    expect(summarizeBenefits(entries).totalWeightedUnits).toBe(14600);
 
     const tags = entries.map((entry) =>
-      matchValuation(entry, {
+      matchBenefit(entry, {
         normal: () => 'normal',
         early: () => 'early',
         deferred: () => 'deferred',
@@ -457,8 +457,8 @@ describe('C04 reference solution', () => {
       'not-eligible',
       'normal',
     ]);
-    // @ts-expect-error - matchValuation requires every handler, including notEligible.
-    const missingBranch = matchValuation(entries[0]!, {
+    // @ts-expect-error - matchBenefit requires every handler, including notEligible.
+    const missingBranch = matchBenefit(entries[0]!, {
       normal: () => 'normal',
       early: () => 'early',
       deferred: () => 'deferred',
@@ -467,7 +467,7 @@ describe('C04 reference solution', () => {
   });
 
   it('keeps both bases valid and derives their different summaries', () => {
-    const validBasis = (basis: ValuationBasis): boolean =>
+    const validBasis = (basis: BenefitBasis): boolean =>
       basis.earlyAgeYears < basis.normalAgeYears &&
       basis.vestingThresholdMonths <= basis.earlyServiceMonths &&
       basis.earlyReductionPermillePerMonth * 12 * (basis.normalAgeYears - basis.earlyAgeYears) <=
@@ -475,7 +475,7 @@ describe('C04 reference solution', () => {
     expect(validBasis(BASIS_A)).toBe(true);
     expect(validBasis(BASIS_B)).toBe(true);
     expect(classify(rosterParticipant('LK-106'), BASIS_B)).toBe('deferred');
-    const summaryB = summarizeValuation(valuePortfolio(SAMPLE_ROSTER, BASIS_B));
+    const summaryB = summarizeBenefits(weighPortfolio(SAMPLE_ROSTER, BASIS_B));
     expect(summaryB).toEqual({
       normal: 1,
       early: 2,
@@ -483,17 +483,17 @@ describe('C04 reference solution', () => {
       notEligible: 1,
       total: 6,
       totalAnnualUnits: 1876,
-      totalPresentValueUnits: 13132,
+      totalWeightedUnits: 13132,
     });
-    expect(valuePortfolio([], BASIS_A)).toEqual([]);
-    expect(summarizeValuation([])).toEqual({
+    expect(weighPortfolio([], BASIS_A)).toEqual([]);
+    expect(summarizeBenefits([])).toEqual({
       normal: 0,
       early: 0,
       deferred: 0,
       notEligible: 0,
       total: 0,
       totalAnnualUnits: 0,
-      totalPresentValueUnits: 0,
+      totalWeightedUnits: 0,
     });
   });
 
@@ -513,7 +513,7 @@ describe('C04 reference solution', () => {
       status: 'active',
       annualUnits: 1,
     };
-    const early = valueParticipant(floorEarly, BASIS_A);
+    const early = weighParticipant(floorEarly, BASIS_A);
     if (early.tag !== 'early') throw new Error('the early boundary sample must classify as early');
     expect(early.accruedAnnualUnits).toBe(0);
     expect(early.annualUnits).toBe(0);
@@ -522,13 +522,13 @@ describe('C04 reference solution', () => {
       SAMPLE_ROSTER.map((participant) => Object.freeze({ ...participant })),
     );
     const before = JSON.stringify(frozenRoster);
-    const first = valuePortfolio(frozenRoster, BASIS_A);
-    const second = valuePortfolio(frozenRoster, BASIS_A);
+    const first = weighPortfolio(frozenRoster, BASIS_A);
+    const second = weighPortfolio(frozenRoster, BASIS_A);
     expect(first).toEqual(second);
     expect(JSON.stringify(frozenRoster)).toBe(before);
     expect(Object.isFrozen(frozenRoster)).toBe(true);
-    expect(JSON.stringify(summarizeValuation(first))).toBe(
-      JSON.stringify(summarizeValuation(second)),
+    expect(JSON.stringify(summarizeBenefits(first))).toBe(
+      JSON.stringify(summarizeBenefits(second)),
     );
   });
 });

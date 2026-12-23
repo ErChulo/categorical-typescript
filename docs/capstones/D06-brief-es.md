@@ -1,9 +1,6 @@
 # D06 — Motor de mecánica dimensional y termodinámica de Brindlemoor (ficticio)
 
-Estado: brief opcional revisado del piloto, 2026-12-19. La evaluación de cinco partes está
-registrada como `reviewed` en `apps/web/src/content/capstone-assessments.json`. El registro de
-revisión y los límites están en [`D06-review.md`](D06-review.md). Inglés:
-[`D06-brief-en.md`](D06-brief-en.md).
+Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó.
 
 ## Aviso de dominio ficticio
 
@@ -15,9 +12,7 @@ termodinámica, mecánica, seguridad, medio ambiente, industria, derecho, regula
 No se describe ni se cita ninguna organización, banco de pruebas, dispositivo, material,
 constante física, sistema de unidades, norma, ley o registro reales. Los valores usan
 `milli-units` sintéticas y puntuaciones sintéticas en `energyUnits`, no unidades del SI,
-cantidades medidas ni constantes físicas reales. Este brief en español está emparejado con el
-brief en inglés en [`D06-brief-en.md`](D06-brief-en.md); ambos son para el estudiante y deben
-mantener el mismo significado.
+cantidades medidas ni constantes físicas reales.
 
 ## Brief del proyecto
 
@@ -45,7 +40,7 @@ del registro. No usa React, APIs del navegador, almacenamiento, red, reloj, llam
 `any`, conversiones de tipo no comprobadas ni errores suprimidos inesperados. El espacio de
 trabajo de la aplicación en este curso guarda solo tu código y tus notas; ejecutas TypeScript y
 las pruebas en tu propia terminal o editor. D06 es un proyecto final opcional de dominio,
-independiente de C01 a C06 y D01 a D05, y se abre después de los módulos piloto revisados M13 y
+independiente de C01 a C06 y D01 a D05, y se abre después de los módulos M13 y
 M14. No depende de un dispositivo de laboratorio, controlador de instrumentos, paquete de
 simulación numérica, biblioteca de unidades, motor de física, norma de ingeniería ni fuente de
 datos real.
@@ -73,7 +68,7 @@ Dentro del alcance:
 - Una auditoría del registro que acumula problemas de dimensiones, térmicos y mecánicos en un
   orden fijo de secciones e informa siempre conteos, totales, cantidad de problemas y `ok`.
 - Cantidades, bancos térmicos, ejecuciones térmicas y estados mecánicos finitos de muestra,
-  datos de prueba inválidos, una tabla de derivación, pruebas unitarias deterministas y evidencia
+  datos de prueba inválidos, una tabla de los resultados que derives, pruebas unitarias deterministas y evidencia
   escrita.
 
 Fuera del alcance:
@@ -360,18 +355,10 @@ export const RAW_INVALID_QUANTITY: unknown = {
 };
 ```
 
-`RAW_VALID_QUANTITY` se analiza como `quantityId: 'QT-307'`, `benchId: 'BN-102'`,
-`kind: 'energy'`, `dimension: { L: 2, M: 1, T: -2, K: 0 }` y `valueMilli: 4200`.
-`parseQuantityRow(RAW_INVALID_QUANTITY)` devuelve `ok: false` con `7` problemas en este orden
-exacto:
-
-- `quantityId` (`invalid-id`)
-- `benchId` (`invalid-id`)
-- `kind` (`invalid-option`)
-- `exponentK` (`out-of-range`)
-- `valueMilli` (`not-integer`)
-- `alpha` (`unknown-key`)
-- `zeta` (`unknown-key`)
+`RAW_VALID_QUANTITY` se analiza como `quantityId: 'QT-307'`, `benchId: 'BN-102'`, `kind: 'energy'`,
+`dimension: { L: 2, M: 1, T: -2, K: 0 }` y `valueMilli: 4200`.
+`parseQuantityRow(RAW_INVALID_QUANTITY)` devuelve `ok: false`. Deriva cada
+problema y su posición en el orden con las reglas anteriores.
 
 ### Álgebra de dimensiones y comprobaciones de coherencia
 
@@ -478,14 +465,9 @@ export const INVALID_DIMENSION_QUANTITIES: readonly Quantity[] = [
 ];
 ```
 
-`validateDimensions(INVALID_DIMENSION_QUANTITIES)` devuelve `ok: false` con `5` problemas en
-este orden exacto: `quantities[1].quantityId` (`duplicate-quantity-id`),
-`quantities[2].dimension` (`dimension-mismatch`), `quantities[3].dimension`
-(`dimension-mismatch`), `quantities[4].dimension` (`dimension-mismatch`) y
-`quantities[5].dimension` (`dimension-mismatch`). La fila `2` es una velocidad con `T: 0` en
-lugar de `T: -1`; la fila `3` es una fuerza con `L: 2` en lugar de `L: 1`; la fila `4` es una
-fila de energía con `K: 1` en lugar de `K: 0`; la fila `5` es una fila de potencia con `T: -2`
-en lugar de `T: -3`.
+`validateDimensions(INVALID_DIMENSION_QUANTITIES)` devuelve `ok: false`. Deriva cada
+problema y su posición en el orden con las reglas anteriores. Compara la dimensión de cada fila con la
+dimensión esperada de su tipo.
 
 ### Balance térmico, comprobaciones de ejecuciones y límites de calor por banco
 
@@ -575,13 +557,9 @@ export const SAMPLE_THERMAL_RUNS: readonly ThermalRun[] = [
 ];
 ```
 
-Para las ejecuciones de muestra, los residuales son `0`, `10`, `20`, `-20` y `25`, así que todas
-las ejecuciones están equilibradas. Los totales de calor por banco son
-`BN-101: 3000+1800=4800` con límite `6000`, `BN-102: 2500+1600=4100` con límite `5000`,
-`BN-103: 3500` con límite `4000`, y `BN-104: 0` con límite `3000`.
-`checkThermalRuns(SAMPLE_THERMAL_BENCHES, SAMPLE_THERMAL_RUNS)` devuelve `ok: true` con
-`benchCount: 4`, `runCount: 5`, `totalHeatInMilli: 12400` y
-`totalWorkOutMilli: 3465`.
+En las ejecuciones de ejemplo, `TR-101` tiene residuo `0`. Deriva los demás residuos y el total de
+calor de cada banco. `checkThermalRuns(SAMPLE_THERMAL_BENCHES, SAMPLE_THERMAL_RUNS)` devuelve
+`ok: true`.
 
 Usa este dato de prueba inválido exacto en tus pruebas:
 
@@ -644,16 +622,8 @@ export const INVALID_THERMAL_RUNS: readonly ThermalRun[] = [
 ];
 ```
 
-`checkThermalRuns(INVALID_THERMAL_BENCHES, INVALID_THERMAL_RUNS)` devuelve `ok: false` con `5`
-problemas en este orden exacto:
-
-- `runs[1].benchId` (`unknown-bench`) para `BN-999`.
-- `runs[5].benchId` (`unknown-bench`) para `BN-998`.
-- `runs[2].residualMilli` (`energy-imbalance`) porque `1800+200-1500-474=26`, mayor que `25`.
-- `benches[1].heatLimitMilli` (`heat-limit-exceeded`) porque `BN-202` recibe
-  `1800+1000=2800`, mayor que el límite `2500`.
-- `benches[2].heatLimitMilli` (`heat-limit-exceeded`) porque `BN-203` recibe `2600`, mayor que
-  el límite `2500`.
+`checkThermalRuns(INVALID_THERMAL_BENCHES, INVALID_THERMAL_RUNS)` devuelve `ok: false`. Deriva cada
+problema y su posición en el orden con las reglas anteriores.
 
 `BN-201` recibe `1500` con límite `2000`, y `TR-205` tiene residual
 `2600+100-2200-520=-20`, así que ninguno agrega un problema.
@@ -700,11 +670,9 @@ export const SAMPLE_MECHANICAL_STATES: readonly MechanicalState[] = [
 ];
 ```
 
-Para los estados de muestra, las puntuaciones cinéticas son `200`, `1200`, `900`, `500` y
-`1800`; las puntuaciones potenciales son `100`, `300`, `800`, `1250` y `100`; los totales son
-`300`, `1500`, `1700`, `1750` y `1900`. Cada puntuación es como máximo `20000`.
-`checkMechanics(SAMPLE_MECHANICAL_STATES)` devuelve `ok: true` con `stateCount: 5`,
-`totalKineticUnits: 4600`, `totalPotentialUnits: 2550` y `totalEnergyUnits: 7150`.
+En los estados de ejemplo, `MS-101` tiene la puntuación cinética `200` y la potencial `100`. Deriva
+las demás puntuaciones y los tres totales. `checkMechanics(SAMPLE_MECHANICAL_STATES)` devuelve
+`ok: true`.
 
 Usa este dato de prueba inválido exacto en tus pruebas:
 
@@ -719,16 +687,8 @@ export const INVALID_MECHANICAL_STATES: readonly MechanicalState[] = [
 ];
 ```
 
-`checkMechanics(INVALID_MECHANICAL_STATES)` devuelve `ok: false` con `4` problemas en este orden
-exacto:
-
-- `states[1].stateId` (`duplicate-state-id`) porque `MS-201` se repite.
-- `states[3].energyUnits` (`energy-over-limit`) porque `MS-203` obtiene
-  `8*50*50 + 8*50*10 = 20000 + 4000 = 24000`.
-- `states[4].energyUnits` (`energy-over-limit`) porque `MS-204` obtiene
-  `9*50*50 + 9*50*10 = 22500 + 4500 = 27000`.
-- `states[5].energyUnits` (`energy-over-limit`) porque `MS-205` obtiene
-  `10*50*50 + 10*50*10 = 25000 + 5000 = 30000`.
+`checkMechanics(INVALID_MECHANICAL_STATES)` devuelve `ok: false`. Deriva cada
+problema y su posición en el orden con las reglas anteriores.
 
 `MS-202` obtiene `6*50*50 + 6*50*10 = 15000 + 3000 = 18000`, así que no tiene problema de
 energía, y la fila duplicada `MS-201` obtiene `1500`, así que solo tiene el problema de duplicado.
@@ -826,26 +786,10 @@ export const INVALID_REGISTRY_STATES: readonly MechanicalState[] = [
 ];
 ```
 
-Llama a `auditRegistry` con esos cuatro datos de prueba inválidos. Devuelve `ok: false` con
-`quantityCount: 3`, `benchCount: 2`, `runCount: 3`, `stateCount: 3`, `totalValueMilli: 6000`,
-`totalHeatInMilli: 3700`, `totalWorkOutMilli: 100`, `totalEnergyUnits: 24311`,
-`issueCount: 6` y estos problemas en este orden exacto:
+Llama a `auditRegistry` con esos cuatro ejemplos inválidos. Devuelve `ok: false`. Deriva los
+recuentos, los totales y cada problema en su orden exacto con las reglas anteriores.
 
-- `quantities[1].quantityId` (`duplicate-quantity-id`)
-- `quantities[2].dimension` (`dimension-mismatch`)
-- `runs[1].benchId` (`unknown-bench`)
-- `runs[2].residualMilli` (`energy-imbalance`)
-- `states[1].stateId` (`duplicate-state-id`)
-- `states[2].energyUnits` (`energy-over-limit`)
-
-Los totales salen de `1000+2000+3000=6000` para valores, `1000+500+2200=3700` para calor de
-entrada, `0+0+100=100` para trabajo de salida, y `300+11+24000=24311` para energía: la fila `0`
-de `MS-301` obtiene `2*10*10 + 2*5*10 = 200+100=300`; la fila duplicada `MS-301` obtiene
-`1*1*1 + 1*1*10 = 1+10=11`; y `MS-302` obtiene `8*50*50 + 8*50*10 = 20000+4000=24000`.
-`TR-303` tiene residual `2200+0-2000-100=100`, y `BN-302` recibe `2200` con límite `2500`, así
-que no hay problema de límite de calor. Para el registro de muestra, `auditRegistry` devuelve
-`ok: true`, conteos `6`, `4`, `5` y `5`, totales `24700`, `12400`, `3465` y `7150`,
-`issueCount: 0` e `issues: []`.
+Para el registro de ejemplo, `auditRegistry` devuelve `ok: true` y `issues: []`.
 
 ### API y organización de archivos requeridas
 
@@ -893,24 +837,11 @@ export function auditRegistry(
 ): IntegrityReport;
 ```
 
-### Derivaciones de muestra
+### Comprueba tus resultados
 
-| Comprobación | Valor | Derivación |
-|---|---|---|
-| Cantidad de cantidades de muestra | `6` | `SAMPLE_QUANTITIES` tiene seis filas, `QT-101` a `QT-106`. |
-| Cantidad de problemas de cantidad inválida | `7` | `RAW_INVALID_QUANTITY` da `quantityId` (`invalid-id`), `benchId` (`invalid-id`), `kind` (`invalid-option`), `exponentK` (`out-of-range`), `valueMilli` (`not-integer`), `alpha` (`unknown-key`) y `zeta` (`unknown-key`). |
-| Valor total de muestra en mili | `24700` | `1200+3500+2500+4000+6000+7500=24700`. |
-| Cantidad de problemas de dimensión inválida | `5` | `INVALID_DIMENSION_QUANTITIES` da `quantities[1].quantityId` (`duplicate-quantity-id`) y discrepancias en `quantities[2].dimension`, `quantities[3].dimension`, `quantities[4].dimension` y `quantities[5].dimension`. |
-| Cantidad de bancos de muestra | `4` | `SAMPLE_THERMAL_BENCHES` tiene cuatro filas, `BN-101` a `BN-104`. |
-| Cantidad de problemas térmicos inválidos | `5` | `INVALID_THERMAL_BENCHES` e `INVALID_THERMAL_RUNS` dan `runs[1].benchId` (`unknown-bench`), `runs[5].benchId` (`unknown-bench`), `runs[2].residualMilli` (`energy-imbalance`), `benches[1].heatLimitMilli` (`heat-limit-exceeded`) y `benches[2].heatLimitMilli` (`heat-limit-exceeded`). |
-| Cantidad de estados mecánicos de muestra | `5` | `SAMPLE_MECHANICAL_STATES` tiene cinco filas, `MS-101` a `MS-105`. |
-| Cantidad de problemas mecánicos inválidos | `4` | `INVALID_MECHANICAL_STATES` da `states[1].stateId` (`duplicate-state-id`) y `energy-over-limit` en `states[3].energyUnits`, `states[4].energyUnits` y `states[5].energyUnits`. |
-| Unidades de energía total de muestra | `7150` | Las puntuaciones cinéticas son `200+1200+900+500+1800=4600`; las potenciales son `100+300+800+1250+100=2550`; total `4600+2550=7150`. |
-| Cantidad de problemas de auditoría | `6` | `INVALID_REGISTRY_*` da `quantities[1].quantityId` (`duplicate-quantity-id`), `quantities[2].dimension` (`dimension-mismatch`), `runs[1].benchId` (`unknown-bench`), `runs[2].residualMilli` (`energy-imbalance`), `states[1].stateId` (`duplicate-state-id`) y `states[2].energyUnits` (`energy-over-limit`). |
-
-El registro de muestra tiene cero problemas de integridad. Los datos de prueba inválidos son
-filas válidas en sus campos cuyos problemas son reglas de dimensión, balance, límite o auditoría,
-como se indica en cada sección.
+La evaluación pide algunos resultados de los datos de ejemplo. Deriva a mano cada valor con las
+reglas anteriores. Después compáralo con la salida de tu código. Esta guía no muestra los valores.
+Si los dos resultados son distintos, busca la regla que leíste o programaste de otra manera.
 
 ### Verificación y límites honestos
 
@@ -950,7 +881,7 @@ y no describe ni valida un instrumento, sistema de unidades o norma de ingenier�
 aplicación del curso no compila ni ejecuta el código fuente de tu proyecto (ADR 0014). La
 compuerta de solo comprobaciones del curso comprueba tus respuestas exactas, cinco campos de
 evidencia por parte y notas; no verifica tu código de biblioteca ni tus pruebas por ti. Las
-comprobaciones automatizadas y la revisión de autoría no son revisión humana, certificación de
+comprobaciones automatizadas y la revisión por agentes no son revisión humana, certificación de
 español ni cumplimiento regulatorio.
 
 ## Criterios de aceptación

@@ -5,6 +5,8 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import { I18nProvider } from '../i18n/index.tsx';
+import { STORAGE_KEY } from '../storage/progressStore.ts';
+import { pilotLearnerText } from '../content/testAttempts.ts';
 import { ProgressProvider, useProgress } from '../state/ProgressContext.tsx';
 import { AssessmentPage } from './AssessmentPage.tsx';
 
@@ -123,6 +125,7 @@ function expectNoPreSubmitCredit(form: Element | null | undefined): void {
 
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem(STORAGE_KEY, pilotLearnerText('2026-12-16T10:00:00.000Z'));
   latest = null;
   container = document.createElement('div');
   document.body.appendChild(container);
@@ -199,9 +202,9 @@ describe('AssessmentPage reviewed attempt form', () => {
     fillCorrectAnswers();
     const form = container.querySelector('ol.assessment-parts')?.parentElement;
     expect(form?.textContent ?? '').toContain(
-      'Cada parte necesita una respuesta de evidencia no vacía y las cinco partes necesitan 20 puntos para aprobar.',
+      'Cada parte también necesita evidencia escrita que no esté vacía.',
     );
-    expect(form?.textContent ?? '').toContain('El motor comprueba estas respuestas breves.');
+    expect(form?.textContent ?? '').toContain('Una respuesta vacía o incorrecta hace fallar el intento.');
     expectNoPreSubmitCredit(form);
     expect(findButton('Enviar intento')).toBeDefined();
     expect(container.querySelector('.attempt-result')).toBeNull();

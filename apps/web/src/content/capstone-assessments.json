@@ -14,7 +14,7 @@
           },
           "prompt": {
             "en": "The Larkspur plan needs a pure, validated domain core. Define `Facts`, `PlanRules`, `VestingPercent`, `Eligibility`, `Decision` and the validation result type. Explain which types are products and which are sums. Write `parseFacts(raw: unknown)` with exact keys, the bounds in the brief and accumulated errors in field order: `ageYears`, then `serviceMonths`, then `status`. Show why the validated types keep illegal tags out of the decision functions.",
-            "es": "El plan Larkspur necesita un núcleo de dominio puro y validado. Define `Facts`, `PlanRules`, `VestingPercent`, `Eligibility`, `Decision` y el tipo de resultado de validación. Explica qué tipos son productos y qué tipos son sumas. Escribe `parseFacts(raw: unknown)` con claves exactas, los límites del enunciado y los errores acumulados en orden de campo: `ageYears`, luego `serviceMonths` y luego `status`. Muestra por qué los tipos validados mantienen las etiquetas ilegales fuera de las funciones de decisión."
+            "es": "El plan Larkspur necesita un núcleo de dominio puro y validado. Define `Facts`, `PlanRules`, `VestingPercent`, `Eligibility`, `Decision` y el tipo de resultado de validación. Explica qué tipos son productos y qué tipos son sumas. Escribe `parseFacts(raw: unknown)` con claves exactas, los límites de la guía y los errores acumulados en orden de campo: `ageYears`, luego `serviceMonths` y luego `status`. Muestra por qué los tipos validados mantienen las etiquetas ilegales fuera de las funciones de decisión."
           },
           "rubric": [
             {
@@ -65,7 +65,7 @@
               "id": "c01-valid-facts-count",
               "prompt": {
                 "en": "Under the brief bounds, how many valid `Facts` values are possible? Give the number with digits only.",
-                "es": "Según los límites del enunciado, ¿cuántos valores válidos de `Facts` son posibles? Da el número solo con dígitos."
+                "es": "Según los límites de la guía, ¿cuántos valores válidos de `Facts` son posibles? Da el número solo con dígitos."
               },
               "answers": [
                 "145442"
@@ -81,7 +81,7 @@
           },
           "prompt": {
             "en": "Implement `vestingPercent(serviceMonths: number): VestingPercent` with the six schedule bands from the brief. Make it pure and total: return 0 for non-finite values or values below 60, then apply the thresholds. Explain why the return type is a six-value literal union instead of `number`. Show every transition boundary and the handling of `NaN` and `Infinity`.",
-            "es": "Implementa `vestingPercent(serviceMonths: number): VestingPercent` con las seis bandas del calendario del enunciado. Hazla pura y total: devuelve 0 para valores no finitos o menores que 60 y luego aplica los umbrales. Explica por qué el tipo de retorno es una unión literal de seis valores en vez de `number`. Muestra cada frontera de transición y el tratamiento de `NaN` e `Infinity`."
+            "es": "Implementa `vestingPercent(serviceMonths: number): VestingPercent` con las seis bandas del calendario de la guía. Hazla pura y total: devuelve 0 para valores no finitos o menores que 60 y luego aplica los umbrales. Explica por qué el tipo de retorno es una unión literal de seis valores en vez de `number`. Muestra cada frontera de transición y el tratamiento de `NaN` e `Infinity`."
           },
           "rubric": [
             {
@@ -148,7 +148,7 @@
           },
           "prompt": {
             "en": "Implement `eligibility(rules: PlanRules, facts: Facts): Eligibility` with the four rules and the exact priority order from the brief: normal, early, deferred-vested, then not-eligible. Use the fields of `rules`; do not hardcode the Larkspur numbers. Define `LARKSPUR_RULES` from the brief and show a second valid rule set that changes the result. Explain why a terminated participant does not automatically bypass the early-retirement rule.",
-            "es": "Implementa `eligibility(rules: PlanRules, facts: Facts): Eligibility` con las cuatro reglas y el orden exacto de prioridad del enunciado: normal, early, deferred-vested y luego not-eligible. Usa los campos de `rules`; no codifiques los números de Larkspur. Define `LARKSPUR_RULES` del enunciado y muestra un segundo conjunto de reglas válido que cambie el resultado. Explica por qué un participante terminado no evita automáticamente la regla de jubilación anticipada."
+            "es": "Implementa `eligibility(rules: PlanRules, facts: Facts): Eligibility` con las cuatro reglas y el orden exacto de prioridad de la guía: normal, early, deferred-vested y luego not-eligible. Usa los campos de `rules`; no codifiques los números de Larkspur. Define `LARKSPUR_RULES` de la guía y muestra un segundo conjunto de reglas válido que cambie el resultado. Explica por qué un participante terminado no evita automáticamente la regla de jubilación anticipada."
           },
           "rubric": [
             {
@@ -189,7 +189,7 @@
               "id": "c01-eligibility-sequence",
               "prompt": {
                 "en": "Using `LARKSPUR_RULES`, classify these facts in order: A = age 65, 360 months, terminated; B = age 55, 360 months, active; C = age 64, 359 months, terminated; D = age 54, 420 months, active. Give the four tags separated by commas, using the exact tags from the brief.",
-                "es": "Con `LARKSPUR_RULES`, clasifica estos datos en orden: A = edad 65, 360 meses, terminated; B = edad 55, 360 meses, active; C = edad 64, 359 meses, terminated; D = edad 54, 420 meses, active. Da las cuatro etiquetas separadas por comas, con las etiquetas exactas del enunciado."
+                "es": "Con `LARKSPUR_RULES`, clasifica estos datos en orden: A = edad 65, 360 meses, terminated; B = edad 55, 360 meses, active; C = edad 64, 359 meses, terminated; D = edad 54, 420 meses, active. Da las cuatro etiquetas separadas por comas, con las etiquetas exactas de la guía."
               },
               "answers": [
                 "normal, early, deferred-vested, not-eligible",
@@ -357,7 +357,7 @@
           },
           "prompt": {
             "en": "The Larkspur plan office compares four-year payment schedules with spreadsheets that hide their weights. Define `BasisName`, `Basis`, `Stream`, `BASIS_A` and `BASIS_B` with the exact readonly weights from the brief. Write `valueUnits(basis, stream)` as an exact integer weighted sum with no floating point or rounding, and `equivalent(basis, first, second)` that compares values under the given basis. Explain why a stream can be equivalent to another under one basis and not under the other. Show the value of `[100, 200, 300, 400]` under both bases and show that equivalence is reflexive, symmetric and transitive.",
-            "es": "La oficina ficticia del plan Larkspur compara calendarios de pago de cuatro años con hojas de cálculo que ocultan sus pesos. Define `BasisName`, `Basis`, `Stream`, `BASIS_A` y `BASIS_B` con los pesos exactos de solo lectura del enunciado. Escribe `valueUnits(basis, stream)` como una suma ponderada entera exacta sin punto flotante ni redondeo, y `equivalent(basis, first, second)` que compara valores con la base indicada. Explica por qué un flujo puede ser equivalente a otro con una base y no con la otra. Muestra el valor de `[100, 200, 300, 400]` con ambas bases y demuestra que la equivalencia es reflexiva, simétrica y transitiva."
+            "es": "La oficina ficticia del plan Larkspur compara calendarios de pago de cuatro años con hojas de cálculo que ocultan sus pesos. Define `BasisName`, `Basis`, `Stream`, `BASIS_A` y `BASIS_B` con los pesos exactos de solo lectura de la guía. Escribe `valueUnits(basis, stream)` como una suma ponderada entera exacta sin punto flotante ni redondeo, y `equivalent(basis, first, second)` que compara valores con la base indicada. Explica por qué un flujo puede ser equivalente a otro con una base y no con la otra. Muestra el valor de `[100, 200, 300, 400]` con ambas bases y demuestra que la equivalencia es reflexiva, simétrica y transitiva."
           },
           "rubric": [
             {
@@ -365,7 +365,7 @@
               "points": 5,
               "text": {
                 "en": "Defines `BasisName` as the two literal tags, `Basis` and `Stream` with readonly fields and four-number readonly tuples, and sets `BASIS_A`, `BASIS_B` to the exact weights and tags from the brief; uses no `any`.",
-                "es": "Define `BasisName` como las dos etiquetas literales, `Basis` y `Stream` con campos de solo lectura y tuplas de solo lectura de cuatro números, y fija `BASIS_A`, `BASIS_B` con los pesos y etiquetas exactos del enunciado; no usa `any`."
+                "es": "Define `BasisName` como las dos etiquetas literales, `Basis` y `Stream` con campos de solo lectura y tuplas de solo lectura de cuatro números, y fija `BASIS_A`, `BASIS_B` con los pesos y etiquetas exactos de la guía; no usa `any`."
               }
             },
             {
@@ -373,7 +373,7 @@
               "points": 5,
               "text": {
                 "en": "`valueUnits` returns the exact integer weighted sum from both tuples, is pure, does not round, does not mutate inputs and stays total on the trusted bounded integer domain from the brief.",
-                "es": "`valueUnits` devuelve la suma ponderada entera exacta a partir de ambas tuplas, es pura, no redondea, no muta las entradas y es total en el dominio entero acotado y confiable del enunciado."
+                "es": "`valueUnits` devuelve la suma ponderada entera exacta a partir de ambas tuplas, es pura, no redondea, no muta las entradas y es total en el dominio entero acotado y confiable de la guía."
               }
             },
             {
@@ -424,7 +424,7 @@
           },
           "prompt": {
             "en": "Write generic `toCurried<A, B, C>` and `fromCurried<A, B, C>` with the declarations in the brief. Define `makeValueRule = toCurried(valueUnits)` so a basis is configured once and reused for many streams. State the two round-trip equations and the universal-property equation for evaluation. Show both round trips agree with the direct call on at least two streams under both bases, and explain what TypeScript does not prove. Treat `Basis` as a two-value set, `Stream` as a three-value set and `Value` as a five-value set, and compute the finite function counts for `(Basis × Stream) → Value` and `Basis → (Stream → Value)`.",
-            "es": "Escribe `toCurried<A, B, C>` y `fromCurried<A, B, C>` genéricas con las declaraciones del enunciado. Define `makeValueRule = toCurried(valueUnits)` para configurar una base una vez y reutilizarla con muchos flujos. Enuncia las dos ecuaciones de ida y vuelta y la ecuación de la propiedad universal para la evaluación. Muestra que ambas direcciones coinciden con la llamada directa en al menos dos flujos con ambas bases y explica qué no demuestra TypeScript. Trata `Basis` como un conjunto de dos valores, `Stream` como uno de tres valores y `Value` como uno de cinco valores, y calcula los conteos finitos de funciones para `(Basis × Stream) → Value` y `Basis → (Stream → Value)`."
+            "es": "Escribe `toCurried<A, B, C>` y `fromCurried<A, B, C>` genéricas con las declaraciones de la guía. Define `makeValueRule = toCurried(valueUnits)` para configurar una base una vez y reutilizarla con muchos flujos. Enuncia las dos ecuaciones de ida y vuelta y la ecuación de la propiedad universal para la evaluación. Muestra que ambas direcciones coinciden con la llamada directa en al menos dos flujos con ambas bases y explica qué no demuestra TypeScript. Trata `Basis` como un conjunto de dos valores, `Stream` como uno de tres valores y `Value` como uno de cinco valores, y calcula los conteos finitos de funciones para `(Basis × Stream) → Value` y `Basis → (Stream → Value)`."
           },
           "rubric": [
             {
@@ -491,7 +491,7 @@
           },
           "prompt": {
             "en": "Define `Either<A, B>` as the tagged sum from the brief. Write generic `toHandlers` and `fromHandlers` for the isomorphism `(Either<A, B>) → C ≅ (A → C) × (B → C)`, and generic `toProjections` and `fromProjections` for `A → (B × C) ≅ (A → B) × (A → C)`. Each converter must work in both directions and satisfy both round-trip equations. Show sample round trips with concrete functions, including a handler pair applied to `Basis` and `Stream` values. For finite sets, compute the counts for `(Either<A, B>) → C` with `|A| = 2`, `|B| = 3`, `|C| = 5`, and for `A → (B × C)` with `|A| = 2`, `|B| = 3`, `|C| = 2`. Explain why the counts agree on both sides and what the compiler does not prove.",
-            "es": "Define `Either<A, B>` como la suma etiquetada del enunciado. Escribe `toHandlers` y `fromHandlers` genéricas para el isomorfismo `(Either<A, B>) → C ≅ (A → C) × (B → C)`, y `toProjections` y `fromProjections` genéricas para `A → (B × C) ≅ (A → B) × (A → C)`. Cada conversor debe funcionar en ambas direcciones y cumplir ambas ecuaciones de ida y vuelta. Muestra idas y vueltas de ejemplo con funciones concretas, incluido un par de manejadores aplicado a valores de `Basis` y `Stream`. Para conjuntos finitos, calcula los conteos de `(Either<A, B>) → C` con `|A| = 2`, `|B| = 3`, `|C| = 5`, y de `A → (B × C)` con `|A| = 2`, `|B| = 3`, `|C| = 2`. Explica por qué los conteos coinciden en ambos lados y qué no demuestra el compilador."
+            "es": "Define `Either<A, B>` como la suma etiquetada de la guía. Escribe `toHandlers` y `fromHandlers` genéricas para el isomorfismo `(Either<A, B>) → C ≅ (A → C) × (B → C)`, y `toProjections` y `fromProjections` genéricas para `A → (B × C) ≅ (A → B) × (A → C)`. Cada conversor debe funcionar en ambas direcciones y cumplir ambas ecuaciones de ida y vuelta. Muestra idas y vueltas de ejemplo con funciones concretas, incluido un par de manejadores aplicado a valores de `Basis` y `Stream`. Para conjuntos finitos, calcula los conteos de `(Either<A, B>) → C` con `|A| = 2`, `|B| = 3`, `|C| = 5`, y de `A → (B × C)` con `|A| = 2`, `|B| = 3`, `|C| = 2`. Explica por qué los conteos coinciden en ambos lados y qué no demuestra el compilador."
           },
           "rubric": [
             {
@@ -624,8 +624,8 @@
             "es": "Equivalencia relativa y verificación"
           },
           "prompt": {
-            "en": "Analyse equivalence under the two fictional bases. For the schedule `[100, 200, 300, 400]`, find the equivalent level annual payment under each basis; for the reversed schedule `[400, 300, 200, 100]`, show which level option it matches under each basis. Identify which single basis makes a level option of 200 annual units equivalent to the reversed schedule, and count how many streams in the 81-stream universe `{0, 100, 200}` are equivalent to `[200, 0, 0, 200]` under `BASIS_A`. Explain why equivalence is relative to the chosen basis and why classes are not the same as individual streams. Present a verification table covering both basis values, relative equivalence, currying round trips, handler and projection round trips, exhaustive option matching, partition counts and purity. Record the actual commands and results you ran in your own terminal or editor. State what the compiler and sample tests do not prove and what stays outside C02: untrusted stream validation (C03), DB pension valuation (C04), real actuarial tables, mortality, interest, money, rounding, legal rules and browser compilation or execution.",
-            "es": "Analiza la equivalencia con las dos bases ficticias. Para el calendario `[100, 200, 300, 400]`, encuentra el pago anual level equivalente con cada base; para el calendario invertido `[400, 300, 200, 100]`, muestra qué opción level coincide con él con cada base. Identifica qué única base hace equivalente una opción level de 200 unidades anuales al calendario invertido y cuenta cuántos flujos del universo de 81 flujos `{0, 100, 200}` son equivalentes a `[200, 0, 0, 200]` con `BASIS_A`. Explica por qué la equivalencia es relativa a la base elegida y por qué las clases no son los flujos individuales. Presenta una tabla de verificación que cubra ambos valores de base, la equivalencia relativa, las idas y vueltas de currificación, las idas y vueltas de manejadores y proyecciones, la coincidencia exhaustiva de opciones, los conteos de particiones y la pureza. Registra los comandos reales y los resultados que ejecutaste en tu propia terminal o editor. Indica qué no demuestran el compilador ni las pruebas de muestra y qué queda fuera de C02: validación de flujos no confiables (C03), valoración de pensión de beneficio definido (C04), tablas actuariales reales, mortalidad, interés, dinero, redondeo, reglas legales y compilación o ejecución en el navegador."
+            "en": "Analyse equivalence under the two fictional bases. For the schedule `[100, 200, 300, 400]`, find the equivalent level annual payment under each basis; for the reversed schedule `[400, 300, 200, 100]`, show which level option it matches under each basis. Identify which single basis makes a level option of 200 annual units equivalent to the reversed schedule, and count how many streams in the 81-stream universe `{0, 100, 200}` are equivalent to `[200, 0, 0, 200]` under `BASIS_A`. Explain why equivalence is relative to the chosen basis and why classes are not the same as individual streams. Present a verification table covering both basis values, relative equivalence, currying round trips, handler and projection round trips, exhaustive option matching, partition counts and purity. Record the actual commands and results you ran in your own terminal or editor. State what the compiler and sample tests do not prove and what stays outside C02: untrusted stream validation (C03), benefit classification and weighting (C04), real actuarial tables, mortality, interest, money, rounding, legal rules and browser compilation or execution.",
+            "es": "Analiza la equivalencia con las dos bases ficticias. Para el calendario `[100, 200, 300, 400]`, encuentra el pago anual level equivalente con cada base; para el calendario invertido `[400, 300, 200, 100]`, muestra qué opción level coincide con él con cada base. Identifica qué única base hace equivalente una opción level de 200 unidades anuales al calendario invertido y cuenta cuántos flujos del universo de 81 flujos `{0, 100, 200}` son equivalentes a `[200, 0, 0, 200]` con `BASIS_A`. Explica por qué la equivalencia es relativa a la base elegida y por qué las clases no son los flujos individuales. Presenta una tabla de verificación que cubra ambos valores de base, la equivalencia relativa, las idas y vueltas de currificación, las idas y vueltas de manejadores y proyecciones, la coincidencia exhaustiva de opciones, los conteos de particiones y la pureza. Registra los comandos reales y los resultados que ejecutaste en tu propia terminal o editor. Indica qué no demuestran el compilador ni las pruebas de muestra y qué queda fuera de C02: validación de flujos no confiables (C03), clasificación y ponderación de beneficios (C04), tablas actuariales reales, mortalidad, interés, dinero, redondeo, reglas legales y compilación o ejecución en el navegador."
           },
           "rubric": [
             {
@@ -656,8 +656,8 @@
               "id": "p5-scope-limits",
               "points": 5,
               "text": {
-                "en": "Keeps the library pure and deterministic with no mutation, `Date`, `Math.random`, I/O, network, React, browser or storage APIs; labels every basis weight fictional with its source and date; excludes untrusted validation, DB valuation, real actuarial rules, money and rounding; uses no `any` or unchecked cast.",
-                "es": "Mantiene la biblioteca pura y determinista sin mutación, `Date`, `Math.random`, E/S, red, React, navegador ni API de almacenamiento; etiqueta cada peso de base como ficticio con su fuente y fecha; excluye validación no confiable, valoración de beneficio definido, reglas actuariales reales, dinero y redondeo; no usa `any` ni conversiones sin comprobar."
+                "en": "Keeps the library pure and deterministic with no mutation, `Date`, `Math.random`, I/O, network, React, browser or storage APIs; labels every basis weight fictional with its source and date; excludes untrusted validation, benefit classification, real actuarial rules, money and rounding; uses no `any` or unchecked cast.",
+                "es": "Mantiene la biblioteca pura y determinista sin mutación, `Date`, `Math.random`, E/S, red, React, navegador ni API de almacenamiento; etiqueta cada peso de base como ficticio con su fuente y fecha; excluye validación no confiable, clasificación de beneficios, reglas actuariales reales, dinero y redondeo; no usa `any` ni conversiones sin comprobar."
               }
             }
           ],
@@ -699,7 +699,7 @@
           },
           "prompt": {
             "en": "The Larkspur plan receives participant records from two offices as untrusted data. Define `Participant`, `Status`, `ValidationCode`, `ValidationIssue` and `ValidationResult<A>` with the readonly fields and literal unions from the brief. Write `parseParticipant(raw: unknown)` to reject non-objects, check the known fields in the fixed order, append sorted unknown-key issues, normalize ids and return all issues without a partial participant. Explain why callers must match the result before using a participant. For the malformed single-record example in the brief, derive the number of issues and the code of the first issue.",
-            "es": "El plan Larkspur recibe registros de participantes de dos oficinas como datos no confiables. Define `Participant`, `Status`, `ValidationCode`, `ValidationIssue` y `ValidationResult<A>` con los campos de solo lectura y las uniones literales del enunciado. Escribe `parseParticipant(raw: unknown)` para rechazar valores que no son objetos, revisar los campos conocidos en el orden fijo, agregar los problemas de claves desconocidas ordenados, normalizar los identificadores y devolver todos los problemas sin un participante parcial. Explica por qué quien llama debe hacer coincidir el resultado antes de usar un participante. Para el ejemplo de registro individual mal formado del enunciado, deriva el número de problemas y el código del primer problema."
+            "es": "El plan Larkspur recibe registros de participantes de dos oficinas como datos no confiables. Define `Participant`, `Status`, `ValidationCode`, `ValidationIssue` y `ValidationResult<A>` con los campos de solo lectura y las uniones literales de la guía. Escribe `parseParticipant(raw: unknown)` para rechazar valores que no son objetos, revisar los campos conocidos en el orden fijo, agregar los problemas de claves desconocidas ordenados, normalizar los identificadores y devolver todos los problemas sin un participante parcial. Explica por qué quien llama debe hacer coincidir el resultado antes de usar un participante. Para el ejemplo de registro individual mal formado de la guía, deriva el número de problemas y el código del primer problema."
           },
           "rubric": [
             {
@@ -740,7 +740,7 @@
               "id": "c03-parse-issue-count",
               "prompt": {
                 "en": "How many validation issues does `parseParticipant` return for the malformed single-record example in the brief? Give the number with digits only.",
-                "es": "¿Cuántos problemas de validación devuelve `parseParticipant` para el ejemplo de registro individual mal formado del enunciado? Da el número solo con dígitos."
+                "es": "¿Cuántos problemas de validación devuelve `parseParticipant` para el ejemplo de registro individual mal formado de la guía? Da el número solo con dígitos."
               },
               "answers": [
                 "5"
@@ -766,7 +766,7 @@
           },
           "prompt": {
             "en": "Extend validation to batches. Explain the canonical `participantId` normalization and construct `Participant` values only from valid input. Write `parseParticipants(raw: unknown)` to process elements in input order, prefix every issue path with its element index, accumulate issues from all elements, flag a later otherwise-valid record whose canonical id repeats an earlier valid id with `duplicate-id`, and return the valid list only when no issues exist. Use the sample batch in the brief to derive the canonical id of its first element and the total issue count.",
-            "es": "Extiende la validación a lotes. Explica la normalización canónica de `participantId` y construye valores `Participant` solo a partir de entrada válida. Escribe `parseParticipants(raw: unknown)` para procesar los elementos en orden de entrada, anteponer el índice del elemento a cada ruta de problema, acumular problemas de todos los elementos, marcar con `duplicate-id` un registro posterior que por lo demás es válido cuyo identificador canónico repite uno válido anterior y devolver la lista válida solo cuando no existen problemas. Usa el lote de ejemplo del enunciado para derivar el identificador canónico de su primer elemento y el número total de problemas."
+            "es": "Extiende la validación a lotes. Explica la normalización canónica de `participantId` y construye valores `Participant` solo a partir de entrada válida. Escribe `parseParticipants(raw: unknown)` para procesar los elementos en orden de entrada, anteponer el índice del elemento a cada ruta de problema, acumular problemas de todos los elementos, marcar con `duplicate-id` un registro posterior que por lo demás es válido cuyo identificador canónico repite uno válido anterior y devolver la lista válida solo cuando no existen problemas. Usa el lote de ejemplo de la guía para derivar el identificador canónico de su primer elemento y el número total de problemas."
           },
           "rubric": [
             {
@@ -807,7 +807,7 @@
               "id": "c03-normalized-id",
               "prompt": {
                 "en": "What canonical `participantId` does `parseParticipants` assign to the first element of the sample batch in the brief? Give the canonical identifier as text, with no quotes.",
-                "es": "¿Qué `participantId` canónico asigna `parseParticipants` al primer elemento del lote de ejemplo del enunciado? Da el identificador canónico como texto, sin comillas."
+                "es": "¿Qué `participantId` canónico asigna `parseParticipants` al primer elemento del lote de ejemplo de la guía? Da el identificador canónico como texto, sin comillas."
               },
               "answers": [
                 "LK-007"
@@ -833,7 +833,7 @@
           },
           "prompt": {
             "en": "Define the `Reconciliation` tagged sum with `MatchedEntry`, `ConflictEntry`, `RosterOnlyEntry`, `PayrollOnlyEntry` and `ConflictField` from the brief. Write `reconcile(roster, payroll)` to emit one entry per sorted canonical id, compare `ageYears`, `serviceMonths`, `status` and `annualUnits` in canonical order, and record both complete participants in a conflict without choosing a side. Write `matchReconciliation<A>(entry, cases)` with an exhaustive `switch` over all four tags and `assertNever`. For `LK-003` in the sample arrays, derive how many fields differ and list them in canonical order.",
-            "es": "Define la suma etiquetada `Reconciliation` con `MatchedEntry`, `ConflictEntry`, `RosterOnlyEntry`, `PayrollOnlyEntry` y `ConflictField` del enunciado. Escribe `reconcile(roster, payroll)` para emitir una entrada por cada identificador canónico ordenado, comparar `ageYears`, `serviceMonths`, `status` y `annualUnits` en orden canónico y registrar ambos participantes completos en un conflicto sin elegir un lado. Escribe `matchReconciliation<A>(entry, cases)` con un `switch` exhaustivo sobre las cuatro etiquetas y `assertNever`. Para `LK-003` en los arreglos de ejemplo, deriva cuántos campos difieren y enuméralos en orden canónico."
+            "es": "Define la suma etiquetada `Reconciliation` con `MatchedEntry`, `ConflictEntry`, `RosterOnlyEntry`, `PayrollOnlyEntry` y `ConflictField` de la guía. Escribe `reconcile(roster, payroll)` para emitir una entrada por cada identificador canónico ordenado, comparar `ageYears`, `serviceMonths`, `status` y `annualUnits` en orden canónico y registrar ambos participantes completos en un conflicto sin elegir un lado. Escribe `matchReconciliation<A>(entry, cases)` con un `switch` exhaustivo sobre las cuatro etiquetas y `assertNever`. Para `LK-003` en los arreglos de ejemplo, deriva cuántos campos difieren y enuméralos en orden canónico."
           },
           "rubric": [
             {
@@ -874,7 +874,7 @@
               "id": "c03-conflict-field-count",
               "prompt": {
                 "en": "For `LK-003` in the sample roster and payroll arrays in the brief, how many fields differ? Give the number with digits only.",
-                "es": "Para `LK-003` en los arreglos de roster y nómina de ejemplo del enunciado, ¿cuántos campos difieren? Da el número solo con dígitos."
+                "es": "Para `LK-003` en los arreglos de roster y nómina de ejemplo de la guía, ¿cuántos campos difieren? Da el número solo con dígitos."
               },
               "answers": [
                 "2"
@@ -900,7 +900,7 @@
           },
           "prompt": {
             "en": "Reconcile the sample validated roster and payroll arrays in the brief by canonical id. Determine how many entries the result contains and how many entries are `matched`, and explain how the sorted union of ids partitions the records into four outcomes without comparing array positions. Show that reversing either input array produces the same sorted entries and no mutation.",
-            "es": "Concilia los arreglos de roster y nómina validados de ejemplo del enunciado por identificador canónico. Determina cuántas entradas contiene el resultado y cuántas entradas son `matched`, y explica cómo la unión ordenada de identificadores parte los registros en cuatro resultados sin comparar posiciones del arreglo. Muestra que invertir cualquiera de los arreglos de entrada produce las mismas entradas ordenadas y ninguna modificación."
+            "es": "Concilia los arreglos de roster y nómina validados de ejemplo de la guía por identificador canónico. Determina cuántas entradas contiene el resultado y cuántas entradas son `matched`, y explica cómo la unión ordenada de identificadores parte los registros en cuatro resultados sin comparar posiciones del arreglo. Muestra que invertir cualquiera de los arreglos de entrada produce las mismas entradas ordenadas y ninguna modificación."
           },
           "rubric": [
             {
@@ -941,7 +941,7 @@
               "id": "c03-entry-count",
               "prompt": {
                 "en": "How many entries does `reconcile` return for the sample roster and payroll arrays in the brief? Give the number with digits only.",
-                "es": "¿Cuántas entradas devuelve `reconcile` para los arreglos de roster y nómina de ejemplo del enunciado? Da el número solo con dígitos."
+                "es": "¿Cuántas entradas devuelve `reconcile` para los arreglos de roster y nómina de ejemplo de la guía? Da el número solo con dígitos."
               },
               "answers": [
                 "6"
@@ -1008,7 +1008,7 @@
               "id": "c03-confirmed-units",
               "prompt": {
                 "en": "Using the summary rule in the brief, what is `confirmedAnnualUnits` for the sample reconciliation? Give the number with digits only.",
-                "es": "Con la regla de resumen del enunciado, ¿cuál es `confirmedAnnualUnits` para la conciliación de ejemplo? Da el número solo con dígitos."
+                "es": "Con la regla de resumen de la guía, ¿cuál es `confirmedAnnualUnits` para la conciliación de ejemplo? Da el número solo con dígitos."
               },
               "answers": [
                 "1080"
@@ -1036,20 +1036,20 @@
         {
           "id": "basis-and-accrual",
           "title": {
-            "en": "Fictional valuation bases and accrued annual units",
-            "es": "Bases ficticias de valoración y unidades anuales acumuladas"
+            "en": "Fictional benefit bases and accrued annual units",
+            "es": "Bases ficticias de beneficios y unidades anuales acumuladas"
           },
           "prompt": {
-            "en": "The Larkspur plan office values defined-benefit pensions from validated participant records and an explicit fictional valuation basis. Define `BasisId`, `Status`, `Participant`, `ValuationBasis`, `BASIS_A` and `BASIS_B` with the readonly fields, constants and invariants from the brief. Write `accruedAnnualUnits(participant, basis)` with exact integer arithmetic and the single integer-floor step in the brief, and explain how the accrual rate is basis-relative. For participant `LK-101` in the sample roster, derive the accrued annual units under `BASIS_A` and under `BASIS_B`.",
-            "es": "La oficina del plan Larkspur valora pensiones de beneficio definido a partir de registros de participantes validados y una base de valoración ficticia explícita. Define `BasisId`, `Status`, `Participant`, `ValuationBasis`, `BASIS_A` y `BASIS_B` con los campos de solo lectura, las constantes y los invariantes del enunciado. Escribe `accruedAnnualUnits(participant, basis)` con aritmética entera exacta y el único paso de redondeo entero hacia abajo del enunciado, y explica cómo la tasa de acumulación es relativa a la base. Para el participante `LK-101` de la cartera de ejemplo, deriva las unidades anuales acumuladas con `BASIS_A` y con `BASIS_B`."
+            "en": "The Larkspur plan office classifies defined-benefit pensions and applies fictional weights to them from validated participant records and an explicit fictional benefit basis. Define `BasisId`, `Status`, `Participant`, `BenefitBasis`, `BASIS_A` and `BASIS_B` with the readonly fields, constants and invariants from the brief. Write `accruedAnnualUnits(participant, basis)` with exact integer arithmetic and the single integer-floor step in the brief, and explain how the accrual rate is basis-relative. For participant `LK-101` in the sample roster, derive the accrued annual units under `BASIS_A` and under `BASIS_B`.",
+            "es": "La oficina del plan Larkspur clasifica pensiones de beneficio definido y les aplica pesos ficticios a partir de registros de participantes validados y una base de beneficios ficticia explícita. Define `BasisId`, `Status`, `Participant`, `BenefitBasis`, `BASIS_A` y `BASIS_B` con los campos de solo lectura, las constantes y los invariantes de la guía. Escribe `accruedAnnualUnits(participant, basis)` con aritmética entera exacta y el único paso de redondeo entero hacia abajo de la guía, y explica cómo la tasa de acumulación es relativa a la base. Para el participante `LK-101` de la cartera de ejemplo, deriva las unidades anuales acumuladas con `BASIS_A` y con `BASIS_B`."
           },
           "rubric": [
             {
               "id": "p1-readonly-types",
               "points": 5,
               "text": {
-                "en": "Defines `BasisId`, `Status`, `Participant`, `ValuationBasis`, `BASIS_A` and `BASIS_B` with readonly fields, literal unions, exact constants and no `any`.",
-                "es": "Define `BasisId`, `Status`, `Participant`, `ValuationBasis`, `BASIS_A` y `BASIS_B` con campos de solo lectura, uniones literales, constantes exactas y sin `any`."
+                "en": "Defines `BasisId`, `Status`, `Participant`, `BenefitBasis`, `BASIS_A` and `BASIS_B` with readonly fields, literal unions, exact constants and no `any`.",
+                "es": "Define `BasisId`, `Status`, `Participant`, `BenefitBasis`, `BASIS_A` y `BASIS_B` con campos de solo lectura, uniones literales, constantes exactas y sin `any`."
               }
             },
             {
@@ -1057,7 +1057,7 @@
               "points": 5,
               "text": {
                 "en": "Both fictional bases match the brief and obey the stated invariants; accrual reads the basis accrual field instead of hardcoding a Larkspur rate.",
-                "es": "Ambas bases ficticias coinciden con el enunciado y cumplen los invariantes indicados; la acumulación lee el campo de acumulación de la base en vez de fijar una tasa de Larkspur."
+                "es": "Ambas bases ficticias coinciden con la guía y cumplen los invariantes indicados; la acumulación lee el campo de acumulación de la base en vez de fijar una tasa de Larkspur."
               }
             },
             {
@@ -1107,8 +1107,8 @@
             "es": "Clasificación de jubilación y orden de prioridad"
           },
           "prompt": {
-            "en": "Extend the engine with `RetirementTag` and `classify(participant, basis)`. Apply the four priority rules from the brief exactly, including the inclusive thresholds and the rule that employment status does not bypass an earlier band. Use the basis fields instead of hardcoded ages or service limits. For the sample roster under `BASIS_A`, state the retirement tag of `LK-104` and count how many sample participants receive the `not-eligible` tag.",
-            "es": "Amplía el motor con `RetirementTag` y `classify(participant, basis)`. Aplica exactamente las cuatro reglas de prioridad del enunciado, incluidos los umbrales inclusivos y la regla de que el estado de empleo no salta una banda anterior. Usa los campos de la base en vez de edades o límites de servicio fijos. Para la cartera de ejemplo con `BASIS_A`, indica la etiqueta de jubilación de `LK-104` y cuenta cuántos participantes de ejemplo reciben la etiqueta `not-eligible`."
+            "en": "Extend the library with `RetirementTag` and `classify(participant, basis)`. Apply the four priority rules from the brief exactly, including the inclusive thresholds and the rule that employment status does not bypass an earlier band. Use the basis fields instead of hardcoded ages or service limits. For the sample roster under `BASIS_A`, state the retirement tag of `LK-104` and count how many sample participants receive the `not-eligible` tag.",
+            "es": "Amplía la biblioteca con `RetirementTag` y `classify(participant, basis)`. Aplica exactamente las cuatro reglas de prioridad de la guía, incluidos los umbrales inclusivos y la regla de que el estado de empleo no salta una banda anterior. Usa los campos de la base en vez de edades o límites de servicio fijos. Para la cartera de ejemplo con `BASIS_A`, indica la etiqueta de jubilación de `LK-104` y cuenta cuántos participantes de ejemplo reciben la etiqueta `not-eligible`."
           },
           "rubric": [
             {
@@ -1124,7 +1124,7 @@
               "points": 5,
               "text": {
                 "en": "Applies the priority rules in the brief in order; a terminated participant who meets a higher-priority band is not moved to the deferred band.",
-                "es": "Aplica las reglas de prioridad del enunciado en orden; un participante con estado terminado que cumple una banda de mayor prioridad no se mueve a la banda diferida."
+                "es": "Aplica las reglas de prioridad de la guía en orden; un participante con estado terminado que cumple una banda de mayor prioridad no se mueve a la banda diferida."
               }
             },
             {
@@ -1174,32 +1174,32 @@
             "es": "Ajustes, resultados etiquetados y coincidencia exhaustiva"
           },
           "prompt": {
-            "en": "The engine must return a tagged `ValuationOutcome` for each participant. Define `NormalOutcome`, `EarlyOutcome`, `DeferredOutcome`, `NotEligibleOutcome` and `ValuationOutcome` with the readonly fields from the brief. Write `valueParticipant` to apply the accrued amount and the exact adjustment or floor step for each tag, and `matchValuation` as an exhaustive `switch` with the readonly handler object and a default `assertNever(value: never): never`. Explain why a missing handler must fail to compile. For `LK-102` under `BASIS_A`, derive the early `reductionPermille` and the adjusted annual units.",
-            "es": "El motor debe devolver un `ValuationOutcome` etiquetado para cada participante. Define `NormalOutcome`, `EarlyOutcome`, `DeferredOutcome`, `NotEligibleOutcome` y `ValuationOutcome` con los campos de solo lectura del enunciado. Escribe `valueParticipant` para aplicar el monto acumulado y el ajuste exacto o el paso de redondeo hacia abajo de cada etiqueta, y `matchValuation` como un `switch` exhaustivo con el objeto de manejadores de solo lectura y una rama predeterminada `assertNever(value: never): never`. Explica por qué un manejador faltante debe fallar al compilar. Para `LK-102` con `BASIS_A`, deriva el `reductionPermille` anticipado y las unidades anuales ajustadas."
+            "en": "The library must return a tagged `BenefitOutcome` for each participant. Define `NormalOutcome`, `EarlyOutcome`, `DeferredOutcome`, `NotEligibleOutcome` and `BenefitOutcome` with the readonly fields from the brief. Write `weighParticipant` to apply the accrued amount and the exact adjustment or floor step for each tag, and `matchBenefit` as an exhaustive `switch` with the readonly handler object and a default `assertNever(value: never): never`. Explain why a missing handler must fail to compile. For `LK-102` under `BASIS_A`, derive the early `reductionPermille` and the adjusted annual units.",
+            "es": "La biblioteca debe devolver un `BenefitOutcome` etiquetado para cada participante. Define `NormalOutcome`, `EarlyOutcome`, `DeferredOutcome`, `NotEligibleOutcome` y `BenefitOutcome` con los campos de solo lectura de la guía. Escribe `weighParticipant` para aplicar el monto acumulado y el ajuste exacto o el paso de redondeo hacia abajo de cada etiqueta, y `matchBenefit` como un `switch` exhaustivo con el objeto de manejadores de solo lectura y una rama predeterminada `assertNever(value: never): never`. Explica por qué un manejador faltante debe fallar al compilar. Para `LK-102` con `BASIS_A`, deriva el `reductionPermille` anticipado y las unidades anuales ajustadas."
           },
           "rubric": [
             {
               "id": "p3-outcome-types",
               "points": 5,
               "text": {
-                "en": "Defines the four tagged outcome types and `ValuationOutcome` with readonly fields; the not-eligible variant has no value fields.",
-                "es": "Define los cuatro tipos de resultado etiquetados y `ValuationOutcome` con campos de solo lectura; la variante no elegible no tiene campos de valor."
+                "en": "Defines the four tagged outcome types and `BenefitOutcome` with readonly fields; the not-eligible variant has no value fields.",
+                "es": "Define los cuatro tipos de resultado etiquetados y `BenefitOutcome` con campos de solo lectura; la variante no elegible no tiene campos de valor."
               }
             },
             {
               "id": "p3-adjustment-rules",
               "points": 5,
               "text": {
-                "en": "`valueParticipant` uses `classify` and `accruedAnnualUnits`, computes the stated early months, reduction and deferred augmentation with the indicated floor steps, uses basis fields and does not mutate inputs.",
-                "es": "`valueParticipant` usa `classify` y `accruedAnnualUnits`, calcula los meses anticipados, la reducción y el aumento diferido indicados con los pasos de redondeo hacia abajo, usa campos de la base y no modifica las entradas."
+                "en": "`weighParticipant` uses `classify` and `accruedAnnualUnits`, computes the stated early months, reduction and deferred augmentation with the indicated floor steps, uses basis fields and does not mutate inputs.",
+                "es": "`weighParticipant` usa `classify` y `accruedAnnualUnits`, calcula los meses anticipados, la reducción y el aumento diferido indicados con los pasos de redondeo hacia abajo, usa campos de la base y no modifica las entradas."
               }
             },
             {
               "id": "p3-exhaustive-match",
               "points": 5,
               "text": {
-                "en": "`matchValuation` uses a generic handler object, switches over all four tags, passes the narrowed outcome to its handler and ends with `assertNever`; a missing handler or new tag fails to compile.",
-                "es": "`matchValuation` usa un objeto genérico de manejadores, recorre las cuatro etiquetas en un `switch`, pasa el resultado estrechado a su manejador y termina con `assertNever`; un manejador faltante o una etiqueta nueva falla al compilar."
+                "en": "`matchBenefit` uses a generic handler object, switches over all four tags, passes the narrowed outcome to its handler and ends with `assertNever`; a missing handler or new tag fails to compile.",
+                "es": "`matchBenefit` usa un objeto genérico de manejadores, recorre las cuatro etiquetas en un `switch`, pasa el resultado estrechado a su manejador y termina con `assertNever`; un manejador faltante o una etiqueta nueva falla al compilar."
               }
             },
             {
@@ -1237,12 +1237,12 @@
         {
           "id": "present-value-and-portfolio",
           "title": {
-            "en": "Four-year present value and sorted portfolio",
-            "es": "Valor presente a cuatro años y cartera ordenada"
+            "en": "Four-year weighted total and sorted portfolio",
+            "es": "Total ponderado a cuatro años y cartera ordenada"
           },
           "prompt": {
-            "en": "Add `PaymentStream`, `levelStream` and `presentValueUnits` with the four synthetic payment weights from the basis. Compute each eligible outcome's `presentValueUnits` with exact integer multiplication and no rounding beyond the stated floor steps. Write `valuePortfolio(participants, basis)` to evaluate trusted validated participants with unique canonical ids, return exactly one entry per participant sorted by ascending identifier and keep inputs unchanged. For the sample roster under `BASIS_A`, derive the number of portfolio entries and the `presentValueUnits` of `LK-102`.",
-            "es": "Agrega `PaymentStream`, `levelStream` y `presentValueUnits` con los cuatro pesos de pago sintéticos de la base. Calcula el `presentValueUnits` de cada resultado elegible con multiplicación entera exacta y sin redondeo más allá de los pasos de redondeo hacia abajo indicados. Escribe `valuePortfolio(participants, basis)` para evaluar participantes validados y confiables con identificadores canónicos únicos, devolver exactamente una entrada por participante ordenada por identificador ascendente y mantener las entradas sin cambios. Para la cartera de ejemplo con `BASIS_A`, deriva el número de entradas de la cartera y el `presentValueUnits` de `LK-102`."
+            "en": "Add `PaymentStream`, `levelStream` and `weightedUnits` with the four synthetic payment weights from the basis. Compute each eligible outcome's `weightedUnits` with exact integer multiplication and no rounding beyond the stated floor steps. Write `weighPortfolio(participants, basis)` to evaluate trusted validated participants with unique canonical ids, return exactly one entry per participant sorted by ascending identifier and keep inputs unchanged. For the sample roster under `BASIS_A`, derive the number of portfolio entries and the `weightedUnits` of `LK-102`.",
+            "es": "Agrega `PaymentStream`, `levelStream` y `weightedUnits` con los cuatro pesos de pago sintéticos de la base. Calcula el `weightedUnits` de cada resultado elegible con multiplicación entera exacta y sin redondeo más allá de los pasos de redondeo hacia abajo indicados. Escribe `weighPortfolio(participants, basis)` para evaluar participantes validados y confiables con identificadores canónicos únicos, devolver exactamente una entrada por participante ordenada por identificador ascendente y mantener las entradas sin cambios. Para la cartera de ejemplo con `BASIS_A`, deriva el número de entradas de la cartera y el `weightedUnits` de `LK-102`."
           },
           "rubric": [
             {
@@ -1257,24 +1257,24 @@
               "id": "p4-outcome-values",
               "points": 5,
               "text": {
-                "en": "Computes `presentValueUnits` for normal, early and deferred outcomes from adjusted annual units, leaves the not-eligible outcome without present value and does not mutate inputs.",
-                "es": "Calcula `presentValueUnits` para los resultados normal, anticipado y diferido a partir de las unidades anuales ajustadas, deja al resultado no elegible sin valor presente y no modifica las entradas."
+                "en": "Computes `weightedUnits` for normal, early and deferred outcomes from adjusted annual units, leaves the not-eligible outcome without weighted total and does not mutate inputs.",
+                "es": "Calcula `weightedUnits` para los resultados normal, anticipado y diferido a partir de las unidades anuales ajustadas, deja al resultado no elegible sin total ponderado y no modifica las entradas."
               }
             },
             {
               "id": "p4-sorted-portfolio",
               "points": 5,
               "text": {
-                "en": "`valuePortfolio` returns one outcome per trusted participant sorted by ascending default string identifier order, is independent of input order, handles empty input and does not validate, deduplicate or mutate.",
-                "es": "`valuePortfolio` devuelve un resultado por participante confiable ordenado por identificador ascendente con el orden de cadena predeterminado, es independiente del orden de entrada, maneja entrada vacía y no valida, quita duplicados ni modifica."
+                "en": "`weighPortfolio` returns one outcome per trusted participant sorted by ascending default string identifier order, is independent of input order, handles empty input and does not validate, deduplicate or mutate.",
+                "es": "`weighPortfolio` devuelve un resultado por participante confiable ordenado por identificador ascendente con el orden de cadena predeterminado, es independiente del orden de entrada, maneja entrada vacía y no valida, quita duplicados ni modifica."
               }
             },
             {
               "id": "p4-portfolio-tests",
               "points": 5,
               "text": {
-                "en": "Tests both streams and weights, every valued tag, sorted identifiers, reversed input, empty input and the sample entry count and present value derived in the evidence.",
-                "es": "Prueba ambos flujos y pesos, cada etiqueta valorada, identificadores ordenados, entrada invertida, entrada vacía y el conteo de entradas y el valor presente de ejemplo derivados en la evidencia."
+                "en": "Tests both streams and weights, every weighted tag, sorted identifiers, reversed input, empty input and the sample entry count and weighted total derived in the evidence.",
+                "es": "Prueba ambos flujos y pesos, cada etiqueta ponderada, identificadores ordenados, entrada invertida, entrada vacía y el conteo de entradas y el total ponderado de ejemplo derivados en la evidencia."
               }
             }
           ],
@@ -1282,8 +1282,8 @@
             {
               "id": "c04-entry-count",
               "prompt": {
-                "en": "How many entries does `valuePortfolio` return for the sample roster under `BASIS_A`? Give the number with digits only.",
-                "es": "¿Cuántas entradas devuelve `valuePortfolio` para la cartera de ejemplo con `BASIS_A`? Da el número solo con dígitos."
+                "en": "How many entries does `weighPortfolio` return for the sample roster under `BASIS_A`? Give the number with digits only.",
+                "es": "¿Cuántas entradas devuelve `weighPortfolio` para la cartera de ejemplo con `BASIS_A`? Da el número solo con dígitos."
               },
               "answers": [
                 "6"
@@ -1292,8 +1292,8 @@
             {
               "id": "c04-early-present-value",
               "prompt": {
-                "en": "What is `presentValueUnits` for `LK-102` under `BASIS_A`? Give the number with digits only.",
-                "es": "¿Cuál es `presentValueUnits` para `LK-102` con `BASIS_A`? Da el número solo con dígitos."
+                "en": "What is `weightedUnits` for `LK-102` under `BASIS_A`? Give the number with digits only.",
+                "es": "¿Cuál es `weightedUnits` para `LK-102` con `BASIS_A`? Da el número solo con dígitos."
               },
               "answers": [
                 "2580"
@@ -1308,24 +1308,24 @@
             "es": "Resumen de cartera, verificación y límites"
           },
           "prompt": {
-            "en": "Define `ValuationSummary` and write `summarizeValuation(entries)` using `matchValuation` exhaustively to count all four tags, set `total` to the number of entries, and add `annualUnits` and `presentValueUnits` only for valued outcomes. Record the files, real `npx tsc --noEmit` and test commands, observed results, design decisions and derivations in the evidence, and state the fictional-domain and checks-only limits. For the full sample roster under `BASIS_A`, derive `totalAnnualUnits` and `totalPresentValueUnits`.",
-            "es": "Define `ValuationSummary` y escribe `summarizeValuation(entries)` usando `matchValuation` de forma exhaustiva para contar las cuatro etiquetas, fijar `total` al número de entradas y sumar `annualUnits` y `presentValueUnits` solo para los resultados valorados. Registra en la evidencia los archivos, los comandos reales `npx tsc --noEmit` y de prueba, los resultados observados, las decisiones de diseño y las derivaciones, e indica los límites de dominio ficticio y de comprobación de solo respuestas. Para la cartera completa de ejemplo con `BASIS_A`, deriva `totalAnnualUnits` y `totalPresentValueUnits`."
+            "en": "Define `BenefitSummary` and write `summarizeBenefits(entries)` using `matchBenefit` exhaustively to count all four tags, set `total` to the number of entries, and add `annualUnits` and `weightedUnits` only for weighted outcomes. Record the files, real `npx tsc --noEmit` and test commands, observed results, design decisions and derivations in the evidence, and state the fictional-domain and checks-only limits. For the full sample roster under `BASIS_A`, derive `totalAnnualUnits` and `totalWeightedUnits`.",
+            "es": "Define `BenefitSummary` y escribe `summarizeBenefits(entries)` usando `matchBenefit` de forma exhaustiva para contar las cuatro etiquetas, fijar `total` al número de entradas y sumar `annualUnits` y `weightedUnits` solo para los resultados ponderados. Registra en la evidencia los archivos, los comandos reales `npx tsc --noEmit` y de prueba, los resultados observados, las decisiones de diseño y las derivaciones, e indica los límites de dominio ficticio y de comprobación de solo respuestas. Para la cartera completa de ejemplo con `BASIS_A`, deriva `totalAnnualUnits` y `totalWeightedUnits`."
           },
           "rubric": [
             {
               "id": "p5-summary-shape",
               "points": 5,
               "text": {
-                "en": "Defines `ValuationSummary` with readonly counts and totals and computes each field from the entries without mutating them.",
-                "es": "Define `ValuationSummary` con conteos y totales de solo lectura y calcula cada campo a partir de las entradas sin modificarlas."
+                "en": "Defines `BenefitSummary` with readonly counts and totals and computes each field from the entries without mutating them.",
+                "es": "Define `BenefitSummary` con conteos y totales de solo lectura y calcula cada campo a partir de las entradas sin modificarlas."
               }
             },
             {
               "id": "p5-exhaustive-summary",
               "points": 5,
               "text": {
-                "en": "Uses `matchValuation` exhaustively, counts each tag, sets `total` to the entry count, adds annual and present-value units once for valued outcomes and adds zero for not-eligible.",
-                "es": "Usa `matchValuation` de forma exhaustiva, cuenta cada etiqueta, fija `total` al número de entradas, suma unidades anuales y de valor presente una vez para resultados valorados y suma cero para no elegible."
+                "en": "Uses `matchBenefit` exhaustively, counts each tag, sets `total` to the entry count, adds annual and weighted units once for weighted outcomes and adds zero for not-eligible.",
+                "es": "Usa `matchBenefit` de forma exhaustiva, cuenta cada etiqueta, fija `total` al número de entradas, suma unidades anuales y ponderadas una vez para resultados ponderados y suma cero para no elegible."
               }
             },
             {
@@ -1359,8 +1359,8 @@
             {
               "id": "c04-total-present-value",
               "prompt": {
-                "en": "For the full sample roster under `BASIS_A`, what is `totalPresentValueUnits`? Give the number with digits only.",
-                "es": "Para la cartera completa de ejemplo con `BASIS_A`, ¿cuál es `totalPresentValueUnits`? Da el número solo con dígitos."
+                "en": "For the full sample roster under `BASIS_A`, what is `totalWeightedUnits`? Give the number with digits only.",
+                "es": "Para la cartera completa de ejemplo con `BASIS_A`, ¿cuál es `totalWeightedUnits`? Da el número solo con dígitos."
               },
               "answers": [
                 "14600"
@@ -1383,7 +1383,7 @@
           },
           "prompt": {
             "en": "The fictional Larkspur plan office needs a pure rules engine that treats rules as data and never uses `eval`, `new Function` or generated code. Define `RetirementTag`, `NumericField`, `CaseFacts`, `Condition`, `ReviewReason`, the four effect types, `RuleEffect`, `Rule`, `RuleSet`, `SAMPLE_CASE` and `SAMPLE_RULES` with the readonly fields, literal unions, tagged sums and invariants from the brief. Explain why case facts and rule sets are trusted configuration and how the rule model keeps every condition and effect variant explicit. Count the rules in `SAMPLE_RULES` and the enabled rules in `SAMPLE_RULES`.",
-            "es": "La oficina ficticia del plan Larkspur necesita un motor de reglas puro que trate las reglas como datos y nunca use `eval`, `new Function` ni código generado. Define `RetirementTag`, `NumericField`, `CaseFacts`, `Condition`, `ReviewReason`, los cuatro tipos de efecto, `RuleEffect`, `Rule`, `RuleSet`, `SAMPLE_CASE` y `SAMPLE_RULES` con los campos de solo lectura, las uniones literales, las sumas etiquetadas y los invariantes del enunciado. Explica por qué los hechos del caso y los conjuntos de reglas son configuración confiable y cómo el modelo de reglas mantiene explícita cada variante de condición y de efecto. Cuenta las reglas en `SAMPLE_RULES` y las reglas habilitadas en `SAMPLE_RULES`."
+            "es": "La oficina ficticia del plan Larkspur necesita un motor de reglas puro que trate las reglas como datos y nunca use `eval`, `new Function` ni código generado. Define `RetirementTag`, `NumericField`, `CaseFacts`, `Condition`, `ReviewReason`, los cuatro tipos de efecto, `RuleEffect`, `Rule`, `RuleSet`, `SAMPLE_CASE` y `SAMPLE_RULES` con los campos de solo lectura, las uniones literales, las sumas etiquetadas y los invariantes de la guía. Explica por qué los hechos del caso y los conjuntos de reglas son configuración confiable y cómo el modelo de reglas mantiene explícita cada variante de condición y de efecto. Cuenta las reglas en `SAMPLE_RULES` y las reglas habilitadas en `SAMPLE_RULES`."
           },
           "rubric": [
             {
@@ -1399,7 +1399,7 @@
               "points": 5,
               "text": {
                 "en": "Defines `SAMPLE_CASE` and `SAMPLE_RULES` exactly as the brief states, including each condition, effect, priority, enabled flag and the fictional rule-set identifier, and explains the unique identifier and non-negative integer invariants.",
-                "es": "Define `SAMPLE_CASE` y `SAMPLE_RULES` exactamente como indica el enunciado, incluidos cada condición, efecto, prioridad, indicador de habilitación y el identificador ficticio del conjunto de reglas, y explica los invariantes de identificador único y de entero no negativo."
+                "es": "Define `SAMPLE_CASE` y `SAMPLE_RULES` exactamente como indica la guía, incluidos cada condición, efecto, prioridad, indicador de habilitación y el identificador ficticio del conjunto de reglas, y explica los invariantes de identificador único y de entero no negativo."
               }
             },
             {
@@ -1724,8 +1724,8 @@
             "es": "Modelo de mesa de trabajo, filas confiables e invariantes de muestra"
           },
           "prompt": {
-            "en": "The fictional Larkspur plan office needs a local-first offline actuarial workbench that treats validated C04 valuation rows and C05 rule-run results as trusted case rows without recomputing them. Define the readonly workbench types, literal unions, required API and `SAMPLE_WORKSPACE` from the brief, and explain the functional-core and imperative-shell split, the workspace invariants, the import bounds, the review reason rules and why C06 does not validate raw participant or rule inputs. For `SAMPLE_WORKSPACE`, derive the number of case rows and the total number of review-reason entries across the workspace. Explain why the sample is fictional and which limits apply.",
-            "es": "La oficina ficticia del plan Larkspur necesita una mesa de trabajo actuarial local-first sin conexión que trate filas de valoración validadas de C04 y resultados de ejecución de reglas de C05 como filas de casos confiables sin recalcularlas. Define los tipos readonly de la mesa de trabajo, las uniones literales, la API requerida y `SAMPLE_WORKSPACE` del enunciado, y explica la separación entre núcleo funcional y shell imperativo, los invariantes del espacio de trabajo, los límites de importación, las reglas de motivos de revisión y por qué C06 no valida entradas crudas de participantes o reglas. Para `SAMPLE_WORKSPACE`, deriva la cantidad de filas de casos y la cantidad total de entradas de motivos de revisión en el espacio de trabajo. Explica por qué la muestra es ficticia y qué límites aplican."
+            "en": "The fictional Larkspur plan office needs a local-first offline actuarial workbench that treats validated C04 weighting rows and C05 rule-run results as trusted case rows without recomputing them. Define the readonly workbench types, literal unions, required API and `SAMPLE_WORKSPACE` from the brief, and explain the functional-core and imperative-shell split, the workspace invariants, the import bounds, the review reason rules and why C06 does not validate raw participant or rule inputs. For `SAMPLE_WORKSPACE`, derive the number of case rows and the total number of review-reason entries across the workspace. Explain why the sample is fictional and which limits apply.",
+            "es": "La oficina ficticia del plan Larkspur necesita una mesa de trabajo actuarial local-first sin conexión que trate filas validadas de C04 y resultados de ejecución de reglas de C05 como filas de casos confiables sin recalcularlas. Define los tipos readonly de la mesa de trabajo, las uniones literales, la API requerida y `SAMPLE_WORKSPACE` de la guía, y explica la separación entre núcleo funcional y shell imperativo, los invariantes del espacio de trabajo, los límites de importación, las reglas de motivos de revisión y por qué C06 no valida entradas crudas de participantes o reglas. Para `SAMPLE_WORKSPACE`, deriva la cantidad de filas de casos y la cantidad total de entradas de motivos de revisión en el espacio de trabajo. Explica por qué la muestra es ficticia y qué límites aplican."
           },
           "rubric": [
             {
@@ -1740,8 +1740,8 @@
               "id": "p1-trusted-scope",
               "points": 5,
               "text": {
-                "en": "Treats validated C04 outcome units and C05 rule results as trusted case rows, does not recompute valuations or rules in C06, reads fields instead of hardcoding Larkspur sample values, and keeps the workbench inside C06 scope.",
-                "es": "Trata las unidades de resultado validadas de C04 y los resultados de reglas de C05 como filas de casos confiables, no recalcula valoraciones ni reglas en C06, lee campos en vez de fijar valores de muestra de Larkspur y mantiene la mesa de trabajo dentro del alcance de C06."
+                "en": "Treats validated C04 outcome units and C05 rule results as trusted case rows, does not recompute weights or rules in C06, reads fields instead of hardcoding Larkspur sample values, and keeps the workbench inside C06 scope.",
+                "es": "Trata las unidades de resultado validadas de C04 y los resultados de reglas de C05 como filas de casos confiables, no recalcula ponderaciones ni reglas en C06, lee campos en vez de fijar valores de muestra de Larkspur y mantiene la mesa de trabajo dentro del alcance de C06."
               }
             },
             {
@@ -1749,7 +1749,7 @@
               "points": 5,
               "text": {
                 "en": "`SAMPLE_WORKSPACE` matches the brief exactly and obeys every invariant for format, version, workspace id, basis, filter, stored case order, unique canonical case ids, retirement tags, integer bounds, review reasons, selected case and cleared review ids.",
-                "es": "`SAMPLE_WORKSPACE` coincide exactamente con el enunciado y cumple cada invariante de formato, versión, id de espacio de trabajo, base, filtro, orden guardado de casos, ids de caso canónicos únicos, etiquetas de retiro, límites enteros, motivos de revisión, caso seleccionado e ids de revisiones limpiadas."
+                "es": "`SAMPLE_WORKSPACE` coincide exactamente con la guía y cumple cada invariante de formato, versión, id de espacio de trabajo, base, filtro, orden guardado de casos, ids de caso canónicos únicos, etiquetas de retiro, límites enteros, motivos de revisión, caso seleccionado e ids de revisiones limpiadas."
               }
             },
             {
@@ -2047,7 +2047,7 @@
                 "es": "¿Cuántas unidades de código UTF-16 de longitud tiene `serializeWorkspace(SAMPLE_WORKSPACE)`? Da el número solo con dígitos."
               },
               "answers": [
-                "980"
+                "956"
               ]
             }
           ]
@@ -2067,7 +2067,7 @@
           },
           "prompt": {
             "en": "The fictional Juniper Ridge claims office needs a typed pure TypeScript library for synthetic claim notices. Define the readonly `ClaimNotice` and `ClaimRecord` types, the channel, coverage tier, band and status literal unions, the required API and `SAMPLE_NOTICES` from the brief. Explain the validation order, plain-object rejection, identifier normalization, bounds and extra-key handling of `parseClaimNotice`, and why all data is fictional. For `RAW_INVALID_NOTICE`, derive the total number of validation issues and the exact issue order. For `SAMPLE_NOTICES`, derive the number of notices and explain the trusted-record boundary.",
-            "es": "La oficina ficticia de siniestros Juniper Ridge necesita una biblioteca pura tipada de TypeScript para avisos de siniestro sintéticos. Define los tipos readonly `ClaimNotice` y `ClaimRecord`, las uniones literales de canal, nivel de cobertura, banda y estado, la API requerida y `SAMPLE_NOTICES` del brief. Explica el orden de validación, el rechazo de objetos que no son planos, la normalización de identificadores, los límites y el manejo de claves extra de `parseClaimNotice`, y por qué todos los datos son ficticios. Para `RAW_INVALID_NOTICE`, deriva la cantidad total de problemas de validación y el orden exacto de los problemas. Para `SAMPLE_NOTICES`, deriva la cantidad de avisos y explica el límite de registros confiables."
+            "es": "La oficina ficticia de siniestros Juniper Ridge necesita una biblioteca pura tipada de TypeScript para avisos de siniestro sintéticos. Define los tipos readonly `ClaimNotice` y `ClaimRecord`, las uniones literales de canal, nivel de cobertura, banda y estado, la API requerida y `SAMPLE_NOTICES` de la guía. Explica el orden de validación, el rechazo de objetos que no son planos, la normalización de identificadores, los límites y el manejo de claves extra de `parseClaimNotice`, y por qué todos los datos son ficticios. Para `RAW_INVALID_NOTICE`, deriva la cantidad total de problemas de validación y el orden exacto de los problemas. Para `SAMPLE_NOTICES`, deriva la cantidad de avisos y explica el límite de registros confiables."
           },
           "rubric": [
             {
@@ -2099,7 +2099,7 @@
               "points": 5,
               "text": {
                 "en": "`SAMPLE_NOTICES` matches the brief exactly with unique valid ids and trusted boundaries; derives the invalid issue count and order and the sample notice count with row-level reasoning; labels all data and rules fictional with source and date and records actual commands, results and limits in the evidence.",
-                "es": "`SAMPLE_NOTICES` coincide exactamente con el brief con identificadores únicos válidos y límites confiables; deriva la cantidad y el orden de los problemas del aviso inválido y la cantidad de avisos de muestra con razonamiento por fila; etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
+                "es": "`SAMPLE_NOTICES` coincide exactamente con la guía con identificadores únicos válidos y límites confiables; deriva la cantidad y el orden de los problemas del aviso inválido y la cantidad de avisos de muestra con razonamiento por fila; etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
               }
             }
           ],
@@ -2142,7 +2142,7 @@
               "points": 5,
               "text": {
                 "en": "Implements `deductibleUnits`, `bandFactorPermille` and `channelFeeUnits` with exhaustive `switch` statements and `assertNever` over each literal union, using the exact deductible, factor and fee values from the brief without unchecked casts or silent fallbacks.",
-                "es": "Implementa `deductibleUnits`, `bandFactorPermille` y `channelFeeUnits` con sentencias `switch` exhaustivas y `assertNever` sobre cada unión literal, usando los valores exactos de franquicia, factor y tarifa del brief sin conversiones no comprobadas ni respaldos silenciosos."
+                "es": "Implementa `deductibleUnits`, `bandFactorPermille` y `channelFeeUnits` con sentencias `switch` exhaustivas y `assertNever` sobre cada unión literal, usando los valores exactos de franquicia, factor y tarifa de la guía sin conversiones no comprobadas ni respaldos silenciosos."
               }
             },
             {
@@ -2268,7 +2268,7 @@
           },
           "prompt": {
             "en": "Define `processPayments` and `pipelineSummary` with the exact semantics from the brief. Explain how instructions are visited in order, when an instruction counts as ignored, how claim order and immutability are preserved, and how the summary counts bands and statuses and totals reserve, payable, paid, remaining reserve, remaining payable and settled claims. Run `SAMPLE_NOTICES` through `toClaimRecord`, start review, approve and `processPayments` with `SAMPLE_PAYMENTS`, then derive the settled claim count and the remaining reserve units after all payments. Show each affected claim and its status.",
-            "es": "Define `processPayments` y `pipelineSummary` con la semántica exacta del brief. Explica cómo se recorren las instrucciones en orden, cuándo una instrucción cuenta como omitida, cómo se conservan el orden de los siniestros y la inmutabilidad, y cómo el resumen cuenta bandas y estados y suma reserva, pagable, pagado, reserva restante, pagable restante y siniestros liquidados. Pasa `SAMPLE_NOTICES` por `toClaimRecord`, inicio de revisión, aprobación y `processPayments` con `SAMPLE_PAYMENTS`, luego deriva la cantidad de siniestros liquidados y las unidades de reserva restantes después de todos los pagos. Muestra cada siniestro afectado y su estado."
+            "es": "Define `processPayments` y `pipelineSummary` con la semántica exacta de la guía. Explica cómo se recorren las instrucciones en orden, cuándo una instrucción cuenta como omitida, cómo se conservan el orden de los siniestros y la inmutabilidad, y cómo el resumen cuenta bandas y estados y suma reserva, pagable, pagado, reserva restante, pagable restante y siniestros liquidados. Pasa `SAMPLE_NOTICES` por `toClaimRecord`, inicio de revisión, aprobación y `processPayments` con `SAMPLE_PAYMENTS`, luego deriva la cantidad de siniestros liquidados y las unidades de reserva restantes después de todos los pagos. Muestra cada siniestro afectado y su estado."
           },
           "rubric": [
             {
@@ -2409,7 +2409,7 @@
           },
           "prompt": {
             "en": "The fictional Alder Basin bond desk needs a typed pure TypeScript library for synthetic bond terms. Define the readonly `BondTerms`, `CashFlow` and `BondValuation` types, the coupon frequency, credit tier and price class literal unions, the required API, `BASE_MARKET_YIELD_BPS` and `SAMPLE_BONDS` from the brief. Explain the validation order, plain-object rejection, identifier normalization, bounds and extra-key handling of `parseBondTerms`, and why all data and formulas are fictional. For `RAW_INVALID_BOND`, derive the total number of validation issues and the exact issue order. For `SAMPLE_BONDS`, derive the number of bonds and explain the trusted-term boundary.",
-            "es": "La mesa ficticia de bonos Alder Basin necesita una biblioteca pura tipada de TypeScript para términos sintéticos de bonos. Define los tipos readonly `BondTerms`, `CashFlow` y `BondValuation`, las uniones literales de frecuencia de cupón, nivel de crédito y clase de precio, la API requerida, `BASE_MARKET_YIELD_BPS` y `SAMPLE_BONDS` del brief. Explica el orden de validación, el rechazo de objetos que no son planos, la normalización de identificadores, los límites y el manejo de claves extra de `parseBondTerms`, y por qué todos los datos y fórmulas son ficticios. Para `RAW_INVALID_BOND`, deriva la cantidad total de problemas de validación y el orden exacto de los problemas. Para `SAMPLE_BONDS`, deriva la cantidad de bonos y explica el límite de términos confiables."
+            "es": "La mesa ficticia de bonos Alder Basin necesita una biblioteca pura tipada de TypeScript para términos sintéticos de bonos. Define los tipos readonly `BondTerms`, `CashFlow` y `BondValuation`, las uniones literales de frecuencia de cupón, nivel de crédito y clase de precio, la API requerida, `BASE_MARKET_YIELD_BPS` y `SAMPLE_BONDS` de la guía. Explica el orden de validación, el rechazo de objetos que no son planos, la normalización de identificadores, los límites y el manejo de claves extra de `parseBondTerms`, y por qué todos los datos y fórmulas son ficticios. Para `RAW_INVALID_BOND`, deriva la cantidad total de problemas de validación y el orden exacto de los problemas. Para `SAMPLE_BONDS`, deriva la cantidad de bonos y explica el límite de términos confiables."
           },
           "rubric": [
             {
@@ -2441,7 +2441,7 @@
               "points": 5,
               "text": {
                 "en": "`SAMPLE_BONDS` and `BASE_MARKET_YIELD_BPS` match the brief exactly with unique valid ids and trusted boundaries; derives the invalid issue count and order and the sample bond count with row-level reasoning; labels all data and formulas fictional with source and date and records actual commands, results and limits in the evidence.",
-                "es": "`SAMPLE_BONDS` y `BASE_MARKET_YIELD_BPS` coinciden exactamente con el brief con identificadores únicos válidos y límites confiables; deriva la cantidad y el orden de los problemas inválidos y la cantidad de bonos de muestra con razonamiento por fila; etiqueta todos los datos y fórmulas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
+                "es": "`SAMPLE_BONDS` y `BASE_MARKET_YIELD_BPS` coinciden exactamente con la guía con identificadores únicos válidos y límites confiables; deriva la cantidad y el orden de los problemas inválidos y la cantidad de bonos de muestra con razonamiento por fila; etiqueta todos los datos y fórmulas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
               }
             }
           ],
@@ -2484,7 +2484,7 @@
               "points": 5,
               "text": {
                 "en": "Implements `periodsPerYear` and `creditSpreadBps` with exhaustive `switch` statements and `assertNever` over each literal union, using the exact periods and spread values from the brief without unchecked casts or silent fallbacks.",
-                "es": "Implementa `periodsPerYear` y `creditSpreadBps` con sentencias `switch` exhaustivas y `assertNever` sobre cada unión literal, usando los valores exactos de periodos y diferenciales del brief sin conversiones no comprobadas ni respaldos silenciosos."
+                "es": "Implementa `periodsPerYear` y `creditSpreadBps` con sentencias `switch` exhaustivas y `assertNever` sobre cada unión literal, usando los valores exactos de periodos y diferenciales de la guía sin conversiones no comprobadas ni respaldos silenciosos."
               }
             },
             {
@@ -2543,7 +2543,7 @@
           },
           "prompt": {
             "en": "Define `presentValueUnits` and `valueBond` with the `BondValuation` fields from the brief. Explain how each flow is discounted with the integer factor and floor, how empty flows behave, how the period yield includes the credit spread and frequency, and why a +100 basis-point shock is a second valuation at the higher market yield. For `AB-103`, derive its present value at `BASE_MARKET_YIELD_BPS` and at `BASE_MARKET_YIELD_BPS + 100`, showing the discount yield, period yield, discount factors and discounted flows.",
-            "es": "Define `presentValueUnits` y `valueBond` con los campos de `BondValuation` del brief. Explica cómo se descuenta cada flujo con el factor entero y el piso, cómo se comportan los flujos vacíos, cómo el rendimiento por periodo incluye el diferencial de crédito y la frecuencia y por qué una sacudida de +100 puntos básicos es una segunda valoración con el rendimiento de mercado más alto. Para `AB-103`, deriva su valor presente en `BASE_MARKET_YIELD_BPS` y en `BASE_MARKET_YIELD_BPS + 100`, mostrando el rendimiento de descuento, el rendimiento por periodo, los factores de descuento y los flujos descontados."
+            "es": "Define `presentValueUnits` y `valueBond` con los campos de `BondValuation` de la guía. Explica cómo se descuenta cada flujo con el factor entero y el piso, cómo se comportan los flujos vacíos, cómo el rendimiento por periodo incluye el diferencial de crédito y la frecuencia y por qué una sacudida de +100 puntos básicos es una segunda valoración con el rendimiento de mercado más alto. Para `AB-103`, deriva su valor presente en `BASE_MARKET_YIELD_BPS` y en `BASE_MARKET_YIELD_BPS + 100`, mostrando el rendimiento de descuento, el rendimiento por periodo, los factores de descuento y los flujos descontados."
           },
           "rubric": [
             {
@@ -2558,8 +2558,8 @@
               "id": "d02-p3-value-bond",
               "points": 5,
               "text": {
-                "en": "`valueBond` computes cash flows, period yield, undiscounted total, present value, both durations and price class and returns every declared `BondValuation` field with the input terms unchanged and no mutation.",
-                "es": "`valueBond` calcula los flujos de caja, el rendimiento por periodo, el total sin descontar, el valor presente, ambas duraciones y la clase de precio y devuelve cada campo declarado de `BondValuation` con los términos de entrada sin cambios y sin mutación."
+                "en": "`valueBond` computes cash flows, period yield, undiscounted total, present value, the duration and the price class and returns every declared `BondValuation` field with the input terms unchanged and no mutation.",
+                "es": "`valueBond` calcula los flujos de caja, el rendimiento por periodo, el total sin descontar, el valor presente, la duración y la clase de precio y devuelve cada campo declarado de `BondValuation` con los términos de entrada sin cambios y sin mutación."
               }
             },
             {
@@ -2605,20 +2605,20 @@
         {
           "id": "duration-and-portfolio-summary",
           "title": {
-            "en": "Macaulay-style duration, modified duration and portfolio summary",
-            "es": "Duración tipo Macaulay, duración modificada y resumen de cartera"
+            "en": "Duration in years and portfolio summary",
+            "es": "Duración en años y resumen de cartera"
           },
           "prompt": {
-            "en": "Define `macaulayDurationMilliPeriods`, `modifiedDurationMilliPeriods`, `priceClass`, `valuePortfolio` and `portfolioSummary` with the exact semantics from the brief. Explain milli-period scaling, the present-value weighted average, integer floors, the zero present-value guard, the price-class rules, stored portfolio order, counts, totals, present-value weighted durations and the empty summary. For `SAMPLE_BONDS` at `BASE_MARKET_YIELD_BPS`, derive the price-class sequence and the weighted modified duration of the portfolio with row-level arithmetic.",
-            "es": "Define `macaulayDurationMilliPeriods`, `modifiedDurationMilliPeriods`, `priceClass`, `valuePortfolio` y `portfolioSummary` con la semántica exacta del brief. Explica la escala en mili-periodos, el promedio ponderado por valor presente, los pisos enteros, la guarda de valor presente cero, las reglas de clase de precio, el orden guardado de la cartera, los conteos, los totales, las duraciones ponderadas por valor presente y el resumen vacío. Para `SAMPLE_BONDS` en `BASE_MARKET_YIELD_BPS`, deriva la secuencia de clases de precio y la duración modificada ponderada de la cartera con aritmética por fila."
+            "en": "Define `durationMilliYears`, `priceClass`, `valuePortfolio` and `portfolioSummary` with the exact semantics from the brief. Explain why the linear factor gives `sum((t / m) * CF) / PV`, the milli-year scale, a flow at the factor floor, integer floors, the zero present-value guard, the price-class rules, stored portfolio order, counts, totals, present-value weighted durations and the empty summary. For `SAMPLE_BONDS` at `BASE_MARKET_YIELD_BPS`, derive the price-class sequence and the weighted duration of the portfolio with row-level arithmetic.",
+            "es": "Define `durationMilliYears`, `priceClass`, `valuePortfolio` y `portfolioSummary` con la semántica exacta de la guía. Explica por qué el factor lineal da `sum((t / m) * CF) / PV`, la escala en mili-años, un flujo en el piso del factor, los pisos enteros, la guarda de valor presente cero, las reglas de clase de precio, el orden guardado de la cartera, los conteos, los totales, las duraciones ponderadas por valor presente y el resumen vacío. Para `SAMPLE_BONDS` en `BASE_MARKET_YIELD_BPS`, deriva la secuencia de clases de precio y la duración ponderada de la cartera con aritmética por fila."
           },
           "rubric": [
             {
               "id": "d02-p4-duration-rules",
               "points": 5,
               "text": {
-                "en": "Implements the exact present-value weighted Macaulay-style duration in milli-periods, the zero total-present-value guard and the exact modified duration floor formula in the stated integer order.",
-                "es": "Implementa la duración tipo Macaulay exacta ponderada por valor presente en mili-periodos, la guarda de valor presente total cero y la fórmula exacta con piso de duración modificada en el orden entero indicado."
+                "en": "Implements the exact year-weighted duration in milli-years, the zero weight of a flow at the factor floor, the zero total-present-value guard and the floor in the stated integer order.",
+                "es": "Implementa la duración exacta ponderada por años en mili-años, el peso cero de un flujo en el piso del factor, la guarda de valor presente total cero y el piso en el orden entero indicado."
               }
             },
             {
@@ -2633,16 +2633,16 @@
               "id": "d02-p4-portfolio-summary",
               "points": 5,
               "text": {
-                "en": "`portfolioSummary` returns bond count, frequency, tier and price-class counts, face, undiscounted and present-value totals, present-value weighted Macaulay-style and modified durations, and all zeros for an empty list.",
-                "es": "`portfolioSummary` devuelve la cantidad de bonos, los conteos de frecuencia, nivel y clase de precio, los totales de nominal, sin descontar y de valor presente, las duraciones tipo Macaulay y modificada ponderadas por valor presente y todo en cero para una lista vacía."
+                "en": "`portfolioSummary` returns bond count, frequency, tier and price-class counts, face, undiscounted and present-value totals, the present-value weighted duration, and all zeros for an empty list.",
+                "es": "`portfolioSummary` devuelve la cantidad de bonos, los conteos de frecuencia, nivel y clase de precio, los totales de nominal, sin descontar y de valor presente, la duración ponderada por valor presente y todo en cero para una lista vacía."
               }
             },
             {
               "id": "d02-p4-sample-derivation",
               "points": 5,
               "text": {
-                "en": "Derives the sample price-class sequence and weighted modified duration with row-level present value and duration arithmetic, labels all data and formulas fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
-                "es": "Deriva la secuencia de clases de precio y la duración modificada ponderada de muestra con valor presente y duración por fila, etiqueta todos los datos y fórmulas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
+                "en": "Derives the sample price-class sequence and weighted duration with row-level present value and duration arithmetic, labels all data and formulas fictional with source and date, and records files, commands, exit statuses, design decisions, derivations and limits in the evidence.",
+                "es": "Deriva la secuencia de clases de precio y la duración ponderada de muestra con valor presente y duración por fila, etiqueta todos los datos y fórmulas como ficticios con fuente y fecha y registra archivos, comandos, códigos de salida, decisiones de diseño, derivaciones y límites en la evidencia."
               }
             }
           ],
@@ -2660,11 +2660,11 @@
             {
               "id": "d02-weighted-modified-duration",
               "prompt": {
-                "en": "What is `weightedModifiedMilliPeriods` reported by `portfolioSummary` for the sample bonds at `BASE_MARKET_YIELD_BPS`? Give the number with digits only.",
-                "es": "¿Cuál es `weightedModifiedMilliPeriods` que informa `portfolioSummary` para los bonos de muestra en `BASE_MARKET_YIELD_BPS`? Da el número solo con dígitos."
+                "en": "What is `weightedDurationMilliYears` reported by `portfolioSummary` for the sample bonds at `BASE_MARKET_YIELD_BPS`? Give the number with digits only.",
+                "es": "¿Cuál es `weightedDurationMilliYears` que informa `portfolioSummary` para los bonos de muestra en `BASE_MARKET_YIELD_BPS`? Da el número solo con dígitos."
               },
               "answers": [
-                "4972"
+                "2529"
               ]
             }
           ]
@@ -2751,7 +2751,7 @@
           },
           "prompt": {
             "en": "The fictional Briar Cove accounting studio needs a typed pure TypeScript library for its synthetic ledger. Define the readonly `Account`, `JournalLine`, `JournalEntry`, `AccountBalance`, `TrialBalance`, `PostingResult`, `ParseResult`, `LedgerSummary` and related types, the account-type, normal-side and entry-side literal unions, the required API, `SAMPLE_ACCOUNTS` and `SAMPLE_ENTRIES` from the brief. Explain the validation order, plain-object rejection, identifier normalization, line count limits, line field rules and extra-key handling of `parseJournalEntry`, and why all data and rules are fictional. For `RAW_INVALID_ENTRY`, derive the total number of validation issues and the exact issue order. For `SAMPLE_ACCOUNTS`, derive the account count and explain the trusted-input boundary.",
-            "es": "El estudio contable ficticio Briar Cove necesita una biblioteca pura tipada de TypeScript para su libro sintético. Define los tipos readonly `Account`, `JournalLine`, `JournalEntry`, `AccountBalance`, `TrialBalance`, `PostingResult`, `ParseResult`, `LedgerSummary` y los tipos relacionados, las uniones literales de tipo de cuenta, lado normal y lado de asiento, la API requerida, `SAMPLE_ACCOUNTS` y `SAMPLE_ENTRIES` del brief. Explica el orden de validación, el rechazo de valores que no son objetos planos, la normalización de identificadores, los límites de cantidad de líneas, las reglas de campos de línea y el manejo de claves extra de `parseJournalEntry`, y por qué todos los datos y reglas son ficticios. Para `RAW_INVALID_ENTRY`, deriva la cantidad total de problemas de validación y el orden exacto de los problemas. Para `SAMPLE_ACCOUNTS`, deriva la cantidad de cuentas y explica el límite de entrada confiable."
+            "es": "El estudio contable ficticio Briar Cove necesita una biblioteca pura tipada de TypeScript para su libro sintético. Define los tipos readonly `Account`, `JournalLine`, `JournalEntry`, `AccountBalance`, `TrialBalance`, `PostingResult`, `ParseResult`, `LedgerSummary` y los tipos relacionados, las uniones literales de tipo de cuenta, lado normal y lado de asiento, la API requerida, `SAMPLE_ACCOUNTS` y `SAMPLE_ENTRIES` de la guía. Explica el orden de validación, el rechazo de valores que no son objetos planos, la normalización de identificadores, los límites de cantidad de líneas, las reglas de campos de línea y el manejo de claves extra de `parseJournalEntry`, y por qué todos los datos y reglas son ficticios. Para `RAW_INVALID_ENTRY`, deriva la cantidad total de problemas de validación y el orden exacto de los problemas. Para `SAMPLE_ACCOUNTS`, deriva la cantidad de cuentas y explica el límite de entrada confiable."
           },
           "rubric": [
             {
@@ -2783,7 +2783,7 @@
               "points": 5,
               "text": {
                 "en": "`SAMPLE_ACCOUNTS` and `SAMPLE_ENTRIES` match the brief exactly with unique valid identifiers and trusted boundaries; derives the invalid issue count and order and the sample account count with row-level reasoning; labels all data and rules fictional with source and date and records actual commands, results and limits in the evidence.",
-                "es": "`SAMPLE_ACCOUNTS` y `SAMPLE_ENTRIES` coinciden exactamente con el brief con identificadores únicos válidos y límites confiables; deriva la cantidad y el orden de los problemas inválidos y la cantidad de cuentas de muestra con razonamiento por fila; etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
+                "es": "`SAMPLE_ACCOUNTS` y `SAMPLE_ENTRIES` coinciden exactamente con la guía con identificadores únicos válidos y límites confiables; deriva la cantidad y el orden de los problemas inválidos y la cantidad de cuentas de muestra con razonamiento por fila; etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
               }
             }
           ],
@@ -2885,7 +2885,7 @@
           },
           "prompt": {
             "en": "Define `AccountBalance`, `PostingCode`, `PostingIssue`, `PostingResult` and `postEntries` with the exact semantics from the brief. Explain unknown-account, duplicate-entry and unbalanced validation in per-entry order, how issues accumulate across entries, why a failed posting returns no balances or partial balances, how chart order and every balance field are computed, how an empty entry list behaves, and why functions read fields instead of hardcoding sample values. For `INVALID_POSTING_ENTRIES`, derive the total issue count and the exact issue order showing both entries. For `SAMPLE_ENTRIES`, derive the total journal line count with entry-level arithmetic.",
-            "es": "Define `AccountBalance`, `PostingCode`, `PostingIssue`, `PostingResult` y `postEntries` con la semántica exacta del brief. Explica la validación de cuenta desconocida, asiento duplicado y asiento descuadrado en orden por asiento, cómo se acumulan los problemas entre asientos, por qué un registro fallido no devuelve saldos ni saldos parciales, cómo se calculan el orden del plan y cada campo de saldo, cómo se comporta una lista vacía de asientos y por qué las funciones leen campos en vez de fijar valores de muestra. Para `INVALID_POSTING_ENTRIES`, deriva la cantidad total de problemas y el orden exacto de los problemas mostrando ambos asientos. Para `SAMPLE_ENTRIES`, deriva la cantidad total de líneas de diario con aritmética por asiento."
+            "es": "Define `AccountBalance`, `PostingCode`, `PostingIssue`, `PostingResult` y `postEntries` con la semántica exacta de la guía. Explica la validación de cuenta desconocida, asiento duplicado y asiento descuadrado en orden por asiento, cómo se acumulan los problemas entre asientos, por qué un registro fallido no devuelve saldos ni saldos parciales, cómo se calculan el orden del plan y cada campo de saldo, cómo se comporta una lista vacía de asientos y por qué las funciones leen campos en vez de fijar valores de muestra. Para `INVALID_POSTING_ENTRIES`, deriva la cantidad total de problemas y el orden exacto de los problemas mostrando ambos asientos. Para `SAMPLE_ENTRIES`, deriva la cantidad total de líneas de diario con aritmética por asiento."
           },
           "rubric": [
             {
@@ -2952,7 +2952,7 @@
           },
           "prompt": {
             "en": "Define `entriesInPeriod`, `trialBalance` and `TrialBalance` with the exact semantics from the brief. Explain how period filtering preserves stored order, how trial balance sums closing debits and closing credits, how the difference and balanced flag work, how an empty list or a period with no entries behaves, and why functions read fields instead of hardcoding sample values. For `SAMPLE_ENTRIES`, derive the period-two debit units and the closing trial-balance debit total, showing entry and account arithmetic.",
-            "es": "Define `entriesInPeriod`, `trialBalance` y `TrialBalance` con la semántica exacta del brief. Explica cómo el filtro de periodo conserva el orden almacenado, cómo el balance de comprobación suma los débitos de cierre y los créditos de cierre, cómo funcionan la diferencia y el indicador de cuadre, cómo se comportan una lista vacía o un periodo sin asientos y por qué las funciones leen campos en vez de fijar valores de muestra. Para `SAMPLE_ENTRIES`, deriva las unidades de débito del periodo dos y el total de débito de cierre del balance de comprobación, mostrando aritmética por asiento y por cuenta."
+            "es": "Define `entriesInPeriod`, `trialBalance` y `TrialBalance` con la semántica exacta de la guía. Explica cómo el filtro de periodo conserva el orden almacenado, cómo el balance de comprobación suma los débitos de cierre y los créditos de cierre, cómo funcionan la diferencia y el indicador de cuadre, cómo se comportan una lista vacía o un periodo sin asientos y por qué las funciones leen campos en vez de fijar valores de muestra. Para `SAMPLE_ENTRIES`, deriva las unidades de débito del periodo dos y el total de débito de cierre del balance de comprobación, mostrando aritmética por asiento y por cuenta."
           },
           "rubric": [
             {
@@ -3093,7 +3093,7 @@
           },
           "prompt": {
             "en": "The fictional Fernhill Statistical Studio needs a typed pure TypeScript library for its synthetic simulation and regression exercises. Define the readonly `Channel`, `SimulationRequest`, `Observation`, `ParseResult`, `SampleSummary`, `BatchResult`, `RegressionFit`, `RegressionResult`, `StudySummary`, `StudySummaryResult` and related types, the channel literal union, the required API, `SAMPLE_REQUESTS` and `SAMPLE_OBSERVATIONS` from the brief. Explain the validation order, plain-object rejection, run identifier normalization, scalar field rules, weight count limits, weight element rules and extra-key handling of `parseSimulationRequest`, and why all data and rules are fictional. For `RAW_INVALID_REQUEST`, derive the total number of validation issues and the exact issue order. For `SAMPLE_REQUESTS`, derive the run count and explain the trusted-input boundary.",
-            "es": "El estudio estadístico ficticio Fernhill necesita una biblioteca pura tipada de TypeScript para sus ejercicios sintéticos de simulación y regresión. Define los tipos readonly `Channel`, `SimulationRequest`, `Observation`, `ParseResult`, `SampleSummary`, `BatchResult`, `RegressionFit`, `RegressionResult`, `StudySummary`, `StudySummaryResult` y los tipos relacionados, la unión literal de canal, la API requerida, `SAMPLE_REQUESTS` y `SAMPLE_OBSERVATIONS` del brief. Explica el orden de validación, el rechazo de valores que no son objetos planos, la normalización del identificador de ejecución, las reglas de campos escalares, los límites de cantidad de pesos, las reglas de elementos de pesos y el manejo de claves extra de `parseSimulationRequest`, y por qué todos los datos y reglas son ficticios. Para `RAW_INVALID_REQUEST`, deriva la cantidad total de problemas de validación y el orden exacto de los problemas. Para `SAMPLE_REQUESTS`, deriva la cantidad de ejecuciones y explica el límite de entrada confiable."
+            "es": "El estudio estadístico ficticio Fernhill necesita una biblioteca pura tipada de TypeScript para sus ejercicios sintéticos de simulación y regresión. Define los tipos readonly `Channel`, `SimulationRequest`, `Observation`, `ParseResult`, `SampleSummary`, `BatchResult`, `RegressionFit`, `RegressionResult`, `StudySummary`, `StudySummaryResult` y los tipos relacionados, la unión literal de canal, la API requerida, `SAMPLE_REQUESTS` y `SAMPLE_OBSERVATIONS` de la guía. Explica el orden de validación, el rechazo de valores que no son objetos planos, la normalización del identificador de ejecución, las reglas de campos escalares, los límites de cantidad de pesos, las reglas de elementos de pesos y el manejo de claves extra de `parseSimulationRequest`, y por qué todos los datos y reglas son ficticios. Para `RAW_INVALID_REQUEST`, deriva la cantidad total de problemas de validación y el orden exacto de los problemas. Para `SAMPLE_REQUESTS`, deriva la cantidad de ejecuciones y explica el límite de entrada confiable."
           },
           "rubric": [
             {
@@ -3125,7 +3125,7 @@
               "points": 5,
               "text": {
                 "en": "`SAMPLE_REQUESTS` and `SAMPLE_OBSERVATIONS` match the brief exactly with unique valid identifiers and trusted boundaries; derives the invalid issue count and order and the sample run count with row-level reasoning; labels all data and rules fictional with source and date and records actual commands, results and limits in the evidence.",
-                "es": "`SAMPLE_REQUESTS` y `SAMPLE_OBSERVATIONS` coinciden exactamente con el brief con identificadores únicos válidos y límites confiables; deriva la cantidad y el orden de los problemas inválidos y la cantidad de ejecuciones de muestra con razonamiento por fila; etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
+                "es": "`SAMPLE_REQUESTS` y `SAMPLE_OBSERVATIONS` coinciden exactamente con la guía con identificadores únicos válidos y límites confiables; deriva la cantidad y el orden de los problemas inválidos y la cantidad de ejecuciones de muestra con razonamiento por fila; etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
               }
             }
           ],
@@ -3227,7 +3227,7 @@
           },
           "prompt": {
             "en": "Define `Observation`, `BatchCode`, `BatchIssue`, `BatchResult` and `validateObservationBatch` with the exact semantics from the brief. Explain duplicate-pair detection in stored order, how too-few observations and zero x variance are detected, why issues appear in the stated order, why a failed batch returns no totals or partial totals, how `xSumUnits` and `ySumUnits` are computed on success, how an empty list behaves, and why functions read fields instead of hardcoding sample values. For `INVALID_OBSERVATION_BATCH`, derive the total issue count and the exact issue order showing each observation. For `SAMPLE_OBSERVATIONS`, derive the observation count and explain the trusted-input boundary.",
-            "es": "Define `Observation`, `BatchCode`, `BatchIssue`, `BatchResult` y `validateObservationBatch` con la semántica exacta del brief. Explica la detección de pares duplicados en orden almacenado, cómo se detectan muy pocas observaciones y varianza x cero, por qué los problemas aparecen en el orden indicado, por qué un lote fallido no devuelve totales ni totales parciales, cómo se calculan `xSumUnits` y `ySumUnits` al tener éxito, cómo se comporta una lista vacía y por qué las funciones leen campos en vez de fijar valores de muestra. Para `INVALID_OBSERVATION_BATCH`, deriva la cantidad total de problemas y el orden exacto de los problemas mostrando cada observación. Para `SAMPLE_OBSERVATIONS`, deriva la cantidad de observaciones y explica el límite de entrada confiable."
+            "es": "Define `Observation`, `BatchCode`, `BatchIssue`, `BatchResult` y `validateObservationBatch` con la semántica exacta de la guía. Explica la detección de pares duplicados en orden almacenado, cómo se detectan muy pocas observaciones y varianza x cero, por qué los problemas aparecen en el orden indicado, por qué un lote fallido no devuelve totales ni totales parciales, cómo se calculan `xSumUnits` y `ySumUnits` al tener éxito, cómo se comporta una lista vacía y por qué las funciones leen campos en vez de fijar valores de muestra. Para `INVALID_OBSERVATION_BATCH`, deriva la cantidad total de problemas y el orden exacto de los problemas mostrando cada observación. Para `SAMPLE_OBSERVATIONS`, deriva la cantidad de observaciones y explica el límite de entrada confiable."
           },
           "rubric": [
             {
@@ -3294,7 +3294,7 @@
           },
           "prompt": {
             "en": "Define `RegressionFit`, `RegressionResult`, `fitRegression` and `predictYMilliUnits` with the exact semantics from the brief. Explain how batch validation is reused, how sumX, sumY, sumXX and sumXY produce the mean, slope and intercept, how predictions and residuals form residual sum, residual squares and total squares, how `roundWhole` and `roundMilli` handle halves and zero, how the zero total-squares R-squared rule works, how `predictYMilliUnits` uses rounded fields, why a failed batch returns no fit, and why functions read fields instead of hardcoding sample values. For `SAMPLE_OBSERVATIONS`, derive the regression slope and residual-squares value in milli-units with intermediate arithmetic and residual-level reasoning.",
-            "es": "Define `RegressionFit`, `RegressionResult`, `fitRegression` y `predictYMilliUnits` con la semántica exacta del brief. Explica cómo se reutiliza la validación de lotes, cómo sumX, sumY, sumXX y sumXY producen la media, la pendiente y el intercepto, cómo las predicciones y los residuos forman la suma de residuos, los cuadrados de residuos y los cuadrados totales, cómo `roundWhole` y `roundMilli` manejan mitades y cero, cómo funciona la regla de R cuadrado con cuadrados totales cero, cómo `predictYMilliUnits` usa campos redondeados, por qué un lote fallido no devuelve ajuste y por qué las funciones leen campos en vez de fijar valores de muestra. Para `SAMPLE_OBSERVATIONS`, deriva la pendiente de regresión y el valor de cuadrados de residuos en milli-unidades con aritmética intermedia y razonamiento por residuo."
+            "es": "Define `RegressionFit`, `RegressionResult`, `fitRegression` y `predictYMilliUnits` con la semántica exacta de la guía. Explica cómo se reutiliza la validación de lotes, cómo sumX, sumY, sumXX y sumXY producen la media, la pendiente y el intercepto, cómo las predicciones y los residuos forman la suma de residuos, los cuadrados de residuos y los cuadrados totales, cómo `roundWhole` y `roundMilli` manejan mitades y cero, cómo funciona la regla de R cuadrado con cuadrados totales cero, cómo `predictYMilliUnits` usa campos redondeados, por qué un lote fallido no devuelve ajuste y por qué las funciones leen campos en vez de fijar valores de muestra. Para `SAMPLE_OBSERVATIONS`, deriva la pendiente de regresión y el valor de cuadrados de residuos en milli-unidades con aritmética intermedia y razonamiento por residuo."
           },
           "rubric": [
             {
@@ -3435,7 +3435,7 @@
           },
           "prompt": {
             "en": "The fictional Oakhollow Relational Registry needs a typed pure TypeScript library for its synthetic relational integrity exercises. Define the readonly `Region`, `EmployeeStatus`, `Department`, `Employee`, `Assignment`, `ParseResult`, `KeyResult`, `ReferenceResult`, `DeletePlan`, `DeleteResult`, `IntegrityReport` and related types, the literal unions, the required API, `SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` and `SAMPLE_ASSIGNMENTS` from the brief. Explain plain-object rejection, scalar field order, identifier normalization, exact option matching, field rules and extra-key sorting in `parseEmployeeRow`, and why all data and rules are fictional. For `RAW_INVALID_EMPLOYEE`, derive the total number of parse issues and the exact issue order. For `SAMPLE_EMPLOYEES`, derive the employee count and explain the trusted-input boundary.",
-            "es": "El registro relacional ficticio Oakhollow necesita una biblioteca pura tipada de TypeScript para sus ejercicios sintéticos de integridad relacional. Define los tipos readonly `Region`, `EmployeeStatus`, `Department`, `Employee`, `Assignment`, `ParseResult`, `KeyResult`, `ReferenceResult`, `DeletePlan`, `DeleteResult`, `IntegrityReport` y los tipos relacionados, las uniones literales, la API requerida, `SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` y `SAMPLE_ASSIGNMENTS` del brief. Explica el rechazo de valores que no son objetos planos, el orden de campos escalares, la normalización de identificadores, la coincidencia exacta de opciones, las reglas de campos y el orden de claves extra en `parseEmployeeRow`, y por qué todos los datos y reglas son ficticios. Para `RAW_INVALID_EMPLOYEE`, deriva la cantidad total de problemas de análisis y el orden exacto de los problemas. Para `SAMPLE_EMPLOYEES`, deriva la cantidad de empleados y explica el límite de entrada confiable."
+            "es": "El registro relacional ficticio Oakhollow necesita una biblioteca pura tipada de TypeScript para sus ejercicios sintéticos de integridad relacional. Define los tipos readonly `Region`, `EmployeeStatus`, `Department`, `Employee`, `Assignment`, `ParseResult`, `KeyResult`, `ReferenceResult`, `DeletePlan`, `DeleteResult`, `IntegrityReport` y los tipos relacionados, las uniones literales, la API requerida, `SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` y `SAMPLE_ASSIGNMENTS` de la guía. Explica el rechazo de valores que no son objetos planos, el orden de campos escalares, la normalización de identificadores, la coincidencia exacta de opciones, las reglas de campos y el orden de claves extra en `parseEmployeeRow`, y por qué todos los datos y reglas son ficticios. Para `RAW_INVALID_EMPLOYEE`, deriva la cantidad total de problemas de análisis y el orden exacto de los problemas. Para `SAMPLE_EMPLOYEES`, deriva la cantidad de empleados y explica el límite de entrada confiable."
           },
           "rubric": [
             {
@@ -3467,7 +3467,7 @@
               "points": 5,
               "text": {
                 "en": "`SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` and `SAMPLE_ASSIGNMENTS` match the brief exactly with unique valid identifiers and trusted boundaries; derives the invalid employee issue count and order and the sample employee count with row-level reasoning; labels all data and rules fictional with source and date and records actual commands, results and limits in the evidence.",
-                "es": "`SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` y `SAMPLE_ASSIGNMENTS` coinciden exactamente con el brief con identificadores únicos válidos y límites confiables; deriva la cantidad y el orden de los problemas de empleado inválido y la cantidad de empleados de muestra con razonamiento por fila; etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
+                "es": "`SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` y `SAMPLE_ASSIGNMENTS` coinciden exactamente con la guía con identificadores únicos válidos y límites confiables; deriva la cantidad y el orden de los problemas de empleado inválido y la cantidad de empleados de muestra con razonamiento por fila; etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
               }
             }
           ],
@@ -3569,7 +3569,7 @@
           },
           "prompt": {
             "en": "Define `ReferenceCode`, `ReferenceIssue`, `ReferenceResult` and `checkReferences` with the exact semantics from the brief. Explain the issue order for unknown departments in employee order, unknown employees in assignment order and department over-budget checks in department order, how the salary total per department is summed, why only a strictly greater total is an issue, why a failed result returns no counts or partial totals, how `departmentCount`, `employeeCount`, `assignedEmployeeCount`, `totalSalaryUnits` and `totalBudgetUnits` are computed on success, and how empty lists behave. For `INVALID_REFERENCE_DEPARTMENTS`, `INVALID_REFERENCE_EMPLOYEES` and `INVALID_REFERENCE_ASSIGNMENTS`, derive the total reference issue count and the exact issue order showing the arithmetic. For `SAMPLE_DEPARTMENTS`, derive the department count and explain the trusted-input boundary.",
-            "es": "Define `ReferenceCode`, `ReferenceIssue`, `ReferenceResult` y `checkReferences` con la semántica exacta del brief. Explica el orden de problemas para departamentos desconocidos en orden de empleados, empleados desconocidos en orden de asignaciones y comprobaciones de presupuesto de departamento en orden de departamentos, cómo se suma el total de salarios por departamento, por qué solo un total estrictamente mayor es un problema, por qué un resultado fallido no devuelve conteos ni totales parciales, cómo se calculan `departmentCount`, `employeeCount`, `assignedEmployeeCount`, `totalSalaryUnits` y `totalBudgetUnits` al tener éxito, y cómo se comportan las listas vacías. Para `INVALID_REFERENCE_DEPARTMENTS`, `INVALID_REFERENCE_EMPLOYEES` e `INVALID_REFERENCE_ASSIGNMENTS`, deriva la cantidad total de problemas de referencias y el orden exacto de los problemas mostrando la aritmética. Para `SAMPLE_DEPARTMENTS`, deriva la cantidad de departamentos y explica el límite de entrada confiable."
+            "es": "Define `ReferenceCode`, `ReferenceIssue`, `ReferenceResult` y `checkReferences` con la semántica exacta de la guía. Explica el orden de problemas para departamentos desconocidos en orden de empleados, empleados desconocidos en orden de asignaciones y comprobaciones de presupuesto de departamento en orden de departamentos, cómo se suma el total de salarios por departamento, por qué solo un total estrictamente mayor es un problema, por qué un resultado fallido no devuelve conteos ni totales parciales, cómo se calculan `departmentCount`, `employeeCount`, `assignedEmployeeCount`, `totalSalaryUnits` y `totalBudgetUnits` al tener éxito, y cómo se comportan las listas vacías. Para `INVALID_REFERENCE_DEPARTMENTS`, `INVALID_REFERENCE_EMPLOYEES` e `INVALID_REFERENCE_ASSIGNMENTS`, deriva la cantidad total de problemas de referencias y el orden exacto de los problemas mostrando la aritmética. Para `SAMPLE_DEPARTMENTS`, deriva la cantidad de departamentos y explica el límite de entrada confiable."
           },
           "rubric": [
             {
@@ -3636,7 +3636,7 @@
           },
           "prompt": {
             "en": "Define `DeleteTarget`, `DeletePolicy`, `DeletePlan`, `DeleteResult` and `planDelete` with the exact semantics from the brief. Explain target lookup, dependent employee and assignment discovery for a department target, dependent assignment discovery for an employee target, how `blockingIds` are ordered, how `restrict` and `cascade` differ, how deleted id lists and remaining counts and hours are computed, how an exhaustive `switch` with `assertNever` over `DeleteTarget` works, and why functions never mutate their inputs. For the sample registry, derive the `blockingIds` count for deleting department `DP-102` with `restrict`, and derive the remaining hours for deleting `DP-102` with `cascade` showing the surviving assignment arithmetic. For deleting employee `EM-103`, explain the difference between `restrict` and `cascade`.",
-            "es": "Define `DeleteTarget`, `DeletePolicy`, `DeletePlan`, `DeleteResult` y `planDelete` con la semántica exacta del brief. Explica la búsqueda del objetivo, el descubrimiento de empleados y asignaciones dependientes para un objetivo de departamento, el descubrimiento de asignaciones dependientes para un objetivo de empleado, cómo se ordenan `blockingIds`, cómo difieren `restrict` y `cascade`, cómo se calculan las listas de identificadores eliminados y los conteos y horas restantes, cómo funciona un `switch` exhaustivo con `assertNever` sobre `DeleteTarget` y por qué las funciones nunca mutan sus entradas. Para el registro de muestra, deriva la cantidad de `blockingIds` al borrar el departamento `DP-102` con `restrict`, y deriva las horas restantes al borrar `DP-102` con `cascade` mostrando la aritmética de las asignaciones sobrevivientes. Para borrar el empleado `EM-103`, explica la diferencia entre `restrict` y `cascade`."
+            "es": "Define `DeleteTarget`, `DeletePolicy`, `DeletePlan`, `DeleteResult` y `planDelete` con la semántica exacta de la guía. Explica la búsqueda del objetivo, el descubrimiento de empleados y asignaciones dependientes para un objetivo de departamento, el descubrimiento de asignaciones dependientes para un objetivo de empleado, cómo se ordenan `blockingIds`, cómo difieren `restrict` y `cascade`, cómo se calculan las listas de identificadores eliminados y los conteos y horas restantes, cómo funciona un `switch` exhaustivo con `assertNever` sobre `DeleteTarget` y por qué las funciones nunca mutan sus entradas. Para el registro de muestra, deriva la cantidad de `blockingIds` al borrar el departamento `DP-102` con `restrict`, y deriva las horas restantes al borrar `DP-102` con `cascade` mostrando la aritmética de las asignaciones sobrevivientes. Para borrar el empleado `EM-103`, explica la diferencia entre `restrict` y `cascade`."
           },
           "rubric": [
             {
@@ -3777,7 +3777,7 @@
           },
           "prompt": {
             "en": "The fictional Brindlemoor test bench needs a typed pure TypeScript library for synthetic dimensional mechanics and thermodynamics exercises. Define the readonly `BaseDimension`, `Dimension`, `QuantityKind`, `Quantity`, `ParseResult`, `DimensionResult`, `ThermalBench`, `ThermalRun`, `ThermalResult`, `MechanicalState`, `MechanicalResult`, `IntegrityReport` and related types, the literal unions, the required API and the sample, invalid and registry fixtures from the brief. Explain plain-object rejection, scalar field order, identifier normalization, exact option matching, exponent and value rules, extra-key sorting and why all data and rules are fictional. For `RAW_INVALID_QUANTITY`, derive the total parse issue count and the exact issue order. For `SAMPLE_QUANTITIES`, derive the quantity count and explain the trusted-input boundary.",
-            "es": "El banco de pruebas ficticio Brindlemoor necesita una biblioteca pura tipada de TypeScript para sus ejercicios sintéticos de mecánica dimensional y termodinámica. Define los tipos readonly `BaseDimension`, `Dimension`, `QuantityKind`, `Quantity`, `ParseResult`, `DimensionResult`, `ThermalBench`, `ThermalRun`, `ThermalResult`, `MechanicalState`, `MechanicalResult`, `IntegrityReport` y los tipos relacionados, las uniones literales, la API requerida y los datos de muestra, inválidos y de registro del brief. Explica el rechazo de valores que no son objetos planos, el orden de campos escalares, la normalización de identificadores, la coincidencia exacta de opciones, las reglas de exponentes y valores, el orden de claves extra y por qué todos los datos y reglas son ficticios. Para `RAW_INVALID_QUANTITY`, deriva la cantidad total de problemas de análisis y el orden exacto de los problemas. Para `SAMPLE_QUANTITIES`, deriva la cantidad de cantidades y explica el límite de entrada confiable."
+            "es": "El banco de pruebas ficticio Brindlemoor necesita una biblioteca pura tipada de TypeScript para sus ejercicios sintéticos de mecánica dimensional y termodinámica. Define los tipos readonly `BaseDimension`, `Dimension`, `QuantityKind`, `Quantity`, `ParseResult`, `DimensionResult`, `ThermalBench`, `ThermalRun`, `ThermalResult`, `MechanicalState`, `MechanicalResult`, `IntegrityReport` y los tipos relacionados, las uniones literales, la API requerida y los datos de muestra, inválidos y de registro de la guía. Explica el rechazo de valores que no son objetos planos, el orden de campos escalares, la normalización de identificadores, la coincidencia exacta de opciones, las reglas de exponentes y valores, el orden de claves extra y por qué todos los datos y reglas son ficticios. Para `RAW_INVALID_QUANTITY`, deriva la cantidad total de problemas de análisis y el orden exacto de los problemas. Para `SAMPLE_QUANTITIES`, deriva la cantidad de cantidades y explica el límite de entrada confiable."
           },
           "rubric": [
             {
@@ -3809,7 +3809,7 @@
               "points": 5,
               "text": {
                 "en": "`SAMPLE_QUANTITIES`, `RAW_VALID_QUANTITY`, `RAW_INVALID_QUANTITY` and the dimension algebra API match the brief exactly; derives the invalid quantity issue count and order and the sample quantity count with row-level reasoning; labels all data and rules fictional with source and date and records actual commands, results and limits in the evidence.",
-                "es": "`SAMPLE_QUANTITIES`, `RAW_VALID_QUANTITY`, `RAW_INVALID_QUANTITY` y la API de álgebra de dimensiones coinciden exactamente con el brief; deriva la cantidad y el orden de los problemas de cantidad inválida y la cantidad de cantidades de muestra con razonamiento por fila; etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
+                "es": "`SAMPLE_QUANTITIES`, `RAW_VALID_QUANTITY`, `RAW_INVALID_QUANTITY` y la API de álgebra de dimensiones coinciden exactamente con la guía; deriva la cantidad y el orden de los problemas de cantidad inválida y la cantidad de cantidades de muestra con razonamiento por fila; etiqueta todos los datos y reglas como ficticios con fuente y fecha y registra comandos, resultados y límites reales en la evidencia."
               }
             }
           ],
@@ -3852,7 +3852,7 @@
               "points": 5,
               "text": {
                 "en": "Defines `DIMENSIONLESS`, `multiplyDimensions`, `divideDimensions`, `equalDimensions`, `formatDimension` and `expectedDimension` with exponent addition, subtraction, structural equality, canonical base-order formatting and every `QuantityKind` mapping from the brief.",
-                "es": "Define `DIMENSIONLESS`, `multiplyDimensions`, `divideDimensions`, `equalDimensions`, `formatDimension` y `expectedDimension` con suma y resta de exponentes, igualdad estructural, formato canónico en orden de bases y cada asignación de `QuantityKind` del brief."
+                "es": "Define `DIMENSIONLESS`, `multiplyDimensions`, `divideDimensions`, `equalDimensions`, `formatDimension` y `expectedDimension` con suma y resta de exponentes, igualdad estructural, formato canónico en orden de bases y cada asignación de `QuantityKind` de la guía."
               }
             },
             {
@@ -3911,7 +3911,7 @@
           },
           "prompt": {
             "en": "Define `ThermalBench`, `ThermalRun`, `ThermalIssue`, `ThermalResult`, `BALANCE_TOLERANCE_MILLI` and `checkThermalRuns` with the exact semantics from the brief. Explain unknown-bench issues in run order, energy residual arithmetic and imbalance checks in run order, bench heat totals and limit checks in bench order, the inclusive balance tolerance, the strictly-greater heat limit rule, why a failed result returns no counts or partial totals, how `totalHeatInMilli` and `totalWorkOutMilli` are computed on success, and how empty lists behave. For `INVALID_THERMAL_BENCHES` and `INVALID_THERMAL_RUNS`, derive the total thermal issue count and exact issue order showing the arithmetic. For `SAMPLE_THERMAL_BENCHES`, derive the bench count and explain the trusted-input boundary.",
-            "es": "Define `ThermalBench`, `ThermalRun`, `ThermalIssue`, `ThermalResult`, `BALANCE_TOLERANCE_MILLI` y `checkThermalRuns` con la semántica exacta del brief. Explica los problemas de banco desconocido en orden de ejecuciones, la aritmética del residual de energía y las comprobaciones de desequilibrio en orden de ejecuciones, los totales de calor por banco y las comprobaciones de límite en orden de bancos, la tolerancia de balance inclusiva, la regla de límite de calor estrictamente mayor, por qué un resultado fallido no devuelve conteos ni totales parciales, cómo se calculan `totalHeatInMilli` y `totalWorkOutMilli` al tener éxito, y cómo se comportan las listas vacías. Para `INVALID_THERMAL_BENCHES` e `INVALID_THERMAL_RUNS`, deriva la cantidad total de problemas térmicos y el orden exacto de los problemas mostrando la aritmética. Para `SAMPLE_THERMAL_BENCHES`, deriva la cantidad de bancos y explica el límite de entrada confiable."
+            "es": "Define `ThermalBench`, `ThermalRun`, `ThermalIssue`, `ThermalResult`, `BALANCE_TOLERANCE_MILLI` y `checkThermalRuns` con la semántica exacta de la guía. Explica los problemas de banco desconocido en orden de ejecuciones, la aritmética del residual de energía y las comprobaciones de desequilibrio en orden de ejecuciones, los totales de calor por banco y las comprobaciones de límite en orden de bancos, la tolerancia de balance inclusiva, la regla de límite de calor estrictamente mayor, por qué un resultado fallido no devuelve conteos ni totales parciales, cómo se calculan `totalHeatInMilli` y `totalWorkOutMilli` al tener éxito, y cómo se comportan las listas vacías. Para `INVALID_THERMAL_BENCHES` e `INVALID_THERMAL_RUNS`, deriva la cantidad total de problemas térmicos y el orden exacto de los problemas mostrando la aritmética. Para `SAMPLE_THERMAL_BENCHES`, deriva la cantidad de bancos y explica el límite de entrada confiable."
           },
           "rubric": [
             {
@@ -3978,7 +3978,7 @@
           },
           "prompt": {
             "en": "Define `MechanicalState`, `MechanicalIssue`, `MechanicalResult`, `HEIGHT_ENERGY_FACTOR`, `MECHANICAL_LIMIT_UNITS` and `checkMechanics` with the exact semantics from the brief. Explain the synthetic kinetic and potential energy scores, the total energy score, stored-order traversal, within-row duplicate-then-energy order, first-occurrence recording, the strictly-greater limit rule, why a failed result returns no counts or partial totals, how `totalKineticUnits`, `totalPotentialUnits` and `totalEnergyUnits` are computed on success, and how empty lists behave. For `INVALID_MECHANICAL_STATES`, derive the total mechanical issue count and exact issue order showing the energy arithmetic. For `SAMPLE_MECHANICAL_STATES`, derive the state count and explain the trusted-input boundary.",
-            "es": "Define `MechanicalState`, `MechanicalIssue`, `MechanicalResult`, `HEIGHT_ENERGY_FACTOR`, `MECHANICAL_LIMIT_UNITS` y `checkMechanics` con la semántica exacta del brief. Explica las puntuaciones sintéticas de energía cinética y potencial, la puntuación de energía total, el recorrido en orden almacenado, el orden dentro de una fila de duplicado y luego energía, el registro de primeras apariciones, la regla de límite estrictamente mayor, por qué un resultado fallido no devuelve conteos ni totales parciales, cómo se calculan `totalKineticUnits`, `totalPotentialUnits` y `totalEnergyUnits` al tener éxito, y cómo se comportan las listas vacías. Para `INVALID_MECHANICAL_STATES`, deriva la cantidad total de problemas mecánicos y el orden exacto de los problemas mostrando la aritmética de energía. Para `SAMPLE_MECHANICAL_STATES`, deriva la cantidad de estados y explica el límite de entrada confiable."
+            "es": "Define `MechanicalState`, `MechanicalIssue`, `MechanicalResult`, `HEIGHT_ENERGY_FACTOR`, `MECHANICAL_LIMIT_UNITS` y `checkMechanics` con la semántica exacta de la guía. Explica las puntuaciones sintéticas de energía cinética y potencial, la puntuación de energía total, el recorrido en orden almacenado, el orden dentro de una fila de duplicado y luego energía, el registro de primeras apariciones, la regla de límite estrictamente mayor, por qué un resultado fallido no devuelve conteos ni totales parciales, cómo se calculan `totalKineticUnits`, `totalPotentialUnits` y `totalEnergyUnits` al tener éxito, y cómo se comportan las listas vacías. Para `INVALID_MECHANICAL_STATES`, deriva la cantidad total de problemas mecánicos y el orden exacto de los problemas mostrando la aritmética de energía. Para `SAMPLE_MECHANICAL_STATES`, deriva la cantidad de estados y explica el límite de entrada confiable."
           },
           "rubric": [
             {
@@ -4045,7 +4045,7 @@
           },
           "prompt": {
             "en": "Define `IntegrityIssue`, `IntegrityReport` and `auditRegistry` with the exact semantics from the brief. Explain how dimension, thermal and mechanical issues are collected in that fixed section order, how totals and counts are computed even when issues exist, how `ok`, `issueCount` and `issues` are formed, and how empty inputs behave. For the sample registry, derive `totalEnergyUnits` from the sample mechanical states and explain the complete sample audit result. For the `INVALID_REGISTRY_*` fixture, derive the total audit issue count and exact issue order with section-by-section reasoning. Explain the checks-only gate limits and list the evidence the learner must record.",
-            "es": "Define `IntegrityIssue`, `IntegrityReport` y `auditRegistry` con la semántica exacta del brief. Explica cómo se acumulan los problemas de dimensiones, térmicos y mecánicos en ese orden fijo de secciones, cómo se calculan los totales y conteos aunque existan problemas, cómo se forman `ok`, `issueCount` e `issues`, y cómo se comportan las entradas vacías. Para el registro de muestra, deriva `totalEnergyUnits` a partir de los estados mecánicos de muestra y explica el resultado completo de la auditoría de muestra. Para el dato de prueba `INVALID_REGISTRY_*`, deriva la cantidad total de problemas de auditoría y el orden exacto de los problemas con razonamiento sección por sección. Explica los límites de la compuerta de solo comprobaciones y enumera la evidencia que debe registrar el estudiante."
+            "es": "Define `IntegrityIssue`, `IntegrityReport` y `auditRegistry` con la semántica exacta de la guía. Explica cómo se acumulan los problemas de dimensiones, térmicos y mecánicos en ese orden fijo de secciones, cómo se calculan los totales y conteos aunque existan problemas, cómo se forman `ok`, `issueCount` e `issues`, y cómo se comportan las entradas vacías. Para el registro de muestra, deriva `totalEnergyUnits` a partir de los estados mecánicos de muestra y explica el resultado completo de la auditoría de muestra. Para el dato de prueba `INVALID_REGISTRY_*`, deriva la cantidad total de problemas de auditoría y el orden exacto de los problemas con razonamiento sección por sección. Explica los límites de la compuerta de solo comprobaciones y enumera la evidencia que debe registrar el estudiante."
           },
           "rubric": [
             {

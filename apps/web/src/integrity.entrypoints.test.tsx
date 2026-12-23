@@ -16,7 +16,8 @@ import {
   addRun,
   addRunAttempt,
   createEmptyRecord,
-  deriveModuleStatusFromMap,
+  deriveModuleStatus,
+  missingPrerequisites,
   buildExport,
   emptyCodeDrafts,
   gradeAttempt,
@@ -44,6 +45,7 @@ import {
   type ProgressImportContext,
   type ProgressRecord,
 } from '@ct/course-core';
+import { pilotLearner, pilotLearnerText } from './content/testAttempts.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from './content/progressContext.ts';
 import {
   STORAGE_KEY,
@@ -61,6 +63,7 @@ const m01 = COURSE_MODULES.find((item) => item.id === 'M01')!;
 const m02 = COURSE_MODULES.find((item) => item.id === 'M02')!;
 const m13 = COURSE_MODULES.find((item) => item.id === 'M13')!;
 const m14 = COURSE_MODULES.find((item) => item.id === 'M14')!;
+const m01Assessment = context.assessments.find((item) => item.moduleId === 'M01')!;
 const m13Assessment = context.assessments.find((item) => item.moduleId === 'M13')!;
 const m14Assessment = context.assessments.find((item) => item.moduleId === 'M14')!;
 
@@ -87,7 +90,8 @@ const CAPSTONE_ASSESSMENT: CapstoneAssessmentDefinition = {
   })),
 };
 
-const empty = (): ProgressRecord => createEmptyRecord(COURSE_REVISION, NOW, 'en', 'light');
+const empty = (): ProgressRecord =>
+  pilotLearner(createEmptyRecord(COURSE_REVISION, NOW, 'en', 'light'));
 
 function answersFor(assessment: AssessmentDefinition, correct: boolean): Record<string, string> {
   return Object.fromEntries(
@@ -220,7 +224,8 @@ describe('integrity entry points', () => {
   it('refuses unearned module passes and invalid lesson or attempt writes', () => {
     const reviewed = reviewedAttempt(m13Assessment, 1, true);
 
-    expect(markLessonComplete(empty(), m02, 'M02.L1', NOW, context).ok).toBe(false);
+    // A prerequisite is advice for a lesson, so M02.L1 is open before M01 passes.
+    expect(markLessonComplete(empty(), m02, 'M02.L1', NOW, context).ok).toBe(true);
     expect(markLessonComplete(empty(), m01, 'M01.L3', NOW, context).ok).toBe(false);
     expect(markLessonComplete(empty(), m01, 'M01.L99', NOW, context).ok).toBe(false);
 
@@ -419,7 +424,7 @@ describe('integrity entry points', () => {
     const withCycle = addChapterCycle(started.record, cycleFixture(), NOW, context);
     if (!withCycle.ok) throw new Error(withCycle.error);
 
-    const m01Attempt = attemptFixture('M01');
+    const m01Attempt = attemptFixture('M01', m01Assessment);
     expect(
       addRunAttempt(withCycle.record, { ...m01Attempt.attempt, assessmentId: 'M99' }, NOW, context).ok,
     ).toBe(false);
@@ -619,9 +624,8 @@ describe('integrity entry points', () => {
       expect(readProgressMirror()).toBeNull();
       data.set(STORAGE_KEY, JSON.stringify(forgedCapstone));
       expect(readProgressMirror()).toBeNull();
-      expect(
-        deriveModuleStatusFromMap(readProgressMirror()?.modules ?? {}, m14, COURSE_MODULES),
-      ).toBe('LOCKED');
+      expect(deriveModuleStatus(forged, m14, COURSE_MODULES)).not.toBe('PASSED');
+      expect(missingPrerequisites(empty(), m14)).toEqual(['M13']);
       data.set(STORAGE_KEY, JSON.stringify({ ...empty(), language: 'fr' }));
       expect(readProgressMirror()).toBeNull();
       data.set(STORAGE_KEY, JSON.stringify(empty()));
@@ -633,6 +637,7 @@ describe('integrity entry points', () => {
 
   it('refuses forged provider attempts and imports at the provider entry points', async () => {
     localStorage.clear();
+    localStorage.setItem(STORAGE_KEY, pilotLearnerText(NOW));
     let latest: ReturnType<typeof useProgress> | null = null;
     function Probe(): null {
       latest = useProgress();
@@ -658,7 +663,7 @@ describe('integrity entry points', () => {
       const current = (): ReturnType<typeof useProgress> => latest as ReturnType<typeof useProgress>;
 
       await act(async () => {
-        api.markLesson('M02', 'M02.L1');
+        api.markLesson('M02', 'M02.L99');
       });
       expect(current().record.modules['M02']).toBeUndefined();
       await act(async () => {
@@ -780,7 +785,7 @@ describe('integrity entry points', () => {
         );
       });
       expect(locked).toMatchObject({ ok: false });
-      expect((locked as { error: string }).error).toContain('locked');
+      expect((locked as { error: string }).error).toContain('Pass M13 before the M14 assessment');
     } finally {
       act(() => {
         root.unmount();

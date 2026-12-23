@@ -1,6 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { gradeAttempt, type Attempt } from '@ct/course-core';
-import { PREVIEW_NOW, PROGRESS_KEY } from './preview.ts';
+import { passedPilotText, PROGRESS_KEY } from './preview.ts';
 
 /**
  * Automated accessibility audit (OI-010, G18, RL13).
@@ -54,52 +53,12 @@ interface TargetFinding {
   readonly height: number;
 }
 
-function previewAttempt(): Attempt {
-  const graded = gradeAttempt({
-    assessmentId: 'M13',
-    at: PREVIEW_NOW,
-    variant: 1,
-    hintsUsed: 0,
-    scores: ['exp-counts', 'payment-rule-types', 'curry-counts', 'curried-payment-rule', 'curry-uncurry'].map(
-      (part) => ({ part, points: 20, evidence: 'Reviewed assessment evidence.' }),
-    ),
-    criticalErrors: [],
-  });
-  if (!graded.ok) throw new Error(graded.error);
-  return graded.attempt;
-}
-
-/** Seed only the synchronous preview mirror so M14.L2 is unlocked for the preview route. */
+/** Seed only the synchronous preview mirror with a passed M13 for the preview route. */
 async function withPreviewMirror<T>(page: Page, run: () => Promise<T>): Promise<T> {
   const previous = await page.evaluate((key) => localStorage.getItem(key), PROGRESS_KEY);
-  const attempt = previewAttempt();
   await page.evaluate(
-    ({ at, key, pilotAttempt }) => {
-      localStorage.setItem(
-        key,
-        JSON.stringify({
-          schemaVersion: 3,
-          courseRevision: '2026.1',
-          language: 'en',
-          theme: 'light',
-          modules: {
-            M13: {
-              lessonsCompleted: ['M13.L1', 'M13.L2'],
-              passedAt: at,
-              attempts: [pilotAttempt],
-            },
-          },
-          activeRunId: null,
-          runs: [],
-          chapterCycles: [],
-          runAttempts: [],
-          capstones: {},
-          createdAt: at,
-          updatedAt: at,
-        }),
-      );
-    },
-    { at: PREVIEW_NOW, key: PROGRESS_KEY, pilotAttempt: attempt },
+    ({ key, value }) => localStorage.setItem(key, value),
+    { key: PROGRESS_KEY, value: passedPilotText() },
   );
   try {
     return await run();

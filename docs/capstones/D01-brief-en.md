@@ -1,8 +1,6 @@
 # D01 — Juniper Ridge claims and reserve pipeline (fictional)
 
-Status: reviewed optional pilot brief, 2026-12-19. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`D01-review.md`](D01-review.md). Spanish: [`D01-brief-es.md`](D01-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -13,8 +11,7 @@ are not insurance, claims, underwriting, reserve, actuarial, accounting, tax, bi
 or regulatory data or rules. No real insurer, policy, claimant, claim, reserve table, statute,
 regulation, office or record is described or cited. `claimedUnits`, `reserveUnits`,
 `paidUnits`, `deductibleUnits`, `payableUnits`, `appliedUnits` and `excessUnits` are synthetic
-course units, not money. This English brief is paired with the Spanish brief in
-[`D01-brief-es.md`](D01-brief-es.md); both are learner-facing and must keep equal meaning.
+course units, not money.
 
 ## Project brief
 
@@ -37,7 +34,7 @@ reserve rules, payment allocation, claim reducer, batch processor and summary. I
 React, browser APIs, storage, network, clock, random calls, `any`, unchecked type assertion or
 unexpected suppressed error. The app workspace in this course keeps your source and notes
 only; you run TypeScript and tests in your own terminal or editor. D01 is an optional domain
-capstone, independent of C01 to C06, and opens after the reviewed pilot modules M13 and M14.
+capstone, independent of C01 to C06, and opens after modules M13 and M14.
 It does not depend on a pension library or a claims system.
 
 ### Scope
@@ -56,7 +53,7 @@ In scope:
   claim order and sums applied and excess units.
 - A pipeline summary with claim count, band counts, status counts, reserve, payable, paid and
   remaining totals and a settled count.
-- Finite sample notices, sample payments, a verification table, deterministic unit tests and
+- Finite sample notices, sample payments, a table of the results that you derive, deterministic unit tests and
   written evidence.
 
 Out of scope:
@@ -69,7 +66,7 @@ Out of scope:
 - Tamper-proof enforcement or a security claim. C01 to C06 already cover a checks-only capstone
   gate; D01 reuses that gate without changing it.
 - Real regulatory compliance, accessibility certification or Spanish certification. Automated
-  checks and author review are evidence, not certification.
+  checks and agent review are evidence, not certification.
 
 ### Model and sample notices
 
@@ -184,7 +181,7 @@ export const SAMPLE_NOTICES: readonly ClaimNotice[] = [
 ];
 ```
 
-The six notices use claim ids `JR-101` to `JR-106`, unique inside the sample. They are
+The notices use claim ids `JR-101` to `JR-106`, unique inside the sample. They are
 synthetic course rows and are not derived from a real insurer or policy.
 
 ### Intake validation and normalization
@@ -275,16 +272,8 @@ const RAW_INVALID_NOTICE = {
 ```
 
 `parseClaimNotice(RAW_VALID_NOTICE)` returns `ok: true` with claim id `JR-107` and policy id
-`PL-2030`. `parseClaimNotice(RAW_INVALID_NOTICE)` returns `ok: false` with these seven issues
-in this exact order:
-
-- `claimId` (`invalid-id`)
-- `channel` (`invalid-type`)
-- `coverageTier` (`invalid-option`)
-- `reportedLagDays` (`not-integer`)
-- `claimedUnits` (`out-of-range`)
-- `alpha` (`unknown-key`)
-- `zeta` (`unknown-key`)
+`PL-2030`. `parseClaimNotice(RAW_INVALID_NOTICE)` returns `ok: false`. Derive every issue and
+its position in the order from the rules above.
 
 ### Reserve bands, deductibles and initial reserve
 
@@ -546,38 +535,11 @@ export function processPayments(
 export function pipelineSummary(claims: readonly ClaimRecord[]): PipelineSummary;
 ```
 
-### Sample derivations
+### Check your results
 
-| Check | Value | Derivation |
-|---|---|---|
-| Sample notice count | `6` | `SAMPLE_NOTICES` has six rows, `JR-101` to `JR-106`. |
-| Invalid notice issue count | `7` | `RAW_INVALID_NOTICE` gives `claimId` (`invalid-id`), `channel` (`invalid-type`), `coverageTier` (`invalid-option`), `reportedLagDays` (`not-integer`), `claimedUnits` (`out-of-range`), `alpha` (`unknown-key`) and `zeta` (`unknown-key`). |
-| Band sequence | `small,medium,medium,large,medium,small` | Thresholds `<= 500` small, `<= 2000` medium, then large over `400, 900, 1500, 2600, 650, 500`. |
-| Initial reserves by row | `240, 885, 1540, 3072, 590, 345` | `JR-101`: `floor((400-100)*800/1000)+0=240`; `JR-102`: `floor((900-40)*1000/1000)+25=885`; `JR-103`: `floor((1500-0)*1000/1000)+40=1540`; `JR-104`: `floor((2600-40)*1200/1000)+0=3072`; `JR-105`: `floor((650-100)*1000/1000)+40=590`; `JR-106`: `floor((500-100)*800/1000)+25=345`. |
-| Total initial reserve | `6672` | `240 + 885 + 1540 + 3072 + 590 + 345 = 6672`. |
-| Total payable | `7052` | Deductibles are `100 + 40 + 0 + 40 + 100 + 100 = 380`; `6672 + 380 = 7052`. |
-| JR-102 reserve allocation | `885` | Approved `JR-102` has deductible 40, reserve 885 and payable 925. A payment of 1000 fills the deductible (40), fills the reserve (885) and leaves 75 excess; reserve allocation is 885. |
-| JR-104 excess units | `88` | Approved `JR-104` has deductible 40, reserve 3072 and payable 3112. A payment of 3200 applies 3112 and leaves `3200 - 3112 = 88` excess. |
-| Settled count after payments | `3` | The sample batch fully pays `JR-102`, `JR-104` and `JR-106`; `JR-101`, `JR-103` and `JR-105` stay partial-paid. |
-| Remaining reserve after payments | `1820` | `JR-101` has `240 - 50 = 190` left; `JR-103` has `1540 - 500 = 1040`; `JR-105` paid only its 100 deductible so its reserve is unchanged at 590; `190 + 1040 + 590 = 1820`. |
-| Total applied units after payments | `5232` | `150 + 925 + 500 + 3112 + 100 + 445 = 5232`. |
-| Total excess units after payments | `218` | `0 + 75 + 0 + 88 + 0 + 55 = 218`. |
-
-Sample payment table:
-
-| Claim | Payment | Deductible allocated | Reserve allocated | Excess | Applied | Next paid | Next status |
-|---|---:|---:|---:|---:|---:|---:|---|
-| `JR-101` | 150 | 100 | 50 | 0 | 150 | 150 | `partial-paid` |
-| `JR-102` | 1000 | 40 | 885 | 75 | 925 | 925 | `settled` |
-| `JR-103` | 500 | 0 | 500 | 0 | 500 | 500 | `partial-paid` |
-| `JR-104` | 3200 | 40 | 3072 | 88 | 3112 | 3112 | `settled` |
-| `JR-105` | 100 | 100 | 0 | 0 | 100 | 100 | `partial-paid` |
-| `JR-106` | 500 | 100 | 345 | 55 | 445 | 445 | `settled` |
-
-The sample batch summary has `claimCount: 6`, `bandCounts: { small: 2, medium: 3, large: 1 }`,
-`statusCounts: { intake: 0, review: 0, approved: 0, 'partial-paid': 3, settled: 3, closed: 0, denied: 0 }`,
-`totalReserveUnits: 6672`, `totalPayableUnits: 7052`, `totalPaidUnits: 5232`,
-`remainingReserveUnits: 1820`, `remainingPayableUnits: 1820` and `settledCount: 3`.
+The assessment asks for some results of the sample data. Derive each value by hand from the
+rules above. Then compare it with the output of your code. This brief does not list the values.
+If the two results differ, find the rule that you read or coded in a different way.
 
 ### Verification and honest limits
 

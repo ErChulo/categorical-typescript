@@ -41,7 +41,11 @@ const MODULE_AT = '2026-12-11T10:02:00.000Z';
 const ATTEMPT_AT = '2026-12-11T10:02:00.000Z';
 const ADD_AT = '2026-12-11T10:03:00.000Z';
 const PASS_AT = '2026-12-11T10:05:00.000Z';
-const EMPTY = createEmptyRecord(COURSE_REVISION, NOW);
+/** A learner from revision 2026.1, where M13 had no prerequisite. */
+const EMPTY: ProgressRecord = {
+  ...createEmptyRecord(COURSE_REVISION, NOW),
+  waivedPrerequisites: ['M13'],
+};
 const TEXT: LocalizedText = { en: 'Text.', es: 'Texto.' };
 
 const criterion = (index: number) => ({
@@ -245,7 +249,13 @@ describe('completion predicate', () => {
   it('does not complete an empty record and names what is missing', () => {
     const state = completionState(EMPTY, COURSE_MODULES);
     expect(state.complete).toBe(false);
-    expect(state.missingModules).toHaveLength(43);
+    // Only the modules with a written lesson count; nobody can pass a roadmap module.
+    expect(state.missingModules).toEqual(
+      COURSE_MODULES.filter((module) => module.lessons.some((lesson) => lesson.authored)).map(
+        (module) => module.id,
+      ),
+    );
+    expect(state.missingModules).not.toContain('M15');
     expect(state.missingCapstones).toEqual(['C01', 'C02', 'C03', 'C04', 'C05', 'C06']);
     expect(courseComplete(EMPTY, COURSE_MODULES)).toBe(false);
   });

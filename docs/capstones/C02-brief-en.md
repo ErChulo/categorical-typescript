@@ -1,8 +1,6 @@
 # C02 — Larkspur actuarial equivalence library (fictional)
 
-Status: reviewed pilot brief, 2026-12-18. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`C02-review.md`](C02-review.md). Spanish: [`C02-brief-es.md`](C02-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -10,9 +8,7 @@ All basis names, weights, streams, numbers, dates and rules in this brief are sy
 rules are **fictional course rules for Categorical TypeScript C02**, written on 2026-12-18.
 They are not legal, tax, actuarial, mortality, discount, interest or plan-administration
 rules. No real plan, table, statute, regulation or participant record is described or cited.
-The weights are not survival probabilities, discount factors or present-value factors. This
-English brief is paired with the Spanish brief in [`C02-brief-es.md`](C02-brief-es.md); both
-are learner-facing and must keep equal meaning.
+The weights are not survival probabilities, discount factors or present-value factors.
 
 ## Project brief
 
@@ -42,7 +38,7 @@ In scope:
 - An equivalence-relation check and deterministic partition into equivalence classes.
 - Payment options as a tagged sum, exhaustive matching and option equivalence.
 - Generic currying, sum-handler and paired-projection conversions with their round trips.
-- Finite function counts, class counts and a written verification table.
+- Finite function counts, class counts and a table of the results that you derive.
 - Type check, deterministic tests and written verification evidence.
 
 Out of scope:
@@ -53,7 +49,7 @@ Out of scope:
 - Fractional weights or payments, rounding and floating-point arithmetic. All inputs in C02
   are trusted integers in the stated bounded domain.
 - Parsing or validating untrusted streams, basis data or participant records. That is C03.
-- A defined-benefit valuation engine. That is C04.
+- Benefit classification and weighting. That is C04.
 - Persistence, React, storage, browser APIs, network calls, randomness and reading the clock.
 - Compiling or running learner code in the browser (ADR 0014).
 

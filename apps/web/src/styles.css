@@ -747,12 +747,6 @@ pre,
   vertical-align: 0.12em;
 }
 
-.rail-plain {
-  display: block;
-  padding: 0.6rem 0.75rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
 
 .rail-progress {
   display: grid;
@@ -2536,4 +2530,24 @@ details[open] > .lesson-summary .lesson-toggle::before {
   border-radius: var(--radius);
   background: var(--bg-subtle);
   font-size: 0.85rem;
+}
+
+.brief details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.brief h3,
+.brief h4 {
+  margin-top: 1.5rem;
+}
+
+.brief p,
+.brief li {
+  max-width: 72ch;
+}
+
+/* The briefs have long inline code. It wraps so that a phone never scrolls the page sideways. */
+.brief :not(pre) > code {
+  overflow-wrap: anywhere;
 }

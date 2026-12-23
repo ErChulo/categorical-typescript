@@ -6,8 +6,8 @@ import { useProgress } from '../state/ProgressContext.tsx';
 import { StatusBadge } from './StatusBadge.tsx';
 
 /**
- * Capstone cards for the dashboard and curriculum. A locked capstone links nowhere and names
- * the prerequisites it still needs; an unlocked one opens the workspace.
+ * Capstone cards for the dashboard and curriculum. A locked capstone names the prerequisites
+ * it still needs and links to its brief; an unlocked one opens the workspace.
  */
 export function CapstoneList() {
   const { t, lang, pick } = useI18n();
@@ -39,13 +39,14 @@ export function CapstoneList() {
               </div>
               <div className="module-actions">
                 {passed ? <StatusBadge state="PASSED" /> : null}
-                {locked ? (
-                  <StatusBadge state="LOCKED" />
-                ) : (
-                  <Link className="button button-small" to={`/${lang}/capstone/${capstone.id}`}>
-                    {t('capstone.open')}
-                  </Link>
-                )}
+                {locked ? <StatusBadge state="LOCKED" /> : null}
+                <Link
+                  className={locked ? 'button button-small button-ghost' : 'button button-small'}
+                  to={`/${lang}/capstone/${capstone.id}`}
+                >
+                  {locked ? t('capstone.readBrief') : t('capstone.open')}
+                  <span className="sr-only"> {capstone.id}</span>
+                </Link>
               </div>
             </div>
           </li>

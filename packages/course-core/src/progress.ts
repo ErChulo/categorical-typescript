@@ -30,6 +30,7 @@ import {
 import {
   authoredLessons,
   chapterResetScope,
+  writtenModules,
   type Capstone,
   type CourseModule,
 } from './curriculum.ts';
@@ -48,18 +49,20 @@ import {
 } from './schema.ts';
 
 /**
- * Version 6 adds explicit chapter and run ids to archived progress entries. Version 5 added
+ * Version 7 adds waived prerequisites and earlier practice, so progress from before ADR 0027
+ * still loads. Version 6 adds explicit chapter and run ids to archived progress entries. Version 5 added
  * archived module and capstone progress for chapter resets and course restarts. Version 4 added
  * capstone attempt history and nullable capstone passes. A capstone pass needs a reviewed
  * capstone assessment and a stored passing capstone attempt; version 3 added course runs,
  * chapter cycles, run attempts and capstone passes (AMD-012, AMD-013).
  */
-export { PROGRESS_SCHEMA_VERSION, authoredLessons };
+export { PROGRESS_SCHEMA_VERSION, authoredLessons, writtenModules };
 
 export type Language = 'en' | 'es';
 export type Theme = 'dark' | 'light';
 
 export const PROGRESS_STATES = [
+  'ROADMAP',
   'LOCKED',
   'AVAILABLE',
   'IN_PROGRESS',
@@ -120,6 +123,13 @@ export interface ProgressRecord {
   readonly capstones: Readonly<Record<string, CapstoneProgress>>;
   /** Historical progress kept when a chapter reset or a course restart clears current mastery. */
   readonly archived: readonly ArchivedProgress[];
+  /**
+   * Modules with work from an older course revision that had no such prerequisite. The new
+   * prerequisite does not apply to them.
+   */
+  readonly waivedPrerequisites: readonly string[];
+  /** Self-marked practice from before a module had an assessment. History only: it passes nothing. */
+  readonly earlierPractice: Readonly<Record<string, readonly Attempt[]>>;
   readonly createdAt: string;
   readonly updatedAt: string;
 }
@@ -182,6 +192,8 @@ export function createEmptyRecord(
     runAttempts: [],
     capstones: {},
     archived: [],
+    waivedPrerequisites: [],
+    earlierPractice: {},
     createdAt: now,
     updatedAt: now,
   };
@@ -280,48 +292,53 @@ export function addAttempt(
   return validatedCandidate(candidate, context, { allowPendingPass: true });
 }
 
-/**
- * The only place that decides a module state from only the module map. Read-only callers
- * outside the progress provider, such as the preview gate, use this form.
- */
-export function deriveModuleStatusFromMap(
-  modules: Readonly<Record<string, ModuleProgress>>,
-  module: CourseModule,
-  allModules: readonly CourseModule[] = [],
-): ProgressState {
-  const own = modules[module.id];
-  const byId = new Map(allModules.map((item) => [item.id, item] as const));
-  const visiting = new Set<string>();
-
-  const passed = (id: string): boolean => {
-    if (modules[id]?.passedAt == null) return false;
-    const definition = byId.get(id);
-    if (definition === undefined) return true;
-    if (visiting.has(id)) return false;
-    visiting.add(id);
-    const chainPassed = definition.prerequisites.every((prerequisiteId) => passed(prerequisiteId));
-    visiting.delete(id);
-    return chainPassed;
-  };
-
-  const prerequisitesPassed = module.prerequisites.every((id) => passed(id));
-  if (!prerequisitesPassed) return 'LOCKED';
-  if (own?.passedAt != null) return 'PASSED';
-
-  if ((own?.lessonsCompleted.length ?? 0) > 0) return 'IN_PROGRESS';
-  return 'AVAILABLE';
+/** The course graph of one learner: a waived module has no prerequisite. */
+export function modulesFor(
+  record: ProgressRecord,
+  modules: readonly CourseModule[],
+): readonly CourseModule[] {
+  if (record.waivedPrerequisites.length === 0) return modules;
+  return modules.map((module) =>
+    record.waivedPrerequisites.includes(module.id) ? { ...module, prerequisites: [] } : module,
+  );
 }
 
 /**
- * The only place that decides a module state.
- * A pass needs assessment evidence, so nothing becomes PASSED by finishing lessons.
+ * The prerequisites that still block an assessment or a pass of this module. They never block a
+ * lesson. A waived module has none.
+ */
+export function missingPrerequisites(
+  record: ProgressRecord,
+  module: CourseModule,
+): readonly string[] {
+  return modulesFor(record, [module]).flatMap((item) =>
+    item.prerequisites.filter((id) => record.modules[id]?.passedAt == null),
+  );
+}
+
+/**
+ * The only place that decides a module state. Every written lesson is open, so no module is
+ * LOCKED; `missingPrerequisites` tells what the assessment still needs. A module with no written
+ * lesson is on the roadmap. A pass needs assessment evidence and a passed prerequisite chain, so
+ * nothing becomes PASSED by finishing lessons.
  */
 export function deriveModuleStatus(
   record: ProgressRecord,
   module: CourseModule,
   allModules: readonly CourseModule[],
 ): ProgressState {
-  return deriveModuleStatusFromMap(record.modules, module, allModules);
+  if (authoredLessons(module).length === 0) return 'ROADMAP';
+  const byId = new Map(
+    modulesFor(record, [...allModules, module]).map((item) => [item.id, item] as const),
+  );
+  const passed = (id: string, visiting: readonly string[]): boolean =>
+    record.modules[id]?.passedAt != null &&
+    !visiting.includes(id) &&
+    (byId.get(id)?.prerequisites ?? []).every((needed) => passed(needed, [...visiting, id]));
+  if (passed(module.id, [])) return 'PASSED';
+  const own = record.modules[module.id];
+  const started = (own?.lessonsCompleted.length ?? 0) > 0 || (own?.attempts.length ?? 0) > 0;
+  return started ? 'IN_PROGRESS' : 'AVAILABLE';
 }
 
 export function lessonProgress(
@@ -343,27 +360,19 @@ export interface NextModuleStep {
 }
 
 /**
- * Pick the last open module that still has written work. Modules with no written lessons
- * are skipped, even when their prerequisites are passed. A module with all written lessons
- * done remains eligible only when it has a reviewed assessment, because that assessment is
- * the next step. Returns null when no written module remains.
+ * Pick the first written module, in course order, that is not passed. Its first incomplete
+ * lesson is the next step. When all its lessons are done, the next step is its assessment.
+ * Returns null when every written module is passed.
  */
 export function nextModuleStep(
   record: ProgressRecord,
   modules: readonly CourseModule[],
-  reviewedModuleIds: readonly string[] = [],
 ): NextModuleStep | null {
-  const reviewed = new Set(reviewedModuleIds);
-  for (let index = modules.length - 1; index >= 0; index -= 1) {
-    const module = modules[index];
-    if (module === undefined) continue;
+  for (const module of writtenModules(modules)) {
     const state = deriveModuleStatus(record, module, modules);
     if (state !== 'AVAILABLE' && state !== 'IN_PROGRESS') continue;
-    const written = authoredLessons(module);
-    if (written.length === 0) continue;
     const completed = new Set(moduleRecord(record, module.id).lessonsCompleted);
-    const lessonId = written.find((id) => !completed.has(id)) ?? null;
-    if (lessonId === null && !reviewed.has(module.id)) continue;
+    const lessonId = authoredLessons(module).find((id) => !completed.has(id)) ?? null;
     return { module, state, lessonId };
   }
   return null;
@@ -448,13 +457,11 @@ export function markModulePassed(
   context: ProgressImportContext,
 ): ProgressUpdate {
   const own = moduleRecord(record, module.id);
-  const missingPrerequisites = module.prerequisites.filter(
-    (id) => record.modules[id]?.passedAt == null,
-  );
-  if (missingPrerequisites.length > 0) {
+  const needed = missingPrerequisites(record, module);
+  if (needed.length > 0) {
     return {
       ok: false,
-      error: `Module ${module.id} needs these prerequisites passed first: ${missingPrerequisites.join(', ')}.`,
+      error: `Module ${module.id} needs these prerequisites passed first: ${needed.join(', ')}.`,
     };
   }
   const missing = authoredLessons(module).filter((id) => !own.lessonsCompleted.includes(id));
@@ -630,7 +637,7 @@ export function openRunAttempt(
       error: `Module ${request.assessmentId} is not in the curriculum.`,
     };
   }
-  if (deriveModuleStatus(current, module, context.modules) === 'LOCKED') {
+  if (missingPrerequisites(current, module).length > 0) {
     return {
       ok: false,
       code: 'locked-module',
@@ -936,7 +943,11 @@ export function resetChapterProgress(
       : cycle,
   );
 
-  const scope = chapterResetScope(context.modules, context.capstones, chapterId);
+  const scope = chapterResetScope(
+    modulesFor(current, context.modules),
+    context.capstones,
+    chapterId,
+  );
   const archivedModules = pickEntries(current.modules, scope.modules);
   const archivedCapstones = pickEntries(current.capstones, scope.capstones);
   const hasArchived =
@@ -974,12 +985,13 @@ export function withTheme(record: ProgressRecord, theme: Theme): ProgressRecord 
   return { ...record, theme };
 }
 
-/** Share of modules with assessment evidence. Lessons alone do not count. */
+/** Share of written modules with assessment evidence. Lessons alone do not count. */
 export function courseProgress(
   record: ProgressRecord,
   allModules: readonly CourseModule[],
 ): { readonly passed: number; readonly total: number; readonly ratio: number } {
-  const passed = allModules.filter((module) => moduleRecord(record, module.id).passedAt !== null).length;
-  const total = allModules.length;
+  const written = writtenModules(allModules);
+  const passed = written.filter((module) => moduleRecord(record, module.id).passedAt !== null).length;
+  const total = written.length;
   return { passed, total, ratio: total === 0 ? 0 : passed / total };
 }
