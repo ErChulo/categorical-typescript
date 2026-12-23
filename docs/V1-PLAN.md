@@ -32,7 +32,7 @@ Two lessons and one assessment for each module.
 - [x] B05 M05 JavaScript runtime semantics.
 - [x] B06 M06 Values, types, sets.
 - [x] B07 M07 Morphisms.
-- [ ] B17 M17 Generics.
+- [x] B17 M17 Generics.
 - [ ] B22 M22 Semigroups and monoids.
 - [ ] B23 M23 Functors.
 - [ ] B24 M24 Natural transformations.

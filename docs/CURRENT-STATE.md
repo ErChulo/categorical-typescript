@@ -14,18 +14,18 @@ test list. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Curriculum modules | 43 |
-| Modules with no content | 29 |
-| Authored lessons | 28 |
-| Source references in lessons | 109 |
+| Modules with no content | 28 |
+| Authored lessons | 30 |
+| Source references in lessons | 113 |
 
 ## Source records
 
 | Measure | Value |
 | --- | ---: |
-| Source records | 81 |
+| Source records | 85 |
 | Licences | 10 |
-| Snapshot files | 79 |
-| Source snapshots | 68 |
+| Snapshot files | 80 |
+| Source snapshots | 69 |
 | Licence evidence files | 10 |
 | GitHub API licence records | 1 |
 
@@ -33,14 +33,14 @@ test list. Do not edit the block by hand.
 | --- | ---: |
 | Free Software Foundation (GNU manuals) | 16 |
 | npm, Inc. | 11 |
-| Microsoft (TypeScript) | 19 |
+| Microsoft (TypeScript) | 22 |
 | OpenJS Foundation (Node.js) | 8 |
 | Git project (manual pages) | 5 |
 | Wikimedia Foundation | 1 |
 | University of Calgary (forall x: Calgary) | 3 |
 | Mozilla (MDN) | 8 |
 | arXiv | 4 |
-| Bartosz Milewski | 6 |
+| Bartosz Milewski | 7 |
 
 ## Module evidence
 
@@ -59,14 +59,14 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Rows | 40 |
+| Rows | 42 |
 | Reviewed | 34 |
 | Blocked | 0 |
-| Not reviewed | 6 |
+| Not reviewed | 8 |
 
 | Kind | Rows |
 | --- | ---: |
-| Lessons | 28 |
+| Lessons | 30 |
 | Glossary terms | 8 |
 | Interface dictionaries | 2 |
 | Excel track | 1 |
@@ -76,8 +76,8 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Reviewed concepts | 33 |
-| Planned concepts | 58 |
+| Reviewed concepts | 35 |
+| Planned concepts | 56 |
 | Modules with a concept record | 43 |
 
 ## Provenance classes
@@ -85,7 +85,7 @@ test list. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Lessons classified `EX-002` | 9 |
-| Lessons classified `EX-003` or `EX-004` | 19 |
+| Lessons classified `EX-003` or `EX-004` | 21 |
 | References in lesson 1.1 | 9 |
 <!-- counts:end -->
 

@@ -3224,6 +3224,226 @@
           "es": "La función `total` no debe conocer la comisión."
         }
       ]
+    },
+    {
+      "id": "B-TS10-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS10",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-GENERICS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M17.L1",
+      "conceptIds": [
+        "C-GENERICS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "`function lastWhere<T>(items: readonly T[], test: (item: T) => boolean): T | undefined` gives the last element that passes the test. For the call `lastWhere(['a1', 'b2', 'b3'], (code) => code.startsWith('b'))`, say which type `T` is and what each part of the signature becomes. Say why the result type has `undefined`.",
+        "es": "`function lastWhere<T>(items: readonly T[], test: (item: T) => boolean): T | undefined` da el último elemento que cumple la prueba. Para la llamada `lastWhere(['a1', 'b2', 'b3'], (code) => code.startsWith('b'))`, di qué tipo es `T` y en qué se convierte cada parte de la firma. Di por qué el tipo del resultado tiene `undefined`."
+      },
+      "solution": {
+        "en": "`T` is `string`. The list has the type `readonly string[]`, the test takes a `string`, and the result is `string | undefined`. A list can have no element that passes, so the function needs a second possible result.",
+        "es": "`T` es `string`. La lista tiene el tipo `readonly string[]`, la prueba recibe un `string`, y el resultado es `string | undefined`. Una lista puede no tener ningún elemento que cumpla, así que la función necesita un segundo resultado posible."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Names the type of T. Gives the type of the list. Gives the type of the test. Explains undefined.",
+        "es": "Una respuesta completa cumple cuatro criterios. Nombra el tipo de T. Da el tipo de la lista. Da el tipo de la prueba. Explica undefined."
+      },
+      "fixtures": [
+        "M17-LAST-B-CODE",
+        "M17-INFERRED-T-NAME"
+      ],
+      "hints": [
+        {
+          "en": "Look at the elements of the list.",
+          "es": "Mira los elementos de la lista."
+        }
+      ]
+    },
+    {
+      "id": "B-TS10-0002",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS10",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-GENERICS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M17.L1",
+      "conceptIds": [
+        "C-GENERICS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`firstAny(items: any[]): any` and `firstOf<T>(items: readonly T[]): T | undefined` both return the first element. For a list of members `{ name: string }`, compare the expressions `firstAny(members).nmae` and `firstOf(members)?.nmae`. Say what the compiler and the program do in each case.",
+        "es": "`firstAny(items: any[]): any` y `firstOf<T>(items: readonly T[]): T | undefined` devuelven las dos el primer elemento. Para una lista de miembros `{ name: string }`, compara las expresiones `firstAny(members).nmae` y `firstOf(members)?.nmae`. Di qué hacen el compilador y el programa en cada caso."
+      },
+      "solution": {
+        "en": "The first expression compiles, because the result is `any`. At runtime it gives `undefined`. The second one does not compile, because the result is a member and a member has no field `nmae`. The type variable keeps the connection between the list and the result.",
+        "es": "La primera expresión compila, porque el resultado es `any`. En ejecución da `undefined`. La segunda no compila, porque el resultado es un miembro y un miembro no tiene el campo `nmae`. La variable de tipo conserva la relación entre la lista y el resultado."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the version with any compiles. Names the value at runtime. Says that the generic version gives an error. Explains what T keeps.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que la versión con any compila. Nombra el valor en ejecución. Dice que la versión genérica da un error. Explica qué conserva T."
+      },
+      "fixtures": [
+        "M17-ANY-TYPO-COMPILES",
+        "M17-ANY-TYPO-VALUE"
+      ],
+      "hints": [
+        {
+          "en": "Which result type does each function have for this list?",
+          "es": "¿Qué tipo de resultado tiene cada función con esta lista?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS10-0003",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS10",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-GENERIC-CONSTRAINTS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M17.L2",
+      "conceptIds": [
+        "C-GENERIC-CONSTRAINTS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"For each list of records with a year, the office finds the latest year.\" Write `latestYear` with a constraint that names only the field that the rule uses. Say what happens with a list of claims, with a list of numbers and with an empty list.",
+        "es": "Regla ficticia: «Para cada lista de registros con un año, la oficina encuentra el año más reciente». Escribe `latestYear` con una restricción que nombre solo el campo que usa la regla. Di qué pasa con una lista de reclamaciones, con una lista de números y con una lista vacía."
+      },
+      "solution": {
+        "en": "`latestYear<T extends { readonly year: number }>(records: readonly T[]): number | undefined`. A list of claims compiles when each claim has a numeric `year`, and other fields are permitted. A list of numbers does not compile. For an empty list there is no year, so the function returns `undefined`.",
+        "es": "`latestYear<T extends { readonly year: number }>(records: readonly T[]): number | undefined`. Una lista de reclamaciones compila cuando cada reclamación tiene un `year` numérico, y se permiten otros campos. Una lista de números no compila. Con una lista vacía no hay año, así que la función devuelve `undefined`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the constraint with the field year only. Says that additional fields are permitted. Says that a list of numbers does not compile. Treats the empty list.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la restricción solo con el campo year. Dice que se permiten campos adicionales. Dice que una lista de números no compila. Trata la lista vacía."
+      },
+      "fixtures": [
+        "M17-LATEST-YEAR-RESULT",
+        "M17-EXTRA-FIELD-ACCEPTED"
+      ],
+      "hints": [
+        {
+          "en": "Which single field does the function read?",
+          "es": "¿Qué único campo lee la función?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS13-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS13",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-GENERIC-CONSTRAINTS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M17.L2",
+      "conceptIds": [
+        "C-GENERIC-CONSTRAINTS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`interface Payment { plan: string; cents: number; paid: boolean }` and `function valuesOf<T, K extends keyof T>(records: readonly T[], field: K): T[K][]`. Write `keyof Payment`. Say which type `valuesOf(payments, 'cents')` has and why `valuesOf(payments, 'cent')` is an error. Compare this with a parameter `field: string`.",
+        "es": "`interface Payment { plan: string; cents: number; paid: boolean }` y `function valuesOf<T, K extends keyof T>(records: readonly T[], field: K): T[K][]`. Escribe `keyof Payment`. Di qué tipo tiene `valuesOf(payments, 'cents')` y por qué `valuesOf(payments, 'cent')` es un error. Compáralo con un parámetro `field: string`."
+      },
+      "solution": {
+        "en": "`keyof Payment` is `'plan' | 'cents' | 'paid'`. For `'cents'`, `T[K]` is `number`, so the result is `number[]`. The text `'cent'` is not in the union. With `field: string` the compiler knows no connection between the text and the record, so it cannot check the name or give the type of the value.",
+        "es": "`keyof Payment` es `'plan' | 'cents' | 'paid'`. Con `'cents'`, `T[K]` es `number`, así que el resultado es `number[]`. El texto `'cent'` no está en la unión. Con `field: string` el compilador no conoce ninguna relación entre el texto y el registro, así que no puede comprobar el nombre ni dar el tipo del valor."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the union of the field names. Gives the type of the result. Explains the error for cent. Explains what a string parameter loses.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la unión de los nombres de campo. Da el tipo del resultado. Explica el error con cent. Explica qué pierde un parámetro string."
+      },
+      "fixtures": [
+        "M17-PAYMENT-KEY-COUNT",
+        "M17-PAID-VALUES-TYPE"
+      ],
+      "hints": [
+        {
+          "en": "Write the names of the fields as a union.",
+          "es": "Escribe los nombres de los campos como una unión."
+        }
+      ]
+    },
+    {
+      "id": "B-TS14-0002",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS14",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-GENERIC-DEFAULTS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M17.L2",
+      "conceptIds": [
+        "C-GENERIC-CONSTRAINTS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`type Page<T = string> = { readonly rows: readonly T[]; readonly next: number | null }`. Say what `Page` and `Page<number>` mean. A page has 2 rows and `next` is 3, and the last page has 1 row and `next` is `null`. Explain how a loop uses `next` and which value the type makes you treat.",
+        "es": "`type Page<T = string> = { readonly rows: readonly T[]; readonly next: number | null }`. Di qué significan `Page` y `Page<number>`. Una página tiene 2 filas y `next` es 3, y la última página tiene 1 fila y `next` es `null`. Explica cómo usa `next` un bucle y qué valor te obliga a tratar el tipo."
+      },
+      "solution": {
+        "en": "`Page` alone is `Page<string>`, so its rows are texts. `Page<number>` has rows that are numbers. The loop reads the rows, and it stops when `next` is `null`. The type makes you treat `null` before you use `next` as a number.",
+        "es": "`Page` solo es `Page<string>`, así que sus filas son textos. `Page<number>` tiene filas que son números. El bucle lee las filas y se detiene cuando `next` es `null`. El tipo te obliga a tratar `null` antes de usar `next` como un número."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that Page is Page<string>. Explains Page<number>. Explains the use of next. Names the value null.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que Page es Page<string>. Explica Page<number>. Explica el uso de next. Nombra el valor null."
+      },
+      "fixtures": [
+        "M17-DEFAULT-ROW-TYPE",
+        "M17-DEFAULT-COMPILE-ERROR"
+      ],
+      "hints": [
+        {
+          "en": "What does TypeScript use when no type argument is written?",
+          "es": "¿Qué usa TypeScript cuando no se escribe ningún argumento de tipo?"
+        }
+      ]
     }
   ]
 }

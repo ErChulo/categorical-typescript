@@ -5393,6 +5393,391 @@
           ]
         }
       ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M17",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M17-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-GENERICS",
+          "C-GENERIC-CONSTRAINTS"
+        ],
+        "difficulties": [
+          2,
+          3
+        ],
+        "codes": [
+          "TS10",
+          "TS13",
+          "TS14"
+        ]
+      },
+      "parts": [
+        {
+          "id": "one-type-variable",
+          "title": {
+            "en": "Follow a type variable",
+            "es": "Sigue una variable de tipo"
+          },
+          "prompt": {
+            "en": "`function lastWhere<T>(items: readonly T[], test: (item: T) => boolean): T | undefined` gives the last element that passes the test. For the call `lastWhere(['a1', 'b2', 'b3'], (code) => code.startsWith('b'))`, say which type `T` is and what each part of the signature becomes. Say why the result type has `undefined`.",
+            "es": "`function lastWhere<T>(items: readonly T[], test: (item: T) => boolean): T | undefined` da el último elemento que cumple la prueba. Para la llamada `lastWhere(['a1', 'b2', 'b3'], (code) => code.startsWith('b'))`, di qué tipo es `T` y en qué se convierte cada parte de la firma. Di por qué el tipo del resultado tiene `undefined`."
+          },
+          "bankItemIds": [
+            "B-TS10-0001"
+          ],
+          "rubric": [
+            {
+              "id": "variable",
+              "points": 5,
+              "text": {
+                "en": "Names the type of T.",
+                "es": "Nombra el tipo de T."
+              }
+            },
+            {
+              "id": "list",
+              "points": 5,
+              "text": {
+                "en": "Gives the type of the list.",
+                "es": "Da el tipo de la lista."
+              }
+            },
+            {
+              "id": "test",
+              "points": 5,
+              "text": {
+                "en": "Gives the type of the test.",
+                "es": "Da el tipo de la prueba."
+              }
+            },
+            {
+              "id": "undefined",
+              "points": 5,
+              "text": {
+                "en": "Explains undefined.",
+                "es": "Explica undefined."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "last-b-code",
+              "prompt": {
+                "en": "Give the result of the call.",
+                "es": "Da el resultado de la llamada."
+              },
+              "answers": [
+                "b3",
+                "'b3'",
+                "\"b3\"",
+                "`b3`"
+              ]
+            },
+            {
+              "id": "inferred-t-name",
+              "prompt": {
+                "en": "Which type does the compiler use for `T` in this call?",
+                "es": "¿Qué tipo usa el compilador para `T` en esta llamada?"
+              },
+              "answers": [
+                "string"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "any-or-variable",
+          "title": {
+            "en": "Keep the information about the type",
+            "es": "Conserva la información sobre el tipo"
+          },
+          "prompt": {
+            "en": "`firstAny(items: any[]): any` and `firstOf<T>(items: readonly T[]): T | undefined` both return the first element. For a list of members `{ name: string }`, compare the expressions `firstAny(members).nmae` and `firstOf(members)?.nmae`. Say what the compiler and the program do in each case.",
+            "es": "`firstAny(items: any[]): any` y `firstOf<T>(items: readonly T[]): T | undefined` devuelven las dos el primer elemento. Para una lista de miembros `{ name: string }`, compara las expresiones `firstAny(members).nmae` y `firstOf(members)?.nmae`. Di qué hacen el compilador y el programa en cada caso."
+          },
+          "bankItemIds": [
+            "B-TS10-0002"
+          ],
+          "rubric": [
+            {
+              "id": "any-compiles",
+              "points": 5,
+              "text": {
+                "en": "Says that the version with any compiles.",
+                "es": "Dice que la versión con any compila."
+              }
+            },
+            {
+              "id": "runtime",
+              "points": 5,
+              "text": {
+                "en": "Names the value at runtime.",
+                "es": "Nombra el valor en ejecución."
+              }
+            },
+            {
+              "id": "generic-error",
+              "points": 5,
+              "text": {
+                "en": "Says that the generic version gives an error.",
+                "es": "Dice que la versión genérica da un error."
+              }
+            },
+            {
+              "id": "connection",
+              "points": 5,
+              "text": {
+                "en": "Explains what T keeps.",
+                "es": "Explica qué conserva T."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "any-typo-compiles",
+              "prompt": {
+                "en": "Does `firstAny(members).nmae` compile? Answer yes or no.",
+                "es": "¿Compila `firstAny(members).nmae`? Responde sí o no."
+              },
+              "answers": [
+                "yes",
+                "sí",
+                "si"
+              ]
+            },
+            {
+              "id": "any-typo-value",
+              "prompt": {
+                "en": "For a list with one member, what value does `firstAny(members).nmae` give at runtime?",
+                "es": "Con una lista de un miembro, ¿qué valor da `firstAny(members).nmae` en ejecución?"
+              },
+              "answers": [
+                "undefined"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "smallest-constraint",
+          "title": {
+            "en": "Ask for the smallest record",
+            "es": "Pide el registro más pequeño"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"For each list of records with a year, the office finds the latest year.\" Write `latestYear` with a constraint that names only the field that the rule uses. Say what happens with a list of claims, with a list of numbers and with an empty list.",
+            "es": "Regla ficticia: «Para cada lista de registros con un año, la oficina encuentra el año más reciente». Escribe `latestYear` con una restricción que nombre solo el campo que usa la regla. Di qué pasa con una lista de reclamaciones, con una lista de números y con una lista vacía."
+          },
+          "bankItemIds": [
+            "B-TS10-0003"
+          ],
+          "rubric": [
+            {
+              "id": "constraint",
+              "points": 5,
+              "text": {
+                "en": "Writes the constraint with the field year only.",
+                "es": "Escribe la restricción solo con el campo year."
+              }
+            },
+            {
+              "id": "claims",
+              "points": 5,
+              "text": {
+                "en": "Says that additional fields are permitted.",
+                "es": "Dice que se permiten campos adicionales."
+              }
+            },
+            {
+              "id": "numbers",
+              "points": 5,
+              "text": {
+                "en": "Says that a list of numbers does not compile.",
+                "es": "Dice que una lista de números no compila."
+              }
+            },
+            {
+              "id": "empty",
+              "points": 5,
+              "text": {
+                "en": "Treats the empty list.",
+                "es": "Trata la lista vacía."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "latest-year-result",
+              "prompt": {
+                "en": "Give the result for records with the years 2021, 2025 and 2019.",
+                "es": "Da el resultado con registros de los años 2021, 2025 y 2019."
+              },
+              "answers": [
+                "2025"
+              ]
+            },
+            {
+              "id": "extra-field-accepted",
+              "prompt": {
+                "en": "A list has records `{ year: number, office: string }`. Does the call `latestYear(records)` compile? Answer yes or no.",
+                "es": "Una lista tiene registros `{ year: number, office: string }`. ¿Compila la llamada `latestYear(records)`? Responde sí o no."
+              },
+              "answers": [
+                "yes",
+                "sí",
+                "si"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checked-field",
+          "title": {
+            "en": "Check the name of a field",
+            "es": "Comprueba el nombre de un campo"
+          },
+          "prompt": {
+            "en": "`interface Payment { plan: string; cents: number; paid: boolean }` and `function valuesOf<T, K extends keyof T>(records: readonly T[], field: K): T[K][]`. Write `keyof Payment`. Say which type `valuesOf(payments, 'cents')` has and why `valuesOf(payments, 'cent')` is an error. Compare this with a parameter `field: string`.",
+            "es": "`interface Payment { plan: string; cents: number; paid: boolean }` y `function valuesOf<T, K extends keyof T>(records: readonly T[], field: K): T[K][]`. Escribe `keyof Payment`. Di qué tipo tiene `valuesOf(payments, 'cents')` y por qué `valuesOf(payments, 'cent')` es un error. Compáralo con un parámetro `field: string`."
+          },
+          "bankItemIds": [
+            "B-TS13-0001"
+          ],
+          "rubric": [
+            {
+              "id": "keys",
+              "points": 5,
+              "text": {
+                "en": "Writes the union of the field names.",
+                "es": "Escribe la unión de los nombres de campo."
+              }
+            },
+            {
+              "id": "type",
+              "points": 5,
+              "text": {
+                "en": "Gives the type of the result.",
+                "es": "Da el tipo del resultado."
+              }
+            },
+            {
+              "id": "typo",
+              "points": 5,
+              "text": {
+                "en": "Explains the error for cent.",
+                "es": "Explica el error con cent."
+              }
+            },
+            {
+              "id": "string",
+              "points": 5,
+              "text": {
+                "en": "Explains what a string parameter loses.",
+                "es": "Explica qué pierde un parámetro string."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "payment-key-count",
+              "prompt": {
+                "en": "How many values does `keyof Payment` have?",
+                "es": "¿Cuántos valores tiene `keyof Payment`?"
+              },
+              "answers": [
+                "3",
+                "three",
+                "tres"
+              ]
+            },
+            {
+              "id": "paid-values-type",
+              "prompt": {
+                "en": "Give the type of the result of `valuesOf(payments, 'paid')`.",
+                "es": "Da el tipo del resultado de `valuesOf(payments, 'paid')`."
+              },
+              "answers": [
+                "boolean[]",
+                "Array<boolean>"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "default-type",
+          "title": {
+            "en": "Read a default type",
+            "es": "Lee un tipo por defecto"
+          },
+          "prompt": {
+            "en": "`type Page<T = string> = { readonly rows: readonly T[]; readonly next: number | null }`. Say what `Page` and `Page<number>` mean. A page has 2 rows and `next` is 3, and the last page has 1 row and `next` is `null`. Explain how a loop uses `next` and which value the type makes you treat.",
+            "es": "`type Page<T = string> = { readonly rows: readonly T[]; readonly next: number | null }`. Di qué significan `Page` y `Page<number>`. Una página tiene 2 filas y `next` es 3, y la última página tiene 1 fila y `next` es `null`. Explica cómo usa `next` un bucle y qué valor te obliga a tratar el tipo."
+          },
+          "bankItemIds": [
+            "B-TS14-0002"
+          ],
+          "rubric": [
+            {
+              "id": "default",
+              "points": 5,
+              "text": {
+                "en": "Says that Page is Page<string>.",
+                "es": "Dice que Page es Page<string>."
+              }
+            },
+            {
+              "id": "explicit",
+              "points": 5,
+              "text": {
+                "en": "Explains Page<number>.",
+                "es": "Explica Page<number>."
+              }
+            },
+            {
+              "id": "loop",
+              "points": 5,
+              "text": {
+                "en": "Explains the use of next.",
+                "es": "Explica el uso de next."
+              }
+            },
+            {
+              "id": "null",
+              "points": 5,
+              "text": {
+                "en": "Names the value null.",
+                "es": "Nombra el valor null."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "default-row-type",
+              "prompt": {
+                "en": "Which type does each row have in a value of the type `Page`?",
+                "es": "¿Qué tipo tiene cada fila en un valor del tipo `Page`?"
+              },
+              "answers": [
+                "string"
+              ]
+            },
+            {
+              "id": "default-compile-error",
+              "prompt": {
+                "en": "A value has the declared type `Page` and `rows: [1, 2]`. Does it compile? Answer yes or no.",
+                "es": "Un valor tiene el tipo declarado `Page` y `rows: [1, 2]`. ¿Compila? Responde sí o no."
+              },
+              "answers": [
+                "no"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -602,5 +602,55 @@
     "module": "M07",
     "kind": "typescript",
     "source": "const total=(r:(c:number)=>number,p:readonly number[])=>p.reduce((s,c)=>s+r(c),0);console.log(total((c)=>Math.floor(c/100),[1050,299,80]))"
+  },
+  "last-b-code": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "function lastWhere<T>(i:readonly T[],t:(x:T)=>boolean):T|undefined{return i.filter(t).at(-1);}console.log(lastWhere(['a1','b2','b3'],(c)=>c.startsWith('b')))"
+  },
+  "inferred-t-name": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "function kind<T>(i:readonly T[]):T extends string?'string':'other'{return (typeof i[0]) as T extends string?'string':'other';}const k:'string'=kind(['a1','b2','b3']);console.log(k)"
+  },
+  "any-typo-compiles": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "function firstAny(i:any[]):any{return i[0];}const m=[{name:'Member A'}];const v=firstAny(m).nmae;console.log(v===undefined?'yes':'no')"
+  },
+  "any-typo-value": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "function firstAny(i:any[]):any{return i[0];}const m=[{name:'Member A'}];console.log(String(firstAny(m).nmae))"
+  },
+  "latest-year-result": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "function l<T extends{readonly year:number}>(r:readonly T[]):number|undefined{return r.length?Math.max(...r.map((x)=>x.year)):undefined;}console.log(l([{year:2021,id:'a'},{year:2025,id:'b'},{year:2019,id:'c'}]))"
+  },
+  "extra-field-accepted": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "function l<T extends{readonly year:number}>(r:readonly T[]):number{return r.length;}const r:readonly{year:number;office:string}[]=[{year:2021,office:'North'}];console.log(l(r)===1?'yes':'no')"
+  },
+  "payment-key-count": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "interface Payment{plan:string;cents:number;paid:boolean}const k:Record<keyof Payment,1>={plan:1,cents:1,paid:1};console.log(Object.keys(k).length)"
+  },
+  "paid-values-type": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "interface Payment{plan:string;cents:number;paid:boolean}function valuesOf<T,K extends keyof T>(r:readonly T[],f:K):T[K][]{return r.map((x)=>x[f]);}const p:Payment[]=[{plan:'A',cents:1,paid:true}];const v=valuesOf(p,'paid');type Same=typeof v extends boolean[]?'boolean[]':'other';const s:Same='boolean[]';console.log(s)"
+  },
+  "default-row-type": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "type Page<T=string>={readonly rows:readonly T[];readonly next:number|null};type R=Page['rows'][number] extends string?'string':'other';const r:R='string';console.log(r)"
+  },
+  "default-compile-error": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "type Page<T=string>={readonly rows:readonly T[];readonly next:number|null};type R={rows:number[];next:null} extends Page?'yes':'no';const r:R='no';console.log(r)"
   }
 }

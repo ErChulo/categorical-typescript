@@ -461,6 +461,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Type parameters, constraints, defaults and inference sites. Reuse without leaking any.',
       es: 'Parámetros de tipo, restricciones, valores por defecto y sitios de inferencia. Reutiliza sin filtrar any.',
     },
+    lessons: [
+      {
+        id: 'M17.L1',
+        authored: true,
+        title: { en: 'One algorithm for many types', es: 'Un algoritmo para muchos tipos' },
+      },
+      {
+        id: 'M17.L2',
+        authored: true,
+        title: { en: 'Constraints, keys and default types', es: 'Restricciones, claves y tipos por defecto' },
+      },
+    ],
   },
   {
     id: 'M18',
