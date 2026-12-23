@@ -802,5 +802,55 @@
     "module": "M24",
     "kind": "typescript",
     "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);const ft=<A>(i:readonly A[]):Option<A>=>first(i.filter((x)=>typeof x==='string'));console.log(ft(['ab','c'].map((x)=>x.length)).tag)"
+  },
+  "join-age-75": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);type E='not-a-number'|'too-young'|'too-old';const parse=(t:string):Result<E,number>=>/^[0-9]+$/.test(t)?ok(Number(t)):error('not-a-number');const atLeast18=(a:number):Result<E,number>=>a>=18?ok(a):error('too-young');const atMost75=(a:number):Result<E,number>=>a<=75?ok(a):error('too-old');const join=(t:string)=>flatMap(flatMap(parse(t),atLeast18),atMost75);console.log(show(join('75')))"
+  },
+  "checks-after-parse-error": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);type E='not-a-number'|'too-young'|'too-old';const parse=(t:string):Result<E,number>=>/^[0-9]+$/.test(t)?ok(Number(t)):error('not-a-number');const atLeast18=(a:number):Result<E,number>=>a>=18?ok(a):error('too-young');const atMost75=(a:number):Result<E,number>=>a<=75?ok(a):error('too-old');const join=(t:string)=>flatMap(flatMap(parse(t),atLeast18),atMost75);let n=0;const c=(f:(a:number)=>Result<E,number>)=>(a:number)=>{n++;return f(a);};flatMap(flatMap(parse('x'),c(atLeast18)),c(atMost75));console.log(n)"
+  },
+  "nested-inner-tag": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);const map=<E,A,B>(f:(a:A)=>B,r:Result<E,A>):Result<E,B>=>r.tag==='error'?r:ok(f(r.value));const check=(n:number):Result<'low',number>=>n<10?error('low'):ok(n);console.log(map(check,ok(5) as Result<'low',number>).tag)"
+  },
+  "flat-tag": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);const check=(n:number):Result<'low',number>=>n<10?error('low'):ok(n);console.log(flatMap(ok(5) as Result<'low',number>,check).tag)"
+  },
+  "left-identity-16": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);type E='not-a-number'|'too-young'|'too-old';const parse=(t:string):Result<E,number>=>/^[0-9]+$/.test(t)?ok(Number(t)):error('not-a-number');const atLeast18=(a:number):Result<E,number>=>a>=18?ok(a):error('too-young');const atMost75=(a:number):Result<E,number>=>a<=75?ok(a):error('too-old');const join=(t:string)=>flatMap(flatMap(parse(t),atLeast18),atMost75);console.log(show(flatMap(ok(16) as Result<E,number>,atLeast18)))"
+  },
+  "right-identity-error": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);type E='not-a-number'|'too-young'|'too-old';const parse=(t:string):Result<E,number>=>/^[0-9]+$/.test(t)?ok(Number(t)):error('not-a-number');const atLeast18=(a:number):Result<E,number>=>a>=18?ok(a):error('too-young');const atMost75=(a:number):Result<E,number>=>a<=75?ok(a):error('too-old');const join=(t:string)=>flatMap(flatMap(parse(t),atLeast18),atMost75);console.log(show(flatMap(error('too-old') as Result<E,number>,ok)))"
+  },
+  "wrong-order-reason-51": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);type E='too-low'|'odd'|'too-high';const low=(c:number):Result<E,number>=>c>=100?ok(c):error('too-low');const even=(c:number):Result<E,number>=>c%2===0?ok(c):error('odd');const andThen=<A,B,C>(f:(a:A)=>Result<E,B>,g:(b:B)=>Result<E,C>)=>(a:A)=>flatMap(f(a),g);console.log(show(andThen(even,low)(51)))"
+  },
+  "right-order-reason-97": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);type E='too-low'|'odd'|'too-high';const low=(c:number):Result<E,number>=>c>=100?ok(c):error('too-low');const even=(c:number):Result<E,number>=>c%2===0?ok(c):error('odd');const andThen=<A,B,C>(f:(a:A)=>Result<E,B>,g:(b:B)=>Result<E,C>)=>(a:A)=>flatMap(f(a),g);console.log(show(andThen(low,even)(97)))"
+  },
+  "kleisli-identity-name": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);type E='too-low'|'odd'|'too-high';const low=(c:number):Result<E,number>=>c>=100?ok(c):error('too-low');const even=(c:number):Result<E,number>=>c%2===0?ok(c):error('odd');const andThen=<A,B,C>(f:(a:A)=>Result<E,B>,g:(b:B)=>Result<E,C>)=>(a:A)=>flatMap(f(a),g);const same=[50,99,100,101].every((c)=>JSON.stringify(andThen<number,number,number>(ok,low)(c))===JSON.stringify(low(c))&&JSON.stringify(andThen<number,number,number>(low,ok)(c))===JSON.stringify(low(c)));console.log(same?'ok':'other')"
+  },
+  "kleisli-grade-end": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};type Band='none'|'full';type G=(n:number)=>Result<string,Band>;type End=ReturnType<G> extends Result<string,infer B>?B:never;type Name=[End] extends [Band]?'Band':'other';const n:Name='Band';console.log(n)"
   }
 }

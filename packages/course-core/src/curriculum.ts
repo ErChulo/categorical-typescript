@@ -608,6 +608,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Sequencing that depends on a value, three laws, and composition of effectful arrows.',
       es: 'Secuenciar según un valor, tres leyes y composición de flechas con efecto.',
     },
+    lessons: [
+      {
+        id: 'M26.L1',
+        authored: true,
+        title: { en: 'Steps that can fail, one after another', es: 'Pasos que pueden fallar, uno tras otro' },
+      },
+      {
+        id: 'M26.L2',
+        authored: true,
+        title: { en: 'Compose rules that can fail', es: 'Componer reglas que pueden fallar' },
+      },
+    ],
   },
   {
     id: 'M27',

@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 5,
+  "id": "M26.L1",
+  "moduleId": "M26",
+  "title": {
+    "en": "Steps that can fail, one after another",
+    "es": "Pasos que pueden fallar, uno tras otro"
+  },
+  "concepts": [
+    "C-MONADS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M24"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "discriminated-unions",
+      "generics"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-MONAD",
+        "locator": "20.1 The Kleisli Category",
+        "supportedClaim": "If Kleisli composition is associative and has an identity arrow for each object, the functor is a monad."
+      },
+      {
+        "sourceId": "SRC-CTFP-KLEISLI",
+        "locator": "4.3 Kleisli Categories",
+        "supportedClaim": "A Kleisli arrow from A to B is a function from A to an embellished type derived from B."
+      }
+    ],
+    "adaptationDescription": "The relation between monads and Kleisli composition comes from chapters 4 and 20 of Category Theory for Programmers. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Explain why `map` is not enough when each step can fail.",
+      "es": "Explicar por qué `map` no basta cuando cada paso puede fallar."
+    },
+    {
+      "en": "Use `flatMap` so that the first error stops the calculation.",
+      "es": "Usar `flatMap` para que el primer error detenga el cálculo."
+    },
+    {
+      "en": "State the three monad laws and test them.",
+      "es": "Enunciar las tres leyes de la mónada y probarlas."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"The office receives the years of service as text. The text must be a whole number of digits. The number must be from 0 to 50. A member needs 5 years or more for a pension. The pension is 1 000 cents for each year. Give the first reason that stops the calculation.\"",
+          "es": "Esta regla de pensiones es ficticia: «La oficina recibe los años de servicio como texto. El texto debe ser un número entero escrito con dígitos. El número debe estar entre 0 y 50. Un miembro necesita 5 años o más para una pensión. La pensión es de 1 000 céntimos por cada año. Da el primer motivo que detiene el cálculo»."
+        },
+        {
+          "en": "There are three checks in a fixed order and one calculation. Each check has its own reason to stop.",
+          "es": "Hay tres comprobaciones en un orden fijo y un cálculo. Cada comprobación tiene su propio motivo para parar."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is one function with an early `return` for each check. For three checks it is short and clear, and it is a good solution. Do not replace it only because a more abstract form exists.",
+          "es": "La solución simple es una función con un `return` temprano para cada comprobación. Con tres comprobaciones es corta y clara, y es una buena solución. No la sustituyas solo porque existe una forma más abstracta."
+        },
+        {
+          "en": "The limit appears when a second rule needs only the first two checks. You cannot use a part of the function. If you write each check as a function that returns a `Result`, the `map` of lesson 23.1 does not join them. A map with a step that returns a `Result` gives a `Result` inside a `Result`.",
+          "es": "El límite aparece cuando una segunda regla necesita solo las dos primeras comprobaciones. No puedes usar una parte de la función. Si escribes cada comprobación como una función que devuelve un `Result`, el `map` de la lección 23.1 no las une. Un map con un paso que devuelve un `Result` da un `Result` dentro de un `Result`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Monad",
+        "es": "Mónada"
+      },
+      "paragraphs": [
+        {
+          "en": "`flatMap(result, f)` has two cases. If `result` is an error, it returns that error and does not call `f`. If it is a value, it returns `f(value)`. The result has one level. The function `ok` puts a value in a `Result` without a check.",
+          "es": "`flatMap(result, f)` tiene dos casos. Si `result` es un error, devuelve ese error y no llama a `f`. Si es un valor, devuelve `f(value)`. El resultado tiene un solo nivel. La función `ok` pone un valor en un `Result` sin ninguna comprobación."
+        },
+        {
+          "en": "A monad on types is a type constructor with `ok` and `flatMap` that obey three laws. Left identity: `flatMap(ok(x), f) = f(x)`. Right identity: `flatMap(r, ok) = r`. Associativity: `flatMap(flatMap(r, f), g) = flatMap(r, (x) => flatMap(f(x), g))`. Here the type constructor is `Result` with one fixed error type.",
+          "es": "Una mónada sobre tipos es un constructor de tipos con `ok` y `flatMap` que cumplen tres leyes. Identidad izquierda: `flatMap(ok(x), f) = f(x)`. Identidad derecha: `flatMap(r, ok) = r`. Asociatividad: `flatMap(flatMap(r, f), g) = flatMap(r, (x) => flatMap(f(x), g))`. Aquí el constructor de tipos es `Result` con un tipo de error fijo."
+        },
+        {
+          "en": "The laws let you move code without a change of the result. Associativity lets you give a name to two steps in the middle: `readYears` joins the first two checks, and the second rule uses it.",
+          "es": "Las leyes permiten mover código sin cambiar el resultado. La asociatividad permite dar un nombre a dos pasos: `readYears` une las dos primeras comprobaciones, y la segunda regla la usa."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that each step receives the type that the step before gives, and that the user of the result treats the error. It does not check the order of the checks: `inRange` and `enoughYears` have types that fit in both orders.",
+          "es": "El compilador comprueba que cada paso reciba el tipo que da el paso anterior y que quien usa el resultado trate el error. No comprueba el orden de las comprobaciones: `inRange` y `enoughYears` tienen tipos que encajan en los dos órdenes."
+        },
+        {
+          "en": "The tests sample one text for each reason, the limits of the range and the limit of 5 years. They compare the new function with the simple one for 60 texts, and they sample the three laws.",
+          "es": "Las pruebas muestrean un texto para cada motivo, los límites del rango y el límite de 5 años. Comparan la función nueva con la simple con 60 textos y muestrean las tres leyes."
+        },
+        {
+          "en": "The proof of each law uses the two cases of `Result`. For associativity, if `r` is an error, both sides are that error. If `r` is `ok(x)`, both sides are `flatMap(f(x), g)`. The other two laws follow from the definition in one step.",
+          "es": "La demostración de cada ley usa los dos casos de `Result`. En la asociatividad, si `r` es un error, los dos lados son ese error. Si `r` es `ok(x)`, los dos lados son `flatMap(f(x), g)`. Las otras dos leyes se siguen de la definición en un paso."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. If you have result.ts from lesson 23.2, replace it with this version.",
+      "es": "Continúa en pension-lab. Si tienes result.ts de la lección 23.2, sustitúyelo por esta versión."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/pension-simple.ts\nexport function pensionText(text: string): number | string {\n  if (!/^[0-9]+$/.test(text)) return 'not-a-number';\n  const years = Number(text);\n  if (years > 50) return 'out-of-range';\n  if (years < 5) return 'too-few-years';\n  return years * 1000;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/pension-simple.ts. It is a good solution for one rule.",
+          "es": "Guarda esto como src/pension-simple.ts. Es una buena solución para una regla."
+        }
+      },
+      {
+        "text": "// src/result.ts\nexport type Result<E, A> =\n  | { readonly tag: 'error'; readonly error: E }\n  | { readonly tag: 'ok'; readonly value: A };\n\nexport function ok<A>(value: A): Result<never, A> {\n  return { tag: 'ok', value };\n}\n\nexport function error<E>(reason: E): Result<E, never> {\n  return { tag: 'error', error: reason };\n}\n\nexport function flatMap<E, A, B>(\n  result: Result<E, A>,\n  f: (value: A) => Result<E, B>,\n): Result<E, B> {\n  return result.tag === 'error' ? result : f(result.value);\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/result.ts. It has ok, error and flatMap.",
+          "es": "Guarda esto como src/result.ts. Tiene ok, error y flatMap."
+        }
+      },
+      {
+        "text": "// src/pension.ts\nimport { error, flatMap, ok, type Result } from './result.js';\n\nexport type Stop = 'not-a-number' | 'out-of-range' | 'too-few-years';\n\nexport function parseYears(text: string): Result<Stop, number> {\n  return /^[0-9]+$/.test(text) ? ok(Number(text)) : error('not-a-number');\n}\n\nexport function inRange(years: number): Result<Stop, number> {\n  return years >= 0 && years <= 50 ? ok(years) : error('out-of-range');\n}\n\nexport function enoughYears(years: number): Result<Stop, number> {\n  return years >= 5 ? ok(years) : error('too-few-years');\n}\n\nexport function readYears(text: string): Result<Stop, number> {\n  return flatMap(parseYears(text), inRange);\n}\n\nexport function pension(text: string): Result<Stop, number> {\n  return flatMap(flatMap(readYears(text), enoughYears), (years) => ok(years * 1000));\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/pension.ts. Each check is a function that you can test and use again.",
+          "es": "Guarda esto como src/pension.ts. Cada comprobación es una función que puedes probar y usar otra vez."
+        }
+      },
+      {
+        "text": "// src/pension-checks.ts\nimport { flatMap } from './result.js';\nimport { inRange, parseYears, pension } from './pension.js';\n\n// @ts-expect-error the error is not treated.\nexport const tooSoon: number = pension('10').value;\n// @ts-expect-error inRange needs a number, not the text.\nexport const skipsAStep = inRange('10');\nexport const joined = flatMap(parseYears('10'), inRange);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/pension-checks.ts. The two marked lines are expected errors.",
+          "es": "Guarda esto como src/pension-checks.ts. Las dos líneas marcadas son errores esperados."
+        }
+      },
+      {
+        "text": "// test/pension.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { pensionText } from '../dist/pension-simple.js';\nimport { error, flatMap, ok } from '../dist/result.js';\nimport { enoughYears, inRange, parseYears, pension, readYears } from '../dist/pension.js';\n\ntest('each reason stops the calculation', () => {\n  assert.deepEqual(pension('ten'), error('not-a-number'));\n  assert.deepEqual(pension('51'), error('out-of-range'));\n  assert.deepEqual(pension('4'), error('too-few-years'));\n});\n\ntest('the limits of the rule are accepted', () => {\n  assert.deepEqual(pension('5'), ok(5000));\n  assert.deepEqual(pension('50'), ok(50000));\n});\n\ntest('it agrees with the simple solution', () => {\n  for (let years = 0; years < 60; years += 1) {\n    const result = pension(String(years));\n    const value = result.tag === 'ok' ? result.value : result.error;\n    assert.equal(value, pensionText(String(years)));\n  }\n});\n\ntest('a second rule uses the first two checks', () => {\n  assert.deepEqual(readYears('4'), ok(4));\n});\n\ntest('the three laws hold for the samples', () => {\n  for (const years of [0, 4, 5, 50, 51]) {\n    assert.deepEqual(flatMap(ok(years), inRange), inRange(years));\n  }\n  for (const text of ['ten', '4', '5', '51']) {\n    const r = parseYears(text);\n    assert.deepEqual(flatMap(r, ok), r);\n    assert.deepEqual(\n      flatMap(flatMap(r, inRange), enoughYears),\n      flatMap(r, (years) => flatMap(inRange(years), enoughYears)),\n    );\n  }\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/pension.test.js. The third test compares 60 texts with the simple solution.",
+          "es": "Guarda esto como test/pension.test.js. La tercera prueba compara 60 textos con la solución simple."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/pension.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 5 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 5 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M26.L1.P1",
+      "question": {
+        "en": "Give the results of `pension('')`, `pension('-3')` and `pension('07')`.",
+        "es": "Da los resultados de `pension('')`, `pension('-3')` y `pension('07')`."
+      },
+      "answer": {
+        "en": "`error('not-a-number')` for the first two, because the text must have one or more digits and nothing else. The third gives `ok(7000)`. If the plan does not want a zero at the start, the rule must say so.",
+        "es": "`error('not-a-number')` para los dos primeros, porque el texto debe tener uno o más dígitos y nada más. El tercero da `ok(7000)`. Si el plan no quiere un cero al principio, la regla debe decirlo."
+      }
+    },
+    {
+      "id": "M26.L1.P2",
+      "question": {
+        "en": "Exchange `inRange` and `enoughYears`. Does the code compile? Is there a text with a different result?",
+        "es": "Intercambia `inRange` y `enoughYears`. ¿Compila el código? ¿Hay un texto con un resultado distinto?"
+      },
+      "answer": {
+        "en": "It compiles. No text has a different result, because a number cannot be both below 5 and above 50. With a rule that has two checks for the same number, the order decides the reason. The compiler does not see the difference.",
+        "es": "Compila. Ningún texto tiene un resultado distinto, porque un número no puede ser a la vez menor que 5 y mayor que 50. Con una regla en la que dos comprobaciones fallan con el mismo número, el orden decide el motivo. El compilador no ve la diferencia."
+      }
+    },
+    {
+      "id": "M26.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"The report lists all the reasons for a record, not only the first.\" Is `flatMap` the correct tool? Give a reason.",
+        "es": "Regla ficticia nueva: «El informe lista todos los motivos de un registro, no solo el primero». ¿Es `flatMap` la herramienta correcta? Da una razón."
+      },
+      "answer": {
+        "en": "No. `flatMap` does not call the next step after an error, because the next step needs the value. Checks that do not depend on each other can run separately. Then you collect their reasons in a list, and joining lists is a monoid as in lesson 22.2. Choose the structure from the rule.",
+        "es": "No. `flatMap` no llama al paso siguiente después de un error, porque el paso siguiente necesita el valor. Las comprobaciones que no dependen unas de otras se pueden ejecutar por separado. Después reúnes sus motivos en una lista, y unir listas es un monoide como en la lección 22.2. Elige la estructura a partir de la regla."
+      }
+    }
+  ]
+}

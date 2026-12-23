@@ -6954,6 +6954,405 @@
           ]
         }
       ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M26",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M26-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-MONADS",
+          "C-KLEISLI"
+        ],
+        "difficulties": [
+          2,
+          3
+        ],
+        "codes": [
+          "MA02",
+          "MA04",
+          "MA05"
+        ]
+      },
+      "parts": [
+        {
+          "id": "first-error",
+          "title": {
+            "en": "Stop at the first error",
+            "es": "Detente en el primer error"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A person joins the plan with an age written as digits. The age must be at least 18 and at most 75. Give the first reason for a refusal.\" Write the three checks as functions that return a `Result` and join them with `flatMap`. Give the result for `'17'`, `'80'` and `'x'`.",
+            "es": "Regla ficticia: «Una persona entra en el plan con una edad escrita con dígitos. La edad debe ser como mínimo 18 y como máximo 75. Da el primer motivo de un rechazo». Escribe las tres comprobaciones como funciones que devuelven un `Result` y únelas con `flatMap`. Da el resultado para `'17'`, `'80'` y `'x'`."
+          },
+          "bankItemIds": [
+            "B-MA05-0004"
+          ],
+          "rubric": [
+            {
+              "id": "checks",
+              "points": 5,
+              "text": {
+                "en": "Writes three checks with a Result.",
+                "es": "Escribe tres comprobaciones con un Result."
+              }
+            },
+            {
+              "id": "join",
+              "points": 5,
+              "text": {
+                "en": "Joins them with flatMap.",
+                "es": "Las une con flatMap."
+              }
+            },
+            {
+              "id": "results",
+              "points": 5,
+              "text": {
+                "en": "Gives the three results.",
+                "es": "Da los tres resultados."
+              }
+            },
+            {
+              "id": "stop",
+              "points": 5,
+              "text": {
+                "en": "Says that an error stops the calculation.",
+                "es": "Dice que un error detiene el cálculo."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "join-age-75",
+              "prompt": {
+                "en": "Give the value inside the result for the text `'75'`.",
+                "es": "Da el valor dentro del resultado para el texto `'75'`."
+              },
+              "answers": [
+                "75"
+              ]
+            },
+            {
+              "id": "checks-after-parse-error",
+              "prompt": {
+                "en": "For the text `'x'`, how many of the two age checks run after `parse`?",
+                "es": "Con el texto `'x'`, ¿cuántas de las dos comprobaciones de edad se ejecutan después de `parse`?"
+              },
+              "answers": [
+                "0",
+                "zero",
+                "cero",
+                "none",
+                "ninguna"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "map-nests",
+          "title": {
+            "en": "See the nested result",
+            "es": "Observa el resultado anidado"
+          },
+          "prompt": {
+            "en": "`map(f, r)` applies `f` to the value of a `Result`. The function `check : number → Result<'low', number>` can fail. Give the type of `map(check, r)` when `r` has the type `Result<'low', number>`. Compare it with `flatMap(r, check)`. Say which one you use for `(n) => n * 2` and why.",
+            "es": "`map(f, r)` aplica `f` al valor de un `Result`. La función `check : number → Result<'low', number>` puede fallar. Da el tipo de `map(check, r)` cuando `r` tiene el tipo `Result<'low', number>`. Compáralo con `flatMap(r, check)`. Di cuál usas para `(n) => n * 2` y por qué."
+          },
+          "bankItemIds": [
+            "B-MA02-0024"
+          ],
+          "rubric": [
+            {
+              "id": "nested",
+              "points": 5,
+              "text": {
+                "en": "Gives the nested type.",
+                "es": "Da el tipo anidado."
+              }
+            },
+            {
+              "id": "flat",
+              "points": 5,
+              "text": {
+                "en": "Gives the type with one level.",
+                "es": "Da el tipo con un nivel."
+              }
+            },
+            {
+              "id": "choice",
+              "points": 5,
+              "text": {
+                "en": "Chooses map for a function that cannot fail.",
+                "es": "Elige map para una función que no puede fallar."
+              }
+            },
+            {
+              "id": "reason",
+              "points": 5,
+              "text": {
+                "en": "Explains the choice.",
+                "es": "Explica la elección."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "nested-inner-tag",
+              "prompt": {
+                "en": "`r` is `ok(5)` and `check(5)` is an error. What is the `tag` of the outer result of `map(check, r)`?",
+                "es": "`r` es `ok(5)` y `check(5)` es un error. ¿Cuál es el `tag` del resultado exterior de `map(check, r)`?"
+              },
+              "answers": [
+                "ok",
+                "'ok'",
+                "\"ok\"",
+                "`ok`"
+              ]
+            },
+            {
+              "id": "flat-tag",
+              "prompt": {
+                "en": "What is the `tag` of `flatMap(r, check)` for the same values?",
+                "es": "¿Cuál es el `tag` de `flatMap(r, check)` con los mismos valores?"
+              },
+              "answers": [
+                "error",
+                "'error'",
+                "\"error\"",
+                "`error`"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "monad-laws",
+          "title": {
+            "en": "Use the laws in a refactor",
+            "es": "Usa las leyes en una refactorización"
+          },
+          "prompt": {
+            "en": "State the three monad laws for `ok` and `flatMap`. A colleague writes `flatMap(ok(40), atLeast18)` and `flatMap(result, ok)`. Make each expression simpler and name the law. Then prove associativity for the case that the first result is an error.",
+            "es": "Enuncia las tres leyes de la mónada para `ok` y `flatMap`. Una persona del equipo escribe `flatMap(ok(40), atLeast18)` y `flatMap(result, ok)`. Simplifica cada expresión y nombra la ley. Después demuestra la asociatividad para el caso en que el primer resultado es un error."
+          },
+          "bankItemIds": [
+            "B-MA04-0013"
+          ],
+          "rubric": [
+            {
+              "id": "left",
+              "points": 5,
+              "text": {
+                "en": "Uses left identity.",
+                "es": "Usa la identidad izquierda."
+              }
+            },
+            {
+              "id": "right",
+              "points": 5,
+              "text": {
+                "en": "Uses right identity.",
+                "es": "Usa la identidad derecha."
+              }
+            },
+            {
+              "id": "associativity",
+              "points": 5,
+              "text": {
+                "en": "States associativity.",
+                "es": "Enuncia la asociatividad."
+              }
+            },
+            {
+              "id": "proof",
+              "points": 5,
+              "text": {
+                "en": "Proves the error case.",
+                "es": "Demuestra el caso de error."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "left-identity-16",
+              "prompt": {
+                "en": "`atLeast18` gives the error `'too-young'` below 18. Give the error inside `flatMap(ok(16), atLeast18)`.",
+                "es": "`atLeast18` da el error `'too-young'` por debajo de 18. Da el error dentro de `flatMap(ok(16), atLeast18)`."
+              },
+              "answers": [
+                "too-young",
+                "'too-young'",
+                "\"too-young\"",
+                "`too-young`"
+              ]
+            },
+            {
+              "id": "right-identity-error",
+              "prompt": {
+                "en": "`result` is an error with the reason `'too-old'`. Give the reason inside `flatMap(result, ok)`.",
+                "es": "`result` es un error con el motivo `'too-old'`. Da el motivo dentro de `flatMap(result, ok)`."
+              },
+              "answers": [
+                "too-old",
+                "'too-old'",
+                "\"too-old\"",
+                "`too-old`"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kleisli-pipeline",
+          "title": {
+            "en": "Build a rule for a new plan",
+            "es": "Construye una regla para un plan nuevo"
+          },
+          "prompt": {
+            "en": "`low` refuses an amount below 100 cents with `'too-low'`. `even` refuses an odd amount with `'odd'`. `andThen(f, g)` runs `f` and then `g`. Fictional rule: \"The new plan accepts an even amount of at least 100 cents. If both conditions fail, the letter gives the reason 'too-low'.\" Write the rule and say why the order matters here.",
+            "es": "`low` rechaza un importe por debajo de 100 céntimos con `'too-low'`. `even` rechaza un importe impar con `'odd'`. `andThen(f, g)` ejecuta `f` y después `g`. Regla ficticia: «El plan nuevo acepta un importe par de al menos 100 céntimos. Si fallan las dos condiciones, la carta da el motivo 'too-low'». Escribe la regla y di por qué importa aquí el orden."
+          },
+          "bankItemIds": [
+            "B-MA05-0005"
+          ],
+          "rubric": [
+            {
+              "id": "rule",
+              "points": 5,
+              "text": {
+                "en": "Writes the composite in the correct order.",
+                "es": "Escribe la compuesta en el orden correcto."
+              }
+            },
+            {
+              "id": "example",
+              "points": 5,
+              "text": {
+                "en": "Uses an amount that fails both conditions.",
+                "es": "Usa un importe que incumple las dos condiciones."
+              }
+            },
+            {
+              "id": "compiler",
+              "points": 5,
+              "text": {
+                "en": "Says that both orders compile.",
+                "es": "Dice que los dos órdenes compilan."
+              }
+            },
+            {
+              "id": "test",
+              "points": 5,
+              "text": {
+                "en": "Names a test that finds the wrong order.",
+                "es": "Nombra una prueba que encuentra el orden equivocado."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "wrong-order-reason-51",
+              "prompt": {
+                "en": "Which reason does `andThen(even, low)` give for 51 cents?",
+                "es": "¿Qué motivo da `andThen(even, low)` para 51 céntimos?"
+              },
+              "answers": [
+                "odd",
+                "'odd'",
+                "\"odd\"",
+                "`odd`"
+              ]
+            },
+            {
+              "id": "right-order-reason-97",
+              "prompt": {
+                "en": "Which reason does `andThen(low, even)` give for 97 cents?",
+                "es": "¿Qué motivo da `andThen(low, even)` para 97 céntimos?"
+              },
+              "answers": [
+                "too-low",
+                "'too-low'",
+                "\"too-low\"",
+                "`too-low`"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kleisli-arrows",
+          "title": {
+            "en": "Read arrows in the Kleisli category",
+            "es": "Lee flechas en la categoría de Kleisli"
+          },
+          "prompt": {
+            "en": "Three functions have the types `read : string → Result<E, number>`, `grade : number → Result<E, Band>` and `letter : Band → Result<E, string>`. Give the start and the end of each arrow in the Kleisli category of `Result`. Write their composite and its type as a TypeScript function. Say what the identity arrow is and which law lets you group the composite in two ways.",
+            "es": "Tres funciones tienen los tipos `read : string → Result<E, number>`, `grade : number → Result<E, Band>` y `letter : Band → Result<E, string>`. Da el inicio y el final de cada flecha en la categoría de Kleisli de `Result`. Escribe su compuesta y su tipo como función de TypeScript. Di cuál es la flecha identidad y qué ley permite agrupar la compuesta de dos formas."
+          },
+          "bankItemIds": [
+            "B-MA04-0014"
+          ],
+          "rubric": [
+            {
+              "id": "arrows",
+              "points": 5,
+              "text": {
+                "en": "Gives the start and the end of the arrows.",
+                "es": "Da el inicio y el final de las flechas."
+              }
+            },
+            {
+              "id": "composite",
+              "points": 5,
+              "text": {
+                "en": "Writes the composite and its type.",
+                "es": "Escribe la compuesta y su tipo."
+              }
+            },
+            {
+              "id": "identity",
+              "points": 5,
+              "text": {
+                "en": "Names the identity arrow.",
+                "es": "Nombra la flecha identidad."
+              }
+            },
+            {
+              "id": "law",
+              "points": 5,
+              "text": {
+                "en": "Names associativity.",
+                "es": "Nombra la asociatividad."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "kleisli-identity-name",
+              "prompt": {
+                "en": "Which function of `result.ts` is the identity arrow? Give its name.",
+                "es": "¿Qué función de `result.ts` es la flecha identidad? Da su nombre."
+              },
+              "answers": [
+                "ok",
+                "`ok`",
+                "ok()"
+              ]
+            },
+            {
+              "id": "kleisli-grade-end",
+              "prompt": {
+                "en": "In this category, at which type does the arrow `grade` end?",
+                "es": "En esta categoría, ¿en qué tipo termina la flecha `grade`?"
+              },
+              "answers": [
+                "Band"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
