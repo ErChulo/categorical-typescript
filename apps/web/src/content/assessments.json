@@ -1926,6 +1926,405 @@
     },
     {
       "version": 1,
+      "moduleId": "M06",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M06-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-SETS-AND-TYPES",
+          "C-SPECIAL-TYPES"
+        ],
+        "difficulties": [
+          2,
+          3
+        ],
+        "codes": [
+          "MA02",
+          "TS06",
+          "TS08",
+          "TS09",
+          "TS14"
+        ]
+      },
+      "parts": [
+        {
+          "id": "count-values",
+          "title": {
+            "en": "Count the values of a type",
+            "es": "Cuenta los valores de un tipo"
+          },
+          "prompt": {
+            "en": "`type Channel = 'post' | 'email' | 'phone'` and `type Digital = 'email' | 'app'`. Treat each type as a set. Write the values of the union `Channel | Digital` and of the intersection `Channel & Digital`. Explain why the size of the union is not `3 + 2`.",
+            "es": "`type Channel = 'post' | 'email' | 'phone'` y `type Digital = 'email' | 'app'`. Trata cada tipo como un conjunto. Escribe los valores de la unión `Channel | Digital` y de la intersección `Channel & Digital`. Explica por qué el tamaño de la unión no es `3 + 2`."
+          },
+          "bankItemIds": [
+            "B-MA02-0020"
+          ],
+          "rubric": [
+            {
+              "id": "union",
+              "points": 5,
+              "text": {
+                "en": "Lists the union.",
+                "es": "Enumera la unión."
+              }
+            },
+            {
+              "id": "intersection",
+              "points": 5,
+              "text": {
+                "en": "Lists the intersection.",
+                "es": "Enumera la intersección."
+              }
+            },
+            {
+              "id": "common",
+              "points": 5,
+              "text": {
+                "en": "Names the common value.",
+                "es": "Nombra el valor común."
+              }
+            },
+            {
+              "id": "size",
+              "points": 5,
+              "text": {
+                "en": "Explains the size of the union.",
+                "es": "Explica el tamaño de la unión."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "union-size-channel",
+              "prompt": {
+                "en": "How many values does `Channel | Digital` have?",
+                "es": "¿Cuántos valores tiene `Channel | Digital`?"
+              },
+              "answers": [
+                "4",
+                "four",
+                "cuatro"
+              ]
+            },
+            {
+              "id": "intersection-size-channel",
+              "prompt": {
+                "en": "How many values does `Channel & Digital` have?",
+                "es": "¿Cuántos valores tiene `Channel & Digital`?"
+              },
+              "answers": [
+                "1",
+                "one",
+                "uno"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "subset-direction",
+          "title": {
+            "en": "Move a value between sets",
+            "es": "Mueve un valor entre conjuntos"
+          },
+          "prompt": {
+            "en": "`type Plan = 'basic' | 'plus' | 'full'` and `type Paid = 'plus' | 'full'`. A function `invoice(plan: Paid)` prints an invoice. You have `const plan: Plan`. Say which direction of assignment the compiler accepts and why. Write the check that permits the call `invoice(plan)`.",
+            "es": "`type Plan = 'basic' | 'plus' | 'full'` y `type Paid = 'plus' | 'full'`. Una función `invoice(plan: Paid)` imprime una factura. Tienes `const plan: Plan`. Di qué dirección de asignación acepta el compilador y por qué. Escribe la comprobación que permite la llamada `invoice(plan)`."
+          },
+          "bankItemIds": [
+            "B-TS06-0003"
+          ],
+          "rubric": [
+            {
+              "id": "subset",
+              "points": 5,
+              "text": {
+                "en": "Says that Paid is a subset of Plan.",
+                "es": "Dice que Paid es un subconjunto de Plan."
+              }
+            },
+            {
+              "id": "accepted",
+              "points": 5,
+              "text": {
+                "en": "Names the accepted direction.",
+                "es": "Nombra la dirección aceptada."
+              }
+            },
+            {
+              "id": "rejected",
+              "points": 5,
+              "text": {
+                "en": "Names the value that blocks the other direction.",
+                "es": "Nombra el valor que impide la otra dirección."
+              }
+            },
+            {
+              "id": "check",
+              "points": 5,
+              "text": {
+                "en": "Writes the check.",
+                "es": "Escribe la comprobación."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "plan-to-paid-compiles",
+              "prompt": {
+                "en": "Does `const paid: Paid = plan` compile when `plan` has the declared type `Plan` and an unknown value? Answer yes or no.",
+                "es": "¿Compila `const paid: Paid = plan` cuando `plan` tiene el tipo declarado `Plan` y un valor desconocido? Responde sí o no."
+              },
+              "answers": [
+                "no"
+              ]
+            },
+            {
+              "id": "paid-to-plan-compiles",
+              "prompt": {
+                "en": "Does `const plan: Plan = paid` compile when `paid` has the declared type `Paid`? Answer yes or no.",
+                "es": "¿Compila `const plan: Plan = paid` cuando `paid` tiene el tipo declarado `Paid`? Responde sí o no."
+              },
+              "answers": [
+                "yes",
+                "sí",
+                "si"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "table-rule",
+          "title": {
+            "en": "Write a rule as a table",
+            "es": "Escribe una regla como una tabla"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A pension is paid 12 times a year for a basic plan, 13 times for a plus plan and 14 times for a full plan.\" Write the table with the type `Readonly<Record<Plan, number>>`. Say which two defects the compiler finds in a table and which defect only a test finds. Calculate a year for a monthly payment of 1 500 cents.",
+            "es": "Regla ficticia: «Una pensión se paga 12 veces al año con un plan basic, 13 veces con un plan plus y 14 veces con un plan full». Escribe la tabla con el tipo `Readonly<Record<Plan, number>>`. Di qué dos defectos de una tabla encuentra el compilador y qué defecto encuentra solo una prueba. Calcula un año con un pago mensual de 1 500 céntimos."
+          },
+          "bankItemIds": [
+            "B-TS14-0001"
+          ],
+          "rubric": [
+            {
+              "id": "table",
+              "points": 5,
+              "text": {
+                "en": "Writes the three rows.",
+                "es": "Escribe las tres filas."
+              }
+            },
+            {
+              "id": "compiler",
+              "points": 5,
+              "text": {
+                "en": "Names a missing row and a wrong type.",
+                "es": "Nombra una fila que falta y un tipo equivocado."
+              }
+            },
+            {
+              "id": "test",
+              "points": 5,
+              "text": {
+                "en": "Names a wrong number.",
+                "es": "Nombra un número equivocado."
+              }
+            },
+            {
+              "id": "year",
+              "points": 5,
+              "text": {
+                "en": "Calculates a year.",
+                "es": "Calcula un año."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "plus-year-total",
+              "prompt": {
+                "en": "Give the total for a year, in cents, for a plus plan and 1500 cents for each payment.",
+                "es": "Da el total de un año, en céntimos, con un plan plus y 1500 céntimos por cada pago."
+              },
+              "answers": [
+                "19500",
+                "19,500",
+                "19 500"
+              ]
+            },
+            {
+              "id": "wrong-number-compiles",
+              "prompt": {
+                "en": "The table has `plus: 31` in place of `plus: 13`. Does it compile? Answer yes or no.",
+                "es": "La tabla tiene `plus: 31` en lugar de `plus: 13`. ¿Compila? Responde sí o no."
+              },
+              "answers": [
+                "yes",
+                "sí",
+                "si"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unknown-input",
+          "title": {
+            "en": "Read a value from a file",
+            "es": "Lee un valor de un archivo"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A file gives the number of dependants of a member as JSON. Accept a whole number from 0 to 10.\" Explain the difference between `const v: any = JSON.parse(text)` and `const v: unknown = JSON.parse(text)`. Write the predicate and give one text that it rejects for each condition.",
+            "es": "Regla ficticia: «Un archivo da el número de personas a cargo de un miembro como JSON. Acepta un número entero de 0 a 10». Explica la diferencia entre `const v: any = JSON.parse(text)` y `const v: unknown = JSON.parse(text)`. Escribe el predicado y da un texto que rechaza por cada condición."
+          },
+          "bankItemIds": [
+            "B-TS08-0006"
+          ],
+          "rubric": [
+            {
+              "id": "any",
+              "points": 5,
+              "text": {
+                "en": "Says that any stops the check.",
+                "es": "Dice que any detiene la comprobación."
+              }
+            },
+            {
+              "id": "unknown",
+              "points": 5,
+              "text": {
+                "en": "Says that unknown needs a check first.",
+                "es": "Dice que unknown necesita antes una comprobación."
+              }
+            },
+            {
+              "id": "predicate",
+              "points": 5,
+              "text": {
+                "en": "Writes the four conditions.",
+                "es": "Escribe las cuatro condiciones."
+              }
+            },
+            {
+              "id": "examples",
+              "points": 5,
+              "text": {
+                "en": "Gives a rejected text for each condition.",
+                "es": "Da un texto rechazado por cada condición."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "typeof-quoted-three",
+              "prompt": {
+                "en": "The file has the text `\"3\"` with the quotation marks. What does `typeof JSON.parse(text)` give?",
+                "es": "El archivo tiene el texto `\"3\"` con las comillas. ¿Qué da `typeof JSON.parse(text)`?"
+              },
+              "answers": [
+                "string",
+                "'string'",
+                "\"string\"",
+                "`string`"
+              ]
+            },
+            {
+              "id": "dependants-accepted-count",
+              "prompt": {
+                "en": "How many of the JSON texts `0`, `10`, `11`, `2.5` and `\"3\"` does the predicate accept?",
+                "es": "¿Cuántos de los textos JSON `0`, `10`, `11`, `2.5` y `\"3\"` acepta el predicado?"
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "never-case",
+          "title": {
+            "en": "Let the compiler find a forgotten case",
+            "es": "Deja que el compilador encuentre un caso olvidado"
+          },
+          "prompt": {
+            "en": "`type Leave = 'refund' | 'transfer' | 'keep'`. A `switch` returns the days of notice: 30 for a refund and 60 for a transfer. The `default` branch calls `assertNever(leave)`, whose parameter has the type `never`. Explain which value is left in the `default` branch and what the compiler reports. Say what changes after you add the case `'keep'`.",
+            "es": "`type Leave = 'refund' | 'transfer' | 'keep'`. Un `switch` devuelve los días de aviso: 30 para refund y 60 para transfer. La rama `default` llama a `assertNever(leave)`, cuyo parámetro tiene el tipo `never`. Explica qué valor queda en la rama `default` y qué informa el compilador. Di qué cambia después de añadir el caso `'keep'`."
+          },
+          "bankItemIds": [
+            "B-TS09-0004"
+          ],
+          "rubric": [
+            {
+              "id": "rest",
+              "points": 5,
+              "text": {
+                "en": "Names the value that is left.",
+                "es": "Nombra el valor que queda."
+              }
+            },
+            {
+              "id": "empty",
+              "points": 5,
+              "text": {
+                "en": "Says that never is the empty set.",
+                "es": "Dice que never es el conjunto vacío."
+              }
+            },
+            {
+              "id": "error",
+              "points": 5,
+              "text": {
+                "en": "Says that the call does not compile.",
+                "es": "Dice que la llamada no compila."
+              }
+            },
+            {
+              "id": "added",
+              "points": 5,
+              "text": {
+                "en": "Explains the result after the third case.",
+                "es": "Explica el resultado después del tercer caso."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "leave-rest-value",
+              "prompt": {
+                "en": "Which value of `Leave` is left in the `default` branch before you add the third case?",
+                "es": "¿Qué valor de `Leave` queda en la rama `default` antes de añadir el tercer caso?"
+              },
+              "answers": [
+                "keep",
+                "'keep'",
+                "\"keep\"",
+                "`keep`"
+              ]
+            },
+            {
+              "id": "never-size",
+              "prompt": {
+                "en": "How many values does the type `never` have?",
+                "es": "¿Cuántos valores tiene el tipo `never`?"
+              },
+              "answers": [
+                "0",
+                "zero",
+                "cero",
+                "none",
+                "ninguno"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
       "moduleId": "M08",
       "status": "reviewed",
       "blueprint": {

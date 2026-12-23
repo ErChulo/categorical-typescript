@@ -502,5 +502,55 @@
     "module": "M05",
     "kind": "typescript",
     "source": "let b=500,m=0;while(b<=1000){b+=120;m++;}console.log(m)"
+  },
+  "union-size-channel": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "console.log(new Set(['post','email','phone','email','app']).size)"
+  },
+  "intersection-size-channel": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "type C='post'|'email'|'phone';type D='email'|'app';const only:C&D='email';const all:readonly(C&D)[]=[only];const check:[Exclude<C&D,'email'>] extends [never]?1:2=1;console.log(all.length*check)"
+  },
+  "plan-to-paid-compiles": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "type Plan='basic'|'plus'|'full';type Paid='plus'|'full';type R=[Plan] extends [Paid]?'yes':'no';const r:R='no';console.log(r)"
+  },
+  "paid-to-plan-compiles": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "type Plan='basic'|'plus'|'full';type Paid='plus'|'full';type R=[Paid] extends [Plan]?'yes':'no';const r:R='yes';console.log(r)"
+  },
+  "plus-year-total": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "const t:Readonly<Record<'basic'|'plus'|'full',number>>={basic:12,plus:13,full:14};console.log(t.plus*1500)"
+  },
+  "wrong-number-compiles": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "const t:Readonly<Record<'basic'|'plus'|'full',number>>={basic:12,plus:31,full:14};console.log(t.plus>0?'yes':'no')"
+  },
+  "typeof-quoted-three": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "const v:unknown=JSON.parse('\"3\"');console.log(typeof v)"
+  },
+  "dependants-accepted-count": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "const ok=(v:unknown)=>typeof v==='number'&&Number.isInteger(v)&&v>=0&&v<=10;console.log(['0','10','11','2.5','\"3\"'].filter((t)=>ok(JSON.parse(t))).length)"
+  },
+  "leave-rest-value": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "type Leave='refund'|'transfer'|'keep';const rest:Exclude<Leave,'refund'|'transfer'>='keep';console.log(rest)"
+  },
+  "never-size": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "const values:readonly never[]=[];console.log(values.length)"
   }
 }

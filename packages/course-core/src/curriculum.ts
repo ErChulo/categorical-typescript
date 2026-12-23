@@ -232,6 +232,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'A type is a set of values. unknown, any, void and never sit at the edges of that idea.',
       es: 'Un tipo es un conjunto de valores. unknown, any, void y never están en los bordes de esa idea.',
     },
+    lessons: [
+      {
+        id: 'M06.L1',
+        authored: true,
+        title: { en: 'A type is a set of values', es: 'Un tipo es un conjunto de valores' },
+      },
+      {
+        id: 'M06.L2',
+        authored: true,
+        title: { en: 'Data from outside: unknown, any and never', es: 'Datos de fuera: unknown, any y never' },
+      },
+    ],
   },
   {
     id: 'M07',
