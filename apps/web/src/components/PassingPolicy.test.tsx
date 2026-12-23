@@ -38,10 +38,12 @@ function completeRecord(): ProgressRecord {
 }
 
 describe('PassingPolicy', () => {
-  it('shows the threshold and the counts from the core policy', () => {
+  it('shows the real pass rule and the counts from the core policy', () => {
     const html = render(EMPTY, 'en');
     expect(html).toContain('How to pass');
-    expect(html).toContain('at least 90 of 100 points');
+    // One wrong answer costs a part of 20 points: 100 - 20 = 80 < 90. So 10 of 10 is the rule.
+    expect(html).toContain('Give 10 of 10 exact answers');
+    expect(html).not.toContain('90');
     expect(html).toContain('all 11 written modules and the 6 required capstones');
     expect(html).toContain('0 of 11');
     expect(html).toContain('0 of 6');
@@ -78,7 +80,7 @@ describe('PassingPolicy', () => {
   it('renders the Spanish policy with the same numbers', () => {
     const html = render(EMPTY, 'es');
     expect(html).toContain('Cómo aprobar');
-    expect(html).toContain('al menos 90 de 100 puntos');
+    expect(html).toContain('Da 10 de 10 respuestas exactas');
     expect(html).toContain('Pendiente');
     expect(html).toContain('Extensión de Excel');
     expect(html).toContain('Lista de finalización del curso');

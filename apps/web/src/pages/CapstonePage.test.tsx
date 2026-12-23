@@ -645,7 +645,7 @@ describe('capstone attempt screen path', () => {
     expect(stored?.evidence).toBe('Local tests pass; the evidence file is in the notes.');
     expect(stored?.attempts).toHaveLength(1);
     expect(stored?.attempts[0]).toMatchObject({ score: 100, passed: true });
-    expect(container.textContent).toContain('Capstone C01 is passed.');
+    expect(container.textContent).toContain('Capstone C01 is passed: answers checked, code not verified.');
     expect(findButton('Submit capstone attempt')).toBeUndefined();
   });
 
@@ -679,7 +679,7 @@ describe('capstone attempt screen path', () => {
     ]);
     expect(stored?.passedAt).not.toBeNull();
     expect(stored?.evidence).toBe('Second attempt notes with local tests.');
-    expect(container.textContent).toContain('Capstone C01 is passed.');
+    expect(container.textContent).toContain('Capstone C01 is passed: answers checked, code not verified.');
   });
 
   it('stores at most one attempt when submit is clicked twice within one second', async () => {
@@ -714,7 +714,7 @@ describe('capstone attempt screen path', () => {
     await renderCapstonePage({ lang: 'es' });
     expect(container.textContent).toContain('Evaluación del proyecto final');
     expect(container.textContent).toContain(
-      'Cada parte necesita una respuesta de evidencia no vacía y las cinco partes necesitan 20 puntos para aprobar.',
+      'Cada parte también necesita evidencia escrita que no esté vacía.',
     );
     expect(container.textContent).toContain(
       'Para aprobar se necesita una respuesta de evidencia no vacía en las cinco partes y notas de evidencia no vacías aquí.',

@@ -24,7 +24,8 @@ export const en = {
   'status.PASSED': 'Passed',
 
   'dash.title': 'Dashboard',
-  'dash.lead': 'This is the course shell. It holds the curriculum map, the chapter reader and your progress.',
+  'dash.lead':
+    'Learn to turn a written business rule into typed, tested code. Start with the lesson below.',
   'dash.progress': 'Modules passed',
   'dash.progressValue': '{passed} of {total}',
   'dash.start': 'Start here',
@@ -38,14 +39,14 @@ export const en = {
     'You passed every written module in this revision. The modules on the roadmap have no lessons yet. The capstones are below.',
   'dash.completeTitle': 'Course complete',
   'dash.completeBody':
-    'You passed every written module and the six required capstones. The course gives no certificate.',
+    'You passed every written module and the six required capstones. For the capstones, the course checked your answers. It did not verify your code. The course gives no certificate.',
   'dash.openCurriculum': 'View the curriculum',
   'dash.notice.title': 'What this revision can and cannot do',
   'dash.notice.body':
     'Every written lesson is open. Start at M01 and follow the order, because later lessons use earlier ones. A module pass needs its lessons, its assessment and the pass of the written module before it. Modules on the roadmap have no lessons yet and do not count.',
   'dash.capstones': 'Capstones',
   'dash.capstonesBody':
-    'Six pension projects are required and six domain projects are optional. A capstone opens when its prerequisites pass. C01, C02, C03, C04, C05 and C06 are reviewed checks-only pilots, and optional D01, D02, D03, D04, D05 and D06 are also reviewed checks-only pilots: they need exact answers and written evidence, and the browser does not compile or run project code.',
+    'Six pension projects are required and six domain projects are optional. Every project brief is open now. The assessment of a project opens when its prerequisites pass. The course checks your exact answers. It does not check your project code.',
   'dash.runsTitle': 'Course runs',
   'dash.runNone': 'No course run is stored yet.',
   'dash.runActiveLead': 'Active run {id}, started',
@@ -103,17 +104,19 @@ export const en = {
   'capstone.prerequisites': 'Prerequisites',
   'capstone.review': 'Review state',
   'capstone.status.draft': 'Review pending',
-  'capstone.status.reviewed': 'Reviewed',
+  'capstone.status.reviewed':
+    'Agent-reviewed',
   'capstone.status.blocked': 'Blocked',
   'capstone.open': 'Open workspace',
   'capstone.readBrief': 'Read the brief',
   'capstone.locked': 'This capstone is locked. Pass these prerequisites first: {prerequisites}.',
   'capstone.lockedHint': 'Locked until these prerequisites pass: {prerequisites}.',
-  'capstone.passed': 'Capstone {capstone} is passed.',
+  'capstone.passed':
+    'Capstone {capstone} is passed: answers checked, code not verified.',
   'capstone.draftNotice':
-    'This capstone has no authored project brief or reviewed assessment in this build. You can draft and save work, but no pass can be recorded yet.',
+    'This capstone has no assessment in this build. You can write and save work, but no pass can be recorded yet.',
   'capstone.reviewedNotice':
-    'This reviewed capstone uses a checks-only pilot gate. The engine checks the exact answers and written evidence only; the browser does not compile or run your TypeScript project. Run npx tsc --noEmit and your own tests in your terminal or editor, and record the commands and results in your notes.',
+    'An agent wrote and reviewed this capstone. No human expert reviewed it. To pass, give 10 of 10 exact answers, evidence in each part and notes. The course does not compile, run or verify your code. Run npx tsc --noEmit and your own tests in your terminal, and record the commands and results in your notes.',
   'capstone.runtimeNotice':
     'TypeScript does not run in this browser build: there is no browser compiler or execution sandbox (ADR 0014, OI-006, OI-035). Run your code in your own terminal or editor.',
   'capstone.brief': 'Project brief',
@@ -121,6 +124,9 @@ export const en = {
     'Read the brief first. It gives the rules, the sample data, the API and the acceptance criteria. An agent wrote it.',
   'capstone.briefToggle': 'Show or hide the brief',
   'capstone.briefFailed': 'The brief did not load. Reload the page.',
+  'capstone.testFile': 'Download the C01 test file',
+  'capstone.testFileLead':
+    'Run this file against your code in your own terminal. The steps are at the start of the file. It tests samples of the brief rules. The course does not see the result.',
   'capstone.workspace': 'Project workspace',
   'capstone.workspaceLead':
     'Write your TypeScript project here. The draft is stored in this browser and the progress export includes it.',
@@ -133,9 +139,9 @@ export const en = {
   'capstone.submitBlocked': 'The pass was not recorded.',
   'capstone.assessmentTitle': 'Capstone assessment',
   'capstone.assessmentLead':
-    'Five parts, 20 points each. Each part earns 20 points only when every exact answer in that part is correct. The rubric is a self-check guide and adds no points. The engine checks the exact answers, evidence, score and attempt limit.',
+    'Five parts with two questions each. To pass, give 10 of 10 exact answers. The rubric is a self-check guide and adds no points.',
   'capstone.assessmentRule':
-    'The engine checks these short answers. Each part earns 20 points only when every exact answer in it is correct. A blank or wrong answer is a critical error and blocks a pass. Every part needs a non-blank evidence answer, and all five parts need 20 points to pass.',
+    'To pass, give 10 of 10 exact answers. One blank or wrong answer fails the attempt. Each part also needs written evidence that is not blank. The engine does not grade the evidence text.',
   'capstone.passEvidenceRule':
     'A pass needs a non-blank evidence answer in all five parts and non-blank evidence notes here. If the notes are blank, the passing attempt is not recorded.',
   'capstone.submitAttempt': 'Submit capstone attempt',
@@ -327,12 +333,12 @@ export const en = {
   'assessment.title': 'Assessment',
   'assessment.back': 'Back to the chapter',
   'assessment.leadBank':
-    'Five parts, 20 points each. Each part earns 20 points only when both exact answers are correct. The rubric is a self-check guide and adds no points; the engine checks the exact answers, evidence, score and attempt limit.',
+    'Five parts with two questions each. To pass, give 10 of 10 exact answers. The rubric is a self-check guide and adds no points.',
   'assessment.reviewedNotice':
-    'This is an agent-reviewed assessment ({module}). The engine scores the exact answers and checks evidence, score consistency and the attempt limit; it does not grade your prose. The rubric checklist is a self-check guide, not a scored part. Reference answers appear only after a pass or three attempts.',
+    'An agent wrote and reviewed this assessment ({module}). No human expert reviewed it. The engine compares your exact answers. It does not grade your text. The reference answers appear after a pass or three attempts.',
   'assessment.factCheckLegend': 'Exact answers',
   'assessment.factCheckRule':
-    'The engine checks these short answers. Each part earns 20 points only when both exact answers are correct. A blank or wrong answer is a critical error and blocks a pass. Every part needs a non-blank evidence answer, and all five parts need 20 points to pass.',
+    'To pass, give 10 of 10 exact answers. One blank or wrong answer fails the attempt. Each part also needs written evidence that is not blank. The engine does not grade the evidence text.',
   'assessment.rubricCheck': 'Self-check (not scored)',
   'assessment.referenceTitle': 'Reference answers',
   'assessment.referenceLead':
@@ -361,7 +367,7 @@ export const en = {
   'assessment.rubricCriterion': 'Criterion',
   'assessment.hints': 'Hints used',
   'assessment.criticalNote':
-    'A blank or wrong exact answer is listed as a critical error. No other critical-error catalogue exists yet.',
+    'The engine lists each blank or wrong exact answer as a critical error.',
   'assessment.submit': 'Submit attempt',
   'assessment.history': 'Attempt history',
   'assessment.none': 'No attempts yet.',
@@ -373,7 +379,7 @@ export const en = {
   'assessment.status.CRITICAL_ERROR': 'Critical error',
   'assessment.status.MISSING_EVIDENCE': 'Missing evidence',
   'assessment.entry.body':
-    'Each assessment has five parts of 20 points. The engine applies the pass mark and the retry limit, and stores the attempt.',
+    'Each assessment has 10 questions in five parts. To pass, give 10 of 10 exact answers. You have three attempts. After three failed attempts, you can reset the chapter.',
   'assessment.entry.none': 'No attempts yet.',
   'assessment.entry.count': 'Attempts so far: {count}.',
   'assessment.entry.passed': 'An attempt passed.',
@@ -388,10 +394,12 @@ export const en = {
   'assessment.assignment.blueprintUnmet':
     'The verified bank has no eligible item for every objective.',
   'assessment.assignment.invalidSeed': 'The active run has no valid seed.',
-  'assessment.assignment.invalidBlueprint': 'The reviewed blueprint is not valid.',
+  'assessment.assignment.invalidBlueprint':
+    'The assessment blueprint is not valid.',
   'assessment.assignment.invalidBank': 'The verified bank data is not valid for this attempt.',
   'assessment.assignment.noActiveRun': 'An assignment needs an active course run.',
-  'assessment.assignment.noAssessment': 'This module has no reviewed assessment.',
+  'assessment.assignment.noAssessment':
+    'This module has no assessment.',
   'assessment.assignment.lockedModule':
     'Pass the prerequisite module first.',
   'assessment.assignment.invalidRecord': 'The stored progress record did not pass validation.',
@@ -576,13 +584,16 @@ export const en = {
   'error.docs': 'Schema: docs/CONTENT-SCHEMA.md',
 
   'policy.title': 'How to pass',
-  'policy.lead': 'These rules come from the grading settings, not from this screen.',
-  'policy.rule.score': 'Pass every mandatory assessment with at least {threshold} of {max} points.',
+  'policy.lead':
+    'The course uses these rules for each pass.',
+  'policy.rule.score':
+    'Give 10 of 10 exact answers in each assessment. One blank or wrong answer fails the attempt.',
   'policy.rule.all':
     'Pass all {modules} written modules and the {capstones} required capstones. Modules on the roadmap do not count.',
   'policy.rule.critical':
-    'Resolve every critical error. A score of {threshold} or more does not override a critical error.',
-  'policy.rule.evidence': 'Give verification evidence for every required capstone.',
+    'Write evidence in each part. An attempt with a blank part does not pass.',
+  'policy.rule.evidence':
+    'Write notes for each required capstone. The course checks the answers. It does not verify the code.',
   'policy.rule.excel':
     'The optional Excel extension is ungraded and is not needed for course completion.',
   'policy.check.title': 'Course completion checklist',

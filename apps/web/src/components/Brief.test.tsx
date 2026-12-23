@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
 import { renderToStaticMarkup } from 'react-dom/server';
 import { CAPSTONES } from '@ct/course-core';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { I18nProvider } from '../i18n/index.tsx';
-import { BriefText } from './Brief.tsx';
+import { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Brief, BriefText } from './Brief.tsx';
 
 const sources = import.meta.glob<string>('../../../../docs/capstones/*-brief-*.md', {
   query: '?raw',
@@ -60,4 +62,37 @@ describe('BriefText', () => {
       });
     }
   }
+});
+
+describe('C01 test file', () => {
+  it('is a download on the C01 page only', async () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const created: Blob[] = [];
+    URL.createObjectURL = vi.fn((blob: Blob) => {
+      created.push(blob);
+      return 'blob:tests';
+    });
+    URL.revokeObjectURL = vi.fn();
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const host = document.createElement('div');
+    const root = createRoot(host);
+    const show = async (id: string): Promise<HTMLButtonElement | null> => {
+      await act(async () => {
+        root.render(
+          <I18nProvider lang="en">
+            <Brief capstoneId={id} />
+          </I18nProvider>,
+        );
+      });
+      return host.querySelector('button');
+    };
+    expect(await show('C02')).toBeNull();
+    const button = await show('C01');
+    expect(button?.textContent).toBe('Download the C01 test file');
+    act(() => button?.click());
+    expect(click).toHaveBeenCalledTimes(1);
+    expect(created).toHaveLength(1);
+    expect(created[0]?.size).toBeGreaterThan(3000);
+    await act(async () => root.unmount());
+  });
 });

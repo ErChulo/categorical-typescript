@@ -45,7 +45,7 @@ export function CapstoneList() {
                   to={`/${lang}/capstone/${capstone.id}`}
                 >
                   {locked ? t('capstone.readBrief') : t('capstone.open')}
-                  <span className="visually-hidden"> {capstone.id}</span>
+                  <span className="sr-only"> {capstone.id}</span>
                 </Link>
               </div>
             </div>

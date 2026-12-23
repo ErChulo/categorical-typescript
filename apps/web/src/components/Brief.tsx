@@ -1,5 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import c01Tests from '../../../../docs/capstones/C01-tests.mjs?raw';
 import { useI18n } from '../i18n/index.tsx';
+import { downloadText } from '../storage/exportFile.ts';
 
 /** The learner briefs. The build puts them in the bundle, so they also work offline. */
 const files = import.meta.glob<string>('../../../../docs/capstones/*-brief-*.md', {
@@ -151,6 +153,18 @@ export function Brief({ capstoneId }: { capstoneId: string }) {
           <summary>{t('capstone.briefToggle')}</summary>
           <BriefText source={source} />
         </details>
+      )}
+      {capstoneId === 'C01' && (
+        <>
+          <p className="muted">{t('capstone.testFileLead')}</p>
+          <button
+            type="button"
+            className="button button-ghost"
+            onClick={() => downloadText('c01.test.mjs', c01Tests, 'text/javascript')}
+          >
+            {t('capstone.testFile')}
+          </button>
+        </>
       )}
     </section>
   );

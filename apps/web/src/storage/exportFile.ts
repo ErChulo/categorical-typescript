@@ -5,15 +5,21 @@
 
 import { buildExport, type CodeDraftSet, type ProgressRecord } from '@ct/course-core';
 
-export function downloadExport(progress: ProgressRecord, code: CodeDraftSet): void {
-  const text = `${JSON.stringify(buildExport(progress, code), null, 2)}\n`;
-  const blob = new Blob([text], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
+export function downloadText(name: string, text: string, type: string): void {
+  const url = URL.createObjectURL(new Blob([text], { type }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = `categorical-typescript-export-${progress.updatedAt.slice(0, 10)}.json`;
+  link.download = name;
   document.body.appendChild(link);
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
+}
+
+export function downloadExport(progress: ProgressRecord, code: CodeDraftSet): void {
+  downloadText(
+    `categorical-typescript-export-${progress.updatedAt.slice(0, 10)}.json`,
+    `${JSON.stringify(buildExport(progress, code), null, 2)}\n`,
+    'application/json',
+  );
 }

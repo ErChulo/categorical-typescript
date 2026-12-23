@@ -302,6 +302,14 @@ const REVIEWED_ASSESSMENT_CASES: readonly ReviewedAssessmentCase[] = [
   },
 ];
 
+describe('pass rule', () => {
+  it('has 10 questions in each assessment, as the screens say', () => {
+    for (const assessment of [...ASSESSMENTS.values(), ...CAPSTONE_ASSESSMENTS.values()]) {
+      expect(assessment.parts.flatMap((part) => part.checks)).toHaveLength(10);
+    }
+  });
+});
+
 describe('reviewed pilot import contract', () => {
   it('accepts a migrated M13 pass and rejects a fresh M13 or M14 pass without its prerequisite', () => {
     const NOW = '2026-12-15T00:00:00.000Z';

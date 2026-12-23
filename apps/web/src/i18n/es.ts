@@ -26,7 +26,8 @@ export const es: Dictionary = {
   'status.PASSED': 'Aprobado',
 
   'dash.title': 'Panel',
-  'dash.lead': 'Esta es la estructura del curso. Contiene el mapa curricular, el lector de capítulos y tu progreso.',
+  'dash.lead':
+    'Aprende a convertir una regla de negocio escrita en código con tipos y pruebas. Empieza con la lección de abajo.',
   'dash.progress': 'Módulos aprobados',
   'dash.progressValue': '{passed} de {total}',
   'dash.start': 'Empieza aquí',
@@ -40,7 +41,7 @@ export const es: Dictionary = {
     'Aprobaste todos los módulos escritos de esta revisión. Los módulos previstos todavía no tienen lecciones. Los proyectos finales están abajo.',
   'dash.completeTitle': 'Curso completado',
   'dash.completeBody':
-    'Aprobaste todos los módulos escritos y los seis proyectos finales obligatorios. El curso no da ningún certificado.',
+    'Aprobaste todos los módulos escritos y los seis proyectos finales obligatorios. En los proyectos finales, el curso comprobó tus respuestas. No verificó tu código. El curso no da ningún certificado.',
   'dash.openCurriculum': 'Ver el plan de estudios',
   'dash.notice.title': 'Lo que esta revisión puede y no puede hacer',
   'dash.notice.body':
@@ -82,7 +83,7 @@ export const es: Dictionary = {
   'dash.archiveEvidence': 'Evidencia: {evidence}',
   'dash.capstones': 'Proyectos finales',
   'dash.capstonesBody':
-    'Seis proyectos de pensión son obligatorios y seis proyectos de dominio son opcionales. Un proyecto final se abre cuando sus requisitos previos están aprobados. C01, C02, C03, C04, C05 y C06 son pilotos revisados con comprobación de respuestas, y los proyectos opcionales D01, D02, D03, D04, D05 y D06 también son pilotos revisados con comprobación de respuestas: necesitan respuestas exactas y evidencia escrita, y el navegador no compila ni ejecuta el código del proyecto.',
+    'Seis proyectos de pensiones son obligatorios y seis proyectos de otros dominios son opcionales. Todas las guías de los proyectos están abiertas. La evaluación de un proyecto se abre cuando apruebas sus requisitos previos. El curso comprueba tus respuestas exactas. No comprueba el código de tu proyecto.',
 
   'curriculum.title': 'Plan de estudios',
   'curriculum.lead':
@@ -106,17 +107,19 @@ export const es: Dictionary = {
   'capstone.prerequisites': 'Requisitos previos',
   'capstone.review': 'Estado de revisión',
   'capstone.status.draft': 'Revisión pendiente',
-  'capstone.status.reviewed': 'Revisado',
+  'capstone.status.reviewed':
+    'Revisado por agente',
   'capstone.status.blocked': 'Bloqueado',
   'capstone.open': 'Abrir espacio',
   'capstone.readBrief': 'Leer la guía',
   'capstone.locked': 'Este proyecto final está bloqueado. Aprueba primero estos requisitos: {prerequisites}.',
   'capstone.lockedHint': 'Bloqueado hasta aprobar estos requisitos: {prerequisites}.',
-  'capstone.passed': 'El proyecto final {capstone} está aprobado.',
+  'capstone.passed':
+    'El proyecto final {capstone} está aprobado: respuestas comprobadas, código no verificado.',
   'capstone.draftNotice':
-    'Este proyecto final no tiene enunciado escrito ni evaluación revisada en esta versión. Puedes redactar y guardar tu trabajo, pero aún no se puede registrar una aprobación.',
+    'Este proyecto final no tiene evaluación en esta versión. Puedes escribir y guardar tu trabajo, pero todavía no se puede registrar un aprobado.',
   'capstone.reviewedNotice':
-    'Este proyecto final revisado usa una comprobación de respuestas como piloto. El motor revisa solo las respuestas exactas y la evidencia escrita; el navegador no compila ni ejecuta tu proyecto de TypeScript. Ejecuta npx tsc --noEmit y tus propias pruebas en tu terminal o editor, y registra los comandos y resultados en tus notas.',
+    'Un agente escribió y revisó este proyecto final. Ninguna persona experta lo revisó. Para aprobar, da 10 de 10 respuestas exactas, evidencia en cada parte y notas. El curso no compila, ejecuta ni verifica tu código. Ejecuta npx tsc --noEmit y tus propias pruebas en tu terminal, y registra los comandos y los resultados en tus notas.',
   'capstone.runtimeNotice':
     'TypeScript no se ejecuta en esta versión del navegador: no hay compilador ni entorno aislado de ejecución (ADR 0014, OI-006, OI-035). Ejecuta tu código en tu propia terminal o editor.',
   'capstone.brief': 'Guía del proyecto',
@@ -124,6 +127,9 @@ export const es: Dictionary = {
     'Lee primero la guía. Contiene las reglas, los datos de ejemplo, la API y los criterios de aceptación. Un agente la escribió.',
   'capstone.briefToggle': 'Mostrar u ocultar la guía',
   'capstone.briefFailed': 'La guía no se cargó. Vuelve a cargar la página.',
+  'capstone.testFile': 'Descargar el archivo de pruebas de C01',
+  'capstone.testFileLead':
+    'Ejecuta este archivo con tu código en tu propia terminal. Los pasos están al principio del archivo, en inglés. Prueba ejemplos de las reglas de la guía. El curso no ve el resultado.',
   'capstone.workspace': 'Espacio del proyecto',
   'capstone.workspaceLead':
     'Escribe aquí tu proyecto de TypeScript. El borrador se guarda en este navegador y la exportación del progreso lo incluye.',
@@ -136,9 +142,9 @@ export const es: Dictionary = {
   'capstone.submitBlocked': 'No se registró la aprobación.',
   'capstone.assessmentTitle': 'Evaluación del proyecto final',
   'capstone.assessmentLead':
-    'Cinco partes de 20 puntos cada una. Cada parte obtiene 20 puntos solo cuando todas sus respuestas exactas son correctas. La rúbrica es una guía de autocomprobación y no suma puntos. El motor revisa las respuestas exactas, la evidencia, la puntuación y el límite de intentos.',
+    'Cinco partes con dos preguntas cada una. Para aprobar, da 10 de 10 respuestas exactas. La rúbrica es una guía de autoevaluación y no añade puntos.',
   'capstone.assessmentRule':
-    'El motor revisa estas respuestas cortas. Cada parte obtiene 20 puntos solo cuando todas las respuestas exactas de esa parte son correctas. Una respuesta en blanco o incorrecta es un error crítico y bloquea la aprobación. Cada parte necesita una respuesta de evidencia no vacía y las cinco partes necesitan 20 puntos para aprobar.',
+    'Para aprobar, da 10 de 10 respuestas exactas. Una respuesta vacía o incorrecta hace fallar el intento. Cada parte también necesita evidencia escrita que no esté vacía. El motor no califica el texto de la evidencia.',
   'capstone.passEvidenceRule':
     'Para aprobar se necesita una respuesta de evidencia no vacía en las cinco partes y notas de evidencia no vacías aquí. Si las notas están vacías, no se registra el intento aprobado.',
   'capstone.submitAttempt': 'Enviar intento del proyecto final',
@@ -330,12 +336,12 @@ export const es: Dictionary = {
   'assessment.title': 'Evaluación',
   'assessment.back': 'Volver al capítulo',
   'assessment.leadBank':
-    'Cinco partes, 20 puntos cada una. Cada parte suma 20 puntos solo cuando sus dos respuestas exactas son correctas. La rúbrica es una guía de autoevaluación y no añade puntos; el motor comprueba las respuestas exactas, la evidencia, la puntuación y el límite de intentos.',
+    'Cinco partes con dos preguntas cada una. Para aprobar, da 10 de 10 respuestas exactas. La rúbrica es una guía de autoevaluación y no añade puntos.',
   'assessment.reviewedNotice':
-    'Esta es una evaluación revisada por agentes ({module}). El motor califica las respuestas exactas y comprueba la evidencia, la coherencia de la puntuación y el límite de intentos; no califica tu prosa. La lista de la rúbrica es una guía de autoevaluación, no una parte puntuada. Las respuestas de referencia aparecen solo tras aprobar o agotar los tres intentos.',
+    'Un agente escribió y revisó esta evaluación ({module}). Ninguna persona experta la revisó. El motor compara tus respuestas exactas. No califica tu texto. Las respuestas de referencia aparecen después de un aprobado o de tres intentos.',
   'assessment.factCheckLegend': 'Respuestas exactas',
   'assessment.factCheckRule':
-    'El motor comprueba estas respuestas breves. Cada parte suma 20 puntos solo cuando sus dos respuestas exactas son correctas. Una respuesta vacía o incorrecta es un error crítico e impide aprobar. Cada parte necesita una respuesta de evidencia no vacía y las cinco partes necesitan 20 puntos para aprobar.',
+    'Para aprobar, da 10 de 10 respuestas exactas. Una respuesta vacía o incorrecta hace fallar el intento. Cada parte también necesita evidencia escrita que no esté vacía. El motor no califica el texto de la evidencia.',
   'assessment.rubricCheck': 'Autoevaluación (no puntúa)',
   'assessment.referenceTitle': 'Respuestas de referencia',
   'assessment.referenceLead':
@@ -364,7 +370,7 @@ export const es: Dictionary = {
   'assessment.rubricCriterion': 'Criterio',
   'assessment.hints': 'Pistas usadas',
   'assessment.criticalNote':
-    'Una respuesta exacta vacía o incorrecta se registra como error crítico. Aún no existe otro catálogo de errores críticos.',
+    'El motor registra cada respuesta exacta vacía o incorrecta como error crítico.',
   'assessment.submit': 'Enviar intento',
   'assessment.history': 'Historial de intentos',
   'assessment.none': 'Aún no hay intentos.',
@@ -376,7 +382,7 @@ export const es: Dictionary = {
   'assessment.status.CRITICAL_ERROR': 'Error crítico',
   'assessment.status.MISSING_EVIDENCE': 'Falta evidencia',
   'assessment.entry.body':
-    'Cada evaluación tiene cinco partes de 20 puntos. El motor aplica la nota de aprobado y el límite de intentos, y guarda el intento.',
+    'Cada evaluación tiene 10 preguntas en cinco partes. Para aprobar, da 10 de 10 respuestas exactas. Tienes tres intentos. Después de tres intentos fallidos, puedes reiniciar el capítulo.',
   'assessment.entry.none': 'Aún no hay intentos.',
   'assessment.entry.count': 'Intentos hasta ahora: {count}.',
   'assessment.entry.passed': 'Un intento aprobó.',
@@ -391,11 +397,13 @@ export const es: Dictionary = {
   'assessment.assignment.blueprintUnmet':
     'El banco verificado no tiene un ítem elegible para cada objetivo.',
   'assessment.assignment.invalidSeed': 'La ejecución activa no tiene una semilla válida.',
-  'assessment.assignment.invalidBlueprint': 'El plano revisado no es válido.',
+  'assessment.assignment.invalidBlueprint':
+    'El plano de la evaluación no es válido.',
   'assessment.assignment.invalidBank':
     'Los datos del banco verificado no son válidos para este intento.',
   'assessment.assignment.noActiveRun': 'Una asignación necesita una ejecución del curso activa.',
-  'assessment.assignment.noAssessment': 'Este módulo no tiene una evaluación revisada.',
+  'assessment.assignment.noAssessment':
+    'Este módulo no tiene evaluación.',
   'assessment.assignment.lockedModule':
     'Aprueba primero el módulo requerido.',
   'assessment.assignment.invalidRecord':
@@ -581,13 +589,16 @@ export const es: Dictionary = {
   'error.docs': 'Esquema: docs/CONTENT-SCHEMA.md',
 
   'policy.title': 'Cómo aprobar',
-  'policy.lead': 'Estas reglas vienen de la configuración de calificación, no de esta pantalla.',
-  'policy.rule.score': 'Aprueba cada evaluación obligatoria con al menos {threshold} de {max} puntos.',
+  'policy.lead':
+    'El curso usa estas reglas para cada aprobado.',
+  'policy.rule.score':
+    'Da 10 de 10 respuestas exactas en cada evaluación. Una respuesta vacía o incorrecta hace fallar el intento.',
   'policy.rule.all':
     'Aprueba los {modules} módulos escritos y los {capstones} proyectos finales obligatorios. Los módulos previstos no cuentan.',
   'policy.rule.critical':
-    'Resuelve todos los errores críticos. Una puntuación de {threshold} o más no anula un error crítico.',
-  'policy.rule.evidence': 'Da evidencia de verificación de cada proyecto final obligatorio.',
+    'Escribe evidencia en cada parte. Un intento con una parte vacía no se aprueba.',
+  'policy.rule.evidence':
+    'Escribe notas para cada proyecto final obligatorio. El curso comprueba las respuestas. No verifica el código.',
   'policy.rule.excel':
     'La extensión opcional de Excel no se califica y no hace falta para completar el curso.',
   'policy.check.title': 'Lista de finalización del curso',

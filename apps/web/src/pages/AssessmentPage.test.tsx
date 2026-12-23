@@ -202,7 +202,7 @@ describe('AssessmentPage reviewed attempt form', () => {
     fillCorrectAnswers();
     const form = container.querySelector('ol.assessment-parts')?.parentElement;
     expect(form?.textContent ?? '').toContain(
-      'Cada parte necesita una respuesta de evidencia no vacía y las cinco partes necesitan 20 puntos para aprobar.',
+      'Cada parte también necesita evidencia escrita que no esté vacía.',
     );
     expect(form?.textContent ?? '').toContain('El motor comprueba estas respuestas breves.');
     expectNoPreSubmitCredit(form);
