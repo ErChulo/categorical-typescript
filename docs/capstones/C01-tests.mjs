@@ -9,9 +9,20 @@
 //
 // These tests sample your functions. A green result does not prove that every input is correct.
 // They do not check your types: the compiler does that in step 3.
-//
-// Cuando una prueba falla, lee su nombre y busca esa regla en la guía.
 // When a test fails, read its name and find that rule in the brief.
+//
+// Archivo de pruebas de C01. Todos los datos del plan son ficticios. Un agente escribió estas pruebas.
+//
+// Cómo usarlo:
+//   1. Pon tu código en src/index.ts. Exporta los nombres que da la guía.
+//   2. En package.json, pon "type": "module".
+//   3. Compila: npx tsc src/index.ts --strict --target es2022 --module nodenext --outDir dist
+//   4. Guarda este archivo junto a package.json como c01.test.mjs.
+//   5. Ejecuta: node --test c01.test.mjs
+//
+// Estas pruebas muestrean tus funciones. Un resultado verde no demuestra que toda entrada sea correcta.
+// No comprueban tus tipos: el compilador lo hace en el paso 3.
+// Cuando una prueba falla, lee su nombre y busca esa regla en la guía.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {

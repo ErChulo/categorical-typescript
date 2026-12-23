@@ -129,7 +129,7 @@ export const es: Dictionary = {
   'capstone.briefFailed': 'La guía no se cargó. Vuelve a cargar la página.',
   'capstone.testFile': 'Descargar el archivo de pruebas de C01',
   'capstone.testFileLead':
-    'Ejecuta este archivo con tu código en tu propia terminal. Los pasos están al principio del archivo, en inglés. Prueba ejemplos de las reglas de la guía. El curso no ve el resultado.',
+    'Ejecuta este archivo con tu código en tu propia terminal. Los pasos están al principio del archivo. Prueba ejemplos de las reglas de la guía. El curso no ve el resultado.',
   'capstone.workspace': 'Espacio del proyecto',
   'capstone.workspaceLead':
     'Escribe aquí tu proyecto de TypeScript. El borrador se guarda en este navegador y la exportación del progreso lo incluye.',
