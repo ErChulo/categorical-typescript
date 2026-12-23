@@ -39,7 +39,7 @@ Two lessons and one assessment for each module.
 - [x] B26 M26 Monads and Kleisli.
 - [x] B27 Migration of v1.0 progress, browser tests and documents.
 - [x] B28 Review by a fresh subagent; confirmed findings fixed.
-- [ ] B29 All checks exit 0; PR open.
+- [x] B29 All checks exit 0; PR open: #4.
 
 ## Evidence for blocked items
 
