@@ -28,7 +28,7 @@ Local browser run: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium npm
 
 Two lessons and one assessment for each module.
 
-- [ ] B00 Pension-lab lesson compile-and-run harness.
+- [x] B00 Pension-lab lesson compile-and-run harness.
 - [ ] B05 M05 JavaScript runtime semantics.
 - [ ] B06 M06 Values, types, sets.
 - [ ] B07 M07 Morphisms.
