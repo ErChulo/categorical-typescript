@@ -204,7 +204,7 @@ describe('AssessmentPage reviewed attempt form', () => {
     expect(form?.textContent ?? '').toContain(
       'Cada parte también necesita evidencia escrita que no esté vacía.',
     );
-    expect(form?.textContent ?? '').toContain('El motor comprueba estas respuestas breves.');
+    expect(form?.textContent ?? '').toContain('Una respuesta vacía o incorrecta hace fallar el intento.');
     expectNoPreSubmitCredit(form);
     expect(findButton('Enviar intento')).toBeDefined();
     expect(container.querySelector('.attempt-result')).toBeNull();
