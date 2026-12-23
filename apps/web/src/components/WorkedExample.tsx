@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { BlockKind, BlockLanguage } from '@ct/course-core';
 import { CodeBlock } from '../highlight/CodeBlock.tsx';
+import { InlineText } from './InlineText.tsx';
 
 export interface WorkedStep {
   /** The exact text of the block, as the lesson stores it. */
@@ -83,6 +84,9 @@ function CopyCommand({
   );
 }
 
+/** A long block, such as a complete file, takes the full width and has its explanation below. */
+const isFile = (step: WorkedStep): boolean => step.text.split('\n').length > 6;
+
 /** The worked example of a lesson: commands in a left column, explanations beside them. */
 export function WorkedExample({
   heading,
@@ -109,12 +113,14 @@ export function WorkedExample({
         <h3>{heading}</h3>
         <span className="section-count mono">{countLabel}</span>
       </div>
-      <p>{intro}</p>
+      <p>
+        <InlineText text={intro} />
+      </p>
       {note !== undefined && <p className="example-caveat">{note}</p>}
 
       <ol className="example-steps">
         {steps.map((step, index) => (
-          <li className="example-step" key={index}>
+          <li className={isFile(step) ? 'example-step is-file' : 'example-step'} key={index}>
             <div className="example-cmd">
               <span className="example-num" aria-hidden="true">
                 {index + 1}.
@@ -127,7 +133,9 @@ export function WorkedExample({
               />
               <CopyCommand text={step.text} label={copyLabel} copiedLabel={copiedLabel} />
             </div>
-            <p className="example-note">{step.comment}</p>
+            <p className="example-note">
+              <InlineText text={step.comment} />
+            </p>
           </li>
         ))}
       </ol>
@@ -135,7 +143,9 @@ export function WorkedExample({
       {notes.length > 0 && (
         <ul className="step-comment">
           {notes.map((item, index) => (
-            <li key={index}>{item}</li>
+            <li key={index}>
+              <InlineText text={item} />
+            </li>
           ))}
         </ul>
       )}

@@ -6,6 +6,7 @@ import { ExerciseEditor } from '../highlight/ExerciseEditor.tsx';
 import { CodeBlock } from '../highlight/CodeBlock.tsx';
 import { CompositionLab } from './CompositionLab.tsx';
 import { WorkedExample } from './WorkedExample.tsx';
+import { InlineText } from './InlineText.tsx';
 
 /**
  * One lesson body, shared by the chapter and the preview. The caller owns the frame:
@@ -31,7 +32,9 @@ export function LessonBody({
         <SectionHeading>{t('chapter.objectives')}</SectionHeading>
         <ul>
           {content.objectives.map((objective, index) => (
-            <li key={index}>{pick(objective)}</li>
+            <li key={index}>
+              <InlineText text={pick(objective)} />
+            </li>
           ))}
         </ul>
       </section>
@@ -40,7 +43,9 @@ export function LessonBody({
         <section className="lesson-section" key={sectionIndex}>
           <SectionHeading>{pick(section.heading)}</SectionHeading>
           {section.paragraphs.map((paragraph, index) => (
-            <p key={index}>{pick(paragraph)}</p>
+            <p key={index}>
+              <InlineText text={pick(paragraph)} />
+            </p>
           ))}
         </section>
       ))}
@@ -74,13 +79,17 @@ export function LessonBody({
         <ol className="practice">
           {content.practice.map((item, index) => (
             <li key={index}>
-              <p>{pick(item.question)}</p>
+              <p>
+                <InlineText text={pick(item.question)} />
+              </p>
               <details>
                 <summary>
                   {t('chapter.showAnswer')}
                   <span className="sr-only">: {pick(item.question)}</span>
                 </summary>
-                <p className="muted">{pick(item.answer)}</p>
+                <p className="muted">
+                  <InlineText text={pick(item.answer)} />
+                </p>
                 {item.code !== undefined && (
                   <CodeBlock
                     text={item.code.text}
