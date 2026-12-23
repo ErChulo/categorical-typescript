@@ -652,5 +652,55 @@
     "module": "M17",
     "kind": "typescript",
     "source": "type Page<T=string>={readonly rows:readonly T[];readonly next:number|null};type R={rows:number[];next:null} extends Page?'yes':'no';const r:R='no';console.log(r)"
+  },
+  "diff-right-grouping": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const d=(x:number,y:number)=>x-y;console.log(d(20,d(8,5)))"
+  },
+  "join-three-notes": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const j=(x:string,y:string)=>x+'-'+y;console.log(j(j('mon','tue'),'wed'))"
+  },
+  "combined-average-offices": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const a={count:4,total:400},b={count:1,total:600};console.log((a.total+b.total)/(a.count+b.count))"
+  },
+  "average-of-averages-offices": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "console.log((100+600)/2)"
+  },
+  "identity-of-later": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const later=Math.max;const xs=[0,1,2,7,40];console.log(xs.find((e)=>xs.every((x)=>later(e,x)===x&&later(x,e)===x)))"
+  },
+  "one-as-identity": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "console.log(Math.max(1,0))"
+  },
+  "every-empty-result": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const m:{approved:boolean}[]=[];console.log(m.every((x)=>x.approved))"
+  },
+  "closed-empty-result": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const m:{approved:boolean}[]=[];console.log(m.length>0&&m.every((x)=>x.approved))"
+  },
+  "fold-total-parts": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const f=(e:number,l:number[])=>l.reduce((x,y)=>x+y,e);console.log(f(0,[40,15])+f(0,[25,60]))"
+  },
+  "wrong-empty-two-parts": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const f=(e:number,l:number[])=>l.reduce((x,y)=>x+y,e);console.log(f(1,[40,15])+f(1,[25,60]))"
   }
 }

@@ -5778,6 +5778,390 @@
           ]
         }
       ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M22",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M22-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-SEMIGROUPS",
+          "C-MONOIDS"
+        ],
+        "difficulties": [
+          2,
+          3
+        ],
+        "codes": [
+          "MA03",
+          "MA04",
+          "TS20"
+        ]
+      },
+      "parts": [
+        {
+          "id": "combine-associative",
+          "title": {
+            "en": "Test the grouping",
+            "es": "Prueba la agrupación"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"The office joins the notes of three days into one text with a dash between them.\" The operation is `join(x, y) = x + '-' + y`. A second rule keeps the difference of two amounts: `diff(x, y) = x - y`. For each operation, calculate both groupings of three values. Say which one is associative and why.",
+            "es": "Regla ficticia: «La oficina une las notas de tres días en un solo texto con un guion entre ellas». La operación es `join(x, y) = x + '-' + y`. Una segunda regla guarda la diferencia de dos importes: `diff(x, y) = x - y`. Para cada operación, calcula las dos agrupaciones de tres valores. Di cuál es asociativa y por qué."
+          },
+          "bankItemIds": [
+            "B-MA04-0006"
+          ],
+          "rubric": [
+            {
+              "id": "join-left-right",
+              "points": 5,
+              "text": {
+                "en": "Calculates both groupings of join.",
+                "es": "Calcula las dos agrupaciones de join."
+              }
+            },
+            {
+              "id": "join-reason",
+              "points": 5,
+              "text": {
+                "en": "Gives a reason for all texts.",
+                "es": "Da una razón para todos los textos."
+              }
+            },
+            {
+              "id": "diff-left-right",
+              "points": 5,
+              "text": {
+                "en": "Calculates both groupings of diff.",
+                "es": "Calcula las dos agrupaciones de diff."
+              }
+            },
+            {
+              "id": "counterexample",
+              "points": 5,
+              "text": {
+                "en": "Says that one counterexample is enough.",
+                "es": "Dice que basta un contraejemplo."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "diff-right-grouping",
+              "prompt": {
+                "en": "Give `diff(20, diff(8, 5))`.",
+                "es": "Da `diff(20, diff(8, 5))`."
+              },
+              "answers": [
+                "17"
+              ]
+            },
+            {
+              "id": "join-three-notes",
+              "prompt": {
+                "en": "Give `join(join('mon', 'tue'), 'wed')`.",
+                "es": "Da `join(join('mon', 'tue'), 'wed')`."
+              },
+              "answers": [
+                "mon-tue-wed",
+                "'mon-tue-wed'",
+                "\"mon-tue-wed\"",
+                "`mon-tue-wed`"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "average-needs-count",
+          "title": {
+            "en": "Keep the facts that combine",
+            "es": "Conserva los datos que se combinan"
+          },
+          "prompt": {
+            "en": "Fictional data: office A has 4 claims with an average of 100 cents. Office B has 1 claim with an average of 600 cents. Explain why the average of the two averages is wrong. Give a type that combines correctly, its operation and the correct average.",
+            "es": "Datos ficticios: la oficina A tiene 4 reclamaciones con una media de 100 céntimos. La oficina B tiene 1 reclamación con una media de 600 céntimos. Explica por qué la media de las dos medias es incorrecta. Da un tipo que se combine bien, su operación y la media correcta."
+          },
+          "bankItemIds": [
+            "B-MA03-0005"
+          ],
+          "rubric": [
+            {
+              "id": "weight",
+              "points": 5,
+              "text": {
+                "en": "Explains the wrong weight.",
+                "es": "Explica el peso equivocado."
+              }
+            },
+            {
+              "id": "type",
+              "points": 5,
+              "text": {
+                "en": "Gives a type with count and total.",
+                "es": "Da un tipo con recuento y total."
+              }
+            },
+            {
+              "id": "operation",
+              "points": 5,
+              "text": {
+                "en": "Adds the two fields.",
+                "es": "Suma los dos campos."
+              }
+            },
+            {
+              "id": "average",
+              "points": 5,
+              "text": {
+                "en": "Divides at the end.",
+                "es": "Divide al final."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "combined-average-offices",
+              "prompt": {
+                "en": "Give the correct average in cents for all claims.",
+                "es": "Da la media correcta en céntimos de todas las reclamaciones."
+              },
+              "answers": [
+                "200"
+              ]
+            },
+            {
+              "id": "average-of-averages-offices",
+              "prompt": {
+                "en": "Give the wrong result, in cents, of the average of the two averages.",
+                "es": "Da el resultado equivocado, en céntimos, de la media de las dos medias."
+              },
+              "answers": [
+                "350"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "find-identity",
+          "title": {
+            "en": "Find the identity",
+            "es": "Encuentra la identidad"
+          },
+          "prompt": {
+            "en": "The operation `later(x, y)` gives the greater of two whole numbers of years from 0. State the two identity laws. Find the identity element and check both laws. Say why the number 1 is not an identity.",
+            "es": "La operación `later(x, y)` da el mayor de dos números enteros de años desde 0. Enuncia las dos leyes de identidad. Encuentra el elemento identidad y comprueba las dos leyes. Di por qué el número 1 no es una identidad."
+          },
+          "bankItemIds": [
+            "B-MA04-0007"
+          ],
+          "rubric": [
+            {
+              "id": "laws",
+              "points": 5,
+              "text": {
+                "en": "States both laws.",
+                "es": "Enuncia las dos leyes."
+              }
+            },
+            {
+              "id": "identity",
+              "points": 5,
+              "text": {
+                "en": "Gives the identity.",
+                "es": "Da la identidad."
+              }
+            },
+            {
+              "id": "check",
+              "points": 5,
+              "text": {
+                "en": "Checks the laws.",
+                "es": "Comprueba las leyes."
+              }
+            },
+            {
+              "id": "one",
+              "points": 5,
+              "text": {
+                "en": "Gives a counterexample for 1.",
+                "es": "Da un contraejemplo para 1."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "identity-of-later",
+              "prompt": {
+                "en": "Give the identity element of `later`.",
+                "es": "Da el elemento identidad de `later`."
+              },
+              "answers": [
+                "0",
+                "zero",
+                "cero"
+              ]
+            },
+            {
+              "id": "one-as-identity",
+              "prompt": {
+                "en": "Give `later(1, 0)`.",
+                "es": "Da `later(1, 0)`."
+              },
+              "answers": [
+                "1",
+                "one",
+                "uno"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "empty-list-decision",
+          "title": {
+            "en": "Decide the empty list",
+            "es": "Decide la lista vacía"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A plan year is closed when each month is approved. A year without months is not closed.\" The code is `months.every((month) => month.approved)`. Say what it gives for an empty list and why mathematics gives this answer. Write a correct predicate, and give a list for each branch.",
+            "es": "Regla ficticia: «Un año del plan está cerrado cuando cada mes está aprobado. Un año sin meses no está cerrado». El código es `months.every((month) => month.approved)`. Di qué da con una lista vacía y por qué las matemáticas dan esa respuesta. Escribe un predicado correcto y da una lista para cada rama."
+          },
+          "bankItemIds": [
+            "B-MA03-0006"
+          ],
+          "rubric": [
+            {
+              "id": "empty-result",
+              "points": 5,
+              "text": {
+                "en": "Gives the result for an empty list.",
+                "es": "Da el resultado con una lista vacía."
+              }
+            },
+            {
+              "id": "identity",
+              "points": 5,
+              "text": {
+                "en": "Connects it to the identity of and.",
+                "es": "Lo relaciona con la identidad de «y»."
+              }
+            },
+            {
+              "id": "predicate",
+              "points": 5,
+              "text": {
+                "en": "Writes the additional condition.",
+                "es": "Escribe la condición adicional."
+              }
+            },
+            {
+              "id": "tests",
+              "points": 5,
+              "text": {
+                "en": "Gives a list for each branch.",
+                "es": "Da una lista para cada rama."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "every-empty-result",
+              "prompt": {
+                "en": "What does `[].every((month) => month.approved)` give?",
+                "es": "¿Qué da `[].every((month) => month.approved)`?"
+              },
+              "answers": [
+                "true",
+                "verdadero"
+              ]
+            },
+            {
+              "id": "closed-empty-result",
+              "prompt": {
+                "en": "What must the correct predicate give for an empty list, according to the rule?",
+                "es": "¿Qué debe dar el predicado correcto con una lista vacía, según la regla?"
+              },
+              "answers": [
+                "false",
+                "falso"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fold-in-parts",
+          "title": {
+            "en": "Fold a list in parts",
+            "es": "Pliega una lista por partes"
+          },
+          "prompt": {
+            "en": "Use the monoid `{ empty: 0, combine: (x, y) => x + y }` and the list `[40, 15, 25, 60]`. Fold the first two amounts, fold the last two and combine the results. Explain which laws make this equal to one fold of the list. Then say what each partial fold gives with the wrong `empty: 1`.",
+            "es": "Usa el monoide `{ empty: 0, combine: (x, y) => x + y }` y la lista `[40, 15, 25, 60]`. Pliega los dos primeros importes, pliega los dos últimos y combina los resultados. Explica qué leyes hacen que esto sea igual a un solo plegado de la lista. Después di qué da cada plegado parcial con el valor equivocado `empty: 1`."
+          },
+          "bankItemIds": [
+            "B-TS20-0019"
+          ],
+          "rubric": [
+            {
+              "id": "parts",
+              "points": 5,
+              "text": {
+                "en": "Gives both partial results.",
+                "es": "Da los dos resultados parciales."
+              }
+            },
+            {
+              "id": "associativity",
+              "points": 5,
+              "text": {
+                "en": "Names associativity.",
+                "es": "Nombra la asociatividad."
+              }
+            },
+            {
+              "id": "identity",
+              "points": 5,
+              "text": {
+                "en": "Names the identity law.",
+                "es": "Nombra la ley de identidad."
+              }
+            },
+            {
+              "id": "wrong",
+              "points": 5,
+              "text": {
+                "en": "Explains the effect of the wrong start.",
+                "es": "Explica el efecto del valor inicial equivocado."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "fold-total-parts",
+              "prompt": {
+                "en": "Give the fold of the complete list with the correct monoid.",
+                "es": "Da el plegado de la lista completa con el monoide correcto."
+              },
+              "answers": [
+                "140"
+              ]
+            },
+            {
+              "id": "wrong-empty-two-parts",
+              "prompt": {
+                "en": "Give the combined result of the two parts with `empty: 1`.",
+                "es": "Da el resultado combinado de las dos partes con `empty: 1`."
+              },
+              "answers": [
+                "142"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

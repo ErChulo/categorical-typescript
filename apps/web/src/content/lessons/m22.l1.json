@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 5,
+  "id": "M22.L1",
+  "moduleId": "M22",
+  "title": {
+    "en": "Combine partial results: associativity",
+    "es": "Combinar resultados parciales: asociatividad"
+  },
+  "concepts": [
+    "C-SEMIGROUPS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M17"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-MONOID",
+        "locator": "3.4 Monoid as Set",
+        "supportedClaim": "The operation of a monoid is associative. This lesson uses only that part."
+      },
+      {
+        "sourceId": "SRC-FUNCTION-COMPOSITION",
+        "locator": "Properties",
+        "supportedClaim": "Composition of functions is always associative."
+      }
+    ],
+    "adaptationDescription": "The law of associativity comes from chapter 3 of Category Theory for Programmers. The course uses the name semigroup for a set with an associative operation. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "State the associative law for an operation.",
+      "es": "Enunciar la ley asociativa para una operación."
+    },
+    {
+      "en": "Find a counterexample for an operation that is not associative.",
+      "es": "Encontrar un contraejemplo para una operación que no es asociativa."
+    },
+    {
+      "en": "Choose a data type for which partial results combine correctly.",
+      "es": "Elegir un tipo de datos con el que los resultados parciales se combinen bien."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"Three offices send the contributions of the month. The report shows the number of contributions and the average contribution of all offices. The result must not depend on which offices are combined first.\"",
+          "es": "Esta regla de pensiones es ficticia: «Tres oficinas envían las aportaciones del mes. El informe muestra el número de aportaciones y la aportación media de todas las oficinas. El resultado no debe depender de qué oficinas se combinan primero»."
+        },
+        {
+          "en": "The last sentence is a law about an operation. Write `x • y` for \"combine x and y\". The law is `(x • y) • z = x • (y • z)`. It is the associative law.",
+          "es": "La última frase es una ley sobre una operación. Escribe `x • y` para «combina x e y». La ley es `(x • y) • z = x • (y • z)`. Es la ley asociativa."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution sends one average for each office and takes the average of two averages: `(x + y) / 2`. With two offices of the same size it is correct.",
+          "es": "La solución simple envía una media por cada oficina y calcula la media de dos medias: `(x + y) / 2`. Con dos oficinas del mismo tamaño es correcta."
+        },
+        {
+          "en": "Take the averages 10, 20 and 50. Combine the first two first: `(15 + 50) / 2 = 32.5`. Combine the last two first: `(10 + 35) / 2 = 22.5`. The results are different, so the operation is not associative. Neither result is the answer. If each office has one contribution, the average is `80 / 3`.",
+          "es": "Toma las medias 10, 20 y 50. Combina primero las dos primeras: `(15 + 50) / 2 = 32.5`. Combina primero las dos últimas: `(10 + 35) / 2 = 22.5`. Los resultados son distintos, así que la operación no es asociativa. Ninguno de los dos es la respuesta. Si cada oficina tiene una aportación, la media es `80 / 3`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A type that combines",
+        "es": "Un tipo que se combina"
+      },
+      "paragraphs": [
+        {
+          "en": "The average loses information: it does not say how many contributions there are. Keep the two facts that you need: `Subtotal = { count, total }`. Combine two subtotals by adding the counts and adding the totals. Calculate the average once, at the end.",
+          "es": "La media pierde información: no dice cuántas aportaciones hay. Guarda los dos datos que necesitas: `Subtotal = { count, total }`. Combina dos subtotales sumando los recuentos y sumando los totales. Calcula la media una vez, al final."
+        },
+        {
+          "en": "A set with an associative operation is a semigroup. `Subtotal` with `combine` is a semigroup. A pair of averages with `(x + y) / 2` is not. The question \"is it a semigroup?\" is about the type and the operation together.",
+          "es": "Un conjunto con una operación asociativa es un semigrupo. `Subtotal` con `combine` es un semigrupo. Las medias con `(x + y) / 2` no lo son. La pregunta «¿es un semigrupo?» trata del tipo y de la operación juntos."
+        },
+        {
+          "en": "The law gives a freedom. A program can combine the offices from the left, from the right or in two groups on two machines. The grouping can change. The order of the offices stays the same.",
+          "es": "La ley da una libertad. Un programa puede combinar las oficinas desde la izquierda, desde la derecha o en dos grupos en dos máquinas. Puede cambiar la agrupación. El orden de las oficinas no cambia."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that `combine` takes two subtotals and gives a subtotal. `averageOfTwo` also has a correct type, `(number, number) => number`. No type in this code says that an operation is associative.",
+          "es": "El compilador comprueba que `combine` reciba dos subtotales y dé un subtotal. `averageOfTwo` también tiene un tipo correcto, `(number, number) => number`. Ningún tipo de este código dice que una operación sea asociativa."
+        },
+        {
+          "en": "One counterexample is enough to reject a law: 10, 20 and 50 reject `averageOfTwo`. The test of `combine` tries 64 groups of three subtotals. It finds no counterexample. That is evidence, not a proof.",
+          "es": "Un contraejemplo basta para rechazar una ley: 10, 20 y 50 rechazan `averageOfTwo`. La prueba de `combine` prueba 64 grupos de tres subtotales. No encuentra ningún contraejemplo. Eso es evidencia, no una demostración."
+        },
+        {
+          "en": "The proof uses the addition of integers. The count of `(x • y) • z` is `(a + b) + c`, the count of `x • (y • z)` is `a + (b + c)`, and these are equal. The totals are the same case. The proof needs whole cents and safe integers. With decimal numbers, `(0.1 + 0.2) + 0.3` and `0.1 + (0.2 + 0.3)` are different in JavaScript.",
+          "es": "La demostración usa la suma de enteros. El recuento de `(x • y) • z` es `(a + b) + c`, el recuento de `x • (y • z)` es `a + (b + c)`, y son iguales. Los totales son el mismo caso. La demostración necesita céntimos enteros y enteros seguros. Con números decimales, `(0.1 + 0.2) + 0.3` y `0.1 + (0.2 + 0.3)` son distintos en JavaScript."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. All amounts are whole cents.",
+      "es": "Continúa en pension-lab. Todos los importes son céntimos enteros."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/average-simple.ts\nexport function averageOfTwo(x: number, y: number): number {\n  return (x + y) / 2;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/average-simple.ts. It combines two averages.",
+          "es": "Guarda esto como src/average-simple.ts. Combina dos medias."
+        }
+      },
+      {
+        "text": "// src/subtotal.ts\nexport interface Subtotal {\n  readonly count: number;\n  readonly total: number;\n}\n\nexport function subtotalOf(amounts: readonly number[]): Subtotal {\n  let total = 0;\n  for (const amount of amounts) total += amount;\n  return { count: amounts.length, total };\n}\n\nexport function combine(x: Subtotal, y: Subtotal): Subtotal {\n  return { count: x.count + y.count, total: x.total + y.total };\n}\n\nexport function average(subtotal: Subtotal): number | 'no-average' {\n  return subtotal.count > 0 ? subtotal.total / subtotal.count : 'no-average';\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/subtotal.ts. average is total for the subtotals of this rule. An empty office gives a text.",
+          "es": "Guarda esto como src/subtotal.ts. average es total para los subtotales de esta regla. Una oficina vacía da un texto."
+        }
+      },
+      {
+        "text": "// test/subtotal.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { averageOfTwo } from '../dist/average-simple.js';\nimport { average, combine, subtotalOf } from '../dist/subtotal.js';\n\ntest('the average of averages depends on the grouping', () => {\n  assert.equal(averageOfTwo(averageOfTwo(10, 20), 50), 32.5);\n  assert.equal(averageOfTwo(10, averageOfTwo(20, 50)), 22.5);\n});\n\ntest('subtotals give the average of all contributions', () => {\n  const north = subtotalOf([10, 20, 30]);\n  const south = subtotalOf([40]);\n  assert.deepEqual(combine(north, south), { count: 4, total: 100 });\n  assert.equal(average(combine(north, south)), 25);\n  assert.equal(averageOfTwo(average(north), average(south)), 30);\n});\n\ntest('the grouping does not change the result for 64 samples', () => {\n  const samples = [[], [10], [20, 5], [1, 2, 3]].map(subtotalOf);\n  for (const x of samples) {\n    for (const y of samples) {\n      for (const z of samples) {\n        assert.deepEqual(combine(combine(x, y), z), combine(x, combine(y, z)));\n      }\n    }\n  }\n});\n\ntest('decimal amounts break the law', () => {\n  assert.notEqual(0.1 + 0.2 + 0.3, 0.1 + (0.2 + 0.3));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/subtotal.test.js. The second test also shows the wrong answer 30 of the simple solution.",
+          "es": "Guarda esto como test/subtotal.test.js. La segunda prueba también muestra la respuesta equivocada 30 de la solución simple."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/subtotal.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M22.L1.P1",
+      "question": {
+        "en": "Combine `{ count: 2, total: 300 }` and `{ count: 1, total: 600 }`. Give the average. Then give the average of the two averages.",
+        "es": "Combina `{ count: 2, total: 300 }` y `{ count: 1, total: 600 }`. Da la media. Después da la media de las dos medias."
+      },
+      "answer": {
+        "en": "The combined subtotal is `{ count: 3, total: 900 }`, and the average is 300. The two averages are 150 and 600, and their average is 375.",
+        "es": "El subtotal combinado es `{ count: 3, total: 900 }`, y la media es 300. Las dos medias son 150 y 600, y su media es 375."
+      }
+    },
+    {
+      "id": "M22.L1.P2",
+      "question": {
+        "en": "Is subtraction of integers associative? Is `Math.max` of two integers associative? Give a counterexample or a reason.",
+        "es": "¿Es asociativa la resta de enteros? ¿Es asociativo `Math.max` de dos enteros? Da un contraejemplo o una razón."
+      },
+      "answer": {
+        "en": "Subtraction is not: `(5 - 3) - 1 = 1` and `5 - (3 - 1) = 3`. `Math.max` is: both groupings give the greatest of the three numbers.",
+        "es": "La resta no lo es: `(5 - 3) - 1 = 1` y `5 - (3 - 1) = 3`. `Math.max` sí lo es: las dos agrupaciones dan el mayor de los tres números."
+      }
+    },
+    {
+      "id": "M22.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"The report also shows the highest contribution of all offices.\" Change the type and `combine`. Say why the new operation is associative.",
+        "es": "Regla ficticia nueva: «El informe también muestra la aportación más alta de todas las oficinas». Cambia el tipo y `combine`. Di por qué la operación nueva es asociativa."
+      },
+      "answer": {
+        "en": "Add `highest` to the type and `highest: Math.max(x.highest, y.highest)` to `combine`. Each field combines alone. Addition of integers and `Math.max` are associative, so the operation on the record is associative. An empty office needs a value for `highest`. Lesson 22.2 treats that question.",
+        "es": "Añade `highest` al tipo y `highest: Math.max(x.highest, y.highest)` a `combine`. Cada campo se combina solo. La suma de enteros y `Math.max` son asociativas, así que la operación sobre el registro es asociativa. Una oficina vacía necesita un valor para `highest`. La lección 22.2 trata esa pregunta."
+      }
+    }
+  ]
+}

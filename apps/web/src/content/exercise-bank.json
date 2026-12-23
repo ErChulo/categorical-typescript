@@ -3444,6 +3444,229 @@
           "es": "¿Qué usa TypeScript cuando no se escribe ningún argumento de tipo?"
         }
       ]
+    },
+    {
+      "id": "B-MA04-0006",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-MONOID",
+          "SRC-FUNCTION-COMPOSITION"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M22.L1",
+      "conceptIds": [
+        "C-SEMIGROUPS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Fictional rule: \"The office joins the notes of three days into one text with a dash between them.\" The operation is `join(x, y) = x + '-' + y`. A second rule keeps the difference of two amounts: `diff(x, y) = x - y`. For each operation, calculate both groupings of three values. Say which one is associative and why.",
+        "es": "Regla ficticia: «La oficina une las notas de tres días en un solo texto con un guion entre ellas». La operación es `join(x, y) = x + '-' + y`. Una segunda regla guarda la diferencia de dos importes: `diff(x, y) = x - y`. Para cada operación, calcula las dos agrupaciones de tres valores. Di cuál es asociativa y por qué."
+      },
+      "solution": {
+        "en": "Both groupings of `join` for a, b, c give `a-b-c`. In general both sides are the three texts with a dash between them, so `join` is associative. For `diff`, `(9 - 4) - 2 = 3` and `9 - (4 - 2) = 7`. This counterexample is enough to reject the law.",
+        "es": "Las dos agrupaciones de `join` para a, b, c dan `a-b-c`. En general los dos lados son los tres textos con un guion entre ellos, así que `join` es asociativa. Para `diff`, `(9 - 4) - 2 = 3` y `9 - (4 - 2) = 7`. Este contraejemplo basta para rechazar la ley."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates both groupings of join. Gives a reason for all texts. Calculates both groupings of diff. Says that one counterexample is enough.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula las dos agrupaciones de join. Da una razón para todos los textos. Calcula las dos agrupaciones de diff. Dice que basta un contraejemplo."
+      },
+      "fixtures": [
+        "M22-DIFF-RIGHT-GROUPING",
+        "M22-JOIN-THREE-NOTES"
+      ],
+      "hints": [
+        {
+          "en": "Write the brackets on the left and then on the right.",
+          "es": "Escribe los paréntesis a la izquierda y después a la derecha."
+        }
+      ]
+    },
+    {
+      "id": "B-MA03-0005",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-MONOID"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M22.L1",
+      "conceptIds": [
+        "C-SEMIGROUPS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional data: office A has 4 claims with an average of 100 cents. Office B has 1 claim with an average of 600 cents. Explain why the average of the two averages is wrong. Give a type that combines correctly, its operation and the correct average.",
+        "es": "Datos ficticios: la oficina A tiene 4 reclamaciones con una media de 100 céntimos. La oficina B tiene 1 reclamación con una media de 600 céntimos. Explica por qué la media de las dos medias es incorrecta. Da un tipo que se combine bien, su operación y la media correcta."
+      },
+      "solution": {
+        "en": "The average of averages gives each office the same weight, but office A has four claims. Use `{ count, total }` and add the two fields. The subtotals are `{ 4, 400 }` and `{ 1, 600 }`, and the combined subtotal is `{ 5, 1000 }`. Divide once, at the end.",
+        "es": "La media de las medias da a cada oficina el mismo peso, pero la oficina A tiene cuatro reclamaciones. Usa `{ count, total }` y suma los dos campos. Los subtotales son `{ 4, 400 }` y `{ 1, 600 }`, y el subtotal combinado es `{ 5, 1000 }`. Divide una vez, al final."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Explains the wrong weight. Gives a type with count and total. Adds the two fields. Divides at the end.",
+        "es": "Una respuesta completa cumple cuatro criterios. Explica el peso equivocado. Da un tipo con recuento y total. Suma los dos campos. Divide al final."
+      },
+      "fixtures": [
+        "M22-COMBINED-AVERAGE-OFFICES",
+        "M22-AVERAGE-OF-AVERAGES-OFFICES"
+      ],
+      "hints": [
+        {
+          "en": "Recover the total of each office first.",
+          "es": "Recupera primero el total de cada oficina."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0007",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-MONOID"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M22.L2",
+      "conceptIds": [
+        "C-MONOIDS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "The operation `later(x, y)` gives the greater of two whole numbers of years from 0. State the two identity laws. Find the identity element and check both laws. Say why the number 1 is not an identity.",
+        "es": "La operación `later(x, y)` da el mayor de dos números enteros de años desde 0. Enuncia las dos leyes de identidad. Encuentra el elemento identidad y comprueba las dos leyes. Di por qué el número 1 no es una identidad."
+      },
+      "solution": {
+        "en": "The laws are `later(e, x) = x` and `later(x, e) = x` for each `x`. The identity is 0, because no value in the set is smaller, so the greater of 0 and `x` is `x`. The number 1 fails for `x = 0`: `later(1, 0)` is 1 and not 0.",
+        "es": "Las leyes son `later(e, x) = x` y `later(x, e) = x` para cada `x`. La identidad es 0, porque ningún valor del conjunto es menor, así que el mayor de 0 y `x` es `x`. El número 1 falla con `x = 0`: `later(1, 0)` es 1 y no 0."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. States both laws. Gives the identity. Checks the laws. Gives a counterexample for 1.",
+        "es": "Una respuesta completa cumple cuatro criterios. Enuncia las dos leyes. Da la identidad. Comprueba las leyes. Da un contraejemplo para 1."
+      },
+      "fixtures": [
+        "M22-IDENTITY-OF-LATER",
+        "M22-ONE-AS-IDENTITY"
+      ],
+      "hints": [
+        {
+          "en": "Which value never wins against another one?",
+          "es": "¿Qué valor nunca gana a otro?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA03-0006",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-MDN-EVERY",
+          "SRC-CTFP-MONOID"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M22.L2",
+      "conceptIds": [
+        "C-MONOIDS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"A plan year is closed when each month is approved. A year without months is not closed.\" The code is `months.every((month) => month.approved)`. Say what it gives for an empty list and why mathematics gives this answer. Write a correct predicate, and give a list for each branch.",
+        "es": "Regla ficticia: «Un año del plan está cerrado cuando cada mes está aprobado. Un año sin meses no está cerrado». El código es `months.every((month) => month.approved)`. Di qué da con una lista vacía y por qué las matemáticas dan esa respuesta. Escribe un predicado correcto y da una lista para cada rama."
+      },
+      "solution": {
+        "en": "For an empty list `every` gives `true`. No month breaks the condition, and `true` is the identity of \"and\". The rule asks for `false`, so write `months.length > 0 && months.every((month) => month.approved)`. Test an empty list, a list with all months approved and a list with one month not approved.",
+        "es": "Con una lista vacía `every` da `true`. Ningún mes incumple la condición, y `true` es la identidad de «y». La regla pide `false`, así que escribe `months.length > 0 && months.every((month) => month.approved)`. Prueba una lista vacía, una lista con todos los meses aprobados y una lista con un mes no aprobado."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives the result for an empty list. Connects it to the identity of and. Writes the additional condition. Gives a list for each branch.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da el resultado con una lista vacía. Lo relaciona con la identidad de «y». Escribe la condición adicional. Da una lista para cada rama."
+      },
+      "fixtures": [
+        "M22-EVERY-EMPTY-RESULT",
+        "M22-CLOSED-EMPTY-RESULT"
+      ],
+      "hints": [
+        {
+          "en": "Compare the identity with the second sentence of the rule.",
+          "es": "Compara la identidad con la segunda frase de la regla."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0019",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-MONOID",
+          "SRC-MDN-REDUCE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M22.L2",
+      "conceptIds": [
+        "C-MONOIDS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Use the monoid `{ empty: 0, combine: (x, y) => x + y }` and the list `[40, 15, 25, 60]`. Fold the first two amounts, fold the last two and combine the results. Explain which laws make this equal to one fold of the list. Then say what each partial fold gives with the wrong `empty: 1`.",
+        "es": "Usa el monoide `{ empty: 0, combine: (x, y) => x + y }` y la lista `[40, 15, 25, 60]`. Pliega los dos primeros importes, pliega los dos últimos y combina los resultados. Explica qué leyes hacen que esto sea igual a un solo plegado de la lista. Después di qué da cada plegado parcial con el valor equivocado `empty: 1`."
+      },
+      "solution": {
+        "en": "The parts give 55 and 85, and together they give the fold of the complete list. Associativity permits the new grouping, and the identity law permits the start value in each part. With `empty: 1` each partial fold is 1 too high. Two parts add 2 to the result, and one fold adds 1, so the number of parts changes the answer.",
+        "es": "Las partes dan 55 y 85, y juntas dan el plegado de la lista completa. La asociatividad permite la agrupación nueva, y la ley de identidad permite el valor inicial en cada parte. Con `empty: 1` cada plegado parcial da 1 de más. Dos partes suman 2 al resultado, y un solo plegado suma 1, así que el número de partes cambia la respuesta."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives both partial results. Names associativity. Names the identity law. Explains the effect of the wrong start.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da los dos resultados parciales. Nombra la asociatividad. Nombra la ley de identidad. Explica el efecto del valor inicial equivocado."
+      },
+      "fixtures": [
+        "M22-FOLD-TOTAL-PARTS",
+        "M22-WRONG-EMPTY-TWO-PARTS"
+      ],
+      "hints": [
+        {
+          "en": "Count how many times the start value enters the sum.",
+          "es": "Cuenta cuántas veces entra el valor inicial en la suma."
+        }
+      ]
     }
   ]
 }

@@ -528,6 +528,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'One law at a time. Associativity, identity, and folding a list into one value.',
       es: 'Una ley a la vez. Asociatividad, identidad y plegar una lista en un valor.',
     },
+    lessons: [
+      {
+        id: 'M22.L1',
+        authored: true,
+        title: { en: 'Combine partial results: associativity', es: 'Combinar resultados parciales: asociatividad' },
+      },
+      {
+        id: 'M22.L2',
+        authored: true,
+        title: { en: 'Monoids: an identity for the empty case', es: 'Monoides: una identidad para el caso vacío' },
+      },
+    ],
   },
   {
     id: 'M23',

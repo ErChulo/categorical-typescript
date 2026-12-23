@@ -33,7 +33,7 @@ Two lessons and one assessment for each module.
 - [x] B06 M06 Values, types, sets.
 - [x] B07 M07 Morphisms.
 - [x] B17 M17 Generics.
-- [ ] B22 M22 Semigroups and monoids.
+- [x] B22 M22 Semigroups and monoids.
 - [ ] B23 M23 Functors.
 - [ ] B24 M24 Natural transformations.
 - [ ] B26 M26 Monads and Kleisli.
