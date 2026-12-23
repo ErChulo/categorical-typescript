@@ -124,8 +124,8 @@ current counts.
 4. The product works offline, keeps data local, and never hides a failure behind a blank screen.
 5. Bilingual parity is a requirement of the content model, not a translation pass at the end.
 6. Progress is earned. Reviewed assessment evidence, complete authored lessons and passed
-   prerequisites gate a module pass. Reference answers and previews stay locked until their
-   conditions hold. Local checks reject forged or inconsistent records, and the product states
+   prerequisites gate a module pass. Reference answers stay locked until a pass or
+   three attempts. Lessons and previews are open. Local checks reject forged or inconsistent records, and the product states
    their client-side limits plainly.
 
 ## Accessibility & Inclusion

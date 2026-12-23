@@ -140,8 +140,10 @@ export const en = {
   'capstone.assessmentTitle': 'Capstone assessment',
   'capstone.assessmentLead':
     'Five parts with two questions each. To pass, give 10 of 10 exact answers. The rubric is a self-check guide and adds no points.',
+  'capstone.noAttempts':
+    'No attempts left. The limit is {max}. For three new attempts, reset chapter M13 or M14, or restart the course in Settings. Each of these actions also clears the module and the other capstone results that depend on it. The archive keeps them.',
   'capstone.assessmentRule':
-    'To pass, give 10 of 10 exact answers. One blank or wrong answer fails the attempt. Each part also needs written evidence that is not blank. The engine does not grade the evidence text.',
+    'To pass, give 10 of 10 exact answers. One blank or wrong answer fails the attempt. Each part also needs written evidence that is not blank. Write a number with digits only, such as 12000, and an error code with its letters, such as TS1234. The engine does not grade the evidence text.',
   'capstone.passEvidenceRule':
     'A pass needs a non-blank evidence answer in all five parts and non-blank evidence notes here. If the notes are blank, the passing attempt is not recorded.',
   'capstone.submitAttempt': 'Submit capstone attempt',
@@ -338,7 +340,7 @@ export const en = {
     'An agent wrote and reviewed this assessment ({module}). No human expert reviewed it. The engine compares your exact answers. It does not grade your text. The reference answers appear after a pass or three attempts.',
   'assessment.factCheckLegend': 'Exact answers',
   'assessment.factCheckRule':
-    'To pass, give 10 of 10 exact answers. One blank or wrong answer fails the attempt. Each part also needs written evidence that is not blank. The engine does not grade the evidence text.',
+    'To pass, give 10 of 10 exact answers. One blank or wrong answer fails the attempt. Each part also needs written evidence that is not blank. Write a number with digits only, such as 12000, and an error code with its letters, such as TS1234. The engine does not grade the evidence text.',
   'assessment.rubricCheck': 'Self-check (not scored)',
   'assessment.referenceTitle': 'Reference answers',
   'assessment.referenceLead':

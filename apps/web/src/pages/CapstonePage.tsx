@@ -312,7 +312,7 @@ function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
 
           {variant === null ? (
             <p className="banner banner-warn" role="status">
-              {t('assessment.noAttempts', { max: MAX_ATTEMPTS })}
+              {t('capstone.noAttempts', { max: MAX_ATTEMPTS })}
             </p>
           ) : (
             <ReviewedAttemptForm

@@ -341,8 +341,12 @@ export function migrateCourseRevision(record: ProgressRecord): ProgressRecord {
   if (from === -1) return record;
 
   const waived = new Set(record.waivedPrerequisites);
+  // Work that a chapter reset or a restart moved to the archive also started under the old rule.
+  const worked = (id: string): boolean =>
+    record.modules[id] !== undefined ||
+    record.archived.some((entry) => entry.modules[id] !== undefined);
   for (const { gated } of EARLIER_REVISIONS.slice(from)) {
-    for (const id of gated) if (record.modules[id] !== undefined) waived.add(id);
+    for (const id of gated) if (worked(id)) waived.add(id);
   }
 
   const earlierPractice: Record<string, readonly Attempt[]> = { ...record.earlierPractice };

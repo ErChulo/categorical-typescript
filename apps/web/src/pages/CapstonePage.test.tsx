@@ -704,6 +704,9 @@ describe('capstone attempt screen path', () => {
   it('shows the exhausted state and offers no attempt form after three stored attempts', async () => {
     await renderCapstonePage({ record: exhaustedCapstoneRecord() });
     expect(container.textContent).toContain('No attempts left. The limit is 3.');
+    // A capstone page has no reference answers and no chapter, so the text names the real way out.
+    expect(container.textContent).toContain('reset chapter M13 or M14, or restart the course');
+    expect(container.textContent).not.toContain('Study the reference answers');
     expect(findButton('Submit capstone attempt')).toBeUndefined();
     expect(container.querySelectorAll('.fact-check-input')).toHaveLength(0);
     expect(container.querySelectorAll('.attempt-list li')).toHaveLength(3);

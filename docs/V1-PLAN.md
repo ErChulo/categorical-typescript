@@ -21,7 +21,7 @@ Local browser run: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium npm
 - [x] A07 True pass rule, "Agent-reviewed", capstone pass text, C01 test file.
 - [x] A10 Browser test: every written lesson from fresh progress, then completion.
 - [x] A09b Stale documents.
-- [ ] A11 Review by a fresh subagent; confirmed findings fixed.
+- [x] A11 Review by a fresh subagent; confirmed findings fixed.
 - [ ] A12 All checks exit 0; PR open.
 
 ## Phase B: `release/v1.1`

@@ -143,8 +143,10 @@ export const es: Dictionary = {
   'capstone.assessmentTitle': 'Evaluación del proyecto final',
   'capstone.assessmentLead':
     'Cinco partes con dos preguntas cada una. Para aprobar, da 10 de 10 respuestas exactas. La rúbrica es una guía de autoevaluación y no añade puntos.',
+  'capstone.noAttempts':
+    'No quedan intentos. El límite es {max}. Para tener tres intentos nuevos, reinicia el capítulo M13 o M14, o reinicia el curso en Ajustes. Cada una de estas acciones también borra el módulo y los demás resultados de proyectos que dependen de él. El archivo los conserva.',
   'capstone.assessmentRule':
-    'Para aprobar, da 10 de 10 respuestas exactas. Una respuesta vacía o incorrecta hace fallar el intento. Cada parte también necesita evidencia escrita que no esté vacía. El motor no califica el texto de la evidencia.',
+    'Para aprobar, da 10 de 10 respuestas exactas. Una respuesta vacía o incorrecta hace fallar el intento. Cada parte también necesita evidencia escrita que no esté vacía. Escribe un número solo con dígitos, como 12000, y un código de error con sus letras, como TS1234. El motor no califica el texto de la evidencia.',
   'capstone.passEvidenceRule':
     'Para aprobar se necesita una respuesta de evidencia no vacía en las cinco partes y notas de evidencia no vacías aquí. Si las notas están vacías, no se registra el intento aprobado.',
   'capstone.submitAttempt': 'Enviar intento del proyecto final',
@@ -341,7 +343,7 @@ export const es: Dictionary = {
     'Un agente escribió y revisó esta evaluación ({module}). Ninguna persona experta la revisó. El motor compara tus respuestas exactas. No califica tu texto. Las respuestas de referencia aparecen después de un aprobado o de tres intentos.',
   'assessment.factCheckLegend': 'Respuestas exactas',
   'assessment.factCheckRule':
-    'Para aprobar, da 10 de 10 respuestas exactas. Una respuesta vacía o incorrecta hace fallar el intento. Cada parte también necesita evidencia escrita que no esté vacía. El motor no califica el texto de la evidencia.',
+    'Para aprobar, da 10 de 10 respuestas exactas. Una respuesta vacía o incorrecta hace fallar el intento. Cada parte también necesita evidencia escrita que no esté vacía. Escribe un número solo con dígitos, como 12000, y un código de error con sus letras, como TS1234. El motor no califica el texto de la evidencia.',
   'assessment.rubricCheck': 'Autoevaluación (no puntúa)',
   'assessment.referenceTitle': 'Respuestas de referencia',
   'assessment.referenceLead':

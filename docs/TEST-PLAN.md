@@ -56,9 +56,9 @@ tests.
 2. Mark lessons 1.1 and 1.2 complete, reload, confirm the state is kept.
 3. Switch to `/es/...`, confirm the same progress and Spanish labels, no clipped text.
 4. Export progress, restart the course from Settings after checking Cancel and Escape, import the file, confirm the state returns. Confirm another restart and inspect the archived progress in the dashboard run history. Complete M13.L1, then reset chapter M13 after checking Cancel and Escape: M13 and its dependents clear, unrelated progress stays, the result notice takes focus, and the archived M13 result appears in the dashboard run history.
-4a. Complete both lessons of module 01, open the assessment, submit with one blank answer: status
-   `Missing evidence`. Submit five complete parts at 20 points: a practice pass, no extra attempt,
-   and the history survives a reload.
+4a. Complete both lessons of module 01, open the assessment, submit with one blank answer: the
+   attempt fails. Submit the ten correct answers with evidence in each part: status `Passed`, and
+   the history survives a reload.
 4b. Open the workbench, paste a requirement in both languages, add an annotation, reload: the
    project returns. Remove the term from one text: the annotation is marked stale for it.
 5. Import a text file that is not JSON, confirm a clear error and no data loss.

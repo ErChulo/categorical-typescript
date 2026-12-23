@@ -838,6 +838,27 @@ describe('progress schema', () => {
     expect(deriveModuleStatus(record, m13, modules)).toBe('PASSED');
   });
 
+  it('keeps the old rule for a learner who reset M13 in the old revision', () => {
+    const { modules: earlier } = passModule(empty(), 'M13');
+    const old = {
+      ...fresh(),
+      courseRevision: '2026.1',
+      archived: [
+        {
+          kind: 'chapter-reset',
+          at: NOW,
+          runId: null,
+          chapterId: 'M13',
+          modules: earlier,
+          capstones: {},
+        },
+      ],
+    };
+    const parsed = parseProgressText(JSON.stringify(old));
+    if (!parsed.ok) throw new Error(parsed.error);
+    expect(parsed.record.waivedPrerequisites).toEqual(['M13']);
+  });
+
   it('gives no waiver to a learner with no work in M13 and leaves an unknown revision alone', () => {
     const old = { ...fresh(), courseRevision: '2026.1' };
     const parsed = parseProgressText(JSON.stringify(old));

@@ -3,7 +3,7 @@
 // How to use it:
 //   1. Put your code in src/index.ts. Export the names that the brief gives.
 //   2. In package.json, set "type": "module".
-//   3. Compile: npx tsc src/index.ts --strict --target es2022 --module nodenext --outDir dist
+//   3. Compile: npx tsc --ignoreConfig src/index.ts --strict --target es2022 --module nodenext --outDir dist
 //   4. Save this file next to package.json as c01.test.mjs.
 //   5. Run: node --test c01.test.mjs
 //
@@ -16,7 +16,7 @@
 // Cómo usarlo:
 //   1. Pon tu código en src/index.ts. Exporta los nombres que da la guía.
 //   2. En package.json, pon "type": "module".
-//   3. Compila: npx tsc src/index.ts --strict --target es2022 --module nodenext --outDir dist
+//   3. Compila: npx tsc --ignoreConfig src/index.ts --strict --target es2022 --module nodenext --outDir dist
 //   4. Guarda este archivo junto a package.json como c01.test.mjs.
 //   5. Ejecuta: node --test c01.test.mjs
 //

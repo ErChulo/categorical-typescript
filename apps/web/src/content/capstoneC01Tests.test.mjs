@@ -17,12 +17,13 @@ const reference = readFileSync(
   .replace(/^const validFacts[\s\S]*$/m, '')
   .replace(/^(type|const|function) /gm, 'export $1 ');
 
-/** Follow the steps of the file header in an empty project. */
+/** Follow the steps of the file header in a project that has a tsconfig.json, as the brief asks. */
 function run(source) {
   const folder = mkdtempSync(join(tmpdir(), 'c01-'));
   folders.push(folder);
   mkdirSync(join(folder, 'src'));
   writeFileSync(join(folder, 'package.json'), '{ "type": "module" }');
+  writeFileSync(join(folder, 'tsconfig.json'), '{ "compilerOptions": { "strict": true } }');
   writeFileSync(join(folder, 'src/index.ts'), source);
   copyFileSync(testFile, join(folder, 'c01.test.mjs'));
   const [, args] = /npx tsc (.*)/.exec(readFileSync(testFile, 'utf8'));
