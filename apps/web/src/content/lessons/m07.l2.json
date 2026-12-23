@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 5,
+  "id": "M07.L2",
+  "moduleId": "M07",
+  "title": {
+    "en": "Function types and total functions",
+    "es": "Tipos de función y funciones totales"
+  },
+  "concepts": [
+    "C-FUNCTION-TYPES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M06"
+    ],
+    "lessons": [
+      "M07.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "literal-types",
+      "union-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-SETS",
+        "locator": "2.3 What Are Types?",
+        "supportedClaim": "A total function returns a valid result for every possible argument, and a partial function does not."
+      },
+      {
+        "sourceId": "SRC-TS-FUNCTION-TYPES",
+        "locator": "Function Type Expressions",
+        "supportedClaim": "A function type expression describes the parameters and the return type of a function."
+      }
+    ],
+    "adaptationDescription": "The terms total and partial come from chapter 2 of Category Theory for Programmers, and the syntax of function types from the TypeScript handbook. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Read and write a function type.",
+      "es": "Leer y escribir un tipo de función."
+    },
+    {
+      "en": "Find the inputs for which a function has no valid answer.",
+      "es": "Encontrar las entradas para las que una función no tiene respuesta válida."
+    },
+    {
+      "en": "Make a partial rule total with one more value in the codomain.",
+      "es": "Hacer total una regla parcial con un valor más en el codominio."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"The contribution rate of a member is the contribution divided by the salary, in percent. A member without salary has no rate. The report shows a rate or the text 'no rate' for each member.\"",
+          "es": "Esta regla de pensiones es ficticia: «La tasa de aportación de un miembro es la aportación dividida entre el salario, en porcentaje. Un miembro sin salario no tiene tasa. El informe muestra una tasa o el texto 'no rate' para cada miembro»."
+        },
+        {
+          "en": "A contribution of 5 000 cents and a salary of 100 000 cents give 5 percent. A salary of 0 has no rate.",
+          "es": "Una aportación de 5 000 céntimos y un salario de 100 000 céntimos dan 5 por ciento. Un salario de 0 no tiene tasa."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution divides: `(contribution * 100) / salary`. Its type is `(contribution: number, salary: number) => number`. It is correct for each member with a salary.",
+          "es": "La solución simple divide: `(contribution * 100) / salary`. Su tipo es `(contribution: number, salary: number) => number`. Es correcta para cada miembro con salario."
+        },
+        {
+          "en": "For a salary of 0, JavaScript gives `Infinity`, and `0 / 0` gives `NaN`. Both have the type `number`. One `NaN` in the report makes the average of all rates `NaN`. The type promises a rate, and for some inputs there is no rate.",
+          "es": "Con un salario de 0, JavaScript da `Infinity`, y `0 / 0` da `NaN`. Los dos tienen el tipo `number`. Un solo `NaN` en el informe convierte en `NaN` la media de todas las tasas. El tipo promete una tasa, y para algunas entradas no hay tasa."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Total and partial functions",
+        "es": "Funciones totales y parciales"
+      },
+      "paragraphs": [
+        {
+          "en": "A total function has a valid result for each value of its domain. A partial function has no valid result for some values. As a rule about rates, the division is partial: a salary of 0 has no answer.",
+          "es": "Una función total tiene un resultado válido para cada valor de su dominio. Una función parcial no tiene resultado válido para algunos valores. Como regla sobre tasas, la división es parcial: un salario de 0 no tiene respuesta."
+        },
+        {
+          "en": "There are two ways to make it total. Make the domain smaller, so that a salary of 0 cannot enter. Or make the codomain larger, so that \"no rate\" is an answer. The rule asks for a text in the report, so use the second way: `Rate = number | 'no-rate'`.",
+          "es": "Hay dos formas de hacerla total. Reduce el dominio, para que un salario de 0 no pueda entrar. O amplía el codominio, para que «sin tasa» sea una respuesta. La regla pide un texto en el informe, así que usa la segunda forma: `Rate = number | 'no-rate'`."
+        },
+        {
+          "en": "A function type is also a type for values. `RateRule = (contribution: number, salary: number) => Rate` names a set of functions. The report can receive any rule of that type. A plan with a different rule gives a different function, and the report stays the same.",
+          "es": "Un tipo de función es también un tipo para valores. `RateRule = (contribution: number, salary: number) => Rate` nombra un conjunto de funciones. El informe puede recibir cualquier regla de ese tipo. Un plan con otra regla da otra función, y el informe queda igual."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that each user of `Rate` treats the text before it calculates. `standardRate(1, 2) + 1` gives TS2365, and `standardRate(1, 2) * 2` gives TS2362. The compiler does not check that you wrote the test for a salary of 0.",
+          "es": "El compilador comprueba que cada usuario de `Rate` trate el texto antes de calcular. `standardRate(1, 2) + 1` da TS2365, y `standardRate(1, 2) * 2` da TS2362. El compilador no comprueba que hayas escrito la comprobación del salario 0."
+        },
+        {
+          "en": "The tests sample a normal salary, a salary of 0 and a negative salary.",
+          "es": "Las pruebas muestrean un salario normal, un salario de 0 y un salario negativo."
+        },
+        {
+          "en": "The function has two branches. For a salary that is not greater than 0, or that is `NaN`, it gives the text. The rule assumes that the two amounts pass `isCents` of lesson 5.1. Then each other salary is 1 or more, so the quotient is a finite number and is not more than `contribution * 100`.",
+          "es": "La función tiene dos ramas. Con un salario que no es mayor que 0, o que es `NaN`, da el texto. La regla supone que los dos importes cumplen `isCents` de la lección 5.1. Entonces cualquier otro salario es 1 o más, así que el cociente es un número finito y no es mayor que `contribution * 100`."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. The report receives the rule as a function.",
+      "es": "Continúa en pension-lab. El informe recibe la regla como una función."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/rate-simple.ts\nexport function rate(contribution: number, salary: number): number {\n  return (contribution * 100) / salary;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/rate-simple.ts. It has no valid answer for a salary of 0.",
+          "es": "Guarda esto como src/rate-simple.ts. No tiene respuesta válida para un salario de 0."
+        }
+      },
+      {
+        "text": "// src/contribution-rate.ts\nexport type Rate = number | 'no-rate';\nexport type RateRule = (contribution: number, salary: number) => Rate;\n\nexport const standardRate: RateRule = (contribution, salary) =>\n  salary > 0 ? (contribution * 100) / salary : 'no-rate';\n\nexport function reportLine(rule: RateRule, contribution: number, salary: number): string {\n  const rate = rule(contribution, salary);\n  return rate === 'no-rate' ? 'no rate' : `${rate} percent`;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/contribution-rate.ts. RateRule is the type of the rule. reportLine takes the rule as its first input.",
+          "es": "Guarda esto como src/contribution-rate.ts. RateRule es el tipo de la regla. reportLine recibe la regla como primera entrada."
+        }
+      },
+      {
+        "text": "// src/rate-checks.ts\nimport { standardRate, type RateRule } from './contribution-rate.js';\n\n// @ts-expect-error the text 'no-rate' cannot be multiplied.\nexport const doubled = standardRate(5000, 100000) * 2;\n\n// @ts-expect-error a rule must return a Rate.\nexport const wrongRule: RateRule = () => 'none';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/rate-checks.ts. The two marked lines are expected errors.",
+          "es": "Guarda esto como src/rate-checks.ts. Las dos líneas marcadas son errores esperados."
+        }
+      },
+      {
+        "text": "// test/contribution-rate.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { rate } from '../dist/rate-simple.js';\nimport { reportLine, standardRate } from '../dist/contribution-rate.js';\n\ntest('the simple solution has no valid answer for a salary of zero', () => {\n  assert.equal(rate(5000, 0), Infinity);\n  assert.equal(Number.isNaN(rate(0, 0)), true);\n});\n\ntest('the rule gives a rate for a positive salary', () => {\n  assert.equal(standardRate(5000, 100000), 5);\n});\n\ntest('the rule gives no rate in the other cases', () => {\n  assert.equal(standardRate(5000, 0), 'no-rate');\n  assert.equal(standardRate(0, 0), 'no-rate');\n  assert.equal(standardRate(5000, -1), 'no-rate');\n});\n\ntest('the report takes the rule as a value', () => {\n  const flatRate = () => 3;\n  assert.equal(reportLine(standardRate, 5000, 100000), '5 percent');\n  assert.equal(reportLine(standardRate, 5000, 0), 'no rate');\n  assert.equal(reportLine(flatRate, 5000, 0), '3 percent');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/contribution-rate.test.js. The last test gives two different rules to the same report.",
+          "es": "Guarda esto como test/contribution-rate.test.js. La última prueba da dos reglas distintas al mismo informe."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/contribution-rate.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M07.L2.P1",
+      "question": {
+        "en": "Write the type of a function that takes a salary and gives `true` or `false`. Give one function of that type.",
+        "es": "Escribe el tipo de una función que recibe un salario y da `true` o `false`. Da una función de ese tipo."
+      },
+      "answer": {
+        "en": "`(salary: number) => boolean`. For example, `(salary) => salary > 0`. The name of the parameter in the type is only a label.",
+        "es": "`(salary: number) => boolean`. Por ejemplo, `(salary) => salary > 0`. El nombre del parámetro en el tipo es solo una etiqueta."
+      }
+    },
+    {
+      "id": "M07.L2.P2",
+      "question": {
+        "en": "A rule calculates the average salary of a member as total salary divided by years. For which input is it partial? Give two ways to make it total.",
+        "es": "Una regla calcula el salario medio de un miembro como salario total dividido entre años. ¿Para qué entrada es parcial? Da dos formas de hacerla total."
+      },
+      "answer": {
+        "en": "It is partial for 0 years. Way 1: accept only a checked number of years that is greater than 0. Way 2: return `number | 'no-average'`. Way 1 moves the check to the caller. Way 2 moves the decision to the user of the result.",
+        "es": "Es parcial con 0 años. Forma 1: acepta solo un número de años comprobado y mayor que 0. Forma 2: devuelve `number | 'no-average'`. La forma 1 lleva la comprobación a quien llama. La forma 2 lleva la decisión a quien usa el resultado."
+      }
+    },
+    {
+      "id": "M07.L2.P3",
+      "question": {
+        "en": "New fictional rule: \"A rate above 100 percent is an error of the record. The report shows 'check record'.\" Change the codomain and say which function the compiler does not force you to change.",
+        "es": "Regla ficticia nueva: «Una tasa superior al 100 por ciento es un error del registro. El informe muestra 'check record'». Cambia el codominio y di qué función no te obliga a cambiar el compilador."
+      },
+      "answer": {
+        "en": "`Rate = number | 'no-rate' | 'check-record'`, and `standardRate` returns the new text for a rate above 100. `reportLine` still compiles, because a template text accepts every value, and it would show `check-record percent`. Use a `switch` with `assertNever` from lesson 6.2, or test the new line. The compiler finds the gap only when the types make it visible.",
+        "es": "`Rate = number | 'no-rate' | 'check-record'`, y `standardRate` devuelve el texto nuevo con una tasa superior a 100. `reportLine` todavía compila, porque una plantilla de texto acepta cualquier valor, y mostraría `check-record percent`. Usa un `switch` con `assertNever` de la lección 6.2, o prueba la línea nueva. El compilador encuentra el hueco solo cuando los tipos lo hacen visible."
+      }
+    }
+  ]
+}

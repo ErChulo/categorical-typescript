@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 5,
+  "id": "M05.L2",
+  "moduleId": "M05",
+  "title": {
+    "en": "Closures and lazy sequences",
+    "es": "Clausuras y secuencias perezosas"
+  },
+  "concepts": [
+    "C-CLOSURES-ITERATORS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M04"
+    ],
+    "lessons": [
+      "M05.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-MDN-CLOSURES",
+        "locator": "Closures",
+        "supportedClaim": "A closure gives a function access to its outer scope."
+      },
+      {
+        "sourceId": "SRC-MDN-GENERATORS",
+        "locator": "Advanced generators",
+        "supportedClaim": "A generator computes its values on demand, so it can represent an infinite sequence."
+      }
+    ],
+    "adaptationDescription": "The definition of a closure and the on-demand behaviour of a generator come from two MDN guides. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Use a closure to give each plan its own state.",
+      "es": "Usar una clausura para dar a cada plan su propio estado."
+    },
+    {
+      "en": "Use a generator to describe a sequence without a fixed end.",
+      "es": "Usar un generador para describir una secuencia sin final fijo."
+    },
+    {
+      "en": "State a fact about each step of a loop and prove it by induction.",
+      "es": "Enunciar un hecho sobre cada paso de un bucle y demostrarlo por inducción."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"A plan fixes its monthly accrual once, in cents. Each month of service adds that accrual to the balance. The statement shows the balance after each month.\"",
+          "es": "Esta regla de pensiones es ficticia: «Un plan fija su acumulación mensual una vez, en céntimos. Cada mes de servicio añade esa acumulación al saldo. El extracto muestra el saldo después de cada mes»."
+        },
+        {
+          "en": "For an accrual of 2500 cents, the statement for three months is 2500, 5000, 7500. An office has many plans, and each plan has its own accrual and its own balance.",
+          "es": "Con una acumulación de 2500 céntimos, el extracto de tres meses es 2500, 5000, 7500. Una oficina tiene muchos planes, y cada plan tiene su acumulación y su saldo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution keeps one variable `balance` outside the function. Each call adds the accrual and returns the new balance. For one plan it gives 2500, 5000, 7500.",
+          "es": "La solución simple guarda una variable `balance` fuera de la función. Cada llamada suma la acumulación y devuelve el saldo nuevo. Con un plan da 2500, 5000, 7500."
+        },
+        {
+          "en": "With two plans it fails. Both plans use the same variable. A call for a plan of 2500 and then a call for a plan of 1000 gives 3500 for the second plan. The type is correct and each addition is correct. The state is in the wrong place.",
+          "es": "Con dos planes falla. Los dos planes usan la misma variable. Una llamada para un plan de 2500 y después una llamada para un plan de 1000 da 3500 en el segundo plan. El tipo es correcto y cada suma es correcta. El estado está en el lugar equivocado."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Closures and generators",
+        "es": "Clausuras y generadores"
+      },
+      "paragraphs": [
+        {
+          "en": "A closure is a function together with the variables around it. `makeAccount(2500)` makes a new `balance` and returns a function that uses it. A second call of `makeAccount` makes a second `balance`. The rule says \"a plan fixes its accrual once\", and the code now says the same: one call fixes it.",
+          "es": "Una clausura es una función junto con las variables que la rodean. `makeAccount(2500)` crea un `balance` nuevo y devuelve una función que lo usa. Una segunda llamada a `makeAccount` crea un segundo `balance`. La regla dice «un plan fija su acumulación una vez», y el código dice ahora lo mismo: una llamada la fija."
+        },
+        {
+          "en": "The rule does not say how many months a plan has. The generator `balances` describes the sequence without an end. The mark `function*` starts a generator, and `yield` gives one value and stops until the next request. `statement` takes only the months that it needs. So the rule for one step and the decision to stop are two separate parts.",
+          "es": "La regla no dice cuántos meses tiene un plan. El generador `balances` describe la secuencia sin final. La marca `function*` empieza un generador, y `yield` da un valor y se detiene hasta la petición siguiente. `statement` toma solo los meses que necesita. Así, la regla de un paso y la decisión de parar son dos partes separadas."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that `makeAccount` returns a function from nothing to a number. It rejects the use of the balance as an account: `const wrong: () => number = makeAccount(2500)()` gives TS2322. It does not see that two plans share a variable, and it does not see an infinite loop.",
+          "es": "El compilador comprueba que `makeAccount` devuelva una función sin entrada que da un número. Rechaza usar el saldo como cuenta: `const wrong: () => number = makeAccount(2500)()` da TS2322. No ve que dos planes comparten una variable y no ve un bucle infinito."
+        },
+        {
+          "en": "The tests sample two plans and statements of 0, 3 and 12 months.",
+          "es": "Las pruebas muestrean dos planes y extractos de 0, 3 y 12 meses."
+        },
+        {
+          "en": "Induction covers every month. Claim: the balance after month `n` is `n × accrual`. After month 1 the balance is `0 + accrual`. If the claim holds for month `n`, month `n + 1` gives `n × accrual + accrual = (n + 1) × accrual`. The claim needs whole cents and a balance in the safe integers. The tests support the code. The induction shows why the pattern continues.",
+          "es": "La inducción cubre todos los meses. Afirmación: el saldo después del mes `n` es `n × accrual`. Después del mes 1 el saldo es `0 + accrual`. Si la afirmación vale para el mes `n`, el mes `n + 1` da `n × accrual + accrual = (n + 1) × accrual`. La afirmación necesita céntimos enteros y un saldo dentro de los enteros seguros. Las pruebas apoyan el código. La inducción muestra por qué el patrón continúa."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. The first file has the shared variable. The second file moves the state into a closure and adds a generator.",
+      "es": "Continúa en pension-lab. El primer archivo tiene la variable compartida. El segundo lleva el estado a una clausura y añade un generador."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/accrual-simple.ts\nlet balance = 0;\n\nexport function addMonth(monthlyAccrual: number): number {\n  balance += monthlyAccrual;\n  return balance;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/accrual-simple.ts. One variable holds the balance of every plan.",
+          "es": "Guarda esto como src/accrual-simple.ts. Una variable guarda el saldo de todos los planes."
+        }
+      },
+      {
+        "text": "// src/accrual.ts\nexport function makeAccount(monthlyAccrual: number): () => number {\n  let balance = 0;\n  return () => {\n    balance += monthlyAccrual;\n    return balance;\n  };\n}\n\nexport function* balances(monthlyAccrual: number): Generator<number> {\n  const addMonth = makeAccount(monthlyAccrual);\n  while (true) {\n    yield addMonth();\n  }\n}\n\nexport function statement(monthlyAccrual: number, months: number): number[] {\n  const rows: number[] = [];\n  if (months <= 0) return rows;\n  for (const balance of balances(monthlyAccrual)) {\n    rows.push(balance);\n    if (rows.length >= months) break;\n  }\n  return rows;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/accrual.ts. Generator<number> means a generator that gives numbers.",
+          "es": "Guarda esto como src/accrual.ts. Generator<number> significa un generador que da números."
+        }
+      },
+      {
+        "text": "// src/accrual-checks.ts\nimport { makeAccount } from './accrual.js';\n\nexport const account: () => number = makeAccount(2500);\n// @ts-expect-error a balance is a number, not an account.\nexport const wrong: () => number = makeAccount(2500)();\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/accrual-checks.ts. The last line is an expected error.",
+          "es": "Guarda esto como src/accrual-checks.ts. La última línea es un error esperado."
+        }
+      },
+      {
+        "text": "// test/accrual.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { addMonth } from '../dist/accrual-simple.js';\nimport { balances, makeAccount, statement } from '../dist/accrual.js';\n\ntest('the simple solution mixes two plans', () => {\n  assert.equal(addMonth(2500), 2500);\n  assert.equal(addMonth(1000), 3500);\n});\n\ntest('each account has its own balance', () => {\n  const planA = makeAccount(2500);\n  const planB = makeAccount(1000);\n  assert.equal(planA(), 2500);\n  assert.equal(planB(), 1000);\n  assert.equal(planA(), 5000);\n});\n\ntest('the generator gives a value on request', () => {\n  const months = balances(2500);\n  assert.equal(months.next().value, 2500);\n  assert.equal(months.next().value, 5000);\n});\n\ntest('the statement stops at the requested month', () => {\n  assert.deepEqual(statement(2500, 3), [2500, 5000, 7500]);\n  assert.deepEqual(statement(2500, 0), []);\n});\n\ntest('month n has n times the accrual', () => {\n  statement(2500, 12).forEach((balance, index) => {\n    assert.equal(balance, (index + 1) * 2500);\n  });\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/accrual.test.js. The first test records the defect of the simple solution.",
+          "es": "Guarda esto como test/accrual.test.js. La primera prueba registra el defecto de la solución simple."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/accrual.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 5 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 5 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M05.L2.P1",
+      "question": {
+        "en": "`const a = makeAccount(300); const b = makeAccount(500);` Then the calls are `a(); b(); a(); b();`. Give the last result of `a` and of `b`.",
+        "es": "`const a = makeAccount(300); const b = makeAccount(500);` Después las llamadas son `a(); b(); a(); b();`. Da el último resultado de `a` y de `b`."
+      },
+      "answer": {
+        "en": "`a` gives 600 and `b` gives 1000. Each function has its own `balance`. With the simple solution, the four calls give 300, 800, 1100 and 1600.",
+        "es": "`a` da 600 y `b` da 1000. Cada función tiene su propio `balance`. Con la solución simple, las cuatro llamadas dan 300, 800, 1100 y 1600."
+      }
+    },
+    {
+      "id": "M05.L2.P2",
+      "question": {
+        "en": "Remove the `break` line from `statement`. Does the file compile? What does `statement(2500, 3)` do?",
+        "es": "Quita la línea del `break` de `statement`. ¿Compila el archivo? ¿Qué hace `statement(2500, 3)`?"
+      },
+      "answer": {
+        "en": "The file compiles. The loop has no end condition. The list grows until the program stops with an error. The compiler checks types. It does not check that a program stops.",
+        "es": "El archivo compila. El bucle no tiene condición de final. La lista crece hasta que el programa se detiene con un error. El compilador comprueba tipos. No comprueba que un programa se detenga."
+      }
+    },
+    {
+      "id": "M05.L2.P3",
+      "question": {
+        "en": "New fictional rule: \"The accrual grows by 100 cents each month. The first month adds 2500.\" Give the first three balances. Say which part of `accrual.ts` changes and which part stays.",
+        "es": "Regla ficticia nueva: «La acumulación crece 100 céntimos cada mes. El primer mes añade 2500». Da los tres primeros saldos. Di qué parte de `accrual.ts` cambia y qué parte queda."
+      },
+      "answer": {
+        "en": "The accruals are 2500, 2600 and 2700, so the balances are 2500, 5100 and 7800. The closure changes: it also keeps the current accrual. `statement` stays, because it only asks for values and decides when to stop. The formula `n × accrual` is no longer true, so the induction and its test must change.",
+        "es": "Las acumulaciones son 2500, 2600 y 2700, así que los saldos son 2500, 5100 y 7800. La clausura cambia: también guarda la acumulación actual. `statement` queda igual, porque solo pide valores y decide cuándo parar. La fórmula `n × accrual` ya no es cierta, así que la inducción y su prueba deben cambiar."
+      }
+    }
+  ]
+}

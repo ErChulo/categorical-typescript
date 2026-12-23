@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 72 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(72);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(72);
+  it('holds the 95 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(95);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(95);
   });
 
   it('resolves every licence id', () => {
@@ -66,7 +66,17 @@ describe('sources panel data', () => {
       ['More on Functions', 'TypeScript 7.0.2 documentation'],
       ['undefined', 'MDN Web Docs, retrieved 2026-12-13'],
       ['Category Theory for Programmers', 'February 14, 2020'],
+      ['Equality comparisons and sameness', 'MDN Web Docs, mdn/content commit bf3ae29c8390'],
+      ['Number', 'MDN Web Docs, mdn/content commit bf3ae29c8390'],
+      ['Number.isSafeInteger()', 'MDN Web Docs, mdn/content commit bf3ae29c8390'],
+      ['Closures', 'MDN Web Docs, mdn/content commit bf3ae29c8390'],
+      ['Iterators and generators', 'MDN Web Docs, mdn/content commit bf3ae29c8390'],
+      ['TypeScript for Java/C# Programmers', 'TypeScript-Website commit 0f42ac73308b'],
+      ['More on Functions', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Generics', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Array.prototype.reduce()', 'MDN Web Docs, mdn/content commit bf3ae29c8390'],
+      ['Array.prototype.every()', 'MDN Web Docs, mdn/content commit bf3ae29c8390'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(72);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(95);
   });
 });

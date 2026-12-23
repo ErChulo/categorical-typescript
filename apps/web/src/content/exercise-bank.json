@@ -2556,6 +2556,1781 @@
           "es": "Lee cada propiedad como lo hace el programa."
         }
       ]
+    },
+    {
+      "id": "B-MA01-0001",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA01",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-MDN-NUMBER",
+          "SRC-MDN-SAFE-INTEGER"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M05.L1",
+      "conceptIds": [
+        "C-VALUE-EQUALITY"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Fictional rule: \"An administration invoice is correct when the fee plus the tax is equal to the stated total.\" Write the predicate for amounts in euros and then for whole cents. Explain why the first version rejects some correct invoices.",
+        "es": "Regla ficticia: «Una factura de administración es correcta cuando la comisión más el impuesto es igual al total declarado». Escribe el predicado para importes en euros y después para céntimos enteros. Explica por qué la primera versión rechaza algunas facturas correctas."
+      },
+      "solution": {
+        "en": "In euros the predicate is `fee + tax === total`. Decimal amounts such as 0.7 are not exact in binary, so the computed sum can be different from the literal total. In cents, check that each amount is a safe integer from 0, and then compare. The addition of the integers is exact inside the safe range.",
+        "es": "En euros el predicado es `fee + tax === total`. Los importes decimales como 0,7 no son exactos en binario, así que la suma calculada puede ser distinta del total literal. En céntimos, comprueba que cada importe sea un entero seguro desde 0 y después compara. La suma de los enteros es exacta dentro del rango seguro."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the predicate in euros. Says that decimal amounts are not exact in binary. Writes the predicate in whole cents. Checks that the amounts are safe integers.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe el predicado en euros. Dice que los importes decimales no son exactos en binario. Escribe el predicado en céntimos enteros. Comprueba que los importes sean enteros seguros."
+      },
+      "fixtures": [
+        "M05-EURO-TENTHS-EQUAL",
+        "M05-CENT-TENTHS-EQUAL"
+      ],
+      "hints": [
+        {
+          "en": "Calculate one example with tenths of a euro.",
+          "es": "Calcula un ejemplo con décimas de euro."
+        }
+      ]
+    },
+    {
+      "id": "B-TS02-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-MDN-SAFE-INTEGER",
+          "SRC-MDN-EQUALITY"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M05.L1",
+      "conceptIds": [
+        "C-VALUE-EQUALITY"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Use `isCents = (v) => Number.isSafeInteger(v) && v >= 0`. For each of the values `12.5`, `-1`, `NaN` and `1200`, say if it is a valid amount and which part of the predicate decides. Then explain why `amount === NaN` cannot find a bad calculation.",
+        "es": "Usa `isCents = (v) => Number.isSafeInteger(v) && v >= 0`. Para cada uno de los valores `12.5`, `-1`, `NaN` y `1200`, di si es un importe válido y qué parte del predicado decide. Después explica por qué `amount === NaN` no puede encontrar un cálculo erróneo."
+      },
+      "solution": {
+        "en": "`12.5` and `NaN` fail the integer test, `-1` fails the test `v >= 0`, and `1200` passes both. `NaN` is not equal to itself, so `amount === NaN` is always `false`. Use `Number.isNaN` or a predicate such as `isCents`.",
+        "es": "`12.5` y `NaN` no cumplen la comprobación de entero, `-1` no cumple `v >= 0`, y `1200` cumple las dos. `NaN` no es igual a sí mismo, así que `amount === NaN` siempre es `false`. Usa `Number.isNaN` o un predicado como `isCents`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Rejects 12.5 with the integer test. Rejects -1 with the test from 0. Rejects NaN with the integer test. Says that NaN is not equal to itself.",
+        "es": "Una respuesta completa cumple cuatro criterios. Rechaza 12.5 con la comprobación de entero. Rechaza -1 con la comprobación desde 0. Rechaza NaN con la comprobación de entero. Dice que NaN no es igual a sí mismo."
+      },
+      "fixtures": [
+        "M05-VALID-AMOUNT-COUNT",
+        "M05-NAN-NOT-NAN"
+      ],
+      "hints": [
+        {
+          "en": "Evaluate the two sides of `&&` for each value.",
+          "es": "Evalúa los dos lados de `&&` para cada valor."
+        }
+      ]
+    },
+    {
+      "id": "B-TS12-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS12",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-MDN-CLOSURES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M05.L2",
+      "conceptIds": [
+        "C-CLOSURES-ITERATORS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Fictional rule: \"Each office numbers its own claims from 1.\" The function `makeCounter` has a local variable `last = 0` and returns `() => { last += 1; return last; }`. Explain what each call of `makeCounter` creates. Then explain the defect when `last` is outside the function.",
+        "es": "Regla ficticia: «Cada oficina numera sus propias reclamaciones desde 1». La función `makeCounter` tiene una variable local `last = 0` y devuelve `() => { last += 1; return last; }`. Explica qué crea cada llamada a `makeCounter`. Después explica el defecto cuando `last` está fuera de la función."
+      },
+      "solution": {
+        "en": "Each call creates a new variable `last` and a function that keeps access to it. This is a closure. Two offices have two variables, so each sequence starts at 1. With one variable outside the function, both offices share it, and the numbers of one office have gaps.",
+        "es": "Cada llamada crea una variable `last` nueva y una función que conserva el acceso a ella. Es una clausura. Dos oficinas tienen dos variables, así que cada secuencia empieza en 1. Con una sola variable fuera de la función, las dos oficinas la comparten y los números de una oficina tienen huecos."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that each call creates a new variable. Says that the returned function keeps access to it. Explains the shared variable. Names the wrong numbers that result.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que cada llamada crea una variable nueva. Dice que la función devuelta conserva el acceso a ella. Explica la variable compartida. Nombra los números equivocados que resultan."
+      },
+      "fixtures": [
+        "M05-CLOSURE-NORTH-LAST",
+        "M05-SHARED-COUNTER-LAST"
+      ],
+      "hints": [
+        {
+          "en": "Write the value of each `last` after each call.",
+          "es": "Escribe el valor de cada `last` después de cada llamada."
+        }
+      ]
+    },
+    {
+      "id": "B-TS03-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-MDN-GENERATORS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M05.L2",
+      "conceptIds": [
+        "C-CLOSURES-ITERATORS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"A loan balance starts at 900 cents and goes down by 200 cents each month.\" The generator `balances` yields 900, 700, 500 and so on without an end. Write the loop that collects the balances that are greater than 0. Explain when the code of the generator runs and why the loop ends.",
+        "es": "Regla ficticia: «El saldo de un préstamo empieza en 900 céntimos y baja 200 céntimos cada mes». El generador `balances` da 900, 700, 500, etcétera, sin final. Escribe el bucle que reúne los saldos mayores que 0. Explica cuándo se ejecuta el código del generador y por qué termina el bucle."
+      },
+      "solution": {
+        "en": "`for (const b of balances()) { if (b <= 0) break; rows.push(b); }`. The generator runs only until the next `yield` when the loop asks for a value. The sequence is 900, 700, 500, 300, 100, -100. The loop ends at the first value that is not greater than 0. A value that goes down by a fixed amount reaches this limit.",
+        "es": "`for (const b of balances()) { if (b <= 0) break; rows.push(b); }`. El generador se ejecuta solo hasta el `yield` siguiente cuando el bucle pide un valor. La secuencia es 900, 700, 500, 300, 100, -100. El bucle termina en el primer valor que no es mayor que 0. Un valor que baja una cantidad fija alcanza ese límite."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes a loop with an end condition. Says that a value is calculated on request. Gives the correct sequence. Explains why the loop ends.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe un bucle con una condición de final. Dice que un valor se calcula cuando se pide. Da la secuencia correcta. Explica por qué termina el bucle."
+      },
+      "fixtures": [
+        "M05-LOAN-POSITIVE-COUNT",
+        "M05-LOAN-LAST-COLLECTED"
+      ],
+      "hints": [
+        {
+          "en": "Write the sequence until the first value that is not positive.",
+          "es": "Escribe la secuencia hasta el primer valor que no es positivo."
+        }
+      ]
+    },
+    {
+      "id": "B-MA03-0007",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-MDN-CLOSURES",
+          "SRC-MDN-SAFE-INTEGER"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M05.L2",
+      "conceptIds": [
+        "C-CLOSURES-ITERATORS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"An account opens with 500 cents, and each month adds 120 cents.\" Write a formula for the balance after month `n`. Prove it by induction. Say what a test of 12 months shows and what it does not show.",
+        "es": "Regla ficticia: «Una cuenta se abre con 500 céntimos, y cada mes añade 120 céntimos». Escribe una fórmula para el saldo después del mes `n`. Demuéstrala por inducción. Di qué muestra una prueba de 12 meses y qué no muestra."
+      },
+      "solution": {
+        "en": "The formula is `500 + 120n`. For `n = 0` the balance is 500. If the balance after month `n` is `500 + 120n`, the next month gives `500 + 120n + 120 = 500 + 120(n + 1)`. The test supports the code for 12 months. The induction covers each month while the balance is a safe integer.",
+        "es": "La fórmula es `500 + 120n`. Con `n = 0` el saldo es 500. Si el saldo después del mes `n` es `500 + 120n`, el mes siguiente da `500 + 120n + 120 = 500 + 120(n + 1)`. La prueba apoya el código durante 12 meses. La inducción cubre cada mes mientras el saldo sea un entero seguro."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives the formula. Proves the first case. Proves the step from n to n + 1. Says what the test does not show.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da la fórmula. Demuestra el primer caso. Demuestra el paso de n a n + 1. Dice qué no muestra la prueba."
+      },
+      "fixtures": [
+        "M05-BALANCE-MONTH-12",
+        "M05-FIRST-MONTH-OVER-1000"
+      ],
+      "hints": [
+        {
+          "en": "Start with month 0.",
+          "es": "Empieza con el mes 0."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0025",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-TYPES-AS-SETS",
+          "SRC-TS-LITERAL-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M06.L1",
+      "conceptIds": [
+        "C-SETS-AND-TYPES"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "`type Channel = 'post' | 'email' | 'phone'` and `type Digital = 'email' | 'app'`. Treat each type as a set. Write the values of the union `Channel | Digital` and of the intersection `Channel & Digital`. Explain why the size of the union is not `3 + 2`.",
+        "es": "`type Channel = 'post' | 'email' | 'phone'` y `type Digital = 'email' | 'app'`. Trata cada tipo como un conjunto. Escribe los valores de la unión `Channel | Digital` y de la intersección `Channel & Digital`. Explica por qué el tamaño de la unión no es `3 + 2`."
+      },
+      "solution": {
+        "en": "The union has the values `'post'`, `'email'`, `'phone'` and `'app'`. The intersection has only `'email'`. A union of sets counts a common value once, so the size is `3 + 2 - 1`.",
+        "es": "La unión tiene los valores `'post'`, `'email'`, `'phone'` y `'app'`. La intersección tiene solo `'email'`. Una unión de conjuntos cuenta una vez un valor común, así que el tamaño es `3 + 2 - 1`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Lists the union. Lists the intersection. Names the common value. Explains the size of the union.",
+        "es": "Una respuesta completa cumple cuatro criterios. Enumera la unión. Enumera la intersección. Nombra el valor común. Explica el tamaño de la unión."
+      },
+      "fixtures": [
+        "M06-UNION-SIZE-CHANNEL",
+        "M06-INTERSECTION-SIZE-CHANNEL"
+      ],
+      "hints": [
+        {
+          "en": "Find the values that are in both sets.",
+          "es": "Encuentra los valores que están en los dos conjuntos."
+        }
+      ]
+    },
+    {
+      "id": "B-TS06-0003",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS06",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-TYPES-AS-SETS",
+          "SRC-TS-LITERAL-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M06.L1",
+      "conceptIds": [
+        "C-SETS-AND-TYPES"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "`type Plan = 'basic' | 'plus' | 'full'` and `type Paid = 'plus' | 'full'`. A function `invoice(plan: Paid)` prints an invoice. You have `const plan: Plan`. Say which direction of assignment the compiler accepts and why. Write the check that permits the call `invoice(plan)`.",
+        "es": "`type Plan = 'basic' | 'plus' | 'full'` y `type Paid = 'plus' | 'full'`. Una función `invoice(plan: Paid)` imprime una factura. Tienes `const plan: Plan`. Di qué dirección de asignación acepta el compilador y por qué. Escribe la comprobación que permite la llamada `invoice(plan)`."
+      },
+      "solution": {
+        "en": "`Paid` is a subset of `Plan`, so a `Paid` value goes to a `Plan` variable. The other direction fails, because `'basic'` is in `Plan` and not in `Paid`. Write `if (plan !== 'basic') invoice(plan)`. In that branch the set is only `'plus' | 'full'`.",
+        "es": "`Paid` es un subconjunto de `Plan`, así que un valor `Paid` pasa a una variable `Plan`. La otra dirección falla, porque `'basic'` está en `Plan` y no en `Paid`. Escribe `if (plan !== 'basic') invoice(plan)`. En esa rama el conjunto es solo `'plus' | 'full'`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that Paid is a subset of Plan. Names the accepted direction. Names the value that blocks the other direction. Writes the check.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que Paid es un subconjunto de Plan. Nombra la dirección aceptada. Nombra el valor que impide la otra dirección. Escribe la comprobación."
+      },
+      "fixtures": [
+        "M06-PLAN-TO-PAID-COMPILES",
+        "M06-PAID-TO-PLAN-COMPILES"
+      ],
+      "hints": [
+        {
+          "en": "Which value is in the large set only?",
+          "es": "¿Qué valor está solo en el conjunto mayor?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS14-0003",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS14",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-LITERAL-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M06.L1",
+      "conceptIds": [
+        "C-SETS-AND-TYPES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"A pension is paid 12 times a year for a basic plan, 13 times for a plus plan and 14 times for a full plan.\" Write the table with the type `Readonly<Record<Plan, number>>`. Say which two defects the compiler finds in a table and which defect only a test finds. Calculate a year for a monthly payment of 1 500 cents.",
+        "es": "Regla ficticia: «Una pensión se paga 12 veces al año con un plan basic, 13 veces con un plan plus y 14 veces con un plan full». Escribe la tabla con el tipo `Readonly<Record<Plan, number>>`. Di qué dos defectos de una tabla encuentra el compilador y qué defecto encuentra solo una prueba. Calcula un año con un pago mensual de 1 500 céntimos."
+      },
+      "solution": {
+        "en": "`{ basic: 12, plus: 13, full: 14 }`. The compiler finds a missing row and a value of a wrong type. It does not find a wrong number, such as `plus: 31`. A test of the three rows covers the complete set. For the plus plan the year is `13 × 1500` cents.",
+        "es": "`{ basic: 12, plus: 13, full: 14 }`. El compilador encuentra una fila que falta y un valor de un tipo equivocado. No encuentra un número equivocado, como `plus: 31`. Una prueba de las tres filas cubre el conjunto completo. Con el plan plus el año es `13 × 1500` céntimos."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the three rows. Names a missing row and a wrong type. Names a wrong number. Calculates a year.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe las tres filas. Nombra una fila que falta y un tipo equivocado. Nombra un número equivocado. Calcula un año."
+      },
+      "fixtures": [
+        "M06-PLUS-YEAR-TOTAL",
+        "M06-WRONG-NUMBER-COMPILES"
+      ],
+      "hints": [
+        {
+          "en": "Multiply the row by the monthly payment.",
+          "es": "Multiplica la fila por el pago mensual."
+        }
+      ]
+    },
+    {
+      "id": "B-TS08-0006",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS08",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-UNKNOWN",
+          "SRC-MDN-JSON-PARSE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M06.L2",
+      "conceptIds": [
+        "C-SPECIAL-TYPES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"A file gives the number of dependants of a member as JSON. Accept a whole number from 0 to 10.\" Explain the difference between `const v: any = JSON.parse(text)` and `const v: unknown = JSON.parse(text)`. Write the predicate and give one text that it rejects for each condition.",
+        "es": "Regla ficticia: «Un archivo da el número de personas a cargo de un miembro como JSON. Acepta un número entero de 0 a 10». Explica la diferencia entre `const v: any = JSON.parse(text)` y `const v: unknown = JSON.parse(text)`. Escribe el predicado y da un texto que rechaza por cada condición."
+      },
+      "solution": {
+        "en": "With `any` the compiler accepts each use of `v`. With `unknown` it accepts no use before a check. The predicate is `typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 10`. It rejects `\"3\"` for the type, `2.5` for the integer test, `-1` for the lower limit and `11` for the upper limit.",
+        "es": "Con `any` el compilador acepta cualquier uso de `v`. Con `unknown` no acepta ningún uso antes de una comprobación. El predicado es `typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 10`. Rechaza `\"3\"` por el tipo, `2.5` por la comprobación de entero, `-1` por el límite inferior y `11` por el límite superior."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that any stops the check. Says that unknown needs a check first. Writes the four conditions. Gives a rejected text for each condition.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que any detiene la comprobación. Dice que unknown necesita antes una comprobación. Escribe las cuatro condiciones. Da un texto rechazado por cada condición."
+      },
+      "fixtures": [
+        "M06-TYPEOF-QUOTED-THREE",
+        "M06-DEPENDANTS-ACCEPTED-COUNT"
+      ],
+      "hints": [
+        {
+          "en": "What does the compiler permit before the first check?",
+          "es": "¿Qué permite el compilador antes de la primera comprobación?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS09-0004",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS09",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-NEVER",
+          "SRC-TS-UNKNOWN"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M06.L2",
+      "conceptIds": [
+        "C-SPECIAL-TYPES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`type Leave = 'refund' | 'transfer' | 'keep'`. A `switch` returns the days of notice: 30 for a refund and 60 for a transfer. The `default` branch calls `assertNever(leave)`, whose parameter has the type `never`. Explain which value is left in the `default` branch and what the compiler reports. Say what changes after you add the case `'keep'`.",
+        "es": "`type Leave = 'refund' | 'transfer' | 'keep'`. Un `switch` devuelve los días de aviso: 30 para refund y 60 para transfer. La rama `default` llama a `assertNever(leave)`, cuyo parámetro tiene el tipo `never`. Explica qué valor queda en la rama `default` y qué informa el compilador. Di qué cambia después de añadir el caso `'keep'`."
+      },
+      "solution": {
+        "en": "After the two cases, the type of `leave` is `'keep'`. This set has one value, and `never` has none, so the call is an error. With the third case the rest is the empty set `never`, and the call compiles. If the plan adds a new way to leave, the error returns at this line.",
+        "es": "Después de los dos casos, el tipo de `leave` es `'keep'`. Este conjunto tiene un valor, y `never` no tiene ninguno, así que la llamada es un error. Con el tercer caso, el resto es el conjunto vacío `never`, y la llamada compila. Si el plan añade una forma nueva de salir, el error vuelve en esta línea."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Names the value that is left. Says that never is the empty set. Says that the call does not compile. Explains the result after the third case.",
+        "es": "Una respuesta completa cumple cuatro criterios. Nombra el valor que queda. Dice que never es el conjunto vacío. Dice que la llamada no compila. Explica el resultado después del tercer caso."
+      },
+      "fixtures": [
+        "M06-LEAVE-REST-VALUE",
+        "M06-NEVER-SIZE"
+      ],
+      "hints": [
+        {
+          "en": "Remove the treated values from the set.",
+          "es": "Quita del conjunto los valores tratados."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0026",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-SETS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M07.L1",
+      "conceptIds": [
+        "C-TYPED-MORPHISMS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Fictional rule: \"A member younger than 30 pays 4 percent, from 30 to 49 pays 6 percent and from 50 pays 8 percent.\" Split the rule into two arrows with the type `AgeGroup = 'young' | 'middle' | 'senior'` between them. Give the domain and the codomain of each arrow and of the composite.",
+        "es": "Regla ficticia: «Un miembro menor de 30 años paga un 4 por ciento, de 30 a 49 paga un 6 por ciento y desde 50 paga un 8 por ciento». Divide la regla en dos flechas con el tipo `AgeGroup = 'young' | 'middle' | 'senior'` entre ellas. Da el dominio y el codominio de cada flecha y de la compuesta."
+      },
+      "solution": {
+        "en": "`groupOf : number → AgeGroup` and `percentOf : AgeGroup → 4 | 6 | 8`. The composite `percentOf ∘ groupOf : number → 4 | 6 | 8` first finds the group and then reads the percentage. The limits are only in `groupOf`, and the percentages are only in `percentOf`.",
+        "es": "`groupOf : number → AgeGroup` y `percentOf : AgeGroup → 4 | 6 | 8`. La compuesta `percentOf ∘ groupOf : number → 4 | 6 | 8` primero encuentra el grupo y después lee el porcentaje. Los límites están solo en `groupOf`, y los porcentajes solo en `percentOf`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives the types of the first arrow. Gives the types of the second arrow. Gives the types of the composite. Says where the limits and the percentages are.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da los tipos de la primera flecha. Da los tipos de la segunda flecha. Da los tipos de la compuesta. Dice dónde están los límites y los porcentajes."
+      },
+      "fixtures": [
+        "M07-PERCENT-AT-49",
+        "M07-GROUP-AT-50"
+      ],
+      "hints": [
+        {
+          "en": "Which type is the output of the first arrow and the input of the second?",
+          "es": "¿Qué tipo es la salida de la primera flecha y la entrada de la segunda?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0015",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-COMPOSITION"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M07.L1",
+      "conceptIds": [
+        "C-TYPED-MORPHISMS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "`addFee : number → number` adds 50 cents. `double : number → number` multiplies by 2. Calculate `double ∘ addFee` and `addFee ∘ double` for 200 cents. Explain why the compiler accepts both orders. Say what decides the correct order.",
+        "es": "`addFee : number → number` suma 50 céntimos. `double : number → number` multiplica por 2. Calcula `double ∘ addFee` y `addFee ∘ double` para 200 céntimos. Explica por qué el compilador acepta los dos órdenes. Di qué decide el orden correcto."
+      },
+      "solution": {
+        "en": "`double ∘ addFee` adds first: `(200 + 50) × 2`. `addFee ∘ double` doubles first: `200 × 2 + 50`. The domain and the codomain of both functions are `number`, so both composites have a correct type. The sentence of the rule decides the order, and a test with one amount shows a wrong order.",
+        "es": "`double ∘ addFee` suma primero: `(200 + 50) × 2`. `addFee ∘ double` duplica primero: `200 × 2 + 50`. El dominio y el codominio de las dos funciones son `number`, así que las dos compuestas tienen un tipo correcto. La frase de la regla decide el orden, y una prueba con un importe muestra un orden equivocado."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates the first composite. Calculates the second composite. Explains why both compile. Says that the rule decides.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula la primera compuesta. Calcula la segunda compuesta. Explica por qué las dos compilan. Dice que la regla decide."
+      },
+      "fixtures": [
+        "M07-DOUBLE-AFTER-FEE",
+        "M07-FEE-AFTER-DOUBLE"
+      ],
+      "hints": [
+        {
+          "en": "The function on the right runs first.",
+          "es": "La función de la derecha se ejecuta primero."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0027",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-SETS",
+          "SRC-TS-LITERAL-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M07.L1",
+      "conceptIds": [
+        "C-TYPED-MORPHISMS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`type Region = 'north' | 'south'` and `type Color = 'red' | 'blue' | 'green'`. A rule gives one color for each region. Write one such rule as a table. Count all the tables from `Region` to `Color`, and all the tables in the other direction. Say what this count tells you about type checks and tests.",
+        "es": "`type Region = 'north' | 'south'` y `type Color = 'red' | 'blue' | 'green'`. Una regla da un color para cada región. Escribe una regla así como una tabla. Cuenta todas las tablas de `Region` a `Color` y todas las tablas en la otra dirección. Di qué te dice este recuento sobre la comprobación de tipos y las pruebas."
+      },
+      "solution": {
+        "en": "For example `{ north: 'red', south: 'blue' }`. Each of the two regions has three choices, so there are `3 × 3` tables. In the other direction, each of the three colors has two choices: `2 × 2 × 2`. Each table has a correct type, and only one is the rule. A test of each row finds the correct one.",
+        "es": "Por ejemplo `{ north: 'red', south: 'blue' }`. Cada una de las dos regiones tiene tres opciones, así que hay `3 × 3` tablas. En la otra dirección, cada uno de los tres colores tiene dos opciones: `2 × 2 × 2`. Cada tabla tiene un tipo correcto, y solo una es la regla. Una prueba de cada fila encuentra la correcta."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes a complete table. Counts the tables from Region to Color. Counts the tables from Color to Region. Says that types reduce the choice and tests select the rule.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe una tabla completa. Cuenta las tablas de Region a Color. Cuenta las tablas de Color a Region. Dice que los tipos reducen las opciones y las pruebas eligen la regla."
+      },
+      "fixtures": [
+        "M07-REGION-TO-COLOR-COUNT",
+        "M07-COLOR-TO-REGION-COUNT"
+      ],
+      "hints": [
+        {
+          "en": "Choose the output for each input in turn.",
+          "es": "Elige la salida para cada entrada, una por una."
+        }
+      ]
+    },
+    {
+      "id": "B-MA03-0008",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-SETS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M07.L2",
+      "conceptIds": [
+        "C-FUNCTION-TYPES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"The average claim of an office is the total amount divided by the number of claims. An office without claims has no average.\" Say for which input the division has no valid answer and what JavaScript gives there. Write the codomain and the function that make the rule total.",
+        "es": "Regla ficticia: «La reclamación media de una oficina es el importe total dividido entre el número de reclamaciones. Una oficina sin reclamaciones no tiene media». Di para qué entrada la división no tiene respuesta válida y qué da JavaScript allí. Escribe el codominio y la función que hacen total la regla."
+      },
+      "solution": {
+        "en": "The division has no valid answer for 0 claims. JavaScript gives `NaN` for `0 / 0`, and the type of this value is `number`. Use `Average = number | 'no-average'` and `(total, count) => count > 0 ? total / count : 'no-average'`. Each user of the result must now treat the text.",
+        "es": "La división no tiene respuesta válida con 0 reclamaciones. JavaScript da `NaN` para `0 / 0`, y el tipo de este valor es `number`. Usa `Average = number | 'no-average'` y `(total, count) => count > 0 ? total / count : 'no-average'`. Cada usuario del resultado debe ahora tratar el texto."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Names the input without an answer. Names the value that JavaScript gives. Adds a value to the codomain. Writes the total function.",
+        "es": "Una respuesta completa cumple cuatro criterios. Nombra la entrada sin respuesta. Nombra el valor que da JavaScript. Añade un valor al codominio. Escribe la función total."
+      },
+      "fixtures": [
+        "M07-ZERO-OVER-ZERO",
+        "M07-AVERAGE-OF-900-4"
+      ],
+      "hints": [
+        {
+          "en": "Which number of claims is not possible as a divisor?",
+          "es": "¿Qué número de reclamaciones no puede ser divisor?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS04-0002",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M07.L2",
+      "conceptIds": [
+        "C-FUNCTION-TYPES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`type FeeRule = (cents: number) => number`. Write `total(rule: FeeRule, payments: readonly number[]): number`, which adds the fee of each payment. Then write one rule with a fixed fee of 25 cents and one rule with 1 percent, rounded down. Say what a new plan must supply and what stays.",
+        "es": "`type FeeRule = (cents: number) => number`. Escribe `total(rule: FeeRule, payments: readonly number[]): number`, que suma la comisión de cada pago. Después escribe una regla con una comisión fija de 25 céntimos y una regla con un 1 por ciento, redondeado hacia abajo. Di qué debe aportar un plan nuevo y qué queda igual."
+      },
+      "solution": {
+        "en": "`total` starts with 0 and adds `rule(payment)` for each payment. The rules are `() => 25` and `(cents) => Math.floor(cents / 100)`. Both have the type `FeeRule`. A new plan supplies one function, and `total` and its tests stay the same.",
+        "es": "`total` empieza con 0 y suma `rule(payment)` por cada pago. Las reglas son `() => 25` y `(cents) => Math.floor(cents / 100)`. Las dos tienen el tipo `FeeRule`. Un plan nuevo aporta una función, y `total` y sus pruebas quedan igual."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the sum over the payments. Writes the fixed rule. Writes the percentage rule with rounding. Says what stays the same.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la suma de los pagos. Escribe la regla fija. Escribe la regla de porcentaje con redondeo. Dice qué queda igual."
+      },
+      "fixtures": [
+        "M07-FIXED-FEE-TOTAL",
+        "M07-PERCENT-FEE-TOTAL"
+      ],
+      "hints": [
+        {
+          "en": "The function `total` must not know the fee.",
+          "es": "La función `total` no debe conocer la comisión."
+        }
+      ]
+    },
+    {
+      "id": "B-TS10-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS10",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-GENERICS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M17.L1",
+      "conceptIds": [
+        "C-GENERICS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "`function lastWhere<T>(items: readonly T[], test: (item: T) => boolean): T | undefined` gives the last element that passes the test. For the call `lastWhere(['a1', 'b2', 'b3'], (code) => code.startsWith('b'))`, say which type `T` is and what each part of the signature becomes. Say why the result type has `undefined`.",
+        "es": "`function lastWhere<T>(items: readonly T[], test: (item: T) => boolean): T | undefined` da el último elemento que cumple la prueba. Para la llamada `lastWhere(['a1', 'b2', 'b3'], (code) => code.startsWith('b'))`, di qué tipo es `T` y en qué se convierte cada parte de la firma. Di por qué el tipo del resultado tiene `undefined`."
+      },
+      "solution": {
+        "en": "`T` is `string`. The list has the type `readonly string[]`, the test takes a `string`, and the result is `string | undefined`. A list can have no element that passes, so the function needs a second possible result.",
+        "es": "`T` es `string`. La lista tiene el tipo `readonly string[]`, la prueba recibe un `string`, y el resultado es `string | undefined`. Una lista puede no tener ningún elemento que cumpla, así que la función necesita un segundo resultado posible."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Names the type of T. Gives the type of the list. Gives the type of the test. Explains undefined.",
+        "es": "Una respuesta completa cumple cuatro criterios. Nombra el tipo de T. Da el tipo de la lista. Da el tipo de la prueba. Explica undefined."
+      },
+      "fixtures": [
+        "M17-LAST-B-CODE",
+        "M17-INFERRED-T-NAME"
+      ],
+      "hints": [
+        {
+          "en": "Look at the elements of the list.",
+          "es": "Mira los elementos de la lista."
+        }
+      ]
+    },
+    {
+      "id": "B-TS10-0002",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS10",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-GENERICS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M17.L1",
+      "conceptIds": [
+        "C-GENERICS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`firstAny(items: any[]): any` and `firstOf<T>(items: readonly T[]): T | undefined` both return the first element. For a list of members `{ name: string }`, compare the expressions `firstAny(members).nmae` and `firstOf(members)?.nmae`. Say what the compiler and the program do in each case.",
+        "es": "`firstAny(items: any[]): any` y `firstOf<T>(items: readonly T[]): T | undefined` devuelven las dos el primer elemento. Para una lista de miembros `{ name: string }`, compara las expresiones `firstAny(members).nmae` y `firstOf(members)?.nmae`. Di qué hacen el compilador y el programa en cada caso."
+      },
+      "solution": {
+        "en": "The first expression compiles, because the result is `any`. At runtime it gives `undefined`. The second one does not compile, because the result is a member and a member has no field `nmae`. The type variable keeps the connection between the list and the result.",
+        "es": "La primera expresión compila, porque el resultado es `any`. En ejecución da `undefined`. La segunda no compila, porque el resultado es un miembro y un miembro no tiene el campo `nmae`. La variable de tipo conserva la relación entre la lista y el resultado."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the version with any compiles. Names the value at runtime. Says that the generic version gives an error. Explains what T keeps.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que la versión con any compila. Nombra el valor en ejecución. Dice que la versión genérica da un error. Explica qué conserva T."
+      },
+      "fixtures": [
+        "M17-ANY-TYPO-COMPILES",
+        "M17-ANY-TYPO-VALUE"
+      ],
+      "hints": [
+        {
+          "en": "Which result type does each function have for this list?",
+          "es": "¿Qué tipo de resultado tiene cada función con esta lista?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS10-0003",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS10",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-GENERIC-CONSTRAINTS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M17.L2",
+      "conceptIds": [
+        "C-GENERIC-CONSTRAINTS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"For each list of records with a year, the office finds the latest year.\" Write `latestYear` with a constraint that names only the field that the rule uses. Say what happens with a list of claims, with a list of numbers and with an empty list.",
+        "es": "Regla ficticia: «Para cada lista de registros con un año, la oficina encuentra el año más reciente». Escribe `latestYear` con una restricción que nombre solo el campo que usa la regla. Di qué pasa con una lista de reclamaciones, con una lista de números y con una lista vacía."
+      },
+      "solution": {
+        "en": "`latestYear<T extends { readonly year: number }>(records: readonly T[]): number | undefined`. A list of claims compiles when each claim has a numeric `year`, and other fields are permitted. A list of numbers does not compile. For an empty list there is no year, so the function returns `undefined`.",
+        "es": "`latestYear<T extends { readonly year: number }>(records: readonly T[]): number | undefined`. Una lista de reclamaciones compila cuando cada reclamación tiene un `year` numérico, y se permiten otros campos. Una lista de números no compila. Con una lista vacía no hay año, así que la función devuelve `undefined`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the constraint with the field year only. Says that additional fields are permitted. Says that a list of numbers does not compile. Treats the empty list.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la restricción solo con el campo year. Dice que se permiten campos adicionales. Dice que una lista de números no compila. Trata la lista vacía."
+      },
+      "fixtures": [
+        "M17-LATEST-YEAR-RESULT",
+        "M17-EXTRA-FIELD-ACCEPTED"
+      ],
+      "hints": [
+        {
+          "en": "Which single field does the function read?",
+          "es": "¿Qué único campo lee la función?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS13-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS13",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-GENERIC-CONSTRAINTS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M17.L2",
+      "conceptIds": [
+        "C-GENERIC-CONSTRAINTS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`interface Payment { plan: string; cents: number; paid: boolean }` and `function valuesOf<T, K extends keyof T>(records: readonly T[], field: K): T[K][]`. Write `keyof Payment`. Say which type `valuesOf(payments, 'cents')` has and why `valuesOf(payments, 'cent')` is an error. Compare this with a parameter `field: string`.",
+        "es": "`interface Payment { plan: string; cents: number; paid: boolean }` y `function valuesOf<T, K extends keyof T>(records: readonly T[], field: K): T[K][]`. Escribe `keyof Payment`. Di qué tipo tiene `valuesOf(payments, 'cents')` y por qué `valuesOf(payments, 'cent')` es un error. Compáralo con un parámetro `field: string`."
+      },
+      "solution": {
+        "en": "`keyof Payment` is `'plan' | 'cents' | 'paid'`. For `'cents'`, `T[K]` is `number`, so the result is `number[]`. The text `'cent'` is not in the union. With `field: string` the compiler knows no connection between the text and the record, so it cannot check the name or give the type of the value.",
+        "es": "`keyof Payment` es `'plan' | 'cents' | 'paid'`. Con `'cents'`, `T[K]` es `number`, así que el resultado es `number[]`. El texto `'cent'` no está en la unión. Con `field: string` el compilador no conoce ninguna relación entre el texto y el registro, así que no puede comprobar el nombre ni dar el tipo del valor."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the union of the field names. Gives the type of the result. Explains the error for cent. Explains what a string parameter loses.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la unión de los nombres de campo. Da el tipo del resultado. Explica el error con cent. Explica qué pierde un parámetro string."
+      },
+      "fixtures": [
+        "M17-PAYMENT-KEY-COUNT",
+        "M17-PAID-VALUES-TYPE"
+      ],
+      "hints": [
+        {
+          "en": "Write the names of the fields as a union.",
+          "es": "Escribe los nombres de los campos como una unión."
+        }
+      ]
+    },
+    {
+      "id": "B-TS14-0004",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS14",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-GENERIC-DEFAULTS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M17.L2",
+      "conceptIds": [
+        "C-GENERIC-CONSTRAINTS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`type Page<T = string> = { readonly rows: readonly T[]; readonly next: number | null }`. Say what `Page` and `Page<number>` mean. A page has 2 rows and `next` is 3, and the last page has 1 row and `next` is `null`. Explain how a loop uses `next` and which value the type makes you treat.",
+        "es": "`type Page<T = string> = { readonly rows: readonly T[]; readonly next: number | null }`. Di qué significan `Page` y `Page<number>`. Una página tiene 2 filas y `next` es 3, y la última página tiene 1 fila y `next` es `null`. Explica cómo usa `next` un bucle y qué valor te obliga a tratar el tipo."
+      },
+      "solution": {
+        "en": "`Page` alone is `Page<string>`, so its rows are texts. `Page<number>` has rows that are numbers. The loop reads the rows, and it stops when `next` is `null`. The type makes you treat `null` before you use `next` as a number.",
+        "es": "`Page` solo es `Page<string>`, así que sus filas son textos. `Page<number>` tiene filas que son números. El bucle lee las filas y se detiene cuando `next` es `null`. El tipo te obliga a tratar `null` antes de usar `next` como un número."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that Page is Page<string>. Explains Page<number>. Explains the use of next. Names the value null.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que Page es Page<string>. Explica Page<number>. Explica el uso de next. Nombra el valor null."
+      },
+      "fixtures": [
+        "M17-DEFAULT-ROW-TYPE",
+        "M17-DEFAULT-COMPILE-ERROR"
+      ],
+      "hints": [
+        {
+          "en": "What does TypeScript use when no type argument is written?",
+          "es": "¿Qué usa TypeScript cuando no se escribe ningún argumento de tipo?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0016",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-MONOID",
+          "SRC-FUNCTION-COMPOSITION"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M22.L1",
+      "conceptIds": [
+        "C-SEMIGROUPS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Fictional rule: \"The office joins the notes of three days into one text with a dash between them.\" The operation is `join(x, y) = x + '-' + y`. A second rule keeps the difference of two amounts: `diff(x, y) = x - y`. For each operation, calculate both groupings of three values. Say which one is associative and why.",
+        "es": "Regla ficticia: «La oficina une las notas de tres días en un solo texto con un guion entre ellas». La operación es `join(x, y) = x + '-' + y`. Una segunda regla guarda la diferencia de dos importes: `diff(x, y) = x - y`. Para cada operación, calcula las dos agrupaciones de tres valores. Di cuál es asociativa y por qué."
+      },
+      "solution": {
+        "en": "Both groupings of `join` for a, b, c give `a-b-c`. In general both sides are the three texts with a dash between them, so `join` is associative. For `diff`, `(9 - 4) - 2 = 3` and `9 - (4 - 2) = 7`. This counterexample is enough to reject the law.",
+        "es": "Las dos agrupaciones de `join` para a, b, c dan `a-b-c`. En general los dos lados son los tres textos con un guion entre ellos, así que `join` es asociativa. Para `diff`, `(9 - 4) - 2 = 3` y `9 - (4 - 2) = 7`. Este contraejemplo basta para rechazar la ley."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates both groupings of join. Gives a reason for all texts. Calculates both groupings of diff. Says that one counterexample is enough.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula las dos agrupaciones de join. Da una razón para todos los textos. Calcula las dos agrupaciones de diff. Dice que basta un contraejemplo."
+      },
+      "fixtures": [
+        "M22-DIFF-RIGHT-GROUPING",
+        "M22-JOIN-THREE-NOTES"
+      ],
+      "hints": [
+        {
+          "en": "Write the brackets on the left and then on the right.",
+          "es": "Escribe los paréntesis a la izquierda y después a la derecha."
+        }
+      ]
+    },
+    {
+      "id": "B-MA03-0009",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-MONOID"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M22.L1",
+      "conceptIds": [
+        "C-SEMIGROUPS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional data: office A has 4 claims with an average of 100 cents. Office B has 1 claim with an average of 600 cents. Explain why the average of the two averages is wrong. Give a type that combines correctly, its operation and the correct average.",
+        "es": "Datos ficticios: la oficina A tiene 4 reclamaciones con una media de 100 céntimos. La oficina B tiene 1 reclamación con una media de 600 céntimos. Explica por qué la media de las dos medias es incorrecta. Da un tipo que se combine bien, su operación y la media correcta."
+      },
+      "solution": {
+        "en": "The average of averages gives each office the same weight, but office A has four claims. Use `{ count, total }` and add the two fields. The subtotals are `{ 4, 400 }` and `{ 1, 600 }`, and the combined subtotal is `{ 5, 1000 }`. Divide once, at the end.",
+        "es": "La media de las medias da a cada oficina el mismo peso, pero la oficina A tiene cuatro reclamaciones. Usa `{ count, total }` y suma los dos campos. Los subtotales son `{ 4, 400 }` y `{ 1, 600 }`, y el subtotal combinado es `{ 5, 1000 }`. Divide una vez, al final."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Explains the wrong weight. Gives a type with count and total. Adds the two fields. Divides at the end.",
+        "es": "Una respuesta completa cumple cuatro criterios. Explica el peso equivocado. Da un tipo con recuento y total. Suma los dos campos. Divide al final."
+      },
+      "fixtures": [
+        "M22-COMBINED-AVERAGE-OFFICES",
+        "M22-AVERAGE-OF-AVERAGES-OFFICES"
+      ],
+      "hints": [
+        {
+          "en": "Recover the total of each office first.",
+          "es": "Recupera primero el total de cada oficina."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0017",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-MONOID"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M22.L2",
+      "conceptIds": [
+        "C-MONOIDS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "The operation `later(x, y)` gives the greater of two whole numbers of years from 0. State the two identity laws. Find the identity element and check both laws. Say why the number 1 is not an identity.",
+        "es": "La operación `later(x, y)` da el mayor de dos números enteros de años desde 0. Enuncia las dos leyes de identidad. Encuentra el elemento identidad y comprueba las dos leyes. Di por qué el número 1 no es una identidad."
+      },
+      "solution": {
+        "en": "The laws are `later(e, x) = x` and `later(x, e) = x` for each `x`. The identity is 0, because no value in the set is smaller, so the greater of 0 and `x` is `x`. The number 1 fails for `x = 0`: `later(1, 0)` is 1 and not 0.",
+        "es": "Las leyes son `later(e, x) = x` y `later(x, e) = x` para cada `x`. La identidad es 0, porque ningún valor del conjunto es menor, así que el mayor de 0 y `x` es `x`. El número 1 falla con `x = 0`: `later(1, 0)` es 1 y no 0."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. States both laws. Gives the identity. Checks the laws. Gives a counterexample for 1.",
+        "es": "Una respuesta completa cumple cuatro criterios. Enuncia las dos leyes. Da la identidad. Comprueba las leyes. Da un contraejemplo para 1."
+      },
+      "fixtures": [
+        "M22-IDENTITY-OF-LATER",
+        "M22-ONE-AS-IDENTITY"
+      ],
+      "hints": [
+        {
+          "en": "Which value never wins against another one?",
+          "es": "¿Qué valor nunca gana a otro?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA03-0010",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-MDN-EVERY",
+          "SRC-CTFP-MONOID"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M22.L2",
+      "conceptIds": [
+        "C-MONOIDS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"A plan year is closed when each month is approved. A year without months is not closed.\" The code is `months.every((month) => month.approved)`. Say what it gives for an empty list and why mathematics gives this answer. Write a correct predicate, and give a list for each branch.",
+        "es": "Regla ficticia: «Un año del plan está cerrado cuando cada mes está aprobado. Un año sin meses no está cerrado». El código es `months.every((month) => month.approved)`. Di qué da con una lista vacía y por qué las matemáticas dan esa respuesta. Escribe un predicado correcto y da una lista para cada rama."
+      },
+      "solution": {
+        "en": "For an empty list `every` gives `true`. No month breaks the condition, and `true` is the identity of \"and\". The rule asks for `false`, so write `months.length > 0 && months.every((month) => month.approved)`. Test an empty list, a list with all months approved and a list with one month not approved.",
+        "es": "Con una lista vacía `every` da `true`. Ningún mes incumple la condición, y `true` es la identidad de «y». La regla pide `false`, así que escribe `months.length > 0 && months.every((month) => month.approved)`. Prueba una lista vacía, una lista con todos los meses aprobados y una lista con un mes no aprobado."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives the result for an empty list. Connects it to the identity of and. Writes the additional condition. Gives a list for each branch.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da el resultado con una lista vacía. Lo relaciona con la identidad de «y». Escribe la condición adicional. Da una lista para cada rama."
+      },
+      "fixtures": [
+        "M22-EVERY-EMPTY-RESULT",
+        "M22-CLOSED-EMPTY-RESULT"
+      ],
+      "hints": [
+        {
+          "en": "Compare the identity with the second sentence of the rule.",
+          "es": "Compara la identidad con la segunda frase de la regla."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0021",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-MONOID",
+          "SRC-MDN-REDUCE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M22.L2",
+      "conceptIds": [
+        "C-MONOIDS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Use the monoid `{ empty: 0, combine: (x, y) => x + y }` and the list `[40, 15, 25, 60]`. Fold the first two amounts, fold the last two and combine the results. Explain which laws make this equal to one fold of the list. Then say what each partial fold gives with the wrong `empty: 1`.",
+        "es": "Usa el monoide `{ empty: 0, combine: (x, y) => x + y }` y la lista `[40, 15, 25, 60]`. Pliega los dos primeros importes, pliega los dos últimos y combina los resultados. Explica qué leyes hacen que esto sea igual a un solo plegado de la lista. Después di qué da cada plegado parcial con el valor equivocado `empty: 1`."
+      },
+      "solution": {
+        "en": "The parts give 55 and 85, and together they give the fold of the complete list. Associativity permits the new grouping, and the identity law permits the start value in each part. With `empty: 1` each partial fold is 1 too high. Two parts add 2 to the result, and one fold adds 1, so the number of parts changes the answer.",
+        "es": "Las partes dan 55 y 85, y juntas dan el plegado de la lista completa. La asociatividad permite la agrupación nueva, y la ley de identidad permite el valor inicial en cada parte. Con `empty: 1` cada plegado parcial da 1 de más. Dos partes suman 2 al resultado, y un solo plegado suma 1, así que el número de partes cambia la respuesta."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives both partial results. Names associativity. Names the identity law. Explains the effect of the wrong start.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da los dos resultados parciales. Nombra la asociatividad. Nombra la ley de identidad. Explica el efecto del valor inicial equivocado."
+      },
+      "fixtures": [
+        "M22-FOLD-TOTAL-PARTS",
+        "M22-WRONG-EMPTY-TWO-PARTS"
+      ],
+      "hints": [
+        {
+          "en": "Count how many times the start value enters the sum.",
+          "es": "Cuenta cuántas veces entra el valor inicial en la suma."
+        }
+      ]
+    },
+    {
+      "id": "B-MA05-0006",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-FUNCTORS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M23.L1",
+      "conceptIds": [
+        "C-FUNCTORS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Fictional rule: \"Each claim is reduced to 90 percent of its amount. The reduced amount is rounded down to a whole cent. Then a stamp of 5 cents is added.\" Write the rule for one amount. Then apply it to the list `[200, 99]` and to an optional claim that is missing. Say which code knows the rule and which code knows the structure.",
+        "es": "Regla ficticia: «Cada reclamación se reduce al 90 por ciento de su importe. El importe reducido se redondea hacia abajo a un céntimo entero. Después se añade un timbre de 5 céntimos». Escribe la regla para un importe. Después aplícala a la lista `[200, 99]` y a una reclamación opcional que falta. Di qué código conoce la regla y qué código conoce la estructura."
+      },
+      "solution": {
+        "en": "`charge = (c) => Math.floor((c * 90) / 100) + 5`. The list becomes `[185, 94]`: 180 + 5, and 89 + 5. The missing claim stays `none`, and `charge` does not run. `charge` knows the rule, and `mapArray` and `mapOption` know the structures.",
+        "es": "`charge = (c) => Math.floor((c * 90) / 100) + 5`. La lista pasa a `[185, 94]`: 180 + 5, y 89 + 5. La reclamación que falta sigue siendo `none`, y `charge` no se ejecuta. `charge` conoce la regla, y `mapArray` y `mapOption` conocen las estructuras."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the rule for one amount. Gives the new list. Says that the missing claim stays missing. Separates the rule from the structure.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la regla para un importe. Da la lista nueva. Dice que la reclamación que falta sigue faltando. Separa la regla de la estructura."
+      },
+      "fixtures": [
+        "M23-CHARGE-OF-99",
+        "M23-MAP-MISSING-CALLS"
+      ],
+      "hints": [
+        {
+          "en": "Write the function for one amount first.",
+          "es": "Escribe primero la función para un importe."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0018",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-MAYBE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M23.L1",
+      "conceptIds": [
+        "C-FUNCTORS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`mapUnique(f, items)` applies `f` to each element and removes repeated results. Its type is the same as the type of `mapArray`. State the two functor laws. Give a list that breaks the identity law. Say what this means for the list of monthly payments of a member.",
+        "es": "`mapUnique(f, items)` aplica `f` a cada elemento y elimina los resultados repetidos. Su tipo es el mismo que el de `mapArray`. Enuncia las dos leyes de funtor. Da una lista que rompa la ley de identidad. Di qué significa esto para la lista de pagos mensuales de un miembro."
+      },
+      "solution": {
+        "en": "The laws are `map(id) = id` and `map(g ∘ f) = map(g) ∘ map(f)`. For `[100, 100]`, `mapUnique(id, items)` is `[100]`. So the identity law fails. A member often receives the same amount in two months. With `mapUnique` one payment disappears, and the compiler sees no error.",
+        "es": "Las leyes son `map(id) = id` y `map(g ∘ f) = map(g) ∘ map(f)`. Con `[100, 100]`, `mapUnique(id, items)` es `[100]`. Así falla la ley de identidad. Un miembro recibe a menudo el mismo importe en dos meses. Con `mapUnique` desaparece un pago, y el compilador no ve ningún error."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. States both laws. Gives a list with a repeated value. Shows the different result. Names the lost payment.",
+        "es": "Una respuesta completa cumple cuatro criterios. Enuncia las dos leyes. Da una lista con un valor repetido. Muestra el resultado distinto. Nombra el pago perdido."
+      },
+      "fixtures": [
+        "M23-UNIQUE-IDENTITY-LENGTH",
+        "M23-ARRAY-IDENTITY-LENGTH"
+      ],
+      "hints": [
+        {
+          "en": "Use the identity function on a list with a repeated value.",
+          "es": "Usa la función identidad con una lista que tiene un valor repetido."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0019",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-MAYBE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M23.L1",
+      "conceptIds": [
+        "C-FUNCTORS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A report first applies `half(c) = Math.floor(c / 2)` to a list and then applies `half` again. A colleague joins the two passes into one pass with `half ∘ half`. Another colleague uses `Math.round(c / 4)`. For the list `[7, 6]`, compare the three results. Say which change a functor law supports.",
+        "es": "Un informe aplica primero `half(c) = Math.floor(c / 2)` a una lista y después aplica `half` otra vez. Una persona del equipo une las dos pasadas en una con `half ∘ half`. Otra usa `Math.round(c / 4)`. Con la lista `[7, 6]`, compara los tres resultados. Di qué cambio apoya una ley de funtor."
+      },
+      "solution": {
+        "en": "Two passes give `[3, 3]` and then `[1, 1]`. One pass with `half ∘ half` gives `[1, 1]`, and the composition law supports this for each list. `Math.round(c / 4)` gives `[2, 2]`. The law joins functions. It says nothing about a new formula with a different rounding.",
+        "es": "Dos pasadas dan `[3, 3]` y después `[1, 1]`. Una pasada con `half ∘ half` da `[1, 1]`, y la ley de composición lo apoya para cada lista. `Math.round(c / 4)` da `[2, 2]`. La ley une funciones. No dice nada sobre una fórmula nueva con otro redondeo."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates the two passes. Calculates the joined pass. Shows that the new formula is different. Names the composition law.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula las dos pasadas. Calcula la pasada única. Muestra que la fórmula nueva es distinta. Nombra la ley de composición."
+      },
+      "fixtures": [
+        "M23-HALF-TWICE-OF-7",
+        "M23-ROUND-QUARTER-OF-7"
+      ],
+      "hints": [
+        {
+          "en": "Calculate one element with each version.",
+          "es": "Calcula un elemento con cada versión."
+        }
+      ]
+    },
+    {
+      "id": "B-MA05-0007",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-BIFUNCTORS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M23.L2",
+      "conceptIds": [
+        "C-BIFUNCTORS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "An import gives `Result<number, number>`: an error with a line number, or a value in cents. The report must show `line 12` for an error on line 12 and `3 euros` for 300 cents. Write the two functions for `bimap`. Say which one runs for each case, and what `bimap(id, id, r)` gives.",
+        "es": "Una importación da `Result<number, number>`: un error con un número de línea, o un valor en céntimos. El informe debe mostrar `line 12` para un error en la línea 12 y `3 euros` para 300 céntimos. Escribe las dos funciones para `bimap`. Di cuál se ejecuta en cada caso y qué da `bimap(id, id, r)`."
+      },
+      "solution": {
+        "en": "The functions are ``(line) => `line ${line}` `` and ``(cents) => `${cents / 100} euros` ``. For an error only the first one runs, and for a value only the second one runs. `bimap(id, id, r)` gives a result equal to `r`. This is the identity law for the two sides.",
+        "es": "Las funciones son ``(line) => `line ${line}` `` y ``(cents) => `${cents / 100} euros` ``. Con un error solo se ejecuta la primera, y con un valor solo la segunda. `bimap(id, id, r)` da un resultado igual a `r`. Es la ley de identidad para los dos lados."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the function for the error. Writes the function for the value. Says which function runs. States the identity law.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la función para el error. Escribe la función para el valor. Dice qué función se ejecuta. Enuncia la ley de identidad."
+      },
+      "fixtures": [
+        "M23-BIMAP-VALUE-TEXT",
+        "M23-BIMAP-SWAPPED-TEXT"
+      ],
+      "hints": [
+        {
+          "en": "Both sides are numbers, so take care with the order of the functions.",
+          "es": "Los dos lados son números, así que ten cuidado con el orden de las funciones."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0028",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-CONTRAVARIANT"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M23.L2",
+      "conceptIds": [
+        "C-BIFUNCTORS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`isLong : Predicate<number>` is true for more than 10 days. A claim has the fields `opened` and `closed`, which are day numbers. The days open are the difference of the two numbers. Fictional rule: \"A claim that was open for more than 10 days needs a letter.\" Write the function that you need and the predicate on claims with `contramap`. Explain the direction of the function and of the predicates.",
+        "es": "`isLong : Predicate<number>` es verdadero con más de 10 días. Una reclamación tiene los campos `opened` y `closed`, que son números de día. Los días abierta son la diferencia de los dos números. Regla ficticia: «Una reclamación que estuvo abierta más de 10 días necesita una carta». Escribe la función que necesitas y el predicado sobre reclamaciones con `contramap`. Explica la dirección de la función y de los predicados."
+      },
+      "solution": {
+        "en": "`daysOpen : Claim → number` is `(claim) => claim.closed - claim.opened`. The predicate is `contramap(daysOpen, isLong)`. The function goes from `Claim` to `number`. The predicates go from `Predicate<number>` to `Predicate<Claim>`, in the opposite direction. The claim comes in first, so you need a way from the claim to the number.",
+        "es": "`daysOpen : Claim → number` es `(claim) => claim.closed - claim.opened`. El predicado es `contramap(daysOpen, isLong)`. La función va de `Claim` a `number`. Los predicados van de `Predicate<number>` a `Predicate<Claim>`, en la dirección contraria. Primero entra la reclamación, así que necesitas un camino de la reclamación al número."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the function from Claim to number. Writes the predicate with contramap. Gives both directions. Explains the inversion.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la función de Claim a number. Escribe el predicado con contramap. Da las dos direcciones. Explica la inversión."
+      },
+      "fixtures": [
+        "M23-CLAIM-LETTER-EXACTLY-10",
+        "M23-CONTRAMAP-SECOND-ARGUMENT"
+      ],
+      "hints": [
+        {
+          "en": "Which value comes in, and which value does `isLong` need?",
+          "es": "¿Qué valor entra y qué valor necesita `isLong`?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA05-0008",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-NATURAL",
+          "SRC-CTFP-POLYMORPHIC"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M24.L1",
+      "conceptIds": [
+        "C-NATURAL-TRANSFORMATIONS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Fictional rule: \"The statement shows the last claim of a list. If the list is empty, it shows nothing.\" Write `last<A>(items: readonly A[]): Option<A>`. Name the two functors. Say why the same function works for claims, dates and names. Give the result for an empty list.",
+        "es": "Regla ficticia: «El extracto muestra la última reclamación de una lista. Si la lista está vacía, no muestra nada». Escribe `last<A>(items: readonly A[]): Option<A>`. Nombra los dos funtores. Di por qué la misma función sirve para reclamaciones, fechas y nombres. Da el resultado con una lista vacía."
+      },
+      "solution": {
+        "en": "`items.length === 0 ? none : some(items[items.length - 1])`. The functors are the list and `Option`. The body uses the length and a position and does not look at a value, so the type `A` is free. For an empty list the result is `none`.",
+        "es": "`items.length === 0 ? none : some(items[items.length - 1])`. Los funtores son la lista y `Option`. El cuerpo usa la longitud y una posición y no mira ningún valor, así que el tipo `A` es libre. Con una lista vacía el resultado es `none`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the function with two cases. Names the two functors. Explains why A is free. Gives the result for an empty list.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la función con dos casos. Nombra los dos funtores. Explica por qué A es libre. Da el resultado con una lista vacía."
+      },
+      "fixtures": [
+        "M24-LAST-EMPTY-TAG",
+        "M24-LAST-ZERO-TAG"
+      ],
+      "hints": [
+        {
+          "en": "Which facts about the list does the body need?",
+          "es": "¿Qué datos de la lista necesita el cuerpo?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0020",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-NATURAL"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M24.L1",
+      "conceptIds": [
+        "C-NATURAL-TRANSFORMATIONS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "`toList<A>(option: Option<A>): A[]` gives an empty list for `none` and a list with one element for `some`. `first<A>` goes back. Calculate `first(toList(o))` for both cases of `o`. Calculate `toList(first(items))` for `[8, 6, 4]`. Say in which direction information is lost.",
+        "es": "`toList<A>(option: Option<A>): A[]` da una lista vacía para `none` y una lista con un elemento para `some`. `first<A>` va en la otra dirección. Calcula `first(toList(o))` para los dos casos de `o`. Calcula `toList(first(items))` para `[8, 6, 4]`. Di en qué dirección se pierde información."
+      },
+      "solution": {
+        "en": "`first(toList(none))` is `none`, and `first(toList(some(x)))` is `some(x)`. So this path gives the start value back. `toList(first([8, 6, 4]))` is `[8]`. From the list to the option, `first` keeps one element and loses the others.",
+        "es": "`first(toList(none))` es `none`, y `first(toList(some(x)))` es `some(x)`. Así este camino devuelve el valor inicial. `toList(first([8, 6, 4]))` es `[8]`. De la lista a la opción, `first` conserva un elemento y pierde los demás."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates the case none. Calculates the case some. Calculates the path from the list. Names the direction that loses information.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula el caso none. Calcula el caso some. Calcula el camino desde la lista. Nombra la dirección que pierde información."
+      },
+      "fixtures": [
+        "M24-LIST-AFTER-FIRST-LENGTH",
+        "M24-OPTION-ROUNDTRIP-VALUE"
+      ],
+      "hints": [
+        {
+          "en": "Treat the case `none` and the case `some` separately.",
+          "es": "Trata por separado el caso `none` y el caso `some`."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0021",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-NATURAL"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M24.L2",
+      "conceptIds": [
+        "C-NATURALITY-SQUARES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"Each benefit becomes 95 percent of its amount, the new amount is rounded down to a whole cent, and the letter shows the first benefit.\" For the list `[1010, 400, 90]`, calculate both paths of the square of `first`. Write the naturality condition. Say how many calls of the reduction each path makes and why the short path is safe.",
+        "es": "Regla ficticia: «Cada prestación pasa a ser el 95 por ciento de su importe, el importe nuevo se redondea hacia abajo a un céntimo entero, y la carta muestra la primera prestación». Con la lista `[1010, 400, 90]`, calcula los dos caminos del cuadrado de `first`. Escribe la condición de naturalidad. Di cuántas llamadas a la reducción hace cada camino y por qué es seguro el camino corto."
+      },
+      "solution": {
+        "en": "With the map first the list is `[959, 380, 85]`, and `first` gives `some(959)`. With `first` first, `some(1010)` becomes `some(959)`. The condition is `mapOption(f) ∘ first = first ∘ mapArray(f)`. The long path makes three calls and the short path makes one. The condition holds for each list and each pure `f`.",
+        "es": "Con el map primero la lista es `[959, 380, 85]`, y `first` da `some(959)`. Con `first` primero, `some(1010)` pasa a `some(959)`. La condición es `mapOption(f) ∘ first = first ∘ mapArray(f)`. El camino largo hace tres llamadas y el corto hace una. La condición vale para cada lista y cada función pura `f`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates the long path. Calculates the short path. Writes the condition. Compares the number of calls.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula el camino largo. Calcula el camino corto. Escribe la condición. Compara el número de llamadas."
+      },
+      "fixtures": [
+        "M24-REDUCED-FIRST-BENEFIT",
+        "M24-SHORT-PATH-CALLS"
+      ],
+      "hints": [
+        {
+          "en": "Multiply by 95, divide by 100 and round down.",
+          "es": "Multiplica por 95, divide entre 100 y redondea hacia abajo."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0022",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-NATURAL",
+          "SRC-CTFP-POLYMORPHIC"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M24.L2",
+      "conceptIds": [
+        "C-NATURALITY-SQUARES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`smallest : number[] → Option<number>` gives the smallest number. The rule changes debts to balances with `negate(x) = -x`. For the list `[3, 8, 5]`, calculate both paths. Then use `addOne(x) = x + 1` and calculate both paths again. Explain why the second result does not prove the naturality condition.",
+        "es": "`smallest : number[] → Option<number>` da el número más pequeño. La regla cambia deudas a saldos con `negate(x) = -x`. Con la lista `[3, 8, 5]`, calcula los dos caminos. Después usa `addOne(x) = x + 1` y calcula otra vez los dos caminos. Explica por qué el segundo resultado no demuestra la condición de naturalidad."
+      },
+      "solution": {
+        "en": "With `negate`, map first gives `[-3, -8, -5]` and the smallest is -8. Pick first gives 3 and then -3. The paths are different. With `addOne` both paths give 4, because this function keeps the order. The condition must hold for each function, so one function that agrees is only a sample.",
+        "es": "Con `negate`, el map primero da `[-3, -8, -5]` y el más pequeño es -8. La elección primero da 3 y después -3. Los caminos son distintos. Con `addOne` los dos caminos dan 4, porque esta función conserva el orden. La condición debe valer para cada función, así que una función que coincide es solo una muestra."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates map first with negate. Calculates pick first with negate. Calculates both paths with addOne. Says that one function is only a sample.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula el map primero con negate. Calcula la elección primero con negate. Calcula los dos caminos con addOne. Dice que una función es solo una muestra."
+      },
+      "fixtures": [
+        "M24-NEGATE-MAP-FIRST",
+        "M24-NEGATE-PICK-FIRST"
+      ],
+      "hints": [
+        {
+          "en": "Does the function keep the order of the numbers?",
+          "es": "¿Conserva la función el orden de los números?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0022",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-POLYMORPHIC"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M24.L2",
+      "conceptIds": [
+        "C-NATURALITY-SQUARES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A colleague says: \"The function is generic, so the square commutes.\" The function `firstText<A>(items: readonly A[]): Option<A>` returns the first element that has `typeof item === 'string'`, or `none`. Use `f = (x) => x.length` on the list `['ab', 'c']`. Calculate both paths and correct the sentence of the colleague.",
+        "es": "Una persona del equipo dice: «La función es genérica, así que el cuadrado conmuta». La función `firstText<A>(items: readonly A[]): Option<A>` devuelve el primer elemento con `typeof item === 'string'`, o `none`. Usa `f = (x) => x.length` con la lista `['ab', 'c']`. Calcula los dos caminos y corrige la frase de esa persona."
+      },
+      "solution": {
+        "en": "Pick first gives `some('ab')`, and the map gives `some(2)`. Map first gives `[2, 1]`, which has no text, so the result is `none`. The paths are different. A correct sentence is: a generic function that does not inspect its values commutes. TypeScript lets a generic function inspect them with `typeof`, so read the body or prove the condition.",
+        "es": "La elección primero da `some('ab')`, y el map da `some(2)`. El map primero da `[2, 1]`, que no tiene ningún texto, así que el resultado es `none`. Los caminos son distintos. Una frase correcta es: una función genérica que no inspecciona sus valores conmuta. TypeScript permite que una función genérica los inspeccione con `typeof`, así que lee el cuerpo o demuestra la condición."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates pick first. Calculates map first. Says that the body inspects the values. Corrects the sentence.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula la elección primero. Calcula el map primero. Dice que el cuerpo inspecciona los valores. Corrige la frase."
+      },
+      "fixtures": [
+        "M24-TEXT-PICK-FIRST-VALUE",
+        "M24-TEXT-MAP-FIRST-TAG"
+      ],
+      "hints": [
+        {
+          "en": "What does the list contain after the map?",
+          "es": "¿Qué contiene la lista después del map?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA05-0009",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-MONAD"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M26.L1",
+      "conceptIds": [
+        "C-MONADS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Fictional rule: \"A person joins the plan with an age written as digits. The age must be at least 18 and at most 75. Give the first reason for a refusal.\" Write the three checks as functions that return a `Result` and join them with `flatMap`. Give the result for `'17'`, `'80'` and `'x'`.",
+        "es": "Regla ficticia: «Una persona entra en el plan con una edad escrita con dígitos. La edad debe ser como mínimo 18 y como máximo 75. Da el primer motivo de un rechazo». Escribe las tres comprobaciones como funciones que devuelven un `Result` y únelas con `flatMap`. Da el resultado para `'17'`, `'80'` y `'x'`."
+      },
+      "solution": {
+        "en": "`parse`, `atLeast18` and `atMost75` each return `ok(value)` or an error. The join is `flatMap(flatMap(parse(text), atLeast18), atMost75)`. The results are the errors `too-young`, `too-old` and `not-a-number`. After an error, `flatMap` does not call the next check.",
+        "es": "`parse`, `atLeast18` y `atMost75` devuelven cada una `ok(value)` o un error. La unión es `flatMap(flatMap(parse(text), atLeast18), atMost75)`. Los resultados son los errores `too-young`, `too-old` y `not-a-number`. Después de un error, `flatMap` no llama a la comprobación siguiente."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes three checks with a Result. Joins them with flatMap. Gives the three results. Says that an error stops the calculation.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe tres comprobaciones con un Result. Las une con flatMap. Da los tres resultados. Dice que un error detiene el cálculo."
+      },
+      "fixtures": [
+        "M26-JOIN-AGE-75",
+        "M26-CHECKS-AFTER-PARSE-ERROR"
+      ],
+      "hints": [
+        {
+          "en": "Write one function for each condition of the rule.",
+          "es": "Escribe una función para cada condición de la regla."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0029",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-MONAD",
+          "SRC-CTFP-KLEISLI"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M26.L1",
+      "conceptIds": [
+        "C-MONADS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`map(f, r)` applies `f` to the value of a `Result`. The function `check : number → Result<'low', number>` can fail. Give the type of `map(check, r)` when `r` has the type `Result<'low', number>`. Compare it with `flatMap(r, check)`. Say which one you use for `(n) => n * 2` and why.",
+        "es": "`map(f, r)` aplica `f` al valor de un `Result`. La función `check : number → Result<'low', number>` puede fallar. Da el tipo de `map(check, r)` cuando `r` tiene el tipo `Result<'low', number>`. Compáralo con `flatMap(r, check)`. Di cuál usas para `(n) => n * 2` y por qué."
+      },
+      "solution": {
+        "en": "`map(check, r)` has the type `Result<'low', Result<'low', number>>`, with two levels. `flatMap(r, check)` has the type `Result<'low', number>`, with one level. The function `(n) => n * 2` cannot fail and returns a number, so use `map`. You can also write `flatMap(r, (n) => ok(n * 2))`.",
+        "es": "`map(check, r)` tiene el tipo `Result<'low', Result<'low', number>>`, con dos niveles. `flatMap(r, check)` tiene el tipo `Result<'low', number>`, con un nivel. La función `(n) => n * 2` no puede fallar y devuelve un número, así que usa `map`. También puedes escribir `flatMap(r, (n) => ok(n * 2))`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives the nested type. Gives the type with one level. Chooses map for a function that cannot fail. Explains the choice.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da el tipo anidado. Da el tipo con un nivel. Elige map para una función que no puede fallar. Explica la elección."
+      },
+      "fixtures": [
+        "M26-NESTED-INNER-TAG",
+        "M26-FLAT-TAG"
+      ],
+      "hints": [
+        {
+          "en": "Replace the value type by the output type of the function.",
+          "es": "Sustituye el tipo del valor por el tipo de salida de la función."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0023",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-MONAD"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M26.L1",
+      "conceptIds": [
+        "C-MONADS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "State the three monad laws for `ok` and `flatMap`. A colleague writes `flatMap(ok(40), atLeast18)` and `flatMap(result, ok)`. Make each expression simpler and name the law. Then prove associativity for the case that the first result is an error.",
+        "es": "Enuncia las tres leyes de la mónada para `ok` y `flatMap`. Una persona del equipo escribe `flatMap(ok(40), atLeast18)` y `flatMap(result, ok)`. Simplifica cada expresión y nombra la ley. Después demuestra la asociatividad para el caso en que el primer resultado es un error."
+      },
+      "solution": {
+        "en": "Left identity: `flatMap(ok(x), f) = f(x)`, so the first expression is `atLeast18(40)`. Right identity: `flatMap(r, ok) = r`, so the second expression is `result`. Associativity: `flatMap(flatMap(r, f), g) = flatMap(r, (x) => flatMap(f(x), g))`. If `r` is an error, `flatMap(r, f)` is `r`, and then `flatMap(r, g)` is `r`. The right side is also `r`.",
+        "es": "Identidad izquierda: `flatMap(ok(x), f) = f(x)`, así que la primera expresión es `atLeast18(40)`. Identidad derecha: `flatMap(r, ok) = r`, así que la segunda expresión es `result`. Asociatividad: `flatMap(flatMap(r, f), g) = flatMap(r, (x) => flatMap(f(x), g))`. Si `r` es un error, `flatMap(r, f)` es `r`, y después `flatMap(r, g)` es `r`. El lado derecho también es `r`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Uses left identity. Uses right identity. States associativity. Proves the error case.",
+        "es": "Una respuesta completa cumple cuatro criterios. Usa la identidad izquierda. Usa la identidad derecha. Enuncia la asociatividad. Demuestra el caso de error."
+      },
+      "fixtures": [
+        "M26-LEFT-IDENTITY-16",
+        "M26-RIGHT-IDENTITY-ERROR"
+      ],
+      "hints": [
+        {
+          "en": "Replace `flatMap` by its two cases.",
+          "es": "Sustituye `flatMap` por sus dos casos."
+        }
+      ]
+    },
+    {
+      "id": "B-MA05-0010",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-KLEISLI"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M26.L2",
+      "conceptIds": [
+        "C-KLEISLI"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`low` refuses an amount below 100 cents with `'too-low'`. `even` refuses an odd amount with `'odd'`. `andThen(f, g)` runs `f` and then `g`. Fictional rule: \"The new plan accepts an even amount of at least 100 cents. If both conditions fail, the letter gives the reason 'too-low'.\" Write the rule and say why the order matters here.",
+        "es": "`low` rechaza un importe por debajo de 100 céntimos con `'too-low'`. `even` rechaza un importe impar con `'odd'`. `andThen(f, g)` ejecuta `f` y después `g`. Regla ficticia: «El plan nuevo acepta un importe par de al menos 100 céntimos. Si fallan las dos condiciones, la carta da el motivo 'too-low'». Escribe la regla y di por qué importa aquí el orden."
+      },
+      "solution": {
+        "en": "The rule is `andThen(low, even)`. For 99 cents both conditions fail, and `low` runs first, so the reason is `too-low`. With `andThen(even, low)` the reason is `odd`. The compiler accepts both, because both arrows go from `number` to `number`. A test with 99 finds the wrong order.",
+        "es": "La regla es `andThen(low, even)`. Con 99 céntimos fallan las dos condiciones, y `low` se ejecuta primero, así que el motivo es `too-low`. Con `andThen(even, low)` el motivo es `odd`. El compilador acepta las dos, porque las dos flechas van de `number` a `number`. Una prueba con 99 encuentra el orden equivocado."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the composite in the correct order. Uses an amount that fails both conditions. Says that both orders compile. Names a test that finds the wrong order.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la compuesta en el orden correcto. Usa un importe que incumple las dos condiciones. Dice que los dos órdenes compilan. Nombra una prueba que encuentra el orden equivocado."
+      },
+      "fixtures": [
+        "M26-WRONG-ORDER-REASON-51",
+        "M26-RIGHT-ORDER-REASON-97"
+      ],
+      "hints": [
+        {
+          "en": "Find an amount that fails both conditions.",
+          "es": "Encuentra un importe que incumpla las dos condiciones."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0024",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-KLEISLI",
+          "SRC-CTFP-MONAD"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M26.L2",
+      "conceptIds": [
+        "C-KLEISLI"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Three functions have the types `read : string → Result<E, number>`, `grade : number → Result<E, Band>` and `letter : Band → Result<E, string>`. Give the start and the end of each arrow in the Kleisli category of `Result`. Write their composite and its type as a TypeScript function. Say what the identity arrow is and which law lets you group the composite in two ways.",
+        "es": "Tres funciones tienen los tipos `read : string → Result<E, number>`, `grade : number → Result<E, Band>` y `letter : Band → Result<E, string>`. Da el inicio y el final de cada flecha en la categoría de Kleisli de `Result`. Escribe su compuesta y su tipo como función de TypeScript. Di cuál es la flecha identidad y qué ley permite agrupar la compuesta de dos formas."
+      },
+      "solution": {
+        "en": "The arrows go from `string` to `number`, from `number` to `Band` and from `Band` to `string`. The composite is `andThen(andThen(read, grade), letter)`, with the type `(text: string) => Result<E, string>`. The identity arrow is `ok`. Associativity gives the same function for `andThen(read, andThen(grade, letter))`.",
+        "es": "Las flechas van de `string` a `number`, de `number` a `Band` y de `Band` a `string`. La compuesta es `andThen(andThen(read, grade), letter)`, con el tipo `(text: string) => Result<E, string>`. La flecha identidad es `ok`. La asociatividad da la misma función para `andThen(read, andThen(grade, letter))`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives the start and the end of the arrows. Writes the composite and its type. Names the identity arrow. Names associativity.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da el inicio y el final de las flechas. Escribe la compuesta y su tipo. Nombra la flecha identidad. Nombra la asociatividad."
+      },
+      "fixtures": [
+        "M26-KLEISLI-IDENTITY-NAME",
+        "M26-KLEISLI-GRADE-END"
+      ],
+      "hints": [
+        {
+          "en": "Leave out `Result` when you name the end of an arrow.",
+          "es": "Omite `Result` cuando nombres el final de una flecha."
+        }
+      ]
     }
   ]
 }

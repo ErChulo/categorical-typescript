@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 5,
+  "id": "M24.L1",
+  "moduleId": "M24",
+  "title": {
+    "en": "Change the structure, keep the values",
+    "es": "Cambiar la estructura y conservar los valores"
+  },
+  "concepts": [
+    "C-NATURAL-TRANSFORMATIONS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M23"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "discriminated-unions",
+      "generics"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-NATURAL",
+        "locator": "10 Natural Transformations",
+        "supportedClaim": "A natural transformation gives an arrow for each object, and the naturality condition makes the two paths of a square equal."
+      },
+      {
+        "sourceId": "SRC-CTFP-POLYMORPHIC",
+        "locator": "10.1 Polymorphic Functions",
+        "supportedClaim": "A function between functors that works for any type, with no limitations, is a natural transformation in the pure setting of the book."
+      }
+    ],
+    "adaptationDescription": "The definition of a natural transformation and the example of the first element of a list come from chapter 10 of Category Theory for Programmers. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Tell a change of structure from a change of values.",
+      "es": "Distinguir un cambio de estructura de un cambio de valores."
+    },
+    {
+      "en": "Write one function from lists to optional values for each type.",
+      "es": "Escribir una función de listas a valores opcionales para cada tipo."
+    },
+    {
+      "en": "Name the two functors and the family of functions.",
+      "es": "Nombrar los dos funtores y la familia de funciones."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"The payments of a member are in a list, newest first. The letter shows the newest payment. If there is no payment, the letter says so. The same rule applies to the address history.\"",
+          "es": "Esta regla de pensiones es ficticia: «Los pagos de un miembro están en una lista, con el más reciente primero. La carta muestra el pago más reciente. Si no hay ningún pago, la carta lo dice. La misma regla se aplica al historial de direcciones»."
+        },
+        {
+          "en": "The rule does not calculate a new payment. It changes the structure: from a list to one value or nothing.",
+          "es": "La regla no calcula un pago nuevo. Cambia la estructura: de una lista a un valor o nada."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is `payments[0]` with the return type `number`. For a list with payments it is correct.",
+          "es": "La solución simple es `payments[0]` con el tipo de retorno `number`. Con una lista que tiene pagos es correcta."
+        },
+        {
+          "en": "For an empty list, JavaScript gives `undefined`, but with the options of our project the compiler says `number`. The letter then shows the word `undefined`. The address history needs a second function with the same body.",
+          "es": "Con una lista vacía, JavaScript da `undefined`, pero con las opciones de nuestro proyecto el compilador dice `number`. La carta muestra entonces la palabra `undefined`. El historial de direcciones necesita una segunda función con el mismo cuerpo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Natural transformation",
+        "es": "Transformación natural"
+      },
+      "paragraphs": [
+        {
+          "en": "Write `first<A>(items: readonly A[]): Option<A>`. The two structures are functors with the maps of lesson 23.1. For each type `A` there is one function: `first` for payments, `first` for addresses and so on. This is a family of functions with one body.",
+          "es": "Escribe `first<A>(items: readonly A[]): Option<A>`. Las dos estructuras son funtores con los map de la lección 23.1. Para cada tipo `A` hay una función: `first` para pagos, `first` para direcciones, etcétera. Es una familia de funciones con un solo cuerpo."
+        },
+        {
+          "en": "A natural transformation from a functor `F` to a functor `G` is a family of arrows `F(A) → G(A)`, one for each object `A`, that agrees with the two maps. Here `F` is the list and `G` is `Option`. Lesson 24.2 writes the agreement as an equation and tests it.",
+          "es": "Una transformación natural de un funtor `F` a un funtor `G` es una familia de flechas `F(A) → G(A)`, una para cada objeto `A`, que concuerda con los dos map. Aquí `F` es la lista y `G` es `Option`. La lección 24.2 escribe esa concordancia como una ecuación y la prueba."
+        },
+        {
+          "en": "There are others. `toList` goes from `Option` to the list and gives a list with 0 or 1 element. `reverse` goes from the list to the list. None of them looks at the values. They select, copy or move them.",
+          "es": "Hay otras. `toList` va de `Option` a la lista y da una lista con 0 o 1 elementos. `reverse` va de la lista a la lista. Ninguna mira los valores. Los seleccionan, los copian o los mueven."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler makes the letter treat the case `none`. It checks that `first` gives a value of the element type. In the body, a value of type `A` can come only from the list, unless you use a type assertion or `any`. The compiler does not check that it is the first element.",
+          "es": "El compilador obliga a la carta a tratar el caso `none`. Comprueba que `first` dé un valor del tipo de los elementos. En el cuerpo, un valor de tipo `A` solo puede venir de la lista, salvo que uses una aserción de tipo o `any`. El compilador no comprueba que sea el primer elemento."
+        },
+        {
+          "en": "The tests sample a list of payments, a list of addresses, an empty list and a list whose first element is `undefined`. The last case shows why the function tests the length and not the value.",
+          "es": "Las pruebas muestrean una lista de pagos, una lista de direcciones, una lista vacía y una lista cuyo primer elemento es `undefined`. El último caso muestra por qué la función comprueba la longitud y no el valor."
+        },
+        {
+          "en": "The proof has two cases. If the length is 0, the result is `none`, and the rule asks for that. If the length is 1 or more, the element at position 0 exists and it is the newest one, because the list is newest first. The proof uses that condition of the rule. The type does not say that the list is in this order.",
+          "es": "La demostración tiene dos casos. Si la longitud es 0, el resultado es `none`, y la regla lo pide. Si la longitud es 1 o más, el elemento de la posición 0 existe y es el más reciente, porque la lista empieza por el más reciente. La demostración usa esa condición de la regla. El tipo no dice que la lista tenga ese orden."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. The file option.ts is the same as in lesson 23.1. Save it again if you start here.",
+      "es": "Continúa en pension-lab. El archivo option.ts es el mismo de la lección 23.1. Guárdalo otra vez si empiezas aquí."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/newest-simple.ts\nexport function newestPayment(payments: readonly number[]): number {\n  return payments[0];\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/newest-simple.ts. It compiles, but it is not correct for an empty list.",
+          "es": "Guarda esto como src/newest-simple.ts. Compila, pero no es correcta con una lista vacía."
+        }
+      },
+      {
+        "text": "// src/option.ts\nexport type Option<T> = { readonly tag: 'none' } | { readonly tag: 'some'; readonly value: T };\n\nexport const none: Option<never> = { tag: 'none' };\nexport function some<T>(value: T): Option<T> {\n  return { tag: 'some', value };\n}\n\nexport function mapOption<A, B>(f: (a: A) => B, option: Option<A>): Option<B> {\n  return option.tag === 'none' ? none : some(f(option.value));\n}\n\nexport function mapArray<A, B>(f: (a: A) => B, items: readonly A[]): B[] {\n  return items.map((item) => f(item));\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/option.ts. It has the two functors.",
+          "es": "Guarda esto como src/option.ts. Tiene los dos funtores."
+        }
+      },
+      {
+        "text": "// src/first-option.ts\nimport { none, some, type Option } from './option.js';\n\nexport function first<A>(items: readonly A[]): Option<A> {\n  return items.length === 0 ? none : some(items[0]);\n}\n\nexport function toList<A>(option: Option<A>): A[] {\n  return option.tag === 'none' ? [] : [option.value];\n}\n\nexport function letterLine(payments: readonly number[]): string {\n  const newest = first(payments);\n  return newest.tag === 'none' ? 'No payment.' : `Newest payment: ${newest.value} cents.`;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/first-option.ts. first and toList do not look at the values.",
+          "es": "Guarda esto como src/first-option.ts. first y toList no miran los valores."
+        }
+      },
+      {
+        "text": "// src/first-option-checks.ts\nimport { first } from './first-option.js';\n\n// @ts-expect-error the case none is not treated.\nexport const tooSoon: number = first([10000, 9800]).value;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/first-option-checks.ts. The last line is an expected error.",
+          "es": "Guarda esto como src/first-option-checks.ts. La última línea es un error esperado."
+        }
+      },
+      {
+        "text": "// test/first-option.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { newestPayment } from '../dist/newest-simple.js';\nimport { none, some } from '../dist/option.js';\nimport { first, letterLine, toList } from '../dist/first-option.js';\n\ntest('the simple solution gives undefined for an empty list', () => {\n  assert.equal(newestPayment([10000, 9800]), 10000);\n  assert.equal(newestPayment([]), undefined);\n});\n\ntest('one function serves payments and addresses', () => {\n  assert.deepEqual(first([10000, 9800]), some(10000));\n  assert.deepEqual(first(['Street 2', 'Street 1']), some('Street 2'));\n  assert.deepEqual(first([]), none);\n});\n\ntest('the length decides, not the value', () => {\n  assert.deepEqual(first([undefined]), some(undefined));\n});\n\ntest('the letter treats both cases', () => {\n  assert.equal(letterLine([10000, 9800]), 'Newest payment: 10000 cents.');\n  assert.equal(letterLine([]), 'No payment.');\n});\n\ntest('toList gives zero or one element', () => {\n  assert.deepEqual(toList(first([10000, 9800])), [10000]);\n  assert.deepEqual(toList(none), []);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/first-option.test.js. The first test records the defect of the simple solution.",
+          "es": "Guarda esto como test/first-option.test.js. La primera prueba registra el defecto de la solución simple."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/first-option.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 5 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 5 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M24.L1.P1",
+      "question": {
+        "en": "Is `raise` from lesson 23.1 a change of structure or a change of values? And `reverse` for lists?",
+        "es": "¿Es `raise` de la lección 23.1 un cambio de estructura o un cambio de valores? ¿Y `reverse` para listas?"
+      },
+      "answer": {
+        "en": "`raise` changes a value and knows no structure. `reverse` changes the structure and keeps each value. A rule often needs both, and lesson 24.2 shows when their order does not matter.",
+        "es": "`raise` cambia un valor y no conoce ninguna estructura. `reverse` cambia la estructura y conserva cada valor. Una regla necesita a menudo los dos, y la lección 24.2 muestra cuándo no importa su orden."
+      }
+    },
+    {
+      "id": "M24.L1.P2",
+      "question": {
+        "en": "A colleague writes `items[0] ? some(items[0]) : none`. For which payment is this wrong?",
+        "es": "Una persona del equipo escribe `items[0] ? some(items[0]) : none`. ¿Para qué pago es incorrecto?"
+      },
+      "answer": {
+        "en": "For a newest payment of 0. The number 0 is false in a condition, so the result is `none`. The letter then says that there is no payment. Test the length.",
+        "es": "Para un pago más reciente de 0. El número 0 es falso en una condición, así que el resultado es `none`. La carta dice entonces que no hay ningún pago. Comprueba la longitud."
+      }
+    },
+    {
+      "id": "M24.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"The letter shows the oldest payment.\" Write the generic function and its type. Does the type show the difference from `first`?",
+        "es": "Regla ficticia nueva: «La carta muestra el pago más antiguo». Escribe la función genérica y su tipo. ¿Muestra el tipo la diferencia con `first`?"
+      },
+      "answer": {
+        "en": "`last<A>(items: readonly A[]): Option<A>` returns `none` for length 0 and `some(items[items.length - 1])` in the other case. The type is the same as the type of `first`. Only a test with two or more different elements shows the difference.",
+        "es": "`last<A>(items: readonly A[]): Option<A>` devuelve `none` con longitud 0 y `some(items[items.length - 1])` en el otro caso. El tipo es el mismo que el de `first`. Solo una prueba con dos o más elementos distintos muestra la diferencia."
+      }
+    }
+  ]
+}

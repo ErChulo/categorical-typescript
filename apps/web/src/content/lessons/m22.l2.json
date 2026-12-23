@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 5,
+  "id": "M22.L2",
+  "moduleId": "M22",
+  "title": {
+    "en": "Monoids: an identity for the empty case",
+    "es": "Monoides: una identidad para el caso vacío"
+  },
+  "concepts": [
+    "C-MONOIDS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M17"
+    ],
+    "lessons": [
+      "M22.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-MONOID",
+        "locator": "3.4 Monoid as Set",
+        "supportedClaim": "A monoid has an associative operation and one element that is a unit for it."
+      },
+      {
+        "sourceId": "SRC-MDN-REDUCE",
+        "locator": "Exceptions",
+        "supportedClaim": "reduce throws an error for an empty array without an initial value."
+      },
+      {
+        "sourceId": "SRC-MDN-EVERY",
+        "locator": "Description",
+        "supportedClaim": "every returns true for an empty array."
+      }
+    ],
+    "adaptationDescription": "The definition of a monoid comes from chapter 3 of Category Theory for Programmers. The behaviour of reduce and every comes from MDN. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "State the two identity laws.",
+      "es": "Enunciar las dos leyes de identidad."
+    },
+    {
+      "en": "Write one fold that works for each monoid.",
+      "es": "Escribir un plegado que funciona con cada monoide."
+    },
+    {
+      "en": "Find a business decision that is hidden in an empty list.",
+      "es": "Encontrar una decisión de negocio que se oculta en una lista vacía."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"The month report adds the contributions of a member. A member without contributions has a total of 0. A member is ready for payment only when all the required documents are complete. A member without a list of documents is not ready.\"",
+          "es": "Esta regla de pensiones es ficticia: «El informe del mes suma las aportaciones de un miembro. Un miembro sin aportaciones tiene un total de 0. Un miembro está listo para el pago solo cuando todos los documentos requeridos están completos. Un miembro sin lista de documentos no está listo»."
+        },
+        {
+          "en": "The rule has two calculations over a list, and for each one it says what happens with an empty list.",
+          "es": "La regla tiene dos cálculos sobre una lista, y para cada uno dice qué pasa con una lista vacía."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution uses `amounts.reduce((x, y) => x + y)`. It is correct for a list with one or more amounts. For an empty list, `reduce` without an initial value throws a `TypeError`. The report stops at the first member without contributions.",
+          "es": "La solución simple usa `amounts.reduce((x, y) => x + y)`. Es correcta con una lista de uno o más importes. Con una lista vacía, `reduce` sin valor inicial lanza un `TypeError`. El informe se detiene en el primer miembro sin aportaciones."
+        },
+        {
+          "en": "For the documents, the simple solution uses `documents.every((complete) => complete)`. For an empty list, `every` gives `true`. The program pays a member without documents, and there is no error message.",
+          "es": "Para los documentos, la solución simple usa `documents.every((complete) => complete)`. Con una lista vacía, `every` da `true`. El programa paga a un miembro sin documentos, y no hay ningún mensaje de error."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Monoid and fold",
+        "es": "Monoide y plegado"
+      },
+      "paragraphs": [
+        {
+          "en": "A monoid is a set with an associative operation `•` and an identity element `e`. The identity laws are `e • x = x` and `x • e = x`. For addition of integers, `e` is 0. For \"and\" on truth values, `e` is `true`. The identity is the correct answer for an empty list, because it changes nothing.",
+          "es": "Un monoide es un conjunto con una operación asociativa `•` y un elemento identidad `e`. Las leyes de identidad son `e • x = x` y `x • e = x`. Para la suma de enteros, `e` es 0. Para «y» sobre valores de verdad, `e` es `true`. La identidad es la respuesta correcta para una lista vacía, porque no cambia nada."
+        },
+        {
+          "en": "The type `Monoid<T>` has two fields, `empty` and `combine`. The function `fold` starts with `empty` and combines each element. One tested loop now serves sums, subtotals and conditions.",
+          "es": "El tipo `Monoid<T>` tiene dos campos, `empty` y `combine`. La función `fold` empieza con `empty` y combina cada elemento. Un solo bucle probado sirve ahora para sumas, subtotales y condiciones."
+        },
+        {
+          "en": "The mathematics does not decide the business rule. \"All documents of an empty list are complete\" is true in logic. The rule says that this member is not ready. So `isReady` needs a second predicate: the list is not empty. The monoid makes the empty case visible, and the rule decides it.",
+          "es": "Las matemáticas no deciden la regla de negocio. «Todos los documentos de una lista vacía están completos» es verdadero en lógica. La regla dice que este miembro no está listo. Por eso `isReady` necesita un segundo predicado: la lista no está vacía. El monoide hace visible el caso vacío, y la regla lo decide."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that `empty` and `combine` use the same type `T`. It does not check the laws. `{ empty: 1, combine: (x, y) => x + y }` has the type `Monoid<number>` and gives a wrong total for each list.",
+          "es": "El compilador comprueba que `empty` y `combine` usen el mismo tipo `T`. No comprueba las leyes. `{ empty: 1, combine: (x, y) => x + y }` tiene el tipo `Monoid<number>` y da un total equivocado para cada lista."
+        },
+        {
+          "en": "The function `identityHolds` samples the identity laws. The tests use it to accept `sum` and to reject the wrong monoid. For the type `boolean`, two values are the complete set, so the test of `all` covers each case.",
+          "es": "La función `identityHolds` muestrea las leyes de identidad. Las pruebas la usan para aceptar `sum` y para rechazar el monoide equivocado. Con el tipo `boolean`, dos valores son el conjunto completo, así que la prueba de `all` cubre todos los casos."
+        },
+        {
+          "en": "The right identity law, associativity and induction show that a long list can be cut at any place. `fold(first part) • fold(second part) = fold(complete list)`. With an empty second part, this is the law `x • e = x`. Each new element at the end of the second part follows from associativity.",
+          "es": "La ley de identidad derecha, la asociatividad y la inducción muestran que una lista larga se puede cortar en cualquier lugar. `fold(primera parte) • fold(segunda parte) = fold(lista completa)`. Con una segunda parte vacía, es la ley `x • e = x`. Cada elemento nuevo al final de la segunda parte se sigue de la asociatividad."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. The first file fails for an empty list. The second file gives the empty case a name.",
+      "es": "Continúa en pension-lab. El primer archivo falla con una lista vacía. El segundo da un nombre al caso vacío."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/fold-simple.ts\nexport function totalOf(amounts: readonly number[]): number {\n  return amounts.reduce((x, y) => x + y);\n}\n\nexport function allComplete(documents: readonly boolean[]): boolean {\n  return documents.every((complete) => complete);\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/fold-simple.ts. Both functions have a problem with an empty list.",
+          "es": "Guarda esto como src/fold-simple.ts. Las dos funciones tienen un problema con una lista vacía."
+        }
+      },
+      {
+        "text": "// src/monoid.ts\nexport interface Monoid<T> {\n  readonly empty: T;\n  readonly combine: (x: T, y: T) => T;\n}\n\nexport function fold<T>(monoid: Monoid<T>, items: readonly T[]): T {\n  let result = monoid.empty;\n  for (const item of items) result = monoid.combine(result, item);\n  return result;\n}\n\nexport const sum: Monoid<number> = { empty: 0, combine: (x, y) => x + y };\nexport const all: Monoid<boolean> = { empty: true, combine: (x, y) => x && y };\n\nexport function isReady(documents: readonly boolean[]): boolean {\n  return documents.length > 0 && fold(all, documents);\n}\n\nexport function identityHolds<T>(monoid: Monoid<T>, samples: readonly T[]): boolean {\n  return samples.every(\n    (x) => monoid.combine(monoid.empty, x) === x && monoid.combine(x, monoid.empty) === x,\n  );\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/monoid.ts. isReady has the decision of the rule about the empty list.",
+          "es": "Guarda esto como src/monoid.ts. isReady tiene la decisión de la regla sobre la lista vacía."
+        }
+      },
+      {
+        "text": "// src/monoid-checks.ts\nimport type { Monoid } from './monoid.js';\n\n// This value compiles, but it breaks the identity laws.\nexport const wrongSum: Monoid<number> = { empty: 1, combine: (x, y) => x + y };\n\n// @ts-expect-error the identity must be a number.\nexport const wrongType: Monoid<number> = { empty: '0', combine: (x, y) => x + y };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/monoid-checks.ts. The compiler rejects the wrong type and accepts the wrong law.",
+          "es": "Guarda esto como src/monoid-checks.ts. El compilador rechaza el tipo equivocado y acepta la ley equivocada."
+        }
+      },
+      {
+        "text": "// test/monoid.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { allComplete, totalOf } from '../dist/fold-simple.js';\nimport { all, fold, identityHolds, isReady, sum } from '../dist/monoid.js';\nimport { wrongSum } from '../dist/monoid-checks.js';\n\ntest('the simple solution fails for an empty list', () => {\n  assert.throws(() => totalOf([]), TypeError);\n  assert.equal(allComplete([]), true);\n});\n\ntest('the fold gives the identity for an empty list', () => {\n  assert.equal(fold(sum, []), 0);\n  assert.equal(fold(sum, [100, 250, 50]), 400);\n});\n\ntest('the rule decides the empty list of documents', () => {\n  assert.equal(isReady([]), false);\n  assert.equal(isReady([true, true]), true);\n  assert.equal(isReady([true, false]), false);\n});\n\ntest('the samples find a wrong identity', () => {\n  assert.equal(identityHolds(sum, [0, 1, 250]), true);\n  assert.equal(identityHolds(all, [true, false]), true);\n  assert.equal(identityHolds(wrongSum, [0, 1, 250]), false);\n});\n\ntest('a list can be cut at each place', () => {\n  const amounts = [100, 250, 50];\n  for (let cut = 0; cut <= amounts.length; cut += 1) {\n    const parts = sum.combine(fold(sum, amounts.slice(0, cut)), fold(sum, amounts.slice(cut)));\n    assert.equal(parts, 400);\n  }\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/monoid.test.js. The fourth test shows that a test can find a wrong law.",
+          "es": "Guarda esto como test/monoid.test.js. La cuarta prueba muestra que una prueba puede encontrar una ley equivocada."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/monoid.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 5 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 5 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M22.L2.P1",
+      "question": {
+        "en": "Give the identity for each operation: multiplication of numbers, joining of texts, \"or\" on truth values.",
+        "es": "Da la identidad de cada operación: multiplicación de números, unión de textos, «o» sobre valores de verdad."
+      },
+      "answer": {
+        "en": "1, the empty text `''` and `false`. Check one of them: `false || x` is `x`, and `x || false` is `x`.",
+        "es": "1, el texto vacío `''` y `false`. Comprueba una: `false || x` es `x`, y `x || false` es `x`."
+      }
+    },
+    {
+      "id": "M22.L2.P2",
+      "question": {
+        "en": "Does `Math.max` on whole cents from 0 have an identity? And on all numbers?",
+        "es": "¿Tiene identidad `Math.max` con céntimos enteros desde 0? ¿Y con todos los números?"
+      },
+      "answer": {
+        "en": "For cents from 0, the identity is 0, because `Math.max(0, x) = x`. For all numbers it is `-Infinity`. A report must then show an empty office in a special way, because `-Infinity` is not an amount of money.",
+        "es": "Con céntimos desde 0, la identidad es 0, porque `Math.max(0, x) = x`. Con todos los números es `-Infinity`. Un informe debe entonces mostrar de forma especial una oficina vacía, porque `-Infinity` no es un importe de dinero."
+      }
+    },
+    {
+      "id": "M22.L2.P3",
+      "question": {
+        "en": "New fictional rule: \"A claim is urgent when at least one reason is urgent. A claim without reasons is not urgent.\" Give the monoid. Does the rule need a second predicate as in `isReady`?",
+        "es": "Regla ficticia nueva: «Una reclamación es urgente cuando al menos un motivo es urgente. Una reclamación sin motivos no es urgente». Da el monoide. ¿Necesita la regla un segundo predicado como en `isReady`?"
+      },
+      "answer": {
+        "en": "`{ empty: false, combine: (x, y) => x || y }`. No second predicate is necessary. The identity gives `false` for an empty list, and the rule says the same. Compare the identity with the rule each time. Here they agree. For the documents they did not agree.",
+        "es": "`{ empty: false, combine: (x, y) => x || y }`. No hace falta un segundo predicado. La identidad da `false` con una lista vacía, y la regla dice lo mismo. Compara la identidad con la regla cada vez. Aquí coinciden. Con los documentos no coincidían."
+      }
+    }
+  ]
+}

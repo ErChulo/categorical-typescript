@@ -8,11 +8,11 @@ count targets, examples, hints or variants as items.
 
 | Measure | Target | Actual | Met |
 |---|---:|---:|---|
-| Verified exercises (counted) | 1025 | 57 | no |
-| Pure mechanics | 580 | 32 | no |
-| Mathematical, categorical, applied | 445 | 25 | no |
+| Verified exercises (counted) | 1025 | 97 | no |
+| Pure mechanics | 580 | 47 | no |
+| Mathematical, categorical, applied | 445 | 50 | no |
 | Draft or blocked items (not counted) | — | 0 | — |
-| All authored items | — | 57 | — |
+| All authored items | — | 97 | — |
 
 Only verified items count toward G29. A draft or blocked item cannot close a gap or meet a floor.
 
@@ -21,30 +21,30 @@ Only verified items count toward G29. A draft or blocked item cannot close a gap
 | Code | Coverage | Minimum | Actual | Gap |
 |---|---|---:|---:|---:|
 | TS01 | Variables, constants, primitive types, inference | 25 | 0 | 25 |
-| TS02 | Operators, expressions, precedence and evaluation | 25 | 0 | 25 |
-| TS03 | Control flow and iteration | 25 | 0 | 25 |
-| TS04 | Functions, parameters, overloads and return types | 40 | 1 | 39 |
+| TS02 | Operators, expressions, precedence and evaluation | 25 | 1 | 24 |
+| TS03 | Control flow and iteration | 25 | 1 | 24 |
+| TS04 | Functions, parameters, overloads and return types | 40 | 2 | 38 |
 | TS05 | Objects, arrays, tuples, destructuring and spread | 40 | 1 | 39 |
-| TS06 | Literal, union and intersection types | 30 | 2 | 28 |
+| TS06 | Literal, union and intersection types | 30 | 3 | 27 |
 | TS07 | Type aliases and interfaces | 25 | 0 | 25 |
-| TS08 | Nullability, optional properties and special types | 30 | 5 | 25 |
-| TS09 | Narrowing, guards and exhaustive handling | 30 | 3 | 27 |
-| TS10 | Generics, constraints and inference | 40 | 0 | 40 |
+| TS08 | Nullability, optional properties and special types | 30 | 6 | 24 |
+| TS09 | Narrowing, guards and exhaustive handling | 30 | 4 | 26 |
+| TS10 | Generics, constraints and inference | 40 | 3 | 37 |
 | TS11 | Structural typing, assignability and variance | 25 | 0 | 25 |
-| TS12 | Higher-order functions and closures | 30 | 0 | 30 |
-| TS13 | Mapped and conditional types, infer, keyof | 35 | 0 | 35 |
-| TS14 | Utility types and their semantics | 25 | 0 | 25 |
+| TS12 | Higher-order functions and closures | 30 | 1 | 29 |
+| TS13 | Mapped and conditional types, infer, keyof | 35 | 1 | 34 |
+| TS14 | Utility types and their semantics | 25 | 2 | 23 |
 | TS15 | Classes and object-oriented features | 25 | 0 | 25 |
 | TS16 | Modules, namespaces and imports | 20 | 1 | 19 |
 | TS17 | Promises and asynchronous programming | 30 | 0 | 30 |
 | TS18 | Error handling and exception semantics | 20 | 0 | 20 |
 | TS19 | Compiler configuration and diagnostics | 25 | 10 | 15 |
-| TS20 | Testing, debugging and refactoring | 35 | 9 | 26 |
-| MA01 | Dimensional and semantic reasoning | 60 | 0 | 60 |
-| MA02 | Type algebra, set theory and logical reasoning | 80 | 19 | 61 |
-| MA03 | Mathematical models into TypeScript | 80 | 2 | 78 |
-| MA04 | Categorical equations, laws and diagrams | 60 | 4 | 56 |
-| MA05 | Lifting and computational contexts | 60 | 0 | 60 |
+| TS20 | Testing, debugging and refactoring | 35 | 11 | 24 |
+| MA01 | Dimensional and semantic reasoning | 60 | 1 | 59 |
+| MA02 | Type algebra, set theory and logical reasoning | 80 | 24 | 56 |
+| MA03 | Mathematical models into TypeScript | 80 | 6 | 74 |
+| MA04 | Categorical equations, laws and diagrams | 60 | 14 | 46 |
+| MA05 | Lifting and computational contexts | 60 | 5 | 55 |
 | MA06 | Complete engineering problems, S01–S08 | 70 | 0 | 70 |
 | MA07 | Requirement changes, S01–S08 | 35 | 0 | 35 |
 
@@ -65,8 +65,8 @@ Only verified items count toward G29. A draft or blocked item cannot close a gap
 | Level | Actual |
 |---|---:|
 | L1 | 0 |
-| L2 | 19 |
-| L3 | 38 |
+| L2 | 33 |
+| L3 | 64 |
 | L4 | 0 |
 | L5 | 0 |
 | L6 | 0 |
@@ -78,30 +78,30 @@ floor. Current result: level floor not met; applied L5–L6 not met.
 ## Gaps
 
 - TS01: 25 more
-- TS02: 25 more
-- TS03: 25 more
-- TS04: 39 more
+- TS02: 24 more
+- TS03: 24 more
+- TS04: 38 more
 - TS05: 39 more
-- TS06: 28 more
+- TS06: 27 more
 - TS07: 25 more
-- TS08: 25 more
-- TS09: 27 more
-- TS10: 40 more
+- TS08: 24 more
+- TS09: 26 more
+- TS10: 37 more
 - TS11: 25 more
-- TS12: 30 more
-- TS13: 35 more
-- TS14: 25 more
+- TS12: 29 more
+- TS13: 34 more
+- TS14: 23 more
 - TS15: 25 more
 - TS16: 19 more
 - TS17: 30 more
 - TS18: 20 more
 - TS19: 15 more
-- TS20: 26 more
-- MA01: 60 more
-- MA02: 61 more
-- MA03: 78 more
-- MA04: 56 more
-- MA05: 60 more
+- TS20: 24 more
+- MA01: 59 more
+- MA02: 56 more
+- MA03: 74 more
+- MA04: 46 more
+- MA05: 55 more
 - MA06: 70 more
 - MA07: 35 more
 

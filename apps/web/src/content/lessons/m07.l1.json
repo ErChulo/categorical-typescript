@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 5,
+  "id": "M07.L1",
+  "moduleId": "M07",
+  "title": {
+    "en": "Functions as arrows with a domain and a codomain",
+    "es": "Funciones como flechas con dominio y codominio"
+  },
+  "concepts": [
+    "C-TYPED-MORPHISMS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M06"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "literal-types",
+      "union-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-SETS",
+        "locator": "2.3 What Are Types?",
+        "supportedClaim": "In the category Set, objects are sets and morphisms are functions, and types are read as sets."
+      },
+      {
+        "sourceId": "SRC-CTFP-COMPOSITION",
+        "locator": "1.2 Properties of Composition",
+        "supportedClaim": "Composition of arrows is associative and each object has an identity arrow."
+      }
+    ],
+    "adaptationDescription": "The reading of types as objects and functions as arrows comes from chapters 1 and 2 of Category Theory for Programmers. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Name the domain and the codomain of each step of a rule.",
+      "es": "Nombrar el dominio y el codominio de cada paso de una regla."
+    },
+    {
+      "en": "Split one rule into two functions with a type between them.",
+      "es": "Dividir una regla en dos funciones con un tipo entre ellas."
+    },
+    {
+      "en": "Use a table as a function with a finite domain.",
+      "es": "Usar una tabla como una función con dominio finito."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"A member with fewer than 3 years of service has no vested benefit. From 3 years to fewer than 5 years, half of the benefit is vested. From 5 years, all of it is vested.\"",
+          "es": "Esta regla de pensiones es ficticia: «Un miembro con menos de 3 años de servicio no tiene prestación consolidada. Desde 3 años y con menos de 5, la mitad de la prestación está consolidada. Desde 5 años, está consolidada toda»."
+        },
+        {
+          "en": "The rule goes from years to a percentage. A letter to the member must also say the name of the band: none, partial or full.",
+          "es": "La regla va de los años a un porcentaje. Una carta al miembro también debe decir el nombre de la banda: ninguna, parcial o total."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is one function from years to percent: `years < 3 ? 0 : years < 5 ? 50 : 100`. It is short and it is correct for the percentage.",
+          "es": "La solución simple es una función de años a porcentaje: `years < 3 ? 0 : years < 5 ? 50 : 100`. Es corta y es correcta para el porcentaje."
+        },
+        {
+          "en": "The letter needs the band. A second function copies the limits 3 and 5. If the plan changes a limit, a person must change two functions. The band is a real part of the rule, but no type names it.",
+          "es": "La carta necesita la banda. Una segunda función copia los límites 3 y 5. Si el plan cambia un límite, una persona debe cambiar dos funciones. La banda es una parte real de la regla, pero ningún tipo la nombra."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Objects and arrows",
+        "es": "Objetos y flechas"
+      },
+      "paragraphs": [
+        {
+          "en": "Write the rule as two arrows: `bandOf : number → Band` and `percentOf : Band → Percent`. The type before the arrow is the domain. The type after the arrow is the codomain. A category has objects and arrows between them. Here the objects are types and the arrows are functions.",
+          "es": "Escribe la regla como dos flechas: `bandOf : number → Band` y `percentOf : Band → Percent`. El tipo antes de la flecha es el dominio. El tipo después de la flecha es el codominio. Una categoría tiene objetos y flechas entre ellos. Aquí los objetos son tipos y las flechas son funciones."
+        },
+        {
+          "en": "Two arrows compose when the codomain of the first is the domain of the second. `vestedPercent(years) = percentOf(bandOf(years))` is their composite, `percentOf ∘ bandOf`. Read it from right to left: first the band, then the percentage.",
+          "es": "Dos flechas se componen cuando el codominio de la primera es el dominio de la segunda. `vestedPercent(years) = percentOf(bandOf(years))` es su compuesta, `percentOf ∘ bandOf`. Léela de derecha a izquierda: primero la banda, después el porcentaje."
+        },
+        {
+          "en": "The limits are now in one place, and the letter uses `bandOf`. `Band` is a finite set, so `percentOf` can be a table. A table with one row for each input is a function.",
+          "es": "Los límites están ahora en un solo lugar, y la carta usa `bandOf`. `Band` es un conjunto finito, así que `percentOf` puede ser una tabla. Una tabla con una fila para cada entrada es una función."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that the two arrows meet at `Band`. It rejects `percentOf(4)` with TS2345, because 4 is not a band. It accepts `bandOf(percentOf('full'))`, because a percentage is also a number. That call has no meaning in the rule. A type for years would stop it.",
+          "es": "El compilador comprueba que las dos flechas se encuentren en `Band`. Rechaza `percentOf(4)` con TS2345, porque 4 no es una banda. Acepta `bandOf(percentOf('full'))`, porque un porcentaje también es un número. Esa llamada no tiene sentido en la regla. Un tipo para los años la evitaría."
+        },
+        {
+          "en": "The tests check each limit and one value below it: 2.9 and 3, 4.9 and 5. They also compare the composite with the simple solution for the years 0 to 40. That is a sample, because the domain `number` has more values.",
+          "es": "Las pruebas comprueban cada límite y un valor por debajo: 2,9 y 3, 4,9 y 5. También comparan la compuesta con la solución simple para los años de 0 a 40. Eso es una muestra, porque el dominio `number` tiene más valores."
+        },
+        {
+          "en": "A proof by three cases covers every valid number of years. If `years < 3`, the band is `none` and the table gives 0. If `3 ≤ years < 5`, the band is `partial` and the table gives 50. If `years ≥ 5`, the band is `full` and the table gives 100. These are the three lines of the rule.",
+          "es": "Una demostración por tres casos cubre todo número válido de años. Si `years < 3`, la banda es `none` y la tabla da 0. Si `3 ≤ years < 5`, la banda es `partial` y la tabla da 50. Si `years ≥ 5`, la banda es `full` y la tabla da 100. Son las tres frases de la regla."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. The first file has one function. The second file has two arrows and their composite.",
+      "es": "Continúa en pension-lab. El primer archivo tiene una función. El segundo tiene dos flechas y su compuesta."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/vesting-simple.ts\nexport function percentFromYears(years: number): number {\n  return years < 3 ? 0 : years < 5 ? 50 : 100;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/vesting-simple.ts. The limits and the percentages are in one expression.",
+          "es": "Guarda esto como src/vesting-simple.ts. Los límites y los porcentajes están en una expresión."
+        }
+      },
+      {
+        "text": "// src/vesting.ts\nexport type Band = 'none' | 'partial' | 'full';\nexport type Percent = 0 | 50 | 100;\n\nexport function bandOf(years: number): Band {\n  if (years < 3) return 'none';\n  if (years < 5) return 'partial';\n  return 'full';\n}\n\nconst percents: Readonly<Record<Band, Percent>> = { none: 0, partial: 50, full: 100 };\n\nexport function percentOf(band: Band): Percent {\n  return percents[band];\n}\n\nexport function vestedPercent(years: number): Percent {\n  return percentOf(bandOf(years));\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/vesting.ts. vestedPercent is the composite of percentOf after bandOf.",
+          "es": "Guarda esto como src/vesting.ts. vestedPercent es la compuesta de percentOf después de bandOf."
+        }
+      },
+      {
+        "text": "// src/vesting-checks.ts\nimport { bandOf, percentOf } from './vesting.js';\n\n// @ts-expect-error 4 is a number of years, not a band.\nexport const skipsAStep = percentOf(4);\n// This line compiles, but it has no meaning in the rule.\nexport const meaningless = bandOf(percentOf('full'));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/vesting-checks.ts. The first call is an expected error. The second call shows a limit of the type number.",
+          "es": "Guarda esto como src/vesting-checks.ts. La primera llamada es un error esperado. La segunda muestra un límite del tipo number."
+        }
+      },
+      {
+        "text": "// test/vesting.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { percentFromYears } from '../dist/vesting-simple.js';\nimport { bandOf, percentOf, vestedPercent } from '../dist/vesting.js';\n\ntest('the band changes at 3 and at 5 years', () => {\n  assert.equal(bandOf(2.9), 'none');\n  assert.equal(bandOf(3), 'partial');\n  assert.equal(bandOf(4.9), 'partial');\n  assert.equal(bandOf(5), 'full');\n});\n\ntest('the table gives one percentage for each band', () => {\n  assert.equal(percentOf('none'), 0);\n  assert.equal(percentOf('partial'), 50);\n  assert.equal(percentOf('full'), 100);\n});\n\ntest('the composite agrees with the simple solution', () => {\n  for (let years = 0; years <= 40; years += 1) {\n    assert.equal(vestedPercent(years), percentFromYears(years));\n  }\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/vesting.test.js. The first test uses the limits of the rule.",
+          "es": "Guarda esto como test/vesting.test.js. La primera prueba usa los límites de la regla."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/vesting.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 3 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 3 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M07.L1.P1",
+      "question": {
+        "en": "Give the domain and the codomain of `bandOf`, `percentOf` and `vestedPercent`.",
+        "es": "Da el dominio y el codominio de `bandOf`, `percentOf` y `vestedPercent`."
+      },
+      "answer": {
+        "en": "`bandOf : number → Band`, `percentOf : Band → Percent` and `vestedPercent : number → Percent`. The type `Band` is inside the composite and does not appear in its signature.",
+        "es": "`bandOf : number → Band`, `percentOf : Band → Percent` y `vestedPercent : number → Percent`. El tipo `Band` está dentro de la compuesta y no aparece en su firma."
+      }
+    },
+    {
+      "id": "M07.L1.P2",
+      "question": {
+        "en": "How many functions exist from `Band` to `Percent`? How many of them are the rule?",
+        "es": "¿Cuántas funciones existen de `Band` a `Percent`? ¿Cuántas de ellas son la regla?"
+      },
+      "answer": {
+        "en": "Each of the 3 bands has 3 possible results, so there are `3^3 = 27` functions. All 27 tables have the correct type. One is the rule. The types make the choice smaller, and the tests of the table check the choice.",
+        "es": "Cada una de las 3 bandas tiene 3 resultados posibles, así que hay `3^3 = 27` funciones. Las 27 tablas tienen el tipo correcto. Una es la regla. Los tipos reducen las opciones, y las pruebas de la tabla comprueban la elección."
+      }
+    },
+    {
+      "id": "M07.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"A member with a full band gets a yellow letter. Each other member gets a white letter.\" Write the new arrow and its composite with `bandOf`. Which existing function changes?",
+        "es": "Regla ficticia nueva: «Un miembro con banda total recibe una carta amarilla. Los demás reciben una carta blanca». Escribe la flecha nueva y su compuesta con `bandOf`. ¿Qué función existente cambia?"
+      },
+      "answer": {
+        "en": "`letterOf : Band → 'yellow' | 'white'` is a table with the rows none, partial and full. The composite is `letterOf(bandOf(years))`. No existing function changes. That is the benefit of the name `Band`: a new rule starts from it.",
+        "es": "`letterOf : Band → 'yellow' | 'white'` es una tabla con las filas none, partial y full. La compuesta es `letterOf(bandOf(years))`. No cambia ninguna función existente. Ese es el beneficio del nombre `Band`: una regla nueva parte de él."
+      }
+    }
+  ]
+}

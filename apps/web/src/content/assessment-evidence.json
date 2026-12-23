@@ -452,5 +452,405 @@
     "module": "M12",
     "kind": "typescript",
     "source": "const a: unknown = null; const b: unknown = undefined; console.log(a === b);"
+  },
+  "euro-tenths-equal": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "const a:number=0.7,b:number=0.1;console.log(a+b===0.8)"
+  },
+  "cent-tenths-equal": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "const a:number=70,b:number=10;console.log(a+b===80)"
+  },
+  "valid-amount-count": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "const isCents=(v:number)=>Number.isSafeInteger(v)&&v>=0;console.log([12.5,-1,NaN,1200].filter(isCents).length)"
+  },
+  "nan-not-nan": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "const x:number=NaN;console.log(x!==x)"
+  },
+  "closure-north-last": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "const makeCounter=()=>{let last=0;return()=>{last+=1;return last;};};const north=makeCounter(),south=makeCounter();north();north();south();console.log(north())"
+  },
+  "shared-counter-last": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "let last=0;const next=()=>{last+=1;return last;};const north=next,south=next;north();north();south();console.log(north())"
+  },
+  "loan-positive-count": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "function* g(){let b=900;while(true){yield b;b-=200;}}const r:number[]=[];for(const b of g()){if(b<=0)break;r.push(b);}console.log(r.length)"
+  },
+  "loan-last-collected": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "function* g(){let b=900;while(true){yield b;b-=200;}}const r:number[]=[];for(const b of g()){if(b<=0)break;r.push(b);}console.log(r.at(-1))"
+  },
+  "balance-month-12": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "let b=500;for(let i=0;i<12;i++)b+=120;console.log(b)"
+  },
+  "first-month-over-1000": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "let b=500,m=0;while(b<=1000){b+=120;m++;}console.log(m)"
+  },
+  "union-size-channel": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "console.log(new Set(['post','email','phone','email','app']).size)"
+  },
+  "intersection-size-channel": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "type C='post'|'email'|'phone';type D='email'|'app';const only:C&D='email';const all:readonly(C&D)[]=[only];const check:[Exclude<C&D,'email'>] extends [never]?1:2=1;console.log(all.length*check)"
+  },
+  "plan-to-paid-compiles": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "type Plan='basic'|'plus'|'full';type Paid='plus'|'full';type R=[Plan] extends [Paid]?'yes':'no';const r:R='no';console.log(r)"
+  },
+  "paid-to-plan-compiles": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "type Plan='basic'|'plus'|'full';type Paid='plus'|'full';type R=[Paid] extends [Plan]?'yes':'no';const r:R='yes';console.log(r)"
+  },
+  "plus-year-total": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "const t:Readonly<Record<'basic'|'plus'|'full',number>>={basic:12,plus:13,full:14};console.log(t.plus*1500)"
+  },
+  "wrong-number-compiles": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "const t:Readonly<Record<'basic'|'plus'|'full',number>>={basic:12,plus:31,full:14};console.log(t.plus>0?'yes':'no')"
+  },
+  "typeof-quoted-three": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "const v:unknown=JSON.parse('\"3\"');console.log(typeof v)"
+  },
+  "dependants-accepted-count": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "const ok=(v:unknown)=>typeof v==='number'&&Number.isInteger(v)&&v>=0&&v<=10;console.log(['0','10','11','2.5','\"3\"'].filter((t)=>ok(JSON.parse(t))).length)"
+  },
+  "leave-rest-value": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "type Leave='refund'|'transfer'|'keep';const rest:Exclude<Leave,'refund'|'transfer'>='keep';console.log(rest)"
+  },
+  "never-size": {
+    "module": "M06",
+    "kind": "typescript",
+    "source": "const values:readonly never[]=[];console.log(values.length)"
+  },
+  "percent-at-49": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const g=(a:number)=>a<30?'young':a<50?'middle':'senior';const p={young:4,middle:6,senior:8} as const;console.log(p[g(49)])"
+  },
+  "group-at-50": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const g=(a:number)=>a<30?'young':a<50?'middle':'senior';console.log(g(50))"
+  },
+  "double-after-fee": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const a=(n:number)=>n+50,d=(n:number)=>n*2;console.log(d(a(200)))"
+  },
+  "fee-after-double": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const a=(n:number)=>n+50,d=(n:number)=>n*2;console.log(a(d(200)))"
+  },
+  "region-to-color-count": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "let n=0;for(const a of 'rbg')for(const b of 'rbg')if(a&&b)n++;console.log(n)"
+  },
+  "color-to-region-count": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "let n=0;for(const a of 'ns')for(const b of 'ns')for(const c of 'ns')if(a&&b&&c)n++;console.log(n)"
+  },
+  "zero-over-zero": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const a:number=0,b:number=0;console.log(a/b)"
+  },
+  "average-of-900-4": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const avg=(t:number,c:number):number|'no-average'=>c>0?t/c:'no-average';console.log(avg(900,4))"
+  },
+  "fixed-fee-total": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const total=(r:(c:number)=>number,p:readonly number[])=>p.reduce((s,c)=>s+r(c),0);console.log(total(()=>25,[1050,299,80]))"
+  },
+  "percent-fee-total": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const total=(r:(c:number)=>number,p:readonly number[])=>p.reduce((s,c)=>s+r(c),0);console.log(total((c)=>Math.floor(c/100),[1050,299,80]))"
+  },
+  "last-b-code": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "function lastWhere<T>(i:readonly T[],t:(x:T)=>boolean):T|undefined{return i.filter(t).at(-1);}console.log(lastWhere(['a1','b2','b3'],(c)=>c.startsWith('b')))"
+  },
+  "inferred-t-name": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "function kind<T>(i:readonly T[]):T extends string?'string':'other'{return (typeof i[0]) as T extends string?'string':'other';}const k:'string'=kind(['a1','b2','b3']);console.log(k)"
+  },
+  "any-typo-compiles": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "function firstAny(i:any[]):any{return i[0];}const m=[{name:'Member A'}];const v=firstAny(m).nmae;console.log(v===undefined?'yes':'no')"
+  },
+  "any-typo-value": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "function firstAny(i:any[]):any{return i[0];}const m=[{name:'Member A'}];console.log(String(firstAny(m).nmae))"
+  },
+  "latest-year-result": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "function l<T extends{readonly year:number}>(r:readonly T[]):number|undefined{return r.length?Math.max(...r.map((x)=>x.year)):undefined;}console.log(l([{year:2021,id:'a'},{year:2025,id:'b'},{year:2019,id:'c'}]))"
+  },
+  "extra-field-accepted": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "function l<T extends{readonly year:number}>(r:readonly T[]):number{return r.length;}const r:readonly{year:number;office:string}[]=[{year:2021,office:'North'}];console.log(l(r)===1?'yes':'no')"
+  },
+  "payment-key-count": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "interface Payment{plan:string;cents:number;paid:boolean}const k:Record<keyof Payment,1>={plan:1,cents:1,paid:1};console.log(Object.keys(k).length)"
+  },
+  "paid-values-type": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "interface Payment{plan:string;cents:number;paid:boolean}function valuesOf<T,K extends keyof T>(r:readonly T[],f:K):T[K][]{return r.map((x)=>x[f]);}const p:Payment[]=[{plan:'A',cents:1,paid:true}];const v=valuesOf(p,'paid');type Same=typeof v extends boolean[]?'boolean[]':'other';const s:Same='boolean[]';console.log(s)"
+  },
+  "default-row-type": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "type Page<T=string>={readonly rows:readonly T[];readonly next:number|null};type R=Page['rows'][number] extends string?'string':'other';const r:R='string';console.log(r)"
+  },
+  "default-compile-error": {
+    "module": "M17",
+    "kind": "typescript",
+    "source": "type Page<T=string>={readonly rows:readonly T[];readonly next:number|null};type R={rows:number[];next:null} extends Page?'yes':'no';const r:R='no';console.log(r)"
+  },
+  "diff-right-grouping": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const d=(x:number,y:number)=>x-y;console.log(d(20,d(8,5)))"
+  },
+  "join-three-notes": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const j=(x:string,y:string)=>x+'-'+y;console.log(j(j('mon','tue'),'wed'))"
+  },
+  "combined-average-offices": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const a={count:4,total:400},b={count:1,total:600};console.log((a.total+b.total)/(a.count+b.count))"
+  },
+  "average-of-averages-offices": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "console.log((100+600)/2)"
+  },
+  "identity-of-later": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const later=Math.max;const xs=[0,1,2,7,40];console.log(xs.find((e)=>xs.every((x)=>later(e,x)===x&&later(x,e)===x)))"
+  },
+  "one-as-identity": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "console.log(Math.max(1,0))"
+  },
+  "every-empty-result": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const m:{approved:boolean}[]=[];console.log(m.every((x)=>x.approved))"
+  },
+  "closed-empty-result": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const m:{approved:boolean}[]=[];console.log(m.length>0&&m.every((x)=>x.approved))"
+  },
+  "fold-total-parts": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const f=(e:number,l:number[])=>l.reduce((x,y)=>x+y,e);console.log(f(0,[40,15])+f(0,[25,60]))"
+  },
+  "wrong-empty-two-parts": {
+    "module": "M22",
+    "kind": "typescript",
+    "source": "const f=(e:number,l:number[])=>l.reduce((x,y)=>x+y,e);console.log(f(1,[40,15])+f(1,[25,60]))"
+  },
+  "charge-of-99": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "const c=(n:number)=>Math.floor((n*90)/100)+5;console.log(c(99))"
+  },
+  "map-missing-calls": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);let n=0;const c=(x:number)=>{n++;return x;};mapO(c,none as Option<number>);console.log(n)"
+  },
+  "unique-identity-length": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "const m=(f:(n:number)=>number,i:number[])=>[...new Set(i.map(f))];console.log(m((x)=>x,[100,250,100,100]).length)"
+  },
+  "array-identity-length": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "console.log([100,250,100,100].map((x)=>x).length)"
+  },
+  "half-twice-of-7": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "const h=(c:number)=>Math.floor(c/2);console.log(h(h(7)))"
+  },
+  "round-quarter-of-7": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "console.log(Math.round(7/4))"
+  },
+  "bimap-value-text": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "const v=700;const f=(c:number)=>`${c/100} euros`;console.log(f(v))"
+  },
+  "bimap-swapped-text": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "const f=(c:number)=>`${c/100} euros`;console.log(f(300))"
+  },
+  "claim-letter-exactly-10": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "const contramap=<A,B>(f:(a:A)=>B,p:(b:B)=>boolean)=>(a:A)=>p(f(a));const need=contramap((c:{opened:number;closed:number})=>c.closed-c.opened,(d:number)=>d>10);console.log(need({opened:5,closed:15})?'yes':'no')"
+  },
+  "contramap-second-argument": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "const log:string[]=[];const contramap=<A,B>(f:(a:A)=>B,p:(b:B)=>boolean)=>(a:A)=>p(f(a));contramap((c:number)=>{log.push('daysOpen');return c;},(d:number)=>{log.push('isLong');return d>10;})(3);console.log(log[0])"
+  },
+  "last-empty-tag": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);const last=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[i.length-1]!);console.log(last([]).tag)"
+  },
+  "last-zero-tag": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);const last=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[i.length-1]!);console.log(last([3,0]).tag)"
+  },
+  "list-after-first-length": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);const toList=<A>(o:Option<A>):A[]=>o.tag==='none'?[]:[o.value];console.log(toList(first([8,6,4])).length)"
+  },
+  "option-roundtrip-value": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);const toList=<A>(o:Option<A>):A[]=>o.tag==='none'?[]:[o.value];console.log(show(first(toList(some(6)))))"
+  },
+  "reduced-first-benefit": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);const r=(c:number)=>Math.floor((c*95)/100);console.log(show(mapO(r,first([1010,400,90]))))"
+  },
+  "short-path-calls": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);let n=0;const r=(c:number)=>{n++;return c;};mapO(r,first([1010,400,90]));console.log(n)"
+  },
+  "negate-map-first": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "console.log(Math.min(...[3,8,5].map((x)=>-x)))"
+  },
+  "negate-pick-first": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "console.log(-Math.min(...[3,8,5]))"
+  },
+  "text-pick-first-value": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);const ft=<A>(i:readonly A[]):Option<A>=>first(i.filter((x)=>typeof x==='string'));console.log(show(mapO((x:string)=>x.length,ft(['ab','c']))))"
+  },
+  "text-map-first-tag": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);const ft=<A>(i:readonly A[]):Option<A>=>first(i.filter((x)=>typeof x==='string'));console.log(ft(['ab','c'].map((x)=>x.length)).tag)"
+  },
+  "join-age-75": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);type E='not-a-number'|'too-young'|'too-old';const parse=(t:string):Result<E,number>=>/^[0-9]+$/.test(t)?ok(Number(t)):error('not-a-number');const atLeast18=(a:number):Result<E,number>=>a>=18?ok(a):error('too-young');const atMost75=(a:number):Result<E,number>=>a<=75?ok(a):error('too-old');const join=(t:string)=>flatMap(flatMap(parse(t),atLeast18),atMost75);console.log(show(join('75')))"
+  },
+  "checks-after-parse-error": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);type E='not-a-number'|'too-young'|'too-old';const parse=(t:string):Result<E,number>=>/^[0-9]+$/.test(t)?ok(Number(t)):error('not-a-number');const atLeast18=(a:number):Result<E,number>=>a>=18?ok(a):error('too-young');const atMost75=(a:number):Result<E,number>=>a<=75?ok(a):error('too-old');const join=(t:string)=>flatMap(flatMap(parse(t),atLeast18),atMost75);let n=0;const c=(f:(a:number)=>Result<E,number>)=>(a:number)=>{n++;return f(a);};flatMap(flatMap(parse('x'),c(atLeast18)),c(atMost75));console.log(n)"
+  },
+  "nested-inner-tag": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);const map=<E,A,B>(f:(a:A)=>B,r:Result<E,A>):Result<E,B>=>r.tag==='error'?r:ok(f(r.value));const check=(n:number):Result<'low',number>=>n<10?error('low'):ok(n);console.log(map(check,ok(5) as Result<'low',number>).tag)"
+  },
+  "flat-tag": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);const check=(n:number):Result<'low',number>=>n<10?error('low'):ok(n);console.log(flatMap(ok(5) as Result<'low',number>,check).tag)"
+  },
+  "left-identity-16": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);type E='not-a-number'|'too-young'|'too-old';const parse=(t:string):Result<E,number>=>/^[0-9]+$/.test(t)?ok(Number(t)):error('not-a-number');const atLeast18=(a:number):Result<E,number>=>a>=18?ok(a):error('too-young');const atMost75=(a:number):Result<E,number>=>a<=75?ok(a):error('too-old');const join=(t:string)=>flatMap(flatMap(parse(t),atLeast18),atMost75);console.log(show(flatMap(ok(16) as Result<E,number>,atLeast18)))"
+  },
+  "right-identity-error": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);type E='not-a-number'|'too-young'|'too-old';const parse=(t:string):Result<E,number>=>/^[0-9]+$/.test(t)?ok(Number(t)):error('not-a-number');const atLeast18=(a:number):Result<E,number>=>a>=18?ok(a):error('too-young');const atMost75=(a:number):Result<E,number>=>a<=75?ok(a):error('too-old');const join=(t:string)=>flatMap(flatMap(parse(t),atLeast18),atMost75);console.log(show(flatMap(error('too-old') as Result<E,number>,ok)))"
+  },
+  "wrong-order-reason-51": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);type E='too-low'|'odd'|'too-high';const low=(c:number):Result<E,number>=>c>=100?ok(c):error('too-low');const even=(c:number):Result<E,number>=>c%2===0?ok(c):error('odd');const andThen=<A,B,C>(f:(a:A)=>Result<E,B>,g:(b:B)=>Result<E,C>)=>(a:A)=>flatMap(f(a),g);console.log(show(andThen(even,low)(51)))"
+  },
+  "right-order-reason-97": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);type E='too-low'|'odd'|'too-high';const low=(c:number):Result<E,number>=>c>=100?ok(c):error('too-low');const even=(c:number):Result<E,number>=>c%2===0?ok(c):error('odd');const andThen=<A,B,C>(f:(a:A)=>Result<E,B>,g:(b:B)=>Result<E,C>)=>(a:A)=>flatMap(f(a),g);console.log(show(andThen(low,even)(97)))"
+  },
+  "kleisli-identity-name": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};const ok=<A>(value:A):Result<never,A>=>({tag:'ok',value});const error=<E>(e:E):Result<E,never>=>({tag:'error',error:e});const flatMap=<E,A,B>(r:Result<E,A>,f:(a:A)=>Result<E,B>):Result<E,B>=>r.tag==='error'?r:f(r.value);const show=<E,A>(r:Result<E,A>)=>String(r.tag==='error'?r.error:r.value);type E='too-low'|'odd'|'too-high';const low=(c:number):Result<E,number>=>c>=100?ok(c):error('too-low');const even=(c:number):Result<E,number>=>c%2===0?ok(c):error('odd');const andThen=<A,B,C>(f:(a:A)=>Result<E,B>,g:(b:B)=>Result<E,C>)=>(a:A)=>flatMap(f(a),g);const same=[50,99,100,101].every((c)=>JSON.stringify(andThen<number,number,number>(ok,low)(c))===JSON.stringify(low(c))&&JSON.stringify(andThen<number,number,number>(low,ok)(c))===JSON.stringify(low(c)));console.log(same?'ok':'other')"
+  },
+  "kleisli-grade-end": {
+    "module": "M26",
+    "kind": "typescript",
+    "source": "type Result<E,A>={tag:'error';error:E}|{tag:'ok';value:A};type Band='none'|'full';type G=(n:number)=>Result<string,Band>;type End=ReturnType<G> extends Result<string,infer B>?B:never;type Name=[End] extends [Band]?'Band':'other';const n:Name='Band';console.log(n)"
   }
 }

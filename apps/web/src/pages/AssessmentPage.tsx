@@ -24,6 +24,7 @@ import {
 } from '../components/ReviewedAttempt.tsx';
 import { getAssessment, getBankItem } from '../content/index.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
+import { InlineText } from '../components/InlineText.tsx';
 
 type AssignmentFailure = Extract<OpenRunAttemptResult, { readonly ok: false }>;
 
@@ -316,11 +317,12 @@ export function AssessmentPage() {
                   return (
                     <div className="stack" key={bankItemId}>
                       <p className="mono small muted">{bankItemId}</p>
-                      <p>{pick(item.prompt)}</p>
+                      <p><InlineText text={pick(item.prompt)} /></p>
                       <p>
-                        <strong>{t('assessment.referenceAnswer')}</strong> {pick(item.solution)}
+                        <strong>{t('assessment.referenceAnswer')}</strong>{' '}
+                        <InlineText text={pick(item.solution)} />
                       </p>
-                      <p className="small muted">{pick(item.rubric)}</p>
+                      <p className="small muted"><InlineText text={pick(item.rubric)} /></p>
                     </div>
                   );
                 })}
@@ -360,11 +362,11 @@ export function AssessmentPage() {
                 {practiceItems.map(({ id, item }) => (
                   <li key={id} className="practice-item">
                     <p className="mono small muted">{id}</p>
-                    <p>{pick(item.prompt)}</p>
-                    <p className="small muted">{pick(item.rubric)}</p>
+                    <p><InlineText text={pick(item.prompt)} /></p>
+                    <p className="small muted"><InlineText text={pick(item.rubric)} /></p>
                     <details>
                       <summary>{t('assessment.referenceAnswer')}</summary>
-                      <p>{pick(item.solution)}</p>
+                      <p><InlineText text={pick(item.solution)} /></p>
                     </details>
                   </li>
                 ))}

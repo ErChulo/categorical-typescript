@@ -209,6 +209,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Equality, coercion, NaN, scopes, closures, iterators, dates, JSON and numeric limits. Money and periods, done correctly.',
       es: 'Igualdad, coerción, NaN, ámbitos, clausuras, iteradores, fechas, JSON y límites numéricos. Dinero y periodos, bien hechos.',
     },
+    lessons: [
+      {
+        id: 'M05.L1',
+        authored: true,
+        title: { en: 'Equality and money at runtime', es: 'Igualdad y dinero en ejecución' },
+      },
+      {
+        id: 'M05.L2',
+        authored: true,
+        title: { en: 'Closures and lazy sequences', es: 'Clausuras y secuencias perezosas' },
+      },
+    ],
   },
   {
     id: 'M06',
@@ -220,6 +232,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'A type is a set of values. unknown, any, void and never sit at the edges of that idea.',
       es: 'Un tipo es un conjunto de valores. unknown, any, void y never están en los bordes de esa idea.',
     },
+    lessons: [
+      {
+        id: 'M06.L1',
+        authored: true,
+        title: { en: 'A type is a set of values', es: 'Un tipo es un conjunto de valores' },
+      },
+      {
+        id: 'M06.L2',
+        authored: true,
+        title: { en: 'Data from outside: unknown, any and never', es: 'Datos de fuera: unknown, any y never' },
+      },
+    ],
   },
   {
     id: 'M07',
@@ -231,6 +255,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'A typed function is an arrow from a domain to a codomain. The signature is a contract.',
       es: 'Una función tipada es una flecha de un dominio a un codominio. La firma es un contrato.',
     },
+    lessons: [
+      {
+        id: 'M07.L1',
+        authored: true,
+        title: { en: 'Functions as arrows with a domain and a codomain', es: 'Funciones como flechas con dominio y codominio' },
+      },
+      {
+        id: 'M07.L2',
+        authored: true,
+        title: { en: 'Function types and total functions', es: 'Tipos de función y funciones totales' },
+      },
+    ],
   },
   {
     id: 'M08',
@@ -425,6 +461,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Type parameters, constraints, defaults and inference sites. Reuse without leaking any.',
       es: 'Parámetros de tipo, restricciones, valores por defecto y sitios de inferencia. Reutiliza sin filtrar any.',
     },
+    lessons: [
+      {
+        id: 'M17.L1',
+        authored: true,
+        title: { en: 'One algorithm for many types', es: 'Un algoritmo para muchos tipos' },
+      },
+      {
+        id: 'M17.L2',
+        authored: true,
+        title: { en: 'Constraints, keys and default types', es: 'Restricciones, claves y tipos por defecto' },
+      },
+    ],
   },
   {
     id: 'M18',
@@ -480,6 +528,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'One law at a time. Associativity, identity, and folding a list into one value.',
       es: 'Una ley a la vez. Asociatividad, identidad y plegar una lista en un valor.',
     },
+    lessons: [
+      {
+        id: 'M22.L1',
+        authored: true,
+        title: { en: 'Combine partial results: associativity', es: 'Combinar resultados parciales: asociatividad' },
+      },
+      {
+        id: 'M22.L2',
+        authored: true,
+        title: { en: 'Monoids: an identity for the empty case', es: 'Monoides: una identidad para el caso vacío' },
+      },
+    ],
   },
   {
     id: 'M23',
@@ -491,6 +551,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Map over a context, check the two functor laws, and see bifunctors and contravariant functors.',
       es: 'Mapea sobre un contexto, verifica las dos leyes de funtor y conoce bifuntores y funtores contravariantes.',
     },
+    lessons: [
+      {
+        id: 'M23.L1',
+        authored: true,
+        title: { en: 'Map a rule over a structure', es: 'Aplicar una regla sobre una estructura' },
+      },
+      {
+        id: 'M23.L2',
+        authored: true,
+        title: { en: 'Two directions: bimap and contramap', es: 'Dos direcciones: bimap y contramap' },
+      },
+    ],
   },
   {
     id: 'M24',
@@ -502,6 +574,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'A function that works for every type parameter, and the square that must commute.',
       es: 'Una función que sirve para todo parámetro de tipo y el cuadrado que debe conmutar.',
     },
+    lessons: [
+      {
+        id: 'M24.L1',
+        authored: true,
+        title: { en: 'Change the structure, keep the values', es: 'Cambiar la estructura y conservar los valores' },
+      },
+      {
+        id: 'M24.L2',
+        authored: true,
+        title: { en: 'Naturality squares: when two orders agree', es: 'Cuadrados de naturalidad: cuándo coinciden dos órdenes' },
+      },
+    ],
   },
   {
     id: 'M25',
@@ -524,6 +608,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Sequencing that depends on a value, three laws, and composition of effectful arrows.',
       es: 'Secuenciar según un valor, tres leyes y composición de flechas con efecto.',
     },
+    lessons: [
+      {
+        id: 'M26.L1',
+        authored: true,
+        title: { en: 'Steps that can fail, one after another', es: 'Pasos que pueden fallar, uno tras otro' },
+      },
+      {
+        id: 'M26.L2',
+        authored: true,
+        title: { en: 'Compose rules that can fail', es: 'Componer reglas que pueden fallar' },
+      },
+    ],
   },
   {
     id: 'M27',
@@ -819,7 +915,7 @@ export function chapterResetScope(
   };
 }
 
-export const COURSE_REVISION = '2026.2';
+export const COURSE_REVISION = '2026.3';
 
 /**
  * Older course revisions that still load, oldest first. `gated` lists the modules that got a new
@@ -829,4 +925,8 @@ export const COURSE_REVISION = '2026.2';
 export const EARLIER_REVISIONS: readonly {
   readonly revision: string;
   readonly gated: readonly string[];
-}[] = [{ revision: '2026.1', gated: ['M13'] }];
+}[] = [
+  { revision: '2026.1', gated: ['M13'] },
+  // Version 1.1 adds M05, M06 and M07 before M08.
+  { revision: '2026.2', gated: ['M08'] },
+];

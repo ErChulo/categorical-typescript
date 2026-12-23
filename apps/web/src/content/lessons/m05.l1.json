@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 5,
+  "id": "M05.L1",
+  "moduleId": "M05",
+  "title": {
+    "en": "Equality and money at runtime",
+    "es": "Igualdad y dinero en ejecución"
+  },
+  "concepts": [
+    "C-VALUE-EQUALITY"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M04"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-MDN-EQUALITY",
+        "locator": "Strict equality using ===",
+        "supportedClaim": "Strict equality compares two values and converts neither of them first. NaN is not equal to itself."
+      },
+      {
+        "sourceId": "SRC-MDN-NUMBER",
+        "locator": "Number encoding",
+        "supportedClaim": "A JavaScript number is a 64-bit binary floating-point value, so its precision is limited."
+      },
+      {
+        "sourceId": "SRC-MDN-SAFE-INTEGER",
+        "locator": "Description",
+        "supportedClaim": "The safe integers go from -(2^53 - 1) to 2^53 - 1, and each one has an exact representation."
+      }
+    ],
+    "adaptationDescription": "The facts about strict equality, number encoding and safe integers come from three MDN pages. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Predict the result of `===` for decimal amounts, for `NaN` and for integers.",
+      "es": "Predecir el resultado de `===` con importes decimales, con `NaN` y con enteros."
+    },
+    {
+      "en": "Turn a rule about money into a predicate on whole cents.",
+      "es": "Convertir una regla sobre dinero en un predicado sobre céntimos enteros."
+    },
+    {
+      "en": "Separate the facts that the compiler checks from the facts that only a runtime check gives.",
+      "es": "Separar los hechos que comprueba el compilador de los que solo da una comprobación en ejecución."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"A contribution record has an employee part, an employer part and a stated total. Accept the record only when the two parts add up to the stated total. Reject a record with an amount that is not a valid amount of money.\"",
+          "es": "Esta regla de pensiones es ficticia: «Un registro de aportación tiene una parte del empleado, una parte de la empresa y un total declarado. Acepta el registro solo cuando las dos partes suman el total declarado. Rechaza un registro con un importe que no sea un importe de dinero válido»."
+        },
+        {
+          "en": "Read the rule as a predicate. It takes three amounts and answers yes or no. For 10 euros, 20 euros and a total of 30 euros, the answer is yes. For 0.10, 0.20 and 0.30, a person also says yes. The program must agree.",
+          "es": "Lee la regla como un predicado. Recibe tres importes y responde sí o no. Para 10 euros, 20 euros y un total de 30 euros, la respuesta es sí. Para 0,10, 0,20 y 0,30, una persona también dice que sí. El programa debe coincidir."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution copies the rule: `employee + employer === total`. The operator `===` is strict equality. It compares two values and converts neither of them first. The solution is correct for whole euros.",
+          "es": "La solución simple copia la regla: `employee + employer === total`. El operador `===` es la igualdad estricta. Compara dos valores y no convierte ninguno antes. La solución es correcta con euros enteros."
+        },
+        {
+          "en": "It fails for `0.1`, `0.2` and `0.3`. A JavaScript number is a binary fraction with limited precision. `0.1 + 0.2` gives `0.30000000000000004`, so `===` answers `false`. The program rejects a correct record. A tolerance such as 0.001 hides the problem, but the rule does not give a tolerance.",
+          "es": "Falla con `0.1`, `0.2` y `0.3`. Un número de JavaScript es una fracción binaria con precisión limitada. `0.1 + 0.2` da `0.30000000000000004`, así que `===` responde `false`. El programa rechaza un registro correcto. Una tolerancia como 0,001 oculta el problema, pero la regla no da ninguna tolerancia."
+        },
+        {
+          "en": "There is a second trap. `NaN` means \"not a number\", and `NaN === NaN` is `false`. A calculation that goes wrong gives a value that is not equal to itself.",
+          "es": "Hay una segunda trampa. `NaN` significa «no es un número», y `NaN === NaN` es `false`. Un cálculo que sale mal da un valor que no es igual a sí mismo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A better representation",
+        "es": "Una representación mejor"
+      },
+      "paragraphs": [
+        {
+          "en": "Store money as whole cents. The set of valid amounts is then the integers from 0 to `2^53 - 1`. JavaScript calls the integers from `-(2^53 - 1)` to `2^53 - 1` the safe integers. Each one has an exact representation, and `Number.isSafeInteger` tests for them.",
+          "es": "Guarda el dinero en céntimos enteros. El conjunto de importes válidos es entonces el de los enteros de 0 a `2^53 - 1`. JavaScript llama enteros seguros a los enteros de `-(2^53 - 1)` a `2^53 - 1`. Cada uno tiene una representación exacta, y `Number.isSafeInteger` los comprueba."
+        },
+        {
+          "en": "The predicate `isCents` says when a number is a valid amount. The rule becomes four predicates joined by \"and\": the three amounts are cents, and the parts add up. `NaN`, `0.1` and `-5` fail `isCents`, so the second sentence of the rule is now in the code too.",
+          "es": "El predicado `isCents` dice cuándo un número es un importe válido. La regla pasa a ser cuatro predicados unidos por «y»: los tres importes son céntimos, y las partes suman el total. `NaN`, `0.1` y `-5` no cumplen `isCents`, así que la segunda frase de la regla también está ahora en el código."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that each amount is a `number`. It rejects the text `'10'` with the error TS2345. It accepts `0.1`, because `number` includes fractions. The compiler does not know that you mean cents.",
+          "es": "El compilador comprueba que cada importe sea un `number`. Rechaza el texto `'10'` con el error TS2345. Acepta `0.1`, porque `number` incluye fracciones. El compilador no sabe que quieres decir céntimos."
+        },
+        {
+          "en": "The tests sample some records. They show the failure of the simple solution and the behaviour of the new one for those inputs only.",
+          "es": "Las pruebas muestrean algunos registros. Muestran el fallo de la solución simple y el comportamiento de la nueva solo con esas entradas."
+        },
+        {
+          "en": "A short proof covers all accepted records. Assume that the three amounts are cents and that the test says that the sum is equal to the total. The total is at most `2^53 - 1`. If the true sum were `2^53` or more, the computed sum would also be `2^53` or more, and it could not be equal to the total. So the true sum is a safe integer, the addition is exact and the record is correct.",
+          "es": "Una demostración corta cubre todos los registros aceptados. Supón que los tres importes son céntimos y que la comprobación dice que la suma es igual al total. El total es como máximo `2^53 - 1`. Si la suma verdadera fuera `2^53` o más, la suma calculada también sería `2^53` o más y no podría ser igual al total. Por tanto, la suma verdadera es un entero seguro, la suma es exacta y el registro es correcto."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Use the pension-lab project. Its package.json has \"type\": \"module\" and its tsconfig.json has the options from module 03. First save the simple solution, then the better one, and compare them with the same tests.",
+      "es": "Usa el proyecto pension-lab. Su package.json tiene \"type\": \"module\" y su tsconfig.json tiene las opciones del módulo 03. Primero guarda la solución simple, luego la mejor, y compáralas con las mismas pruebas."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/contribution-simple.ts\nexport function addsUp(employee: number, employer: number, total: number): boolean {\n  return employee + employer === total;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/contribution-simple.ts. It copies the rule and takes amounts in euros.",
+          "es": "Guarda esto como src/contribution-simple.ts. Copia la regla y recibe importes en euros."
+        }
+      },
+      {
+        "text": "// src/contribution.ts\nexport function isCents(value: number): boolean {\n  return Number.isSafeInteger(value) && value >= 0;\n}\n\nexport function acceptRecord(employee: number, employer: number, total: number): boolean {\n  return isCents(employee) && isCents(employer) && isCents(total) && employee + employer === total;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/contribution.ts. Each amount is now a whole number of cents.",
+          "es": "Guarda esto como src/contribution.ts. Cada importe es ahora un número entero de céntimos."
+        }
+      },
+      {
+        "text": "// src/contribution-checks.ts\nimport { acceptRecord } from './contribution.js';\n\n// @ts-expect-error a text is not an amount.\nexport const textAmount = acceptRecord('10', 20, 30);\n// This line compiles. Only the runtime check rejects it.\nexport const euroAmount = acceptRecord(0.1, 0.2, 0.3);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/contribution-checks.ts. The first call is an expected error. The second call shows a limit of the type number.",
+          "es": "Guarda esto como src/contribution-checks.ts. La primera llamada es un error esperado. La segunda muestra un límite del tipo number."
+        }
+      },
+      {
+        "text": "// test/contribution.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { addsUp } from '../dist/contribution-simple.js';\nimport { acceptRecord, isCents } from '../dist/contribution.js';\n\ntest('the simple solution works for whole euros', () => {\n  assert.equal(addsUp(10, 20, 30), true);\n});\n\ntest('the simple solution rejects a correct decimal record', () => {\n  assert.equal(0.1 + 0.2, 0.30000000000000004);\n  assert.equal(addsUp(0.1, 0.2, 0.3), false);\n});\n\ntest('NaN is not equal to itself', () => {\n  assert.equal(NaN === NaN, false);\n});\n\ntest('cents accept the same record', () => {\n  assert.equal(acceptRecord(10, 20, 30), true);\n  assert.equal(acceptRecord(10, 20, 31), false);\n});\n\ntest('an invalid amount is rejected', () => {\n  assert.equal(isCents(0.1), false);\n  assert.equal(isCents(-5), false);\n  assert.equal(acceptRecord(NaN, 20, 20), false);\n});\n\ntest('a sum above the safe integers is rejected', () => {\n  assert.equal(acceptRecord(Number.MAX_SAFE_INTEGER, 1, Number.MAX_SAFE_INTEGER), false);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/contribution.test.js. The first three tests show the problem. The last three test the new predicate.",
+          "es": "Guarda esto como test/contribution.test.js. Las tres primeras pruebas muestran el problema. Las tres últimas prueban el predicado nuevo."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/contribution.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 6 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 6 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M05.L1.P1",
+      "question": {
+        "en": "A record has 1.10 euros, 2.20 euros and a total of 3.30 euros. Write the call of `acceptRecord` for this record and give the result.",
+        "es": "Un registro tiene 1,10 euros, 2,20 euros y un total de 3,30 euros. Escribe la llamada a `acceptRecord` para este registro y da el resultado."
+      },
+      "answer": {
+        "en": "`acceptRecord(110, 220, 330)` gives `true`. In euros, `1.1 + 2.2` gives `3.3000000000000003`, so the simple solution answers `false`.",
+        "es": "`acceptRecord(110, 220, 330)` da `true`. En euros, `1.1 + 2.2` da `3.3000000000000003`, así que la solución simple responde `false`."
+      }
+    },
+    {
+      "id": "M05.L1.P2",
+      "question": {
+        "en": "Give the results of `isCents(NaN)`, `isCents(0)` and `isCents(2.5)`. Which part of the predicate decides each one?",
+        "es": "Da los resultados de `isCents(NaN)`, `isCents(0)` e `isCents(2.5)`. ¿Qué parte del predicado decide cada uno?"
+      },
+      "answer": {
+        "en": "The results are `false`, `true` and `false`. `Number.isSafeInteger` rejects `NaN` and `2.5`. Zero passes both parts. The rule does not say if an amount of zero is valid. Ask the owner of the rule and record the answer.",
+        "es": "Los resultados son `false`, `true` y `false`. `Number.isSafeInteger` rechaza `NaN` y `2.5`. El cero cumple las dos partes. La regla no dice si un importe de cero es válido. Pregunta al dueño de la regla y registra la respuesta."
+      }
+    },
+    {
+      "id": "M05.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"A transfer is valid when the amount sent is equal to the amount received plus the fee.\" Write the predicate in cents. Say what the compiler checks and what it does not check.",
+        "es": "Regla ficticia nueva: «Una transferencia es válida cuando el importe enviado es igual al importe recibido más la comisión». Escribe el predicado en céntimos. Di qué comprueba el compilador y qué no."
+      },
+      "answer": {
+        "en": "`isCents(sent) && isCents(received) && isCents(fee) && sent === received + fee`. The compiler checks that the three values are numbers and that the result is a boolean. It does not check that the numbers are cents, and it does not check that you compared the correct amounts.",
+        "es": "`isCents(sent) && isCents(received) && isCents(fee) && sent === received + fee`. El compilador comprueba que los tres valores sean números y que el resultado sea un booleano. No comprueba que los números sean céntimos ni que hayas comparado los importes correctos."
+      }
+    }
+  ]
+}

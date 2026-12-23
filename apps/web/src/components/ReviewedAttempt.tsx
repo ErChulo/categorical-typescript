@@ -13,6 +13,7 @@ import {
 } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
+import { InlineText } from './InlineText.tsx';
 
 type HeadingLevel = 'h2' | 'h3';
 
@@ -221,12 +222,16 @@ export function ReviewedAttemptForm({
               <h3>
                 {index + 1}. {partTitle}
               </h3>
-              <p>{pick(part.prompt)}</p>
+              <p>
+                <InlineText text={pick(part.prompt)} />
+              </p>
               <fieldset className="fact-checks">
                 <legend>{t('assessment.factCheckLegend')}</legend>
                 {part.checks.map((check) => (
                   <label className="form-field" key={check.id}>
-                    <span>{pick(check.prompt)}</span>
+                    <span>
+                      <InlineText text={pick(check.prompt)} />
+                    </span>
                     <input
                       className="input fact-check-input"
                       type="text"
@@ -259,7 +264,9 @@ export function ReviewedAttemptForm({
                       checked={selected.includes(criterion.id)}
                       onChange={() => toggleCriterion(part.id, criterion.id)}
                     />
-                    <span>{pick(criterion.text)}</span>
+                    <span>
+                      <InlineText text={pick(criterion.text)} />
+                    </span>
                   </label>
                 ))}
               </fieldset>

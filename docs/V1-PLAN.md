@@ -28,18 +28,18 @@ Local browser run: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium npm
 
 Two lessons and one assessment for each module.
 
-- [ ] B00 Pension-lab lesson compile-and-run harness.
-- [ ] B05 M05 JavaScript runtime semantics.
-- [ ] B06 M06 Values, types, sets.
-- [ ] B07 M07 Morphisms.
-- [ ] B17 M17 Generics.
-- [ ] B22 M22 Semigroups and monoids.
-- [ ] B23 M23 Functors.
-- [ ] B24 M24 Natural transformations.
-- [ ] B26 M26 Monads and Kleisli.
-- [ ] B27 Migration of v1.0 progress, browser tests and documents.
-- [ ] B28 Review by a fresh subagent; confirmed findings fixed.
-- [ ] B29 All checks exit 0; PR open.
+- [x] B00 Pension-lab lesson compile-and-run harness.
+- [x] B05 M05 JavaScript runtime semantics.
+- [x] B06 M06 Values, types, sets.
+- [x] B07 M07 Morphisms.
+- [x] B17 M17 Generics.
+- [x] B22 M22 Semigroups and monoids.
+- [x] B23 M23 Functors.
+- [x] B24 M24 Natural transformations.
+- [x] B26 M26 Monads and Kleisli.
+- [x] B27 Migration of v1.0 progress, browser tests and documents.
+- [x] B28 Review by a fresh subagent; confirmed findings fixed.
+- [x] B29 All checks exit 0; PR open: #4.
 
 ## Evidence for blocked items
 

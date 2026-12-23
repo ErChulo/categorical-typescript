@@ -55,7 +55,7 @@ in the folder, so a new file is picked up without a code change.
 | `section.paragraphs` | text[] | At least 1 item. |
 | `example.intro` | text | Required. |
 | `example.steps` | step[] | At least 1 item. |
-| `example.steps[].text` | string | The exact bytes a reader copies, 1 to 400 characters. |
+| `example.steps[].text` | string | The exact bytes a reader copies, 1 to 4000 characters, so a step can hold one complete file. |
 | `example.steps[].language` | enum | `typescript`, `javascript`, `bash`, `powershell`, `json`, `jsonc` or `text`. |
 | `example.steps[].kind` | enum | `code`, `configuration`, `command` or `output`. |
 | `example.steps[].comment` | text | Required. |

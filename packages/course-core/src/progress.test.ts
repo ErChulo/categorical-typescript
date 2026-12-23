@@ -859,6 +859,18 @@ describe('progress schema', () => {
     expect(parsed.record.waivedPrerequisites).toEqual(['M13']);
   });
 
+  it('keeps the old rule for M08 when the modules before it are new', () => {
+    const old = {
+      ...fresh(),
+      courseRevision: '2026.2',
+      modules: { M08: { lessonsCompleted: ['M08.L1'], passedAt: null, attempts: [] } },
+    };
+    const parsed = parseProgressText(JSON.stringify(old));
+    if (!parsed.ok) throw new Error(parsed.error);
+    expect(parsed.record.courseRevision).toBe(COURSE_REVISION);
+    expect(parsed.record.waivedPrerequisites).toEqual(['M08']);
+  });
+
   it('gives no waiver to a learner with no work in M13 and leaves an unknown revision alone', () => {
     const old = { ...fresh(), courseRevision: '2026.1' };
     const parsed = parseProgressText(JSON.stringify(old));
