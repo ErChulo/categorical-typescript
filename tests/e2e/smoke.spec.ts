@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import type { ModuleProgress, ProgressRecord } from '@ct/course-core';
-import { seedPreviewProgress } from './preview.ts';
+import { seedPreviewProgress, startAsEarlierLearner } from './preview.ts';
 
 /**
  * Browser smoke tests for the shell (OI-031). Each test starts from a fresh browser context,
@@ -97,19 +97,17 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
     'Sources',
     'Settings',
   ]);
-  // The fresh card starts the reviewed pilot: M13, not the unassessed M01.
+  // The fresh card starts at M01.
   await expect(page.getByRole('heading', { name: 'Modules passed' })).toBeVisible();
-  await expect(
-    page.getByText('The reviewed assessments for modules 13 and 14 can pass their module'),
-  ).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Start the reviewed pilot' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'M13.L1 →' })).toHaveAttribute(
+  await expect(page.getByText('Every written lesson is open.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Start here' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'M01.L1 →' })).toHaveAttribute(
     'href',
-    '/en/chapter/M13#lesson-M13.L1',
+    '/en/chapter/M01#lesson-M01.L1',
   );
   await expect(page.getByText('No module can pass yet.')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Course completion checklist' })).toBeVisible();
-  await expect(page.getByText('Certificates are not issued in this revision.')).toBeVisible();
+  await expect(page.getByText('The course gives no certificate.').first()).toBeVisible();
   await expect(page.getByText('Before the certificate')).toHaveCount(0);
 
   // The Sources panel reads the local manifest: 72 records, grouped by document.
@@ -215,31 +213,22 @@ test('the export file brings the draft back on import', async ({ page }, testInf
   expect(restored).not.toContain('replacement');
 });
 
-test('a forged M07 pass does not unlock the M08 composition preview', async ({ page }) => {
+test('a forged M07 pass does not open the M08 assessment', async ({ page }) => {
+  // The lesson is open to every learner. The forged record is still refused and gives no pass.
   await seedForgedPass(page, 'M07');
   await page.goto('/en/preview/M08.L1');
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Lesson preview locked' }),
-  ).toBeVisible();
-  await expect(page.getByRole('status')).toHaveText('This lesson is locked. Pass M07 first.');
-  await expect(page.locator('.composition-lab')).toHaveCount(0);
-  await expect(page.locator('.lesson-body')).toHaveCount(0);
-  await expect(page.getByRole('heading', { level: 1, name: /M08\.L1/ })).toHaveCount(0);
+  await expect(page.locator('.composition-lab')).toBeVisible();
+  await page.goto('/en/assessment/M08');
+  await expect(page.getByRole('heading', { name: 'Stored progress needs attention' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Submit attempt' })).toHaveCount(0);
 });
 
-test('locked lesson previews are blocked and store no progress', async ({ page }) => {
+test('lesson previews open from fresh progress and store nothing', async ({ page }) => {
   for (const lang of ['en', 'es'] as const) {
     await page.goto(`/${lang}/preview/M08.L1`);
-    const heading = lang === 'en' ? 'Lesson preview locked' : 'Vista previa de lección bloqueada';
-    const message =
-      lang === 'en'
-        ? 'This lesson is locked. Pass M07 first.'
-        : 'Esta lección está bloqueada. Aprueba M07 primero.';
-    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
-    await expect(page.getByRole('status')).toHaveText(message);
-    await expect(page.locator('.composition-lab')).toHaveCount(0);
-    await expect(page.locator('.lesson-body')).toHaveCount(0);
-    await expect(page.getByRole('heading', { level: 1, name: /M08\.L1/ })).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 1, name: /M08\.L1/ })).toBeVisible();
+    await expect(page.locator('.lesson-body')).toBeVisible();
+    await expect(page.locator('.composition-lab')).toBeVisible();
   }
 
   const stored = await page.evaluate(async () => ({
@@ -250,34 +239,17 @@ test('locked lesson previews are blocked and store no progress', async ({ page }
   expect(stored).toEqual({ local: [], session: [], databases: [] });
 
   await page.goto('/en/curriculum');
-  const card = page.locator('li', { has: page.getByRole('heading', { name: /M08/ }) });
-  await expect(card.getByRole('link', { name: 'Preview lesson' })).toHaveCount(0);
-  await expect(card.getByText('Locked until M07 is passed.')).toBeVisible();
-
-  // A forged mirror that marks M08 passed without M07 must not unlock M09.
-  await page.addInitScript((at: string) => {
-    const record = {
-      schemaVersion: 3,
-      courseRevision: '2026.1',
-      language: 'en',
-      theme: 'light',
-      modules: { M08: { lessonsCompleted: [], passedAt: at, attempts: [] } },
-      activeRunId: null,
-      runs: [],
-      chapterCycles: [],
-      runAttempts: [],
-      capstones: {},
-      createdAt: at,
-      updatedAt: at,
-    };
-    localStorage.setItem('ct.progress.v1', JSON.stringify(record));
-  }, '2026-12-15T00:00:00.000Z');
-  await page.goto('/en/preview/M09.L2');
-  await expect(page.getByRole('heading', { level: 1, name: 'Lesson preview locked' })).toBeVisible();
-  await expect(page.locator('.lesson-body')).toHaveCount(0);
+  const written = page.locator('li', { has: page.getByRole('heading', { name: /M08/ }) });
+  await expect(written.getByRole('link', { name: 'Open' })).toHaveAttribute(
+    'href',
+    '/en/chapter/M08',
+  );
+  const planned = page.locator('li', { has: page.getByRole('heading', { name: /M15/ }) });
+  await expect(planned.getByText('Roadmap')).toBeVisible();
+  await expect(planned.getByRole('link')).toHaveCount(0);
 });
 
-test('hand-edited storage cannot unlock M14 or reveal reference answers', async ({ page }) => {
+test('hand-edited storage cannot open the M14 assessment or reveal reference answers', async ({ page }) => {
   await page.addInitScript((now: string) => {
     const forged = {
       schemaVersion: 3,
@@ -324,21 +296,15 @@ test('hand-edited storage cannot unlock M14 or reveal reference answers', async 
   await expect(page.getByRole('heading', { name: 'Stored progress needs attention' })).toHaveCount(0);
 
   await page.goto('/en/assessment/M14');
-  await expect(page.getByText('This module is locked. Pass M13 first.')).toBeVisible();
+  await expect(page.getByText('Pass M13 first. This assessment opens after that pass.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Submit attempt' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
-
-  await page.goto('/en/preview/M14.L2');
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Lesson preview locked' }),
-  ).toBeVisible();
-  await expect(page.locator('.lesson-body')).toHaveCount(0);
 
   await page.goto('/en/dashboard');
   const modulesPassed = page.locator('section', {
     has: page.getByRole('heading', { name: 'Modules passed' }),
   });
-  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 43');
+  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 11');
 });
 
 test('the preview stores no progress', async ({ page }) => {
@@ -362,12 +328,12 @@ test('the preview stores no progress', async ({ page }) => {
   expect(stored.databases).toEqual([]);
 });
 
-test('forged pass stamps do not unlock later lesson previews', async ({ page }) => {
+test('forged pass stamps do not open later assessments', async ({ page }) => {
   const cases = [
-    { target: 'M09.L2', prerequisite: 'M08' },
-    { target: 'M10.L2', prerequisite: 'M09' },
-    { target: 'M11.L2', prerequisite: 'M10' },
-    { target: 'M12.L2', prerequisite: 'M11' },
+    { target: 'M09', prerequisite: 'M08' },
+    { target: 'M10', prerequisite: 'M09' },
+    { target: 'M11', prerequisite: 'M10' },
+    { target: 'M12', prerequisite: 'M11' },
   ] as const;
   await page.goto('/en/preview/M13.L1');
   for (const item of cases) {
@@ -393,15 +359,11 @@ test('forged pass stamps do not unlock later lesson previews', async ({ page }) 
       },
       { prerequisite: item.prerequisite, at: NOW },
     );
-    await page.goto(`/en/preview/${item.target}`);
+    await page.goto(`/en/assessment/${item.target}`);
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Lesson preview locked' }),
+      page.getByRole('heading', { name: 'Stored progress needs attention' }),
     ).toBeVisible();
-    await expect(page.getByRole('status')).toHaveText(
-      `This lesson is locked. Pass ${item.prerequisite} first.`,
-    );
-    await expect(page.locator('.lesson-body')).toHaveCount(0);
-    await expect(page.getByRole('heading', { level: 1, name: new RegExp(item.target) })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Submit attempt' })).toHaveCount(0);
   }
 });
 
@@ -611,6 +573,7 @@ async function passReviewedModule(page: Page, scenario: ReviewedAssessmentScenar
 }
 
 test('the fresh M13 assessment hides reference answers until all three attempts are used', async ({ page }) => {
+  await startAsEarlierLearner(page);
   await page.goto('/en/assessment/M13');
   await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
@@ -638,6 +601,7 @@ test('the fresh M13 assessment hides reference answers until all three attempts 
 test('the M13 assessment stores its selector assignment, restores it and draws non-graded practice sets', async ({
   page,
 }) => {
+  await startAsEarlierLearner(page);
   await page.goto('/en/assessment/M13');
   await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
   const assignmentNote = page.getByText(/Assignment: 6 verified items selected from the run seed:/);
@@ -697,7 +661,12 @@ test('the M13 assessment stores its selector assignment, restores it and draws n
         count: 3,
       },
     ]);
-  expect(await readStoredModule(page, 'M13')).toBeNull();
+  // The learner opened M13 before, so the module is in the record with no work and no grade.
+  expect(await readStoredModule(page, 'M13')).toEqual({
+    lessonsCompleted: [],
+    passedAt: null,
+    attempts: [],
+  });
 });
 
 test('import rejects forged progress and leaves the current record unchanged', async ({ page }, testInfo) => {
@@ -728,14 +697,14 @@ test('import rejects forged progress and leaves the current record unchanged', a
   await expect(
     page.getByRole('status').filter({ hasText: 'Progress file rejected' }),
   ).toBeVisible();
-  await expect(page.getByText('no reviewed assessment')).toBeVisible();
+  await expect(page.getByText('M01 is marked passed without a passing attempt.')).toBeVisible();
   await expect(page.getByText('Progress imported.')).toHaveCount(0);
 
   await page.goto('/en/dashboard');
   const modulesPassed = page.locator('section', {
     has: page.getByRole('heading', { name: 'Modules passed' }),
   });
-  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 43');
+  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 11');
   const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as ProgressRecord;
   expect(stored.modules['M01']?.passedAt ?? null).toBeNull();
   expect(stored.updatedAt).toBe(original.updatedAt);
@@ -746,7 +715,7 @@ test('the Excel track opens and leaves the core progress unchanged', async ({ pa
   const modulesPassed = page.locator('section', {
     has: page.getByRole('heading', { name: 'Modules passed' }),
   });
-  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 43');
+  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 11');
   await expect.poll(async () => readStoredProgress(page)).not.toBeNull();
   const before = await readStoredProgress(page);
 
@@ -763,7 +732,7 @@ test('the Excel track opens and leaves the core progress unchanged', async ({ pa
   await expect(page.getByRole('status').filter({ hasText: 'Not run in Excel' })).toBeVisible();
 
   await page.goto('/en/dashboard');
-  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 43');
+  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 11');
   const after = await readStoredProgress(page);
   expect(after).toBe(before);
 });
@@ -772,24 +741,22 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
   const { moduleId, prerequisiteId } = scenario;
 
   test(`the reviewed ${moduleId} assessment records a module pass end to end`, async ({ page }) => {
+    await startAsEarlierLearner(page);
     if (prerequisiteId === null) {
-      // M13 is the reviewed pilot entry: the dashboard links to its first lesson, then the
-      // chapter links to its assessment.
-      await page.goto('/en/dashboard');
-      await page.getByRole('link', { name: 'M13.L1 →' }).click();
-      await expect(page).toHaveURL(/\/en\/chapter\/M13#lesson-M13\.L1$/);
+      // The chapter links to its assessment.
+      await page.goto('/en/chapter/M13#lesson-M13.L1');
       await expect(page.locator('.banner-warn')).toHaveCount(0);
       await expectLessonInView(page, 'M13.L1');
       await page.getByRole('link', { name: 'Open the assessment' }).click();
       await expect(page).toHaveURL(/\/en\/assessment\/M13$/);
       await expect(page.getByRole('heading', { level: 1, name: 'Assessment' })).toBeInViewport({ ratio: 1 });
       await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
-      await expect(page.getByText(/This module is locked\./)).toHaveCount(0);
+      await expect(page.getByText(/This assessment opens after that pass/)).toHaveCount(0);
       await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
     } else {
       // A locked module must not show the form or reveal reference answers.
       await page.goto(`/en/assessment/${moduleId}`);
-      await expect(page.getByText(`This module is locked. Pass ${prerequisiteId} first.`)).toBeVisible();
+      await expect(page.getByText(`Pass ${prerequisiteId} first. This assessment opens after that pass.`)).toBeVisible();
       await expect(page.getByRole('button', { name: 'Submit attempt' })).toHaveCount(0);
       await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
 
@@ -807,10 +774,10 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
 
     await page.goto(`/en/assessment/${moduleId}`);
     await expect(
-      page.getByText(`This is an agent-reviewed assessment (${moduleId}).`),
+      page.getByText(`An agent wrote and reviewed this assessment (${moduleId}).`),
     ).toBeVisible();
     await expect(
-      page.getByText(/Reference answers appear only after a pass or three attempts\./),
+      page.getByText(/The reference answers appear after a pass or three attempts\./),
     ).toBeVisible();
     await expect(page.locator('ol.assessment-parts > li')).toHaveCount(5);
     await expect(page.locator('.rubric-check input')).toHaveCount(20);
@@ -862,7 +829,7 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
 
     await page.goto(`/en/assessment/${moduleId}`);
     await expect(
-      page.getByText(`Module ${moduleId} is passed. The next module is available.`),
+      page.getByText(`Module ${moduleId} is passed.`),
     ).toBeVisible();
     await expect(page.locator('.reference-answer')).toHaveCount(5);
     await expect(page.locator('.attempt-list')).toContainText('100');
@@ -881,100 +848,39 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
       // Passing this module must unlock the next assessment.
       await page.goto(`/en/assessment/${scenario.nextModuleId}`);
       await expect(
-        page.getByText(`This module is locked. Pass ${moduleId} first.`),
+        page.getByText(`Pass ${moduleId} first. This assessment opens after that pass.`),
       ).toHaveCount(0);
       await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
     }
   });
 }
 
-test('the dashboard continues to M14 after an M13 pass', async ({ page }) => {
-  // Prior M01 lesson work must not pull the post-pass dashboard back to M01.
+test('the dashboard links to the assessment when all M01 lessons are done', async ({ page }) => {
   await page.goto('/en/chapter/M01');
-  await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
-  await expect(page.getByRole('button', { name: 'Mark lesson complete' })).toHaveCount(1);
-
-  await passReviewedModule(page, M13_SCENARIO);
-  await page.goto('/en/dashboard');
-
-  const progressSection = page.locator('section', {
-    has: page.getByRole('heading', { name: 'Modules passed' }),
-  });
-  await expect(progressSection.locator('p.mono')).toHaveText('1 of 43');
-  await expect(page.getByRole('heading', { name: 'Start the reviewed pilot' })).toHaveCount(0);
-
-  const nextSection = page.locator('section', {
-    has: page.getByRole('heading', { name: 'Continue where you stopped' }),
-  });
-  await expect(nextSection.getByRole('heading', { level: 3 })).toContainText('M14');
-  await expect(nextSection).toContainText('Next incomplete lesson: M14.L1.');
-  await expect(nextSection.getByRole('link', { name: /^M01/ })).toHaveCount(0);
-  await nextSection.getByRole('link', { name: 'M14.L1 →' }).click();
-  await expect(page).toHaveURL(/\/en\/chapter\/M14#lesson-M14\.L1$/);
-  await expectLessonInView(page, 'M14.L1');
-});
-
-test('the dashboard links to the assessment when all M13 lessons are done', async ({ page }) => {
-  await page.goto('/en/chapter/M13');
   await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
   await expect(page.getByRole('button', { name: 'Mark lesson complete' })).toHaveCount(1);
   await page.getByRole('button', { name: 'Mark lesson complete' }).click();
   await expect(page.locator('.lesson-actions')).toContainText(['Lesson complete', 'Lesson complete']);
-
-  await page.goto('/en/dashboard');
-  const nextSection = page.locator('section', {
-    has: page.getByRole('heading', { name: 'Continue where you stopped' }),
-  });
-  await expect(nextSection.getByRole('heading', { level: 3 })).toContainText('M13');
-  await expect(nextSection).toContainText(
-    'All written lessons are complete. Take the assessment next.',
-  );
-  const assessmentLink = nextSection.getByRole('link', { name: 'M13 assessment →' });
-  await expect(assessmentLink).toBeVisible();
-  await assessmentLink.click();
-  await expect(page).toHaveURL(/\/en\/assessment\/M13$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Assessment' })).toBeInViewport({ ratio: 1 });
-  await expect(page.getByRole('heading', { name: 'Assessment' })).toBeVisible();
-});
-
-test('the dashboard skips the empty M15 after M14 and shows when no written module remains', async ({ page }) => {
-  // Finish only M01.L1 before the reviewed passes, so the fallback points to a later lesson.
-  await page.goto('/en/chapter/M01');
-  await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();
-  await expect(page.getByRole('button', { name: 'Mark lesson complete' })).toHaveCount(1);
-  await passReviewedModule(page, M13_SCENARIO);
-  await passReviewedModule(page, M14_SCENARIO);
 
   await page.goto('/en/dashboard');
   const nextSection = page.locator('section', {
     has: page.getByRole('heading', { name: 'Continue where you stopped' }),
   });
   await expect(nextSection.getByRole('heading', { level: 3 })).toContainText('M01');
-  await expect(nextSection.getByRole('link', { name: 'M01.L2 →' })).toBeVisible();
-  await expect(page.getByRole('link', { name: /M15/ })).toHaveCount(0);
-  await nextSection.getByRole('link', { name: 'M01.L2 →' }).click();
-  await expect(page).toHaveURL(/\/en\/chapter\/M01#lesson-M01\.L2$/);
-  await expectLessonInView(page, 'M01.L2');
-
-  // Finish the last remaining written lesson.
-  await page.getByRole('button', { name: 'Mark lesson complete' }).click();
-  await expect(page.locator('.lesson-actions')).toContainText(['Lesson complete', 'Lesson complete']);
-
-  await page.goto('/en/dashboard');
-  await expect(page.getByRole('heading', { name: 'No written module remains' })).toBeVisible();
-  await expect(
-    page.getByText(
-      'You completed every written lesson and every reviewed assessment in this revision.',
-    ),
-  ).toBeVisible();
-  await expect(page.getByRole('link', { name: /M15/ })).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'Continue where you stopped' })).toHaveCount(0);
-  await page.getByRole('link', { name: 'View the curriculum' }).click();
-  await expect(page).toHaveURL(/\/en\/curriculum$/);
+  await expect(nextSection).toContainText(
+    'All written lessons are complete. Take the assessment next.',
+  );
+  const assessmentLink = nextSection.getByRole('link', { name: 'M01 assessment →' });
+  await expect(assessmentLink).toBeVisible();
+  await assessmentLink.click();
+  await expect(page).toHaveURL(/\/en\/assessment\/M01$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Assessment' })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('heading', { name: 'Assessment' })).toBeVisible();
 });
 
 test('the reviewed C01 through C06 pilots are locked, open after their prerequisites and record passes with exact answers', async ({ page }, testInfo) => {
   test.setTimeout(150_000);
+  await startAsEarlierLearner(page);
   await page.goto('/en/capstone/C06');
   await expect(
     page.getByRole('heading', { level: 1, name: /C06 Complete offline actuarial SPA/ }),
@@ -1059,10 +965,10 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   await expect(
     page.getByRole('heading', { level: 1, name: /C01 Pension eligibility and vesting engine/ }),
   ).toBeVisible();
-  await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
+  await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
     page.getByText(
-      'This capstone has no authored project brief or reviewed assessment in this build.',
+      'This capstone has no assessment in this build.',
     ),
   ).toHaveCount(0);
   await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
@@ -1120,7 +1026,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 
   await page.goto('/en/capstone/C01');
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toBeVisible();
-  await expect(page.getByText('Capstone C01 is passed.')).toHaveCount(0);
+  await expect(page.getByText('Capstone C01 is passed: answers checked, code not verified.')).toHaveCount(0);
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -1208,7 +1114,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   await page.getByLabel('Evidence and notes').fill(evidenceText);
   await page.waitForTimeout(1000);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
-  await expect(page.getByText('Capstone C01 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone C01 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -1235,7 +1141,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     });
 
   await page.reload();
-  await expect(page.getByText('Capstone C01 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone C01 is passed: answers checked, code not verified.')).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
 
@@ -1259,10 +1165,10 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   await expect(
     page.getByRole('heading', { level: 1, name: /C02 Actuarial equivalence library/ }),
   ).toBeVisible();
-  await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
+  await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
     page.getByText(
-      'This capstone has no authored project brief or reviewed assessment in this build.',
+      'This capstone has no assessment in this build.',
     ),
   ).toHaveCount(0);
   await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
@@ -1360,7 +1266,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   await page.getByLabel('Evidence and notes').fill(c02EvidenceText);
   await page.waitForTimeout(1000);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
-  await expect(page.getByText('Capstone C02 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone C02 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -1387,7 +1293,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     });
 
   await page.reload();
-  await expect(page.getByText('Capstone C02 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone C02 is passed: answers checked, code not verified.')).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
 
@@ -1404,10 +1310,10 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   await expect(
     page.getByRole('heading', { level: 1, name: /C03 Participant data validation and reconciliation/ }),
   ).toBeVisible();
-  await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
+  await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
     page.getByText(
-      'This capstone has no authored project brief or reviewed assessment in this build.',
+      'This capstone has no assessment in this build.',
     ),
   ).toHaveCount(0);
   await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
@@ -1505,7 +1411,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   await page.getByLabel('Evidence and notes').fill(c03EvidenceText);
   await page.waitForTimeout(1000);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
-  await expect(page.getByText('Capstone C03 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone C03 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -1532,7 +1438,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     });
 
   await page.reload();
-  await expect(page.getByText('Capstone C03 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone C03 is passed: answers checked, code not verified.')).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
 
@@ -1549,10 +1455,10 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   await expect(
     page.getByRole('heading', { level: 1, name: /C04 Benefit classification and weighting exercise/ }),
   ).toBeVisible();
-  await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
+  await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
     page.getByText(
-      'This capstone has no authored project brief or reviewed assessment in this build.',
+      'This capstone has no assessment in this build.',
     ),
   ).toHaveCount(0);
   await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
@@ -1650,7 +1556,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   await page.getByLabel('Evidence and notes').fill(c04EvidenceText);
   await page.waitForTimeout(1000);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
-  await expect(page.getByText('Capstone C04 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone C04 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -1677,7 +1583,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     });
 
   await page.reload();
-  await expect(page.getByText('Capstone C04 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone C04 is passed: answers checked, code not verified.')).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
 
@@ -1694,10 +1600,10 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   await expect(
     page.getByRole('heading', { level: 1, name: /C05 Configurable business-rule engine/ }),
   ).toBeVisible();
-  await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
+  await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
     page.getByText(
-      'This capstone has no authored project brief or reviewed assessment in this build.',
+      'This capstone has no assessment in this build.',
     ),
   ).toHaveCount(0);
   await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
@@ -1795,7 +1701,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   await page.getByLabel('Evidence and notes').fill(c05EvidenceText);
   await page.waitForTimeout(1000);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
-  await expect(page.getByText('Capstone C05 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone C05 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -1822,7 +1728,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     });
 
   await page.reload();
-  await expect(page.getByText('Capstone C05 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone C05 is passed: answers checked, code not verified.')).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
 
@@ -1842,10 +1748,10 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   await expect(
     page.getByText('This capstone is locked. Pass these prerequisites first: C05.'),
   ).toHaveCount(0);
-  await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
+  await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
     page.getByText(
-      'This capstone has no authored project brief or reviewed assessment in this build.',
+      'This capstone has no assessment in this build.',
     ),
   ).toHaveCount(0);
   await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
@@ -1943,7 +1849,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   await page.getByLabel('Evidence and notes').fill(c06EvidenceText);
   await page.waitForTimeout(1000);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
-  await expect(page.getByText('Capstone C06 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone C06 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -1970,7 +1876,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     });
 
   await page.reload();
-  await expect(page.getByText('Capstone C06 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone C06 is passed: answers checked, code not verified.')).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
 });
@@ -2001,7 +1907,7 @@ test('a forged capstone pass in browser storage cannot open the workspace', asyn
   await expect(page.getByRole('alert')).toContainText('Validation detail:');
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone' })).toHaveCount(0);
-  await expect(page.getByText('Capstone C01 is passed.')).toHaveCount(0);
+  await expect(page.getByText('Capstone C01 is passed: answers checked, code not verified.')).toHaveCount(0);
   const rawBefore = await page.evaluate(() => localStorage.getItem('ct.progress.v1'));
   expect(rawBefore).toContain('Forged capstone pass.');
 
@@ -2018,11 +1924,12 @@ test('a forged capstone pass in browser storage cannot open the workspace', asyn
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone' })).toHaveCount(0);
-  await expect(page.getByText('Capstone C01 is passed.')).toHaveCount(0);
+  await expect(page.getByText('Capstone C01 is passed: answers checked, code not verified.')).toHaveCount(0);
 });
 
 test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a small screen and record passes', async ({ page }) => {
   test.setTimeout(180_000);
+  await startAsEarlierLearner(page);
   await page.setViewportSize({ width: 390, height: 844 });
 
   // D02 is also optional and shares the M13 and M14 prerequisites; it stays locked on a fresh record.
@@ -2101,10 +2008,10 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   await expect(
     page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
   ).toHaveCount(0);
-  await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
+  await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
     page.getByText(
-      'This capstone has no authored project brief or reviewed assessment in this build.',
+      'This capstone has no assessment in this build.',
     ),
   ).toHaveCount(0);
   await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
@@ -2216,7 +2123,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d01EvidenceText);
   await page.waitForTimeout(1000);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
-  await expect(page.getByText('Capstone D01 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone D01 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -2243,7 +2150,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     });
 
   await page.reload();
-  await expect(page.getByText('Capstone D01 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone D01 is passed: answers checked, code not verified.')).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
   expect(
@@ -2258,10 +2165,10 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   await expect(
     page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
   ).toHaveCount(0);
-  await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
+  await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
     page.getByText(
-      'This capstone has no authored project brief or reviewed assessment in this build.',
+      'This capstone has no assessment in this build.',
     ),
   ).toHaveCount(0);
   await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
@@ -2373,7 +2280,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d02EvidenceText);
   await page.waitForTimeout(1000);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
-  await expect(page.getByText('Capstone D02 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone D02 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -2400,7 +2307,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     });
 
   await page.reload();
-  await expect(page.getByText('Capstone D02 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone D02 is passed: answers checked, code not verified.')).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
   expect(
@@ -2415,10 +2322,10 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   await expect(
     page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
   ).toHaveCount(0);
-  await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
+  await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
     page.getByText(
-      'This capstone has no authored project brief or reviewed assessment in this build.',
+      'This capstone has no assessment in this build.',
     ),
   ).toHaveCount(0);
   await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
@@ -2530,7 +2437,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d03EvidenceText);
   await page.waitForTimeout(1000);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
-  await expect(page.getByText('Capstone D03 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone D03 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -2557,7 +2464,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     });
 
   await page.reload();
-  await expect(page.getByText('Capstone D03 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone D03 is passed: answers checked, code not verified.')).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
   expect(
@@ -2572,10 +2479,10 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   await expect(
     page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
   ).toHaveCount(0);
-  await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
+  await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
     page.getByText(
-      'This capstone has no authored project brief or reviewed assessment in this build.',
+      'This capstone has no assessment in this build.',
     ),
   ).toHaveCount(0);
   await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
@@ -2687,7 +2594,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d04EvidenceText);
   await page.waitForTimeout(1000);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
-  await expect(page.getByText('Capstone D04 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone D04 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -2714,7 +2621,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     });
 
   await page.reload();
-  await expect(page.getByText('Capstone D04 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone D04 is passed: answers checked, code not verified.')).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
   expect(
@@ -2729,10 +2636,10 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   await expect(
     page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
   ).toHaveCount(0);
-  await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
+  await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
     page.getByText(
-      'This capstone has no authored project brief or reviewed assessment in this build.',
+      'This capstone has no assessment in this build.',
     ),
   ).toHaveCount(0);
   await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
@@ -2844,7 +2751,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d05EvidenceText);
   await page.waitForTimeout(1000);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
-  await expect(page.getByText('Capstone D05 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone D05 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -2871,7 +2778,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     });
 
   await page.reload();
-  await expect(page.getByText('Capstone D05 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone D05 is passed: answers checked, code not verified.')).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
   expect(
@@ -2889,10 +2796,10 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   await expect(
     page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
   ).toHaveCount(0);
-  await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
+  await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
     page.getByText(
-      'This capstone has no authored project brief or reviewed assessment in this build.',
+      'This capstone has no assessment in this build.',
     ),
   ).toHaveCount(0);
   await expect(page.getByText(/TypeScript does not run in this browser build/)).toBeVisible();
@@ -3006,7 +2913,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d06EvidenceText);
   await page.waitForTimeout(1000);
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
-  await expect(page.getByText('Capstone D06 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone D06 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -3033,7 +2940,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     });
 
   await page.reload();
-  await expect(page.getByText('Capstone D06 is passed.')).toBeVisible();
+  await expect(page.getByText('Capstone D06 is passed: answers checked, code not verified.')).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
   expect(
@@ -3139,11 +3046,12 @@ test('chapter reset checks cancel, Escape, focus and archived history', async ({
   const confirm = page.getByRole('button', { name: 'Yes, reset chapter', exact: true });
   const cancel = page.getByRole('button', { name: 'Cancel', exact: true });
   const prompt = page.getByText('Reset M01 and start a new cycle?', { exact: true });
+  // Every module and capstone depends on M01: 43 modules + 12 capstones - M01 = 54.
   const scope = page.getByText(
-    'This also clears current progress for 11 dependent chapters or capstones:',
+    'This also clears current progress for 54 dependent chapters or capstones:',
     { exact: true },
   );
-  const scopeSummary = page.getByText('Show affected items (11)', { exact: true });
+  const scopeSummary = page.getByText('Show affected items (54)', { exact: true });
   const notice = page.getByText('M01 was reset. A new cycle started.', { exact: true });
 
   await expect(reset).toBeVisible();

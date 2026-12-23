@@ -30,47 +30,60 @@ function reviewedPilotAttempt(): Attempt {
   return graded.attempt;
 }
 
+/** The stored text of a learner from revision 2026.1, in the format of that time. */
+function earlierLearner(language: 'en' | 'es', modules: Record<string, unknown>): string {
+  return JSON.stringify({
+    schemaVersion: 3,
+    courseRevision: '2026.1',
+    language,
+    theme: 'light',
+    modules,
+    activeRunId: null,
+    runs: [],
+    chapterCycles: [],
+    runAttempts: [],
+    capstones: {},
+    createdAt: PREVIEW_NOW,
+    updatedAt: PREVIEW_NOW,
+  });
+}
+
+/** An earlier learner with a passed M13. M14 is open for this learner. */
+export function passedPilotText(): string {
+  return earlierLearner('en', {
+    M13: {
+      lessonsCompleted: ['M13.L1', 'M13.L2'],
+      passedAt: PREVIEW_NOW,
+      attempts: [reviewedPilotAttempt()],
+    },
+  });
+}
+
+async function seedOnce(page: Page, text: string): Promise<void> {
+  await page.addInitScript(
+    ({ key, value }: { key: string; value: string }) => {
+      if (localStorage.getItem(key) === null) localStorage.setItem(key, value);
+    },
+    { key: PROGRESS_KEY, value: text },
+  );
+}
+
 /**
- * Write only a valid localStorage progress mirror before each preview document loads.
- * Preview routes read this mirror and never open IndexedDB, so this unlocks M14 (whose only
- * prerequisite is the reviewed pilot M13) without writing progress or creating a database.
- * The record carries M13's complete lessons and its reviewed passing attempt, so it passes
- * the same integrity validation as a stored or imported record.
+ * Start as a learner from revision 2026.1 who opened M13 and has no work yet. M13 had no prerequisite then, and the
+ * migration keeps M13 open for this learner. So a test can use the M13 form without nine earlier
+ * passes, and it also exercises the migration in a real browser.
+ */
+export async function startAsEarlierLearner(page: Page): Promise<void> {
+  await seedOnce(
+    page,
+    earlierLearner('en', { M13: { lessonsCompleted: [], passedAt: null, attempts: [] } }),
+  );
+}
+
+/**
+ * Write a valid localStorage mirror with a passed M13 before the first page loads. Preview routes
+ * never open IndexedDB, so the mirror stays as it is.
  */
 export async function seedPreviewProgress(page: Page): Promise<void> {
-  const attempt = reviewedPilotAttempt();
-  await page.addInitScript(
-    ({
-      at,
-      key,
-      pilotAttempt,
-    }: {
-      at: string;
-      key: string;
-      pilotAttempt: Attempt;
-    }) => {
-      const record = {
-        schemaVersion: 3,
-        courseRevision: '2026.1',
-        language: 'en',
-        theme: 'light',
-        modules: {
-          M13: {
-            lessonsCompleted: ['M13.L1', 'M13.L2'],
-            passedAt: at,
-            attempts: [pilotAttempt],
-          },
-        },
-        activeRunId: null,
-        runs: [],
-        chapterCycles: [],
-        runAttempts: [],
-        capstones: {},
-        createdAt: at,
-        updatedAt: at,
-      };
-      localStorage.setItem(key, JSON.stringify(record));
-    },
-    { at: PREVIEW_NOW, key: PROGRESS_KEY, pilotAttempt: attempt },
-  );
+  await seedOnce(page, passedPilotText());
 }

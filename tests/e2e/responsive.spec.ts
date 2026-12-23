@@ -1,12 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
-import { seedPreviewProgress } from './preview.ts';
+import { seedPreviewProgress, startAsEarlierLearner } from './preview.ts';
 
 /**
  * The responsive matrix from AMD-010-R1 §11 and the responsive interaction checks for RL01 to
  * RL14. Every viewport test loads the primary routes at one viewport in both languages and both
  * themes and fails on page-level horizontal overflow. The composition panel is exercised through
- * `visual-harness.html`, which renders the real `CompositionLab` with the real M08.L1 visual data;
- * the M08 preview itself stays locked until M07 can be passed through a reviewed assessment.
+ * `visual-harness.html`, which renders the real `CompositionLab` with the real M08.L1 visual data.
+ * The tests start as an earlier learner, so the M13 assessment route shows its form.
  */
 
 const VIEWPORTS = [
@@ -77,7 +77,7 @@ async function waitForStoredRecord(page: Page): Promise<void> {
           const raw = localStorage.getItem('ct.progress.v1');
           if (raw === null) return false;
           const record = JSON.parse(raw) as { schemaVersion?: unknown; activeRunId?: unknown };
-          return record.schemaVersion === 6 && typeof record.activeRunId === 'string';
+          return record.schemaVersion === 7 && typeof record.activeRunId === 'string';
         } catch {
           return false;
         }
@@ -123,6 +123,7 @@ for (const vp of VIEWPORTS) {
     page,
   }) => {
     test.setTimeout(300_000);
+    await startAsEarlierLearner(page);
     await page.setViewportSize({ width: vp.width, height: vp.height });
     await page.goto('/en/dashboard');
     await settle(page);
@@ -791,6 +792,7 @@ test('editor drafts, workbench entries and assessment answers survive viewport r
     { width: 1440, height: 900 },
   ] as const;
 
+  await startAsEarlierLearner(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en/chapter/M01');
   const editor = page.locator('.exercise-editor .cm-content');
@@ -886,6 +888,7 @@ test.describe('reduced motion', () => {
     page,
   }) => {
     test.setTimeout(150_000);
+    await startAsEarlierLearner(page);
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto(HARNESS);
     const lab = page.locator('.composition-lab');
