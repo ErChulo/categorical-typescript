@@ -48,7 +48,7 @@ async function answerEverything(page: Page, id: string): Promise<void> {
 test.use({ actionTimeout: 10_000 });
 
 test('every written lesson opens from fresh progress in both languages', async ({ page }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(300_000);
   let opened = 0;
   for (const lang of ['en', 'es'] as const) {
     for (const module of WRITTEN) {
@@ -63,11 +63,11 @@ test('every written lesson opens from fresh progress in both languages', async (
     }
   }
   expect(opened).toBe(WRITTEN.flatMap((module) => module.lessons).length * 2);
-  expect(opened).toBeGreaterThanOrEqual(22 * 2);
+  expect(opened).toBeGreaterThanOrEqual(38 * 2);
 });
 
 test('a new learner follows the dashboard from M01 to course completion', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(480_000);
   const path: string[] = [];
   for (const module of WRITTEN) {
     for (const lesson of module.lessons) {

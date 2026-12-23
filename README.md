@@ -10,8 +10,8 @@ today.
 
 ## Status
 
-**Release 1.0.** The course has 11 written modules (M01 to M04, M08 to M14) with one assessment each,
-and 12 capstones. The other modules are on the roadmap. `docs/CURRENT-STATE.md` gives the counts and
+**Release 1.1.** The course has 19 written modules (M01 to M14, M17, M22 to M24, M26) with one
+assessment each, and 12 capstones. The other modules are on the roadmap. `docs/CURRENT-STATE.md` gives the counts and
 `docs/V1-PLAN.md` gives the plan. ADR 0027 records the owner decisions for this release.
 
 The amendments in `docs/amendments/` and the gates in `docs/ACCEPTANCE-GATES.md` stay as a register.

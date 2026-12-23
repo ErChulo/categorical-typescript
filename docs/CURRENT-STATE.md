@@ -93,7 +93,7 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Modules with lessons and an assessment | 11 (M01 to M04, M08 to M14) |
+| Modules with lessons and an assessment | 19 (M01 to M14, M17, M22 to M24, M26) |
 | Capstones with a brief and an assessment | 12 (6 required, 6 optional) |
 | Exact answers in each assessment | 10 (5 parts, 2 for each part) |
 | Chromium browser tests | 62 |
@@ -111,7 +111,8 @@ test list. Do not edit the block by hand.
 - A module with no lessons shows as "Roadmap". The gates and the completion rule skip it.
 - Course completion = all written modules + C01 to C06. `tests/e2e/completion.spec.ts` reaches it from
   fresh progress in a browser. The course gives no certificate.
-- Progress schema 7 and course revision 2026.2 keep the work of earlier learners. A learner who worked
+- Progress schema 7 and course revision 2026.3 keep the work of earlier learners. A learner who finished
+  v1.0 keeps every pass, and the course asks only for the eight new modules. A learner who worked
   in M13 before M01 to M12 had assessments keeps M13 open.
 
 ## Capstones

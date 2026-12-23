@@ -2,6 +2,21 @@
 
 All notable changes to this repository. Versions follow Keep a Changelog.
 
+## [1.1.0] - 2026-12-23
+
+### Added
+
+- Two lessons and one assessment for each of M05, M06, M07, M17, M22, M23, M24 and M26. Each lesson
+  starts from one fictional pension rule and ends with tested code. Agents wrote and reviewed them.
+- A test that compiles the files of each new lesson with TypeScript 7.0.2 and runs their tests.
+- 23 source records with snapshots.
+
+### Changed
+
+- Course revision 2026.3. A learner who finished v1.0 keeps every pass. Course completion now also
+  needs the eight new modules.
+- Lessons and assessments show inline code as code. A complete file takes the full width of a step.
+
 ## [1.0.0] - 2026-12-23
 
 ADR 0027 records the owner decisions.
