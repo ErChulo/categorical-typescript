@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 144 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(144);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(144);
+  it('holds the 165 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(165);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(165);
   });
 
   it('resolves every licence id', () => {
@@ -97,7 +97,17 @@ describe('sources panel data', () => {
       ['Fold (higher-order function)', 'Wikipedia, retrieved 2026-12-20'],
       ['Bidirectional transformation', 'Wikipedia, retrieved 2026-12-20'],
       ['Monad transformer', 'Wikipedia, retrieved 2026-12-20'],
+      ['Controlled natural language', 'Wikipedia, retrieved 2026-12-20'],
+      ['Software requirements specification', 'Wikipedia, retrieved 2026-12-20'],
+      ['Annotation', 'Wikipedia, retrieved 2026-12-20'],
+      ['Formal specification', 'Wikipedia, retrieved 2026-12-20'],
+      ['Commutative diagram', 'Wikipedia, retrieved 2026-12-20'],
+      ['Join (SQL)', 'Wikipedia, retrieved 2026-12-20'],
+      ['Invariant (mathematics)', 'Wikipedia, retrieved 2026-12-20'],
+      ['Finite-state machine', 'Wikipedia, retrieved 2026-12-20'],
+      ['Algebraic data type', 'Wikipedia, retrieved 2026-12-20'],
+      ['Requirements traceability', 'Wikipedia, retrieved 2026-12-20'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(144);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(165);
   });
 });

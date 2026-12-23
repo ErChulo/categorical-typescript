@@ -310,8 +310,8 @@
         "es": "Regla ficticia nueva: «La ciudad está ahora en una dirección, y la dirección está en el empleo». ¿Qué cambias? ¿Qué no cambia?"
       },
       "answer": {
-        "en": "Add `interface Address { readonly city: string }`, and give `Job` the field `address` in place of `city`. The path becomes `compose(job, compose(field<Job>()('address'), field<Address>()('city')))`. The callers of `city.set` and `city.get` do not change. The data in the tests must change.",
-        "es": "Añade `interface Address { readonly city: string }` y da a `Job` el campo `address` en lugar de `city`. La ruta pasa a ser `compose(job, compose(field<Job>()('address'), field<Address>()('city')))`. El código que llama a `city.set` y `city.get` no cambia. Los datos de las pruebas deben cambiar."
+        "en": "Add `interface Address { readonly city: string }`, and give `Job` the field `address` in place of `city`. The path becomes `compose(job, compose(field<Job>()('address'), field<Address>()('city')))`. The callers of `city.set` and `city.get` do not change. The data in the tests must change, and the test that reads `worker.job.city` must read `worker.job.address.city`.",
+        "es": "Añade `interface Address { readonly city: string }` y da a `Job` el campo `address` en lugar de `city`. La ruta pasa a ser `compose(job, compose(field<Job>()('address'), field<Address>()('city')))`. El código que llama a `city.set` y `city.get` no cambia. Los datos de las pruebas deben cambiar, y la prueba que lee `worker.job.city` debe leer `worker.job.address.city`."
       }
     }
   ]

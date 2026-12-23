@@ -157,8 +157,8 @@
       },
       "paragraphs": [
         {
-          "en": "The simple solution is that each office sends its mean, and the central office calculates the mean of the means. The code is one line. It is correct only when all the offices have the same number of payments.",
-          "es": "La solución simple es que cada oficina envíe su media, y la oficina central calcule la media de las medias. El código es una línea. Es correcta solo cuando todas las oficinas tienen el mismo número de pagos."
+          "en": "The simple solution is that each office sends its mean, and the central office calculates the mean of the means. The code is one line. It is always correct when all the offices have the same number of payments. With different numbers, it can be wrong.",
+          "es": "La solución simple es que cada oficina envíe su media, y la oficina central calcule la media de las medias. El código es una línea. Siempre es correcta cuando todas las oficinas tienen el mismo número de pagos. Con números distintos, puede ser incorrecta."
         },
         {
           "en": "For payments `[100]` and `[200, 300]`, the means are 100 and 250. The mean of these is 175, but the correct mean is 200.",
@@ -309,8 +309,8 @@
         "es": "Regla ficticia nueva: «La oficina central muestra también el pago más grande de todas las oficinas». Los pagos no son negativos. ¿Qué debe enviar cada oficina? ¿Qué líneas cambian?"
       },
       "answer": {
-        "en": "Each office adds its largest payment. Add `readonly largest: number` to `Report`, `largest: 0` to `empty`, `largest: Math.max(a.largest, b.largest)` to `combine` and `largest: payment` to the report of one payment. `extend`, `restrict` and `joined` do not change.",
-        "es": "Cada oficina añade su pago más grande. Añade `readonly largest: number` a `Report`, `largest: 0` a `empty`, `largest: Math.max(a.largest, b.largest)` a `combine` y `largest: payment` al informe de un pago. `extend`, `restrict` y `joined` no cambian."
+        "en": "Each office adds its largest payment. Add `readonly largest: number` to `Report`, `largest: 0` to `empty`, `largest: Math.max(a.largest, b.largest)` to `combine` and `largest: payment` to the report of one payment. `extend`, `restrict` and `joined` do not change. In the tests, the expected reports change to `{ count: 3, sum: 600, largest: 300 }` and `{ count: 1, sum: 100, largest: 100 }`.",
+        "es": "Cada oficina añade su pago más grande. Añade `readonly largest: number` a `Report`, `largest: 0` a `empty`, `largest: Math.max(a.largest, b.largest)` a `combine` y `largest: payment` al informe de un pago. `extend`, `restrict` y `joined` no cambian. En las pruebas, los informes esperados cambian a `{ count: 3, sum: 600, largest: 300 }` y `{ count: 1, sum: 100, largest: 100 }`."
       }
     }
   ]

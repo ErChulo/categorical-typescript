@@ -5669,7 +5669,7 @@
       ]
     },
     {
-      "id": "B-MA05-0012",
+      "id": "B-MA05-0025",
       "version": 1,
       "group": "mathematical",
       "code": "MA05",
@@ -5713,7 +5713,7 @@
       ]
     },
     {
-      "id": "B-MA05-0013",
+      "id": "B-MA05-0026",
       "version": 1,
       "group": "mathematical",
       "code": "MA05",
@@ -5757,7 +5757,7 @@
       ]
     },
     {
-      "id": "B-MA03-0013",
+      "id": "B-MA03-0018",
       "version": 1,
       "group": "mathematical",
       "code": "MA03",
@@ -5845,7 +5845,7 @@
       ]
     },
     {
-      "id": "B-MA04-0025",
+      "id": "B-MA04-0035",
       "version": 1,
       "group": "mathematical",
       "code": "MA04",
@@ -5890,7 +5890,7 @@
       ]
     },
     {
-      "id": "B-MA05-0014",
+      "id": "B-MA05-0027",
       "version": 1,
       "group": "mathematical",
       "code": "MA05",
@@ -5934,7 +5934,7 @@
       ]
     },
     {
-      "id": "B-MA03-0014",
+      "id": "B-MA03-0019",
       "version": 1,
       "group": "mathematical",
       "code": "MA03",
@@ -5978,7 +5978,7 @@
       ]
     },
     {
-      "id": "B-MA04-0026",
+      "id": "B-MA04-0036",
       "version": 1,
       "group": "mathematical",
       "code": "MA04",
@@ -6022,7 +6022,7 @@
       ]
     },
     {
-      "id": "B-MA05-0015",
+      "id": "B-MA05-0028",
       "version": 1,
       "group": "mathematical",
       "code": "MA05",
@@ -6066,7 +6066,7 @@
       ]
     },
     {
-      "id": "B-MA02-0038",
+      "id": "B-MA02-0042",
       "version": 1,
       "group": "mathematical",
       "code": "MA02",
@@ -6112,228 +6112,7 @@
       ]
     },
     {
-      "id": "B-MA05-0016",
-      "version": 1,
-      "group": "mathematical",
-      "code": "MA05",
-      "domain": null,
-      "provenance": {
-        "classification": [
-          "EX-003"
-        ],
-        "origin": "mathematical-or-domain-adaptation",
-        "sourceRefs": [
-          "SRC-WIKI-FOLD-OVERVIEW"
-        ],
-        "reviewStatus": "verified"
-      },
-      "lessonId": "M28.L1",
-      "conceptIds": [
-        "C-FOLDABLE"
-      ],
-      "difficulty": 3,
-      "prompt": {
-        "en": "Claims are in a list of offices, and each office has a list of claims in cents: `[[400, 100], [], [250]]`. For each question give the monoid and the function for one claim: (a) How many claims are there? (b) Are all the claims less than 500 cents? (c) What is the smallest claim? Calculate the answers.",
-        "es": "Las reclamaciones están en una lista de oficinas, y cada oficina tiene una lista de reclamaciones en céntimos: `[[400, 100], [], [250]]`. Para cada pregunta da el monoide y la función de una reclamación: (a) ¿Cuántas reclamaciones hay? (b) ¿Son todas las reclamaciones menores que 500 céntimos? (c) ¿Cuál es la reclamación más pequeña? Calcula las respuestas."
-      },
-      "solution": {
-        "en": "(a) `+` with 0, and the function `() => 1`: 3. (b) `&&` with `true`, and the function `(cents) => cents < 500`: `true`. (c) `Math.min` with `Infinity`, and the identity function: 100. The walk is the same for the three questions. For no claims, (c) gives `Infinity`, so the program must handle this case.",
-        "es": "(a) `+` con 0, y la función `() => 1`: 3. (b) `&&` con `true`, y la función `(cents) => cents < 500`: `true`. (c) `Math.min` con `Infinity`, y la función identidad: 100. El recorrido es el mismo en las tres preguntas. Sin reclamaciones, (c) da `Infinity`, así que el programa debe tratar este caso."
-      },
-      "rubric": {
-        "en": "A complete answer meets four criteria. Uses 1 for each claim. Uses `&&` with `true`. Uses `Math.min` with `Infinity` or an option. Keeps the same walk.",
-        "es": "Una respuesta completa cumple cuatro criterios. Usa 1 en cada reclamación. Usa `&&` con `true`. Usa `Math.min` con `Infinity` o una opción. Conserva el mismo recorrido."
-      },
-      "fixtures": [
-        "M28-CLAIMS-SMALLEST",
-        "M28-CLAIMS-ALL-EMPTY"
-      ],
-      "hints": [
-        {
-          "en": "The empty value must not change the result.",
-          "es": "El valor vacío no debe cambiar el resultado."
-        }
-      ]
-    },
-    {
-      "id": "B-MA04-0027",
-      "version": 1,
-      "group": "mathematical",
-      "code": "MA04",
-      "domain": null,
-      "provenance": {
-        "classification": [
-          "EX-003"
-        ],
-        "origin": "mathematical-or-domain-adaptation",
-        "sourceRefs": [
-          "SRC-WIKI-FOLD-ORDER"
-        ],
-        "reviewStatus": "verified"
-      },
-      "lessonId": "M28.L1",
-      "conceptIds": [
-        "C-FOLDABLE"
-      ],
-      "difficulty": 3,
-      "prompt": {
-        "en": "Combine the list `[10, 4, 3]` in two ways: from the left, `((10 ? 4) ? 3)`, and from the right, `(10 ? (4 ? 3))`. Do this with `+`, with `-` and with `Math.max`. Say for which operations the two results are equal, and which law gives this.",
-        "es": "Combina la lista `[10, 4, 3]` de dos formas: desde la izquierda, `((10 ? 4) ? 3)`, y desde la derecha, `(10 ? (4 ? 3))`. Hazlo con `+`, con `-` y con `Math.max`. Di en qué operaciones son iguales los dos resultados y qué ley lo da."
-      },
-      "solution": {
-        "en": "With `+` both give 17. With `-` the left result is 3, and the right result is 10 − (4 − 3) = 9. With `Math.max` both give 10. Associativity makes the two results equal, and subtraction is not associative.",
-        "es": "Con `+` los dos dan 17. Con `-` el resultado por la izquierda es 3, y por la derecha es 10 − (4 − 3) = 9. Con `Math.max` los dos dan 10. La asociatividad hace iguales los dos resultados, y la resta no es asociativa."
-      },
-      "rubric": {
-        "en": "A complete answer meets four criteria. Calculates the two sums. Calculates the two subtractions. Calculates the two maxima. Names associativity.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula las dos sumas. Calcula las dos restas. Calcula los dos máximos. Nombra la asociatividad."
-      },
-      "fixtures": [
-        "M28-MINUS-FROM-RIGHT",
-        "M28-MINUS-FROM-LEFT"
-      ],
-      "hints": [
-        {
-          "en": "Calculate the inner parentheses first.",
-          "es": "Calcula primero los paréntesis interiores."
-        }
-      ]
-    },
-    {
-      "id": "B-MA05-0017",
-      "version": 1,
-      "group": "mathematical",
-      "code": "MA05",
-      "domain": null,
-      "provenance": {
-        "classification": [
-          "EX-003"
-        ],
-        "origin": "mathematical-or-domain-adaptation",
-        "sourceRefs": [
-          "SRC-WIKI-APPLICATIVE-EXAMPLES"
-        ],
-        "reviewStatus": "verified"
-      },
-      "lessonId": "M28.L2",
-      "conceptIds": [
-        "C-TRAVERSABLE"
-      ],
-      "difficulty": 3,
-      "prompt": {
-        "en": "Fictional rule: \"A family plan starts only when each member of the family has a date.\" You have a list of optional days, `readonly (number | undefined)[]`. Write `allDays`, which gives the list of the days or `undefined`. Give the results for `[3, 8]`, `[3, undefined]` and `[]`. Compare the type with the type that `map` gives.",
-        "es": "Regla ficticia: «Un plan familiar empieza solo cuando cada miembro de la familia tiene una fecha». Tienes una lista de días opcionales, `readonly (number | undefined)[]`. Escribe `allDays`, que da la lista de los días o `undefined`. Da los resultados con `[3, 8]`, `[3, undefined]` y `[]`. Compara el tipo con el tipo que da `map`."
-      },
-      "solution": {
-        "en": "Start with the present empty list, and add each day. If one day is `undefined`, the result is `undefined`. The results are `[3, 8]`, `undefined` and `[]`. The type is `readonly number[] | undefined`: one answer for the full list. `map` gives `(number | undefined)[]`: one answer for each element.",
-        "es": "Empieza con la lista vacía presente y añade cada día. Si un día es `undefined`, el resultado es `undefined`. Los resultados son `[3, 8]`, `undefined` y `[]`. El tipo es `readonly number[] | undefined`: una respuesta para la lista completa. `map` da `(number | undefined)[]`: una respuesta para cada elemento."
-      },
-      "rubric": {
-        "en": "A complete answer meets four criteria. Writes the loop or the fold. Gives `undefined` for one missing day. Gives the empty list for the empty list. Compares the two types.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe el bucle o el plegado. Da `undefined` con un día que falta. Da la lista vacía con la lista vacía. Compara los dos tipos."
-      },
-      "fixtures": [
-        "M28-ALL-DAYS-EMPTY",
-        "M28-ALL-DAYS-MISSING"
-      ],
-      "hints": [
-        {
-          "en": "What must the empty list give?",
-          "es": "¿Qué debe dar la lista vacía?"
-        }
-      ]
-    },
-    {
-      "id": "B-MA05-0018",
-      "version": 1,
-      "group": "mathematical",
-      "code": "MA05",
-      "domain": null,
-      "provenance": {
-        "classification": [
-          "EX-003"
-        ],
-        "origin": "mathematical-or-domain-adaptation",
-        "sourceRefs": [
-          "SRC-WIKI-APPLICATIVE-DEFINITION"
-        ],
-        "reviewStatus": "verified"
-      },
-      "lessonId": "M28.L2",
-      "conceptIds": [
-        "C-TRAVERSABLE"
-      ],
-      "difficulty": 4,
-      "prompt": {
-        "en": "The texts are `['12', 'a', '7', 'b']`, and a correct text has only digits. The function `traverse` receives an applicative. With the applicative `maybe` it gives the list or nothing. With the applicative `checked` it gives the list or all the wrong texts. Give the two results. Then give them for `['12', '7']`. Say which part of the code is common.",
-        "es": "Los textos son `['12', 'a', '7', 'b']`, y un texto correcto tiene solo cifras. La función `traverse` recibe un aplicativo. Con el aplicativo `maybe` da la lista o nada. Con el aplicativo `checked` da la lista o todos los textos incorrectos. Da los dos resultados. Después dalos con `['12', '7']`. Di qué parte del código es común."
-      },
-      "solution": {
-        "en": "For the first list, `maybe` gives nothing, and `checked` gives the errors `['a', 'b']`. For the second list both give `[12, 7]`. The common part is the walk: start with `of([])`, and add each result with `map2`. Only `of` and `map2` are different.",
-        "es": "Con la primera lista, `maybe` no da nada, y `checked` da los errores `['a', 'b']`. Con la segunda lista los dos dan `[12, 7]`. La parte común es el recorrido: empieza con `of([])` y añade cada resultado con `map2`. Solo `of` y `map2` son distintos."
-      },
-      "rubric": {
-        "en": "A complete answer meets four criteria. Gives nothing for the first list. Gives the two wrong texts in order. Gives the numbers for the second list. Names the walk as the common part.",
-        "es": "Una respuesta completa cumple cuatro criterios. No da nada con la primera lista. Da los dos textos incorrectos en orden. Da los números con la segunda lista. Nombra el recorrido como la parte común."
-      },
-      "fixtures": [
-        "M28-WRONG-TEXT-COUNT",
-        "M28-TRAVERSE-CORRECT-SUM"
-      ],
-      "hints": [
-        {
-          "en": "The walk does not know what a failure means.",
-          "es": "El recorrido no sabe qué significa un fallo."
-        }
-      ]
-    },
-    {
-      "id": "B-MA04-0028",
-      "version": 1,
-      "group": "mathematical",
-      "code": "MA04",
-      "domain": null,
-      "provenance": {
-        "classification": [
-          "EX-003"
-        ],
-        "origin": "mathematical-or-domain-adaptation",
-        "sourceRefs": [
-          "SRC-WIKI-APPLICATIVE-DEFINITION"
-        ],
-        "reviewStatus": "verified"
-      },
-      "lessonId": "M28.L2",
-      "conceptIds": [
-        "C-TRAVERSABLE",
-        "C-FOLDABLE"
-      ],
-      "difficulty": 3,
-      "prompt": {
-        "en": "A version of `traverse` adds each new value at the start: `[next, ...done]`. Say if it compiles. Test the law `traverse(app, list, of)` = `of(list)` for `[]`, `[1]`, `[1, 1]` and `[1, 2]`. Say which lists find the mistake.",
-        "es": "Una versión de `traverse` añade cada valor nuevo al principio: `[next, ...done]`. Di si compila. Prueba la ley `traverse(app, list, of)` = `of(list)` con `[]`, `[1]`, `[1, 1]` y `[1, 2]`. Di qué listas encuentran el error."
-      },
-      "solution": {
-        "en": "It compiles, because the type does not speak about order. For `[]`, `[1]` and `[1, 1]` the reverse list is equal to the list, so the law seems true. For `[1, 2]` the result has `[2, 1]`. A test needs a list with two different values.",
-        "es": "Compila, porque el tipo no habla del orden. Con `[]`, `[1]` y `[1, 1]` la lista invertida es igual a la lista, así que la ley parece verdad. Con `[1, 2]` el resultado tiene `[2, 1]`. Una prueba necesita una lista con dos valores distintos."
-      },
-      "rubric": {
-        "en": "A complete answer meets four criteria. Says that the version compiles. Finds the lists that are equal to their reverse. Finds the mistake with `[1, 2]`. Asks for two different values in a test.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que la versión compila. Encuentra las listas iguales a su inversa. Encuentra el error con `[1, 2]`. Pide dos valores distintos en una prueba."
-      },
-      "fixtures": [
-        "M28-ORDER-LISTS-THAT-FIND",
-        "M28-ORDER-FIRST-VALUE"
-      ],
-      "hints": [
-        {
-          "en": "Which lists are equal to their reverse?",
-          "es": "¿Qué listas son iguales a su inversa?"
-        }
-      ]
-    },
-    {
-      "id": "B-MA03-0015",
+      "id": "B-MA03-0020",
       "version": 1,
       "group": "mathematical",
       "code": "MA03",
@@ -6377,7 +6156,7 @@
       ]
     },
     {
-      "id": "B-MA05-0019",
+      "id": "B-MA05-0029",
       "version": 1,
       "group": "mathematical",
       "code": "MA05",
@@ -6421,7 +6200,7 @@
       ]
     },
     {
-      "id": "B-MA03-0016",
+      "id": "B-MA03-0021",
       "version": 1,
       "group": "mathematical",
       "code": "MA03",
@@ -6465,7 +6244,7 @@
       ]
     },
     {
-      "id": "B-MA05-0020",
+      "id": "B-MA05-0030",
       "version": 1,
       "group": "mathematical",
       "code": "MA05",
@@ -6511,7 +6290,7 @@
       ]
     },
     {
-      "id": "B-MA04-0029",
+      "id": "B-MA04-0037",
       "version": 1,
       "group": "mathematical",
       "code": "MA04",
@@ -6555,7 +6334,7 @@
       ]
     },
     {
-      "id": "B-MA04-0030",
+      "id": "B-MA04-0038",
       "version": 1,
       "group": "mathematical",
       "code": "MA04",
@@ -6599,7 +6378,7 @@
       ]
     },
     {
-      "id": "B-MA04-0031",
+      "id": "B-MA04-0039",
       "version": 1,
       "group": "mathematical",
       "code": "MA04",
@@ -6643,7 +6422,7 @@
       ]
     },
     {
-      "id": "B-MA02-0039",
+      "id": "B-MA02-0043",
       "version": 1,
       "group": "mathematical",
       "code": "MA02",
@@ -6688,7 +6467,7 @@
       ]
     },
     {
-      "id": "B-MA05-0021",
+      "id": "B-MA05-0031",
       "version": 1,
       "group": "mathematical",
       "code": "MA05",
@@ -6776,7 +6555,7 @@
       ]
     },
     {
-      "id": "B-MA05-0022",
+      "id": "B-MA05-0032",
       "version": 1,
       "group": "mathematical",
       "code": "MA05",
@@ -6798,7 +6577,7 @@
       "difficulty": 3,
       "prompt": {
         "en": "A policy is `{ id: string; holder: { name: string; address: { city: string; zone: number } } }`. Write three lenses for `holder`, `address` and `zone`, and compose them. Use the composed lens to add 1 to the zone. Say which data stays the same, and how many new objects the change makes.",
-        "es": "Una póliza es `{ id: string; holder: { name: string; address: { city: string; zone: number } } }`. Escribe tres lentes para `holder`, `address` y `zone`, y compónlas. Usa la lente compuesta para sumar 1 a la zona. Di qué datos quedan iguales y cuántos objetos nuevos crea el cambio."
+        "es": "Una póliza es `{ id: string; holder: { name: string; address: { city: string; zone: number } } }`. Escribe tres lentes para `holder`, `address` y `zone`, y componlas. Usa la lente compuesta para sumar 1 a la zona. Di qué datos quedan iguales y cuántos objetos nuevos crea el cambio."
       },
       "solution": {
         "en": "`const zone = compose(field<Policy>()('holder'), compose(field<Holder>()('address'), field<Address>()('zone')))` and `modify(zone, (n) => n + 1)`. The fields `id`, `name` and `city` stay the same. The change makes 3 new objects: the policy, the holder and the address. The old policy does not change.",
@@ -6820,7 +6599,7 @@
       ]
     },
     {
-      "id": "B-MA04-0032",
+      "id": "B-MA04-0040",
       "version": 1,
       "group": "mathematical",
       "code": "MA04",
@@ -6865,7 +6644,7 @@
       ]
     },
     {
-      "id": "B-MA02-0040",
+      "id": "B-MA02-0044",
       "version": 1,
       "group": "mathematical",
       "code": "MA02",
@@ -6954,7 +6733,7 @@
       ]
     },
     {
-      "id": "B-MA04-0033",
+      "id": "B-MA04-0041",
       "version": 1,
       "group": "mathematical",
       "code": "MA04",
@@ -6998,7 +6777,7 @@
       ]
     },
     {
-      "id": "B-MA05-0023",
+      "id": "B-MA05-0033",
       "version": 1,
       "group": "mathematical",
       "code": "MA05",
@@ -7043,7 +6822,7 @@
       ]
     },
     {
-      "id": "B-MA05-0024",
+      "id": "B-MA05-0034",
       "version": 1,
       "group": "mathematical",
       "code": "MA05",
@@ -7087,7 +6866,7 @@
       ]
     },
     {
-      "id": "B-MA03-0017",
+      "id": "B-MA03-0022",
       "version": 1,
       "group": "mathematical",
       "code": "MA03",
@@ -7108,8 +6887,8 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Fictional rule: \"Book the claims one after the other: 100, 250, −1 and 80 cents. A negative claim is wrong and stops the work. The budget must then have its old value. The number of the claims that the program looked at must stay.\" The budget is 1000 cents, and each booked claim is subtracted. Write the type of the result, and give the final budget and the number.",
-        "es": "Regla ficticia: «Registra las reclamaciones una después de otra: 100, 250, −1 y 80 céntimos. Una reclamación negativa es incorrecta y para el trabajo. Entonces el presupuesto debe tener su valor antiguo. El número de reclamaciones que miró el programa debe quedar». El presupuesto es 1000 céntimos, y cada reclamación registrada se resta. Escribe el tipo del resultado y da el presupuesto final y el número."
+        "en": "Fictional rule: \"Book the claims one after the other: 100, 250, −1 and 80 cents. A negative claim is wrong and stops the work. The budget must then have its old value. The number of the claims that the program looked at must stay.\" The budget is 1000 cents, and each booked claim is subtracted. Write the type of the result, and give the final budget and the number. Compare the final budget with the result of a simple loop that stops at the wrong claim.",
+        "es": "Regla ficticia: «Registra las reclamaciones una después de otra: 100, 250, −1 y 80 céntimos. Una reclamación negativa es incorrecta y para el trabajo. Entonces el presupuesto debe tener su valor antiguo. El número de reclamaciones que miró el programa debe quedar». El presupuesto es 1000 céntimos, y cada reclamación registrada se resta. Escribe el tipo del resultado y da el presupuesto final y el número. Compara el presupuesto final con el resultado de un bucle simple que para en la reclamación incorrecta."
       },
       "solution": {
         "en": "The type is `{ seen: number; budget: Option<number> }`: the number is outside the failure, and the new budget is inside. The program looks at 100, 250 and −1, so `seen` is 3. The budget is `none`, so the old budget of 1000 stays. A simple loop would give 650.",
@@ -7131,7 +6910,7 @@
       ]
     },
     {
-      "id": "B-MA02-0041",
+      "id": "B-MA02-0045",
       "version": 1,
       "group": "mathematical",
       "code": "MA02",
@@ -7176,7 +6955,7 @@
       ]
     },
     {
-      "id": "B-MA04-0034",
+      "id": "B-MA04-0042",
       "version": 1,
       "group": "mathematical",
       "code": "MA04",
@@ -7218,6 +6997,1337 @@
         {
           "en": "`of(none)` is a list with one element.",
           "es": "`of(none)` es una lista con un elemento."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0046",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-SRS-QUALITY",
+          "SRC-WIKI-CNL"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M33.L1",
+      "conceptIds": [
+        "C-CONTROLLED-LANGUAGE"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"A refund needs a receipt and a signature or a letter.\" Write the two meanings with `&&`, `||` and parentheses. Give all the cases for which the meanings have different answers. Write one question for the office.",
+        "es": "Regla ficticia: «Un reembolso necesita un recibo y una firma o una carta». Escribe los dos significados con `&&`, `||` y paréntesis. Da todos los casos en los que los significados dan respuestas distintas. Escribe una pregunta para la oficina."
+      },
+      "solution": {
+        "en": "Meaning 1: `(receipt && signature) || letter`. Meaning 2: `receipt && (signature || letter)`. They are different when there is a letter and no receipt: the first gives true, and the second gives false. There are two such cases, with and without a signature. Question: \"Is a letter sufficient when there is no receipt?\"",
+        "es": "Significado 1: `(receipt && signature) || letter`. Significado 2: `receipt && (signature || letter)`. Son distintos cuando hay una carta y no hay recibo: el primero da verdadero, y el segundo da falso. Hay dos casos así, con firma y sin firma. Pregunta: «¿Es suficiente una carta cuando no hay recibo?»"
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the two groups with parentheses. Finds the cases with a letter and no receipt. Looks at all the 8 combinations. Asks one question without code.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe los dos grupos con paréntesis. Encuentra los casos con carta y sin recibo. Mira las 8 combinaciones. Hace una pregunta sin código."
+      },
+      "fixtures": [
+        "M33-DIFFERENT-CASE-COUNT",
+        "M33-TYPESCRIPT-ORDER-LETTER-ONLY"
+      ],
+      "hints": [
+        {
+          "en": "Look at the 8 combinations.",
+          "es": "Mira las 8 combinaciones."
+        }
+      ]
+    },
+    {
+      "id": "B-TS09-0007",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS09",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-CNL"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M33.L1",
+      "conceptIds": [
+        "C-CONTROLLED-LANGUAGE"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A `Condition` is a fact, a group `all` or a group `any`. Fictional rule: \"A driver gets a discount if all of these are true: [no accident; one or more of these are true: [older than 30; has a course]].\" Write the condition with the functions `fact`, `all` and `any`. Calculate the answer for a driver of 25 with a course and no accident. Say why `all()` with no parts is dangerous.",
+        "es": "Una `Condition` es un hecho, un grupo `all` o un grupo `any`. Regla ficticia: «Un conductor recibe un descuento si todos estos son verdad: [ningún accidente; uno o más de estos son verdad: [mayor de 30; tiene un curso]]». Escribe la condición con las funciones `fact`, `all` y `any`. Calcula la respuesta con un conductor de 25 años con un curso y sin accidentes. Di por qué `all()` sin partes es peligroso."
+      },
+      "solution": {
+        "en": "`all(fact('noAccident'), any(fact('olderThan30'), fact('hasCourse')))`. The inner group is true because of the course, and there is no accident, so the driver gets the discount. `all()` gives `true` for each person, because `every` gives `true` for an empty list. A forgotten group then permits everything.",
+        "es": "`all(fact('noAccident'), any(fact('olderThan30'), fact('hasCourse')))`. El grupo interior es verdadero por el curso, y no hay ningún accidente, así que el conductor recibe el descuento. `all()` da `true` con cualquier persona, porque `every` da `true` con una lista vacía. Entonces un grupo olvidado lo permite todo."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Puts `any` inside `all`. Calculates the answer for the driver. Explains the empty `all`. Uses one name for each fact.",
+        "es": "Una respuesta completa cumple cuatro criterios. Pone `any` dentro de `all`. Calcula la respuesta del conductor. Explica el `all` vacío. Usa un nombre para cada hecho."
+      },
+      "fixtures": [
+        "M33-DRIVER-GETS-DISCOUNT",
+        "M33-DISCOUNT-FACT-COMBINATIONS"
+      ],
+      "hints": [
+        {
+          "en": "Calculate the inner group first.",
+          "es": "Calcula primero el grupo interior."
+        }
+      ]
+    },
+    {
+      "id": "B-TS18-0002",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS18",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-ANNOTATION"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M33.L2",
+      "conceptIds": [
+        "C-SEMANTIC-ANNOTATION"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "The rule text is `Pay 40 euros in May`. The annotations are `{ start: 4, quote: '40' }` and `{ start: 16, quote: 'May' }`. The first position is 0. Write `isStale(text, note)`. The office changes the text to `Pay 400 euros in May`. Say which annotations are stale now, and which one of the results can surprise a reader.",
+        "es": "El texto de la regla es `Pay 40 euros in May`. Las anotaciones son `{ start: 4, quote: '40' }` y `{ start: 16, quote: 'May' }`. La primera posición es 0. Escribe `isStale(text, note)`. La oficina cambia el texto a `Pay 400 euros in May`. Di qué anotaciones están caducadas ahora y cuál de los resultados puede sorprender a un lector."
+      },
+      "solution": {
+        "en": "`isStale = (text, { start, quote }) => text.slice(start, start + quote.length) !== quote`. In the new text, `May` moves to 17, so the second annotation is stale. The first annotation is not stale, because `400` starts with `40`. But its number is wrong now. A quote with more words, `40 euros`, finds this change.",
+        "es": "`isStale = (text, { start, quote }) => text.slice(start, start + quote.length) !== quote`. En el texto nuevo, `May` pasa a la posición 17, así que la segunda anotación está caducada. La primera anotación no está caducada, porque `400` empieza con `40`. Pero ahora su número es incorrecto. Una cita con más palabras, `40 euros`, encuentra este cambio."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Compares the slice with the quote. Finds the moved annotation. Finds that `40` is still a correct quote. Proposes a longer quote.",
+        "es": "Una respuesta completa cumple cuatro criterios. Compara el trozo con la cita. Encuentra la anotación movida. Encuentra que `40` sigue siendo una cita correcta. Propone una cita más larga."
+      },
+      "fixtures": [
+        "M33-STALE-ANNOTATION-COUNT",
+        "M33-QUOTE-NEW-POSITION"
+      ],
+      "hints": [
+        {
+          "en": "Take the characters at the position and compare.",
+          "es": "Toma los caracteres de la posición y compara."
+        }
+      ]
+    },
+    {
+      "id": "B-TS14-0006",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS14",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-ANNOTATION",
+          "SRC-WIKI-MARKUP-ANNOTATION"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M33.L2",
+      "conceptIds": [
+        "C-SEMANTIC-ANNOTATION"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A glossary has the roles `person`, `amount`, `deadline` and `reason`. The annotations of a rule use the roles `person`, `amount`, `amount` and `person`. Write `unused(roles, notes)`. Write a type that refuses an annotation with the role `date`. Say what each of the two checks finds.",
+        "es": "Un glosario tiene los papeles `person`, `amount`, `deadline` y `reason`. Las anotaciones de una regla usan los papeles `person`, `amount`, `amount` y `person`. Escribe `unused(roles, notes)`. Escribe un tipo que rechace una anotación con el papel `date`. Di qué encuentra cada una de las dos comprobaciones."
+      },
+      "solution": {
+        "en": "`unused = (roles, notes) => roles.filter((role) => !notes.some((note) => note.role === role))` gives `deadline` and `reason`. With `type Role = keyof typeof glossary` and `interface Note { readonly role: Role }`, the role `date` is a compiler error. The type finds a role with no definition. The function finds a definition with no use.",
+        "es": "`unused = (roles, notes) => roles.filter((role) => !notes.some((note) => note.role === role))` da `deadline` y `reason`. Con `type Role = keyof typeof glossary` e `interface Note { readonly role: Role }`, el papel `date` es un error del compilador. El tipo encuentra un papel sin definición. La función encuentra una definición sin uso."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives the roles with no annotation. Makes the type from the glossary. Finds the two unused roles. Explains the two directions.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da los papeles sin anotación. Crea el tipo a partir del glosario. Encuentra los dos papeles sin uso. Explica las dos direcciones."
+      },
+      "fixtures": [
+        "M33-UNUSED-ROLE-COUNT",
+        "M33-NOTE-ROLE-DATE-COMPILES"
+      ],
+      "hints": [
+        {
+          "en": "The two checks go in opposite directions.",
+          "es": "Las dos comprobaciones van en direcciones contrarias."
+        }
+      ]
+    },
+    {
+      "id": "B-MA03-0023",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-SRS-QUALITY"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M33.L1",
+      "conceptIds": [
+        "C-CONTROLLED-LANGUAGE",
+        "C-SEMANTIC-ANNOTATION"
+      ],
+      "difficulty": 4,
+      "prompt": {
+        "en": "Fictional rule: \"A long delay normally costs a small fee, except for good customers.\" Find the four words or groups of words with no exact meaning. Write a new rule with exact facts: a delay of more than 10 days, a fee of 300 cents, and customers with 5 or more years. Give the fee for a delay of 10 days and 1 year, and for a delay of 11 days and 5 years.",
+        "es": "Regla ficticia: «Un retraso largo cuesta normalmente una comisión pequeña, excepto a los buenos clientes». Encuentra las cuatro palabras o grupos de palabras sin un significado exacto. Escribe una regla nueva con hechos exactos: un retraso de más de 10 días, una comisión de 300 céntimos, y clientes con 5 años o más. Da la comisión con un retraso de 10 días y 1 año, y con un retraso de 11 días y 5 años."
+      },
+      "solution": {
+        "en": "The words are \"long\", \"normally\", \"small\" and \"good customers\". New rule: \"The fee is 300 cents if all of these are true: [the delay is more than 10 days; the customer has less than 5 years]. If not, the fee is 0.\" For 10 days and 1 year the fee is 0, because 10 is not more than 10. For 11 days and 5 years the fee is also 0. The office must confirm the numbers.",
+        "es": "Las palabras son «largo», «normalmente», «pequeña» y «buenos clientes». Regla nueva: «La comisión es de 300 céntimos si todos estos son verdad: [el retraso es de más de 10 días; el cliente tiene menos de 5 años]. Si no, la comisión es 0». Con 10 días y 1 año la comisión es 0, porque 10 no es más que 10. Con 11 días y 5 años la comisión también es 0. La oficina debe confirmar los números."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Finds the four parts with no exact meaning. Writes exact facts and one result for each case. Uses the limits correctly. Asks the office to confirm the numbers.",
+        "es": "Una respuesta completa cumple cuatro criterios. Encuentra las cuatro partes sin significado exacto. Escribe hechos exactos y un resultado para cada caso. Usa bien los límites. Pide a la oficina que confirme los números."
+      },
+      "fixtures": [
+        "M33-EXACT-FEE-ELEVEN-DAYS",
+        "M33-EXACT-FEE-TEN-DAYS"
+      ],
+      "hints": [
+        {
+          "en": "Which words can two persons read in different ways?",
+          "es": "¿Qué palabras pueden leer dos personas de formas distintas?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA03-0024",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-FORMAL-SPEC-ROLE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M34.L1",
+      "conceptIds": [
+        "C-FORMAL-SPEC"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"A machine gives change with coins of 50, 20 and 10 cents. The coins together are equal to the amount. The machine gives not more than 4 coins of the same type.\" Write three conditions on the input `amount` and the output, a list of coins. Say if `[20, 20, 20]` and `[50, 10]` are correct for 60 cents. Say why a test with one expected list is too strict.",
+        "es": "Regla ficticia: «Una máquina da cambio con monedas de 50, 20 y 10 céntimos. Las monedas juntas son iguales al importe. La máquina no da más de 4 monedas del mismo tipo». Escribe tres condiciones sobre la entrada `amount` y la salida, una lista de monedas. Di si `[20, 20, 20]` y `[50, 10]` son correctas con 60 céntimos. Di por qué una prueba con una sola lista esperada es demasiado estricta."
+      },
+      "solution": {
+        "en": "(1) Each coin is 50, 20 or 10. (2) The sum of the coins is `amount`. (3) For each type, the number of coins is 4 or less. The two lists pass the three conditions, so both are correct. A test with only `[50, 10]` refuses `[20, 20, 20]`, and the rule does not ask for that.",
+        "es": "(1) Cada moneda es de 50, 20 o 10. (2) La suma de las monedas es `amount`. (3) De cada tipo, el número de monedas es 4 o menos. Las dos listas cumplen las tres condiciones, así que las dos son correctas. Una prueba con solo `[50, 10]` rechaza `[20, 20, 20]`, y la regla no pide eso."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Permits only the three coins. Compares the sum with the amount. Counts the coins of each type. Explains the test that is too strict.",
+        "es": "Una respuesta completa cumple cuatro criterios. Permite solo las tres monedas. Compara la suma con el importe. Cuenta las monedas de cada tipo. Explica la prueba demasiado estricta."
+      },
+      "fixtures": [
+        "M34-SIX-TENS-FAILURES",
+        "M34-CHANGE-SOLUTIONS-FOR-FORTY"
+      ],
+      "hints": [
+        {
+          "en": "Write one condition for each sentence.",
+          "es": "Escribe una condición para cada frase."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0043",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-FORMAL-SPEC-LIMITS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M34.L1",
+      "conceptIds": [
+        "C-FORMAL-SPEC"
+      ],
+      "difficulty": 4,
+      "prompt": {
+        "en": "A specification for \"the largest number of a list\" has one condition: the output is not smaller than each element. Give a wrong output for `[3, 8, 5]` that passes. Write the missing condition. Then say what the two conditions together demand for the empty list.",
+        "es": "Una especificación de «el mayor número de una lista» tiene una condición: la salida no es menor que ningún elemento. Da una salida incorrecta con `[3, 8, 5]` que pasa. Escribe la condición que falta. Después di qué exigen las dos condiciones juntas con la lista vacía."
+      },
+      "solution": {
+        "en": "The output 100 passes, but it is wrong. The missing condition is: the output is an element of the list. For the empty list no number passes the second condition, so there is no correct output. The type of the function must say this, for example with `number | undefined`, and the specification needs a condition for this case.",
+        "es": "La salida 100 pasa, pero es incorrecta. La condición que falta es: la salida es un elemento de la lista. Con la lista vacía ningún número cumple la segunda condición, así que no hay ninguna salida correcta. El tipo de la función debe decirlo, por ejemplo con `number | undefined`, y la especificación necesita una condición para este caso."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives a wrong output that passes. Asks for an element of the list. Finds that no number is correct for the empty list. Changes the type or the rule for this case.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da una salida incorrecta que pasa. Pide un elemento de la lista. Encuentra que ningún número es correcto con la lista vacía. Cambia el tipo o la regla para este caso."
+      },
+      "fixtures": [
+        "M34-CORRECT-LARGEST-OUTPUTS",
+        "M34-WEAK-LARGEST-SMALLEST-WRONG"
+      ],
+      "hints": [
+        {
+          "en": "Try a very large output.",
+          "es": "Prueba una salida muy grande."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0044",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-COMMUTATIVE-DIAGRAM"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M34.L2",
+      "conceptIds": [
+        "C-COMMUTATIVE-PROPERTIES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"Add the prices of an invoice and add 10 percent of tax. Remove a part of a cent.\" Path 1: add the tax to each price, remove the part of a cent, and then add. Path 2: add the prices, and then add the tax and remove the part of a cent. Compare the paths for `[15, 15]` and for `[10, 20]` cents. Say if the diagram commutes.",
+        "es": "Regla ficticia: «Suma los precios de una factura y añade un 10 por ciento de impuesto. Elimina la parte de un céntimo». Camino 1: añade el impuesto a cada precio, elimina la parte de un céntimo y después suma. Camino 2: suma los precios, y después añade el impuesto y elimina la parte de un céntimo. Compara los caminos con `[15, 15]` y con `[10, 20]` céntimos. Di si el diagrama conmuta."
+      },
+      "solution": {
+        "en": "For `[15, 15]`: path 1 gives 16 + 16 = 32, and path 2 gives 33. For `[10, 20]`: path 1 gives 11 + 22 = 33, and path 2 gives 33. One counterexample is sufficient: the diagram does not commute. The office must say which path is the rule.",
+        "es": "Con `[15, 15]`: el camino 1 da 16 + 16 = 32, y el camino 2 da 33. Con `[10, 20]`: el camino 1 da 11 + 22 = 33, y el camino 2 da 33. Un contraejemplo es suficiente: el diagrama no conmuta. La oficina debe decir qué camino es la regla."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates path 1 for the two lists. Calculates path 2 for the two lists. Uses `[15, 15]` as a counterexample. Asks the office for the correct path.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula el camino 1 con las dos listas. Calcula el camino 2 con las dos listas. Usa `[15, 15]` como contraejemplo. Pregunta a la oficina por el camino correcto."
+      },
+      "fixtures": [
+        "M34-TAX-EACH-FIRST",
+        "M34-TAX-SUM-FIRST"
+      ],
+      "hints": [
+        {
+          "en": "10 percent of 15 is 1.5.",
+          "es": "El 10 por ciento de 15 es 1.5."
+        }
+      ]
+    },
+    {
+      "id": "B-MA05-0035",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-COMMUTING-DIAGRAMS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M34.L2",
+      "conceptIds": [
+        "C-COMMUTATIVE-PROPERTIES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "An old record has the time worked in hours as a number, for example 7.5. A new record has whole minutes. The old rule pays 12 euros for each hour, and the new rule pays 20 cents for each minute. Describe the two paths from an old record to a payment in cents. Calculate them for 7.5 hours. Say what one function `counterexample` needs to compare the paths.",
+        "es": "Un registro antiguo tiene el tiempo trabajado en horas como número, por ejemplo 7.5. Un registro nuevo tiene minutos enteros. La regla antigua paga 12 euros por cada hora, y la regla nueva paga 20 céntimos por cada minuto. Describe los dos caminos de un registro antiguo a un pago en céntimos. Calcúlalos con 7.5 horas. Di qué necesita una función `counterexample` para comparar los caminos."
+      },
+      "solution": {
+        "en": "Path 1: pay with the old rule, 7.5 × 12 = 90 euros, and change to cents: 9000. Path 2: change the record to 450 minutes, and pay with the new rule: 450 × 20 = 9000 cents. The function needs the two paths, with the same start type and the same end type, and a list of old records. It gives the first record with two different results, or `undefined`.",
+        "es": "Camino 1: paga con la regla antigua, 7.5 × 12 = 90 euros, y cambia a céntimos: 9000. Camino 2: cambia el registro a 450 minutos y paga con la regla nueva: 450 × 20 = 9000 céntimos. La función necesita los dos caminos, con el mismo tipo de inicio y el mismo tipo de final, y una lista de registros antiguos. Da el primer registro con dos resultados distintos, o `undefined`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Describes path 1. Describes path 2. Calculates the same payment. Names the three inputs of the function.",
+        "es": "Una respuesta completa cumple cuatro criterios. Describe el camino 1. Describe el camino 2. Calcula el mismo pago. Nombra las tres entradas de la función."
+      },
+      "fixtures": [
+        "M34-MINUTES-OF-RECORD",
+        "M34-PAYMENT-BOTH-PATHS"
+      ],
+      "hints": [
+        {
+          "en": "Start each path at the old record.",
+          "es": "Empieza cada camino en el registro antiguo."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0045",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-COMMUTATIVE-DIAGRAM-VERIFY"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M34.L2",
+      "conceptIds": [
+        "C-FORMAL-SPEC",
+        "C-COMMUTATIVE-PROPERTIES"
+      ],
+      "difficulty": 4,
+      "prompt": {
+        "en": "Two programs calculate a fee from whole days. A test compares them for the days from 0 to 99 and finds no difference. Program A gives `Math.min(days * 2, 400)`, and program B gives `days * 2`. Say what the test shows. Find the first day with a difference. Say which tests you add, and what a proof must do.",
+        "es": "Dos programas calculan una comisión a partir de días enteros. Una prueba los compara con los días de 0 a 99 y no encuentra ninguna diferencia. El programa A da `Math.min(days * 2, 400)`, y el programa B da `days * 2`. Di qué muestra la prueba. Encuentra el primer día con una diferencia. Di qué pruebas añades y qué debe hacer una demostración."
+      },
+      "solution": {
+        "en": "The test shows that the programs agree for these 100 days, and nothing about the others. For 200 days both give 400. For 201 days A gives 400 and B gives 402, so 201 is the first difference. Add tests at the limit: 199, 200 and 201. A proof must cover each whole number, for example with two cases: up to 200, and more than 200. Here the second case shows that the programs are different.",
+        "es": "La prueba muestra que los programas coinciden en estos 100 días, y nada sobre los demás. Con 200 días los dos dan 400. Con 201 días A da 400 y B da 402, así que 201 es la primera diferencia. Añade pruebas en el límite: 199, 200 y 201. Una demostración debe tratar cada número entero, por ejemplo con dos casos: hasta 200, y más de 200. Aquí el segundo caso muestra que los programas son distintos."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Limits the result of the test to 100 days. Finds the day 201. Adds tests at the limit. Divides all the numbers into cases.",
+        "es": "Una respuesta completa cumple cuatro criterios. Limita el resultado de la prueba a 100 días. Encuentra el día 201. Añade pruebas en el límite. Divide todos los números en casos."
+      },
+      "fixtures": [
+        "M34-FIRST-DIFFERENT-DAY",
+        "M34-DIFFERENT-DAYS-TO-300"
+      ],
+      "hints": [
+        {
+          "en": "When is `days * 2` more than 400?",
+          "es": "¿Cuándo es `days * 2` más que 400?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA05-0036",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-LIMIT-ISOMORPHISM"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M35.L1",
+      "conceptIds": [
+        "C-LIMITS-COLIMITS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Two fictional fee rules for a number of days are `f(d) = d * 3` and `g(d) = d + 10`. Find the days from 0 to 20 for which they agree. Say what the equalizer contains. Let `h` be a function that always gives the day 5. Say why `h` goes through the equalizer. Do the same for a function that always gives 6.",
+        "es": "Dos reglas ficticias de comisión para un número de días son `f(d) = d * 3` y `g(d) = d + 10`. Encuentra los días de 0 a 20 en los que coinciden. Di qué contiene el ecualizador. Sea `h` una función que da siempre el día 5. Di por qué `h` pasa por el ecualizador. Haz lo mismo con una función que da siempre 6."
+      },
+      "solution": {
+        "en": "`3d = d + 10` gives `d = 5`. The equalizer contains only the day 5. The function `h` gives only values for which the two rules agree, so each of its results is in the equalizer. The function that gives 6 does not go through it, because `f(6)` is 18 and `g(6)` is 16.",
+        "es": "`3d = d + 10` da `d = 5`. El ecualizador contiene solo el día 5. La función `h` da solo valores en los que las dos reglas coinciden, así que cada uno de sus resultados está en el ecualizador. La función que da 6 no pasa por él, porque `f(6)` es 18 y `g(6)` es 16."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Finds the day 5. Says that the equalizer is a selection of days. Explains why `h` goes through it. Explains why the function for 6 does not.",
+        "es": "Una respuesta completa cumple cuatro criterios. Encuentra el día 5. Dice que el ecualizador es una selección de días. Explica por qué `h` pasa por él. Explica por qué la función de 6 no pasa."
+      },
+      "fixtures": [
+        "M35-EQUALIZER-DAY",
+        "M35-EQUALIZER-OF-SAME-RULE"
+      ],
+      "hints": [
+        {
+          "en": "Calculate the two fees for each day.",
+          "es": "Calcula las dos comisiones con cada día."
+        }
+      ]
+    },
+    {
+      "id": "B-TS09-0008",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS09",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-COLIMITS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M35.L1",
+      "conceptIds": [
+        "C-LIMITS-COLIMITS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A message is `{ tag: 'mail'; address: string } | { tag: 'phone'; digits: number }`. Write `cases(onMail, onPhone)`, which gives one function for the message. Use it to calculate the cost in cents: a mail costs 90, and a phone call costs 5 for each digit. Say why a sum needs two functions, but a product gives you two functions.",
+        "es": "Un mensaje es `{ tag: 'mail'; address: string } | { tag: 'phone'; digits: number }`. Escribe `cases(onMail, onPhone)`, que da una sola función para el mensaje. Úsala para calcular el coste en céntimos: una carta cuesta 90, y una llamada cuesta 5 por cada cifra. Di por qué una suma necesita dos funciones, pero un producto te da dos funciones."
+      },
+      "solution": {
+        "en": "`cases = (onMail, onPhone) => (m) => (m.tag === 'mail' ? onMail(m) : onPhone(m))`. The cost is `cases(() => 90, (m) => m.digits * 5)`. A sum is a colimit: to leave it, you must say what to do in each case. A product is a limit: it gives you a function to each part. The arrows have the opposite direction.",
+        "es": "`cases = (onMail, onPhone) => (m) => (m.tag === 'mail' ? onMail(m) : onPhone(m))`. El coste es `cases(() => 90, (m) => m.digits * 5)`. Una suma es un colímite: para salir de ella, debes decir qué hacer en cada caso. Un producto es un límite: te da una función a cada parte. Las flechas tienen la dirección contraria."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes one function for the union. Writes the two cost functions. Explains that you need a function for each case. Compares with the two projections of a product.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe una sola función para la unión. Escribe las dos funciones de coste. Explica que necesitas una función para cada caso. Compara con las dos proyecciones de un producto."
+      },
+      "fixtures": [
+        "M35-PHONE-COST",
+        "M35-CASES-NEEDED-THREE"
+      ],
+      "hints": [
+        {
+          "en": "One function for each tag.",
+          "es": "Una función para cada etiqueta."
+        }
+      ]
+    },
+    {
+      "id": "B-MA05-0037",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-JOIN",
+          "SRC-CTFP-LIMIT-EXAMPLES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M35.L2",
+      "conceptIds": [
+        "C-PULLBACKS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Payments have the member keys `A, A, B, C, C, C`. Members have the keys `A, C, D`. Give the number of pairs in the pullback, and the number in the full product. Say which payment and which member are in no pair. Then a person adds a second member with the key `C` by mistake. Give the new number of pairs.",
+        "es": "Los pagos tienen las claves de miembro `A, A, B, C, C, C`. Los miembros tienen las claves `A, C, D`. Da el número de pares del producto fibrado y el número del producto completo. Di qué pago y qué miembro no están en ningún par. Después una persona añade por error un segundo miembro con la clave `C`. Da el nuevo número de pares."
+      },
+      "solution": {
+        "en": "For each key, multiply the two numbers: A gives 2 × 1, C gives 3 × 1, and B and D give 0. The pullback has 5 pairs. The full product has 6 × 3 = 18. The payment with B and the member D are in no pair. With two members C, the number is 2 + 3 × 2 = 8, so the payments of C are counted two times.",
+        "es": "Para cada clave, multiplica los dos números: A da 2 × 1, C da 3 × 1, y B y D dan 0. El producto fibrado tiene 5 pares. El producto completo tiene 6 × 3 = 18. El pago con B y el miembro D no están en ningún par. Con dos miembros C, el número es 2 + 3 × 2 = 8, así que los pagos de C se cuentan dos veces."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Multiplies the numbers for each key. Calculates the full product. Finds the keys with no partner. Finds the effect of a double key.",
+        "es": "Una respuesta completa cumple cuatro criterios. Multiplica los números de cada clave. Calcula el producto completo. Encuentra las claves sin pareja. Encuentra el efecto de una clave doble."
+      },
+      "fixtures": [
+        "M35-PULLBACK-PAIR-COUNT",
+        "M35-PULLBACK-DOUBLE-KEY"
+      ],
+      "hints": [
+        {
+          "en": "Count for each key.",
+          "es": "Cuenta para cada clave."
+        }
+      ]
+    },
+    {
+      "id": "B-TS18-0003",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS18",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-JOIN-NULL"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M35.L2",
+      "conceptIds": [
+        "C-PULLBACKS"
+      ],
+      "difficulty": 4,
+      "prompt": {
+        "en": "Invoices have the client keys `['X', undefined, undefined]`, and clients have the keys `['X', undefined]`. A join uses `===`. Give the number of pairs. Then write a join that ignores missing keys, and give its number of pairs. Say why a table by key must also ignore them.",
+        "es": "Las facturas tienen las claves de cliente `['X', undefined, undefined]`, y los clientes tienen las claves `['X', undefined]`. Una unión usa `===`. Da el número de pares. Después escribe una unión que ignore las claves que faltan y da su número de pares. Di por qué una tabla por clave debe ignorarlas también."
+      },
+      "solution": {
+        "en": "With `===`, `X` gives 1 pair, and the missing keys give 2 × 1 = 2 pairs, so there are 3 pairs. Two of them are wrong: they connect an invoice with an unknown client. The correct condition is `a !== undefined && a === b`, and it gives 1 pair. A `Map` also accepts `undefined` as a key, so the same mistake occurs there.",
+        "es": "Con `===`, `X` da 1 par, y las claves que faltan dan 2 × 1 = 2 pares, así que hay 3 pares. Dos de ellos son incorrectos: conectan una factura con un cliente desconocido. La condición correcta es `a !== undefined && a === b`, y da 1 par. Un `Map` también acepta `undefined` como clave, así que ahí ocurre el mismo error."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Counts the pairs with `===`. Finds the two wrong pairs. Writes the correct condition. Explains the key `undefined` in a table.",
+        "es": "Una respuesta completa cumple cuatro criterios. Cuenta los pares con `===`. Encuentra los dos pares incorrectos. Escribe la condición correcta. Explica la clave `undefined` en una tabla."
+      },
+      "fixtures": [
+        "M35-JOIN-WITH-MISSING",
+        "M35-JOIN-WITHOUT-MISSING"
+      ],
+      "hints": [
+        {
+          "en": "What does `undefined === undefined` give?",
+          "es": "¿Qué da `undefined === undefined`?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA05-0038",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-LIMIT-EXAMPLES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M35.L2",
+      "conceptIds": [
+        "C-PULLBACKS",
+        "C-LIMITS-COLIMITS"
+      ],
+      "difficulty": 4,
+      "prompt": {
+        "en": "Let `as = [1, 2, 3]` and `bs = [2, 3, 4, 5]`. Calculate the pullback for three pairs of key functions: (1) both functions always give 0; (2) both functions give the number itself; (3) `f(a) = a` and `g(b) = b - 1`. Say which one is the full product. Say what (2) gives.",
+        "es": "Sean `as = [1, 2, 3]` y `bs = [2, 3, 4, 5]`. Calcula el producto fibrado con tres pares de funciones de clave: (1) las dos funciones dan siempre 0; (2) las dos funciones dan el propio número; (3) `f(a) = a` y `g(b) = b - 1`. Di cuál es el producto completo. Di qué da (2)."
+      },
+      "solution": {
+        "en": "(1) All the keys are equal, so this is the full product: 3 × 4 = 12 pairs. (2) `(2, 2)` and `(3, 3)`: the common elements of the two lists. (3) `(1, 2)`, `(2, 3)` and `(3, 4)`: 3 pairs. The definition is the same for the three. Only the key functions change.",
+        "es": "(1) Todas las claves son iguales, así que es el producto completo: 3 × 4 = 12 pares. (2) `(2, 2)` y `(3, 3)`: los elementos comunes de las dos listas. (3) `(1, 2)`, `(2, 3)` y `(3, 4)`: 3 pares. La definición es la misma en los tres. Solo cambian las funciones de clave."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Finds the full product in (1). Finds the common elements in (2). Gives the three pairs in (3). Says that only the key functions change.",
+        "es": "Una respuesta completa cumple cuatro criterios. Encuentra el producto completo en (1). Encuentra los elementos comunes en (2). Da los tres pares en (3). Dice que solo cambian las funciones de clave."
+      },
+      "fixtures": [
+        "M35-CONSTANT-KEY-PAIRS",
+        "M35-IDENTITY-KEY-PAIRS"
+      ],
+      "hints": [
+        {
+          "en": "Write the key of each element first.",
+          "es": "Escribe primero la clave de cada elemento."
+        }
+      ]
+    },
+    {
+      "id": "B-MA03-0025",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-TRACEABILITY-POST"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M37.L1",
+      "conceptIds": [
+        "C-TRACEABILITY"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "The requirements are R1 to R5. The tests cover: T1 covers R1 and R2, T2 covers R2, T3 covers R4, and T4 covers R2 and R4. Give the requirements with no test. Give the tests that you must run again when R2 changes. Say which one test you can remove so that the covered requirements stay the same. Say why you can still want to keep it.",
+        "es": "Los requisitos son de R1 a R5. Las pruebas cubren: T1 cubre R1 y R2, T2 cubre R2, T3 cubre R4, y T4 cubre R2 y R4. Da los requisitos sin prueba. Da las pruebas que debes ejecutar otra vez cuando cambia R2. Di qué prueba puedes quitar de forma que los requisitos cubiertos sigan siendo los mismos. Di por qué puedes querer conservarla."
+      },
+      "solution": {
+        "en": "R3 and R5 have no test. For R2, run T1, T2 and T4. You can remove T2, T3 or T4 alone: R2 and R4 have other tests. You cannot remove T1, because only T1 covers R1. You can want to keep a test, because it can use a different input and find a different mistake.",
+        "es": "R3 y R5 no tienen prueba. Para R2, ejecuta T1, T2 y T4. Puedes quitar T2, T3 o T4, solo una: R2 y R4 tienen otras pruebas. No puedes quitar T1, porque solo T1 cubre R1. Puedes querer conservar una prueba, porque puede usar otra entrada y encontrar otro error."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Finds R3 and R5. Finds the three tests for R2. Keeps T1. Says that coverage is not correctness.",
+        "es": "Una respuesta completa cumple cuatro criterios. Encuentra R3 y R5. Encuentra las tres pruebas de R2. Conserva T1. Dice que la cobertura no es la corrección."
+      },
+      "fixtures": [
+        "M37-UNCOVERED-REQUIREMENT-COUNT",
+        "M37-TESTS-FOR-R-TWO"
+      ],
+      "hints": [
+        {
+          "en": "Write the relation as a table.",
+          "es": "Escribe la relación como una tabla."
+        }
+      ]
+    },
+    {
+      "id": "B-TS05-0003",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-TRACEABILITY"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M37.L1",
+      "conceptIds": [
+        "C-TRACEABILITY"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Let `requirements` be a constant object with the keys `A1`, `A2` and `B1`. Write a type that contains exactly these names. Write a type `Trace` that gives one or more test names for each requirement, so that a missing requirement is a compiler error. Say what the compiler reports when a person adds `B2` to the requirements only.",
+        "es": "Sea `requirements` un objeto constante con las claves `A1`, `A2` y `B1`. Escribe un tipo que contenga exactamente estos nombres. Escribe un tipo `Trace` que dé uno o más nombres de prueba para cada requisito, de forma que un requisito que falta sea un error del compilador. Di de qué informa el compilador cuando una persona añade `B2` solo a los requisitos."
+      },
+      "solution": {
+        "en": "`type Id = keyof typeof requirements` is `'A1' | 'A2' | 'B1'`. `type Trace = Readonly<Record<Id, readonly [string, ...string[]]>>`: the tuple needs one name or more. After you add `B2`, the object of type `Trace` has no key `B2`, and the compiler reports the missing property (TS2741). The compiler does not check that the named test exists.",
+        "es": "`type Id = keyof typeof requirements` es `'A1' | 'A2' | 'B1'`. `type Trace = Readonly<Record<Id, readonly [string, ...string[]]>>`: la tupla necesita un nombre o más. Después de añadir `B2`, el objeto de tipo `Trace` no tiene la clave `B2`, y el compilador informa de la propiedad que falta (TS2741). El compilador no comprueba que la prueba nombrada exista."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Makes the type from the object. Uses a record with all the names. Demands one or more tests. Says what the compiler does not check.",
+        "es": "Una respuesta completa cumple cuatro criterios. Crea el tipo a partir del objeto. Usa un registro con todos los nombres. Exige una o más pruebas. Dice qué no comprueba el compilador."
+      },
+      "fixtures": [
+        "M37-TRACE-EMPTY-LIST-COMPILES",
+        "M37-TRACE-KEY-COUNT-AFTER-CHANGE"
+      ],
+      "hints": [
+        {
+          "en": "Use `keyof typeof` and `Record`.",
+          "es": "Usa `keyof typeof` y `Record`."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0048",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-FORMAL-SPEC"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M37.L2",
+      "conceptIds": [
+        "C-SPEC-TO-CODE"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A fictional tariff has three rows for the weight in whole kilograms from 1: \"1 to 5: 4 euros\", \"5 to 10: 7 euros\" and \"more than 11: 12 euros\". Find each weight with no row or with two rows. Write the corrected conditions, if the office says that 5 belongs to the first row and 11 to the last row. Give a proof that the new table has exactly one row for each weight.",
+        "es": "Una tarifa ficticia tiene tres filas para el peso en kilogramos enteros desde 1: «de 1 a 5: 4 euros», «de 5 a 10: 7 euros» y «más de 11: 12 euros». Encuentra cada peso sin fila o con dos filas. Escribe las condiciones corregidas, si la oficina dice que 5 pertenece a la primera fila y 11 a la última. Da una demostración de que la tabla nueva tiene exactamente una fila para cada peso."
+      },
+      "solution": {
+        "en": "The weight 5 has two rows, and the weight 11 has no row. The corrected conditions are `w >= 1 && w <= 5`, `w >= 6 && w <= 10` and `w >= 11`. Each whole number from 1 is in exactly one of these groups: the next group starts one after the end of the last one, and the final group has no end.",
+        "es": "El peso 5 tiene dos filas, y el peso 11 no tiene ninguna. Las condiciones corregidas son `w >= 1 && w <= 5`, `w >= 6 && w <= 10` y `w >= 11`. Cada número entero desde 1 está en exactamente uno de estos grupos: el grupo siguiente empieza uno después del final del anterior, y el último grupo no tiene final."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Finds the weight 5. Finds the weight 11. Corrects the two limits. Covers all the whole numbers from 1.",
+        "es": "Una respuesta completa cumple cuatro criterios. Encuentra el peso 5. Encuentra el peso 11. Corrige los dos límites. Trata todos los números enteros desde 1."
+      },
+      "fixtures": [
+        "M37-TARIFF-GAP",
+        "M37-TARIFF-CONFLICT"
+      ],
+      "hints": [
+        {
+          "en": "Test the limits of each row.",
+          "es": "Prueba los límites de cada fila."
+        }
+      ]
+    },
+    {
+      "id": "B-TS03-0002",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-FORMAL-SPEC-LIMITS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M37.L2",
+      "conceptIds": [
+        "C-SPEC-TO-CODE"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "This function calculates a fictional discount: `if (years > 10) return 15; if (years > 5) return 10; if (member) return 5; return 0;`. Write it as a table where each row has its full condition. Then change the order of the first two `if` lines, and give the result for 12 years. Say what occurs if you change the order of the rows in your table.",
+        "es": "Esta función calcula un descuento ficticio: `if (years > 10) return 15; if (years > 5) return 10; if (member) return 5; return 0;`. Escríbela como una tabla donde cada fila tiene su condición completa. Después cambia el orden de las dos primeras líneas `if` y da el resultado con 12 años. Di qué ocurre si cambias el orden de las filas de tu tabla."
+      },
+      "solution": {
+        "en": "Rows: `years > 10` gives 15; `years > 5 && years <= 10` gives 10; `years <= 5 && member` gives 5; `years <= 5 && !member` gives 0. With the two `if` lines changed, 12 years gives 10, and this is wrong. The order of the rows changes nothing, because for each case only one condition is true.",
+        "es": "Filas: `years > 10` da 15; `years > 5 && years <= 10` da 10; `years <= 5 && member` da 5; `years <= 5 && !member` da 0. Con las dos líneas `if` cambiadas, 12 años da 10, y es incorrecto. El orden de las filas no cambia nada, porque en cada caso solo una condición es verdad."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes four full conditions. Finds the wrong result for 12 years. Says that the order of the rows has no meaning. Uses \"exactly one row\".",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe cuatro condiciones completas. Encuentra el resultado incorrecto con 12 años. Dice que el orden de las filas no tiene significado. Usa «exactamente una fila»."
+      },
+      "fixtures": [
+        "M37-CHANGED-ORDER-RESULT",
+        "M37-DISCOUNT-MEMBER-FIVE-YEARS"
+      ],
+      "hints": [
+        {
+          "en": "What does each `if` know from the lines before it?",
+          "es": "¿Qué sabe cada `if` por las líneas anteriores?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA03-0026",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-TRACEABILITY-POST",
+          "SRC-WIKI-FORMAL-SPEC-LIMITS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M37.L2",
+      "conceptIds": [
+        "C-SPEC-TO-CODE",
+        "C-TRACEABILITY"
+      ],
+      "difficulty": 4,
+      "prompt": {
+        "en": "Fictional rule: \"A trip of 100 km or less costs 0.20 euros for each km. For a longer trip, each km after the first 100 costs 0.10 euros.\" Write two requirements with ids. Write a table with two rows. Choose tests at the limits and connect each one to a requirement. Give the cost, in cents, of 100, 101 and 250 km. Say what the evidence does not show.",
+        "es": "Regla ficticia: «Un viaje de 100 km o menos cuesta 0.20 euros por cada km. En un viaje más largo, cada km después de los primeros 100 cuesta 0.10 euros». Escribe dos requisitos con nombre. Escribe una tabla con dos filas. Elige pruebas en los límites y conecta cada una con un requisito. Da el coste, en céntimos, de 100, 101 y 250 km. Di qué no muestra la evidencia."
+      },
+      "solution": {
+        "en": "V1: \"From 0 to 100 km the cost is 20 cents for each km.\" V2: \"For more than 100 km the cost is 2000 cents plus 10 cents for each km after 100.\" Rows: `km <= 100` with `km * 20`, and `km > 100` with `2000 + (km - 100) * 10`. The costs are 2000, 2010 and 3500 cents. The test for 100 covers V1, and the tests for 101 and 250 cover V2. The evidence does not show that the office wanted this rule, or that the program is correct for a distance that is not a whole number.",
+        "es": "V1: «De 0 a 100 km el coste es de 20 céntimos por cada km». V2: «Con más de 100 km el coste es de 2000 céntimos más 10 céntimos por cada km después de 100». Filas: `km <= 100` con `km * 20`, y `km > 100` con `2000 + (km - 100) * 10`. Los costes son 2000, 2010 y 3500 céntimos. La prueba de 100 cubre V1, y las pruebas de 101 y 250 cubren V2. La evidencia no muestra que la oficina quisiera esta regla, ni que el programa sea correcto con una distancia que no es un número entero."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes two requirements with ids. Writes two rows with no gap. Tests the two sides of the limit. Says what the evidence does not show.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe dos requisitos con nombre. Escribe dos filas sin huecos. Prueba los dos lados del límite. Dice qué no muestra la evidencia."
+      },
+      "fixtures": [
+        "M37-TRIP-COST-LONG",
+        "M37-TRIP-COST-AFTER-LIMIT"
+      ],
+      "hints": [
+        {
+          "en": "Calculate the first 100 km separately.",
+          "es": "Calcula por separado los primeros 100 km."
+        }
+      ]
+    },
+    {
+      "id": "B-MA05-0040",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-FOLD-OVERVIEW"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M28.L1",
+      "conceptIds": [
+        "C-FOLDABLE"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Claims are in a list of offices, and each office has a list of claims in cents: `[[400, 100], [], [250]]`. For each question give the monoid and the function for one claim: (a) How many claims are there? (b) Are all the claims less than 500 cents? (c) What is the smallest claim? Calculate the answers.",
+        "es": "Las reclamaciones están en una lista de oficinas, y cada oficina tiene una lista de reclamaciones en céntimos: `[[400, 100], [], [250]]`. Para cada pregunta da el monoide y la función de una reclamación: (a) ¿Cuántas reclamaciones hay? (b) ¿Son todas las reclamaciones menores que 500 céntimos? (c) ¿Cuál es la reclamación más pequeña? Calcula las respuestas."
+      },
+      "solution": {
+        "en": "(a) `+` with 0, and the function `() => 1`: 3. (b) `&&` with `true`, and the function `(cents) => cents < 500`: `true`. (c) `Math.min` with `Infinity`, and the identity function: 100. The walk is the same for the three questions. For no claims, (c) gives `Infinity`, so the program must handle this case.",
+        "es": "(a) `+` con 0, y la función `() => 1`: 3. (b) `&&` con `true`, y la función `(cents) => cents < 500`: `true`. (c) `Math.min` con `Infinity`, y la función identidad: 100. El recorrido es el mismo en las tres preguntas. Sin reclamaciones, (c) da `Infinity`, así que el programa debe tratar este caso."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Uses 1 for each claim. Uses `&&` with `true`. Uses `Math.min` with `Infinity` or an option. Keeps the same walk.",
+        "es": "Una respuesta completa cumple cuatro criterios. Usa 1 en cada reclamación. Usa `&&` con `true`. Usa `Math.min` con `Infinity` o una opción. Conserva el mismo recorrido."
+      },
+      "fixtures": [
+        "M28-CLAIMS-SMALLEST",
+        "M28-CLAIMS-ALL-EMPTY"
+      ],
+      "hints": [
+        {
+          "en": "The empty value must not change the result.",
+          "es": "El valor vacío no debe cambiar el resultado."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0049",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-FOLD-ORDER"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M28.L1",
+      "conceptIds": [
+        "C-FOLDABLE"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Combine the list `[10, 4, 3]` in two ways: from the left, `((10 ? 4) ? 3)`, and from the right, `(10 ? (4 ? 3))`. Do this with `+`, with `-` and with `Math.max`. Say for which operations the two results are equal, and which law gives this.",
+        "es": "Combina la lista `[10, 4, 3]` de dos formas: desde la izquierda, `((10 ? 4) ? 3)`, y desde la derecha, `(10 ? (4 ? 3))`. Hazlo con `+`, con `-` y con `Math.max`. Di en qué operaciones son iguales los dos resultados y qué ley lo da."
+      },
+      "solution": {
+        "en": "With `+` both give 17. With `-` the left result is 3, and the right result is 10 − (4 − 3) = 9. With `Math.max` both give 10. Associativity makes the two results equal, and subtraction is not associative.",
+        "es": "Con `+` los dos dan 17. Con `-` el resultado por la izquierda es 3, y por la derecha es 10 − (4 − 3) = 9. Con `Math.max` los dos dan 10. La asociatividad hace iguales los dos resultados, y la resta no es asociativa."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates the two sums. Calculates the two subtractions. Calculates the two maxima. Names associativity.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula las dos sumas. Calcula las dos restas. Calcula los dos máximos. Nombra la asociatividad."
+      },
+      "fixtures": [
+        "M28-MINUS-FROM-RIGHT",
+        "M28-MINUS-FROM-LEFT"
+      ],
+      "hints": [
+        {
+          "en": "Calculate the inner parentheses first.",
+          "es": "Calcula primero los paréntesis interiores."
+        }
+      ]
+    },
+    {
+      "id": "B-MA05-0041",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-APPLICATIVE-EXAMPLES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M28.L2",
+      "conceptIds": [
+        "C-TRAVERSABLE"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"A family plan starts only when each member of the family has a date.\" You have a list of optional days, `readonly (number | undefined)[]`. Write `allDays`, which gives the list of the days or `undefined`. Give the results for `[3, 8]`, `[3, undefined]` and `[]`. Compare the type with the type that `map` gives.",
+        "es": "Regla ficticia: «Un plan familiar empieza solo cuando cada miembro de la familia tiene una fecha». Tienes una lista de días opcionales, `readonly (number | undefined)[]`. Escribe `allDays`, que da la lista de los días o `undefined`. Da los resultados con `[3, 8]`, `[3, undefined]` y `[]`. Compara el tipo con el tipo que da `map`."
+      },
+      "solution": {
+        "en": "Start with the present empty list, and add each day. If one day is `undefined`, the result is `undefined`. The results are `[3, 8]`, `undefined` and `[]`. The type is `readonly number[] | undefined`: one answer for the full list. `map` gives `(number | undefined)[]`: one answer for each element.",
+        "es": "Empieza con la lista vacía presente y añade cada día. Si un día es `undefined`, el resultado es `undefined`. Los resultados son `[3, 8]`, `undefined` y `[]`. El tipo es `readonly number[] | undefined`: una respuesta para la lista completa. `map` da `(number | undefined)[]`: una respuesta para cada elemento."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the loop or the fold. Gives `undefined` for one missing day. Gives the empty list for the empty list. Compares the two types.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe el bucle o el plegado. Da `undefined` con un día que falta. Da la lista vacía con la lista vacía. Compara los dos tipos."
+      },
+      "fixtures": [
+        "M28-ALL-DAYS-EMPTY",
+        "M28-ALL-DAYS-MISSING"
+      ],
+      "hints": [
+        {
+          "en": "What must the empty list give?",
+          "es": "¿Qué debe dar la lista vacía?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA05-0042",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-APPLICATIVE-DEFINITION"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M28.L2",
+      "conceptIds": [
+        "C-TRAVERSABLE"
+      ],
+      "difficulty": 4,
+      "prompt": {
+        "en": "The texts are `['12', 'a', '7', 'b']`, and a correct text has only digits. The function `traverse` receives an applicative. With the applicative `maybe` it gives the list or nothing. With the applicative `checked` it gives the list or all the wrong texts. Give the two results. Then give them for `['12', '7']`. Say which part of the code is common.",
+        "es": "Los textos son `['12', 'a', '7', 'b']`, y un texto correcto tiene solo cifras. La función `traverse` recibe un aplicativo. Con el aplicativo `maybe` da la lista o nada. Con el aplicativo `checked` da la lista o todos los textos incorrectos. Da los dos resultados. Después dalos con `['12', '7']`. Di qué parte del código es común."
+      },
+      "solution": {
+        "en": "For the first list, `maybe` gives nothing, and `checked` gives the errors `['a', 'b']`. For the second list both give `[12, 7]`. The common part is the walk: start with `of([])`, and add each result with `map2`. Only `of` and `map2` are different.",
+        "es": "Con la primera lista, `maybe` no da nada, y `checked` da los errores `['a', 'b']`. Con la segunda lista los dos dan `[12, 7]`. La parte común es el recorrido: empieza con `of([])` y añade cada resultado con `map2`. Solo `of` y `map2` son distintos."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives nothing for the first list. Gives the two wrong texts in order. Gives the numbers for the second list. Names the walk as the common part.",
+        "es": "Una respuesta completa cumple cuatro criterios. No da nada con la primera lista. Da los dos textos incorrectos en orden. Da los números con la segunda lista. Nombra el recorrido como la parte común."
+      },
+      "fixtures": [
+        "M28-WRONG-TEXT-COUNT",
+        "M28-TRAVERSE-CORRECT-SUM"
+      ],
+      "hints": [
+        {
+          "en": "The walk does not know what a failure means.",
+          "es": "El recorrido no sabe qué significa un fallo."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0050",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-APPLICATIVE-DEFINITION"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M28.L2",
+      "conceptIds": [
+        "C-TRAVERSABLE",
+        "C-FOLDABLE"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A version of `traverse` adds each new value at the start: `[next, ...done]`. Say if it compiles. Test the law `traverse(app, list, of)` = `of(list)` for `[]`, `[1]`, `[1, 1]` and `[1, 2]`. Say which lists find the mistake.",
+        "es": "Una versión de `traverse` añade cada valor nuevo al principio: `[next, ...done]`. Di si compila. Prueba la ley `traverse(app, list, of)` = `of(list)` con `[]`, `[1]`, `[1, 1]` y `[1, 2]`. Di qué listas encuentran el error."
+      },
+      "solution": {
+        "en": "It compiles, because the type does not speak about order. For `[]`, `[1]` and `[1, 1]` the reverse list is equal to the list, so the law seems true. For `[1, 2]` the result has `[2, 1]`. A test needs a list with two different values.",
+        "es": "Compila, porque el tipo no habla del orden. Con `[]`, `[1]` y `[1, 1]` la lista invertida es igual a la lista, así que la ley parece verdad. Con `[1, 2]` el resultado tiene `[2, 1]`. Una prueba necesita una lista con dos valores distintos."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the version compiles. Finds the lists that are equal to their reverse. Finds the mistake with `[1, 2]`. Asks for two different values in a test.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que la versión compila. Encuentra las listas iguales a su inversa. Encuentra el error con `[1, 2]`. Pide dos valores distintos en una prueba."
+      },
+      "fixtures": [
+        "M28-ORDER-LISTS-THAT-FIND",
+        "M28-ORDER-FIRST-VALUE"
+      ],
+      "hints": [
+        {
+          "en": "Which lists are equal to their reverse?",
+          "es": "¿Qué listas son iguales a su inversa?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0051",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-INVARIANT"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M36.L1",
+      "conceptIds": [
+        "C-INVARIANTS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A counter of a form starts at 0. The operation `add` adds 6, and the operation `remove` subtracts 4 when the counter is 4 or more. Prove the invariant: \"The counter is an even number from 0.\" Say if \"The counter is a multiple of 4\" is an invariant, and give a list of operations as evidence.",
+        "es": "Un contador de un formulario empieza en 0. La operación `add` suma 6, y la operación `remove` resta 4 cuando el contador es 4 o más. Demuestra el invariante: «El contador es un número par desde 0». Di si «El contador es múltiplo de 4» es un invariante y da una lista de operaciones como evidencia."
+      },
+      "solution": {
+        "en": "Start: 0 is even and is not negative. Step: let the counter be even and not negative. 6 and 4 are even, so the new counter is even. `add` makes it larger, and `remove` starts from 4 or more, so it does not go under 0. So the fact is always true. The second fact is not an invariant: after one `add` the counter is 6.",
+        "es": "Inicio: 0 es par y no es negativo. Paso: supón que el contador es par y no negativo. 6 y 4 son pares, así que el contador nuevo es par. `add` lo aumenta, y `remove` empieza desde 4 o más, así que no baja de 0. Por eso el hecho es siempre verdad. El segundo hecho no es un invariante: después de un `add` el contador es 6."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Shows the fact for the start. Shows that each step keeps an even number. Uses the condition of `remove`. Gives one `add` as a counterexample.",
+        "es": "Una respuesta completa cumple cuatro criterios. Muestra el hecho en el inicio. Muestra que cada paso conserva un número par. Usa la condición de `remove`. Da un `add` como contraejemplo."
+      },
+      "fixtures": [
+        "M36-COUNTER-AFTER-OPERATIONS",
+        "M36-COUNTER-CAN-BE-SEVEN"
+      ],
+      "hints": [
+        {
+          "en": "Prove the two halves of the fact.",
+          "es": "Demuestra las dos mitades del hecho."
+        }
+      ]
+    },
+    {
+      "id": "B-TS17-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS17",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-INVARIANT-DEFINITION"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M36.L1",
+      "conceptIds": [
+        "C-INVARIANTS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A `Range` is `{ from: number; to: number }`, and `from <= to` must always be true. The program has four functions: `make(from, to)` checks the numbers; `move(range, days)` adds the same number to both; `widen(range, days)` adds `days` only to `to`; `setFrom(range, from)` writes a new `from`. The numbers of days are whole numbers and can be negative. Say which functions can break the fact. Correct them.",
+        "es": "Un `Range` es `{ from: number; to: number }`, y `from <= to` debe ser siempre verdad. El programa tiene cuatro funciones: `make(from, to)` comprueba los números; `move(range, days)` suma el mismo número a los dos; `widen(range, days)` suma `days` solo a `to`; `setFrom(range, from)` escribe un `from` nuevo. Los números de días son enteros y pueden ser negativos. Di qué funciones pueden romper el hecho. Corrígelas."
+      },
+      "solution": {
+        "en": "`make` is safe, because it checks. `move` is safe: `from + d <= to + d` follows from `from <= to`. `widen` breaks the fact for a negative number that is too large, and `setFrom` breaks it for a value after `to`. The two must call `make` with the new numbers, and give `undefined` when the numbers are wrong. A brand on `Range` then prevents an object that somebody writes by hand.",
+        "es": "`make` es segura, porque comprueba. `move` es segura: `from + d <= to + d` se deduce de `from <= to`. `widen` rompe el hecho con un número negativo demasiado grande, y `setFrom` lo rompe con un valor posterior a `to`. Las dos deben llamar a `make` con los números nuevos y dar `undefined` cuando los números son incorrectos. Después, una marca en `Range` impide un objeto que alguien escribe a mano."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Proves that `move` is safe. Finds a negative counterexample. Finds a counterexample for `setFrom`. Sends the new numbers through `make`.",
+        "es": "Una respuesta completa cumple cuatro criterios. Demuestra que `move` es segura. Encuentra un contraejemplo negativo. Encuentra un contraejemplo de `setFrom`. Pasa los números nuevos por `make`."
+      },
+      "fixtures": [
+        "M36-UNSAFE-FUNCTION-COUNT",
+        "M36-LARGEST-SAFE-REDUCTION"
+      ],
+      "hints": [
+        {
+          "en": "Try a negative number of days.",
+          "es": "Prueba un número negativo de días."
+        }
+      ]
+    },
+    {
+      "id": "B-TS09-0009",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS09",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-FSM-CONCEPTS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M36.L2",
+      "conceptIds": [
+        "C-STATE-MACHINES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"A claim is open. An expert checks an open claim and writes an amount. The office pays a checked claim on a day. The office can close an open claim or a checked claim without payment. A paid claim and a closed claim do not change.\" Write the type `State` with four tags and their data, and the function `next`. Count the pairs of a state and an event that give a new state.",
+        "es": "Regla ficticia: «Una reclamación está abierta. Un perito comprueba una reclamación abierta y escribe un importe. La oficina paga un día una reclamación comprobada. La oficina puede cerrar sin pago una reclamación abierta o comprobada. Una reclamación pagada y una reclamación cerrada no cambian». Escribe el tipo `State` con cuatro etiquetas y sus datos, y la función `next`. Cuenta los pares de un estado y un evento que dan un estado nuevo."
+      },
+      "solution": {
+        "en": "States: `open`, `checked` with `cents`, `paid` with `cents` and `day`, and `closed`. Events: `check` with `cents`, `pay` with `day`, and `close`. `next` permits: open and check, open and close, checked and pay, checked and close. There are 4 of 12 pairs. `paid` keeps the amount from `checked`, because the event `pay` has only the day.",
+        "es": "Estados: `open`, `checked` con `cents`, `paid` con `cents` y `day`, y `closed`. Eventos: `check` con `cents`, `pay` con `day`, y `close`. `next` permite: abierta y comprobar, abierta y cerrar, comprobada y pagar, comprobada y cerrar. Son 4 de 12 pares. `paid` conserva el importe de `checked`, porque el evento `pay` tiene solo el día."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives each state its own data. Writes the four permitted steps. Finds the two end states. Keeps the amount in `paid`.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da a cada estado sus datos. Escribe los cuatro pasos permitidos. Encuentra los dos estados finales. Conserva el importe en `paid`."
+      },
+      "fixtures": [
+        "M36-CLAIM-PERMITTED-PAIRS",
+        "M36-CLAIM-END-STATES"
+      ],
+      "hints": [
+        {
+          "en": "Give each state only the data that it needs.",
+          "es": "Da a cada estado solo los datos que necesita."
+        }
+      ]
+    },
+    {
+      "id": "B-MA05-0043",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-ADT-PATTERN"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M36.L2",
+      "conceptIds": [
+        "C-STATE-MACHINES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A record has `sent: boolean`, `paid: boolean` and `cancelled: boolean`. In the fictional rule, an order is new, sent, paid (and then also sent) or cancelled (and then neither sent nor paid). Count the records that the type permits and the records that have a meaning. Write a union with one tag for each state. Say which test is then not necessary.",
+        "es": "Un registro tiene `sent: boolean`, `paid: boolean` y `cancelled: boolean`. En la regla ficticia, un pedido es nuevo, enviado, pagado (y entonces también enviado) o cancelado (y entonces ni enviado ni pagado). Cuenta los registros que permite el tipo y los registros que tienen un significado. Escribe una unión con una etiqueta para cada estado. Di qué prueba ya no es necesaria."
+      },
+      "solution": {
+        "en": "The type permits 2 × 2 × 2 = 8 records. Only 4 have a meaning: new, sent, sent and paid, cancelled. The other 4 are wrong, for example paid and cancelled. The union `{ tag: 'new' } | { tag: 'sent' } | { tag: 'paid' } | { tag: 'cancelled' }` has exactly 4 values. A test that a function refuses a paid and cancelled order is not necessary, because this value does not exist.",
+        "es": "El tipo permite 2 × 2 × 2 = 8 registros. Solo 4 tienen un significado: nuevo, enviado, enviado y pagado, cancelado. Los otros 4 son incorrectos, por ejemplo pagado y cancelado. La unión `{ tag: 'new' } | { tag: 'sent' } | { tag: 'paid' } | { tag: 'cancelled' }` tiene exactamente 4 valores. No es necesaria una prueba de que una función rechaza un pedido pagado y cancelado, porque ese valor no existe."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Counts 8 records. Counts 4 correct records. Writes one tag for each state. Names a test that is not necessary.",
+        "es": "Una respuesta completa cumple cuatro criterios. Cuenta 8 registros. Cuenta 4 registros correctos. Escribe una etiqueta para cada estado. Nombra una prueba que no es necesaria."
+      },
+      "fixtures": [
+        "M36-RECORDS-PERMITTED",
+        "M36-RECORDS-WITHOUT-MEANING"
+      ],
+      "hints": [
+        {
+          "en": "Write the 8 records in a table.",
+          "es": "Escribe los 8 registros en una tabla."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0052",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-WIKI-FSM-CONCEPTS",
+          "SRC-WIKI-INVARIANT"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M36.L2",
+      "conceptIds": [
+        "C-STATE-MACHINES",
+        "C-INVARIANTS"
+      ],
+      "difficulty": 4,
+      "prompt": {
+        "en": "A machine starts in `A`. Its transitions are A→B, B→C, C→A, D→C and B→E. Find all the states that you can reach from `A`. Say which state you cannot reach, and why. Say if the sentence \"Each path to `E` goes through `B`\" is true. Then say what one new transition A→E changes.",
+        "es": "Una máquina empieza en `A`. Sus transiciones son A→B, B→C, C→A, D→C y B→E. Encuentra todos los estados a los que puedes llegar desde `A`. Di a qué estado no puedes llegar y por qué. Di si es verdad la frase «Cada camino a `E` pasa por `B`». Después di qué cambia una transición nueva A→E."
+      },
+      "solution": {
+        "en": "From `A` you can reach B, C and E, and `A` again. No transition goes to `D`, so you cannot reach it. The sentence is true, because only B→E goes to `E`. With A→E the same states can be reached, but the sentence is false: the path A→E does not contain `B`.",
+        "es": "Desde `A` puedes llegar a B, C y E, y otra vez a `A`. Ninguna transición va a `D`, así que no puedes llegar a él. La frase es verdad, porque solo B→E va a `E`. Con A→E puedes llegar a los mismos estados, pero la frase es falsa: el camino A→E no contiene `B`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Finds A, B, C and E. Explains why `D` cannot be reached. Uses the only transition to `E`. Finds the effect of A→E.",
+        "es": "Una respuesta completa cumple cuatro criterios. Encuentra A, B, C y E. Explica por qué no se puede llegar a `D`. Usa la única transición a `E`. Encuentra el efecto de A→E."
+      },
+      "fixtures": [
+        "M36-REACHABLE-STATE-COUNT",
+        "M36-UNREACHABLE-STATE"
+      ],
+      "hints": [
+        {
+          "en": "Which transitions end in `E`? Which end in `D`?",
+          "es": "¿Qué transiciones terminan en `E`? ¿Cuáles terminan en `D`?"
         }
       ]
     }

@@ -144,8 +144,8 @@
       },
       "paragraphs": [
         {
-          "en": "This pension rule is fictional: \"The office sends a list of amounts as texts. An amount is one or more digits. If all are correct, pay the list. If one is wrong, pay nothing. The payment program needs only the list or nothing. The office also needs all the wrong texts.\"",
-          "es": "Esta regla de pensiones es ficticia: «La oficina envía una lista de importes como textos. Un importe es una o más cifras. Si todos son correctos, paga la lista. Si uno es incorrecto, no pagues nada. El programa de pagos necesita solo la lista o nada. La oficina necesita también todos los textos incorrectos»."
+          "en": "This pension rule is fictional: \"The office sends a list of amounts as texts. An amount is from 1 to 12 digits. If all are correct, pay the list. If one is wrong, pay nothing. The payment program needs only the list or nothing. The office also needs all the wrong texts.\"",
+          "es": "Esta regla de pensiones es ficticia: «La oficina envía una lista de importes como textos. Un importe tiene de 1 a 12 cifras. Si todos son correctos, paga la lista. Si uno es incorrecto, no pagues nada. El programa de pagos necesita solo la lista o nada. La oficina necesita también todos los textos incorrectos»."
         },
         {
           "en": "The walk over the list is the same for the two readers. The result for a wrong text is different.",
@@ -286,8 +286,8 @@
     {
       "id": "M28.L2.P1",
       "question": {
-        "en": "What are the types of `['5', 'x'].map(f)` and `traverse(maybe, ['5', 'x'], f)`, if `f` gives a `{ value: number } | undefined`? What are the values?",
-        "es": "¿Cuáles son los tipos de `['5', 'x'].map(f)` y `traverse(maybe, ['5', 'x'], f)`, si `f` da un `{ value: number } | undefined`? ¿Cuáles son los valores?"
+        "en": "What are the types of `['5', 'x'].map(f)` and `traverse<'maybe', string, number>(maybe, ['5', 'x'], f)`, if `f` gives a `{ value: number } | undefined`? What are the values?",
+        "es": "¿Cuáles son los tipos de `['5', 'x'].map(f)` y `traverse<'maybe', string, number>(maybe, ['5', 'x'], f)`, si `f` da un `{ value: number } | undefined`? ¿Cuáles son los valores?"
       },
       "answer": {
         "en": "`map` has the type `({ value: number } | undefined)[]` and gives `[{ value: 5 }, undefined]`. `traverse` has the type `{ value: readonly number[] } | undefined` and gives `undefined`.",
@@ -312,8 +312,8 @@
         "es": "Regla ficticia nueva: «La oficina quiere también la posición de cada texto incorrecto, desde 1». ¿Qué cambias? ¿Cambia `traverse`?"
       },
       "answer": {
-        "en": "Give `traverse` a list of pairs: `texts.map((text, i) => ({ text, position: i + 1 }))`. The function for one item then makes the error `${position}: ${text}`. For `['x', '700', '-1']` the errors are `1: x` and `3: -1`. `traverse` and the applicatives do not change.",
-        "es": "Da a `traverse` una lista de pares: `texts.map((text, i) => ({ text, position: i + 1 }))`. Entonces la función de un elemento crea el error `${position}: ${text}`. Con `['x', '700', '-1']` los errores son `1: x` y `3: -1`. `traverse` y los aplicativos no cambian."
+        "en": "Give `traverse` a list of pairs: `texts.map((text, i) => ({ text, position: i + 1 }))`. The function for one item then makes the error `${position}: ${text}`. For `['x', '700', '-1']` the errors are `1: x` and `3: -1`. `traverse` and the applicatives do not change. The third test must change: the expected errors are now `['1: x', '3: -1']` and not `wrongTexts(texts)`.",
+        "es": "Da a `traverse` una lista de pares: `texts.map((text, i) => ({ text, position: i + 1 }))`. Entonces la función de un elemento crea el error `${position}: ${text}`. Con `['x', '700', '-1']` los errores son `1: x` y `3: -1`. `traverse` y los aplicativos no cambian. La tercera prueba debe cambiar: los errores esperados son ahora `['1: x', '3: -1']` y no `wrongTexts(texts)`."
       }
     }
   ]

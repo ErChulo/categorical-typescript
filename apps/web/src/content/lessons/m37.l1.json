@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 5,
+  "id": "M37.L1",
+  "moduleId": "M37",
+  "title": {
+    "en": "Connect each requirement to a test",
+    "es": "Conecta cada requisito con una prueba"
+  },
+  "concepts": [
+    "C-TRACEABILITY"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M36"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "const-assertions",
+      "indexed-access",
+      "literal-types",
+      "satisfies"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-TRACEABILITY",
+        "locator": "Requirements traceability",
+        "supportedClaim": "Requirements traceability is a part of requirements management."
+      },
+      {
+        "sourceId": "SRC-WIKI-TRACEABILITY-POST",
+        "locator": "Tracing towards and beyond the requirements",
+        "supportedClaim": "Trace a requirement to its models, tests, results and documents."
+      }
+    ],
+    "adaptationDescription": "The definition of traceability and the list of connected documents come from the encyclopedia article on requirements traceability. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Give each requirement a name that does not change.",
+      "es": "Dar a cada requisito un nombre que no cambia."
+    },
+    {
+      "en": "Find a requirement with no test.",
+      "es": "Encontrar un requisito sin prueba."
+    },
+    {
+      "en": "Find a test with no requirement.",
+      "es": "Encontrar una prueba sin requisito."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional and has three requirements. R1: \"A member must be 60 or more.\" R2: \"The pension is 2 percent of the salary for each year.\" R3: \"The pension is never more than half of the salary.\"",
+          "es": "Esta regla de pensiones es ficticia y tiene tres requisitos. R1: «Un miembro debe tener 60 años o más». R2: «La pensión es el 2 por ciento del salario por cada año». R3: «La pensión nunca es más de la mitad del salario»."
+        },
+        {
+          "en": "The auditor asks: \"Which test checks R3? What must you test again if R2 changes?\"",
+          "es": "El auditor pregunta: «¿Qué prueba comprueba R3? ¿Qué debes probar otra vez si cambia R2?»"
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is to write the name of the requirement in the name of each test: \"R3: not more than half\". You can then search for the text `R3`. For a small project this is a good solution, and you need no more code.",
+          "es": "La solución simple es escribir el nombre del requisito en el nombre de cada prueba: «R3: not more than half». Después puedes buscar el texto `R3`. En un proyecto pequeño es una buena solución, y no necesitas más código."
+        },
+        {
+          "en": "But nobody tells you that a requirement has no test. A mistake such as `R33` also gives no error.",
+          "es": "Pero nadie te dice que un requisito no tiene prueba. Un error como `R33` tampoco da ningún error."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A trace as data",
+        "es": "Un rastro como datos"
+      },
+      "paragraphs": [
+        {
+          "en": "Put the requirements in a table with `as const`. The type `RequirementId` is then `'R1' | 'R2' | 'R3'`, and `R33` is a compiler error.",
+          "es": "Pon los requisitos en una tabla con `as const`. Entonces el tipo `RequirementId` es `'R1' | 'R2' | 'R3'`, y `R33` es un error del compilador."
+        },
+        {
+          "en": "Each check is a value with the list of the requirements that it covers. One check can cover two requirements, and one requirement can have many checks. This is a relation between two sets, and not a function.",
+          "es": "Cada comprobación es un valor con la lista de los requisitos que cubre. Una comprobación puede cubrir dos requisitos, y un requisito puede tener muchas comprobaciones. Es una relación entre dos conjuntos, y no una función."
+        },
+        {
+          "en": "Read the relation in the two directions. `checksOf(id)` answers \"What must I test again?\". `uncovered(checks)` answers \"What did we forget?\".",
+          "es": "Lee la relación en las dos direcciones. `checksOf(id)` responde a «¿Qué debo probar otra vez?». `uncovered(checks)` responde a «¿Qué hemos olvidado?»."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks the names of the requirements. It does not check that a check really tests its requirement.",
+          "es": "El compilador comprueba los nombres de los requisitos. No comprueba que una comprobación pruebe de verdad su requisito."
+        },
+        {
+          "en": "The tests run each check and demand that `uncovered` is empty. If a person adds R4 and no check, this test fails.",
+          "es": "Las pruebas ejecutan cada comprobación y exigen que `uncovered` esté vacía. Si una persona añade R4 y ninguna comprobación, esta prueba falla."
+        },
+        {
+          "en": "A full trace proves that each requirement has a check. It does not prove that the program is correct. The check for R2 looks at one member only, and a wrong formula can give the same number for this member.",
+          "es": "Un rastro completo demuestra que cada requisito tiene una comprobación. No demuestra que el programa sea correcto. La comprobación de R2 mira solo un miembro, y una fórmula incorrecta puede dar el mismo número con este miembro."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare names in a text with a trace that the compiler reads.",
+      "es": "Continúa en pension-lab. Compara nombres en un texto con un rastro que lee el compilador."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/trace-simple.ts\nexport function pensionOf(age: number, salary: number, years: number): number {\n  if (age < 60) return 0; // R1\n  const full = Math.floor((salary * 2 * years) / 100); // R2\n  return Math.min(full, Math.floor(salary / 2)); // R3\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/trace-simple.ts. The comments connect each line to a requirement. No tool checks the comments.",
+          "es": "Guarda esto como src/trace-simple.ts. Los comentarios conectan cada línea con un requisito. Ninguna herramienta comprueba los comentarios."
+        }
+      },
+      {
+        "text": "// src/trace.ts\nimport { pensionOf } from './trace-simple.js';\n\nexport const requirements = {\n  R1: 'A member must be 60 or more.',\n  R2: 'The pension is 2 percent of the salary for each year.',\n  R3: 'The pension is never more than half of the salary.',\n} as const satisfies Record<string, string>;\nexport type RequirementId = keyof typeof requirements;\n\nexport interface Check {\n  readonly name: string;\n  readonly covers: readonly RequirementId[];\n  readonly passes: () => boolean;\n}\n\nexport const checks: readonly Check[] = [\n  { name: 'age 59', covers: ['R1'], passes: () => pensionOf(59, 300000, 10) === 0 },\n  { name: 'age 60', covers: ['R1', 'R2'], passes: () => pensionOf(60, 300000, 10) === 60000 },\n  { name: 'many years', covers: ['R3'], passes: () => pensionOf(70, 300000, 40) === 150000 },\n];\n\nexport const checksOf = (id: RequirementId, list: readonly Check[] = checks): readonly string[] =>\n  list.filter(({ covers }) => covers.includes(id)).map(({ name }) => name);\n\nconst ids = Object.keys(requirements) as RequirementId[];\n\nexport const uncovered = (list: readonly Check[]): readonly RequirementId[] =>\n  ids.filter((id) => checksOf(id, list).length === 0);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/trace.ts. `Object.keys` has the type `string[]`, so the assertion gives the exact names back.",
+          "es": "Guarda esto como src/trace.ts. `Object.keys` tiene el tipo `string[]`, así que la aserción devuelve los nombres exactos."
+        }
+      },
+      {
+        "text": "// src/trace-checks.ts\nimport { checksOf, type Check } from './trace.js';\n\n// @ts-expect-error there is no requirement R33.\nexport const wrongName: Check = { name: 'x', covers: ['R33'], passes: () => true };\n\n// @ts-expect-error there is no requirement R4 yet.\nexport const missing = checksOf('R4');\n\n// The compiler accepts a check that tests nothing.\nexport const empty: Check = { name: 'nothing', covers: ['R3'], passes: () => true };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/trace-checks.ts. Two lines are expected errors. The last check is not useful, and the compiler does not see it.",
+          "es": "Guarda esto como src/trace-checks.ts. Dos líneas son errores esperados. La última comprobación no es útil, y el compilador no lo ve."
+        }
+      },
+      {
+        "text": "// test/trace.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { checks, checksOf, uncovered } from '../dist/trace.js';\n\ntest('each check passes', () => {\n  for (const check of checks) assert.equal(check.passes(), true, check.name);\n});\n\ntest('each requirement has a check', () => {\n  assert.deepEqual(uncovered(checks), []);\n});\n\ntest('the two directions of the relation', () => {\n  assert.deepEqual(checksOf('R1'), ['age 59', 'age 60']);\n  assert.deepEqual(checksOf('R2'), ['age 60']);\n});\n\ntest('without the last check, R3 has no check', () => {\n  assert.deepEqual(uncovered(checks.slice(0, 2)), ['R3']);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/trace.test.js. The third value of `assert.equal` is a message for a failure.",
+          "es": "Guarda esto como test/trace.test.js. El tercer valor de `assert.equal` es un mensaje para un fallo."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/trace.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M37.L1.P1",
+      "question": {
+        "en": "The office changes R2 to 3 percent. Which checks do you run again? Which expected values change?",
+        "es": "La oficina cambia R2 al 3 por ciento. ¿Qué comprobaciones ejecutas otra vez? ¿Qué valores esperados cambian?"
+      },
+      "answer": {
+        "en": "`checksOf('R2')` gives `age 60`. Its expected value changes from 60 000 to 90 000 cents. But run all the checks: the program has one function, and a mistake there can also break R1 or R3.",
+        "es": "`checksOf('R2')` da `age 60`. Su valor esperado cambia de 60 000 a 90 000 céntimos. Pero ejecuta todas las comprobaciones: el programa tiene una función, y un error ahí puede romper también R1 o R3."
+      }
+    },
+    {
+      "id": "M37.L1.P2",
+      "question": {
+        "en": "The program uses `Math.min(full, 150000)` in place of half of the salary. Do the three checks pass? Which new check finds the mistake?",
+        "es": "El programa usa `Math.min(full, 150000)` en lugar de la mitad del salario. ¿Pasan las tres comprobaciones? ¿Qué comprobación nueva encuentra el error?"
+      },
+      "answer": {
+        "en": "Yes, all pass, because each check uses the salary 300 000. A check with another salary finds it: `pensionOf(70, 200000, 40)` must be 100 000, and the wrong program gives 150 000.",
+        "es": "Sí, todas pasan, porque cada comprobación usa el salario 300 000. Una comprobación con otro salario lo encuentra: `pensionOf(70, 200000, 40)` debe ser 100 000, y el programa incorrecto da 150 000."
+      }
+    },
+    {
+      "id": "M37.L1.P3",
+      "question": {
+        "en": "New fictional requirement R4: \"A member with less than 5 years of service gets no pension.\" Which places do you change, and in which order?",
+        "es": "Requisito ficticio nuevo R4: «Un miembro con menos de 5 años de servicio no recibe pensión». ¿Qué lugares cambias, y en qué orden?"
+      },
+      "answer": {
+        "en": "First add R4 to `requirements`. The test \"each requirement has a check\" now fails. Then add checks for 4 years and for 5 years with `covers: ['R4']`. The check for 4 years fails. Last, change `pensionOf` to `if (age < 60 || years < 5) return 0;`. All the checks pass again. The expected error for `checksOf('R4')` in `trace-checks.ts` must also change, for example to `'R5'`.",
+        "es": "Primero añade R4 a `requirements`. La prueba «each requirement has a check» falla ahora. Después añade comprobaciones para 4 años y para 5 años con `covers: ['R4']`. La comprobación de 4 años falla. Por último, cambia `pensionOf` a `if (age < 60 || years < 5) return 0;`. Todas las comprobaciones pasan otra vez. El error esperado de `checksOf('R4')` en `trace-checks.ts` también debe cambiar, por ejemplo a `'R5'`."
+      }
+    }
+  ]
+}

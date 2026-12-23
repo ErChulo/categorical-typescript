@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 5,
+  "id": "M34.L2",
+  "moduleId": "M34",
+  "title": {
+    "en": "Compare two paths with one result",
+    "es": "Compara dos caminos con un resultado"
+  },
+  "concepts": [
+    "C-COMMUTATIVE-PROPERTIES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M33"
+    ],
+    "lessons": [
+      "M34.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-COMMUTATIVE-DIAGRAM",
+        "locator": "Commutative diagram",
+        "supportedClaim": "In a commutative diagram, all the paths with the same start and end give the same result."
+      },
+      {
+        "sourceId": "SRC-WIKI-COMMUTATIVE-DIAGRAM-VERIFY",
+        "locator": "Verifying commutativity",
+        "supportedClaim": "A diagram can be non-commutative."
+      },
+      {
+        "sourceId": "SRC-CTFP-COMMUTING-DIAGRAMS",
+        "locator": "17.2 Commuting Diagrams",
+        "supportedClaim": "If a morphism is a composition of other morphisms in more than one way, there is a commuting diagram."
+      }
+    ],
+    "adaptationDescription": "The definition of a commutative diagram comes from the encyclopedia article and from chapter 17 of Category Theory for Programmers. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Draw a rule as a square with two paths.",
+      "es": "Dibujar una regla como un cuadrado con dos caminos."
+    },
+    {
+      "en": "Write one test that compares the two paths.",
+      "es": "Escribir una prueba que compare los dos caminos."
+    },
+    {
+      "en": "Find an input that shows two different results.",
+      "es": "Encontrar una entrada que muestra dos resultados distintos."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"The office moves its records from euros to cents. A member must get the same pension from the old program and from the new program.\"",
+          "es": "Esta regla de pensiones es ficticia: «La oficina pasa sus registros de euros a céntimos. Un miembro debe recibir la misma pensión del programa antiguo y del programa nuevo»."
+        },
+        {
+          "en": "The old record has the salary in euros with two decimals. The pension is 10 percent of the salary, and a part of a cent is removed.",
+          "es": "El registro antiguo tiene el salario en euros con dos decimales. La pensión es el 10 por ciento del salario, y se elimina la parte de un céntimo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is a table of members with the expected new pension. A person calculates each expected value.",
+          "es": "La solución simple es una tabla de miembros con la pensión nueva esperada. Una persona calcula cada valor esperado."
+        },
+        {
+          "en": "This is a good start. But the table tests the new program only, and a mistake in the table is easy. The old program can already calculate each expected value for us.",
+          "es": "Es un buen inicio. Pero la tabla prueba solo el programa nuevo, y es fácil cometer un error en ella. El programa antiguo ya puede calcular por nosotros cada valor esperado."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A square with two paths",
+        "es": "Un cuadrado con dos caminos"
+      },
+      "paragraphs": [
+        {
+          "en": "Path 1: calculate the pension in the old program, and then change it to cents. Path 2: change the record to cents, and then calculate in the new program. The two paths have the same start (an old record) and the same end (a pension in cents).",
+          "es": "Camino 1: calcula la pensión en el programa antiguo y después cámbiala a céntimos. Camino 2: cambia el registro a céntimos y después calcula en el programa nuevo. Los dos caminos tienen el mismo inicio (un registro antiguo) y el mismo final (una pensión en céntimos)."
+        },
+        {
+          "en": "The square commutes when the two paths give the same result for each start. You have seen this form before. A homomorphism (module 30) and a natural transformation (module 24) are also squares that commute.",
+          "es": "El cuadrado conmuta cuando los dos caminos dan el mismo resultado con cada inicio. Ya has visto esta forma. Un homomorfismo (módulo 30) y una transformación natural (módulo 24) también son cuadrados que conmutan."
+        },
+        {
+          "en": "`counterexample(path1, path2, starts)` gives the first start for which the paths are different, or `undefined`. One counterexample shows that the square does not commute.",
+          "es": "`counterexample(path1, path2, starts)` da el primer inicio en el que los caminos son distintos, o `undefined`. Un contraejemplo muestra que el cuadrado no conmuta."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that the two paths have the same start type and the same end type. It does not check that they commute.",
+          "es": "El compilador comprueba que los dos caminos tengan el mismo tipo de inicio y el mismo tipo de final. No comprueba que conmuten."
+        },
+        {
+          "en": "The tests compare the paths for all the salaries from 0.00 to 99.99 euros. They also find a counterexample for a program that rounds too early.",
+          "es": "Las pruebas comparan los caminos con todos los salarios de 0.00 a 99.99 euros. También encuentran un contraejemplo para un programa que redondea demasiado pronto."
+        },
+        {
+          "en": "A larger test is not a proof. In lesson 7.1 you saw that decimal numbers in the computer are not exact. So a proof must use whole cents: `oldPension` first changes the euros to whole cents, and after that the two paths do the same operation.",
+          "es": "Una prueba mayor no es una demostración. En la lección 7.1 viste que los números decimales del ordenador no son exactos. Por eso una demostración debe usar céntimos enteros: `oldPension` cambia primero los euros a céntimos enteros, y después los dos caminos hacen la misma operación."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare a table of examples with a square.",
+      "es": "Continúa en pension-lab. Compara una tabla de ejemplos con un cuadrado."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/commute-simple.ts\nexport interface OldRecord {\n  readonly salaryEuros: number;\n}\nexport interface NewRecord {\n  readonly salaryCents: number;\n}\n\nexport const newPension = ({ salaryCents }: NewRecord): number => Math.floor(salaryCents / 10);\n\n// A person calculated these expected values.\nexport const table = [\n  { salaryCents: 200000, expected: 20000 },\n  { salaryCents: 123456, expected: 12345 },\n];\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/commute-simple.ts. The table tests only the new program.",
+          "es": "Guarda esto como src/commute-simple.ts. La tabla prueba solo el programa nuevo."
+        }
+      },
+      {
+        "text": "// src/commute.ts\nimport { newPension, type NewRecord, type OldRecord } from './commute-simple.js';\n\nexport const toCents = (euros: number): number => Math.round(euros * 100);\n\nexport const oldPension = ({ salaryEuros }: OldRecord): number =>\n  Math.floor(toCents(salaryEuros) / 10) / 100;\n\nexport const migrate = ({ salaryEuros }: OldRecord): NewRecord => ({\n  salaryCents: toCents(salaryEuros),\n});\n\n// Path 1: calculate, then change to cents. Path 2: change the record, then calculate.\nexport const oldThenCents = (record: OldRecord): number => toCents(oldPension(record));\nexport const migrateThenNew = (record: OldRecord): number => newPension(migrate(record));\n\nexport function counterexample<A, B>(\n  path1: (start: A) => B,\n  path2: (start: A) => B,\n  starts: readonly A[],\n): A | undefined {\n  return starts.find((start) => path1(start) !== path2(start));\n}\n\nexport const starts: readonly OldRecord[] = Array.from({ length: 10000 }, (_, cents) => ({\n  salaryEuros: cents / 100,\n}));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/commute.ts. The two paths go from an old record to a pension in cents. `find` gives the first element that passes, or `undefined`.",
+          "es": "Guarda esto como src/commute.ts. Los dos caminos van de un registro antiguo a una pensión en céntimos. `find` da el primer elemento que cumple, o `undefined`."
+        }
+      },
+      {
+        "text": "// src/commute-checks.ts\nimport type { OldRecord } from './commute-simple.js';\nimport { counterexample, migrate, oldThenCents, starts } from './commute.js';\n\n// @ts-expect-error the two paths must end in the same type.\nexport const otherEnd = () => counterexample<OldRecord, number>(oldThenCents, migrate, starts);\n\n// This path has the correct type, but it removes the cents of the salary too early.\nexport const roundedTooEarly = ({ salaryEuros }: OldRecord): number =>\n  Math.floor((Math.floor(salaryEuros) * 100) / 10);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/commute-checks.ts. One line is an expected error. The second path is wrong, and it compiles.",
+          "es": "Guarda esto como src/commute-checks.ts. Una línea es un error esperado. El segundo camino es incorrecto, y compila."
+        }
+      },
+      {
+        "text": "// test/commute.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { newPension, table } from '../dist/commute-simple.js';\nimport { counterexample, migrateThenNew, oldThenCents, starts } from '../dist/commute.js';\nimport { roundedTooEarly } from '../dist/commute-checks.js';\n\ntest('the table', () => {\n  for (const { salaryCents, expected } of table) {\n    assert.equal(newPension({ salaryCents }), expected);\n  }\n});\n\ntest('the two paths agree for all the salaries under 100 euros', () => {\n  assert.equal(starts.length, 10000);\n  assert.equal(counterexample(oldThenCents, migrateThenNew, starts), undefined);\n});\n\ntest('a wrong path has a counterexample', () => {\n  assert.deepEqual(counterexample(roundedTooEarly, migrateThenNew, starts), { salaryEuros: 0.1 });\n});\n\ntest('round and sum do not commute', () => {\n  const roundThenSum = (list) => list.map(Math.round).reduce((a, b) => a + b, 0);\n  const sumThenRound = (list) => Math.round(list.reduce((a, b) => a + b, 0));\n  assert.deepEqual(counterexample(roundThenSum, sumThenRound, [[1, 2], [0.4, 0.4]]), [0.4, 0.4]);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/commute.test.js. The last two tests find squares that do not commute.",
+          "es": "Guarda esto como test/commute.test.js. Las dos últimas pruebas encuentran cuadrados que no conmutan."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/commute.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M34.L2.P1",
+      "question": {
+        "en": "For the salary 0.10 euros, calculate the result of `migrateThenNew` and of `roundedTooEarly`. Why does the start 0.05 not show the mistake?",
+        "es": "Con el salario de 0.10 euros, calcula el resultado de `migrateThenNew` y de `roundedTooEarly`. ¿Por qué el inicio 0.05 no muestra el error?"
+      },
+      "answer": {
+        "en": "`migrateThenNew` gives 1 cent: 10 cents divided by 10. `roundedTooEarly` gives 0. For 0.05 euros both give 0, because 5 divided by 10 is less than 1.",
+        "es": "`migrateThenNew` da 1 céntimo: 10 céntimos divididos entre 10. `roundedTooEarly` da 0. Con 0.05 euros los dos dan 0, porque 5 dividido entre 10 es menor que 1."
+      }
+    },
+    {
+      "id": "M34.L2.P2",
+      "question": {
+        "en": "Do these paths commute for a list of numbers? (a) Double each number, then add. Add, then double. (b) Take the largest, then add 5. Add 5 to each, then take the largest. (c) Square each, then add. Add, then square.",
+        "es": "¿Conmutan estos caminos con una lista de números? (a) Duplica cada número y suma. Suma y duplica. (b) Toma el mayor y suma 5. Suma 5 a cada uno y toma el mayor. (c) Eleva cada uno al cuadrado y suma. Suma y eleva al cuadrado."
+      },
+      "answer": {
+        "en": "(a) Yes. (b) Yes, for a list with one or more numbers. (c) No: for `[1, 2]` the first path gives 1 + 4 = 5, and the second gives 3 × 3 = 9.",
+        "es": "(a) Sí. (b) Sí, con una lista de uno o más números. (c) No: con `[1, 2]` el primer camino da 1 + 4 = 5, y el segundo da 3 × 3 = 9."
+      }
+    },
+    {
+      "id": "M34.L2.P3",
+      "question": {
+        "en": "New fictional rule: \"The new pension is 10 percent of the salary plus 100 cents.\" The migration is the same. What does `counterexample` give now? Is the new program wrong?",
+        "es": "Regla ficticia nueva: «La pensión nueva es el 10 por ciento del salario más 100 céntimos». La migración es la misma. ¿Qué da ahora `counterexample`? ¿Es incorrecto el programa nuevo?"
+      },
+      "answer": {
+        "en": "It gives the first start, `{ salaryEuros: 0 }`: path 1 gives 0, and path 2 gives 100. The program is not wrong, but the property is. The new rule wants a difference of exactly 100 cents. So compare `(r) => oldThenCents(r) + 100` with `migrateThenNew`. The expected values in `table` must also change.",
+        "es": "Da el primer inicio, `{ salaryEuros: 0 }`: el camino 1 da 0, y el camino 2 da 100. El programa no es incorrecto, pero la propiedad sí. La regla nueva quiere una diferencia de exactamente 100 céntimos. Por eso compara `(r) => oldThenCents(r) + 100` con `migrateThenNew`. Los valores esperados de `table` también deben cambiar."
+      }
+    }
+  ]
+}

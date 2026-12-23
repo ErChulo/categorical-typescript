@@ -114,7 +114,7 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
   // The page is opened by URL because the topbar nav moves into the drawer below 1000 px.
   await page.goto('/en/sources');
   await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
-  await expect(page.locator('li.source-card')).toHaveCount(154); // 144 sources and 10 licences
+  await expect(page.locator('li.source-card')).toHaveCount(175); // 165 sources and 10 licences
   await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeVisible();
 });
 
@@ -304,7 +304,7 @@ test('hand-edited storage cannot open the M14 assessment or reveal reference ans
   const modulesPassed = page.locator('section', {
     has: page.getByRole('heading', { name: 'Modules passed' }),
   });
-  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 32');
+  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 37');
 });
 
 test('the preview stores no progress', async ({ page }) => {
@@ -704,7 +704,7 @@ test('import rejects forged progress and leaves the current record unchanged', a
   const modulesPassed = page.locator('section', {
     has: page.getByRole('heading', { name: 'Modules passed' }),
   });
-  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 32');
+  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 37');
   const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as ProgressRecord;
   expect(stored.modules['M01']?.passedAt ?? null).toBeNull();
   expect(stored.updatedAt).toBe(original.updatedAt);
@@ -715,7 +715,7 @@ test('the Excel track opens and leaves the core progress unchanged', async ({ pa
   const modulesPassed = page.locator('section', {
     has: page.getByRole('heading', { name: 'Modules passed' }),
   });
-  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 32');
+  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 37');
   await expect.poll(async () => readStoredProgress(page)).not.toBeNull();
   const before = await readStoredProgress(page);
 
@@ -732,7 +732,7 @@ test('the Excel track opens and leaves the core progress unchanged', async ({ pa
   await expect(page.getByRole('status').filter({ hasText: 'Not run in Excel' })).toBeVisible();
 
   await page.goto('/en/dashboard');
-  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 32');
+  await expect(modulesPassed.locator('p.mono')).toHaveText('0 of 37');
   const after = await readStoredProgress(page);
   expect(after).toBe(before);
 });

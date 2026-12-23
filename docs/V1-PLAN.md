@@ -49,7 +49,8 @@ The topics come from pull request #1. Each lesson is written again in the v1.1 f
 - [x] C15 M15 Structural typing, inference and narrowing, with an assessment.
 - [x] C16 M16 and M18 to M21, each with an assessment. Phase E is complete.
 - [x] C25 M25 and M27 to M32, each with an assessment. Phase F is complete.
-- [ ] Next: M33 to M43.
+- [x] C33 M33 to M37, each with an assessment. Phase G is complete.
+- [ ] Next: M38 to M43.
 
 ## Evidence for blocked items
 

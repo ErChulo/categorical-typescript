@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 5,
+  "id": "M34.L1",
+  "moduleId": "M34",
+  "title": {
+    "en": "Say what, and not how",
+    "es": "Di qué, y no cómo"
+  },
+  "concepts": [
+    "C-FORMAL-SPEC"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M33"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-FORMAL-SPEC-ROLE",
+        "locator": "Formal specification",
+        "supportedClaim": "A formal specification says what a system must do, and not how."
+      },
+      {
+        "sourceId": "SRC-WIKI-FORMAL-SPEC-LIMITS",
+        "locator": "Limitations",
+        "supportedClaim": "An implementation can only be correct with respect to a given specification."
+      }
+    ],
+    "adaptationDescription": "The role and the limits of a specification come from the encyclopedia article on formal specification. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Write a rule as conditions on the input and the output.",
+      "es": "Escribir una regla como condiciones sobre la entrada y la salida."
+    },
+    {
+      "en": "Check two different solutions with one specification.",
+      "es": "Comprobar dos soluciones distintas con una especificación."
+    },
+    {
+      "en": "Find a specification that is too weak.",
+      "es": "Encontrar una especificación demasiado débil."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"Divide a debt in cents into a number of payments. All the payments together are equal to the debt. Two payments never differ by more than 1 cent.\"",
+          "es": "Esta regla de pensiones es ficticia: «Divide una deuda en céntimos en un número de pagos. Todos los pagos juntos son iguales a la deuda. Dos pagos nunca difieren en más de 1 céntimo»."
+        },
+        {
+          "en": "The debt is a whole number from 0, and the number of payments is a whole number from 1. The rule does not say which payment is larger.",
+          "es": "La deuda es un número entero desde 0, y el número de pagos es un número entero desde 1. La regla no dice qué pago es mayor."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is a function and some examples: 10 cents in 3 payments gives `[4, 3, 3]`. The examples are easy to read.",
+          "es": "La solución simple es una función y algunos ejemplos: 10 céntimos en 3 pagos da `[4, 3, 3]`. Los ejemplos son fáciles de leer."
+        },
+        {
+          "en": "But `[3, 3, 4]` is also correct for the rule, and this test refuses it. The example says more than the rule. It also says nothing about 11 cents.",
+          "es": "Pero `[3, 3, 4]` también es correcto según la regla, y esta prueba lo rechaza. El ejemplo dice más que la regla. Tampoco dice nada sobre 11 céntimos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A specification",
+        "es": "Una especificación"
+      },
+      "paragraphs": [
+        {
+          "en": "A specification is a list of conditions about the input and the output. Each condition has a name and a function that gives `true` or `false`. It says what a correct output is, and does not say how to calculate it.",
+          "es": "Una especificación es una lista de condiciones sobre la entrada y la salida. Cada condición tiene un nombre y una función que da `true` o `false`. Dice qué es una salida correcta, y no dice cómo calcularla."
+        },
+        {
+          "en": "`failures(spec, input, output)` gives the names of the conditions that are false. You can use it for each solution and for each input. `largeFirst` and `largeLast` give different lists, and both are correct.",
+          "es": "`failures(spec, input, output)` da los nombres de las condiciones que son falsas. Puedes usarla con cada solución y con cada entrada. `largeFirst` y `largeLast` dan listas distintas, y las dos son correctas."
+        },
+        {
+          "en": "A specification can be too weak. Without the condition \"almost equal\", the list `[10, 0, 0]` passes. So try to pass the specification with a wrong solution. If you can, a condition is missing.",
+          "es": "Una especificación puede ser demasiado débil. Sin la condición «casi iguales», la lista `[10, 0, 0]` pasa. Por eso intenta pasar la especificación con una solución incorrecta. Si puedes, falta una condición."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks the types of the input and the output. The type `readonly number[]` permits many wrong lists.",
+          "es": "El compilador comprueba los tipos de la entrada y de la salida. El tipo `readonly number[]` permite muchas listas incorrectas."
+        },
+        {
+          "en": "The tests sample the debts from 0 to 50 and 1 to 7 payments. This is 357 inputs for each solution, with no expected output written by hand.",
+          "es": "Las pruebas muestrean las deudas de 0 a 50 y de 1 a 7 pagos. Son 357 entradas para cada solución, sin ninguna salida esperada escrita a mano."
+        },
+        {
+          "en": "The proof for `largeFirst` is for all the inputs. Let `base` be the whole part of `debt / count`, and `rest` be the remainder. The first `rest` payments are `base + 1`, and the others are `base`. The sum is `count × base + rest`, which is the debt. The only two values differ by 1.",
+          "es": "La demostración de `largeFirst` es para todas las entradas. Sea `base` la parte entera de `debt / count`, y sea `rest` el resto. Los primeros `rest` pagos son `base + 1`, y los demás son `base`. La suma es `count × base + rest`, que es la deuda. Los dos únicos valores difieren en 1."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare examples with a specification.",
+      "es": "Continúa en pension-lab. Compara ejemplos con una especificación."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/split-spec-simple.ts\nexport function largeFirst(debt: number, count: number): readonly number[] {\n  const base = Math.floor(debt / count);\n  const rest = debt % count;\n  return Array.from({ length: count }, (_, index) => (index < rest ? base + 1 : base));\n}\n\n// An example: input 10 and 3, output [4, 3, 3].\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/split-spec-simple.ts. `Array.from({ length: n }, f)` makes a list of `n` elements and calls `f` with each index. `%` gives the remainder.",
+          "es": "Guarda esto como src/split-spec-simple.ts. `Array.from({ length: n }, f)` crea una lista de `n` elementos y llama a `f` con cada índice. `%` da el resto."
+        }
+      },
+      {
+        "text": "// src/split-spec.ts\nimport { largeFirst } from './split-spec-simple.js';\n\nexport interface Requirement<I, O> {\n  readonly name: string;\n  readonly holds: (input: I, output: O) => boolean;\n}\n\nexport const failures = <I, O>(\n  spec: readonly Requirement<I, O>[],\n  input: I,\n  output: O,\n): readonly string[] =>\n  spec.filter((requirement) => !requirement.holds(input, output)).map(({ name }) => name);\n\nexport interface Split {\n  readonly debt: number;\n  readonly count: number;\n}\n\nconst sum = (list: readonly number[]) => list.reduce((total, cents) => total + cents, 0);\n\nexport const splitSpec: readonly Requirement<Split, readonly number[]>[] = [\n  { name: 'count', holds: ({ count }, payments) => payments.length === count },\n  { name: 'sum', holds: ({ debt }, payments) => sum(payments) === debt },\n  { name: 'almost equal', holds: (_, p) => Math.max(...p) - Math.min(...p) <= 1 },\n  { name: 'whole cents', holds: (_, payments) => payments.every(Number.isSafeInteger) },\n];\n\nexport const largeLast = (debt: number, count: number): readonly number[] =>\n  [...largeFirst(debt, count)].reverse();\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/split-spec.ts. The specification has four conditions. `(_, p)` does not use the input. `reverse` turns the order of a list, so `[...list]` makes a copy first.",
+          "es": "Guarda esto como src/split-spec.ts. La especificación tiene cuatro condiciones. `(_, p)` no usa la entrada. `reverse` invierte el orden de una lista, así que `[...list]` crea primero una copia."
+        }
+      },
+      {
+        "text": "// src/split-spec-checks.ts\nimport { failures, splitSpec, type Requirement, type Split } from './split-spec.js';\n\n// @ts-expect-error the output of a split is a list.\nexport const oneNumber = () => failures(splitSpec, { debt: 10, count: 3 }, 10);\n\n// @ts-expect-error a split has no field months.\nexport const wrongField: Requirement<Split, number> = { name: 'm', holds: (i, o) => i.months === o };\n\n// The type permits this wrong output. The specification finds the mistake.\nexport const allInFirst = failures(splitSpec, { debt: 10, count: 3 }, [10, 0, 0]);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/split-spec-checks.ts. Two lines are expected errors.",
+          "es": "Guarda esto como src/split-spec-checks.ts. Dos líneas son errores esperados."
+        }
+      },
+      {
+        "text": "// test/split-spec.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { largeFirst } from '../dist/split-spec-simple.js';\nimport { failures, largeLast, splitSpec } from '../dist/split-spec.js';\nimport { allInFirst } from '../dist/split-spec-checks.js';\n\ntest('two solutions pass the specification for 357 inputs', () => {\n  let count = 0;\n  for (let debt = 0; debt <= 50; debt += 1) {\n    for (let parts = 1; parts <= 7; parts += 1) {\n      const input = { debt, count: parts };\n      assert.deepEqual(failures(splitSpec, input, largeFirst(debt, parts)), []);\n      assert.deepEqual(failures(splitSpec, input, largeLast(debt, parts)), []);\n      count += 1;\n    }\n  }\n  assert.equal(count, 357);\n});\n\ntest('the two solutions are different', () => {\n  assert.deepEqual(largeFirst(10, 3), [4, 3, 3]);\n  assert.deepEqual(largeLast(10, 3), [3, 3, 4]);\n});\n\ntest('a wrong output fails with the name of the condition', () => {\n  assert.deepEqual(allInFirst, ['almost equal']);\n  assert.deepEqual(failures(splitSpec, { debt: 10, count: 3 }, [4, 4, 4]), ['sum']);\n});\n\ntest('without one condition, the specification is too weak', () => {\n  const weak = splitSpec.filter(({ name }) => name !== 'almost equal');\n  assert.deepEqual(failures(weak, { debt: 10, count: 3 }, [10, 0, 0]), []);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/split-spec.test.js. The last test shows why the third condition is necessary.",
+          "es": "Guarda esto como test/split-spec.test.js. La última prueba muestra por qué es necesaria la tercera condición."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/split-spec.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M34.L1.P1",
+      "question": {
+        "en": "Which conditions fail for the input 10 and 4 and the output `[2.5, 2.5, 2.5, 2.5]`? And for `[5, 5]`?",
+        "es": "¿Qué condiciones fallan con la entrada 10 y 4 y la salida `[2.5, 2.5, 2.5, 2.5]`? ¿Y con `[5, 5]`?"
+      },
+      "answer": {
+        "en": "For the first output only `whole cents` fails. For `[5, 5]` only `count` fails: the sum is 10, and the payments are equal.",
+        "es": "Con la primera salida solo falla `whole cents`. Con `[5, 5]` solo falla `count`: la suma es 10, y los pagos son iguales."
+      }
+    },
+    {
+      "id": "M34.L1.P2",
+      "question": {
+        "en": "Write a specification for a function that sorts a list of numbers. A wrong solution always gives an empty list. Which condition refuses it?",
+        "es": "Escribe una especificación para una función que ordena una lista de números. Una solución incorrecta da siempre una lista vacía. ¿Qué condición la rechaza?"
+      },
+      "answer": {
+        "en": "Two conditions: (1) each element is not larger than the next one; (2) the output has the same elements as the input, each the same number of times. The empty list passes (1). Condition (2) refuses it when the input is not empty.",
+        "es": "Dos condiciones: (1) cada elemento no es mayor que el siguiente; (2) la salida tiene los mismos elementos que la entrada, cada uno el mismo número de veces. La lista vacía cumple (1). La condición (2) la rechaza cuando la entrada no está vacía."
+      }
+    },
+    {
+      "id": "M34.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"A larger payment never comes after a smaller payment.\" Which condition do you add? Which solution fails now?",
+        "es": "Regla ficticia nueva: «Un pago mayor nunca llega después de un pago menor». ¿Qué condición añades? ¿Qué solución falla ahora?"
+      },
+      "answer": {
+        "en": "Add `{ name: 'large first', holds: (_, p) => p.every((cents, i) => i === 0 || cents <= p[i - 1]!) }`. `!` says that the value is present, and here it is, because `i` is 1 or more. `largeFirst` passes. `largeLast` fails when the remainder is not 0, for example for 10 and 3. So the first test, which checks `largeLast`, must change.",
+        "es": "Añade `{ name: 'large first', holds: (_, p) => p.every((cents, i) => i === 0 || cents <= p[i - 1]!) }`. `!` dice que el valor está presente, y aquí lo está, porque `i` es 1 o más. `largeFirst` pasa. `largeLast` falla cuando el resto no es 0, por ejemplo con 10 y 3. Por eso debe cambiar la primera prueba, que comprueba `largeLast`."
+      }
+    }
+  ]
+}

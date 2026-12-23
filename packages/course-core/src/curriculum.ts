@@ -853,6 +853,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Rewrite a business rule so it has one reading, then tag entities, conditions and ambiguity.',
       es: 'Reescribe una regla de negocio para que tenga una sola lectura y marca entidades, condiciones y ambigüedad.',
     },
+    lessons: [
+      {
+        id: 'M33.L1',
+        authored: true,
+        title: { en: 'Write a rule with one meaning', es: 'Escribe una regla con un solo significado' },
+      },
+      {
+        id: 'M33.L2',
+        authored: true,
+        title: { en: 'Connect the words of a rule to the code', es: 'Conecta las palabras de una regla con el código' },
+      },
+    ],
   },
   {
     id: 'M34',
@@ -864,6 +876,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Predicates and axioms, then a commutative diagram with stated assumptions and honest status.',
       es: 'Predicados y axiomas, luego un diagrama conmutativo con supuestos declarados y estado honesto.',
     },
+    lessons: [
+      {
+        id: 'M34.L1',
+        authored: true,
+        title: { en: 'Say what, and not how', es: 'Di qué, y no cómo' },
+      },
+      {
+        id: 'M34.L2',
+        authored: true,
+        title: { en: 'Compare two paths with one result', es: 'Compara dos caminos con un resultado' },
+      },
+    ],
   },
   {
     id: 'M35',
@@ -875,6 +899,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Pullback against SQL join, with duplicate rows, nulls and bag semantics made explicit.',
       es: 'El retroceso frente al join de SQL, con filas duplicadas, nulos y semántica de bolsa explícitos.',
     },
+    lessons: [
+      {
+        id: 'M35.L1',
+        authored: true,
+        title: { en: 'Keep only the results that agree', es: 'Conserva solo los resultados que coinciden' },
+      },
+      {
+        id: 'M35.L2',
+        authored: true,
+        title: { en: 'Join two lists with a common key', es: 'Une dos listas con una clave común' },
+      },
+    ],
   },
   {
     id: 'M36',
@@ -886,6 +922,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Make illegal states unrepresentable, and write the invariants as tests, not comments.',
       es: 'Haz los estados ilegales irrepresentables y escribe los invariantes como pruebas, no como comentarios.',
     },
+    lessons: [
+      {
+        id: 'M36.L1',
+        authored: true,
+        title: { en: 'Keep one fact always true', es: 'Mantén un hecho siempre verdadero' },
+      },
+      {
+        id: 'M36.L2',
+        authored: true,
+        title: { en: 'Permit only the correct next step', es: 'Permite solo el siguiente paso correcto' },
+      },
+    ],
   },
   {
     id: 'M37',
@@ -897,6 +945,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Requirement ID to type to function to test, with stale links marked instead of ignored.',
       es: 'Del identificador de requisito al tipo, la función y la prueba, marcando enlaces obsoletos en vez de ignorarlos.',
     },
+    lessons: [
+      {
+        id: 'M37.L1',
+        authored: true,
+        title: { en: 'Connect each requirement to a test', es: 'Conecta cada requisito con una prueba' },
+      },
+      {
+        id: 'M37.L2',
+        authored: true,
+        title: { en: 'Go from a rule to a decision table', es: 'Pasa de una regla a una tabla de decisión' },
+      },
+    ],
   },
   {
     id: 'M38',

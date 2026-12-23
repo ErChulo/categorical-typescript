@@ -1502,5 +1502,255 @@
     "module": "M32",
     "kind": "typescript",
     "source": "type O<A>={t:'n'}|{t:'s';v:A};const none:O<never>={t:'n'};const some=<A>(v:A):O<A>=>({t:'s',v});const x:O<number>[]=[some(1),none,some(5)];console.log(x.flatMap((o):O<number>[]=>o.t==='s'?[some(o.v),some(o.v*10)]:[none]).reduce((s,o)=>o.t==='s'?s+o.v:s,0))"
+  },
+  "different-case-count": {
+    "module": "M33",
+    "kind": "typescript",
+    "source": "const b=[false,true];let n=0;for(const r of b)for(const s of b)for(const l of b)if(((r&&s)||l)!==(r&&(s||l)))n+=1;console.log(n)"
+  },
+  "typescript-order-letter-only": {
+    "module": "M33",
+    "kind": "typescript",
+    "source": "const [r,s,l]:boolean[]=[false,false,true];console.log(r&&s||l)"
+  },
+  "driver-gets-discount": {
+    "module": "M33",
+    "kind": "typescript",
+    "source": "const p=[true,[false,true].some(Boolean)];console.log(p.every(Boolean)?'yes':'no')"
+  },
+  "discount-fact-combinations": {
+    "module": "M33",
+    "kind": "typescript",
+    "source": "const b=[false,true];let n=0;for(const x of b)for(const y of b)for(const z of b)if(x&&(y||z))n+=1;console.log(n)"
+  },
+  "stale-annotation-count": {
+    "module": "M33",
+    "kind": "typescript",
+    "source": "const t='Pay 400 euros in May';console.log([{start:4,quote:'40'},{start:16,quote:'May'}].filter((n)=>t.slice(n.start,n.start+n.quote.length)!==n.quote).length)"
+  },
+  "quote-new-position": {
+    "module": "M33",
+    "kind": "typescript",
+    "source": "console.log('Pay 400 euros in May'.indexOf('May'))"
+  },
+  "unused-role-count": {
+    "module": "M33",
+    "kind": "typescript",
+    "source": "const u=['person','amount','amount','person'];console.log(['person','amount','deadline','reason'].filter((r)=>!u.includes(r)).length)"
+  },
+  "note-role-date-compiles": {
+    "module": "M33",
+    "kind": "typescript",
+    "source": "const g={person:1,amount:1,deadline:1,reason:1};type Role=keyof typeof g;type T='date' extends Role?'yes':'no';const r:T='no';console.log(r)"
+  },
+  "exact-fee-eleven-days": {
+    "module": "M33",
+    "kind": "typescript",
+    "source": "const f=(d:number,y:number)=>d>10&&y<5?300:0;console.log(f(11,1))"
+  },
+  "exact-fee-ten-days": {
+    "module": "M33",
+    "kind": "typescript",
+    "source": "const f=(d:number,y:number)=>d>10&&y<5?300:0;console.log(f(10,1))"
+  },
+  "six-tens-failures": {
+    "module": "M34",
+    "kind": "typescript",
+    "source": "const l=[10,10,10,10,10,10];const c=[l.every((x)=>[50,20,10].includes(x)),l.reduce((a,b)=>a+b,0)===60,[50,20,10].every((t)=>l.filter((x)=>x===t).length<=4)];console.log(c.filter((x)=>!x).length)"
+  },
+  "change-solutions-for-forty": {
+    "module": "M34",
+    "kind": "typescript",
+    "source": "let n=0;for(let a=0;a<=4;a+=1)for(let b=0;b<=4;b+=1)for(let c=0;c<=4;c+=1)if(a*50+b*20+c*10===40)n+=1;console.log(n)"
+  },
+  "correct-largest-outputs": {
+    "module": "M34",
+    "kind": "typescript",
+    "source": "const l=[3,8,5];let n=0;for(let o=0;o<=100;o+=1)if(l.every((x)=>o>=x)&&l.includes(o))n+=1;console.log(n)"
+  },
+  "weak-largest-smallest-wrong": {
+    "module": "M34",
+    "kind": "typescript",
+    "source": "const l=[3,8,5];let o=0;while(!(l.every((x)=>o>=x)&&o!==8))o+=1;console.log(o)"
+  },
+  "tax-each-first": {
+    "module": "M34",
+    "kind": "typescript",
+    "source": "const t=(c:number)=>c+Math.floor(c/10);console.log([15,15].map(t).reduce((a,b)=>a+b,0))"
+  },
+  "tax-sum-first": {
+    "module": "M34",
+    "kind": "typescript",
+    "source": "const t=(c:number)=>c+Math.floor(c/10);console.log(t([15,15].reduce((a,b)=>a+b,0)))"
+  },
+  "minutes-of-record": {
+    "module": "M34",
+    "kind": "typescript",
+    "source": "console.log(7.5*60)"
+  },
+  "payment-both-paths": {
+    "module": "M34",
+    "kind": "typescript",
+    "source": "const a=7.5*12*100,b=7.5*60*20;console.log(a===b?a:'different')"
+  },
+  "first-different-day": {
+    "module": "M34",
+    "kind": "typescript",
+    "source": "let d=0;while(Math.min(d*2,400)===d*2)d+=1;console.log(d)"
+  },
+  "different-days-to-300": {
+    "module": "M34",
+    "kind": "typescript",
+    "source": "let n=0;for(let d=0;d<=300;d+=1)if(Math.min(d*2,400)!==d*2)n+=1;console.log(n)"
+  },
+  "equalizer-day": {
+    "module": "M35",
+    "kind": "typescript",
+    "source": "console.log(Array.from({length:21},(_,d)=>d).filter((d)=>d*3===d+10).join())"
+  },
+  "equalizer-of-same-rule": {
+    "module": "M35",
+    "kind": "typescript",
+    "source": "console.log(Array.from({length:21},(_,d)=>d).filter((d)=>d*3===d*3).length)"
+  },
+  "phone-cost": {
+    "module": "M35",
+    "kind": "typescript",
+    "source": "console.log(9*5)"
+  },
+  "cases-needed-three": {
+    "module": "M35",
+    "kind": "typescript",
+    "source": "console.log(['mail','phone','visit'].length)"
+  },
+  "pullback-pair-count": {
+    "module": "M35",
+    "kind": "typescript",
+    "source": "const p='AABCCC'.split(''),m='ACD'.split('');console.log(p.flatMap((x)=>m.filter((y)=>x===y)).length)"
+  },
+  "pullback-double-key": {
+    "module": "M35",
+    "kind": "typescript",
+    "source": "const p='AABCCC'.split(''),m='ACDC'.split('');console.log(p.flatMap((x)=>m.filter((y)=>x===y)).length)"
+  },
+  "join-with-missing": {
+    "module": "M35",
+    "kind": "typescript",
+    "source": "const a=['X',undefined,undefined],b=['X',undefined];console.log(a.flatMap((x)=>b.filter((y)=>x===y)).length)"
+  },
+  "join-without-missing": {
+    "module": "M35",
+    "kind": "typescript",
+    "source": "const a=['X',undefined,undefined],b=['X',undefined];console.log(a.flatMap((x)=>b.filter((y)=>x!==undefined&&x===y)).length)"
+  },
+  "constant-key-pairs": {
+    "module": "M35",
+    "kind": "typescript",
+    "source": "console.log([1,2,3].flatMap(()=>[2,3,4,5]).length)"
+  },
+  "identity-key-pairs": {
+    "module": "M35",
+    "kind": "typescript",
+    "source": "console.log([1,2,3].flatMap((a)=>[2,3,4,5].filter((b)=>a===b)).length)"
+  },
+  "counter-after-operations": {
+    "module": "M36",
+    "kind": "typescript",
+    "source": "let c=0;c+=6;c+=6;if(c>=4)c-=4;console.log(c)"
+  },
+  "counter-can-be-seven": {
+    "module": "M36",
+    "kind": "typescript",
+    "source": "const seen=new Set([0]);for(let i=0;i<12;i+=1)for(const c of [...seen]){seen.add(c+6);if(c>=4)seen.add(c-4)}console.log(seen.has(7)?'yes':'no')"
+  },
+  "unsafe-function-count": {
+    "module": "M36",
+    "kind": "typescript",
+    "source": "const r={from:1,to:5};const ok=(x:{from:number;to:number})=>x.from<=x.to;let move=true,widen=true,set=true;for(let d=-20;d<=20;d+=1){if(!ok({from:r.from+d,to:r.to+d}))move=false;if(!ok({from:r.from,to:r.to+d}))widen=false;if(!ok({from:d,to:r.to}))set=false}console.log([move,widen,set].filter((x)=>!x).length)"
+  },
+  "largest-safe-reduction": {
+    "module": "M36",
+    "kind": "typescript",
+    "source": "let to=25;while(10<=to-1)to-=1;console.log(to)"
+  },
+  "claim-permitted-pairs": {
+    "module": "M36",
+    "kind": "typescript",
+    "source": "const allowed={open:['check','close'],checked:['pay','close'],paid:[],closed:[]};console.log(Object.values(allowed).flat().length)"
+  },
+  "claim-end-states": {
+    "module": "M36",
+    "kind": "typescript",
+    "source": "const allowed={open:['check','close'],checked:['pay','close'],paid:[],closed:[]};console.log(Object.values(allowed).filter((l)=>l.length===0).length)"
+  },
+  "records-permitted": {
+    "module": "M36",
+    "kind": "typescript",
+    "source": "console.log(2**3)"
+  },
+  "records-without-meaning": {
+    "module": "M36",
+    "kind": "typescript",
+    "source": "const b=[false,true];let n=0;for(const s of b)for(const p of b)for(const c of b)if((p&&!s)||(c&&(s||p)))n+=1;console.log(n)"
+  },
+  "reachable-state-count": {
+    "module": "M36",
+    "kind": "typescript",
+    "source": "const t=['AB','BC','CA','DC','BE'];const r=new Set(['A']);for(let i=0;i<5;i+=1)for(const x of t)if(r.has(x[0]!))r.add(x[1]!);console.log(r.size)"
+  },
+  "unreachable-state": {
+    "module": "M36",
+    "kind": "typescript",
+    "source": "const t=['AB','BC','CA','DC','BE'];const r=new Set(['A']);for(let i=0;i<5;i+=1)for(const x of t)if(r.has(x[0]!))r.add(x[1]!);console.log([...'ABCDE'].filter((s)=>!r.has(s)).join())"
+  },
+  "uncovered-requirement-count": {
+    "module": "M37",
+    "kind": "typescript",
+    "source": "const t=[['R1','R2'],['R2'],['R4'],['R2','R4']];console.log(['R1','R2','R3','R4','R5'].filter((r)=>!t.some((c)=>c.includes(r))).length)"
+  },
+  "tests-for-r-two": {
+    "module": "M37",
+    "kind": "typescript",
+    "source": "const t=[['R1','R2'],['R2'],['R4'],['R2','R4']];console.log(t.filter((c)=>c.includes('R2')).length)"
+  },
+  "trace-empty-list-compiles": {
+    "module": "M37",
+    "kind": "typescript",
+    "source": "type T=readonly [string,...string[]];type C=readonly [] extends T?'yes':'no';const r:C='no';console.log(r)"
+  },
+  "trace-key-count-after-change": {
+    "module": "M37",
+    "kind": "typescript",
+    "source": "console.log(Object.keys({A1:1,A2:1,B1:1,B2:1}).length)"
+  },
+  "tariff-gap": {
+    "module": "M37",
+    "kind": "typescript",
+    "source": "const r=[(w:number)=>w>=1&&w<=5,(w:number)=>w>=5&&w<=10,(w:number)=>w>11];console.log(Array.from({length:50},(_,i)=>i+1).filter((w)=>r.filter((f)=>f(w)).length===0).join())"
+  },
+  "tariff-conflict": {
+    "module": "M37",
+    "kind": "typescript",
+    "source": "const r=[(w:number)=>w>=1&&w<=5,(w:number)=>w>=5&&w<=10,(w:number)=>w>11];console.log(Array.from({length:50},(_,i)=>i+1).filter((w)=>r.filter((f)=>f(w)).length===2).join())"
+  },
+  "changed-order-result": {
+    "module": "M37",
+    "kind": "typescript",
+    "source": "const f=(y:number)=>{if(y>5)return 10;if(y>10)return 15;return 0};console.log(f(12))"
+  },
+  "discount-member-five-years": {
+    "module": "M37",
+    "kind": "typescript",
+    "source": "const f=(y:number,m:boolean)=>{if(y>10)return 15;if(y>5)return 10;if(m)return 5;return 0};console.log(f(5,true))"
+  },
+  "trip-cost-long": {
+    "module": "M37",
+    "kind": "typescript",
+    "source": "const c=(k:number)=>k<=100?k*20:2000+(k-100)*10;console.log(c(250))"
+  },
+  "trip-cost-after-limit": {
+    "module": "M37",
+    "kind": "typescript",
+    "source": "const c=(k:number)=>k<=100?k*20:2000+(k-100)*10;console.log(c(101))"
   }
 }

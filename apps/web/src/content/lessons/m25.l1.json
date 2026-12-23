@@ -173,8 +173,8 @@
       },
       "paragraphs": [
         {
-          "en": "A functor (module 22) puts a function of one value into a container. An applicative also does this for a function of two values. It has two operations. `of(a)` puts a value in the container. `map2(f)` changes `f: (a, b) => c` into a function on two containers.",
-          "es": "Un funtor (módulo 22) lleva una función de un valor a un contenedor. Un aplicativo lo hace también con una función de dos valores. Tiene dos operaciones. `of(a)` pone un valor en el contenedor. `map2(f)` convierte `f: (a, b) => c` en una función sobre dos contenedores."
+          "en": "A functor (module 23) puts a function of one value into a container. An applicative also does this for a function of two values. It has two operations. `of(a)` puts a value in the container. `map2(f)` changes `f: (a, b) => c` into a function on two containers.",
+          "es": "Un funtor (módulo 23) lleva una función de un valor a un contenedor. Un aplicativo lo hace también con una función de dos valores. Tiene dos operaciones. `of(a)` pone un valor en el contenedor. `map2(f)` convierte `f: (a, b) => c` en una función sobre dos contenedores."
         },
         {
           "en": "For `Option`, `map2` gives a value only when the two values are present. The calculation `f` knows nothing about missing values, so you can test it alone.",
@@ -309,8 +309,8 @@
         "es": "Regla ficticia nueva: «El porcentaje viene también de una oficina, y puede faltar». Escribe el cálculo nuevo y la nueva función `pension`."
       },
       "answer": {
-        "en": "Write `const pensionOf = (salary: number, years: number, percent: number): number => Math.floor((salary * years * percent) / 100)` and `const pension = map3(pensionOf)`. No check for missing values changes. Test one case for each missing value.",
-        "es": "Escribe `const pensionOf = (salary: number, years: number, percent: number): number => Math.floor((salary * years * percent) / 100)` y `const pension = map3(pensionOf)`. No cambia ninguna comprobación de valores que faltan. Prueba un caso para cada valor que falta."
+        "en": "Write `const pensionOf = (salary: number, years: number, percent: number): number => Math.floor((salary * years * percent) / 100)` and `const pension = map3(pensionOf)`. No check for missing values changes. The tests that use `pensionOf` or `pension` must change: give them the percentage as a third value. In the list test, give `listMap2` a function of two values, for example `(salary, years) => pensionOf(salary, years, 2)`. Then test one case for each missing value.",
+        "es": "Escribe `const pensionOf = (salary: number, years: number, percent: number): number => Math.floor((salary * years * percent) / 100)` y `const pension = map3(pensionOf)`. No cambia ninguna comprobación de valores que faltan. Las pruebas que usan `pensionOf` o `pension` deben cambiar: dales el porcentaje como tercer valor. En la prueba de la lista, da a `listMap2` una función de dos valores, por ejemplo `(salary, years) => pensionOf(salary, years, 2)`. Después prueba un caso para cada valor que falta."
       }
     }
   ]
