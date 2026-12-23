@@ -551,6 +551,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Map over a context, check the two functor laws, and see bifunctors and contravariant functors.',
       es: 'Mapea sobre un contexto, verifica las dos leyes de funtor y conoce bifuntores y funtores contravariantes.',
     },
+    lessons: [
+      {
+        id: 'M23.L1',
+        authored: true,
+        title: { en: 'Map a rule over a structure', es: 'Aplicar una regla sobre una estructura' },
+      },
+      {
+        id: 'M23.L2',
+        authored: true,
+        title: { en: 'Two directions: bimap and contramap', es: 'Dos direcciones: bimap y contramap' },
+      },
+    ],
   },
   {
     id: 'M24',

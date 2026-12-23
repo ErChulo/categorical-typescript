@@ -3667,6 +3667,226 @@
           "es": "Cuenta cuántas veces entra el valor inicial en la suma."
         }
       ]
+    },
+    {
+      "id": "B-MA05-0001",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-FUNCTORS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M23.L1",
+      "conceptIds": [
+        "C-FUNCTORS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Fictional rule: \"Each claim gets a discount of 10 percent, rounded down to a whole cent, and then a stamp of 5 cents is added.\" Write the rule for one amount. Then apply it to the list `[200, 99]` and to an optional claim that is missing. Say which code knows the rule and which code knows the structure.",
+        "es": "Regla ficticia: «Cada reclamación recibe un descuento del 10 por ciento, redondeado hacia abajo a un céntimo entero, y después se añade un timbre de 5 céntimos». Escribe la regla para un importe. Después aplícala a la lista `[200, 99]` y a una reclamación opcional que falta. Di qué código conoce la regla y qué código conoce la estructura."
+      },
+      "solution": {
+        "en": "`charge = (c) => Math.floor((c * 90) / 100) + 5`. The list becomes `[185, 94]`: 180 + 5, and 89 + 5. The missing claim stays `none`, and `charge` does not run. `charge` knows the rule, and `mapArray` and `mapOption` know the structures.",
+        "es": "`charge = (c) => Math.floor((c * 90) / 100) + 5`. La lista pasa a `[185, 94]`: 180 + 5, y 89 + 5. La reclamación que falta sigue siendo `none`, y `charge` no se ejecuta. `charge` conoce la regla, y `mapArray` y `mapOption` conocen las estructuras."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the rule for one amount. Gives the new list. Says that the missing claim stays missing. Separates the rule from the structure.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la regla para un importe. Da la lista nueva. Dice que la reclamación que falta sigue faltando. Separa la regla de la estructura."
+      },
+      "fixtures": [
+        "M23-CHARGE-OF-99",
+        "M23-MAP-MISSING-CALLS"
+      ],
+      "hints": [
+        {
+          "en": "Write the function for one amount first.",
+          "es": "Escribe primero la función para un importe."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0008",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-MAYBE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M23.L1",
+      "conceptIds": [
+        "C-FUNCTORS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`mapUnique(f, items)` applies `f` to each element and removes repeated results. Its type is the same as the type of `mapArray`. State the two functor laws. Give a list that breaks the identity law. Say what this means for the list of monthly payments of a member.",
+        "es": "`mapUnique(f, items)` aplica `f` a cada elemento y elimina los resultados repetidos. Su tipo es el mismo que el de `mapArray`. Enuncia las dos leyes de funtor. Da una lista que rompa la ley de identidad. Di qué significa esto para la lista de pagos mensuales de un miembro."
+      },
+      "solution": {
+        "en": "The laws are `map(id) = id` and `map(g ∘ f) = map(g) ∘ map(f)`. For `[100, 100]`, `mapUnique(id, items)` is `[100]`. So the identity law fails. A member often receives the same amount in two months. With `mapUnique` one payment disappears, and the compiler sees no error.",
+        "es": "Las leyes son `map(id) = id` y `map(g ∘ f) = map(g) ∘ map(f)`. Con `[100, 100]`, `mapUnique(id, items)` es `[100]`. Así falla la ley de identidad. Un miembro recibe a menudo el mismo importe en dos meses. Con `mapUnique` desaparece un pago, y el compilador no ve ningún error."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. States both laws. Gives a list with a repeated value. Shows the different result. Names the lost payment.",
+        "es": "Una respuesta completa cumple cuatro criterios. Enuncia las dos leyes. Da una lista con un valor repetido. Muestra el resultado distinto. Nombra el pago perdido."
+      },
+      "fixtures": [
+        "M23-UNIQUE-IDENTITY-LENGTH",
+        "M23-ARRAY-IDENTITY-LENGTH"
+      ],
+      "hints": [
+        {
+          "en": "Use the identity function on a list with a repeated value.",
+          "es": "Usa la función identidad con una lista que tiene un valor repetido."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0009",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-MAYBE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M23.L1",
+      "conceptIds": [
+        "C-FUNCTORS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A report first applies `half(c) = Math.floor(c / 2)` to a list and then applies `half` again. A colleague joins the two passes into one pass with `half ∘ half`. Another colleague uses `Math.round(c / 4)`. For the list `[7, 6]`, compare the three results. Say which change a functor law supports.",
+        "es": "Un informe aplica primero `half(c) = Math.floor(c / 2)` a una lista y después aplica `half` otra vez. Una persona del equipo une las dos pasadas en una con `half ∘ half`. Otra usa `Math.round(c / 4)`. Con la lista `[7, 6]`, compara los tres resultados. Di qué cambio apoya una ley de funtor."
+      },
+      "solution": {
+        "en": "Two passes give `[3, 3]` and then `[1, 1]`. One pass with `half ∘ half` gives `[1, 1]`, and the composition law supports this for each list. `Math.round(c / 4)` gives `[2, 2]`. The law joins functions. It says nothing about a new formula with a different rounding.",
+        "es": "Dos pasadas dan `[3, 3]` y después `[1, 1]`. Una pasada con `half ∘ half` da `[1, 1]`, y la ley de composición lo apoya para cada lista. `Math.round(c / 4)` da `[2, 2]`. La ley une funciones. No dice nada sobre una fórmula nueva con otro redondeo."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates the two passes. Calculates the joined pass. Shows that the new formula is different. Names the composition law.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula las dos pasadas. Calcula la pasada única. Muestra que la fórmula nueva es distinta. Nombra la ley de composición."
+      },
+      "fixtures": [
+        "M23-HALF-TWICE-OF-7",
+        "M23-ROUND-QUARTER-OF-7"
+      ],
+      "hints": [
+        {
+          "en": "Calculate one element with each version.",
+          "es": "Calcula un elemento con cada versión."
+        }
+      ]
+    },
+    {
+      "id": "B-MA05-0002",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-BIFUNCTORS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M23.L2",
+      "conceptIds": [
+        "C-BIFUNCTORS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "An import gives `Result<number, number>`: an error with a line number, or a value in cents. The report must show `line 12` for an error on line 12 and `3 euros` for 300 cents. Write the two functions for `bimap`. Say which one runs for each case, and what `bimap(id, id, r)` gives.",
+        "es": "Una importación da `Result<number, number>`: un error con un número de línea, o un valor en céntimos. El informe debe mostrar `line 12` para un error en la línea 12 y `3 euros` para 300 céntimos. Escribe las dos funciones para `bimap`. Di cuál se ejecuta en cada caso y qué da `bimap(id, id, r)`."
+      },
+      "solution": {
+        "en": "The functions are ``(line) => `line ${line}` `` and ``(cents) => `${cents / 100} euros` ``. For an error only the first one runs, and for a value only the second one runs. `bimap(id, id, r)` gives a result equal to `r`. This is the identity law for the two sides.",
+        "es": "Las funciones son ``(line) => `line ${line}` `` y ``(cents) => `${cents / 100} euros` ``. Con un error solo se ejecuta la primera, y con un valor solo la segunda. `bimap(id, id, r)` da un resultado igual a `r`. Es la ley de identidad para los dos lados."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the function for the error. Writes the function for the value. Says which function runs. States the identity law.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la función para el error. Escribe la función para el valor. Dice qué función se ejecuta. Enuncia la ley de identidad."
+      },
+      "fixtures": [
+        "M23-BIMAP-VALUE-TEXT",
+        "M23-BIMAP-SWAPPED-TEXT"
+      ],
+      "hints": [
+        {
+          "en": "Both sides are numbers, so take care with the order of the functions.",
+          "es": "Los dos lados son números, así que ten cuidado con el orden de las funciones."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0023",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-CONTRAVARIANT"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M23.L2",
+      "conceptIds": [
+        "C-BIFUNCTORS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`isLong : Predicate<number>` is true for more than 10 days. A claim has the fields `opened` and `closed`, which are day numbers. Fictional rule: \"A claim that was open for more than 10 days needs a letter.\" Write the function that you need and the predicate on claims with `contramap`. Explain the direction of the function and of the predicates.",
+        "es": "`isLong : Predicate<number>` es verdadero con más de 10 días. Una reclamación tiene los campos `opened` y `closed`, que son números de día. Regla ficticia: «Una reclamación que estuvo abierta más de 10 días necesita una carta». Escribe la función que necesitas y el predicado sobre reclamaciones con `contramap`. Explica la dirección de la función y de los predicados."
+      },
+      "solution": {
+        "en": "`daysOpen : Claim → number` is `(claim) => claim.closed - claim.opened`. The predicate is `contramap(daysOpen, isLong)`. The function goes from `Claim` to `number`. The predicates go from `Predicate<number>` to `Predicate<Claim>`, in the opposite direction. The claim comes in first, so you need a way from the claim to the number.",
+        "es": "`daysOpen : Claim → number` es `(claim) => claim.closed - claim.opened`. El predicado es `contramap(daysOpen, isLong)`. La función va de `Claim` a `number`. Los predicados van de `Predicate<number>` a `Predicate<Claim>`, en la dirección contraria. Primero entra la reclamación, así que necesitas un camino de la reclamación al número."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the function from Claim to number. Writes the predicate with contramap. Gives both directions. Explains the inversion.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la función de Claim a number. Escribe el predicado con contramap. Da las dos direcciones. Explica la inversión."
+      },
+      "fixtures": [
+        "M23-CLAIM-LETTER-EXACTLY-10",
+        "M23-CONTRAMAP-SECOND-ARGUMENT"
+      ],
+      "hints": [
+        {
+          "en": "Which value comes in, and which value does `isLong` need?",
+          "es": "¿Qué valor entra y qué valor necesita `isLong`?"
+        }
+      ]
     }
   ]
 }

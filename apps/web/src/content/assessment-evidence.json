@@ -702,5 +702,55 @@
     "module": "M22",
     "kind": "typescript",
     "source": "const f=(e:number,l:number[])=>l.reduce((x,y)=>x+y,e);console.log(f(1,[40,15])+f(1,[25,60]))"
+  },
+  "charge-of-99": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "const c=(n:number)=>Math.floor((n*90)/100)+5;console.log(c(99))"
+  },
+  "map-missing-calls": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);let n=0;const c=(x:number)=>{n++;return x;};mapO(c,none as Option<number>);console.log(n)"
+  },
+  "unique-identity-length": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "const m=(f:(n:number)=>number,i:number[])=>[...new Set(i.map(f))];console.log(m((x)=>x,[100,250,100,100]).length)"
+  },
+  "array-identity-length": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "console.log([100,250,100,100].map((x)=>x).length)"
+  },
+  "half-twice-of-7": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "const h=(c:number)=>Math.floor(c/2);console.log(h(h(7)))"
+  },
+  "round-quarter-of-7": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "console.log(Math.round(7/4))"
+  },
+  "bimap-value-text": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "const v=700;const f=(c:number)=>`${c/100} euros`;console.log(f(v))"
+  },
+  "bimap-swapped-text": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "const f=(c:number)=>`${c/100} euros`;console.log(f(300))"
+  },
+  "claim-letter-exactly-10": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "const contramap=<A,B>(f:(a:A)=>B,p:(b:B)=>boolean)=>(a:A)=>p(f(a));const need=contramap((c:{opened:number;closed:number})=>c.closed-c.opened,(d:number)=>d>10);console.log(need({opened:5,closed:15})?'yes':'no')"
+  },
+  "contramap-second-argument": {
+    "module": "M23",
+    "kind": "typescript",
+    "source": "const log:string[]=[];const contramap=<A,B>(f:(a:A)=>B,p:(b:B)=>boolean)=>(a:A)=>p(f(a));contramap((c:number)=>{log.push('daysOpen');return c;},(d:number)=>{log.push('isLong');return d>10;})(3);console.log(log[0])"
   }
 }

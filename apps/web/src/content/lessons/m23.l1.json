@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 5,
+  "id": "M23.L1",
+  "moduleId": "M23",
+  "title": {
+    "en": "Map a rule over a structure",
+    "es": "Aplicar una regla sobre una estructura"
+  },
+  "concepts": [
+    "C-FUNCTORS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M22"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "discriminated-unions",
+      "generics"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-FUNCTORS",
+        "locator": "7 Functors",
+        "supportedClaim": "A functor maps objects and arrows and preserves the connections between them."
+      },
+      {
+        "sourceId": "SRC-CTFP-MAYBE",
+        "locator": "7.1.1 The Maybe Functor",
+        "supportedClaim": "To show that Maybe with fmap is a functor, prove that fmap preserves identity and composition."
+      }
+    ],
+    "adaptationDescription": "The definition of a functor and the two laws come from chapter 7 of Category Theory for Programmers. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Separate a rule for one value from the structure around the value.",
+      "es": "Separar una regla para un valor de la estructura que rodea el valor."
+    },
+    {
+      "en": "State the identity law and the composition law of a map.",
+      "es": "Enunciar la ley de identidad y la ley de composición de un map."
+    },
+    {
+      "en": "Find a map with a correct type that breaks a law.",
+      "es": "Encontrar un map con un tipo correcto que rompe una ley."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"Each monthly payment goes up by 2 percent, rounded down to a whole cent. Then a fee of 100 cents is subtracted. The rule applies to the list of payments of an office and to the payment of one member. A member can have no payment.\"",
+          "es": "Esta regla de pensiones es ficticia: «Cada pago mensual sube un 2 por ciento, redondeado hacia abajo a un céntimo entero. Después se resta una comisión de 100 céntimos. La regla se aplica a la lista de pagos de una oficina y al pago de un miembro. Un miembro puede no tener pago»."
+        },
+        {
+          "en": "The rule for one payment is a composite: first `raise`, then `subtractFee`. For 10 000 cents it gives 10 200 and then 10 100. The list and the missing payment are not part of this calculation.",
+          "es": "La regla para un pago es una compuesta: primero `raise`, después `subtractFee`. Con 10 000 céntimos da 10 200 y después 10 100. La lista y el pago ausente no forman parte de este cálculo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution writes the calculation in a loop for the office. It writes it again in an `if` for one member. Both are easy to read.",
+          "es": "La solución simple escribe el cálculo en un bucle para la oficina. Lo escribe otra vez en un `if` para un miembro. Los dos son fáciles de leer."
+        },
+        {
+          "en": "The rule is now in two places. When the plan changes the fee, a person must find both. The code for the structure and the code for the rule are mixed, so you cannot test the rule alone.",
+          "es": "La regla está ahora en dos lugares. Cuando el plan cambia la comisión, una persona debe encontrar los dos. El código de la estructura y el código de la regla están mezclados, así que no puedes probar la regla sola."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Functor",
+        "es": "Funtor"
+      },
+      "paragraphs": [
+        {
+          "en": "Write the rule once, for one value: `newPayment : number → number`. Then let each structure apply it. `mapArray(f, items)` applies `f` to each element. `mapOption(f, option)` applies `f` to the value if there is one.",
+          "es": "Escribe la regla una vez, para un valor: `newPayment : number → number`. Después deja que cada estructura la aplique. `mapArray(f, items)` aplica `f` a cada elemento. `mapOption(f, option)` aplica `f` al valor si existe."
+        },
+        {
+          "en": "`Option` is a type constructor: it takes a type `A` and gives the type `Option<A>`. A type constructor alone is not a functor. A functor on types is a type constructor `F` together with a `map` that obeys two laws. Identity: `map(id) = id`. Composition: `map(g ∘ f) = map(g) ∘ map(f)`.",
+          "es": "`Option` es un constructor de tipos: recibe un tipo `A` y da el tipo `Option<A>`. Un constructor de tipos solo no es un funtor. Un funtor sobre tipos es un constructor de tipos `F` junto con un `map` que cumple dos leyes. Identidad: `map(id) = id`. Composición: `map(g ∘ f) = map(g) ∘ map(f)`."
+        },
+        {
+          "en": "The laws say that `map` changes the values and keeps the structure. The composition law has a practical use. Two passes over a list, first `raise` and then `subtractFee`, give the same list as one pass with `newPayment`.",
+          "es": "Las leyes dicen que `map` cambia los valores y conserva la estructura. La ley de composición tiene un uso práctico. Dos pasadas por una lista, primero `raise` y después `subtractFee`, dan la misma lista que una pasada con `newPayment`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks the types: `mapOption` needs a function from the inner type. It does not check the laws. `mapPositive` in the example has the type of `mapArray` for numbers, but it drops each result that is not positive.",
+          "es": "El compilador comprueba los tipos: `mapOption` necesita una función desde el tipo interior. No comprueba las leyes. `mapPositive` en el ejemplo tiene el tipo de `mapArray` para números, pero elimina cada resultado que no es positivo."
+        },
+        {
+          "en": "The tests sample both laws for some lists. One counterexample rejects `mapPositive`: with the identity function, the list `[0, 5]` becomes `[5]`.",
+          "es": "Las pruebas muestrean las dos leyes con algunas listas. Un contraejemplo rechaza `mapPositive`: con la función identidad, la lista `[0, 5]` se convierte en `[5]`."
+        },
+        {
+          "en": "For `Option` the proof has two cases. For `none`, both sides of each law are `none`. For `some(x)`, the identity law gives `some(x)`, and both sides of the composition law give `some(g(f(x)))`. The proof assumes that `f` and `g` are pure: the same input always gives the same output, and nothing else changes.",
+          "es": "Para `Option` la demostración tiene dos casos. Con `none`, los dos lados de cada ley son `none`. Con `some(x)`, la ley de identidad da `some(x)`, y los dos lados de la ley de composición dan `some(g(f(x)))`. La demostración supone que `f` y `g` son puras: la misma entrada da siempre la misma salida, y nada más cambia."
+        },
+        {
+          "en": "The law joins two passes. It does not join two roundings. A raise of 2 percent and then of 3 percent, each rounded down, is not always one raise of 5.06 percent. For 199 cents the results are 208 and 209.",
+          "es": "La ley une dos pasadas. No une dos redondeos. Una subida del 2 por ciento y después del 3 por ciento, cada una redondeada hacia abajo, no siempre es una sola subida del 5,06 por ciento. Con 199 céntimos los resultados son 208 y 209."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. The rule is in raise.ts, and the structures are in option.ts.",
+      "es": "Continúa en pension-lab. La regla está en raise.ts, y las estructuras están en option.ts."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/payments-simple.ts\nexport function newPayments(payments: readonly number[]): number[] {\n  const result: number[] = [];\n  for (const cents of payments) result.push(Math.floor((cents * 102) / 100) - 100);\n  return result;\n}\n\nexport function newMemberPayment(cents: number | undefined): number | undefined {\n  if (cents === undefined) return undefined;\n  return Math.floor((cents * 102) / 100) - 100;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/payments-simple.ts. The rule is written two times.",
+          "es": "Guarda esto como src/payments-simple.ts. La regla está escrita dos veces."
+        }
+      },
+      {
+        "text": "// src/raise.ts\nexport function raise(cents: number): number {\n  return Math.floor((cents * 102) / 100);\n}\n\nexport function subtractFee(cents: number): number {\n  return cents - 100;\n}\n\nexport function newPayment(cents: number): number {\n  return subtractFee(raise(cents));\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/raise.ts. It is the rule for one payment.",
+          "es": "Guarda esto como src/raise.ts. Es la regla para un pago."
+        }
+      },
+      {
+        "text": "// src/option.ts\nexport type Option<T> = { readonly tag: 'none' } | { readonly tag: 'some'; readonly value: T };\n\nexport const none: Option<never> = { tag: 'none' };\nexport function some<T>(value: T): Option<T> {\n  return { tag: 'some', value };\n}\n\nexport function mapOption<A, B>(f: (a: A) => B, option: Option<A>): Option<B> {\n  return option.tag === 'none' ? none : some(f(option.value));\n}\n\nexport function mapArray<A, B>(f: (a: A) => B, items: readonly A[]): B[] {\n  return items.map((item) => f(item));\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/option.ts. It has the two structures and no pension rule.",
+          "es": "Guarda esto como src/option.ts. Tiene las dos estructuras y ninguna regla de pensiones."
+        }
+      },
+      {
+        "text": "// src/functor-checks.ts\nimport { mapOption, some } from './option.js';\nimport { raise } from './raise.js';\n\n// @ts-expect-error raise takes a number, not a text.\nexport const wrongInside = mapOption(raise, some('100'));\n\n// This function compiles, but it breaks the identity law.\nexport function mapPositive(f: (a: number) => number, items: readonly number[]): number[] {\n  return items.map((item) => f(item)).filter((result) => result > 0);\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/functor-checks.ts. The first value is an expected error. The function mapPositive has a correct type and is not a lawful map.",
+          "es": "Guarda esto como src/functor-checks.ts. El primer valor es un error esperado. La función mapPositive tiene un tipo correcto y no es un map que cumpla las leyes."
+        }
+      },
+      {
+        "text": "// test/functor.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { newMemberPayment, newPayments } from '../dist/payments-simple.js';\nimport { newPayment, raise, subtractFee } from '../dist/raise.js';\nimport { mapArray, mapOption, none, some } from '../dist/option.js';\nimport { mapPositive } from '../dist/functor-checks.js';\n\nconst id = (x) => x;\nconst lists = [[], [10000], [0, 5], [10000, 2550, 199]];\nconst options = [none, some(10000), some(199)];\n\ntest('one rule gives the results of the two simple functions', () => {\n  assert.equal(newPayment(10000), 10100);\n  assert.deepEqual(mapArray(newPayment, [10000, 2550]), newPayments([10000, 2550]));\n  assert.deepEqual(mapOption(newPayment, some(10000)), some(newMemberPayment(10000)));\n  assert.deepEqual(mapOption(newPayment, none), none);\n});\n\ntest('the identity law holds for the samples', () => {\n  for (const list of lists) assert.deepEqual(mapArray(id, list), list);\n  for (const option of options) assert.deepEqual(mapOption(id, option), option);\n});\n\ntest('the composition law holds for the samples', () => {\n  for (const list of lists) {\n    assert.deepEqual(mapArray(newPayment, list), mapArray(subtractFee, mapArray(raise, list)));\n  }\n  for (const option of options) {\n    assert.deepEqual(mapOption(newPayment, option), mapOption(subtractFee, mapOption(raise, option)));\n  }\n});\n\ntest('mapPositive breaks the identity law', () => {\n  assert.deepEqual(mapPositive(id, [0, 5]), [5]);\n});\n\ntest('two roundings are not one rounding', () => {\n  const twoSteps = Math.floor((raise(199) * 103) / 100);\n  const oneStep = Math.floor((199 * 10506) / 10000);\n  assert.deepEqual([twoSteps, oneStep], [208, 209]);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/functor.test.js. The tests show both laws, a counterexample and the limit of the composition law.",
+          "es": "Guarda esto como test/functor.test.js. Las pruebas muestran las dos leyes, un contraejemplo y el límite de la ley de composición."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/functor.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 5 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 5 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M23.L1.P1",
+      "question": {
+        "en": "Give `mapOption(raise, some(150))` and `mapOption(raise, none)`. Does `raise` need a test for a missing payment?",
+        "es": "Da `mapOption(raise, some(150))` y `mapOption(raise, none)`. ¿Necesita `raise` una comprobación del pago ausente?"
+      },
+      "answer": {
+        "en": "`some(153)` and `none`. `raise` needs no test, because `mapOption` calls it only when there is a value.",
+        "es": "`some(153)` y `none`. `raise` no necesita ninguna comprobación, porque `mapOption` la llama solo cuando hay un valor."
+      }
+    },
+    {
+      "id": "M23.L1.P2",
+      "question": {
+        "en": "A function `mapReversed` applies `f` to each element and reverses the list. Which law does it break? Give a list that shows it.",
+        "es": "Una función `mapReversed` aplica `f` a cada elemento e invierte la lista. ¿Qué ley rompe? Da una lista que lo muestre."
+      },
+      "answer": {
+        "en": "It breaks the identity law: `mapReversed(id, [1, 2]) = [2, 1]`. It also breaks the composition law, because two passes reverse the list two times and one pass reverses it once.",
+        "es": "Rompe la ley de identidad: `mapReversed(id, [1, 2]) = [2, 1]`. También rompe la ley de composición, porque dos pasadas invierten la lista dos veces y una pasada la invierte una vez."
+      }
+    },
+    {
+      "id": "M23.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"A payment cannot be less than 0 after the fee.\" Say which function changes and which files stay. Give the new result for a payment of 50 cents.",
+        "es": "Regla ficticia nueva: «Un pago no puede ser menor que 0 después de la comisión». Di qué función cambia y qué archivos quedan. Da el resultado nuevo para un pago de 50 céntimos."
+      },
+      "answer": {
+        "en": "Only `subtractFee` changes: `Math.max(0, cents - 100)`. `option.ts` stays, and so do the calls. For 50 cents, `raise` gives 51 and the result is 0. A zero payment is a value, so `Option` keeps `some(0)`. It does not become `none`.",
+        "es": "Solo cambia `subtractFee`: `Math.max(0, cents - 100)`. `option.ts` queda igual, y también las llamadas. Con 50 céntimos, `raise` da 51 y el resultado es 0. Un pago de cero es un valor, así que `Option` conserva `some(0)`. No se convierte en `none`."
+      }
+    }
+  ]
+}
