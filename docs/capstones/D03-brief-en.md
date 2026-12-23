@@ -11,9 +11,7 @@ not real accounting, bookkeeping, double-entry, audit, tax, financial-reporting,
 regulatory data, rules or advice. No real business, ledger, account, accounting standard,
 statute, regulation or record is described or cited. `amountUnits`, opening balances, movement
 totals, closing balances and summary values are synthetic ledger units, not money. Period
-numbers 1 to 12 are synthetic course period labels, not months, quarters or dates. This
-English brief is paired with the Spanish brief in `D03-brief-es.md`; both are
-learner-facing and must keep equal meaning.
+numbers 1 to 12 are synthetic course period labels, not months, quarters or dates.
 
 ## Project brief
 

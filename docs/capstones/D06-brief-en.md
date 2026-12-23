@@ -11,8 +11,7 @@ real engineering, physics, thermodynamics, mechanics, safety, environmental, ind
 regulatory or metrology data, rules or advice. No real organisation, test bench, device,
 material, physical constant, unit system, standard, law or record is described or cited. Values
 use synthetic `milli-units` and synthetic `energyUnits` scores, not SI units, measured quantities
-or real physical constants. This English brief is paired with the Spanish brief in
-`D06-brief-es.md`; both are learner-facing and must keep equal meaning.
+or real physical constants.
 
 ## Project brief
 

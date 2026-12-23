@@ -10,9 +10,7 @@ TypeScript C03**, escritas el 2026-12-18. No son reglas legales, fiscales, de n�
 privacidad, de identidad, de administración de pensiones ni de registros de participantes. No
 se describe ni se cita ningún plan, empleador, oficina, estatuto, reglamento ni registro real
 de participantes. Las unidades anuales son unidades ficticias del curso, no dinero, paga,
-beneficios, aportes ni horas. Este enunciado en español está emparejado con el enunciado en
-inglés de `C03-brief-en.md`; ambos son para el estudiante y deben conservar
-el mismo significado.
+beneficios, aportes ni horas.
 
 ## Enunciado del proyecto
 

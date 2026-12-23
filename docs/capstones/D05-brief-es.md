@@ -13,9 +13,7 @@ de almacenamiento, recursos humanos, nómina, presupuesto, auditoría, contabili
 derecho, cumplimiento ni regulación. No se describe ni se cita ninguna organización,
 departamento, persona, empleado, proyecto, esquema de base de datos, producto de base de datos,
 norma o registro reales. Los valores de presupuesto, salario y horas usan unidades sintéticas
-del registro, no dinero ni tiempo de trabajo medido. Este brief en español está emparejado con el
-brief en inglés en `D05-brief-en.md`; ambos son para el estudiante y deben
-mantener el mismo significado.
+del registro, no dinero ni tiempo de trabajo medido.
 
 ## Brief del proyecto
 

@@ -11,9 +11,7 @@ discount, inflation, funding, accounting, legal, tax or plan-administration rule
 plan, table, statute, regulation, employer or participant record is described or cited. The
 annual units and weighted units are synthetic course units, not money.
 The payment weights are synthetic, not discount factors, survival probabilities or
-present-value factors from a real table. This exercise is not a valuation engine. This English brief is paired with the
-Spanish brief in `C04-brief-es.md`; both are learner-facing and must keep
-equal meaning.
+present-value factors from a real table. This exercise is not a valuation engine.
 
 ## Project brief
 

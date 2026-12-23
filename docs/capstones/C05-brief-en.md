@@ -10,9 +10,7 @@ TypeScript C05**, written on 2026-12-18. They are not pension, claims, underwrit
 tax, legal, accounting or plan-administration rules. No real plan, policy, table, statute,
 regulation, employer or case record is described or cited. The annual units and weighted
 units are synthetic course units, not money. The rule identifiers and rule set are synthetic
-examples, not a real rule language or vendor product. This English brief is paired with the
-Spanish brief in `C05-brief-es.md`; both are learner-facing and must keep
-equal meaning.
+examples, not a real rule language or vendor product.
 
 ## Project brief
 

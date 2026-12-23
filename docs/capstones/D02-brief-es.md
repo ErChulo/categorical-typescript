@@ -15,9 +15,7 @@ rendimiento, estatuto, regulación, oficina ni registro real. `faceUnits`, `coup
 `principalUnits`, `totalUnits`, `undiscountedUnits`, `presentValueUnits` y los valores de
 duración son unidades sintéticas del curso, no dinero. `couponRateBps`, `marketYieldBps`, los
 diferenciales, rendimientos y factores de descuento son convenciones ficticias del curso en
-puntos básicos o enteros, no tasas ni cotizaciones reales de mercado. Este brief en español está
-emparejado con el brief en inglés `D02-brief-en.md`; ambos son para el
-estudiante y deben mantener el mismo significado.
+puntos básicos o enteros, no tasas ni cotizaciones reales de mercado.
 
 ## Brief del proyecto
 

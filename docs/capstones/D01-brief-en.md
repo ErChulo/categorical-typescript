@@ -11,8 +11,7 @@ are not insurance, claims, underwriting, reserve, actuarial, accounting, tax, bi
 or regulatory data or rules. No real insurer, policy, claimant, claim, reserve table, statute,
 regulation, office or record is described or cited. `claimedUnits`, `reserveUnits`,
 `paidUnits`, `deductibleUnits`, `payableUnits`, `appliedUnits` and `excessUnits` are synthetic
-course units, not money. This English brief is paired with the Spanish brief in
-`D01-brief-es.md`; both are learner-facing and must keep equal meaning.
+course units, not money.
 
 ## Project brief
 

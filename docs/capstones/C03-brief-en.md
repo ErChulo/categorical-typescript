@@ -9,8 +9,7 @@ synthetic. The rules are **fictional course rules for Categorical TypeScript C03
 2026-12-18. They are not legal, tax, payroll, privacy, identity, pension-administration or
 participant-record rules. No real plan, employer, office, statute, regulation or participant
 record is described or cited. The annual units are fictional course units, not money, pay,
-benefits, contributions or hours. This English brief is paired with the Spanish brief in
-`C03-brief-es.md`; both are learner-facing and must keep equal meaning.
+benefits, contributions or hours.
 
 ## Project brief
 

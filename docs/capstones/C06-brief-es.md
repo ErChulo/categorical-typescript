@@ -11,9 +11,7 @@ TypeScript C06**, escritos el 2026-12-18. No son datos ni reglas de pensiones, a
 reclamaciones, suscripción, facturación, impuestos, legales, contables ni de administración de
 planes. No se describe ni se cita ningún plan, póliza, tabla, estatuto, regulación, empleador,
 oficina ni registro real de participantes. `annualUnits`, `weightedUnits` y `finalUnits`
-son unidades sintéticas del curso, no dinero. Este brief en español está emparejado con el
-brief en inglés `C06-brief-en.md`; ambos son para el estudiante y deben
-mantener el mismo significado.
+son unidades sintéticas del curso, no dinero.
 
 ## Brief del proyecto
 

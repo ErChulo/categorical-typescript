@@ -12,9 +12,7 @@ reservas, actuariales, contabilidad, impuestos, facturación, legales ni regulat
 describe ni se cita ninguna aseguradora, póliza, reclamante, siniestro, tabla de reservas,
 estatuto, regulación, oficina ni registro real. `claimedUnits`, `reserveUnits`, `paidUnits`,
 `deductibleUnits`, `payableUnits`, `appliedUnits` y `excessUnits` son unidades sintéticas del
-curso, no dinero. Este brief en español está emparejado con el brief en inglés
-`D01-brief-en.md`; ambos son para el estudiante y deben mantener el mismo
-significado.
+curso, no dinero.
 
 ## Brief del proyecto
 

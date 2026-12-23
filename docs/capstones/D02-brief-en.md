@@ -13,9 +13,7 @@ advice. No real bond, issuer, bond desk, market, index, yield curve, statute, re
 or record is described or cited. `faceUnits`, `couponUnits`, `principalUnits`, `totalUnits`,
 `undiscountedUnits`, `presentValueUnits` and duration values are synthetic course units, not
 money. `couponRateBps`, `marketYieldBps`, spreads, yields and discount factors are fictional
-course basis-point or integer conventions, not real rates or market quotes. This English brief
-is paired with the Spanish brief in `D02-brief-es.md`; both are
-learner-facing and must keep equal meaning.
+course basis-point or integer conventions, not real rates or market quotes.
 
 ## Project brief
 

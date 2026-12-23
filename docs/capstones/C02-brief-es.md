@@ -9,9 +9,7 @@ sintéticos. Las reglas son **reglas ficticias del curso Categorical TypeScript 
 el 2026-12-18. No son reglas legales, tributarias, actuariales, de mortalidad, descuento,
 interés ni de administración de planes. No se describe ni se cita ningún plan, tabla,
 estatuto, reglamento o registro real de participante. Los pesos no son probabilidades de
-supervivencia, factores de descuento ni factores de valor presente. Este enunciado en español
-se corresponde con el enunciado en inglés de `C02-brief-en.md`; ambos son
-para el estudiante y deben conservar el mismo significado.
+supervivencia, factores de descuento ni factores de valor presente.
 
 ## Enunciado del proyecto
 

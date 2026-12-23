@@ -11,9 +11,7 @@ Categorical TypeScript D05**, written on 2026-12-19. They are not real database,
 engine, human-resources, payroll, budgeting, audit, accounting, financial, legal, compliance or
 regulatory data, rules or advice. No real organisation, department, person, employee, project,
 database schema, database product, standard or record is described or cited. Budget, salary and
-hours values use synthetic registry units, not money or measured working time. This English
-brief is paired with the Spanish brief in `D05-brief-es.md`; both are
-learner-facing and must keep equal meaning.
+hours values use synthetic registry units, not money or measured working time.
 
 ## Project brief
 

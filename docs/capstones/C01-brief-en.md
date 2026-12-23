@@ -7,8 +7,7 @@ Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 All plan names, people, numbers, dates and rules in this draft are synthetic. The rules are
 **fictional course rules for Categorical TypeScript C01**, written on 2026-12-17. They are not
 legal, tax, actuarial or plan-administration rules. No real plan, statute, regulation or
-participant record is described or cited. This English brief is paired with the Spanish brief in
-`C01-brief-es.md`; both are learner-facing and must keep equal meaning.
+participant record is described or cited.
 
 ## Project brief
 

@@ -8,9 +8,7 @@ All basis names, weights, streams, numbers, dates and rules in this brief are sy
 rules are **fictional course rules for Categorical TypeScript C02**, written on 2026-12-18.
 They are not legal, tax, actuarial, mortality, discount, interest or plan-administration
 rules. No real plan, table, statute, regulation or participant record is described or cited.
-The weights are not survival probabilities, discount factors or present-value factors. This
-English brief is paired with the Spanish brief in `C02-brief-es.md`; both
-are learner-facing and must keep equal meaning.
+The weights are not survival probabilities, discount factors or present-value factors.
 
 ## Project brief
 

@@ -13,9 +13,7 @@ derecho o regulación. No se describe ni se cita ningún negocio, libro, cuenta,
 estatuto, regulación o registro real. `amountUnits`, los saldos iniciales, los totales de
 movimientos, los saldos de cierre y los valores de resumen son unidades sintéticas de libro, no
 dinero. Los números de periodo 1 a 12 son etiquetas sintéticas de periodo del curso, no meses,
-trimestres ni fechas. Este brief en inglés está emparejado con el brief en español en
-`D03-brief-es.md`; ambos son para el estudiante y deben mantener el mismo
-significado.
+trimestres ni fechas.
 
 ## Brief del proyecto
 

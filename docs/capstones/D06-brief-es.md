@@ -12,9 +12,7 @@ termodinámica, mecánica, seguridad, medio ambiente, industria, derecho, regula
 No se describe ni se cita ninguna organización, banco de pruebas, dispositivo, material,
 constante física, sistema de unidades, norma, ley o registro reales. Los valores usan
 `milli-units` sintéticas y puntuaciones sintéticas en `energyUnits`, no unidades del SI,
-cantidades medidas ni constantes físicas reales. Este brief en español está emparejado con el
-brief en inglés en `D06-brief-en.md`; ambos son para el estudiante y deben
-mantener el mismo significado.
+cantidades medidas ni constantes físicas reales.
 
 ## Brief del proyecto
 

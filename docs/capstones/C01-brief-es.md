@@ -7,9 +7,7 @@ Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó
 Todos los nombres de planes, personas, números, fechas y reglas de este borrador son sintéticos.
 Las reglas son **reglas ficticias del curso Categorical TypeScript C01**, escritas el 2026-12-17.
 No son reglas legales, tributarias, actuariales ni de administración de planes. No se describe ni
-se cita ningún plan, estatuto, reglamento o registro real de participante. Este enunciado en
-español se corresponde con el enunciado en inglés de `C01-brief-en.md`; ambos
-son para el estudiante y deben conservar el mismo significado.
+se cita ningún plan, estatuto, reglamento o registro real de participante.
 
 ## Enunciado del proyecto
 

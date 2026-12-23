@@ -12,9 +12,7 @@ financiamiento, de contabilidad, legales, fiscales ni de administración de plan
 describe ni se cita ningún plan, tabla, estatuto, reglamento, empleador ni registro real de
 participantes. Las unidades anuales y las unidades ponderadas son unidades ficticias del curso, no dinero. Los pesos de pago son sintéticos, no
 factores de descuento, probabilidades de supervivencia ni factores de valor presente de una
-tabla real. Este ejercicio no es un motor de valoración. Este enunciado en español está emparejado con el enunciado en
-inglés de `C04-brief-en.md`; ambos son para el estudiante y deben conservar
-el mismo significado.
+tabla real. Este ejercicio no es un motor de valoración.
 
 ## Enunciado del proyecto
 

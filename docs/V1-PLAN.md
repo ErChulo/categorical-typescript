@@ -17,7 +17,7 @@ Local browser run: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium npm
 - [x] A02b Assessments M08 to M12.
 - [x] A01 Open lessons, start at M01, Roadmap modules, reachable completion, progress migration.
 - [x] A03a Briefs give no assessment answer; leak test for all 12.
-- [ ] A03b Capstone pages show the briefs, also offline.
+- [x] A03b Capstone pages show the briefs, also offline.
 - [ ] A07 True pass rule, "Agent-reviewed", capstone pass text, C01 test file.
 - [ ] A10 Browser test: every written lesson from fresh progress, then completion.
 - [ ] A09b Stale documents.

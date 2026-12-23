@@ -14,9 +14,7 @@ cited. Draw values, x coordinates, y coordinates, totals and diagnostics use syn
 simulation units, not measured quantities or money; values ending in `MilliUnits` or `Milli` are
 scaled by 1,000 and rounded by the stated rule. The generator uses synthetic course constants,
 not a real random-number standard, and is not suitable for cryptography, security, lottery
-draws, unbiased sampling or Monte Carlo work. This English brief is paired with the Spanish
-brief in `D04-brief-es.md`; both are learner-facing and must keep equal
-meaning.
+draws, unbiased sampling or Monte Carlo work.
 
 ## Project brief
 

@@ -15,9 +15,7 @@ coordenadas x, las coordenadas y, los totales y los diagnósticos usan unidades 
 simulación, no cantidades medidas ni dinero; los valores que terminan en `MilliUnits` o `Milli`
 están escalados por 1.000 y redondeados según la regla indicada. El generador usa constantes
 sintéticas del curso, no una norma real de números aleatorios, y no es adecuado para
-criptografía, seguridad, sorteos de lotería, muestreo sin sesgo ni trabajo de Monte Carlo. Este
-brief en español está emparejado con el brief en inglés en `D04-brief-en.md`;
-ambos son para el estudiante y deben mantener el mismo significado.
+criptografía, seguridad, sorteos de lotería, muestreo sin sesgo ni trabajo de Monte Carlo.
 
 ## Brief del proyecto
 

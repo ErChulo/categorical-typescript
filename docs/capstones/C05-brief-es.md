@@ -12,9 +12,7 @@ administración de planes. No se describe ni se cita ningún plan, póliza, tabl
 reglamento, empleador ni registro real de casos. Las unidades anuales y las unidades
 ponderadas son unidades ficticias del curso, no dinero. Los identificadores de reglas y el
 conjunto de reglas son ejemplos sintéticos, no un lenguaje de reglas ni un producto comercial
-real. Este enunciado en español está emparejado con el enunciado en inglés de
-`C05-brief-en.md`; ambos son para el estudiante y deben conservar el mismo
-significado.
+real.
 
 ## Enunciado del proyecto
 

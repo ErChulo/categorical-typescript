@@ -109,6 +109,7 @@ export const es: Dictionary = {
   'capstone.status.reviewed': 'Revisado',
   'capstone.status.blocked': 'Bloqueado',
   'capstone.open': 'Abrir espacio',
+  'capstone.readBrief': 'Leer la guía',
   'capstone.locked': 'Este proyecto final está bloqueado. Aprueba primero estos requisitos: {prerequisites}.',
   'capstone.lockedHint': 'Bloqueado hasta aprobar estos requisitos: {prerequisites}.',
   'capstone.passed': 'El proyecto final {capstone} está aprobado.',
@@ -118,6 +119,11 @@ export const es: Dictionary = {
     'Este proyecto final revisado usa una comprobación de respuestas como piloto. El motor revisa solo las respuestas exactas y la evidencia escrita; el navegador no compila ni ejecuta tu proyecto de TypeScript. Ejecuta npx tsc --noEmit y tus propias pruebas en tu terminal o editor, y registra los comandos y resultados en tus notas.',
   'capstone.runtimeNotice':
     'TypeScript no se ejecuta en esta versión del navegador: no hay compilador ni entorno aislado de ejecución (ADR 0014, OI-006, OI-035). Ejecuta tu código en tu propia terminal o editor.',
+  'capstone.brief': 'Guía del proyecto',
+  'capstone.briefLead':
+    'Lee primero la guía. Contiene las reglas, los datos de ejemplo, la API y los criterios de aceptación. Un agente la escribió.',
+  'capstone.briefToggle': 'Mostrar u ocultar la guía',
+  'capstone.briefFailed': 'La guía no se cargó. Vuelve a cargar la página.',
   'capstone.workspace': 'Espacio del proyecto',
   'capstone.workspaceLead':
     'Escribe aquí tu proyecto de TypeScript. El borrador se guarda en este navegador y la exportación del progreso lo incluye.',

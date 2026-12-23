@@ -10,9 +10,7 @@ reasons, numbers, dates and rules in this brief are synthetic. The data and rule
 pension, actuarial, claims, underwriting, billing, tax, legal, accounting or
 plan-administration data or rules. No real plan, policy, table, statute, regulation, employer,
 office or participant record is described or cited. `annualUnits`, `weightedUnits` and
-`finalUnits` are synthetic course units, not money. This English brief is paired with the
-Spanish brief in `C06-brief-es.md`; both are learner-facing and must keep
-equal meaning.
+`finalUnits` are synthetic course units, not money.
 
 ## Project brief
 

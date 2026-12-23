@@ -106,6 +106,7 @@ export const en = {
   'capstone.status.reviewed': 'Reviewed',
   'capstone.status.blocked': 'Blocked',
   'capstone.open': 'Open workspace',
+  'capstone.readBrief': 'Read the brief',
   'capstone.locked': 'This capstone is locked. Pass these prerequisites first: {prerequisites}.',
   'capstone.lockedHint': 'Locked until these prerequisites pass: {prerequisites}.',
   'capstone.passed': 'Capstone {capstone} is passed.',
@@ -115,6 +116,11 @@ export const en = {
     'This reviewed capstone uses a checks-only pilot gate. The engine checks the exact answers and written evidence only; the browser does not compile or run your TypeScript project. Run npx tsc --noEmit and your own tests in your terminal or editor, and record the commands and results in your notes.',
   'capstone.runtimeNotice':
     'TypeScript does not run in this browser build: there is no browser compiler or execution sandbox (ADR 0014, OI-006, OI-035). Run your code in your own terminal or editor.',
+  'capstone.brief': 'Project brief',
+  'capstone.briefLead':
+    'Read the brief first. It gives the rules, the sample data, the API and the acceptance criteria. An agent wrote it.',
+  'capstone.briefToggle': 'Show or hide the brief',
+  'capstone.briefFailed': 'The brief did not load. Reload the page.',
   'capstone.workspace': 'Project workspace',
   'capstone.workspaceLead':
     'Write your TypeScript project here. The draft is stored in this browser and the progress export includes it.',
