@@ -38,7 +38,7 @@ Two lessons and one assessment for each module.
 - [x] B24 M24 Natural transformations.
 - [x] B26 M26 Monads and Kleisli.
 - [x] B27 Migration of v1.0 progress, browser tests and documents.
-- [ ] B28 Review by a fresh subagent; confirmed findings fixed.
+- [x] B28 Review by a fresh subagent; confirmed findings fixed.
 - [ ] B29 All checks exit 0; PR open.
 
 ## Evidence for blocked items

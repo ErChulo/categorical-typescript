@@ -15,6 +15,7 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 - Course revision 2026.3. A learner who finished v1.0 keeps every pass. Course completion now also
   needs the eight new modules.
+- In a module assessment, an exact answer of four digits or more accepts 1000, 1,000, 1.000 and 1 000.
 - Lessons and assessments show inline code as code. A complete file takes the full width of a step.
 
 ## [1.0.0] - 2026-12-23

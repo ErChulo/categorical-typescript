@@ -766,3 +766,22 @@ for (const testCase of REVIEWED_ASSESSMENT_CASES) {
     });
   });
 }
+
+describe('numbers of four digits or more', () => {
+  it('accepts the English and the Spanish thousands separators', () => {
+    const rejected: string[] = [];
+    // The capstone prompts ask for digits only, so the test reads the module assessments.
+    for (const assessment of ASSESSMENTS.values()) {
+      for (const check of assessment.parts.flatMap((part) => part.checks)) {
+        const plain = check.answers.find((answer) => /^\d{4,}$/.test(answer));
+        // A calendar year has no separator.
+        if (plain === undefined || check.id === 'latest-year-result') continue;
+        for (const separator of [',', '.', ' ']) {
+          const text = plain.replace(/\B(?=(\d{3})+$)/g, separator);
+          if (!check.answers.includes(text)) rejected.push(`${check.id}: ${text}`);
+        }
+      }
+    }
+    expect(rejected).toEqual([]);
+  });
+});
