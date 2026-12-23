@@ -5,8 +5,8 @@
  *   node --test scripts/check-features.test.mjs
  *
  * Each case writes a small feature inventory in a temporary folder and runs the real check
- * script against it with `--root=`. This proves the check still fails when a top-level or
- * feature field is renamed or missing, and still passes on a valid inventory.
+ * script against it with `--root=`. This proves the check fails when a top-level or feature
+ * field is renamed, missing or invalid, and still passes on a valid inventory.
  */
 
 import assert from 'node:assert/strict';
@@ -241,6 +241,223 @@ test('fails when a required feature field is missing', () => {
   expectLine(
     result,
     'docs/typescript-features.json: features[0] (alpha): en and es must be booleans.',
+  );
+});
+
+test('fails when schemaVersion is not 1', () => {
+  const inventory = validInventory();
+  inventory.schemaVersion = 2;
+  const result = runCheck(writeFixture(inventory));
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /Feature inventory problems \(1\):/);
+  expectLine(result, 'docs/typescript-features.json: root: schemaVersion must be 1.');
+});
+
+test('fails when a text field is empty', () => {
+  const inventory = validInventory();
+  inventory.notes = '   ';
+  const first = featureAt(featureList(inventory), 0);
+  first.feature = '';
+  const result = runCheck(writeFixture(inventory));
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /Feature inventory problems \(2\):/);
+  expectLine(result, 'docs/typescript-features.json: root: notes must be a non-empty string.');
+  expectLine(
+    result,
+    'docs/typescript-features.json: features[0] (alpha): feature must be a non-empty string.',
+  );
+});
+
+test('fails when releaseNotesUrl is not an https URL', () => {
+  const inventory = validInventory();
+  inventory.releaseNotesUrl = 'http://example.com/release-notes';
+  const result = runCheck(writeFixture(inventory));
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /Feature inventory problems \(1\):/);
+  expectLine(result, 'docs/typescript-features.json: root: releaseNotesUrl must be an https URL.');
+});
+
+test('fails when features is empty', () => {
+  const inventory = validInventory();
+  inventory.features = [];
+  const result = runCheck(writeFixture(inventory));
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /Feature inventory problems \(1\):/);
+  expectLine(result, 'docs/typescript-features.json: root: features must be a non-empty array.');
+});
+
+test('fails when features is not an array', () => {
+  const inventory = validInventory();
+  inventory.features = 'alpha';
+  const result = runCheck(writeFixture(inventory));
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /Feature inventory problems \(1\):/);
+  expectLine(result, 'docs/typescript-features.json: root: features must be a non-empty array.');
+});
+
+test('fails when a feature id has invalid characters', () => {
+  const inventory = validInventory();
+  const first = featureAt(featureList(inventory), 0);
+  first.id = 'Alpha 1';
+  const result = runCheck(writeFixture(inventory));
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /Feature inventory problems \(1\):/);
+  expectLine(
+    result,
+    'docs/typescript-features.json: features[0]: id must use lower case, digits and hyphens.',
+  );
+});
+
+test('fails when a feature id is used twice', () => {
+  const inventory = validInventory();
+  const second = featureAt(featureList(inventory), 1);
+  second.id = 'alpha';
+  const result = runCheck(writeFixture(inventory));
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /Feature inventory problems \(1\):/);
+  expectLine(
+    result,
+    'docs/typescript-features.json: features[1] (alpha): id "alpha" is used twice.',
+  );
+});
+
+test('fails when introducedIn is not a version', () => {
+  const inventory = validInventory();
+  const first = featureAt(featureList(inventory), 0);
+  first.introducedIn = 'soon';
+  const result = runCheck(writeFixture(inventory));
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /Feature inventory problems \(1\):/);
+  expectLine(
+    result,
+    'docs/typescript-features.json: features[0] (alpha): introducedIn must be a version like 1.0 or 7.0.2.',
+  );
+});
+
+test('fails when chapter is not null or a module id', () => {
+  const inventory = validInventory();
+  const first = featureAt(featureList(inventory), 0);
+  first.chapter = 'Module 1';
+  const result = runCheck(writeFixture(inventory));
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /Feature inventory problems \(1\):/);
+  expectLine(
+    result,
+    'docs/typescript-features.json: features[0] (alpha): chapter must be null or a module id like M06.',
+  );
+});
+
+test('fails when a list field is not an array of strings', () => {
+  const inventory = validInventory();
+  const first = featureAt(featureList(inventory), 0);
+  first.prerequisites = 'alpha';
+  first.examples = ['examples/alpha.ts', 1];
+  first.tests = [null];
+  const result = runCheck(writeFixture(inventory));
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /Feature inventory problems \(3\):/);
+  expectLine(
+    result,
+    'docs/typescript-features.json: features[0] (alpha): prerequisites must be an array of strings.',
+  );
+  expectLine(
+    result,
+    'docs/typescript-features.json: features[0] (alpha): examples must be an array of strings.',
+  );
+  expectLine(
+    result,
+    'docs/typescript-features.json: features[0] (alpha): tests must be an array of strings.',
+  );
+});
+
+test('fails when en is not a boolean', () => {
+  const inventory = validInventory();
+  const first = featureAt(featureList(inventory), 0);
+  first.en = 'yes';
+  const result = runCheck(writeFixture(inventory));
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /Feature inventory problems \(1\):/);
+  expectLine(
+    result,
+    'docs/typescript-features.json: features[0] (alpha): en and es must be booleans.',
+  );
+});
+
+test('fails when es is not a boolean', () => {
+  const inventory = validInventory();
+  const first = featureAt(featureList(inventory), 0);
+  first.es = 'no';
+  const result = runCheck(writeFixture(inventory));
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /Feature inventory problems \(1\):/);
+  expectLine(
+    result,
+    'docs/typescript-features.json: features[0] (alpha): en and es must be booleans.',
+  );
+});
+
+test('fails when status is not planned, used or excluded', () => {
+  const inventory = validInventory();
+  const first = featureAt(featureList(inventory), 0);
+  first.status = 'maybe';
+  const result = runCheck(writeFixture(inventory));
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /Feature inventory problems \(1\):/);
+  expectLine(
+    result,
+    'docs/typescript-features.json: features[0] (alpha): status must be planned, used or excluded.',
+  );
+});
+
+test('fails when status is not text', () => {
+  const inventory = validInventory();
+  const first = featureAt(featureList(inventory), 0);
+  first.status = 3;
+  const result = runCheck(writeFixture(inventory));
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /Feature inventory problems \(1\):/);
+  expectLine(
+    result,
+    'docs/typescript-features.json: features[0] (alpha): status must be planned, used or excluded.',
+  );
+});
+
+test('fails when an optional note or exclusion is not non-empty text', () => {
+  const inventory = validInventory();
+  const features = featureList(inventory);
+  const first = featureAt(features, 0);
+  const second = featureAt(features, 1);
+  first.note = '';
+  second.exclusion = 42;
+  const result = runCheck(writeFixture(inventory));
+
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /Feature inventory problems \(3\):/);
+  expectLine(
+    result,
+    'docs/typescript-features.json: features[0] (alpha): note must be a non-empty string.',
+  );
+  expectLine(
+    result,
+    'docs/typescript-features.json: features[1] (beta): exclusion must be a non-empty string.',
+  );
+  expectLine(
+    result,
+    'docs/typescript-features.json: features[1] (beta): an excluded feature needs an exclusion reason.',
   );
 });
 
