@@ -7,6 +7,9 @@
  * Fails when `docs/typescript-features.json` has a missing, unknown or malformed field, so a
  * renamed field fails here even when no script reads it.
  *
+ * The field definitions live in `scripts/lib/feature-inventory.mjs`, which derives both the
+ * compile-time types and the runtime key lists from one table per object.
+ *
  * The script reads local files only and writes no file. Pass `--root=<dir>` to check another
  * tree; the self-test in `scripts/check-features.test.mjs` uses that option.
  */
@@ -14,6 +17,14 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  FEATURE_FIELDS,
+  FEATURE_KEYS,
+  FEATURE_STATUSES,
+  INVENTORY_FIELDS,
+  INVENTORY_KEYS,
+  REQUIRED_FEATURE_KEYS,
+} from './lib/feature-inventory.mjs';
 
 const FILE = 'docs/typescript-features.json';
 const rootArg = process.argv.find((arg) => arg.startsWith('--root='));
@@ -24,36 +35,16 @@ const root =
 const inventoryPath = path.join(root, FILE);
 
 /** @typedef {typeof import('../docs/typescript-features.json')} FeaturesJson */
-
-/**
- * @typedef {object} FeatureEntry
- * @property {string} id
- * @property {string} feature
- * @property {string} introducedIn
- * @property {string | null} chapter
- * @property {readonly string[]} prerequisites
- * @property {readonly string[]} examples
- * @property {readonly string[]} tests
- * @property {boolean} en
- * @property {boolean} es
- * @property {'planned' | 'used' | 'excluded'} status
- * @property {string} [note]
- * @property {string} [exclusion]
- */
-
-/**
- * @typedef {object} FeatureInventory
- * @property {number} schemaVersion
- * @property {string} typescript
- * @property {string} verifiedWith
- * @property {string} updatedAt
- * @property {string} releaseNotesUrl
- * @property {string} notes
- * @property {readonly FeatureEntry[]} features
- */
-
-/** @typedef {Exclude<keyof FeatureEntry, 'note' | 'exclusion'>} RequiredFeatureKey */
+/** @typedef {import('./lib/feature-inventory.mjs').FeatureEntry} FeatureEntry */
+/** @typedef {import('./lib/feature-inventory.mjs').FeatureInventory} FeatureInventory */
+/** @typedef {import('./lib/feature-inventory.mjs').OptionalFeatureFieldName} OptionalFeatureFieldName */
+/** @typedef {import('./lib/feature-inventory.mjs').RequiredFeatureFieldName} RequiredFeatureFieldName */
+/** @typedef {import('./lib/feature-inventory.mjs').StatusFieldName} StatusFieldName */
 /** @typedef {FeaturesJson['features'][number] extends infer Entry ? (Entry extends unknown ? keyof Entry : never) : never} FeatureJsonKeys */
+
+// JSON imports widen the closed status values to strings.
+/** @typedef {Omit<FeatureEntry, StatusFieldName> & { readonly [K in StatusFieldName]: string }} FeatureJsonEntry */
+/** @typedef {Omit<FeatureInventory, 'features'> & { readonly features: readonly FeatureJsonEntry[] }} FeatureJsonInventory */
 
 // Compile-time guards: a renamed or missing feature inventory key fails the typecheck.
 /** @type {Exclude<keyof FeaturesJson, keyof FeatureInventory> extends never ? true : never} */
@@ -62,52 +53,18 @@ const inventoryExtraKeysMatch = true;
 const inventoryRequiredKeysMatch = true;
 /** @type {Exclude<FeatureJsonKeys, keyof FeatureEntry> extends never ? true : never} */
 const featureExtraKeysMatch = true;
-/** @type {Exclude<RequiredFeatureKey, FeatureJsonKeys> extends never ? true : never} */
+/** @type {Exclude<RequiredFeatureFieldName, FeatureJsonKeys> extends never ? true : never} */
 const featureRequiredKeysMatch = true;
-// The current inventory uses both optional fields, so renaming either one fails here.
-/** @type {'note' extends FeatureJsonKeys ? true : never} */
-const noteKeyPresent = true;
-/** @type {'exclusion' extends FeatureJsonKeys ? true : never} */
-const exclusionKeyPresent = true;
+// The current inventory uses every optional field, so renaming one of them fails here.
+/** @type {Exclude<OptionalFeatureFieldName, FeatureJsonKeys> extends never ? true : never} */
+const featureOptionalKeysPresent = true;
+// The JSON value types must match the field kinds in the shared table.
+/** @type {FeaturesJson extends FeatureJsonInventory ? true : never} */
+const inventoryValuesMatch = true;
 
-/** @type {readonly (keyof FeatureInventory)[]} */
-const INVENTORY_KEYS = [
-  'schemaVersion',
-  'typescript',
-  'verifiedWith',
-  'updatedAt',
-  'releaseNotesUrl',
-  'notes',
-  'features',
-];
-/** @type {readonly (keyof FeatureEntry)[]} */
-const FEATURE_KEYS = [
-  'id',
-  'feature',
-  'introducedIn',
-  'chapter',
-  'prerequisites',
-  'examples',
-  'tests',
-  'en',
-  'es',
-  'status',
-  'note',
-  'exclusion',
-];
-/** @type {readonly Exclude<keyof FeatureEntry, 'note' | 'exclusion'>[]} */
-const REQUIRED_FEATURE_KEYS = [
-  'id',
-  'feature',
-  'introducedIn',
-  'chapter',
-  'prerequisites',
-  'examples',
-  'tests',
-  'en',
-  'es',
-  'status',
-];
+const BOOLEAN_FEATURE_KEYS = FEATURE_FIELDS.filter((field) => field.kind === 'boolean').map(
+  (field) => field.name,
+);
 
 /**
  * @param {unknown} value
@@ -158,13 +115,23 @@ if (!isRecord(raw)) {
     if (!Object.hasOwn(raw, key)) fail('root', `missing field "${key}".`);
   }
 
-  if (raw.schemaVersion !== 1) fail('root', 'schemaVersion must be 1.');
-  for (const key of ['typescript', 'verifiedWith', 'updatedAt', 'notes']) {
-    if (!isNonEmptyString(raw[key])) fail('root', `${key} must be a non-empty string.`);
-  }
-  const releaseNotesUrl = raw.releaseNotesUrl;
-  if (!isNonEmptyString(releaseNotesUrl) || !/^https:\/\//.test(releaseNotesUrl)) {
-    fail('root', 'releaseNotesUrl must be an https URL.');
+  for (const field of INVENTORY_FIELDS) {
+    const value = raw[field.name];
+    switch (field.kind) {
+      case 'schema-version':
+        if (value !== 1) fail('root', `${field.name} must be 1.`);
+        break;
+      case 'string':
+        if (!isNonEmptyString(value)) fail('root', `${field.name} must be a non-empty string.`);
+        break;
+      case 'https-url':
+        if (!isNonEmptyString(value) || !/^https:\/\//.test(value)) {
+          fail('root', `${field.name} must be an https URL.`);
+        }
+        break;
+      default:
+        break;
+    }
   }
 
   const rawFeatures = raw.features;
@@ -194,40 +161,56 @@ if (!isRecord(raw)) {
         if (!Object.hasOwn(rawFeature, key)) fail(label, `missing field "${key}".`);
       }
 
-      if (!isNonEmptyString(rawFeature.id) || !/^[a-z0-9-]+$/.test(rawFeature.id)) {
-        fail(label, 'id must use lower case, digits and hyphens.');
-      } else if (seenIds.has(rawFeature.id)) {
-        fail(label, `id "${rawFeature.id}" is used twice.`);
-      } else {
-        seenIds.add(rawFeature.id);
-      }
-      if (!isNonEmptyString(rawFeature.feature)) {
-        fail(label, 'feature must be a non-empty string.');
-      }
-      if (
-        !isNonEmptyString(rawFeature.introducedIn) ||
-        !/^\d+\.\d+(?:\.\d+)?$/.test(rawFeature.introducedIn)
-      ) {
-        fail(label, 'introducedIn must be a version like 1.0 or 7.0.2.');
-      }
-      const chapter = rawFeature.chapter;
-      if (!(chapter === null || (typeof chapter === 'string' && /^M\d{2}$/.test(chapter)))) {
-        fail(label, 'chapter must be null or a module id like M06.');
-      }
-      for (const key of ['prerequisites', 'examples', 'tests']) {
-        if (!isStringArray(rawFeature[key])) fail(label, `${key} must be an array of strings.`);
-      }
-      if (typeof rawFeature.en !== 'boolean' || typeof rawFeature.es !== 'boolean') {
-        fail(label, 'en and es must be booleans.');
-      }
       const status = rawFeature.status;
-      if (typeof status !== 'string' || !['planned', 'used', 'excluded'].includes(status)) {
-        fail(label, 'status must be planned, used or excluded.');
-      }
-      for (const key of ['note', 'exclusion']) {
-        if (Object.hasOwn(rawFeature, key) && !isNonEmptyString(rawFeature[key])) {
-          fail(label, `${key} must be a non-empty string.`);
+      for (const field of FEATURE_FIELDS) {
+        const value = rawFeature[field.name];
+        switch (field.kind) {
+          case 'id':
+            if (!isNonEmptyString(value) || !/^[a-z0-9-]+$/.test(value)) {
+              fail(label, `${field.name} must use lower case, digits and hyphens.`);
+            } else if (seenIds.has(value)) {
+              fail(label, `${field.name} "${value}" is used twice.`);
+            } else {
+              seenIds.add(value);
+            }
+            break;
+          case 'string':
+            if (
+              (field.required || Object.hasOwn(rawFeature, field.name)) &&
+              !isNonEmptyString(value)
+            ) {
+              fail(label, `${field.name} must be a non-empty string.`);
+            }
+            break;
+          case 'version':
+            if (!isNonEmptyString(value) || !/^\d+\.\d+(?:\.\d+)?$/.test(value)) {
+              fail(label, `${field.name} must be a version like 1.0 or 7.0.2.`);
+            }
+            break;
+          case 'chapter':
+            if (!(value === null || (typeof value === 'string' && /^M\d{2}$/.test(value)))) {
+              fail(label, `${field.name} must be null or a module id like M06.`);
+            }
+            break;
+          case 'string-list':
+            if (!isStringArray(value)) {
+              fail(label, `${field.name} must be an array of strings.`);
+            }
+            break;
+          case 'status':
+            if (
+              typeof value !== 'string' ||
+              !FEATURE_STATUSES.some((allowed) => allowed === value)
+            ) {
+              fail(label, `${field.name} must be planned, used or excluded.`);
+            }
+            break;
+          default:
+            break;
         }
+      }
+      if (BOOLEAN_FEATURE_KEYS.some((key) => typeof rawFeature[key] !== 'boolean')) {
+        fail(label, `${BOOLEAN_FEATURE_KEYS.join(' and ')} must be booleans.`);
       }
       if (status === 'excluded' && !isNonEmptyString(rawFeature.exclusion)) {
         fail(label, 'an excluded feature needs an exclusion reason.');
