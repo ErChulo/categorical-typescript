@@ -7,12 +7,21 @@
  * Fails when `docs/typescript-features.json` has a missing, unknown or malformed field, so a
  * renamed field fails here even when no script reads it.
  *
- * The script reads local files only and writes no file.
+ * The script reads local files only and writes no file. Pass `--root=<dir>` to check another
+ * tree; the self-test in `scripts/check-features.test.mjs` uses that option.
  */
 
 import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const FILE = 'docs/typescript-features.json';
+const rootArg = process.argv.find((arg) => arg.startsWith('--root='));
+const root =
+  rootArg === undefined
+    ? fileURLToPath(new URL('..', import.meta.url))
+    : path.resolve(rootArg.slice('--root='.length));
+const inventoryPath = path.join(root, FILE);
 
 /** @typedef {typeof import('../docs/typescript-features.json')} FeaturesJson */
 
@@ -131,7 +140,7 @@ const fail = (where, message) => problems.push(`${FILE}: ${where}: ${message}`);
 /** @type {unknown} */
 let raw;
 try {
-  raw = JSON.parse(readFileSync(new URL(`../${FILE}`, import.meta.url), 'utf8'));
+  raw = JSON.parse(readFileSync(inventoryPath, 'utf8'));
 } catch (error) {
   console.error(`${FILE}: cannot be read (${error instanceof Error ? error.message : String(error)}).`);
   process.exit(1);
