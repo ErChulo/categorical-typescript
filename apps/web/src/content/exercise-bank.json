@@ -535,6 +535,914 @@
           "es": "Aplica curry paso a paso: primero el plan, luego el salario."
         }
       ]
+    },
+    {
+      "id": "B-TS20-0010",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-BASH-BUILTINS",
+          "SRC-BASH-TILDE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M01.L1",
+      "conceptIds": [
+        "C-SHELL-PATHS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "You are in `/home/ada/pension-lab`. It contains the folders `data/2026` and `rules`. You run `cd data/2026` and then `cd ../../rules`. Explain what each `..` does. Give one absolute path for the same place. Say why a night job must check its folder before it writes.",
+        "es": "Estás en `/home/ada/pension-lab`. Contiene las carpetas `data/2026` y `rules`. Ejecutas `cd data/2026` y luego `cd ../../rules`. Explica qué hace cada `..`. Da una ruta absoluta para el mismo lugar. Di por qué un trabajo nocturno debe comprobar su carpeta antes de escribir."
+      },
+      "solution": {
+        "en": "`cd data/2026` goes down two levels. Each `..` goes up one level, so `../..` returns to `/home/ada/pension-lab`, and `rules` goes down one level. The absolute path is `/home/ada/pension-lab/rules`. A relative path depends on the current folder. In a wrong folder the job can still succeed and write the data in the wrong place.",
+        "es": "`cd data/2026` baja dos niveles. Cada `..` sube un nivel, así que `../..` vuelve a `/home/ada/pension-lab`, y `rules` baja un nivel. La ruta absoluta es `/home/ada/pension-lab/rules`. Una ruta relativa depende de la carpeta actual. En una carpeta equivocada, el trabajo todavía puede terminar bien y escribir los datos en el lugar incorrecto."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that each `..` goes up one level. Gives the absolute path from the root. Says that a relative path depends on the current folder. Names the damage of a write in the wrong folder.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que cada `..` sube un nivel. Da la ruta absoluta desde la raíz. Dice que una ruta relativa depende de la carpeta actual. Nombra el daño de una escritura en la carpeta equivocada."
+      },
+      "fixtures": [
+        "M01-PATH-AFTER-TWO-MOVES",
+        "M01-PATH-TWO-LEVELS-UP"
+      ],
+      "hints": [
+        {
+          "en": "Write the current folder after each command.",
+          "es": "Escribe la carpeta actual después de cada comando."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0011",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-BASH-EXIT-STATUS",
+          "SRC-BASH-LISTS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M01.L1",
+      "conceptIds": [
+        "C-EXIT-STATUS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A night job runs `mkdir -p week-52 && cd week-52 && touch report.txt`. Explain what `&&` does with an exit status and what `$?` holds. Say what can happen when you replace `&&` with `;`. Write one line that prints the exit status of `ls missing.txt`.",
+        "es": "Un trabajo nocturno ejecuta `mkdir -p week-52 && cd week-52 && touch report.txt`. Explica qué hace `&&` con un código de salida y qué contiene `$?`. Di qué puede pasar si reemplazas `&&` por `;`. Escribe una línea que imprima el código de salida de `ls missing.txt`."
+      },
+      "solution": {
+        "en": "Zero means success. `&&` runs the next command only when the previous status is 0. `$?` holds the status of the last command. With `;` the next command always runs, so after a failed `cd` the job writes `report.txt` in the wrong folder. The line is `ls missing.txt; echo $?`.",
+        "es": "Cero significa éxito. `&&` ejecuta el comando siguiente solo cuando el código anterior es 0. `$?` contiene el código del último comando. Con `;` el comando siguiente siempre se ejecuta, así que tras un `cd` fallido el trabajo escribe `report.txt` en la carpeta equivocada. La línea es `ls missing.txt; echo $?`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that 0 is success and another number is failure. Says that `&&` runs the next command only after success. Names the wrong write that `;` permits. Writes a line that prints `$?` immediately after `ls`.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que 0 es éxito y otro número es fallo. Dice que `&&` ejecuta el comando siguiente solo tras un éxito. Nombra la escritura incorrecta que `;` permite. Escribe una línea que imprime `$?` justo después de `ls`."
+      },
+      "fixtures": [
+        "M01-STATUS-OF-TRUE",
+        "M01-AND-LIST-OUTPUT"
+      ],
+      "hints": [
+        {
+          "en": "Ask which commands run after a failure.",
+          "es": "Pregunta qué comandos se ejecutan después de un fallo."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0012",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-BASH-QUOTING",
+          "SRC-COREUTILS-RM"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M01.L1",
+      "conceptIds": [
+        "C-COMMAND-SAFETY"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A folder holds one file with the name `member list.txt`. Compare `rm member list.txt` with `rm \"member list.txt\"`. Say how many file names each command passes to `rm` and which command deletes the file. Name two checks that you do before a delete.",
+        "es": "Una carpeta contiene un archivo con el nombre `member list.txt`. Compara `rm member list.txt` con `rm \"member list.txt\"`. Di cuántos nombres de archivo pasa cada comando a `rm` y qué comando borra el archivo. Nombra dos comprobaciones que haces antes de borrar."
+      },
+      "solution": {
+        "en": "A space separates two words. The first command passes `member` and `list.txt`; both names are absent, so it fails. The second command passes one name and deletes the file. Before a delete, read the whole command, run `ls` with the same names, or use `rm -i`, which asks for each file.",
+        "es": "Un espacio separa dos palabras. El primer comando pasa `member` y `list.txt`; los dos nombres no existen, así que falla. El segundo comando pasa un nombre y borra el archivo. Antes de borrar, lee todo el comando, ejecuta `ls` con los mismos nombres o usa `rm -i`, que pregunta por cada archivo."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the unquoted name gives two arguments. Says that the quoted name gives one argument. Says which command deletes the file. Names two checks before a delete.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que el nombre sin comillas da dos argumentos. Dice que el nombre entre comillas da un argumento. Dice qué comando borra el archivo. Nombra dos comprobaciones antes de borrar."
+      },
+      "fixtures": [
+        "M01-UNQUOTED-ARGUMENT-COUNT",
+        "M01-UNQUOTED-FOLDER-COUNT"
+      ],
+      "hints": [
+        {
+          "en": "Count the words that the shell makes.",
+          "es": "Cuenta las palabras que forma la shell."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0013",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-COREUTILS-CP",
+          "SRC-COREUTILS-MV",
+          "SRC-COREUTILS-MKDIR"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M01.L2",
+      "conceptIds": [
+        "C-CREATE-FILES",
+        "C-FILE-COPY"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Start in an empty folder and run these commands in order: `mkdir -p rules/2026`, `touch rules/2026/a.txt rules/2026/b.txt`, `cp rules/2026/a.txt rules/a-copy.txt`, `mv rules/2026/b.txt rules/`. Draw the final tree. Explain the difference between `cp` and `mv`, why `mkdir` needs `-p` here, and what `cp` does when the target exists.",
+        "es": "Empieza en una carpeta vacía y ejecuta estos comandos en orden: `mkdir -p rules/2026`, `touch rules/2026/a.txt rules/2026/b.txt`, `cp rules/2026/a.txt rules/a-copy.txt`, `mv rules/2026/b.txt rules/`. Dibuja el árbol final. Explica la diferencia entre `cp` y `mv`, por qué `mkdir` necesita `-p` aquí y qué hace `cp` cuando el destino existe."
+      },
+      "solution": {
+        "en": "The tree is `rules/a-copy.txt`, `rules/b.txt` and `rules/2026/a.txt`. `cp` keeps the original and makes a second file. `mv` keeps one file and changes its place. The parent `rules` does not exist at the start, so `mkdir` needs `-p`. `cp` overwrites an existing target without a question; `cp -i` asks first.",
+        "es": "El árbol es `rules/a-copy.txt`, `rules/b.txt` y `rules/2026/a.txt`. `cp` conserva el original y crea un segundo archivo. `mv` conserva un archivo y cambia su lugar. La carpeta superior `rules` no existe al inicio, así que `mkdir` necesita `-p`. `cp` sobrescribe un destino existente sin preguntar; `cp -i` pregunta primero."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Draws the correct final tree. Says that `cp` keeps the original and `mv` does not. Says that `-p` creates the missing parent. Says that `cp` overwrites without a question.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dibuja el árbol final correcto. Dice que `cp` conserva el original y `mv` no. Dice que `-p` crea la carpeta superior que falta. Dice que `cp` sobrescribe sin preguntar."
+      },
+      "fixtures": [
+        "M01-FILES-IN-2026",
+        "M01-FILES-UNDER-RULES"
+      ],
+      "hints": [
+        {
+          "en": "Update the tree after each command.",
+          "es": "Actualiza el árbol después de cada comando."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0014",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-COREUTILS-WC",
+          "SRC-COREUTILS-RM",
+          "SRC-COREUTILS-LS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M01.L2",
+      "conceptIds": [
+        "C-DELETE-COMMAND",
+        "C-FILE-INSPECTION"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "You run `echo one > log.txt`, `echo two >> log.txt` and `echo three > log.txt`. Explain the final content and what `wc -l` counts. Then a folder holds `data-1.txt`, `data-2.txt` and `rules.txt`. Write the safe two-command sequence that deletes only the two data files, and say why the order matters.",
+        "es": "Ejecutas `echo one > log.txt`, `echo two >> log.txt` y `echo three > log.txt`. Explica el contenido final y qué cuenta `wc -l`. Luego una carpeta contiene `data-1.txt`, `data-2.txt` y `rules.txt`. Escribe la secuencia segura de dos comandos que borra solo los dos archivos de datos y di por qué importa el orden."
+      },
+      "solution": {
+        "en": "`>` replaces the content and `>>` adds to it. The last `>` leaves one line, `three`. `wc -l` counts newline characters, here 1. The safe sequence is `ls data*` and then `rm data*`. The list shows the names that the pattern matches. There is no undo after `rm`.",
+        "es": "`>` reemplaza el contenido y `>>` agrega. El último `>` deja una línea, `three`. `wc -l` cuenta caracteres de nueva línea, aquí 1. La secuencia segura es `ls data*` y luego `rm data*`. La lista muestra los nombres que cumplen el patrón. No se puede deshacer después de `rm`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that `>` replaces and `>>` adds. Says that `wc -l` counts newline characters. Writes `ls data*` before `rm data*`. Says that `rm` has no undo.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que `>` reemplaza y `>>` agrega. Dice que `wc -l` cuenta caracteres de nueva línea. Escribe `ls data*` antes de `rm data*`. Dice que `rm` no se puede deshacer."
+      },
+      "fixtures": [
+        "M01-NEWLINE-COUNT",
+        "M01-FILE-AFTER-DELETE"
+      ],
+      "hints": [
+        {
+          "en": "Which operator replaces and which one adds?",
+          "es": "¿Qué operador reemplaza y cuál agrega?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0011",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NODE-LEARN-INTRO",
+          "SRC-NODE-LEARN-NPM",
+          "SRC-NPM-INIT"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M02.L1",
+      "conceptIds": [
+        "C-NODE-RUNTIME"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Say what Node.js, npm and the TypeScript compiler each do in this course. A machine prints `v22.9.0` for `node -v`, and the course needs 22.11.0 or newer. Compare the two versions and say what you do next. Say what `node -v` changes on the machine.",
+        "es": "Di qué hace cada uno en este curso: Node.js, npm y el compilador de TypeScript. Una máquina imprime `v22.9.0` con `node -v`, y el curso necesita 22.11.0 o posterior. Compara las dos versiones y di qué haces después. Di qué cambia `node -v` en la máquina."
+      },
+      "solution": {
+        "en": "Node.js runs JavaScript outside a browser. npm installs the packages that the project needs. The compiler checks types and writes JavaScript. The major numbers are equal; the minor number 9 is less than 11, so the version is too old. Stop and install a supported version. `node -v` only prints a version; it changes nothing.",
+        "es": "Node.js ejecuta JavaScript fuera de un navegador. npm instala los paquetes que el proyecto necesita. El compilador comprueba tipos y escribe JavaScript. Los números mayores son iguales; el número menor 9 es menor que 11, así que la versión es demasiado antigua. Detente e instala una versión compatible. `node -v` solo imprime una versión; no cambia nada."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that Node.js runs JavaScript. Says that npm installs packages. Compares 9 with 11 as numbers. Says that a version check changes nothing.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que Node.js ejecuta JavaScript. Dice que npm instala paquetes. Compara 9 con 11 como números. Dice que leer una versión no cambia nada."
+      },
+      "fixtures": [
+        "M02-VERSION-ACCEPTABLE",
+        "M02-INIT-FILE"
+      ],
+      "hints": [
+        {
+          "en": "Compare the minor numbers as numbers, not as text.",
+          "es": "Compara los números menores como números, no como texto."
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0012",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NPM-NPX",
+          "SRC-NODE-LEARN-NPM"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M02.L1",
+      "conceptIds": [
+        "C-NODE-RUNTIME"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Read `npx --yes typescript@7.0.2 --version`. Name the package, the version, and the meaning of `--yes`. Say what the command prints and whether it changes `package.json`. Then compare it with `npm install typescript@7.0.2`.",
+        "es": "Lee `npx --yes typescript@7.0.2 --version`. Nombra el paquete, la versión y el significado de `--yes`. Di qué imprime el comando y si cambia `package.json`. Luego compáralo con `npm install typescript@7.0.2`."
+      },
+      "solution": {
+        "en": "The package is `typescript` and the version is 7.0.2. `--yes` accepts the question about the download. The command prints `Version 7.0.2`. It runs a tool from the cache and does not change `package.json`. `npm install` puts the package in `node_modules` and records it in `package.json` and in the lockfile.",
+        "es": "El paquete es `typescript` y la versión es 7.0.2. `--yes` acepta la pregunta sobre la descarga. El comando imprime `Version 7.0.2`. Ejecuta una herramienta desde la caché y no cambia `package.json`. `npm install` coloca el paquete en `node_modules` y lo registra en `package.json` y en el archivo de bloqueo."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Names the package and its version. Explains `--yes`. Says that `npx` does not change `package.json`. Says where `npm install` puts and records the package.",
+        "es": "Una respuesta completa cumple cuatro criterios. Nombra el paquete y su versión. Explica `--yes`. Dice que `npx` no cambia `package.json`. Dice dónde `npm install` coloca y registra el paquete."
+      },
+      "fixtures": [
+        "M02-COMPILER-VERSION-LINE",
+        "M02-DEPENDENCY-FOLDER-NAME"
+      ],
+      "hints": [
+        {
+          "en": "One command runs a tool. The other records a dependency.",
+          "es": "Un comando ejecuta una herramienta. El otro registra una dependencia."
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0013",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NPM-PACKAGE-JSON-SCRIPTS",
+          "SRC-NPM-RUN"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M02.L2",
+      "conceptIds": [
+        "C-REPRODUCIBLE-INSTALL"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A team wants one command for the check of a pension rule. `package.json` has `\"scripts\": { \"check\": \"node -v\", \"total\": \"echo 42\" }`. Explain the key and the value of a script. Write the entry for a script with the key `rule` that runs `node rule.js`. Say why a named command is better than a command in the shell history.",
+        "es": "Un equipo quiere un solo comando para comprobar una regla de pensión. `package.json` tiene `\"scripts\": { \"check\": \"node -v\", \"total\": \"echo 42\" }`. Explica la clave y el valor de un script. Escribe la entrada de un script con la clave `rule` que ejecuta `node rule.js`. Di por qué un comando con nombre es mejor que un comando en el historial de la shell."
+      },
+      "solution": {
+        "en": "The key is the script name. The value is the command. The entry is `\"rule\": \"node rule.js\"`, and `npm run rule` runs it. The name is in `package.json`, so each machine and each teammate runs the same command. A shell history stays on one machine.",
+        "es": "La clave es el nombre del script. El valor es el comando. La entrada es `\"rule\": \"node rule.js\"`, y `npm run rule` la ejecuta. El nombre está en `package.json`, así que cada máquina y cada persona del equipo ejecuta el mismo comando. El historial de la shell queda en una sola máquina."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the key is the name. Says that the value is the command. Writes a valid JSON entry for `rule`. Says that the project records the command for all machines.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que la clave es el nombre. Dice que el valor es el comando. Escribe una entrada JSON válida para `rule`. Dice que el proyecto registra el comando para todas las máquinas."
+      },
+      "fixtures": [
+        "M02-RUN-CHECK-COMMAND",
+        "M02-TOTAL-SCRIPT-OUTPUT"
+      ],
+      "hints": [
+        {
+          "en": "npm run needs the key, not the value.",
+          "es": "npm run necesita la clave, no el valor."
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0014",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NPM-INSTALL",
+          "SRC-NPM-PACKAGE-LOCK",
+          "SRC-NPM-PACKAGE-JSON-DEPS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M02.L2",
+      "conceptIds": [
+        "C-REPRODUCIBLE-INSTALL"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`package.json` asks for `\"typescript\": \"^7.0.2\"`. The lockfile records 7.0.2. The registry then publishes 7.1.0. Explain what the caret permits, which version a plain `npm install` uses, and why the lockfile belongs in the project history.",
+        "es": "`package.json` pide `\"typescript\": \"^7.0.2\"`. El archivo de bloqueo registra 7.0.2. Después el registro publica 7.1.0. Explica qué permite el acento circunflejo, qué versión usa un `npm install` simple y por qué el archivo de bloqueo pertenece al historial del proyecto."
+      },
+      "solution": {
+        "en": "The caret permits 7.0.2 and later versions with the same major number 7, so 7.1.0 is in the range. The lockfile version satisfies the range, so `npm install` uses 7.0.2. The lockfile records the exact tree. With the file in the project history, each machine installs that same tree.",
+        "es": "El acento circunflejo permite 7.0.2 y versiones posteriores con el mismo número mayor 7, así que 7.1.0 está en el rango. La versión del archivo de bloqueo cumple el rango, así que `npm install` usa 7.0.2. El archivo de bloqueo registra el árbol exacto. Con el archivo en el historial del proyecto, cada máquina instala ese mismo árbol."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Explains what the caret permits. Says that the lockfile version wins when it satisfies the range. Says that the lockfile records an exact tree. Gives a reason to keep the lockfile with the project.",
+        "es": "Una respuesta completa cumple cuatro criterios. Explica qué permite el acento circunflejo. Dice que la versión bloqueada gana cuando cumple el rango. Dice que el archivo de bloqueo registra un árbol exacto. Da una razón para guardar el archivo de bloqueo con el proyecto."
+      },
+      "fixtures": [
+        "M02-INSTALLED-VERSION",
+        "M02-EXACT-TREE-FILE"
+      ],
+      "hints": [
+        {
+          "en": "First ask whether the locked version is in the range.",
+          "es": "Primero pregunta si la versión bloqueada está en el rango."
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0015",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NPM-CI"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M02.L2",
+      "conceptIds": [
+        "C-REPRODUCIBLE-INSTALL"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A build server must install the recorded tree and nothing else. Compare `npm install` with `npm ci` on three points: the lockfile that each needs, the folder that `npm ci` removes, and the result when the lockfile and `package.json` do not agree. Say which command changes the tree and which command rebuilds it.",
+        "es": "Un servidor de compilación debe instalar el árbol registrado y nada más. Compara `npm install` con `npm ci` en tres puntos: el archivo de bloqueo que necesita cada uno, la carpeta que `npm ci` elimina y el resultado cuando el archivo de bloqueo y `package.json` no coinciden. Di qué comando cambia el árbol y cuál lo reconstruye."
+      },
+      "solution": {
+        "en": "`npm ci` needs a lockfile. It removes `node_modules` first and does not write `package.json` or the lockfile. When the two files do not agree, it stops with an error. `npm install` can work without a lockfile and can update it. Use `npm install` to change the tree and `npm ci` to rebuild it.",
+        "es": "`npm ci` necesita un archivo de bloqueo. Elimina primero `node_modules` y no escribe `package.json` ni el archivo de bloqueo. Cuando los dos archivos no coinciden, se detiene con un error. `npm install` puede trabajar sin archivo de bloqueo y puede actualizarlo. Usa `npm install` para cambiar el árbol y `npm ci` para reconstruirlo."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that `npm ci` needs the lockfile. Names the folder that `npm ci` removes. Says that a mismatch gives an error. Says when to use each command.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que `npm ci` necesita el archivo de bloqueo. Nombra la carpeta que `npm ci` elimina. Dice que una diferencia da un error. Dice cuándo usar cada comando."
+      },
+      "fixtures": [
+        "M02-CI-WITHOUT-LOCKFILE",
+        "M02-CI-REMOVED-FOLDER"
+      ],
+      "hints": [
+        {
+          "en": "One command is frozen. Which one?",
+          "es": "Un comando está congelado. ¿Cuál?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0016",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-TSCONFIG",
+          "SRC-TS-STRICT"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M03.L1",
+      "conceptIds": [
+        "C-COMPILER-OPTIONS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A fictional rule says: the annual amount is twelve monthly amounts. A teammate writes `export function annual(monthly) { return monthly * 12; }`. Explain what `strict` reports and why. Write the typed function. Say why the options belong in `tsconfig.json` and not in one command.",
+        "es": "Una regla ficticia dice: el monto anual son doce montos mensuales. Una persona del equipo escribe `export function annual(monthly) { return monthly * 12; }`. Explica qué informa `strict` y por qué. Escribe la función con tipos. Di por qué las opciones pertenecen a `tsconfig.json` y no a un solo comando."
+      },
+      "solution": {
+        "en": "The parameter has no type, so TypeScript treats it as `any`. Under `strict`, that gives TS7006. The typed function is `export function annual(monthly: number): number { return monthly * 12; }`. `tsconfig.json` stays with the code, so each machine checks the same rules. An option in one command stays in one shell history.",
+        "es": "El parámetro no tiene tipo, así que TypeScript lo trata como `any`. Con `strict`, eso da TS7006. La función con tipos es `export function annual(monthly: number): number { return monthly * 12; }`. `tsconfig.json` queda junto al código, así que cada máquina comprueba las mismas reglas. Una opción en un comando queda en un solo historial de shell."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the parameter has an implicit `any` type. Writes the parameter type and the return type. Says that all machines read the same file. Keeps the factor 12 of the rule.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que el parámetro tiene un tipo `any` implícito. Escribe el tipo del parámetro y el del resultado. Dice que todas las máquinas leen el mismo archivo. Conserva el factor 12 de la regla."
+      },
+      "fixtures": [
+        "M03-IMPLICIT-ANY-CODE",
+        "M03-NULL-RATE-CODE"
+      ],
+      "hints": [
+        {
+          "en": "What type does the compiler give to a parameter with no annotation?",
+          "es": "¿Qué tipo da el compilador a un parámetro sin anotación?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0017",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-NOEMIT",
+          "SRC-TS-STRICT"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M03.L1",
+      "conceptIds": [
+        "C-COMPILER-OPTIONS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "The rule is: the annual amount is twelve monthly amounts. The code says `const annual = (monthly: number): number => monthly * 10;`. You run `npx tsc --noEmit` and it prints nothing. Say what the compiler checked, what it did not check, and which files it wrote. Write one test that catches the error.",
+        "es": "La regla es: el monto anual son doce montos mensuales. El código dice `const annual = (monthly: number): number => monthly * 10;`. Ejecutas `npx tsc --noEmit` y no imprime nada. Di qué comprobó el compilador, qué no comprobó y qué archivos escribió. Escribe una prueba que detecte el error."
+      },
+      "solution": {
+        "en": "The compiler checked that a number goes in and a number comes out. It did not compare the factor 10 with the rule. `--noEmit` writes no files. The test `assert.equal(annual(100), 1200)` fails, because the function returns 1000.",
+        "es": "El compilador comprobó que entra un número y sale un número. No comparó el factor 10 con la regla. `--noEmit` no escribe archivos. La prueba `assert.equal(annual(100), 1200)` falla, porque la función devuelve 1000."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the types agree. Says that the compiler does not know the business rule. Says that `--noEmit` writes no JavaScript. Writes a test with an expected value from the rule.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que los tipos coinciden. Dice que el compilador no conoce la regla de negocio. Dice que `--noEmit` no escribe JavaScript. Escribe una prueba con un valor esperado de la regla."
+      },
+      "fixtures": [
+        "M03-NOEMIT-FILE-COUNT",
+        "M03-WRONG-FACTOR-VALUE"
+      ],
+      "hints": [
+        {
+          "en": "The type of the function is correct. Is the value?",
+          "es": "El tipo de la función es correcto. ¿Lo es el valor?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0018",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-OUTDIR",
+          "SRC-TS-ROOTDIR",
+          "SRC-TS-SOURCEMAP"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M03.L2",
+      "conceptIds": [
+        "C-MODULES-SOURCE-MAPS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A project has `rootDir` `src`, `outDir` `dist` and `sourceMap` `true`. The source file is `src/rules/age.ts`. Name the two output files with their paths. Explain what each one is for. Say why you do not edit `dist` by hand.",
+        "es": "Un proyecto tiene `rootDir` `src`, `outDir` `dist` y `sourceMap` `true`. El archivo fuente es `src/rules/age.ts`. Nombra los dos archivos de salida con sus rutas. Explica para qué sirve cada uno. Di por qué no editas `dist` a mano."
+      },
+      "solution": {
+        "en": "The output files are `dist/rules/age.js` and `dist/rules/age.js.map`. Node.js runs the first file. The map relates each output position to a source position, so an error report can name `age.ts`. The next build writes `dist` again and removes a change made by hand.",
+        "es": "Los archivos de salida son `dist/rules/age.js` y `dist/rules/age.js.map`. Node.js ejecuta el primero. El mapa relaciona cada posición de salida con una posición fuente, así que un informe de error puede nombrar `age.ts`. La compilación siguiente vuelve a escribir `dist` y elimina un cambio hecho a mano."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that `dist` keeps the structure of `src`. Says which file Node.js runs. Says that the map points to the source position. Says that a new build replaces `dist`.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que `dist` conserva la estructura de `src`. Dice qué archivo ejecuta Node.js. Dice que el mapa apunta a la posición fuente. Dice que una compilación nueva reemplaza `dist`."
+      },
+      "fixtures": [
+        "M03-EMITTED-JS-PATH",
+        "M03-EMITTED-MAP-PATH"
+      ],
+      "hints": [
+        {
+          "en": "dist keeps the folder structure of src.",
+          "es": "dist conserva la estructura de carpetas de src."
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0019",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-NOEMIT",
+          "SRC-TS-SOURCEMAP"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M03.L2",
+      "conceptIds": [
+        "C-MODULES-SOURCE-MAPS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A form sends an age as text. A teammate writes `const age: number = \"65\"; console.log(age + 1);`. A fast tool removes the types and runs the program. Say what the program prints and why. Say what `npx tsc --noEmit` reports. Write one correct line that changes the text to a number.",
+        "es": "Un formulario envía una edad como texto. Una persona del equipo escribe `const age: number = \"65\"; console.log(age + 1);`. Una herramienta rápida quita los tipos y ejecuta el programa. Di qué imprime el programa y por qué. Di qué informa `npx tsc --noEmit`. Escribe una línea correcta que cambie el texto a número."
+      },
+      "solution": {
+        "en": "Without the types, the program is `const age = \"65\"; console.log(age + 1);`. `+` with a string joins text, so it prints `651`. The check reports TS2322, because a string is not a number. A correct line is `const age: number = Number(\"65\");`. The check and the removal of types are two different jobs.",
+        "es": "Sin los tipos, el programa es `const age = \"65\"; console.log(age + 1);`. `+` con una cadena une texto, así que imprime `651`. La comprobación informa TS2322, porque una cadena no es un número. Una línea correcta es `const age: number = Number(\"65\");`. Comprobar y quitar tipos son dos trabajos distintos."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the annotation has no runtime effect. Explains the text result of `+`. Says that the type check is a separate step. Writes a line that converts the text.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que la anotación no tiene efecto en ejecución. Explica el resultado de texto de `+`. Dice que la comprobación de tipos es un paso aparte. Escribe una línea que convierte el texto."
+      },
+      "fixtures": [
+        "M03-ERASED-OUTPUT",
+        "M03-ERASED-CODE"
+      ],
+      "hints": [
+        {
+          "en": "Write the program without the annotation first.",
+          "es": "Escribe primero el programa sin la anotación."
+        }
+      ]
+    },
+    {
+      "id": "B-TS16-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS16",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NODE-PACKAGES",
+          "SRC-TS-MODULE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M03.L3",
+      "conceptIds": [
+        "C-MODULES-SOURCE-MAPS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Under `module` `nodenext`, `src/main.ts` imports `rate` from `src/rate.ts`. Write the import line. Explain why the specifier ends in `.js`. Then say how Node.js decides the format of `rule.js` and of `rule.mjs`, and why a project must record its choice.",
+        "es": "Con `module` `nodenext`, `src/main.ts` importa `rate` desde `src/rate.ts`. Escribe la línea de importación. Explica por qué el especificador termina en `.js`. Luego di cómo decide Node.js el formato de `rule.js` y de `rule.mjs`, y por qué un proyecto debe registrar su elección."
+      },
+      "solution": {
+        "en": "The line is `import { rate } from './rate.js';`. Node.js loads the emitted file, and that file is `rate.js`. A `.mjs` file is always an ES module. A `.js` file follows the `type` field of the nearest `package.json`. Without the field, Node.js must inspect the file, so record the choice.",
+        "es": "La línea es `import { rate } from './rate.js';`. Node.js carga el archivo emitido, y ese archivo es `rate.js`. Un archivo `.mjs` siempre es un módulo ES. Un archivo `.js` sigue el campo `type` del `package.json` más cercano. Sin el campo, Node.js debe inspeccionar el archivo, así que registra la elección."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes a correct import line. Says that the specifier names the emitted file. Says that `.mjs` is always an ES module. Says that `.js` follows the `type` field.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe una línea de importación correcta. Dice que el especificador nombra el archivo emitido. Dice que `.mjs` siempre es un módulo ES. Dice que `.js` sigue el campo `type`."
+      },
+      "fixtures": [
+        "M03-IMPORT-SPECIFIER",
+        "M03-MJS-FORMAT"
+      ],
+      "hints": [
+        {
+          "en": "Think about the file that Node.js loads.",
+          "es": "Piensa en el archivo que carga Node.js."
+        }
+      ]
+    },
+    {
+      "id": "B-TS19-0020",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS19",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-UNDERSTANDING-ERRORS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M04.L1",
+      "conceptIds": [
+        "C-DIAGNOSTICS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "The compiler prints `src/rule.ts(7,10): error TS2322: Type 'string' is not assignable to type 'number'.` Name the four parts of the report. Then look at `const annual = (monthly: number): number => monthly * 12 + \" per year\";`. Say why the compiler rejects it and write a correction that keeps the number and the label apart.",
+        "es": "El compilador imprime `src/rule.ts(7,10): error TS2322: Type 'string' is not assignable to type 'number'.` Nombra las cuatro partes del informe. Luego mira `const annual = (monthly: number): number => monthly * 12 + \" per year\";`. Di por qué el compilador la rechaza y escribe una corrección que mantenga separados el número y la etiqueta."
+      },
+      "solution": {
+        "en": "The parts are the file `src/rule.ts`, the place (line 7, column 10), the code TS2322 and the text. In the second line, `+` with a string gives a string, but the function promises a number. A correction is `const annual = (monthly: number): number => monthly * 12;` and `const label = (amount: number): string => amount + \" per year\";`.",
+        "es": "Las partes son el archivo `src/rule.ts`, el lugar (línea 7, columna 10), el código TS2322 y el texto. En la segunda línea, `+` con una cadena da una cadena, pero la función promete un número. Una corrección es `const annual = (monthly: number): number => monthly * 12;` y `const label = (amount: number): string => amount + \" per year\";`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Names file, place, code and text. Compares the returned type with the promised type. Writes a function that returns the number. Gives the label to a second function.",
+        "es": "Una respuesta completa cumple cuatro criterios. Nombra archivo, lugar, código y texto. Compara el tipo devuelto con el tipo prometido. Escribe una función que devuelve el número. Da la etiqueta a una segunda función."
+      },
+      "fixtures": [
+        "M04-DIAGNOSTIC-LINE",
+        "M04-LABEL-CODE"
+      ],
+      "hints": [
+        {
+          "en": "Read the place first, then the code.",
+          "es": "Lee primero el lugar y luego el código."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0015",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NODE-DEBUGGING",
+          "SRC-NODE-CLI"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M04.L1",
+      "conceptIds": [
+        "C-DIAGNOSTICS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "A program stops with `Error: age is missing`. The frames are, from the top: `at readAge (src/age.ts:4)`, `at checkMember (src/member.ts:9)`, `at src/main.ts:2`. Say where the error started and how the program arrived there. Say what a source map adds to this report. Say why the first frame can differ from the cause.",
+        "es": "Un programa se detiene con `Error: age is missing`. Los marcos son, desde arriba: `at readAge (src/age.ts:4)`, `at checkMember (src/member.ts:9)`, `at src/main.ts:2`. Di dónde empezó el error y cómo llegó allí el programa. Di qué agrega un mapa de código fuente a este informe. Di por qué el primer marco puede ser distinto de la causa."
+      },
+      "solution": {
+        "en": "The error started in `readAge`, `src/age.ts` line 4. `src/main.ts` called `checkMember`, and `checkMember` called `readAge`. With source maps the frames name `.ts` files and not the emitted files. The missing age came from an earlier step, for example the input, so the first frame shows where the program stopped and not always why.",
+        "es": "El error empezó en `readAge`, `src/age.ts` línea 4. `src/main.ts` llamó a `checkMember`, y `checkMember` llamó a `readAge`. Con mapas de código fuente, los marcos nombran archivos `.ts` y no los emitidos. La edad que falta vino de un paso anterior, por ejemplo la entrada, así que el primer marco muestra dónde se detuvo el programa y no siempre por qué."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Names the first frame as the start of the error. Gives the call path in the correct order. Says that a source map names the source lines. Separates the stop from the cause.",
+        "es": "Una respuesta completa cumple cuatro criterios. Nombra el primer marco como inicio del error. Da el camino de llamadas en el orden correcto. Dice que un mapa nombra las líneas fuente. Separa el lugar de la causa."
+      },
+      "fixtures": [
+        "M04-FIRST-FRAME-FILE",
+        "M04-CALLER-NAME"
+      ],
+      "hints": [
+        {
+          "en": "Read the frames from the top to the bottom.",
+          "es": "Lee los marcos de arriba hacia abajo."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0016",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NODE-ASSERT",
+          "SRC-TS-UNDERSTANDING-ERRORS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M04.L1",
+      "conceptIds": [
+        "C-DIAGNOSTICS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "The fictional rule says: the annual amount is twelve monthly amounts. The code is `const annual = (monthly: number): number => monthly + 12;`. Say what the compiler reports. Give the value for a monthly amount of 100 and the value that the rule needs. Write one assertion that fails now and passes after the correction.",
+        "es": "La regla ficticia dice: el monto anual son doce montos mensuales. El código es `const annual = (monthly: number): number => monthly + 12;`. Di qué informa el compilador. Da el valor para un monto mensual de 100 y el valor que necesita la regla. Escribe una aserción que falle ahora y pase después de la corrección."
+      },
+      "solution": {
+        "en": "The compiler reports nothing: `+` and `*` both give a number. `annual(100)` returns 112, but the rule needs 1200. The assertion is `assert.equal(annual(100), 1200)`. After the change to `monthly * 12` it passes. Types find a wrong kind of value. A test finds a wrong value.",
+        "es": "El compilador no informa nada: `+` y `*` dan un número. `annual(100)` devuelve 112, pero la regla necesita 1200. La aserción es `assert.equal(annual(100), 1200)`. Después del cambio a `monthly * 12`, pasa. Los tipos encuentran una clase de valor incorrecta. Una prueba encuentra un valor incorrecto."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the types agree and gives the reason. Gives the actual value and the expected value. Writes an assertion with the expected value from the rule. Separates the job of a type from the job of a test.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que los tipos coinciden y da la razón. Da el valor obtenido y el valor esperado. Escribe una aserción con el valor esperado de la regla. Separa el trabajo de un tipo del de una prueba."
+      },
+      "fixtures": [
+        "M04-WRONG-OPERATOR-ERRORS",
+        "M04-WRONG-OPERATOR-VALUE"
+      ],
+      "hints": [
+        {
+          "en": "Compute the expected value from the rule, not from the code.",
+          "es": "Calcula el valor esperado desde la regla, no desde el código."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0017",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-NODE-TEST",
+          "SRC-NODE-TEST-EXIT",
+          "SRC-NODE-ASSERT"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M04.L2",
+      "conceptIds": [
+        "C-GIT-VERIFICATION"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A fictional rule says: a member can retire at age 65 or older. The code is `const oldEnough = (age: number): boolean => age > 65;`. Choose three whole ages for a test and say why you choose them. Say which age shows the error. Say how a build script knows that `node --test` found a failure.",
+        "es": "Una regla ficticia dice: una persona puede jubilarse a los 65 años o más. El código es `const oldEnough = (age: number): boolean => age > 65;`. Elige tres edades enteras para una prueba y di por qué las eliges. Di qué edad muestra el error. Di cómo sabe un script de compilación que `node --test` encontró un fallo."
+      },
+      "solution": {
+        "en": "Choose 64, 65 and 66: one below the limit, the limit and one above. Only 65 shows the error, because the rule says `>=` and the code says `>`. `node --test` exits with a code that is not 0, here 1, when a test fails. The script reads that exit status.",
+        "es": "Elige 64, 65 y 66: una por debajo del límite, el límite y una por encima. Solo 65 muestra el error, porque la regla dice `>=` y el código dice `>`. `node --test` termina con un código distinto de 0, aquí 1, cuando falla una prueba. El script lee ese código de salida."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Chooses values below, at and above the limit. Says that the limit value shows the error. Gives the correct operator. Says that the script reads the exit status.",
+        "es": "Una respuesta completa cumple cuatro criterios. Elige valores por debajo, en y por encima del límite. Dice que el valor límite muestra el error. Da el operador correcto. Dice que el script lee el código de salida."
+      },
+      "fixtures": [
+        "M04-BOUNDARY-AGE",
+        "M04-FAILED-TEST-EXIT"
+      ],
+      "hints": [
+        {
+          "en": "Compare > with >= at each age.",
+          "es": "Compara > con >= en cada edad."
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0018",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-GIT-ADD",
+          "SRC-GIT-STATUS",
+          "SRC-GIT-COMMIT",
+          "SRC-GIT-DIFF"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M04.L2",
+      "conceptIds": [
+        "C-GIT-VERIFICATION"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A new repository has two new files, `rule.ts` and `notes.txt`. You run `git add rule.ts` and `git commit -m \"Add the retirement rule\"`. Then you edit `rule.ts`. Say what the commit holds, what `git status --short` shows for each file, and what `git diff` shows. Say why a small commit helps a reviewer and what a commit does not prove.",
+        "es": "Un repositorio nuevo tiene dos archivos nuevos, `rule.ts` y `notes.txt`. Ejecutas `git add rule.ts` y `git commit -m \"Add the retirement rule\"`. Luego editas `rule.ts`. Di qué contiene el commit, qué muestra `git status --short` para cada archivo y qué muestra `git diff`. Di por qué un commit pequeño ayuda a quien revisa y qué no demuestra un commit."
+      },
+      "solution": {
+        "en": "The commit holds only `rule.ts`, because only that file was in the index. `git status --short` shows ` M rule.ts` for the edit and `?? notes.txt` for the file that Git does not track. `git diff` shows the edit that is not in the index. A small commit has one idea, so a reviewer can compare it with one rule. A commit records content; it does not prove that the code is correct.",
+        "es": "El commit contiene solo `rule.ts`, porque solo ese archivo estaba en el índice. `git status --short` muestra ` M rule.ts` para la edición y `?? notes.txt` para el archivo que Git no sigue. `git diff` muestra la edición que no está en el índice. Un commit pequeño tiene una idea, así que quien revisa puede compararlo con una regla. Un commit registra contenido; no demuestra que el código sea correcto."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the commit takes the content of the index. Explains the two status lines. Says that `git diff` shows the change outside the index. Says that a commit does not prove correctness.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que el commit toma el contenido del índice. Explica las dos líneas de estado. Dice que `git diff` muestra el cambio fuera del índice. Dice que un commit no demuestra que el código sea correcto."
+      },
+      "fixtures": [
+        "M04-COMMIT-FILE-COUNT",
+        "M04-UNTRACKED-MARK"
+      ],
+      "hints": [
+        {
+          "en": "Only the index goes into the commit.",
+          "es": "Solo el índice entra en el commit."
+        }
+      ]
     }
   ]
 }

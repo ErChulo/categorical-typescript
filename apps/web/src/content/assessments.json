@@ -3,334 +3,1529 @@
   "assessments": [
     {
       "version": 1,
-      "moduleId": "M14",
+      "moduleId": "M01",
       "status": "reviewed",
       "blueprint": {
-        "id": "M14-PILOT",
+        "id": "M01-ASSESSMENT",
         "version": 1,
-        "count": 6,
-        "objectives": ["C-UNIVERSAL-PROPERTIES", "C-ISOMORPHISMS"],
-        "difficulties": [2, 3],
-        "codes": ["MA02"]
+        "count": 5,
+        "objectives": [
+          "C-SHELL-PATHS",
+          "C-EXIT-STATUS",
+          "C-COMMAND-SAFETY",
+          "C-CREATE-FILES",
+          "C-DELETE-COMMAND"
+        ],
+        "difficulties": [
+          2,
+          3
+        ],
+        "codes": [
+          "TS20"
+        ]
       },
       "parts": [
         {
-          "id": "ccc-counts",
+          "id": "follow-paths",
           "title": {
-            "en": "CCC requirements and counts",
-            "es": "Requisitos de una CCC y conteos"
+            "en": "Follow a path",
+            "es": "Sigue una ruta"
           },
           "prompt": {
-            "en": "Name the three requirements for a Cartesian closed category. Let `A` have 2 values, `B` have 3 and `C` have 5. Give `|C^(A × B)|` and `|(C^B)^A|`, and say why the two counts agree.",
-            "es": "Nombra los tres requisitos de una categoría cerrada cartesiana. Sean `A` con 2 valores, `B` con 3 y `C` con 5. Da `|C^(A × B)|` y `|(C^B)^A|`, y di por qué los dos conteos coinciden."
+            "en": "You are in `/home/ada/pension-lab`. It contains the folders `data/2026` and `rules`. You run `cd data/2026` and then `cd ../../rules`. Explain what each `..` does. Give one absolute path for the same place. Say why a night job must check its folder before it writes.",
+            "es": "Estás en `/home/ada/pension-lab`. Contiene las carpetas `data/2026` y `rules`. Ejecutas `cd data/2026` y luego `cd ../../rules`. Explica qué hace cada `..`. Da una ruta absoluta para el mismo lugar. Di por qué un trabajo nocturno debe comprobar su carpeta antes de escribir."
           },
-          "bankItemIds": ["B-MA02-0001"],
+          "bankItemIds": [
+            "B-TS20-0010"
+          ],
           "rubric": [
             {
-              "id": "structures",
+              "id": "parent",
               "points": 5,
               "text": {
-                "en": "Names a terminal object, a binary product and an exponential.",
-                "es": "Nombra un objeto terminal, un producto binario y un exponencial."
+                "en": "Says that each `..` goes up one level.",
+                "es": "Dice que cada `..` sube un nivel."
               }
             },
             {
-              "id": "first-count",
+              "id": "absolute",
               "points": 5,
               "text": {
-                "en": "Computes `|C^(A × B)|` correctly from the given values.",
-                "es": "Calcula `|C^(A × B)|` correctamente con los valores dados."
+                "en": "Gives the absolute path from the root.",
+                "es": "Da la ruta absoluta desde la raíz."
               }
             },
             {
-              "id": "second-count",
+              "id": "relative",
               "points": 5,
               "text": {
-                "en": "Computes `|(C^B)^A|` correctly from the given values.",
-                "es": "Calcula `|(C^B)^A|` correctamente con los valores dados."
+                "en": "Says that a relative path depends on the current folder.",
+                "es": "Dice que una ruta relativa depende de la carpeta actual."
               }
             },
             {
-              "id": "agreement",
+              "id": "risk",
               "points": 5,
               "text": {
-                "en": "Says both sides count total functions from a pair to `C`.",
-                "es": "Dice que ambos lados cuentan funciones totales de un par a `C`."
+                "en": "Names the damage of a write in the wrong folder.",
+                "es": "Nombra el daño de una escritura en la carpeta equivocada."
               }
             }
           ],
           "checks": [
             {
-              "id": "first-count",
+              "id": "path-after-two-moves",
               "prompt": {
-                "en": "Give `|C^(A × B)|` for these values.",
-                "es": "Da `|C^(A × B)|` para estos valores."
+                "en": "What does `pwd` print after both `cd` commands?",
+                "es": "¿Qué imprime `pwd` después de los dos comandos `cd`?"
               },
-              "answers": ["15625", "15,625", "15 625"]
+              "answers": [
+                "/home/ada/pension-lab/rules"
+              ]
             },
             {
-              "id": "second-count",
+              "id": "path-two-levels-up",
               "prompt": {
-                "en": "Give `|(C^B)^A|` for these values.",
-                "es": "Da `|(C^B)^A|` para estos valores."
+                "en": "From `/home/ada/pension-lab/rules` you run `cd ../..`. What does `pwd` print?",
+                "es": "Desde `/home/ada/pension-lab/rules` ejecutas `cd ../..`. ¿Qué imprime `pwd`?"
               },
-              "answers": ["15625", "15,625", "15 625"]
+              "answers": [
+                "/home/ada"
+              ]
             }
           ]
         },
         {
-          "id": "eval-universal",
+          "id": "exit-status",
           "title": {
-            "en": "Eval and the universal property",
-            "es": "Eval y la propiedad universal"
+            "en": "Stop at the first failure",
+            "es": "Detente en el primer fallo"
           },
           "prompt": {
-            "en": "Use `evalFunction` on `[curried('basic'), 2000]` and explain the result. Then write the generic `evalFunction`, apply `curry` to `quote`, call the result with `'basic'` and `2000`, state the universal equation, and name one thing TypeScript does not prove.",
-            "es": "Usa `evalFunction` en `[curried('basic'), 2000]` y explica el resultado. Luego escribe `evalFunction` genérica, aplica `curry` a `quote`, llama al resultado con `'basic'` y `2000`, enuncia la ecuación universal y nombra una cosa que TypeScript no demuestra."
+            "en": "A night job runs `mkdir -p week-52 && cd week-52 && touch report.txt`. Explain what `&&` does with an exit status and what `$?` holds. Say what can happen when you replace `&&` with `;`. Write one line that prints the exit status of `ls missing.txt`.",
+            "es": "Un trabajo nocturno ejecuta `mkdir -p week-52 && cd week-52 && touch report.txt`. Explica qué hace `&&` con un código de salida y qué contiene `$?`. Di qué puede pasar si reemplazas `&&` por `;`. Escribe una línea que imprima el código de salida de `ls missing.txt`."
           },
-          "bankItemIds": ["B-MA02-0002", "B-MA02-0003"],
+          "bankItemIds": [
+            "B-TS20-0011"
+          ],
           "rubric": [
             {
-              "id": "tuple-result",
+              "id": "zero",
               "points": 5,
               "text": {
-                "en": "Gives the tuple type `readonly [(salary: number) => number, number]` and says the call returns a number.",
-                "es": "Da el tipo de tupla `readonly [(salary: number) => number, number]` y dice que la llamada devuelve un número."
+                "en": "Says that 0 is success and another number is failure.",
+                "es": "Dice que 0 es éxito y otro número es fallo."
               }
             },
             {
-              "id": "string-error",
+              "id": "and-list",
               "points": 5,
               "text": {
-                "en": "Says `curried('basic')('2000')` fails and names the TypeScript error code.",
-                "es": "Dice que `curried('basic')('2000')` falla y nombra el código de error de TypeScript."
+                "en": "Says that `&&` runs the next command only after success.",
+                "es": "Dice que `&&` ejecuta el comando siguiente solo tras un éxito."
               }
             },
             {
-              "id": "eval-curry",
+              "id": "semicolon",
               "points": 5,
               "text": {
-                "en": "Writes `evalFunction` and applies it to `[curry(quote)('basic'), 2000]`.",
-                "es": "Escribe `evalFunction` y la aplica a `[curry(quote)('basic'), 2000]`."
+                "en": "Names the wrong write that `;` permits.",
+                "es": "Nombra la escritura incorrecta que `;` permite."
               }
             },
             {
-              "id": "universal-limit",
+              "id": "status-line",
               "points": 5,
               "text": {
-                "en": "States `eval ∘ (curry(g) × id_A) = g` and says the compiler does not prove it for every input, or prove totality or purity.",
-                "es": "Enuncia `eval ∘ (curry(g) × id_A) = g` y dice que el compilador no lo demuestra para cada entrada, ni demuestra totalidad o pureza."
+                "en": "Writes a line that prints `$?` immediately after `ls`.",
+                "es": "Escribe una línea que imprime `$?` justo después de `ls`."
               }
             }
           ],
           "checks": [
             {
-              "id": "eval-result",
+              "id": "status-of-true",
               "prompt": {
-                "en": "What number does `evalFunction([curried('basic'), 2000])` return?",
-                "es": "¿Qué número devuelve `evalFunction([curried('basic'), 2000])`?"
+                "en": "What number does `true; echo $?` print?",
+                "es": "¿Qué número imprime `true; echo $?`?"
               },
-              "answers": ["100"]
+              "answers": [
+                "0"
+              ]
             },
             {
-              "id": "compiler-code",
+              "id": "and-list-output",
               "prompt": {
-                "en": "Which TypeScript error code does `curried('basic')('2000')` give?",
-                "es": "¿Qué código de error de TypeScript da `curried('basic')('2000')`?"
+                "en": "`false && echo saved; echo end` prints one line. Give that line.",
+                "es": "`false && echo saved; echo end` imprime una línea. Da esa línea."
               },
-              "answers": ["TS2345"]
+              "answers": [
+                "end"
+              ]
             }
           ]
         },
         {
-          "id": "isomorphism-currying",
+          "id": "quote-names",
           "title": {
-            "en": "Isomorphisms and currying",
-            "es": "Isomorfismos y currificación"
+            "en": "Quote a name before a delete",
+            "es": "Entrecomilla un nombre antes de borrar"
           },
           "prompt": {
-            "en": "Define an isomorphism. Let `A` have 2 values, `B` have 3 and `C` have 2. Give `|(A^B)^C|` and `|A^(B × C)|`. Name the two maps between the function types and say why the counts agree.",
-            "es": "Define un isomorfismo. Sean `A` con 2 valores, `B` con 3 y `C` con 2. Da `|(A^B)^C|` y `|A^(B × C)|`. Nombra los dos mapas entre los tipos de función y di por qué los conteos coinciden."
+            "en": "A folder holds one file with the name `member list.txt`. Compare `rm member list.txt` with `rm \"member list.txt\"`. Say how many file names each command passes to `rm` and which command deletes the file. Name two checks that you do before a delete.",
+            "es": "Una carpeta contiene un archivo con el nombre `member list.txt`. Compara `rm member list.txt` con `rm \"member list.txt\"`. Di cuántos nombres de archivo pasa cada comando a `rm` y qué comando borra el archivo. Nombra dos comprobaciones que haces antes de borrar."
           },
-          "bankItemIds": ["B-MA02-0004"],
+          "bankItemIds": [
+            "B-TS20-0012"
+          ],
           "rubric": [
             {
-              "id": "pair-equations",
+              "id": "two-words",
               "points": 5,
               "text": {
-                "en": "Defines an isomorphism as a pair `f` and `g` with `g ∘ f = id_A` and `f ∘ g = id_B`.",
-                "es": "Define un isomorfismo como un par `f` y `g` con `g ∘ f = id_A` y `f ∘ g = id_B`."
+                "en": "Says that the unquoted name gives two arguments.",
+                "es": "Dice que el nombre sin comillas da dos argumentos."
               }
             },
             {
-              "id": "counts",
+              "id": "one-word",
               "points": 5,
               "text": {
-                "en": "Gives the correct count for both `|(A^B)^C|` and `|A^(B × C)|`.",
-                "es": "Da el conteo correcto para `|(A^B)^C|` y `|A^(B × C)|`."
+                "en": "Says that the quoted name gives one argument.",
+                "es": "Dice que el nombre entre comillas da un argumento."
               }
             },
             {
-              "id": "maps-order",
+              "id": "result",
               "points": 5,
               "text": {
-                "en": "Names `toCurried` and `fromCurried`, and says the converters swap the pair while `curry` preserves order.",
-                "es": "Nombra `toCurried` y `fromCurried`, y dice que los conversores intercambian el par mientras `curry` conserva el orden."
+                "en": "Says which command deletes the file.",
+                "es": "Dice qué comando borra el archivo."
               }
             },
             {
-              "id": "total-functions",
+              "id": "checks",
               "points": 5,
               "text": {
-                "en": "Says both sides count total functions from a pair to `A`, with a bijection between the two forms.",
-                "es": "Dice que ambos lados cuentan funciones totales de un par a `A`, con una biyección entre las dos formas."
+                "en": "Names two checks before a delete.",
+                "es": "Nombra dos comprobaciones antes de borrar."
               }
             }
           ],
           "checks": [
             {
-              "id": "curried-count",
+              "id": "unquoted-argument-count",
               "prompt": {
-                "en": "Give `|(A^B)^C|` for these values.",
-                "es": "Da `|(A^B)^C|` para estos valores."
+                "en": "How many file names does `rm member list.txt` pass to `rm`?",
+                "es": "¿Cuántos nombres de archivo pasa `rm member list.txt` a `rm`?"
               },
-              "answers": ["64"]
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
             },
             {
-              "id": "product-count",
+              "id": "unquoted-folder-count",
               "prompt": {
-                "en": "Give `|A^(B × C)|` for these values.",
-                "es": "Da `|A^(B × C)|` para estos valores."
+                "en": "In an empty folder you run `mkdir new folder`. How many folders exist after the command?",
+                "es": "En una carpeta vacía ejecutas `mkdir new folder`. ¿Cuántas carpetas existen después del comando?"
               },
-              "answers": ["64"]
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
             }
           ]
         },
         {
-          "id": "product-sum",
+          "id": "copy-and-move",
           "title": {
-            "en": "Product and sum isomorphisms",
-            "es": "Isomorfismos de producto y suma"
+            "en": "Copy, move and count",
+            "es": "Copia, mueve y cuenta"
           },
           "prompt": {
-            "en": "Write the two maps for `A × 1 ≅ A` and the two maps for `A + 0 ≅ A`. Why can no value fill the `right` branch of `Either<A, Never>`? What does the compiler check, and what does it not prove?",
-            "es": "Escribe los dos mapas para `A × 1 ≅ A` y los dos mapas para `A + 0 ≅ A`. ¿Por qué ningún valor puede llenar la rama `right` de `Either<A, Never>`? ¿Qué comprueba el compilador y qué no demuestra?"
+            "en": "Start in an empty folder and run these commands in order: `mkdir -p rules/2026`, `touch rules/2026/a.txt rules/2026/b.txt`, `cp rules/2026/a.txt rules/a-copy.txt`, `mv rules/2026/b.txt rules/`. Draw the final tree. Explain the difference between `cp` and `mv`, why `mkdir` needs `-p` here, and what `cp` does when the target exists.",
+            "es": "Empieza en una carpeta vacía y ejecuta estos comandos en orden: `mkdir -p rules/2026`, `touch rules/2026/a.txt rules/2026/b.txt`, `cp rules/2026/a.txt rules/a-copy.txt`, `mv rules/2026/b.txt rules/`. Dibuja el árbol final. Explica la diferencia entre `cp` y `mv`, por qué `mkdir` necesita `-p` aquí y qué hace `cp` cuando el destino existe."
           },
-          "bankItemIds": ["B-MA02-0005"],
+          "bankItemIds": [
+            "B-TS20-0013"
+          ],
           "rubric": [
             {
-              "id": "unit-pair",
+              "id": "tree",
               "points": 5,
               "text": {
-                "en": "Gives both maps for `A × 1` and states the round trip.",
-                "es": "Da ambos mapas para `A × 1` y enuncia la ida y vuelta."
+                "en": "Draws the correct final tree.",
+                "es": "Dibuja el árbol final correcto."
               }
             },
             {
-              "id": "either-maps",
+              "id": "copy-move",
               "points": 5,
               "text": {
-                "en": "Gives `toEither(a) = { tag: 'left', value: a }` and `fromEither(e) = e.value`.",
-                "es": "Da `toEither(a) = { tag: 'left', value: a }` y `fromEither(e) = e.value`."
+                "en": "Says that `cp` keeps the original and `mv` does not.",
+                "es": "Dice que `cp` conserva el original y `mv` no."
               }
             },
             {
-              "id": "never-branch",
+              "id": "parents",
               "points": 5,
               "text": {
-                "en": "Explains why the `right` branch of `Either<A, Never>` cannot be built.",
-                "es": "Explica por qué la rama `right` de `Either<A, Never>` no se puede construir."
+                "en": "Says that `-p` creates the missing parent.",
+                "es": "Dice que `-p` crea la carpeta superior que falta."
               }
             },
             {
-              "id": "compiler-limit",
+              "id": "overwrite",
               "points": 5,
               "text": {
-                "en": "Says the compiler checks the types and samples, not both round trips for every input, totality or purity.",
-                "es": "Dice que el compilador comprueba los tipos y las muestras, no ambas idas y vueltas para cada entrada, la totalidad o la pureza."
+                "en": "Says that `cp` overwrites without a question.",
+                "es": "Dice que `cp` sobrescribe sin preguntar."
               }
             }
           ],
           "checks": [
             {
-              "id": "never-values",
+              "id": "files-in-2026",
               "prompt": {
-                "en": "How many values does `Never` have?",
-                "es": "¿Cuántos valores tiene `Never`?"
+                "en": "How many files does `rules/2026` hold at the end?",
+                "es": "¿Cuántos archivos contiene `rules/2026` al final?"
               },
-              "answers": ["0", "zero", "cero"]
+              "answers": [
+                "1",
+                "one",
+                "uno"
+              ]
             },
             {
-              "id": "unit-value",
+              "id": "files-under-rules",
               "prompt": {
-                "en": "Which value fills the second slot of `toUnitPair(a)`?",
-                "es": "¿Qué valor ocupa la segunda posición de `toUnitPair(a)`?"
+                "en": "How many files are in `rules` and in all folders below it at the end?",
+                "es": "¿Cuántos archivos hay en `rules` y en todas las carpetas de debajo al final?"
               },
-              "answers": ["undefined"]
+              "answers": [
+                "3",
+                "three",
+                "tres"
+              ]
             }
           ]
         },
         {
-          "id": "product-exponential",
+          "id": "read-then-delete",
           "title": {
-            "en": "Product-exponential converters",
-            "es": "Conversores producto-exponencial"
+            "en": "Read, list, then delete",
+            "es": "Lee, lista y luego borra"
           },
           "prompt": {
-            "en": "Write generic `to` and `from` functions for `(A × B)^C ≅ A^C × B^C`. State both round-trip equations. Use `number` for `C`, `Plan` for `A` and `number` for `B`. With `f(c) = [c > 0 ? 'basic' : 'plus', c]`, check both directions on `c = 3` and `c = -5`. Say one thing TypeScript does not prove.",
-            "es": "Escribe funciones genéricas `to` y `from` para `(A × B)^C ≅ A^C × B^C`. Enuncia ambas ecuaciones de ida y vuelta. Usa `number` para `C`, `Plan` para `A` y `number` para `B`. Con `f(c) = [c > 0 ? 'basic' : 'plus', c]`, comprueba ambas direcciones en `c = 3` y `c = -5`. Di una cosa que TypeScript no demuestra."
+            "en": "You run `echo one > log.txt`, `echo two >> log.txt` and `echo three > log.txt`. Explain the final content and what `wc -l` counts. Then a folder holds `data-1.txt`, `data-2.txt` and `rules.txt`. Write the safe two-command sequence that deletes only the two data files, and say why the order matters.",
+            "es": "Ejecutas `echo one > log.txt`, `echo two >> log.txt` y `echo three > log.txt`. Explica el contenido final y qué cuenta `wc -l`. Luego una carpeta contiene `data-1.txt`, `data-2.txt` y `rules.txt`. Escribe la secuencia segura de dos comandos que borra solo los dos archivos de datos y di por qué importa el orden."
           },
-          "bankItemIds": ["B-MA02-0006"],
+          "bankItemIds": [
+            "B-TS20-0014"
+          ],
           "rubric": [
             {
-              "id": "generic-functions",
+              "id": "redirect",
               "points": 5,
               "text": {
-                "en": "Writes generic `to` and `from` with the declared tuple and function types.",
-                "es": "Escribe `to` y `from` genéricas con los tipos de tupla y función declarados."
+                "en": "Says that `>` replaces and `>>` adds.",
+                "es": "Dice que `>` reemplaza y `>>` agrega."
               }
             },
             {
-              "id": "equations",
+              "id": "newlines",
               "points": 5,
               "text": {
-                "en": "States `from(to(f)) = f` and `to(from(pair)) = pair`.",
-                "es": "Enuncia `from(to(f)) = f` y `to(from(pair)) = pair`."
+                "en": "Says that `wc -l` counts newline characters.",
+                "es": "Dice que `wc -l` cuenta caracteres de nueva línea."
               }
             },
             {
-              "id": "four-results",
+              "id": "sequence",
               "points": 5,
               "text": {
-                "en": "Reports the four results at `c = 3` and `c = -5` in both directions.",
-                "es": "Informa los cuatro resultados en `c = 3` y `c = -5`, en ambas direcciones."
+                "en": "Writes `ls data*` before `rm data*`.",
+                "es": "Escribe `ls data*` antes de `rm data*`."
               }
             },
             {
-              "id": "typescript-limit",
+              "id": "no-undo",
               "points": 5,
               "text": {
-                "en": "Says TypeScript checks the declared types and tuples, not the equations for every input, totality or purity.",
-                "es": "Dice que TypeScript comprueba los tipos y las tuplas declaradas, no las ecuaciones para cada entrada, la totalidad o la pureza."
+                "en": "Says that `rm` has no undo.",
+                "es": "Dice que `rm` no se puede deshacer."
               }
             }
           ],
           "checks": [
             {
-              "id": "at-three",
+              "id": "newline-count",
               "prompt": {
-                "en": "For that `f`, give the `Plan` value of `from(to(f))(3)`.",
-                "es": "Para esa `f`, da el valor de tipo `Plan` de `from(to(f))(3)`."
+                "en": "What number does `wc -l log.txt` give after the three `echo` commands?",
+                "es": "¿Qué número da `wc -l log.txt` después de los tres comandos `echo`?"
               },
-              "answers": ["basic"]
+              "answers": [
+                "1",
+                "one",
+                "uno"
+              ]
             },
             {
-              "id": "at-minus-five",
+              "id": "file-after-delete",
               "prompt": {
-                "en": "For that `f`, give the `Plan` value of `from(to(f))(-5)`.",
-                "es": "Para esa `f`, da el valor de tipo `Plan` de `from(to(f))(-5)`."
+                "en": "Which file remains after `rm data*`?",
+                "es": "¿Qué archivo queda después de `rm data*`?"
               },
-              "answers": ["plus"]
+              "answers": [
+                "rules.txt"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M02",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M02-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-NODE-RUNTIME",
+          "C-REPRODUCIBLE-INSTALL"
+        ],
+        "difficulties": [
+          2,
+          3
+        ],
+        "codes": [
+          "TS19"
+        ]
+      },
+      "parts": [
+        {
+          "id": "runtime-roles",
+          "title": {
+            "en": "Three tools, three jobs",
+            "es": "Tres herramientas, tres trabajos"
+          },
+          "prompt": {
+            "en": "Say what Node.js, npm and the TypeScript compiler each do in this course. A machine prints `v22.9.0` for `node -v`, and the course needs 22.11.0 or newer. Compare the two versions and say what you do next. Say what `node -v` changes on the machine.",
+            "es": "Di qué hace cada uno en este curso: Node.js, npm y el compilador de TypeScript. Una máquina imprime `v22.9.0` con `node -v`, y el curso necesita 22.11.0 o posterior. Compara las dos versiones y di qué haces después. Di qué cambia `node -v` en la máquina."
+          },
+          "bankItemIds": [
+            "B-TS19-0011"
+          ],
+          "rubric": [
+            {
+              "id": "node",
+              "points": 5,
+              "text": {
+                "en": "Says that Node.js runs JavaScript.",
+                "es": "Dice que Node.js ejecuta JavaScript."
+              }
+            },
+            {
+              "id": "npm",
+              "points": 5,
+              "text": {
+                "en": "Says that npm installs packages.",
+                "es": "Dice que npm instala paquetes."
+              }
+            },
+            {
+              "id": "compare",
+              "points": 5,
+              "text": {
+                "en": "Compares 9 with 11 as numbers.",
+                "es": "Compara 9 con 11 como números."
+              }
+            },
+            {
+              "id": "no-change",
+              "points": 5,
+              "text": {
+                "en": "Says that a version check changes nothing.",
+                "es": "Dice que leer una versión no cambia nada."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "version-acceptable",
+              "prompt": {
+                "en": "Is `v22.9.0` acceptable when the minimum is 22.11.0? Answer yes or no.",
+                "es": "¿Es aceptable `v22.9.0` cuando el mínimo es 22.11.0? Responde sí o no."
+              },
+              "answers": [
+                "no"
+              ]
+            },
+            {
+              "id": "init-file",
+              "prompt": {
+                "en": "Which file does `npm init -y` write?",
+                "es": "¿Qué archivo escribe `npm init -y`?"
+              },
+              "answers": [
+                "package.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dependency-folder",
+          "title": {
+            "en": "Run a tool, install a dependency",
+            "es": "Ejecuta una herramienta, instala una dependencia"
+          },
+          "prompt": {
+            "en": "Read `npx --yes typescript@7.0.2 --version`. Name the package, the version, and the meaning of `--yes`. Say what the command prints and whether it changes `package.json`. Then compare it with `npm install typescript@7.0.2`.",
+            "es": "Lee `npx --yes typescript@7.0.2 --version`. Nombra el paquete, la versión y el significado de `--yes`. Di qué imprime el comando y si cambia `package.json`. Luego compáralo con `npm install typescript@7.0.2`."
+          },
+          "bankItemIds": [
+            "B-TS19-0012"
+          ],
+          "rubric": [
+            {
+              "id": "package",
+              "points": 5,
+              "text": {
+                "en": "Names the package and its version.",
+                "es": "Nombra el paquete y su versión."
+              }
+            },
+            {
+              "id": "yes",
+              "points": 5,
+              "text": {
+                "en": "Explains `--yes`.",
+                "es": "Explica `--yes`."
+              }
+            },
+            {
+              "id": "no-record",
+              "points": 5,
+              "text": {
+                "en": "Says that `npx` does not change `package.json`.",
+                "es": "Dice que `npx` no cambia `package.json`."
+              }
+            },
+            {
+              "id": "install",
+              "points": 5,
+              "text": {
+                "en": "Says where `npm install` puts and records the package.",
+                "es": "Dice dónde `npm install` coloca y registra el paquete."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "compiler-version-line",
+              "prompt": {
+                "en": "Give the line that `npx --yes typescript@7.0.2 --version` prints.",
+                "es": "Da la línea que imprime `npx --yes typescript@7.0.2 --version`."
+              },
+              "answers": [
+                "Version 7.0.2"
+              ]
+            },
+            {
+              "id": "dependency-folder-name",
+              "prompt": {
+                "en": "Into which folder of the project does npm put the installed packages?",
+                "es": "¿En qué carpeta del proyecto coloca npm los paquetes instalados?"
+              },
+              "answers": [
+                "node_modules",
+                "node_modules/",
+                "./node_modules"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "named-scripts",
+          "title": {
+            "en": "Give a command a name",
+            "es": "Da un nombre a un comando"
+          },
+          "prompt": {
+            "en": "A team wants one command for the check of a pension rule. `package.json` has `\"scripts\": { \"check\": \"node -v\", \"total\": \"echo 42\" }`. Explain the key and the value of a script. Write the entry for a script with the key `rule` that runs `node rule.js`. Say why a named command is better than a command in the shell history.",
+            "es": "Un equipo quiere un solo comando para comprobar una regla de pensión. `package.json` tiene `\"scripts\": { \"check\": \"node -v\", \"total\": \"echo 42\" }`. Explica la clave y el valor de un script. Escribe la entrada de un script con la clave `rule` que ejecuta `node rule.js`. Di por qué un comando con nombre es mejor que un comando en el historial de la shell."
+          },
+          "bankItemIds": [
+            "B-TS19-0013"
+          ],
+          "rubric": [
+            {
+              "id": "key",
+              "points": 5,
+              "text": {
+                "en": "Says that the key is the name.",
+                "es": "Dice que la clave es el nombre."
+              }
+            },
+            {
+              "id": "value",
+              "points": 5,
+              "text": {
+                "en": "Says that the value is the command.",
+                "es": "Dice que el valor es el comando."
+              }
+            },
+            {
+              "id": "entry",
+              "points": 5,
+              "text": {
+                "en": "Writes a valid JSON entry for `rule`.",
+                "es": "Escribe una entrada JSON válida para `rule`."
+              }
+            },
+            {
+              "id": "shared",
+              "points": 5,
+              "text": {
+                "en": "Says that the project records the command for all machines.",
+                "es": "Dice que el proyecto registra el comando para todas las máquinas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "run-check-command",
+              "prompt": {
+                "en": "Write the npm command that runs the script with the key `check`.",
+                "es": "Escribe el comando de npm que ejecuta el script con la clave `check`."
+              },
+              "answers": [
+                "npm run check"
+              ]
+            },
+            {
+              "id": "total-script-output",
+              "prompt": {
+                "en": "What does the script `total` print as its own output?",
+                "es": "¿Qué imprime el script `total` como salida propia?"
+              },
+              "answers": [
+                "42"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "range-and-tree",
+          "title": {
+            "en": "A range and an exact tree",
+            "es": "Un rango y un árbol exacto"
+          },
+          "prompt": {
+            "en": "`package.json` asks for `\"typescript\": \"^7.0.2\"`. The lockfile records 7.0.2. The registry then publishes 7.1.0. Explain what the caret permits, which version a plain `npm install` uses, and why the lockfile belongs in the project history.",
+            "es": "`package.json` pide `\"typescript\": \"^7.0.2\"`. El archivo de bloqueo registra 7.0.2. Después el registro publica 7.1.0. Explica qué permite el acento circunflejo, qué versión usa un `npm install` simple y por qué el archivo de bloqueo pertenece al historial del proyecto."
+          },
+          "bankItemIds": [
+            "B-TS19-0014"
+          ],
+          "rubric": [
+            {
+              "id": "caret",
+              "points": 5,
+              "text": {
+                "en": "Explains what the caret permits.",
+                "es": "Explica qué permite el acento circunflejo."
+              }
+            },
+            {
+              "id": "locked",
+              "points": 5,
+              "text": {
+                "en": "Says that the lockfile version wins when it satisfies the range.",
+                "es": "Dice que la versión bloqueada gana cuando cumple el rango."
+              }
+            },
+            {
+              "id": "exact",
+              "points": 5,
+              "text": {
+                "en": "Says that the lockfile records an exact tree.",
+                "es": "Dice que el archivo de bloqueo registra un árbol exacto."
+              }
+            },
+            {
+              "id": "history",
+              "points": 5,
+              "text": {
+                "en": "Gives a reason to keep the lockfile with the project.",
+                "es": "Da una razón para guardar el archivo de bloqueo con el proyecto."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "installed-version",
+              "prompt": {
+                "en": "Which TypeScript version does the plain `npm install` install here?",
+                "es": "¿Qué versión de TypeScript instala aquí el `npm install` simple?"
+              },
+              "answers": [
+                "7.0.2",
+                "v7.0.2"
+              ]
+            },
+            {
+              "id": "exact-tree-file",
+              "prompt": {
+                "en": "Which file records the exact tree?",
+                "es": "¿Qué archivo registra el árbol exacto?"
+              },
+              "answers": [
+                "package-lock.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "clean-install",
+          "title": {
+            "en": "Rebuild on a clean machine",
+            "es": "Reconstruye en una máquina limpia"
+          },
+          "prompt": {
+            "en": "A build server must install the recorded tree and nothing else. Compare `npm install` with `npm ci` on three points: the lockfile that each needs, the folder that `npm ci` removes, and the result when the lockfile and `package.json` do not agree. Say which command changes the tree and which command rebuilds it.",
+            "es": "Un servidor de compilación debe instalar el árbol registrado y nada más. Compara `npm install` con `npm ci` en tres puntos: el archivo de bloqueo que necesita cada uno, la carpeta que `npm ci` elimina y el resultado cuando el archivo de bloqueo y `package.json` no coinciden. Di qué comando cambia el árbol y cuál lo reconstruye."
+          },
+          "bankItemIds": [
+            "B-TS19-0015"
+          ],
+          "rubric": [
+            {
+              "id": "needs-lock",
+              "points": 5,
+              "text": {
+                "en": "Says that `npm ci` needs the lockfile.",
+                "es": "Dice que `npm ci` necesita el archivo de bloqueo."
+              }
+            },
+            {
+              "id": "removes",
+              "points": 5,
+              "text": {
+                "en": "Names the folder that `npm ci` removes.",
+                "es": "Nombra la carpeta que `npm ci` elimina."
+              }
+            },
+            {
+              "id": "mismatch",
+              "points": 5,
+              "text": {
+                "en": "Says that a mismatch gives an error.",
+                "es": "Dice que una diferencia da un error."
+              }
+            },
+            {
+              "id": "choice",
+              "points": 5,
+              "text": {
+                "en": "Says when to use each command.",
+                "es": "Dice cuándo usar cada comando."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "ci-without-lockfile",
+              "prompt": {
+                "en": "A project has `package.json` and no lockfile. Does `npm ci` succeed? Answer yes or no.",
+                "es": "Un proyecto tiene `package.json` y no tiene archivo de bloqueo. ¿Termina bien `npm ci`? Responde sí o no."
+              },
+              "answers": [
+                "no"
+              ]
+            },
+            {
+              "id": "ci-removed-folder",
+              "prompt": {
+                "en": "Which folder does `npm ci` remove before it installs?",
+                "es": "¿Qué carpeta elimina `npm ci` antes de instalar?"
+              },
+              "answers": [
+                "node_modules",
+                "node_modules/",
+                "./node_modules"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M03",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M03-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-COMPILER-OPTIONS",
+          "C-MODULES-SOURCE-MAPS"
+        ],
+        "difficulties": [
+          2,
+          3
+        ],
+        "codes": [
+          "TS16",
+          "TS19"
+        ]
+      },
+      "parts": [
+        {
+          "id": "strict-check",
+          "title": {
+            "en": "Let strict find the gap",
+            "es": "Deja que strict encuentre el hueco"
+          },
+          "prompt": {
+            "en": "A fictional rule says: the annual amount is twelve monthly amounts. A teammate writes `export function annual(monthly) { return monthly * 12; }`. Explain what `strict` reports and why. Write the typed function. Say why the options belong in `tsconfig.json` and not in one command.",
+            "es": "Una regla ficticia dice: el monto anual son doce montos mensuales. Una persona del equipo escribe `export function annual(monthly) { return monthly * 12; }`. Explica qué informa `strict` y por qué. Escribe la función con tipos. Di por qué las opciones pertenecen a `tsconfig.json` y no a un solo comando."
+          },
+          "bankItemIds": [
+            "B-TS19-0016"
+          ],
+          "rubric": [
+            {
+              "id": "implicit-any",
+              "points": 5,
+              "text": {
+                "en": "Says that the parameter has an implicit `any` type.",
+                "es": "Dice que el parámetro tiene un tipo `any` implícito."
+              }
+            },
+            {
+              "id": "typed-function",
+              "points": 5,
+              "text": {
+                "en": "Writes the parameter type and the return type.",
+                "es": "Escribe el tipo del parámetro y el del resultado."
+              }
+            },
+            {
+              "id": "shared-file",
+              "points": 5,
+              "text": {
+                "en": "Says that all machines read the same file.",
+                "es": "Dice que todas las máquinas leen el mismo archivo."
+              }
+            },
+            {
+              "id": "rule-kept",
+              "points": 5,
+              "text": {
+                "en": "Keeps the factor 12 of the rule.",
+                "es": "Conserva el factor 12 de la regla."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "implicit-any-code",
+              "prompt": {
+                "en": "Give the error code for the untyped `monthly` parameter under `strict`.",
+                "es": "Da el código de error del parámetro `monthly` sin tipo con `strict`."
+              },
+              "answers": [
+                "TS7006"
+              ]
+            },
+            {
+              "id": "null-rate-code",
+              "prompt": {
+                "en": "Give the error code for `const rate: number = null;` under `strict`.",
+                "es": "Da el código de error de `const rate: number = null;` con `strict`."
+              },
+              "answers": [
+                "TS2322"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "check-without-output",
+          "title": {
+            "en": "What a clean check proves",
+            "es": "Qué demuestra una comprobación limpia"
+          },
+          "prompt": {
+            "en": "The rule is: the annual amount is twelve monthly amounts. The code says `const annual = (monthly: number): number => monthly * 10;`. You run `npx tsc --noEmit` and it prints nothing. Say what the compiler checked, what it did not check, and which files it wrote. Write one test that catches the error.",
+            "es": "La regla es: el monto anual son doce montos mensuales. El código dice `const annual = (monthly: number): number => monthly * 10;`. Ejecutas `npx tsc --noEmit` y no imprime nada. Di qué comprobó el compilador, qué no comprobó y qué archivos escribió. Escribe una prueba que detecte el error."
+          },
+          "bankItemIds": [
+            "B-TS19-0017"
+          ],
+          "rubric": [
+            {
+              "id": "checked",
+              "points": 5,
+              "text": {
+                "en": "Says that the types agree.",
+                "es": "Dice que los tipos coinciden."
+              }
+            },
+            {
+              "id": "not-checked",
+              "points": 5,
+              "text": {
+                "en": "Says that the compiler does not know the business rule.",
+                "es": "Dice que el compilador no conoce la regla de negocio."
+              }
+            },
+            {
+              "id": "no-files",
+              "points": 5,
+              "text": {
+                "en": "Says that `--noEmit` writes no JavaScript.",
+                "es": "Dice que `--noEmit` no escribe JavaScript."
+              }
+            },
+            {
+              "id": "test",
+              "points": 5,
+              "text": {
+                "en": "Writes a test with an expected value from the rule.",
+                "es": "Escribe una prueba con un valor esperado de la regla."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "noemit-file-count",
+              "prompt": {
+                "en": "How many `.js` files does `npx tsc --noEmit` write for this project?",
+                "es": "¿Cuántos archivos `.js` escribe `npx tsc --noEmit` para este proyecto?"
+              },
+              "answers": [
+                "0",
+                "zero",
+                "cero",
+                "none",
+                "ninguno"
+              ]
+            },
+            {
+              "id": "wrong-factor-value",
+              "prompt": {
+                "en": "What does `annual(100)` return with the code above?",
+                "es": "¿Qué devuelve `annual(100)` con el código anterior?"
+              },
+              "answers": [
+                "1000"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "output-files",
+          "title": {
+            "en": "Find the output",
+            "es": "Encuentra la salida"
+          },
+          "prompt": {
+            "en": "A project has `rootDir` `src`, `outDir` `dist` and `sourceMap` `true`. The source file is `src/rules/age.ts`. Name the two output files with their paths. Explain what each one is for. Say why you do not edit `dist` by hand.",
+            "es": "Un proyecto tiene `rootDir` `src`, `outDir` `dist` y `sourceMap` `true`. El archivo fuente es `src/rules/age.ts`. Nombra los dos archivos de salida con sus rutas. Explica para qué sirve cada uno. Di por qué no editas `dist` a mano."
+          },
+          "bankItemIds": [
+            "B-TS19-0018"
+          ],
+          "rubric": [
+            {
+              "id": "structure",
+              "points": 5,
+              "text": {
+                "en": "Says that `dist` keeps the structure of `src`.",
+                "es": "Dice que `dist` conserva la estructura de `src`."
+              }
+            },
+            {
+              "id": "run-file",
+              "points": 5,
+              "text": {
+                "en": "Says which file Node.js runs.",
+                "es": "Dice qué archivo ejecuta Node.js."
+              }
+            },
+            {
+              "id": "map-file",
+              "points": 5,
+              "text": {
+                "en": "Says that the map points to the source position.",
+                "es": "Dice que el mapa apunta a la posición fuente."
+              }
+            },
+            {
+              "id": "generated",
+              "points": 5,
+              "text": {
+                "en": "Says that a new build replaces `dist`.",
+                "es": "Dice que una compilación nueva reemplaza `dist`."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "emitted-js-path",
+              "prompt": {
+                "en": "Give the path of the emitted JavaScript file.",
+                "es": "Da la ruta del archivo JavaScript emitido."
+              },
+              "answers": [
+                "dist/rules/age.js",
+                "./dist/rules/age.js"
+              ]
+            },
+            {
+              "id": "emitted-map-path",
+              "prompt": {
+                "en": "Give the path of the source map.",
+                "es": "Da la ruta del mapa de código fuente."
+              },
+              "answers": [
+                "dist/rules/age.js.map",
+                "./dist/rules/age.js.map"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "erase-or-check",
+          "title": {
+            "en": "Erased types do not check",
+            "es": "Los tipos borrados no comprueban"
+          },
+          "prompt": {
+            "en": "A form sends an age as text. A teammate writes `const age: number = \"65\"; console.log(age + 1);`. A fast tool removes the types and runs the program. Say what the program prints and why. Say what `npx tsc --noEmit` reports. Write one correct line that changes the text to a number.",
+            "es": "Un formulario envía una edad como texto. Una persona del equipo escribe `const age: number = \"65\"; console.log(age + 1);`. Una herramienta rápida quita los tipos y ejecuta el programa. Di qué imprime el programa y por qué. Di qué informa `npx tsc --noEmit`. Escribe una línea correcta que cambie el texto a número."
+          },
+          "bankItemIds": [
+            "B-TS19-0019"
+          ],
+          "rubric": [
+            {
+              "id": "erased",
+              "points": 5,
+              "text": {
+                "en": "Says that the annotation has no runtime effect.",
+                "es": "Dice que la anotación no tiene efecto en ejecución."
+              }
+            },
+            {
+              "id": "joined-text",
+              "points": 5,
+              "text": {
+                "en": "Explains the text result of `+`.",
+                "es": "Explica el resultado de texto de `+`."
+              }
+            },
+            {
+              "id": "check-step",
+              "points": 5,
+              "text": {
+                "en": "Says that the type check is a separate step.",
+                "es": "Dice que la comprobación de tipos es un paso aparte."
+              }
+            },
+            {
+              "id": "conversion",
+              "points": 5,
+              "text": {
+                "en": "Writes a line that converts the text.",
+                "es": "Escribe una línea que convierte el texto."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "erased-output",
+              "prompt": {
+                "en": "What does the program print after the types are removed?",
+                "es": "¿Qué imprime el programa después de quitar los tipos?"
+              },
+              "answers": [
+                "651"
+              ]
+            },
+            {
+              "id": "erased-code",
+              "prompt": {
+                "en": "Which error code does `npx tsc --noEmit` report?",
+                "es": "¿Qué código de error informa `npx tsc --noEmit`?"
+              },
+              "answers": [
+                "TS2322"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "module-format",
+          "title": {
+            "en": "Choose the module format",
+            "es": "Elige el formato de módulo"
+          },
+          "prompt": {
+            "en": "Under `module` `nodenext`, `src/main.ts` imports `rate` from `src/rate.ts`. Write the import line. Explain why the specifier ends in `.js`. Then say how Node.js decides the format of `rule.js` and of `rule.mjs`, and why a project must record its choice.",
+            "es": "Con `module` `nodenext`, `src/main.ts` importa `rate` desde `src/rate.ts`. Escribe la línea de importación. Explica por qué el especificador termina en `.js`. Luego di cómo decide Node.js el formato de `rule.js` y de `rule.mjs`, y por qué un proyecto debe registrar su elección."
+          },
+          "bankItemIds": [
+            "B-TS16-0001"
+          ],
+          "rubric": [
+            {
+              "id": "import-line",
+              "points": 5,
+              "text": {
+                "en": "Writes a correct import line.",
+                "es": "Escribe una línea de importación correcta."
+              }
+            },
+            {
+              "id": "emitted-name",
+              "points": 5,
+              "text": {
+                "en": "Says that the specifier names the emitted file.",
+                "es": "Dice que el especificador nombra el archivo emitido."
+              }
+            },
+            {
+              "id": "extension",
+              "points": 5,
+              "text": {
+                "en": "Says that `.mjs` is always an ES module.",
+                "es": "Dice que `.mjs` siempre es un módulo ES."
+              }
+            },
+            {
+              "id": "type-field",
+              "points": 5,
+              "text": {
+                "en": "Says that `.js` follows the `type` field.",
+                "es": "Dice que `.js` sigue el campo `type`."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "import-specifier",
+              "prompt": {
+                "en": "Give the specifier that `src/main.ts` uses for `src/rate.ts`.",
+                "es": "Da el especificador que usa `src/main.ts` para `src/rate.ts`."
+              },
+              "answers": [
+                "./rate.js",
+                "'./rate.js'",
+                "\"./rate.js\""
+              ]
+            },
+            {
+              "id": "mjs-format",
+              "prompt": {
+                "en": "A package has `\"type\": \"commonjs\"`. Is `rule.mjs` an ES module? Answer yes or no.",
+                "es": "Un paquete tiene `\"type\": \"commonjs\"`. ¿Es `rule.mjs` un módulo ES? Responde sí o no."
+              },
+              "answers": [
+                "yes",
+                "sí",
+                "si"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M04",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M04-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-DIAGNOSTICS",
+          "C-GIT-VERIFICATION"
+        ],
+        "difficulties": [
+          2,
+          3
+        ],
+        "codes": [
+          "TS19",
+          "TS20"
+        ]
+      },
+      "parts": [
+        {
+          "id": "read-diagnostic",
+          "title": {
+            "en": "Read a diagnostic",
+            "es": "Lee un diagnóstico"
+          },
+          "prompt": {
+            "en": "The compiler prints `src/rule.ts(7,10): error TS2322: Type 'string' is not assignable to type 'number'.` Name the four parts of the report. Then look at `const annual = (monthly: number): number => monthly * 12 + \" per year\";`. Say why the compiler rejects it and write a correction that keeps the number and the label apart.",
+            "es": "El compilador imprime `src/rule.ts(7,10): error TS2322: Type 'string' is not assignable to type 'number'.` Nombra las cuatro partes del informe. Luego mira `const annual = (monthly: number): number => monthly * 12 + \" per year\";`. Di por qué el compilador la rechaza y escribe una corrección que mantenga separados el número y la etiqueta."
+          },
+          "bankItemIds": [
+            "B-TS19-0020"
+          ],
+          "rubric": [
+            {
+              "id": "four-parts",
+              "points": 5,
+              "text": {
+                "en": "Names file, place, code and text.",
+                "es": "Nombra archivo, lugar, código y texto."
+              }
+            },
+            {
+              "id": "promise",
+              "points": 5,
+              "text": {
+                "en": "Compares the returned type with the promised type.",
+                "es": "Compara el tipo devuelto con el tipo prometido."
+              }
+            },
+            {
+              "id": "correction",
+              "points": 5,
+              "text": {
+                "en": "Writes a function that returns the number.",
+                "es": "Escribe una función que devuelve el número."
+              }
+            },
+            {
+              "id": "one-job",
+              "points": 5,
+              "text": {
+                "en": "Gives the label to a second function.",
+                "es": "Da la etiqueta a una segunda función."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "diagnostic-line",
+              "prompt": {
+                "en": "Which line number does the first report name?",
+                "es": "¿Qué número de línea nombra el primer informe?"
+              },
+              "answers": [
+                "7"
+              ]
+            },
+            {
+              "id": "label-code",
+              "prompt": {
+                "en": "Give the error code for the `annual` line with `\" per year\"`.",
+                "es": "Da el código de error de la línea `annual` con `\" per year\"`."
+              },
+              "answers": [
+                "TS2322"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "read-stack",
+          "title": {
+            "en": "Read a call path",
+            "es": "Lee un camino de llamadas"
+          },
+          "prompt": {
+            "en": "A program stops with `Error: age is missing`. The frames are, from the top: `at readAge (src/age.ts:4)`, `at checkMember (src/member.ts:9)`, `at src/main.ts:2`. Say where the error started and how the program arrived there. Say what a source map adds to this report. Say why the first frame can differ from the cause.",
+            "es": "Un programa se detiene con `Error: age is missing`. Los marcos son, desde arriba: `at readAge (src/age.ts:4)`, `at checkMember (src/member.ts:9)`, `at src/main.ts:2`. Di dónde empezó el error y cómo llegó allí el programa. Di qué agrega un mapa de código fuente a este informe. Di por qué el primer marco puede ser distinto de la causa."
+          },
+          "bankItemIds": [
+            "B-TS20-0015"
+          ],
+          "rubric": [
+            {
+              "id": "start",
+              "points": 5,
+              "text": {
+                "en": "Names the first frame as the start of the error.",
+                "es": "Nombra el primer marco como inicio del error."
+              }
+            },
+            {
+              "id": "path",
+              "points": 5,
+              "text": {
+                "en": "Gives the call path in the correct order.",
+                "es": "Da el camino de llamadas en el orden correcto."
+              }
+            },
+            {
+              "id": "maps",
+              "points": 5,
+              "text": {
+                "en": "Says that a source map names the source lines.",
+                "es": "Dice que un mapa nombra las líneas fuente."
+              }
+            },
+            {
+              "id": "cause",
+              "points": 5,
+              "text": {
+                "en": "Separates the stop from the cause.",
+                "es": "Separa el lugar de la causa."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "first-frame-file",
+              "prompt": {
+                "en": "Which file does the first frame name?",
+                "es": "¿Qué archivo nombra el primer marco?"
+              },
+              "answers": [
+                "src/age.ts",
+                "age.ts"
+              ]
+            },
+            {
+              "id": "caller-name",
+              "prompt": {
+                "en": "Which function called `readAge`?",
+                "es": "¿Qué función llamó a `readAge`?"
+              },
+              "answers": [
+                "checkMember",
+                "checkMember()"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wrong-value",
+          "title": {
+            "en": "A wrong value with correct types",
+            "es": "Un valor incorrecto con tipos correctos"
+          },
+          "prompt": {
+            "en": "The fictional rule says: the annual amount is twelve monthly amounts. The code is `const annual = (monthly: number): number => monthly + 12;`. Say what the compiler reports. Give the value for a monthly amount of 100 and the value that the rule needs. Write one assertion that fails now and passes after the correction.",
+            "es": "La regla ficticia dice: el monto anual son doce montos mensuales. El código es `const annual = (monthly: number): number => monthly + 12;`. Di qué informa el compilador. Da el valor para un monto mensual de 100 y el valor que necesita la regla. Escribe una aserción que falle ahora y pase después de la corrección."
+          },
+          "bankItemIds": [
+            "B-TS20-0016"
+          ],
+          "rubric": [
+            {
+              "id": "no-diagnostic",
+              "points": 5,
+              "text": {
+                "en": "Says that the types agree and gives the reason.",
+                "es": "Dice que los tipos coinciden y da la razón."
+              }
+            },
+            {
+              "id": "two-values",
+              "points": 5,
+              "text": {
+                "en": "Gives the actual value and the expected value.",
+                "es": "Da el valor obtenido y el valor esperado."
+              }
+            },
+            {
+              "id": "assertion",
+              "points": 5,
+              "text": {
+                "en": "Writes an assertion with the expected value from the rule.",
+                "es": "Escribe una aserción con el valor esperado de la regla."
+              }
+            },
+            {
+              "id": "two-jobs",
+              "points": 5,
+              "text": {
+                "en": "Separates the job of a type from the job of a test.",
+                "es": "Separa el trabajo de un tipo del de una prueba."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "wrong-operator-errors",
+              "prompt": {
+                "en": "How many type errors does this line have?",
+                "es": "¿Cuántos errores de tipo tiene esta línea?"
+              },
+              "answers": [
+                "0",
+                "zero",
+                "cero",
+                "none",
+                "ninguno"
+              ]
+            },
+            {
+              "id": "wrong-operator-value",
+              "prompt": {
+                "en": "What does `annual(100)` return before the correction?",
+                "es": "¿Qué devuelve `annual(100)` antes de la corrección?"
+              },
+              "answers": [
+                "112"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boundary-test",
+          "title": {
+            "en": "Test the boundary",
+            "es": "Prueba el límite"
+          },
+          "prompt": {
+            "en": "A fictional rule says: a member can retire at age 65 or older. The code is `const oldEnough = (age: number): boolean => age > 65;`. Choose three whole ages for a test and say why you choose them. Say which age shows the error. Say how a build script knows that `node --test` found a failure.",
+            "es": "Una regla ficticia dice: una persona puede jubilarse a los 65 años o más. El código es `const oldEnough = (age: number): boolean => age > 65;`. Elige tres edades enteras para una prueba y di por qué las eliges. Di qué edad muestra el error. Di cómo sabe un script de compilación que `node --test` encontró un fallo."
+          },
+          "bankItemIds": [
+            "B-TS20-0017"
+          ],
+          "rubric": [
+            {
+              "id": "three-ages",
+              "points": 5,
+              "text": {
+                "en": "Chooses values below, at and above the limit.",
+                "es": "Elige valores por debajo, en y por encima del límite."
+              }
+            },
+            {
+              "id": "limit",
+              "points": 5,
+              "text": {
+                "en": "Says that the limit value shows the error.",
+                "es": "Dice que el valor límite muestra el error."
+              }
+            },
+            {
+              "id": "correction",
+              "points": 5,
+              "text": {
+                "en": "Gives the correct operator.",
+                "es": "Da el operador correcto."
+              }
+            },
+            {
+              "id": "exit",
+              "points": 5,
+              "text": {
+                "en": "Says that the script reads the exit status.",
+                "es": "Dice que el script lee el código de salida."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "boundary-age",
+              "prompt": {
+                "en": "Which whole age gives a wrong result in this code?",
+                "es": "¿Qué edad entera da un resultado incorrecto en este código?"
+              },
+              "answers": [
+                "65"
+              ]
+            },
+            {
+              "id": "failed-test-exit",
+              "prompt": {
+                "en": "With which exit code does `node --test` end when one test fails?",
+                "es": "¿Con qué código de salida termina `node --test` cuando falla una prueba?"
+              },
+              "answers": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "small-commit",
+          "title": {
+            "en": "Commit one idea",
+            "es": "Registra una idea"
+          },
+          "prompt": {
+            "en": "A new repository has two new files, `rule.ts` and `notes.txt`. You run `git add rule.ts` and `git commit -m \"Add the retirement rule\"`. Then you edit `rule.ts`. Say what the commit holds, what `git status --short` shows for each file, and what `git diff` shows. Say why a small commit helps a reviewer and what a commit does not prove.",
+            "es": "Un repositorio nuevo tiene dos archivos nuevos, `rule.ts` y `notes.txt`. Ejecutas `git add rule.ts` y `git commit -m \"Add the retirement rule\"`. Luego editas `rule.ts`. Di qué contiene el commit, qué muestra `git status --short` para cada archivo y qué muestra `git diff`. Di por qué un commit pequeño ayuda a quien revisa y qué no demuestra un commit."
+          },
+          "bankItemIds": [
+            "B-TS20-0018"
+          ],
+          "rubric": [
+            {
+              "id": "index",
+              "points": 5,
+              "text": {
+                "en": "Says that the commit takes the content of the index.",
+                "es": "Dice que el commit toma el contenido del índice."
+              }
+            },
+            {
+              "id": "status",
+              "points": 5,
+              "text": {
+                "en": "Explains the two status lines.",
+                "es": "Explica las dos líneas de estado."
+              }
+            },
+            {
+              "id": "diff",
+              "points": 5,
+              "text": {
+                "en": "Says that `git diff` shows the change outside the index.",
+                "es": "Dice que `git diff` muestra el cambio fuera del índice."
+              }
+            },
+            {
+              "id": "limit",
+              "points": 5,
+              "text": {
+                "en": "Says that a commit does not prove correctness.",
+                "es": "Dice que un commit no demuestra que el código sea correcto."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "commit-file-count",
+              "prompt": {
+                "en": "How many files does the commit hold?",
+                "es": "¿Cuántos archivos contiene el commit?"
+              },
+              "answers": [
+                "1",
+                "one",
+                "uno"
+              ]
+            },
+            {
+              "id": "untracked-mark",
+              "prompt": {
+                "en": "Which two characters does `git status --short` show before `notes.txt`?",
+                "es": "¿Qué dos caracteres muestra `git status --short` antes de `notes.txt`?"
+              },
+              "answers": [
+                "??"
+              ]
             }
           ]
         }
@@ -344,9 +1539,17 @@
         "id": "M13-PILOT",
         "version": 1,
         "count": 6,
-        "objectives": ["C-EXPONENTIALS", "C-CURRYING"],
-        "difficulties": [2, 3],
-        "codes": ["MA02"]
+        "objectives": [
+          "C-EXPONENTIALS",
+          "C-CURRYING"
+        ],
+        "difficulties": [
+          2,
+          3
+        ],
+        "codes": [
+          "MA02"
+        ]
       },
       "parts": [
         {
@@ -359,7 +1562,9 @@
             "en": "Let `A = {a, b}` and `B = {0, 1}`. Give all result pairs in `B^A` and the size `|B^A|`. Write `eval` for one function, state the exponential universal property for a map `g: C × A → B`, say what the equation means, and name one fact the compiler does not prove.",
             "es": "Sean `A = {a, b}` y `B = {0, 1}`. Da todos los pares de resultados en `B^A` y el tamaño `|B^A|`. Escribe `eval` para una función, enuncia la propiedad universal exponencial para un mapa `g: C × A → B`, di qué significa la ecuación y nombra un hecho que el compilador no demuestra."
           },
-          "bankItemIds": ["B-MA02-0007"],
+          "bankItemIds": [
+            "B-MA02-0007"
+          ],
           "rubric": [
             {
               "id": "pairs",
@@ -401,7 +1606,11 @@
                 "en": "For `A = {a, b}` and `B = {0, 1}`, give `|B^A|` as a number.",
                 "es": "Para `A = {a, b}` y `B = {0, 1}`, da `|B^A|` como número."
               },
-              "answers": ["4", "four", "cuatro"]
+              "answers": [
+                "4",
+                "four",
+                "cuatro"
+              ]
             },
             {
               "id": "eval-value",
@@ -409,7 +1618,9 @@
                 "en": "Let `f(a) = 0` and `f(b) = 1`. Give `eval(f, b)`.",
                 "es": "Sean `f(a) = 0` y `f(b) = 1`. Da `eval(f, b)`."
               },
-              "answers": ["1"]
+              "answers": [
+                "1"
+              ]
             }
           ]
         },
@@ -423,7 +1634,10 @@
             "en": "For `type PaymentRule = (participant: Participant) => number`, explain why `const wrong: PaymentRule = (participant) => participant.plan` fails and why `const returning: (threshold: number) => PaymentRule = (t) => (p) => p.age` compiles. Write `PaymentRule`, `RulePair`, `evalRule` and `constantRule`. When a type `A` has 3 values and a type `B` has 2, give `|B^A|`, state the universal property, and name a fact the compiler does not prove.",
             "es": "Para `type PaymentRule = (participant: Participant) => number`, explica por qué falla `const wrong: PaymentRule = (participant) => participant.plan` y por qué compila `const returning: (threshold: number) => PaymentRule = (t) => (p) => p.age`. Escribe `PaymentRule`, `RulePair`, `evalRule` y `constantRule`. Cuando un tipo `A` tiene 3 valores y un tipo `B` tiene 2, da `|B^A|`, enuncia la propiedad universal y nombra un hecho que el compilador no demuestra."
           },
-          "bankItemIds": ["B-MA02-0008", "B-MA02-0009"],
+          "bankItemIds": [
+            "B-MA02-0008",
+            "B-MA02-0009"
+          ],
           "rubric": [
             {
               "id": "wrong-line",
@@ -465,7 +1679,9 @@
                 "en": "Give the TypeScript error code for `const wrong: PaymentRule = (participant) => participant.plan`.",
                 "es": "Da el código de error de TypeScript para `const wrong: PaymentRule = (participant) => participant.plan`."
               },
-              "answers": ["TS2322"]
+              "answers": [
+                "TS2322"
+              ]
             },
             {
               "id": "rule-count",
@@ -473,7 +1689,11 @@
                 "en": "When `A` has 3 values and `B` has 2, give `|B^A|` as a number.",
                 "es": "Cuando `A` tiene 3 valores y `B` tiene 2, da `|B^A|` como número."
               },
-              "answers": ["8", "eight", "ocho"]
+              "answers": [
+                "8",
+                "eight",
+                "ocho"
+              ]
             }
           ]
         },
@@ -487,7 +1707,9 @@
             "en": "Let `A = {basic, plus}`, `B = {1000, 2000}` and `C` have 3 values. Give `|C^(A × B)|` and `|(C^B)^A|`. State what `curry(g)` does for `g: A × B → C`, what `uncurry` does to `curry(g)`, and why the counts agree.",
             "es": "Sean `A = {basic, plus}`, `B = {1000, 2000}` y `C` con 3 valores. Da `|C^(A × B)|` y `|(C^B)^A|`. Enuncia qué hace `curry(g)` para `g: A × B → C`, qué hace `uncurry` con `curry(g)` y por qué coinciden los conteos."
           },
-          "bankItemIds": ["B-MA02-0010"],
+          "bankItemIds": [
+            "B-MA02-0010"
+          ],
           "rubric": [
             {
               "id": "curry-action",
@@ -529,7 +1751,9 @@
                 "en": "With `A = {basic, plus}`, `B = {1000, 2000}` and `C` of size 3, give `|C^(A × B)|`.",
                 "es": "Con `A = {basic, plus}`, `B = {1000, 2000}` y `C` de tamaño 3, da `|C^(A × B)|`."
               },
-              "answers": ["81"]
+              "answers": [
+                "81"
+              ]
             },
             {
               "id": "curry-exponential-count",
@@ -537,7 +1761,9 @@
                 "en": "For the same A, B and C, give `|(C^B)^A|`.",
                 "es": "Para los mismos A, B y C, da `|(C^B)^A|`."
               },
-              "answers": ["81"]
+              "answers": [
+                "81"
+              ]
             }
           ]
         },
@@ -551,7 +1777,9 @@
             "en": "The contribution rule is `contribution('basic', salary) = 5% of salary` and `contribution('plus', salary) = 8% of salary`. Explain why `const curried: (plan: Plan) => (salary: number) => number = (plan) => (salary) => contribution(plan, salary)` compiles and why the same line with `(salary: string)` fails. Say what the compiler checks and what it cannot prove about `uncurry(curry(contribution))`.",
             "es": "La regla de contribución es `contribution('basic', salary) = 5% del salario` y `contribution('plus', salary) = 8% del salario`. Explica por qué compila `const curried: (plan: Plan) => (salary: number) => number = (plan) => (salary) => contribution(plan, salary)` y por qué falla la misma línea con `(salary: string)`. Di qué comprueba el compilador y qué no puede demostrar sobre `uncurry(curry(contribution))`."
           },
-          "bankItemIds": ["B-MA02-0011"],
+          "bankItemIds": [
+            "B-MA02-0011"
+          ],
           "rubric": [
             {
               "id": "curried-line",
@@ -593,7 +1821,9 @@
                 "en": "Give the TypeScript error code for the same curried assignment with `(salary: string)`.",
                 "es": "Da el código de error de TypeScript para la misma asignación currificada con `(salary: string)`."
               },
-              "answers": ["TS2345"]
+              "answers": [
+                "TS2345"
+              ]
             },
             {
               "id": "roundtrip-plus",
@@ -601,7 +1831,9 @@
                 "en": "With the contribution rule above, give `uncurry(curry(contribution))('plus', 2000)`.",
                 "es": "Con la regla de contribución anterior, da `uncurry(curry(contribution))('plus', 2000)`."
               },
-              "answers": ["160"]
+              "answers": [
+                "160"
+              ]
             }
           ]
         },
@@ -615,7 +1847,9 @@
             "en": "Write generic `curry<A, B, C>` and `uncurry<A, B, C>`. Apply `curry` to the contribution rule (`basic` 5% of salary, `plus` 8% of salary) and evaluate the result for one plan and salary. State both round-trip equalities and one thing the compiler does not check.",
             "es": "Escribe `curry<A, B, C>` y `uncurry<A, B, C>` genéricos. Aplica `curry` a la regla de contribución (`basic` 5% del salario, `plus` 8% del salario) y evalúa el resultado para un plan y un salario. Enuncia las dos igualdades de ida y vuelta y una cosa que el compilador no comprueba."
           },
-          "bankItemIds": ["B-MA02-0012"],
+          "bankItemIds": [
+            "B-MA02-0012"
+          ],
           "rubric": [
             {
               "id": "curry-code",
@@ -657,7 +1891,9 @@
                 "en": "With the contribution rule above, give `curry(contribution)('basic')(2000)`.",
                 "es": "Con la regla de contribución anterior, da `curry(contribution)('basic')(2000)`."
               },
-              "answers": ["100"]
+              "answers": [
+                "100"
+              ]
             },
             {
               "id": "plus-contribution",
@@ -665,7 +1901,389 @@
                 "en": "With the contribution rule above, give `curry(contribution)('plus')(2500)`.",
                 "es": "Con la regla de contribución anterior, da `curry(contribution)('plus')(2500)`."
               },
-              "answers": ["200"]
+              "answers": [
+                "200"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M14",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M14-PILOT",
+        "version": 1,
+        "count": 6,
+        "objectives": [
+          "C-UNIVERSAL-PROPERTIES",
+          "C-ISOMORPHISMS"
+        ],
+        "difficulties": [
+          2,
+          3
+        ],
+        "codes": [
+          "MA02"
+        ]
+      },
+      "parts": [
+        {
+          "id": "ccc-counts",
+          "title": {
+            "en": "CCC requirements and counts",
+            "es": "Requisitos de una CCC y conteos"
+          },
+          "prompt": {
+            "en": "Name the three requirements for a Cartesian closed category. Let `A` have 2 values, `B` have 3 and `C` have 5. Give `|C^(A × B)|` and `|(C^B)^A|`, and say why the two counts agree.",
+            "es": "Nombra los tres requisitos de una categoría cerrada cartesiana. Sean `A` con 2 valores, `B` con 3 y `C` con 5. Da `|C^(A × B)|` y `|(C^B)^A|`, y di por qué los dos conteos coinciden."
+          },
+          "bankItemIds": [
+            "B-MA02-0001"
+          ],
+          "rubric": [
+            {
+              "id": "structures",
+              "points": 5,
+              "text": {
+                "en": "Names a terminal object, a binary product and an exponential.",
+                "es": "Nombra un objeto terminal, un producto binario y un exponencial."
+              }
+            },
+            {
+              "id": "first-count",
+              "points": 5,
+              "text": {
+                "en": "Computes `|C^(A × B)|` correctly from the given values.",
+                "es": "Calcula `|C^(A × B)|` correctamente con los valores dados."
+              }
+            },
+            {
+              "id": "second-count",
+              "points": 5,
+              "text": {
+                "en": "Computes `|(C^B)^A|` correctly from the given values.",
+                "es": "Calcula `|(C^B)^A|` correctamente con los valores dados."
+              }
+            },
+            {
+              "id": "agreement",
+              "points": 5,
+              "text": {
+                "en": "Says both sides count total functions from a pair to `C`.",
+                "es": "Dice que ambos lados cuentan funciones totales de un par a `C`."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "first-count",
+              "prompt": {
+                "en": "Give `|C^(A × B)|` for these values.",
+                "es": "Da `|C^(A × B)|` para estos valores."
+              },
+              "answers": [
+                "15625",
+                "15,625",
+                "15 625"
+              ]
+            },
+            {
+              "id": "second-count",
+              "prompt": {
+                "en": "Give `|(C^B)^A|` for these values.",
+                "es": "Da `|(C^B)^A|` para estos valores."
+              },
+              "answers": [
+                "15625",
+                "15,625",
+                "15 625"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "eval-universal",
+          "title": {
+            "en": "Eval and the universal property",
+            "es": "Eval y la propiedad universal"
+          },
+          "prompt": {
+            "en": "Use `evalFunction` on `[curried('basic'), 2000]` and explain the result. Then write the generic `evalFunction`, apply `curry` to `quote`, call the result with `'basic'` and `2000`, state the universal equation, and name one thing TypeScript does not prove.",
+            "es": "Usa `evalFunction` en `[curried('basic'), 2000]` y explica el resultado. Luego escribe `evalFunction` genérica, aplica `curry` a `quote`, llama al resultado con `'basic'` y `2000`, enuncia la ecuación universal y nombra una cosa que TypeScript no demuestra."
+          },
+          "bankItemIds": [
+            "B-MA02-0002",
+            "B-MA02-0003"
+          ],
+          "rubric": [
+            {
+              "id": "tuple-result",
+              "points": 5,
+              "text": {
+                "en": "Gives the tuple type `readonly [(salary: number) => number, number]` and says the call returns a number.",
+                "es": "Da el tipo de tupla `readonly [(salary: number) => number, number]` y dice que la llamada devuelve un número."
+              }
+            },
+            {
+              "id": "string-error",
+              "points": 5,
+              "text": {
+                "en": "Says `curried('basic')('2000')` fails and names the TypeScript error code.",
+                "es": "Dice que `curried('basic')('2000')` falla y nombra el código de error de TypeScript."
+              }
+            },
+            {
+              "id": "eval-curry",
+              "points": 5,
+              "text": {
+                "en": "Writes `evalFunction` and applies it to `[curry(quote)('basic'), 2000]`.",
+                "es": "Escribe `evalFunction` y la aplica a `[curry(quote)('basic'), 2000]`."
+              }
+            },
+            {
+              "id": "universal-limit",
+              "points": 5,
+              "text": {
+                "en": "States `eval ∘ (curry(g) × id_A) = g` and says the compiler does not prove it for every input, or prove totality or purity.",
+                "es": "Enuncia `eval ∘ (curry(g) × id_A) = g` y dice que el compilador no lo demuestra para cada entrada, ni demuestra totalidad o pureza."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "eval-result",
+              "prompt": {
+                "en": "What number does `evalFunction([curried('basic'), 2000])` return?",
+                "es": "¿Qué número devuelve `evalFunction([curried('basic'), 2000])`?"
+              },
+              "answers": [
+                "100"
+              ]
+            },
+            {
+              "id": "compiler-code",
+              "prompt": {
+                "en": "Which TypeScript error code does `curried('basic')('2000')` give?",
+                "es": "¿Qué código de error de TypeScript da `curried('basic')('2000')`?"
+              },
+              "answers": [
+                "TS2345"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "isomorphism-currying",
+          "title": {
+            "en": "Isomorphisms and currying",
+            "es": "Isomorfismos y currificación"
+          },
+          "prompt": {
+            "en": "Define an isomorphism. Let `A` have 2 values, `B` have 3 and `C` have 2. Give `|(A^B)^C|` and `|A^(B × C)|`. Name the two maps between the function types and say why the counts agree.",
+            "es": "Define un isomorfismo. Sean `A` con 2 valores, `B` con 3 y `C` con 2. Da `|(A^B)^C|` y `|A^(B × C)|`. Nombra los dos mapas entre los tipos de función y di por qué los conteos coinciden."
+          },
+          "bankItemIds": [
+            "B-MA02-0004"
+          ],
+          "rubric": [
+            {
+              "id": "pair-equations",
+              "points": 5,
+              "text": {
+                "en": "Defines an isomorphism as a pair `f` and `g` with `g ∘ f = id_A` and `f ∘ g = id_B`.",
+                "es": "Define un isomorfismo como un par `f` y `g` con `g ∘ f = id_A` y `f ∘ g = id_B`."
+              }
+            },
+            {
+              "id": "counts",
+              "points": 5,
+              "text": {
+                "en": "Gives the correct count for both `|(A^B)^C|` and `|A^(B × C)|`.",
+                "es": "Da el conteo correcto para `|(A^B)^C|` y `|A^(B × C)|`."
+              }
+            },
+            {
+              "id": "maps-order",
+              "points": 5,
+              "text": {
+                "en": "Names `toCurried` and `fromCurried`, and says the converters swap the pair while `curry` preserves order.",
+                "es": "Nombra `toCurried` y `fromCurried`, y dice que los conversores intercambian el par mientras `curry` conserva el orden."
+              }
+            },
+            {
+              "id": "total-functions",
+              "points": 5,
+              "text": {
+                "en": "Says both sides count total functions from a pair to `A`, with a bijection between the two forms.",
+                "es": "Dice que ambos lados cuentan funciones totales de un par a `A`, con una biyección entre las dos formas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "curried-count",
+              "prompt": {
+                "en": "Give `|(A^B)^C|` for these values.",
+                "es": "Da `|(A^B)^C|` para estos valores."
+              },
+              "answers": [
+                "64"
+              ]
+            },
+            {
+              "id": "product-count",
+              "prompt": {
+                "en": "Give `|A^(B × C)|` for these values.",
+                "es": "Da `|A^(B × C)|` para estos valores."
+              },
+              "answers": [
+                "64"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product-sum",
+          "title": {
+            "en": "Product and sum isomorphisms",
+            "es": "Isomorfismos de producto y suma"
+          },
+          "prompt": {
+            "en": "Write the two maps for `A × 1 ≅ A` and the two maps for `A + 0 ≅ A`. Why can no value fill the `right` branch of `Either<A, Never>`? What does the compiler check, and what does it not prove?",
+            "es": "Escribe los dos mapas para `A × 1 ≅ A` y los dos mapas para `A + 0 ≅ A`. ¿Por qué ningún valor puede llenar la rama `right` de `Either<A, Never>`? ¿Qué comprueba el compilador y qué no demuestra?"
+          },
+          "bankItemIds": [
+            "B-MA02-0005"
+          ],
+          "rubric": [
+            {
+              "id": "unit-pair",
+              "points": 5,
+              "text": {
+                "en": "Gives both maps for `A × 1` and states the round trip.",
+                "es": "Da ambos mapas para `A × 1` y enuncia la ida y vuelta."
+              }
+            },
+            {
+              "id": "either-maps",
+              "points": 5,
+              "text": {
+                "en": "Gives `toEither(a) = { tag: 'left', value: a }` and `fromEither(e) = e.value`.",
+                "es": "Da `toEither(a) = { tag: 'left', value: a }` y `fromEither(e) = e.value`."
+              }
+            },
+            {
+              "id": "never-branch",
+              "points": 5,
+              "text": {
+                "en": "Explains why the `right` branch of `Either<A, Never>` cannot be built.",
+                "es": "Explica por qué la rama `right` de `Either<A, Never>` no se puede construir."
+              }
+            },
+            {
+              "id": "compiler-limit",
+              "points": 5,
+              "text": {
+                "en": "Says the compiler checks the types and samples, not both round trips for every input, totality or purity.",
+                "es": "Dice que el compilador comprueba los tipos y las muestras, no ambas idas y vueltas para cada entrada, la totalidad o la pureza."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "never-values",
+              "prompt": {
+                "en": "How many values does `Never` have?",
+                "es": "¿Cuántos valores tiene `Never`?"
+              },
+              "answers": [
+                "0",
+                "zero",
+                "cero"
+              ]
+            },
+            {
+              "id": "unit-value",
+              "prompt": {
+                "en": "Which value fills the second slot of `toUnitPair(a)`?",
+                "es": "¿Qué valor ocupa la segunda posición de `toUnitPair(a)`?"
+              },
+              "answers": [
+                "undefined"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product-exponential",
+          "title": {
+            "en": "Product-exponential converters",
+            "es": "Conversores producto-exponencial"
+          },
+          "prompt": {
+            "en": "Write generic `to` and `from` functions for `(A × B)^C ≅ A^C × B^C`. State both round-trip equations. Use `number` for `C`, `Plan` for `A` and `number` for `B`. With `f(c) = [c > 0 ? 'basic' : 'plus', c]`, check both directions on `c = 3` and `c = -5`. Say one thing TypeScript does not prove.",
+            "es": "Escribe funciones genéricas `to` y `from` para `(A × B)^C ≅ A^C × B^C`. Enuncia ambas ecuaciones de ida y vuelta. Usa `number` para `C`, `Plan` para `A` y `number` para `B`. Con `f(c) = [c > 0 ? 'basic' : 'plus', c]`, comprueba ambas direcciones en `c = 3` y `c = -5`. Di una cosa que TypeScript no demuestra."
+          },
+          "bankItemIds": [
+            "B-MA02-0006"
+          ],
+          "rubric": [
+            {
+              "id": "generic-functions",
+              "points": 5,
+              "text": {
+                "en": "Writes generic `to` and `from` with the declared tuple and function types.",
+                "es": "Escribe `to` y `from` genéricas con los tipos de tupla y función declarados."
+              }
+            },
+            {
+              "id": "equations",
+              "points": 5,
+              "text": {
+                "en": "States `from(to(f)) = f` and `to(from(pair)) = pair`.",
+                "es": "Enuncia `from(to(f)) = f` y `to(from(pair)) = pair`."
+              }
+            },
+            {
+              "id": "four-results",
+              "points": 5,
+              "text": {
+                "en": "Reports the four results at `c = 3` and `c = -5` in both directions.",
+                "es": "Informa los cuatro resultados en `c = 3` y `c = -5`, en ambas direcciones."
+              }
+            },
+            {
+              "id": "typescript-limit",
+              "points": 5,
+              "text": {
+                "en": "Says TypeScript checks the declared types and tuples, not the equations for every input, totality or purity.",
+                "es": "Dice que TypeScript comprueba los tipos y las tuplas declaradas, no las ecuaciones para cada entrada, la totalidad o la pureza."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "at-three",
+              "prompt": {
+                "en": "For that `f`, give the `Plan` value of `from(to(f))(3)`.",
+                "es": "Para esa `f`, da el valor de tipo `Plan` de `from(to(f))(3)`."
+              },
+              "answers": [
+                "basic"
+              ]
+            },
+            {
+              "id": "at-minus-five",
+              "prompt": {
+                "en": "For that `f`, give the `Plan` value of `from(to(f))(-5)`.",
+                "es": "Para esa `f`, da el valor de tipo `Plan` de `from(to(f))(-5)`."
+              },
+              "answers": [
+                "plus"
+              ]
             }
           ]
         }

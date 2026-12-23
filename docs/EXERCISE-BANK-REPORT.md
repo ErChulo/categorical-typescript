@@ -1,6 +1,6 @@
 # Exercise bank report
 
-Generated: 2026-12-15. Source: `apps/web/src/content/exercise-bank.json` and
+Generated: 2026-12-23. Source: `apps/web/src/content/exercise-bank.json` and
 `packages/course-core/src/exerciseBank.ts`. This report counts verified items toward targets. It does not
 count targets, examples, hints or variants as items.
 
@@ -8,11 +8,11 @@ count targets, examples, hints or variants as items.
 
 | Measure | Target | Actual | Met |
 |---|---:|---:|---|
-| Verified exercises (counted) | 1025 | 12 | no |
-| Pure mechanics | 580 | 0 | no |
+| Verified exercises (counted) | 1025 | 32 | no |
+| Pure mechanics | 580 | 20 | no |
 | Mathematical, categorical, applied | 445 | 12 | no |
 | Draft or blocked items (not counted) | — | 0 | — |
-| All authored items | — | 12 | — |
+| All authored items | — | 32 | — |
 
 Only verified items count toward G29. A draft or blocked item cannot close a gap or meet a floor.
 
@@ -35,11 +35,11 @@ Only verified items count toward G29. A draft or blocked item cannot close a gap
 | TS13 | Mapped and conditional types, infer, keyof | 35 | 0 | 35 |
 | TS14 | Utility types and their semantics | 25 | 0 | 25 |
 | TS15 | Classes and object-oriented features | 25 | 0 | 25 |
-| TS16 | Modules, namespaces and imports | 20 | 0 | 20 |
+| TS16 | Modules, namespaces and imports | 20 | 1 | 19 |
 | TS17 | Promises and asynchronous programming | 30 | 0 | 30 |
 | TS18 | Error handling and exception semantics | 20 | 0 | 20 |
-| TS19 | Compiler configuration and diagnostics | 25 | 0 | 25 |
-| TS20 | Testing, debugging and refactoring | 35 | 0 | 35 |
+| TS19 | Compiler configuration and diagnostics | 25 | 10 | 15 |
+| TS20 | Testing, debugging and refactoring | 35 | 9 | 26 |
 | MA01 | Dimensional and semantic reasoning | 60 | 0 | 60 |
 | MA02 | Type algebra, set theory and logical reasoning | 80 | 12 | 68 |
 | MA03 | Mathematical models into TypeScript | 80 | 0 | 80 |
@@ -65,8 +65,8 @@ Only verified items count toward G29. A draft or blocked item cannot close a gap
 | Level | Actual |
 |---|---:|
 | L1 | 0 |
-| L2 | 4 |
-| L3 | 8 |
+| L2 | 14 |
+| L3 | 18 |
 | L4 | 0 |
 | L5 | 0 |
 | L6 | 0 |
@@ -92,11 +92,11 @@ floor. Current result: level floor not met; applied L5–L6 not met.
 - TS13: 35 more
 - TS14: 25 more
 - TS15: 25 more
-- TS16: 20 more
+- TS16: 19 more
 - TS17: 30 more
 - TS18: 20 more
-- TS19: 25 more
-- TS20: 35 more
+- TS19: 15 more
+- TS20: 26 more
 - MA01: 60 more
 - MA02: 68 more
 - MA03: 80 more

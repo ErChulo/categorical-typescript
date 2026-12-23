@@ -1,0 +1,206 @@
+{
+  "path-after-two-moves": {
+    "module": "M01",
+    "kind": "shell",
+    "source": "mkdir -p home/ada/pension-lab/data/2026 home/ada/pension-lab/rules; cd home/ada/pension-lab; cd data/2026; cd ../../rules; pwd | sed \"s|^$ROOT||\""
+  },
+  "path-two-levels-up": {
+    "module": "M01",
+    "kind": "shell",
+    "source": "mkdir -p home/ada/pension-lab/rules; cd home/ada/pension-lab/rules; cd ../..; pwd | sed \"s|^$ROOT||\""
+  },
+  "status-of-true": {
+    "module": "M01",
+    "kind": "shell",
+    "source": "true; echo $?"
+  },
+  "and-list-output": {
+    "module": "M01",
+    "kind": "shell",
+    "source": "false && echo saved; echo end"
+  },
+  "unquoted-argument-count": {
+    "module": "M01",
+    "kind": "shell",
+    "source": "set -- member list.txt; echo $#"
+  },
+  "unquoted-folder-count": {
+    "module": "M01",
+    "kind": "shell",
+    "source": "mkdir e; cd e; mkdir new folder; ls | wc -l | tr -d ' '"
+  },
+  "files-in-2026": {
+    "module": "M01",
+    "kind": "shell",
+    "source": "mkdir -p rules/2026; touch rules/2026/a.txt rules/2026/b.txt; cp rules/2026/a.txt rules/a-copy.txt; mv rules/2026/b.txt rules/; ls rules/2026 | wc -l | tr -d ' '"
+  },
+  "files-under-rules": {
+    "module": "M01",
+    "kind": "shell",
+    "source": "mkdir -p rules/2026; touch rules/2026/a.txt rules/2026/b.txt; cp rules/2026/a.txt rules/a-copy.txt; mv rules/2026/b.txt rules/; find rules -type f | wc -l | tr -d ' '"
+  },
+  "newline-count": {
+    "module": "M01",
+    "kind": "shell",
+    "source": "echo one > log.txt; echo two >> log.txt; echo three > log.txt; wc -l < log.txt | tr -d ' '"
+  },
+  "file-after-delete": {
+    "module": "M01",
+    "kind": "shell",
+    "source": "touch data-1.txt data-2.txt rules.txt; rm data*; ls"
+  },
+  "version-acceptable": {
+    "module": "M02",
+    "kind": "shell",
+    "source": "low=$(printf '22.9.0\\n22.11.0\\n' | sort -V | head -n 1); [ \"$low\" = 22.11.0 ] && echo yes || echo no"
+  },
+  "init-file": {
+    "module": "M02",
+    "kind": "shell",
+    "source": "mkdir p; cd p; npm init -y >/dev/null; ls"
+  },
+  "compiler-version-line": {
+    "module": "M02",
+    "kind": "shell",
+    "source": "\"$TSC\" --version"
+  },
+  "dependency-folder-name": {
+    "module": "M02",
+    "kind": "shell",
+    "source": "mkdir dep app; (cd dep; npm init -y >/dev/null); cd app; npm init -y >/dev/null; npm install ../dep --offline --no-audit --no-fund >/dev/null; ls -d */ | tr -d /"
+  },
+  "run-check-command": {
+    "module": "M02",
+    "kind": "source",
+    "sourceId": "SRC-NPM-RUN",
+    "excerpt": "npm run"
+  },
+  "total-script-output": {
+    "module": "M02",
+    "kind": "shell",
+    "source": "npm init -y >/dev/null; npm pkg set scripts.total=\"echo 42\"; npm run --silent total"
+  },
+  "installed-version": {
+    "module": "M02",
+    "kind": "source",
+    "sourceId": "SRC-NPM-INSTALL",
+    "excerpt": "npm uses the exact versions from package-lock.json"
+  },
+  "exact-tree-file": {
+    "module": "M02",
+    "kind": "source",
+    "sourceId": "SRC-NPM-PACKAGE-LOCK",
+    "excerpt": "describes the exact tree that was generated"
+  },
+  "ci-without-lockfile": {
+    "module": "M02",
+    "kind": "shell",
+    "source": "npm init -y >/dev/null; npm ci --offline >/dev/null 2>&1 && echo yes || echo no"
+  },
+  "ci-removed-folder": {
+    "module": "M02",
+    "kind": "source",
+    "sourceId": "SRC-NPM-CI",
+    "excerpt": "it will be automatically removed before"
+  },
+  "implicit-any-code": {
+    "module": "M03",
+    "kind": "typescript",
+    "source": "export function annual(monthly) { return monthly * 12; }"
+  },
+  "null-rate-code": {
+    "module": "M03",
+    "kind": "typescript",
+    "source": "const rate: number = null; console.log(rate);"
+  },
+  "noemit-file-count": {
+    "module": "M03",
+    "kind": "shell",
+    "source": "mkdir src; echo 'export const annual = (monthly: number): number => monthly * 10;' > src/a.ts; \"$TSC\" --noEmit --strict src/a.ts; find . -name '*.js' | wc -l | tr -d ' '"
+  },
+  "wrong-factor-value": {
+    "module": "M03",
+    "kind": "typescript",
+    "source": "const annual = (monthly: number): number => monthly * 10; console.log(annual(100));"
+  },
+  "emitted-js-path": {
+    "module": "M03",
+    "kind": "shell",
+    "source": "mkdir -p src/rules; echo 'export const minimum = 65;' > src/rules/age.ts; echo '{\"compilerOptions\":{\"strict\":true,\"rootDir\":\"src\",\"outDir\":\"dist\",\"sourceMap\":true,\"module\":\"nodenext\"},\"include\":[\"src\"]}' > tsconfig.json; \"$TSC\"; find dist -name '*.js'"
+  },
+  "emitted-map-path": {
+    "module": "M03",
+    "kind": "shell",
+    "source": "mkdir -p src/rules; echo 'export const minimum = 65;' > src/rules/age.ts; echo '{\"compilerOptions\":{\"strict\":true,\"rootDir\":\"src\",\"outDir\":\"dist\",\"sourceMap\":true,\"module\":\"nodenext\"},\"include\":[\"src\"]}' > tsconfig.json; \"$TSC\"; find dist -name '*.map'"
+  },
+  "erased-output": {
+    "module": "M03",
+    "kind": "shell",
+    "source": "printf 'const age: number = \"65\"; console.log(age + 1);' > a.ts; node --experimental-strip-types --no-warnings a.ts"
+  },
+  "erased-code": {
+    "module": "M03",
+    "kind": "typescript",
+    "source": "const age: number = \"65\"; console.log(age + 1);"
+  },
+  "import-specifier": {
+    "module": "M03",
+    "kind": "shell",
+    "source": "mkdir src; echo '{\"type\":\"module\"}' > package.json; echo '{\"compilerOptions\":{\"strict\":true,\"rootDir\":\"src\",\"outDir\":\"dist\",\"module\":\"nodenext\"},\"include\":[\"src\"]}' > tsconfig.json; echo 'export const rate = 0.02;' > src/rate.ts; echo \"import { rate } from './rate.js'; console.log(rate);\" > src/main.ts; \"$TSC\" && node dist/main.js >/dev/null && echo ./rate.js"
+  },
+  "mjs-format": {
+    "module": "M03",
+    "kind": "shell",
+    "source": "echo '{\"type\":\"commonjs\"}' > package.json; echo 'console.log(typeof require === \"undefined\" ? \"yes\" : \"no\"); export {};' > rule.mjs; node rule.mjs"
+  },
+  "diagnostic-line": {
+    "module": "M04",
+    "kind": "shell",
+    "source": "echo \"src/rule.ts(7,10): error TS2322\" | sed 's/.*(\\([0-9]*\\),.*/\\1/'"
+  },
+  "label-code": {
+    "module": "M04",
+    "kind": "typescript",
+    "source": "const annual = (monthly: number): number => monthly * 12 + \" per year\"; console.log(annual(1));"
+  },
+  "first-frame-file": {
+    "module": "M04",
+    "kind": "shell",
+    "source": "printf 'at readAge (src/age.ts:4)\\nat checkMember (src/member.ts:9)\\n' | head -n 1 | sed 's/.*(\\(.*\\):.*/\\1/'"
+  },
+  "caller-name": {
+    "module": "M04",
+    "kind": "typescript",
+    "source": "function readAge(): never { throw new Error('age is missing'); } function checkMember(): void { readAge(); } try { checkMember(); } catch (error) { console.log((error as Error).stack!.split('\\n')[2]!.trim().split(' ')[1]); }"
+  },
+  "wrong-operator-errors": {
+    "module": "M04",
+    "kind": "shell",
+    "source": "echo 'export const annual = (monthly: number): number => monthly + 12;' > a.ts; \"$TSC\" --noEmit --strict a.ts | grep -c 'error TS' || true"
+  },
+  "wrong-operator-value": {
+    "module": "M04",
+    "kind": "typescript",
+    "source": "const annual = (monthly: number): number => monthly + 12; console.log(annual(100));"
+  },
+  "boundary-age": {
+    "module": "M04",
+    "kind": "typescript",
+    "source": "const code = (age: number): boolean => age > 65; const rule = (age: number): boolean => age >= 65; console.log(Array.from({ length: 121 }, (_, age) => age).filter((age) => code(age) !== rule(age)).join(','));"
+  },
+  "failed-test-exit": {
+    "module": "M04",
+    "kind": "shell",
+    "source": "printf \"import test from 'node:test'; import assert from 'node:assert/strict'; test('x', () => { assert.equal(1, 2); });\" > a.test.mjs; env -u NODE_TEST_CONTEXT node --test a.test.mjs >/dev/null; echo $?"
+  },
+  "commit-file-count": {
+    "module": "M04",
+    "kind": "shell",
+    "source": "git init -q -b main; echo a > rule.ts; echo b > notes.txt; git add rule.ts; git -c user.name=x -c user.email=x@example.com -c commit.gpgsign=false commit -q -m m; git ls-tree --name-only HEAD | wc -l | tr -d ' '"
+  },
+  "untracked-mark": {
+    "module": "M04",
+    "kind": "shell",
+    "source": "git init -q -b main; echo a > rule.ts; echo b > notes.txt; git add rule.ts; git -c user.name=x -c user.email=x@example.com -c commit.gpgsign=false commit -q -m m; git status --short | cut -d' ' -f1"
+  }
+}

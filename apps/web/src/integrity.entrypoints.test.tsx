@@ -61,6 +61,7 @@ const m01 = COURSE_MODULES.find((item) => item.id === 'M01')!;
 const m02 = COURSE_MODULES.find((item) => item.id === 'M02')!;
 const m13 = COURSE_MODULES.find((item) => item.id === 'M13')!;
 const m14 = COURSE_MODULES.find((item) => item.id === 'M14')!;
+const m01Assessment = context.assessments.find((item) => item.moduleId === 'M01')!;
 const m13Assessment = context.assessments.find((item) => item.moduleId === 'M13')!;
 const m14Assessment = context.assessments.find((item) => item.moduleId === 'M14')!;
 
@@ -419,7 +420,7 @@ describe('integrity entry points', () => {
     const withCycle = addChapterCycle(started.record, cycleFixture(), NOW, context);
     if (!withCycle.ok) throw new Error(withCycle.error);
 
-    const m01Attempt = attemptFixture('M01');
+    const m01Attempt = attemptFixture('M01', m01Assessment);
     expect(
       addRunAttempt(withCycle.record, { ...m01Attempt.attempt, assessmentId: 'M99' }, NOW, context).ok,
     ).toBe(false);

@@ -15,6 +15,7 @@ import {
   type ProgressImportContext,
   type ProgressRecord,
 } from '@ct/course-core';
+import { moduleAttemptForTest } from '../content/testAttempts.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import {
   STORAGE_KEY,
@@ -129,27 +130,16 @@ describe('progress storage', () => {
   });
 
   it('keeps stored attempts across a save and a load', async () => {
-    const graded = gradeAttempt({
-      assessmentId: 'M01',
-      at: NOW,
-      variant: 1,
-      hintsUsed: 1,
-      scores: [0, 1, 2, 3, 4].map((index) => ({
-        part: `p${index}`,
-        points: 18,
-        evidence: 'Worked through the case.',
-      })),
-      criticalErrors: [],
-    });
-    if (!graded.ok) throw new Error(graded.error);
-    const saved = withAttempt(record(), 'M01', graded.attempt);
+    // One of five parts is wrong: 5 x 20 - 20 = 80.
+    const attempt = moduleAttemptForTest('M01', NOW, { wrongParts: 1 });
+    const saved = withAttempt(record(), 'M01', attempt);
     const environment: StorageEnvironment = { idbFactory: fakeIndexedDb().factory, local: null };
 
     await createProgressStore(environment).save(saved);
     const loaded = await createProgressStore(environment).load();
 
     expect(loaded.record?.modules['M01']?.attempts).toHaveLength(1);
-    expect(loaded.record?.modules['M01']?.attempts[0]?.score).toBe(90);
+    expect(loaded.record?.modules['M01']?.attempts[0]?.score).toBe(80);
   });
 
   it('round-trips a reviewed capstone attempt and pass through IndexedDB and localStorage', async () => {
@@ -440,20 +430,10 @@ describe('progress storage', () => {
         return data.size;
       },
     };
-    const graded = gradeAttempt({
-      assessmentId: 'M01',
-      at: NOW,
-      variant: 1,
-      hintsUsed: 0,
-      scores: [0, 1, 2, 3, 4].map((index) => ({
-        part: `p${index}`,
-        points: 20,
-        evidence: 'Worked through the case.'.repeat(80),
-      })),
-      criticalErrors: [],
+    const attempt = moduleAttemptForTest('M01', NOW, {
+      evidence: 'Worked through the case.'.repeat(80),
     });
-    if (!graded.ok) throw new Error(graded.error);
-    const big = withAttempt(record(), 'M01', graded.attempt);
+    const big = withAttempt(record(), 'M01', attempt);
 
     const store = createProgressStore({ idbFactory: idb.factory, local: small });
     const written = await store.save(big);

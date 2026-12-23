@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CAPSTONES,
   COURSE_MODULES,
+  authoredLessons,
   COURSE_REVISION,
   INSTRUCTIONAL_ELEMENTS,
   createEmptyRecord,
@@ -193,21 +194,21 @@ describe('concept registry', () => {
 });
 
 describe('exercise bank file', () => {
-  it('parses twelve verified M13 and M14 items, not the targets', () => {
+  it('parses only verified items, each from a written module, below the targets', () => {
     const parsed = parseExerciseBank(bankJson);
     expect(parsed.ok ? [] : parsed.errors).toEqual([]);
     if (!parsed.ok) throw new Error('the bank must parse');
     const report = evaluateExerciseBank(parsed.items);
-    expect(report.counts.total).toBe(12);
-    expect(report.counts.other).toBe(12);
+    // M13 and M14 have 12 items. Each other assessment has five parts with one item.
+    expect(report.counts.total).toBe(12 + 5 * (ASSESSMENTS.size - 2));
+    expect(report.counts.mechanics + report.counts.other).toBe(report.counts.total);
     expect(report.counts.draft).toBe(0);
     expect(report.met.total).toBe(false);
     expect(parsed.items.every((item) => item.provenance.reviewStatus === 'verified')).toBe(true);
     expect(parsed.items.every((item) => item.rubric.en !== '' && item.solution.es !== '')).toBe(true);
-    expect([...new Set(parsed.items.map((item) => item.lessonId.slice(0, 3)))].sort()).toEqual([
-      'M13',
-      'M14',
-    ]);
+    expect([...new Set(parsed.items.map((item) => item.lessonId.slice(0, 3)))].sort()).toEqual(
+      [...ASSESSMENTS.keys()].sort(),
+    );
   });
 });
 
@@ -353,9 +354,16 @@ describe('reviewed pilot import contract', () => {
 });
 
 describe('reviewed assessment registry', () => {
-  it('registers two assessments and twelve bank items', () => {
-    expect(ASSESSMENTS.size).toBe(2);
-    expect(BANK_ITEMS.size).toBe(12);
+  it('registers one assessment for each written module, with ten exact answers', () => {
+    // The pass rule that learners read is 10 of 10, so each assessment has five parts of two.
+    const written = COURSE_MODULES.filter(
+      // M08 to M12 follow in the next commit.
+      (module) => authoredLessons(module).length > 0 && !/^M(08|09|1[0-2])$/.test(module.id),
+    );
+    expect([...ASSESSMENTS.keys()].sort()).toEqual(written.map((module) => module.id));
+    for (const assessment of [...ASSESSMENTS.values(), ...CAPSTONE_ASSESSMENTS.values()]) {
+      expect(assessment.parts.map((part) => part.checks.length)).toEqual([2, 2, 2, 2, 2]);
+    }
   });
 
   it('registers all reviewed C01 through C06 and D01 through D06 pilots', () => {
