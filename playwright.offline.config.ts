@@ -10,6 +10,7 @@ import { defineConfig, devices } from '@playwright/test';
  * `PLAYWRIGHT_WEBKIT_EXECUTABLE` works the same way as in the cross-browser config.
  */
 const webkitExecutablePath = process.env.PLAYWRIGHT_WEBKIT_EXECUTABLE;
+const chromiumExecutablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
 
 export default defineConfig({
   testDir: './tests/offline',
@@ -23,7 +24,15 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        ...(chromiumExecutablePath
+          ? { launchOptions: { executablePath: chromiumExecutablePath } }
+          : {}),
+      },
+    },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
     {
       name: 'webkit',
