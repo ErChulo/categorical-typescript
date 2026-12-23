@@ -1,8 +1,6 @@
 # C05 — Larkspur configurable business-rule engine (fictional)
 
-Status: reviewed pilot brief, 2026-12-18. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`C05-review.md`](C05-review.md). Spanish: [`C05-brief-es.md`](C05-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -13,7 +11,7 @@ tax, legal, accounting or plan-administration rules. No real plan, policy, table
 regulation, employer or case record is described or cited. The annual units and weighted
 units are synthetic course units, not money. The rule identifiers and rule set are synthetic
 examples, not a real rule language or vendor product. This English brief is paired with the
-Spanish brief in [`C05-brief-es.md`](C05-brief-es.md); both are learner-facing and must keep
+Spanish brief in `C05-brief-es.md`; both are learner-facing and must keep
 equal meaning.
 
 ## Project brief
@@ -57,7 +55,7 @@ In scope:
   identifier in default JavaScript string order.
 - Exact integer effects with one stated floor step for scaling, a full decision trace and
   ordered review reasons.
-- Finite sample derivations, a verification table, deterministic tests and written evidence.
+- Your own derivations of the sample results, deterministic tests and written evidence.
 
 Out of scope:
 
@@ -318,8 +316,8 @@ non-negative integer:
   floor is the only rounding step.
 - `flag-review`: returns `units` unchanged.
 
-The function does not mutate its arguments. For example, scaling 258 by 900 permille gives
-`Math.floor(232.2) = 232`, and scaling 5 by 333 permille gives `Math.floor(1.665) = 1`.
+The function does not mutate its arguments. For example, scaling 100 by 125 permille gives
+`Math.floor(12.5) = 12`, and scaling 5 by 333 permille gives `Math.floor(1.665) = 1`.
 
 ### Run trace and deterministic execution
 
@@ -357,27 +355,14 @@ is the last `unitsAfter`, or `initialUnits` when there are no decisions. With no
 mutate `ruleSet` or `facts`; repeated calls with equal or frozen inputs return equal results,
 and reversing `ruleSet.rules` returns the same run.
 
-For `SAMPLE_CASE`, only `R02`, `R04`, `R05`, `R06`, `R07` and `R08` have matching conditions.
-`R08` is disabled, so five rules run in this order: `R02` (priority 20), `R04` (30), `R05`
-(40), `R06` (40) and `R07` (50). `R05` runs before `R06` because `R05` is lexicographically
-smaller. The units trace is 258 → 232 (scale by 900 permille) → 262 (add 30) → 262 (cap at 280)
-→ 262 (flag `low-service`) → 250 (cap at 250).
+For `SAMPLE_CASE`, derive the selected rules, their order and the units before and after each
+rule from the rules above.
 
-### Sample derivations
+### Check your results
 
-| Check | Value | Derivation |
-|---|---|---|
-| Rule count | `9` | `SAMPLE_RULES.rules` has nine entries (`R01` to `R09`). |
-| Enabled rule count | `8` | Only `R08` has `enabled: false`. |
-| Condition match count | `6` | `R02`, `R04`, `R05`, `R06`, `R07` and `R08` match `SAMPLE_CASE`, including disabled `R08`. |
-| Smallest matching priority | `5` | Disabled `R08` has priority `5`; it still counts because its condition matches. |
-| Selected rule identifiers | `R02,R04,R05,R06,R07` | Enabled matches sorted by priority then identifier. |
-| Equal-priority order | `R05,R06` | Both have priority `40`; `R05` is before `R06`. |
-| Units after scaling | `232` | `Math.floor((258 * 900) / 1000) = Math.floor(232.2)`. |
-| Units after adding | `262` | `232 + 30`. |
-| Decision count | `5` | The five selected rules each add one decision. |
-| Final units | `250` | `262` stays `262` at cap `280`, flag-review changes no units, then cap `250` returns `250`. |
-| Review reasons | `low-service` | Only `R06` flags a review (`R03` does not match). |
+The assessment asks for some results of the sample data. Derive each value by hand from the
+rules above. Then compare it with the output of your code. This brief does not list the values.
+If the two results differ, find the rule that you read or coded in a different way.
 
 ### Required API and file layout
 
@@ -504,7 +489,7 @@ all execution evidence comes from your terminal or editor.
 | AC-08 | `runRules` selects rules with `selectRules`, starts at `facts.annualUnits`, applies effects in order, records `ruleId`, `priority`, effect, `unitsBefore` and `unitsAfter`, and computes `finalUnits`. |
 | AC-09 | `RuleDecision` and `RuleRun` match the brief; `reviewReasons` lists one reason per flag-review decision in order, duplicates are kept, and no-match runs have empty decisions and reasons with unchanged units. |
 | AC-10 | The engine is deterministic and pure: no mutation of rules or facts, no `eval`, `new Function`, generated code, I/O, network, React, browser, storage, clock or random API; frozen inputs return equal results. |
-| AC-11 | The evidence derives all sample values in the verification table, including condition match count, minimum matching priority, selected order, identifier tie order, both scale and add units, decision count and final units, and agrees with the assessment checks. |
+| AC-11 | The evidence derives all sample values of your project, including condition match count, minimum matching priority, selected order, identifier tie order, both scale and add units, decision count and final units, and agrees with the assessment checks. |
 | AC-12 | The project passes `npx tsc --noEmit` under TypeScript 7.0.2 with `strict`; no error is suppressed without an explicit, active negative-test directive and a comment. |
 | AC-13 | Deterministic tests cover AC-03 to AC-11, including every condition and effect variant, boundaries, empty combinators, tie-breaks, reversed input, no matches, all sample derivations and the negative compile check; the evidence records the actual test command and result. |
 | AC-14 | The required API exports compile with the declared signatures and helper files stay inside the pure library scope. The evidence notes fit within the 2,000-character capstone limit and the five part evidence fields are non-blank. They list files, actual commands, observed results, design decisions, all derivations and limits, do not claim results that did not occur, label all data and rules fictional with the source and date above, and stay inside C05 scope. |

@@ -1,8 +1,6 @@
 # D02 — Alder Basin bond cash-flow and duration engine (fictional)
 
-Status: reviewed optional pilot brief, 2026-12-19. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`D02-review.md`](D02-review.md). Spanish: [`D02-brief-es.md`](D02-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -16,7 +14,7 @@ or record is described or cited. `faceUnits`, `couponUnits`, `principalUnits`, `
 `undiscountedUnits`, `presentValueUnits` and duration values are synthetic course units, not
 money. `couponRateBps`, `marketYieldBps`, spreads, yields and discount factors are fictional
 course basis-point or integer conventions, not real rates or market quotes. This English brief
-is paired with the Spanish brief in [`D02-brief-es.md`](D02-brief-es.md); both are
+is paired with the Spanish brief in `D02-brief-es.md`; both are
 learner-facing and must keep equal meaning.
 
 ## Project brief
@@ -40,7 +38,7 @@ coupon schedule, discount factor, valuation, duration, portfolio batch and summa
 React, browser APIs, storage, network, clock, random calls, `any`, unchecked type assertion or
 unexpected suppressed error. The app workspace in this course keeps your source and notes only;
 you run TypeScript and tests in your own terminal or editor. D02 is an optional domain capstone,
-independent of C01 to C06 and D01, and opens after the reviewed pilot modules M13 and M14. It
+independent of C01 to C06 and D01, and opens after modules M13 and M14. It
 does not depend on a pension library, claims library or a bond market system.
 
 ### Scope
@@ -57,7 +55,7 @@ In scope:
   deterministic valuation at a base market yield and after a synthetic +100 basis-point shift.
 - Portfolio valuation in stored order and a summary with counts, totals and present-value
   weighted durations.
-- Finite sample bonds, a verification table, deterministic unit tests and written evidence.
+- Finite sample bonds, a table of the results that you derive, deterministic unit tests and written evidence.
 
 Out of scope:
 
@@ -71,7 +69,7 @@ Out of scope:
 - Tamper-proof enforcement or a security claim. C01 to C06 already cover a checks-only capstone
   gate; D02 reuses that gate without changing it.
 - Real financial, investment or regulatory compliance, accessibility certification or Spanish
-  certification. Automated checks and author review are evidence, not certification.
+  certification. Automated checks and agent review are evidence, not certification.
 
 ### Model and sample bonds
 
@@ -180,7 +178,7 @@ export const SAMPLE_BONDS: readonly BondTerms[] = [
 ];
 ```
 
-The six bonds use bond ids `AB-101` to `AB-106`, unique inside the sample. They are synthetic
+The bonds use bond ids `AB-101` to `AB-106`, unique inside the sample. They are synthetic
 course rows and are not derived from a real bond, issuer or market.
 
 ### Intake validation and normalization
@@ -275,17 +273,8 @@ const RAW_INVALID_BOND = {
 ```
 
 `parseBondTerms(RAW_VALID_BOND)` returns `ok: true` with bond id `AB-107` and issuer id
-`IS-2030`. `parseBondTerms(RAW_INVALID_BOND)` returns `ok: false` with these eight issues in
-this exact order:
-
-- `bondId` (`invalid-id`)
-- `frequency` (`invalid-type`)
-- `creditTier` (`invalid-option`)
-- `faceUnits` (`out-of-range`)
-- `couponRateBps` (`not-integer`)
-- `yearsToMaturity` (`out-of-range`)
-- `alpha` (`unknown-key`)
-- `zeta` (`unknown-key`)
+`IS-2030`. `parseBondTerms(RAW_INVALID_BOND)` returns `ok: false`. Derive every issue and
+its position in the order from the rules above.
 
 ### Coupon schedule, credit spreads and discount factors
 
@@ -507,39 +496,11 @@ export function valuePortfolio(
 export function portfolioSummary(valuations: readonly BondValuation[]): PortfolioSummary;
 ```
 
-### Sample derivations
+### Check your results
 
-| Check | Value | Derivation |
-|---|---|---|
-| Sample bond count | `6` | `SAMPLE_BONDS` has six rows, `AB-101` to `AB-106`. |
-| Invalid term issue count | `8` | `RAW_INVALID_BOND` gives `bondId` (`invalid-id`), `frequency` (`invalid-type`), `creditTier` (`invalid-option`), `faceUnits` (`out-of-range`), `couponRateBps` (`not-integer`), `yearsToMaturity` (`out-of-range`), `alpha` (`unknown-key`) and `zeta` (`unknown-key`). |
-| Period count sequence | `4,6,8,2,4,4` | Rows use years times periods per year: `4*1=4`, `3*2=6`, `2*4=8`, `2*1=2`, `2*2=4`, `1*4=4`. |
-| Total coupon units | `864` | Coupon per period is `40,30,40,0,37,14`; multiply by periods `4,6,8,2,4,4`: `160+180+320+0+148+56=864`. |
-| AB-103 present value at base yield | `2050` | Quarterly speculative: discount yield `450+160=610`, period yield `floor(610/4)=152`, coupon `floor(2000*800/(10000*4))=40`, final flow `2040`, factors `9848,9696,9544,9392,9240,9088,8936,8784`, discounted flows `39,38,38,37,36,36,35,1791`, sum `2050`. |
-| AB-103 present value after +100 bps | `2008` | Market yield `450+100=550`, discount yield `550+160=710`, period yield `floor(710/4)=177`, factors `9823,9646,9469,9292,9115,8938,8761,8584`, discounted flows `39,38,37,37,36,35,35,1751`, sum `2008`. |
-| Price-class sequence | `discount,premium,premium,discount,discount,premium` | Base present values are `950,1004,2050,447,1496,810`; compare with faces `1000,1000,2000,500,1500,800`: less is `discount`, greater is `premium`. |
-| Weighted duration in milli-years | `2529` | Year-weighted flows `4400,3315,4360,1000,3185,835` divided by `950,1004,2050,447,1496,810` give row durations `4631,3301,2126,2237,2129,1030`; weighted sum `17091177`, `floor(17091177/6757)=2529`. |
-| Total undiscounted units | `7664` | Principal faces sum `1000+1000+2000+500+1500+800=6800`; coupons sum `864`; `6800+864=7664`. Row totals are `1160,1180,2320,500,1648,856`. |
-| Total present-value drop after +100 bps | `171` | Base total present value is `950+1004+2050+447+1496+810=6757`; +100 totals are `905+972+2008+437+1462+802=6586`; `6757-6586=171`. |
-
-Per-bond sample table:
-
-| Bond | Periods | Coupon per period | Discount yield bps | Period yield bps | Undiscounted | PV at 450 | PV at 550 | Price class | Duration milli-years |
-|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
-| `AB-101` | 4 | 40 | 475 | 475 | 1160 | 950 | 905 | `discount` | 4631 |
-| `AB-102` | 6 | 30 | 525 | 262 | 1180 | 1004 | 972 | `premium` | 3301 |
-| `AB-103` | 8 | 40 | 610 | 152 | 2320 | 2050 | 2008 | `premium` | 2126 |
-| `AB-104` | 2 | 0 | 525 | 525 | 500 | 447 | 437 | `discount` | 2237 |
-| `AB-105` | 4 | 37 | 475 | 237 | 1648 | 1496 | 1462 | `discount` | 2129 |
-| `AB-106` | 4 | 14 | 525 | 131 | 856 | 810 | 802 | `premium` | 1030 |
-
-The sample portfolio summary at `BASE_MARKET_YIELD_BPS` has `bondCount: 6`,
-`frequencyCounts: { annual: 2, semiannual: 2, quarterly: 2 }`,
-`tierCounts: { prime: 2, seasoned: 3, speculative: 1 }`,
-`priceClassCounts: { premium: 3, par: 0, discount: 3 }`, `totalFaceUnits: 6800`,
-`totalUndiscountedUnits: 7664`, `totalPresentValueUnits: 6757`,
-and `weightedDurationMilliYears: 2529`. At
-`BASE_MARKET_YIELD_BPS + 100`, `totalPresentValueUnits` is `6586`.
+The assessment asks for some results of the sample data. Derive each value by hand from the
+rules above. Then compare it with the output of your code. This brief does not list the values.
+If the two results differ, find the rule that you read or coded in a different way.
 
 ### Verification and honest limits
 

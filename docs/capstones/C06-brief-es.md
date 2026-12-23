@@ -1,9 +1,6 @@
 # C06 — Mesa de trabajo actuarial sin conexión Larkspur (ficticia)
 
-Estado: brief piloto revisado, 2026-12-18. La evaluación de cinco partes está registrada
-como `reviewed` en `apps/web/src/content/capstone-assessments.json`. El registro de revisión
-y sus límites están en [`C06-review.md`](C06-review.md). Inglés:
-[`C06-brief-en.md`](C06-brief-en.md).
+Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó.
 
 ## Aviso de dominio ficticio
 
@@ -15,7 +12,7 @@ reclamaciones, suscripción, facturación, impuestos, legales, contables ni de a
 planes. No se describe ni se cita ningún plan, póliza, tabla, estatuto, regulación, empleador,
 oficina ni registro real de participantes. `annualUnits`, `weightedUnits` y `finalUnits`
 son unidades sintéticas del curso, no dinero. Este brief en español está emparejado con el
-brief en inglés [`C06-brief-en.md`](C06-brief-en.md); ambos son para el estudiante y deben
+brief en inglés `C06-brief-en.md`; ambos son para el estudiante y deben
 mantener el mismo significado.
 
 ## Brief del proyecto
@@ -70,7 +67,7 @@ Dentro del alcance:
   de ancho.
 - Una compilación estática alojada y una compilación sin conexión de un solo archivo que se
   abre desde `file:` con todos los recursos locales y sin peticiones de red.
-- Derivaciones de muestra finitas, una tabla de verificación, pruebas unitarias y de navegador
+- Tus propias derivaciones de los resultados de ejemplo, pruebas unitarias y de navegador
   deterministas y evidencia escrita.
 
 Fuera del alcance:
@@ -92,7 +89,7 @@ Fuera del alcance:
   rechaza visiblemente una entrada malformada y nunca afirma impedir que un usuario local
   decidido la modifique.
 - Cumplimiento regulatorio real, certificación de accesibilidad o certificación de español.
-  Las comprobaciones automatizadas y la revisión del autor son evidencia, no certificación.
+  Las comprobaciones automatizadas y la revisión por agentes son evidencia, no certificación.
 
 ### Modelo confiable y espacio de trabajo de muestra
 
@@ -223,7 +220,7 @@ export const SAMPLE_WORKSPACE: Workspace = {
 };
 ```
 
-Las seis filas emparejan las unidades de resultado ficticias de C04 `BASIS_A` para `LK-101` a
+Las filas emparejan las unidades de resultado ficticias de C04 `BASIS_A` para `LK-101` a
 `LK-106` con resultados de revisión con forma de C05. `LK-102` coincide con las unidades
 anuales, las unidades ponderadas y el resultado de ejecución de reglas de `SAMPLE_CASE`
 de C05; las otras filas usan resultados de revisión sintéticos adicionales de la mesa de
@@ -685,21 +682,11 @@ export function parseWorkspaceImport(raw: unknown): ImportResult;
 export function serializeWorkspace(state: Workspace): string;
 ```
 
-### Derivaciones de muestra
+### Comprueba tus resultados
 
-| Comprobación | Valor | Derivación |
-|---|---|---|
-| Cantidad de casos | `6` | `SAMPLE_WORKSPACE.cases` tiene seis filas, `LK-101` a `LK-106`. |
-| Entradas de motivos de revisión | `4` | `LK-102` tiene uno, `LK-105` tiene uno y `LK-106` tiene dos; las otras filas suman cero. |
-| Casos con revisión abierta | `3` | `LK-102`, `LK-105` y `LK-106` tienen motivos de revisión y `clearedReviewIds` está vacío. |
-| Identificadores del filtro de revisión | `LK-102,LK-105,LK-106` | El filtro de revisión conserva los casos con revisión abierta en el orden guardado. |
-| Selección tras limpiar | `LK-105` | Bajo el filtro de revisión con `LK-102` seleccionado, limpiar `LK-102` lo oculta; `LK-105` es el primer caso visible restante. |
-| Unidades finales visibles del filtro de revisión | `500` | `LK-102` (`250`) + `LK-105` (`0`) + `LK-106` (`250`). |
-| Estado vacío tras limpiar todas las revisiones | `no-review-matches` | Limpiar `LK-102`, `LK-105` y `LK-106` bajo el filtro de revisión no deja ningún caso visible y mantiene `filter: 'review'`. |
-| Cantidad de problemas de importación inválida | `7` | `workspaceId` (`invalid-id`), `cases.1.extra` (`unknown-key`), `cases.2.caseId` (`duplicate-id`), `cases.2.retirementTag` (`invalid-option`), `clearedReviewIds.1` (`duplicate-id`), `clearedReviewIds.2` (`unknown-case`) y `extra` (`unknown-key`). |
-| Casos migrados de versión 1 | `3` | `RAW_V1_IMPORT` tiene filas válidas `LK-101`, `LK-102` y `LK-103`; la migración agrega `filter: 'all'`, `clearedReviewIds: []` y `version: 2`. |
-| Total de unidades finales | `1120` | `250 + 250 + 120 + 250 + 0 + 250`. |
-| Longitud de exportación canónica | `956` | El JSON compacto de `serializeWorkspace(SAMPLE_WORKSPACE)` tiene 956 unidades de código UTF-16. |
+La evaluación pide algunos resultados de los datos de ejemplo. Deriva a mano cada valor con las
+reglas anteriores. Después compáralo con la salida de tu código. Esta guía no muestra los valores.
+Si los dos resultados son distintos, busca la regla que leíste o programaste de otra manera.
 
 ### Verificación y límites honestos
 

@@ -1,8 +1,6 @@
 # C06 — Larkspur offline actuarial workbench (fictional)
 
-Status: reviewed pilot brief, 2026-12-18. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`C06-review.md`](C06-review.md). Spanish: [`C06-brief-es.md`](C06-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -13,7 +11,7 @@ pension, actuarial, claims, underwriting, billing, tax, legal, accounting or
 plan-administration data or rules. No real plan, policy, table, statute, regulation, employer,
 office or participant record is described or cited. `annualUnits`, `weightedUnits` and
 `finalUnits` are synthetic course units, not money. This English brief is paired with the
-Spanish brief in [`C06-brief-es.md`](C06-brief-es.md); both are learner-facing and must keep
+Spanish brief in `C06-brief-es.md`; both are learner-facing and must keep
 equal meaning.
 
 ## Project brief
@@ -59,7 +57,7 @@ In scope:
   and alert regions, focus visibility, text wrapping and mobile layout from 320 px wide.
 - A hosted static build and a single-file offline build that opens from `file:` with all assets
   local and no network requests.
-- Finite sample derivations, a verification table, deterministic unit and browser tests and
+- Your own derivations of the sample results, deterministic unit and browser tests and
   written evidence.
 
 Out of scope:
@@ -77,7 +75,7 @@ Out of scope:
   and can be inspected or edited; C06 rejects malformed input visibly and never claims to stop
   a determined local user.
 - Real regulatory compliance, accessibility certification or Spanish certification. Automated
-  checks and author review are evidence, not certification.
+  checks and agent review are evidence, not certification.
 
 ### Trusted model and sample workspace
 
@@ -206,7 +204,7 @@ export const SAMPLE_WORKSPACE: Workspace = {
 };
 ```
 
-The six rows pair the fictional C04 `BASIS_A` outcome units for `LK-101` to `LK-106` with
+The rows pair the fictional C04 `BASIS_A` outcome units for `LK-101` to `LK-106` with
 C05-shaped review results. `LK-102` matches the C05 `SAMPLE_CASE` annual units, weighted
 units and rule run result; the other rows use extra synthetic workbench review results and are
 not produced by running C05 `SAMPLE_RULES`. C06 treats every row as trusted input.
@@ -648,21 +646,11 @@ export function parseWorkspaceImport(raw: unknown): ImportResult;
 export function serializeWorkspace(state: Workspace): string;
 ```
 
-### Sample derivations
+### Check your results
 
-| Check | Value | Derivation |
-|---|---|---|
-| Case count | `6` | `SAMPLE_WORKSPACE.cases` has six rows, `LK-101` to `LK-106`. |
-| Review reason entries | `4` | `LK-102` has one, `LK-105` has one and `LK-106` has two; the other rows add zero. |
-| Open review cases | `3` | `LK-102`, `LK-105` and `LK-106` have review reasons and `clearedReviewIds` is empty. |
-| Review filter identifiers | `LK-102,LK-105,LK-106` | The review filter keeps cases with an open review in stored order. |
-| Selection after clearing | `LK-105` | Under the review filter with `LK-102` selected, clearing `LK-102` hides it; `LK-105` is the first remaining visible case. |
-| Review filter visible final units | `500` | `LK-102` (`250`) + `LK-105` (`0`) + `LK-106` (`250`). |
-| Empty state after clearing all reviews | `no-review-matches` | Clearing `LK-102`, `LK-105` and `LK-106` under the review filter leaves no visible case and keeps `filter: 'review'`. |
-| Invalid import issue count | `7` | `workspaceId` (`invalid-id`), `cases.1.extra` (`unknown-key`), `cases.2.caseId` (`duplicate-id`), `cases.2.retirementTag` (`invalid-option`), `clearedReviewIds.1` (`duplicate-id`), `clearedReviewIds.2` (`unknown-case`) and `extra` (`unknown-key`). |
-| Migrated version 1 cases | `3` | `RAW_V1_IMPORT` has valid `LK-101`, `LK-102` and `LK-103` rows; migration adds `filter: 'all'`, `clearedReviewIds: []` and `version: 2`. |
-| Total final units | `1120` | `250 + 250 + 120 + 250 + 0 + 250`. |
-| Canonical export length | `956` | The compact JSON of `serializeWorkspace(SAMPLE_WORKSPACE)` has 956 UTF-16 code units. |
+The assessment asks for some results of the sample data. Derive each value by hand from the
+rules above. Then compare it with the output of your code. This brief does not list the values.
+If the two results differ, find the rule that you read or coded in a different way.
 
 ### Verification and honest limits
 

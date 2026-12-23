@@ -1,8 +1,6 @@
 # C03 — Larkspur participant data validation and reconciliation library (fictional)
 
-Status: reviewed pilot brief, 2026-12-18. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`C03-review.md`](C03-review.md). Spanish: [`C03-brief-es.md`](C03-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -12,7 +10,7 @@ synthetic. The rules are **fictional course rules for Categorical TypeScript C03
 participant-record rules. No real plan, employer, office, statute, regulation or participant
 record is described or cited. The annual units are fictional course units, not money, pay,
 benefits, contributions or hours. This English brief is paired with the Spanish brief in
-[`C03-brief-es.md`](C03-brief-es.md); both are learner-facing and must keep equal meaning.
+`C03-brief-es.md`; both are learner-facing and must keep equal meaning.
 
 ## Project brief
 
@@ -44,7 +42,7 @@ In scope:
 - Tagged validation results and a tagged reconciliation sum with exhaustive matching.
 - Deterministic reconciliation by id, canonical conflict field order, four-way partition
   outcomes and a summary with confirmed annual units.
-- Finite sample derivations, a verification table and deterministic tests.
+- Your own derivations of the sample results and deterministic tests.
 - Type check, test commands and written verification evidence.
 
 Out of scope:
@@ -117,7 +115,7 @@ The trusted canonical ranges are:
    the first matching rule below:
    - The key is absent, or its value is `undefined`: `missing-field`.
    - `participantId`: a non-string is `invalid-type`; a string whose trimmed and uppercased
-     form does not match the id pattern (including a blank string) is `invalid-id`.
+     form does not match the id pattern is `invalid-id`.
    - `ageYears`, `serviceMonths`, `annualUnits`: a non-number or a non-finite number is
      `invalid-type`; a finite non-integer is `not-integer`; an integer outside its range is
      `out-of-range`.

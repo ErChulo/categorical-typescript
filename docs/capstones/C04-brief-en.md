@@ -1,8 +1,6 @@
 # C04 — Larkspur benefit classification and weighting exercise (fictional)
 
-Status: reviewed pilot brief, 2026-12-18. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`C04-review.md`](C04-review.md). Spanish: [`C04-brief-es.md`](C04-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -14,7 +12,7 @@ plan, table, statute, regulation, employer or participant record is described or
 annual units and weighted units are synthetic course units, not money.
 The payment weights are synthetic, not discount factors, survival probabilities or
 present-value factors from a real table. This exercise is not a valuation engine. This English brief is paired with the
-Spanish brief in [`C04-brief-es.md`](C04-brief-es.md); both are learner-facing and must keep
+Spanish brief in `C04-brief-es.md`; both are learner-facing and must keep
 equal meaning.
 
 ## Project brief
@@ -52,7 +50,7 @@ In scope:
 - Exhaustive matching over every outcome tag with `assertNever`.
 - A four-year level payment stream, an exact integer weighted sum, a portfolio sorted
   by identifier, and a summary of counts and totals.
-- Finite sample derivations, a verification table, deterministic tests and written evidence.
+- Your own derivations of the sample results, deterministic tests and written evidence.
 
 Out of scope:
 

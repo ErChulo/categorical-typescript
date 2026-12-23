@@ -1,9 +1,6 @@
 # C01 — Motor de servicio acreditado y consolidación de Larkspur (ficticio)
 
-Estado: enunciado piloto revisado, 2026-12-18. La evaluación de cinco partes está registrada
-como `reviewed` en `apps/web/src/content/capstone-assessments.json`. El registro de revisión y
-los límites están en [`C01-review.md`](C01-review.md). Inglés:
-[`C01-brief-en.md`](C01-brief-en.md).
+Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó.
 
 ## Aviso de dominio ficticio
 
@@ -11,7 +8,7 @@ Todos los nombres de planes, personas, números, fechas y reglas de este borrado
 Las reglas son **reglas ficticias del curso Categorical TypeScript C01**, escritas el 2026-12-17.
 No son reglas legales, tributarias, actuariales ni de administración de planes. No se describe ni
 se cita ningún plan, estatuto, reglamento o registro real de participante. Este enunciado en
-español se corresponde con el enunciado en inglés de [`C01-brief-en.md`](C01-brief-en.md); ambos
+español se corresponde con el enunciado en inglés de `C01-brief-en.md`; ambos
 son para el estudiante y deben conservar el mismo significado.
 
 ## Enunciado del proyecto
@@ -148,9 +145,7 @@ exacto. Gana la primera coincidencia.
 | 4 | `not-eligible` | en cualquier otro caso |
 
 `Eligibility` es `'normal' | 'early' | 'deferred-vested' | 'not-eligible'`.
-El estado terminado nunca salta una regla anterior. Por ejemplo, un participante terminado de 65
-años con 360 meses coincide primero con `normal`; un participante terminado de 55 a 64 años con
-360 meses coincide con `early` antes que con `deferred-vested`.
+El estado terminado nunca salta una regla anterior: solo la regla 3 lee `facts.status`.
 
 `Decision` es el producto
 `{ readonly eligibility: Eligibility; readonly vestingPercent: VestingPercent }`.

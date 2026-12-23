@@ -1,9 +1,6 @@
 # C02 — Biblioteca de equivalencia actuarial de Larkspur (ficticia)
 
-Estado: enunciado piloto revisado, 2026-12-18. La evaluación de cinco partes está registrada
-como `reviewed` en `apps/web/src/content/capstone-assessments.json`. El registro de revisión y
-los límites están en [`C02-review.md`](C02-review.md). Inglés:
-[`C02-brief-en.md`](C02-brief-en.md).
+Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó.
 
 ## Aviso de dominio ficticio
 
@@ -13,7 +10,7 @@ el 2026-12-18. No son reglas legales, tributarias, actuariales, de mortalidad, d
 interés ni de administración de planes. No se describe ni se cita ningún plan, tabla,
 estatuto, reglamento o registro real de participante. Los pesos no son probabilidades de
 supervivencia, factores de descuento ni factores de valor presente. Este enunciado en español
-se corresponde con el enunciado en inglés de [`C02-brief-en.md`](C02-brief-en.md); ambos son
+se corresponde con el enunciado en inglés de `C02-brief-en.md`; ambos son
 para el estudiante y deben conservar el mismo significado.
 
 ## Enunciado del proyecto
@@ -47,7 +44,7 @@ Dentro del alcance:
 - Opciones de pago como suma etiquetada, coincidencia exhaustiva y equivalencia de opciones.
 - Conversiones genéricas de currificación, manejadores de suma y proyecciones emparejadas con
   sus idas y vueltas.
-- Conteos finitos de funciones, conteos de clases y una tabla escrita de verificación.
+- Conteos finitos de funciones, conteos de clases y una tabla de los resultados que derives.
 - Comprobación de tipos, pruebas deterministas y evidencia escrita de verificación.
 
 Fuera del alcance:

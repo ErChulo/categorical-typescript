@@ -1,8 +1,6 @@
 # D04 — Fernhill seeded simulation and regression engine (fictional)
 
-Status: reviewed optional pilot brief, 2026-12-19. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`D04-review.md`](D04-review.md). Spanish: [`D04-brief-es.md`](D04-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -17,7 +15,7 @@ simulation units, not measured quantities or money; values ending in `MilliUnits
 scaled by 1,000 and rounded by the stated rule. The generator uses synthetic course constants,
 not a real random-number standard, and is not suitable for cryptography, security, lottery
 draws, unbiased sampling or Monte Carlo work. This English brief is paired with the Spanish
-brief in [`D04-brief-es.md`](D04-brief-es.md); both are learner-facing and must keep equal
+brief in `D04-brief-es.md`; both are learner-facing and must keep equal
 meaning.
 
 ## Project brief
@@ -42,7 +40,7 @@ prediction and study summary. It uses no React, browser APIs, storage, network, 
 calls, `any`, unchecked type assertion or unexpected suppressed error. The app workspace in
 this course keeps your source and notes only; you run TypeScript and tests in your own terminal
 or editor. D04 is an optional domain capstone, independent of C01 to C06, D01, D02 and D03,
-and opens after the reviewed pilot modules M13 and M14. It does not depend on a pension library,
+and opens after modules M13 and M14. It does not depend on a pension library,
 claims library, bond library, ledger library, statistical package or real data source.
 
 ### Scope
@@ -58,7 +56,7 @@ In scope:
 - Deterministic batch validation for duplicate pair identifiers, too few observations and zero
   x variance, and a linear regression fit with exact ordinary least-squares formulas, scaled
   rounded diagnostics and prediction.
-- Finite sample simulation requests and observations, a verification table, deterministic unit
+- Finite sample simulation requests and observations, a table of the results that you derive, deterministic unit
   tests and written evidence.
 
 Out of scope:
@@ -75,7 +73,7 @@ Out of scope:
 - Tamper-proof enforcement or a security claim. C01 to C06 already cover a checks-only capstone
   gate; D04 reuses that gate without changing it.
 - Real statistical, scientific, financial or regulatory compliance, accessibility certification
-  or Spanish certification. Automated checks and author review are evidence, not certification.
+  or Spanish certification. Automated checks and agent review are evidence, not certification.
 
 ### Model and sample data
 
@@ -250,18 +248,8 @@ const RAW_INVALID_REQUEST = {
 
 `parseSimulationRequest(RAW_VALID_REQUEST)` returns `ok: true` with run id `SIM-301`, channel
 `stress`, seed `15`, draw count `2`, offset `5` and weights `[4, 8]`.
-`parseSimulationRequest(RAW_INVALID_REQUEST)` returns `ok: false` with these nine issues in this
-exact order:
-
-- `runId` (`invalid-id`)
-- `channel` (`invalid-option`)
-- `seed` (`out-of-range`)
-- `drawCount` (`not-integer`)
-- `weights[0]` (`out-of-range`)
-- `weights[1]` (`invalid-type`)
-- `weights[2]` (`out-of-range`)
-- `alpha` (`unknown-key`)
-- `zeta` (`unknown-key`)
+`parseSimulationRequest(RAW_INVALID_REQUEST)` returns `ok: false`. Derive every issue and
+its position in the order from the rules above.
 
 ### Seeded draws and sample totals
 
@@ -303,20 +291,10 @@ fictional rules, with synthetic constants chosen only for this course exercise, 
   is returned as `0`. A trusted request has at least one draw. Never mutate the request.
 - `drawUnits` and `summarizeSample` read fields from the request. Do not hardcode sample values.
 
-The sample draw sequences and summaries are:
-
-| Run | Channel | Seed | Draws | Total units | Min units | Max units | Mean milli-units | Range units |
-|---|---|---:|---|---:|---:|---:|---:|---:|
-| `SIM-101` | `baseline` | 7 | `163, 570, 309, 52` | 1094 | 52 | 570 | 273500 | 518 |
-| `SIM-102` | `stress` | 42 | `28, 231, 711, 863, 436` | 2269 | 28 | 863 | 453800 | 835 |
-| `SIM-103` | `baseline` | 900 | `339, 642, 633` | 1614 | 339 | 642 | 538000 | 303 |
-
-For `SIM-101`, the baseline states are `148, 545, 294, 27`, the weights cycle `5, 15, 5, 15`,
-and the draws are `(148+10+5)=163`, `(545+10+15)=570`, `(294+10+5)=309` and
-`(27+10+15)=52`. Their sum is `163+570+309+52=1094`. For `SIM-102`, the stress states are
-`7, 202, 687, 842, 407`, the weights cycle `1, 9, 4, 1, 9`, and the draws are
-`(7+20+1)=28`, `(202+20+9)=231`, `(687+20+4)=711`, `(842+20+1)=863` and `(407+20+9)=436`.
-Their sum is `28+231+711+863+436=2269`.
+This is one worked sequence. For `SIM-103`, the baseline states are `329, 622, 603`, the offset is
+`0`, the first three weights are `10, 20, 30`, and the draws are `339, 642, 633`. Their sum is
+`1614`. The smallest draw is `339` and the largest is `642`, so the range is `303`. The mean is
+`538000` milli-units. Derive the other two sample requests in the same way.
 
 ### Observation model and batch validation
 
@@ -373,12 +351,8 @@ const INVALID_OBSERVATION_BATCH: readonly Observation[] = [
 ];
 ```
 
-`validateObservationBatch(INVALID_OBSERVATION_BATCH)` returns `ok: false` with these three
-issues in this exact order:
-
-- `observations[1].pairId` (`duplicate-pair`)
-- `observations[2].pairId` (`duplicate-pair`)
-- `observations` (`zero-x-variance`)
+`validateObservationBatch(INVALID_OBSERVATION_BATCH)` returns `ok: false`. Derive every issue and
+its position in the order from the rules above.
 
 ### Linear regression fit and diagnostics
 
@@ -438,32 +412,9 @@ The semantics are exact:
   never mutates `fit`. The trusted `xUnits` argument is an integer from 0 to 100.
 - `fitRegression` never mutates `observations` or its elements.
 
-For `SAMPLE_OBSERVATIONS`, `n=6`, `sumX=21`, `sumY=60`, `sumXX=91` and `sumXY=245`. The means
-are `meanX=21/6=3.5` (`3500` milli-units) and `meanY=60/6=10` (`10000` milli-units). The slope
-numerator is `6*245-21*60=1470-1260=210`, the denominator is `6*91-21*21=546-441=105`, and the
-slope is `210/105=2` (`2000` milli-units). The intercept is `10-2*3.5=3` (`3000`
-milli-units). At `xUnits` `1, 2, 3, 4, 5, 6`, the predicted values are `5, 7, 9, 11, 13, 15`,
-the residuals are `1, -2, 1, 1, -2, 1`, their sum is `0`, their squares sum to
-`1+4+1+1+4+1=12` (`12000` milli-units), and the total squares sum to
-`16+25+0+4+1+36=82` (`82000` milli-units). The rounded R-squared is `854` milli because
-`1-12/82=70/82≈0.8536585`. The prediction at `xUnits` `5` is `2000*5+3000=13000` milli-units.
-The full sample `fit` is:
-
-```ts
-const SAMPLE_FIT: RegressionFit = {
-  observationCount: 6,
-  xSumUnits: 21,
-  ySumUnits: 60,
-  xMeanMilliUnits: 3500,
-  yMeanMilliUnits: 10000,
-  slopeMilliUnits: 2000,
-  interceptMilliUnits: 3000,
-  residualSumMilliUnits: 0,
-  residualSquaresMilliUnits: 12000,
-  totalSquaresMilliUnits: 82000,
-  rSquaredMilli: 854,
-};
-```
+Derive the fit of `SAMPLE_OBSERVATIONS` from these formulas. As a small check of the formulas, the
+points `(0, 1)`, `(1, 4)` and `(2, 7)` lie on a line. Their slope is `3000` milli-units, their
+intercept is `1000` milli-units, their residual squares are `0` and their R-squared is `1000` milli.
 
 ### Study summary
 
@@ -507,11 +458,6 @@ The semantics are exact:
     `residualSquaresMilliUnits` and `rSquaredMilli`: the matching fields from the regression
     fit.
 - Never mutate `request`, `observations` or their elements.
-- For `SAMPLE_REQUESTS[0]` (`SIM-101`) and `SAMPLE_OBSERVATIONS`, `summarizeStudy` returns the
-  summary with `runId: 'SIM-101'`, `drawCount: 4`, `drawTotalUnits: 1094`,
-  `drawMeanMilliUnits: 273500`, `drawRangeUnits: 518`, `observationCount: 6`,
-  `slopeMilliUnits: 2000`, `interceptMilliUnits: 3000`, `residualSquaresMilliUnits: 12000` and
-  `rSquaredMilli: 854`.
 
 ### Required API and file layout
 
@@ -619,24 +565,11 @@ export function summarizeStudy(
 ): StudySummaryResult;
 ```
 
-### Sample derivations
+### Check your results
 
-| Check | Value | Derivation |
-|---|---|---|
-| Sample run count | `3` | `SAMPLE_REQUESTS` has three rows, `SIM-101` to `SIM-103`. |
-| Invalid request issue count | `9` | `RAW_INVALID_REQUEST` gives `runId` (`invalid-id`), `channel` (`invalid-option`), `seed` (`out-of-range`), `drawCount` (`not-integer`), `weights[0]` (`out-of-range`), `weights[1]` (`invalid-type`), `weights[2]` (`out-of-range`), `alpha` (`unknown-key`) and `zeta` (`unknown-key`). |
-| SIM-101 draw total units | `1094` | Draws are `163, 570, 309, 52`, so `163+570+309+52=1094`. |
-| SIM-102 draw total units | `2269` | Draws are `28, 231, 711, 863, 436`, so `28+231+711+863+436=2269`. |
-| Sample observation count | `6` | `SAMPLE_OBSERVATIONS` has six rows, `OB-101` to `OB-106`. |
-| Invalid batch issue count | `3` | `INVALID_OBSERVATION_BATCH` gives `observations[1].pairId` (`duplicate-pair`), `observations[2].pairId` (`duplicate-pair`) and `observations` (`zero-x-variance`). |
-| Regression slope milli-units | `2000` | Numerator `6*245-21*60=210`, denominator `6*91-21*21=105`, slope `210/105=2`, so `2*1000=2000`. |
-| Regression residual-squares milli-units | `12000` | Residuals are `1, -2, 1, 1, -2, 1`, squares sum to `1+4+1+1+4+1=12`, so `12*1000=12000`. |
-| Prediction at x=5 milli-units | `13000` | `2000*5+3000=10000+3000=13000`. |
-| R-squared milli | `854` | Total squares are `82`, residual squares are `12`, `1-12/82=70/82≈0.8536585`, rounded to `854` milli. |
-
-The full sample fit is `SAMPLE_FIT` above. `validateObservationBatch(SAMPLE_OBSERVATIONS)` gives
-`observationCount: 6`, `xSumUnits: 21` and `ySumUnits: 60`. `summarizeStudy` with `SIM-101`
-gives the ten summary fields listed in the study-summary section.
+The assessment asks for some results of the sample data. Derive each value by hand from the
+rules above. Then compare it with the output of your code. This brief does not list the values.
+If the two results differ, find the rule that you read or coded in a different way.
 
 ### Verification and honest limits
 
@@ -671,7 +604,7 @@ scientific, financial or investment decision or advice. The synthetic generator 
 random-number standard and must not be used for security or unbiased sampling. The course app
 does not compile or run your project source (ADR 0014). The course checks-only gate checks your
 exact answers, five part evidence fields and notes; it does not verify your library code or
-tests for you. Automated checks and author review are not human review, Spanish certification
+tests for you. Automated checks and agent review are not human review, Spanish certification
 or statistical compliance.
 
 ## Acceptance criteria

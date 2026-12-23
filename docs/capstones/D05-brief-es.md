@@ -1,9 +1,6 @@
 # D05 — Motor de integridad relacional de Oakhollow (ficticio)
 
-Estado: brief opcional revisado del piloto, 2026-12-19. La evaluación de cinco partes está
-registrada como `reviewed` en `apps/web/src/content/capstone-assessments.json`. El registro de
-revisión y los límites están en [`D05-review.md`](D05-review.md). Inglés:
-[`D05-brief-en.md`](D05-brief-en.md).
+Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó.
 
 ## Aviso de dominio ficticio
 
@@ -17,7 +14,7 @@ derecho, cumplimiento ni regulación. No se describe ni se cita ninguna organiza
 departamento, persona, empleado, proyecto, esquema de base de datos, producto de base de datos,
 norma o registro reales. Los valores de presupuesto, salario y horas usan unidades sintéticas
 del registro, no dinero ni tiempo de trabajo medido. Este brief en español está emparejado con el
-brief en inglés en [`D05-brief-en.md`](D05-brief-en.md); ambos son para el estudiante y deben
+brief en inglés en `D05-brief-en.md`; ambos son para el estudiante y deben
 mantener el mismo significado.
 
 ## Brief del proyecto
@@ -45,8 +42,7 @@ borrados y la auditoría del registro. No usa React, APIs del navegador, almacen
 reloj, llamadas aleatorias, `any`, conversiones de tipo no comprobadas ni errores suprimidos
 inesperados. El espacio de trabajo de la aplicación en este curso guarda solo tu código y tus
 notas; ejecutas TypeScript y las pruebas en tu propia terminal o editor. D05 es un proyecto final
-opcional de dominio, independiente de C01 a C06, D01, D02, D03 y D04, y se abre después de los
-módulos piloto revisados M13 y M14. No depende de un producto de base de datos, controlador SQL,
+opcional de dominio, independiente de C01 a C06, D01, D02, D03 y D04, y se abre después de los módulos M13 y M14. No depende de un producto de base de datos, controlador SQL,
 ORM, biblioteca de pensiones, de siniestros, de bonos, de libros, paquetes estadísticos ni fuente
 de datos real.
 
@@ -72,8 +68,7 @@ Dentro del alcance:
   los conteos y las horas restantes.
 - Una auditoría del registro que acumula problemas de claves, referencias y presupuesto en un
   orden fijo e informa siempre conteos, totales, cantidad de problemas y `ok`.
-- Departamentos, empleados y asignaciones finitos de muestra, datos de prueba inválidos, una
-  tabla de verificación, pruebas unitarias deterministas y evidencia escrita.
+- Departamentos, empleados y asignaciones finitos de muestra, datos de prueba inválidos, una tabla de los resultados que derives, pruebas unitarias deterministas y evidencia escrita.
 
 Fuera del alcance:
 
@@ -298,18 +293,10 @@ const RAW_INVALID_EMPLOYEE = {
 };
 ```
 
-`parseEmployeeRow(RAW_VALID_EMPLOYEE)` devuelve `ok: true` con identificador de empleado
-`EM-307`, identificador de departamento `DP-102`, estado `probation`, grado `2` y salario `375`.
-`parseEmployeeRow(RAW_INVALID_EMPLOYEE)` devuelve `ok: false` con estos siete problemas en este
-orden exacto:
-
-- `employeeId` (`invalid-id`)
-- `departmentId` (`invalid-id`)
-- `status` (`invalid-option`)
-- `grade` (`out-of-range`)
-- `salaryUnits` (`not-integer`)
-- `alpha` (`unknown-key`)
-- `zeta` (`unknown-key`)
+`parseEmployeeRow(RAW_VALID_EMPLOYEE)` devuelve `ok: true` con el identificador de empleado
+`EM-307`, el de departamento `DP-102`, el estado `probation`, el grado `2` y el salario `375`.
+`parseEmployeeRow(RAW_INVALID_EMPLOYEE)` devuelve `ok: false`. Deriva cada
+problema y su posición en el orden con las reglas anteriores.
 
 ### Claves primarias y claves únicas compuestas
 
@@ -415,20 +402,12 @@ const INVALID_KEY_ASSIGNMENTS: readonly Assignment[] = [
 ];
 ```
 
-`validateKeys(INVALID_KEY_DEPARTMENTS, INVALID_KEY_EMPLOYEES, INVALID_KEY_ASSIGNMENTS)`
-devuelve `ok: false` con estos cinco problemas en este orden exacto:
+`validateKeys(INVALID_KEY_DEPARTMENTS, INVALID_KEY_EMPLOYEES, INVALID_KEY_ASSIGNMENTS)` devuelve
+`ok: false`. Deriva cada problema y su posición en el orden con las reglas anteriores.
 
-- `departments[2].departmentId` (`duplicate-primary-key`)
-- `employees[1].employeeId` (`duplicate-primary-key`)
-- `assignments[1].assignmentId` (`duplicate-primary-key`)
-- `assignments[2].employeeId+projectCode` (`duplicate-unique-key`)
-- `assignments[3].employeeId+projectCode` (`duplicate-unique-key`)
-
-Las filas de los datos de prueba de claves inválidas obedecen los límites de campos. Sus
-problemas son solo problemas de claves. Para `SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` y
-`SAMPLE_ASSIGNMENTS`, `validateKeys` devuelve `ok: true` con `departmentCount: 4`,
-`employeeCount: 6`, `assignmentCount: 7`, `distinctAssignedEmployeeCount: 5` y
-`totalHoursUnits: 235`.
+Las filas del ejemplo con claves inválidas cumplen los límites de los campos. Sus problemas son solo
+de claves. Para `SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` y `SAMPLE_ASSIGNMENTS`, `validateKeys`
+devuelve `ok: true`.
 
 ### Claves foráneas y comprobaciones de presupuesto de departamento
 
@@ -543,23 +522,13 @@ const INVALID_REFERENCE_ASSIGNMENTS: readonly Assignment[] = [
 ];
 ```
 
-Llama a `checkReferences` con `INVALID_REFERENCE_DEPARTMENTS`, `INVALID_REFERENCE_EMPLOYEES`
-e `INVALID_REFERENCE_ASSIGNMENTS`; devuelve `ok: false` con estos cinco problemas en este orden
-exacto:
+Llama a `checkReferences` con `INVALID_REFERENCE_DEPARTMENTS`, `INVALID_REFERENCE_EMPLOYEES` e
+`INVALID_REFERENCE_ASSIGNMENTS`; devuelve `ok: false`. Deriva cada problema y su posición en el
+orden con las reglas anteriores.
 
-- `employees[2].departmentId` (`unknown-department`): `EM-303` apunta a `DP-999`.
-- `assignments[1].employeeId` (`unknown-employee`): `AS-302` apunta a `EM-999`.
-- `assignments[3].employeeId` (`unknown-employee`): `AS-304` apunta a `EM-998`.
-- `departments[0].departmentId` (`department-over-budget`): `DP-301` tiene salarios
-  `400+450=850`, por encima de su presupuesto `500`.
-- `departments[1].departmentId` (`department-over-budget`): `DP-302` tiene salarios
-  `350+250=600`, por encima de su presupuesto `300`.
-
-`DP-303` no tiene empleados coincidentes, así que su total de salarios es `0` y no tiene
-problema. Para `SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` y `SAMPLE_ASSIGNMENTS`,
-`checkReferences` devuelve `ok: true` con `departmentCount: 4`, `employeeCount: 6`,
-`assignedEmployeeCount: 5`, `totalSalaryUnits: 2760` y `totalBudgetUnits: 3400`. Los totales de
-salarios por departamento son `1070 <= 1200`, `650 <= 800`, `560 <= 800` y `480 <= 600`.
+`DP-303` no tiene empleados, así que su total de salarios es `0` y no tiene ningún problema. Para
+`SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` y `SAMPLE_ASSIGNMENTS`, `checkReferences` devuelve
+`ok: true`: ningún departamento tiene un total de salarios mayor que su presupuesto.
 
 ### Planes de borrado referencial
 
@@ -639,19 +608,10 @@ silenciosos. La semántica es exacta:
     identificadores de asignación únicos.
 - Nunca muta `departments`, `employees`, `assignments` ni sus elementos.
 
-Para el registro de muestra, borrar el departamento `DP-102` con `restrict` devuelve `ok: false`,
-código `delete-restricted` y `blockingIds` `['EM-103', 'EM-105', 'AS-104', 'AS-105', 'AS-107']`.
-Los empleados dependientes son `EM-103` y `EM-105`; sus asignaciones dependientes
-son `AS-104`, `AS-105` y `AS-107`, así que la lista bloqueante tiene cinco identificadores.
-Borrar `DP-102` con `cascade` tiene éxito con `deletedDepartmentIds: ['DP-102']`,
-`deletedEmployeeIds: ['EM-103', 'EM-105']`,
-`deletedAssignmentIds: ['AS-104', 'AS-105', 'AS-107']`, `remainingDepartmentCount: 3`,
-`remainingEmployeeCount: 4`, `remainingAssignmentCount: 4` y `remainingHoursUnits: 170` porque
-las asignaciones restantes son `AS-101` (`40`), `AS-102` (`25`), `AS-103` (`60`) y `AS-106`
-(`45`), y `40+25+60+45=170`. Borrar el empleado `EM-103` con `restrict` devuelve
-`blockingIds: ['AS-104', 'AS-105']`; con `cascade` elimina `EM-103`, `AS-104` y `AS-105` y deja
-`185` horas. El empleado `EM-106` no tiene asignaciones, así que cualquiera de las dos políticas
-elimina solo `EM-106` y deja `235` horas.
+Estos son dos casos resueltos del registro de ejemplo. Borrar el empleado `EM-103` con `restrict`
+devuelve `blockingIds: ['AS-104', 'AS-105']`; con `cascade` elimina `EM-103`, `AS-104` y `AS-105` y
+deja `185` horas. El empleado `EM-106` no tiene asignaciones, así que las dos políticas borran solo
+`EM-106`. Deriva de la misma manera el borrado del departamento `DP-102` con las dos políticas.
 
 ### Auditoría del registro
 
@@ -766,23 +726,12 @@ const INVALID_REGISTRY_ASSIGNMENTS: readonly Assignment[] = [
 ```
 
 Llama a `auditRegistry` con `INVALID_REGISTRY_DEPARTMENTS`, `INVALID_REGISTRY_EMPLOYEES` e
-`INVALID_REGISTRY_ASSIGNMENTS`; devuelve `ok: false` con `departmentCount: 3`, `employeeCount: 4`,
-`assignmentCount: 5`, `totalBudgetUnits: 1500`, `totalSalaryUnits: 1250`,
-`totalHoursUnits: 150`, `issueCount: 6` y estos problemas en este orden exacto:
+`INVALID_REGISTRY_ASSIGNMENTS`; devuelve `ok: false`. Deriva los recuentos, los totales y cada
+problema en su orden exacto con las reglas anteriores.
 
-- `employees[3].employeeId` (`duplicate-primary-key`)
-- `assignments[2].assignmentId` (`duplicate-primary-key`)
-- `assignments[3].employeeId+projectCode` (`duplicate-unique-key`)
-- `employees[2].departmentId` (`unknown-department`)
-- `assignments[4].employeeId` (`unknown-employee`)
-- `departments[1].departmentId` (`department-over-budget`)
-
-El problema de presupuesto viene de `DP-402`: los empleados `EM-402` (`450`) y la fila
-duplicada `EM-401` (`100`) coinciden con `DP-402`, así que `450+100=550` supera el presupuesto
-`300`. `DP-401` tiene solo `400` en salarios frente a un presupuesto `500`, y `DP-403` no tiene
-empleados coincidentes. Para `SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` y `SAMPLE_ASSIGNMENTS`,
-`auditRegistry` devuelve `ok: true`, conteos `4`, `6` y `7`, totales `3400`, `2760` y `235`,
-`issueCount: 0` e `issues: []`.
+La fila duplicada `EM-401` también suma su salario al total de su departamento. Para
+`SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` y `SAMPLE_ASSIGNMENTS`, `auditRegistry` devuelve `ok: true`
+y `issues: []`.
 
 ### API requerida y diseño de archivos
 
@@ -932,24 +881,11 @@ export function auditRegistry(
 ): IntegrityReport;
 ```
 
-### Derivaciones de muestra
+### Comprueba tus resultados
 
-| Comprobación | Valor | Derivación |
-|---|---|---|
-| Cantidad de empleados de muestra | `6` | `SAMPLE_EMPLOYEES` tiene seis filas, `EM-101` a `EM-106`. |
-| Cantidad de problemas de empleado inválido | `7` | `RAW_INVALID_EMPLOYEE` da `employeeId` (`invalid-id`), `departmentId` (`invalid-id`), `status` (`invalid-option`), `grade` (`out-of-range`), `salaryUnits` (`not-integer`), `alpha` (`unknown-key`) y `zeta` (`unknown-key`). |
-| Cantidad de asignaciones de muestra | `7` | `SAMPLE_ASSIGNMENTS` tiene siete filas, `AS-101` a `AS-107`. |
-| Cantidad de problemas de claves inválidas | `5` | `INVALID_KEY_*` da `departments[2].departmentId` (`duplicate-primary-key`), `employees[1].employeeId` (`duplicate-primary-key`), `assignments[1].assignmentId` (`duplicate-primary-key`), `assignments[2].employeeId+projectCode` (`duplicate-unique-key`) y `assignments[3].employeeId+projectCode` (`duplicate-unique-key`). |
-| Cantidad de departamentos de muestra | `4` | `SAMPLE_DEPARTMENTS` tiene cuatro filas, `DP-101` a `DP-104`. |
-| Cantidad de problemas de referencias | `5` | `INVALID_REFERENCE_*` da `employees[2].departmentId` (`unknown-department`), `assignments[1].employeeId` (`unknown-employee`), `assignments[3].employeeId` (`unknown-employee`), `departments[0].departmentId` (`department-over-budget`) y `departments[1].departmentId` (`department-over-budget`). |
-| Cantidad de identificadores bloqueantes en restrict | `5` | Borrar `DP-102` con `restrict` bloquea en los empleados `EM-103`, `EM-105` y las asignaciones `AS-104`, `AS-105`, `AS-107`, así que `2+3=5`. |
-| Unidades de horas restantes en cascade | `170` | Borrar `DP-102` con `cascade` elimina `AS-104`, `AS-105` y `AS-107`; las horas restantes son `40+25+60+45=170`. |
-| Unidades totales de horas de muestra | `235` | Las horas de asignaciones de muestra son `40+25+60+30+20+45+15=235`. |
-| Cantidad de problemas de auditoría | `6` | `INVALID_REGISTRY_*` da `employees[3].employeeId` (`duplicate-primary-key`), `assignments[2].assignmentId` (`duplicate-primary-key`), `assignments[3].employeeId+projectCode` (`duplicate-unique-key`), `employees[2].departmentId` (`unknown-department`), `assignments[4].employeeId` (`unknown-employee`) y `departments[1].departmentId` (`department-over-budget`). |
-
-El registro de muestra no tiene problemas de integridad. Los datos de prueba inválidos son filas
-válidas en sus campos cuyos problemas son reglas de claves, referencias, presupuesto o auditoría,
-según se indica en cada sección.
+La evaluación pide algunos resultados de los datos de ejemplo. Deriva a mano cada valor con las
+reglas anteriores. Después compáralo con la salida de tu código. Esta guía no muestra los valores.
+Si los dos resultados son distintos, busca la regla que leíste o programaste de otra manera.
 
 ### Verificación y límites honestos
 
@@ -991,7 +927,7 @@ cumplimiento, y no describe ni valida un producto o esquema de base de datos rea
 del curso no compila ni ejecuta el código fuente de tu proyecto (ADR 0014). La compuerta de solo
 comprobaciones del curso comprueba tus respuestas exactas, cinco campos de evidencia por parte y
 notas; no verifica tu código de biblioteca ni tus pruebas por ti. Las comprobaciones automáticas
-y la revisión del autor no son revisión humana, certificación de español ni cumplimiento
+y la revisión por agentes no son revisión humana, certificación de español ni cumplimiento
 regulatorio.
 
 ## Criterios de aceptación

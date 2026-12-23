@@ -1,9 +1,6 @@
 # C04 — Ejercicio de clasificación y ponderación de beneficios de Larkspur (ficticio)
 
-Estado: enunciado de piloto revisado, 2026-12-18. La evaluación de cinco partes está
-registrada como `reviewed` en `apps/web/src/content/capstone-assessments.json`. El registro de
-revisión y los límites están en [`C04-review.md`](C04-review.md). Inglés:
-[`C04-brief-en.md`](C04-brief-en.md).
+Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó.
 
 ## Aviso de dominio ficticio
 
@@ -16,7 +13,7 @@ describe ni se cita ningún plan, tabla, estatuto, reglamento, empleador ni regi
 participantes. Las unidades anuales y las unidades ponderadas son unidades ficticias del curso, no dinero. Los pesos de pago son sintéticos, no
 factores de descuento, probabilidades de supervivencia ni factores de valor presente de una
 tabla real. Este ejercicio no es un motor de valoración. Este enunciado en español está emparejado con el enunciado en
-inglés de [`C04-brief-en.md`](C04-brief-en.md); ambos son para el estudiante y deben conservar
+inglés de `C04-brief-en.md`; ambos son para el estudiante y deben conservar
 el mismo significado.
 
 ## Enunciado del proyecto
@@ -56,7 +53,7 @@ Dentro del alcance:
 - Coincidencia exhaustiva sobre cada etiqueta de resultado con `assertNever`.
 - Un flujo de pago nivelado a cuatro años, una suma ponderada entera exacta, una
   cartera ordenada por identificador y un resumen de conteos y totales.
-- Derivaciones finitas de los ejemplos, una tabla de verificación, pruebas deterministas y
+- Tus propias derivaciones de los resultados de ejemplo, pruebas deterministas y
   evidencia escrita.
 
 Fuera del alcance:

@@ -1,9 +1,6 @@
 # C05 — Motor configurable de reglas de negocio de Larkspur (ficticio)
 
-Estado: enunciado de piloto revisado, 2026-12-18. La evaluación de cinco partes está
-registrada como `reviewed` en `apps/web/src/content/capstone-assessments.json`. El registro de
-revisión y los límites están en [`C05-review.md`](C05-review.md). Inglés:
-[`C05-brief-en.md`](C05-brief-en.md).
+Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó.
 
 ## Aviso de dominio ficticio
 
@@ -16,7 +13,7 @@ reglamento, empleador ni registro real de casos. Las unidades anuales y las unid
 ponderadas son unidades ficticias del curso, no dinero. Los identificadores de reglas y el
 conjunto de reglas son ejemplos sintéticos, no un lenguaje de reglas ni un producto comercial
 real. Este enunciado en español está emparejado con el enunciado en inglés de
-[`C05-brief-en.md`](C05-brief-en.md); ambos son para el estudiante y deben conservar el mismo
+`C05-brief-en.md`; ambos son para el estudiante y deben conservar el mismo
 significado.
 
 ## Enunciado del proyecto
@@ -66,7 +63,7 @@ Dentro del alcance:
   por identificador ascendente en el orden de texto predeterminado de JavaScript.
 - Efectos enteros exactos con un solo paso de suelo indicado para el escalado, una traza
   completa de decisiones y motivos de revisión ordenados.
-- Derivaciones finitas de los ejemplos, una tabla de verificación, pruebas deterministas y
+- Tus propias derivaciones de los resultados de ejemplo, pruebas deterministas y
   evidencia escrita.
 
 Fuera del alcance:
@@ -335,8 +332,8 @@ negativo exacto:
   entero es el único paso de redondeo.
 - `flag-review`: devuelve `units` sin cambios.
 
-La función no modifica sus argumentos. Por ejemplo, escalar 258 por 900 permille da
-`Math.floor(232.2) = 232`, y escalar 5 por 333 permille da `Math.floor(1.665) = 1`.
+La función no muta sus argumentos. Por ejemplo, escalar 100 por 125 permil da
+`Math.floor(12.5) = 12`, y escalar 5 por 333 permil da `Math.floor(1.665) = 1`.
 
 ### Traza de ejecución y ejecución determinista
 
@@ -375,28 +372,14 @@ La ejecución no modifica `ruleSet` ni `facts`; llamadas repetidas con entradas 
 congeladas devuelven resultados iguales, e invertir `ruleSet.rules` devuelve la misma
 ejecución.
 
-Para `SAMPLE_CASE`, solo `R02`, `R04`, `R05`, `R06`, `R07` y `R08` tienen condiciones que
-coinciden. `R08` está deshabilitada, así que se ejecutan cinco reglas en este orden: `R02`
-(prioridad 20), `R04` (30), `R05` (40), `R06` (40) y `R07` (50). `R05` se ejecuta antes que
-`R06` porque `R05` es lexicográficamente menor. La traza de unidades es 258 → 232 (escala por
-900 permille) → 262 (suma 30) → 262 (tope en 280) → 262 (marca `low-service`) → 250 (tope en
-250).
+Para `SAMPLE_CASE`, deriva con las reglas anteriores las reglas seleccionadas, su orden y las
+unidades antes y después de cada regla.
 
-### Derivaciones de ejemplo
+### Comprueba tus resultados
 
-| Comprobación | Valor | Derivación |
-|---|---|---|
-| Conteo de reglas | `9` | `SAMPLE_RULES.rules` tiene nueve entradas (`R01` a `R09`). |
-| Conteo de reglas habilitadas | `8` | Solo `R08` tiene `enabled: false`. |
-| Conteo de condiciones coincidentes | `6` | `R02`, `R04`, `R05`, `R06`, `R07` y `R08` coinciden con `SAMPLE_CASE`, incluida `R08` deshabilitada. |
-| Prioridad coincidente más pequeña | `5` | `R08` deshabilitada tiene prioridad `5`; cuenta igual porque su condición coincide. |
-| Identificadores de reglas seleccionadas | `R02,R04,R05,R06,R07` | Coincidencias habilitadas ordenadas por prioridad y luego por identificador. |
-| Orden de prioridad igual | `R05,R06` | Ambas tienen prioridad `40`; `R05` va antes que `R06`. |
-| Unidades tras la escala | `232` | `Math.floor((258 * 900) / 1000) = Math.floor(232.2)`. |
-| Unidades tras la suma | `262` | `232 + 30`. |
-| Conteo de decisiones | `5` | Cada una de las cinco reglas seleccionadas añade una decisión. |
-| Unidades finales | `250` | `262` sigue en `262` con el tope `280`, `flag-review` no cambia unidades y el tope `250` devuelve `250`. |
-| Motivos de revisión | `low-service` | Solo `R06` marca una revisión (`R03` no coincide). |
+La evaluación pide algunos resultados de los datos de ejemplo. Deriva a mano cada valor con las
+reglas anteriores. Después compáralo con la salida de tu código. Esta guía no muestra los valores.
+Si los dos resultados son distintos, busca la regla que leíste o programaste de otra manera.
 
 ### API requerida y estructura de archivos
 
@@ -529,7 +512,7 @@ toda la evidencia de ejecución viene de tu terminal o editor.
 | AC-08 | `runRules` selecciona reglas con `selectRules`, empieza en `facts.annualUnits`, aplica efectos en orden, registra `ruleId`, `priority`, efecto, `unitsBefore` y `unitsAfter`, y calcula `finalUnits`. |
 | AC-09 | `RuleDecision` y `RuleRun` coinciden con el enunciado; `reviewReasons` enumera un motivo por cada decisión `flag-review` en orden, conserva duplicados y las ejecuciones sin coincidencias tienen decisiones y motivos vacíos con unidades sin cambios. |
 | AC-10 | El motor es determinista y puro: no modifica reglas ni hechos, no usa `eval`, `new Function`, código generado, E/S, red, React, navegador, almacenamiento, reloj ni aleatoriedad; las entradas congeladas devuelven resultados iguales. |
-| AC-11 | La evidencia deriva todos los valores de ejemplo de la tabla de verificación, incluidos el conteo de condiciones coincidentes, la prioridad mínima coincidente, el orden seleccionado, el orden de desempate por identificador, las unidades tras escala y suma, el conteo de decisiones y las unidades finales, y coincide con las comprobaciones de la evaluación. |
+| AC-11 | La evidencia deriva todos los valores de ejemplo de tu proyecto, incluidos el conteo de condiciones coincidentes, la prioridad mínima coincidente, el orden seleccionado, el orden de desempate por identificador, las unidades tras escala y suma, el conteo de decisiones y las unidades finales, y coincide con las comprobaciones de la evaluación. |
 | AC-12 | El proyecto pasa `npx tsc --noEmit` con TypeScript 7.0.2 y `strict`; ningún error se suprime sin una directiva activa, comentada y justificada de prueba negativa. |
 | AC-13 | Pruebas deterministas cubren AC-03 a AC-11, incluidos cada tipo de condición y efecto, límites, combinadores vacíos, desempates, entrada invertida, ausencia de coincidencias, todas las derivaciones de ejemplo y la prueba negativa de compilación; la evidencia registra el comando y resultado reales de las pruebas. |
 | AC-14 | Las exportaciones de la API requerida compilan con las firmas declaradas y los archivos auxiliares permanecen dentro del alcance de la biblioteca pura. Las notas de evidencia caben en el límite de 2.000 caracteres del proyecto final y los cinco campos de evidencia de parte no están en blanco. Enumeran archivos, comandos reales, resultados observados, decisiones de diseño, todas las derivaciones y límites, no afirman resultados que no ocurrieron, etiquetan todos los datos y reglas como ficticios con la fuente y la fecha anteriores y se mantienen dentro del alcance de C05. |

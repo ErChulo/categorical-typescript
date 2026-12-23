@@ -1,9 +1,6 @@
 # D03 — Motor de cuadre de libro diario por partida doble de Briar Cove (ficticio)
 
-Estado: brief opcional revisado del piloto, 2026-12-19. La evaluación de cinco partes está
-registrada como `reviewed` en `apps/web/src/content/capstone-assessments.json`. El registro de
-revisión y los límites están en [`D03-review.md`](D03-review.md). Inglés:
-[`D03-brief-en.md`](D03-brief-en.md).
+Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó.
 
 ## Aviso de dominio ficticio
 
@@ -17,7 +14,7 @@ estatuto, regulación o registro real. `amountUnits`, los saldos iniciales, los 
 movimientos, los saldos de cierre y los valores de resumen son unidades sintéticas de libro, no
 dinero. Los números de periodo 1 a 12 son etiquetas sintéticas de periodo del curso, no meses,
 trimestres ni fechas. Este brief en inglés está emparejado con el brief en español en
-[`D03-brief-es.md`](D03-brief-es.md); ambos son para el estudiante y deben mantener el mismo
+`D03-brief-es.md`; ambos son para el estudiante y deben mantener el mismo
 significado.
 
 ## Brief del proyecto
@@ -45,7 +42,7 @@ almacenamiento, red, reloj, llamadas aleatorias, `any`, conversiones de tipo no 
 errores suprimidos inesperados. El espacio de trabajo de la aplicación en este curso guarda
 solo tu código y tus notas; ejecutas TypeScript y las pruebas en tu propia terminal o editor.
 D03 es un proyecto final opcional de dominio, independiente de C01 a C06, D01 y D02, y se abre
-después de los módulos piloto revisados M13 y M14. No depende de una biblioteca de pensiones,
+después de los módulos M13 y M14. No depende de una biblioteca de pensiones,
 de siniestros, de bonos ni de un sistema contable real.
 
 ### Alcance
@@ -64,7 +61,7 @@ Dentro del alcance:
   orden del plan.
 - Filtro por periodo, balance de comprobación, totales de saldo normal por tipo de cuenta y una
   comprobación sintética de la ecuación contable.
-- Cuentas y asientos de muestra finitos, una tabla de verificación, pruebas unitarias
+- Cuentas y asientos de muestra finitos, una tabla de los resultados que derives, pruebas unitarias
   deterministas y evidencia escrita.
 
 Fuera del alcance:
@@ -82,7 +79,7 @@ Fuera del alcance:
 - Cumplimiento a prueba de manipulación o una afirmación de seguridad. C01 a C06 ya cubren una
   compuerta de proyecto final de solo comprobaciones; D03 reutiliza esa compuerta sin cambiarla.
 - Cumplimiento contable, de auditoría o regulatorio real, certificación de accesibilidad o
-  certificación de español. Las comprobaciones automáticas y la revisión del autor son
+  certificación de español. Las comprobaciones automáticas y la revisión por agentes son
   evidencia, no certificación.
 
 ### Modelo y libro de muestra
@@ -301,20 +298,10 @@ const RAW_INVALID_ENTRY = {
 };
 ```
 
-`parseJournalEntry(RAW_VALID_ENTRY)` devuelve `ok: true` con el identificador de asiento
-`JE-301`, los identificadores de cuenta `AC-101` y `AC-201`, el periodo `4` y los lados e
-importes sin cambios. `parseJournalEntry(RAW_INVALID_ENTRY)` devuelve `ok: false` con estos
-nueve problemas en este orden exacto:
-
-- `entryId` (`invalid-id`)
-- `period` (`out-of-range`)
-- `lines[0].accountId` (`invalid-id`)
-- `lines[0].amountUnits` (`out-of-range`)
-- `lines[1].side` (`invalid-option`)
-- `lines[1].amountUnits` (`not-integer`)
-- `lines[2].memo` (`unknown-key`)
-- `alpha` (`unknown-key`)
-- `zeta` (`unknown-key`)
+`parseJournalEntry(RAW_VALID_ENTRY)` devuelve `ok: true` con el identificador de asiento `JE-301`,
+las cuentas `AC-101` y `AC-201`, el periodo `4` y los lados e importes sin cambios.
+`parseJournalEntry(RAW_INVALID_ENTRY)` devuelve `ok: false`. Deriva cada
+problema y su posición en el orden con las reglas anteriores.
 
 ### Lados normales, líneas con signo y totales de asiento
 
@@ -436,12 +423,8 @@ const INVALID_POSTING_ENTRIES: readonly JournalEntry[] = [
 ];
 ```
 
-`postEntries(SAMPLE_ACCOUNTS, INVALID_POSTING_ENTRIES)` devuelve `ok: false` con estos tres
-problemas en este orden exacto:
-
-- `entries[0].lines[1].accountId` (`unknown-account`)
-- `entries[1].entryId` (`duplicate-entry`)
-- `entries[1]` (`unbalanced`)
+`postEntries(SAMPLE_ACCOUNTS, INVALID_POSTING_ENTRIES)` devuelve `ok: false`. Deriva cada
+problema y su posición en el orden con las reglas anteriores.
 
 ### Filtros de periodo y balance de comprobación
 
@@ -648,39 +631,11 @@ export function summarizeLedger(
 ): LedgerSummary;
 ```
 
-### Derivaciones de muestra
+### Comprueba tus resultados
 
-| Comprobación | Valor | Derivación |
-|---|---|---|
-| Cantidad de cuentas de muestra | `6` | `SAMPLE_ACCOUNTS` tiene seis filas, `AC-101` a `AC-501`. |
-| Cantidad de problemas de asiento inválido | `9` | `RAW_INVALID_ENTRY` da `entryId` (`invalid-id`), `period` (`out-of-range`), `lines[0].accountId` (`invalid-id`), `lines[0].amountUnits` (`out-of-range`), `lines[1].side` (`invalid-option`), `lines[1].amountUnits` (`not-integer`), `lines[2].memo` (`unknown-key`), `alpha` (`unknown-key`) y `zeta` (`unknown-key`). |
-| Cantidad de asientos de muestra | `6` | `SAMPLE_ENTRIES` tiene seis filas, `JE-101` a `JE-106`. |
-| Unidades de débito de JE-106 | `75` | Las líneas debitan `AC-102` por `40` y `AC-501` por `35`, así que `40 + 35 = 75`; acreditan `AC-201` por `75`; diferencia `0`. |
-| Cantidad de problemas de registro inválido | `3` | `INVALID_POSTING_ENTRIES` da `entries[0].lines[1].accountId` (`unknown-account`), `entries[1].entryId` (`duplicate-entry`) y `entries[1]` (`unbalanced`). |
-| Cantidad total de líneas de diario | `13` | Las cantidades de líneas por asiento son `2,2,2,2,2,3`: `2+2+2+2+2+3 = 13`. |
-| Unidades de débito del periodo 2 | `720` | `entriesInPeriod(SAMPLE_ENTRIES, 2)` devuelve `JE-104` (débito `300`) y `JE-105` (débito `420`): `300 + 420 = 720`. |
-| Total de débito de cierre del balance de comprobación | `3325` | Los débitos de cierre son `2220,590,300,0,0,215`: `2220+590+300+0+0+215 = 3325`; los créditos de cierre son `480,0,1025,800,1020,0 = 3325`. |
-| Saldo normal de cierre de caja | `1740` | `AC-101` es un activo con lado normal débito: débito inicial `1200`, movimiento de débito `600+420=1020`, movimiento de crédito `180+300=480`, así que `1200 + 1020 - 480 = 1740`. |
-| Diferencia de la ecuación contable | `0` | Los saldos normales por tipo son activo `1740+590=2330`, pasivo `725`, patrimonio `800`, ingreso `1020` y gasto `215`; `2330 - 725 - 800 - 1020 + 215 = 0`. |
-
-Tabla de muestra por cuenta después de registrar `SAMPLE_ENTRIES` en `SAMPLE_ACCOUNTS`:
-
-| Cuenta | Tipo | Lado normal | Débito inicial | Crédito inicial | Movimiento de débito | Movimiento de crédito | Débito de cierre | Crédito de cierre | Saldo normal |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| `AC-101` | `asset` | `debit` | 1200 | 0 | 1020 | 480 | 2220 | 480 | 1740 |
-| `AC-102` | `asset` | `debit` | 300 | 0 | 290 | 0 | 590 | 0 | 590 |
-| `AC-201` | `liability` | `credit` | 0 | 700 | 300 | 325 | 300 | 1025 | 725 |
-| `AC-301` | `equity` | `credit` | 0 | 800 | 0 | 0 | 0 | 800 | 800 |
-| `AC-401` | `revenue` | `credit` | 0 | 0 | 0 | 1020 | 0 | 1020 | 1020 |
-| `AC-501` | `expense` | `debit` | 0 | 0 | 215 | 0 | 215 | 0 | 215 |
-
-`postEntries(SAMPLE_ACCOUNTS, SAMPLE_ENTRIES)` devuelve `ok: true` con `entryCount: 6` y los
-seis saldos anteriores en el orden del plan. `trialBalance` da `accountCount: 6`,
-`totalDebitUnits: 3325`, `totalCreditUnits: 3325`, `differenceUnits: 0` y `balanced: true`.
-`typeNormalBalanceUnits` da los cinco saldos normales por tipo anteriores (`asset` 2330,
-`liability` 725, `equity` 800, `revenue` 1020, `expense` 215). `summarizeLedger` da `accountCount: 6`, `entryCount: 6`, `lineCount: 13`,
-`totalDebitUnits: 3325`, `totalCreditUnits: 3325`, `differenceUnits: 0`, `balanced: true`,
-esos saldos normales por tipo y `accountingEquationDifferenceUnits: 0`.
+La evaluación pide algunos resultados de los datos de ejemplo. Deriva a mano cada valor con las
+reglas anteriores. Después compáralo con la salida de tu código. Esta guía no muestra los valores.
+Si los dos resultados son distintos, busca la regla que leíste o programaste de otra manera.
 
 ### Verificación y límites honestos
 
@@ -719,7 +674,7 @@ real de contabilidad, teneduría de libros, auditoría, impuestos, informes fina
 derecho. La aplicación del curso no compila ni ejecuta el código de tu proyecto (ADR 0014). La
 compuerta de solo comprobaciones del curso revisa tus respuestas exactas, cinco campos de
 evidencia por parte y notas; no verifica tu código de biblioteca ni tus pruebas por ti. Las
-comprobaciones automáticas y la revisión del autor no son revisión humana, certificación de
+comprobaciones automáticas y la revisión por agentes no son revisión humana, certificación de
 español ni cumplimiento contable.
 
 ## Criterios de aceptación

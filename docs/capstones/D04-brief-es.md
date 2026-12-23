@@ -1,9 +1,6 @@
 # D04 — Motor de simulación con semilla y regresión de Fernhill (ficticio)
 
-Estado: brief opcional revisado del piloto, 2026-12-19. La evaluación de cinco partes está
-registrada como `reviewed` en `apps/web/src/content/capstone-assessments.json`. El registro de
-revisión y los límites están en [`D04-review.md`](D04-review.md). Inglés:
-[`D04-brief-en.md`](D04-brief-en.md).
+Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó.
 
 ## Aviso de dominio ficticio
 
@@ -19,7 +16,7 @@ simulación, no cantidades medidas ni dinero; los valores que terminan en `Milli
 están escalados por 1.000 y redondeados según la regla indicada. El generador usa constantes
 sintéticas del curso, no una norma real de números aleatorios, y no es adecuado para
 criptografía, seguridad, sorteos de lotería, muestreo sin sesgo ni trabajo de Monte Carlo. Este
-brief en español está emparejado con el brief en inglés en [`D04-brief-en.md`](D04-brief-en.md);
+brief en español está emparejado con el brief en inglés en `D04-brief-en.md`;
 ambos son para el estudiante y deben mantener el mismo significado.
 
 ## Brief del proyecto
@@ -46,7 +43,7 @@ APIs del navegador, almacenamiento, red, reloj, llamadas aleatorias, `any`, conv
 no comprobadas ni errores suprimidos inesperados. El espacio de trabajo de la aplicación en este
 curso guarda solo tu código y tus notas; ejecutas TypeScript y las pruebas en tu propia terminal
 o editor. D04 es un proyecto final opcional de dominio, independiente de C01 a C06, D01, D02 y
-D03, y se abre después de los módulos piloto revisados M13 y M14. No depende de una biblioteca
+D03, y se abre después de los módulos M13 y M14. No depende de una biblioteca
 de pensiones, de siniestros, de bonos, de libros ni de paquetes estadísticos, ni de una fuente
 de datos real.
 
@@ -66,7 +63,7 @@ Dentro del alcance:
 - Validación determinista de lotes para identificadores de pares duplicados, muy pocas
   observaciones y varianza x cero, y un ajuste de regresión lineal con fórmulas exactas de
   mínimos cuadrados ordinarios, diagnósticos escalados y redondeados y predicción.
-- Solicitudes de simulación y observaciones de muestra finitas, una tabla de verificación,
+- Solicitudes de simulación y observaciones de muestra finitas, una tabla de los resultados que derives,
   pruebas unitarias deterministas y evidencia escrita.
 
 Fuera del alcance:
@@ -266,20 +263,11 @@ const RAW_INVALID_REQUEST = {
 };
 ```
 
-`parseSimulationRequest(RAW_VALID_REQUEST)` devuelve `ok: true` con identificador de ejecución
-`SIM-301`, canal `stress`, semilla `15`, cantidad de sorteos `2`, desplazamiento `5` y pesos
-`[4, 8]`. `parseSimulationRequest(RAW_INVALID_REQUEST)` devuelve `ok: false` con estos nueve
-problemas en este orden exacto:
-
-- `runId` (`invalid-id`)
-- `channel` (`invalid-option`)
-- `seed` (`out-of-range`)
-- `drawCount` (`not-integer`)
-- `weights[0]` (`out-of-range`)
-- `weights[1]` (`invalid-type`)
-- `weights[2]` (`out-of-range`)
-- `alpha` (`unknown-key`)
-- `zeta` (`unknown-key`)
+`parseSimulationRequest(RAW_VALID_REQUEST)` devuelve `ok: true` con el identificador `SIM-301`, el
+canal `stress`, la semilla `15`, el número de extracciones `2`, el desplazamiento `5` y los pesos
+`[4, 8]`.
+`parseSimulationRequest(RAW_INVALID_REQUEST)` devuelve `ok: false`. Deriva cada
+problema y su posición en el orden con las reglas anteriores.
 
 ### Sorteos con semilla y totales de muestra
 
@@ -323,20 +311,11 @@ curso, son:
   la solicitud.
 - `drawUnits` y `summarizeSample` leen campos de la solicitud. No fijan valores de muestra.
 
-Las secuencias de sorteos y los resúmenes de muestra son:
-
-| Ejecución | Canal | Semilla | Sorteos | Unidades totales | Unidades mínimas | Unidades máximas | Milli-unidades medias | Unidades de rango |
-|---|---|---:|---|---:|---:|---:|---:|---:|
-| `SIM-101` | `baseline` | 7 | `163, 570, 309, 52` | 1094 | 52 | 570 | 273500 | 518 |
-| `SIM-102` | `stress` | 42 | `28, 231, 711, 863, 436` | 2269 | 28 | 863 | 453800 | 835 |
-| `SIM-103` | `baseline` | 900 | `339, 642, 633` | 1614 | 339 | 642 | 538000 | 303 |
-
-Para `SIM-101`, los estados baseline son `148, 545, 294, 27`, los pesos hacen ciclo
-`5, 15, 5, 15`, y los sorteos son `(148+10+5)=163`, `(545+10+15)=570`, `(294+10+5)=309` y
-`(27+10+15)=52`. Su suma es `163+570+309+52=1094`. Para `SIM-102`, los estados stress son
-`7, 202, 687, 842, 407`, los pesos hacen ciclo `1, 9, 4, 1, 9`, y los sorteos son
-`(7+20+1)=28`, `(202+20+9)=231`, `(687+20+4)=711`, `(842+20+1)=863` y `(407+20+9)=436`.
-Su suma es `28+231+711+863+436=2269`.
+Esta es una secuencia resuelta. Para `SIM-103`, los estados de `baseline` son `329, 622, 603`, el
+desplazamiento es `0`, los tres primeros pesos son `10, 20, 30` y las extracciones son
+`339, 642, 633`. Su suma es `1614`. La extracción menor es `339` y la mayor es `642`, así que el
+rango es `303`. La media es `538000` miliunidades. Deriva las otras dos solicitudes de ejemplo de
+la misma manera.
 
 ### Modelo de observaciones y validación de lotes
 
@@ -393,12 +372,8 @@ const INVALID_OBSERVATION_BATCH: readonly Observation[] = [
 ];
 ```
 
-`validateObservationBatch(INVALID_OBSERVATION_BATCH)` devuelve `ok: false` con estos tres
-problemas en este orden exacto:
-
-- `observations[1].pairId` (`duplicate-pair`)
-- `observations[2].pairId` (`duplicate-pair`)
-- `observations` (`zero-x-variance`)
+`validateObservationBatch(INVALID_OBSERVATION_BATCH)` devuelve `ok: false`. Deriva cada
+problema y su posición en el orden con las reglas anteriores.
 
 ### Ajuste de regresión lineal y diagnósticos
 
@@ -459,32 +434,10 @@ La semántica es exacta:
   y nunca muta `fit`. El argumento confiable `xUnits` es un entero de 0 a 100.
 - `fitRegression` nunca muta `observations` ni sus elementos.
 
-Para `SAMPLE_OBSERVATIONS`, `n=6`, `sumX=21`, `sumY=60`, `sumXX=91` y `sumXY=245`. Las medias
-son `meanX=21/6=3.5` (`3500` milli-unidades) y `meanY=60/6=10` (`10000` milli-unidades). El
-numerador de la pendiente es `6*245-21*60=1470-1260=210`, el denominador es
-`6*91-21*21=546-441=105`, y la pendiente es `210/105=2` (`2000` milli-unidades). El intercepto
-es `10-2*3.5=3` (`3000` milli-unidades). En `xUnits` `1, 2, 3, 4, 5, 6`, los valores predichos
-son `5, 7, 9, 11, 13, 15`, los residuos son `1, -2, 1, 1, -2, 1`, su suma es `0`, sus cuadrados
-suman `1+4+1+1+4+1=12` (`12000` milli-unidades), y los cuadrados totales suman
-`16+25+0+4+1+36=82` (`82000` milli-unidades). El R cuadrado redondeado es `854` milli porque
-`1-12/82=70/82≈0.8536585`. La predicción en `xUnits` `5` es `2000*5+3000=13000` milli-unidades.
-El `fit` completo de muestra es:
-
-```ts
-const SAMPLE_FIT: RegressionFit = {
-  observationCount: 6,
-  xSumUnits: 21,
-  ySumUnits: 60,
-  xMeanMilliUnits: 3500,
-  yMeanMilliUnits: 10000,
-  slopeMilliUnits: 2000,
-  interceptMilliUnits: 3000,
-  residualSumMilliUnits: 0,
-  residualSquaresMilliUnits: 12000,
-  totalSquaresMilliUnits: 82000,
-  rSquaredMilli: 854,
-};
-```
+Deriva el ajuste de `SAMPLE_OBSERVATIONS` con estas fórmulas. Como comprobación pequeña de las
+fórmulas, los puntos `(0, 1)`, `(1, 4)` y `(2, 7)` están en una recta. Su pendiente es `3000`
+miliunidades, su intersección es `1000` miliunidades, la suma de los cuadrados de sus residuos es
+`0` y su R cuadrado es `1000` milésimas.
 
 ### Resumen de estudio
 
@@ -528,11 +481,6 @@ La semántica es exacta:
     `residualSquaresMilliUnits` y `rSquaredMilli`: los campos correspondientes del ajuste de
     regresión.
 - Nunca muta `request`, `observations` ni sus elementos.
-- Para `SAMPLE_REQUESTS[0]` (`SIM-101`) y `SAMPLE_OBSERVATIONS`, `summarizeStudy` devuelve el
-  resumen con `runId: 'SIM-101'`, `drawCount: 4`, `drawTotalUnits: 1094`,
-  `drawMeanMilliUnits: 273500`, `drawRangeUnits: 518`, `observationCount: 6`,
-  `slopeMilliUnits: 2000`, `interceptMilliUnits: 3000`, `residualSquaresMilliUnits: 12000` y
-  `rSquaredMilli: 854`.
 
 ### API requerida y diseño de archivos
 
@@ -641,24 +589,11 @@ export function summarizeStudy(
 ): StudySummaryResult;
 ```
 
-### Derivaciones de muestra
+### Comprueba tus resultados
 
-| Comprobación | Valor | Derivación |
-|---|---|---|
-| Cantidad de ejecuciones de muestra | `3` | `SAMPLE_REQUESTS` tiene tres filas, `SIM-101` a `SIM-103`. |
-| Cantidad de problemas de solicitud inválida | `9` | `RAW_INVALID_REQUEST` da `runId` (`invalid-id`), `channel` (`invalid-option`), `seed` (`out-of-range`), `drawCount` (`not-integer`), `weights[0]` (`out-of-range`), `weights[1]` (`invalid-type`), `weights[2]` (`out-of-range`), `alpha` (`unknown-key`) y `zeta` (`unknown-key`). |
-| Unidades totales de sorteo de SIM-101 | `1094` | Los sorteos son `163, 570, 309, 52`, así que `163+570+309+52=1094`. |
-| Unidades totales de sorteo de SIM-102 | `2269` | Los sorteos son `28, 231, 711, 863, 436`, así que `28+231+711+863+436=2269`. |
-| Cantidad de observaciones de muestra | `6` | `SAMPLE_OBSERVATIONS` tiene seis filas, `OB-101` a `OB-106`. |
-| Cantidad de problemas de lote inválido | `3` | `INVALID_OBSERVATION_BATCH` da `observations[1].pairId` (`duplicate-pair`), `observations[2].pairId` (`duplicate-pair`) y `observations` (`zero-x-variance`). |
-| Pendiente de regresión en milli-unidades | `2000` | Numerador `6*245-21*60=210`, denominador `6*91-21*21=105`, pendiente `210/105=2`, así que `2*1000=2000`. |
-| Cuadrados de residuos de regresión en milli-unidades | `12000` | Los residuos son `1, -2, 1, 1, -2, 1`, los cuadrados suman `1+4+1+1+4+1=12`, así que `12*1000=12000`. |
-| Predicción en x=5 en milli-unidades | `13000` | `2000*5+3000=10000+3000=13000`. |
-| R cuadrado en milli | `854` | Los cuadrados totales son `82`, los cuadrados de residuos son `12`, `1-12/82=70/82≈0.8536585`, redondeado a `854` milli. |
-
-El ajuste completo de muestra es `SAMPLE_FIT` de arriba. `validateObservationBatch(SAMPLE_OBSERVATIONS)`
-da `observationCount: 6`, `xSumUnits: 21` y `ySumUnits: 60`. `summarizeStudy` con `SIM-101` da
-los diez campos de resumen indicados en la sección de resumen de estudio.
+La evaluación pide algunos resultados de los datos de ejemplo. Deriva a mano cada valor con las
+reglas anteriores. Después compáralo con la salida de tu código. Esta guía no muestra los valores.
+Si los dos resultados son distintos, busca la regla que leíste o programaste de otra manera.
 
 ### Verificación y límites honestos
 
@@ -697,7 +632,7 @@ una norma real de números aleatorios y no se debe usar para seguridad ni muestr
 aplicación del curso no compila ni ejecuta el código fuente de tu proyecto (ADR 0014). La
 compuerta de solo comprobaciones del curso comprueba tus respuestas exactas, cinco campos de
 evidencia por parte y notas; no verifica tu código de biblioteca ni tus pruebas por ti. Las
-comprobaciones automáticas y la revisión del autor no son revisión humana, certificación de
+comprobaciones automáticas y la revisión por agentes no son revisión humana, certificación de
 español ni cumplimiento estadístico.
 
 ## Criterios de aceptación

@@ -1,9 +1,6 @@
 # D02 — Motor de flujos de bonos y duración de Alder Basin (ficticio)
 
-Estado: brief piloto opcional revisado, 2026-12-19. La evaluación de cinco partes está
-registrada como `reviewed` en `apps/web/src/content/capstone-assessments.json`. El registro de
-revisión y sus límites están en [`D02-review.md`](D02-review.md). Inglés:
-[`D02-brief-en.md`](D02-brief-en.md).
+Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó.
 
 ## Aviso de dominio ficticio
 
@@ -19,7 +16,7 @@ rendimiento, estatuto, regulación, oficina ni registro real. `faceUnits`, `coup
 duración son unidades sintéticas del curso, no dinero. `couponRateBps`, `marketYieldBps`, los
 diferenciales, rendimientos y factores de descuento son convenciones ficticias del curso en
 puntos básicos o enteros, no tasas ni cotizaciones reales de mercado. Este brief en español está
-emparejado con el brief en inglés [`D02-brief-en.md`](D02-brief-en.md); ambos son para el
+emparejado con el brief en inglés `D02-brief-en.md`; ambos son para el
 estudiante y deben mantener el mismo significado.
 
 ## Brief del proyecto
@@ -46,8 +43,7 @@ lote de cartera y el resumen. No usa React, APIs del navegador, almacenamiento, 
 llamadas aleatorias, `any`, conversiones de tipo no comprobadas ni errores suprimidos
 inesperados. El espacio de trabajo de la app de este curso guarda solo tu código fuente y tus
 notas; ejecutas TypeScript y las pruebas en tu propia terminal o editor. D02 es un capstone
-opcional de dominio, independiente de C01 a C06 y D01, y se abre después de los módulos piloto
-revisados M13 y M14. No depende de una biblioteca de pensiones, de siniestros ni de un sistema
+opcional de dominio, independiente de C01 a C06 y D01, y se abre después de los módulos M13 y M14. No depende de una biblioteca de pensiones, de siniestros ni de un sistema
 de mercado de bonos.
 
 ### Alcance
@@ -65,7 +61,7 @@ Dentro del alcance:
   +100 puntos básicos.
 - Valoración de cartera en el orden guardado y un resumen con conteos, totales y duraciones
   ponderadas por valor presente.
-- Bonos de muestra finitos, una tabla de verificación, pruebas unitarias deterministas y
+- Bonos de muestra finitos, una tabla de los resultados que derives, pruebas unitarias deterministas y
   evidencia escrita.
 
 Fuera del alcance:
@@ -82,7 +78,7 @@ Fuera del alcance:
 - Almacenamiento a prueba de manipulación o una afirmación de seguridad. C01 a C06 ya cubren una
   compuerta de capstone de solo comprobaciones; D02 reutiliza esa compuerta sin cambiarla.
 - Cumplimiento financiero, de inversión o regulatorio real, certificación de accesibilidad o
-  certificación de español. Las comprobaciones automatizadas y la revisión del autor son
+  certificación de español. Las comprobaciones automatizadas y la revisión por agentes son
   evidencia, no certificación.
 
 ### Modelo y bonos de muestra
@@ -193,7 +189,7 @@ export const SAMPLE_BONDS: readonly BondTerms[] = [
 ];
 ```
 
-Los seis bonos usan identificadores `AB-101` a `AB-106`, únicos dentro de la muestra. Son filas
+Los bonos usan identificadores `AB-101` a `AB-106`, únicos dentro de la muestra. Son filas
 sintéticas del curso y no se derivan de un bono, emisor o mercado real.
 
 ### Validación y normalización de entrada
@@ -294,17 +290,8 @@ const RAW_INVALID_BOND = {
 ```
 
 `parseBondTerms(RAW_VALID_BOND)` devuelve `ok: true` con el identificador de bono `AB-107` y el
-identificador de emisor `IS-2030`. `parseBondTerms(RAW_INVALID_BOND)` devuelve `ok: false` con
-estos ocho problemas en este orden exacto:
-
-- `bondId` (`invalid-id`)
-- `frequency` (`invalid-type`)
-- `creditTier` (`invalid-option`)
-- `faceUnits` (`out-of-range`)
-- `couponRateBps` (`not-integer`)
-- `yearsToMaturity` (`out-of-range`)
-- `alpha` (`unknown-key`)
-- `zeta` (`unknown-key`)
+de emisor `IS-2030`. `parseBondTerms(RAW_INVALID_BOND)` devuelve `ok: false`. Deriva cada
+problema y su posición en el orden con las reglas anteriores.
 
 ### Calendario de cupones, diferenciales de crédito y factores de descuento
 
@@ -525,39 +512,11 @@ export function valuePortfolio(
 export function portfolioSummary(valuations: readonly BondValuation[]): PortfolioSummary;
 ```
 
-### Derivaciones de muestra
+### Comprueba tus resultados
 
-| Comprobación | Valor | Derivación |
-|---|---|---|
-| Cantidad de bonos de muestra | `6` | `SAMPLE_BONDS` tiene seis filas, `AB-101` a `AB-106`. |
-| Cantidad de problemas de términos inválidos | `8` | `RAW_INVALID_BOND` da `bondId` (`invalid-id`), `frequency` (`invalid-type`), `creditTier` (`invalid-option`), `faceUnits` (`out-of-range`), `couponRateBps` (`not-integer`), `yearsToMaturity` (`out-of-range`), `alpha` (`unknown-key`) y `zeta` (`unknown-key`). |
-| Secuencia de cantidad de periodos | `4,6,8,2,4,4` | Las filas usan años por periodos al año: `4*1=4`, `3*2=6`, `2*4=8`, `2*1=2`, `2*2=4`, `1*4=4`. |
-| Total de unidades de cupón | `864` | El cupón por periodo es `40,30,40,0,37,14`; multiplica por los periodos `4,6,8,2,4,4`: `160+180+320+0+148+56=864`. |
-| Valor presente de AB-103 en el rendimiento base | `2050` | Trimestral especulativo: rendimiento de descuento `450+160=610`, rendimiento por periodo `floor(610/4)=152`, cupón `floor(2000*800/(10000*4))=40`, flujo final `2040`, factores `9848,9696,9544,9392,9240,9088,8936,8784`, flujos descontados `39,38,38,37,36,36,35,1791`, suma `2050`. |
-| Valor presente de AB-103 después de +100 pb | `2008` | Rendimiento de mercado `450+100=550`, rendimiento de descuento `550+160=710`, rendimiento por periodo `floor(710/4)=177`, factores `9823,9646,9469,9292,9115,8938,8761,8584`, flujos descontados `39,38,37,37,36,35,35,1751`, suma `2008`. |
-| Secuencia de clase de precio | `discount,premium,premium,discount,discount,premium` | Los valores presentes base son `950,1004,2050,447,1496,810`; compáralos con los nominales `1000,1000,2000,500,1500,800`: menor es `discount`, mayor es `premium`. |
-| Duración ponderada en mili-años | `2529` | Los flujos ponderados por años `4400,3315,4360,1000,3185,835` divididos por `950,1004,2050,447,1496,810` dan las duraciones por fila `4631,3301,2126,2237,2129,1030`; suma ponderada `17091177`, `floor(17091177/6757)=2529`. |
-| Total de unidades sin descontar | `7664` | Los nominales suman `1000+1000+2000+500+1500+800=6800`; los cupones suman `864`; `6800+864=7664`. Los totales por fila son `1160,1180,2320,500,1648,856`. |
-| Caída total de valor presente tras +100 pb | `171` | El valor presente total base es `950+1004+2050+447+1496+810=6757`; los totales a +100 son `905+972+2008+437+1462+802=6586`; `6757-6586=171`. |
-
-Tabla de bonos de muestra:
-
-| Bono | Periodos | Cupón por periodo | Rendimiento de descuento pb | Rendimiento por periodo pb | Sin descontar | VP a 450 | VP a 550 | Clase de precio | Duración en mili-años |
-|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
-| `AB-101` | 4 | 40 | 475 | 475 | 1160 | 950 | 905 | `discount` | 4631 |
-| `AB-102` | 6 | 30 | 525 | 262 | 1180 | 1004 | 972 | `premium` | 3301 |
-| `AB-103` | 8 | 40 | 610 | 152 | 2320 | 2050 | 2008 | `premium` | 2126 |
-| `AB-104` | 2 | 0 | 525 | 525 | 500 | 447 | 437 | `discount` | 2237 |
-| `AB-105` | 4 | 37 | 475 | 237 | 1648 | 1496 | 1462 | `discount` | 2129 |
-| `AB-106` | 4 | 14 | 525 | 131 | 856 | 810 | 802 | `premium` | 1030 |
-
-El resumen de la cartera de muestra en `BASE_MARKET_YIELD_BPS` tiene `bondCount: 6`,
-`frequencyCounts: { annual: 2, semiannual: 2, quarterly: 2 }`,
-`tierCounts: { prime: 2, seasoned: 3, speculative: 1 }`,
-`priceClassCounts: { premium: 3, par: 0, discount: 3 }`, `totalFaceUnits: 6800`,
-`totalUndiscountedUnits: 7664`, `totalPresentValueUnits: 6757`,
-y `weightedDurationMilliYears: 2529`. En
-`BASE_MARKET_YIELD_BPS + 100`, `totalPresentValueUnits` es `6586`.
+La evaluación pide algunos resultados de los datos de ejemplo. Deriva a mano cada valor con las
+reglas anteriores. Después compáralo con la salida de tu código. Esta guía no muestra los valores.
+Si los dos resultados son distintos, busca la regla que leíste o programaste de otra manera.
 
 ### Verificación y límites honestos
 

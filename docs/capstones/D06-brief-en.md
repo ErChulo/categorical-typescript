@@ -1,8 +1,6 @@
 # D06 — Brindlemoor dimensional mechanics and thermodynamics engine (fictional)
 
-Status: reviewed optional pilot brief, 2026-12-19. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`D06-review.md`](D06-review.md). Spanish: [`D06-brief-es.md`](D06-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -14,7 +12,7 @@ regulatory or metrology data, rules or advice. No real organisation, test bench,
 material, physical constant, unit system, standard, law or record is described or cited. Values
 use synthetic `milli-units` and synthetic `energyUnits` scores, not SI units, measured quantities
 or real physical constants. This English brief is paired with the Spanish brief in
-[`D06-brief-es.md`](D06-brief-es.md); both are learner-facing and must keep equal meaning.
+`D06-brief-es.md`; both are learner-facing and must keep equal meaning.
 
 ## Project brief
 
@@ -39,7 +37,7 @@ checks and the registry audit. It uses no React, browser APIs, storage, network,
 calls, `any`, unchecked type assertion or unexpected suppressed error. The app workspace in this
 course keeps your source and notes only; you run TypeScript and tests in your own terminal or
 editor. D06 is an optional domain capstone, independent of C01 to C06 and D01 to D05, and opens
-after the reviewed pilot modules M13 and M14. It does not depend on a laboratory device,
+after modules M13 and M14. It does not depend on a laboratory device,
 instrument driver, numerical simulation package, unit library, physics engine, engineering
 standard or real data source.
 
@@ -62,7 +60,7 @@ In scope:
 - A registry audit that collects dimension, thermal and mechanical issues in a fixed section
   order and always reports counts, totals, issue count and `ok`.
 - Finite sample quantities, thermal benches, thermal runs and mechanical states, invalid
-  fixtures, a derivation table, deterministic unit tests and written evidence.
+  fixtures, a table of the results that you derive, deterministic unit tests and written evidence.
 
 Out of scope:
 
@@ -78,7 +76,7 @@ Out of scope:
 - Tamper-proof enforcement or a security claim. C01 to C06 and D01 to D05 already cover a
   checks-only capstone gate; D06 reuses that gate without changing it.
 - Real engineering, physics, safety, environmental or regulatory compliance, accessibility
-  certification or Spanish certification. Automated checks and author review are evidence, not
+  certification or Spanish certification. Automated checks and agent review are evidence, not
   certification.
 
 ### Model and sample data
@@ -347,15 +345,8 @@ export const RAW_INVALID_QUANTITY: unknown = {
 
 `RAW_VALID_QUANTITY` parses to `quantityId: 'QT-307'`, `benchId: 'BN-102'`, `kind: 'energy'`,
 `dimension: { L: 2, M: 1, T: -2, K: 0 }` and `valueMilli: 4200`.
-`parseQuantityRow(RAW_INVALID_QUANTITY)` returns `ok: false` with `7` issues in this exact order:
-
-- `quantityId` (`invalid-id`)
-- `benchId` (`invalid-id`)
-- `kind` (`invalid-option`)
-- `exponentK` (`out-of-range`)
-- `valueMilli` (`not-integer`)
-- `alpha` (`unknown-key`)
-- `zeta` (`unknown-key`)
+`parseQuantityRow(RAW_INVALID_QUANTITY)` returns `ok: false`. Derive every issue and
+its position in the order from the rules above.
 
 ### Dimension algebra and consistency checks
 
@@ -459,13 +450,9 @@ export const INVALID_DIMENSION_QUANTITIES: readonly Quantity[] = [
 ];
 ```
 
-`validateDimensions(INVALID_DIMENSION_QUANTITIES)` returns `ok: false` with `5` issues in this
-exact order: `quantities[1].quantityId` (`duplicate-quantity-id`),
-`quantities[2].dimension` (`dimension-mismatch`), `quantities[3].dimension`
-(`dimension-mismatch`), `quantities[4].dimension` (`dimension-mismatch`) and
-`quantities[5].dimension` (`dimension-mismatch`). Row `2` is a velocity with `T: 0` instead of
-`T: -1`; row `3` is a force with `L: 2` instead of `L: 1`; row `4` is an energy row with `K: 1`
-instead of `K: 0`; row `5` is a power row with `T: -2` instead of `T: -3`.
+`validateDimensions(INVALID_DIMENSION_QUANTITIES)` returns `ok: false`. Derive every issue and
+its position in the order from the rules above. Compare the dimension of each row with the
+expected dimension of its kind.
 
 ### Thermal balance, run checks and bench heat limits
 
@@ -552,12 +539,8 @@ export const SAMPLE_THERMAL_RUNS: readonly ThermalRun[] = [
 ];
 ```
 
-For the sample runs, the residuals are `0`, `10`, `20`, `-20` and `25`, so all runs are balanced.
-Bench heat totals are `BN-101: 3000+1800=4800` at limit `6000`, `BN-102: 2500+1600=4100` at
-limit `5000`, `BN-103: 3500` at limit `4000`, and `BN-104: 0` at limit `3000`.
-`checkThermalRuns(SAMPLE_THERMAL_BENCHES, SAMPLE_THERMAL_RUNS)` returns `ok: true` with
-`benchCount: 4`, `runCount: 5`, `totalHeatInMilli: 12400` and
-`totalWorkOutMilli: 3465`.
+For the sample runs, `TR-101` has residual `0`. Derive the other residuals and the heat total of each
+bench. `checkThermalRuns(SAMPLE_THERMAL_BENCHES, SAMPLE_THERMAL_RUNS)` returns `ok: true`.
 
 Use this exact invalid fixture in your tests:
 
@@ -620,16 +603,8 @@ export const INVALID_THERMAL_RUNS: readonly ThermalRun[] = [
 ];
 ```
 
-`checkThermalRuns(INVALID_THERMAL_BENCHES, INVALID_THERMAL_RUNS)` returns `ok: false` with `5`
-issues in this exact order:
-
-- `runs[1].benchId` (`unknown-bench`) for `BN-999`.
-- `runs[5].benchId` (`unknown-bench`) for `BN-998`.
-- `runs[2].residualMilli` (`energy-imbalance`) because `1800+200-1500-474=26`, greater than `25`.
-- `benches[1].heatLimitMilli` (`heat-limit-exceeded`) because `BN-202` receives
-  `1800+1000=2800`, greater than limit `2500`.
-- `benches[2].heatLimitMilli` (`heat-limit-exceeded`) because `BN-203` receives `2600`, greater
-  than limit `2500`.
+`checkThermalRuns(INVALID_THERMAL_BENCHES, INVALID_THERMAL_RUNS)` returns `ok: false`. Derive every issue and
+its position in the order from the rules above.
 
 `BN-201` receives `1500` at limit `2000`, and `TR-205` has residual `2600+100-2200-520=-20`, so
 neither adds an issue.
@@ -674,11 +649,8 @@ export const SAMPLE_MECHANICAL_STATES: readonly MechanicalState[] = [
 ];
 ```
 
-For the sample states, the kinetic scores are `200`, `1200`, `900`, `500` and `1800`; the
-potential scores are `100`, `300`, `800`, `1250` and `100`; the totals are `300`, `1500`, `1700`,
-`1750` and `1900`. Every score is at most `20000`.
-`checkMechanics(SAMPLE_MECHANICAL_STATES)` returns `ok: true` with `stateCount: 5`,
-`totalKineticUnits: 4600`, `totalPotentialUnits: 2550` and `totalEnergyUnits: 7150`.
+For the sample states, `MS-101` has the kinetic score `200` and the potential score `100`. Derive the
+other scores and the three totals. `checkMechanics(SAMPLE_MECHANICAL_STATES)` returns `ok: true`.
 
 Use this exact invalid fixture in your tests:
 
@@ -693,16 +665,8 @@ export const INVALID_MECHANICAL_STATES: readonly MechanicalState[] = [
 ];
 ```
 
-`checkMechanics(INVALID_MECHANICAL_STATES)` returns `ok: false` with `4` issues in this exact
-order:
-
-- `states[1].stateId` (`duplicate-state-id`) because `MS-201` repeats.
-- `states[3].energyUnits` (`energy-over-limit`) because `MS-203` scores
-  `8*50*50 + 8*50*10 = 20000 + 4000 = 24000`.
-- `states[4].energyUnits` (`energy-over-limit`) because `MS-204` scores
-  `9*50*50 + 9*50*10 = 22500 + 4500 = 27000`.
-- `states[5].energyUnits` (`energy-over-limit`) because `MS-205` scores
-  `10*50*50 + 10*50*10 = 25000 + 5000 = 30000`.
+`checkMechanics(INVALID_MECHANICAL_STATES)` returns `ok: false`. Derive every issue and
+its position in the order from the rules above.
 
 `MS-202` scores `6*50*50 + 6*50*10 = 15000 + 3000 = 18000`, so it has no energy issue, and the
 duplicate `MS-201` row scores `1500`, so it has only the duplicate issue.
@@ -798,26 +762,10 @@ export const INVALID_REGISTRY_STATES: readonly MechanicalState[] = [
 ];
 ```
 
-Call `auditRegistry` with those four invalid fixtures. It returns `ok: false` with
-`quantityCount: 3`, `benchCount: 2`, `runCount: 3`, `stateCount: 3`, `totalValueMilli: 6000`,
-`totalHeatInMilli: 3700`, `totalWorkOutMilli: 100`, `totalEnergyUnits: 24311`,
-`issueCount: 6` and these issues in this exact order:
+Call `auditRegistry` with those four invalid fixtures. It returns `ok: false`. Derive the counts, the
+totals and every issue in its exact order from the rules above.
 
-- `quantities[1].quantityId` (`duplicate-quantity-id`)
-- `quantities[2].dimension` (`dimension-mismatch`)
-- `runs[1].benchId` (`unknown-bench`)
-- `runs[2].residualMilli` (`energy-imbalance`)
-- `states[1].stateId` (`duplicate-state-id`)
-- `states[2].energyUnits` (`energy-over-limit`)
-
-The totals come from `1000+2000+3000=6000` for values, `1000+500+2200=3700` for heat input,
-`0+0+100=100` for work output, and `300+11+24000=24311` for energy: `MS-301` row `0` scores
-`2*10*10 + 2*5*10 = 200+100=300`; the duplicate `MS-301` row scores
-`1*1*1 + 1*1*10 = 1+10=11`; and `MS-302` scores `8*50*50 + 8*50*10 = 20000+4000=24000`.
-`TR-303` has residual `2200+0-2000-100=100`, and `BN-302` receives `2200` at limit `2500`, so
-there is no heat-limit issue. For the sample registry, `auditRegistry` returns `ok: true`, counts
-`6`, `4`, `5` and `5`, totals `24700`, `12400`, `3465` and `7150`, `issueCount: 0` and
-`issues: []`.
+For the sample registry, `auditRegistry` returns `ok: true` and `issues: []`.
 
 ### Required API and file layout
 
@@ -865,23 +813,11 @@ export function auditRegistry(
 ): IntegrityReport;
 ```
 
-### Sample derivations
+### Check your results
 
-| Check | Value | Derivation |
-|---|---|---|
-| Sample quantity count | `6` | `SAMPLE_QUANTITIES` has six rows, `QT-101` to `QT-106`. |
-| Invalid quantity issue count | `7` | `RAW_INVALID_QUANTITY` gives `quantityId` (`invalid-id`), `benchId` (`invalid-id`), `kind` (`invalid-option`), `exponentK` (`out-of-range`), `valueMilli` (`not-integer`), `alpha` (`unknown-key`) and `zeta` (`unknown-key`). |
-| Sample total value milli | `24700` | `1200+3500+2500+4000+6000+7500=24700`. |
-| Invalid dimension issue count | `5` | `INVALID_DIMENSION_QUANTITIES` gives `quantities[1].quantityId` (`duplicate-quantity-id`) and mismatches at `quantities[2].dimension`, `quantities[3].dimension`, `quantities[4].dimension` and `quantities[5].dimension`. |
-| Sample bench count | `4` | `SAMPLE_THERMAL_BENCHES` has four rows, `BN-101` to `BN-104`. |
-| Invalid thermal issue count | `5` | `INVALID_THERMAL_BENCHES` and `INVALID_THERMAL_RUNS` give `runs[1].benchId` (`unknown-bench`), `runs[5].benchId` (`unknown-bench`), `runs[2].residualMilli` (`energy-imbalance`), `benches[1].heatLimitMilli` (`heat-limit-exceeded`) and `benches[2].heatLimitMilli` (`heat-limit-exceeded`). |
-| Sample mechanical state count | `5` | `SAMPLE_MECHANICAL_STATES` has five rows, `MS-101` to `MS-105`. |
-| Invalid mechanical issue count | `4` | `INVALID_MECHANICAL_STATES` gives `states[1].stateId` (`duplicate-state-id`) and `energy-over-limit` at `states[3].energyUnits`, `states[4].energyUnits` and `states[5].energyUnits`. |
-| Sample total energy units | `7150` | Kinetic scores are `200+1200+900+500+1800=4600`; potential scores are `100+300+800+1250+100=2550`; total `4600+2550=7150`. |
-| Audit issue count | `6` | `INVALID_REGISTRY_*` gives `quantities[1].quantityId` (`duplicate-quantity-id`), `quantities[2].dimension` (`dimension-mismatch`), `runs[1].benchId` (`unknown-bench`), `runs[2].residualMilli` (`energy-imbalance`), `states[1].stateId` (`duplicate-state-id`) and `states[2].energyUnits` (`energy-over-limit`). |
-
-The sample registry has zero integrity issues. The invalid fixtures are field-valid rows whose
-problems are dimension, balance, limit or audit rules, as stated in each section.
+The assessment asks for some results of the sample data. Derive each value by hand from the
+rules above. Then compare it with the output of your code. This brief does not list the values.
+If the two results differ, find the rule that you read or coded in a different way.
 
 ### Verification and honest limits
 
@@ -917,7 +853,7 @@ environmental, industrial, metrology, legal or regulatory decision or advice, an
 describe or validate a real instrument, unit system or engineering standard. The course app
 does not compile or run your project source (ADR 0014). The course checks-only gate checks your
 exact answers, five part evidence fields and notes; it does not verify your library code or
-tests for you. Automated checks and author review are not human review, Spanish certification or
+tests for you. Automated checks and agent review are not human review, Spanish certification or
 regulatory compliance.
 
 ## Acceptance criteria

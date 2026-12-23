@@ -1,8 +1,6 @@
 # C01 — Larkspur eligible-service and vesting engine (fictional)
 
-Status: reviewed pilot brief, 2026-12-18. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`C01-review.md`](C01-review.md). Spanish: [`C01-brief-es.md`](C01-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -10,7 +8,7 @@ All plan names, people, numbers, dates and rules in this draft are synthetic. Th
 **fictional course rules for Categorical TypeScript C01**, written on 2026-12-17. They are not
 legal, tax, actuarial or plan-administration rules. No real plan, statute, regulation or
 participant record is described or cited. This English brief is paired with the Spanish brief in
-[`C01-brief-es.md`](C01-brief-es.md); both are learner-facing and must keep equal meaning.
+`C01-brief-es.md`; both are learner-facing and must keep equal meaning.
 
 ## Project brief
 
@@ -139,9 +137,7 @@ The first match wins.
 | 4 | `not-eligible` | otherwise |
 
 `Eligibility` is `'normal' | 'early' | 'deferred-vested' | 'not-eligible'`.
-Terminated status never bypasses an earlier rule. For example, a terminated participant at
-age 65 with 360 months matches `normal` first; a terminated participant aged 55 to 64 with 360
-months matches `early` before `deferred-vested`.
+Terminated status never bypasses an earlier rule: only rule 3 reads `facts.status`.
 
 `Decision` is the product `{ readonly eligibility: Eligibility; readonly vestingPercent: VestingPercent }`.
 `project(rules, facts)` returns both fields from the same validated facts.
@@ -307,4 +303,3 @@ comes from your terminal or editor.
 | AC-12 | Deterministic tests cover validation (AC-03, AC-04), every vesting boundary (AC-05), every eligibility tag and precedence case plus a second rule set (AC-06), projection and exhaustive matching (AC-07), both curry round trips (AC-08) and purity (AC-10). The evidence records the actual test command and result. |
 | AC-13 | The evidence notes fit within the 2,000-character capstone limit and the five part evidence fields are non-blank. They list files, commands, observed results, the key design decisions, the reachability analysis and the limits. They do not claim results that did not occur. |
 | AC-14 | All data and rules are labelled fictional with the source and date above. The project stays inside C01 scope: no benefit amounts, actuarial calculations, real plan rules or personal data, and no runtime dependency beyond TypeScript and Node. |
-

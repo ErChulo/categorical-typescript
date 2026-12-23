@@ -1,8 +1,6 @@
 # D05 — Oakhollow relational integrity engine (fictional)
 
-Status: reviewed optional pilot brief, 2026-12-19. The five-part assessment is registered as
-`reviewed` in `apps/web/src/content/capstone-assessments.json`. The review record and limits
-are in [`D05-review.md`](D05-review.md). Spanish: [`D05-brief-es.md`](D05-brief-es.md).
+Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
@@ -14,7 +12,7 @@ engine, human-resources, payroll, budgeting, audit, accounting, financial, legal
 regulatory data, rules or advice. No real organisation, department, person, employee, project,
 database schema, database product, standard or record is described or cited. Budget, salary and
 hours values use synthetic registry units, not money or measured working time. This English
-brief is paired with the Spanish brief in [`D05-brief-es.md`](D05-brief-es.md); both are
+brief is paired with the Spanish brief in `D05-brief-es.md`; both are
 learner-facing and must keep equal meaning.
 
 ## Project brief
@@ -39,7 +37,7 @@ checks, delete planning and the registry audit. It uses no React, browser APIs, 
 clock, random calls, `any`, unchecked type assertion or unexpected suppressed error. The app
 workspace in this course keeps your source and notes only; you run TypeScript and tests in your
 own terminal or editor. D05 is an optional domain capstone, independent of C01 to C06, D01, D02,
-D03 and D04, and opens after the reviewed pilot modules M13 and M14. It does not depend on a
+D03 and D04, and opens after modules M13 and M14. It does not depend on a
 database product, SQL driver, ORM, pension library, claims library, bond library, ledger
 library, statistical package or real data source.
 
@@ -61,7 +59,7 @@ In scope:
   policies, reporting blocking ids or deleted ids and remaining counts and hours.
 - A registry audit that collects key, reference and budget issues in a fixed order and always
   reports counts, totals, issue count and `ok`.
-- Finite sample departments, employees and assignments, invalid fixtures, a verification table,
+- Finite sample departments, employees and assignments, invalid fixtures, a table of the results that you derive,
   deterministic unit tests and written evidence.
 
 Out of scope:
@@ -78,7 +76,7 @@ Out of scope:
 - Tamper-proof enforcement or a security claim. C01 to C06 already cover a checks-only capstone
   gate; D05 reuses that gate without changing it.
 - Real database, audit, financial, legal or regulatory compliance, accessibility certification
-  or Spanish certification. Automated checks and author review are evidence, not certification.
+  or Spanish certification. Automated checks and agent review are evidence, not certification.
 
 ### Model and sample data
 
@@ -281,16 +279,8 @@ const RAW_INVALID_EMPLOYEE = {
 
 `parseEmployeeRow(RAW_VALID_EMPLOYEE)` returns `ok: true` with employee id `EM-307`, department
 id `DP-102`, status `probation`, grade `2` and salary `375`.
-`parseEmployeeRow(RAW_INVALID_EMPLOYEE)` returns `ok: false` with these seven issues in this
-exact order:
-
-- `employeeId` (`invalid-id`)
-- `departmentId` (`invalid-id`)
-- `status` (`invalid-option`)
-- `grade` (`out-of-range`)
-- `salaryUnits` (`not-integer`)
-- `alpha` (`unknown-key`)
-- `zeta` (`unknown-key`)
+`parseEmployeeRow(RAW_INVALID_EMPLOYEE)` returns `ok: false`. Derive every issue and
+its position in the order from the rules above.
 
 ### Primary and composite unique keys
 
@@ -393,18 +383,10 @@ const INVALID_KEY_ASSIGNMENTS: readonly Assignment[] = [
 ```
 
 `validateKeys(INVALID_KEY_DEPARTMENTS, INVALID_KEY_EMPLOYEES, INVALID_KEY_ASSIGNMENTS)` returns
-`ok: false` with these five issues in this exact order:
-
-- `departments[2].departmentId` (`duplicate-primary-key`)
-- `employees[1].employeeId` (`duplicate-primary-key`)
-- `assignments[1].assignmentId` (`duplicate-primary-key`)
-- `assignments[2].employeeId+projectCode` (`duplicate-unique-key`)
-- `assignments[3].employeeId+projectCode` (`duplicate-unique-key`)
+`ok: false`. Derive every issue and its position in the order from the rules above.
 
 The invalid key fixture rows obey the field bounds. Its issues are purely key issues. For
-`SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` and `SAMPLE_ASSIGNMENTS`, `validateKeys` returns
-`ok: true` with `departmentCount: 4`, `employeeCount: 6`, `assignmentCount: 7`,
-`distinctAssignedEmployeeCount: 5` and `totalHoursUnits: 235`.
+`SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` and `SAMPLE_ASSIGNMENTS`, `validateKeys` returns `ok: true`.
 
 ### Foreign keys and department budget checks
 
@@ -520,22 +502,12 @@ const INVALID_REFERENCE_ASSIGNMENTS: readonly Assignment[] = [
 ```
 
 Call `checkReferences` with `INVALID_REFERENCE_DEPARTMENTS`, `INVALID_REFERENCE_EMPLOYEES`
-and `INVALID_REFERENCE_ASSIGNMENTS`; it returns `ok: false` with these five issues in this exact
-order:
-
-- `employees[2].departmentId` (`unknown-department`): `EM-303` points to `DP-999`.
-- `assignments[1].employeeId` (`unknown-employee`): `AS-302` points to `EM-999`.
-- `assignments[3].employeeId` (`unknown-employee`): `AS-304` points to `EM-998`.
-- `departments[0].departmentId` (`department-over-budget`): `DP-301` has salaries
-  `400+450=850`, above its budget `500`.
-- `departments[1].departmentId` (`department-over-budget`): `DP-302` has salaries
-  `350+250=600`, above its budget `300`.
+and `INVALID_REFERENCE_ASSIGNMENTS`; it returns `ok: false`. Derive every issue and its position in
+the order from the rules above.
 
 `DP-303` has no matching employees, so its salary total is `0` and it has no issue. For
 `SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` and `SAMPLE_ASSIGNMENTS`, `checkReferences` returns
-`ok: true` with `departmentCount: 4`, `employeeCount: 6`, `assignedEmployeeCount: 5`,
-`totalSalaryUnits: 2760` and `totalBudgetUnits: 3400`. Department salary totals are
-`1070 <= 1200`, `650 <= 800`, `560 <= 800` and `480 <= 600`.
+`ok: true`: no department has a salary total above its budget.
 
 ### Referential delete plans
 
@@ -609,19 +581,10 @@ semantics are exact:
     in `deletedAssignmentIds`, in stored order. Trusted inputs have unique assignment ids.
 - Never mutate `departments`, `employees`, `assignments` or their elements.
 
-For the sample registry, deleting department `DP-102` with `restrict` returns `ok: false`, code
-`delete-restricted` and `blockingIds` `['EM-103', 'EM-105', 'AS-104', 'AS-105', 'AS-107']`.
-The dependent employees are `EM-103` and `EM-105`; their dependent assignments
-are `AS-104`, `AS-105` and `AS-107`, so the blocking list has five ids. Deleting `DP-102` with
-`cascade` succeeds with `deletedDepartmentIds: ['DP-102']`,
-`deletedEmployeeIds: ['EM-103', 'EM-105']`,
-`deletedAssignmentIds: ['AS-104', 'AS-105', 'AS-107']`, `remainingDepartmentCount: 3`,
-`remainingEmployeeCount: 4`, `remainingAssignmentCount: 4` and `remainingHoursUnits: 170`
-because the remaining assignments are `AS-101` (`40`), `AS-102` (`25`), `AS-103` (`60`) and
-`AS-106` (`45`), and `40+25+60+45=170`. Deleting employee `EM-103` with `restrict` returns
-`blockingIds: ['AS-104', 'AS-105']`; with `cascade` it removes `EM-103`, `AS-104` and `AS-105`
-and leaves `185` hours. Employee `EM-106` has no assignments, so either policy deletes only
-`EM-106` and leaves `235` hours.
+These are two worked cases for the sample registry. Deleting employee `EM-103` with `restrict`
+returns `blockingIds: ['AS-104', 'AS-105']`; with `cascade` it removes `EM-103`, `AS-104` and
+`AS-105` and leaves `185` hours. Employee `EM-106` has no assignments, so either policy deletes only
+`EM-106`. Derive the deletion of department `DP-102` under both policies in the same way.
 
 ### Registry audit
 
@@ -733,23 +696,11 @@ const INVALID_REGISTRY_ASSIGNMENTS: readonly Assignment[] = [
 ```
 
 Call `auditRegistry` with `INVALID_REGISTRY_DEPARTMENTS`, `INVALID_REGISTRY_EMPLOYEES` and
-`INVALID_REGISTRY_ASSIGNMENTS`; it returns `ok: false` with `departmentCount: 3`, `employeeCount: 4`,
-`assignmentCount: 5`, `totalBudgetUnits: 1500`, `totalSalaryUnits: 1250`,
-`totalHoursUnits: 150`, `issueCount: 6` and these issues in this exact order:
+`INVALID_REGISTRY_ASSIGNMENTS`; it returns `ok: false`. Derive the counts, the totals and every
+issue in its exact order from the rules above.
 
-- `employees[3].employeeId` (`duplicate-primary-key`)
-- `assignments[2].assignmentId` (`duplicate-primary-key`)
-- `assignments[3].employeeId+projectCode` (`duplicate-unique-key`)
-- `employees[2].departmentId` (`unknown-department`)
-- `assignments[4].employeeId` (`unknown-employee`)
-- `departments[1].departmentId` (`department-over-budget`)
-
-The budget issue comes from `DP-402`: employees `EM-402` (`450`) and the duplicate `EM-401`
-row (`100`) match `DP-402`, so `450+100=550` exceeds budget `300`. `DP-401` has only `400` in
-salaries against budget `500`, and `DP-403` has no matching employees. For
-`SAMPLE_DEPARTMENTS`, `SAMPLE_EMPLOYEES` and `SAMPLE_ASSIGNMENTS`, `auditRegistry` returns
-`ok: true`, counts `4`, `6` and `7`, totals `3400`, `2760` and `235`, `issueCount: 0` and
-`issues: []`.
+The duplicate `EM-401` row still adds its salary to its department total. For `SAMPLE_DEPARTMENTS`,
+`SAMPLE_EMPLOYEES` and `SAMPLE_ASSIGNMENTS`, `auditRegistry` returns `ok: true` and `issues: []`.
 
 ### Required API and file layout
 
@@ -898,23 +849,11 @@ export function auditRegistry(
 ): IntegrityReport;
 ```
 
-### Sample derivations
+### Check your results
 
-| Check | Value | Derivation |
-|---|---|---|
-| Sample employee count | `6` | `SAMPLE_EMPLOYEES` has six rows, `EM-101` to `EM-106`. |
-| Invalid employee issue count | `7` | `RAW_INVALID_EMPLOYEE` gives `employeeId` (`invalid-id`), `departmentId` (`invalid-id`), `status` (`invalid-option`), `grade` (`out-of-range`), `salaryUnits` (`not-integer`), `alpha` (`unknown-key`) and `zeta` (`unknown-key`). |
-| Sample assignment count | `7` | `SAMPLE_ASSIGNMENTS` has seven rows, `AS-101` to `AS-107`. |
-| Invalid key issue count | `5` | `INVALID_KEY_*` gives `departments[2].departmentId` (`duplicate-primary-key`), `employees[1].employeeId` (`duplicate-primary-key`), `assignments[1].assignmentId` (`duplicate-primary-key`), `assignments[2].employeeId+projectCode` (`duplicate-unique-key`) and `assignments[3].employeeId+projectCode` (`duplicate-unique-key`). |
-| Sample department count | `4` | `SAMPLE_DEPARTMENTS` has four rows, `DP-101` to `DP-104`. |
-| Reference issue count | `5` | `INVALID_REFERENCE_*` gives `employees[2].departmentId` (`unknown-department`), `assignments[1].employeeId` (`unknown-employee`), `assignments[3].employeeId` (`unknown-employee`), `departments[0].departmentId` (`department-over-budget`) and `departments[1].departmentId` (`department-over-budget`). |
-| Restrict blocking id count | `5` | Deleting `DP-102` with `restrict` blocks on employees `EM-103`, `EM-105` and assignments `AS-104`, `AS-105`, `AS-107`, so `2+3=5`. |
-| Cascade remaining hours units | `170` | Deleting `DP-102` with `cascade` removes `AS-104`, `AS-105` and `AS-107`; remaining hours are `40+25+60+45=170`. |
-| Sample total hours units | `235` | Sample assignment hours are `40+25+60+30+20+45+15=235`. |
-| Audit issue count | `6` | `INVALID_REGISTRY_*` gives `employees[3].employeeId` (`duplicate-primary-key`), `assignments[2].assignmentId` (`duplicate-primary-key`), `assignments[3].employeeId+projectCode` (`duplicate-unique-key`), `employees[2].departmentId` (`unknown-department`), `assignments[4].employeeId` (`unknown-employee`) and `departments[1].departmentId` (`department-over-budget`). |
-
-The sample registry has zero integrity issues. The invalid fixtures are field-valid rows whose
-problems are key, reference, budget or audit rules, as stated in each section.
+The assessment asks for some results of the sample data. Derive each value by hand from the
+rules above. Then compare it with the output of your code. This brief does not list the values.
+If the two results differ, find the rule that you read or coded in a different way.
 
 ### Verification and honest limits
 
@@ -950,7 +889,7 @@ accounting, financial, legal or compliance decision or advice, and it does not d
 validate a real database product or schema. The course app does not compile or run your project
 source (ADR 0014). The course checks-only gate checks your exact answers, five part evidence
 fields and notes; it does not verify your library code or tests for you. Automated checks and
-author review are not human review, Spanish certification or regulatory compliance.
+agent review are not human review, Spanish certification or regulatory compliance.
 
 ## Acceptance criteria
 
