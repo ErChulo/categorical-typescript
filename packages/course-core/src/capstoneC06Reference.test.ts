@@ -20,7 +20,7 @@ type WorkbenchCase = {
   readonly caseId: string;
   readonly retirementTag: RetirementTag;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
   readonly finalUnits: number;
   readonly reviewReasons: readonly ReviewReason[];
 };
@@ -382,9 +382,9 @@ function parseWorkspaceImport(raw: unknown): ImportResult {
         2000,
         issues,
       );
-      const presentValueUnits = readInteger(
-        row.presentValueUnits,
-        `cases.${index}.presentValueUnits`,
+      const weightedUnits = readInteger(
+        row.weightedUnits,
+        `cases.${index}.weightedUnits`,
         0,
         20000,
         issues,
@@ -427,7 +427,7 @@ function parseWorkspaceImport(raw: unknown): ImportResult {
             key !== 'caseId' &&
             key !== 'retirementTag' &&
             key !== 'annualUnits' &&
-            key !== 'presentValueUnits' &&
+            key !== 'weightedUnits' &&
             key !== 'finalUnits' &&
             key !== 'reviewReasons',
         )
@@ -441,14 +441,14 @@ function parseWorkspaceImport(raw: unknown): ImportResult {
         caseId !== null &&
         retirementTag !== null &&
         annualUnits !== null &&
-        presentValueUnits !== null &&
+        weightedUnits !== null &&
         finalUnits !== null
       ) {
         parsedCases.push({
           caseId,
           retirementTag,
           annualUnits,
-          presentValueUnits,
+          weightedUnits,
           finalUnits,
           reviewReasons,
         });
@@ -550,7 +550,7 @@ function serializeWorkspace(state: Workspace): string {
       caseId: row.caseId,
       retirementTag: row.retirementTag,
       annualUnits: row.annualUnits,
-      presentValueUnits: row.presentValueUnits,
+      weightedUnits: row.weightedUnits,
       finalUnits: row.finalUnits,
       reviewReasons: [...row.reviewReasons],
     })),
@@ -570,7 +570,7 @@ const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-101',
       retirementTag: 'normal',
       annualUnits: 560,
-      presentValueUnits: 5600,
+      weightedUnits: 5600,
       finalUnits: 250,
       reviewReasons: [],
     },
@@ -578,7 +578,7 @@ const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-102',
       retirementTag: 'early',
       annualUnits: 258,
-      presentValueUnits: 2580,
+      weightedUnits: 2580,
       finalUnits: 250,
       reviewReasons: ['low-service'],
     },
@@ -586,7 +586,7 @@ const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-103',
       retirementTag: 'deferred',
       annualUnits: 210,
-      presentValueUnits: 2100,
+      weightedUnits: 2100,
       finalUnits: 120,
       reviewReasons: [],
     },
@@ -594,7 +594,7 @@ const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-104',
       retirementTag: 'early',
       annualUnits: 252,
-      presentValueUnits: 2520,
+      weightedUnits: 2520,
       finalUnits: 250,
       reviewReasons: [],
     },
@@ -602,7 +602,7 @@ const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-105',
       retirementTag: 'not-eligible',
       annualUnits: 0,
-      presentValueUnits: 0,
+      weightedUnits: 0,
       finalUnits: 0,
       reviewReasons: ['manual-review'],
     },
@@ -610,7 +610,7 @@ const SAMPLE_WORKSPACE: Workspace = {
       caseId: 'LK-106',
       retirementTag: 'normal',
       annualUnits: 180,
-      presentValueUnits: 1800,
+      weightedUnits: 1800,
       finalUnits: 250,
       reviewReasons: ['manual-review', 'low-service'],
     },
@@ -629,7 +629,7 @@ const RAW_V1_IMPORT: unknown = {
       caseId: 'LK-101',
       retirementTag: 'normal',
       annualUnits: 560,
-      presentValueUnits: 5600,
+      weightedUnits: 5600,
       finalUnits: 250,
       reviewReasons: [],
     },
@@ -637,7 +637,7 @@ const RAW_V1_IMPORT: unknown = {
       caseId: 'LK-102',
       retirementTag: 'early',
       annualUnits: 258,
-      presentValueUnits: 2580,
+      weightedUnits: 2580,
       finalUnits: 250,
       reviewReasons: ['low-service'],
     },
@@ -645,7 +645,7 @@ const RAW_V1_IMPORT: unknown = {
       caseId: 'LK-103',
       retirementTag: 'deferred',
       annualUnits: 210,
-      presentValueUnits: 2100,
+      weightedUnits: 2100,
       finalUnits: 120,
       reviewReasons: [],
     },
@@ -663,7 +663,7 @@ const RAW_INVALID_IMPORT: unknown = {
       caseId: 'LK-101',
       retirementTag: 'normal',
       annualUnits: 560,
-      presentValueUnits: 5600,
+      weightedUnits: 5600,
       finalUnits: 250,
       reviewReasons: [],
     },
@@ -671,7 +671,7 @@ const RAW_INVALID_IMPORT: unknown = {
       caseId: 'LK-102',
       retirementTag: 'early',
       annualUnits: 258,
-      presentValueUnits: 2580,
+      weightedUnits: 2580,
       finalUnits: 250,
       reviewReasons: ['low-service'],
       extra: true,
@@ -680,7 +680,7 @@ const RAW_INVALID_IMPORT: unknown = {
       caseId: 'LK-102',
       retirementTag: 'unknown',
       annualUnits: 258,
-      presentValueUnits: 2580,
+      weightedUnits: 2580,
       finalUnits: 250,
       reviewReasons: [],
     },
@@ -730,14 +730,14 @@ describe('C06 reference solution', () => {
     for (const row of SAMPLE_WORKSPACE.cases) {
       expect(row.caseId).toMatch(CASE_ID_PATTERN);
       expect(Number.isInteger(row.annualUnits)).toBe(true);
-      expect(Number.isInteger(row.presentValueUnits)).toBe(true);
+      expect(Number.isInteger(row.weightedUnits)).toBe(true);
       expect(Number.isInteger(row.finalUnits)).toBe(true);
       expect(row.annualUnits).toBeGreaterThanOrEqual(0);
       expect(row.finalUnits).toBeGreaterThanOrEqual(0);
       expect(row.reviewReasons.every((reason) => isReviewReason(reason))).toBe(true);
     }
     expect(SAMPLE_WORKSPACE.cases.reduce((total, row) => total + row.annualUnits, 0)).toBe(1460);
-    expect(SAMPLE_WORKSPACE.cases.reduce((total, row) => total + row.presentValueUnits, 0)).toBe(
+    expect(SAMPLE_WORKSPACE.cases.reduce((total, row) => total + row.weightedUnits, 0)).toBe(
       14600,
     );
   });
@@ -911,7 +911,7 @@ describe('C06 reference solution', () => {
           {
             caseId: 'LK-201',
             retirementTag: 'normal',
-            presentValueUnits: 0,
+            weightedUnits: 0,
             reviewReasons: [],
           },
         ],
@@ -937,7 +937,7 @@ describe('C06 reference solution', () => {
             caseId: 'LK-102',
             retirementTag: 'early',
             annualUnits: -1,
-            presentValueUnits: 20001,
+            weightedUnits: 20001,
             finalUnits: 1.5,
             reviewReasons: ['not-a-reason', 7],
             zeta: true,
@@ -956,7 +956,7 @@ describe('C06 reference solution', () => {
         { path: 'basisId', code: 'invalid-option' },
         { path: 'filter', code: 'invalid-type' },
         { path: 'cases.0.annualUnits', code: 'out-of-range' },
-        { path: 'cases.0.presentValueUnits', code: 'out-of-range' },
+        { path: 'cases.0.weightedUnits', code: 'out-of-range' },
         { path: 'cases.0.finalUnits', code: 'not-integer' },
         { path: 'cases.0.reviewReasons.0', code: 'invalid-option' },
         { path: 'cases.0.reviewReasons.1', code: 'invalid-type' },
@@ -1144,7 +1144,7 @@ describe('C06 reference solution', () => {
     const frozen = freezeWorkspace(SAMPLE_WORKSPACE);
     const serialized = serializeWorkspace(frozen);
     expect(serialized).toBe(serializeWorkspace(SAMPLE_WORKSPACE));
-    expect(serialized.length).toBe(980);
+    expect(serialized.length).toBe(956);
     expect(serialized).toContain('"format":"larkspur-workbench","version":2,');
     expect(serialized).not.toContain('\n');
     expect(JSON.parse(serialized)).toEqual(SAMPLE_WORKSPACE);

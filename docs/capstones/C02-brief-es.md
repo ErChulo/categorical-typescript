@@ -60,7 +60,7 @@ Fuera del alcance:
   C02 son enteros confiables dentro del dominio acotado indicado.
 - Análisis o validación de flujos, datos de bases o registros de participantes no confiables.
   Eso es C03.
-- Motor de valoración de pensión de beneficio definido. Eso es C04.
+- Clasificación y ponderación de beneficios. Eso es C04.
 - Persistencia, React, almacenamiento, API del navegador, llamadas de red, aleatoriedad y
   lectura del reloj.
 - Compilar o ejecutar código del estudiante en el navegador (ADR 0014).

@@ -52,7 +52,7 @@ Out of scope:
 - Real participant, payroll, pension, tax, privacy, identity or plan-administration rules.
 - Reading CSV, spreadsheets, files, forms, storage, network or environment data.
 - Money, fractional units, rounding, hidden weights, actuarial equivalence or benefit
-  valuation. C04 is the defined-benefit valuation capstone.
+  valuation. C04 classifies benefits and applies fictional weights.
 - Guessing or merging conflicting values automatically. A conflict is reported for a human to
   resolve.
 - React, storage, browser APIs, network calls, randomness and reading the clock.

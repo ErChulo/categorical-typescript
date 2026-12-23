@@ -53,7 +53,7 @@ Out of scope:
 - Fractional weights or payments, rounding and floating-point arithmetic. All inputs in C02
   are trusted integers in the stated bounded domain.
 - Parsing or validating untrusted streams, basis data or participant records. That is C03.
-- A defined-benefit valuation engine. That is C04.
+- Benefit classification and weighting. That is C04.
 - Persistence, React, storage, browser APIs, network calls, randomness and reading the clock.
 - Compiling or running learner code in the browser (ADR 0014).
 

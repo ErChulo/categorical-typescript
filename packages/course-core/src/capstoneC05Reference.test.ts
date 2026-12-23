@@ -9,14 +9,14 @@ import { describe, expect, it } from 'vitest';
  */
 
 type RetirementTag = 'normal' | 'early' | 'deferred' | 'not-eligible';
-type NumericField = 'serviceMonths' | 'annualUnits' | 'presentValueUnits' | 'dependentCount';
+type NumericField = 'serviceMonths' | 'annualUnits' | 'weightedUnits' | 'dependentCount';
 
 type CaseFacts = {
   readonly caseId: string;
   readonly retirementTag: RetirementTag;
   readonly serviceMonths: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
   readonly dependentCount: number;
 };
 
@@ -163,7 +163,7 @@ const SAMPLE_CASE: CaseFacts = {
   retirementTag: 'early',
   serviceMonths: 372,
   annualUnits: 258,
-  presentValueUnits: 2580,
+  weightedUnits: 2580,
   dependentCount: 2,
 };
 
@@ -214,7 +214,7 @@ const SAMPLE_RULES: RuleSet = {
       id: 'R05',
       priority: 40,
       enabled: true,
-      when: { kind: 'at-most', field: 'presentValueUnits', value: 3000 },
+      when: { kind: 'at-most', field: 'weightedUnits', value: 3000 },
       then: { kind: 'cap-units', maximum: 280 },
     },
     {
@@ -308,7 +308,7 @@ describe('C05 reference solution', () => {
       retirementTag: 'early',
       serviceMonths: 372,
       annualUnits: 258,
-      presentValueUnits: 2580,
+      weightedUnits: 2580,
       dependentCount: 2,
     });
   });

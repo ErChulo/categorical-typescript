@@ -12,8 +12,8 @@ valores, números, fechas y reglas de este enunciado son sintéticos. Las reglas
 ficticias del curso Categorical TypeScript C05**, escritas el 2026-12-18. No son reglas de
 pensiones, siniestros, suscripción, facturación, impuestos, legales, contables ni de
 administración de planes. No se describe ni se cita ningún plan, póliza, tabla, estatuto,
-reglamento, empleador ni registro real de casos. Las unidades anuales y las unidades de valor
-presente son unidades ficticias del curso, no dinero. Los identificadores de reglas y el
+reglamento, empleador ni registro real de casos. Las unidades anuales y las unidades
+ponderadas son unidades ficticias del curso, no dinero. Los identificadores de reglas y el
 conjunto de reglas son ejemplos sintéticos, no un lenguaje de reglas ni un producto comercial
 real. Este enunciado en español está emparejado con el enunciado en inglés de
 [`C05-brief-en.md`](C05-brief-en.md); ambos son para el estudiante y deben conservar el mismo
@@ -40,12 +40,12 @@ de un caso, evalúa condiciones, selecciona las reglas habilitadas que coinciden
 prioridad, aplica efectos enteros exactos con los suelos indicados y devuelve una traza de cada
 decisión. El espacio de trabajo de la aplicación solo guarda tu código y tus notas; ejecutas
 TypeScript en tu propia terminal o editor. C04 es el proyecto final previo: C05 toma hechos
-confiables del caso asignados desde un resultado de valoración de C04 y su registro de
+confiables del caso asignados desde un resultado de beneficio de C04 y su registro de
 participante, además de un conjunto de reglas confiable. La asignación lee `participantId`
 como `caseId`, la etiqueta `tag` del resultado como `retirementTag`, `serviceMonths` del
-participante como `serviceMonths`, y `annualUnits` y `presentValueUnits` del resultado como los
+participante como `serviceMonths`, y `annualUnits` y `weightedUnits` del resultado como los
 mismos campos (usa 0 para `not-eligible`, cuyo resultado no tiene esos campos). `dependentCount`
-es una entrada sintética confiable adicional del caso de prueba, no un campo de valoración de
+es una entrada sintética confiable adicional del caso de prueba, no un campo de
 C04. C05 no define un conversor de C04 y no valida entradas no confiables, no clasifica la
 jubilación, no calcula unidades acumuladas ni calcula valores presentes.
 
@@ -54,7 +54,7 @@ jubilación, no calcula unidades acumuladas ni calcula valores presentes.
 Dentro del alcance:
 
 - Hechos de caso confiables y de solo lectura con una `RetirementTag` de C04, un identificador
-  canónico de caso, meses enteros de servicio, unidades anuales, unidades de valor presente y
+  canónico de caso, meses enteros de servicio, unidades anuales, unidades ponderadas y
   número de dependientes.
 - Una configuración confiable de conjunto de reglas: reglas de solo lectura con un
   identificador único, prioridad entera no negativa, indicador de habilitación, condición
@@ -79,7 +79,7 @@ Fuera del alcance:
 - Reglas, tasas, límites o decisiones reales de pensiones, siniestros, suscripción,
   facturación, impuestos, legales, contables o de administración de planes.
 - Dinero, moneda, unidades fraccionarias o redondeo más allá del único suelo entero indicado.
-- Fórmulas de valoración de C04 (C04), una aplicación actuarial completa sin conexión (C06),
+- Fórmulas de ponderación de C04 (C04), una aplicación actuarial completa sin conexión (C06),
   persistencia, React, API del navegador, fechas, relojes, red ni aleatoriedad.
 - Compilar o ejecutar código del estudiante en el navegador (ADR 0014).
 
@@ -93,7 +93,7 @@ export type RetirementTag = 'normal' | 'early' | 'deferred' | 'not-eligible';
 export type NumericField =
   | 'serviceMonths'
   | 'annualUnits'
-  | 'presentValueUnits'
+  | 'weightedUnits'
   | 'dependentCount';
 
 export type CaseFacts = {
@@ -101,7 +101,7 @@ export type CaseFacts = {
   readonly retirementTag: RetirementTag;
   readonly serviceMonths: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
   readonly dependentCount: number;
 };
 
@@ -141,15 +141,15 @@ export type RuleSet = {
 ```
 
 Los hechos del caso son valores validados y confiables asignados desde un resultado de
-valoración de C04 y el registro de participante, o datos de prueba equivalentes. `caseId` es
+beneficio de C04 y el registro de participante, o datos de prueba equivalentes. `caseId` es
 el `participantId` de C04, un identificador canónico no vacío como `LK-102`; `retirementTag`
 es una de las cuatro etiquetas de resultado de C04; `serviceMonths` viene del registro
-confiable del participante y es un entero de 0 a 720; `annualUnits` y `presentValueUnits`
+confiable del participante y es un entero de 0 a 720; `annualUnits` y `weightedUnits`
 vienen del resultado de C04 (usa 0 para `not-eligible`) y son enteros de 0 a 2000 y de 0 a
 20000; y `dependentCount` es una entrada sintética confiable adicional del caso de prueba que
-C04 no produce, un entero de 0 a 10. Un caso `not-eligible` está permitido y normalmente tiene cero unidades anuales y de valor
-presente. C05 no analiza valores desconocidos, no emite problemas de validación ni adivina
-valores faltantes. `annualUnits` y `presentValueUnits` son unidades ficticias del curso, no
+C04 no produce, un entero de 0 a 10. Un caso `not-eligible` está permitido y normalmente tiene cero unidades anuales y
+ponderadas. C05 no analiza valores desconocidos, no emite problemas de validación ni adivina
+valores faltantes. `annualUnits` y `weightedUnits` son unidades ficticias del curso, no
 dinero.
 
 Un conjunto de reglas es configuración confiable. Sus campos cumplen estos invariantes:
@@ -176,7 +176,7 @@ export const SAMPLE_CASE: CaseFacts = {
   retirementTag: 'early',
   serviceMonths: 372,
   annualUnits: 258,
-  presentValueUnits: 2580,
+  weightedUnits: 2580,
   dependentCount: 2,
 };
 
@@ -227,7 +227,7 @@ export const SAMPLE_RULES: RuleSet = {
       id: 'R05',
       priority: 40,
       enabled: true,
-      when: { kind: 'at-most', field: 'presentValueUnits', value: 3000 },
+      when: { kind: 'at-most', field: 'weightedUnits', value: 3000 },
       then: { kind: 'cap-units', maximum: 280 },
     },
     {
@@ -408,14 +408,14 @@ export type RetirementTag = 'normal' | 'early' | 'deferred' | 'not-eligible';
 export type NumericField =
   | 'serviceMonths'
   | 'annualUnits'
-  | 'presentValueUnits'
+  | 'weightedUnits'
   | 'dependentCount';
 export type CaseFacts = {
   readonly caseId: string;
   readonly retirementTag: RetirementTag;
   readonly serviceMonths: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
   readonly dependentCount: number;
 };
 export type Condition =

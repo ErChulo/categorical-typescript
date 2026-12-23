@@ -749,7 +749,7 @@ export const CAPSTONES: readonly Capstone[] = [
   { id: 'C01', title: { en: 'Pension eligibility and vesting engine', es: 'Motor de elegibilidad y consolidación de pensión' }, domain: 'pensions', required: true, baseline: ['85'], prerequisites: ['M13', 'M14'] },
   { id: 'C02', title: { en: 'Actuarial equivalence library', es: 'Biblioteca de equivalencia actuarial' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C01'] },
   { id: 'C03', title: { en: 'Participant data validation and reconciliation', es: 'Validación y conciliación de datos de participantes' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C02'] },
-  { id: 'C04', title: { en: 'DB pension valuation engine', es: 'Motor de valoración de pensión de beneficio definido' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C03'] },
+  { id: 'C04', title: { en: 'Benefit classification and weighting exercise', es: 'Ejercicio de clasificación y ponderación de beneficios' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C03'] },
   { id: 'C05', title: { en: 'Configurable business-rule engine', es: 'Motor configurable de reglas de negocio' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C04'] },
   { id: 'C06', title: { en: 'Complete offline actuarial SPA', es: 'Aplicación actuarial sin conexión' }, domain: 'pensions', required: true, baseline: [], prerequisites: ['C05'] },
   { id: 'D01', title: { en: 'Claims and reserve pipeline', es: 'Flujo de siniestros y reservas' }, domain: 'insurance', required: false, baseline: [], prerequisites: ['M13', 'M14'] },

@@ -431,7 +431,7 @@ describe('reviewed assessment registry', () => {
         'c06-review-visible-units': '500',
         'c06-empty-state-value': 'no-review-matches',
         'c06-total-final-units': '1120',
-        'c06-export-char-count': '980',
+        'c06-export-char-count': '956',
       },
       D01: {
         'd01-sample-claim-count': '6',

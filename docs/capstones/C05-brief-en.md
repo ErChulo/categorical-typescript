@@ -10,7 +10,7 @@ All case records, rule identifiers, priorities, thresholds, effects, values, num
 and rules in this brief are synthetic. The rules are **fictional course rules for Categorical
 TypeScript C05**, written on 2026-12-18. They are not pension, claims, underwriting, billing,
 tax, legal, accounting or plan-administration rules. No real plan, policy, table, statute,
-regulation, employer or case record is described or cited. The annual units and present-value
+regulation, employer or case record is described or cited. The annual units and weighted
 units are synthetic course units, not money. The rule identifiers and rule set are synthetic
 examples, not a real rule language or vendor product. This English brief is paired with the
 Spanish brief in [`C05-brief-es.md`](C05-brief-es.md); both are learner-facing and must keep
@@ -35,20 +35,20 @@ You build a pure library that takes a trusted rule set and trusted case facts, e
 conditions, selects enabled matching rules in priority order, applies exact integer effects
 with stated floors and returns a trace of every decision. The app workspace keeps your source
 and notes only; you run TypeScript in your own terminal or editor. C04 is the prerequisite
-capstone: C05 takes trusted case facts mapped from a C04 valuation outcome and its participant
+capstone: C05 takes trusted case facts mapped from a C04 benefit outcome and its participant
 record, plus a trusted rule set. The mapping reads `participantId` as `caseId`, the outcome
 `tag` as `retirementTag`, the participant `serviceMonths` as `serviceMonths`, and the outcome
-`annualUnits` and `presentValueUnits` as the same fields (use 0 for `not-eligible`, whose
+`annualUnits` and `weightedUnits` as the same fields (use 0 for `not-eligible`, whose
 outcome has neither field). `dependentCount` is an additional trusted synthetic input from the
-case fixture, not a C04 valuation field. C05 defines no C04 converter and does not validate
-untrusted input, classify retirement, compute accrued units, or calculate present values.
+case fixture, not a C04 field. C05 defines no C04 converter and does not validate
+untrusted input, classify retirement, compute accrued units, or calculate weighted totals.
 
 ### Scope
 
 In scope:
 
 - Trusted readonly case facts with a `RetirementTag` from C04, a canonical case identifier,
-  integer service months, annual units, present-value units and dependent count.
+  integer service months, annual units, weighted units and dependent count.
 - A trusted rule-set configuration: readonly rules with a unique identifier, non-negative
   integer priority, enabled flag, tagged condition and tagged effect.
 - Tagged conditions with exact tags, inclusive numeric comparisons, `all`, `any` and `not`
@@ -68,7 +68,7 @@ Out of scope:
 - Real pension, claims, underwriting, billing, tax, legal, accounting or plan-administration
   rules, rates, limits or decisions.
 - Money, currency, fractional units or rounding beyond the one stated integer floor.
-- C04 valuation formulas (C04), a complete offline actuarial SPA (C06), persistence, React,
+- C04 weighting formulas (C04), a complete offline actuarial SPA (C06), persistence, React,
   browser APIs, dates, clocks, network or randomness.
 - Compiling or running learner code in the browser (ADR 0014).
 
@@ -82,7 +82,7 @@ export type RetirementTag = 'normal' | 'early' | 'deferred' | 'not-eligible';
 export type NumericField =
   | 'serviceMonths'
   | 'annualUnits'
-  | 'presentValueUnits'
+  | 'weightedUnits'
   | 'dependentCount';
 
 export type CaseFacts = {
@@ -90,7 +90,7 @@ export type CaseFacts = {
   readonly retirementTag: RetirementTag;
   readonly serviceMonths: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
   readonly dependentCount: number;
 };
 
@@ -129,15 +129,15 @@ export type RuleSet = {
 };
 ```
 
-Case facts are trusted validated values mapped from a C04 valuation outcome and participant
+Case facts are trusted validated values mapped from a C04 benefit outcome and participant
 record, or equivalent test fixtures. `caseId` is the C04 `participantId`, a canonical
 non-empty identifier such as `LK-102`; `retirementTag` is one of the four C04 outcome tags;
 `serviceMonths` comes from the trusted participant record and is an integer from 0 to 720;
-`annualUnits` and `presentValueUnits` come from the C04 outcome (use 0 for `not-eligible`) and
+`annualUnits` and `weightedUnits` come from the C04 outcome (use 0 for `not-eligible`) and
 are integers from 0 to 2000 and 0 to 20000; and `dependentCount` is an additional trusted
-synthetic fixture input that C04 does not produce, an integer from 0 to 10. A `not-eligible` case is allowed and normally has zero annual and present-value units. C05
+synthetic fixture input that C04 does not produce, an integer from 0 to 10. A `not-eligible` case is allowed and normally has zero annual and weighted units. C05
 does not parse unknown values, emit validation issues or guess missing values. `annualUnits`
-and `presentValueUnits` are synthetic course units, not money.
+and `weightedUnits` are synthetic course units, not money.
 
 A rule set is trusted configuration. Its fields obey these invariants:
 
@@ -161,7 +161,7 @@ export const SAMPLE_CASE: CaseFacts = {
   retirementTag: 'early',
   serviceMonths: 372,
   annualUnits: 258,
-  presentValueUnits: 2580,
+  weightedUnits: 2580,
   dependentCount: 2,
 };
 
@@ -212,7 +212,7 @@ export const SAMPLE_RULES: RuleSet = {
       id: 'R05',
       priority: 40,
       enabled: true,
-      when: { kind: 'at-most', field: 'presentValueUnits', value: 3000 },
+      when: { kind: 'at-most', field: 'weightedUnits', value: 3000 },
       then: { kind: 'cap-units', maximum: 280 },
     },
     {
@@ -389,14 +389,14 @@ export type RetirementTag = 'normal' | 'early' | 'deferred' | 'not-eligible';
 export type NumericField =
   | 'serviceMonths'
   | 'annualUnits'
-  | 'presentValueUnits'
+  | 'weightedUnits'
   | 'dependentCount';
 export type CaseFacts = {
   readonly caseId: string;
   readonly retirementTag: RetirementTag;
   readonly serviceMonths: number;
   readonly annualUnits: number;
-  readonly presentValueUnits: number;
+  readonly weightedUnits: number;
   readonly dependentCount: number;
 };
 export type Condition =

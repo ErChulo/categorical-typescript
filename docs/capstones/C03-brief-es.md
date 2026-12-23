@@ -60,7 +60,7 @@ Fuera del alcance:
 - Leer CSV, hojas de cálculo, archivos, formularios, almacenamiento, red o variables del
   entorno.
 - Dinero, unidades fraccionarias, redondeo, pesos ocultos, equivalencia actuarial o valoración
-  de beneficios. C04 es el proyecto final de valoración de beneficios definidos.
+  de beneficios. C04 clasifica beneficios y aplica pesos ficticios.
 - Adivinar o fusionar valores en conflicto automáticamente. Un conflicto se informa para que
   una persona lo resuelva.
 - React, almacenamiento, API del navegador, llamadas de red, aleatoriedad y lectura del reloj.

@@ -1036,20 +1036,20 @@
         {
           "id": "basis-and-accrual",
           "title": {
-            "en": "Fictional valuation bases and accrued annual units",
-            "es": "Bases ficticias de valoración y unidades anuales acumuladas"
+            "en": "Fictional benefit bases and accrued annual units",
+            "es": "Bases ficticias de beneficios y unidades anuales acumuladas"
           },
           "prompt": {
-            "en": "The Larkspur plan office values defined-benefit pensions from validated participant records and an explicit fictional valuation basis. Define `BasisId`, `Status`, `Participant`, `ValuationBasis`, `BASIS_A` and `BASIS_B` with the readonly fields, constants and invariants from the brief. Write `accruedAnnualUnits(participant, basis)` with exact integer arithmetic and the single integer-floor step in the brief, and explain how the accrual rate is basis-relative. For participant `LK-101` in the sample roster, derive the accrued annual units under `BASIS_A` and under `BASIS_B`.",
-            "es": "La oficina del plan Larkspur valora pensiones de beneficio definido a partir de registros de participantes validados y una base de valoración ficticia explícita. Define `BasisId`, `Status`, `Participant`, `ValuationBasis`, `BASIS_A` y `BASIS_B` con los campos de solo lectura, las constantes y los invariantes del enunciado. Escribe `accruedAnnualUnits(participant, basis)` con aritmética entera exacta y el único paso de redondeo entero hacia abajo del enunciado, y explica cómo la tasa de acumulación es relativa a la base. Para el participante `LK-101` de la cartera de ejemplo, deriva las unidades anuales acumuladas con `BASIS_A` y con `BASIS_B`."
+            "en": "The Larkspur plan office classifies defined-benefit pensions and applies fictional weights to them from validated participant records and an explicit fictional benefit basis. Define `BasisId`, `Status`, `Participant`, `BenefitBasis`, `BASIS_A` and `BASIS_B` with the readonly fields, constants and invariants from the brief. Write `accruedAnnualUnits(participant, basis)` with exact integer arithmetic and the single integer-floor step in the brief, and explain how the accrual rate is basis-relative. For participant `LK-101` in the sample roster, derive the accrued annual units under `BASIS_A` and under `BASIS_B`.",
+            "es": "La oficina del plan Larkspur clasifica pensiones de beneficio definido y les aplica pesos ficticios a partir de registros de participantes validados y una base de beneficios ficticia explícita. Define `BasisId`, `Status`, `Participant`, `BenefitBasis`, `BASIS_A` y `BASIS_B` con los campos de solo lectura, las constantes y los invariantes del enunciado. Escribe `accruedAnnualUnits(participant, basis)` con aritmética entera exacta y el único paso de redondeo entero hacia abajo del enunciado, y explica cómo la tasa de acumulación es relativa a la base. Para el participante `LK-101` de la cartera de ejemplo, deriva las unidades anuales acumuladas con `BASIS_A` y con `BASIS_B`."
           },
           "rubric": [
             {
               "id": "p1-readonly-types",
               "points": 5,
               "text": {
-                "en": "Defines `BasisId`, `Status`, `Participant`, `ValuationBasis`, `BASIS_A` and `BASIS_B` with readonly fields, literal unions, exact constants and no `any`.",
-                "es": "Define `BasisId`, `Status`, `Participant`, `ValuationBasis`, `BASIS_A` y `BASIS_B` con campos de solo lectura, uniones literales, constantes exactas y sin `any`."
+                "en": "Defines `BasisId`, `Status`, `Participant`, `BenefitBasis`, `BASIS_A` and `BASIS_B` with readonly fields, literal unions, exact constants and no `any`.",
+                "es": "Define `BasisId`, `Status`, `Participant`, `BenefitBasis`, `BASIS_A` y `BASIS_B` con campos de solo lectura, uniones literales, constantes exactas y sin `any`."
               }
             },
             {
@@ -1107,8 +1107,8 @@
             "es": "Clasificación de jubilación y orden de prioridad"
           },
           "prompt": {
-            "en": "Extend the engine with `RetirementTag` and `classify(participant, basis)`. Apply the four priority rules from the brief exactly, including the inclusive thresholds and the rule that employment status does not bypass an earlier band. Use the basis fields instead of hardcoded ages or service limits. For the sample roster under `BASIS_A`, state the retirement tag of `LK-104` and count how many sample participants receive the `not-eligible` tag.",
-            "es": "Amplía el motor con `RetirementTag` y `classify(participant, basis)`. Aplica exactamente las cuatro reglas de prioridad del enunciado, incluidos los umbrales inclusivos y la regla de que el estado de empleo no salta una banda anterior. Usa los campos de la base en vez de edades o límites de servicio fijos. Para la cartera de ejemplo con `BASIS_A`, indica la etiqueta de jubilación de `LK-104` y cuenta cuántos participantes de ejemplo reciben la etiqueta `not-eligible`."
+            "en": "Extend the library with `RetirementTag` and `classify(participant, basis)`. Apply the four priority rules from the brief exactly, including the inclusive thresholds and the rule that employment status does not bypass an earlier band. Use the basis fields instead of hardcoded ages or service limits. For the sample roster under `BASIS_A`, state the retirement tag of `LK-104` and count how many sample participants receive the `not-eligible` tag.",
+            "es": "Amplía la biblioteca con `RetirementTag` y `classify(participant, basis)`. Aplica exactamente las cuatro reglas de prioridad del enunciado, incluidos los umbrales inclusivos y la regla de que el estado de empleo no salta una banda anterior. Usa los campos de la base en vez de edades o límites de servicio fijos. Para la cartera de ejemplo con `BASIS_A`, indica la etiqueta de jubilación de `LK-104` y cuenta cuántos participantes de ejemplo reciben la etiqueta `not-eligible`."
           },
           "rubric": [
             {
@@ -1174,32 +1174,32 @@
             "es": "Ajustes, resultados etiquetados y coincidencia exhaustiva"
           },
           "prompt": {
-            "en": "The engine must return a tagged `ValuationOutcome` for each participant. Define `NormalOutcome`, `EarlyOutcome`, `DeferredOutcome`, `NotEligibleOutcome` and `ValuationOutcome` with the readonly fields from the brief. Write `valueParticipant` to apply the accrued amount and the exact adjustment or floor step for each tag, and `matchValuation` as an exhaustive `switch` with the readonly handler object and a default `assertNever(value: never): never`. Explain why a missing handler must fail to compile. For `LK-102` under `BASIS_A`, derive the early `reductionPermille` and the adjusted annual units.",
-            "es": "El motor debe devolver un `ValuationOutcome` etiquetado para cada participante. Define `NormalOutcome`, `EarlyOutcome`, `DeferredOutcome`, `NotEligibleOutcome` y `ValuationOutcome` con los campos de solo lectura del enunciado. Escribe `valueParticipant` para aplicar el monto acumulado y el ajuste exacto o el paso de redondeo hacia abajo de cada etiqueta, y `matchValuation` como un `switch` exhaustivo con el objeto de manejadores de solo lectura y una rama predeterminada `assertNever(value: never): never`. Explica por qué un manejador faltante debe fallar al compilar. Para `LK-102` con `BASIS_A`, deriva el `reductionPermille` anticipado y las unidades anuales ajustadas."
+            "en": "The library must return a tagged `BenefitOutcome` for each participant. Define `NormalOutcome`, `EarlyOutcome`, `DeferredOutcome`, `NotEligibleOutcome` and `BenefitOutcome` with the readonly fields from the brief. Write `weighParticipant` to apply the accrued amount and the exact adjustment or floor step for each tag, and `matchBenefit` as an exhaustive `switch` with the readonly handler object and a default `assertNever(value: never): never`. Explain why a missing handler must fail to compile. For `LK-102` under `BASIS_A`, derive the early `reductionPermille` and the adjusted annual units.",
+            "es": "La biblioteca debe devolver un `BenefitOutcome` etiquetado para cada participante. Define `NormalOutcome`, `EarlyOutcome`, `DeferredOutcome`, `NotEligibleOutcome` y `BenefitOutcome` con los campos de solo lectura del enunciado. Escribe `weighParticipant` para aplicar el monto acumulado y el ajuste exacto o el paso de redondeo hacia abajo de cada etiqueta, y `matchBenefit` como un `switch` exhaustivo con el objeto de manejadores de solo lectura y una rama predeterminada `assertNever(value: never): never`. Explica por qué un manejador faltante debe fallar al compilar. Para `LK-102` con `BASIS_A`, deriva el `reductionPermille` anticipado y las unidades anuales ajustadas."
           },
           "rubric": [
             {
               "id": "p3-outcome-types",
               "points": 5,
               "text": {
-                "en": "Defines the four tagged outcome types and `ValuationOutcome` with readonly fields; the not-eligible variant has no value fields.",
-                "es": "Define los cuatro tipos de resultado etiquetados y `ValuationOutcome` con campos de solo lectura; la variante no elegible no tiene campos de valor."
+                "en": "Defines the four tagged outcome types and `BenefitOutcome` with readonly fields; the not-eligible variant has no value fields.",
+                "es": "Define los cuatro tipos de resultado etiquetados y `BenefitOutcome` con campos de solo lectura; la variante no elegible no tiene campos de valor."
               }
             },
             {
               "id": "p3-adjustment-rules",
               "points": 5,
               "text": {
-                "en": "`valueParticipant` uses `classify` and `accruedAnnualUnits`, computes the stated early months, reduction and deferred augmentation with the indicated floor steps, uses basis fields and does not mutate inputs.",
-                "es": "`valueParticipant` usa `classify` y `accruedAnnualUnits`, calcula los meses anticipados, la reducción y el aumento diferido indicados con los pasos de redondeo hacia abajo, usa campos de la base y no modifica las entradas."
+                "en": "`weighParticipant` uses `classify` and `accruedAnnualUnits`, computes the stated early months, reduction and deferred augmentation with the indicated floor steps, uses basis fields and does not mutate inputs.",
+                "es": "`weighParticipant` usa `classify` y `accruedAnnualUnits`, calcula los meses anticipados, la reducción y el aumento diferido indicados con los pasos de redondeo hacia abajo, usa campos de la base y no modifica las entradas."
               }
             },
             {
               "id": "p3-exhaustive-match",
               "points": 5,
               "text": {
-                "en": "`matchValuation` uses a generic handler object, switches over all four tags, passes the narrowed outcome to its handler and ends with `assertNever`; a missing handler or new tag fails to compile.",
-                "es": "`matchValuation` usa un objeto genérico de manejadores, recorre las cuatro etiquetas en un `switch`, pasa el resultado estrechado a su manejador y termina con `assertNever`; un manejador faltante o una etiqueta nueva falla al compilar."
+                "en": "`matchBenefit` uses a generic handler object, switches over all four tags, passes the narrowed outcome to its handler and ends with `assertNever`; a missing handler or new tag fails to compile.",
+                "es": "`matchBenefit` usa un objeto genérico de manejadores, recorre las cuatro etiquetas en un `switch`, pasa el resultado estrechado a su manejador y termina con `assertNever`; un manejador faltante o una etiqueta nueva falla al compilar."
               }
             },
             {
@@ -1237,12 +1237,12 @@
         {
           "id": "present-value-and-portfolio",
           "title": {
-            "en": "Four-year present value and sorted portfolio",
-            "es": "Valor presente a cuatro años y cartera ordenada"
+            "en": "Four-year weighted total and sorted portfolio",
+            "es": "Total ponderado a cuatro años y cartera ordenada"
           },
           "prompt": {
-            "en": "Add `PaymentStream`, `levelStream` and `presentValueUnits` with the four synthetic payment weights from the basis. Compute each eligible outcome's `presentValueUnits` with exact integer multiplication and no rounding beyond the stated floor steps. Write `valuePortfolio(participants, basis)` to evaluate trusted validated participants with unique canonical ids, return exactly one entry per participant sorted by ascending identifier and keep inputs unchanged. For the sample roster under `BASIS_A`, derive the number of portfolio entries and the `presentValueUnits` of `LK-102`.",
-            "es": "Agrega `PaymentStream`, `levelStream` y `presentValueUnits` con los cuatro pesos de pago sintéticos de la base. Calcula el `presentValueUnits` de cada resultado elegible con multiplicación entera exacta y sin redondeo más allá de los pasos de redondeo hacia abajo indicados. Escribe `valuePortfolio(participants, basis)` para evaluar participantes validados y confiables con identificadores canónicos únicos, devolver exactamente una entrada por participante ordenada por identificador ascendente y mantener las entradas sin cambios. Para la cartera de ejemplo con `BASIS_A`, deriva el número de entradas de la cartera y el `presentValueUnits` de `LK-102`."
+            "en": "Add `PaymentStream`, `levelStream` and `weightedUnits` with the four synthetic payment weights from the basis. Compute each eligible outcome's `weightedUnits` with exact integer multiplication and no rounding beyond the stated floor steps. Write `weighPortfolio(participants, basis)` to evaluate trusted validated participants with unique canonical ids, return exactly one entry per participant sorted by ascending identifier and keep inputs unchanged. For the sample roster under `BASIS_A`, derive the number of portfolio entries and the `weightedUnits` of `LK-102`.",
+            "es": "Agrega `PaymentStream`, `levelStream` y `weightedUnits` con los cuatro pesos de pago sintéticos de la base. Calcula el `weightedUnits` de cada resultado elegible con multiplicación entera exacta y sin redondeo más allá de los pasos de redondeo hacia abajo indicados. Escribe `weighPortfolio(participants, basis)` para evaluar participantes validados y confiables con identificadores canónicos únicos, devolver exactamente una entrada por participante ordenada por identificador ascendente y mantener las entradas sin cambios. Para la cartera de ejemplo con `BASIS_A`, deriva el número de entradas de la cartera y el `weightedUnits` de `LK-102`."
           },
           "rubric": [
             {
@@ -1257,24 +1257,24 @@
               "id": "p4-outcome-values",
               "points": 5,
               "text": {
-                "en": "Computes `presentValueUnits` for normal, early and deferred outcomes from adjusted annual units, leaves the not-eligible outcome without present value and does not mutate inputs.",
-                "es": "Calcula `presentValueUnits` para los resultados normal, anticipado y diferido a partir de las unidades anuales ajustadas, deja al resultado no elegible sin valor presente y no modifica las entradas."
+                "en": "Computes `weightedUnits` for normal, early and deferred outcomes from adjusted annual units, leaves the not-eligible outcome without weighted total and does not mutate inputs.",
+                "es": "Calcula `weightedUnits` para los resultados normal, anticipado y diferido a partir de las unidades anuales ajustadas, deja al resultado no elegible sin total ponderado y no modifica las entradas."
               }
             },
             {
               "id": "p4-sorted-portfolio",
               "points": 5,
               "text": {
-                "en": "`valuePortfolio` returns one outcome per trusted participant sorted by ascending default string identifier order, is independent of input order, handles empty input and does not validate, deduplicate or mutate.",
-                "es": "`valuePortfolio` devuelve un resultado por participante confiable ordenado por identificador ascendente con el orden de cadena predeterminado, es independiente del orden de entrada, maneja entrada vacía y no valida, quita duplicados ni modifica."
+                "en": "`weighPortfolio` returns one outcome per trusted participant sorted by ascending default string identifier order, is independent of input order, handles empty input and does not validate, deduplicate or mutate.",
+                "es": "`weighPortfolio` devuelve un resultado por participante confiable ordenado por identificador ascendente con el orden de cadena predeterminado, es independiente del orden de entrada, maneja entrada vacía y no valida, quita duplicados ni modifica."
               }
             },
             {
               "id": "p4-portfolio-tests",
               "points": 5,
               "text": {
-                "en": "Tests both streams and weights, every valued tag, sorted identifiers, reversed input, empty input and the sample entry count and present value derived in the evidence.",
-                "es": "Prueba ambos flujos y pesos, cada etiqueta valorada, identificadores ordenados, entrada invertida, entrada vacía y el conteo de entradas y el valor presente de ejemplo derivados en la evidencia."
+                "en": "Tests both streams and weights, every weighted tag, sorted identifiers, reversed input, empty input and the sample entry count and weighted total derived in the evidence.",
+                "es": "Prueba ambos flujos y pesos, cada etiqueta ponderada, identificadores ordenados, entrada invertida, entrada vacía y el conteo de entradas y el total ponderado de ejemplo derivados en la evidencia."
               }
             }
           ],
@@ -1282,8 +1282,8 @@
             {
               "id": "c04-entry-count",
               "prompt": {
-                "en": "How many entries does `valuePortfolio` return for the sample roster under `BASIS_A`? Give the number with digits only.",
-                "es": "¿Cuántas entradas devuelve `valuePortfolio` para la cartera de ejemplo con `BASIS_A`? Da el número solo con dígitos."
+                "en": "How many entries does `weighPortfolio` return for the sample roster under `BASIS_A`? Give the number with digits only.",
+                "es": "¿Cuántas entradas devuelve `weighPortfolio` para la cartera de ejemplo con `BASIS_A`? Da el número solo con dígitos."
               },
               "answers": [
                 "6"
@@ -1292,8 +1292,8 @@
             {
               "id": "c04-early-present-value",
               "prompt": {
-                "en": "What is `presentValueUnits` for `LK-102` under `BASIS_A`? Give the number with digits only.",
-                "es": "¿Cuál es `presentValueUnits` para `LK-102` con `BASIS_A`? Da el número solo con dígitos."
+                "en": "What is `weightedUnits` for `LK-102` under `BASIS_A`? Give the number with digits only.",
+                "es": "¿Cuál es `weightedUnits` para `LK-102` con `BASIS_A`? Da el número solo con dígitos."
               },
               "answers": [
                 "2580"
@@ -1308,24 +1308,24 @@
             "es": "Resumen de cartera, verificación y límites"
           },
           "prompt": {
-            "en": "Define `ValuationSummary` and write `summarizeValuation(entries)` using `matchValuation` exhaustively to count all four tags, set `total` to the number of entries, and add `annualUnits` and `presentValueUnits` only for valued outcomes. Record the files, real `npx tsc --noEmit` and test commands, observed results, design decisions and derivations in the evidence, and state the fictional-domain and checks-only limits. For the full sample roster under `BASIS_A`, derive `totalAnnualUnits` and `totalPresentValueUnits`.",
-            "es": "Define `ValuationSummary` y escribe `summarizeValuation(entries)` usando `matchValuation` de forma exhaustiva para contar las cuatro etiquetas, fijar `total` al número de entradas y sumar `annualUnits` y `presentValueUnits` solo para los resultados valorados. Registra en la evidencia los archivos, los comandos reales `npx tsc --noEmit` y de prueba, los resultados observados, las decisiones de diseño y las derivaciones, e indica los límites de dominio ficticio y de comprobación de solo respuestas. Para la cartera completa de ejemplo con `BASIS_A`, deriva `totalAnnualUnits` y `totalPresentValueUnits`."
+            "en": "Define `BenefitSummary` and write `summarizeBenefits(entries)` using `matchBenefit` exhaustively to count all four tags, set `total` to the number of entries, and add `annualUnits` and `weightedUnits` only for weighted outcomes. Record the files, real `npx tsc --noEmit` and test commands, observed results, design decisions and derivations in the evidence, and state the fictional-domain and checks-only limits. For the full sample roster under `BASIS_A`, derive `totalAnnualUnits` and `totalWeightedUnits`.",
+            "es": "Define `BenefitSummary` y escribe `summarizeBenefits(entries)` usando `matchBenefit` de forma exhaustiva para contar las cuatro etiquetas, fijar `total` al número de entradas y sumar `annualUnits` y `weightedUnits` solo para los resultados ponderados. Registra en la evidencia los archivos, los comandos reales `npx tsc --noEmit` y de prueba, los resultados observados, las decisiones de diseño y las derivaciones, e indica los límites de dominio ficticio y de comprobación de solo respuestas. Para la cartera completa de ejemplo con `BASIS_A`, deriva `totalAnnualUnits` y `totalWeightedUnits`."
           },
           "rubric": [
             {
               "id": "p5-summary-shape",
               "points": 5,
               "text": {
-                "en": "Defines `ValuationSummary` with readonly counts and totals and computes each field from the entries without mutating them.",
-                "es": "Define `ValuationSummary` con conteos y totales de solo lectura y calcula cada campo a partir de las entradas sin modificarlas."
+                "en": "Defines `BenefitSummary` with readonly counts and totals and computes each field from the entries without mutating them.",
+                "es": "Define `BenefitSummary` con conteos y totales de solo lectura y calcula cada campo a partir de las entradas sin modificarlas."
               }
             },
             {
               "id": "p5-exhaustive-summary",
               "points": 5,
               "text": {
-                "en": "Uses `matchValuation` exhaustively, counts each tag, sets `total` to the entry count, adds annual and present-value units once for valued outcomes and adds zero for not-eligible.",
-                "es": "Usa `matchValuation` de forma exhaustiva, cuenta cada etiqueta, fija `total` al número de entradas, suma unidades anuales y de valor presente una vez para resultados valorados y suma cero para no elegible."
+                "en": "Uses `matchBenefit` exhaustively, counts each tag, sets `total` to the entry count, adds annual and weighted units once for weighted outcomes and adds zero for not-eligible.",
+                "es": "Usa `matchBenefit` de forma exhaustiva, cuenta cada etiqueta, fija `total` al número de entradas, suma unidades anuales y ponderadas una vez para resultados ponderados y suma cero para no elegible."
               }
             },
             {
@@ -1359,8 +1359,8 @@
             {
               "id": "c04-total-present-value",
               "prompt": {
-                "en": "For the full sample roster under `BASIS_A`, what is `totalPresentValueUnits`? Give the number with digits only.",
-                "es": "Para la cartera completa de ejemplo con `BASIS_A`, ¿cuál es `totalPresentValueUnits`? Da el número solo con dígitos."
+                "en": "For the full sample roster under `BASIS_A`, what is `totalWeightedUnits`? Give the number with digits only.",
+                "es": "Para la cartera completa de ejemplo con `BASIS_A`, ¿cuál es `totalWeightedUnits`? Da el número solo con dígitos."
               },
               "answers": [
                 "14600"
@@ -1724,8 +1724,8 @@
             "es": "Modelo de mesa de trabajo, filas confiables e invariantes de muestra"
           },
           "prompt": {
-            "en": "The fictional Larkspur plan office needs a local-first offline actuarial workbench that treats validated C04 valuation rows and C05 rule-run results as trusted case rows without recomputing them. Define the readonly workbench types, literal unions, required API and `SAMPLE_WORKSPACE` from the brief, and explain the functional-core and imperative-shell split, the workspace invariants, the import bounds, the review reason rules and why C06 does not validate raw participant or rule inputs. For `SAMPLE_WORKSPACE`, derive the number of case rows and the total number of review-reason entries across the workspace. Explain why the sample is fictional and which limits apply.",
-            "es": "La oficina ficticia del plan Larkspur necesita una mesa de trabajo actuarial local-first sin conexión que trate filas de valoración validadas de C04 y resultados de ejecución de reglas de C05 como filas de casos confiables sin recalcularlas. Define los tipos readonly de la mesa de trabajo, las uniones literales, la API requerida y `SAMPLE_WORKSPACE` del enunciado, y explica la separación entre núcleo funcional y shell imperativo, los invariantes del espacio de trabajo, los límites de importación, las reglas de motivos de revisión y por qué C06 no valida entradas crudas de participantes o reglas. Para `SAMPLE_WORKSPACE`, deriva la cantidad de filas de casos y la cantidad total de entradas de motivos de revisión en el espacio de trabajo. Explica por qué la muestra es ficticia y qué límites aplican."
+            "en": "The fictional Larkspur plan office needs a local-first offline actuarial workbench that treats validated C04 weighting rows and C05 rule-run results as trusted case rows without recomputing them. Define the readonly workbench types, literal unions, required API and `SAMPLE_WORKSPACE` from the brief, and explain the functional-core and imperative-shell split, the workspace invariants, the import bounds, the review reason rules and why C06 does not validate raw participant or rule inputs. For `SAMPLE_WORKSPACE`, derive the number of case rows and the total number of review-reason entries across the workspace. Explain why the sample is fictional and which limits apply.",
+            "es": "La oficina ficticia del plan Larkspur necesita una mesa de trabajo actuarial local-first sin conexión que trate filas validadas de C04 y resultados de ejecución de reglas de C05 como filas de casos confiables sin recalcularlas. Define los tipos readonly de la mesa de trabajo, las uniones literales, la API requerida y `SAMPLE_WORKSPACE` del enunciado, y explica la separación entre núcleo funcional y shell imperativo, los invariantes del espacio de trabajo, los límites de importación, las reglas de motivos de revisión y por qué C06 no valida entradas crudas de participantes o reglas. Para `SAMPLE_WORKSPACE`, deriva la cantidad de filas de casos y la cantidad total de entradas de motivos de revisión en el espacio de trabajo. Explica por qué la muestra es ficticia y qué límites aplican."
           },
           "rubric": [
             {
@@ -1740,8 +1740,8 @@
               "id": "p1-trusted-scope",
               "points": 5,
               "text": {
-                "en": "Treats validated C04 outcome units and C05 rule results as trusted case rows, does not recompute valuations or rules in C06, reads fields instead of hardcoding Larkspur sample values, and keeps the workbench inside C06 scope.",
-                "es": "Trata las unidades de resultado validadas de C04 y los resultados de reglas de C05 como filas de casos confiables, no recalcula valoraciones ni reglas en C06, lee campos en vez de fijar valores de muestra de Larkspur y mantiene la mesa de trabajo dentro del alcance de C06."
+                "en": "Treats validated C04 outcome units and C05 rule results as trusted case rows, does not recompute weights or rules in C06, reads fields instead of hardcoding Larkspur sample values, and keeps the workbench inside C06 scope.",
+                "es": "Trata las unidades de resultado validadas de C04 y los resultados de reglas de C05 como filas de casos confiables, no recalcula ponderaciones ni reglas en C06, lee campos en vez de fijar valores de muestra de Larkspur y mantiene la mesa de trabajo dentro del alcance de C06."
               }
             },
             {
@@ -2047,7 +2047,7 @@
                 "es": "¿Cuántas unidades de código UTF-16 de longitud tiene `serializeWorkspace(SAMPLE_WORKSPACE)`? Da el número solo con dígitos."
               },
               "answers": [
-                "980"
+                "956"
               ]
             }
           ]

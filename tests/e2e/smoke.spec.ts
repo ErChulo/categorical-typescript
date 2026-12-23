@@ -997,7 +997,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 
   await page.goto('/en/capstone/C04');
   await expect(
-    page.getByRole('heading', { level: 1, name: /C04 DB pension valuation engine/ }),
+    page.getByRole('heading', { level: 1, name: /C04 Benefit classification and weighting exercise/ }),
   ).toBeVisible();
   await expect(
     page.getByText('This capstone is locked. Pass these prerequisites first: C03.'),
@@ -1547,7 +1547,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   );
   await page.goto('/en/capstone/C04');
   await expect(
-    page.getByRole('heading', { level: 1, name: /C04 DB pension valuation engine/ }),
+    page.getByRole('heading', { level: 1, name: /C04 Benefit classification and weighting exercise/ }),
   ).toBeVisible();
   await expect(page.getByText(/checks-only pilot gate/)).toBeVisible();
   await expect(
@@ -1877,7 +1877,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     '500',
     'no-review-matches',
     '1120',
-    '980',
+    '956',
   ];
   const c06Inputs = page.locator('.fact-check-input');
   for (let index = 0; index < c06Answers.length; index += 1) {
