@@ -7,12 +7,13 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 ### Added
 
 - Lesson 8.2: the identity laws and associativity as tests, and a mistake that they do not find.
-- Module 15: structural typing, inference and narrowing. Two lessons and one assessment.
-- 5 source records with snapshots.
+- Modules 15, 16 and 18 to 21, which complete the phase on the type system. Each has two lessons and
+  one assessment.
+- 23 source records with snapshots.
 
 ### Changed
 
-- Course revision 2026.4. A learner who finished v1.1 keeps every pass and needs only M15.
+- Course revision 2026.4. A learner who finished v1.1 keeps every pass and needs only the new modules.
 - A lesson that a later release adds to a module does not cancel an older pass.
 
 ## [1.1.0] - 2026-12-23

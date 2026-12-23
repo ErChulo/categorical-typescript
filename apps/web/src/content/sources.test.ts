@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 100 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(100);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(100);
+  it('holds the 118 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(118);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(118);
   });
 
   it('resolves every licence id', () => {
@@ -79,7 +79,20 @@ describe('sources panel data', () => {
       ['Type Compatibility', 'TypeScript-Website commit 0f42ac73308b'],
       ['Type Inference', 'TypeScript-Website commit 0f42ac73308b'],
       ['TypeScript 5.5', 'TypeScript-Website commit 0f42ac73308b'],
+      ['TypeScript 2.6', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Everyday Types', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Object Types', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Declaration Merging', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Keyof Type Operator', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Typeof Type Operator', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Indexed Access Types', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Mapped Types', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Conditional Types', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Template Literal Types', 'TypeScript-Website commit 0f42ac73308b'],
+      ['TypeScript 3.7', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Utility Types', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Symbols', 'TypeScript-Website commit 0f42ac73308b'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(100);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(118);
   });
 });

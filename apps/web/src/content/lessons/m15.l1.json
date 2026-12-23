@@ -112,9 +112,9 @@
         "supportedClaim": "Structural typing relates types based solely on their members. A type is compatible with another type if it has at least the same members."
       },
       {
-        "sourceId": "SRC-TS-FUNCTION-COMPATIBILITY",
-        "locator": "Comparing two functions",
-        "supportedClaim": "The type system enforces that the return type of the source function is a subtype of the return type of the target type."
+        "sourceId": "SRC-TS-STRICT-FUNCTION-TYPES",
+        "locator": "Strict function types",
+        "supportedClaim": "With strictFunctionTypes, the compiler checks the parameters of function types contravariantly."
       },
       {
         "sourceId": "SRC-TS-OBJECT-TYPES",
@@ -187,8 +187,8 @@
           "es": "Hay un caso especial. Un objeto literal que escribes directamente en la llamada no debe tener un campo desconocido, y el compilador informa de TS2353. Esta comprobación encuentra errores de escritura. No es una promesa de que un valor no tenga campos extra."
         },
         {
-          "en": "For functions, look at the direction. A function that needs only `ServiceRecord` can do the work of a function on `PayrollRecord`. The opposite is an error: a function that reads the salary cannot work for each `ServiceRecord`. Ask for less, and more callers can use your function.",
-          "es": "En las funciones, mira la dirección. Una función que necesita solo `ServiceRecord` puede hacer el trabajo de una función sobre `PayrollRecord`. Lo contrario es un error: una función que lee el salario no puede trabajar con cada `ServiceRecord`. Pide menos, y más código podrá usar tu función."
+          "en": "For functions, look at the direction. A function that needs only `ServiceRecord` can do the work of a function on `PayrollRecord`. With `strict`, the opposite is an error: a function that reads the salary cannot work for each `ServiceRecord`. Ask for less, and more callers can use your function.",
+          "es": "En las funciones, mira la dirección. Una función que necesita solo `ServiceRecord` puede hacer el trabajo de una función sobre `PayrollRecord`. Con `strict`, lo contrario es un error: una función que lee el salario no puede trabajar con cada `ServiceRecord`. Pide menos, y más código podrá usar tu función."
         }
       ]
     },
@@ -242,8 +242,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/service.ts. answerFor asks for two fields. leakyAnswer shows a mistake that compiles.",
-          "es": "Guarda esto como src/service.ts. answerFor pide dos campos. leakyAnswer muestra un error que compila."
+          "en": "Save this as src/service.ts. `ServiceRecord & { … }` is a type with all the fields of both parts. answerFor asks for two fields. leakyAnswer shows a mistake that compiles.",
+          "es": "Guarda esto como src/service.ts. `ServiceRecord & { … }` es un tipo con todos los campos de las dos partes. answerFor pide dos campos. leakyAnswer muestra un error que compila."
         }
       },
       {

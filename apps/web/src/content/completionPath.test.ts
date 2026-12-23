@@ -115,14 +115,17 @@ const RELEASES = [
   {
     release: 'v1.0',
     revision: '2026.2',
-    newModules: ['M05', 'M06', 'M07', 'M15', 'M17', 'M22', 'M23', 'M24', 'M26'],
+    newModules: [
+      'M05', 'M06', 'M07', 'M15', 'M16', 'M17', 'M18',
+      'M19', 'M20', 'M21', 'M22', 'M23', 'M24', 'M26',
+    ],
     newLessons: ['M08.L2'],
     next: 'M05.L1',
   },
   {
     release: 'v1.1',
     revision: '2026.3',
-    newModules: ['M15'],
+    newModules: ['M15', 'M16', 'M18', 'M19', 'M20', 'M21'],
     newLessons: ['M08.L2'],
     next: 'M15.L1',
   },

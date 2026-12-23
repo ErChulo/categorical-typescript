@@ -4389,7 +4389,8 @@
         ],
         "origin": "mathematical-or-domain-adaptation",
         "sourceRefs": [
-          "SRC-TS-COMPATIBILITY"
+          "SRC-TS-COMPATIBILITY",
+          "SRC-TS-STRICT-FUNCTION-TYPES"
         ],
         "reviewStatus": "verified"
       },
@@ -4552,6 +4553,1118 @@
         {
           "en": "Count the letters of each text.",
           "es": "Cuenta las letras de cada texto."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0030",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-UNIONS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M16.L1",
+      "conceptIds": [
+        "C-UNIONS-INTERSECTIONS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Fictional rule: \"A claim comes by letter, by telephone or from a web page.\" A record has the optional fields `letterId?`, `phone?` and `url?`. Each field can be present or absent, with no other condition. Count the cases. Count the cases that the rule permits. Then write a union with one alternative for each origin.",
+        "es": "Regla ficticia: «Una reclamación llega por carta, por teléfono o desde una página web». Un registro tiene los campos opcionales `letterId?`, `phone?` y `url?`. Cada campo puede estar o faltar, sin otra condición. Cuenta los casos. Cuenta los casos que permite la regla. Después escribe una unión con una alternativa para cada origen."
+      },
+      "solution": {
+        "en": "There are 2 × 2 × 2 = 8 cases, and the rule permits 3. The union is `{ letterId: string } | { phone: string } | { url: string }`. A record with no origin does not compile now. A record with two origins still compiles, so a tag is necessary if this must be an error.",
+        "es": "Hay 2 × 2 × 2 = 8 casos, y la regla permite 3. La unión es `{ letterId: string } | { phone: string } | { url: string }`. Ahora un registro sin origen no compila. Un registro con dos orígenes todavía compila, así que hace falta una etiqueta si esto debe ser un error."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Counts the cases with a product. Counts the permitted cases. Writes a union with three alternatives. Says that two origins still compile, or uses a tag.",
+        "es": "Una respuesta completa cumple cuatro criterios. Cuenta los casos con un producto. Cuenta los casos permitidos. Escribe una unión con tres alternativas. Dice que dos orígenes todavía compilan, o usa una etiqueta."
+      },
+      "fixtures": [
+        "M16-OPTIONAL-ORIGIN-CASES",
+        "M16-NO-ORIGIN-COMPILES"
+      ],
+      "hints": [
+        {
+          "en": "Each optional field multiplies the cases by two.",
+          "es": "Cada campo opcional multiplica los casos por dos."
+        }
+      ]
+    },
+    {
+      "id": "B-TS06-0004",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS06",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-UNIONS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M16.L1",
+      "conceptIds": [
+        "C-UNIONS-INTERSECTIONS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Fictional types: `type Fee = { cents: number; reason: string }`, `type Refund = { cents: number; claimId: string }` and `type Line = Fee | Refund`. Write `sum(lines: readonly Line[])` for the cents. Write `label(line: Line)`, which gives the reason or the claim number. Say which fields you can read before a check.",
+        "es": "Tipos ficticios: `type Fee = { cents: number; reason: string }`, `type Refund = { cents: number; claimId: string }` y `type Line = Fee | Refund`. Escribe `sum(lines: readonly Line[])` para los céntimos. Escribe `label(line: Line)`, que da el motivo o el número de reclamación. Di qué campos puedes leer antes de una comprobación."
+      },
+      "solution": {
+        "en": "`sum` is `lines.reduce((total, line) => total + line.cents, 0)`. `label` is `'reason' in line ? line.reason : line.claimId`. Before a check you can read only `cents`, because it is in the two types.",
+        "es": "`sum` es `lines.reduce((total, line) => total + line.cents, 0)`. `label` es `'reason' in line ? line.reason : line.claimId`. Antes de una comprobación puedes leer solo `cents`, porque está en los dos tipos."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Starts the sum at 0 and adds the cents. Checks the line before it reads a different field. Gives the correct text for each type. Names the common field.",
+        "es": "Una respuesta completa cumple cuatro criterios. Empieza la suma en 0 y suma los céntimos. Comprueba la línea antes de leer un campo distinto. Da el texto correcto en cada tipo. Nombra el campo común."
+      },
+      "fixtures": [
+        "M16-LINE-COMMON-FIELD",
+        "M16-LINE-SUM"
+      ],
+      "hints": [
+        {
+          "en": "Which field is in the two types?",
+          "es": "¿Qué campo está en los dos tipos?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0031",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-TYPES-AS-SETS",
+          "SRC-TS-EXTENSION-INTERSECTION"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M16.L1",
+      "conceptIds": [
+        "C-UNIONS-INTERSECTIONS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Let `type A = 'draft' | 'sent' | 'paid'`, `type B = 'sent' | 'paid' | 'late'` and `type C = 'late' | 'closed'`. Calculate `A | B`, `A & B` and `A & C`. Then calculate `(A | B) & C` and `(A & C) | (B & C)`, and compare them.",
+        "es": "Sean `type A = 'draft' | 'sent' | 'paid'`, `type B = 'sent' | 'paid' | 'late'` y `type C = 'late' | 'closed'`. Calcula `A | B`, `A & B` y `A & C`. Después calcula `(A | B) & C` y `(A & C) | (B & C)`, y compáralos."
+      },
+      "solution": {
+        "en": "`A | B` is `'draft' | 'sent' | 'paid' | 'late'`. `A & B` is `'sent' | 'paid'`. `A & C` is `never`, because the two sets have no common text. `(A | B) & C` is `'late'`. `(A & C) | (B & C)` is `never | 'late'`, and this is also `'late'`. The two results are equal, as the set law says.",
+        "es": "`A | B` es `'draft' | 'sent' | 'paid' | 'late'`. `A & B` es `'sent' | 'paid'`. `A & C` es `never`, porque los dos conjuntos no tienen ningún texto común. `(A | B) & C` es `'late'`. `(A & C) | (B & C)` es `never | 'late'`, y esto es también `'late'`. Los dos resultados son iguales, como dice la ley de conjuntos."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates the union with no repeated text. Calculates `A & B`. Gives `never` for `A & C`. Shows that the two sides of the law are equal.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula la unión sin textos repetidos. Calcula `A & B`. Da `never` en `A & C`. Muestra que los dos lados de la ley son iguales."
+      },
+      "fixtures": [
+        "M16-UNION-TEXT-COUNT",
+        "M16-LAW-COMMON-TEXT"
+      ],
+      "hints": [
+        {
+          "en": "A text that is in two sets counts one time in the union.",
+          "es": "Un texto que está en dos conjuntos cuenta una vez en la unión."
+        }
+      ]
+    },
+    {
+      "id": "B-TS07-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS07",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-EXTENSION-INTERSECTION",
+          "SRC-TS-ALIASES-INTERFACES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M16.L2",
+      "conceptIds": [
+        "C-INTERFACES-ALIASES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"Each policy has a number and a premium in cents. A monthly policy has the period `month`. A yearly policy has the period `year` and a discount in cents.\" Write a base interface with `period: 'month' | 'year'`, two extensions and an alias for their union. Write `yearCost`: 12 premiums for a month policy, or the premium minus the discount for a year policy.",
+        "es": "Regla ficticia: «Cada póliza tiene un número y una prima en céntimos. Una póliza mensual tiene el periodo `month`. Una póliza anual tiene el periodo `year` y un descuento en céntimos». Escribe una interfaz base con `period: 'month' | 'year'`, dos extensiones y un alias para su unión. Escribe `yearCost`: 12 primas en una póliza mensual, o la prima menos el descuento en una póliza anual."
+      },
+      "solution": {
+        "en": "`interface MonthPolicy extends PolicyBase { readonly period: 'month' }` and `interface YearPolicy extends PolicyBase { readonly period: 'year'; readonly discount: number }`. The alias is `type Policy = MonthPolicy | YearPolicy`. The function is `policy.period === 'month' ? policy.premium * 12 : policy.premium - policy.discount`. The alias is necessary, because an interface cannot name a union.",
+        "es": "`interface MonthPolicy extends PolicyBase { readonly period: 'month' }` e `interface YearPolicy extends PolicyBase { readonly period: 'year'; readonly discount: number }`. El alias es `type Policy = MonthPolicy | YearPolicy`. La función es `policy.period === 'month' ? policy.premium * 12 : policy.premium - policy.discount`. El alias es necesario, porque una interfaz no puede nombrar una unión."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the common fields one time. Makes `period` more exact in each extension. Uses an alias for the union. Calculates the two costs.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe los campos comunes una vez. Hace más exacto `period` en cada extensión. Usa un alias para la unión. Calcula los dos costes."
+      },
+      "fixtures": [
+        "M16-MONTH-POLICY-COST",
+        "M16-INTERFACE-NAMES-UNION"
+      ],
+      "hints": [
+        {
+          "en": "Make the field `period` more exact in each extension.",
+          "es": "Haz más exacto el campo `period` en cada extensión."
+        }
+      ]
+    },
+    {
+      "id": "B-TS07-0002",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS07",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-EXTENSION-INTERSECTION",
+          "SRC-TS-DECLARATION-MERGING"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M16.L2",
+      "conceptIds": [
+        "C-INTERFACES-ALIASES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Let `interface Base { readonly year: number }`. Compare three declarations. (1) `interface One extends Base { readonly year: string }`. (2) `type Two = Base & { readonly year: string }`. (3) `interface Base { readonly office: string }`, in the same file as the first `Base`. Say which declarations are an error. Give the type of `year` in `Two`, and the fields of `Base` after (3).",
+        "es": "Sea `interface Base { readonly year: number }`. Compara tres declaraciones. (1) `interface One extends Base { readonly year: string }`. (2) `type Two = Base & { readonly year: string }`. (3) `interface Base { readonly office: string }`, en el mismo archivo que la primera `Base`. Di qué declaraciones son un error. Da el tipo de `year` en `Two` y los campos de `Base` después de (3)."
+      },
+      "solution": {
+        "en": "Only (1) is an error: the compiler reports TS2430. Declaration (2) compiles, and `year` has the type `number & string`, which is `never`. You see an error only when you make a value. Declaration (3) compiles, and it joins the fields. `Base` now has `year` and `office`.",
+        "es": "Solo (1) es un error: el compilador informa de TS2430. La declaración (2) compila, y `year` tiene el tipo `number & string`, que es `never`. Ves un error solo cuando creas un valor. La declaración (3) compila y junta los campos. `Base` tiene ahora `year` y `office`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Finds the error in (1). Gives `never` for the field in (2). Says when the error of (2) appears. Joins the fields in (3).",
+        "es": "Una respuesta completa cumple cuatro criterios. Encuentra el error en (1). Da `never` para el campo en (2). Dice cuándo aparece el error de (2). Junta los campos en (3)."
+      },
+      "fixtures": [
+        "M16-CONFLICT-FIELD-TYPE",
+        "M16-DECLARATION-ERROR-COUNT"
+      ],
+      "hints": [
+        {
+          "en": "Which declaration must agree with the base at once?",
+          "es": "¿Qué declaración debe concordar con la base de inmediato?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS11-0003",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS11",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-FUNCTION-COMPATIBILITY",
+          "SRC-TS-STRICT-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M18.L1",
+      "conceptIds": [
+        "C-VARIANCE"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Let `Manager` extend `Employee` with one more field. Let `Load<A> = () => A`, `Print<A> = (value: A) => string` and `Change<A> = (value: A) => A`. With `strict`, say for each type if it is covariant, contravariant or invariant in `A`. Give one correct assignment for each type that has a direction.",
+        "es": "Sea `Manager` una extensión de `Employee` con un campo más. Sean `Load<A> = () => A`, `Print<A> = (value: A) => string` y `Change<A> = (value: A) => A`. Con `strict`, di si cada tipo es covariante, contravariante o invariante en `A`. Da una asignación correcta de cada tipo que tiene una dirección."
+      },
+      "solution": {
+        "en": "`Load` is covariant: `Load<Manager>` is assignable to `Load<Employee>`. `Print` is contravariant: `Print<Employee>` is assignable to `Print<Manager>`. In `Change`, `A` is an input and an output, so it is invariant and no direction is correct.",
+        "es": "`Load` es covariante: `Load<Manager>` es asignable a `Load<Employee>`. `Print` es contravariante: `Print<Employee>` es asignable a `Print<Manager>`. En `Change`, `A` es una entrada y una salida, así que es invariante y ninguna dirección es correcta."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Finds the direction of `Load`. Finds the direction of `Print`. Says that `Change` is invariant. Gives two correct assignments.",
+        "es": "Una respuesta completa cumple cuatro criterios. Encuentra la dirección de `Load`. Encuentra la dirección de `Print`. Dice que `Change` es invariante. Da dos asignaciones correctas."
+      },
+      "fixtures": [
+        "M18-PRINT-MANAGER-FOR-EMPLOYEE",
+        "M18-LOAD-MANAGER-FOR-EMPLOYEE"
+      ],
+      "hints": [
+        {
+          "en": "Mark each `A` as an input or an output.",
+          "es": "Marca cada `A` como una entrada o una salida."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0032",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-CONTRAVARIANT"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M18.L1",
+      "conceptIds": [
+        "C-VARIANCE"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Give an output position the sign + and an input position the sign −. For a function in a function, multiply the signs. Find the sign of `A` in these types, with `strict`: `F1<A> = (done: (value: A) => void) => void`, `F2<A> = () => (value: A) => void` and `F3<A> = (make: () => A) => void`. Say which types are covariant.",
+        "es": "Da a una posición de salida el signo + y a una posición de entrada el signo −. En una función dentro de una función, multiplica los signos. Encuentra el signo de `A` en estos tipos, con `strict`: `F1<A> = (done: (value: A) => void) => void`, `F2<A> = () => (value: A) => void` y `F3<A> = (make: () => A) => void`. Di qué tipos son covariantes."
+      },
+      "solution": {
+        "en": "In `F1`, `A` is the input of an input: (−)(−) = +, so it is covariant. In `F2`, `A` is the input of an output: (+)(−) = −, so it is contravariant. In `F3`, `A` is the output of an input: (−)(+) = −, so it is contravariant.",
+        "es": "En `F1`, `A` es la entrada de una entrada: (−)(−) = +, así que es covariante. En `F2`, `A` es la entrada de una salida: (+)(−) = −, así que es contravariante. En `F3`, `A` es la salida de una entrada: (−)(+) = −, así que es contravariante."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Multiplies two negative signs in `F1`. Finds − in `F2`. Finds − in `F3`. Uses the words covariant and contravariant correctly.",
+        "es": "Una respuesta completa cumple cuatro criterios. Multiplica dos signos negativos en `F1`. Encuentra − en `F2`. Encuentra − en `F3`. Usa bien las palabras covariante y contravariante."
+      },
+      "fixtures": [
+        "M18-COVARIANT-TYPE-COUNT",
+        "M18-CALLBACK-DIRECTION-CORRECT"
+      ],
+      "hints": [
+        {
+          "en": "Go from the outer function to `A`, and write one sign for each step.",
+          "es": "Ve de la función exterior a `A` y escribe un signo en cada paso."
+        }
+      ]
+    },
+    {
+      "id": "B-TS10-0005",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS10",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-STRICT-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M18.L1",
+      "conceptIds": [
+        "C-VARIANCE"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"Each claim has an amount of more than 0 cents. A travel claim also has a distance of more than 0 km.\" Let `Check<A> = (value: A) => readonly string[]`. Write the two checks and a function that gives all the problems of a travel claim. Say why the check for all claims is permitted there.",
+        "es": "Regla ficticia: «Cada reclamación tiene un importe de más de 0 céntimos. Una reclamación de viaje tiene además una distancia de más de 0 km». Sea `Check<A> = (value: A) => readonly string[]`. Escribe las dos comprobaciones y una función que dé todos los problemas de una reclamación de viaje. Di por qué la comprobación de todas las reclamaciones está permitida ahí."
+      },
+      "solution": {
+        "en": "`amountCheck: Check<Claim>` gives `['no amount']` or `[]`, and `distanceCheck: Check<TravelClaim>` gives `['no distance']` or `[]`. The function is `(claim: TravelClaim) => [amountCheck, distanceCheck].flatMap((check) => check(claim))`, with the list annotated as `readonly Check<TravelClaim>[]`. Each travel claim is a claim, so `Check<Claim>` is assignable to `Check<TravelClaim>`.",
+        "es": "`amountCheck: Check<Claim>` da `['no amount']` o `[]`, y `distanceCheck: Check<TravelClaim>` da `['no distance']` o `[]`. La función es `(claim: TravelClaim) => [amountCheck, distanceCheck].flatMap((check) => check(claim))`, con la lista anotada como `readonly Check<TravelClaim>[]`. Cada reclamación de viaje es una reclamación, así que `Check<Claim>` es asignable a `Check<TravelClaim>`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes one check for each sentence. Rejects 0 in the two checks. Joins the problems in one list. Gives the reason with the smaller type.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe una comprobación para cada frase. Rechaza 0 en las dos comprobaciones. Une los problemas en una lista. Da la razón con el tipo más pequeño."
+      },
+      "fixtures": [
+        "M18-TRAVEL-PROBLEM-COUNT",
+        "M18-TRAVEL-CHECK-ON-ALL-CLAIMS"
+      ],
+      "hints": [
+        {
+          "en": "Which check asks for fewer fields?",
+          "es": "¿Qué comprobación pide menos campos?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS11-0004",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS11",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-SOUNDNESS",
+          "SRC-TS-STRICT-FUNCTION-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M18.L2",
+      "conceptIds": [
+        "C-SOUNDNESS-LIMITS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "The code is `const paid: { id: string; cents: number }[] = [{ id: 'a', cents: 100 }]; const all: { id: string }[] = paid; all.push({ id: 'b' });`. Say if it compiles with `strict`. Give the length of `paid`, and the result of `paid[0].cents + paid[1].cents`. Then change one type so that the compiler finds the error.",
+        "es": "El código es `const paid: { id: string; cents: number }[] = [{ id: 'a', cents: 100 }]; const all: { id: string }[] = paid; all.push({ id: 'b' });`. Di si compila con `strict`. Da la longitud de `paid` y el resultado de `paid[0].cents + paid[1].cents`. Después cambia un tipo para que el compilador encuentre el error."
+      },
+      "solution": {
+        "en": "It compiles, because the compiler treats arrays as covariant. `all` and `paid` are the same array, so its length is 2. The second element has no `cents`, so the sum is 100 + `undefined` = `NaN`. Give `all` the type `readonly { id: string }[]`. Then `all.push` is an error.",
+        "es": "Compila, porque el compilador trata los arrays como covariantes. `all` y `paid` son el mismo array, así que su longitud es 2. El segundo elemento no tiene `cents`, así que la suma es 100 + `undefined` = `NaN`. Da a `all` el tipo `readonly { id: string }[]`. Entonces `all.push` es un error."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the code compiles. Says that the two names are one array. Gives `NaN` for the sum. Uses a readonly list.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que el código compila. Dice que los dos nombres son un solo array. Da `NaN` en la suma. Usa una lista de solo lectura."
+      },
+      "fixtures": [
+        "M18-SHARED-LIST-LENGTH",
+        "M18-SHARED-LIST-SUM"
+      ],
+      "hints": [
+        {
+          "en": "The assignment does not make a copy.",
+          "es": "La asignación no crea una copia."
+        }
+      ]
+    },
+    {
+      "id": "B-TS08-0007",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS08",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-SOUNDNESS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M18.L2",
+      "conceptIds": [
+        "C-SOUNDNESS-LIMITS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "The project uses `strict` and no other check option. Let `type Fee = { cents: number }`. Look at (1) `const a = ([] as Fee[])[0]`, (2) `const b = JSON.parse('{}') as Fee` and (3) `const c: Fee | undefined = undefined`. For each one, say if it compiles and if the value agrees with its type. Then write a safe function for the first fee of a list.",
+        "es": "El proyecto usa `strict` y ninguna otra opción de comprobación. Sea `type Fee = { cents: number }`. Mira (1) `const a = ([] as Fee[])[0]`, (2) `const b = JSON.parse('{}') as Fee` y (3) `const c: Fee | undefined = undefined`. Di si cada una compila y si el valor concuerda con su tipo. Después escribe una función segura para la primera comisión de una lista."
+      },
+      "solution": {
+        "en": "All three compile. In (1) the type is `Fee` and the value is `undefined`. In (2) the type is `Fee` and the object has no `cents`. In (3) the value agrees with its type. A safe function is `(fees: readonly Fee[]): Fee | undefined => fees[0]`. The return type says that a fee can be absent.",
+        "es": "Las tres compilan. En (1) el tipo es `Fee` y el valor es `undefined`. En (2) el tipo es `Fee` y el objeto no tiene `cents`. En (3) el valor concuerda con su tipo. Una función segura es `(fees: readonly Fee[]): Fee | undefined => fees[0]`. El tipo de retorno dice que puede faltar la comisión."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Finds the wrong claim of the index. Finds the wrong claim of the assertion. Says that (3) is correct. Puts `undefined` in the return type.",
+        "es": "Una respuesta completa cumple cuatro criterios. Encuentra la afirmación falsa del índice. Encuentra la afirmación falsa de la aserción. Dice que (3) es correcta. Pone `undefined` en el tipo de retorno."
+      },
+      "fixtures": [
+        "M18-WRONG-CLAIM-COUNT",
+        "M18-CLAIMED-FEE-CENTS"
+      ],
+      "hints": [
+        {
+          "en": "Write the value at run time next to its type.",
+          "es": "Escribe el valor en ejecución al lado de su tipo."
+        }
+      ]
+    },
+    {
+      "id": "B-TS13-0002",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS13",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-KEYOF",
+          "SRC-TS-INDEXED-ACCESS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M19.L1",
+      "conceptIds": [
+        "C-KEYS-INDEXED"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Let `interface Invoice { number: string; cents: number; paid: boolean }`. Give `keyof Invoice`, `Invoice['cents']` and `Invoice['number' | 'paid']`. Then write `read<K extends keyof Invoice>(invoice: Invoice, key: K): Invoice[K]`, and give the return type of `read(invoice, 'paid')`.",
+        "es": "Sea `interface Invoice { number: string; cents: number; paid: boolean }`. Da `keyof Invoice`, `Invoice['cents']` e `Invoice['number' | 'paid']`. Después escribe `read<K extends keyof Invoice>(invoice: Invoice, key: K): Invoice[K]` y da el tipo de retorno de `read(invoice, 'paid')`."
+      },
+      "solution": {
+        "en": "`keyof Invoice` is `'number' | 'cents' | 'paid'`. `Invoice['cents']` is `number`. `Invoice['number' | 'paid']` is `string | boolean`. The body of `read` is `return invoice[key]`. For the key `'paid'`, `K` is `'paid'`, so the return type is `boolean`.",
+        "es": "`keyof Invoice` es `'number' | 'cents' | 'paid'`. `Invoice['cents']` es `number`. `Invoice['number' | 'paid']` es `string | boolean`. El cuerpo de `read` es `return invoice[key]`. Con la clave `'paid'`, `K` es `'paid'`, así que el tipo de retorno es `boolean`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives the three keys. Gives the type of one field. Gives the union for two keys. Writes the generic function.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da las tres claves. Da el tipo de un campo. Da la unión con dos claves. Escribe la función genérica."
+      },
+      "fixtures": [
+        "M19-INVOICE-KEY-COUNT",
+        "M19-READ-PAID-TYPE"
+      ],
+      "hints": [
+        {
+          "en": "An indexed access with two keys gives a union.",
+          "es": "Un acceso indexado con dos claves da una unión."
+        }
+      ]
+    },
+    {
+      "id": "B-TS13-0003",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS13",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-TYPEOF",
+          "SRC-TS-INDEXED-ACCESS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M19.L1",
+      "conceptIds": [
+        "C-KEYS-INDEXED"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"A document is a contract, a letter or a form.\" Write a list `documents` and a type `DocumentKind` from it, so that you write each name one time. Write `isDocument(text: string): text is DocumentKind`. Explain what `as const` changes.",
+        "es": "Regla ficticia: «Un documento es un contract, una letter o un form». Escribe una lista `documents` y obtén de ella un tipo `DocumentKind`, de modo que escribas cada nombre una vez. Escribe `isDocument(text: string): text is DocumentKind`. Explica qué cambia `as const`."
+      },
+      "solution": {
+        "en": "`const documents = ['contract', 'letter', 'form'] as const` and `type DocumentKind = (typeof documents)[number]`. The check is `documents.some((kind) => kind === text)`. With no `as const`, the list has the type `string[]`, and `DocumentKind` is `string`. Then the compiler accepts each text as a kind.",
+        "es": "`const documents = ['contract', 'letter', 'form'] as const` y `type DocumentKind = (typeof documents)[number]`. La comprobación es `documents.some((kind) => kind === text)`. Sin `as const`, la lista tiene el tipo `string[]`, y `DocumentKind` es `string`. Entonces el compilador acepta cualquier texto como clase."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes each name one time. Uses `typeof` and `[number]`. Checks the text at run time. Explains `as const`.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe cada nombre una vez. Usa `typeof` y `[number]`. Comprueba el texto en ejecución. Explica `as const`."
+      },
+      "fixtures": [
+        "M19-KIND-WITHOUT-CONST",
+        "M19-DOCUMENT-CHECK-RESULT"
+      ],
+      "hints": [
+        {
+          "en": "`typeof` changes a value into its type.",
+          "es": "`typeof` pasa de un valor a su tipo."
+        }
+      ]
+    },
+    {
+      "id": "B-TS10-0006",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS10",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-INDEXED-ACCESS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M19.L1",
+      "conceptIds": [
+        "C-KEYS-INDEXED"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Let `type Policy = { code: string; cents: number }` and `set<K extends keyof Policy>(policy: Policy, key: K, value: Policy[K]): Policy`. Look at three calls: (1) `set(p, 'cents', 500)`, (2) `set(p, 'cents', '500')` and (3) `set(p, key, '500')`, where `key` is a parameter of type `keyof Policy`. Say which calls compile. Explain call (3).",
+        "es": "Sean `type Policy = { code: string; cents: number }` y `set<K extends keyof Policy>(policy: Policy, key: K, value: Policy[K]): Policy`. Mira tres llamadas: (1) `set(p, 'cents', 500)`, (2) `set(p, 'cents', '500')` y (3) `set(p, key, '500')`, donde `key` es un parámetro de tipo `keyof Policy`. Di qué llamadas compilan. Explica la llamada (3)."
+      },
+      "solution": {
+        "en": "Calls (1) and (3) compile. In (2), `K` is `'cents'`, so the value must be a number, and there is an error. In (3), `K` is `'code' | 'cents'`, so `Policy[K]` is `string | number`. The compiler no longer knows which key arrives. If the key is `cents`, the record gets a text as an amount.",
+        "es": "Las llamadas (1) y (3) compilan. En (2), `K` es `'cents'`, así que el valor debe ser un número, y hay un error. En (3), `K` es `'code' | 'cents'`, así que `Policy[K]` es `string | number`. El compilador ya no sabe qué clave llega. Si la clave es `cents`, el registro recibe un texto como importe."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Accepts call (1). Rejects call (2) with a reason. Accepts call (3) and gives `K`. Names the wrong value that can appear.",
+        "es": "Una respuesta completa cumple cuatro criterios. Acepta la llamada (1). Rechaza la llamada (2) con una razón. Acepta la llamada (3) y da `K`. Nombra el valor incorrecto que puede aparecer."
+      },
+      "fixtures": [
+        "M19-SET-CALLS-COMPILE",
+        "M19-SET-LOOSE-TYPEOF"
+      ],
+      "hints": [
+        {
+          "en": "Write `K` for each call.",
+          "es": "Escribe `K` en cada llamada."
+        }
+      ]
+    },
+    {
+      "id": "B-TS13-0004",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS13",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-MAPPED-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M19.L2",
+      "conceptIds": [
+        "C-MAPPED-TYPES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"A bill has a code that is not empty, an amount of more than 0 cents and a day from 1 to 31.\" Let `interface Bill { code: string; cents: number; day: number }`. Write `Rules<T>` with one function `(value: T[K]) => boolean` for each field. Write the table and `failed`, which gives the names of the fields that are wrong.",
+        "es": "Regla ficticia: «Un recibo tiene un código que no está vacío, un importe de más de 0 céntimos y un día de 1 a 31». Sea `interface Bill { code: string; cents: number; day: number }`. Escribe `Rules<T>` con una función `(value: T[K]) => boolean` para cada campo. Escribe la tabla y `failed`, que da los nombres de los campos incorrectos."
+      },
+      "solution": {
+        "en": "`type Rules<T> = { readonly [K in keyof T]: (value: T[K]) => boolean }`. The table is `{ code: (v) => v !== '', cents: (v) => v > 0, day: (v) => v >= 1 && v <= 31 }`. `failed` is a loop over the keys of the table that keeps the key when `!rules[key](value[key])`. If you forget a rule, the table does not compile.",
+        "es": "`type Rules<T> = { readonly [K in keyof T]: (value: T[K]) => boolean }`. La tabla es `{ code: (v) => v !== '', cents: (v) => v > 0, day: (v) => v >= 1 && v <= 31 }`. `failed` es un bucle sobre las claves de la tabla que guarda la clave cuando `!rules[key](value[key])`. Si olvidas una regla, la tabla no compila."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the mapped type with `T[K]`. Writes one rule for each field. Uses the correct limits. Collects the names of the wrong fields.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe el tipo mapeado con `T[K]`. Escribe una regla para cada campo. Usa los límites correctos. Reúne los nombres de los campos incorrectos."
+      },
+      "fixtures": [
+        "M19-BILL-FAILED-COUNT",
+        "M19-BILL-MISSING-RULE"
+      ],
+      "hints": [
+        {
+          "en": "Use the key and the type of the field in the mapped type.",
+          "es": "Usa la clave y el tipo del campo en el tipo mapeado."
+        }
+      ]
+    },
+    {
+      "id": "B-TS13-0005",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS13",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-KEY-REMAPPING",
+          "SRC-TS-MAPPED-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M19.L2",
+      "conceptIds": [
+        "C-MAPPED-TYPES"
+      ],
+      "difficulty": 4,
+      "prompt": {
+        "en": "Let `interface Person { name: string; city: string; health: string }`. Write a mapped type `Public<T>` that removes the key `health` and makes the other fields read-only. Give the keys of `Public<Person>`. Then look at `const show = (p: Person): Public<Person> => p`. Say if it compiles, and if the health data is in the result at run time. Write a correct function.",
+        "es": "Sea `interface Person { name: string; city: string; health: string }`. Escribe un tipo mapeado `Public<T>` que quite la clave `health` y haga los demás campos de solo lectura. Da las claves de `Public<Person>`. Después mira `const show = (p: Person): Public<Person> => p`. Di si compila y si los datos de salud están en el resultado en ejecución. Escribe una función correcta."
+      },
+      "solution": {
+        "en": "`type Public<T> = { readonly [K in keyof T as Exclude<K, 'health'>]: T[K] }`. Its keys are `name` and `city`. `show` compiles, because a person has the two fields and an extra field of a variable is permitted. The result is the same object, so the health data is in it. A correct function makes a new object: `({ name: p.name, city: p.city })`.",
+        "es": "`type Public<T> = { readonly [K in keyof T as Exclude<K, 'health'>]: T[K] }`. Sus claves son `name` y `city`. `show` compila, porque una persona tiene los dos campos y se permite un campo extra en una variable. El resultado es el mismo objeto, así que los datos de salud están en él. Una función correcta crea un objeto nuevo: `({ name: p.name, city: p.city })`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Removes the key with `as`. Makes the fields read-only. Finds the data in the result. Makes a new object with two fields.",
+        "es": "Una respuesta completa cumple cuatro criterios. Quita la clave con `as`. Hace los campos de solo lectura. Encuentra los datos en el resultado. Crea un objeto nuevo con dos campos."
+      },
+      "fixtures": [
+        "M19-PUBLIC-KEY-COUNT",
+        "M19-HEALTH-STILL-PRESENT"
+      ],
+      "hints": [
+        {
+          "en": "A type does not remove a field from a value.",
+          "es": "Un tipo no quita un campo de un valor."
+        }
+      ]
+    },
+    {
+      "id": "B-TS13-0006",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS13",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-CONDITIONAL-TYPES",
+          "SRC-TS-DISTRIBUTIVE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M20.L1",
+      "conceptIds": [
+        "C-CONDITIONAL-TYPES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Let `type Notice = { kind: 'mail'; street: string } | { kind: 'sms'; phone: string } | { kind: 'call'; phone: string }`. Write `Of<N, K>`, which selects the notices of kind `K`. Calculate `Of<Notice, 'sms'>` with one question for each member. Then write `WithPhone<N>`, which keeps each notice that has a field `phone: string`.",
+        "es": "Sea `type Notice = { kind: 'mail'; street: string } | { kind: 'sms'; phone: string } | { kind: 'call'; phone: string }`. Escribe `Of<N, K>`, que elige los avisos de la clase `K`. Calcula `Of<Notice, 'sms'>` con una pregunta para cada miembro. Después escribe `WithPhone<N>`, que conserva cada aviso que tiene un campo `phone: string`."
+      },
+      "solution": {
+        "en": "`type Of<N, K> = N extends { kind: K } ? N : never`. For `'sms'` the answers are `never`, the sms notice and `never`. Their union is the sms notice. `type WithPhone<N> = N extends { phone: string } ? N : never` keeps the sms notice and the call notice.",
+        "es": "`type Of<N, K> = N extends { kind: K } ? N : never`. Con `'sms'` las respuestas son `never`, el aviso sms y `never`. Su unión es el aviso sms. `type WithPhone<N> = N extends { phone: string } ? N : never` conserva el aviso sms y el aviso call."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the conditional type with `never`. Does one question for each member. Joins the answers. Selects by the field `phone`.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe el tipo condicional con `never`. Hace una pregunta para cada miembro. Une las respuestas. Elige por el campo `phone`."
+      },
+      "fixtures": [
+        "M20-NOTICE-WITH-PHONE-COUNT",
+        "M20-NOTICE-NO-MATCH"
+      ],
+      "hints": [
+        {
+          "en": "`never` adds nothing to a union.",
+          "es": "`never` no añade nada a una unión."
+        }
+      ]
+    },
+    {
+      "id": "B-TS13-0007",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS13",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-DISTRIBUTIVE"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M20.L1",
+      "conceptIds": [
+        "C-CONDITIONAL-TYPES"
+      ],
+      "difficulty": 4,
+      "prompt": {
+        "en": "Let `type Each<T> = T extends string ? 'text' : 'other'` and `type Whole<T> = [T] extends [string] ? 'text' : 'other'`. Calculate the two types for `string`, for `string | number` and for `'a' | 'b'`. Explain which one distributes and why.",
+        "es": "Sean `type Each<T> = T extends string ? 'text' : 'other'` y `type Whole<T> = [T] extends [string] ? 'text' : 'other'`. Calcula los dos tipos con `string`, con `string | number` y con `'a' | 'b'`. Explica cuál se distribuye y por qué."
+      },
+      "solution": {
+        "en": "For `string` both give `'text'`. For `string | number`, `Each` gives `'text' | 'other'` and `Whole` gives `'other'`. For `'a' | 'b'` both give `'text'`. `Each` distributes, because the question starts with `T` alone. In `Whole` the square brackets make one question about the full union.",
+        "es": "Con `string` los dos dan `'text'`. Con `string | number`, `Each` da `'text' | 'other'` y `Whole` da `'other'`. Con `'a' | 'b'` los dos dan `'text'`. `Each` se distribuye, porque la pregunta empieza con `T` sola. En `Whole` los corchetes hacen una sola pregunta sobre la unión completa."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives a union for `Each<string | number>`. Gives one answer for `Whole<string | number>`. Finds the inputs with equal answers. Explains the effect of the square brackets.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da una unión en `Each<string | number>`. Da una respuesta en `Whole<string | number>`. Encuentra las entradas con respuestas iguales. Explica el efecto de los corchetes."
+      },
+      "fixtures": [
+        "M20-WHOLE-UNION-ANSWER",
+        "M20-EACH-UNION-COUNT"
+      ],
+      "hints": [
+        {
+          "en": "Ask the question for `string` and for `number` separately.",
+          "es": "Haz la pregunta con `string` y con `number` por separado."
+        }
+      ]
+    },
+    {
+      "id": "B-TS13-0008",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS13",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-CONDITIONAL-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M20.L1",
+      "conceptIds": [
+        "C-CONDITIONAL-TYPES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Write `ElementOf<T>`, which gives the type of the elements of a list, and `never` for a type that is not a list. Use `infer`. Calculate it for `readonly number[]`, `string[][]` and `boolean`. Explain what `infer` does.",
+        "es": "Escribe `ElementOf<T>`, que da el tipo de los elementos de una lista, y `never` con un tipo que no es una lista. Usa `infer`. Calcúlalo con `readonly number[]`, `string[][]` y `boolean`. Explica qué hace `infer`."
+      },
+      "solution": {
+        "en": "`type ElementOf<T> = T extends readonly (infer U)[] ? U : never`. The results are `number`, `string[]` and `never`. `infer U` gives the name `U` to the type in that position. The name is available only in the first branch.",
+        "es": "`type ElementOf<T> = T extends readonly (infer U)[] ? U : never`. Los resultados son `number`, `string[]` y `never`. `infer U` da el nombre `U` al tipo de esa posición. El nombre está disponible solo en la primera rama."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes `infer` in the position of the element. Takes only one level from `string[][]`. Gives `never` for `boolean`. Explains the name that `infer` gives.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe `infer` en la posición del elemento. Quita solo un nivel de `string[][]`. Da `never` con `boolean`. Explica el nombre que da `infer`."
+      },
+      "fixtures": [
+        "M20-ELEMENT-OF-BOOLEAN",
+        "M20-ELEMENT-OF-NUMBERS"
+      ],
+      "hints": [
+        {
+          "en": "An element of a list of lists is a list.",
+          "es": "Un elemento de una lista de listas es una lista."
+        }
+      ]
+    },
+    {
+      "id": "B-MA02-0033",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-TEMPLATE-LITERALS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M20.L2",
+      "conceptIds": [
+        "C-INFER-TEMPLATES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"The name of a report is the office, a hyphen, the quarter, a point and the format. The offices are north and south. The quarters are q1, q2, q3 and q4. The format is only csv.\" Write the template literal type `ReportName`. Count its texts. Say how the count changes if there is a second format.",
+        "es": "Regla ficticia: «El nombre de un informe es la oficina, un guion, el trimestre, un punto y el formato. Las oficinas son north y south. Los trimestres son q1, q2, q3 y q4. El formato es solo csv». Escribe el tipo literal de plantilla `ReportName`. Cuenta sus textos. Di cómo cambia la cuenta si hay un segundo formato."
+      },
+      "solution": {
+        "en": "`` type ReportName = `${'north' | 'south'}-${'q1' | 'q2' | 'q3' | 'q4'}.csv` ``. The count is 2 × 4 × 1 = 8. With a second format it is 2 × 4 × 2 = 16. Each union is one factor of the product.",
+        "es": "`` type ReportName = `${'north' | 'south'}-${'q1' | 'q2' | 'q3' | 'q4'}.csv` ``. La cuenta es 2 × 4 × 1 = 8. Con un segundo formato es 2 × 4 × 2 = 16. Cada unión es un factor del producto."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the type with the hyphen and the point. Multiplies the sizes. Doubles the count for a second format. Connects the count with a product.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe el tipo con el guion y el punto. Multiplica los tamaños. Duplica la cuenta con un segundo formato. Relaciona la cuenta con un producto."
+      },
+      "fixtures": [
+        "M20-REPORT-NAME-COUNT",
+        "M20-REPORT-NAME-VALID"
+      ],
+      "hints": [
+        {
+          "en": "Multiply the sizes of the unions.",
+          "es": "Multiplica los tamaños de las uniones."
+        }
+      ]
+    },
+    {
+      "id": "B-TS13-0009",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS13",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-TEMPLATE-LITERALS",
+          "SRC-TS-CONDITIONAL-TYPES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M20.L2",
+      "conceptIds": [
+        "C-INFER-TEMPLATES"
+      ],
+      "difficulty": 4,
+      "prompt": {
+        "en": "Let `` type First<C> = C extends `${infer P}-${string}` ? P : never ``. Calculate `First<'ES-2030'>`, `First<'ES'>` and `First<'north-west-7'>`. A regional office has the name `north-west`. Explain the problem and change the separator in the rule.",
+        "es": "Sea `` type First<C> = C extends `${infer P}-${string}` ? P : never ``. Calcula `First<'ES-2030'>`, `First<'ES'>` y `First<'north-west-7'>`. Una oficina regional tiene el nombre `north-west`. Explica el problema y cambia el separador en la regla."
+      },
+      "solution": {
+        "en": "The results are `'ES'`, `never` and `'north'`. The part stops at the first hyphen, so the name `north-west` is lost. Use a separator that no office has in its name, for example `/`. Then the code is `north-west/7`, and `` `${infer P}/${string}` `` gives `'north-west'`.",
+        "es": "Los resultados son `'ES'`, `never` y `'north'`. La parte termina en el primer guion, así que el nombre `north-west` se pierde. Usa un separador que ninguna oficina tenga en su nombre, por ejemplo `/`. Entonces el código es `north-west/7`, y `` `${infer P}/${string}` `` da `'north-west'`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates the first result. Gives `never` for a code with no hyphen. Finds the lost part of the name. Selects a separator that is in no name.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula el primer resultado. Da `never` con un código sin guion. Encuentra la parte perdida del nombre. Elige un separador que no está en ningún nombre."
+      },
+      "fixtures": [
+        "M20-FIRST-PART-REGION",
+        "M20-FIRST-PART-ABSENT"
+      ],
+      "hints": [
+        {
+          "en": "Stop at the first separator.",
+          "es": "Detente en el primer separador."
+        }
+      ]
+    },
+    {
+      "id": "B-MA03-0011",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-RECURSIVE-ALIASES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M21.L1",
+      "conceptIds": [
+        "C-RECURSIVE-UTILITY"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"A folder has a number of pages and can contain other folders. The size of a folder is its pages and the size of all the folders in it.\" Write the type `Folder` and the function `size`. Calculate `size` for a folder of 5 pages that contains a folder of 3 pages and a folder of 2 pages. The folder of 2 pages contains a folder of 4 pages. Say why the function ends.",
+        "es": "Regla ficticia: «Una carpeta tiene un número de páginas y puede contener otras carpetas. El tamaño de una carpeta es la suma de sus páginas y del tamaño de todas las carpetas que contiene». Escribe el tipo `Folder` y la función `size`. Calcula `size` de una carpeta de 5 páginas que contiene una carpeta de 3 páginas y una carpeta de 2 páginas. La carpeta de 2 páginas contiene una carpeta de 4 páginas. Di por qué termina la función."
+      },
+      "solution": {
+        "en": "`interface Folder { readonly pages: number; readonly inside: readonly Folder[] }`. `size` is `folder.inside.reduce((sum, inner) => sum + size(inner), folder.pages)`. The result is 5 + 3 + (2 + 4) = 14. Each call goes to a folder one level down. A finite tree has a last level, where the list is empty, so the function ends.",
+        "es": "`interface Folder { readonly pages: number; readonly inside: readonly Folder[] }`. `size` es `folder.inside.reduce((sum, inner) => sum + size(inner), folder.pages)`. El resultado es 5 + 3 + (2 + 4) = 14. Cada llamada va a una carpeta de un nivel inferior. Un árbol finito tiene un último nivel, donde la lista está vacía, así que la función termina."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes a list of folders in the folder. Calls `size` for each inner folder. Calculates the total. Explains why the function ends.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe una lista de carpetas en la carpeta. Llama a `size` en cada carpeta interior. Calcula el total. Explica por qué termina la función."
+      },
+      "fixtures": [
+        "M21-FOLDER-SIZE",
+        "M21-FOLDER-TWO-LEVEL-SIZE"
+      ],
+      "hints": [
+        {
+          "en": "Calculate the inner folders first.",
+          "es": "Calcula primero las carpetas interiores."
+        }
+      ]
+    },
+    {
+      "id": "B-TS14-0005",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS14",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-UTILITY-TYPES",
+          "SRC-TS-UTILITY-PICK"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M21.L1",
+      "conceptIds": [
+        "C-RECURSIVE-UTILITY"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"The office can change the city and the telephone of a contact, but not the number.\" Let `interface Contact { id: string; city: string; phone: string }`. Write `ContactChange` with utility types. Write `apply(contact, change)`, which keeps the old value when the change has no value. Say what `{ ...contact, ...change }` does with `{ city: undefined }`.",
+        "es": "Regla ficticia: «La oficina puede cambiar la ciudad y el teléfono de un contacto, pero no el número». Sea `interface Contact { id: string; city: string; phone: string }`. Escribe `ContactChange` con tipos de utilidad. Escribe `apply(contact, change)`, que conserva el valor antiguo cuando el cambio no tiene valor. Di qué hace `{ ...contact, ...change }` con `{ city: undefined }`."
+      },
+      "solution": {
+        "en": "`type ContactChange = Partial<Pick<Contact, 'city' | 'phone'>>`. `Partial<Omit<Contact, 'id'>>` gives the same fields. The function is `({ ...contact, city: change.city ?? contact.city, phone: change.phone ?? contact.phone })`. The version with two spreads copies `undefined` over the old city, so the city is lost.",
+        "es": "`type ContactChange = Partial<Pick<Contact, 'city' | 'phone'>>`. `Partial<Omit<Contact, 'id'>>` da los mismos campos. La función es `({ ...contact, city: change.city ?? contact.city, phone: change.phone ?? contact.phone })`. La versión con dos copias `...` escribe `undefined` sobre la ciudad antigua, así que la ciudad se pierde."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Uses `Partial` with `Pick` or `Omit`. Does not permit a change of `id`. Keeps the old value. Explains the lost city.",
+        "es": "Una respuesta completa cumple cuatro criterios. Usa `Partial` con `Pick` u `Omit`. No permite un cambio de `id`. Conserva el valor antiguo. Explica la ciudad perdida."
+      },
+      "fixtures": [
+        "M21-SPREAD-LOST-CITY",
+        "M21-EMPTY-CHANGE-COMPILES"
+      ],
+      "hints": [
+        {
+          "en": "Select the fields first, and then make them optional.",
+          "es": "Primero elige los campos y después hazlos opcionales."
+        }
+      ]
+    },
+    {
+      "id": "B-MA03-0012",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-RECURSIVE-ALIASES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M21.L1",
+      "conceptIds": [
+        "C-RECURSIVE-UTILITY"
+      ],
+      "difficulty": 4,
+      "prompt": {
+        "en": "Let `interface Team { name: string; teams: readonly Team[] }` and `fold<R>(team: Team, join: (team: Team, results: readonly R[]) => R): R`, which calculates the inner teams first. Write the function `join` for the number of teams, and the function `join` for the number of levels. Calculate the two for the team A. A contains B and C, and C contains D.",
+        "es": "Sean `interface Team { name: string; teams: readonly Team[] }` y `fold<R>(team: Team, join: (team: Team, results: readonly R[]) => R): R`, que calcula primero los equipos interiores. Escribe la función `join` para el número de equipos y la función `join` para el número de niveles. Calcula los dos con el equipo A. A contiene B y C, y C contiene D."
+      },
+      "solution": {
+        "en": "For the number of teams: `(_team, counts) => counts.reduce((a, b) => a + b, 1)`. For the number of levels: `(_team, depths) => 1 + Math.max(0, ...depths)`. The team A has 4 teams, itself included, and 3 levels: A, C and D. The 0 in `Math.max` is necessary for a team with an empty list.",
+        "es": "Para el número de equipos: `(_team, counts) => counts.reduce((a, b) => a + b, 1)`. Para el número de niveles: `(_team, depths) => 1 + Math.max(0, ...depths)`. El equipo A tiene 4 equipos, incluido él mismo, y 3 niveles: A, C y D. El 0 de `Math.max` es necesario en un equipo con una lista vacía."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Starts the count at 1. Uses the maximum and adds 1. Gives a correct result for an empty list. Calculates the two numbers for A.",
+        "es": "Una respuesta completa cumple cuatro criterios. Empieza la cuenta en 1. Usa el máximo y suma 1. Da un resultado correcto con una lista vacía. Calcula los dos números de A."
+      },
+      "fixtures": [
+        "M21-TEAM-COUNT",
+        "M21-TEAM-LEVELS"
+      ],
+      "hints": [
+        {
+          "en": "What must each function give for a team with an empty list?",
+          "es": "¿Qué debe dar cada función en un equipo con una lista vacía?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS11-0005",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS11",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-TS-UNIQUE-SYMBOL",
+          "SRC-TS-COMPATIBILITY"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M21.L2",
+      "conceptIds": [
+        "C-BRANDED-HKT"
+      ],
+      "difficulty": 4,
+      "prompt": {
+        "en": "Fictional rule: \"A pay day is a whole number from 1 to 28. A member number is a whole number from 1.\" Write two branded types and the door `payDay(value: number): PayDay | undefined`. Say which of these compile: a `PayDay` where a `number` is required, a `number` where a `PayDay` is required, and a member number where a `PayDay` is required. Give `typeof` of a `PayDay` at run time.",
+        "es": "Regla ficticia: «Un día de pago es un número entero de 1 a 28. Un número de miembro es un número entero desde 1». Escribe dos tipos con marca y la puerta `payDay(value: number): PayDay | undefined`. Di cuáles compilan: un `PayDay` donde se requiere un `number`, un `number` donde se requiere un `PayDay`, y un número de miembro donde se requiere un `PayDay`. Da `typeof` de un `PayDay` en ejecución."
+      },
+      "solution": {
+        "en": "`declare const tag: unique symbol; type PayDay = number & { readonly [tag]: 'payDay' }`, and the same form with `'member'`. The door returns `value as PayDay` only if `Number.isInteger(value) && value >= 1 && value <= 28`. Only the first use compiles, because a `PayDay` is a number with one more field in its type. At run time it is a normal number, so `typeof` gives `number`.",
+        "es": "`declare const tag: unique symbol; type PayDay = number & { readonly [tag]: 'payDay' }`, y la misma forma con `'member'`. La puerta devuelve `value as PayDay` solo si `Number.isInteger(value) && value >= 1 && value <= 28`. Solo compila el primer uso, porque un `PayDay` es un número con un campo más en su tipo. En ejecución es un número normal, así que `typeof` da `number`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes two types with different brands. Checks the two limits before the assertion. Finds the one use that compiles. Says that the brand does not exist at run time.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe dos tipos con marcas distintas. Comprueba los dos límites antes de la aserción. Encuentra el único uso que compila. Dice que la marca no existe en ejecución."
+      },
+      "fixtures": [
+        "M21-PAYDAY-TYPEOF",
+        "M21-PAYDAY-USES-COMPILE"
+      ],
+      "hints": [
+        {
+          "en": "The brand is only in the type.",
+          "es": "La marca está solo en el tipo."
+        }
+      ]
+    },
+    {
+      "id": "B-MA05-0011",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-FUNCTORS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M21.L2",
+      "conceptIds": [
+        "C-BRANDED-HKT"
+      ],
+      "difficulty": 4,
+      "prompt": {
+        "en": "Two functions have the type `<A, B>(list: readonly A[], change: (a: A) => B) => readonly B[]`. The first is `(list, change) => list.map((a) => change(a))`. The second is `(list, change) => list.slice(1).map((a) => change(a))`. Say if the two compile. Use the identity law with `[4, 5, 6]` to find the wrong one. Explain why a test with an empty list is not sufficient.",
+        "es": "Dos funciones tienen el tipo `<A, B>(list: readonly A[], change: (a: A) => B) => readonly B[]`. La primera es `(list, change) => list.map((a) => change(a))`. La segunda es `(list, change) => list.slice(1).map((a) => change(a))`. Di si las dos compilan. Usa la ley de identidad con `[4, 5, 6]` para encontrar la incorrecta. Explica por qué una prueba con una lista vacía no es suficiente."
+      },
+      "solution": {
+        "en": "The two compile, because the type does not speak about the length. With the identity, the first gives `[4, 5, 6]`, and the second gives `[5, 6]`. So the second is not a correct `map`. For an empty list both give `[]`, so that test cannot find the difference.",
+        "es": "Las dos compilan, porque el tipo no habla de la longitud. Con la identidad, la primera da `[4, 5, 6]`, y la segunda da `[5, 6]`. Por eso la segunda no es un `map` correcto. Con una lista vacía las dos dan `[]`, así que esa prueba no puede encontrar la diferencia."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that the two functions compile. Applies the identity law. Finds the function that loses an element. Explains the limit of the empty list.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que las dos funciones compilan. Aplica la ley de identidad. Encuentra la función que pierde un elemento. Explica el límite de la lista vacía."
+      },
+      "fixtures": [
+        "M21-BAD-MAP-LENGTH",
+        "M21-BAD-MAP-COMPILES"
+      ],
+      "hints": [
+        {
+          "en": "The identity must give back the same list.",
+          "es": "La identidad debe devolver la misma lista."
         }
       ]
     }

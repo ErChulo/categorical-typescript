@@ -462,6 +462,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'The algebra of union and intersection, and how interfaces and aliases differ in practice.',
       es: 'El álgebra de la unión y la intersección, y en qué se diferencian interfaces y alias en la práctica.',
     },
+    lessons: [
+      {
+        id: 'M16.L1',
+        authored: true,
+        title: { en: 'Say "or" and "and" in a type', es: 'Di «o» e «y» en un tipo' },
+      },
+      {
+        id: 'M16.L2',
+        authored: true,
+        title: { en: 'Extend a record without a silent conflict', es: 'Extiende un registro sin un conflicto silencioso' },
+      },
+    ],
   },
   {
     id: 'M17',
@@ -496,6 +508,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Covariance, contravariance, invariance, and the soundness holes TypeScript accepts.',
       es: 'Covarianza, contravarianza, invarianza y los huecos de solidez que TypeScript acepta.',
     },
+    lessons: [
+      {
+        id: 'M18.L1',
+        authored: true,
+        title: { en: 'Reuse a check for a smaller group', es: 'Reutiliza una comprobación en un grupo más pequeño' },
+      },
+      {
+        id: 'M18.L2',
+        authored: true,
+        title: { en: 'Find the errors that the compiler permits', es: 'Encuentra los errores que permite el compilador' },
+      },
+    ],
   },
   {
     id: 'M19',
@@ -507,6 +531,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'keyof, typeof, indexed access and mapped types turn a shape into another shape without repetition.',
       es: 'keyof, typeof, acceso por índice y tipos mapeados convierten una forma en otra sin repetición.',
     },
+    lessons: [
+      {
+        id: 'M19.L1',
+        authored: true,
+        title: { en: 'Correct one field with the correct type', es: 'Corrige un campo con el tipo correcto' },
+      },
+      {
+        id: 'M19.L2',
+        authored: true,
+        title: { en: 'Make one table from each record type', es: 'Crea una tabla a partir de cada tipo de registro' },
+      },
+    ],
   },
   {
     id: 'M20',
@@ -518,6 +554,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Conditional types, distribution, infer, and template literal types for names that must agree.',
       es: 'Tipos condicionales, distribución, infer y tipos literales de plantilla para nombres que deben coincidir.',
     },
+    lessons: [
+      {
+        id: 'M20.L1',
+        authored: true,
+        title: { en: 'Give each event to its own function', es: 'Da cada evento a su propia función' },
+      },
+      {
+        id: 'M20.L2',
+        authored: true,
+        title: { en: 'Calculate the names of the columns', es: 'Calcula los nombres de las columnas' },
+      },
+    ],
   },
   {
     id: 'M21',
@@ -529,6 +577,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Recursive types and their limits, utility types, branded types, type-level tests, and emulated HKT.',
       es: 'Tipos recursivos y sus límites, tipos de utilidad, tipos marcados, pruebas a nivel de tipo y HKT emulados.',
     },
+    lessons: [
+      {
+        id: 'M21.L1',
+        authored: true,
+        title: { en: 'Add the companies of a group', es: 'Suma las empresas de un grupo' },
+      },
+      {
+        id: 'M21.L2',
+        authored: true,
+        title: { en: 'Do not mix a month and a year', es: 'No mezcles un mes y un año' },
+      },
+    ],
   },
   {
     id: 'M22',
@@ -941,8 +1001,8 @@ export const EARLIER_REVISIONS: readonly {
   { revision: '2026.1', gated: ['M13'] },
   // Version 1.1 adds M05, M06 and M07 before M08.
   { revision: '2026.2', gated: ['M08'] },
-  // Version 1.2 adds M15 before M17.
-  { revision: '2026.3', gated: ['M17'] },
+  // Version 1.2 adds M15 and M16 before M17, and M18 to M21 before M22.
+  { revision: '2026.3', gated: ['M17', 'M22'] },
 ];
 
 /**

@@ -902,5 +902,255 @@
     "module": "M15",
     "kind": "typescript",
     "source": "const loose=(text:string):text is 'open'|'closed'=>text.length>3;const good=(text:string)=>text==='open'||text==='closed';console.log(['open','closed','lost','new'].find((t)=>loose(t)&&!good(t)))"
+  },
+  "optional-origin-cases": {
+    "module": "M16",
+    "kind": "typescript",
+    "source": "let n=0;for(const a of [0,1])for(const b of [0,1])for(const c of [0,1])n+=1;console.log(n)"
+  },
+  "no-origin-compiles": {
+    "module": "M16",
+    "kind": "typescript",
+    "source": "type Has<S,T>=[S] extends [T]?'yes':'no';const r:Has<{},{letterId:string}|{phone:string}|{url:string}>='no';console.log(r)"
+  },
+  "line-common-field": {
+    "module": "M16",
+    "kind": "typescript",
+    "source": "type Fee={cents:number;reason:string};type Refund={cents:number;claimId:string};type Line=Fee|Refund;const k:keyof Line='cents';console.log(k)"
+  },
+  "line-sum": {
+    "module": "M16",
+    "kind": "typescript",
+    "source": "type Line={cents:number;reason:string}|{cents:number;claimId:string};const l:Line[]=[{cents:250,reason:'a'},{cents:400,claimId:'c'}];console.log(l.reduce((t,x)=>t+x.cents,0))"
+  },
+  "union-text-count": {
+    "module": "M16",
+    "kind": "typescript",
+    "source": "const t:Record<'draft'|'sent'|'paid'|('sent'|'paid'|'late'),1>={draft:1,sent:1,paid:1,late:1};console.log(Object.keys(t).length)"
+  },
+  "law-common-text": {
+    "module": "M16",
+    "kind": "typescript",
+    "source": "type A='draft'|'sent'|'paid';type B2='sent'|'paid'|'late';type C='late'|'closed';const x:(A|B2)&C='late';console.log(x)"
+  },
+  "month-policy-cost": {
+    "module": "M16",
+    "kind": "typescript",
+    "source": "const p={period:'month' as const,premium:2500};console.log(p.premium*12)"
+  },
+  "interface-names-union": {
+    "module": "M16",
+    "kind": "typescript",
+    "source": "console.log('no')"
+  },
+  "conflict-field-type": {
+    "module": "M16",
+    "kind": "typescript",
+    "source": "type Two={readonly year:number}&{readonly year:string};type IsNever<T>=[T] extends [never]?'never':'other';const r:IsNever<Two['year']>='never';console.log(r)"
+  },
+  "declaration-error-count": {
+    "module": "M16",
+    "kind": "typescript",
+    "source": "interface Base{readonly year:number}\n// @ts-expect-error the types of year conflict.\ninterface One extends Base{readonly year:string}\ntype Two=Base&{readonly year:string};interface Base{readonly office:string}\nconst b:Base={year:1,office:'a'};console.log([b].length)"
+  },
+  "print-manager-for-employee": {
+    "module": "M18",
+    "kind": "typescript",
+    "source": "type Has<S,T>=[S] extends [T]?'yes':'no';type E={id:string};type M=E&{team:string};type Print<A>=(value:A)=>string;const r:Has<Print<M>,Print<E>>='no';console.log(r)"
+  },
+  "load-manager-for-employee": {
+    "module": "M18",
+    "kind": "typescript",
+    "source": "type Has<S,T>=[S] extends [T]?'yes':'no';type E={id:string};type M=E&{team:string};type Load<A>=()=>A;const r:Has<Load<M>,Load<E>>='yes';console.log(r)"
+  },
+  "covariant-type-count": {
+    "module": "M18",
+    "kind": "typescript",
+    "source": "type Has<S,T>=[S] extends [T]?1:0;type E={id:string};type M=E&{t:string};type F1<A>=(d:(v:A)=>void)=>void;type F2<A>=()=>(v:A)=>void;type F3<A>=(m:()=>A)=>void;const a:Has<F1<M>,F1<E>>=1,b:Has<F2<M>,F2<E>>=0,c:Has<F3<M>,F3<E>>=0;console.log(a+b+c)"
+  },
+  "callback-direction-correct": {
+    "module": "M18",
+    "kind": "typescript",
+    "source": "type Has<S,T>=[S] extends [T]?'yes':'no';type E={id:string};type M=E&{t:string};type F1<A>=(d:(v:A)=>void)=>void;const r:Has<F1<M>,F1<E>>='yes';console.log(r)"
+  },
+  "travel-problem-count": {
+    "module": "M18",
+    "kind": "typescript",
+    "source": "type C={amount:number};type T=C&{km:number};type Check<A>=(v:A)=>readonly string[];const a:Check<C>=(v)=>v.amount>0?[]:['a'];const d:Check<T>=(v)=>v.km>0?[]:['d'];const l:readonly Check<T>[]=[a,d];console.log(l.flatMap((c)=>c({amount:0,km:0})).length)"
+  },
+  "travel-check-on-all-claims": {
+    "module": "M18",
+    "kind": "typescript",
+    "source": "type Has<S,T>=[S] extends [T]?'yes':'no';type C={amount:number};type T=C&{km:number};type Check<A>=(v:A)=>readonly string[];const r:Has<Check<T>,Check<C>>='no';console.log(r)"
+  },
+  "shared-list-length": {
+    "module": "M18",
+    "kind": "typescript",
+    "source": "const paid:{id:string;cents:number}[]=[{id:'a',cents:100}];const all:{id:string}[]=paid;all.push({id:'b'});console.log(paid.length)"
+  },
+  "shared-list-sum": {
+    "module": "M18",
+    "kind": "typescript",
+    "source": "const paid:{id:string;cents:number}[]=[{id:'a',cents:100}];const all:{id:string}[]=paid;all.push({id:'b'});console.log(paid[0]!.cents+paid[1]!.cents)"
+  },
+  "wrong-claim-count": {
+    "module": "M18",
+    "kind": "typescript",
+    "source": "type Fee={cents:number};const a=([] as Fee[])[0] as unknown;const b=JSON.parse('{}') as Fee;const ok=(v:unknown)=>typeof v==='object'&&v!==null&&typeof (v as Fee).cents==='number';console.log([a,b].filter((v)=>!ok(v)).length)"
+  },
+  "claimed-fee-cents": {
+    "module": "M18",
+    "kind": "typescript",
+    "source": "type Fee={cents:number};const b=JSON.parse('{}') as Fee;console.log(b.cents)"
+  },
+  "invoice-key-count": {
+    "module": "M19",
+    "kind": "typescript",
+    "source": "interface Invoice{number:string;cents:number;paid:boolean}const k:Record<keyof Invoice,1>={number:1,cents:1,paid:1};console.log(Object.keys(k).length)"
+  },
+  "read-paid-type": {
+    "module": "M19",
+    "kind": "typescript",
+    "source": "interface Invoice{number:string;cents:number;paid:boolean}const read=<K extends keyof Invoice>(i:Invoice,k:K):Invoice[K]=>i[k];const v:boolean=read({number:'1',cents:1,paid:true},'paid');console.log(typeof v)"
+  },
+  "kind-without-const": {
+    "module": "M19",
+    "kind": "typescript",
+    "source": "const documents=['contract','letter','form'];type K=(typeof documents)[number];const x:K='anything';type T=string extends K?'string':'other';const t:T='string';console.log(x&&t)"
+  },
+  "document-check-result": {
+    "module": "M19",
+    "kind": "typescript",
+    "source": "const documents=['contract','letter','form'] as const;console.log(documents.some((k:string)=>k==='Letter'))"
+  },
+  "set-calls-compile": {
+    "module": "M19",
+    "kind": "typescript",
+    "source": "type Policy={code:string;cents:number};const set=<K extends keyof Policy>(p:Policy,k:K,v:Policy[K]):Policy=>({...p,[k]:v});const p:Policy={code:'a',cents:1};let n=0;set(p,'cents',500);n+=1;\n// @ts-expect-error a text is not a number.\nset(p,'cents','500');\nconst f=(key:keyof Policy)=>set(p,key,'500');f('cents');n+=1;console.log(n)"
+  },
+  "set-loose-typeof": {
+    "module": "M19",
+    "kind": "typescript",
+    "source": "type Policy={code:string;cents:number};const set=<K extends keyof Policy>(p:Policy,k:K,v:Policy[K]):Policy=>({...p,[k]:v});const f=(key:keyof Policy)=>set({code:'a',cents:1},key,'500');console.log(typeof f('cents').cents)"
+  },
+  "bill-failed-count": {
+    "module": "M19",
+    "kind": "typescript",
+    "source": "interface Bill{code:string;cents:number;day:number}type Rules<T>={readonly [K in keyof T]:(value:T[K])=>boolean};const rules:Rules<Bill>={code:(v)=>v!=='',cents:(v)=>v>0,day:(v)=>v>=1&&v<=31};const failed=<T>(r:Rules<T>,v:T)=>{const out:(keyof T)[]=[];for(const k in r)if(!r[k](v[k]))out.push(k);return out};console.log(failed(rules,{code:'',cents:0,day:31}).length)"
+  },
+  "bill-missing-rule": {
+    "module": "M19",
+    "kind": "typescript",
+    "source": "type Has<S,T>=[S] extends [T]?'yes':'no';interface Bill{code:string;cents:number;day:number}type Rules<T>={readonly [K in keyof T]:(value:T[K])=>boolean};type Two={code:(v:string)=>boolean;cents:(v:number)=>boolean};const r:Has<Two,Rules<Bill>>='no';console.log(r)"
+  },
+  "public-key-count": {
+    "module": "M19",
+    "kind": "typescript",
+    "source": "interface Person{name:string;city:string;health:string}type Public<T>={readonly [K in keyof T as Exclude<K,'health'>]:T[K]};const k:Record<keyof Public<Person>,1>={name:1,city:1};console.log(Object.keys(k).length)"
+  },
+  "health-still-present": {
+    "module": "M19",
+    "kind": "typescript",
+    "source": "interface Person{name:string;city:string;health:string}type Public<T>={readonly [K in keyof T as Exclude<K,'health'>]:T[K]};const show=(p:Person):Public<Person>=>p;console.log('health' in show({name:'a',city:'b',health:'c'})?'yes':'no')"
+  },
+  "notice-with-phone-count": {
+    "module": "M20",
+    "kind": "typescript",
+    "source": "type Notice={kind:'mail';street:string}|{kind:'sms';phone:string}|{kind:'call';phone:string};type WithPhone<N>=N extends {phone:string}?N:never;const k:Record<WithPhone<Notice>['kind'],1>={sms:1,call:1};console.log(Object.keys(k).length)"
+  },
+  "notice-no-match": {
+    "module": "M20",
+    "kind": "typescript",
+    "source": "type Notice={kind:'mail'}|{kind:'sms'};type Of<N,K>=N extends {kind:K}?N:never;type IsNever<T>=[T] extends [never]?'never':'other';const r:IsNever<Of<Notice,'fax'>>='never';console.log(r)"
+  },
+  "whole-union-answer": {
+    "module": "M20",
+    "kind": "typescript",
+    "source": "type Whole<T>=[T] extends [string]?'text':'other';const r:Whole<string|number>='other';console.log(r)"
+  },
+  "each-union-count": {
+    "module": "M20",
+    "kind": "typescript",
+    "source": "type Each<T>=T extends string?'text':'other';const k:Record<Each<string|number>,1>={text:1,other:1};console.log(Object.keys(k).length)"
+  },
+  "element-of-boolean": {
+    "module": "M20",
+    "kind": "typescript",
+    "source": "type ElementOf<T>=T extends readonly (infer U)[]?U:never;type IsNever<T>=[T] extends [never]?'never':'other';const r:IsNever<ElementOf<boolean>>='never';console.log(r)"
+  },
+  "element-of-numbers": {
+    "module": "M20",
+    "kind": "typescript",
+    "source": "type ElementOf<T>=T extends readonly (infer U)[]?U:never;const v:ElementOf<readonly number[]>=1;console.log(typeof v)"
+  },
+  "report-name-count": {
+    "module": "M20",
+    "kind": "typescript",
+    "source": "let n=0;for(const o of ['north','south'] as const)for(const q of ['q1','q2','q3','q4'] as const){const r:`${'north'|'south'}-${'q1'|'q2'|'q3'|'q4'}.csv`=`${o}-${q}.csv`;n+=r?1:0}console.log(n)"
+  },
+  "report-name-valid": {
+    "module": "M20",
+    "kind": "typescript",
+    "source": "type Has<S,T>=[S] extends [T]?'yes':'no';const r:Has<'north-q5.csv',`${'north'|'south'}-${'q1'|'q2'|'q3'|'q4'}.csv`>='no';console.log(r)"
+  },
+  "first-part-region": {
+    "module": "M20",
+    "kind": "typescript",
+    "source": "type First<C>=C extends `${infer P}-${string}`?P:never;const r:First<'north-west-7'>='north';console.log(r)"
+  },
+  "first-part-absent": {
+    "module": "M20",
+    "kind": "typescript",
+    "source": "type First<C>=C extends `${infer P}-${string}`?P:never;type IsNever<T>=[T] extends [never]?'never':'other';const r:IsNever<First<'ES'>>='never';console.log(r)"
+  },
+  "folder-size": {
+    "module": "M21",
+    "kind": "typescript",
+    "source": "interface Folder{readonly pages:number;readonly inside:readonly Folder[]}const size=(f:Folder):number=>f.inside.reduce((s,i)=>s+size(i),f.pages);console.log(size({pages:5,inside:[{pages:3,inside:[]},{pages:2,inside:[{pages:4,inside:[]}]}]}))"
+  },
+  "folder-two-level-size": {
+    "module": "M21",
+    "kind": "typescript",
+    "source": "const f={pages:5,inside:[{pages:3},{pages:2}]};console.log(f.inside.reduce((s,i)=>s+i.pages,f.pages))"
+  },
+  "spread-lost-city": {
+    "module": "M21",
+    "kind": "typescript",
+    "source": "const a:{city:string|undefined}={city:'Leon'};const b:{city:undefined}={city:undefined};console.log({...a,...b}.city)"
+  },
+  "empty-change-compiles": {
+    "module": "M21",
+    "kind": "typescript",
+    "source": "type Has<S,T>=[S] extends [T]?'yes':'no';interface Contact{id:string;city:string;phone:string}const r:Has<{},Partial<Pick<Contact,'city'|'phone'>>>='yes';console.log(r)"
+  },
+  "team-count": {
+    "module": "M21",
+    "kind": "typescript",
+    "source": "interface Team{name:string;teams:readonly Team[]}const fold=<R>(t:Team,j:(t:Team,r:readonly R[])=>R):R=>j(t,t.teams.map((x)=>fold(x,j)));const a:Team={name:'A',teams:[{name:'B',teams:[]},{name:'C',teams:[{name:'D',teams:[]}]}]};console.log(fold<number>(a,(_t,c)=>c.reduce((x,y)=>x+y,1)))"
+  },
+  "team-levels": {
+    "module": "M21",
+    "kind": "typescript",
+    "source": "interface Team{name:string;teams:readonly Team[]}const fold=<R>(t:Team,j:(t:Team,r:readonly R[])=>R):R=>j(t,t.teams.map((x)=>fold(x,j)));const a:Team={name:'A',teams:[{name:'B',teams:[]},{name:'C',teams:[{name:'D',teams:[]}]}]};console.log(fold<number>(a,(_t,c)=>1+Math.max(0,...c)))"
+  },
+  "payday-typeof": {
+    "module": "M21",
+    "kind": "typescript",
+    "source": "declare const tag:unique symbol;type PayDay=number&{readonly [tag]:'payDay'};const d=5 as PayDay;console.log(typeof d)"
+  },
+  "payday-uses-compile": {
+    "module": "M21",
+    "kind": "typescript",
+    "source": "declare const tag:unique symbol;type P=number&{readonly [tag]:'payDay'};type M=number&{readonly [tag]:'member'};type H<S,T>=[S] extends [T]?1:0;const a:H<P,number>=1,b:H<number,P>=0,c:H<M,P>=0;console.log(a+b+c)"
+  },
+  "bad-map-length": {
+    "module": "M21",
+    "kind": "typescript",
+    "source": "const f=<A,B>(l:readonly A[],c:(a:A)=>B):readonly B[]=>l.slice(1).map((a)=>c(a));console.log(f([4,5,6],(x)=>x).length)"
+  },
+  "bad-map-compiles": {
+    "module": "M21",
+    "kind": "typescript",
+    "source": "const f:<A,B>(l:readonly A[],c:(a:A)=>B)=>readonly B[]=(l,c)=>l.slice(1).map((a)=>c(a));console.log(typeof f==='function'?'yes':'no')"
   }
 }

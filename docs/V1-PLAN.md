@@ -47,7 +47,8 @@ The topics come from pull request #1. Each lesson is written again in the v1.1 f
 
 - [x] C08 M08.L2 Laws and tests.
 - [x] C15 M15 Structural typing, inference and narrowing, with an assessment.
-- [ ] Next: M16. Then M18 to M21, M25 and M27 to M43, one module at a time.
+- [x] C16 M16 and M18 to M21, each with an assessment. Phase E is complete.
+- [ ] Next: M25 and M27 to M43, one release for each phase.
 
 ## Evidence for blocked items
 

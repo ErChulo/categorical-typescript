@@ -186,12 +186,12 @@
       },
       "paragraphs": [
         {
-          "en": "Inference: when you write no annotation, the compiler calculates the type from the value. `satisfies Record<Plan, number>` checks that the table has a number for each plan. It does not add the false claim about other texts.",
-          "es": "Inferencia: cuando no escribes una anotación, el compilador calcula el tipo a partir del valor. `satisfies Record<Plan, number>` comprueba que la tabla tenga un número para cada plan. No añade la afirmación falsa sobre otros textos."
+          "en": "Inference: when you write no annotation, the compiler calculates the type from the value. `satisfies Record<Plan, number>` checks that the table has a number for each plan. It does not add the false claim about other texts. The parameter of a separate function, such as `text` in `isPlan`, has no value or position that gives its type. So you must write its annotation.",
+          "es": "Inferencia: cuando no escribes una anotación, el compilador calcula el tipo a partir del valor. `satisfies Record<Plan, number>` comprueba que la tabla tenga un número para cada plan. No añade la afirmación falsa sobre otros textos. El parámetro de una función separada, como `text` en `isPlan`, no tiene un valor ni una posición que dé su tipo. Por eso debes escribir su anotación."
         },
         {
-          "en": "Narrowing: `isPlan` compares a text with the two names. The compiler reads the comparison and infers the return type `text is Plan`. After `filter(isPlan)` the list has the type `Plan[]`. Then `map` knows the type of `plan` from its position. This is contextual typing.",
-          "es": "Estrechamiento: `isPlan` compara un texto con los dos nombres. El compilador lee la comparación e infiere el tipo de retorno `text is Plan`. Después de `filter(isPlan)` la lista tiene el tipo `Plan[]`. Entonces `map` conoce el tipo de `plan` por su posición. Esto es tipado contextual."
+          "en": "Narrowing: after a check, the compiler gives the value a smaller type. `isPlan` compares a text with the two names. The compiler reads the comparison and infers the return type `text is Plan`. After `filter(isPlan)` the list has the type `Plan[]`. Then `map` knows the type of `plan` from its position. This is contextual typing.",
+          "es": "Estrechamiento: después de una comprobación, el compilador da al valor un tipo más pequeño. `isPlan` compara un texto con los dos nombres. El compilador lee la comparación e infiere el tipo de retorno `text is Plan`. Después de `filter(isPlan)` la lista tiene el tipo `Plan[]`. Entonces `map` conoce el tipo de `plan` por su posición. Esto es tipado contextual."
         },
         {
           "en": "You can also declare the return type `text is Plan`. Then the compiler believes you. `looseIsPlan` checks only that the text is not empty, and it compiles. If the body is a simple comparison, let the compiler infer the predicate. If you must declare it, test it well.",
@@ -318,12 +318,12 @@
     {
       "id": "M15.L2.P3",
       "question": {
-        "en": "New fictional rule: \"There is a third plan, full, with 11 percent.\" First add `'full'` only to the type `Plan`. Which error does the compiler report? Which necessary change does it not report?",
-        "es": "Regla ficticia nueva: «Hay un tercer plan, full, con el 11 por ciento». Primero añade `'full'` solo al tipo `Plan`. ¿Qué error informa el compilador? ¿Qué cambio necesario no informa?"
+        "en": "New fictional rule: \"There is a third plan, full, with 11 percent.\" First add `'full'` only to the type `Plan`. Which errors does the compiler report? Which necessary change does it not report?",
+        "es": "Regla ficticia nueva: «Hay un tercer plan, full, con el 11 por ciento». Primero añade `'full'` solo al tipo `Plan`. ¿Qué errores da el compilador? ¿Qué cambio necesario no informa?"
       },
       "answer": {
-        "en": "The table no longer satisfies `Record<Plan, number>`, so the compiler reports TS2741. It does not report `isPlan`: the check still compiles, and it still rejects `full`. Then `full` goes to `unknown`. A test with each plan name finds this mistake.",
-        "es": "La tabla ya no cumple `Record<Plan, number>`, así que el compilador informa de TS2741. No informa de `isPlan`: la comprobación sigue compilando y sigue rechazando `full`. Entonces `full` va a `unknown`. Una prueba con cada nombre de plan encuentra este error."
+        "en": "The table no longer satisfies `Record<Plan, number>`, so the compiler reports TS2741. It also reports TS7053 at `rates[plan]`, because the table has no `full` field. The new row corrects the two errors. The compiler does not report `isPlan`: the check still compiles, and it still rejects `full`. Then `full` goes to `unknown`. A test with each plan name finds this mistake.",
+        "es": "La tabla ya no cumple `Record<Plan, number>`, así que el compilador informa de TS2741. También informa de TS7053 en `rates[plan]`, porque la tabla no tiene el campo `full`. La fila nueva corrige los dos errores. El compilador no informa de `isPlan`: la comprobación sigue compilando y sigue rechazando `full`. Entonces `full` va a `unknown`. Una prueba con cada nombre de plan encuentra este error."
       }
     }
   ]

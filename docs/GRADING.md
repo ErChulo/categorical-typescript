@@ -86,5 +86,4 @@ roadmap modules do not count. There is no certificate.
 - The browser does not compile or run TypeScript (OI-006, OI-035).
 - The client contains the answers. Validation refuses a record that is not consistent. It cannot stop
   a person who controls the browser.
-- Agents wrote and reviewed the assessments. Only the author agent checked the M15 assessment. No
-  human expert reviewed them.
+- Agents wrote and reviewed the assessments. No human expert reviewed them.

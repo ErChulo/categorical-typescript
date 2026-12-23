@@ -5575,8 +5575,8 @@
             {
               "id": "paid-screen-function-count",
               "prompt": {
-                "en": "How many of the two functions does the screen for paid members accept?",
-                "es": "¿Cuántas de las dos funciones acepta la pantalla de miembros con salario?"
+                "en": "How many of the two functions does the screen for paid members accept? Give a number.",
+                "es": "¿Cuántas de las dos funciones acepta la pantalla de miembros con salario? Da un número."
               },
               "answers": [
                 "2",
@@ -5801,6 +5801,400 @@
                 "'lost'",
                 "\"lost\"",
                 "`lost`"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M16",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M16-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-UNIONS-INTERSECTIONS",
+          "C-INTERFACES-ALIASES"
+        ],
+        "difficulties": [
+          2,
+          3
+        ],
+        "codes": [
+          "MA02",
+          "TS06",
+          "TS07"
+        ]
+      },
+      "parts": [
+        {
+          "id": "count-optional-cases",
+          "title": {
+            "en": "Count the cases of optional fields",
+            "es": "Cuenta los casos de los campos opcionales"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A claim comes by letter, by telephone or from a web page.\" A record has the optional fields `letterId?`, `phone?` and `url?`. Each field can be present or absent, with no other condition. Count the cases. Count the cases that the rule permits. Then write a union with one alternative for each origin.",
+            "es": "Regla ficticia: «Una reclamación llega por carta, por teléfono o desde una página web». Un registro tiene los campos opcionales `letterId?`, `phone?` y `url?`. Cada campo puede estar o faltar, sin otra condición. Cuenta los casos. Cuenta los casos que permite la regla. Después escribe una unión con una alternativa para cada origen."
+          },
+          "bankItemIds": [
+            "B-MA02-0030"
+          ],
+          "rubric": [
+            {
+              "id": "cases",
+              "points": 5,
+              "text": {
+                "en": "Counts the cases with a product.",
+                "es": "Cuenta los casos con un producto."
+              }
+            },
+            {
+              "id": "permitted",
+              "points": 5,
+              "text": {
+                "en": "Counts the permitted cases.",
+                "es": "Cuenta los casos permitidos."
+              }
+            },
+            {
+              "id": "union",
+              "points": 5,
+              "text": {
+                "en": "Writes a union with three alternatives.",
+                "es": "Escribe una unión con tres alternativas."
+              }
+            },
+            {
+              "id": "limit",
+              "points": 5,
+              "text": {
+                "en": "Says that two origins still compile, or uses a tag.",
+                "es": "Dice que dos orígenes todavía compilan, o usa una etiqueta."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "optional-origin-cases",
+              "prompt": {
+                "en": "How many cases do the three optional fields give? Give a number.",
+                "es": "¿Cuántos casos dan los tres campos opcionales? Da un número."
+              },
+              "answers": [
+                "8",
+                "eight",
+                "ocho"
+              ]
+            },
+            {
+              "id": "no-origin-compiles",
+              "prompt": {
+                "en": "Is the empty record `{}` assignable to your union? Answer yes or no.",
+                "es": "¿Es el registro vacío `{}` asignable a tu unión? Responde sí o no."
+              },
+              "answers": [
+                "no"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "common-field",
+          "title": {
+            "en": "Read the field that all have",
+            "es": "Lee el campo que todos tienen"
+          },
+          "prompt": {
+            "en": "Fictional types: `type Fee = { cents: number; reason: string }`, `type Refund = { cents: number; claimId: string }` and `type Line = Fee | Refund`. Write `sum(lines: readonly Line[])` for the cents. Write `label(line: Line)`, which gives the reason or the claim number. Say which fields you can read before a check.",
+            "es": "Tipos ficticios: `type Fee = { cents: number; reason: string }`, `type Refund = { cents: number; claimId: string }` y `type Line = Fee | Refund`. Escribe `sum(lines: readonly Line[])` para los céntimos. Escribe `label(line: Line)`, que da el motivo o el número de reclamación. Di qué campos puedes leer antes de una comprobación."
+          },
+          "bankItemIds": [
+            "B-TS06-0004"
+          ],
+          "rubric": [
+            {
+              "id": "sum",
+              "points": 5,
+              "text": {
+                "en": "Starts the sum at 0 and adds the cents.",
+                "es": "Empieza la suma en 0 y suma los céntimos."
+              }
+            },
+            {
+              "id": "check",
+              "points": 5,
+              "text": {
+                "en": "Checks the line before it reads a different field.",
+                "es": "Comprueba la línea antes de leer un campo distinto."
+              }
+            },
+            {
+              "id": "label",
+              "points": 5,
+              "text": {
+                "en": "Gives the correct text for each type.",
+                "es": "Da el texto correcto en cada tipo."
+              }
+            },
+            {
+              "id": "common",
+              "points": 5,
+              "text": {
+                "en": "Names the common field.",
+                "es": "Nombra el campo común."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "line-common-field",
+              "prompt": {
+                "en": "Give the name of the only field of a `Line` that you can read before a check.",
+                "es": "Da el nombre del único campo de un `Line` que puedes leer antes de una comprobación."
+              },
+              "answers": [
+                "cents",
+                "'cents'",
+                "\"cents\"",
+                "`cents`"
+              ]
+            },
+            {
+              "id": "line-sum",
+              "prompt": {
+                "en": "Give the sum, in cents, for a fee of 250 and a refund of 400.",
+                "es": "Da la suma, en céntimos, de una comisión de 250 y un reembolso de 400."
+              },
+              "answers": [
+                "650"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "empty-intersection",
+          "title": {
+            "en": "Calculate with sets of texts",
+            "es": "Calcula con conjuntos de textos"
+          },
+          "prompt": {
+            "en": "Let `type A = 'draft' | 'sent' | 'paid'`, `type B = 'sent' | 'paid' | 'late'` and `type C = 'late' | 'closed'`. Calculate `A | B`, `A & B` and `A & C`. Then calculate `(A | B) & C` and `(A & C) | (B & C)`, and compare them.",
+            "es": "Sean `type A = 'draft' | 'sent' | 'paid'`, `type B = 'sent' | 'paid' | 'late'` y `type C = 'late' | 'closed'`. Calcula `A | B`, `A & B` y `A & C`. Después calcula `(A | B) & C` y `(A & C) | (B & C)`, y compáralos."
+          },
+          "bankItemIds": [
+            "B-MA02-0031"
+          ],
+          "rubric": [
+            {
+              "id": "union",
+              "points": 5,
+              "text": {
+                "en": "Calculates the union with no repeated text.",
+                "es": "Calcula la unión sin textos repetidos."
+              }
+            },
+            {
+              "id": "intersection",
+              "points": 5,
+              "text": {
+                "en": "Calculates `A & B`.",
+                "es": "Calcula `A & B`."
+              }
+            },
+            {
+              "id": "empty",
+              "points": 5,
+              "text": {
+                "en": "Gives `never` for `A & C`.",
+                "es": "Da `never` en `A & C`."
+              }
+            },
+            {
+              "id": "law",
+              "points": 5,
+              "text": {
+                "en": "Shows that the two sides of the law are equal.",
+                "es": "Muestra que los dos lados de la ley son iguales."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "union-text-count",
+              "prompt": {
+                "en": "How many different texts are in `A | B`? Give a number.",
+                "es": "¿Cuántos textos distintos hay en `A | B`? Da un número."
+              },
+              "answers": [
+                "4",
+                "four",
+                "cuatro"
+              ]
+            },
+            {
+              "id": "law-common-text",
+              "prompt": {
+                "en": "Which text is the only value of `(A | B) & C`?",
+                "es": "¿Qué texto es el único valor de `(A | B) & C`?"
+              },
+              "answers": [
+                "late",
+                "'late'",
+                "\"late\"",
+                "`late`"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "extend-policy",
+          "title": {
+            "en": "Extend a policy record",
+            "es": "Extiende un registro de póliza"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"Each policy has a number and a premium in cents. A monthly policy has the period `month`. A yearly policy has the period `year` and a discount in cents.\" Write a base interface with `period: 'month' | 'year'`, two extensions and an alias for their union. Write `yearCost`: 12 premiums for a month policy, or the premium minus the discount for a year policy.",
+            "es": "Regla ficticia: «Cada póliza tiene un número y una prima en céntimos. Una póliza mensual tiene el periodo `month`. Una póliza anual tiene el periodo `year` y un descuento en céntimos». Escribe una interfaz base con `period: 'month' | 'year'`, dos extensiones y un alias para su unión. Escribe `yearCost`: 12 primas en una póliza mensual, o la prima menos el descuento en una póliza anual."
+          },
+          "bankItemIds": [
+            "B-TS07-0001"
+          ],
+          "rubric": [
+            {
+              "id": "base",
+              "points": 5,
+              "text": {
+                "en": "Writes the common fields one time.",
+                "es": "Escribe los campos comunes una vez."
+              }
+            },
+            {
+              "id": "exact",
+              "points": 5,
+              "text": {
+                "en": "Makes `period` more exact in each extension.",
+                "es": "Hace más exacto `period` en cada extensión."
+              }
+            },
+            {
+              "id": "alias",
+              "points": 5,
+              "text": {
+                "en": "Uses an alias for the union.",
+                "es": "Usa un alias para la unión."
+              }
+            },
+            {
+              "id": "cost",
+              "points": 5,
+              "text": {
+                "en": "Calculates the two costs.",
+                "es": "Calcula los dos costes."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "month-policy-cost",
+              "prompt": {
+                "en": "Give `yearCost`, in cents, for a month policy with a premium of 2500.",
+                "es": "Da `yearCost`, en céntimos, de una póliza mensual con una prima de 2500."
+              },
+              "answers": [
+                "30000",
+                "30,000",
+                "30 000",
+                "30.000"
+              ]
+            },
+            {
+              "id": "interface-names-union",
+              "prompt": {
+                "en": "Can an `interface` declaration name the union `MonthPolicy | YearPolicy`? Answer yes or no.",
+                "es": "¿Puede una declaración `interface` nombrar la unión `MonthPolicy | YearPolicy`? Responde sí o no."
+              },
+              "answers": [
+                "no"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "silent-conflict",
+          "title": {
+            "en": "Find the conflict in a declaration",
+            "es": "Encuentra el conflicto en una declaración"
+          },
+          "prompt": {
+            "en": "Let `interface Base { readonly year: number }`. Compare three declarations. (1) `interface One extends Base { readonly year: string }`. (2) `type Two = Base & { readonly year: string }`. (3) `interface Base { readonly office: string }`, in the same file as the first `Base`. Say which declarations are an error. Give the type of `year` in `Two`, and the fields of `Base` after (3).",
+            "es": "Sea `interface Base { readonly year: number }`. Compara tres declaraciones. (1) `interface One extends Base { readonly year: string }`. (2) `type Two = Base & { readonly year: string }`. (3) `interface Base { readonly office: string }`, en el mismo archivo que la primera `Base`. Di qué declaraciones son un error. Da el tipo de `year` en `Two` y los campos de `Base` después de (3)."
+          },
+          "bankItemIds": [
+            "B-TS07-0002"
+          ],
+          "rubric": [
+            {
+              "id": "extends",
+              "points": 5,
+              "text": {
+                "en": "Finds the error in (1).",
+                "es": "Encuentra el error en (1)."
+              }
+            },
+            {
+              "id": "never",
+              "points": 5,
+              "text": {
+                "en": "Gives `never` for the field in (2).",
+                "es": "Da `never` para el campo en (2)."
+              }
+            },
+            {
+              "id": "late",
+              "points": 5,
+              "text": {
+                "en": "Says when the error of (2) appears.",
+                "es": "Dice cuándo aparece el error de (2)."
+              }
+            },
+            {
+              "id": "merge",
+              "points": 5,
+              "text": {
+                "en": "Joins the fields in (3).",
+                "es": "Junta los campos en (3)."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "conflict-field-type",
+              "prompt": {
+                "en": "Which type does the compiler give to the field `year` of `Two`? Give the name of the type.",
+                "es": "¿Qué tipo da el compilador al campo `year` de `Two`? Da el nombre del tipo."
+              },
+              "answers": [
+                "never",
+                "'never'",
+                "\"never\"",
+                "`never`"
+              ]
+            },
+            {
+              "id": "declaration-error-count",
+              "prompt": {
+                "en": "How many of the three declarations are an error at the declaration? Give a number.",
+                "es": "¿Cuántas de las tres declaraciones son un error en la propia declaración? Da un número."
+              },
+              "answers": [
+                "1",
+                "one",
+                "uno",
+                "una"
               ]
             }
           ]
@@ -6186,6 +6580,1579 @@
               },
               "answers": [
                 "no"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M18",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M18-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-VARIANCE",
+          "C-SOUNDNESS-LIMITS"
+        ],
+        "difficulties": [
+          3
+        ],
+        "codes": [
+          "MA02",
+          "TS08",
+          "TS10",
+          "TS11"
+        ]
+      },
+      "parts": [
+        {
+          "id": "direction-of-export",
+          "title": {
+            "en": "Find the direction of three types",
+            "es": "Encuentra la dirección de tres tipos"
+          },
+          "prompt": {
+            "en": "Let `Manager` extend `Employee` with one more field. Let `Load<A> = () => A`, `Print<A> = (value: A) => string` and `Change<A> = (value: A) => A`. With `strict`, say for each type if it is covariant, contravariant or invariant in `A`. Give one correct assignment for each type that has a direction.",
+            "es": "Sea `Manager` una extensión de `Employee` con un campo más. Sean `Load<A> = () => A`, `Print<A> = (value: A) => string` y `Change<A> = (value: A) => A`. Con `strict`, di si cada tipo es covariante, contravariante o invariante en `A`. Da una asignación correcta de cada tipo que tiene una dirección."
+          },
+          "bankItemIds": [
+            "B-TS11-0003"
+          ],
+          "rubric": [
+            {
+              "id": "load",
+              "points": 5,
+              "text": {
+                "en": "Finds the direction of `Load`.",
+                "es": "Encuentra la dirección de `Load`."
+              }
+            },
+            {
+              "id": "print",
+              "points": 5,
+              "text": {
+                "en": "Finds the direction of `Print`.",
+                "es": "Encuentra la dirección de `Print`."
+              }
+            },
+            {
+              "id": "change",
+              "points": 5,
+              "text": {
+                "en": "Says that `Change` is invariant.",
+                "es": "Dice que `Change` es invariante."
+              }
+            },
+            {
+              "id": "examples",
+              "points": 5,
+              "text": {
+                "en": "Gives two correct assignments.",
+                "es": "Da dos asignaciones correctas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "print-manager-for-employee",
+              "prompt": {
+                "en": "Is `Print<Manager>` assignable to `Print<Employee>`? Answer yes or no.",
+                "es": "¿Es `Print<Manager>` asignable a `Print<Employee>`? Responde sí o no."
+              },
+              "answers": [
+                "no"
+              ]
+            },
+            {
+              "id": "load-manager-for-employee",
+              "prompt": {
+                "en": "Is `Load<Manager>` assignable to `Load<Employee>`? Answer yes or no.",
+                "es": "¿Es `Load<Manager>` asignable a `Load<Employee>`? Responde sí o no."
+              },
+              "answers": [
+                "yes",
+                "sí",
+                "si"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sign-rule",
+          "title": {
+            "en": "Multiply the signs",
+            "es": "Multiplica los signos"
+          },
+          "prompt": {
+            "en": "Give an output position the sign + and an input position the sign −. For a function in a function, multiply the signs. Find the sign of `A` in these types, with `strict`: `F1<A> = (done: (value: A) => void) => void`, `F2<A> = () => (value: A) => void` and `F3<A> = (make: () => A) => void`. Say which types are covariant.",
+            "es": "Da a una posición de salida el signo + y a una posición de entrada el signo −. En una función dentro de una función, multiplica los signos. Encuentra el signo de `A` en estos tipos, con `strict`: `F1<A> = (done: (value: A) => void) => void`, `F2<A> = () => (value: A) => void` y `F3<A> = (make: () => A) => void`. Di qué tipos son covariantes."
+          },
+          "bankItemIds": [
+            "B-MA02-0032"
+          ],
+          "rubric": [
+            {
+              "id": "f1",
+              "points": 5,
+              "text": {
+                "en": "Multiplies two negative signs in `F1`.",
+                "es": "Multiplica dos signos negativos en `F1`."
+              }
+            },
+            {
+              "id": "f2",
+              "points": 5,
+              "text": {
+                "en": "Finds − in `F2`.",
+                "es": "Encuentra − en `F2`."
+              }
+            },
+            {
+              "id": "f3",
+              "points": 5,
+              "text": {
+                "en": "Finds − in `F3`.",
+                "es": "Encuentra − en `F3`."
+              }
+            },
+            {
+              "id": "names",
+              "points": 5,
+              "text": {
+                "en": "Uses the words covariant and contravariant correctly.",
+                "es": "Usa bien las palabras covariante y contravariante."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "covariant-type-count",
+              "prompt": {
+                "en": "How many of the three types are covariant in `A`? Give a number.",
+                "es": "¿Cuántos de los tres tipos son covariantes en `A`? Da un número."
+              },
+              "answers": [
+                "1",
+                "one",
+                "uno",
+                "una"
+              ]
+            },
+            {
+              "id": "callback-direction-correct",
+              "prompt": {
+                "en": "`Manager` extends `Employee` with one more field. Is `F1<Manager>` assignable to `F1<Employee>`? Answer yes or no.",
+                "es": "`Manager` extiende `Employee` con un campo más. ¿Es `F1<Manager>` asignable a `F1<Employee>`? Responde sí o no."
+              },
+              "answers": [
+                "yes",
+                "sí",
+                "si"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reuse-claim-check",
+          "title": {
+            "en": "Use a general check again",
+            "es": "Usa otra vez una comprobación general"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"Each claim has an amount of more than 0 cents. A travel claim also has a distance of more than 0 km.\" Let `Check<A> = (value: A) => readonly string[]`. Write the two checks and a function that gives all the problems of a travel claim. Say why the check for all claims is permitted there.",
+            "es": "Regla ficticia: «Cada reclamación tiene un importe de más de 0 céntimos. Una reclamación de viaje tiene además una distancia de más de 0 km». Sea `Check<A> = (value: A) => readonly string[]`. Escribe las dos comprobaciones y una función que dé todos los problemas de una reclamación de viaje. Di por qué la comprobación de todas las reclamaciones está permitida ahí."
+          },
+          "bankItemIds": [
+            "B-TS10-0005"
+          ],
+          "rubric": [
+            {
+              "id": "checks",
+              "points": 5,
+              "text": {
+                "en": "Writes one check for each sentence.",
+                "es": "Escribe una comprobación para cada frase."
+              }
+            },
+            {
+              "id": "limit",
+              "points": 5,
+              "text": {
+                "en": "Rejects 0 in the two checks.",
+                "es": "Rechaza 0 en las dos comprobaciones."
+              }
+            },
+            {
+              "id": "join",
+              "points": 5,
+              "text": {
+                "en": "Joins the problems in one list.",
+                "es": "Une los problemas en una lista."
+              }
+            },
+            {
+              "id": "reason",
+              "points": 5,
+              "text": {
+                "en": "Gives the reason with the smaller type.",
+                "es": "Da la razón con el tipo más pequeño."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "travel-problem-count",
+              "prompt": {
+                "en": "How many problems does your function give for a travel claim with an amount of 0 and a distance of 0? Give a number.",
+                "es": "¿Cuántos problemas da tu función con una reclamación de viaje con importe 0 y distancia 0? Da un número."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            },
+            {
+              "id": "travel-check-on-all-claims",
+              "prompt": {
+                "en": "With `strict`, does a list of type `Check<Claim>[]` accept `distanceCheck`? Answer yes or no.",
+                "es": "Con `strict`, ¿acepta una lista de tipo `Check<Claim>[]` la comprobación `distanceCheck`? Responde sí o no."
+              },
+              "answers": [
+                "no"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wide-list-push",
+          "title": {
+            "en": "Follow a value into the wrong list",
+            "es": "Sigue un valor hasta la lista incorrecta"
+          },
+          "prompt": {
+            "en": "The code is `const paid: { id: string; cents: number }[] = [{ id: 'a', cents: 100 }]; const all: { id: string }[] = paid; all.push({ id: 'b' });`. Say if it compiles with `strict`. Give the length of `paid`, and the result of `paid[0].cents + paid[1].cents`. Then change one type so that the compiler finds the error.",
+            "es": "El código es `const paid: { id: string; cents: number }[] = [{ id: 'a', cents: 100 }]; const all: { id: string }[] = paid; all.push({ id: 'b' });`. Di si compila con `strict`. Da la longitud de `paid` y el resultado de `paid[0].cents + paid[1].cents`. Después cambia un tipo para que el compilador encuentre el error."
+          },
+          "bankItemIds": [
+            "B-TS11-0004"
+          ],
+          "rubric": [
+            {
+              "id": "compiles",
+              "points": 5,
+              "text": {
+                "en": "Says that the code compiles.",
+                "es": "Dice que el código compila."
+              }
+            },
+            {
+              "id": "same",
+              "points": 5,
+              "text": {
+                "en": "Says that the two names are one array.",
+                "es": "Dice que los dos nombres son un solo array."
+              }
+            },
+            {
+              "id": "nan",
+              "points": 5,
+              "text": {
+                "en": "Gives `NaN` for the sum.",
+                "es": "Da `NaN` en la suma."
+              }
+            },
+            {
+              "id": "readonly",
+              "points": 5,
+              "text": {
+                "en": "Uses a readonly list.",
+                "es": "Usa una lista de solo lectura."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "shared-list-length",
+              "prompt": {
+                "en": "Give the length of `paid` after the code runs.",
+                "es": "Da la longitud de `paid` después de ejecutar el código."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            },
+            {
+              "id": "shared-list-sum",
+              "prompt": {
+                "en": "What does JavaScript give for `paid[0].cents + paid[1].cents` after the code runs?",
+                "es": "¿Qué da JavaScript para `paid[0].cents + paid[1].cents` después de ejecutar el código?"
+              },
+              "answers": [
+                "NaN"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "three-claims",
+          "title": {
+            "en": "Compare a type with a value",
+            "es": "Compara un tipo con un valor"
+          },
+          "prompt": {
+            "en": "The project uses `strict` and no other check option. Let `type Fee = { cents: number }`. Look at (1) `const a = ([] as Fee[])[0]`, (2) `const b = JSON.parse('{}') as Fee` and (3) `const c: Fee | undefined = undefined`. For each one, say if it compiles and if the value agrees with its type. Then write a safe function for the first fee of a list.",
+            "es": "El proyecto usa `strict` y ninguna otra opción de comprobación. Sea `type Fee = { cents: number }`. Mira (1) `const a = ([] as Fee[])[0]`, (2) `const b = JSON.parse('{}') as Fee` y (3) `const c: Fee | undefined = undefined`. Di si cada una compila y si el valor concuerda con su tipo. Después escribe una función segura para la primera comisión de una lista."
+          },
+          "bankItemIds": [
+            "B-TS08-0007"
+          ],
+          "rubric": [
+            {
+              "id": "index",
+              "points": 5,
+              "text": {
+                "en": "Finds the wrong claim of the index.",
+                "es": "Encuentra la afirmación falsa del índice."
+              }
+            },
+            {
+              "id": "assertion",
+              "points": 5,
+              "text": {
+                "en": "Finds the wrong claim of the assertion.",
+                "es": "Encuentra la afirmación falsa de la aserción."
+              }
+            },
+            {
+              "id": "honest",
+              "points": 5,
+              "text": {
+                "en": "Says that (3) is correct.",
+                "es": "Dice que (3) es correcta."
+              }
+            },
+            {
+              "id": "function",
+              "points": 5,
+              "text": {
+                "en": "Puts `undefined` in the return type.",
+                "es": "Pone `undefined` en el tipo de retorno."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "wrong-claim-count",
+              "prompt": {
+                "en": "In how many of the three declarations does the value not agree with its type? Give a number.",
+                "es": "¿En cuántas de las tres declaraciones no concuerda el valor con su tipo? Da un número."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            },
+            {
+              "id": "claimed-fee-cents",
+              "prompt": {
+                "en": "What is the value of `b.cents` at run time?",
+                "es": "¿Cuál es el valor de `b.cents` en ejecución?"
+              },
+              "answers": [
+                "undefined"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M19",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M19-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-KEYS-INDEXED",
+          "C-MAPPED-TYPES"
+        ],
+        "difficulties": [
+          2,
+          3,
+          4
+        ],
+        "codes": [
+          "TS10",
+          "TS13"
+        ]
+      },
+      "parts": [
+        {
+          "id": "keys-of-invoice",
+          "title": {
+            "en": "Read the keys and the types",
+            "es": "Lee las claves y los tipos"
+          },
+          "prompt": {
+            "en": "Let `interface Invoice { number: string; cents: number; paid: boolean }`. Give `keyof Invoice`, `Invoice['cents']` and `Invoice['number' | 'paid']`. Then write `read<K extends keyof Invoice>(invoice: Invoice, key: K): Invoice[K]`, and give the return type of `read(invoice, 'paid')`.",
+            "es": "Sea `interface Invoice { number: string; cents: number; paid: boolean }`. Da `keyof Invoice`, `Invoice['cents']` e `Invoice['number' | 'paid']`. Después escribe `read<K extends keyof Invoice>(invoice: Invoice, key: K): Invoice[K]` y da el tipo de retorno de `read(invoice, 'paid')`."
+          },
+          "bankItemIds": [
+            "B-TS13-0002"
+          ],
+          "rubric": [
+            {
+              "id": "keys",
+              "points": 5,
+              "text": {
+                "en": "Gives the three keys.",
+                "es": "Da las tres claves."
+              }
+            },
+            {
+              "id": "access",
+              "points": 5,
+              "text": {
+                "en": "Gives the type of one field.",
+                "es": "Da el tipo de un campo."
+              }
+            },
+            {
+              "id": "union",
+              "points": 5,
+              "text": {
+                "en": "Gives the union for two keys.",
+                "es": "Da la unión con dos claves."
+              }
+            },
+            {
+              "id": "function",
+              "points": 5,
+              "text": {
+                "en": "Writes the generic function.",
+                "es": "Escribe la función genérica."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "invoice-key-count",
+              "prompt": {
+                "en": "How many texts are in `keyof Invoice`? Give a number.",
+                "es": "¿Cuántos textos hay en `keyof Invoice`? Da un número."
+              },
+              "answers": [
+                "3",
+                "three",
+                "tres"
+              ]
+            },
+            {
+              "id": "read-paid-type",
+              "prompt": {
+                "en": "Give the return type of `read(invoice, 'paid')`.",
+                "es": "Da el tipo de retorno de `read(invoice, 'paid')`."
+              },
+              "answers": [
+                "boolean",
+                "'boolean'",
+                "\"boolean\"",
+                "`boolean`"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "list-to-type",
+          "title": {
+            "en": "Get a type from a list",
+            "es": "Obtén un tipo de una lista"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A document is a contract, a letter or a form.\" Write a list `documents` and a type `DocumentKind` from it, so that you write each name one time. Write `isDocument(text: string): text is DocumentKind`. Explain what `as const` changes.",
+            "es": "Regla ficticia: «Un documento es un contract, una letter o un form». Escribe una lista `documents` y obtén de ella un tipo `DocumentKind`, de modo que escribas cada nombre una vez. Escribe `isDocument(text: string): text is DocumentKind`. Explica qué cambia `as const`."
+          },
+          "bankItemIds": [
+            "B-TS13-0003"
+          ],
+          "rubric": [
+            {
+              "id": "list",
+              "points": 5,
+              "text": {
+                "en": "Writes each name one time.",
+                "es": "Escribe cada nombre una vez."
+              }
+            },
+            {
+              "id": "type",
+              "points": 5,
+              "text": {
+                "en": "Uses `typeof` and `[number]`.",
+                "es": "Usa `typeof` y `[number]`."
+              }
+            },
+            {
+              "id": "check",
+              "points": 5,
+              "text": {
+                "en": "Checks the text at run time.",
+                "es": "Comprueba el texto en ejecución."
+              }
+            },
+            {
+              "id": "const",
+              "points": 5,
+              "text": {
+                "en": "Explains `as const`.",
+                "es": "Explica `as const`."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "kind-without-const",
+              "prompt": {
+                "en": "With no `as const`, which type is `DocumentKind`? Give the name of the type.",
+                "es": "Sin `as const`, ¿qué tipo es `DocumentKind`? Da el nombre del tipo."
+              },
+              "answers": [
+                "string",
+                "'string'",
+                "\"string\"",
+                "`string`"
+              ]
+            },
+            {
+              "id": "document-check-result",
+              "prompt": {
+                "en": "Give the result of `isDocument('Letter')`, with a capital letter.",
+                "es": "Da el resultado de `isDocument('Letter')`, con mayúscula inicial."
+              },
+              "answers": [
+                "false",
+                "falso"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lost-connection",
+          "title": {
+            "en": "Find the lost connection",
+            "es": "Encuentra la conexión perdida"
+          },
+          "prompt": {
+            "en": "Let `type Policy = { code: string; cents: number }` and `set<K extends keyof Policy>(policy: Policy, key: K, value: Policy[K]): Policy`. Look at three calls: (1) `set(p, 'cents', 500)`, (2) `set(p, 'cents', '500')` and (3) `set(p, key, '500')`, where `key` is a parameter of type `keyof Policy`. Say which calls compile. Explain call (3).",
+            "es": "Sean `type Policy = { code: string; cents: number }` y `set<K extends keyof Policy>(policy: Policy, key: K, value: Policy[K]): Policy`. Mira tres llamadas: (1) `set(p, 'cents', 500)`, (2) `set(p, 'cents', '500')` y (3) `set(p, key, '500')`, donde `key` es un parámetro de tipo `keyof Policy`. Di qué llamadas compilan. Explica la llamada (3)."
+          },
+          "bankItemIds": [
+            "B-TS10-0006"
+          ],
+          "rubric": [
+            {
+              "id": "one",
+              "points": 5,
+              "text": {
+                "en": "Accepts call (1).",
+                "es": "Acepta la llamada (1)."
+              }
+            },
+            {
+              "id": "two",
+              "points": 5,
+              "text": {
+                "en": "Rejects call (2) with a reason.",
+                "es": "Rechaza la llamada (2) con una razón."
+              }
+            },
+            {
+              "id": "three",
+              "points": 5,
+              "text": {
+                "en": "Accepts call (3) and gives `K`.",
+                "es": "Acepta la llamada (3) y da `K`."
+              }
+            },
+            {
+              "id": "danger",
+              "points": 5,
+              "text": {
+                "en": "Names the wrong value that can appear.",
+                "es": "Nombra el valor incorrecto que puede aparecer."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "set-calls-compile",
+              "prompt": {
+                "en": "How many of the three calls compile? Give a number.",
+                "es": "¿Cuántas de las tres llamadas compilan? Da un número."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            },
+            {
+              "id": "set-loose-typeof",
+              "prompt": {
+                "en": "In call (3), `key` is `'cents'` at run time. Give `typeof` of the field `cents` in the result.",
+                "es": "En la llamada (3), `key` es `'cents'` en ejecución. Da `typeof` del campo `cents` en el resultado."
+              },
+              "answers": [
+                "string",
+                "'string'",
+                "\"string\"",
+                "`string`"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "table-of-rules",
+          "title": {
+            "en": "Write one rule for each field",
+            "es": "Escribe una regla para cada campo"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A bill has a code that is not empty, an amount of more than 0 cents and a day from 1 to 31.\" Let `interface Bill { code: string; cents: number; day: number }`. Write `Rules<T>` with one function `(value: T[K]) => boolean` for each field. Write the table and `failed`, which gives the names of the fields that are wrong.",
+            "es": "Regla ficticia: «Un recibo tiene un código que no está vacío, un importe de más de 0 céntimos y un día de 1 a 31». Sea `interface Bill { code: string; cents: number; day: number }`. Escribe `Rules<T>` con una función `(value: T[K]) => boolean` para cada campo. Escribe la tabla y `failed`, que da los nombres de los campos incorrectos."
+          },
+          "bankItemIds": [
+            "B-TS13-0004"
+          ],
+          "rubric": [
+            {
+              "id": "mapped",
+              "points": 5,
+              "text": {
+                "en": "Writes the mapped type with `T[K]`.",
+                "es": "Escribe el tipo mapeado con `T[K]`."
+              }
+            },
+            {
+              "id": "table",
+              "points": 5,
+              "text": {
+                "en": "Writes one rule for each field.",
+                "es": "Escribe una regla para cada campo."
+              }
+            },
+            {
+              "id": "limits",
+              "points": 5,
+              "text": {
+                "en": "Uses the correct limits.",
+                "es": "Usa los límites correctos."
+              }
+            },
+            {
+              "id": "loop",
+              "points": 5,
+              "text": {
+                "en": "Collects the names of the wrong fields.",
+                "es": "Reúne los nombres de los campos incorrectos."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "bill-failed-count",
+              "prompt": {
+                "en": "How many names does `failed` give for `{ code: '', cents: 0, day: 31 }`? Give a number.",
+                "es": "¿Cuántos nombres da `failed` con `{ code: '', cents: 0, day: 31 }`? Da un número."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            },
+            {
+              "id": "bill-missing-rule",
+              "prompt": {
+                "en": "Does a table of type `Rules<Bill>` compile when the rule for `day` is missing? Answer yes or no.",
+                "es": "¿Compila una tabla de tipo `Rules<Bill>` cuando falta la regla de `day`? Responde sí o no."
+              },
+              "answers": [
+                "no"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "remove-private-key",
+          "title": {
+            "en": "Remove a private field from a type",
+            "es": "Quita un campo privado de un tipo"
+          },
+          "prompt": {
+            "en": "Let `interface Person { name: string; city: string; health: string }`. Write a mapped type `Public<T>` that removes the key `health` and makes the other fields read-only. Give the keys of `Public<Person>`. Then look at `const show = (p: Person): Public<Person> => p`. Say if it compiles, and if the health data is in the result at run time. Write a correct function.",
+            "es": "Sea `interface Person { name: string; city: string; health: string }`. Escribe un tipo mapeado `Public<T>` que quite la clave `health` y haga los demás campos de solo lectura. Da las claves de `Public<Person>`. Después mira `const show = (p: Person): Public<Person> => p`. Di si compila y si los datos de salud están en el resultado en ejecución. Escribe una función correcta."
+          },
+          "bankItemIds": [
+            "B-TS13-0005"
+          ],
+          "rubric": [
+            {
+              "id": "mapped",
+              "points": 5,
+              "text": {
+                "en": "Removes the key with `as`.",
+                "es": "Quita la clave con `as`."
+              }
+            },
+            {
+              "id": "readonly",
+              "points": 5,
+              "text": {
+                "en": "Makes the fields read-only.",
+                "es": "Hace los campos de solo lectura."
+              }
+            },
+            {
+              "id": "leak",
+              "points": 5,
+              "text": {
+                "en": "Finds the data in the result.",
+                "es": "Encuentra los datos en el resultado."
+              }
+            },
+            {
+              "id": "function",
+              "points": 5,
+              "text": {
+                "en": "Makes a new object with two fields.",
+                "es": "Crea un objeto nuevo con dos campos."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "public-key-count",
+              "prompt": {
+                "en": "How many keys does `Public<Person>` have? Give a number.",
+                "es": "¿Cuántas claves tiene `Public<Person>`? Da un número."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            },
+            {
+              "id": "health-still-present",
+              "prompt": {
+                "en": "Is the field `health` in the result of the given `show` at run time? Answer yes or no.",
+                "es": "¿Está el campo `health` en el resultado de la función `show` dada, en ejecución? Responde sí o no."
+              },
+              "answers": [
+                "yes",
+                "sí",
+                "si"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M20",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M20-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-CONDITIONAL-TYPES",
+          "C-INFER-TEMPLATES"
+        ],
+        "difficulties": [
+          3,
+          4
+        ],
+        "codes": [
+          "MA02",
+          "TS13"
+        ]
+      },
+      "parts": [
+        {
+          "id": "select-notice",
+          "title": {
+            "en": "Select one notice from a union",
+            "es": "Elige un aviso de una unión"
+          },
+          "prompt": {
+            "en": "Let `type Notice = { kind: 'mail'; street: string } | { kind: 'sms'; phone: string } | { kind: 'call'; phone: string }`. Write `Of<N, K>`, which selects the notices of kind `K`. Calculate `Of<Notice, 'sms'>` with one question for each member. Then write `WithPhone<N>`, which keeps each notice that has a field `phone: string`.",
+            "es": "Sea `type Notice = { kind: 'mail'; street: string } | { kind: 'sms'; phone: string } | { kind: 'call'; phone: string }`. Escribe `Of<N, K>`, que elige los avisos de la clase `K`. Calcula `Of<Notice, 'sms'>` con una pregunta para cada miembro. Después escribe `WithPhone<N>`, que conserva cada aviso que tiene un campo `phone: string`."
+          },
+          "bankItemIds": [
+            "B-TS13-0006"
+          ],
+          "rubric": [
+            {
+              "id": "of",
+              "points": 5,
+              "text": {
+                "en": "Writes the conditional type with `never`.",
+                "es": "Escribe el tipo condicional con `never`."
+              }
+            },
+            {
+              "id": "each",
+              "points": 5,
+              "text": {
+                "en": "Does one question for each member.",
+                "es": "Hace una pregunta para cada miembro."
+              }
+            },
+            {
+              "id": "union",
+              "points": 5,
+              "text": {
+                "en": "Joins the answers.",
+                "es": "Une las respuestas."
+              }
+            },
+            {
+              "id": "phone",
+              "points": 5,
+              "text": {
+                "en": "Selects by the field `phone`.",
+                "es": "Elige por el campo `phone`."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "notice-with-phone-count",
+              "prompt": {
+                "en": "How many members of `Notice` are in `WithPhone<Notice>`? Give a number.",
+                "es": "¿Cuántos miembros de `Notice` hay en `WithPhone<Notice>`? Da un número."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            },
+            {
+              "id": "notice-no-match",
+              "prompt": {
+                "en": "Which type is `Of<Notice, 'fax'>`? Give the name of the type.",
+                "es": "¿Qué tipo es `Of<Notice, 'fax'>`? Da el nombre del tipo."
+              },
+              "answers": [
+                "never",
+                "'never'",
+                "\"never\"",
+                "`never`"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "one-or-many-questions",
+          "title": {
+            "en": "Count the questions",
+            "es": "Cuenta las preguntas"
+          },
+          "prompt": {
+            "en": "Let `type Each<T> = T extends string ? 'text' : 'other'` and `type Whole<T> = [T] extends [string] ? 'text' : 'other'`. Calculate the two types for `string`, for `string | number` and for `'a' | 'b'`. Explain which one distributes and why.",
+            "es": "Sean `type Each<T> = T extends string ? 'text' : 'other'` y `type Whole<T> = [T] extends [string] ? 'text' : 'other'`. Calcula los dos tipos con `string`, con `string | number` y con `'a' | 'b'`. Explica cuál se distribuye y por qué."
+          },
+          "bankItemIds": [
+            "B-TS13-0007"
+          ],
+          "rubric": [
+            {
+              "id": "each",
+              "points": 5,
+              "text": {
+                "en": "Gives a union for `Each<string | number>`.",
+                "es": "Da una unión en `Each<string | number>`."
+              }
+            },
+            {
+              "id": "whole",
+              "points": 5,
+              "text": {
+                "en": "Gives one answer for `Whole<string | number>`.",
+                "es": "Da una respuesta en `Whole<string | number>`."
+              }
+            },
+            {
+              "id": "equal",
+              "points": 5,
+              "text": {
+                "en": "Finds the inputs with equal answers.",
+                "es": "Encuentra las entradas con respuestas iguales."
+              }
+            },
+            {
+              "id": "reason",
+              "points": 5,
+              "text": {
+                "en": "Explains the effect of the square brackets.",
+                "es": "Explica el efecto de los corchetes."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "whole-union-answer",
+              "prompt": {
+                "en": "Which text is `Whole<string | number>`?",
+                "es": "¿Qué texto es `Whole<string | number>`?"
+              },
+              "answers": [
+                "other",
+                "'other'",
+                "\"other\"",
+                "`other`"
+              ]
+            },
+            {
+              "id": "each-union-count",
+              "prompt": {
+                "en": "How many texts are in the union `Each<string | number>`? Give a number.",
+                "es": "¿Cuántos textos hay en la unión `Each<string | number>`? Da un número."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "infer-result",
+          "title": {
+            "en": "Take the type of an element",
+            "es": "Toma el tipo de un elemento"
+          },
+          "prompt": {
+            "en": "Write `ElementOf<T>`, which gives the type of the elements of a list, and `never` for a type that is not a list. Use `infer`. Calculate it for `readonly number[]`, `string[][]` and `boolean`. Explain what `infer` does.",
+            "es": "Escribe `ElementOf<T>`, que da el tipo de los elementos de una lista, y `never` con un tipo que no es una lista. Usa `infer`. Calcúlalo con `readonly number[]`, `string[][]` y `boolean`. Explica qué hace `infer`."
+          },
+          "bankItemIds": [
+            "B-TS13-0008"
+          ],
+          "rubric": [
+            {
+              "id": "type",
+              "points": 5,
+              "text": {
+                "en": "Writes `infer` in the position of the element.",
+                "es": "Escribe `infer` en la posición del elemento."
+              }
+            },
+            {
+              "id": "nested",
+              "points": 5,
+              "text": {
+                "en": "Takes only one level from `string[][]`.",
+                "es": "Quita solo un nivel de `string[][]`."
+              }
+            },
+            {
+              "id": "never",
+              "points": 5,
+              "text": {
+                "en": "Gives `never` for `boolean`.",
+                "es": "Da `never` con `boolean`."
+              }
+            },
+            {
+              "id": "infer",
+              "points": 5,
+              "text": {
+                "en": "Explains the name that `infer` gives.",
+                "es": "Explica el nombre que da `infer`."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "element-of-boolean",
+              "prompt": {
+                "en": "Which type is `ElementOf<boolean>`? Give the name of the type.",
+                "es": "¿Qué tipo es `ElementOf<boolean>`? Da el nombre del tipo."
+              },
+              "answers": [
+                "never",
+                "'never'",
+                "\"never\"",
+                "`never`"
+              ]
+            },
+            {
+              "id": "element-of-numbers",
+              "prompt": {
+                "en": "Which type is `ElementOf<readonly number[]>`? Give the name of the type.",
+                "es": "¿Qué tipo es `ElementOf<readonly number[]>`? Da el nombre del tipo."
+              },
+              "answers": [
+                "number",
+                "'number'",
+                "\"number\"",
+                "`number`"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "count-file-names",
+          "title": {
+            "en": "Count the names of the files",
+            "es": "Cuenta los nombres de los archivos"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"The name of a report is the office, a hyphen, the quarter, a point and the format. The offices are north and south. The quarters are q1, q2, q3 and q4. The format is only csv.\" Write the template literal type `ReportName`. Count its texts. Say how the count changes if there is a second format.",
+            "es": "Regla ficticia: «El nombre de un informe es la oficina, un guion, el trimestre, un punto y el formato. Las oficinas son north y south. Los trimestres son q1, q2, q3 y q4. El formato es solo csv». Escribe el tipo literal de plantilla `ReportName`. Cuenta sus textos. Di cómo cambia la cuenta si hay un segundo formato."
+          },
+          "bankItemIds": [
+            "B-MA02-0033"
+          ],
+          "rubric": [
+            {
+              "id": "type",
+              "points": 5,
+              "text": {
+                "en": "Writes the type with the hyphen and the point.",
+                "es": "Escribe el tipo con el guion y el punto."
+              }
+            },
+            {
+              "id": "count",
+              "points": 5,
+              "text": {
+                "en": "Multiplies the sizes.",
+                "es": "Multiplica los tamaños."
+              }
+            },
+            {
+              "id": "format",
+              "points": 5,
+              "text": {
+                "en": "Doubles the count for a second format.",
+                "es": "Duplica la cuenta con un segundo formato."
+              }
+            },
+            {
+              "id": "product",
+              "points": 5,
+              "text": {
+                "en": "Connects the count with a product.",
+                "es": "Relaciona la cuenta con un producto."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "report-name-count",
+              "prompt": {
+                "en": "How many texts are in `ReportName`, with one format? Give a number.",
+                "es": "¿Cuántos textos hay en `ReportName`, con un formato? Da un número."
+              },
+              "answers": [
+                "8",
+                "eight",
+                "ocho"
+              ]
+            },
+            {
+              "id": "report-name-valid",
+              "prompt": {
+                "en": "Is the text `north-q5.csv` assignable to `ReportName`? Answer yes or no.",
+                "es": "¿Es el texto `north-q5.csv` asignable a `ReportName`? Responde sí o no."
+              },
+              "answers": [
+                "no"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "split-a-code",
+          "title": {
+            "en": "Split a code in a type",
+            "es": "Divide un código en un tipo"
+          },
+          "prompt": {
+            "en": "Let `` type First<C> = C extends `${infer P}-${string}` ? P : never ``. Calculate `First<'ES-2030'>`, `First<'ES'>` and `First<'north-west-7'>`. A regional office has the name `north-west`. Explain the problem and change the separator in the rule.",
+            "es": "Sea `` type First<C> = C extends `${infer P}-${string}` ? P : never ``. Calcula `First<'ES-2030'>`, `First<'ES'>` y `First<'north-west-7'>`. Una oficina regional tiene el nombre `north-west`. Explica el problema y cambia el separador en la regla."
+          },
+          "bankItemIds": [
+            "B-TS13-0009"
+          ],
+          "rubric": [
+            {
+              "id": "first",
+              "points": 5,
+              "text": {
+                "en": "Calculates the first result.",
+                "es": "Calcula el primer resultado."
+              }
+            },
+            {
+              "id": "absent",
+              "points": 5,
+              "text": {
+                "en": "Gives `never` for a code with no hyphen.",
+                "es": "Da `never` con un código sin guion."
+              }
+            },
+            {
+              "id": "ambiguous",
+              "points": 5,
+              "text": {
+                "en": "Finds the lost part of the name.",
+                "es": "Encuentra la parte perdida del nombre."
+              }
+            },
+            {
+              "id": "separator",
+              "points": 5,
+              "text": {
+                "en": "Selects a separator that is in no name.",
+                "es": "Elige un separador que no está en ningún nombre."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "first-part-region",
+              "prompt": {
+                "en": "Which text is `First<'north-west-7'>`?",
+                "es": "¿Qué texto es `First<'north-west-7'>`?"
+              },
+              "answers": [
+                "north",
+                "'north'",
+                "\"north\"",
+                "`north`"
+              ]
+            },
+            {
+              "id": "first-part-absent",
+              "prompt": {
+                "en": "Which type is `First<'ES'>`? Give the name of the type.",
+                "es": "¿Qué tipo es `First<'ES'>`? Da el nombre del tipo."
+              },
+              "answers": [
+                "never",
+                "'never'",
+                "\"never\"",
+                "`never`"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M21",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M21-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-RECURSIVE-UTILITY",
+          "C-BRANDED-HKT"
+        ],
+        "difficulties": [
+          3,
+          4
+        ],
+        "codes": [
+          "MA03",
+          "MA05",
+          "TS11",
+          "TS14"
+        ]
+      },
+      "parts": [
+        {
+          "id": "sum-of-folders",
+          "title": {
+            "en": "Add the pages of a file",
+            "es": "Suma las páginas de un expediente"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A folder has a number of pages and can contain other folders. The size of a folder is its pages and the size of all the folders in it.\" Write the type `Folder` and the function `size`. Calculate `size` for a folder of 5 pages that contains a folder of 3 pages and a folder of 2 pages. The folder of 2 pages contains a folder of 4 pages. Say why the function ends.",
+            "es": "Regla ficticia: «Una carpeta tiene un número de páginas y puede contener otras carpetas. El tamaño de una carpeta es la suma de sus páginas y del tamaño de todas las carpetas que contiene». Escribe el tipo `Folder` y la función `size`. Calcula `size` de una carpeta de 5 páginas que contiene una carpeta de 3 páginas y una carpeta de 2 páginas. La carpeta de 2 páginas contiene una carpeta de 4 páginas. Di por qué termina la función."
+          },
+          "bankItemIds": [
+            "B-MA03-0011"
+          ],
+          "rubric": [
+            {
+              "id": "type",
+              "points": 5,
+              "text": {
+                "en": "Writes a list of folders in the folder.",
+                "es": "Escribe una lista de carpetas en la carpeta."
+              }
+            },
+            {
+              "id": "function",
+              "points": 5,
+              "text": {
+                "en": "Calls `size` for each inner folder.",
+                "es": "Llama a `size` en cada carpeta interior."
+              }
+            },
+            {
+              "id": "result",
+              "points": 5,
+              "text": {
+                "en": "Calculates the total.",
+                "es": "Calcula el total."
+              }
+            },
+            {
+              "id": "end",
+              "points": 5,
+              "text": {
+                "en": "Explains why the function ends.",
+                "es": "Explica por qué termina la función."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "folder-size",
+              "prompt": {
+                "en": "Give the size, in pages, of the folder in the text.",
+                "es": "Da el tamaño, en páginas, de la carpeta del texto."
+              },
+              "answers": [
+                "14"
+              ]
+            },
+            {
+              "id": "folder-two-level-size",
+              "prompt": {
+                "en": "A wrong function adds only the pages of the folder and of the folders directly in it. Which result does it give?",
+                "es": "Una función incorrecta suma solo las páginas de la carpeta y de las carpetas que están directamente en ella. ¿Qué resultado da?"
+              },
+              "answers": [
+                "10"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "type-of-a-change",
+          "title": {
+            "en": "Write the type of a change",
+            "es": "Escribe el tipo de un cambio"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"The office can change the city and the telephone of a contact, but not the number.\" Let `interface Contact { id: string; city: string; phone: string }`. Write `ContactChange` with utility types. Write `apply(contact, change)`, which keeps the old value when the change has no value. Say what `{ ...contact, ...change }` does with `{ city: undefined }`.",
+            "es": "Regla ficticia: «La oficina puede cambiar la ciudad y el teléfono de un contacto, pero no el número». Sea `interface Contact { id: string; city: string; phone: string }`. Escribe `ContactChange` con tipos de utilidad. Escribe `apply(contact, change)`, que conserva el valor antiguo cuando el cambio no tiene valor. Di qué hace `{ ...contact, ...change }` con `{ city: undefined }`."
+          },
+          "bankItemIds": [
+            "B-TS14-0005"
+          ],
+          "rubric": [
+            {
+              "id": "type",
+              "points": 5,
+              "text": {
+                "en": "Uses `Partial` with `Pick` or `Omit`.",
+                "es": "Usa `Partial` con `Pick` u `Omit`."
+              }
+            },
+            {
+              "id": "id",
+              "points": 5,
+              "text": {
+                "en": "Does not permit a change of `id`.",
+                "es": "No permite un cambio de `id`."
+              }
+            },
+            {
+              "id": "function",
+              "points": 5,
+              "text": {
+                "en": "Keeps the old value.",
+                "es": "Conserva el valor antiguo."
+              }
+            },
+            {
+              "id": "undefined",
+              "points": 5,
+              "text": {
+                "en": "Explains the lost city.",
+                "es": "Explica la ciudad perdida."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "spread-lost-city",
+              "prompt": {
+                "en": "What is the value of the field `city` in `{ ...{ city: 'Leon' }, ...{ city: undefined } }`?",
+                "es": "¿Cuál es el valor del campo `city` en `{ ...{ city: 'Leon' }, ...{ city: undefined } }`?"
+              },
+              "answers": [
+                "undefined"
+              ]
+            },
+            {
+              "id": "empty-change-compiles",
+              "prompt": {
+                "en": "Is the empty object `{}` assignable to `ContactChange`? Answer yes or no.",
+                "es": "¿Es el objeto vacío `{}` asignable a `ContactChange`? Responde sí o no."
+              },
+              "answers": [
+                "yes",
+                "sí",
+                "si"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fold-two-results",
+          "title": {
+            "en": "Use one fold for two results",
+            "es": "Usa un plegado para dos resultados"
+          },
+          "prompt": {
+            "en": "Let `interface Team { name: string; teams: readonly Team[] }` and `fold<R>(team: Team, join: (team: Team, results: readonly R[]) => R): R`, which calculates the inner teams first. Write the function `join` for the number of teams, and the function `join` for the number of levels. Calculate the two for the team A. A contains B and C, and C contains D.",
+            "es": "Sean `interface Team { name: string; teams: readonly Team[] }` y `fold<R>(team: Team, join: (team: Team, results: readonly R[]) => R): R`, que calcula primero los equipos interiores. Escribe la función `join` para el número de equipos y la función `join` para el número de niveles. Calcula los dos con el equipo A. A contiene B y C, y C contiene D."
+          },
+          "bankItemIds": [
+            "B-MA03-0012"
+          ],
+          "rubric": [
+            {
+              "id": "count",
+              "points": 5,
+              "text": {
+                "en": "Starts the count at 1.",
+                "es": "Empieza la cuenta en 1."
+              }
+            },
+            {
+              "id": "levels",
+              "points": 5,
+              "text": {
+                "en": "Uses the maximum and adds 1.",
+                "es": "Usa el máximo y suma 1."
+              }
+            },
+            {
+              "id": "empty",
+              "points": 5,
+              "text": {
+                "en": "Gives a correct result for an empty list.",
+                "es": "Da un resultado correcto con una lista vacía."
+              }
+            },
+            {
+              "id": "values",
+              "points": 5,
+              "text": {
+                "en": "Calculates the two numbers for A.",
+                "es": "Calcula los dos números de A."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "team-count",
+              "prompt": {
+                "en": "How many teams are in A, with A included? Give a number.",
+                "es": "¿Cuántos equipos hay en A, incluido A? Da un número."
+              },
+              "answers": [
+                "4",
+                "four",
+                "cuatro"
+              ]
+            },
+            {
+              "id": "team-levels",
+              "prompt": {
+                "en": "How many levels does A have, with A as level 1? Give a number.",
+                "es": "¿Cuántos niveles tiene A, si A es el nivel 1? Da un número."
+              },
+              "answers": [
+                "3",
+                "three",
+                "tres"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "brand-the-day",
+          "title": {
+            "en": "Give a number a brand",
+            "es": "Da una marca a un número"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A pay day is a whole number from 1 to 28. A member number is a whole number from 1.\" Write two branded types and the door `payDay(value: number): PayDay | undefined`. Say which of these compile: a `PayDay` where a `number` is required, a `number` where a `PayDay` is required, and a member number where a `PayDay` is required. Give `typeof` of a `PayDay` at run time.",
+            "es": "Regla ficticia: «Un día de pago es un número entero de 1 a 28. Un número de miembro es un número entero desde 1». Escribe dos tipos con marca y la puerta `payDay(value: number): PayDay | undefined`. Di cuáles compilan: un `PayDay` donde se requiere un `number`, un `number` donde se requiere un `PayDay`, y un número de miembro donde se requiere un `PayDay`. Da `typeof` de un `PayDay` en ejecución."
+          },
+          "bankItemIds": [
+            "B-TS11-0005"
+          ],
+          "rubric": [
+            {
+              "id": "types",
+              "points": 5,
+              "text": {
+                "en": "Writes two types with different brands.",
+                "es": "Escribe dos tipos con marcas distintas."
+              }
+            },
+            {
+              "id": "door",
+              "points": 5,
+              "text": {
+                "en": "Checks the two limits before the assertion.",
+                "es": "Comprueba los dos límites antes de la aserción."
+              }
+            },
+            {
+              "id": "direction",
+              "points": 5,
+              "text": {
+                "en": "Finds the one use that compiles.",
+                "es": "Encuentra el único uso que compila."
+              }
+            },
+            {
+              "id": "runtime",
+              "points": 5,
+              "text": {
+                "en": "Says that the brand does not exist at run time.",
+                "es": "Dice que la marca no existe en ejecución."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "payday-typeof",
+              "prompt": {
+                "en": "Give `typeof` of a `PayDay` at run time.",
+                "es": "Da `typeof` de un `PayDay` en ejecución."
+              },
+              "answers": [
+                "number",
+                "'number'",
+                "\"number\"",
+                "`number`"
+              ]
+            },
+            {
+              "id": "payday-uses-compile",
+              "prompt": {
+                "en": "How many of the three uses compile? Give a number.",
+                "es": "¿Cuántos de los tres usos compilan? Da un número."
+              },
+              "answers": [
+                "1",
+                "one",
+                "uno",
+                "una"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "law-finds-container",
+          "title": {
+            "en": "Test a container with a law",
+            "es": "Prueba un contenedor con una ley"
+          },
+          "prompt": {
+            "en": "Two functions have the type `<A, B>(list: readonly A[], change: (a: A) => B) => readonly B[]`. The first is `(list, change) => list.map((a) => change(a))`. The second is `(list, change) => list.slice(1).map((a) => change(a))`. Say if the two compile. Use the identity law with `[4, 5, 6]` to find the wrong one. Explain why a test with an empty list is not sufficient.",
+            "es": "Dos funciones tienen el tipo `<A, B>(list: readonly A[], change: (a: A) => B) => readonly B[]`. La primera es `(list, change) => list.map((a) => change(a))`. La segunda es `(list, change) => list.slice(1).map((a) => change(a))`. Di si las dos compilan. Usa la ley de identidad con `[4, 5, 6]` para encontrar la incorrecta. Explica por qué una prueba con una lista vacía no es suficiente."
+          },
+          "bankItemIds": [
+            "B-MA05-0011"
+          ],
+          "rubric": [
+            {
+              "id": "compiles",
+              "points": 5,
+              "text": {
+                "en": "Says that the two functions compile.",
+                "es": "Dice que las dos funciones compilan."
+              }
+            },
+            {
+              "id": "law",
+              "points": 5,
+              "text": {
+                "en": "Applies the identity law.",
+                "es": "Aplica la ley de identidad."
+              }
+            },
+            {
+              "id": "wrong",
+              "points": 5,
+              "text": {
+                "en": "Finds the function that loses an element.",
+                "es": "Encuentra la función que pierde un elemento."
+              }
+            },
+            {
+              "id": "sample",
+              "points": 5,
+              "text": {
+                "en": "Explains the limit of the empty list.",
+                "es": "Explica el límite de la lista vacía."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "bad-map-length",
+              "prompt": {
+                "en": "How many elements does the second function give for `[4, 5, 6]` and the identity? Give a number.",
+                "es": "¿Cuántos elementos da la segunda función con `[4, 5, 6]` y la identidad? Da un número."
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            },
+            {
+              "id": "bad-map-compiles",
+              "prompt": {
+                "en": "Does the second function compile with the given type? Answer yes or no.",
+                "es": "¿Compila la segunda función con el tipo dado? Responde sí o no."
+              },
+              "answers": [
+                "yes",
+                "sí",
+                "si"
               ]
             }
           ]

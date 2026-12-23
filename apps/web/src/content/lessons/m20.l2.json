@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 5,
+  "id": "M20.L2",
+  "moduleId": "M20",
+  "title": {
+    "en": "Calculate the names of the columns",
+    "es": "Calcula los nombres de las columnas"
+  },
+  "concepts": [
+    "C-INFER-TEMPLATES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M19"
+    ],
+    "lessons": [
+      "M20.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "conditional-types",
+      "const-assertions",
+      "infer",
+      "template-literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-TEMPLATE-LITERALS",
+        "locator": "Template Literal Types",
+        "supportedClaim": "With unions in the positions of a template literal type, the compiler makes each combination."
+      },
+      {
+        "sourceId": "SRC-TS-CONDITIONAL-TYPES",
+        "locator": "Conditional Types",
+        "supportedClaim": "A conditional type can select a type with a question about assignability."
+      }
+    ],
+    "adaptationDescription": "Template literal types come from the TypeScript handbook. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Calculate the texts of a template literal type.",
+      "es": "Calcular los textos de un tipo literal de plantilla."
+    },
+    {
+      "en": "Take a part of a text type with `infer`.",
+      "es": "Tomar una parte de un tipo de texto con `infer`."
+    },
+    {
+      "en": "Find a separator that makes a name ambiguous.",
+      "es": "Encontrar un separador que hace ambiguo un nombre."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"The contribution report has one column for each plan and each period. The plans are basic and plus. The periods are month and year. The name of a column is the plan, a low line and the period, for example basic_year. The yearly amount is 12 times the monthly amount.\"",
+          "es": "Esta regla de pensiones es ficticia: «El informe de contribuciones tiene una columna para cada plan y cada periodo. Los planes son basic y plus. Los periodos son month y year. El nombre de una columna es el plan, un guion bajo y el periodo, por ejemplo basic_year. El importe anual es 12 veces el importe mensual»."
+        },
+        {
+          "en": "The set of columns is a product: 2 plans × 2 periods = 4 columns.",
+          "es": "El conjunto de columnas es un producto: 2 planes × 2 periodos = 4 columnas."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution writes the four columns by hand. You can read it in one look, and it is correct. For four columns that never change, use it.",
+          "es": "La solución simple escribe las cuatro columnas a mano. Se lee de un vistazo, y es correcta. Con cuatro columnas que nunca cambian, úsala."
+        },
+        {
+          "en": "A third plan adds two columns, and a third period adds one column for each plan. A name with a spelling mistake is a normal text, so the compiler does not find it.",
+          "es": "Un tercer plan añade dos columnas, y un tercer periodo añade una columna para cada plan. Un nombre con un error de escritura es un texto normal, así que el compilador no lo encuentra."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Template literal types",
+        "es": "Tipos literales de plantilla"
+      },
+      "paragraphs": [
+        {
+          "en": "`` `${Plan}_${Period}` `` in a type position is a set of texts. The compiler makes each combination of the two unions. So the type `Column` has 4 texts: it is the product of module 10, written as names.",
+          "es": "`` `${Plan}_${Period}` `` en una posición de tipo es un conjunto de textos. El compilador crea cada combinación de las dos uniones. Por eso el tipo `Column` tiene 4 textos: es el producto del módulo 10, escrito como nombres."
+        },
+        {
+          "en": "You can also go back. `` C extends `${infer P}_${string}` ? P : never `` asks if a text type has a low line and gives the part before it. For `plus_year` the answer is `plus`.",
+          "es": "También puedes volver. `` C extends `${infer P}_${string}` ? P : never `` pregunta si un tipo de texto tiene un guion bajo y da la parte anterior. Con `plus_year` la respuesta es `plus`."
+        },
+        {
+          "en": "This return is correct only when no plan has a low line in its name. For `basic_old_year`, the part before the first low line is `basic`, and `old` is lost. Then the names are not a faithful copy of the pairs.",
+          "es": "Esta vuelta es correcta solo cuando ningún plan tiene un guion bajo en su nombre. Con `basic_old_year`, la parte anterior al primer guion bajo es `basic`, y `old` se pierde. Entonces los nombres no son una copia fiel de los pares."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks each column name in the code. It does not check that the loops write all the columns: `row` starts as an empty object with an assertion.",
+          "es": "El compilador comprueba cada nombre de columna en el código. No comprueba que los bucles escriban todas las columnas: `row` empieza como un objeto vacío con una aserción."
+        },
+        {
+          "en": "The tests compare the row with the simple solution and count the columns.",
+          "es": "Las pruebas comparan la fila con la solución simple y cuentan las columnas."
+        },
+        {
+          "en": "The proof has two loops. The first visits each plan, and the second visits each period. So each pair is visited one time and gets its column. The two lists are the source of the two types, so the set of the names in the loops is the set `Column`.",
+          "es": "La demostración tiene dos bucles. El primero visita cada plan, y el segundo visita cada periodo. Por eso cada par se visita una vez y recibe su columna. Las dos listas son el origen de los dos tipos, así que el conjunto de nombres de los bucles es el conjunto `Column`."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare four written names with calculated names.",
+      "es": "Continúa en pension-lab. Compara cuatro nombres escritos con nombres calculados."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/column-simple.ts\nexport function simpleRow(basic: number, plus: number) {\n  return {\n    basic_month: basic,\n    basic_year: basic * 12,\n    plus_month: plus,\n    plus_year: plus * 12,\n  };\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/column-simple.ts. The four names are written by hand.",
+          "es": "Guarda esto como src/column-simple.ts. Los cuatro nombres están escritos a mano."
+        }
+      },
+      {
+        "text": "// src/column.ts\nexport const plans = ['basic', 'plus'] as const;\nexport const periods = ['month', 'year'] as const;\nexport type Plan = (typeof plans)[number];\nexport type Period = (typeof periods)[number];\nexport type Column = `${Plan}_${Period}`;\n\nconst months: Readonly<Record<Period, number>> = { month: 1, year: 12 };\n\nexport function columnRow(monthly: Readonly<Record<Plan, number>>): Record<Column, number> {\n  const row = {} as Record<Column, number>;\n  for (const plan of plans) {\n    for (const period of periods) {\n      row[`${plan}_${period}`] = monthly[plan] * months[period];\n    }\n  }\n  return row;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/column.ts. The two lists give the types and the loops.",
+          "es": "Guarda esto como src/column.ts. Las dos listas dan los tipos y los bucles."
+        }
+      },
+      {
+        "text": "// src/column-checks.ts\nimport type { Column } from './column.js';\n\nexport const good: Column = 'plus_year';\n// @ts-expect-error the period has a spelling mistake.\nexport const badPeriod: Column = 'plus_yaer';\n\ntype PlanOf<C> = C extends `${infer P}_${string}` ? P : never;\nexport const plan: PlanOf<'plus_year'> = 'plus';\n// @ts-expect-error the plan of this column is plus.\nexport const wrongPlan: PlanOf<'plus_year'> = 'basic';\n\n// The first low line is the end of the plan, so \"old\" is lost.\nexport const lost: PlanOf<'basic_old_year'> = 'basic';\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/column-checks.ts. Two lines are expected errors. The last line shows the ambiguous name.",
+          "es": "Guarda esto como src/column-checks.ts. Dos líneas son errores esperados. La última línea muestra el nombre ambiguo."
+        }
+      },
+      {
+        "text": "// test/column.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { simpleRow } from '../dist/column-simple.js';\nimport { columnRow, periods, plans } from '../dist/column.js';\n\ntest('the calculated row agrees with the simple row', () => {\n  assert.deepEqual(columnRow({ basic: 5000, plus: 8000 }), simpleRow(5000, 8000));\n});\n\ntest('the number of columns is a product', () => {\n  const names = Object.keys(columnRow({ basic: 0, plus: 0 }));\n  assert.equal(names.length, plans.length * periods.length);\n});\n\ntest('the year is 12 months', () => {\n  assert.equal(columnRow({ basic: 5000, plus: 8000 }).plus_year, 96000);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/column.test.js. The first test compares all the columns.",
+          "es": "Guarda esto como test/column.test.js. La primera prueba compara todas las columnas."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/column.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 3 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 3 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M20.L2.P1",
+      "question": {
+        "en": "How many texts are in `` `${'a' | 'b' | 'c'}-${1 | 2}` ``? Write two of them.",
+        "es": "¿Cuántos textos hay en `` `${'a' | 'b' | 'c'}-${1 | 2}` ``? Escribe dos."
+      },
+      "answer": {
+        "en": "There are 3 × 2 = 6. Two of them are `a-1` and `c-2`. The number becomes text in the template.",
+        "es": "Hay 3 × 2 = 6. Dos de ellos son `a-1` y `c-2`. El número pasa a ser texto en la plantilla."
+      }
+    },
+    {
+      "id": "M20.L2.P2",
+      "question": {
+        "en": "The plans are `a` and `a_b`, and the periods are `c` and `b_c`. Find two pairs that give the same column. What does this say about the isomorphism between pairs and names?",
+        "es": "Los planes son `a` y `a_b`, y los periodos son `c` y `b_c`. Encuentra dos pares que den la misma columna. ¿Qué dice esto del isomorfismo entre pares y nombres?"
+      },
+      "answer": {
+        "en": "The pair `(a, b_c)` and the pair `(a_b, c)` give `a_b_c`. So the function from pairs to names is not reversible, and there is no isomorphism. There are 4 pairs and only 3 names. A separator that is in no name repairs this.",
+        "es": "El par `(a, b_c)` y el par `(a_b, c)` dan `a_b_c`. Por eso la función de pares a nombres no es reversible, y no hay isomorfismo. Hay 4 pares y solo 3 nombres. Un separador que no está en ningún nombre lo repara."
+      }
+    },
+    {
+      "id": "M20.L2.P3",
+      "question": {
+        "en": "New fictional rule: \"There is also a period quarter, of 3 months.\" What do you change? How many columns are there now, and which error helps you?",
+        "es": "Regla ficticia nueva: «Hay también un periodo quarter, de 3 meses». ¿Qué cambias? ¿Cuántas columnas hay ahora, y qué error te ayuda?"
+      },
+      "answer": {
+        "en": "Add `'quarter'` to `periods`. The table `months` then reports TS2741, because `quarter` is missing, and you add `quarter: 3`. There are 2 × 3 = 6 columns. The loops do not change. The comparison with `simpleRow` fails until you add the two names by hand.",
+        "es": "Añade `'quarter'` a `periods`. Entonces la tabla `months` informa de TS2741, porque falta `quarter`, y añades `quarter: 3`. Hay 2 × 3 = 6 columnas. Los bucles no cambian. La comparación con `simpleRow` falla hasta que añades los dos nombres a mano."
+      }
+    }
+  ]
+}

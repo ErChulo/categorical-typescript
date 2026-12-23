@@ -57,7 +57,7 @@ function inLab(files, run) {
 const compile = (folder) => spawnSync(tsc, ['-p', folder], { cwd: folder, encoding: 'utf8' });
 
 /** Each module whose lessons give complete files. Add a module with its lessons. */
-const MODULES_WITH_FILES = ['M05', 'M06', 'M07', 'M08', 'M15', 'M17', 'M22', 'M23', 'M24', 'M26'];
+const MODULES_WITH_FILES = ['M05', 'M06', 'M07', 'M08', 'M15', 'M16', 'M17', 'M18', 'M19', 'M20', 'M21', 'M22', 'M23', 'M24', 'M26'];
 
 describe('lessons with complete files', () => {
   it('finds each lesson of the version 1.1 modules', () => {

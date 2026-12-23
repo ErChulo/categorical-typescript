@@ -14,18 +14,18 @@ test list. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Curriculum modules | 43 |
-| Modules with no content | 23 |
-| Authored lessons | 41 |
-| Source references in lessons | 140 |
+| Modules with no content | 18 |
+| Authored lessons | 51 |
+| Source references in lessons | 166 |
 
 ## Source records
 
 | Measure | Value |
 | --- | ---: |
-| Source records | 100 |
+| Source records | 118 |
 | Licences | 10 |
-| Snapshot files | 85 |
-| Source snapshots | 74 |
+| Snapshot files | 98 |
+| Source snapshots | 87 |
 | Licence evidence files | 10 |
 | GitHub API licence records | 1 |
 
@@ -33,7 +33,7 @@ test list. Do not edit the block by hand.
 | --- | ---: |
 | Free Software Foundation (GNU manuals) | 16 |
 | npm, Inc. | 11 |
-| Microsoft (TypeScript) | 27 |
+| Microsoft (TypeScript) | 45 |
 | OpenJS Foundation (Node.js) | 8 |
 | Git project (manual pages) | 5 |
 | Wikimedia Foundation | 1 |
@@ -59,14 +59,14 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Rows | 53 |
-| Reviewed | 50 |
+| Rows | 63 |
+| Reviewed | 53 |
 | Blocked | 0 |
-| Not reviewed | 3 |
+| Not reviewed | 10 |
 
 | Kind | Rows |
 | --- | ---: |
-| Lessons | 41 |
+| Lessons | 51 |
 | Glossary terms | 8 |
 | Interface dictionaries | 2 |
 | Excel track | 1 |
@@ -76,8 +76,8 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Reviewed concepts | 45 |
-| Planned concepts | 46 |
+| Reviewed concepts | 55 |
+| Planned concepts | 36 |
 | Modules with a concept record | 43 |
 
 ## Provenance classes
@@ -85,7 +85,7 @@ test list. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Lessons classified `EX-002` | 9 |
-| Lessons classified `EX-003` or `EX-004` | 32 |
+| Lessons classified `EX-003` or `EX-004` | 42 |
 | References in lesson 1.1 | 9 |
 <!-- counts:end -->
 
@@ -93,7 +93,7 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Modules with lessons and an assessment | 20 (M01 to M15, M17, M22 to M24, M26) |
+| Modules with lessons and an assessment | 25 (M01 to M24, M26) |
 | Capstones with a brief and an assessment | 12 (6 required, 6 optional) |
 | Exact answers in each assessment | 10 (5 parts, 2 for each part) |
 | Chromium browser tests | 62 |
@@ -112,7 +112,7 @@ test list. Do not edit the block by hand.
 - Course completion = all written modules + C01 to C06. `tests/e2e/completion.spec.ts` reaches it from
   fresh progress in a browser. The course gives no certificate.
 - Progress schema 7 and course revision 2026.4 keep the work of earlier learners. A learner who finished
-  v1.0 keeps every pass, and the course asks only for the nine new modules. A learner who worked
+  v1.0 keeps every pass, and the course asks only for the new modules. A learner who worked
   in M13 before M01 to M12 had assessments keeps M13 open.
 
 ## Capstones
