@@ -21,7 +21,7 @@ are gates G21 to G30; AMD-011 to AMD-014 add gates G31 to G34. See `docs/amendme
 
 ## Requirements
 
-- Node.js 22.11 or newer (tested with Node 24.22.1)
+- Node.js 22.11 or newer (tested with Node 24.22.1). The test runner needs Node.js 22.12 or newer
 - npm 11 (tested with npm 11.19.1)
 
 ## Commands
