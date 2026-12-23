@@ -2325,6 +2325,393 @@
     },
     {
       "version": 1,
+      "moduleId": "M07",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M07-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-TYPED-MORPHISMS",
+          "C-FUNCTION-TYPES"
+        ],
+        "difficulties": [
+          2,
+          3
+        ],
+        "codes": [
+          "MA02",
+          "MA03",
+          "MA04",
+          "TS04"
+        ]
+      },
+      "parts": [
+        {
+          "id": "name-the-arrows",
+          "title": {
+            "en": "Name each domain and codomain",
+            "es": "Nombra cada dominio y codominio"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A member younger than 30 pays 4 percent, from 30 to 49 pays 6 percent and from 50 pays 8 percent.\" Split the rule into two arrows with the type `AgeGroup = 'young' | 'middle' | 'senior'` between them. Give the domain and the codomain of each arrow and of the composite.",
+            "es": "Regla ficticia: «Un miembro menor de 30 años paga un 4 por ciento, de 30 a 49 paga un 6 por ciento y desde 50 paga un 8 por ciento». Divide la regla en dos flechas con el tipo `AgeGroup = 'young' | 'middle' | 'senior'` entre ellas. Da el dominio y el codominio de cada flecha y de la compuesta."
+          },
+          "bankItemIds": [
+            "B-MA02-0021"
+          ],
+          "rubric": [
+            {
+              "id": "first",
+              "points": 5,
+              "text": {
+                "en": "Gives the types of the first arrow.",
+                "es": "Da los tipos de la primera flecha."
+              }
+            },
+            {
+              "id": "second",
+              "points": 5,
+              "text": {
+                "en": "Gives the types of the second arrow.",
+                "es": "Da los tipos de la segunda flecha."
+              }
+            },
+            {
+              "id": "composite",
+              "points": 5,
+              "text": {
+                "en": "Gives the types of the composite.",
+                "es": "Da los tipos de la compuesta."
+              }
+            },
+            {
+              "id": "place",
+              "points": 5,
+              "text": {
+                "en": "Says where the limits and the percentages are.",
+                "es": "Dice dónde están los límites y los porcentajes."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "percent-at-49",
+              "prompt": {
+                "en": "What percentage does a member of 49 years pay? Give the number.",
+                "es": "¿Qué porcentaje paga un miembro de 49 años? Da el número."
+              },
+              "answers": [
+                "6",
+                "6%",
+                "6 %",
+                "6 percent",
+                "6 por ciento"
+              ]
+            },
+            {
+              "id": "group-at-50",
+              "prompt": {
+                "en": "Which value of `AgeGroup` does the first arrow give for 50?",
+                "es": "¿Qué valor de `AgeGroup` da la primera flecha para 50?"
+              },
+              "answers": [
+                "senior",
+                "'senior'",
+                "\"senior\"",
+                "`senior`"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "compose-order",
+          "title": {
+            "en": "Read a composite from right to left",
+            "es": "Lee una compuesta de derecha a izquierda"
+          },
+          "prompt": {
+            "en": "`addFee : number → number` adds 50 cents. `double : number → number` multiplies by 2. Calculate `double ∘ addFee` and `addFee ∘ double` for 200 cents. Explain why the compiler accepts both orders. Say what decides the correct order.",
+            "es": "`addFee : number → number` suma 50 céntimos. `double : number → number` multiplica por 2. Calcula `double ∘ addFee` y `addFee ∘ double` para 200 céntimos. Explica por qué el compilador acepta los dos órdenes. Di qué decide el orden correcto."
+          },
+          "bankItemIds": [
+            "B-MA04-0005"
+          ],
+          "rubric": [
+            {
+              "id": "first-composite",
+              "points": 5,
+              "text": {
+                "en": "Calculates the first composite.",
+                "es": "Calcula la primera compuesta."
+              }
+            },
+            {
+              "id": "second-composite",
+              "points": 5,
+              "text": {
+                "en": "Calculates the second composite.",
+                "es": "Calcula la segunda compuesta."
+              }
+            },
+            {
+              "id": "types",
+              "points": 5,
+              "text": {
+                "en": "Explains why both compile.",
+                "es": "Explica por qué las dos compilan."
+              }
+            },
+            {
+              "id": "rule",
+              "points": 5,
+              "text": {
+                "en": "Says that the rule decides.",
+                "es": "Dice que la regla decide."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "double-after-fee",
+              "prompt": {
+                "en": "Give `(double ∘ addFee)(200)`.",
+                "es": "Da `(double ∘ addFee)(200)`."
+              },
+              "answers": [
+                "500"
+              ]
+            },
+            {
+              "id": "fee-after-double",
+              "prompt": {
+                "en": "Give `(addFee ∘ double)(200)`.",
+                "es": "Da `(addFee ∘ double)(200)`."
+              },
+              "answers": [
+                "450"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "count-functions",
+          "title": {
+            "en": "Count the functions between two finite types",
+            "es": "Cuenta las funciones entre dos tipos finitos"
+          },
+          "prompt": {
+            "en": "`type Region = 'north' | 'south'` and `type Color = 'red' | 'blue' | 'green'`. A rule gives one color for each region. Write one such rule as a table. Count all the tables from `Region` to `Color`, and all the tables in the other direction. Say what this count tells you about type checks and tests.",
+            "es": "`type Region = 'north' | 'south'` y `type Color = 'red' | 'blue' | 'green'`. Una regla da un color para cada región. Escribe una regla así como una tabla. Cuenta todas las tablas de `Region` a `Color` y todas las tablas en la otra dirección. Di qué te dice este recuento sobre la comprobación de tipos y las pruebas."
+          },
+          "bankItemIds": [
+            "B-MA02-0022"
+          ],
+          "rubric": [
+            {
+              "id": "table",
+              "points": 5,
+              "text": {
+                "en": "Writes a complete table.",
+                "es": "Escribe una tabla completa."
+              }
+            },
+            {
+              "id": "forward",
+              "points": 5,
+              "text": {
+                "en": "Counts the tables from Region to Color.",
+                "es": "Cuenta las tablas de Region a Color."
+              }
+            },
+            {
+              "id": "backward",
+              "points": 5,
+              "text": {
+                "en": "Counts the tables from Color to Region.",
+                "es": "Cuenta las tablas de Color a Region."
+              }
+            },
+            {
+              "id": "meaning",
+              "points": 5,
+              "text": {
+                "en": "Says that types reduce the choice and tests select the rule.",
+                "es": "Dice que los tipos reducen las opciones y las pruebas eligen la regla."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "region-to-color-count",
+              "prompt": {
+                "en": "How many functions go from `Region` to `Color`?",
+                "es": "¿Cuántas funciones van de `Region` a `Color`?"
+              },
+              "answers": [
+                "9",
+                "nine",
+                "nueve"
+              ]
+            },
+            {
+              "id": "color-to-region-count",
+              "prompt": {
+                "en": "How many functions go from `Color` to `Region`?",
+                "es": "¿Cuántas funciones van de `Color` a `Region`?"
+              },
+              "answers": [
+                "8",
+                "eight",
+                "ocho"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "make-total",
+          "title": {
+            "en": "Make a partial rule total",
+            "es": "Haz total una regla parcial"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"The average claim of an office is the total amount divided by the number of claims. An office without claims has no average.\" Say for which input the division has no valid answer and what JavaScript gives there. Write the codomain and the function that make the rule total.",
+            "es": "Regla ficticia: «La reclamación media de una oficina es el importe total dividido entre el número de reclamaciones. Una oficina sin reclamaciones no tiene media». Di para qué entrada la división no tiene respuesta válida y qué da JavaScript allí. Escribe el codominio y la función que hacen total la regla."
+          },
+          "bankItemIds": [
+            "B-MA03-0004"
+          ],
+          "rubric": [
+            {
+              "id": "input",
+              "points": 5,
+              "text": {
+                "en": "Names the input without an answer.",
+                "es": "Nombra la entrada sin respuesta."
+              }
+            },
+            {
+              "id": "javascript",
+              "points": 5,
+              "text": {
+                "en": "Names the value that JavaScript gives.",
+                "es": "Nombra el valor que da JavaScript."
+              }
+            },
+            {
+              "id": "codomain",
+              "points": 5,
+              "text": {
+                "en": "Adds a value to the codomain.",
+                "es": "Añade un valor al codominio."
+              }
+            },
+            {
+              "id": "function",
+              "points": 5,
+              "text": {
+                "en": "Writes the total function.",
+                "es": "Escribe la función total."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "zero-over-zero",
+              "prompt": {
+                "en": "Give the value of `0 / 0` in JavaScript.",
+                "es": "Da el valor de `0 / 0` en JavaScript."
+              },
+              "answers": [
+                "NaN"
+              ]
+            },
+            {
+              "id": "average-of-900-4",
+              "prompt": {
+                "en": "Give the average for a total of 900 cents and 4 claims.",
+                "es": "Da la media con un total de 900 céntimos y 4 reclamaciones."
+              },
+              "answers": [
+                "225"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rule-as-value",
+          "title": {
+            "en": "Give a rule to a function",
+            "es": "Da una regla a una función"
+          },
+          "prompt": {
+            "en": "`type FeeRule = (cents: number) => number`. Write `total(rule: FeeRule, payments: readonly number[]): number`, which adds the fee of each payment. Then write one rule with a fixed fee of 25 cents and one rule with 1 percent, rounded down. Say what a new plan must supply and what stays.",
+            "es": "`type FeeRule = (cents: number) => number`. Escribe `total(rule: FeeRule, payments: readonly number[]): number`, que suma la comisión de cada pago. Después escribe una regla con una comisión fija de 25 céntimos y una regla con un 1 por ciento, redondeado hacia abajo. Di qué debe aportar un plan nuevo y qué queda igual."
+          },
+          "bankItemIds": [
+            "B-TS04-0002"
+          ],
+          "rubric": [
+            {
+              "id": "total",
+              "points": 5,
+              "text": {
+                "en": "Writes the sum over the payments.",
+                "es": "Escribe la suma de los pagos."
+              }
+            },
+            {
+              "id": "fixed",
+              "points": 5,
+              "text": {
+                "en": "Writes the fixed rule.",
+                "es": "Escribe la regla fija."
+              }
+            },
+            {
+              "id": "percent",
+              "points": 5,
+              "text": {
+                "en": "Writes the percentage rule with rounding.",
+                "es": "Escribe la regla de porcentaje con redondeo."
+              }
+            },
+            {
+              "id": "reuse",
+              "points": 5,
+              "text": {
+                "en": "Says what stays the same.",
+                "es": "Dice qué queda igual."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "fixed-fee-total",
+              "prompt": {
+                "en": "Give the total fee in cents for the payments 1050, 299 and 80 with the fixed rule.",
+                "es": "Da la comisión total en céntimos para los pagos 1050, 299 y 80 con la regla fija."
+              },
+              "answers": [
+                "75"
+              ]
+            },
+            {
+              "id": "percent-fee-total",
+              "prompt": {
+                "en": "Give the total fee in cents for the same payments with the percentage rule.",
+                "es": "Da la comisión total en céntimos para los mismos pagos con la regla de porcentaje."
+              },
+              "answers": [
+                "12"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
       "moduleId": "M08",
       "status": "reviewed",
       "blueprint": {

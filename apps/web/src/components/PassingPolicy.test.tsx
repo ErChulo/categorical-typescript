@@ -44,8 +44,8 @@ describe('PassingPolicy', () => {
     // One wrong answer costs a part of 20 points: 100 - 20 = 80 < 90. So 10 of 10 is the rule.
     expect(html).toContain('Give 10 of 10 exact answers');
     expect(html).not.toContain('90');
-    expect(html).toContain('all 13 written modules and the 6 required capstones');
-    expect(html).toContain('0 of 13');
+    expect(html).toContain('all 14 written modules and the 6 required capstones');
+    expect(html).toContain('0 of 14');
     expect(html).toContain('0 of 6');
   });
 
@@ -62,7 +62,7 @@ describe('PassingPolicy', () => {
     const html = render(EMPTY, 'en');
     expect(html).toContain('Some mandatory work is still outstanding.');
     expect(html).toContain('Outstanding');
-    expect(html).toContain('13 modules still open.');
+    expect(html).toContain('14 modules still open.');
     expect(html).toContain('6 required capstones still open.');
     expect(html).toContain('Excel extension');
     expect(html).not.toContain('C01');
@@ -72,7 +72,7 @@ describe('PassingPolicy', () => {
   it('shows every item met on a complete record', () => {
     const html = render(completeRecord(), 'en');
     expect(html).toContain('Every mandatory item is met.');
-    expect(html).toContain('13 of 13');
+    expect(html).toContain('14 of 14');
     expect(html).toContain('6 of 6');
     expect(html).not.toContain('Outstanding');
   });

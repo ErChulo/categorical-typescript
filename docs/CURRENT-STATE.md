@@ -14,15 +14,15 @@ test list. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Curriculum modules | 43 |
-| Modules with no content | 30 |
-| Authored lessons | 26 |
-| Source references in lessons | 105 |
+| Modules with no content | 29 |
+| Authored lessons | 28 |
+| Source references in lessons | 109 |
 
 ## Source records
 
 | Measure | Value |
 | --- | ---: |
-| Source records | 79 |
+| Source records | 81 |
 | Licences | 10 |
 | Snapshot files | 79 |
 | Source snapshots | 68 |
@@ -40,7 +40,7 @@ test list. Do not edit the block by hand.
 | University of Calgary (forall x: Calgary) | 3 |
 | Mozilla (MDN) | 8 |
 | arXiv | 4 |
-| Bartosz Milewski | 4 |
+| Bartosz Milewski | 6 |
 
 ## Module evidence
 
@@ -59,14 +59,14 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Rows | 38 |
+| Rows | 40 |
 | Reviewed | 34 |
 | Blocked | 0 |
-| Not reviewed | 4 |
+| Not reviewed | 6 |
 
 | Kind | Rows |
 | --- | ---: |
-| Lessons | 26 |
+| Lessons | 28 |
 | Glossary terms | 8 |
 | Interface dictionaries | 2 |
 | Excel track | 1 |
@@ -76,8 +76,8 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Reviewed concepts | 31 |
-| Planned concepts | 60 |
+| Reviewed concepts | 33 |
+| Planned concepts | 58 |
 | Modules with a concept record | 43 |
 
 ## Provenance classes
@@ -85,7 +85,7 @@ test list. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Lessons classified `EX-002` | 9 |
-| Lessons classified `EX-003` or `EX-004` | 17 |
+| Lessons classified `EX-003` or `EX-004` | 19 |
 | References in lesson 1.1 | 9 |
 <!-- counts:end -->
 

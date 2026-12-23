@@ -31,7 +31,7 @@ Two lessons and one assessment for each module.
 - [x] B00 Pension-lab lesson compile-and-run harness.
 - [x] B05 M05 JavaScript runtime semantics.
 - [x] B06 M06 Values, types, sets.
-- [ ] B07 M07 Morphisms.
+- [x] B07 M07 Morphisms.
 - [ ] B17 M17 Generics.
 - [ ] B22 M22 Semigroups and monoids.
 - [ ] B23 M23 Functors.

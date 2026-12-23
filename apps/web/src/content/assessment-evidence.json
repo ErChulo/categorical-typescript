@@ -552,5 +552,55 @@
     "module": "M06",
     "kind": "typescript",
     "source": "const values:readonly never[]=[];console.log(values.length)"
+  },
+  "percent-at-49": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const g=(a:number)=>a<30?'young':a<50?'middle':'senior';const p={young:4,middle:6,senior:8} as const;console.log(p[g(49)])"
+  },
+  "group-at-50": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const g=(a:number)=>a<30?'young':a<50?'middle':'senior';console.log(g(50))"
+  },
+  "double-after-fee": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const a=(n:number)=>n+50,d=(n:number)=>n*2;console.log(d(a(200)))"
+  },
+  "fee-after-double": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const a=(n:number)=>n+50,d=(n:number)=>n*2;console.log(a(d(200)))"
+  },
+  "region-to-color-count": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "let n=0;for(const a of 'rbg')for(const b of 'rbg')if(a&&b)n++;console.log(n)"
+  },
+  "color-to-region-count": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "let n=0;for(const a of 'ns')for(const b of 'ns')for(const c of 'ns')if(a&&b&&c)n++;console.log(n)"
+  },
+  "zero-over-zero": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const a:number=0,b:number=0;console.log(a/b)"
+  },
+  "average-of-900-4": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const avg=(t:number,c:number):number|'no-average'=>c>0?t/c:'no-average';console.log(avg(900,4))"
+  },
+  "fixed-fee-total": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const total=(r:(c:number)=>number,p:readonly number[])=>p.reduce((s,c)=>s+r(c),0);console.log(total(()=>25,[1050,299,80]))"
+  },
+  "percent-fee-total": {
+    "module": "M07",
+    "kind": "typescript",
+    "source": "const total=(r:(c:number)=>number,p:readonly number[])=>p.reduce((s,c)=>s+r(c),0);console.log(total((c)=>Math.floor(c/100),[1050,299,80]))"
   }
 }

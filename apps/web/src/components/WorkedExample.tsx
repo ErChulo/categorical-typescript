@@ -85,7 +85,7 @@ function CopyCommand({
 }
 
 /** A long block, such as a complete file, takes the full width and has its explanation below. */
-const isFile = (step: WorkedStep): boolean => step.text.split('\n').length > 6;
+const isFile = (step: WorkedStep): boolean => step.text.split('\n').length > 3;
 
 /** The worked example of a lesson: commands in a left column, explanations beside them. */
 export function WorkedExample({

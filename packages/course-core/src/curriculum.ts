@@ -255,6 +255,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'A typed function is an arrow from a domain to a codomain. The signature is a contract.',
       es: 'Una función tipada es una flecha de un dominio a un codominio. La firma es un contrato.',
     },
+    lessons: [
+      {
+        id: 'M07.L1',
+        authored: true,
+        title: { en: 'Functions as arrows with a domain and a codomain', es: 'Funciones como flechas con dominio y codominio' },
+      },
+      {
+        id: 'M07.L2',
+        authored: true,
+        title: { en: 'Function types and total functions', es: 'Tipos de función y funciones totales' },
+      },
+    ],
   },
   {
     id: 'M08',

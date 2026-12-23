@@ -8,11 +8,11 @@ count targets, examples, hints or variants as items.
 
 | Measure | Target | Actual | Met |
 |---|---:|---:|---|
-| Verified exercises (counted) | 1025 | 67 | no |
-| Pure mechanics | 580 | 39 | no |
-| Mathematical, categorical, applied | 445 | 28 | no |
+| Verified exercises (counted) | 1025 | 72 | no |
+| Pure mechanics | 580 | 40 | no |
+| Mathematical, categorical, applied | 445 | 32 | no |
 | Draft or blocked items (not counted) | — | 0 | — |
-| All authored items | — | 67 | — |
+| All authored items | — | 72 | — |
 
 Only verified items count toward G29. A draft or blocked item cannot close a gap or meet a floor.
 
@@ -23,7 +23,7 @@ Only verified items count toward G29. A draft or blocked item cannot close a gap
 | TS01 | Variables, constants, primitive types, inference | 25 | 0 | 25 |
 | TS02 | Operators, expressions, precedence and evaluation | 25 | 1 | 24 |
 | TS03 | Control flow and iteration | 25 | 1 | 24 |
-| TS04 | Functions, parameters, overloads and return types | 40 | 1 | 39 |
+| TS04 | Functions, parameters, overloads and return types | 40 | 2 | 38 |
 | TS05 | Objects, arrays, tuples, destructuring and spread | 40 | 1 | 39 |
 | TS06 | Literal, union and intersection types | 30 | 3 | 27 |
 | TS07 | Type aliases and interfaces | 25 | 0 | 25 |
@@ -41,9 +41,9 @@ Only verified items count toward G29. A draft or blocked item cannot close a gap
 | TS19 | Compiler configuration and diagnostics | 25 | 10 | 15 |
 | TS20 | Testing, debugging and refactoring | 35 | 9 | 26 |
 | MA01 | Dimensional and semantic reasoning | 60 | 1 | 59 |
-| MA02 | Type algebra, set theory and logical reasoning | 80 | 20 | 60 |
-| MA03 | Mathematical models into TypeScript | 80 | 3 | 77 |
-| MA04 | Categorical equations, laws and diagrams | 60 | 4 | 56 |
+| MA02 | Type algebra, set theory and logical reasoning | 80 | 22 | 58 |
+| MA03 | Mathematical models into TypeScript | 80 | 4 | 76 |
+| MA04 | Categorical equations, laws and diagrams | 60 | 5 | 55 |
 | MA05 | Lifting and computational contexts | 60 | 0 | 60 |
 | MA06 | Complete engineering problems, S01–S08 | 70 | 0 | 70 |
 | MA07 | Requirement changes, S01–S08 | 35 | 0 | 35 |
@@ -65,8 +65,8 @@ Only verified items count toward G29. A draft or blocked item cannot close a gap
 | Level | Actual |
 |---|---:|
 | L1 | 0 |
-| L2 | 24 |
-| L3 | 43 |
+| L2 | 26 |
+| L3 | 46 |
 | L4 | 0 |
 | L5 | 0 |
 | L6 | 0 |
@@ -80,7 +80,7 @@ floor. Current result: level floor not met; applied L5–L6 not met.
 - TS01: 25 more
 - TS02: 24 more
 - TS03: 24 more
-- TS04: 39 more
+- TS04: 38 more
 - TS05: 39 more
 - TS06: 27 more
 - TS07: 25 more
@@ -98,9 +98,9 @@ floor. Current result: level floor not met; applied L5–L6 not met.
 - TS19: 15 more
 - TS20: 26 more
 - MA01: 59 more
-- MA02: 60 more
-- MA03: 77 more
-- MA04: 56 more
+- MA02: 58 more
+- MA03: 76 more
+- MA04: 55 more
 - MA05: 60 more
 - MA06: 70 more
 - MA07: 35 more
