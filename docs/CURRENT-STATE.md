@@ -14,18 +14,18 @@ test list. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Curriculum modules | 43 |
-| Modules with no content | 32 |
-| Authored lessons | 22 |
-| Source references in lessons | 94 |
+| Modules with no content | 31 |
+| Authored lessons | 24 |
+| Source references in lessons | 99 |
 
 ## Source records
 
 | Measure | Value |
 | --- | ---: |
-| Source records | 72 |
+| Source records | 77 |
 | Licences | 10 |
-| Snapshot files | 72 |
-| Source snapshots | 61 |
+| Snapshot files | 77 |
+| Source snapshots | 66 |
 | Licence evidence files | 10 |
 | GitHub API licence records | 1 |
 
@@ -38,7 +38,7 @@ test list. Do not edit the block by hand.
 | Git project (manual pages) | 5 |
 | Wikimedia Foundation | 1 |
 | University of Calgary (forall x: Calgary) | 3 |
-| Mozilla (MDN) | 3 |
+| Mozilla (MDN) | 8 |
 | arXiv | 4 |
 | Bartosz Milewski | 4 |
 
@@ -59,14 +59,14 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Rows | 34 |
+| Rows | 36 |
 | Reviewed | 34 |
 | Blocked | 0 |
-| Not reviewed | 0 |
+| Not reviewed | 2 |
 
 | Kind | Rows |
 | --- | ---: |
-| Lessons | 22 |
+| Lessons | 24 |
 | Glossary terms | 8 |
 | Interface dictionaries | 2 |
 | Excel track | 1 |
@@ -76,8 +76,8 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Reviewed concepts | 27 |
-| Planned concepts | 64 |
+| Reviewed concepts | 29 |
+| Planned concepts | 62 |
 | Modules with a concept record | 43 |
 
 ## Provenance classes
@@ -85,7 +85,7 @@ test list. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Lessons classified `EX-002` | 9 |
-| Lessons classified `EX-003` or `EX-004` | 13 |
+| Lessons classified `EX-003` or `EX-004` | 15 |
 | References in lesson 1.1 | 9 |
 <!-- counts:end -->
 

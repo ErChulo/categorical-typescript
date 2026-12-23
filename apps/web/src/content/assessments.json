@@ -1534,6 +1534,398 @@
     },
     {
       "version": 1,
+      "moduleId": "M05",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M05-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-VALUE-EQUALITY",
+          "C-CLOSURES-ITERATORS"
+        ],
+        "difficulties": [
+          2,
+          3
+        ],
+        "codes": [
+          "MA01",
+          "MA03",
+          "TS02",
+          "TS03",
+          "TS12"
+        ]
+      },
+      "parts": [
+        {
+          "id": "match-invoice",
+          "title": {
+            "en": "Match an invoice in cents",
+            "es": "Comprueba una factura en céntimos"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"An administration invoice is correct when the fee plus the tax is equal to the stated total.\" Write the predicate for amounts in euros and then for whole cents. Explain why the first version rejects some correct invoices.",
+            "es": "Regla ficticia: «Una factura de administración es correcta cuando la comisión más el impuesto es igual al total declarado». Escribe el predicado para importes en euros y después para céntimos enteros. Explica por qué la primera versión rechaza algunas facturas correctas."
+          },
+          "bankItemIds": [
+            "B-MA01-0001"
+          ],
+          "rubric": [
+            {
+              "id": "euros",
+              "points": 5,
+              "text": {
+                "en": "Writes the predicate in euros.",
+                "es": "Escribe el predicado en euros."
+              }
+            },
+            {
+              "id": "binary",
+              "points": 5,
+              "text": {
+                "en": "Says that decimal amounts are not exact in binary.",
+                "es": "Dice que los importes decimales no son exactos en binario."
+              }
+            },
+            {
+              "id": "cents",
+              "points": 5,
+              "text": {
+                "en": "Writes the predicate in whole cents.",
+                "es": "Escribe el predicado en céntimos enteros."
+              }
+            },
+            {
+              "id": "range",
+              "points": 5,
+              "text": {
+                "en": "Checks that the amounts are safe integers.",
+                "es": "Comprueba que los importes sean enteros seguros."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "euro-tenths-equal",
+              "prompt": {
+                "en": "Give the result of `0.7 + 0.1 === 0.8` in JavaScript.",
+                "es": "Da el resultado de `0.7 + 0.1 === 0.8` en JavaScript."
+              },
+              "answers": [
+                "false",
+                "falso"
+              ]
+            },
+            {
+              "id": "cent-tenths-equal",
+              "prompt": {
+                "en": "Give the result of `70 + 10 === 80` in JavaScript.",
+                "es": "Da el resultado de `70 + 10 === 80` en JavaScript."
+              },
+              "answers": [
+                "true",
+                "verdadero"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "valid-amount",
+          "title": {
+            "en": "Decide which numbers are money",
+            "es": "Decide qué números son dinero"
+          },
+          "prompt": {
+            "en": "Use `isCents = (v) => Number.isSafeInteger(v) && v >= 0`. For each of the values `12.5`, `-1`, `NaN` and `1200`, say if it is a valid amount and which part of the predicate decides. Then explain why `amount === NaN` cannot find a bad calculation.",
+            "es": "Usa `isCents = (v) => Number.isSafeInteger(v) && v >= 0`. Para cada uno de los valores `12.5`, `-1`, `NaN` y `1200`, di si es un importe válido y qué parte del predicado decide. Después explica por qué `amount === NaN` no puede encontrar un cálculo erróneo."
+          },
+          "bankItemIds": [
+            "B-TS02-0001"
+          ],
+          "rubric": [
+            {
+              "id": "fraction",
+              "points": 5,
+              "text": {
+                "en": "Rejects 12.5 with the integer test.",
+                "es": "Rechaza 12.5 con la comprobación de entero."
+              }
+            },
+            {
+              "id": "negative",
+              "points": 5,
+              "text": {
+                "en": "Rejects -1 with the test from 0.",
+                "es": "Rechaza -1 con la comprobación desde 0."
+              }
+            },
+            {
+              "id": "nan",
+              "points": 5,
+              "text": {
+                "en": "Rejects NaN with the integer test.",
+                "es": "Rechaza NaN con la comprobación de entero."
+              }
+            },
+            {
+              "id": "self",
+              "points": 5,
+              "text": {
+                "en": "Says that NaN is not equal to itself.",
+                "es": "Dice que NaN no es igual a sí mismo."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "valid-amount-count",
+              "prompt": {
+                "en": "How many of the four values `12.5`, `-1`, `NaN` and `1200` pass `isCents`?",
+                "es": "¿Cuántos de los cuatro valores `12.5`, `-1`, `NaN` y `1200` cumplen `isCents`?"
+              },
+              "answers": [
+                "1",
+                "one",
+                "uno"
+              ]
+            },
+            {
+              "id": "nan-not-nan",
+              "prompt": {
+                "en": "Give the result of `NaN !== NaN`.",
+                "es": "Da el resultado de `NaN !== NaN`."
+              },
+              "answers": [
+                "true",
+                "verdadero"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "separate-counters",
+          "title": {
+            "en": "Give each office its own counter",
+            "es": "Da a cada oficina su propio contador"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"Each office numbers its own claims from 1.\" The function `makeCounter` has a local variable `last = 0` and returns `() => { last += 1; return last; }`. Explain what each call of `makeCounter` creates. Then explain the defect when `last` is outside the function.",
+            "es": "Regla ficticia: «Cada oficina numera sus propias reclamaciones desde 1». La función `makeCounter` tiene una variable local `last = 0` y devuelve `() => { last += 1; return last; }`. Explica qué crea cada llamada a `makeCounter`. Después explica el defecto cuando `last` está fuera de la función."
+          },
+          "bankItemIds": [
+            "B-TS12-0001"
+          ],
+          "rubric": [
+            {
+              "id": "new-variable",
+              "points": 5,
+              "text": {
+                "en": "Says that each call creates a new variable.",
+                "es": "Dice que cada llamada crea una variable nueva."
+              }
+            },
+            {
+              "id": "closure",
+              "points": 5,
+              "text": {
+                "en": "Says that the returned function keeps access to it.",
+                "es": "Dice que la función devuelta conserva el acceso a ella."
+              }
+            },
+            {
+              "id": "shared",
+              "points": 5,
+              "text": {
+                "en": "Explains the shared variable.",
+                "es": "Explica la variable compartida."
+              }
+            },
+            {
+              "id": "effect",
+              "points": 5,
+              "text": {
+                "en": "Names the wrong numbers that result.",
+                "es": "Nombra los números equivocados que resultan."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "closure-north-last",
+              "prompt": {
+                "en": "`north` and `south` are two results of `makeCounter()`. The calls are `north(); north(); south(); north();`. What number does the last call give?",
+                "es": "`north` y `south` son dos resultados de `makeCounter()`. Las llamadas son `north(); north(); south(); north();`. ¿Qué número da la última llamada?"
+              },
+              "answers": [
+                "3",
+                "three",
+                "tres"
+              ]
+            },
+            {
+              "id": "shared-counter-last",
+              "prompt": {
+                "en": "With one shared variable `last` outside the function, what number does the last of the same four calls give?",
+                "es": "Con una sola variable compartida `last` fuera de la función, ¿qué número da la última de las mismas cuatro llamadas?"
+              },
+              "answers": [
+                "4",
+                "four",
+                "cuatro"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lazy-schedule",
+          "title": {
+            "en": "Take only the months that you need",
+            "es": "Toma solo los meses que necesitas"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"A loan balance starts at 900 cents and goes down by 200 cents each month.\" The generator `balances` yields 900, 700, 500 and so on without an end. Write the loop that collects the balances that are greater than 0. Explain when the code of the generator runs and why the loop ends.",
+            "es": "Regla ficticia: «El saldo de un préstamo empieza en 900 céntimos y baja 200 céntimos cada mes». El generador `balances` da 900, 700, 500, etcétera, sin final. Escribe el bucle que reúne los saldos mayores que 0. Explica cuándo se ejecuta el código del generador y por qué termina el bucle."
+          },
+          "bankItemIds": [
+            "B-TS03-0001"
+          ],
+          "rubric": [
+            {
+              "id": "loop",
+              "points": 5,
+              "text": {
+                "en": "Writes a loop with an end condition.",
+                "es": "Escribe un bucle con una condición de final."
+              }
+            },
+            {
+              "id": "demand",
+              "points": 5,
+              "text": {
+                "en": "Says that a value is calculated on request.",
+                "es": "Dice que un valor se calcula cuando se pide."
+              }
+            },
+            {
+              "id": "sequence",
+              "points": 5,
+              "text": {
+                "en": "Gives the correct sequence.",
+                "es": "Da la secuencia correcta."
+              }
+            },
+            {
+              "id": "stop",
+              "points": 5,
+              "text": {
+                "en": "Explains why the loop ends.",
+                "es": "Explica por qué termina el bucle."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "loan-positive-count",
+              "prompt": {
+                "en": "How many balances does the loop collect?",
+                "es": "¿Cuántos saldos reúne el bucle?"
+              },
+              "answers": [
+                "5",
+                "five",
+                "cinco"
+              ]
+            },
+            {
+              "id": "loan-last-collected",
+              "prompt": {
+                "en": "What is the last balance, in cents, that the loop collects?",
+                "es": "¿Cuál es el último saldo, en céntimos, que reúne el bucle?"
+              },
+              "answers": [
+                "100"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "induction-balance",
+          "title": {
+            "en": "Prove each month",
+            "es": "Demuestra cada mes"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"An account opens with 500 cents, and each month adds 120 cents.\" Write a formula for the balance after month `n`. Prove it by induction. Say what a test of 12 months shows and what it does not show.",
+            "es": "Regla ficticia: «Una cuenta se abre con 500 céntimos, y cada mes añade 120 céntimos». Escribe una fórmula para el saldo después del mes `n`. Demuéstrala por inducción. Di qué muestra una prueba de 12 meses y qué no muestra."
+          },
+          "bankItemIds": [
+            "B-MA03-0003"
+          ],
+          "rubric": [
+            {
+              "id": "formula",
+              "points": 5,
+              "text": {
+                "en": "Gives the formula.",
+                "es": "Da la fórmula."
+              }
+            },
+            {
+              "id": "base",
+              "points": 5,
+              "text": {
+                "en": "Proves the first case.",
+                "es": "Demuestra el primer caso."
+              }
+            },
+            {
+              "id": "step",
+              "points": 5,
+              "text": {
+                "en": "Proves the step from n to n + 1.",
+                "es": "Demuestra el paso de n a n + 1."
+              }
+            },
+            {
+              "id": "limit",
+              "points": 5,
+              "text": {
+                "en": "Says what the test does not show.",
+                "es": "Dice qué no muestra la prueba."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "balance-month-12",
+              "prompt": {
+                "en": "Give the balance in cents after month 12.",
+                "es": "Da el saldo en céntimos después del mes 12."
+              },
+              "answers": [
+                "1940",
+                "1,940",
+                "1 940"
+              ]
+            },
+            {
+              "id": "first-month-over-1000",
+              "prompt": {
+                "en": "After which month is the balance more than 1000 cents for the first time? Give the number.",
+                "es": "¿Después de qué mes el saldo supera por primera vez 1000 céntimos? Da el número."
+              },
+              "answers": [
+                "5",
+                "five",
+                "cinco"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
       "moduleId": "M08",
       "status": "reviewed",
       "blueprint": {

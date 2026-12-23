@@ -209,6 +209,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Equality, coercion, NaN, scopes, closures, iterators, dates, JSON and numeric limits. Money and periods, done correctly.',
       es: 'Igualdad, coerción, NaN, ámbitos, clausuras, iteradores, fechas, JSON y límites numéricos. Dinero y periodos, bien hechos.',
     },
+    lessons: [
+      {
+        id: 'M05.L1',
+        authored: true,
+        title: { en: 'Equality and money at runtime', es: 'Igualdad y dinero en ejecución' },
+      },
+      {
+        id: 'M05.L2',
+        authored: true,
+        title: { en: 'Closures and lazy sequences', es: 'Clausuras y secuencias perezosas' },
+      },
+    ],
   },
   {
     id: 'M06',
@@ -819,7 +831,7 @@ export function chapterResetScope(
   };
 }
 
-export const COURSE_REVISION = '2026.2';
+export const COURSE_REVISION = '2026.3';
 
 /**
  * Older course revisions that still load, oldest first. `gated` lists the modules that got a new
@@ -829,4 +841,8 @@ export const COURSE_REVISION = '2026.2';
 export const EARLIER_REVISIONS: readonly {
   readonly revision: string;
   readonly gated: readonly string[];
-}[] = [{ revision: '2026.1', gated: ['M13'] }];
+}[] = [
+  { revision: '2026.1', gated: ['M13'] },
+  // Version 1.1 adds M05, M06 and M07 before M08.
+  { revision: '2026.2', gated: ['M08'] },
+];

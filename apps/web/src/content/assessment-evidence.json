@@ -452,5 +452,55 @@
     "module": "M12",
     "kind": "typescript",
     "source": "const a: unknown = null; const b: unknown = undefined; console.log(a === b);"
+  },
+  "euro-tenths-equal": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "const a:number=0.7,b:number=0.1;console.log(a+b===0.8)"
+  },
+  "cent-tenths-equal": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "const a:number=70,b:number=10;console.log(a+b===80)"
+  },
+  "valid-amount-count": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "const isCents=(v:number)=>Number.isSafeInteger(v)&&v>=0;console.log([12.5,-1,NaN,1200].filter(isCents).length)"
+  },
+  "nan-not-nan": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "const x:number=NaN;console.log(x!==x)"
+  },
+  "closure-north-last": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "const makeCounter=()=>{let last=0;return()=>{last+=1;return last;};};const north=makeCounter(),south=makeCounter();north();north();south();console.log(north())"
+  },
+  "shared-counter-last": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "let last=0;const next=()=>{last+=1;return last;};const north=next,south=next;north();north();south();console.log(north())"
+  },
+  "loan-positive-count": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "function* g(){let b=900;while(true){yield b;b-=200;}}const r:number[]=[];for(const b of g()){if(b<=0)break;r.push(b);}console.log(r.length)"
+  },
+  "loan-last-collected": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "function* g(){let b=900;while(true){yield b;b-=200;}}const r:number[]=[];for(const b of g()){if(b<=0)break;r.push(b);}console.log(r.at(-1))"
+  },
+  "balance-month-12": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "let b=500;for(let i=0;i<12;i++)b+=120;console.log(b)"
+  },
+  "first-month-over-1000": {
+    "module": "M05",
+    "kind": "typescript",
+    "source": "let b=500,m=0;while(b<=1000){b+=120;m++;}console.log(m)"
   }
 }

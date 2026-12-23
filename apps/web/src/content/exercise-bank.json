@@ -2556,6 +2556,229 @@
           "es": "Lee cada propiedad como lo hace el programa."
         }
       ]
+    },
+    {
+      "id": "B-MA01-0001",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA01",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-MDN-NUMBER",
+          "SRC-MDN-SAFE-INTEGER"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M05.L1",
+      "conceptIds": [
+        "C-VALUE-EQUALITY"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Fictional rule: \"An administration invoice is correct when the fee plus the tax is equal to the stated total.\" Write the predicate for amounts in euros and then for whole cents. Explain why the first version rejects some correct invoices.",
+        "es": "Regla ficticia: «Una factura de administración es correcta cuando la comisión más el impuesto es igual al total declarado». Escribe el predicado para importes en euros y después para céntimos enteros. Explica por qué la primera versión rechaza algunas facturas correctas."
+      },
+      "solution": {
+        "en": "In euros the predicate is `fee + tax === total`. Decimal amounts such as 0.7 are not exact in binary, so the computed sum can be different from the literal total. In cents, check that each amount is a safe integer from 0, and then compare. The addition of the integers is exact inside the safe range.",
+        "es": "En euros el predicado es `fee + tax === total`. Los importes decimales como 0,7 no son exactos en binario, así que la suma calculada puede ser distinta del total literal. En céntimos, comprueba que cada importe sea un entero seguro desde 0 y después compara. La suma de los enteros es exacta dentro del rango seguro."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the predicate in euros. Says that decimal amounts are not exact in binary. Writes the predicate in whole cents. Checks that the amounts are safe integers.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe el predicado en euros. Dice que los importes decimales no son exactos en binario. Escribe el predicado en céntimos enteros. Comprueba que los importes sean enteros seguros."
+      },
+      "fixtures": [
+        "M05-EURO-TENTHS-EQUAL",
+        "M05-CENT-TENTHS-EQUAL"
+      ],
+      "hints": [
+        {
+          "en": "Calculate one example with tenths of a euro.",
+          "es": "Calcula un ejemplo con décimas de euro."
+        }
+      ]
+    },
+    {
+      "id": "B-TS02-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS02",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-MDN-SAFE-INTEGER",
+          "SRC-MDN-EQUALITY"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M05.L1",
+      "conceptIds": [
+        "C-VALUE-EQUALITY"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Use `isCents = (v) => Number.isSafeInteger(v) && v >= 0`. For each of the values `12.5`, `-1`, `NaN` and `1200`, say if it is a valid amount and which part of the predicate decides. Then explain why `amount === NaN` cannot find a bad calculation.",
+        "es": "Usa `isCents = (v) => Number.isSafeInteger(v) && v >= 0`. Para cada uno de los valores `12.5`, `-1`, `NaN` y `1200`, di si es un importe válido y qué parte del predicado decide. Después explica por qué `amount === NaN` no puede encontrar un cálculo erróneo."
+      },
+      "solution": {
+        "en": "`12.5` and `NaN` fail the integer test, `-1` fails the test `v >= 0`, and `1200` passes both. `NaN` is not equal to itself, so `amount === NaN` is always `false`. Use `Number.isNaN` or a predicate such as `isCents`.",
+        "es": "`12.5` y `NaN` no cumplen la comprobación de entero, `-1` no cumple `v >= 0`, y `1200` cumple las dos. `NaN` no es igual a sí mismo, así que `amount === NaN` siempre es `false`. Usa `Number.isNaN` o un predicado como `isCents`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Rejects 12.5 with the integer test. Rejects -1 with the test from 0. Rejects NaN with the integer test. Says that NaN is not equal to itself.",
+        "es": "Una respuesta completa cumple cuatro criterios. Rechaza 12.5 con la comprobación de entero. Rechaza -1 con la comprobación desde 0. Rechaza NaN con la comprobación de entero. Dice que NaN no es igual a sí mismo."
+      },
+      "fixtures": [
+        "M05-VALID-AMOUNT-COUNT",
+        "M05-NAN-NOT-NAN"
+      ],
+      "hints": [
+        {
+          "en": "Evaluate the two sides of `&&` for each value.",
+          "es": "Evalúa los dos lados de `&&` para cada valor."
+        }
+      ]
+    },
+    {
+      "id": "B-TS12-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS12",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-MDN-CLOSURES"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M05.L2",
+      "conceptIds": [
+        "C-CLOSURES-ITERATORS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Fictional rule: \"Each office numbers its own claims from 1.\" The function `makeCounter` has a local variable `last = 0` and returns `() => { last += 1; return last; }`. Explain what each call of `makeCounter` creates. Then explain the defect when `last` is outside the function.",
+        "es": "Regla ficticia: «Cada oficina numera sus propias reclamaciones desde 1». La función `makeCounter` tiene una variable local `last = 0` y devuelve `() => { last += 1; return last; }`. Explica qué crea cada llamada a `makeCounter`. Después explica el defecto cuando `last` está fuera de la función."
+      },
+      "solution": {
+        "en": "Each call creates a new variable `last` and a function that keeps access to it. This is a closure. Two offices have two variables, so each sequence starts at 1. With one variable outside the function, both offices share it, and the numbers of one office have gaps.",
+        "es": "Cada llamada crea una variable `last` nueva y una función que conserva el acceso a ella. Es una clausura. Dos oficinas tienen dos variables, así que cada secuencia empieza en 1. Con una sola variable fuera de la función, las dos oficinas la comparten y los números de una oficina tienen huecos."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Says that each call creates a new variable. Says that the returned function keeps access to it. Explains the shared variable. Names the wrong numbers that result.",
+        "es": "Una respuesta completa cumple cuatro criterios. Dice que cada llamada crea una variable nueva. Dice que la función devuelta conserva el acceso a ella. Explica la variable compartida. Nombra los números equivocados que resultan."
+      },
+      "fixtures": [
+        "M05-CLOSURE-NORTH-LAST",
+        "M05-SHARED-COUNTER-LAST"
+      ],
+      "hints": [
+        {
+          "en": "Write the value of each `last` after each call.",
+          "es": "Escribe el valor de cada `last` después de cada llamada."
+        }
+      ]
+    },
+    {
+      "id": "B-TS03-0001",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-MDN-GENERATORS"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M05.L2",
+      "conceptIds": [
+        "C-CLOSURES-ITERATORS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"A loan balance starts at 900 cents and goes down by 200 cents each month.\" The generator `balances` yields 900, 700, 500 and so on without an end. Write the loop that collects the balances that are greater than 0. Explain when the code of the generator runs and why the loop ends.",
+        "es": "Regla ficticia: «El saldo de un préstamo empieza en 900 céntimos y baja 200 céntimos cada mes». El generador `balances` da 900, 700, 500, etcétera, sin final. Escribe el bucle que reúne los saldos mayores que 0. Explica cuándo se ejecuta el código del generador y por qué termina el bucle."
+      },
+      "solution": {
+        "en": "`for (const b of balances()) { if (b <= 0) break; rows.push(b); }`. The generator runs only until the next `yield` when the loop asks for a value. The sequence is 900, 700, 500, 300, 100, -100. The loop ends at the first value that is not greater than 0. A value that goes down by a fixed amount reaches this limit.",
+        "es": "`for (const b of balances()) { if (b <= 0) break; rows.push(b); }`. El generador se ejecuta solo hasta el `yield` siguiente cuando el bucle pide un valor. La secuencia es 900, 700, 500, 300, 100, -100. El bucle termina en el primer valor que no es mayor que 0. Un valor que baja una cantidad fija alcanza ese límite."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes a loop with an end condition. Says that a value is calculated on request. Gives the correct sequence. Explains why the loop ends.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe un bucle con una condición de final. Dice que un valor se calcula cuando se pide. Da la secuencia correcta. Explica por qué termina el bucle."
+      },
+      "fixtures": [
+        "M05-LOAN-POSITIVE-COUNT",
+        "M05-LOAN-LAST-COLLECTED"
+      ],
+      "hints": [
+        {
+          "en": "Write the sequence until the first value that is not positive.",
+          "es": "Escribe la secuencia hasta el primer valor que no es positivo."
+        }
+      ]
+    },
+    {
+      "id": "B-MA03-0003",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA03",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-MDN-CLOSURES",
+          "SRC-MDN-SAFE-INTEGER"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M05.L2",
+      "conceptIds": [
+        "C-CLOSURES-ITERATORS"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"An account opens with 500 cents, and each month adds 120 cents.\" Write a formula for the balance after month `n`. Prove it by induction. Say what a test of 12 months shows and what it does not show.",
+        "es": "Regla ficticia: «Una cuenta se abre con 500 céntimos, y cada mes añade 120 céntimos». Escribe una fórmula para el saldo después del mes `n`. Demuéstrala por inducción. Di qué muestra una prueba de 12 meses y qué no muestra."
+      },
+      "solution": {
+        "en": "The formula is `500 + 120n`. For `n = 0` the balance is 500. If the balance after month `n` is `500 + 120n`, the next month gives `500 + 120n + 120 = 500 + 120(n + 1)`. The test supports the code for 12 months. The induction covers each month while the balance is a safe integer.",
+        "es": "La fórmula es `500 + 120n`. Con `n = 0` el saldo es 500. Si el saldo después del mes `n` es `500 + 120n`, el mes siguiente da `500 + 120n + 120 = 500 + 120(n + 1)`. La prueba apoya el código durante 12 meses. La inducción cubre cada mes mientras el saldo sea un entero seguro."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Gives the formula. Proves the first case. Proves the step from n to n + 1. Says what the test does not show.",
+        "es": "Una respuesta completa cumple cuatro criterios. Da la fórmula. Demuestra el primer caso. Demuestra el paso de n a n + 1. Dice qué no muestra la prueba."
+      },
+      "fixtures": [
+        "M05-BALANCE-MONTH-12",
+        "M05-FIRST-MONTH-OVER-1000"
+      ],
+      "hints": [
+        {
+          "en": "Start with month 0.",
+          "es": "Empieza con el mes 0."
+        }
+      ]
     }
   ]
 }

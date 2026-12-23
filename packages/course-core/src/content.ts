@@ -93,6 +93,8 @@ const ALLOWED_LANGUAGES: Readonly<Record<BlockKind, readonly BlockLanguage[]>> =
 /** Text ships to the browser as data, so one string is capped. OI-013 tracks the bundle size. */
 const MAX_TEXT = 4000;
 const MAX_COMMAND = 400;
+/** A code step can hold one complete file, so a learner can save it and run it. */
+const MAX_CODE = 4000;
 
 const nonBlank = z.string().min(1).regex(/\S/, 'Needs a visible character, not only spaces.');
 const textSchema = nonBlank.max(MAX_TEXT);
@@ -114,7 +116,7 @@ const sectionSchema = z
 /** A block of code, a command or literal text, with the language it is written in. */
 const blockFields = {
   /** The exact bytes a reader copies. Highlighting never rewrites this. */
-  text: nonBlank.max(MAX_COMMAND),
+  text: nonBlank.max(MAX_CODE),
   language: z.enum(BLOCK_LANGUAGES),
   kind: z.enum(BLOCK_KINDS),
 };
