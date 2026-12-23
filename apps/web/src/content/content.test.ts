@@ -356,10 +356,7 @@ describe('reviewed pilot import contract', () => {
 describe('reviewed assessment registry', () => {
   it('registers one assessment for each written module, with ten exact answers', () => {
     // The pass rule that learners read is 10 of 10, so each assessment has five parts of two.
-    const written = COURSE_MODULES.filter(
-      // M08 to M12 follow in the next commit.
-      (module) => authoredLessons(module).length > 0 && !/^M(08|09|1[0-2])$/.test(module.id),
-    );
+    const written = COURSE_MODULES.filter((module) => authoredLessons(module).length > 0);
     expect([...ASSESSMENTS.keys()].sort()).toEqual(written.map((module) => module.id));
     for (const assessment of [...ASSESSMENTS.values(), ...CAPSTONE_ASSESSMENTS.values()]) {
       expect(assessment.parts.map((part) => part.checks.length)).toEqual([2, 2, 2, 2, 2]);

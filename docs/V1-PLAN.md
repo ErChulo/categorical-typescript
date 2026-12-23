@@ -14,7 +14,7 @@ Local browser run: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium npm
 - [x] A05 C04: benefit classification and weighting exercise.
 - [x] A09a Security alerts from `npm audit`.
 - [x] A02a Assessments M01 to M04.
-- [ ] A02b Assessments M08 to M12.
+- [x] A02b Assessments M08 to M12.
 - [ ] A01 Open lessons, start at M01, Roadmap modules, reachable completion, progress migration.
 - [ ] A03a Briefs give no assessment answer; leak test for all 12.
 - [ ] A03b Capstone pages show the briefs, also offline.

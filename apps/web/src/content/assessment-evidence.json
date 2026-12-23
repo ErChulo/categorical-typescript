@@ -202,5 +202,255 @@
     "module": "M04",
     "kind": "shell",
     "source": "git init -q -b main; echo a > rule.ts; echo b > notes.txt; git add rule.ts; git -c user.name=x -c user.email=x@example.com -c commit.gpgsign=false commit -q -m m; git status --short | cut -d' ' -f1"
+  },
+  "deduct-then-annual": {
+    "module": "M08",
+    "kind": "typescript",
+    "source": "const d = (x: number): number => x - 100; const a = (x: number): number => 12 * x; console.log(a(d(1100)));"
+  },
+  "annual-then-deduct": {
+    "module": "M08",
+    "kind": "typescript",
+    "source": "const d = (x: number): number => x - 100; const a = (x: number): number => 12 * x; console.log(d(a(1100)));"
+  },
+  "composition-output-type": {
+    "module": "M08",
+    "kind": "typescript",
+    "source": "type Member = { monthly: number }; const annual = (member: Member): number => member.monthly * 12; const label = (amount: number): string => `${amount}`; console.log(typeof label(annual({ monthly: 1 })));"
+  },
+  "composition-type-code": {
+    "module": "M08",
+    "kind": "typescript",
+    "source": "type Member = { monthly: number }; const label = (amount: number): string => `${amount}`; const member: Member = { monthly: 1 }; console.log(label(member));"
+  },
+  "inner-group-value": {
+    "module": "M08",
+    "kind": "typescript",
+    "source": "const p = (x: number): number => x + 5; const q = (x: number): number => 2 * x; console.log(q(p(10)));"
+  },
+  "three-step-value": {
+    "module": "M08",
+    "kind": "typescript",
+    "source": "const p = (x: number): number => x + 5; const q = (x: number): number => 2 * x; const r = (x: number): number => x - 3; const rq = (x: number): number => r(q(x)); console.log(rq(p(10)));"
+  },
+  "annual-after-id": {
+    "module": "M08",
+    "kind": "typescript",
+    "source": "const id = (x: number): number => x; const a = (x: number): number => 12 * x; console.log(a(id(250)));"
+  },
+  "not-neutral-value": {
+    "module": "M08",
+    "kind": "typescript",
+    "source": "const a = (x: number): number => 12 * x; console.log(a(((x: number): number => x + 1)(250)));"
+  },
+  "liability-eight-years": {
+    "module": "M08",
+    "kind": "typescript",
+    "source": "const toAnnual = (m: number): number => m * 12; const toLiability = (a: number): number => a * 8; console.log(toLiability(toAnnual(250)));"
+  },
+  "liability-ten-years": {
+    "module": "M08",
+    "kind": "typescript",
+    "source": "const toAnnual = (m: number): number => m * 12; const toLiability = (a: number): number => a * 10; console.log(toLiability(toAnnual(250)));"
+  },
+  "retire-58-40": {
+    "module": "M09",
+    "kind": "typescript",
+    "source": "const f = (age: number, service: number): boolean => (age >= 60 && service >= 20) || service >= 40; console.log(f(58, 40));"
+  },
+  "retire-60-19": {
+    "module": "M09",
+    "kind": "typescript",
+    "source": "const f = (age: number, service: number): boolean => (age >= 60 && service >= 20) || service >= 40; console.log(f(60, 19));"
+  },
+  "not-and-true-rows": {
+    "module": "M09",
+    "kind": "typescript",
+    "source": "let n = 0; for (const p of [true, false]) for (const q of [true, false]) if (!(p && q)) n += 1; console.log(n);"
+  },
+  "reject-60-19": {
+    "module": "M09",
+    "kind": "typescript",
+    "source": "const f = (age: number, service: number): boolean => age < 60 || service < 20; console.log(f(60, 19));"
+  },
+  "members-that-meet": {
+    "module": "M09",
+    "kind": "typescript",
+    "source": "const l: [number, number][] = [[66, 35], [64, 35], [66, 29], [70, 30]]; console.log(l.filter(([a, y]) => a >= 65 && y >= 30).length);"
+  },
+  "loop-stop-position": {
+    "module": "M09",
+    "kind": "typescript",
+    "source": "const l: [number, number][] = [[66, 35], [64, 35], [66, 29], [70, 30]]; console.log(l.findIndex(([a, y]) => !(a >= 65 && y >= 30)) + 1);"
+  },
+  "all-on-empty": {
+    "module": "M09",
+    "kind": "typescript",
+    "source": "const all = (l: number[]): boolean => { for (const x of l) if (x < 65) return false; return true; }; console.log(all([]));"
+  },
+  "any-on-empty": {
+    "module": "M09",
+    "kind": "typescript",
+    "source": "const any = (l: number[]): boolean => { for (const x of l) if (x >= 65) return true; return false; }; console.log(any([]));"
+  },
+  "read-before-guard-code": {
+    "module": "M09",
+    "kind": "typescript",
+    "source": "type PaidCase = { status: 'paid'; monthlyAmount: number }; type OpenCase = { status: 'active'; age: number }; const read = (c: PaidCase | OpenCase): number => c.monthlyAmount; console.log(read({ status: 'active', age: 1 }));"
+  },
+  "guard-on-missing-amount": {
+    "module": "M09",
+    "kind": "typescript",
+    "source": "type PaidCase = { status: 'paid'; monthlyAmount: number }; type OpenCase = { status: 'active'; age: number }; const isPaid = (c: PaidCase | OpenCase): c is PaidCase => c.status === 'paid'; console.log(isPaid(JSON.parse('{\"status\":\"paid\"}')));"
+  },
+  "selection-count": {
+    "module": "M10",
+    "kind": "typescript",
+    "source": "let n = 0; for (const a of [1, 2, 3]) for (const b of [1, 2, 3, 4]) if (a && b) n += 1; console.log(n);"
+  },
+  "second-projection": {
+    "module": "M10",
+    "kind": "typescript",
+    "source": "const second = <A, B>(pair: readonly [A, B]): B => pair[1]; console.log(second(['L2', 'S4']));"
+  },
+  "pairing-first": {
+    "module": "M10",
+    "kind": "typescript",
+    "source": "const h = (c: number): readonly [number, number] => [12 * c, c - 50]; console.log(h(100)[0]);"
+  },
+  "pairing-second": {
+    "module": "M10",
+    "kind": "typescript",
+    "source": "const h = (c: number): readonly [number, number] => [12 * c, c - 50]; console.log(h(100)[1]);"
+  },
+  "extra-field-code": {
+    "module": "M10",
+    "kind": "typescript",
+    "source": "type Member = { age: number; contributionYears: number }; const m: Member = { age: 66, contributionYears: 35, name: 'Ada' }; console.log(m);"
+  },
+  "tuple-index-code": {
+    "module": "M10",
+    "kind": "typescript",
+    "source": "const pair: [number, number] = [3, 4]; console.log(pair[2]);"
+  },
+  "optional-read-code": {
+    "module": "M10",
+    "kind": "typescript",
+    "source": "type Contribution = { readonly id: string; endDate?: string }; const f = (contribution: Contribution): number => contribution.endDate.length; console.log(f({ id: 'C1' }));"
+  },
+  "describe-open": {
+    "module": "M10",
+    "kind": "typescript",
+    "source": "type Contribution = { readonly id: string; endDate?: string }; const describe = (c: Contribution): string => c.endDate ?? 'open'; console.log(describe({ id: 'C1' }));"
+  },
+  "readonly-write-code": {
+    "module": "M10",
+    "kind": "typescript",
+    "source": "type Contribution = { readonly id: string; endDate?: string }; const contribution: Contribution = { id: 'C1' }; contribution.id = 'C2';"
+  },
+  "json-of-open": {
+    "module": "M10",
+    "kind": "typescript",
+    "source": "console.log(JSON.stringify({ id: 'C1', endDate: undefined }));"
+  },
+  "typo-code": {
+    "module": "M11",
+    "kind": "typescript",
+    "source": "type MemberState = 'active' | 'deferred' | 'retired'; const s: MemberState = 'actve'; console.log(s);"
+  },
+  "widened-let-code": {
+    "module": "M11",
+    "kind": "typescript",
+    "source": "let state = 'retired'; const fixed: 'retired' = state; console.log(fixed);"
+  },
+  "satisfies-extra-code": {
+    "module": "M11",
+    "kind": "typescript",
+    "source": "const c = { kind: 'active', age: 66, years: 35 } satisfies { kind: 'active' | 'retired'; age: number }; console.log(c);"
+  },
+  "as-const-write-code": {
+    "module": "M11",
+    "kind": "typescript",
+    "source": "const frozen = { kind: 'active', age: 66 } as const; frozen.kind = 'retired';"
+  },
+  "union-size": {
+    "module": "M11",
+    "kind": "typescript",
+    "source": "console.log(new Set([1, 2, 3, 3, 4]).size);"
+  },
+  "coproduct-size": {
+    "module": "M11",
+    "kind": "typescript",
+    "source": "console.log(new Set([...[1, 2, 3].map((x) => `l${x}`), ...[3, 4].map((x) => `r${x}`)]).size);"
+  },
+  "monthly-total": {
+    "module": "M11",
+    "kind": "typescript",
+    "source": "type Payment = { kind: 'monthly'; amount: number; months: number } | { kind: 'annual'; amount: number }; const totalPaid = (p: Payment): number => { switch (p.kind) { case 'monthly': return p.amount * p.months; case 'annual': return p.amount; default: { const u: never = p; return u; } } }; console.log(totalPaid({ kind: 'monthly', amount: 250, months: 12 }));"
+  },
+  "missing-case-code": {
+    "module": "M11",
+    "kind": "typescript",
+    "source": "type Payment = { kind: 'monthly'; amount: number } | { kind: 'annual'; amount: number }; const f = (p: Payment): number => { switch (p.kind) { case 'monthly': return p.amount; default: { const u: never = p; return u; } } }; console.log(f({ kind: 'monthly', amount: 1 }));"
+  },
+  "lump-months-code": {
+    "module": "M11",
+    "kind": "typescript",
+    "source": "type Benefit = { kind: 'lump'; amount: number } | { kind: 'annuity'; amount: number; months: number }; const b: Benefit = { kind: 'lump', amount: 5000, months: 12 }; console.log(b);"
+  },
+  "unchecked-kind": {
+    "module": "M11",
+    "kind": "typescript",
+    "source": "type Benefit = { kind: 'lump'; amount: number } | { kind: 'annuity'; amount: number; months: number }; const b: Benefit = JSON.parse('{\"kind\":\"weekly\"}'); console.log(b.kind);"
+  },
+  "maps-out-of-empty": {
+    "module": "M12",
+    "kind": "typescript",
+    "source": "console.log(5 ** 0);"
+  },
+  "maps-into-empty": {
+    "module": "M12",
+    "kind": "typescript",
+    "source": "console.log(0 ** 5);"
+  },
+  "maps-into-unit": {
+    "module": "M12",
+    "kind": "typescript",
+    "source": "console.log(1 ** 5);"
+  },
+  "maps-out-of-unit": {
+    "module": "M12",
+    "kind": "typescript",
+    "source": "console.log(5 ** 1);"
+  },
+  "never-assign-code": {
+    "module": "M12",
+    "kind": "typescript",
+    "source": "const x: never = 'x'; console.log(x);"
+  },
+  "union-with-never": {
+    "module": "M12",
+    "kind": "typescript",
+    "source": "type T = string | never; type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false; const same: Same<T, string> = true; console.log(same ? 'string' : 'other');"
+  },
+  "void-return-code": {
+    "module": "M12",
+    "kind": "typescript",
+    "source": "const bad: () => void = (): void => 42; bad();"
+  },
+  "no-return-value": {
+    "module": "M12",
+    "kind": "typescript",
+    "source": "function noReturn(): void {} console.log(noReturn());"
+  },
+  "typeof-null": {
+    "module": "M12",
+    "kind": "typescript",
+    "source": "console.log(typeof null);"
+  },
+  "null-equals-undefined": {
+    "module": "M12",
+    "kind": "typescript",
+    "source": "const a: unknown = null; const b: unknown = undefined; console.log(a === b);"
   }
 }
