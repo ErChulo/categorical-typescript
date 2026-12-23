@@ -35,7 +35,7 @@ Two lessons and one assessment for each module.
 - [x] B17 M17 Generics.
 - [x] B22 M22 Semigroups and monoids.
 - [x] B23 M23 Functors.
-- [ ] B24 M24 Natural transformations.
+- [x] B24 M24 Natural transformations.
 - [ ] B26 M26 Monads and Kleisli.
 - [ ] B27 Migration of v1.0 progress, browser tests and documents.
 - [ ] B28 Review by a fresh subagent; confirmed findings fixed.

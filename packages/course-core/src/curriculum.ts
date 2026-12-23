@@ -574,6 +574,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'A function that works for every type parameter, and the square that must commute.',
       es: 'Una función que sirve para todo parámetro de tipo y el cuadrado que debe conmutar.',
     },
+    lessons: [
+      {
+        id: 'M24.L1',
+        authored: true,
+        title: { en: 'Change the structure, keep the values', es: 'Cambiar la estructura y conservar los valores' },
+      },
+      {
+        id: 'M24.L2',
+        authored: true,
+        title: { en: 'Naturality squares: when two orders agree', es: 'Cuadrados de naturalidad: cuándo coinciden dos órdenes' },
+      },
+    ],
   },
   {
     id: 'M25',

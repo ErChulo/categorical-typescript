@@ -752,5 +752,55 @@
     "module": "M23",
     "kind": "typescript",
     "source": "const log:string[]=[];const contramap=<A,B>(f:(a:A)=>B,p:(b:B)=>boolean)=>(a:A)=>p(f(a));contramap((c:number)=>{log.push('daysOpen');return c;},(d:number)=>{log.push('isLong');return d>10;})(3);console.log(log[0])"
+  },
+  "last-empty-tag": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);const last=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[i.length-1]!);console.log(last([]).tag)"
+  },
+  "last-zero-tag": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);const last=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[i.length-1]!);console.log(last([3,0]).tag)"
+  },
+  "list-after-first-length": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);const toList=<A>(o:Option<A>):A[]=>o.tag==='none'?[]:[o.value];console.log(toList(first([8,6,4])).length)"
+  },
+  "option-roundtrip-value": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);const toList=<A>(o:Option<A>):A[]=>o.tag==='none'?[]:[o.value];console.log(show(first(toList(some(6)))))"
+  },
+  "reduced-first-benefit": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);const r=(c:number)=>Math.floor((c*95)/100);console.log(show(mapO(r,first([1010,400,90]))))"
+  },
+  "short-path-calls": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);let n=0;const r=(c:number)=>{n++;return c;};mapO(r,first([1010,400,90]));console.log(n)"
+  },
+  "negate-map-first": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "console.log(Math.min(...[3,8,5].map((x)=>-x)))"
+  },
+  "negate-pick-first": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "console.log(-Math.min(...[3,8,5]))"
+  },
+  "text-pick-first-value": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);const ft=<A>(i:readonly A[]):Option<A>=>first(i.filter((x)=>typeof x==='string'));console.log(show(mapO((x:string)=>x.length,ft(['ab','c']))))"
+  },
+  "text-map-first-tag": {
+    "module": "M24",
+    "kind": "typescript",
+    "source": "type Option<T>={tag:'none'}|{tag:'some';value:T};const none={tag:'none'} as const;const some=<T>(value:T):Option<T>=>({tag:'some',value});const mapO=<A,B>(f:(a:A)=>B,o:Option<A>):Option<B>=>o.tag==='none'?o:some(f(o.value));const first=<A>(i:readonly A[]):Option<A>=>i.length===0?none:some(i[0]!);const show=<A>(o:Option<A>)=>o.tag==='none'?'none':String(o.value);const ft=<A>(i:readonly A[]):Option<A>=>first(i.filter((x)=>typeof x==='string'));console.log(ft(['ab','c'].map((x)=>x.length)).tag)"
   }
 }

@@ -3887,6 +3887,228 @@
           "es": "¿Qué valor entra y qué valor necesita `isLong`?"
         }
       ]
+    },
+    {
+      "id": "B-MA05-0003",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA05",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-NATURAL",
+          "SRC-CTFP-POLYMORPHIC"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M24.L1",
+      "conceptIds": [
+        "C-NATURAL-TRANSFORMATIONS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "Fictional rule: \"The statement shows the last claim of a list. If the list is empty, it shows nothing.\" Write `last<A>(items: readonly A[]): Option<A>`. Name the two functors. Say why the same function works for claims, dates and names. Give the result for an empty list.",
+        "es": "Regla ficticia: «El extracto muestra la última reclamación de una lista. Si la lista está vacía, no muestra nada». Escribe `last<A>(items: readonly A[]): Option<A>`. Nombra los dos funtores. Di por qué la misma función sirve para reclamaciones, fechas y nombres. Da el resultado con una lista vacía."
+      },
+      "solution": {
+        "en": "`items.length === 0 ? none : some(items[items.length - 1])`. The functors are the list and `Option`. The body uses the length and a position and does not look at a value, so the type `A` is free. For an empty list the result is `none`.",
+        "es": "`items.length === 0 ? none : some(items[items.length - 1])`. Los funtores son la lista y `Option`. El cuerpo usa la longitud y una posición y no mira ningún valor, así que el tipo `A` es libre. Con una lista vacía el resultado es `none`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Writes the function with two cases. Names the two functors. Explains why A is free. Gives the result for an empty list.",
+        "es": "Una respuesta completa cumple cuatro criterios. Escribe la función con dos casos. Nombra los dos funtores. Explica por qué A es libre. Da el resultado con una lista vacía."
+      },
+      "fixtures": [
+        "M24-LAST-EMPTY-TAG",
+        "M24-LAST-ZERO-TAG"
+      ],
+      "hints": [
+        {
+          "en": "Which facts about the list does the body need?",
+          "es": "¿Qué datos de la lista necesita el cuerpo?"
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0010",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-NATURAL"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M24.L1",
+      "conceptIds": [
+        "C-NATURAL-TRANSFORMATIONS"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "en": "`toList<A>(option: Option<A>): A[]` gives an empty list for `none` and a list with one element for `some`. `first<A>` goes back. Calculate `first(toList(o))` for both cases of `o`. Calculate `toList(first(items))` for `[8, 6, 4]`. Say in which direction information is lost.",
+        "es": "`toList<A>(option: Option<A>): A[]` da una lista vacía para `none` y una lista con un elemento para `some`. `first<A>` va en la otra dirección. Calcula `first(toList(o))` para los dos casos de `o`. Calcula `toList(first(items))` para `[8, 6, 4]`. Di en qué dirección se pierde información."
+      },
+      "solution": {
+        "en": "`first(toList(none))` is `none`, and `first(toList(some(x)))` is `some(x)`. So this path gives the start value back. `toList(first([8, 6, 4]))` is `[8]`. From the list to the option, `first` keeps one element and loses the others.",
+        "es": "`first(toList(none))` es `none`, y `first(toList(some(x)))` es `some(x)`. Así este camino devuelve el valor inicial. `toList(first([8, 6, 4]))` es `[8]`. De la lista a la opción, `first` conserva un elemento y pierde los demás."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates the case none. Calculates the case some. Calculates the path from the list. Names the direction that loses information.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula el caso none. Calcula el caso some. Calcula el camino desde la lista. Nombra la dirección que pierde información."
+      },
+      "fixtures": [
+        "M24-LIST-AFTER-FIRST-LENGTH",
+        "M24-OPTION-ROUNDTRIP-VALUE"
+      ],
+      "hints": [
+        {
+          "en": "Treat the case `none` and the case `some` separately.",
+          "es": "Trata por separado el caso `none` y el caso `some`."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0011",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-NATURAL"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M24.L2",
+      "conceptIds": [
+        "C-NATURALITY-SQUARES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "Fictional rule: \"Each benefit goes down by 5 percent, rounded down, and the letter shows the first benefit.\" For the list `[1010, 400, 90]`, calculate both paths of the square of `first`. Write the naturality condition. Say how many calls of the reduction each path makes and why the short path is safe.",
+        "es": "Regla ficticia: «Cada prestación baja un 5 por ciento, redondeado hacia abajo, y la carta muestra la primera prestación». Con la lista `[1010, 400, 90]`, calcula los dos caminos del cuadrado de `first`. Escribe la condición de naturalidad. Di cuántas llamadas a la reducción hace cada camino y por qué es seguro el camino corto."
+      },
+      "solution": {
+        "en": "With the map first the list is `[959, 380, 85]`, and `first` gives `some(959)`. With `first` first, `some(1010)` becomes `some(959)`. The condition is `mapOption(f) ∘ first = first ∘ mapArray(f)`. The long path makes three calls and the short path makes one. The condition holds for each list and each pure `f`.",
+        "es": "Con el map primero la lista es `[959, 380, 85]`, y `first` da `some(959)`. Con `first` primero, `some(1010)` pasa a `some(959)`. La condición es `mapOption(f) ∘ first = first ∘ mapArray(f)`. El camino largo hace tres llamadas y el corto hace una. La condición vale para cada lista y cada función pura `f`."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates the long path. Calculates the short path. Writes the condition. Compares the number of calls.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula el camino largo. Calcula el camino corto. Escribe la condición. Compara el número de llamadas."
+      },
+      "fixtures": [
+        "M24-REDUCED-FIRST-BENEFIT",
+        "M24-SHORT-PATH-CALLS"
+      ],
+      "hints": [
+        {
+          "en": "Multiply by 95, divide by 100 and round down.",
+          "es": "Multiplica por 95, divide entre 100 y redondea hacia abajo."
+        }
+      ]
+    },
+    {
+      "id": "B-MA04-0012",
+      "version": 1,
+      "group": "mathematical",
+      "code": "MA04",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-NATURAL",
+          "SRC-CTFP-POLYMORPHIC"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M24.L2",
+      "conceptIds": [
+        "C-NATURALITY-SQUARES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "`smallest : number[] → Option<number>` gives the smallest number. The rule changes debts to balances with `negate(x) = -x`. For the list `[3, 8, 5]`, calculate both paths. Then use `addOne(x) = x + 1` and calculate both paths again. Explain why the second result does not prove the naturality condition.",
+        "es": "`smallest : number[] → Option<number>` da el número más pequeño. La regla cambia deudas a saldos con `negate(x) = -x`. Con la lista `[3, 8, 5]`, calcula los dos caminos. Después usa `addOne(x) = x + 1` y calcula otra vez los dos caminos. Explica por qué el segundo resultado no demuestra la condición de naturalidad."
+      },
+      "solution": {
+        "en": "With `negate`, map first gives `[-3, -8, -5]` and the smallest is -8. Pick first gives 3 and then -3. The paths are different. With `addOne` both paths give 4, because this function keeps the order. The condition must hold for each function, so one function that agrees is only a sample.",
+        "es": "Con `negate`, el map primero da `[-3, -8, -5]` y el más pequeño es -8. La elección primero da 3 y después -3. Los caminos son distintos. Con `addOne` los dos caminos dan 4, porque esta función conserva el orden. La condición debe valer para cada función, así que una función que coincide es solo una muestra."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates map first with negate. Calculates pick first with negate. Calculates both paths with addOne. Says that one function is only a sample.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula el map primero con negate. Calcula la elección primero con negate. Calcula los dos caminos con addOne. Dice que una función es solo una muestra."
+      },
+      "fixtures": [
+        "M24-NEGATE-MAP-FIRST",
+        "M24-NEGATE-PICK-FIRST"
+      ],
+      "hints": [
+        {
+          "en": "Does the function keep the order of the numbers?",
+          "es": "¿Conserva la función el orden de los números?"
+        }
+      ]
+    },
+    {
+      "id": "B-TS20-0020",
+      "version": 1,
+      "group": "mechanics",
+      "code": "TS20",
+      "domain": null,
+      "provenance": {
+        "classification": [
+          "EX-003"
+        ],
+        "origin": "mathematical-or-domain-adaptation",
+        "sourceRefs": [
+          "SRC-CTFP-POLYMORPHIC"
+        ],
+        "reviewStatus": "verified"
+      },
+      "lessonId": "M24.L2",
+      "conceptIds": [
+        "C-NATURALITY-SQUARES"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "en": "A colleague says: \"The function is generic, so the square commutes.\" The function `firstText<A>(items: readonly A[]): Option<A>` returns the first element that has `typeof item === 'string'`, or `none`. Use `f = (x) => x.length` on the list `['ab', 'c']`. Calculate both paths and correct the sentence of the colleague.",
+        "es": "Una persona del equipo dice: «La función es genérica, así que el cuadrado conmuta». La función `firstText<A>(items: readonly A[]): Option<A>` devuelve el primer elemento con `typeof item === 'string'`, o `none`. Usa `f = (x) => x.length` con la lista `['ab', 'c']`. Calcula los dos caminos y corrige la frase de esa persona."
+      },
+      "solution": {
+        "en": "Pick first gives `some('ab')`, and the map gives `some(2)`. Map first gives `[2, 1]`, which has no text, so the result is `none`. The paths are different. A correct sentence is: a generic function that does not inspect its values commutes. TypeScript lets a generic function inspect them with `typeof`, so read the body or prove the condition.",
+        "es": "La elección primero da `some('ab')`, y el map da `some(2)`. El map primero da `[2, 1]`, que no tiene ningún texto, así que el resultado es `none`. Los caminos son distintos. Una frase correcta es: una función genérica que no inspecciona sus valores conmuta. TypeScript permite que una función genérica los inspeccione con `typeof`, así que lee el cuerpo o demuestra la condición."
+      },
+      "rubric": {
+        "en": "A complete answer meets four criteria. Calculates pick first. Calculates map first. Says that the body inspects the values. Corrects the sentence.",
+        "es": "Una respuesta completa cumple cuatro criterios. Calcula la elección primero. Calcula el map primero. Dice que el cuerpo inspecciona los valores. Corrige la frase."
+      },
+      "fixtures": [
+        "M24-TEXT-PICK-FIRST-VALUE",
+        "M24-TEXT-MAP-FIRST-TAG"
+      ],
+      "hints": [
+        {
+          "en": "What does the list contain after the map?",
+          "es": "¿Qué contiene la lista después del map?"
+        }
+      ]
     }
   ]
 }

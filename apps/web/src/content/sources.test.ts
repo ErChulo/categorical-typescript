@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 92 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(92);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(92);
+  it('holds the 93 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(93);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(93);
   });
 
   it('resolves every licence id', () => {
@@ -77,6 +77,6 @@ describe('sources panel data', () => {
       ['Array.prototype.reduce()', 'MDN Web Docs, mdn/content commit bf3ae29c8390'],
       ['Array.prototype.every()', 'MDN Web Docs, mdn/content commit bf3ae29c8390'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(92);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(93);
   });
 });

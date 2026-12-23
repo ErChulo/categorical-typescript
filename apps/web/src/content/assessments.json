@@ -6558,6 +6558,402 @@
           ]
         }
       ]
+    },
+    {
+      "version": 1,
+      "moduleId": "M24",
+      "status": "reviewed",
+      "blueprint": {
+        "id": "M24-ASSESSMENT",
+        "version": 1,
+        "count": 5,
+        "objectives": [
+          "C-NATURAL-TRANSFORMATIONS",
+          "C-NATURALITY-SQUARES"
+        ],
+        "difficulties": [
+          2,
+          3
+        ],
+        "codes": [
+          "MA04",
+          "MA05",
+          "TS20"
+        ]
+      },
+      "parts": [
+        {
+          "id": "structure-or-value",
+          "title": {
+            "en": "Separate structure from values",
+            "es": "Separa la estructura de los valores"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"The statement shows the last claim of a list. If the list is empty, it shows nothing.\" Write `last<A>(items: readonly A[]): Option<A>`. Name the two functors. Say why the same function works for claims, dates and names. Give the result for an empty list.",
+            "es": "Regla ficticia: «El extracto muestra la última reclamación de una lista. Si la lista está vacía, no muestra nada». Escribe `last<A>(items: readonly A[]): Option<A>`. Nombra los dos funtores. Di por qué la misma función sirve para reclamaciones, fechas y nombres. Da el resultado con una lista vacía."
+          },
+          "bankItemIds": [
+            "B-MA05-0003"
+          ],
+          "rubric": [
+            {
+              "id": "body",
+              "points": 5,
+              "text": {
+                "en": "Writes the function with two cases.",
+                "es": "Escribe la función con dos casos."
+              }
+            },
+            {
+              "id": "functors",
+              "points": 5,
+              "text": {
+                "en": "Names the two functors.",
+                "es": "Nombra los dos funtores."
+              }
+            },
+            {
+              "id": "generic",
+              "points": 5,
+              "text": {
+                "en": "Explains why A is free.",
+                "es": "Explica por qué A es libre."
+              }
+            },
+            {
+              "id": "empty",
+              "points": 5,
+              "text": {
+                "en": "Gives the result for an empty list.",
+                "es": "Da el resultado con una lista vacía."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "last-empty-tag",
+              "prompt": {
+                "en": "Which value of `tag` does `last([])` give?",
+                "es": "¿Qué valor de `tag` da `last([])`?"
+              },
+              "answers": [
+                "none",
+                "'none'",
+                "\"none\"",
+                "`none`"
+              ]
+            },
+            {
+              "id": "last-zero-tag",
+              "prompt": {
+                "en": "Which value of `tag` does `last([3, 0])` give?",
+                "es": "¿Qué valor de `tag` da `last([3, 0])`?"
+              },
+              "answers": [
+                "some",
+                "'some'",
+                "\"some\"",
+                "`some`"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "option-to-list",
+          "title": {
+            "en": "Go to a list and back",
+            "es": "Ve a una lista y vuelve"
+          },
+          "prompt": {
+            "en": "`toList<A>(option: Option<A>): A[]` gives an empty list for `none` and a list with one element for `some`. `first<A>` goes back. Calculate `first(toList(o))` for both cases of `o`. Calculate `toList(first(items))` for `[8, 6, 4]`. Say in which direction information is lost.",
+            "es": "`toList<A>(option: Option<A>): A[]` da una lista vacía para `none` y una lista con un elemento para `some`. `first<A>` va en la otra dirección. Calcula `first(toList(o))` para los dos casos de `o`. Calcula `toList(first(items))` para `[8, 6, 4]`. Di en qué dirección se pierde información."
+          },
+          "bankItemIds": [
+            "B-MA04-0010"
+          ],
+          "rubric": [
+            {
+              "id": "none-case",
+              "points": 5,
+              "text": {
+                "en": "Calculates the case none.",
+                "es": "Calcula el caso none."
+              }
+            },
+            {
+              "id": "some-case",
+              "points": 5,
+              "text": {
+                "en": "Calculates the case some.",
+                "es": "Calcula el caso some."
+              }
+            },
+            {
+              "id": "list-path",
+              "points": 5,
+              "text": {
+                "en": "Calculates the path from the list.",
+                "es": "Calcula el camino desde la lista."
+              }
+            },
+            {
+              "id": "loss",
+              "points": 5,
+              "text": {
+                "en": "Names the direction that loses information.",
+                "es": "Nombra la dirección que pierde información."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "list-after-first-length",
+              "prompt": {
+                "en": "How many elements does `toList(first([8, 6, 4]))` have?",
+                "es": "¿Cuántos elementos tiene `toList(first([8, 6, 4]))`?"
+              },
+              "answers": [
+                "1",
+                "one",
+                "uno"
+              ]
+            },
+            {
+              "id": "option-roundtrip-value",
+              "prompt": {
+                "en": "`o` is `some(6)`. Which number is inside `first(toList(o))`?",
+                "es": "`o` es `some(6)`. ¿Qué número está dentro de `first(toList(o))`?"
+              },
+              "answers": [
+                "6",
+                "six",
+                "seis"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "draw-the-square",
+          "title": {
+            "en": "Compare the two paths",
+            "es": "Compara los dos caminos"
+          },
+          "prompt": {
+            "en": "Fictional rule: \"Each benefit goes down by 5 percent, rounded down, and the letter shows the first benefit.\" For the list `[1010, 400, 90]`, calculate both paths of the square of `first`. Write the naturality condition. Say how many calls of the reduction each path makes and why the short path is safe.",
+            "es": "Regla ficticia: «Cada prestación baja un 5 por ciento, redondeado hacia abajo, y la carta muestra la primera prestación». Con la lista `[1010, 400, 90]`, calcula los dos caminos del cuadrado de `first`. Escribe la condición de naturalidad. Di cuántas llamadas a la reducción hace cada camino y por qué es seguro el camino corto."
+          },
+          "bankItemIds": [
+            "B-MA04-0011"
+          ],
+          "rubric": [
+            {
+              "id": "long",
+              "points": 5,
+              "text": {
+                "en": "Calculates the long path.",
+                "es": "Calcula el camino largo."
+              }
+            },
+            {
+              "id": "short",
+              "points": 5,
+              "text": {
+                "en": "Calculates the short path.",
+                "es": "Calcula el camino corto."
+              }
+            },
+            {
+              "id": "condition",
+              "points": 5,
+              "text": {
+                "en": "Writes the condition.",
+                "es": "Escribe la condición."
+              }
+            },
+            {
+              "id": "calls",
+              "points": 5,
+              "text": {
+                "en": "Compares the number of calls.",
+                "es": "Compara el número de llamadas."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "reduced-first-benefit",
+              "prompt": {
+                "en": "Give the amount in the letter.",
+                "es": "Da el importe de la carta."
+              },
+              "answers": [
+                "959"
+              ]
+            },
+            {
+              "id": "short-path-calls",
+              "prompt": {
+                "en": "How many times does the short path call the reduction for this list?",
+                "es": "¿Cuántas veces llama el camino corto a la reducción con esta lista?"
+              },
+              "answers": [
+                "1",
+                "one",
+                "una",
+                "uno",
+                "once"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "broken-square",
+          "title": {
+            "en": "Find a square that does not commute",
+            "es": "Encuentra un cuadrado que no conmuta"
+          },
+          "prompt": {
+            "en": "`smallest : number[] → Option<number>` gives the smallest number. The rule changes debts to balances with `negate(x) = -x`. For the list `[3, 8, 5]`, calculate both paths. Then use `addOne(x) = x + 1` and calculate both paths again. Explain why the second result does not prove the naturality condition.",
+            "es": "`smallest : number[] → Option<number>` da el número más pequeño. La regla cambia deudas a saldos con `negate(x) = -x`. Con la lista `[3, 8, 5]`, calcula los dos caminos. Después usa `addOne(x) = x + 1` y calcula otra vez los dos caminos. Explica por qué el segundo resultado no demuestra la condición de naturalidad."
+          },
+          "bankItemIds": [
+            "B-MA04-0012"
+          ],
+          "rubric": [
+            {
+              "id": "negate-map",
+              "points": 5,
+              "text": {
+                "en": "Calculates map first with negate.",
+                "es": "Calcula el map primero con negate."
+              }
+            },
+            {
+              "id": "negate-pick",
+              "points": 5,
+              "text": {
+                "en": "Calculates pick first with negate.",
+                "es": "Calcula la elección primero con negate."
+              }
+            },
+            {
+              "id": "add-one",
+              "points": 5,
+              "text": {
+                "en": "Calculates both paths with addOne.",
+                "es": "Calcula los dos caminos con addOne."
+              }
+            },
+            {
+              "id": "sample",
+              "points": 5,
+              "text": {
+                "en": "Says that one function is only a sample.",
+                "es": "Dice que una función es solo una muestra."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "negate-map-first",
+              "prompt": {
+                "en": "Give the number for map first and then `smallest`, with `negate`.",
+                "es": "Da el número con el map primero y después `smallest`, con `negate`."
+              },
+              "answers": [
+                "-8",
+                "−8"
+              ]
+            },
+            {
+              "id": "negate-pick-first",
+              "prompt": {
+                "en": "Give the number for `smallest` first and then the map, with `negate`.",
+                "es": "Da el número con `smallest` primero y después el map, con `negate`."
+              },
+              "answers": [
+                "-3",
+                "−3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "law-from-type",
+          "title": {
+            "en": "Do not trust the type alone",
+            "es": "No confíes solo en el tipo"
+          },
+          "prompt": {
+            "en": "A colleague says: \"The function is generic, so the square commutes.\" The function `firstText<A>(items: readonly A[]): Option<A>` returns the first element that has `typeof item === 'string'`, or `none`. Use `f = (x) => x.length` on the list `['ab', 'c']`. Calculate both paths and correct the sentence of the colleague.",
+            "es": "Una persona del equipo dice: «La función es genérica, así que el cuadrado conmuta». La función `firstText<A>(items: readonly A[]): Option<A>` devuelve el primer elemento con `typeof item === 'string'`, o `none`. Usa `f = (x) => x.length` con la lista `['ab', 'c']`. Calcula los dos caminos y corrige la frase de esa persona."
+          },
+          "bankItemIds": [
+            "B-TS20-0020"
+          ],
+          "rubric": [
+            {
+              "id": "pick",
+              "points": 5,
+              "text": {
+                "en": "Calculates pick first.",
+                "es": "Calcula la elección primero."
+              }
+            },
+            {
+              "id": "map",
+              "points": 5,
+              "text": {
+                "en": "Calculates map first.",
+                "es": "Calcula el map primero."
+              }
+            },
+            {
+              "id": "inspect",
+              "points": 5,
+              "text": {
+                "en": "Says that the body inspects the values.",
+                "es": "Dice que el cuerpo inspecciona los valores."
+              }
+            },
+            {
+              "id": "sentence",
+              "points": 5,
+              "text": {
+                "en": "Corrects the sentence.",
+                "es": "Corrige la frase."
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "text-pick-first-value",
+              "prompt": {
+                "en": "Which number does the path \"pick first, then map\" give?",
+                "es": "¿Qué número da el camino «elegir primero, después el map»?"
+              },
+              "answers": [
+                "2",
+                "two",
+                "dos"
+              ]
+            },
+            {
+              "id": "text-map-first-tag",
+              "prompt": {
+                "en": "Which value of `tag` does the path \"map first, then pick\" give?",
+                "es": "¿Qué valor de `tag` da el camino «el map primero, después elegir»?"
+              },
+              "answers": [
+                "none",
+                "'none'",
+                "\"none\"",
+                "`none`"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

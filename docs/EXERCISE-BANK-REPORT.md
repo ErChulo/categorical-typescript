@@ -8,11 +8,11 @@ count targets, examples, hints or variants as items.
 
 | Measure | Target | Actual | Met |
 |---|---:|---:|---|
-| Verified exercises (counted) | 1025 | 87 | no |
-| Pure mechanics | 580 | 46 | no |
-| Mathematical, categorical, applied | 445 | 41 | no |
+| Verified exercises (counted) | 1025 | 92 | no |
+| Pure mechanics | 580 | 47 | no |
+| Mathematical, categorical, applied | 445 | 45 | no |
 | Draft or blocked items (not counted) | — | 0 | — |
-| All authored items | — | 87 | — |
+| All authored items | — | 92 | — |
 
 Only verified items count toward G29. A draft or blocked item cannot close a gap or meet a floor.
 
@@ -39,12 +39,12 @@ Only verified items count toward G29. A draft or blocked item cannot close a gap
 | TS17 | Promises and asynchronous programming | 30 | 0 | 30 |
 | TS18 | Error handling and exception semantics | 20 | 0 | 20 |
 | TS19 | Compiler configuration and diagnostics | 25 | 10 | 15 |
-| TS20 | Testing, debugging and refactoring | 35 | 10 | 25 |
+| TS20 | Testing, debugging and refactoring | 35 | 11 | 24 |
 | MA01 | Dimensional and semantic reasoning | 60 | 1 | 59 |
 | MA02 | Type algebra, set theory and logical reasoning | 80 | 23 | 57 |
 | MA03 | Mathematical models into TypeScript | 80 | 6 | 74 |
-| MA04 | Categorical equations, laws and diagrams | 60 | 9 | 51 |
-| MA05 | Lifting and computational contexts | 60 | 2 | 58 |
+| MA04 | Categorical equations, laws and diagrams | 60 | 12 | 48 |
+| MA05 | Lifting and computational contexts | 60 | 3 | 57 |
 | MA06 | Complete engineering problems, S01–S08 | 70 | 0 | 70 |
 | MA07 | Requirement changes, S01–S08 | 35 | 0 | 35 |
 
@@ -65,8 +65,8 @@ Only verified items count toward G29. A draft or blocked item cannot close a gap
 | Level | Actual |
 |---|---:|
 | L1 | 0 |
-| L2 | 30 |
-| L3 | 57 |
+| L2 | 32 |
+| L3 | 60 |
 | L4 | 0 |
 | L5 | 0 |
 | L6 | 0 |
@@ -96,12 +96,12 @@ floor. Current result: level floor not met; applied L5–L6 not met.
 - TS17: 30 more
 - TS18: 20 more
 - TS19: 15 more
-- TS20: 25 more
+- TS20: 24 more
 - MA01: 59 more
 - MA02: 57 more
 - MA03: 74 more
-- MA04: 51 more
-- MA05: 58 more
+- MA04: 48 more
+- MA05: 57 more
 - MA06: 70 more
 - MA07: 35 more
 
