@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useI18n, type Lang } from '../i18n/index.tsx';
 import { LanguageSwitch } from './LanguageSwitch.tsx';
+import { useShownTheme } from '../state/theme.ts';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { VERSION } from '../version.ts';
 
@@ -18,6 +19,7 @@ const NAV = [
 export function Layout({ children }: { children: ReactNode }) {
   const { t, lang } = useI18n();
   const { record, setTheme, warning } = useProgress();
+  const theme = useShownTheme(record.theme);
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -25,9 +27,9 @@ export function Layout({ children }: { children: ReactNode }) {
   const topbar = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = record.theme;
+    document.documentElement.dataset.theme = theme;
     document.documentElement.lang = lang;
-  }, [record.theme, lang]);
+  }, [theme, lang]);
 
   useEffect(() => {
     setOpen(false);
@@ -120,7 +122,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <button
               type="button"
               className="segment"
-              aria-pressed={record.theme === 'dark'}
+              aria-pressed={theme === 'dark'}
               onClick={() => setTheme('dark')}
             >
               {t('nav.theme.dark')}
@@ -128,7 +130,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <button
               type="button"
               className="segment"
-              aria-pressed={record.theme === 'light'}
+              aria-pressed={theme === 'light'}
               onClick={() => setTheme('light')}
             >
               {t('nav.theme.light')}

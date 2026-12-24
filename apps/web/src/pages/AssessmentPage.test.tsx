@@ -201,6 +201,24 @@ describe('AssessmentPage reviewed attempt form', () => {
     expect(latest!.record.modules['M13']?.attempts).toHaveLength(1);
     expect(latest!.record.modules['M13']?.attempts[0]?.variant).toBe(1);
     expect(container.textContent).toContain('Attempt 2 of 3');
+
+    // Each lesson has one link, with its wrong answers under it.
+    const links = () =>
+      Array.from(container.querySelectorAll('.failed-lesson > p > a')).map((item) =>
+        item.getAttribute('href'),
+      );
+    const lessons = ['/en/chapter/M13#lesson-M13.L1', '/en/chapter/M13#lesson-M13.L2'];
+    expect(links()).toEqual(lessons);
+    expect(container.querySelectorAll('.failed-checks > li')).toHaveLength(10);
+
+    // The answers are not stored, so a later visit names the five parts.
+    await act(async () => {
+      root.unmount();
+    });
+    root = createRoot(container);
+    await renderAssessmentPage();
+    expect(links()).toEqual(lessons);
+    expect(container.querySelectorAll('.failed-checks > li')).toHaveLength(5);
   });
 
   it('sends nothing while a field is blank, and names each blank field', async () => {

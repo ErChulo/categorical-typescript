@@ -866,6 +866,16 @@ describe('progress schema', () => {
     expect(deriveModuleStatus(record, m13, modules)).toBe('PASSED');
   });
 
+  it('reads a version 7 file with its theme, and accepts the theme system only in version 8', () => {
+    const seven = { ...empty(), schemaVersion: 7, theme: 'light' };
+    expect(parseProgressText(JSON.stringify(seven))).toEqual({
+      ok: true,
+      record: { ...seven, schemaVersion: PROGRESS_SCHEMA_VERSION },
+    });
+    expect(parseProgressText(JSON.stringify({ ...seven, theme: 'system' })).ok).toBe(false);
+    expect(parseProgressText(JSON.stringify({ ...empty(), theme: 'system' })).ok).toBe(true);
+  });
+
   it('keeps the old rule for a learner who reset M13 in the old revision', () => {
     const { modules: earlier } = passModule(empty(), 'M13');
     const old = {

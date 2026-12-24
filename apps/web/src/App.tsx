@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   BrowserRouter,
   HashRouter,
@@ -11,6 +11,7 @@ import {
   useParams,
 } from 'react-router-dom';
 import { I18nProvider, type Lang } from './i18n/index.tsx';
+import { useShownTheme } from './state/theme.ts';
 import { ProgressProvider, useProgress } from './state/ProgressContext.tsx';
 import { CodeProvider } from './state/CodeContext.tsx';
 import { loadProgress, readProgressMirror } from './storage/progressStore.ts';
@@ -97,11 +98,13 @@ function PreviewShell() {
 }
 
 function PreviewFrame({ lang }: { lang: Lang }) {
+  // Read only: the preview never writes the record.
+  const [setting] = useState(() => readProgressMirror()?.theme);
+  const theme = useShownTheme(setting);
   useEffect(() => {
     document.documentElement.lang = lang;
-    // Read only: the preview never writes the record.
-    document.documentElement.dataset.theme = readProgressMirror()?.theme ?? 'light';
-  }, [lang]);
+    document.documentElement.dataset.theme = theme;
+  }, [lang, theme]);
 
   return (
     <div className="shell">
@@ -120,7 +123,7 @@ function LangShell() {
 
   return (
     <I18nProvider lang={lang}>
-      <ProgressProvider initialLanguage={lang} initialTheme="light">
+      <ProgressProvider initialLanguage={lang} initialTheme="system">
         <CodeProvider>
           <LangSync lang={lang} />
           <RouteScroll />

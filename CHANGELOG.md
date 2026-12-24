@@ -6,6 +6,10 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- A failed assessment groups the wrong answers by lesson and links each lesson. After a reload, the
+  page still names the parts and the lessons.
+- The theme can follow the device ("System" in Settings), and a new learner starts with it. The
+  progress file is now version 8; versions 1 to 7 still load (ADR 0028).
 - A completed lesson ends with "You can now" and its objectives. Its arrow joins the path of the
   module, and the page names the composite.
 - Module 07 has three pension charts: a line of service, the vesting percentage for each year, and

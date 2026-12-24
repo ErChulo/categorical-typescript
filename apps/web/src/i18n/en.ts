@@ -12,6 +12,7 @@ export const en = {
   'nav.close': 'Close menu',
   'nav.language': 'Language',
   'nav.theme': 'Theme',
+  'nav.theme.system': 'System',
   'nav.theme.dark': 'Dark',
   'nav.theme.light': 'Light',
 
@@ -225,6 +226,8 @@ export const en = {
   'exercise.reason.extra-word': 'The command is right, but it has one part too many.',
   'exercise.reason.word': 'The command is right, but an option or a path is different.',
   'assessment.failedLead': 'Read these questions again. Your answer is under each one.',
+  'assessment.failedParts': 'These parts have a wrong answer:',
+  'assessment.readAgain': 'Lesson to read again:',
   'assessment.yourAnswer': 'Your answer:',
   'assessment.blankAnswer': 'blank',
   'visual.result': 'Result',

@@ -3,6 +3,7 @@ import {
   FACT_ANSWER_MAX_LENGTH,
   MAX_ATTEMPTS,
   MAX_EVIDENCE_LENGTH,
+  RUBRIC_POINTS,
   gradeFactChecks,
   gradeReviewedAssessment,
   type AssessmentCheck,
@@ -13,6 +14,8 @@ import {
   type RubricCriterion,
   type Variant,
 } from '@ct/course-core';
+import { Link } from 'react-router-dom';
+import { getLesson } from '../content/index.ts';
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 import { useOptionalCode } from '../state/CodeContext.tsx';
@@ -97,20 +100,34 @@ export function AttemptResultCard({
   parts,
   headingLevel = 'h2',
   review = null,
+  lessonOf,
 }: {
   attempt: Attempt;
   parts: readonly ReviewedAttemptPart[];
   headingLevel?: HeadingLevel;
   /** Set only just after a submit. The card then takes the focus and shows the wrong answers. */
   review?: AttemptReview | null;
+  /** The lesson that teaches a part, so that a failed attempt can send the learner to it. */
+  lessonOf?: (partId: string) => string | undefined;
 }) {
-  const { t, pick } = useI18n();
+  const { t, pick, lang } = useI18n();
   const card = useRef<HTMLElement>(null);
   const total = questionCount(parts);
   const failed =
     review === null
       ? []
       : gradeFactChecks(review.parts, review.responses).filter((result) => !result.correct);
+
+  // A stored attempt keeps the points of each part, but not the answers.
+  const weak: readonly ReviewedAttemptPart[] =
+    review === null
+      ? attempt.passed
+        ? []
+        : parts.filter((part) =>
+            attempt.scores.some((score) => score.part === part.id && score.points < RUBRIC_POINTS),
+          )
+      : review.parts.filter((part) => failed.some((result) => result.partId === part.id));
+  const lessonIds = [...new Set(weak.map((part) => lessonOf?.(part.id)))];
 
   // The card is above the form, so without this a learner who submits sees no result.
   useEffect(() => {
@@ -130,27 +147,46 @@ export function AttemptResultCard({
         <strong>{t(STATUS_KEY[attempt.status])}:</strong>{' '}
         {t('assessment.score', { correct: correctAnswers(attempt, total), total })}
       </p>
-      {review !== null && failed.length > 0 && (
+      {weak.length > 0 && (
         <>
-          <p>{t('assessment.failedLead')}</p>
-          <ul className="failed-checks">
-            {failed.map(({ partId, checkId }) => {
-              const part = review.parts.find((item) => item.id === partId);
-              const check = part?.checks.find((item) => item.id === checkId);
-              if (part === undefined || check === undefined) return null;
-              const given = (review.responses[checkId] ?? '').trim();
-              return (
-                <li key={checkId}>
-                  <strong>{pick(part.title)}</strong>{' '}
-                  <InlineText text={pick(check.prompt)} />
-                  <span className="block">
-                    {t('assessment.yourAnswer')}{' '}
-                    {given === '' ? t('assessment.blankAnswer') : <code>{given}</code>}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+          <p>{t(review === null ? 'assessment.failedParts' : 'assessment.failedLead')}</p>
+          {lessonIds.map((lessonId) => {
+            const lesson = getLesson(lessonId);
+            const own = weak.filter((part) => lessonOf?.(part.id) === lessonId);
+            return (
+              <div className="failed-lesson" key={lessonId ?? 'none'}>
+                {lesson !== undefined && (
+                  <p>
+                    {t('assessment.readAgain')}{' '}
+                    <Link to={`/${lang}/chapter/${lesson.moduleId}#lesson-${lesson.id}`}>
+                      {lesson.id} {pick(lesson.title)}
+                    </Link>
+                  </p>
+                )}
+                <ul className="failed-checks">
+                  {review === null
+                    ? own.map((part) => <li key={part.id}>{pick(part.title)}</li>)
+                    : own.flatMap((part) =>
+                        part.checks
+                          .filter((check) => failed.some((item) => item.checkId === check.id && item.partId === part.id))
+                          .map((check) => {
+                            const given = (review.responses[check.id] ?? '').trim();
+                            return (
+                              <li key={check.id}>
+                                <strong>{pick(part.title)}</strong>{' '}
+                                <InlineText text={pick(check.prompt)} />
+                                <span className="block">
+                                  {t('assessment.yourAnswer')}{' '}
+                                  {given === '' ? t('assessment.blankAnswer') : <code>{given}</code>}
+                                </span>
+                              </li>
+                            );
+                          }),
+                      )}
+                </ul>
+              </div>
+            );
+          })}
         </>
       )}
       <SelfCheck key={attempt.at} attempt={attempt} parts={parts} />

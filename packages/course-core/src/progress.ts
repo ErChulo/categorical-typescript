@@ -49,7 +49,7 @@ import {
 } from './schema.ts';
 
 /**
- * Version 7 adds waived prerequisites and earlier practice, so progress from before ADR 0027
+ * Version 8 adds the theme `system`. Version 7 adds waived prerequisites and earlier practice, so progress from before ADR 0027
  * still loads. Version 6 adds explicit chapter and run ids to archived progress entries. Version 5 added
  * archived module and capstone progress for chapter resets and course restarts. Version 4 added
  * capstone attempt history and nullable capstone passes. A capstone pass needs a reviewed
@@ -59,7 +59,8 @@ import {
 export { PROGRESS_SCHEMA_VERSION, authoredLessons, writtenModules };
 
 export type Language = 'en' | 'es';
-export type Theme = 'dark' | 'light';
+/** `system` follows the setting of the device. */
+export type Theme = 'system' | 'dark' | 'light';
 
 export const PROGRESS_STATES = [
   'ROADMAP',

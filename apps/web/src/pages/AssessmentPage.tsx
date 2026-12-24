@@ -249,6 +249,10 @@ export function AssessmentPage() {
           attempt={last}
           parts={assessment.parts}
           review={review?.moduleId === module.id ? review : null}
+          lessonOf={(partId) =>
+            getBankItem(assessment.parts.find((part) => part.id === partId)?.bankItemIds[0])
+              ?.lessonId
+          }
         />
       )}
 

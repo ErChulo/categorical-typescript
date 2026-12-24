@@ -67,7 +67,8 @@ Space and shape
 ## Layout
 
 - One blue header, 3.5rem tall, holds the mark, the wordmark, seven nav links, the language
-  switch and the theme switch. Below 1000px the links move into a drawer that exists only
+  switch and the theme switch. The theme switch shows the theme on the screen; the third choice,
+  "System", is in Settings. Below 1000px the links move into a drawer that exists only
   while open.
 - The chapter page is a two-column docs page: a 15rem lesson rail (the only lesson index) and
   a text column. The rail becomes a horizontal strip below 1000px.

@@ -3109,6 +3109,24 @@ test('a completed lesson says what the learner can do and joins the path of the 
   await expect(first.getByRole('button', { name: 'Mark lesson complete' })).toBeFocused();
 });
 
+test('the theme follows the device until the learner selects a theme', async ({ page }) => {
+  const html = page.locator('html');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/en/settings');
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByRole('button', { name: 'System', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(html).toHaveAttribute('data-theme', 'light');
+
+  await page.getByRole('main').getByRole('button', { name: 'Dark', exact: true }).click();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect
+    .poll(async () => (JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>).theme)
+    .toBe('dark');
+  await page.reload();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+});
+
 test('chapter reset checks cancel, Escape, focus and archived history', async ({ page }) => {
   await page.goto('/en/chapter/M01');
   await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();

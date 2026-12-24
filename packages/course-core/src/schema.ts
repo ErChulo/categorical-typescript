@@ -10,11 +10,11 @@
  * attempt history and nullable capstone passes; schema version 5 adds archived module and
  * capstone progress for chapter resets and course restarts; schema version 6 adds explicit
  * chapter and run ids to archived progress entries; schema version 7 adds waived prerequisites
- * and earlier practice. A version 1 to 6 file migrates on
- * read, so older progress still loads. A version 5 archive derives its chapter or run id from
- * the stored cycle or run dates once; later links read the explicit id. A legacy capstone pass
- * migrates with no attempts and is then rejected by the capstone gate, so a forged old pass
- * never becomes a valid pass.
+ * and earlier practice; schema version 8 adds the theme `system` (ADR 0028). A version 1 to 7
+ * file migrates on read, so older progress still loads. A version 5 archive derives its chapter or
+ * run id from the stored cycle or run dates once; later links read the explicit id. A legacy
+ * capstone pass migrates with no attempts and is then rejected by the capstone gate, so a forged
+ * old pass never becomes a valid pass.
  */
 
 import { z } from 'zod';
@@ -35,7 +35,7 @@ import { CAPSTONE_EVIDENCE_MAX, COURSE_REVISION, EARLIER_REVISIONS } from './cur
 import type { Attempt } from './grading.ts';
 import type { ArchivedProgress, ModuleProgress, ProgressRecord } from './progress.ts';
 
-export const PROGRESS_SCHEMA_VERSION = 7;
+export const PROGRESS_SCHEMA_VERSION = 8;
 export const MAX_IMPORT_BYTES = 1_000_000;
 /** Archived progress entries kept for chapter resets and course restarts. */
 export const MAX_ARCHIVED_PROGRESS = 2;
@@ -172,12 +172,31 @@ const versionSixRecordSchema = z
   })
   .strict();
 
+const versionSevenRecordSchema = z
+  .object({
+    schemaVersion: z.literal(7),
+    courseRevision: z.string().min(1).max(32),
+    language: z.enum(['en', 'es']),
+    theme: z.enum(['dark', 'light']),
+    modules: z.record(z.string().min(1).max(16), moduleProgressSchema),
+    ...runRecordShape,
+    archived: z.array(archivedProgressSchema).max(MAX_ARCHIVED_PROGRESS),
+    waivedPrerequisites: z.array(z.string().min(1).max(16)).max(100),
+    earlierPractice: z.record(
+      z.string().min(1).max(16),
+      z.array(attemptSchema).max(MAX_EARLIER_PRACTICE),
+    ),
+    createdAt: z.string().min(1).max(40),
+    updatedAt: z.string().min(1).max(40),
+  })
+  .strict();
+
 export const progressRecordSchema = z
   .object({
     schemaVersion: z.literal(PROGRESS_SCHEMA_VERSION),
     courseRevision: z.string().min(1).max(32),
     language: z.enum(['en', 'es']),
-    theme: z.enum(['dark', 'light']),
+    theme: z.enum(['system', 'dark', 'light']),
     modules: z.record(z.string().min(1).max(16), moduleProgressSchema),
     ...runRecordShape,
     archived: z.array(archivedProgressSchema).max(MAX_ARCHIVED_PROGRESS),
@@ -514,6 +533,12 @@ function parseSchemaVersions(text: string): ParseResult {
       ok: true,
       record: { ...parsed.data, schemaVersion: PROGRESS_SCHEMA_VERSION, ...NO_WAIVERS },
     };
+  }
+
+  if (version === 7) {
+    const parsed = versionSevenRecordSchema.safeParse(raw);
+    if (!parsed.success) return rejected(parsed.error);
+    return { ok: true, record: { ...parsed.data, schemaVersion: PROGRESS_SCHEMA_VERSION } };
   }
 
   const parsed = progressRecordSchema.safeParse(raw);

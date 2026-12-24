@@ -14,6 +14,7 @@ export const es: Dictionary = {
   'nav.close': 'Cerrar menú',
   'nav.language': 'Idioma',
   'nav.theme': 'Tema',
+  'nav.theme.system': 'Sistema',
   'nav.theme.dark': 'Oscuro',
   'nav.theme.light': 'Claro',
 
@@ -227,6 +228,8 @@ export const es: Dictionary = {
   'exercise.reason.extra-word': 'El comando es correcto, pero le sobra una parte.',
   'exercise.reason.word': 'El comando es correcto, pero una opción o una ruta es distinta.',
   'assessment.failedLead': 'Lee otra vez estas preguntas. Tu respuesta está debajo de cada una.',
+  'assessment.failedParts': 'Estas partes tienen una respuesta incorrecta:',
+  'assessment.readAgain': 'Lección para leer otra vez:',
   'assessment.yourAnswer': 'Tu respuesta:',
   'assessment.blankAnswer': 'en blanco',
   'visual.result': 'Resultado',

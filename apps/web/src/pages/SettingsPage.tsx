@@ -126,22 +126,17 @@ export function SettingsPage() {
       <section className="settings-section">
         <h2>{t('settings.theme')}</h2>
         <div className="row-gap">
-          <button
-            type="button"
-            className="button button-ghost"
-            aria-pressed={record.theme === 'dark'}
-            onClick={() => setTheme('dark')}
-          >
-            {t('nav.theme.dark')}
-          </button>
-          <button
-            type="button"
-            className="button button-ghost"
-            aria-pressed={record.theme === 'light'}
-            onClick={() => setTheme('light')}
-          >
-            {t('nav.theme.light')}
-          </button>
+          {(['system', 'light', 'dark'] as const).map((theme) => (
+            <button
+              key={theme}
+              type="button"
+              className="button button-ghost"
+              aria-pressed={record.theme === theme}
+              onClick={() => setTheme(theme)}
+            >
+              {t(`nav.theme.${theme}`)}
+            </button>
+          ))}
         </div>
       </section>
 
