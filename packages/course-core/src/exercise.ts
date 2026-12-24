@@ -53,6 +53,26 @@ export interface ExerciseCheck {
   readonly diagnostics: readonly CommandDiagnostic[];
 }
 
+/** How a wrong line differs from the accepted line. It never gives the accepted text. */
+export type MismatchReason = 'command' | 'missing-word' | 'extra-word' | 'word';
+
+/** Compare one wrong line with the accepted form that has the most equal words. */
+export function mismatchReason(
+  grading: ExerciseGradingSpec,
+  text: string,
+  finding: ExerciseLineFinding,
+): MismatchReason {
+  const words = compileCommands(text).commands[finding.step - 1]?.words ?? [];
+  const forms = (grading.steps[finding.step - 1]?.accepts ?? []).map((form) => commandOf(form).words);
+  const sameName = forms.filter((form) => form[0] === words[0]);
+  if (sameName.length === 0) return 'command';
+  const shared = (form: readonly string[]): number => form.filter((word) => words.includes(word)).length;
+  const closest = sameName.reduce((best, form) => (shared(form) > shared(best) ? form : best));
+  if (words.length < closest.length) return 'missing-word';
+  if (words.length > closest.length) return 'extra-word';
+  return 'word';
+}
+
 function commandOf(answer: string): CompiledCommand {
   return compileCommands(answer).commands[0] ?? { line: 1, words: [] };
 }

@@ -59,15 +59,15 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Rows | 99 |
-| Reviewed | 99 |
+| Rows | 114 |
+| Reviewed | 114 |
 | Blocked | 0 |
 | Not reviewed | 0 |
 
 | Kind | Rows |
 | --- | ---: |
 | Lessons | 87 |
-| Glossary terms | 8 |
+| Glossary terms | 23 |
 | Interface dictionaries | 2 |
 | Excel track | 1 |
 | Captions | 1 |

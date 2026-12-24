@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure vesting-composite"
     },
     "IC07": {
       "status": "present",
@@ -188,7 +189,120 @@
           "en": "The limits are now in one place, and the letter uses `bandOf`. `Band` is a finite set, so `percentOf` can be a table. A table with one row for each input is a function.",
           "es": "Los límites están ahora en un solo lugar, y la carta usa `bandOf`. `Band` es un conjunto finito, así que `percentOf` puede ser una tabla. Una tabla con una fila para cada entrada es una función."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Under each type is one value: 4 years give the band `partial`, and that band gives 50. The direct arrow gives the same 50.",
+          "es": "Debajo de cada tipo hay un valor: 4 años dan la banda `partial`, y esa banda da 50. La flecha directa da el mismo 50."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "vesting-composite",
+          "title": "The vesting composite",
+          "objects": [
+            {
+              "id": "years",
+              "label": "number"
+            },
+            {
+              "id": "band",
+              "label": "Band"
+            },
+            {
+              "id": "percent",
+              "label": "Percent"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "bandOf",
+              "from": "years",
+              "to": "band"
+            },
+            {
+              "id": "g",
+              "label": "percentOf",
+              "from": "band",
+              "to": "percent"
+            },
+            {
+              "id": "h",
+              "label": "vestedPercent",
+              "from": "years",
+              "to": "percent"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "percentOf ∘ bandOf = vestedPercent",
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [
+                "h"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "years",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "band",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "percent",
+                "x": 2,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "values": {
+          "years": "4",
+          "band": "partial",
+          "percent": "50"
+        },
+        "check": {
+          "question": {
+            "en": "You have 4 years. Which of the two short arrows can run first?",
+            "es": "Tienes 4 años. ¿Cuál de las dos flechas cortas puede ir primero?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`bandOf`",
+                "es": "`bandOf`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Its domain is `number`, and the years are a number. Its result is the input of `percentOf`.",
+                "es": "Su dominio es `number`, y los años son un número. Su resultado es la entrada de `percentOf`."
+              }
+            },
+            {
+              "text": {
+                "en": "`percentOf`",
+                "es": "`percentOf`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Its domain is `Band`, and you do not have a band yet.",
+                "es": "Su dominio es `Band`, y todavía no tienes una banda."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

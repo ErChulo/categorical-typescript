@@ -25,6 +25,7 @@ import {
   AttemptHistory,
   AttemptResultCard,
   ReviewedAttemptForm,
+  type AttemptReview,
 } from '../components/ReviewedAttempt.tsx';
 
 const SAVE_DELAY_MS = 600;
@@ -128,6 +129,7 @@ function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
   const [codeStatus, setCodeStatus] = useState<'saved' | 'saving' | 'toolong'>('saved');
   const [notes, setNotes] = useState(latestNotes.current);
   const [notesStatus, setNotesStatus] = useState<'saved' | 'saving'>('saved');
+  const [review, setReview] = useState<AttemptReview | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const history = capstoneAttempts(capstone.id);
   const summary = summarizeAttempts(history);
@@ -307,7 +309,7 @@ function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
             </div>
           </dl>
 
-          {last !== undefined && <AttemptResultCard attempt={last} headingLevel="h3" />}
+          {last !== undefined && <AttemptResultCard attempt={last} headingLevel="h3" review={review} />}
 
           {variant === null ? (
             <p className="banner banner-warn" role="status">
@@ -325,9 +327,16 @@ function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
               errorClassName="banner banner-warn"
               headingLevel="h3"
               actionWrapperClassName="row-gap exercise-actions"
-              onSubmit={(input, responses) =>
-                submitCapstoneAttempt(capstone.id, input, responses, latestNotes.current)
-              }
+              onSubmit={(input, responses) => {
+                const outcome = submitCapstoneAttempt(
+                  capstone.id,
+                  input,
+                  responses,
+                  latestNotes.current,
+                );
+                if (outcome.ok) setReview({ parts: reviewedAssessment.parts, responses });
+                return outcome;
+              }}
             />
           )}
 

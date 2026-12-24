@@ -31,7 +31,8 @@
       "evidence": "sections.0 to sections.3 explain object, morphism, initial, terminal, the empty and constant functions, cardinality, never, undefined, Unit, type parameters, the ambient declaration and the symbols 0, 1, ∅, {⋆}, |A|, →, ≅, × and +"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure two-boundaries"
     },
     "IC07": {
       "status": "present",
@@ -67,7 +68,7 @@
     },
     "IC15": {
       "status": "present",
-      "evidence": "sections.0 and sections.3 connect M11.L2 to M12.L2 and M13"
+      "evidence": "sections.0 connects M11.L2; sections.2 connects M12.L2"
     },
     "IC16": {
       "status": "present",
@@ -156,16 +157,16 @@
       },
       "paragraphs": [
         {
-          "en": "A `PensionPayment` from lesson 11.2 is monthly or annual. A function that handles a payment must cover both alternatives. Two other functions are easy to miss. `noPayment()` cannot return a payment at all. `acknowledge()` returns the same acknowledgement for every payment and carries no payment data. The first function has no result; the second has one result. The initial and terminal objects name these two boundaries.",
-          "es": "Un `PensionPayment` de la lección 11.2 es mensual o anual. Una función que maneja un pago debe cubrir las dos alternativas. Otras dos funciones son fáciles de pasar por alto. `noPayment()` no puede devolver ningún pago. `acknowledge()` devuelve el mismo acuse para cada pago y no lleva datos del pago. La primera función no tiene resultado; la segunda tiene un solo resultado. Los objetos inicial y terminal nombran estas dos fronteras."
+          "en": "Two functions of a payment program look strange. `noPayment()` can never return a payment. `acknowledge()` returns the same answer for each payment. The first has no result, and the second has only one.",
+          "es": "Dos funciones de un programa de pagos parecen extrañas. `noPayment()` nunca puede devolver un pago. `acknowledge()` devuelve la misma respuesta para cada pago. La primera no tiene resultado, y la segunda tiene solo uno."
         },
         {
-          "en": "Lesson 11.2 used `never` in the `default` branch of a `switch`. The compiler knew that the branch was unreachable when both payment cases were handled. `never` is the type with no values. This lesson names the mathematical objects behind that branch and behind the one-value acknowledgement: an initial object has exactly one map out, and a terminal object has exactly one map in. The lesson also states what TypeScript checks and what it does not check.",
-          "es": "La lección 11.2 usó `never` en la rama `default` de un `switch`. El compilador sabía que la rama era inalcanzable cuando se manejaban los dos casos de pago. `never` es el tipo sin valores. Esta lección nombra los objetos matemáticos que están detrás de esa rama y del acuse con un solo valor: un objeto inicial tiene exactamente un mapa de salida, y un objeto terminal tiene exactamente un mapa de entrada. La lección también dice qué comprueba TypeScript y qué no comprueba."
+          "en": "They show the two boundaries of a type: the type with no values and the type with one value. You used the first in lesson 11.2, as `never` in the `default` branch. Mathematics names them by their arrows. An initial object has exactly one map out to each object. A terminal object has exactly one map in from each object.",
+          "es": "Muestran las dos fronteras de un tipo: el tipo sin valores y el tipo con un valor. Usaste el primero en la lección 11.2, como `never` en la rama `default`. Las matemáticas los nombran por sus flechas. Un objeto inicial tiene exactamente un mapa de salida hacia cada objeto. Un objeto terminal tiene exactamente un mapa de entrada desde cada objeto."
         },
         {
-          "en": "The lesson uses `Set`, the category whose objects are sets and whose maps are total functions. An object is a set; a morphism is a function. The universal property counts maps, not values. The course states two assumptions: `strictNullChecks` is on, and `any` is not used in the model. `any` is assignable to every type except `never`, and every type is assignable to `any`, so it breaks the counting. Exceptions and non-terminating functions are outside the total-function model. The pension values are fictional.",
-          "es": "La lección usa `Set`, la categoría cuyos objetos son conjuntos y cuyos mapas son funciones totales. Un objeto es un conjunto; un morfismo es una función. La propiedad universal cuenta mapas, no valores. El curso declara dos supuestos: `strictNullChecks` está activo y `any` no se usa en el modelo. `any` es asignable a cada tipo excepto `never`, y cada tipo es asignable a `any`, así que rompe el conteo. Las excepciones y las funciones que no terminan quedan fuera del modelo de funciones totales. Los valores de pensión son ficticios."
+          "en": "The model is `Set`: the objects are sets, and the maps are total functions. A total function gives a result for each input, so a function that throws or never stops is outside the model. The compiler option `strictNullChecks` is on, and `any` is not used. The pension values are fictional.",
+          "es": "El modelo es `Set`: los objetos son conjuntos, y los mapas son funciones totales. Una función total da un resultado para cada entrada, así que una función que lanza un error o nunca termina está fuera del modelo. La opción del compilador `strictNullChecks` está activada, y no se usa `any`. Los valores de pensión son ficticios."
         }
       ]
     },
@@ -176,20 +177,20 @@
       },
       "paragraphs": [
         {
-          "en": "An object `0` is initial if, for every object `A`, there is exactly one morphism `0 → A`. In `Set`, `0` is the empty set `∅`. For every set `A`, there is exactly one function from `∅` to `A`: the empty function. It has no input, so it has no choice of output. When `A` is also `∅`, the empty function is the identity on `∅`. The arrow `0 → A` is a map from the initial object to `A`; the symbol `∅` names the set with no values.",
-          "es": "Un objeto `0` es inicial si, para cada objeto `A`, existe exactamente un morfismo `0 → A`. En `Set`, `0` es el conjunto vacío `∅`. Para cada conjunto `A`, existe exactamente una función de `∅` a `A`: la función vacía. No tiene entrada, así que no tiene elección de salida. Cuando `A` también es `∅`, la función vacía es la identidad en `∅`. La flecha `0 → A` es un mapa del objeto inicial a `A`; el símbolo `∅` nombra el conjunto sin valores."
+          "en": "An object `0` is initial if there is exactly one arrow `0 → A` for each object `A`. In `Set` it is the empty set `∅`.",
+          "es": "Un objeto `0` es inicial si existe exactamente una flecha `0 → A` para cada objeto `A`. En `Set` es el conjunto vacío `∅`."
         },
         {
-          "en": "The empty function is unique. A function that throws or loops is not a second empty function; it is not a total function. The empty function is total because every input — and there are none — has an output. Any two initial objects are isomorphic by a unique isomorphism, so the choice of `∅` is not special. The phrase 'exactly one' is the universal property. It is a statement about all objects `A`, not about one test input.",
-          "es": "La función vacía es única. Una función que lanza un error o entra en un bucle no es una segunda función vacía; no es una función total. La función vacía es total porque cada entrada —y no hay ninguna— tiene una salida. Dos objetos iniciales cualesquiera son isomorfos por un isomorfismo único, así que la elección de `∅` no es especial. La frase «exactamente uno» es la propiedad universal. Es una afirmación sobre todos los objetos `A`, no sobre una entrada de prueba."
+          "en": "Why exactly one? A function must select an output for each input. `∅` has no inputs, so there is nothing to select. The function exists, and no second function can be different from it. It is the empty function.",
+          "es": "¿Por qué exactamente una? Una función debe elegir una salida para cada entrada. `∅` no tiene entradas, así que no hay nada que elegir. La función existe, y ninguna segunda función puede ser distinta de ella. Es la función vacía."
         },
         {
-          "en": "TypeScript represents the empty type with `never`. `never` is a type, not a value. No value has type `never`. A function `absurd<T>(_value: never): T` has no valid input. The `<T>` is a type parameter: the caller chooses the result type, and the function must work for every choice. The compiler accepts the `never` parameter because `never` is assignable to every type. The body throws, so it never returns a `T`; the throw is a guard for an impossible call, not a value of `never`. The compiler does not prove that there is exactly one such function. It checks the types. The functions `absurd<string>` and `absurd<number>` have different type arguments, but on their empty domain they are extensionally equal.",
-          "es": "TypeScript representa el tipo vacío con `never`. `never` es un tipo, no un valor. Ningún valor tiene tipo `never`. Una función `absurd<T>(_value: never): T` no tiene entrada válida. `<T>` es un parámetro de tipo: quien llama elige el tipo del resultado, y la función debe funcionar para cada elección. El compilador acepta el parámetro `never` porque `never` es asignable a cada tipo. El cuerpo lanza un error, así que nunca devuelve un `T`; el lanzamiento es una guarda para una llamada imposible, no un valor de `never`. El compilador no demuestra que exista exactamente una función así. Comprueba los tipos. Las funciones `absurd<string>` y `absurd<number>` tienen argumentos de tipo distintos, pero en su dominio vacío son extensionalmente iguales."
+          "en": "TypeScript writes the empty type as `never`. The function `absurd<T>(_value: never): T` can promise any result type `T`, because nobody can call it with a value. Its body throws only as a guard for an impossible call.",
+          "es": "TypeScript escribe el tipo vacío como `never`. La función `absurd<T>(_value: never): T` puede prometer cualquier tipo de resultado `T`, porque nadie puede llamarla con un valor. Su cuerpo lanza un error solo como guarda para una llamada imposible."
         },
         {
-          "en": "The counts follow from the empty domain. `|0| = 0`; `|0 → A| = 1` for every `A`; `|A → 0| = 0` when `A` has at least one value, and `1` when `A` is `∅`. `|A|` means the number of values in `A`; `→` is the function set; `0` and `1` are objects here, not the numbers in the counts. `never` disappears from a union: `A | never` is `A`. It is the bottom type: `never` is assignable to every type, and no type except `never` is assignable to `never`.",
-          "es": "Los conteos se siguen del dominio vacío. `|0| = 0`; `|0 → A| = 1` para cada `A`; `|A → 0| = 0` cuando `A` tiene al menos un valor, y `1` cuando `A` es `∅`. `|A|` significa el número de valores de `A`; `→` es el conjunto de funciones; `0` y `1` son objetos aquí, no las cifras de los recuentos. `never` desaparece de una unión: `A | never` es `A`. Es el tipo inferior: `never` es asignable a cada tipo, y ningún tipo excepto `never` es asignable a `never`."
+          "en": "Two facts help you when you read types. `never` is assignable to each type, and only `never` is assignable to `never`. And `never` disappears from a union: `A | never` is `A`.",
+          "es": "Dos hechos te ayudan al leer tipos. `never` es asignable a cada tipo, y solo `never` es asignable a `never`. Y `never` desaparece de una unión: `A | never` es `A`."
         }
       ]
     },
@@ -200,26 +201,141 @@
       },
       "paragraphs": [
         {
-          "en": "An object `1` is terminal if, for every object `A`, there is exactly one morphism `A → 1`. In `Set`, `1` is any singleton `{⋆}`. For every set `A`, there is exactly one function from `A` to `{⋆}`: the constant function. When `A` has a value `a`, the function returns `⋆`; when `A` is `∅`, it is the empty function. Any two terminal objects are isomorphic by a unique isomorphism, so the choice of `{⋆}` is not special. The star `⋆` names the one value; the braces name the set.",
-          "es": "Un objeto `1` es terminal si, para cada objeto `A`, existe exactamente un morfismo `A → 1`. En `Set`, `1` es cualquier conjunto unitario `{⋆}`. Para cada conjunto `A`, existe exactamente una función de `A` a `{⋆}`: la función constante. Cuando `A` tiene un valor `a`, la función devuelve `⋆`; cuando `A` es `∅`, es la función vacía. Dos objetos terminales cualesquiera son isomorfos por un isomorfismo único, así que la elección de `{⋆}` no es especial. La estrella `⋆` nombra el único valor; las llaves nombran el conjunto."
+          "en": "An object `1` is terminal if there is exactly one arrow `A → 1` for each object `A`. In `Set` it is any set with one value, `{⋆}`. Each input goes to `⋆`, because there is no other output. So there is one function.",
+          "es": "Un objeto `1` es terminal si existe exactamente una flecha `A → 1` para cada objeto `A`. En `Set` es cualquier conjunto con un valor, `{⋆}`. Cada entrada va a `⋆`, porque no hay otra salida. Así que hay una sola función."
         },
         {
-          "en": "The counts follow from the one-value codomain. `|1| = 1`; `|A → 1| = 1`; `|1 → A| = |A|`. The product with `1` does not change the set: `A × 1 ≅ A`. The sum with `0` does not change the set: `A + 0 ≅ A`. The symbol `×` is the product from lesson 10.1, `+` is the coproduct from lesson 11.2, and `≅` means isomorphic: there is a map in each direction whose compositions are identities. The terminal object is the identity for the product, and the initial object is the identity for the sum.",
-          "es": "Los conteos se siguen del codominio con un valor. `|1| = 1`; `|A → 1| = 1`; `|1 → A| = |A|`. El producto con `1` no cambia el conjunto: `A × 1 ≅ A`. La suma con `0` no cambia el conjunto: `A + 0 ≅ A`. El símbolo `×` es el producto de la lección 10.1, `+` es el coproducto de la lección 11.2, y `≅` significa isomorfo: hay un mapa en cada dirección cuyas composiciones son identidades. El objeto terminal es la identidad del producto, y el objeto inicial es la identidad de la suma."
+          "en": "In this course the type is `Unit = undefined`. `toUnit<A>(_value: A): Unit` returns `undefined` for each input. The result has no information about the input, and that is its purpose: `acknowledge` says that a payment was seen, not which payment.",
+          "es": "En este curso el tipo es `Unit = undefined`. `toUnit<A>(_value: A): Unit` devuelve `undefined` para cada entrada. El resultado no tiene información sobre la entrada, y ese es su propósito: `acknowledge` dice que se vio un pago, no qué pago."
         },
         {
-          "en": "TypeScript represents the one-value type with `type Unit = undefined`. Under `strictNullChecks`, `undefined` is a distinct type with one value. `toUnit<A>(_value: A): Unit` returns `undefined` for every input; it ignores the input. The `<A>` is a type parameter for the input, and the function must work for every `A`. It is the constant function. The compiler checks that the return type is `Unit`. It does not check that there is exactly one such function; `toUnit` and `() => undefined` have the same result for every input, and the compiler does not prove that they are the same function. `null` is another one-value type; this course uses `undefined`, and lesson 12.2 distinguishes `null`, `undefined` and `void`.",
-          "es": "TypeScript representa el tipo de un solo valor con `type Unit = undefined`. Con `strictNullChecks`, `undefined` es un tipo distinto con un valor. `toUnit<A>(_value: A): Unit` devuelve `undefined` para cada entrada; ignora la entrada. `<A>` es un parámetro de tipo para la entrada, y la función debe funcionar para cada `A`. Es la función constante. El compilador comprueba que el tipo de retorno es `Unit`. No comprueba que exista exactamente una función así; `toUnit` y `() => undefined` tienen el mismo resultado para cada entrada, y el compilador no demuestra que sean la misma función. `null` es otro tipo con un valor; este curso usa `undefined`, y la lección 12.2 distingue `null`, `undefined` y `void`."
+          "en": "`0` and `1` work with types as they work with numbers: `A × 1 ≅ A` and `A + 0 ≅ A`. The sign `≅` means isomorphic: there is a map in each direction, and each round trip returns the value that you started with.",
+          "es": "`0` y `1` funcionan con los tipos como con los números: `A × 1 ≅ A` y `A + 0 ≅ A`. El signo `≅` significa isomorfo: hay un mapa en cada dirección, y cada ida y vuelta devuelve el valor con el que empezaste."
         },
         {
-          "en": "The unit type loses information on purpose. A function that returns `Unit` says that the result has no useful payload. An acknowledgement is the example: it records that a payment was seen, not which payment. The product `A × 1` still contains the `A`, so the pair can be projected back to `A`; the sum `A + 0` still contains the `A`. The compiler does not enforce these isomorphisms. It checks the types of the projections and injections that the program writes. The equality `A × 1 ≅ A` is a mathematical statement, and the program has to implement the two maps.",
-          "es": "El tipo unitario pierde información a propósito. Una función que devuelve `Unit` dice que el resultado no tiene carga útil. El acuse es el ejemplo: registra que se vio un pago, no qué pago. El producto `A × 1` todavía contiene la `A`, así que el par se puede proyectar de vuelta a `A`; la suma `A + 0` todavía contiene la `A`. El compilador no impone estos isomorfismos. Comprueba los tipos de las proyecciones e inyecciones que escribe el programa. La igualdad `A × 1 ≅ A` es una afirmación matemática, y el programa tiene que implementar los dos mapas."
-        },
-        {
-          "en": "`Unit` is not `void`. `void` is a return-type marker for a function whose result the caller should not use; it is not the unit type in this course. Lesson 12.2 explains the difference. This lesson uses `Unit = undefined` because `undefined` is a value and a type, and the tests can compare it. The name `Unit` documents the intent; it is an alias, not a new runtime value.",
-          "es": "`Unit` no es `void`. `void` es una marca de tipo de retorno para una función cuyo resultado quien llama no debe usar; no es el tipo unitario de este curso. La lección 12.2 explica la diferencia. Esta lección usa `Unit = undefined` porque `undefined` es un valor y un tipo, y las pruebas pueden compararlo. El nombre `Unit` documenta la intención; es un alias, no un valor nuevo en ejecución."
+          "en": "Any two initial objects are isomorphic, in one way only. The same is true for terminal objects. So `null` is an equally good one-value type. `void` is different: it tells the caller not to use the result. Lesson 12.2 compares these types.",
+          "es": "Dos objetos iniciales cualesquiera son isomorfos, de una sola manera. Lo mismo es verdad para los objetos terminales. Así que `null` es un tipo de un valor igual de bueno. `void` es distinto: le dice a quien llama que no use el resultado. La lección 12.2 compara estos tipos."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Put any type in the place of `A`. One arrow comes from `0`, and one arrow goes to `1`. The two paths from `0` to `1` must be equal, because only one such arrow exists.",
+          "es": "Pon cualquier tipo en el lugar de `A`. Una flecha viene de `0` y una flecha va a `1`. Los dos caminos de `0` a `1` deben ser iguales, porque solo existe una flecha así."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "two-boundaries",
+          "title": "From the initial to the terminal object",
+          "objects": [
+            {
+              "id": "zero",
+              "label": "0"
+            },
+            {
+              "id": "a",
+              "label": "A"
+            },
+            {
+              "id": "one",
+              "label": "1"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "i",
+              "label": "absurd",
+              "from": "zero",
+              "to": "a"
+            },
+            {
+              "id": "t",
+              "label": "toUnit",
+              "from": "a",
+              "to": "one"
+            },
+            {
+              "id": "u",
+              "label": "0 → 1",
+              "from": "zero",
+              "to": "one"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "toUnit ∘ absurd = 0 → 1",
+              "left": [
+                "i",
+                "t"
+              ],
+              "right": [
+                "u"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "zero",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "a",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "one",
+                "x": 2,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "`A` has 3 values. How many functions go from `1` to `A`?",
+            "es": "`A` tiene 3 valores. ¿Cuántas funciones van de `1` a `A`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "1",
+                "es": "1"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "One function goes to `1`. The question asks for the other direction.",
+                "es": "Una función va hacia `1`. La pregunta pide la otra dirección."
+              }
+            },
+            {
+              "text": {
+                "en": "3",
+                "es": "3"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The one input can go to any of the 3 values: `|1 → A| = |A|`.",
+                "es": "La única entrada puede ir a cualquiera de los 3 valores: `|1 → A| = |A|`."
+              }
+            },
+            {
+              "text": {
+                "en": "0",
+                "es": "0"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A function from `1` needs one output, and `A` has three.",
+                "es": "Una función desde `1` necesita una salida, y `A` tiene tres."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -228,20 +344,16 @@
       },
       "paragraphs": [
         {
-          "en": "The counts form a short list. `|0| = 0`; `|1| = 1`; `|0 → A| = 1`; `|A → 1| = 1`; `|1 → A| = |A|`; `|A → 0| = 0` when `A` has a value, and `1` when `A = 0`. The identities `A × 1 ≅ A` and `A + 0 ≅ A` use the terminal and initial objects. The literal union `Schedule = 'monthly' | 'annual'` has two values, so `|Schedule| = 2`; it is neither initial nor terminal. The empty type has zero values, the unit type has one, and the two-value type is a third case.",
-          "es": "Los conteos forman una lista corta. `|0| = 0`; `|1| = 1`; `|0 → A| = 1`; `|A → 1| = 1`; `|1 → A| = |A|`; `|A → 0| = 0` cuando `A` tiene un valor, y `1` cuando `A = 0`. Las identidades `A × 1 ≅ A` y `A + 0 ≅ A` usan los objetos terminal e inicial. La unión literal `Schedule = 'monthly' | 'annual'` tiene dos valores, así que `|Schedule| = 2`; no es inicial ni terminal. El tipo vacío tiene cero valores, el tipo unitario tiene uno, y el tipo con dos valores es un tercer caso."
+          "en": "Count the functions, and you can see the two properties. `|0 → A| = 1` and `|A → 1| = 1`, for each `A`. The other directions are different: `|1 → A| = |A|`, and `|A → 0| = 0` when `A` has a value. The type `Schedule = 'monthly' | 'annual'` has two values, so it is neither initial nor terminal.",
+          "es": "Cuenta las funciones y puedes ver las dos propiedades. `|0 → A| = 1` y `|A → 1| = 1`, para cada `A`. Las otras direcciones son distintas: `|1 → A| = |A|`, y `|A → 0| = 0` cuando `A` tiene un valor. El tipo `Schedule = 'monthly' | 'annual'` tiene dos valores, así que no es inicial ni terminal."
         },
         {
-          "en": "A universal property is not a finite test. Six tests can show that `toUnit` returns `undefined` for three inputs, that `absurd` and `noPayment` throw when they are forced to run, and that `acknowledge` returns `undefined`. They cannot show that every input has the same result, or that every function to `Unit` is the same. The tests are evidence for their inputs. The mathematical proof uses the definitions: the domain of `absurd` has no values, and the codomain of `toUnit` has one. The compiler checks assignability; it does not prove either property.",
-          "es": "Una propiedad universal no es una prueba finita. Seis pruebas pueden mostrar que `toUnit` devuelve `undefined` para tres entradas, que `absurd` y `noPayment` lanzan un error cuando se fuerzan a ejecutarse, y que `acknowledge` devuelve `undefined`. No pueden mostrar que cada entrada tiene el mismo resultado, ni que cada función a `Unit` es la misma. Las pruebas son evidencia para sus entradas. La prueba matemática usa las definiciones: el dominio de `absurd` no tiene valores, y el codominio de `toUnit` tiene uno. El compilador comprueba la asignabilidad; no demuestra ninguna de las dos propiedades."
+          "en": "The six tests show that `toUnit` returns `undefined` for three inputs, that `acknowledge` returns `undefined`, and that `absurd` and `noPayment` throw when a test forces them to run. They do not show that a function is unique. The proof uses the definitions: the domain of `absurd` has no values, and the codomain of `toUnit` has one.",
+          "es": "Las seis pruebas muestran que `toUnit` devuelve `undefined` para tres entradas, que `acknowledge` devuelve `undefined`, y que `absurd` y `noPayment` lanzan un error cuando una prueba los fuerza a ejecutarse. No muestran que una función sea única. La demostración usa las definiciones: el dominio de `absurd` no tiene valores, y el codominio de `toUnit` tiene uno."
         },
         {
-          "en": "The TypeScript representation has limits. `any` is assignable to every type except `never`, and every type is assignable to `any`, so it breaks the initial and terminal properties; the model excludes it. A function that throws or loops is not total, and `never` is also the return type of a function that does not return. The compiler does not enforce that a function is total. `never` is assignable to every type, and no type except `never` is assignable to `never`. `null` and `undefined` are distinct types under `strictNullChecks`; without it, they are assignable to other types, so their separation from other types is weaker. The lesson states its assumptions.",
-          "es": "La representación de TypeScript tiene límites. `any` es asignable a cada tipo excepto `never`, y cada tipo es asignable a `any`, así que rompe las propiedades inicial y terminal; el modelo lo excluye. Una función que lanza un error o entra en un bucle no es total, y `never` también es el tipo de retorno de una función que no retorna. El compilador no impone que una función sea total. `never` es asignable a cada tipo, y ningún tipo excepto `never` es asignable a `never`. `null` y `undefined` son tipos distintos con `strictNullChecks`; sin él, son asignables a otros tipos, así que su separación de otros tipos es más débil. La lección declara sus supuestos."
-        },
-        {
-          "en": "The pension example uses both boundaries. `noPayment` returns `never`: it cannot produce a payment. `absurd` is the generic empty function. `toUnit` and `acknowledge` return `Unit`: they produce the same acknowledgement for every input. The `Schedule` type has two values. The tests check the runtime behavior and the compiler checks the invalid lines. The next lesson distinguishes `never`, `void`, `null` and `undefined`, and covers runtime events. M13 studies exponential objects, and M14 studies universal properties and isomorphisms in general. The two boundaries in this lesson are the start of that general theory.",
-          "es": "El ejemplo de pensión usa las dos fronteras. `noPayment` devuelve `never`: no puede producir un pago. `absurd` es la función vacía genérica. `toUnit` y `acknowledge` devuelven `Unit`: producen el mismo acuse para cada entrada. El tipo `Schedule` tiene dos valores. Las pruebas comprueban el comportamiento en ejecución y el compilador comprueba las líneas inválidas. La lección siguiente distingue `never`, `void`, `null` y `undefined`, y cubre eventos en ejecución. La lección 13 estudia los objetos exponenciales, y la 14 estudia las propiedades universales y los isomorfismos en general. Las dos fronteras de esta lección son el inicio de esa teoría general."
+          "en": "The compiler checks which type is assignable to which. It does not check that a function is total or unique. The type `any` breaks the counts, because each type is assignable to it and it is assignable to each type except `never`.",
+          "es": "El compilador comprueba qué tipo es asignable a cuál. No comprueba que una función sea total ni única. El tipo `any` rompe los conteos, porque cada tipo es asignable a él y él es asignable a cada tipo excepto `never`."
         }
       ]
     }
@@ -402,8 +514,8 @@
         "es": "La prueba importa dist/units.js. Ejecuta npx tsc después de cada cambio en src/units.ts, o la prueba comprueba una compilación antigua. Las seis pruebas son evidencia para sus entradas, no una prueba de la propiedad universal."
       },
       {
-        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. Six tests pass. The browser page has no TypeScript compiler (OI-035).",
-        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. Seis pruebas pasan. La página del navegador no tiene compilador de TypeScript (OI-035)."
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. Six tests pass. The browser page has no TypeScript compiler.",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. Seis pruebas pasan. La página del navegador no tiene compilador de TypeScript."
       },
       {
         "en": "The pension values are fictional. never is a compile-time-only type; Unit is an alias for undefined, and undefined is also a runtime value. The test calls absurd() and noPayment() only to force their bodies; a valid never input cannot be built.",

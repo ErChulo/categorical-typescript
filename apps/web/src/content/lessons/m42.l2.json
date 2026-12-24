@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure read-decide-do"
     },
     "IC07": {
       "status": "present",
@@ -191,7 +192,123 @@
           "en": "The core does not import the database. The database code is written for the interface of the core. So the arrow of the dependency has the opposite direction, and you can exchange the database without a change of the rule.",
           "es": "El centro no importa la base de datos. El código de la base de datos se escribe para la interfaz del centro. Así la flecha de la dependencia tiene la dirección contraria, y puedes cambiar la base de datos sin cambiar la regla."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Read, decide, do. The first and the last arrow touch the outside. Only `decide` has rules, and it changes nothing outside.",
+          "es": "Leer, decidir, hacer. La primera y la última flecha tocan el exterior. Solo `decide` tiene reglas, y no cambia nada fuera."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "read-decide-do",
+          "title": "Read, decide, do",
+          "objects": [
+            {
+              "id": "i",
+              "label": "Ports"
+            },
+            {
+              "id": "m",
+              "label": "Pensioner[]"
+            },
+            {
+              "id": "a",
+              "label": "Action[]"
+            },
+            {
+              "id": "o",
+              "label": "Ports"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "r",
+              "label": "readMembers",
+              "from": "i",
+              "to": "m"
+            },
+            {
+              "id": "d",
+              "label": "decide",
+              "from": "m",
+              "to": "a"
+            },
+            {
+              "id": "p",
+              "label": "perform",
+              "from": "a",
+              "to": "o"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "i",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "m",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "a",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "o",
+                "x": 3,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "Which arrow can you test without a bank and without a database?",
+            "es": "¿Qué flecha puedes probar sin un banco y sin una base de datos?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`readMembers`",
+                "es": "`readMembers`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "It reads the database.",
+                "es": "Lee la base de datos."
+              }
+            },
+            {
+              "text": {
+                "en": "`decide`",
+                "es": "`decide`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "It receives a list and a budget, and gives data. The test compares two values.",
+                "es": "Recibe una lista y un presupuesto, y da datos. La prueba compara dos valores."
+              }
+            },
+            {
+              "text": {
+                "en": "`perform`",
+                "es": "`perform`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "It sends money or letters through a port.",
+                "es": "Envía dinero o cartas a través de un puerto."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

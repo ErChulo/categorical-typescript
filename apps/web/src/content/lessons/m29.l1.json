@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure cata-square"
     },
     "IC07": {
       "status": "present",
@@ -188,7 +189,137 @@
           "en": "A formula contains levels in levels: `interface Formula { level: Level<Formula> }`. This is the fixed point of `Level`. The function `cata` contains the only recursion: first the results of the parts, and then the algebra. The payment and the text are two algebras for the same `cata`.",
           "es": "Una fórmula contiene niveles dentro de niveles: `interface Formula { level: Level<Formula> }`. Es el punto fijo de `Level`. La función `cata` contiene la única recursión: primero los resultados de las partes, y después el álgebra. El pago y el texto son dos álgebras del mismo `cata`."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "A salary of 3000000 cents. Path 1 opens one level, gets the results of the parts, and then the algebra `pay` calculates this level.",
+          "es": "Un salario de 3000000 céntimos. El camino 1 abre un nivel, obtiene los resultados de las partes, y después el álgebra `pay` calcula este nivel."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "cata-square",
+          "title": "One level at a time",
+          "objects": [
+            {
+              "id": "f",
+              "label": "Formula"
+            },
+            {
+              "id": "l",
+              "label": "Level<Formula>"
+            },
+            {
+              "id": "r",
+              "label": "number"
+            },
+            {
+              "id": "lr",
+              "label": "Level<number>"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "o",
+              "label": "level",
+              "from": "f",
+              "to": "l"
+            },
+            {
+              "id": "m",
+              "label": "mapLevel(cata)",
+              "from": "l",
+              "to": "lr"
+            },
+            {
+              "id": "a",
+              "label": "pay",
+              "from": "lr",
+              "to": "r"
+            },
+            {
+              "id": "c",
+              "label": "cata",
+              "from": "f",
+              "to": "r"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "cata = pay ∘ mapLevel(cata) ∘ level",
+              "left": [
+                "o",
+                "m",
+                "a"
+              ],
+              "right": [
+                "c"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "f",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "l",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "r",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "lr",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "f": "20% of salary",
+          "l": "20% of [salary]",
+          "lr": "20% of [3000000]",
+          "r": "600000"
+        },
+        "check": {
+          "question": {
+            "en": "You want text in the place of a payment. What do you change?",
+            "es": "Quieres un texto en lugar de un pago. ¿Qué cambias?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "The recursion in `cata`.",
+                "es": "La recursión de `cata`."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`cata` works for each algebra. It stays the same.",
+                "es": "`cata` funciona con cada álgebra. Sigue igual."
+              }
+            },
+            {
+              "text": {
+                "en": "The algebra: `show` in the place of `pay`.",
+                "es": "El álgebra: `show` en lugar de `pay`."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The algebra says what one level means. The recursion does not change.",
+                "es": "El álgebra dice qué significa un nivel. La recursión no cambia."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

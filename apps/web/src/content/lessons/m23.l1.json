@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure two-passes"
     },
     "IC07": {
       "status": "present",
@@ -188,7 +189,120 @@
           "en": "The laws say that `map` changes the values and keeps the structure. The composition law has a practical use. Two passes over a list, first `raise` and then `subtractFee`, give the same list as one pass with `newPayment`.",
           "es": "Las leyes dicen que `map` cambia los valores y conserva la estructura. La ley de composición tiene un uso práctico. Dos pasadas por una lista, primero `raise` y después `subtractFee`, dan la misma lista que una pasada con `newPayment`."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Path 1 makes a list in the middle. Path 2 makes no such list. The composition law says that the last list is the same.",
+          "es": "El camino 1 forma una lista intermedia. El camino 2 no la forma. La ley de composición dice que la última lista es la misma."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "two-passes",
+          "title": "Two passes or one pass",
+          "objects": [
+            {
+              "id": "a",
+              "label": "number[]"
+            },
+            {
+              "id": "b",
+              "label": "number[]"
+            },
+            {
+              "id": "c",
+              "label": "number[]"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "map(raise)",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "map(subtractFee)",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "map(newPayment)",
+              "from": "a",
+              "to": "c"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "map(subtractFee) ∘ map(raise) = map(newPayment)",
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [
+                "h"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 2,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "[10000, 2550]",
+          "b": "[10200, 2601]",
+          "c": "[10100, 2501]"
+        },
+        "check": {
+          "question": {
+            "en": "What does the law let you do?",
+            "es": "¿Qué te permite hacer la ley?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Replace two passes with one pass.",
+                "es": "Cambiar dos recorridos por uno."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The result stays the same for each list, and the program does less work.",
+                "es": "El resultado es el mismo para cada lista, y el programa trabaja menos."
+              }
+            },
+            {
+              "text": {
+                "en": "Do the two passes in the other order.",
+                "es": "Hacer los dos recorridos en el otro orden."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "For 10000, fee first gives 9900 and then 10098. The rule gives 10100.",
+                "es": "Con 10000, primero la comisión da 9900 y después 10098. La regla da 10100."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

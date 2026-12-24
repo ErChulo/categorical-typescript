@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { BlockKind, BlockLanguage } from '@ct/course-core';
 import { CodeBlock } from '../highlight/CodeBlock.tsx';
 import { InlineText } from './InlineText.tsx';
+import { fileCaption } from './lessonForms.ts';
 
 export interface WorkedStep {
   /** The exact text of the block, as the lesson stores it. */
@@ -85,11 +86,43 @@ function CopyCommand({
 }
 
 /** A long block, such as a complete file, takes the full width and has its explanation below. */
-const isFile = (step: WorkedStep): boolean => step.text.split('\n').length > 3;
+const isFile = (step: WorkedStep): boolean => {
+  const lines = step.text.split('\n');
+  return lines.length > 3 || lines.some((line) => line.length > MAX_SIDE_LINE);
+};
+
+/** A longer line does not fit beside its explanation. */
+const MAX_SIDE_LINE = 62;
+
+export interface ExampleCaptions {
+  /** Null when every step is a command; then the note above the example says so. */
+  readonly command: string | null;
+  readonly test: string;
+  readonly simple: string;
+  readonly error: string;
+}
+
+/** Says what a block is before the learner reads it: a file, its part in the example, a command. */
+function StepCaption({ step, captions }: { step: WorkedStep; captions: ExampleCaptions }) {
+  const file = fileCaption(step.text);
+  if (file === null) {
+    return step.kind === 'command' && captions.command !== null ? (
+      <p className="example-caption">{captions.command}</p>
+    ) : null;
+  }
+  return (
+    <p className="example-caption">
+      <span className="mono">{file.name}</span>
+      {file.role !== 'file' && <span>{captions[file.role]}</span>}
+    </p>
+  );
+}
 
 /** The worked example of a lesson: commands in a left column, explanations beside them. */
 export function WorkedExample({
   heading,
+  headingId,
+  captions,
   intro,
   note,
   steps,
@@ -99,6 +132,8 @@ export function WorkedExample({
   copiedLabel,
 }: {
   heading: string;
+  headingId: string;
+  captions: ExampleCaptions;
   intro: string;
   note?: string;
   steps: readonly WorkedStep[];
@@ -108,9 +143,11 @@ export function WorkedExample({
   copiedLabel: string;
 }) {
   return (
-    <section className="lesson-section">
+    <section className="lesson-section worked-example">
       <div className="section-head">
-        <h3>{heading}</h3>
+        <h3 id={headingId} tabIndex={-1}>
+          {heading}
+        </h3>
         <span className="section-count mono">{countLabel}</span>
       </div>
       <p>
@@ -121,6 +158,7 @@ export function WorkedExample({
       <ol className="example-steps">
         {steps.map((step, index) => (
           <li className={isFile(step) ? 'example-step is-file' : 'example-step'} key={index}>
+            <StepCaption step={step} captions={captions} />
             <div className="example-cmd">
               <span className="example-num" aria-hidden="true">
                 {index + 1}.
@@ -130,6 +168,7 @@ export function WorkedExample({
                 language={step.language}
                 kind={step.kind}
                 className="example-code"
+                wrap={false}
               />
               <CopyCommand text={step.text} label={copyLabel} copiedLabel={copiedLabel} />
             </div>

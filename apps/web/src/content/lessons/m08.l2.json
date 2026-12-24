@@ -32,7 +32,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure plan-b-pipeline"
     },
     "IC07": {
       "status": "present",
@@ -196,7 +197,129 @@
           "en": "Associativity is `r ∘ (q ∘ p) = (r ∘ q) ∘ p`. The order of the steps stays the same, and only the groups change. So you can give a name to any two adjacent steps, for example `monthlyNet`, and use that name in a second report.",
           "es": "La asociatividad es `r ∘ (q ∘ p) = (r ∘ q) ∘ p`. El orden de los pasos no cambia; solo cambian los grupos. Por eso puedes dar un nombre a dos pasos contiguos cualesquiera, por ejemplo `monthlyNet`, y usar ese nombre en un segundo informe."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Plan B with 2000 cents. All the objects are the same type, so the compiler accepts the steps in any order. Only the rule tells you the correct order.",
+          "es": "El plan B con 2000 céntimos. Todos los objetos son el mismo tipo, así que el compilador acepta los pasos en cualquier orden. Solo la regla te dice el orden correcto."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "plan-b-pipeline",
+          "title": "The pipeline of plan B",
+          "objects": [
+            {
+              "id": "a",
+              "label": "cents"
+            },
+            {
+              "id": "b",
+              "label": "cents"
+            },
+            {
+              "id": "c",
+              "label": "cents"
+            },
+            {
+              "id": "d",
+              "label": "cents"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "p",
+              "label": "takeFee",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "q",
+              "label": "addSupplement",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "r",
+              "label": "toYear",
+              "from": "c",
+              "to": "d"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "x": 3,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "2000",
+          "b": "1500",
+          "c": "2500",
+          "d": "30000"
+        },
+        "check": {
+          "question": {
+            "en": "Plan A puts `identity` in the place of `addSupplement`. What is the last number?",
+            "es": "El plan A pone `identity` en el lugar de `addSupplement`. ¿Cuál es el último número?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "18000",
+                "es": "18000"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "1500 stays 1500, and 1500 × 12 is 18000.",
+                "es": "1500 sigue siendo 1500, y 1500 × 12 es 18000."
+              }
+            },
+            {
+              "text": {
+                "en": "24000",
+                "es": "24000"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "That is 2000 × 12. The fee comes off first.",
+                "es": "Eso es 2000 × 12. Primero se resta la comisión."
+              }
+            },
+            {
+              "text": {
+                "en": "30000",
+                "es": "30000"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "That is plan B. `identity` adds nothing.",
+                "es": "Ese es el plan B. `identity` no suma nada."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

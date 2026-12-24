@@ -82,6 +82,21 @@ function table(lines: readonly string[], key: number): ReactNode {
   );
 }
 
+/**
+ * Put the situation first. A brief file starts with its review status, the fictional-domain notice
+ * and a copy of the title; on the page the title is already the heading, and the status and the
+ * notice come directly after the situation. No other text changes.
+ */
+export function situationFirst(source: string): string {
+  const parts =
+    /^(# .*\n)([\s\S]*?)## (?:Project brief|(?:Brief|Enunciado) del proyecto)\n\s*### (?:Title|Título)\n[\s\S]*?(### (?:Situation|Situación)\n[\s\S]*?)(?=^### )/m.exec(
+      source,
+    );
+  if (parts === null) return source;
+  const [all, title = '', notice = '', situation = ''] = parts;
+  return `${title}\n${situation}${notice.trim()}\n\n${source.slice(parts.index + all.length)}`;
+}
+
 /** Shows the Markdown subset of the capstone briefs. The page has the title, so `# ` is not shown. */
 export function BriefText({ source }: { source: string }) {
   const nodes: ReactNode[] = [];
@@ -151,7 +166,7 @@ export function Brief({ capstoneId }: { capstoneId: string }) {
       ) : (
         <details open>
           <summary>{t('capstone.briefToggle')}</summary>
-          <BriefText source={source} />
+          <BriefText source={situationFirst(source)} />
         </details>
       )}
       {capstoneId === 'C01' && (

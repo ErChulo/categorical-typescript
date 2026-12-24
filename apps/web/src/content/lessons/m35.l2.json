@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure claim-pullback"
     },
     "IC07": {
       "status": "present",
@@ -195,7 +196,137 @@
           "en": "The table changes the speed and not the meaning. The result is the same as the definition with all the pairs, after you remove the missing keys.",
           "es": "La tabla cambia la velocidad y no el significado. El resultado es el mismo que el de la definición con todos los pares, después de quitar las claves que faltan."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The pair is permitted because claim C-1 and the policy of P-1 have the same number, A.",
+          "es": "El par está permitido porque el siniestro C-1 y la póliza de P-1 tienen el mismo número, A."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "claim-pullback",
+          "title": "The pullback of claims and policies",
+          "objects": [
+            {
+              "id": "p",
+              "label": "[Claim, Policy]"
+            },
+            {
+              "id": "b",
+              "label": "Policy"
+            },
+            {
+              "id": "a",
+              "label": "Claim"
+            },
+            {
+              "id": "k",
+              "label": "string"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "p2",
+              "label": "π2",
+              "from": "p",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "g",
+              "from": "b",
+              "to": "k"
+            },
+            {
+              "id": "p1",
+              "label": "π1",
+              "from": "p",
+              "to": "a"
+            },
+            {
+              "id": "f",
+              "label": "f",
+              "from": "a",
+              "to": "k"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "g ∘ π2 = f ∘ π1",
+              "left": [
+                "p2",
+                "g"
+              ],
+              "right": [
+                "p1",
+                "f"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "p",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "a",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "k",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "p": "C-1, P-1",
+          "b": "P-1",
+          "a": "C-1",
+          "k": "A"
+        },
+        "check": {
+          "question": {
+            "en": "Claim C-2 also has the number A. What occurs?",
+            "es": "El siniestro C-2 también tiene el número A. ¿Qué ocurre?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "It replaces C-1.",
+                "es": "Reemplaza a C-1."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The pullback keeps every pair that agrees.",
+                "es": "El pullback conserva cada par que coincide."
+              }
+            },
+            {
+              "text": {
+                "en": "There is a second pair with the same policy.",
+                "es": "Hay un segundo par con la misma póliza."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The pullback has all the pairs `(a, b)` with `f(a) = g(b)`.",
+                "es": "El pullback tiene todos los pares `(a, b)` con `f(a) = g(b)`."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

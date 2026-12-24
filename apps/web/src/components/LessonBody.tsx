@@ -6,7 +6,9 @@ import { ExerciseEditor } from '../highlight/ExerciseEditor.tsx';
 import { CodeBlock } from '../highlight/CodeBlock.tsx';
 import { CompositionLab } from './CompositionLab.tsx';
 import { WorkedExample } from './WorkedExample.tsx';
+import { DiagramFigure } from './DiagramFigure.tsx';
 import { InlineText } from './InlineText.tsx';
+import { anchorOf, evidenceKind, isEvidenceSection, isRule } from './lessonForms.ts';
 
 /**
  * One lesson body, shared by the chapter and the preview. The caller owns the frame:
@@ -41,14 +43,28 @@ export function LessonBody({
 
       {content.sections.map((section, sectionIndex) => (
         <section className="lesson-section" key={sectionIndex}>
-          <SectionHeading>
+          <SectionHeading id={anchorOf(content.id, sectionIndex + 1)} tabIndex={-1}>
             <InlineText text={pick(section.heading)} />
           </SectionHeading>
-          {section.paragraphs.map((paragraph, index) => (
-            <p key={index}>
-              <InlineText text={pick(paragraph)} />
-            </p>
-          ))}
+          {section.paragraphs.map((paragraph, index) => {
+            const kind = isEvidenceSection(section) ? evidenceKind(paragraph) : null;
+            if (kind !== null) {
+              return (
+                <div className="evidence" key={index}>
+                  <strong>{t(`evidence.${kind}` as const)}</strong>
+                  <p>
+                    <InlineText text={pick(paragraph)} />
+                  </p>
+                </div>
+              );
+            }
+            return (
+              <p key={index} className={isRule(paragraph) ? 'rule-text' : undefined}>
+                <InlineText text={pick(paragraph)} />
+              </p>
+            );
+          })}
+          {section.figure !== undefined && <DiagramFigure figure={section.figure} />}
         </section>
       ))}
 
@@ -56,6 +72,13 @@ export function LessonBody({
 
       <WorkedExample
         heading={t('chapter.example')}
+        headingId={anchorOf(content.id, 'example')}
+        captions={{
+          command: runsInTerminal ? null : t('example.terminal'),
+          test: t('example.test'),
+          simple: t('example.simple'),
+          error: t('example.error'),
+        }}
         intro={pick(content.example.intro)}
         note={
           runsInTerminal
@@ -77,7 +100,9 @@ export function LessonBody({
       />
 
       <section className="lesson-section">
-        <SectionHeading>{t('chapter.practice')}</SectionHeading>
+        <SectionHeading id={anchorOf(content.id, 'practice')} tabIndex={-1}>
+          {t('chapter.practice')}
+        </SectionHeading>
         <ol className="practice">
           {content.practice.map((item, index) => (
             <li key={index}>

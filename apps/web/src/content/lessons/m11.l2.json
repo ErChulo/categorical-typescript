@@ -31,7 +31,8 @@
       "evidence": "sections.1 explains A + B, iota, the bracket eliminator, composition and cardinality; sections.2 explains kind, switch, case, default and never"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.1.figure coproduct-property"
     },
     "IC07": {
       "status": "present",
@@ -67,7 +68,7 @@
     },
     "IC15": {
       "status": "present",
-      "evidence": "sections.0 and sections.3 connect M10 products and M11.L1 tags to M12 and M14"
+      "evidence": "sections.1.figure connects the M10 product; sections.3 connects M11.L1"
     },
     "IC16": {
       "status": "present",
@@ -168,18 +169,173 @@
       },
       "paragraphs": [
         {
-          "en": "In set theory, the coproduct `A + B` is a disjoint union. Each value of `A` is tagged with the left side, and each value of `B` with the right side. The two injections put a value into the sum: `ιl: A → A + B` and `ιr: B → A + B`. The tag keeps the sides apart even when `A` and `B` contain the same value. If `A` has two values and `B` has three, `A + B` has five; `|A|` means the number of values in `A`, and the cardinality rule is `|A + B| = |A| + |B|`. The letter `ι` is iota; the subscript `l` means left and `r` means right.",
-          "es": "En teoría de conjuntos, el coproducto `A + B` es una unión disjunta. Cada valor de `A` se etiqueta con el lado izquierdo, y cada valor de `B` con el derecho. Las dos inyecciones ponen un valor en la suma: `ιl: A → A + B` y `ιr: B → A + B`. La etiqueta mantiene los lados separados aunque `A` y `B` contengan el mismo valor. Si `A` tiene dos valores y `B` tiene tres, `A + B` tiene cinco; `|A|` significa el número de valores de `A`, y la regla de cardinalidad es `|A + B| = |A| + |B|`. La letra `ι` es iota; el subíndice `l` significa izquierda y `r` significa derecha."
+          "en": "Put two types in one type, and mark each value with the side that it comes from. That is the coproduct `A + B`. In sets it is a disjoint union. If `A` has two values and `B` has three, `A + B` has five: `|A + B| = |A| + |B|`, where `|A|` is the number of values in `A`.",
+          "es": "Pon dos tipos en un solo tipo y marca cada valor con el lado del que viene. Eso es el coproducto `A + B`. En conjuntos es una unión disjunta. Si `A` tiene dos valores y `B` tiene tres, `A + B` tiene cinco: `|A + B| = |A| + |B|`, donde `|A|` es el número de valores de `A`."
         },
         {
-          "en": "The general definition does not mention sets. A coproduct of `A` and `B` is an object `C` with two maps, `ιl: A → C` and `ιr: B → C`. For every object `D` and every pair of maps `f: A → D` and `g: B → D`, there is exactly one map `[f, g]: C → D` such that `[f, g] ∘ ιl = f` and `[f, g] ∘ ιr = g`. This is the universal property. The pair of maps factors through `C`, and the factoring map is unique. The circle `∘` means composition, as in lesson 8.1.",
-          "es": "La definición general no menciona conjuntos. Un coproducto de `A` y `B` es un objeto `C` con dos mapas, `ιl: A → C` e `ιr: B → C`. Para cada objeto `D` y cada par de mapas `f: A → D` y `g: B → D`, existe exactamente un mapa `[f, g]: C → D` tal que `[f, g] ∘ ιl = f` y `[f, g] ∘ ιr = g`. Esta es la propiedad universal. El par de mapas factoriza por `C`, y el mapa que factoriza es único. El círculo `∘` significa composición, como en la lección 8.1."
+          "en": "Two injections put a value into the sum: `ιl : A → A + B` for the left side and `ιr : B → A + B` for the right side. The letter `ι` is iota. The mark keeps the sides apart even when `A` and `B` contain the same value.",
+          "es": "Dos inyecciones ponen un valor en la suma: `ιl : A → A + B` para el lado izquierdo y `ιr : B → A + B` para el derecho. La letra `ι` es iota. La marca separa los lados aunque `A` y `B` contengan el mismo valor."
         },
         {
-          "en": "The source text writes the coproduct as `(C, ιl, ιr)` and the eliminator as `[il, ir]`. This course writes the same idea in TypeScript. `monthlyPayment` and `annualPayment` are the injections. The `switch` that calls the two case functions is the eliminator. The two case functions are `f` and `g`, and `describePayment` is `[f, g]`. The tag name `kind` and the tag values `'monthly'` and `'annual'` are engineering decisions; the mathematics fixes only the existence and uniqueness of the eliminator.",
-          "es": "El texto fuente escribe el coproducto como `(C, ιl, ιr)` y el eliminador como `[il, ir]`. Este curso escribe la misma idea en TypeScript. `monthlyPayment` y `annualPayment` son las inyecciones. El `switch` que llama a las dos funciones de caso es el eliminador. Las dos funciones de caso son `f` y `g`, y `describePayment` es `[f, g]`. El nombre de la etiqueta `kind` y sus valores `'monthly'` y `'annual'` son decisiones de ingeniería; la matemática solo fija la existencia y la unicidad del eliminador."
+          "en": "Now the universal property. Take any type `D`, with one function for each side: `f : A → D` and `g : B → D`. There is exactly one function `[f, g] : A + B → D` that agrees with both: `[f, g] ∘ ιl = f` and `[f, g] ∘ ιr = g`. It is the eliminator. In code it is a `switch` with one case for each tag.",
+          "es": "Ahora la propiedad universal. Toma cualquier tipo `D`, con una función para cada lado: `f : A → D` y `g : B → D`. Existe exactamente una función `[f, g] : A + B → D` que coincide con las dos: `[f, g] ∘ ιl = f` y `[f, g] ∘ ιr = g`. Es el eliminador. En el código es un `switch` con un caso para cada etiqueta."
+        },
+        {
+          "en": "Mathematics fixes that this function exists and is unique. The names `kind`, `'monthly'` and `'annual'` are your decision. The program works the same with `'M'` and `'A'`.",
+          "es": "Las matemáticas fijan que esta función existe y es única. Los nombres `kind`, `'monthly'` y `'annual'` son decisión tuya. El programa funciona igual con `'M'` y `'A'`."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Here `f` is `describeMonthly`, `g` is `describeAnnual`, and `[f, g]` is `describePayment`. Compare this with the product in lesson 10.1: every arrow has the opposite direction.",
+          "es": "Aquí `f` es `describeMonthly`, `g` es `describeAnnual` y `[f, g]` es `describePayment`. Compara con el producto de la lección 10.1: cada flecha tiene la dirección opuesta."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "coproduct-property",
+          "title": "The universal property of the coproduct",
+          "objects": [
+            {
+              "id": "m",
+              "label": "MonthlyPayment"
+            },
+            {
+              "id": "s",
+              "label": "PensionPayment"
+            },
+            {
+              "id": "a",
+              "label": "AnnualPayment"
+            },
+            {
+              "id": "d",
+              "label": "string"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "il",
+              "label": "ιl",
+              "from": "m",
+              "to": "s"
+            },
+            {
+              "id": "ir",
+              "label": "ιr",
+              "from": "a",
+              "to": "s"
+            },
+            {
+              "id": "h",
+              "label": "[f, g]",
+              "from": "s",
+              "to": "d"
+            },
+            {
+              "id": "f",
+              "label": "f",
+              "from": "m",
+              "to": "d"
+            },
+            {
+              "id": "g",
+              "label": "g",
+              "from": "a",
+              "to": "d"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "[f, g] ∘ ιl = f",
+              "left": [
+                "il",
+                "h"
+              ],
+              "right": [
+                "f"
+              ]
+            },
+            {
+              "id": "e2",
+              "statement": "[f, g] ∘ ιr = g",
+              "left": [
+                "ir",
+                "h"
+              ],
+              "right": [
+                "g"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "m",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "a",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "What fixes `describePayment` completely?",
+            "es": "¿Qué fija por completo `describePayment`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "The function for each case.",
+                "es": "La función de cada caso."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Each payment has one tag, and the function for that tag gives the result. No choice remains.",
+                "es": "Cada pago tiene una etiqueta, y la función de esa etiqueta da el resultado. No queda ninguna elección."
+              }
+            },
+            {
+              "text": {
+                "en": "The amount of the payment.",
+                "es": "El importe del pago."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Both cases have an amount. The tag selects the function.",
+                "es": "Los dos casos tienen un importe. La etiqueta elige la función."
+              }
+            },
+            {
+              "text": {
+                "en": "The order of the cases in the `switch`.",
+                "es": "El orden de los casos en el `switch`."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The tags are different, so the order changes nothing.",
+                "es": "Las etiquetas son distintas, así que el orden no cambia nada."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -188,20 +344,24 @@
       },
       "paragraphs": [
         {
-          "en": "The type has two records. `MonthlyPayment` has `readonly kind: 'monthly'`, `amount` and `months`. `AnnualPayment` has `readonly kind: 'annual'`, `amount` and `year`. `PensionPayment` is their union. The vertical bar `|` is the union operator from lesson 11.1. The tag is a literal type, so the compiler knows the two names. Each record carries only the fields that its alternative needs. A field named `value` or `data` is not required; the payload follows from the information requirement.",
-          "es": "El tipo tiene dos registros. `MonthlyPayment` tiene `readonly kind: 'monthly'`, `amount` y `months`. `AnnualPayment` tiene `readonly kind: 'annual'`, `amount` y `year`. `PensionPayment` es su unión. La barra vertical `|` es el operador de unión de la lección 11.1. La etiqueta es un tipo literal, así que el compilador conoce los dos nombres. Cada registro lleva solo los campos que necesita su alternativa. No se requiere un campo llamado `value` o `data`; la carga útil se deduce del requisito de información."
+          "en": "The type has two records. `MonthlyPayment` has `kind: 'monthly'`, `amount` and `months`. `AnnualPayment` has `kind: 'annual'`, `amount` and `year`. `PensionPayment` is their union. Each record has only the fields that its case needs.",
+          "es": "El tipo tiene dos registros. `MonthlyPayment` tiene `kind: 'monthly'`, `amount` y `months`. `AnnualPayment` tiene `kind: 'annual'`, `amount` y `year`. `PensionPayment` es su unión. Cada registro tiene solo los campos que su caso necesita."
         },
         {
-          "en": "A `switch (payment.kind)` narrows the value. In `case 'monthly'`, the compiler knows that `payment` is `MonthlyPayment`, so `payment.months` is allowed. In `case 'annual'`, it knows `AnnualPayment`, so `payment.year` is allowed. In `default`, the type is `never` when both cases are present. `never` is the type with no values; it marks a branch that cannot be reached. The assignment `const unreachable: never = payment` compiles only while every alternative is handled. Add a third alternative and omit its case, and the assignment fails with TS2322. The check is compile-time only; it does not run.",
-          "es": "Un `switch (payment.kind)` estrecha el valor. En `case 'monthly'`, el compilador sabe que `payment` es `MonthlyPayment`, así que `payment.months` está permitido. En `case 'annual'`, sabe que es `AnnualPayment`, así que `payment.year` está permitido. En `default`, el tipo es `never` cuando están los dos casos. `never` es el tipo sin valores; marca una rama que no se puede alcanzar. La asignación `const unreachable: never = payment` compila solo mientras se maneja cada alternativa. Agrega una tercera alternativa y omite su caso, y la asignación falla con TS2322. La comprobación es solo de compilación; no se ejecuta."
+          "en": "`switch (payment.kind)` narrows the value. In `case 'monthly'` the compiler permits `payment.months`. In `case 'annual'` it permits `payment.year`.",
+          "es": "`switch (payment.kind)` estrecha el valor. En `case 'monthly'` el compilador permite `payment.months`. En `case 'annual'` permite `payment.year`."
         },
         {
-          "en": "An ordinary union is not always a disjoint union. `type Amount = number | number` is just `number`. `type Row = { amount: number } | { amount: number }` has two alternatives with the same shape, so the union adds no information. A value of that type does not say which alternative it came from. A tag adds that information: each alternative has a different literal and a different payload. TypeScript still uses structural typing. A fresh object literal with an extra field is rejected by the excess-property check, but a value from JSON is not checked until code checks it.",
-          "es": "Una unión ordinaria no siempre es una unión disjunta. `type Amount = number | number` es solo `number`. `type Row = { amount: number } | { amount: number }` tiene dos alternativas con la misma forma, así que la unión no añade información. Un valor de ese tipo no dice de qué alternativa viene. Una etiqueta añade esa información: cada alternativa tiene un literal distinto y una carga útil distinta. TypeScript sigue usando tipado estructural. Un objeto literal nuevo con un campo extra se rechaza por la comprobación de propiedades en exceso, pero un valor de JSON no se comprueba hasta que el código lo comprueba."
+          "en": "In `default`, no case is left, so the type is `never`, the type with no values. The line `const unreachable: never = payment` compiles only while each case is handled. Add a third payment and forget its case, and the compiler reports TS2322.",
+          "es": "En `default` no queda ningún caso, así que el tipo es `never`, el tipo sin valores. La línea `const unreachable: never = payment` compila solo mientras se trata cada caso. Añade un tercer pago, olvida su caso, y el compilador informa TS2322."
         },
         {
-          "en": "The `never` check proves that the `switch` handles every tag in the declared union. It does not prove that an external value has a known tag. `parsePensionPayment` checks the runtime value. It reads `unknown`, checks the tag and the payload, and returns a typed alternative or throws. This is parse, do not validate: the parser returns the typed value, and the caller does not keep an unchecked object.",
-          "es": "La comprobación con `never` demuestra que el `switch` maneja cada etiqueta de la unión declarada. No demuestra que un valor externo tenga una etiqueta conocida. `parsePensionPayment` comprueba el valor en ejecución. Lee `unknown`, comprueba la etiqueta y la carga útil, y devuelve una alternativa tipada o lanza un error. Esto es analizar, no validar: el analizador devuelve el valor tipado, y quien llama no conserva un objeto sin comprobar."
+          "en": "A union without a tag can lose the side. `number | number` is only `number`, and two records with the same shape look the same. The tag keeps the information.",
+          "es": "Una unión sin etiqueta puede perder el lado. `number | number` es solo `number`, y dos registros con la misma forma se ven iguales. La etiqueta conserva la información."
+        },
+        {
+          "en": "The types stop at the edge of the program. A text from outside can have an unknown tag, and the `never` check does not see it. So `parsePensionPayment` reads `unknown`, checks the tag and the payload, and returns a typed payment or throws.",
+          "es": "Los tipos terminan en el borde del programa. Un texto de fuera puede tener una etiqueta desconocida, y la comprobación `never` no la ve. Por eso `parsePensionPayment` lee `unknown`, comprueba la etiqueta y los datos, y devuelve un pago tipado o lanza un error."
         }
       ]
     },
@@ -212,24 +372,20 @@
       },
       "paragraphs": [
         {
-          "en": "AMD-007 gives ten steps. This lesson applies them to the payment requirement. 1: the states are monthly and annual. 2: they are mutually exclusive, because one payment follows one schedule. 3: monthly needs an amount and a number of months; annual needs an amount and a year. 4: each state gets its own record. 5: the discriminant is `kind`, with `'monthly'` and `'annual'`.",
-          "es": "AMD-007 da diez pasos. Esta lección los aplica al requisito de pago. 1: los estados son mensual y anual. 2: son mutuamente excluyentes, porque un pago sigue un solo calendario. 3: el mensual necesita un importe y un número de meses; el anual necesita un importe y un año. 4: cada estado recibe su propio registro. 5: el discriminante es `kind`, con `'monthly'` y `'annual'`."
+          "en": "You can use the same questions for each rule that has cases. Which cases are there? Monthly and annual. Can two occur together? No, because one payment follows one schedule. What does each case need? Monthly needs an amount and a number of months. Annual needs an amount and a year.",
+          "es": "Puedes usar las mismas preguntas con cada regla que tiene casos. ¿Qué casos hay? Mensual y anual. ¿Pueden ocurrir dos a la vez? No, porque un pago sigue un solo calendario. ¿Qué necesita cada caso? El mensual necesita un importe y un número de meses. El anual necesita un importe y un año."
         },
         {
-          "en": "6: the complete type is `MonthlyPayment | AnnualPayment`. 7: valid values are `monthlyPayment(1200, 12)` and `annualPayment(14400, 2026)`. 8: invalid values include an unknown tag, a monthly value without `months`, and a fresh annual literal with `months`. 9: the compiler rejects each invalid value, and `never` rejects a missing case. 10: `describePayment`, `totalPaid` and `parsePensionPayment` consume the type, and eight new tests check them.",
-          "es": "6: el tipo completo es `MonthlyPayment | AnnualPayment`. 7: los valores válidos son `monthlyPayment(1200, 12)` y `annualPayment(14400, 2026)`. 8: los valores inválidos incluyen una etiqueta desconocida, un valor mensual sin `months` y un literal anual nuevo con `months`. 9: el compilador rechaza cada valor inválido, y `never` rechaza un caso ausente. 10: `describePayment`, `totalPaid` y `parsePensionPayment` consumen el tipo, y ocho pruebas nuevas los comprueban."
+          "en": "The answers give the type: one record for each case, one tag, one union. Then test it with values. `monthlyPayment(1200, 12)` and `annualPayment(14400, 2026)` are valid. An unknown tag, a monthly payment without `months`, and a new annual literal with `months` are not valid.",
+          "es": "Las respuestas dan el tipo: un registro para cada caso, una etiqueta, una unión. Después pruébalo con valores. `monthlyPayment(1200, 12)` y `annualPayment(14400, 2026)` son válidos. Una etiqueta desconocida, un pago mensual sin `months` y un literal anual nuevo con `months` no son válidos."
         },
         {
-          "en": "The paper and the compiler use different words for the same construction. The paper says `C`, `ιl`, `ιr` and `[il, ir]`; the code says `PensionPayment`, `monthlyPayment`, `annualPayment` and `describePayment`. The tag values are not forced by mathematics. A different program could use `'M'` and `'A'`, or `0` and `1`. The payload fields are also decisions: `months` and `year` are the information that each alternative needs. The tests are evidence for their inputs, not a proof for every external payment.",
-          "es": "El artículo y el compilador usan palabras distintas para la misma construcción. El artículo dice `C`, `ιl`, `ιr` e `[il, ir]`; el código dice `PensionPayment`, `monthlyPayment`, `annualPayment` y `describePayment`. La matemática no obliga a usar estos valores de etiqueta. Otro programa podría usar `'M'` y `'A'`, o `0` y `1`. Los campos de carga útil también son decisiones: `months` y `year` son la información que necesita cada alternativa. Las pruebas son evidencia para sus entradas, no una prueba para cada pago externo."
+          "en": "Know what a tag does not check. It does not check the amount, the year or a business rule. Put those checks in the parser or in a later function, and test each one. The tests are evidence for their inputs, not a proof for each external payment.",
+          "es": "Conoce lo que una etiqueta no comprueba. No comprueba el importe, el año ni una regla de negocio. Pon esas comprobaciones en el analizador o en una función posterior, y prueba cada una. Las pruebas son evidencia para sus entradas, no una demostración para cada pago externo."
         },
         {
-          "en": "The tests cover both injections, both eliminator cases, both `totalPaid` cases, a valid parse and a rejected unknown tag. The parser accepts a known tag only when its payload has the right type. A tag does not validate an amount, a year or a business rule. Add those checks in the parser or in a later function, and test each one. The lesson 11.1 tests stay in the same file, so the command reports 15 tests: seven from 11.1 and eight new ones.",
-          "es": "Las pruebas cubren las dos inyecciones, los dos casos del eliminador, los dos casos de `totalPaid`, un análisis válido y una etiqueta desconocida rechazada. El analizador acepta una etiqueta conocida solo cuando su carga útil tiene el tipo correcto. Una etiqueta no valida un importe, un año ni una regla de negocio. Añade esas comprobaciones en el analizador o en una función posterior, y prueba cada una. Las pruebas de la lección 11.1 permanecen en el mismo archivo, así que el comando informa 15 pruebas: siete de la 11.1 y ocho nuevas."
-        },
-        {
-          "en": "M10 supplied products, and M10.2 added optional and readonly fields. M11.1 supplied the literal tag. This lesson supplies the sum: two injections, one eliminator and a universal property. M12 studies the initial and terminal objects, and M14 studies universal properties and isomorphisms in general. The sum is the second half of the type algebra that started with the product.",
-          "es": "La lección 10 aportó productos, y la 10.2 añadió campos opcionales y de solo lectura. La 11.1 aportó la etiqueta literal. Esta lección aporta la suma: dos inyecciones, un eliminador y una propiedad universal. La lección 12 estudia los objetos inicial y terminal, y la 14 estudia las propiedades universales y los isomorfismos en general. La suma es la segunda mitad del álgebra de tipos que empezó con el producto."
+          "en": "The lesson 11.1 tests stay in the same file, so the command reports 15 tests: seven from 11.1 and eight new ones.",
+          "es": "Las pruebas de la lección 11.1 siguen en el mismo archivo, así que el comando informa 15 pruebas: siete de la 11.1 y ocho nuevas."
         }
       ]
     }
@@ -462,8 +618,8 @@
         "es": "El archivo de prueba importa dist/sums.js una vez, con cada función que usa. Ejecuta npx tsc después de cada cambio en src/sums.ts, o las pruebas comprueban una compilación antigua."
       },
       {
-        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. Fifteen tests pass: seven from lesson 11.1 and eight new. The browser page has no TypeScript compiler (OI-035).",
-        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. Quince pruebas pasan: siete de la lección 11.1 y ocho nuevas. La página del navegador no tiene compilador de TypeScript (OI-035)."
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. Fifteen tests pass: seven from lesson 11.1 and eight new. The browser page has no TypeScript compiler.",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. Quince pruebas pasan: siete de la lección 11.1 y ocho nuevas. La página del navegador no tiene compilador de TypeScript."
       },
       {
         "en": "The pension payments and dates are fictional teaching conventions. The type is erased at runtime; the tag property remains, but no runtime check comes from the type. parsePensionPayment validates the JSON text and the payload types, not the business rules.",

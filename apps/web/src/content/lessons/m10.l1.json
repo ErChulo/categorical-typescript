@@ -31,7 +31,8 @@
       "evidence": "sections.1 and sections.2 explain ×, π1, π2, pair, projection, tuple and structural typing"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.1.figure product-property"
     },
     "IC07": {
       "status": "present",
@@ -170,7 +171,163 @@
           "en": "Any two products of A and B are isomorphic, and the isomorphism that preserves both projections is unique. For finite types, the number of values is |A × B| = |A| × |B|. The notation |T| means the number of values of type T. A product is therefore a combination, not a choice: every part is present.",
           "es": "Dos productos cualesquiera de A y B son isomorfos, y el isomorfismo que conserva las dos proyecciones es único. Para tipos finitos, el número de valores es |A × B| = |A| × |B|. La notación |T| significa el número de valores del tipo T. Un producto es por tanto una combinación, no una elección: cada parte está presente."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Example: `C` is an application form, `q` reads the age and `r` reads the years. `h` makes the pair. Then each projection gives back what `q` or `r` gave.",
+          "es": "Ejemplo: `C` es un formulario de solicitud, `q` lee la edad y `r` lee los años. `h` forma el par. Después, cada proyección devuelve lo que dio `q` o `r`."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "product-property",
+          "title": "The universal property of the product",
+          "objects": [
+            {
+              "id": "c",
+              "label": "C"
+            },
+            {
+              "id": "a",
+              "label": "A"
+            },
+            {
+              "id": "p",
+              "label": "A × B"
+            },
+            {
+              "id": "b",
+              "label": "B"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "h",
+              "label": "h",
+              "from": "c",
+              "to": "p"
+            },
+            {
+              "id": "p1",
+              "label": "π1",
+              "from": "p",
+              "to": "a"
+            },
+            {
+              "id": "p2",
+              "label": "π2",
+              "from": "p",
+              "to": "b"
+            },
+            {
+              "id": "q",
+              "label": "q",
+              "from": "c",
+              "to": "a"
+            },
+            {
+              "id": "r",
+              "label": "r",
+              "from": "c",
+              "to": "b"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "π1 ∘ h = q",
+              "left": [
+                "h",
+                "p1"
+              ],
+              "right": [
+                "q"
+              ]
+            },
+            {
+              "id": "e2",
+              "statement": "π2 ∘ h = r",
+              "left": [
+                "h",
+                "p2"
+              ],
+              "right": [
+                "r"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "c",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "a",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "p",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "b",
+                "x": 2,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "66",
+          "p": "(66, 35)",
+          "b": "35"
+        },
+        "check": {
+          "question": {
+            "en": "`q(c)` is 66 and `r(c)` is 35. What can `h(c)` be?",
+            "es": "`q(c)` es 66 y `r(c)` es 35. ¿Qué puede ser `h(c)`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Only `(66, 35)`.",
+                "es": "Solo `(66, 35)`."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The two projections fix the two parts, so there is one `h`.",
+                "es": "Las dos proyecciones fijan las dos partes, así que hay una sola `h`."
+              }
+            },
+            {
+              "text": {
+                "en": "`(66, 35)` or `(35, 66)`.",
+                "es": "`(66, 35)` o `(35, 66)`."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "For `(35, 66)`, `π1` gives 35 and not 66.",
+                "es": "Con `(35, 66)`, `π1` da 35 y no 66."
+              }
+            },
+            {
+              "text": {
+                "en": "Any pair of numbers.",
+                "es": "Cualquier par de números."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The two equations permit one pair only.",
+                "es": "Las dos ecuaciones permiten un solo par."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -207,7 +364,7 @@
           "es": "La función makeMember(ageOf(m), yearsOf(m)) reconstruye los dos campos observados, pero no conserva un campo adicional llamado name. La ley del producto trata de las dos proyecciones, no de la identidad del objeto. El tipado estructural de TypeScript comprueba la forma requerida; no impone un objeto único para cada par de valores."
         },
         {
-          "en": "A finite test set checks these inputs; it does not prove the pension rule. M09.L2 supplied predicates, quantifiers and guards. This lesson supplies products. M10.L2 adds optional and readonly records, and M11 adds sums: a value can be one of several alternatives instead of a combination of fields.",
+          "en": "A finite test set checks these inputs; it does not prove the pension rule. Lesson 9.2 supplied predicates, quantifiers and guards. This lesson supplies products. Lesson 10.2 adds optional and readonly records, and module 11 adds sums: a value can be one of several alternatives instead of a combination of fields.",
           "es": "Un conjunto finito de pruebas comprueba estas entradas; no demuestra la regla de pensión. La lección 9.2 aportó predicados, cuantificadores y guardas. Esta lección aporta productos. La lección 10.2 añade registros opcionales y de solo lectura, y la 11 añade sumas: un valor puede ser una de varias alternativas en lugar de una combinación de campos."
         }
       ]
@@ -378,8 +535,8 @@
         "es": "La prueba importa dist/products.js. Ejecuta npx tsc después de cada cambio en src/products.ts, o la prueba comprueba una compilación antigua."
       },
       {
-        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. Five tests pass. The browser page has no TypeScript compiler (OI-035).",
-        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. Cinco pruebas pasan. La página del navegador no tiene compilador de TypeScript (OI-035)."
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. Five tests pass. The browser page has no TypeScript compiler.",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. Cinco pruebas pasan. La página del navegador no tiene compilador de TypeScript."
       },
       {
         "en": "The pension rule and records are fictional teaching conventions. Extra fields are allowed by structural typing, so the product law concerns the observed fields, not object identity.",

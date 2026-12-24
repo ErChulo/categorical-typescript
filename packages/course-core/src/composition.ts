@@ -16,10 +16,10 @@ export interface CompositionModel {
   readonly offset: number;
 }
 
-/** Three states: the input, the middle value, and the result. */
-export const COMPOSITION_STEPS = 3;
+/** Four states: the input, the middle value, the result, and the same result along h. */
+export const COMPOSITION_STEPS = 4;
 
-export type CompositionStep = 0 | 1 | 2;
+export type CompositionStep = 0 | 1 | 2 | 3;
 
 export interface CompositionState {
   readonly step: CompositionStep;

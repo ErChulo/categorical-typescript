@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { EditorState } from '@codemirror/state';
 import { syntaxHighlighting } from '@codemirror/language';
 import { EditorView } from '@codemirror/view';
-import { checkExerciseAnswers, type ExerciseCheck, type LessonExercise } from '@ct/course-core';
+import { checkExerciseAnswers, mismatchReason, type ExerciseCheck, type LessonExercise } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
 import { useCode, useOptionalCode } from '../state/CodeContext.tsx';
 import { CodeBlock } from './CodeBlock.tsx';
@@ -23,6 +23,7 @@ const SAVE_DELAY_MS = 600;
 
 const editorTheme = EditorView.theme({
   '&': { backgroundColor: 'transparent', fontSize: 'inherit' },
+  // The frame around the editor shows the focus ring.
   '&.cm-focused': { outline: 'none' },
   '.cm-content': { fontFamily: 'inherit', padding: '0' },
   '.cm-line': { padding: '0' },
@@ -156,8 +157,13 @@ function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
                 .filter((finding) => finding.code !== 'match')
                 .map((finding) => (
                   <li key={`line-${finding.line}`}>
-                    {finding.code === 'mismatch' &&
-                      t('exercise.check.mismatch', { line: finding.line, step: finding.step })}
+                    {finding.code === 'mismatch' && (
+                      <>
+                        {t('exercise.check.mismatch', { line: finding.line, step: finding.step })}
+                        {grading !== undefined &&
+                          ` ${t(`exercise.reason.${mismatchReason(grading, latest.current, finding)}` as const)}`}
+                      </>
+                    )}
                     {finding.code === 'unexpected' &&
                       t('exercise.check.unexpected', { line: finding.line })}
                     {finding.code === 'empty-command' &&

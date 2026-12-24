@@ -1,7 +1,8 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   FACT_ANSWER_MAX_LENGTH,
   MAX_EVIDENCE_LENGTH,
+  gradeFactChecks,
   gradeReviewedAssessment,
   type AssessmentCheck,
   type Attempt,
@@ -59,22 +60,71 @@ export interface ReviewedAttemptFormProps {
   ) => AttemptSubmissionResult;
 }
 
+/** What the learner just sent. It lives in memory only and is never stored. */
+export interface AttemptReview {
+  readonly parts: readonly ReviewedAttemptPart[];
+  readonly responses: Readonly<Record<string, string>>;
+}
+
 /** The stored-attempt result card, shown only from attempt history. */
 export function AttemptResultCard({
   attempt,
   headingLevel = 'h2',
+  review = null,
 }: {
   attempt: Attempt;
   headingLevel?: HeadingLevel;
+  /** Set only just after a submit. The card then takes the focus and shows the wrong answers. */
+  review?: AttemptReview | null;
 }) {
-  const { t } = useI18n();
+  const { t, pick } = useI18n();
+  const card = useRef<HTMLElement>(null);
+  const failed =
+    review === null
+      ? []
+      : gradeFactChecks(review.parts, review.responses).filter((result) => !result.correct);
+
+  // The card is above the form, so without this a learner who submits sees no result.
+  useEffect(() => {
+    if (review === null) return;
+    card.current?.focus({ preventScroll: true });
+    card.current?.scrollIntoView?.({ block: 'start' });
+  }, [review]);
+
   return (
-    <section className={`attempt-result attempt-${attempt.status.toLowerCase()}`}>
+    <section
+      ref={card}
+      tabIndex={-1}
+      className={`attempt-result attempt-${attempt.status.toLowerCase()}`}
+    >
       <Heading level={headingLevel}>{t('assessment.lastAttempt')}</Heading>
       <p>
         <strong>{t(STATUS_KEY[attempt.status])}</strong>{' '}
         {t('assessment.score', { score: attempt.score, max: attempt.maxScore })}
       </p>
+      {review !== null && failed.length > 0 && (
+        <>
+          <p>{t('assessment.failedLead')}</p>
+          <ul className="failed-checks">
+            {failed.map(({ partId, checkId }) => {
+              const part = review.parts.find((item) => item.id === partId);
+              const check = part?.checks.find((item) => item.id === checkId);
+              if (part === undefined || check === undefined) return null;
+              const given = (review.responses[checkId] ?? '').trim();
+              return (
+                <li key={checkId}>
+                  <strong>{pick(part.title)}</strong>{' '}
+                  <InlineText text={pick(check.prompt)} />
+                  <span className="block">
+                    {t('assessment.yourAnswer')}{' '}
+                    {given === '' ? t('assessment.blankAnswer') : <code>{given}</code>}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
       <p className="small muted">
         {attempt.reasons.map((reason) => (
           <span key={reason} className="block">
@@ -149,7 +199,6 @@ export function ReviewedAttemptForm({
     Readonly<Record<string, readonly string[]>>
   >({});
   const [factAnswers, setFactAnswers] = useState<Readonly<Record<string, string>>>({});
-  const [hints, setHints] = useState(0);
   const [error, setError] = useState<string | null>(null);
   // A double click must not store two attempts or use up two variants.
   const lastSubmit = useRef(0);
@@ -181,7 +230,8 @@ export function ReviewedAttemptForm({
       assessmentId,
       at: new Date().toISOString(),
       variant,
-      hintsUsed: hints,
+      // This form has no hints. The stored format keeps the field for older attempts.
+      hintsUsed: 0,
       scores: parts.map((part, index) => ({
         part: part.id,
         points: grade.scores[index]?.points ?? 0,
@@ -199,7 +249,6 @@ export function ReviewedAttemptForm({
     setEvidence(parts.map(() => ''));
     setCheckedCriteria({});
     setFactAnswers({});
-    setHints(0);
   }
 
   const submitButton = (
@@ -274,20 +323,6 @@ export function ReviewedAttemptForm({
           );
         })}
       </ol>
-
-      <label className="form-field form-field-inline">
-        <span>{t('assessment.hints')}</span>
-        <input
-          className="input input-narrow"
-          type="number"
-          min={0}
-          max={99}
-          value={hints}
-          onChange={(event) =>
-            setHints(Math.max(0, Math.min(99, Number(event.target.value) || 0)))
-          }
-        />
-      </label>
 
       <p className="small muted">{t('assessment.criticalNote')}</p>
 

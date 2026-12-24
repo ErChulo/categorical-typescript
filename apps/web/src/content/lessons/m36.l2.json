@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure application-states"
     },
     "IC07": {
       "status": "present",
@@ -187,7 +188,132 @@
           "en": "`next(state, event)` contains the full rule. It gives the new state, or `undefined` when the rule does not permit the event. Nothing else in the program changes a state.",
           "es": "`next(state, event)` contiene la regla completa. Da el estado nuevo, o `undefined` cuando la regla no permite el evento. Nada más en el programa cambia un estado."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "An application starts at `draft`. The figure has 4 arrows, and there are 4 × 3 = 12 pairs of a state and an event. The other 8 pairs give `undefined`.",
+          "es": "Una solicitud empieza en `draft`. La figura tiene 4 flechas, y hay 4 × 3 = 12 pares de un estado y un evento. Los otros 8 pares dan `undefined`."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "state-machine",
+          "id": "application-states",
+          "title": "The states of an application",
+          "initial": "draft",
+          "states": [
+            {
+              "id": "draft",
+              "label": "draft"
+            },
+            {
+              "id": "sent",
+              "label": "sent"
+            },
+            {
+              "id": "accepted",
+              "label": "accepted"
+            },
+            {
+              "id": "refused",
+              "label": "refused"
+            }
+          ],
+          "events": [
+            {
+              "id": "send",
+              "label": "send"
+            },
+            {
+              "id": "accept",
+              "label": "accept"
+            },
+            {
+              "id": "refuse",
+              "label": "refuse"
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "from": "draft",
+              "event": "send",
+              "to": "sent"
+            },
+            {
+              "id": "t2",
+              "from": "sent",
+              "event": "accept",
+              "to": "accepted"
+            },
+            {
+              "id": "t3",
+              "from": "sent",
+              "event": "refuse",
+              "to": "refused"
+            },
+            {
+              "id": "t4",
+              "from": "refused",
+              "event": "send",
+              "to": "sent"
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "draft",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "sent",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "accepted",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "refused",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "The event `accept` arrives when the state is `refused`. What is the result?",
+            "es": "El evento `accept` llega cuando el estado es `refused`. ¿Cuál es el resultado?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`accepted`",
+                "es": "`accepted`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "No arrow `accept` starts at `refused`. The person must send the application again.",
+                "es": "Ninguna flecha `accept` empieza en `refused`. La persona debe enviar otra vez la solicitud."
+              }
+            },
+            {
+              "text": {
+                "en": "`undefined`",
+                "es": "`undefined`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The figure has no such arrow, so the rule does not permit it.",
+                "es": "La figura no tiene esa flecha, así que la regla no lo permite."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

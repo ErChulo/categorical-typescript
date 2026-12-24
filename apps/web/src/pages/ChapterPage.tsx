@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import {
   CAPSTONES,
@@ -15,6 +15,8 @@ import {
 import { getLesson } from '../content/index.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
+import { InlineText } from '../components/InlineText.tsx';
+import { anchorOf, sectionAnchors } from '../components/lessonForms.ts';
 import { LessonBody } from '../components/LessonBody.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
 
@@ -169,6 +171,15 @@ export function ChapterPage() {
     if (target instanceof HTMLDetailsElement) target.open = true;
   }
 
+  /** The offline build keeps its route in the URL hash, so a section link must not change it. */
+  function jumpToPart(event: ReactMouseEvent, lessonId: string, anchor: string): void {
+    event.preventDefault();
+    jumpTo(lessonId);
+    const target = document.getElementById(anchor);
+    target?.scrollIntoView({ block: 'start' });
+    target?.focus({ preventScroll: true });
+  }
+
   function cancelReset(): void {
     setConfirmingReset(false);
   }
@@ -216,6 +227,18 @@ export function ChapterPage() {
             {written.map((lesson) => {
               const isDone = done.has(lesson.id);
               const isActive = activeLesson === lesson.id;
+              const content = isActive ? contents.find((item) => item.id === lesson.id) : undefined;
+              const parts =
+                content === undefined
+                  ? []
+                  : [
+                      ...sectionAnchors(content).map((item) => ({
+                        id: item.id,
+                        text: pick(item.heading),
+                      })),
+                      { id: anchorOf(lesson.id, 'example'), text: t('chapter.example') },
+                      { id: anchorOf(lesson.id, 'practice'), text: t('chapter.practice') },
+                    ];
               return (
                 <li key={lesson.id}>
                   <a
@@ -230,6 +253,22 @@ export function ChapterPage() {
                       <span>{pick(lesson.title)}</span>
                       {isDone && <span className="tag tag-ok">{t('chapter.completed')}</span>}
                     </a>
+                  {parts.length > 0 && (
+                    <ul className="rail-parts">
+                      {parts.map((part) => (
+                        <li key={part.id}>
+                          <a
+                            href={`#${part.id}`}
+                            onClick={(event) => {
+                              jumpToPart(event, lesson.id, part.id);
+                            }}
+                          >
+                            <InlineText text={part.text} />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               );
             })}

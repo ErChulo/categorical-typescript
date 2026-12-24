@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure early-exit"
     },
     "IC07": {
       "status": "present",
@@ -188,7 +189,190 @@
           "en": "The laws let you move code without a change of the result. You can name the first two steps without a law: `readYears` joins them, and the second rule uses it. Associativity also lets you name the last two steps as one function.",
           "es": "Las leyes permiten mover código sin cambiar el resultado. Puedes dar nombre a los dos primeros pasos sin ninguna ley: `readYears` los une, y la segunda regla la usa. La asociatividad permite además dar nombre a los dos últimos pasos como una sola función."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The path down is the path of `ok`. Each step can leave it to the right. `flatMap` connects the steps, and it skips all the later steps after an error.",
+          "es": "El camino hacia abajo es el camino de `ok`. Cada paso puede salir hacia la derecha. `flatMap` conecta los pasos, y después de un error omite todos los pasos siguientes."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "early-exit",
+          "title": "Three steps, each with an exit",
+          "objects": [
+            {
+              "id": "t",
+              "label": "string"
+            },
+            {
+              "id": "a",
+              "label": "number"
+            },
+            {
+              "id": "b",
+              "label": "number"
+            },
+            {
+              "id": "c",
+              "label": "number"
+            },
+            {
+              "id": "p",
+              "label": "number"
+            },
+            {
+              "id": "e1",
+              "label": "not-a-number"
+            },
+            {
+              "id": "e2",
+              "label": "out-of-range"
+            },
+            {
+              "id": "e3",
+              "label": "too-few-years"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "s1",
+              "label": "parseYears",
+              "from": "t",
+              "to": "a"
+            },
+            {
+              "id": "s2",
+              "label": "inRange",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "s3",
+              "label": "enoughYears",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "s4",
+              "label": "× 1000",
+              "from": "c",
+              "to": "p"
+            },
+            {
+              "id": "x1",
+              "label": "error",
+              "from": "t",
+              "to": "e1"
+            },
+            {
+              "id": "x2",
+              "label": "error",
+              "from": "a",
+              "to": "e2"
+            },
+            {
+              "id": "x3",
+              "label": "error",
+              "from": "b",
+              "to": "e3"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "t",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "a",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "id": "p",
+                "x": 0,
+                "y": 4
+              },
+              {
+                "id": "e1",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "e2",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "e3",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "t": "'12'",
+          "a": "12",
+          "b": "12",
+          "c": "12",
+          "p": "12000"
+        },
+        "check": {
+          "question": {
+            "en": "The text is `60`. Which steps run?",
+            "es": "El texto es `60`. ¿Qué pasos se ejecutan?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`parseYears`",
+                "es": "`parseYears`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`60` has only digits, so the first step gives a value.",
+                "es": "`60` tiene solo dígitos, así que el primer paso da un valor."
+              }
+            },
+            {
+              "text": {
+                "en": "`parseYears` and `inRange`",
+                "es": "`parseYears` e `inRange`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "60 is more than 50, so `inRange` gives `out-of-range` and the other steps do not run.",
+                "es": "60 es más que 50, así que `inRange` da `out-of-range` y los otros pasos no se ejecutan."
+              }
+            },
+            {
+              "text": {
+                "en": "All of them",
+                "es": "Todos"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "After an error, `flatMap` does not call the next step.",
+                "es": "Después de un error, `flatMap` no llama al paso siguiente."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

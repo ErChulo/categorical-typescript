@@ -8,6 +8,7 @@ import {
 } from 'react';
 import type { LessonVisual } from '@ct/course-core';
 import {
+  COMPOSITION_STEPS,
   initialState,
   nextStep,
   previousStep,
@@ -27,6 +28,7 @@ const MIN_PANEL_PX = 288;
 const RESIZER_REM = 0.75;
 const STAGE_GAP_REM = 1.25;
 const TWO_COLUMN_PX = 900;
+const LAST_STEP = COMPOSITION_STEPS - 1;
 
 type LayoutPreference = { expanded: boolean; split: number };
 
@@ -84,7 +86,7 @@ function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
-/** Steps through f, then g, then the composition. The model holds every number. */
+/** Steps through f, then g, then the direct path h. The model holds every number. */
 export function CompositionLab({ visual }: { visual: CompositionVisual }) {
   const { t, pick } = useI18n();
   const [state, setState] = useState<CompositionState>(() => initialState(visual.model));
@@ -186,7 +188,7 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
 
   useEffect(() => {
     if (!playing) return;
-    if (reduced || state.step === 2) {
+    if (reduced || state.step === LAST_STEP) {
       setPlaying(false);
       return;
     }
@@ -262,6 +264,8 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
     updateLayout({ ...layoutRef.current, split: stored });
   };
 
+  const arrowHead = (active: boolean): string =>
+    active ? 'url(#arrow-composition-active)' : 'url(#arrow-composition)';
   const values = visibleValues(state);
   const shown = (value: number | null): string =>
     value === null ? t('visual.pending') : String(value);
@@ -269,7 +273,7 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
   const codeLines = [
     { active: state.step >= 1, text: `const f = (x: number): number => ${visual.model.factor} * x;` },
     { active: state.step >= 2, text: `const g = (y: number): number => y + ${visual.model.offset};` },
-    { active: state.step >= 2, text: 'const h = (x: number): number => g(f(x));' },
+    { active: state.step >= LAST_STEP, text: 'const h = (x: number): number => g(f(x));' },
   ];
 
   const trace =
@@ -277,7 +281,9 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
       ? t('visual.traceStart', { a: values.a })
       : state.step === 1
         ? t('visual.traceMiddle', { a: values.a, b: shown(values.b) })
-        : t('visual.traceEnd', { a: values.a, b: shown(values.b), c: shown(values.c) });
+        : state.step < LAST_STEP
+          ? t('visual.traceEnd', { a: values.a, b: shown(values.b), c: shown(values.c) })
+          : t('visual.traceDirect', { a: values.a, c: shown(values.c) });
 
   const toggleExpanded = (): void => {
     updateLayout({ ...layoutRef.current, expanded: !layoutRef.current.expanded });
@@ -303,7 +309,7 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
     >
       <div className="section-head">
         <h3 id={titleId}>{pick(visual.title)}</h3>
-        <span className="section-count mono">3</span>
+        <span className="section-count mono">{t('chapter.exampleSteps', { count: COMPOSITION_STEPS })}</span>
       </div>
       <p>{pick(visual.caption)}</p>
 
@@ -367,7 +373,7 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
           <button
             type="button"
             className="button button-ghost"
-            disabled={state.step === 2}
+            disabled={state.step === LAST_STEP}
             onClick={() => {
               setState((current) => nextStep(current));
             }}
@@ -378,7 +384,7 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
             type="button"
             className="button button-ghost"
             aria-pressed={playing}
-            disabled={reduced || state.step === 2}
+            disabled={reduced || state.step === LAST_STEP}
             onClick={() => {
               setPlaying((current) => !current);
             }}
@@ -419,6 +425,9 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
           <marker id="arrow-composition" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
             <path d="M0,0 L8,4 L0,8 Z" className="composition-arrow-head" />
           </marker>
+          <marker id="arrow-composition-active" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" className="composition-arrow-head is-active" />
+          </marker>
         </defs>
 
         <line
@@ -427,7 +436,7 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
           y1="80"
           x2="284"
           y2="80"
-          markerEnd="url(#arrow-composition)"
+          markerEnd={arrowHead(state.step >= 1)}
         />
         <text className="composition-arrow-label" x="205" y="66" textAnchor="middle">
           f
@@ -439,17 +448,17 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
           y1="80"
           x2="514"
           y2="80"
-          markerEnd="url(#arrow-composition)"
+          markerEnd={arrowHead(state.step >= 2)}
         />
         <text className="composition-arrow-label" x="435" y="66" textAnchor="middle">
           g
         </text>
 
         <path
-          className={state.step >= 2 ? 'composition-arrow is-active' : 'composition-arrow'}
-          d="M90 126 C 90 182, 550 182, 550 126"
+          className={state.step >= LAST_STEP ? 'composition-arrow is-active' : 'composition-arrow'}
+          d="M90 122 C 90 182, 550 182, 550 122"
           fill="none"
-          markerEnd="url(#arrow-composition)"
+          markerEnd={arrowHead(state.step >= LAST_STEP)}
         />
         <text className="composition-arrow-label" x="320" y="196" textAnchor="middle">
           h = g ∘ f

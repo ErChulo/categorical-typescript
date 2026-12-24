@@ -28,6 +28,9 @@
  * element says `present` with evidence or `planned`. A verified lesson must present
  * all sixteen elements.
  *
+ * A section can also have a `figure`: a diagram document (ADR 0008) with a caption and one
+ * question. The field is optional, so version 5 files without it stay valid.
+ *
  * Pure: no browser, no React, no file system, no clock.
  */
 
@@ -35,6 +38,7 @@ import { z } from 'zod';
 import { compileCommands } from './compiler.ts';
 import { CONCEPT_ID_PATTERN } from './concepts.ts';
 import type { CourseModule } from './curriculum.ts';
+import { diagramDocumentSchema, validateDiagram } from './diagram.ts';
 import { compareVersions } from './version.ts';
 
 export const LESSON_SCHEMA_VERSION = 5;
@@ -106,10 +110,72 @@ const localizedTextSchema = z
   })
   .strict();
 
+/** The diagram kinds that a lesson page can draw. */
+const FIGURE_KINDS = ['directed-graph', 'commutative-diagram', 'state-machine'] as const;
+
+/** One question about the figure. The page gives the feedback and stores nothing. */
+const figureCheckSchema = z
+  .object({
+    question: localizedTextSchema,
+    options: z
+      .array(
+        z
+          .object({ text: localizedTextSchema, correct: z.boolean(), feedback: localizedTextSchema })
+          .strict(),
+      )
+      .min(2)
+      .max(4),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    if (value.options.filter((option) => option.correct).length !== 1) {
+      ctx.addIssue({ code: 'custom', path: ['options'], message: 'Exactly one option must be correct.' });
+    }
+  });
+
+/**
+ * A figure is a diagram document and the words around it. The semantic checks of `diagram.ts` run
+ * here, so a square that says it commutes must state an equation between two parallel paths.
+ * `values` puts one sample value under an object.
+ */
+const figureSchema = z
+  .object({
+    caption: localizedTextSchema,
+    diagram: diagramDocumentSchema,
+    values: z.record(z.string(), nonBlank.max(40)).optional(),
+    check: figureCheckSchema,
+  })
+  .strict()
+  .superRefine(({ diagram, values }, ctx) => {
+    const fail = (path: string, message: string): void => {
+      ctx.addIssue({ code: 'custom', path: [path], message });
+    };
+    if (diagram.kind !== 'directed-graph' && diagram.kind !== 'commutative-diagram' && diagram.kind !== 'state-machine') {
+      fail('diagram', `A lesson figure must be one of: ${FIGURE_KINDS.join(', ')}.`);
+      return;
+    }
+    for (const issue of validateDiagram(diagram)) fail('diagram', `${issue.path}: ${issue.message}`);
+    const ids = (diagram.kind === 'state-machine' ? diagram.states : diagram.objects).map((item) => item.id);
+    const placed = diagram.layout?.nodes ?? [];
+    if ([...ids].sort().join() !== placed.map((node) => node.id).sort().join()) {
+      fail('diagram', 'The layout must place each object one time.');
+    }
+    if (placed.some(({ x, y }) => !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x > 4 || y > 4)) {
+      fail('diagram', 'A layout position must be a whole column and row from 0 to 4.');
+    }
+    if (new Set(placed.map(({ x, y }) => `${x},${y}`)).size !== placed.length) {
+      fail('diagram', 'Two objects have the same position.');
+    }
+    for (const key of Object.keys(values ?? {})) {
+      if (!ids.includes(key)) fail('values', `Object ${key} is not in the diagram.`);
+    }
+  });
+
 const sectionSchema = z
   .object({
     heading: localizedTextSchema,
     paragraphs: z.array(localizedTextSchema).min(1),
+    figure: figureSchema.optional(),
   })
   .strict();
 
@@ -566,6 +632,7 @@ export type LocalizedContent = z.infer<typeof localizedTextSchema>;
 export type InstructionalElement = z.infer<typeof instructionalElementSchema>;
 export type InstructionalContract = z.infer<typeof instructionalContractSchema>;
 export type LessonSection = z.infer<typeof sectionSchema>;
+export type LessonFigure = z.infer<typeof figureSchema>;
 export type LessonStep = z.infer<typeof stepSchema>;
 export type PracticeItem = z.infer<typeof practiceSchema>;
 export type LessonExercise = z.infer<typeof exerciseSchema>;

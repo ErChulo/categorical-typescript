@@ -31,7 +31,8 @@
       "evidence": "sections.0 to sections.3 explain the definition, the finite counts, the tuple, Either, function types, generic inference and the expected TS2322"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.0.figure unit-pair"
     },
     "IC07": {
       "status": "present",
@@ -67,7 +68,7 @@
     },
     "IC15": {
       "status": "present",
-      "evidence": "sections.0 connects M14.L1; sections.1 uses A × 1 and A + 0 from M12.1 and names lesson 13.2; sections.3 adds M15"
+      "evidence": "sections.1 uses A × 1 and A + 0 from M12.1 and names lesson 13.2; sections.2 adds M15"
     },
     "IC16": {
       "status": "present",
@@ -150,18 +151,134 @@
       },
       "paragraphs": [
         {
-          "en": "An isomorphism is a pair of morphisms `f: A → B` and `g: B → A` with `g ∘ f = id_A` and `f ∘ g = id_B`. The notation `A ≅ B` names the pair, not one function. A single function can be injective or surjective; an isomorphism needs both directions and both round trips. The two objects may look different and still carry the same information. This continues the universal property from lesson 14.1.",
-          "es": "Un isomorfismo es un par de morfismos `f: A → B` y `g: B → A` con `g ∘ f = id_A` y `f ∘ g = id_B`. La notación `A ≅ B` nombra el par, no una función. Una sola función puede ser inyectiva o suprayectiva; un isomorfismo necesita ambas direcciones y ambas idas y vueltas. Los dos objetos pueden verse distintos y aun así llevar la misma información. Esto continúa la propiedad universal de la lección 14.1."
+          "en": "When can you replace one type with another and lose nothing? When you can go there and come back, from both sides. An isomorphism is a pair of functions `f : A → B` and `g : B → A` with `g ∘ f = id_A` and `f ∘ g = id_B`. Write `A ≅ B`.",
+          "es": "¿Cuándo puedes cambiar un tipo por otro sin perder nada? Cuando puedes ir y volver, desde los dos lados. Un isomorfismo es un par de funciones `f : A → B` y `g : B → A` con `g ∘ f = id_A` y `f ∘ g = id_B`. Se escribe `A ≅ B`."
         },
         {
-          "en": "The simplest example joins `A` to `A × 1`. `toUnitPair` sends `a` to `[a, undefined]`, and `fromUnitPair` returns the first part. `fromUnitPair(toUnitPair(a)) = a`, and `toUnitPair(fromUnitPair([a, u])) = [a, u]` because the second part has the only value of `Unit`. The pair keeps the same information as `A`; the extra `undefined` adds no choice.",
-          "es": "El ejemplo más simple une `A` con `A × 1`. `toUnitPair` envía `a` a `[a, undefined]`, y `fromUnitPair` devuelve la primera parte. `fromUnitPair(toUnitPair(a)) = a`, y `toUnitPair(fromUnitPair([a, u])) = [a, u]` porque la segunda parte tiene el único valor de `Unit`. El par guarda la misma información que `A`; el `undefined` extra no añade ninguna opción."
+          "en": "The smallest example is `A` and `A × 1`. `toUnitPair` sends `a` to `[a, undefined]`, and `fromUnitPair` returns the first part. The added `undefined` gives no choice, so no information is added or lost.",
+          "es": "El ejemplo más pequeño es `A` y `A × 1`. `toUnitPair` lleva `a` a `[a, undefined]`, y `fromUnitPair` devuelve la primera parte. El `undefined` añadido no da ninguna elección, así que no se añade ni se pierde información."
         },
         {
-          "en": "The same test applies to functions. Two functions are equal when they give the same result for every input; this is function extensionality. A test can compare samples, but the proof must cover every input. The converters in this lesson are written so that the equations follow from their definitions, not from a lucky sample.",
-          "es": "La misma prueba se aplica a las funciones. Dos funciones son iguales cuando dan el mismo resultado para cada entrada; esto es la extensionalidad de funciones. Una prueba puede comparar muestras, pero la demostración debe cubrir cada entrada. Los conversores de esta lección están escritos para que las ecuaciones se sigan de sus definiciones, no de una muestra afortunada."
+          "en": "When the values are functions, \"the same value\" means the same result for each input. This is function extensionality. A test compares samples. A proof must cover each input.",
+          "es": "Cuando los valores son funciones, «el mismo valor» significa el mismo resultado para cada entrada. Esto es la extensionalidad de funciones. Una prueba compara muestras. Una demostración debe cubrir cada entrada."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "`P` is the pair type `A × 1`. Each round trip must be the same as doing nothing.",
+          "es": "`P` es el tipo de par `A × 1`. Cada ida y vuelta debe ser lo mismo que no hacer nada."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "unit-pair",
+          "title": "An isomorphism with its round trips",
+          "objects": [
+            {
+              "id": "a",
+              "label": "A"
+            },
+            {
+              "id": "p",
+              "label": "A × 1"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "toUnitPair",
+              "from": "a",
+              "to": "p"
+            },
+            {
+              "id": "g",
+              "label": "fromUnitPair",
+              "from": "p",
+              "to": "a"
+            },
+            {
+              "id": "ia",
+              "label": "id_A",
+              "from": "a",
+              "to": "a"
+            },
+            {
+              "id": "ip",
+              "label": "id_P",
+              "from": "p",
+              "to": "p"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "fromUnitPair ∘ toUnitPair = id_A",
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [
+                "ia"
+              ]
+            },
+            {
+              "id": "e2",
+              "statement": "toUnitPair ∘ fromUnitPair = id_P",
+              "left": [
+                "g",
+                "f"
+              ],
+              "right": [
+                "ip"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "p",
+                "x": 1,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "Replace `1` with `boolean`: `a` goes to `[a, true]`, and back you take the first part. Is this an isomorphism?",
+            "es": "Cambia `1` por `boolean`: `a` va a `[a, true]`, y de vuelta tomas la primera parte. ¿Es un isomorfismo?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Yes, because `a` comes back.",
+                "es": "Sí, porque `a` vuelve."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "That is one round trip. Start from `[a, false]` and test the other one.",
+                "es": "Esa es una sola ida y vuelta. Empieza con `[a, false]` y prueba la otra."
+              }
+            },
+            {
+              "text": {
+                "en": "No, because `[a, false]` comes back as `[a, true]`.",
+                "es": "No, porque `[a, false]` vuelve como `[a, true]`."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "One round trip works and the other loses information. The definition needs both.",
+                "es": "Una ida y vuelta funciona y la otra pierde información. La definición necesita las dos."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -170,16 +287,20 @@
       },
       "paragraphs": [
         {
-          "en": "A bicartesian closed category has an initial object `0`, a terminal object `1`, products, coproducts and exponentials. The product then distributes over the coproduct: `A × (B + C) ≅ (A × B) + (A × C)`. This is a theorem, not an extra condition. Currying changes a map `A × (B + C) → D` into a map `B + C → D^A`. The coproduct splits that map into two maps, `B → D^A` and `C → D^A`. Uncurrying gives one map `A × B → D` and one map `A × C → D`. Thus both sides have the same maps out to every `D`, naturally in `D`, and they are isomorphic. The type algebra of this category gives these isomorphisms: `A^0 ≅ 1`, `A^1 ≅ A`, `1^A ≅ 1`, `A^(B + C) ≅ A^B × A^C`, `(A^B)^C ≅ A^(B × C)` and `(A × B)^C ≅ A^C × B^C`. The first is the empty function, the second evaluates at the only value of `1`, and the third is the constant function to `1`. The identities `A × 1 ≅ A` and `A + 0 ≅ A` repeat lesson 12.1, and `toCurried`/`fromCurried` build on the currying from lesson 13.2.",
-          "es": "Una categoría cerrada bicartesiana tiene un objeto inicial `0`, un objeto terminal `1`, productos, coproductos y exponenciales. Entonces el producto distribuye sobre el coproducto: `A × (B + C) ≅ (A × B) + (A × C)`. Esto es un teorema, no una condición adicional. La currificación cambia un morfismo `A × (B + C) → D` por un morfismo `B + C → D^A`. El coproducto separa ese morfismo en dos, `B → D^A` y `C → D^A`. La descurrificación da un morfismo `A × B → D` y un morfismo `A × C → D`. Así, los dos lados tienen los mismos morfismos de salida hacia cada `D`, de forma natural en `D`, y son isomorfos. El álgebra de tipos de esta categoría da estos isomorfismos: `A^0 ≅ 1`, `A^1 ≅ A`, `1^A ≅ 1`, `A^(B + C) ≅ A^B × A^C`, `(A^B)^C ≅ A^(B × C)` y `(A × B)^C ≅ A^C × B^C`. El primero es la función vacía, el segundo evalúa en el único valor de `1`, y el tercero es la función constante a `1`. Las identidades `A × 1 ≅ A` y `A + 0 ≅ A` repiten la lección 12.1, y `toCurried`/`fromCurried` se apoyan en la currificación de la lección 13.2."
+          "en": "The rules of school arithmetic are also rules for types. Read `×` as a pair, `+` as a tagged union and `B^A` as a function from `A` to `B`. Then `A × 1 ≅ A`, `A + 0 ≅ A`, `A^0 ≅ 1`, `A^1 ≅ A` and `1^A ≅ 1`.",
+          "es": "Las reglas de la aritmética escolar también son reglas para los tipos. Lee `×` como un par, `+` como una unión etiquetada y `B^A` como una función de `A` a `B`. Entonces `A × 1 ≅ A`, `A + 0 ≅ A`, `A^0 ≅ 1`, `A^1 ≅ A` y `1^A ≅ 1`."
         },
         {
-          "en": "Each identity has two maps. `A^0 ≅ 1` uses the empty function and the only value of `1`. `A^1 ≅ A` evaluates a function at the only value of `1`, and the inverse returns a constant function. `1^A ≅ 1` is the constant function to the terminal object, with the only value as its inverse. `A^(B + C) ≅ A^B × A^C` splits a function on a sum into its two branches and merges two branches by a case check. `(A^B)^C ≅ A^(B × C)` uses `toCurried` and `fromCurried`, which build on `curry` and `uncurry`; `toCurried` sends `f: B × C → A` to `c ↦ (b ↦ f(b, c))`. `(A × B)^C ≅ A^C × B^C` splits a pair-valued function into two functions and merges two functions into a pair.",
-          "es": "Cada identidad tiene dos mapas. `A^0 ≅ 1` usa la función vacía y el único valor de `1`. `A^1 ≅ A` evalúa una función en el único valor de `1`, y la inversa devuelve una función constante. `1^A ≅ 1` es la función constante al objeto terminal, con el único valor como inversa. `A^(B + C) ≅ A^B × A^C` separa una función sobre una suma en sus dos ramas y une dos ramas con una comprobación de caso. `(A^B)^C ≅ A^(B × C)` usa `toCurried` y `fromCurried`, que se apoyan en `curry` y `uncurry`; `toCurried` envía `f: B × C → A` a `c ↦ (b ↦ f(b, c))`. `(A × B)^C ≅ A^C × B^C` separa una función que devuelve un par en dos funciones y une dos funciones en un par."
+          "en": "Three power rules change real code. `A^(B + C) ≅ A^B × A^C`: a function on a tagged union is a pair of functions, one for each case. `(A × B)^C ≅ A^C × B^C`: a function that returns a pair is a pair of functions. `(A^B)^C ≅ A^(B × C)`: a function with two inputs is a curried function (lesson 13.2).",
+          "es": "Tres reglas de potencias cambian código real. `A^(B + C) ≅ A^B × A^C`: una función sobre una unión etiquetada es un par de funciones, una para cada caso. `(A × B)^C ≅ A^C × B^C`: una función que devuelve un par es un par de funciones. `(A^B)^C ≅ A^(B × C)`: una función con dos entradas es una función currificada (lección 13.2)."
         },
         {
-          "en": "Finite counts check the arithmetic before the code. Let `A` have 2 values, `B` have 2 and `C` have 3. Then `|(A × B)^C| = (2·2)^3 = 64` and `|A^C × B^C| = 2^3 · 2^3 = 64`. Also `|(A^B)^C| = (2^2)^3 = 64` and `|A^(B × C)| = 2^(2·3) = 64`. The other counts agree: `|A × 1| = 2·1 = 2`, `|A + 0| = 2 + 0 = 2`, `|A^0| = 1`, `|A^1| = 2` and `|1^A| = 1`. The sums agree: `|A^(B + C)| = 2^(2+2) = 16` and `|A^B × A^C| = 2^2 · 2^2 = 16`. A count works only for finite types; `number` and `string` are not finite.",
-          "es": "Los conteos finitos comprueban la aritmética antes del código. Sean `A` con 2 valores, `B` con 2 y `C` con 3. Entonces `|(A × B)^C| = (2·2)^3 = 64` y `|A^C × B^C| = 2^3 · 2^3 = 64`. También `|(A^B)^C| = (2^2)^3 = 64` y `|A^(B × C)| = 2^(2·3) = 64`. Los demás conteos coinciden: `|A × 1| = 2·1 = 2`, `|A + 0| = 2 + 0 = 2`, `|A^0| = 1`, `|A^1| = 2` y `|1^A| = 1`. Las sumas coinciden: `|A^(B + C)| = 2^(2+2) = 16` y `|A^B × A^C| = 2^2 · 2^2 = 16`. Un conteo funciona solo para tipos finitos; `number` y `string` no son finitos."
+          "en": "The product also distributes over the sum: `A × (B + C) ≅ (A × B) + (A × C)`. This is a theorem in each category that has `0`, `1`, products, sums and exponentials. The proof curries a map out of `A × (B + C)`, splits it at the sum, and uncurries the two parts. Both sides then have the same maps out to each `D`, naturally in `D`.",
+          "es": "El producto también se distribuye sobre la suma: `A × (B + C) ≅ (A × B) + (A × C)`. Es un teorema en cada categoría que tiene `0`, `1`, productos, sumas y exponenciales. La demostración currifica un mapa que sale de `A × (B + C)`, lo divide en la suma y descurrifica las dos partes. Los dos lados tienen entonces los mismos mapas de salida hacia cada `D`, de forma natural en `D`."
+        },
+        {
+          "en": "Count to check a rule before you write code. Let `A` and `B` have 2 values and `C` have 3. Then `|(A × B)^C| = (2·2)^3 = 64` and `|A^C × B^C| = 2^3 · 2^3 = 64`. Equal counts are necessary. They work only for finite types, and `number` and `string` are not finite in this model.",
+          "es": "Cuenta para comprobar una regla antes de escribir código. Supón que `A` y `B` tienen 2 valores y `C` tiene 3. Entonces `|(A × B)^C| = (2·2)^3 = 64` y `|A^C × B^C| = 2^3 · 2^3 = 64`. Los conteos iguales son necesarios. Funcionan solo con tipos finitos, y `number` y `string` no son finitos en este modelo."
         }
       ]
     },
@@ -190,16 +311,16 @@
       },
       "paragraphs": [
         {
-          "en": "`Unit` is `undefined`. `A × 1` becomes `readonly [A, Unit]`. `A + 0` becomes `Either<A, Never>`, with a tag and a value; the `right` branch holds `Never`, so no value can fill it. `B^A` becomes `(a: A) => B`. `Unit` repeats the alias from lesson 12.1, and `Either` repeats the tagged union from lesson 11.2; they are small aliases, not new types. These are representations: the tuple can carry the same information as `A`, but it is not the same TypeScript type. The converters make the relation explicit.",
-          "es": "`Unit` es `undefined`. `A × 1` se convierte en `readonly [A, Unit]`. `A + 0` se convierte en `Either<A, Never>`, con una etiqueta y un valor; la rama `right` contiene `Never`, así que ningún valor puede llenarla. `B^A` se convierte en `(a: A) => B`. `Unit` repite el alias de la lección 12.1, y `Either` repite la unión etiquetada de la lección 11.2; son alias pequeños, no tipos nuevos. Estas son representaciones: la tupla puede llevar la misma información que `A`, pero no es el mismo tipo de TypeScript. Los conversores hacen explícita la relación."
+          "en": "In TypeScript, `A × 1` is `readonly [A, Unit]`. `A + 0` is `Either<A, Never>`: the `right` branch needs a `Never`, so no value can fill it. `B^A` is `(a: A) => B`. These types are different from `A`, so the code needs converters that go in each direction.",
+          "es": "En TypeScript, `A × 1` es `readonly [A, Unit]`. `A + 0` es `Either<A, Never>`: la rama `right` necesita un `Never`, así que ningún valor puede llenarla. `B^A` es `(a: A) => B`. Estos tipos son distintos de `A`, así que el código necesita conversores que van en cada dirección."
         },
         {
-          "en": "A function that returns a pair and a pair of functions are two representations of the same exponential. `fromProductFunction` turns `(c: C) => readonly [A, B]` into `readonly [(c: C) => A, (c: C) => B]`. `toProductFunction` goes back. The same pattern applies to `A^(B + C)`: a function on a sum splits into its two branches, and two branch functions merge by a case check. The example codes the four identities that the tests cover; the other maps stay in the prose. The converter types are generic, so the compiler chooses `A`, `B` and `C` from the argument.",
-          "es": "Una función que devuelve un par y un par de funciones son dos representaciones del mismo exponencial. `fromProductFunction` convierte `(c: C) => readonly [A, B]` en `readonly [(c: C) => A, (c: C) => B]`. `toProductFunction` vuelve. El mismo patrón se aplica a `A^(B + C)`: una función sobre una suma se separa en sus dos ramas, y dos funciones de rama se unen con una comprobación de caso. El ejemplo codifica las cuatro identidades que cubren las pruebas; los demás mapas quedan en la prosa. Los tipos de los conversores son genéricos, así que el compilador elige `A`, `B` y `C` a partir del argumento."
+          "en": "`fromProductFunction` takes one function that returns a pair and gives two functions. `toProductFunction` joins them again. The example has code for four of the isomorphisms. The converters are generic, so the compiler finds `A`, `B` and `C` from the argument.",
+          "es": "`fromProductFunction` toma una función que devuelve un par y da dos funciones. `toProductFunction` las une otra vez. El ejemplo tiene código para cuatro de los isomorfismos. Los conversores son genéricos, así que el compilador encuentra `A`, `B` y `C` a partir del argumento."
         },
         {
-          "en": "Structural typing can make two different types assignable in one direction. That is not an isomorphism. An isomorphism needs both maps and both equations. M15 studies assignability; this lesson keeps to the explicit converters. The compiler checks their declared types. It does not prove `toProductFunction(fromProductFunction(f)) = f` for every `f`, and it does not prove that a function is total or pure.",
-          "es": "El tipado estructural puede hacer que dos tipos distintos sean asignables en una dirección. Eso no es un isomorfismo. Un isomorfismo necesita ambos mapas y ambas ecuaciones. La lección 15 estudia la asignabilidad; esta lección se limita a los conversores explícitos. El compilador comprueba sus tipos declarados. No demuestra `toProductFunction(fromProductFunction(f)) = f` para cada `f`, ni que una función sea total o pura."
+          "en": "One type can be assignable to another in one direction. That is not an isomorphism, because an isomorphism needs both functions and both equations. Module 15 studies assignability.",
+          "es": "Un tipo puede ser asignable a otro en una dirección. Eso no es un isomorfismo, porque un isomorfismo necesita las dos funciones y las dos ecuaciones. El módulo 15 estudia la asignabilidad."
         }
       ]
     },
@@ -210,23 +331,23 @@
       },
       "paragraphs": [
         {
-          "en": "The compile-only block assigns the converters to concrete types. It checks the Unit pair, `Either<Plan, Never>`, the product function, the curried rule and the back conversion. It also checks one expected error: a converter that returns `number` where `Plan` is required gives TS2322, `Type 'number' is not assignable to type 'Plan'`.",
-          "es": "El bloque de solo compilación asigna los conversores a tipos concretos. Comprueba el par con `Unit`, `Either<Plan, Never>`, la función de producto, la regla currificada y la conversión inversa. También comprueba un error esperado: un conversor que devuelve `number` donde se requiere `Plan` da TS2322, `Type 'number' is not assignable to type 'Plan'`."
+          "en": "The compiler checks the types of the converters. A converter that returns `number` where `Plan` is required gives TS2322, `Type 'number' is not assignable to type 'Plan'`.",
+          "es": "El compilador comprueba los tipos de los conversores. Un conversor que devuelve `number` donde se requiere `Plan` da TS2322, `Type 'number' is not assignable to type 'Plan'`."
         },
         {
-          "en": "The compiler does not prove either round trip for every input, and it does not prove that a function is total or pure. The proof uses the definitions and function extensionality. The eight tests check samples on both sides of each required identity. `any`, side effects and non-total functions stay outside the model, and the compiler cannot enforce the category laws.",
-          "es": "El compilador no demuestra ninguna ida y vuelta para cada entrada, ni que una función sea total o pura. La demostración usa las definiciones y la extensionalidad de funciones. Las ocho pruebas comprueban muestras en ambos lados de cada identidad requerida. `any`, los efectos secundarios y las funciones no totales quedan fuera del modelo, y el compilador no puede imponer las leyes de la categoría."
+          "en": "The eight tests check samples on both sides of each of the four isomorphisms. The compiler does not prove a round trip, and the tests do not cover each input. The proof uses the definitions and function extensionality.",
+          "es": "Las ocho pruebas comprueban muestras en los dos lados de cada uno de los cuatro isomorfismos. El compilador no demuestra una ida y vuelta, y las pruebas no cubren cada entrada. La demostración usa las definiciones y la extensionalidad de funciones."
         },
         {
-          "en": "The browser page has no TypeScript compiler (OI-035), so the commands run on Node. The plan and contribution values are fictional; the converters are the course's own. M15 studies structural typing, and M22 studies the algebra of monoids. The lesson does not claim that TypeScript is a category.",
-          "es": "La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node. Los valores de plan y contribución son ficticios; los conversores son propios del curso. La lección 15 estudia el tipado estructural, y la 22 estudia el álgebra de monoides. La lección no afirma que TypeScript sea una categoría."
+          "en": "The plan and contribution values are fictional, and the converters are the course's own. The commands run on Node.",
+          "es": "Los valores de plan y contribución son ficticios, y los conversores son propios del curso. Los comandos se ejecutan en Node."
         }
       ]
     }
   ],
   "example": {
     "intro": {
-      "en": "Open pension-lab from lesson 14.1. Add src/isomorphisms.ts, add an import and a compile-only block to src/type-checks.ts, and add test/isomorphisms.test.js. Check the types, compile, then run the six M14.L1 tests and the eight new tests. The plan values are fictional.",
+      "en": "Open pension-lab from lesson 14.1. Add src/isomorphisms.ts, add an import and a compile-only block to src/type-checks.ts, and add test/isomorphisms.test.js. Check the types, compile, then run the six lesson 14.1 tests and the eight new tests. The plan values are fictional.",
       "es": "Abre pension-lab de la lección 14.1. Agrega src/isomorphisms.ts, añade una importación y un bloque de solo compilación a src/type-checks.ts, y agrega test/isomorphisms.test.js. Comprueba los tipos, compila y ejecuta las seis pruebas de la lección 14.1 y las ocho pruebas nuevas. Los valores de plan son ficticios."
     },
     "steps": [
@@ -395,7 +516,7 @@
     ],
     "notes": [
       {
-        "en": "The four code steps from the import to toCurried make src/isomorphisms.ts. The import step and the two compile-check steps extend src/type-checks.ts. The seven test steps make test/isomorphisms.test.js. The iso names avoid a clash with the M13.L2 and M14.L1 names.",
+        "en": "The four code steps from the import to toCurried make src/isomorphisms.ts. The import step and the two compile-check steps extend src/type-checks.ts. The seven test steps make test/isomorphisms.test.js. The iso names avoid a clash with the lesson 13.2 and lesson 14.1 names.",
         "es": "Los cuatro pasos de código desde la importación hasta toCurried forman src/isomorphisms.ts. El paso de importación y los dos pasos de comprobación amplían src/type-checks.ts. Los siete pasos de prueba forman test/isomorphisms.test.js. Los nombres iso evitan un choque con los nombres de las lecciones 13.2 y 14.1."
       },
       {
@@ -407,8 +528,8 @@
         "es": "La prueba importa dist/isomorphisms.js. Ejecuta npx tsc después de cada cambio en el código, o la prueba comprueba una compilación antigua. Las ocho pruebas comprueban muestras en ambos lados de cada identidad requerida. Las demás entradas se siguen de las definiciones."
       },
       {
-        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 14 tests passed, 8 of them new. The browser page has no TypeScript compiler (OI-035).",
-        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 14 pruebas pasaron, 8 de ellas nuevas. La página del navegador no tiene compilador de TypeScript (OI-035)."
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and 14 tests passed, 8 of them new. The browser page has no TypeScript compiler.",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y 14 pruebas pasaron, 8 de ellas nuevas. La página del navegador no tiene compilador de TypeScript."
       },
       {
         "en": "The plan and contribution values are fictional. The finite counts use types with 2, 2 and 3 values. The counts check the arithmetic; they do not replace the two maps or the proof. A type with an infinite value set, such as number, has no finite count.",

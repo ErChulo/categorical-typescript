@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure report-homomorphism"
     },
     "IC07": {
       "status": "present",
@@ -188,7 +189,137 @@
           "en": "The two translations are inverse. So there are exactly as many homomorphisms `List<A> → M` as normal functions `A → M`. This is an adjunction. On one side is the functor that makes the list monoid from a type. On the other side is the functor that forgets the operation of a monoid.",
           "es": "Las dos traducciones son inversas. Por eso hay exactamente tantos homomorfismos `List<A> → M` como funciones normales `A → M`. Es una adjunción. A un lado está el funtor que crea el monoide de listas a partir de un tipo. Al otro lado está el funtor que olvida la operación de un monoide."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Two offices, with payments `[100]` and `[200, 300]`. A report is a count and a sum. Join the lists first, or join the reports: the result is 3 payments with the sum 600.",
+          "es": "Dos oficinas, con pagos `[100]` y `[200, 300]`. Un informe es un número de pagos y una suma. Une primero las listas o une los informes: el resultado es 3 pagos con la suma 600."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "report-homomorphism",
+          "title": "Join the lists or join the reports",
+          "objects": [
+            {
+              "id": "ll",
+              "label": "List × List"
+            },
+            {
+              "id": "l",
+              "label": "List"
+            },
+            {
+              "id": "rr",
+              "label": "Report × Report"
+            },
+            {
+              "id": "r",
+              "label": "Report"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "j",
+              "label": "join",
+              "from": "ll",
+              "to": "l"
+            },
+            {
+              "id": "p",
+              "label": "report",
+              "from": "l",
+              "to": "r"
+            },
+            {
+              "id": "q",
+              "label": "report × report",
+              "from": "ll",
+              "to": "rr"
+            },
+            {
+              "id": "c",
+              "label": "combine",
+              "from": "rr",
+              "to": "r"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "report ∘ join = combine ∘ (report × report)",
+              "left": [
+                "j",
+                "p"
+              ],
+              "right": [
+                "q",
+                "c"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "ll",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "l",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "rr",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "r",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "ll": "[100], [200, 300]",
+          "l": "[100, 200, 300]",
+          "rr": "(1, 100), (2, 500)",
+          "r": "(3, 600)"
+        },
+        "check": {
+          "question": {
+            "en": "Each office sends only its mean: 100 and 250. Can you calculate the mean of all the payments?",
+            "es": "Cada oficina envía solo su media: 100 y 250. ¿Puedes calcular la media de todos los pagos?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Yes, 175.",
+                "es": "Sí, 175."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "175 is the mean of the means. The correct mean is 600 / 3 = 200.",
+                "es": "175 es la media de las medias. La media correcta es 600 / 3 = 200."
+              }
+            },
+            {
+              "text": {
+                "en": "No, the counts are missing.",
+                "es": "No, faltan los números de pagos."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "No `combine` can use the means alone, so the square cannot commute.",
+                "es": "Ningún `combine` puede usar solo las medias, así que el cuadrado no puede conmutar."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

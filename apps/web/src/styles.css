@@ -9,6 +9,7 @@
   --font-body: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial,
     sans-serif;
   --font-mono: 'Cascadia Mono', 'Cascadia Code', Consolas, Menlo, Monaco, 'Liberation Mono', monospace;
+  --font-math: 'Cambria Math', Cambria, 'STIX Two Text', 'Times New Roman', serif;
   --rail: 15rem;
   --header-h: 3.5rem;
   --shell-max: 90rem;
@@ -619,6 +620,10 @@ pre,
   max-width: none;
 }
 
+.banner-text {
+  max-width: var(--measure);
+}
+
 .banner-warn {
   border-color: var(--warn);
   color: var(--warn);
@@ -841,7 +846,9 @@ details[open] > .lesson-summary .lesson-toggle::before {
   max-width: var(--prose);
 }
 
-.lesson-body > .lesson-section.composition-lab {
+.lesson-body > .lesson-section.composition-lab,
+.lesson-body > .lesson-section.worked-example,
+.lesson-body > .lesson-section:has(> .diagram-figure) {
   max-width: none;
 }
 
@@ -893,7 +900,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 .example-step {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 21rem;
-  gap: 2.5rem;
+  gap: 0.5rem 2.5rem;
   padding: 1rem 0;
   border-top: 1px solid var(--border);
 }
@@ -901,6 +908,23 @@ details[open] > .lesson-summary .lesson-toggle::before {
 .example-step.is-file {
   grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
+}
+
+/* What a block is comes before the block. It lines up with the code, not with the number. */
+.example-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.75rem;
+  grid-column: 1 / -1;
+  max-width: none;
+  margin: 0 0 0 2.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.example-caption .mono {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .example-step:first-child {
@@ -929,8 +953,19 @@ details[open] > .lesson-summary .lesson-toggle::before {
 }
 
 .example-code {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.example-code .cm-scroller:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.example-step.is-file .example-code {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius);
+  background: var(--code-bg);
 }
 
 .example-note {
@@ -1056,6 +1091,8 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .exercise-editor:focus-within {
   border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .capstone-editor {
@@ -2042,17 +2079,18 @@ details[open] > .lesson-summary .lesson-toggle::before {
 }
 
 .attempt-result {
-  border-left: 3px solid var(--accent);
-  padding: 0.5rem 0 0.5rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 0 1.25rem 1rem;
 }
 
 .attempt-missing_evidence,
 .attempt-critical_error {
-  border-left-color: var(--danger);
+  border-color: var(--danger);
 }
 
 .attempt-passed {
-  border-left-color: var(--ok);
+  border-color: var(--ok);
 }
 
 .tag-warn {
@@ -2448,6 +2486,10 @@ details[open] > .lesson-summary .lesson-toggle::before {
 .composition-arrow-head {
   fill: var(--border-strong);
 }
+/* The marker scales with the stroke, and an active arrow is thicker. */
+.composition-arrow-head.is-active {
+  fill: var(--accent);
+}
 .composition-arrow-label {
   fill: var(--text);
   font-weight: 600;
@@ -2583,4 +2625,240 @@ details[open] > .lesson-summary .lesson-toggle::before {
 /* Code inside a sentence. It wraps, so a long expression stays on a phone screen. */
 .inline-code {
   overflow-wrap: anywhere;
+}
+
+/* A formula. It has the shape of mathematics, so a learner can tell a law from code. */
+.inline-math {
+  font-family: var(--font-math);
+  font-size: 1.05em;
+  overflow-wrap: anywhere;
+}
+.inline-math sup,
+.inline-math sub {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+/* The quoted business rule. The learner comes back to it, so it must be easy to find. */
+.lesson-section .rule-text {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+}
+
+/* What each check shows: one row for the compiler, one for the tests, one for the proof. */
+.evidence {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  max-width: var(--prose);
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+}
+.evidence p {
+  margin: 0;
+}
+h3 + .evidence {
+  border-top: 0;
+  padding-top: 0;
+}
+@container (max-width: 480px) {
+  .evidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Lesson figures. The picture is on the left, and its reading and one question on the right. */
+.diagram-figure {
+  display: grid;
+  gap: 1rem 2.5rem;
+  margin: 1.5rem 0 0;
+}
+.diagram-canvas {
+  min-width: 0;
+}
+.diagram-figure figcaption {
+  min-width: 0;
+  max-width: var(--prose);
+}
+.diagram-figure figcaption > p {
+  margin-top: 0;
+}
+@container (min-width: 900px) {
+  .diagram-figure {
+    grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+  }
+}
+.diagram {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.diagram-node {
+  fill: var(--bg);
+  stroke: var(--control-edge);
+}
+.diagram-label,
+.diagram-value,
+.diagram-arrow-label {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  fill: var(--text);
+}
+.diagram-value {
+  font-size: 12.5px;
+  fill: var(--accent-strong);
+}
+/* The page colour behind a label keeps it readable where it crosses an arrow. */
+.diagram-arrow-label {
+  font-size: 12.5px;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.diagram-arrow {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+.diagram-arrow.is-first {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.diagram-arrow.is-second {
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.diagram-head {
+  fill: var(--muted);
+}
+.diagram-head.is-first {
+  fill: var(--accent);
+}
+.diagram-head.is-second {
+  fill: var(--text);
+}
+.diagram-equations {
+  margin-top: 0.75rem;
+}
+.diagram-equations p {
+  margin: 0 0 0.35rem;
+}
+.diagram-paths {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+.diagram-sample {
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+.figure-question {
+  margin: 0 0 0.6rem;
+  font-weight: 600;
+}
+.figure-options {
+  display: grid;
+  gap: 0.4rem;
+}
+.figure-option {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.figure-option:hover {
+  background: var(--bg-soft);
+}
+.figure-option[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.figure-option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.lesson-section .figure-feedback {
+  min-height: 1.65em;
+  margin: 0.6rem 0 0;
+}
+.ok-text {
+  color: var(--ok);
+}
+@media (pointer: coarse) {
+  .figure-option {
+    min-height: 2.75rem;
+  }
+}
+
+/* The parts of the open lesson, in the rail. The narrow strip has no room for them. */
+.rail-parts {
+  list-style: none;
+  max-width: none;
+  margin: 0;
+  padding: 0.25rem 0 0.6rem 1.75rem;
+  font-size: 0.875rem;
+}
+.rail-list .rail-parts li {
+  border: 0;
+}
+.rail-parts a {
+  display: block;
+  padding: 0.25rem 0;
+  color: var(--muted);
+  text-decoration: none;
+}
+.rail-parts a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+@media (max-width: 1000px) {
+  .rail-parts {
+    display: none;
+  }
+}
+.lesson-section h3[id],
+.attempt-result {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+.lesson-section h3[id]:focus,
+.attempt-result:focus {
+  outline: none;
+}
+.lesson-section h3[id]:focus-visible,
+.attempt-result:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.failed-checks li {
+  margin-bottom: 0.75rem;
+}
+.phase-outcome {
+  margin-top: 0;
+}
+
+/* A link that stands alone on its line needs a 24px target. */
+.source-ref-list a,
+.table td > a {
+  display: inline-block;
+  min-height: 1.5rem;
+  line-height: 1.5rem;
+}
+
+/* On a phone the picture is about half its size, so its text must be larger in the drawing. */
+@container (max-width: 480px) {
+  .composition-node-name,
+  .composition-node-value,
+  .composition-arrow-label {
+    font-size: 1.5rem;
+  }
 }

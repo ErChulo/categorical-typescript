@@ -71,6 +71,10 @@ describe('CompositionLab interactions', () => {
         (item) => item.textContent,
       ),
     ).toEqual(['5', '10', '20']);
+    // The composite h is one more step: h(5) = 2 * 5 + 10 = 20.
+    expect(button('Next').disabled).toBe(false);
+    click('Next');
+    expect(trace()).toBe('Step 4: h sends 5 directly to 20. The two paths agree.');
     expect(button('Next').disabled).toBe(true);
     expect(container.querySelectorAll('.composition-code li.is-active')).toHaveLength(3);
 

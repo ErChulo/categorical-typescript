@@ -6,6 +6,13 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Changed
 
+- Lessons 11.2, 12.1, 13.1 and 14.2 are much shorter, with the same facts. Internal codes are no
+  longer in the lesson text.
+- The worked example names each file and its part, and a code line does not wrap.
+- After an attempt, the page goes to the result. The result lists the questions to read again with
+  your answers. The form no longer asks for a number of hints.
+- A capstone brief starts with its situation. The rail lists the sections of the open lesson.
+- Formulas look different from code. The composition visual has a fourth step for `h`.
 - 65 lessons no longer start with the same sentence and the same two headings. Each one opens with
   its own situation or question. The rules, the code and the answers are the same.
 - The interface text speaks to the learner with more natural sentences.
@@ -15,6 +22,11 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- 20 figures in 19 lessons, each with a caption and one question with feedback. The schema checks
+  each figure, and the page draws it from the data.
+- 15 glossary terms, Spanish term names, and a link from each term to its module.
+- One sentence for each phase that says what you can do after it.
+- A wrong command in an exercise now says what kind of difference it has.
 - The Impeccable design skill 4.13.20 (Apache-2.0) in `.claude/`, for development only. Its
   telemetry is off. The course does not use it at run time.
 

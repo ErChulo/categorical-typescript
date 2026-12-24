@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure agreement-equalizer"
     },
     "IC07": {
       "status": "present",
@@ -194,7 +195,121 @@
           "en": "Products (module 10) are also limits. Reverse all the arrows, and a limit becomes a colimit. A sum is a colimit: `Agreed` or `Different`. To leave a sum you need one function for each case. `cases(f, g)` joins them in one function.",
           "es": "Los productos (módulo 10) también son límites. Invierte todas las flechas, y un límite pasa a ser un colímite. Una suma es un colímite: `Agreed` o `Different`. Para salir de una suma necesitas una función para cada caso. `cases(f, g)` las une en una sola función."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "A salary of 2004 is in `Agreed`: both programs give 200. The two arrows on the right are different functions, but after `include` you cannot see a difference.",
+          "es": "Un salario de 2004 está en `Agreed`: los dos programas dan 200. Las dos flechas de la derecha son funciones distintas, pero después de `include` no se ve ninguna diferencia."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "agreement-equalizer",
+          "title": "The equalizer of two programs",
+          "objects": [
+            {
+              "id": "e",
+              "label": "Agreed"
+            },
+            {
+              "id": "m",
+              "label": "Retiree"
+            },
+            {
+              "id": "n",
+              "label": "number"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "i",
+              "label": "include",
+              "from": "e",
+              "to": "m"
+            },
+            {
+              "id": "o",
+              "label": "oldProgram",
+              "from": "m",
+              "to": "n"
+            },
+            {
+              "id": "w",
+              "label": "newProgram",
+              "from": "m",
+              "to": "n"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "oldProgram ∘ include = newProgram ∘ include",
+              "left": [
+                "i",
+                "o"
+              ],
+              "right": [
+                "i",
+                "w"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "e",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "m",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "n",
+                "x": 2,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "values": {
+          "e": "2004",
+          "m": "2004",
+          "n": "200"
+        },
+        "check": {
+          "question": {
+            "en": "A member has the salary 2005. The old program rounds down and the new program rounds to the nearest number. Is the member in `Agreed`?",
+            "es": "Un miembro tiene el salario 2005. El programa antiguo redondea hacia abajo y el nuevo redondea al número más cercano. ¿Está el miembro en `Agreed`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Yes",
+                "es": "Sí"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "200.5 becomes 200 in one program and 201 in the other.",
+                "es": "200.5 pasa a ser 200 en un programa y 201 en el otro."
+              }
+            },
+            {
+              "text": {
+                "en": "No",
+                "es": "No"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The results are 200 and 201, so this member goes to the list for a person.",
+                "es": "Los resultados son 200 y 201, así que este miembro va a la lista para una persona."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

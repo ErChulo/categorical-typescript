@@ -22,6 +22,7 @@ import {
   AttemptHistory,
   AttemptResultCard,
   ReviewedAttemptForm,
+  type AttemptReview,
 } from '../components/ReviewedAttempt.tsx';
 import { getAssessment, getBankItem } from '../content/index.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
@@ -47,6 +48,7 @@ export function AssessmentPage() {
   const { record, attempts, submitAttempt, openAssignment } = useProgress();
   const [assignmentId, setAssignmentId] = useState<string | null>(null);
   const [assignmentError, setAssignmentError] = useState<AssignmentFailure | null>(null);
+  const [review, setReview] = useState<(AttemptReview & { readonly moduleId: string }) | null>(null);
   const [practiceError, setPracticeError] = useState<AssignmentFailure | null>(null);
   const found = COURSE_MODULES.find((item) => item.id === moduleId);
   const assessmentForAssignment = found === undefined ? undefined : getAssessment(found.id);
@@ -197,7 +199,7 @@ export function AssessmentPage() {
         </p>
       </header>
 
-      <p className="banner" role="note">
+      <p className="banner banner-text" role="note">
         {t('assessment.reviewedNotice', { module: module.id })}
       </p>
 
@@ -230,7 +232,12 @@ export function AssessmentPage() {
         <p className="small warn-text">{t('assessment.lessonsFirst')}</p>
       )}
 
-      {last !== undefined && <AttemptResultCard attempt={last} />}
+      {last !== undefined && (
+        <AttemptResultCard
+          attempt={last}
+          review={review?.moduleId === module.id ? review : null}
+        />
+      )}
 
       {state === 'PASSED' ? (
         <div className="stack">
@@ -268,7 +275,11 @@ export function AssessmentPage() {
           submitLabel={t('assessment.submit')}
           errorPrefix={t('assessment.engineNote')}
           errorClassName="warn-text small"
-          onSubmit={(input, responses) => submitAttempt(module.id, input, responses)}
+          onSubmit={(input, responses) => {
+            const outcome = submitAttempt(module.id, input, responses);
+            if (outcome.ok) setReview({ moduleId: module.id, parts: assessment.parts, responses });
+            return outcome;
+          }}
         />
       )}
 

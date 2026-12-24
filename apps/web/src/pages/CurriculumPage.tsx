@@ -2,6 +2,7 @@ import type { MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
   COURSE_MODULES,
+  PHASE_OUTCOMES,
   PHASE_TITLES,
   deriveModuleStatus,
   lessonProgress,
@@ -62,6 +63,7 @@ export function CurriculumPage() {
             <h2 className="phase-title" id={`phase-${phase}`} tabIndex={-1}>
               {pick(PHASE_TITLES[phase])}
             </h2>
+            <p className="phase-outcome">{pick(PHASE_OUTCOMES[phase])}</p>
             <ul className="module-list">
               {modules.map((module) => {
                 const state: ProgressState = deriveModuleStatus(record, module, COURSE_MODULES);

@@ -613,3 +613,55 @@ describe('validateLessonSet', () => {
     expect(codes([lesson(), parsed(second)], modules)).toContain('PREREQUISITE_ORDER');
   });
 });
+
+describe('section figures', () => {
+  const figure = () => ({
+    caption: { en: 'Caption.', es: 'Leyenda.' },
+    diagram: {
+      schemaVersion: 1,
+      kind: 'commutative-diagram',
+      id: 'triangle',
+      title: 'Triangle',
+      objects: ['a', 'b', 'c'].map((id) => ({ id, label: id.toUpperCase() })),
+      arrows: [
+        { id: 'f', label: 'f', from: 'a', to: 'b' },
+        { id: 'g', label: 'g', from: 'b', to: 'c' },
+        { id: 'h', label: 'h', from: 'a', to: 'c' },
+      ],
+      equations: [{ id: 'e', statement: 'g ∘ f = h', left: ['f', 'g'], right: ['h'] }],
+      layout: { nodes: ['a', 'b', 'c'].map((id, x) => ({ id, x, y: 0 })) },
+    },
+    values: { a: '1' } as Record<string, string>,
+    check: {
+      question: { en: 'Which?', es: '¿Cuál?' },
+      options: [true, false].map((correct) => ({
+        text: { en: 'One', es: 'Uno' },
+        correct,
+        feedback: { en: 'Because.', es: 'Porque.' },
+      })),
+    },
+  });
+  const withFigure = (change: (value: ReturnType<typeof figure>) => void) => {
+    const raw = base();
+    const value = figure();
+    change(value);
+    (raw.sections as Record<string, unknown>[])[0]!.figure = value;
+    return parseLessonContent(raw).ok;
+  };
+
+  it('accepts a complete figure', () => {
+    expect(withFigure(() => {})).toBe(true);
+  });
+
+  it.each<[string, (value: ReturnType<typeof figure>) => void]>([
+    ['an equation between paths that do not meet', (v) => (v.diagram.equations[0]!.right = ['g'])],
+    ['an object with no position', (v) => v.diagram.layout.nodes.pop()],
+    ['two objects in one position', (v) => (v.diagram.layout.nodes[1]!.x = 0)],
+    ['a position between two cells', (v) => (v.diagram.layout.nodes[1]!.x = 0.5)],
+    ['a value for an unknown object', (v) => (v.values = { z: '1' })],
+    ['two correct options', (v) => (v.check.options[1]!.correct = true)],
+    ['no correct option', (v) => (v.check.options[0]!.correct = false)],
+  ])('refuses %s', (_, change) => {
+    expect(withFigure(change)).toBe(false);
+  });
+});

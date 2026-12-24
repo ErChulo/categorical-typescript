@@ -228,7 +228,7 @@
           "es": "Con `strictNullChecks`, `undefined` y `null` son tipos distintos con un valor cada uno. Son asignables a `any` y `unknown`, y `undefined` también es asignable a `void`; ninguno es asignable al otro, y ninguno es asignable a `never`. `type Unit = undefined` es un alias del curso para el tipo `undefined` de un valor, no un valor nuevo en ejecución."
         },
         {
-          "en": "`undefined` as unit is a representation choice. A missing property, an unassigned variable and a function with no return all read as `undefined`; the type alone does not say why. `null` is a separate value: `null === undefined` is false and `typeof null` is `'object'`. A tag, or the Option type in M38, keeps absence and unit apart when the difference matters.",
+          "en": "`undefined` as unit is a representation choice. A missing property, an unassigned variable and a function with no return all read as `undefined`; the type alone does not say why. `null` is a separate value: `null === undefined` is false and `typeof null` is `'object'`. A tag, or the Option type in module 38, keeps absence and unit apart when the difference matters.",
           "es": "`undefined` como unidad es una elección de representación. Una propiedad faltante, una variable sin asignar y una función sin retorno se leen como `undefined`; el tipo por sí solo no dice por qué. `null` es un valor separado: `null === undefined` es falso y `typeof null` es `'object'`. Una etiqueta, o el tipo Option de M38, mantiene separadas la ausencia y la unidad cuando la diferencia importa."
         },
         {
@@ -236,8 +236,8 @@
           "es": "Los eventos en ejecución no son tipos. `never` no tiene valor en ejecución; `void` se borra; `undefined` y `null` son valores. Una propiedad JSON faltante es `undefined` en ejecución. Un fallo de pago lanzado es un error, no un valor `never`. Una función sin `return` produce `undefined`. Las pruebas observan estos eventos; el compilador solo comprueba las anotaciones."
         },
         {
-          "en": "The classification is: `0` (the empty type, represented by `never`) has zero values; `1` is the terminal object, and `Unit = undefined` is a one-value type; `null` is a separate one-value type; `void` is a return marker, not the unit type; `null` and `undefined` are two one-value types, not one two-value type. A two-value `Schedule` is neither 0 nor 1. Without `strictNullChecks`, `null` and `undefined` are assignable to almost every type but not to `never`, so the compiler no longer models the distinction. The model excludes `any`; the compiler checks assignability, not totality, a safe JSON read, or an intentional absence. Lesson 13 studies exponential objects, which start from the function type rather than these boundary cases. The browser page has no TypeScript compiler (OI-035).",
-          "es": "La clasificación es: `0` (el tipo vacío, representado por `never`) tiene cero valores; `1` es el objeto terminal, y `Unit = undefined` es un tipo de un valor; `null` es un tipo de un valor separado; `void` es una marca de retorno, no el tipo unitario; `null` y `undefined` son dos tipos de un valor, no un tipo de dos valores. Un `Schedule` de dos valores no es 0 ni 1. Sin `strictNullChecks`, `null` y `undefined` son asignables a casi todos los tipos pero no a `never`, así que el compilador ya no modela la distinción. El modelo excluye `any`; el compilador comprueba asignabilidad, no totalidad, una lectura JSON segura ni una ausencia intencional. La lección 13 estudia los objetos exponenciales, que parten del tipo de función y no de estos casos límite. La página del navegador no tiene compilador de TypeScript (OI-035)."
+          "en": "The classification is: `0` (the empty type, represented by `never`) has zero values; `1` is the terminal object, and `Unit = undefined` is a one-value type; `null` is a separate one-value type; `void` is a return marker, not the unit type; `null` and `undefined` are two one-value types, not one two-value type. A two-value `Schedule` is neither 0 nor 1. Without `strictNullChecks`, `null` and `undefined` are assignable to almost every type but not to `never`, so the compiler no longer models the distinction. The model excludes `any`; the compiler checks assignability, not totality, a safe JSON read, or an intentional absence. Lesson 13 studies exponential objects, which start from the function type rather than these boundary cases. The browser page has no TypeScript compiler.",
+          "es": "La clasificación es: `0` (el tipo vacío, representado por `never`) tiene cero valores; `1` es el objeto terminal, y `Unit = undefined` es un tipo de un valor; `null` es un tipo de un valor separado; `void` es una marca de retorno, no el tipo unitario; `null` y `undefined` son dos tipos de un valor, no un tipo de dos valores. Un `Schedule` de dos valores no es 0 ni 1. Sin `strictNullChecks`, `null` y `undefined` son asignables a casi todos los tipos pero no a `never`, así que el compilador ya no modela la distinción. El modelo excluye `any`; el compilador comprueba asignabilidad, no totalidad, una lectura JSON segura ni una ausencia intencional. La lección 13 estudia los objetos exponenciales, que parten del tipo de función y no de estos casos límite. La página del navegador no tiene compilador de TypeScript."
         }
       ]
     }
@@ -381,7 +381,7 @@
         "es": "Las tres funciones forman el resto de src/units.ts. Reemplaza la importación de units y agrega el bloque de compilación en src/type-checks.ts. Reemplaza la importación de units y agrega las cinco pruebas en test/units.test.js. Mantén cada archivo en orden."
       },
       {
-        "en": "The six M12 directives include the three from 12.1 and three new: void to undefined, null to undefined, and a literal void function that returns a number. Without the directives, the new lines give TS2322 three times. The whole fixture reports fifteen errors because the M11 and 12.1 directives are also removed.",
+        "en": "The six module 12 directives include the three from 12.1 and three new: void to undefined, null to undefined, and a literal void function that returns a number. Without the directives, the new lines give TS2322 three times. The whole fixture reports fifteen errors because the module 11 and 12.1 directives are also removed.",
         "es": "Las seis directivas de M12 incluyen las tres de 12.1 y tres nuevas: void a undefined, null a undefined, y una función literal void que devuelve un número. Sin las directivas, las líneas nuevas dan TS2322 tres veces. El archivo completo informa quince errores porque también se quitan las directivas de M11 y 12.1."
       },
       {
@@ -389,8 +389,8 @@
         "es": "La prueba importa dist/units.js. Ejecuta npx tsc después de cada cambio en src/units.ts, o la prueba comprueba una compilación antigua. Once pruebas cubren tres entradas de toUnit, absurd, noPayment, acknowledge, la distinción null/undefined, una propiedad JSON faltante, failPayment, noReturn y logPayment."
       },
       {
-        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. Eleven tests pass. The browser page has no TypeScript compiler (OI-035).",
-        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. Once pruebas pasan. La página del navegador no tiene compilador de TypeScript (OI-035)."
+        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. Eleven tests pass. The browser page has no TypeScript compiler.",
+        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. Once pruebas pasan. La página del navegador no tiene compilador de TypeScript."
       },
       {
         "en": "never and void are compile-time types; undefined and null are runtime values. The test calls failPayment only to force its throw; a valid never input cannot be built.",

@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure migration-square"
     },
     "IC07": {
       "status": "present",
@@ -194,7 +195,137 @@
           "en": "`counterexample(path1, path2, starts)` gives the first start for which the paths are different, or `undefined`. One counterexample shows that the square does not commute.",
           "es": "`counterexample(path1, path2, starts)` da el primer inicio en el que los caminos son distintos, o `undefined`. Un contraejemplo muestra que el cuadrado no conmuta."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "A salary of 2000 euros. Both paths end at 20000 cents. One salary is not a proof: the square commutes only when this is true for each record.",
+          "es": "Un salario de 2000 euros. Los dos caminos terminan en 20000 céntimos. Un salario no es una demostración: el cuadrado conmuta solo cuando esto es verdad para cada registro."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "migration-square",
+          "title": "The old and the new program",
+          "objects": [
+            {
+              "id": "o",
+              "label": "OldRecord"
+            },
+            {
+              "id": "e",
+              "label": "euros"
+            },
+            {
+              "id": "n",
+              "label": "NewRecord"
+            },
+            {
+              "id": "c",
+              "label": "cents"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "op",
+              "label": "oldPension",
+              "from": "o",
+              "to": "e"
+            },
+            {
+              "id": "t",
+              "label": "toCents",
+              "from": "e",
+              "to": "c"
+            },
+            {
+              "id": "m",
+              "label": "migrate",
+              "from": "o",
+              "to": "n"
+            },
+            {
+              "id": "np",
+              "label": "newPension",
+              "from": "n",
+              "to": "c"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "toCents ∘ oldPension = newPension ∘ migrate",
+              "left": [
+                "op",
+                "t"
+              ],
+              "right": [
+                "m",
+                "np"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "o",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "e",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "n",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "o": "2000",
+          "e": "200",
+          "n": "200000",
+          "c": "20000"
+        },
+        "check": {
+          "question": {
+            "en": "The two paths give different cents for one record. What do you know?",
+            "es": "Los dos caminos dan céntimos distintos para un registro. ¿Qué sabes?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "The square does not commute.",
+                "es": "El cuadrado no conmuta."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "One counterexample is sufficient. It does not say which arrow is wrong.",
+                "es": "Un contraejemplo es suficiente. No dice qué flecha está mal."
+              }
+            },
+            {
+              "text": {
+                "en": "The new program is wrong.",
+                "es": "El programa nuevo está mal."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The error can also be in `migrate`, in `toCents` or in the old program.",
+                "es": "El error también puede estar en `migrate`, en `toCents` o en el programa antiguo."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

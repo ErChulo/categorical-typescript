@@ -51,7 +51,11 @@ describe('composition model', () => {
     const end = nextStep(middle);
     expect(end.step).toBe(2);
     expect(visibleValues(end)).toEqual({ a: 5, b: 10, c: 20 });
-    expect(nextStep(end).step).toBe(2);
+    // Step 3 shows h alone. h(5) = 2 * 5 + 10 = 20, the same value as g(f(5)).
+    const direct = nextStep(end);
+    expect(direct.step).toBe(3);
+    expect(visibleValues(direct)).toEqual({ a: 5, b: 10, c: 20 });
+    expect(nextStep(direct).step).toBe(3);
   });
 
   it('goes back one step and stops at the first state', () => {
@@ -70,6 +74,6 @@ describe('composition model', () => {
     const changed = withInput(model, 7);
     expect(changed.step).toBe(0);
     expect(changed.output).toBe(24);
-    expect(nextStep(end).step).toBe(2);
+    expect(nextStep(end).step).toBe(3);
   });
 });
