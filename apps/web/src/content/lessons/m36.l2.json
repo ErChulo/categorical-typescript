@@ -168,7 +168,48 @@
           "en": "This record can say \"accepted\" with no amount, or \"draft\" with a reason. It can also go from draft to accepted in one step. No type prevents this.",
           "es": "Este registro puede decir «aceptada» sin importe, o «borrador» con un motivo. También puede ir de borrador a aceptada en un paso. Ningún tipo lo impide."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "An application is refused with the reason `'no signature'`. Later, the simple function writes the status `'accepted'` and an amount, and copies the other fields. What does the record contain?",
+          "es": "Una solicitud está rechazada con el motivo `'no signature'`. Más tarde, la función simple escribe el estado `'accepted'` y un importe, y copia los otros campos. ¿Qué contiene el registro?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "The new status and the amount only",
+              "es": "Solo el estado nuevo y el importe"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The function copies the old fields, and nobody removes the reason.",
+              "es": "La función copia los campos antiguos, y nadie elimina el motivo."
+            }
+          },
+          {
+            "text": {
+              "en": "The new status, the amount and the old reason",
+              "es": "El estado nuevo, el importe y el motivo antiguo"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The record says \"accepted\" and \"no signature\" at the same time. The letter to the member can show the two.",
+              "es": "El registro dice «aceptada» y «sin firma» al mismo tiempo. La carta al miembro puede mostrar los dos."
+            }
+          },
+          {
+            "text": {
+              "en": "Nothing: the compiler stops it.",
+              "es": "Nada: el compilador lo impide."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "All the fields are optional, so each combination has the correct type.",
+              "es": "Todos los campos son opcionales, así que cada combinación tiene el tipo correcto."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {

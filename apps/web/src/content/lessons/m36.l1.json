@@ -169,7 +169,37 @@
           "en": "Each place that changes the account must do the two steps and check the limit. If one place forgets one step, the balance is wrong, and nobody knows which place made the mistake.",
           "es": "Cada lugar que cambia la cuenta debe hacer los dos pasos y comprobar el límite. Si un lugar olvida un paso, el saldo es incorrecto, y nadie sabe qué lugar cometió el error."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The balance is 500. Somebody pays 600 with no check, and then deposits 200. You compare the balance and the sum of the entries only at the end of the day. Do you find the problem?",
+          "es": "El saldo es 500. Alguien paga 600 sin comprobación, y después ingresa 200. Comparas el saldo y la suma de los movimientos solo al final del día. ¿Encuentras el problema?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "Yes",
+              "es": "Sí"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "At the end, the balance is 100 and the sum is 100. The two agree, and they are not negative.",
+              "es": "Al final, el saldo es 100 y la suma es 100. Los dos coinciden, y no son negativos."
+            }
+          },
+          {
+            "text": {
+              "en": "No",
+              "es": "No"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "500 - 600 + 200 = 100 looks correct. The balance was -100 between the two operations. \"Never\" needs a check after each step.",
+              "es": "500 - 600 + 200 = 100 parece correcto. El saldo fue -100 entre las dos operaciones. «Nunca» necesita una comprobación después de cada paso."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -189,7 +219,137 @@
           "en": "The private function `add` does the two steps together. It is not exported, so no other file can use it.",
           "es": "La función privada `add` hace los dos pasos juntos. No se exporta, así que ningún otro archivo puede usarla."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Each box shows the sum of the entries and the balance, and the two are equal. A step makes a new account that keeps this fact. If a step cannot keep it, the result is `undefined` and not an account.",
+          "es": "Cada caja muestra la suma de los movimientos y el saldo, y los dos son iguales. Un paso crea una cuenta nueva que conserva este hecho. Si un paso no puede conservarlo, el resultado es `undefined` y no una cuenta."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "each-step-keeps-the-fact",
+          "title": "Each step keeps the fact",
+          "objects": [
+            {
+              "id": "a",
+              "label": "Account"
+            },
+            {
+              "id": "b",
+              "label": "Account"
+            },
+            {
+              "id": "c",
+              "label": "Account"
+            },
+            {
+              "id": "d",
+              "label": "undefined"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "deposit 500",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "pay 200",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "pay 501",
+              "from": "b",
+              "to": "d"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "0 = 0",
+          "b": "500 = 500",
+          "c": "500 - 200 = 300"
+        },
+        "unit": {
+          "en": "Entries and balance in cents (fictional).",
+          "es": "Movimientos y saldo en céntimos (ficticios)."
+        },
+        "money": [
+          "a",
+          "b",
+          "c"
+        ],
+        "check": {
+          "question": {
+            "en": "You add a fourth function, `correct`, that changes one old entry. What must you prove?",
+            "es": "Añades una cuarta función, `correct`, que cambia un movimiento antiguo. ¿Qué debes demostrar?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "If the fact is true before `correct`, it is true after it.",
+                "es": "Si el hecho es cierto antes de `correct`, es cierto después."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The proof for the other functions stays correct. You add only one step to it.",
+                "es": "La demostración de las otras funciones sigue siendo correcta. Solo le añades un paso."
+              }
+            },
+            {
+              "text": {
+                "en": "The complete proof again, for each function",
+                "es": "La demostración completa otra vez, para cada función"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The other functions did not change, so their steps are still correct.",
+                "es": "Las otras funciones no han cambiado, así que sus pasos son todavía correctos."
+              }
+            },
+            {
+              "text": {
+                "en": "Nothing, because the type is `Account`",
+                "es": "Nada, porque el tipo es `Account`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The type only says which functions made the value. It does not calculate the sum.",
+                "es": "El tipo solo dice qué funciones crearon el valor. No calcula la suma."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

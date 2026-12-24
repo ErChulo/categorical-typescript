@@ -178,7 +178,48 @@
           "en": "But much code in JavaScript uses classes. You must be able to read a class and to connect it to your functions.",
           "es": "Pero mucho código en JavaScript usa clases. Debes poder leer una clase y conectarla con tus funciones."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The simple box is a number: `const box = 500`. The program calls `take(box, 100)` two times and does not use the results. What is `box` now?",
+          "es": "La caja simple es un número: `const box = 500`. El programa llama dos veces a `take(box, 100)` y no usa los resultados. ¿Cuánto vale ahora `box`?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "300",
+              "es": "300"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "`take` does not change the number. It gives a new one.",
+              "es": "`take` no cambia el número. Da uno nuevo."
+            }
+          },
+          {
+            "text": {
+              "en": "400",
+              "es": "400"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Each call starts with 500 and gives 400, but nobody keeps that 400.",
+              "es": "Cada llamada empieza con 500 y da 400, pero nadie guarda ese 400."
+            }
+          },
+          {
+            "text": {
+              "en": "500",
+              "es": "500"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The two results are lost. With functions, you must keep the new value. An object keeps it for you, and that is its advantage and its risk.",
+              "es": "Los dos resultados se pierden. Con funciones, debes guardar el valor nuevo. Un objeto lo guarda por ti, y esa es su ventaja y su riesgo."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -198,7 +239,136 @@
           "en": "If you take a method out of the object, `const take = box.take`, the call `take(100)` has no `this` and fails. Write `(cents) => box.take(cents)`. To write each operation in a list, use a function that receives a function: `audited(name, run, log)`. A decorator is a special syntax for the same idea on classes. This course does not need it.",
           "es": "Si sacas un método del objeto, `const take = box.take`, la llamada `take(100)` no tiene `this` y falla. Escribe `(cents) => box.take(cents)`. Para escribir cada operación en una lista, usa una función que recibe una función: `audited(name, run, log)`. Un decorador es una sintaxis especial para la misma idea en las clases. Este curso no la necesita."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "In a method, `this` is the object before the dot of the call. The function `kept` is `(c) => box.take(c)`, so it still has the dot. The function `lost` is `box.take` alone, so `this` is `undefined`.",
+          "es": "En un método, `this` es el objeto que está antes del punto de la llamada. La función `kept` es `(c) => box.take(c)`, así que tiene todavía el punto. La función `lost` es solo `box.take`, así que `this` es `undefined`."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "where-this-goes",
+          "title": "Where does this go?",
+          "objects": [
+            {
+              "id": "a",
+              "label": "box.take(100)"
+            },
+            {
+              "id": "b",
+              "label": "kept(100)"
+            },
+            {
+              "id": "c",
+              "label": "lost(100)"
+            },
+            {
+              "id": "d",
+              "label": "CashBox"
+            },
+            {
+              "id": "e",
+              "label": "undefined"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "this",
+              "from": "a",
+              "to": "d"
+            },
+            {
+              "id": "g",
+              "label": "this",
+              "from": "b",
+              "to": "d"
+            },
+            {
+              "id": "h",
+              "label": "this",
+              "from": "c",
+              "to": "e"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "e",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "d": "true",
+          "e": "TypeError"
+        },
+        "check": {
+          "question": {
+            "en": "A new box starts with 500. The program writes `const other = box` and then calls `other.take(100)`. What does `box.total()` give?",
+            "es": "Una caja nueva empieza con 500. El programa escribe `const other = box` y después llama a `other.take(100)`. ¿Qué da `box.total()`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "500",
+                "es": "500"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`const other = box` does not copy the object. It gives a second name to it.",
+                "es": "`const other = box` no copia el objeto. Le da un segundo nombre."
+              }
+            },
+            {
+              "text": {
+                "en": "400",
+                "es": "400"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The two names are one object, so `this` is the same box. A change through one name is visible through the other.",
+                "es": "Los dos nombres son un solo objeto, así que `this` es la misma caja. Un cambio con un nombre se ve con el otro."
+              }
+            },
+            {
+              "text": {
+                "en": "An error",
+                "es": "Un error"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The call has a dot, `other.take`, so `this` is an object.",
+                "es": "La llamada tiene un punto, `other.take`, así que `this` es un objeto."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

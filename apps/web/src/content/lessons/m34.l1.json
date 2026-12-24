@@ -168,7 +168,48 @@
           "en": "But `[3, 3, 4]` is also correct for the rule, and this test refuses it. The example says more than the rule. It also says nothing about 11 cents.",
           "es": "Pero `[3, 3, 4]` también es correcto según la regla, y esta prueba lo rechaza. El ejemplo dice más que la regla. Tampoco dice nada sobre 11 céntimos."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A wrong solution gives three equal payments of `Math.round(debt / 3)`. For which debt does it still give a correct result?",
+          "es": "Una solución incorrecta da tres pagos iguales de `Math.round(debt / 3)`. ¿Con qué deuda da todavía un resultado correcto?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "9",
+              "es": "9"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "3 + 3 + 3 = 9. If your only example is 9, the wrong solution passes.",
+              "es": "3 + 3 + 3 = 9. Si tu único ejemplo es 9, la solución incorrecta pasa."
+            }
+          },
+          {
+            "text": {
+              "en": "10",
+              "es": "10"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "It gives 3, 3 and 3. The sum is 9, so 1 cent is lost.",
+              "es": "Da 3, 3 y 3. La suma es 9, así que se pierde 1 céntimo."
+            }
+          },
+          {
+            "text": {
+              "en": "11",
+              "es": "11"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "It gives 4, 4 and 4. The sum is 12, so the member pays 1 cent too much.",
+              "es": "Da 4, 4 y 4. La suma es 12, así que el miembro paga 1 céntimo de más."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -188,7 +229,143 @@
           "en": "A specification can be too weak. Without the condition \"almost equal\", the list `[10, 0, 0]` passes. So try to pass the specification with a wrong solution. If you can, a condition is missing.",
           "es": "Una especificación puede ser demasiado débil. Sin la condición «casi iguales», la lista `[10, 0, 0]` pasa. Por eso intenta pasar la especificación con una solución incorrecta. Si puedes, falta una condición."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The two solutions give different lists for the same debt. The specification accepts the two, because the list of failures is empty.",
+          "es": "Las dos soluciones dan listas distintas para la misma deuda. La especificación acepta las dos, porque la lista de fallos está vacía."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "two-answers-one-spec",
+          "title": "Two answers, one specification",
+          "objects": [
+            {
+              "id": "a",
+              "label": "Split"
+            },
+            {
+              "id": "b",
+              "label": "list"
+            },
+            {
+              "id": "c",
+              "label": "list"
+            },
+            {
+              "id": "d",
+              "label": "failures"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "largeFirst",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "largeLast",
+              "from": "a",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "spec",
+              "from": "b",
+              "to": "d"
+            },
+            {
+              "id": "i",
+              "label": "spec",
+              "from": "c",
+              "to": "d"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "10, 3",
+          "b": "4, 3, 3",
+          "c": "3, 3, 4",
+          "d": "[]"
+        },
+        "unit": {
+          "en": "Debt and payments in cents (fictional).",
+          "es": "Deuda y pagos en céntimos (ficticios)."
+        },
+        "money": [
+          "b",
+          "c"
+        ],
+        "check": {
+          "question": {
+            "en": "The rule gets a new sentence: \"A later payment is never smaller than an earlier one.\" What do you change first?",
+            "es": "La regla recibe una frase nueva: «Un pago posterior nunca es menor que uno anterior». ¿Qué cambias primero?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Add a condition to the specification.",
+                "es": "Añadir una condición a la especificación."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Then `largeFirst` fails with the name of the condition, and `largeLast` still passes. The specification selects the solution.",
+                "es": "Entonces `largeFirst` falla con el nombre de la condición, y `largeLast` pasa todavía. La especificación elige la solución."
+              }
+            },
+            {
+              "text": {
+                "en": "Remove `largeFirst`.",
+                "es": "Eliminar `largeFirst`."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This is correct today, but nothing stops the next person from writing the same solution again.",
+                "es": "Hoy es correcto, pero nada impide que la siguiente persona escriba otra vez la misma solución."
+              }
+            },
+            {
+              "text": {
+                "en": "Change `failures`.",
+                "es": "Cambiar `failures`."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`failures` operates on each specification. It does not know the rule about debts.",
+                "es": "`failures` funciona con cualquier especificación. No conoce la regla sobre las deudas."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
