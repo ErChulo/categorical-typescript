@@ -30,7 +30,7 @@
  *
  * A section can also have a `figure`: a diagram document (ADR 0008) with a caption and one
  * question, `statements` (definitions and laws, each with its formula on its own line) and a
- * `table`. A section about evidence says the `evidence` kind of each paragraph. These fields are
+ * `table`. In place of a figure it can have a `chart` of one pension idea. A section about evidence says the `evidence` kind of each paragraph. These fields are
  * optional, so version 5 files without them stay valid.
  *
  * Pure: no browser, no React, no file system, no clock.
@@ -198,6 +198,75 @@ const figureSchema = z
     }
   });
 
+/**
+ * A chart of one pension idea: a line of service, a step function of the years, or the pay of some
+ * months. The learner moves one point and reads the result. The page calculates each result from
+ * these numbers, so the drawing and the text below it cannot disagree.
+ */
+const chartWords = {
+  caption: localizedTextSchema,
+  /** The name of the value that the learner moves. */
+  input: localizedTextSchema,
+  start: z.number().min(0),
+  check: figureCheckSchema,
+};
+const wholeAmount = z.number().int().min(0).max(1_000_000_000);
+const limitFields = { from: z.number().min(0) };
+const chartSchema = z
+  .discriminatedUnion('kind', [
+    z
+      .object({
+        ...chartWords,
+        kind: z.literal('service-timeline'),
+        max: z.number().int().min(2).max(12),
+        bands: z.array(z.object({ ...limitFields, label: localizedTextSchema }).strict()).min(2).max(4),
+      })
+      .strict(),
+    z
+      .object({
+        ...chartWords,
+        kind: z.literal('vesting-steps'),
+        max: z.number().int().min(2).max(12),
+        /** The name of the function that the chart draws. */
+        call: nonBlank.max(40),
+        bands: z.array(z.object({ ...limitFields, percent: z.number().min(0).max(100) }).strict()).min(2).max(4),
+      })
+      .strict(),
+    z
+      .object({
+        ...chartWords,
+        kind: z.literal('cash-flow'),
+        unit: localizedTextSchema,
+        whole: localizedTextSchema,
+        part: localizedTextSchema,
+        /** The words for a period in which the whole is 0, so the rate has no value. */
+        none: localizedTextSchema,
+        periods: z.array(z.object({ whole: wholeAmount, part: wholeAmount }).strict()).min(2).max(8),
+      })
+      .strict(),
+  ])
+  .superRefine((chart, ctx) => {
+    const fail = (path: string, message: string): void => {
+      ctx.addIssue({ code: 'custom', path: [path], message });
+    };
+    if (chart.kind === 'cash-flow') {
+      if (!Number.isInteger(chart.start) || chart.start < 1 || chart.start > chart.periods.length) {
+        fail('start', 'The start must be the number of one period.');
+      }
+      if (chart.periods.some(({ whole, part }) => part > whole)) {
+        fail('periods', 'The part cannot be larger than the whole.');
+      }
+      if (chart.periods.every(({ whole }) => whole === 0)) fail('periods', 'One period must have an amount.');
+      return;
+    }
+    if (chart.start > chart.max) fail('start', 'The start must be on the axis.');
+    const limits = chart.bands.map((band) => band.from);
+    if (limits[0] !== 0 || limits.some((from, index) => index > 0 && from <= limits[index - 1]!)) {
+      fail('bands', 'The bands must start at 0 and go up.');
+    }
+    if (limits.at(-1)! >= chart.max) fail('bands', 'Each band must start before the end of the axis.');
+  });
+
 /** A definition or a law. It has its own block, so a learner can find it without the prose. */
 const statementSchema = z
   .object({
@@ -241,9 +310,13 @@ const sectionSchema = z
     statements: z.array(statementSchema).min(1).max(5).optional(),
     table: tableSchema.optional(),
     figure: figureSchema.optional(),
+    chart: chartSchema.optional(),
   })
   .strict()
   .superRefine((value, ctx) => {
+    if (value.figure !== undefined && value.chart !== undefined) {
+      ctx.addIssue({ code: 'custom', path: ['chart'], message: 'A section has one figure or one chart.' });
+    }
     if (value.evidence !== undefined && value.evidence.length !== value.paragraphs.length) {
       ctx.addIssue({ code: 'custom', path: ['evidence'], message: 'Each paragraph needs one evidence kind.' });
     }
@@ -703,6 +776,7 @@ export type InstructionalElement = z.infer<typeof instructionalElementSchema>;
 export type InstructionalContract = z.infer<typeof instructionalContractSchema>;
 export type LessonSection = z.infer<typeof sectionSchema>;
 export type LessonFigure = z.infer<typeof figureSchema>;
+export type LessonChart = z.infer<typeof chartSchema>;
 export type LessonStep = z.infer<typeof stepSchema>;
 export type PracticeItem = z.infer<typeof practiceSchema>;
 export type LessonExercise = z.infer<typeof exerciseSchema>;

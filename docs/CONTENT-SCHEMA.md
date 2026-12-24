@@ -66,6 +66,9 @@ in the folder, so a new file is picked up without a code change.
 | `section.figure.unit` | text | Optional. What the numbers count, such as cents. |
 | `section.figure.differs` | object | Optional. A counterexample: `left` and `right` are two paths with the same ends, and `leftValue` and `rightValue` are the two different results. The diagram then states no equation. |
 | `section.figure.check` | object | `question` and 2 to 4 `options`. Each option has `text`, `correct` and `feedback`; exactly one is correct. The page stores no answer. |
+| `section.chart` | object | Optional, in place of `figure`. `kind` is `service-timeline`, `vesting-steps` or `cash-flow`. Each has `caption`, `input` (the name of the value that the learner moves), `start` and `check`. |
+| `section.chart.bands` | list | For the first two kinds, with `max`, the end of the axis in years. 2 to 4 bands that start at 0 and go up. Each has `from` and a `label` (`service-timeline`) or a `percent` (`vesting-steps`). `vesting-steps` also has `call`, the name of the function. |
+| `section.chart.periods` | list | For `cash-flow`: 2 to 8 periods, each with `whole` and `part` as whole numbers. The part is not larger than the whole. The page calculates the rate; a whole of 0 shows the text `none`. The words `whole`, `part` and `unit` name the amounts. |
 | `example.intro` | text | Required. |
 | `example.steps` | step[] | At least 1 item. |
 | `example.steps[].text` | string | The exact bytes a reader copies, 1 to 4000 characters, so a step can hold one complete file. |

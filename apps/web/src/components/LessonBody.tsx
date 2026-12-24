@@ -7,6 +7,7 @@ import { CompositionLab } from './CompositionLab.tsx';
 import { WorkedExample } from './WorkedExample.tsx';
 import { LessonTable, Statements } from './Statements.tsx';
 import { DiagramFigure } from './DiagramFigure.tsx';
+import { PensionChart } from './PensionChart.tsx';
 import { InlineText, LessonLinks } from './InlineText.tsx';
 import { lessonLinks } from '../content/lessonLinks.ts';
 import { anchorOf, isRule } from './lessonForms.ts';
@@ -69,6 +70,7 @@ export function LessonBody({
           {section.statements !== undefined && <Statements items={section.statements} />}
           {section.table !== undefined && <LessonTable table={section.table} />}
           {section.figure !== undefined && <DiagramFigure figure={section.figure} />}
+          {section.chart !== undefined && <PensionChart chart={section.chart} />}
         </section>
       ))}
 

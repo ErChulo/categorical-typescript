@@ -4,6 +4,12 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ## [Unreleased]
 
+### Added
+
+- Module 07 has three pension charts: a line of service, the vesting percentage for each year, and
+  six months of salary and contribution. You move a point and read the result. Each chart has one
+  question. All data is fictional.
+
 ### Changed
 
 - A submit with a blank field sends nothing and uses no attempt. The page lists each blank field.

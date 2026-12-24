@@ -682,6 +682,48 @@ describe('section figures', () => {
   });
 });
 
+describe('section charts', () => {
+  const text = { en: 'One', es: 'Uno' };
+  const option = (correct: boolean) => ({ text, correct, feedback: text });
+  const words = { caption: text, input: text, start: 1, check: { question: text, options: [option(true), option(false)] } };
+  const timeline = { ...words, kind: 'service-timeline', max: 8, bands: [0, 3].map((from) => ({ from, label: text })) };
+  const steps = { ...words, kind: 'vesting-steps', max: 8, call: 'f', bands: [0, 3].map((from) => ({ from, percent: from })) };
+  const cash = {
+    ...words,
+    kind: 'cash-flow',
+    unit: text,
+    whole: text,
+    part: text,
+    none: text,
+    periods: [
+      { whole: 100, part: 5 },
+      { whole: 0, part: 0 },
+    ],
+  };
+  const accepts = (chart: unknown, extra = {}) => {
+    const raw = base();
+    Object.assign((raw.sections as Record<string, unknown>[])[0]!, { chart }, extra);
+    return parseLessonContent(raw).ok;
+  };
+
+  it('accepts each kind of chart', () => {
+    expect([timeline, steps, cash].map((chart) => accepts(chart))).toEqual([true, true, true]);
+  });
+
+  it.each<[string, unknown]>([
+    ['bands that do not start at 0', { ...timeline, bands: timeline.bands.slice(1).concat({ from: 5, label: text }) }],
+    ['bands that go down', { ...steps, bands: [0, 5, 3].map((from) => ({ from, percent: 0 })) }],
+    ['a band after the end of the axis', { ...steps, max: 3 }],
+    ['a start after the end of the axis', { ...timeline, start: 9 }],
+    ['a start with no period', { ...cash, start: 3 }],
+    ['a part larger than its whole', { ...cash, periods: [cash.periods[0], { whole: 0, part: 1 }] }],
+    ['periods with no amount', { ...cash, periods: [cash.periods[1], cash.periods[1]] }],
+    ['an unknown kind', { ...cash, kind: 'pie' }],
+  ])('refuses %s', (_, chart) => {
+    expect(accepts(chart)).toBe(false);
+  });
+});
+
 describe('statements, tables and evidence', () => {
   const text = { en: 'One', es: 'Uno' };
   const withSection = (extra: Record<string, unknown>) => {

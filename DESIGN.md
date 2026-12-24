@@ -113,6 +113,11 @@ Space and shape
   values with `≠` in `--danger`. A muted line gives the unit of the numbers. The caption and one question are at the right, and below the
   figure on a narrow page. A figure turns its columns into rows when it does not fit, and
   then breaks its labels at 12px. It never becomes smaller than that.
+- Pension chart: `PensionChart` draws a line of service, a step function or the pay of some months,
+  at the measured width, so its text never scales. A slider has the same axis as the drawing, and
+  its thumb stays below the point that it moves. The rule has the text colour, and blue is only the
+  value that the learner moves or the filled part of an amount. One line below gives the result.
+  A period with no salary has no box and says "no rate"; it never shows 0%.
 - The two legend rows of a figure are buttons. Select a path, and the line of the other path becomes faint.
 - Composition lab: the same boxes and the same two path styles as a figure.
 - Definition and law: one hairline row with the kind, the name, the formula on its own line and one

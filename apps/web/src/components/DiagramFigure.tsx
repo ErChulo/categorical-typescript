@@ -222,7 +222,7 @@ export function PathSample({ role }: { role: PathRole }) {
 }
 
 /** One question about the figure. It gives feedback at once, has no grade and stores nothing. */
-function FigureCheck({ check }: { check: LessonFigure['check'] }) {
+export function FigureCheck({ check }: { check: LessonFigure['check'] }) {
   const { t, pick } = useI18n();
   const questionId = useId();
   const [chosen, setChosen] = useState<number | null>(null);

@@ -5,6 +5,7 @@ import { COURSE_MODULES, type LessonContent } from '@ct/course-core';
 import { getLesson } from '../content/index.ts';
 import { composedPhases, type PhaseStep } from './CoursePath.tsx';
 import { situationFirst } from './Brief.tsx';
+import { axisOf, bandAt, position, rateOf, writeNumber, writePercent } from './chartLayout.ts';
 import { breakLabel, figureGraph, fitFigure, layoutFigure } from './figureLayout.ts';
 import { InlineText, isFormula } from './InlineText.tsx';
 import { fileCaption, isRule } from './lessonForms.ts';
@@ -73,6 +74,41 @@ describe('lesson figures', () => {
       const { picture } = fitFigure(figureGraph(figure), 342);
       expect(picture.width, figure.diagram.id).toBeLessThanOrEqual(342);
     }
+  });
+});
+
+describe('pension charts', () => {
+  const charts = sections.flatMap((section) => section.chart ?? []);
+
+  it('draws the rule of lesson 7.1 and gives the same result as its code', () => {
+    const steps = charts.find((chart) => chart.kind === 'vesting-steps')!;
+    const line = charts.find((chart) => chart.kind === 'service-timeline')!;
+    expect(line.bands.map((band) => band.from)).toEqual(steps.bands.map((band) => band.from));
+    for (let years = 0; years <= steps.max; years += 0.5) {
+      expect(steps.bands[bandAt(steps.bands, years)]!.percent).toBe(years < 3 ? 0 : years < 5 ? 50 : 100);
+    }
+  });
+
+  it('separates a rate of 0 from no rate', () => {
+    const cash = charts.find((chart) => chart.kind === 'cash-flow')!;
+    expect(cash.periods.map(rateOf)).toEqual([5, 5, null, 0, 10, 10]);
+  });
+
+  it('keeps the ends of each axis inside a phone and a wide column', () => {
+    expect(charts).toHaveLength(3);
+    for (const chart of charts) {
+      for (const width of [288, 576]) {
+        const axis = axisOf(chart, width);
+        expect(position(axis.min, axis)).toBeGreaterThanOrEqual(8);
+        expect(position(axis.max, axis)).toBeLessThanOrEqual(width - 8);
+      }
+    }
+  });
+
+  it('writes numbers as the lesson text does', () => {
+    expect(writeNumber(100000, 'en')).toBe('100\u00a0000');
+    expect([writeNumber(2.5, 'en'), writeNumber(2.5, 'es')]).toEqual(['2.5', '2,5']);
+    expect([writePercent(50, 'en'), writePercent(50, 'es')]).toEqual(['50%', '50\u00a0%']);
   });
 });
 

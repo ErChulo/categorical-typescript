@@ -153,7 +153,73 @@
           "en": "The rule goes from years to a percentage. A letter to the member must also say the name of the band: none, partial or full.",
           "es": "La regla va de los años a un porcentaje. Una carta al miembro también debe decir el nombre de la banda: ninguna, parcial o total."
         }
-      ]
+      ],
+      "chart": {
+        "kind": "service-timeline",
+        "caption": {
+          "en": "The line is the service of one member. Move the point to the day when the member leaves. The part of the line where the point stops gives the band.",
+          "es": "La línea es el servicio de un miembro. Mueve el punto hasta el día en que el miembro se va. La parte de la línea donde se detiene el punto da la banda."
+        },
+        "input": {
+          "en": "Years of service",
+          "es": "Años de servicio"
+        },
+        "max": 8,
+        "start": 4,
+        "bands": [
+          {
+            "from": 0,
+            "label": {
+              "en": "none",
+              "es": "ninguna"
+            }
+          },
+          {
+            "from": 3,
+            "label": {
+              "en": "partial",
+              "es": "parcial"
+            }
+          },
+          {
+            "from": 5,
+            "label": {
+              "en": "full",
+              "es": "total"
+            }
+          }
+        ],
+        "check": {
+          "question": {
+            "en": "A member leaves at exactly 3 years. Which band is correct?",
+            "es": "Un miembro se va con 3 años exactos. ¿Qué banda es correcta?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "None",
+                "es": "Ninguna"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The rule says \"fewer than 3 years\" for this band, and 3 is not fewer than 3.",
+                "es": "La regla dice «menos de 3 años» para esta banda, y 3 no es menos de 3."
+              }
+            },
+            {
+              "text": {
+                "en": "Partial",
+                "es": "Parcial"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The rule says \"from 3 years\", so the limit belongs to the band on its right.",
+                "es": "La regla dice «desde 3 años», así que el límite pertenece a la banda de su derecha."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -169,7 +235,65 @@
           "en": "The letter needs the band. A second function copies the limits 3 and 5. If the plan changes a limit, a person must change two functions. The band is a real part of the rule, but no type names it.",
           "es": "La carta necesita la banda. Una segunda función copia los límites 3 y 5. Si el plan cambia un límite, una persona debe cambiar dos funciones. La banda es una parte real de la regla, pero ningún tipo la nombra."
         }
-      ]
+      ],
+      "chart": {
+        "kind": "vesting-steps",
+        "caption": {
+          "en": "The same years now give a percentage. A full dot belongs to its line and an empty dot does not. At 3 years the full dot is at 50, so the result is 50.",
+          "es": "Los mismos años dan ahora un porcentaje. Un punto lleno pertenece a su línea y un punto vacío no. Con 3 años el punto lleno está en 50, así que el resultado es 50."
+        },
+        "input": {
+          "en": "Years of service",
+          "es": "Años de servicio"
+        },
+        "max": 8,
+        "start": 4,
+        "call": "percentFromYears",
+        "bands": [
+          {
+            "from": 0,
+            "percent": 0
+          },
+          {
+            "from": 3,
+            "percent": 50
+          },
+          {
+            "from": 5,
+            "percent": 100
+          }
+        ],
+        "check": {
+          "question": {
+            "en": "The plan moves the limit from 5 to 6 years. Which pictures must change?",
+            "es": "El plan cambia el límite de 5 a 6 años. ¿Qué dibujos deben cambiar?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Only this chart",
+                "es": "Solo este gráfico"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The line of service in the first section also uses the limit 5. It would now show the old rule.",
+                "es": "La línea de servicio de la primera sección también usa el límite 5. Ahora mostraría la regla antigua."
+              }
+            },
+            {
+              "text": {
+                "en": "This chart and the line of service",
+                "es": "Este gráfico y la línea de servicio"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Both pictures copy the limit. Two functions that copy the limits 3 and 5 have the same problem.",
+                "es": "Los dos dibujos copian el límite. Dos funciones que copian los límites 3 y 5 tienen el mismo problema."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
