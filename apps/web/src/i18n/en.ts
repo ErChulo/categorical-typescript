@@ -533,8 +533,12 @@ export const en = {
     'Only a finite numeric factor and offset are supported. Unsupported input returns a diagnostic and no code.',
   'excel.limits.core': 'This page stores no work and changes no core progress.',
 
+  'glossary.filter': 'Find a term',
+  'glossary.filterCount': '{count} of {total} terms',
+  'assessment.assignmentTitle': 'Technical record of this attempt',
   'glossary.title': 'Glossary',
-  'glossary.lead': 'Terms used in this course. The list grows with the course.',
+  'glossary.lead':
+    'Each term has a short meaning and the module that teaches it.',
   'glossary.notation': 'Notation',
 
   'sources.title': 'Sources',
@@ -652,11 +656,11 @@ export const en = {
   'policy.title': 'How to pass',
   'policy.lead': 'The same rules apply to each module and each capstone.',
   'policy.rule.score':
-    'Give 10 of 10 exact answers in each assessment. One blank or wrong answer fails the attempt.',
+    'Give 10 of 10 exact answers in each assessment. One wrong answer fails the attempt.',
   'policy.rule.all':
     'Pass all {modules} modules and the {capstones} required capstones.',
   'policy.rule.critical':
-    'Write evidence in each part. An attempt with a blank part does not pass.',
+    'Write your explanation in each part. A blank field stops the submit, and it uses no attempt.',
   'policy.rule.evidence':
     'Write notes for each required capstone. The course checks the answers, but it does not verify the code.',
   'policy.rule.excel':
@@ -673,17 +677,20 @@ export const en = {
   'policy.open.assessments': '{count} modules still open.',
   'policy.open.capstones': '{count} required capstones still open.',
   'policy.open.verification': '{count} capstones without evidence.',
-  'policy.open.criticalErrors': '{count} modules with a critical error.',
+  'policy.open.criticalErrors':
+    '{count} modules have a failed attempt and no pass.',
   'policy.open.excel': '{count} Excel steps still open.',
   'policy.openOne.assessments': '1 module still open.',
   'policy.openOne.capstones': '1 required capstone still open.',
   'policy.openOne.verification': '1 capstone without evidence.',
-  'policy.openOne.criticalErrors': '1 module with a critical error.',
+  'policy.openOne.criticalErrors':
+    '1 module has a failed attempt and no pass.',
   'policy.openOne.excel': '1 Excel step still open.',
   'policy.item.assessments': 'Assessments and modules',
   'policy.item.capstones': 'Required capstones',
   'policy.item.verification': 'Verification evidence',
-  'policy.item.criticalErrors': 'Critical errors',
+  'policy.item.criticalErrors':
+    'No module with a failed attempt and no pass',
   'policy.item.excel': 'Excel extension',
 } as const;
 

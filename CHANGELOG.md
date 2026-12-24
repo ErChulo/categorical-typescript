@@ -16,6 +16,14 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   answer that you cleared, and the editors have undo.
 - The exercise of lesson 4.2 has two short parts. It no longer checks the text of a file as a
   command.
+- A lesson that names another lesson or module links to it. The first use of an earlier term links
+  to its glossary entry.
+- The glossary has a filter and alphabetical order, and four more terms: semigroup, applicative,
+  comonad and lens.
+- Commands and file names in lessons 1.1 to 4.2 have the code form.
+- "Curriculum" stays marked in a chapter, an assessment and a capstone. When all lessons are done,
+  "Open the assessment" is the main button.
+- Internal ids are in one closed record at the end of the assessment page.
 - The lesson preview uses your theme and links to the module.
 - A definition or a law has its own block with a name, a formula and one sentence. A rule with
   cases is a table. Each check says in the data if it is the compiler, the tests, the proof or a

@@ -16,6 +16,7 @@ import { history, historyKeymap } from '@codemirror/commands';
 import { checkExerciseAnswers, mismatchReason, type ExerciseCheck, type LessonExercise } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
 import { useCode, useOptionalCode } from '../state/CodeContext.tsx';
+import { InlineText } from '../components/InlineText.tsx';
 import { CodeBlock } from './CodeBlock.tsx';
 import { grammarFor } from './grammar.ts';
 import { codeHighlight } from './theme.ts';
@@ -55,7 +56,7 @@ function ExercisePreview({ exercise, headingId, level: Heading = 'h3' }: Exercis
           {t('exercise.title')}
         </Heading>
       </div>
-      <p>{pick(exercise.prompt)}</p>
+      <p><InlineText text={pick(exercise.prompt)} /></p>
       <CodeBlock text={exercise.starter} language={exercise.language} kind={exercise.kind} />
     </section>
   );
@@ -138,7 +139,7 @@ function LoadedEditor({ exercise, headingId }: ExerciseProps) {
           {saved ? t('exercise.saved') : t('exercise.saving')}
         </span>
       </div>
-      <p id={labelId}>{pick(exercise.prompt)}</p>
+      <p id={labelId}><InlineText text={pick(exercise.prompt)} /></p>
       <div className="exercise-editor" ref={host} data-language={exercise.language} />
       <div className="row-gap exercise-actions">
         {grading !== undefined && (

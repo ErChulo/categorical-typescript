@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { fold } from '../fold.ts';
 import { useI18n } from '../i18n/index.tsx';
 import {
   SOURCE_GROUPS,
@@ -9,10 +10,6 @@ import {
   SOURCE_SOURCES,
   getLicense,
 } from '../content/sources.ts';
-
-/** Compare text without capitals and accents. */
-const fold = (text: string): string =>
-  text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 /**
  * Sources panel (R-J11, R-J12). Every record of `sources/manifest.json` is listed with its

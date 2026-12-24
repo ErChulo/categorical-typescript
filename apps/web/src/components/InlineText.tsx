@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react';
+import { Fragment, createContext, useContext, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { CODE_SPAN, type TextLink } from '../content/lessonLinks.ts';
 
 /** Mathematics uses these signs, and the course code does not. A code span with one is a formula. */
 const MATH_SIGN = /[∘×≅→∅⋆∀∃ιπ≤⊕•]|\b[A-Za-z|]\^|\d\^|\^\||\bid_[A-Z]\b|\|[A-Z]\|/;
@@ -32,10 +34,43 @@ export function Formula({ text }: { text: string }) {
   return <span className="inline-math">{formula(text.startsWith(MARK) ? text.slice(MARK.length) : text)}</span>;
 }
 
+/** The links of the lesson around a text. Outside a lesson there are none. */
+export const LessonLinks = createContext<((text: string) => readonly TextLink[]) | null>(null);
+
+function withLinks(part: string, offset: number, links: readonly TextLink[]): ReactNode {
+  const inside = links.filter(
+    (link) => link.start >= offset && link.end <= offset + part.length,
+  );
+  if (inside.length === 0) return part;
+  let at = 0;
+  const nodes: ReactNode[] = [];
+  for (const link of inside) {
+    nodes.push(
+      part.slice(at, link.start - offset),
+      <Link
+        key={link.start}
+        to={link.to}
+        title={link.title}
+        className={link.kind === 'term' ? 'term-link' : undefined}
+      >
+        {part.slice(link.start - offset, link.end - offset)}
+      </Link>,
+    );
+    at = link.end - offset;
+  }
+  nodes.push(part.slice(at));
+  return nodes;
+}
+
 /** Show text from the content files. A part between backticks is code or a formula. */
-export function InlineText({ text }: { text: string }) {
-  return text.split(/(``.+?``|`[^`]+`)/s).map((part, index) => {
-    if (index % 2 === 0) return part;
+export function InlineText({ text, plain = false }: { text: string; plain?: boolean }) {
+  const linksFor = useContext(LessonLinks);
+  const links = plain || linksFor === null ? [] : linksFor(text);
+  let offset = 0;
+  return text.split(CODE_SPAN).map((part, index) => {
+    const start = offset;
+    offset += part.length;
+    if (index % 2 === 0) return <Fragment key={index}>{withLinks(part, start, links)}</Fragment>;
     const inner = part.startsWith('``') ? part.slice(2, -2).trim() : part.slice(1, -1);
     return isFormula(inner) ? (
       <Formula text={inner} key={index} />

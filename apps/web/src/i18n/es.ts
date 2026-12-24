@@ -537,8 +537,12 @@ export const es: Dictionary = {
     'Solo se admite un factor y un desplazamiento numéricos finitos. Una entrada no admitida devuelve un diagnóstico y ningún código.',
   'excel.limits.core': 'Esta página no guarda trabajo ni cambia el progreso base.',
 
+  'glossary.filter': 'Buscar un término',
+  'glossary.filterCount': '{count} de {total} términos',
+  'assessment.assignmentTitle': 'Registro técnico de este intento',
   'glossary.title': 'Glosario',
-  'glossary.lead': 'Términos que usa este curso. La lista crece con el curso.',
+  'glossary.lead':
+    'Cada término tiene un significado breve y el módulo que lo enseña.',
   'glossary.notation': 'Notación',
 
   'sources.title': 'Fuentes',
@@ -657,11 +661,11 @@ export const es: Dictionary = {
   'policy.lead':
     'Las mismas reglas valen para cada módulo y cada proyecto final.',
   'policy.rule.score':
-    'Da 10 de 10 respuestas exactas en cada evaluación. Una respuesta vacía o incorrecta hace fallar el intento.',
+    'Da 10 de 10 respuestas exactas en cada evaluación. Una respuesta incorrecta hace fallar el intento.',
   'policy.rule.all':
     'Aprueba los {modules} módulos y los {capstones} proyectos finales obligatorios.',
   'policy.rule.critical':
-    'Escribe evidencia en cada parte. Un intento con una parte vacía no se aprueba.',
+    'Escribe tu explicación en cada parte. Un campo vacío detiene el envío y no usa ningún intento.',
   'policy.rule.evidence':
     'Escribe notas para cada proyecto final obligatorio. El curso comprueba las respuestas, pero no verifica el código.',
   'policy.rule.excel':
@@ -678,16 +682,19 @@ export const es: Dictionary = {
   'policy.open.assessments': 'Quedan {count} módulos abiertos.',
   'policy.open.capstones': 'Quedan {count} proyectos finales obligatorios abiertos.',
   'policy.open.verification': '{count} proyectos finales sin evidencia.',
-  'policy.open.criticalErrors': '{count} módulos con un error crítico.',
+  'policy.open.criticalErrors':
+    '{count} módulos tienen un intento fallido y ningún aprobado.',
   'policy.open.excel': 'Quedan {count} pasos de Excel abiertos.',
   'policy.openOne.assessments': 'Queda 1 módulo abierto.',
   'policy.openOne.capstones': 'Queda 1 proyecto final obligatorio abierto.',
   'policy.openOne.verification': '1 proyecto final sin evidencia.',
-  'policy.openOne.criticalErrors': '1 módulo con un error crítico.',
+  'policy.openOne.criticalErrors':
+    '1 módulo tiene un intento fallido y ningún aprobado.',
   'policy.openOne.excel': 'Queda 1 paso de Excel abierto.',
   'policy.item.assessments': 'Evaluaciones y módulos',
   'policy.item.capstones': 'Proyectos finales obligatorios',
   'policy.item.verification': 'Evidencia de verificación',
-  'policy.item.criticalErrors': 'Errores críticos',
+  'policy.item.criticalErrors':
+    'Ningún módulo con un intento fallido y sin aprobar',
   'policy.item.excel': 'Extensión de Excel',
 };

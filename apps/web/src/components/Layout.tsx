@@ -62,6 +62,11 @@ export function Layout({ children }: { children: ReactNode }) {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
+  /** These pages open from the curriculum, so its link stays marked. */
+  const inCurriculum = /^\/(en|es)\/(chapter|assessment|capstone)\//.test(location.pathname);
+  const isCurrent = (path: string, isActive: boolean): boolean =>
+    isActive || (path === 'curriculum' && inCurriculum);
+
   const switchLanguage = (next: Lang): void => {
     if (next === lang) return;
     const rest = location.pathname.replace(/^\/(en|es)/, '');
@@ -100,7 +105,7 @@ export function Layout({ children }: { children: ReactNode }) {
               key={item.path}
               to={`/${lang}/${item.path}`}
               className={({ isActive }) =>
-                isActive ? 'topbar-link topbar-link-active' : 'topbar-link'
+                isCurrent(item.path, isActive) ? 'topbar-link topbar-link-active' : 'topbar-link'
               }
             >
               {t(item.key)}
@@ -149,7 +154,7 @@ export function Layout({ children }: { children: ReactNode }) {
                     <NavLink
                       to={`/${lang}/${item.path}`}
                       className={({ isActive }) =>
-                        isActive ? 'drawer-link drawer-link-active' : 'drawer-link'
+                        isCurrent(item.path, isActive) ? 'drawer-link drawer-link-active' : 'drawer-link'
                       }
                     >
                       {t(item.key)}

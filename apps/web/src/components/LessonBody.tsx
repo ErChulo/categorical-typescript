@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import type { LessonContent } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
 import { ExerciseEditor } from '../highlight/ExerciseEditor.tsx';
@@ -6,7 +7,8 @@ import { CompositionLab } from './CompositionLab.tsx';
 import { WorkedExample } from './WorkedExample.tsx';
 import { LessonTable, Statements } from './Statements.tsx';
 import { DiagramFigure } from './DiagramFigure.tsx';
-import { InlineText } from './InlineText.tsx';
+import { InlineText, LessonLinks } from './InlineText.tsx';
+import { lessonLinks } from '../content/lessonLinks.ts';
 import { anchorOf, isRule } from './lessonForms.ts';
 
 /**
@@ -21,14 +23,15 @@ export function LessonBody({
   /** Section headings sit under the lesson h2 in a chapter and under the h1 in the preview. */
   sectionLevel?: 2 | 3;
 }) {
-  const { t, pick } = useI18n();
+  const { t, lang, pick } = useI18n();
+  const links = useMemo(() => lessonLinks(content, lang), [content, lang]);
   const SectionHeading = sectionLevel === 2 ? 'h2' : 'h3';
   const stepCount = content.example.steps.length;
   // The terminal note is true only for shell commands; code examples do not run in a terminal.
   const runsInTerminal = content.example.steps.every((step) => step.language === 'bash');
 
   return (
-    <>
+    <LessonLinks.Provider value={links}>
       <section className="lesson-section">
         <SectionHeading>{t('chapter.objectives')}</SectionHeading>
         <ul>
@@ -43,7 +46,7 @@ export function LessonBody({
       {content.sections.map((section, sectionIndex) => (
         <section className="lesson-section" key={sectionIndex}>
           <SectionHeading id={anchorOf(content.id, sectionIndex + 1)} tabIndex={-1}>
-            <InlineText text={pick(section.heading)} />
+            <InlineText text={pick(section.heading)} plain />
           </SectionHeading>
           {section.paragraphs.map((paragraph, index) => {
             const kind = section.evidence?.[index];
@@ -143,6 +146,6 @@ export function LessonBody({
           level={SectionHeading}
         />
       )}
-    </>
+    </LessonLinks.Provider>
   );
 }

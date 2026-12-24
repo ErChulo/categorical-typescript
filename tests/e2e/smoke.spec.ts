@@ -630,6 +630,9 @@ test('the M13 assessment stores its selector assignment, restores it and draws n
   await page.goto('/en/assessment/M13');
   await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
   const assignmentNote = page.getByText(/Assignment: 6 verified items selected from the run seed:/);
+  // The record holds internal ids, so it is closed at the end of the page.
+  const record = page.getByText('Technical record of this attempt');
+  await record.click();
   await expect(assignmentNote).toBeVisible();
   const storedAttempts = async () => {
     const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -653,6 +656,7 @@ test('the M13 assessment stores its selector assignment, restores it and draws n
 
   await page.reload();
   await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
+  await record.click();
   await expect(assignmentNote).toBeVisible();
   await expect.poll(async () => (await storedAttempts()).length).toBe(1);
 

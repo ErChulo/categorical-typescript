@@ -104,6 +104,8 @@ export function ChapterPage() {
   const done = new Set(record.modules[module.id]?.lessonsCompleted ?? []);
   const moduleAttempts = record.modules[module.id]?.attempts ?? [];
   const passedAssessment = moduleAttempts.some((attempt) => attempt.passed);
+  const assessmentNext =
+    state !== 'PASSED' && needed.length === 0 && lessons.done >= lessons.required;
   const written = module.lessons.filter((lesson) => lesson.authored);
   const unwritten = module.lessons.length - written.length;
   const contents = written
@@ -346,7 +348,10 @@ export function ChapterPage() {
                   : t('assessment.entry.count', { count: moduleAttempts.length })}
                 {passedAssessment ? ` ${t('assessment.entry.passed')}` : ''}
               </p>
-              <Link className="button button-ghost" to={`/${lang}/assessment/${module.id}`}>
+              <Link
+                className={assessmentNext ? 'button' : 'button button-ghost'}
+                to={`/${lang}/assessment/${module.id}`}
+              >
                 {t('assessment.entry.action')}
               </Link>
             </section>

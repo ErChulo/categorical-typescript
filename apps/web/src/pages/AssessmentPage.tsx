@@ -316,15 +316,6 @@ export function AssessmentPage() {
         <ChapterReset module={module} offer={variant === null && !summary.passed} />
       )}
 
-      {assignment !== null && assignment.submittedAt === null && (
-        <p className="small muted">
-          {t('assessment.assignmentNote', {
-            count: assignment.assignment.itemIds.length,
-            items: assignment.assignment.itemIds.join(', '),
-          })}
-        </p>
-      )}
-
       {referencesUnlocked && last !== undefined && (
         <section>
           <h2>{t('assessment.referenceTitle')}</h2>
@@ -338,7 +329,6 @@ export function AssessmentPage() {
                   if (item === undefined) return null;
                   return (
                     <div className="stack" key={bankItemId}>
-                      <p className="mono small muted">{bankItemId}</p>
                       <p><InlineText text={pick(item.prompt)} /></p>
                       <p>
                         <strong>{t('assessment.referenceAnswer')}</strong>{' '}
@@ -383,7 +373,6 @@ export function AssessmentPage() {
               <ol className="practice-items">
                 {practiceItems.map(({ id, item }) => (
                   <li key={id} className="practice-item">
-                    <p className="mono small muted">{id}</p>
                     <p><InlineText text={pick(item.prompt)} /></p>
                     <p className="small muted"><InlineText text={pick(item.rubric)} /></p>
                     <details>
@@ -399,6 +388,18 @@ export function AssessmentPage() {
       )}
 
       <PassingPolicy record={record} />
+
+      {assignment !== null && assignment.submittedAt === null && (
+        <details className="self-check">
+          <summary>{t('assessment.assignmentTitle')}</summary>
+          <p className="small muted">
+            {t('assessment.assignmentNote', {
+              count: assignment.assignment.itemIds.length,
+              items: assignment.assignment.itemIds.join(', '),
+            })}
+          </p>
+        </details>
+      )}
     </div>
   );
 }
