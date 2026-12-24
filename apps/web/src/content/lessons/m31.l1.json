@@ -169,7 +169,48 @@
           "en": "Each change repeats the full path. If you forget `...member.job`, the city is lost. TypeScript finds this mistake when the city is a required field, but not when it is optional.",
           "es": "Cada cambio repite la ruta completa. Si olvidas `...member.job`, la ciudad se pierde. TypeScript encuentra este error cuando la ciudad es un campo requerido, pero no cuando es opcional."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "Somebody changes the order in the spread and writes `job: { salary, ...member.job }`. All the fields are required. What occurs?",
+          "es": "Alguien cambia el orden en la copia y escribe `job: { salary, ...member.job }`. Todos los campos son obligatorios. ¿Qué ocurre?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "The new salary is in the record.",
+              "es": "El salario nuevo está en el registro."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The last value wins, and `...member.job` comes last with the old salary.",
+              "es": "Gana el último valor, y `...member.job` llega al final con el salario antiguo."
+            }
+          },
+          {
+            "text": {
+              "en": "The record keeps the old salary, and nobody sees it.",
+              "es": "El registro conserva el salario antiguo, y nadie lo ve."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The record would keep the old salary, but the compiler sees that `salary` is always overwritten.",
+              "es": "El registro conservaría el salario antiguo, pero el compilador ve que `salary` se sobrescribe siempre."
+            }
+          },
+          {
+            "text": {
+              "en": "The compiler shows an error.",
+              "es": "El compilador muestra un error."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The error is TS2783: `...member.job` always overwrites `salary`. The order in a spread is part of the meaning.",
+              "es": "El error es TS2783: `...member.job` sobrescribe siempre `salary`. El orden en una copia es parte del significado."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {

@@ -170,7 +170,48 @@
           "en": "A second change of the transfers repeats the list and the condition. The path \"each transfer\" has no name.",
           "es": "Un segundo cambio de las transferencias repite la lista y la condición. La ruta «cada transferencia» no tiene nombre."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The office adds a third kind of payment, `'card'`, to the type. The code of the `map` does not change. What occurs with a card payment?",
+          "es": "La oficina añade al tipo una tercera clase de pago, `'card'`. El código del `map` no cambia. ¿Qué ocurre con un pago con tarjeta?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "The compiler shows an error.",
+              "es": "El compilador muestra un error."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The condition has only two results: a transfer, and all the rest. A card is in the rest, so the types are correct.",
+              "es": "La condición tiene solo dos resultados: una transferencia, y todo lo demás. Una tarjeta está en lo demás, así que los tipos son correctos."
+            }
+          },
+          {
+            "text": {
+              "en": "It gets the fee.",
+              "es": "Recibe la comisión."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The condition gives the fee only to transfers.",
+              "es": "La condición da la comisión solo a las transferencias."
+            }
+          },
+          {
+            "text": {
+              "en": "It passes with no fee and no message.",
+              "es": "Pasa sin comisión y sin mensaje."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Perhaps this is correct, but nobody decided it. A `switch` on each case would ask the question.",
+              "es": "Quizá es correcto, pero nadie lo ha decidido. Un `switch` con cada caso haría la pregunta."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -216,7 +257,138 @@
             "es": "Un cambio compuesto es igual a dos cambios, uno después de otro."
           }
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The path goes through the list, into the transfer, and to its amount. A cash payment leaves the path at the prism, because `match` gives `undefined`. It goes back into the list with no change.",
+          "es": "La ruta pasa por la lista, entra en la transferencia y llega a su importe. Un pago en efectivo sale de la ruta en el prisma, porque `match` da `undefined`. Vuelve a la lista sin ningún cambio."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "path-with-an-exit",
+          "title": "A path with an exit",
+          "objects": [
+            {
+              "id": "a",
+              "label": "Pay[]"
+            },
+            {
+              "id": "b",
+              "label": "Pay"
+            },
+            {
+              "id": "c",
+              "label": "BankTransfer"
+            },
+            {
+              "id": "d",
+              "label": "number"
+            },
+            {
+              "id": "e",
+              "label": "Cash"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "each",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "match",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "cents",
+              "from": "c",
+              "to": "d"
+            },
+            {
+              "id": "i",
+              "label": "undefined",
+              "from": "b",
+              "to": "e"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "d",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "id": "e",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "The list has only cash payments. What does `addFee` give?",
+            "es": "La lista tiene solo pagos en efectivo. ¿Qué da `addFee`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "A list with the same payments",
+                "es": "Una lista con los mismos pagos"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Each payment takes the exit, and `overPrism` gives the full value back.",
+                "es": "Cada pago toma la salida, y `overPrism` devuelve el valor completo."
+              }
+            },
+            {
+              "text": {
+                "en": "An empty list",
+                "es": "Una lista vacía"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The path changes values. It does not remove them.",
+                "es": "La ruta cambia valores. No los elimina."
+              }
+            },
+            {
+              "text": {
+                "en": "`undefined`",
+                "es": "`undefined`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`undefined` is only the answer of `match`. `overPrism` uses it and does not pass it on.",
+                "es": "`undefined` es solo la respuesta de `match`. `overPrism` la usa y no la transmite."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

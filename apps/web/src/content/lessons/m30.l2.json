@@ -174,7 +174,37 @@
           "en": "By hand you can write one `map` with the three calls inside. But if the steps come from different parts of the program, no place has all three.",
           "es": "A mano puedes escribir un `map` con las tres llamadas dentro. Pero si los pasos vienen de partes distintas del programa, ningún lugar tiene los tres."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The list has two pensions. In the simple solution, `raise` stops with an error at the second one. Did the program make the line of text for the first pension before it stopped?",
+          "es": "La lista tiene dos pensiones. En la solución simple, `raise` para con un error en la segunda. ¿Hizo el programa la línea de texto de la primera pensión antes de parar?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "Yes",
+              "es": "Sí"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The first `map` must finish the full list before the next `map` starts.",
+              "es": "El primer `map` debe terminar la lista completa antes de que empiece el siguiente `map`."
+            }
+          },
+          {
+            "text": {
+              "en": "No",
+              "es": "No"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The program was still in the first walk. With one pass, the first line is made before the error.",
+              "es": "El programa estaba todavía en el primer recorrido. Con una sola pasada, la primera línea se hace antes del error."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -198,7 +228,158 @@
           "en": "A function has two ends. `dimap(before, after)(rule)` changes the input with `before` and the output with `after`. The input goes backward and the output goes forward, as in lesson 18.1. So a rule in cents can serve a screen in euros.",
           "es": "Una función tiene dos extremos. `dimap(before, after)(rule)` cambia la entrada con `before` y la salida con `after`. La entrada va hacia atrás y la salida va hacia delante, como en la lección 18.1. Por eso una regla en céntimos puede servir a una pantalla en euros."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The rule `raise` knows only cents. Path 1 goes into cents, applies the rule, and makes the text. Path 2 is the one function that `dimap` gives: `raiseEuros`.",
+          "es": "La regla `raise` conoce solo céntimos. El camino 1 pasa a céntimos, aplica la regla y hace el texto. El camino 2 es la única función que da `dimap`: `raiseEuros`."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "two-ends-of-a-rule",
+          "title": "Change the two ends of a rule",
+          "objects": [
+            {
+              "id": "a",
+              "label": "euros"
+            },
+            {
+              "id": "b",
+              "label": "cents"
+            },
+            {
+              "id": "c",
+              "label": "cents"
+            },
+            {
+              "id": "d",
+              "label": "text"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "toCents",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "raise",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "line",
+              "from": "c",
+              "to": "d"
+            },
+            {
+              "id": "i",
+              "label": "raiseEuros",
+              "from": "a",
+              "to": "d"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "line ∘ raise ∘ toCents = raiseEuros",
+              "left": [
+                "f",
+                "g",
+                "h"
+              ],
+              "right": [
+                "i"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "1000",
+          "b": "100000",
+          "c": "102000",
+          "d": "1020.00 EUR"
+        },
+        "unit": {
+          "en": "Pension in euros and in cents (fictional).",
+          "es": "Pensión en euros y en céntimos (ficticia)."
+        },
+        "money": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "check": {
+          "question": {
+            "en": "A new screen gives the pension as a text, `'1000'`, and not as a number. Which part of `dimap(before, after)(rule)` do you change?",
+            "es": "Una pantalla nueva da la pensión como un texto, `'1000'`, y no como un número. ¿Qué parte de `dimap(before, after)(rule)` cambias?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`before`",
+                "es": "`before`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Only the input is different. The rule still gets cents, and the text at the end is the same.",
+                "es": "Solo la entrada es distinta. La regla recibe todavía céntimos, y el texto del final es el mismo."
+              }
+            },
+            {
+              "text": {
+                "en": "`after`",
+                "es": "`after`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`after` makes the output. The output did not change.",
+                "es": "`after` hace la salida. La salida no ha cambiado."
+              }
+            },
+            {
+              "text": {
+                "en": "`rule`",
+                "es": "`rule`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Then the rule must know the screen, and its tests change too.",
+                "es": "Entonces la regla debe conocer la pantalla, y sus pruebas también cambian."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
