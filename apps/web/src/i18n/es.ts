@@ -99,7 +99,10 @@ export const es: Dictionary = {
   'curriculum.none': 'Ninguno',
   'curriculum.lessons': '{count} lecciones',
   'curriculum.lessonOne': '1 lección',
-  'curriculum.advice': 'Va después de {module}',
+  'curriculum.advice': 'la evaluación se abre después de {module}',
+  'curriculum.assessmentOpen': 'evaluación abierta',
+  'curriculum.reuse': 'usa ideas de {modules}',
+  'curriculum.phaseCount': '{passed} de {count} módulos aprobados',
   'curriculum.emptyLessons': 'Aún no hay lecciones para este módulo.',
   'curriculum.capstones': 'Proyectos finales',
 
@@ -251,7 +254,7 @@ export const es: Dictionary = {
     'Es mejor terminar antes {module}, pero puedes leer estas lecciones ahora. La evaluación se abre cuando apruebes {module}.',
   'chapter.roadmap':
     'Previsto. Este módulo todavía no tiene ninguna lección escrita. No bloquea otros módulos y no cuenta para completar el curso.',
-  'chapter.sources': 'Fuentes de esta lección',
+  'chapter.sources': 'Fuentes ({count})',
   'chapter.sourcesNote':
     'Cada afirmación de abajo nombra el registro que la respalda. El texto de la afirmación y de la adaptación se guarda en inglés.',
   'chapter.sourcesAdaptation': 'Cómo se aparta este material de sus fuentes',
@@ -514,6 +517,8 @@ export const es: Dictionary = {
   'sources.title': 'Fuentes',
   'sources.lead':
     'Cada afirmación citada viene de uno de estos registros. Cada registro nombra la editorial, el documento, la sección, la edición y la página oficial. La cita se muestra en el idioma de la fuente.',
+  'sources.filter': 'Busca un documento, una editorial o una sección',
+  'sources.filterCount': '{count} de {total} documentos',
   'sources.documents': 'Documentos',
   'sources.records': 'Secciones registradas',
   'sources.updated': 'Fecha del manifiesto',

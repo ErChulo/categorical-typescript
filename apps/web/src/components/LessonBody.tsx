@@ -1,6 +1,4 @@
-import { Link } from 'react-router-dom';
-import { resolveSourceRefs, type LessonContent } from '@ct/course-core';
-import { SOURCE_SOURCES } from '../content/sources.ts';
+import type { LessonContent } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
 import { ExerciseEditor } from '../highlight/ExerciseEditor.tsx';
 import { CodeBlock } from '../highlight/CodeBlock.tsx';
@@ -23,7 +21,7 @@ export function LessonBody({
   /** Section headings sit under the lesson h2 in a chapter and under the h1 in the preview. */
   sectionLevel?: 2 | 3;
 }) {
-  const { t, lang, pick } = useI18n();
+  const { t, pick } = useI18n();
   const SectionHeading = sectionLevel === 2 ? 'h2' : 'h3';
   const stepCount = content.example.steps.length;
   // The terminal note is true only for shell commands; code examples do not run in a terminal.
@@ -139,45 +137,6 @@ export function LessonBody({
 
       {content.exercise !== undefined && (
         <ExerciseEditor exercise={content.exercise} headingId={anchorOf(content.id, 'exercise')} />
-      )}
-
-      {content.provenance.sourceRefs.length > 0 && (
-        <section className="lesson-section lesson-sources">
-          <SectionHeading>{t('chapter.sources')}</SectionHeading>
-          <p className="small muted">{t('chapter.sourcesNote')}</p>
-          <ul className="source-ref-list">
-            {resolveSourceRefs(content.provenance.sourceRefs, SOURCE_SOURCES).map(
-              ({ sourceId, locator, supportedClaim, source }) => (
-                <li key={`${sourceId}|${locator}`}>
-                  <p>{supportedClaim}</p>
-                  {source === null ? (
-                    <p className="warn-text small">
-                      {t('chapter.sourceMissing', { id: sourceId })}
-                    </p>
-                  ) : (
-                    <>
-                      <p className="small muted">
-                        {source.publisher} · {source.title} · {source.section} ({source.version})
-                      </p>
-                      <p className="small">
-                        <Link to={`/${lang}/sources#source-${source.id}`}>
-                          {t('chapter.sourcePanel')}
-                        </Link>
-                        {' · '}
-                        <a href={source.url} target="_blank" rel="noreferrer noopener">
-                          {t('sources.officialLink')}
-                        </a>
-                      </p>
-                    </>
-                  )}
-                </li>
-              ),
-            )}
-          </ul>
-          <p className="small muted">
-            {t('chapter.sourcesAdaptation')}: {content.provenance.adaptationDescription}
-          </p>
-        </section>
       )}
     </>
   );

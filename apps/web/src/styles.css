@@ -1398,14 +1398,46 @@ details[open] > .lesson-summary .lesson-toggle::before {
 /* Curriculum, workbench, glossary, settings */
 
 .phase {
+  border-bottom: 1px solid var(--border);
+}
+
+.phase > summary {
+  position: relative;
   display: grid;
-  gap: 0.75rem;
+  gap: 0.25rem;
+  padding: 1rem 0 1rem 1.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+.phase > summary::-webkit-details-marker {
+  display: none;
+}
+.phase > summary::before {
+  content: '';
+  position: absolute;
+  left: 0.25rem;
+  top: 1.75rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--accent-strong);
+  border-bottom: 2px solid var(--accent-strong);
+  transform: rotate(-45deg);
+}
+.phase[open] > summary::before {
+  transform: rotate(45deg);
+}
+.phase > summary:hover .phase-title {
+  text-decoration: underline;
 }
 
 .phase-title {
-  margin: 1.5rem 0 0.25rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border);
+  margin: 0;
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+section.phase {
+  display: grid;
+  gap: 0.75rem;
+  border: 0;
 }
 
 .phase-title:focus {
@@ -1420,6 +1452,13 @@ details[open] > .lesson-summary .lesson-toggle::before {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* On a phone the closed phases below are the same list. */
+@media (max-width: 40rem) {
+  .phase-nav {
+    display: none;
+  }
 }
 
 .phase-nav li {
@@ -2433,7 +2472,33 @@ details[open] > .lesson-summary .lesson-toggle::before {
   word-break: break-all;
 }
 
+/* The record that a lesson link opened. */
+.source-card[aria-current] {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+.source-card:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.source-filter {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 28rem;
+}
+.source-filter p {
+  margin: 0;
+}
+
 /* The reference list inside a lesson. */
+.lesson-sources {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.lesson-sources > summary {
+  padding: 0.75rem 0;
+  cursor: pointer;
+}
 .lesson-sources .source-ref-list {
   display: grid;
   gap: 0.9rem;
@@ -2443,8 +2508,8 @@ details[open] > .lesson-summary .lesson-toggle::before {
 }
 
 .lesson-sources .source-ref-list > li {
-  padding-left: 0.9rem;
-  border-left: 2px solid var(--border-strong);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
 }
 
 .lesson-sources .source-ref-list p {

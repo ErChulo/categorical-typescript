@@ -97,7 +97,10 @@ export const en = {
   'curriculum.none': 'None',
   'curriculum.lessons': '{count} lessons',
   'curriculum.lessonOne': '1 lesson',
-  'curriculum.advice': 'Comes after {module}',
+  'curriculum.advice': 'assessment opens after {module}',
+  'curriculum.assessmentOpen': 'assessment open',
+  'curriculum.reuse': 'uses ideas from {modules}',
+  'curriculum.phaseCount': '{passed} of {count} modules passed',
   'curriculum.emptyLessons': 'No lessons yet for this module.',
   'curriculum.capstones': 'Capstones',
 
@@ -249,7 +252,7 @@ export const en = {
     'It is better to finish {module} first, but you can read these lessons now. The assessment opens after you pass {module}.',
   'chapter.roadmap':
     'Roadmap. This module has no written lesson yet. It does not block other modules and does not count toward course completion.',
-  'chapter.sources': 'Sources for this lesson',
+  'chapter.sources': 'Sources ({count})',
   'chapter.sourcesNote':
     'Each claim below names the record that supports it. The claim and the adaptation note are stored in English.',
   'chapter.sourcesAdaptation': 'How this material departs from its sources',
@@ -509,6 +512,8 @@ export const en = {
   'sources.title': 'Sources',
   'sources.lead':
     'Every cited claim comes from one of these records. Each record names the publisher, the document, the section, the edition and the official page. The quote is shown in the language of the source.',
+  'sources.filter': 'Find a document, a publisher or a section',
+  'sources.filterCount': '{count} of {total} documents',
   'sources.documents': 'Documents',
   'sources.records': 'Recorded sections',
   'sources.updated': 'Manifest date',

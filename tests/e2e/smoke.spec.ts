@@ -136,10 +136,16 @@ test('module 01 shows both written lessons', async ({ page }) => {
   // Lesson 1.1 lists its nine references, and one links to the record in the Sources panel.
   const firstLesson = page.locator('details[data-lesson-anchor="M01.L1"]');
   await expect(firstLesson.locator('.source-ref-list > li')).toHaveCount(9);
-  await expect(firstLesson.getByText('Sources for this lesson')).toBeVisible();
+  await firstLesson.getByText('Sources (9)').click();
   await firstLesson.getByRole('link', { name: 'Open in the Sources panel' }).first().click();
   await expect(page).toHaveURL(/\/en\/sources#source-SRC-BASH-PROMPT$/);
-  await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeVisible();
+  await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeFocused();
+
+  // The filter keeps the documents that have each word.
+  await page.getByRole('searchbox').fill('typescript satisfies');
+  await expect(page.getByText(/^\d+ of \d+ documents$/)).toBeVisible();
+  await expect(page.locator('#source-SRC-TS-SATISFIES')).toHaveCount(1);
+  await expect(page.locator('#source-SRC-BASH-PROMPT')).toHaveCount(0);
 });
 
 test('the exercise check reports a wrong answer', async ({ page }) => {
@@ -246,6 +252,11 @@ test('lesson previews open from fresh progress and store nothing', async ({ page
   expect(stored).toEqual({ local: [], session: [], databases: [] });
 
   await page.goto('/en/curriculum');
+  // Only the phase of the next module is open.
+  await expect(page.locator('details.phase[open]')).toHaveCount(1);
+  await page.locator('details.phase').evaluateAll((phases) => {
+    for (const phase of phases) (phase as HTMLDetailsElement).open = true;
+  });
   const written = page.locator('li', { has: page.getByRole('heading', { name: /M08/ }) });
   await expect(written.getByRole('link', { name: 'Open' })).toHaveAttribute(
     'href',
@@ -381,7 +392,7 @@ test('lesson 13.2 preview shows currying in both languages', async ({ page }) =>
   await expect(
     page.getByRole('heading', { level: 1, name: 'M13.L2 Currying and partial application' }),
   ).toBeVisible();
-  await expect(page.locator('ol.example-steps > li')).toHaveCount(16);
+  await expect(page.locator('ol.example-steps > li')).toHaveCount(7);
   await expect(page.locator('ol.practice > li')).toHaveCount(3);
   await expect(page.locator('.source-ref-list > li')).toHaveCount(2);
   await expect(page.locator('.warn-text')).toHaveCount(0);
@@ -399,7 +410,7 @@ test('lesson 13.2 preview shows currying in both languages', async ({ page }) =>
   await expect(
     page.getByRole('heading', { level: 1, name: 'M13.L2 Currificación y aplicación parcial' }),
   ).toBeVisible();
-  await expect(page.locator('ol.example-steps > li')).toHaveCount(16);
+  await expect(page.locator('ol.example-steps > li')).toHaveCount(7);
   await expect(page.locator('ol.practice > li')).toHaveCount(3);
   await expect(page.locator('.source-ref-list > li')).toHaveCount(2);
   await expect(page.locator('.warn-text')).toHaveCount(0);
@@ -420,7 +431,7 @@ test('lesson 14.2 preview shows isomorphisms in both languages', async ({ page }
   await expect(
     page.getByRole('heading', { level: 1, name: 'M14.L2 Isomorphisms and equivalent representations' }),
   ).toBeVisible();
-  await expect(page.locator('ol.example-steps > li')).toHaveCount(18);
+  await expect(page.locator('ol.example-steps > li')).toHaveCount(7);
   await expect(page.locator('ol.practice > li')).toHaveCount(3);
   await expect(page.locator('.source-ref-list > li')).toHaveCount(3);
   await expect(page.locator('.warn-text')).toHaveCount(0);
@@ -438,7 +449,7 @@ test('lesson 14.2 preview shows isomorphisms in both languages', async ({ page }
   await expect(
     page.getByRole('heading', { level: 1, name: 'M14.L2 Isomorfismos y representaciones equivalentes' }),
   ).toBeVisible();
-  await expect(page.locator('ol.example-steps > li')).toHaveCount(18);
+  await expect(page.locator('ol.example-steps > li')).toHaveCount(7);
   await expect(page.locator('ol.practice > li')).toHaveCount(3);
   await expect(page.locator('.source-ref-list > li')).toHaveCount(3);
   await expect(page.locator('.warn-text')).toHaveCount(0);

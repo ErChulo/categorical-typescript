@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n/index.tsx';
 import {
@@ -10,6 +10,10 @@ import {
   getLicense,
 } from '../content/sources.ts';
 
+/** Compare text without capitals and accents. */
+const fold = (text: string): string =>
+  text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
 /**
  * Sources panel (R-J11, R-J12). Every record of `sources/manifest.json` is listed with its
  * publisher, document, section, edition, retrieval date and official link. The short excerpt and
@@ -19,15 +23,20 @@ import {
 export function SourcesPage() {
   const { t } = useI18n();
   const location = useLocation();
+  const [query, setQuery] = useState('');
+  const [marked, setMarked] = useState('');
 
   // A lesson links to one record. React Router changes the hash without a reload, so scroll here.
   useEffect(() => {
     const id = decodeURIComponent(location.hash.replace(/^#/, ''));
     if (id === '') return;
+    setQuery('');
+    setMarked(id);
     const record = document.getElementById(id);
     const group = record?.closest('details');
     if (group != null) group.open = true;
     record?.scrollIntoView({ block: 'start' });
+    record?.focus({ preventScroll: true });
   }, [location.hash]);
 
   if (SOURCE_META === null) {
@@ -49,6 +58,15 @@ export function SourcesPage() {
       </div>
     );
   }
+
+  // Each word of the filter must be in the document or in one of its records.
+  const words = fold(query).split(/\s+/).filter(Boolean);
+  const groups = SOURCE_GROUPS.filter((group) => {
+    const text = fold(
+      [group.title, group.publisher, ...group.sources.flatMap((s) => [s.id, s.section])].join(' '),
+    );
+    return words.every((word) => text.includes(word));
+  });
 
   return (
     <div className="stack">
@@ -74,12 +92,26 @@ export function SourcesPage() {
 
       <p className="small muted">{t('sources.offlineNote')}</p>
 
+      <div className="source-filter">
+        <label htmlFor="source-filter">{t('sources.filter')}</label>
+        <input
+          id="source-filter"
+          className="input"
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        <p className="small muted" role="status">
+          {t('sources.filterCount', { count: groups.length, total: SOURCE_GROUPS.length })}
+        </p>
+      </div>
+
       <div>
-      {SOURCE_GROUPS.map((group, index) => (
+      {groups.map((group) => (
         <details
           className="source-document"
           key={`${group.title}-${group.version}`}
-          open={index === 0}
+          open={group === SOURCE_GROUPS[0] || groups.length <= 3}
         >
           <summary>
           <h2>
@@ -97,7 +129,13 @@ export function SourcesPage() {
             {group.sources.map((source) => {
               const license = getLicense(source.license);
               return (
-                <li className="source-card" id={`source-${source.id}`} key={source.id}>
+                <li
+                  className="source-card"
+                  id={`source-${source.id}`}
+                  key={source.id}
+                  tabIndex={-1}
+                  aria-current={marked === `source-${source.id}` ? 'true' : undefined}
+                >
                   <div className="source-head">
                     <span className="mono">{source.id}</span>
                     <span className="tag">

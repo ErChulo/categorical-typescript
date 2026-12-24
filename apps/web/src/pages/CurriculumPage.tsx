@@ -11,6 +11,7 @@ import {
   type PhaseId,
   type ProgressState,
 } from '@ct/course-core';
+import { moduleReuse } from '../content/index.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
@@ -22,6 +23,8 @@ const PHASES: readonly PhaseId[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 function goTo(event: MouseEvent, id: string): void {
   event.preventDefault();
   const target = document.getElementById(id);
+  const phase = target?.closest('details');
+  if (phase != null) phase.open = true;
   target?.scrollIntoView();
   target?.focus({ preventScroll: true });
 }
@@ -58,18 +61,32 @@ export function CurriculumPage() {
       {PHASES.map((phase) => {
         const modules = COURSE_MODULES.filter((module) => module.phase === phase);
         if (modules.length === 0) return null;
+        const passed = modules.filter(
+          (module) => deriveModuleStatus(record, module, COURSE_MODULES) === 'PASSED',
+        ).length;
         return (
-          <section key={phase} className="phase">
-            <h2 className="phase-title" id={`phase-${phase}`} tabIndex={-1}>
-              {pick(PHASE_TITLES[phase])}
-            </h2>
-            <p className="phase-outcome">{pick(PHASE_OUTCOMES[phase])}</p>
+          // Only the phase of the next module is open. The others show what you can do after them.
+          <details
+            key={phase}
+            className="phase"
+            open={modules.some((module) => module.id === (nextId ?? COURSE_MODULES[0]!.id))}
+          >
+            <summary>
+              <h2 className="phase-title" id={`phase-${phase}`} tabIndex={-1}>
+                {pick(PHASE_TITLES[phase])}
+              </h2>
+              <span className="phase-count small muted">
+                {t('curriculum.phaseCount', { passed, count: modules.length })}
+              </span>
+              <span className="phase-outcome">{pick(PHASE_OUTCOMES[phase])}</span>
+            </summary>
             <ul className="module-list">
               {modules.map((module) => {
                 const state: ProgressState = deriveModuleStatus(record, module, COURSE_MODULES);
                 const lessons = lessonProgress(record, module);
                 const planned = state === 'ROADMAP';
                 const needed = missingPrerequisites(record, module);
+                const reuse = moduleReuse(module.id);
                 return (
                   <li key={module.id} className={planned ? 'module-card-locked' : undefined}>
                     <div className="module-row">
@@ -85,12 +102,18 @@ export function CurriculumPage() {
                               ? t('curriculum.lessonOne')
                               : t('curriculum.lessons', { count: lessons.required })}
                           {!planned &&
-                            needed.length > 0 &&
-                            ` · ${t('curriculum.advice', { module: needed.join(', ') })}`}
+                            state !== 'PASSED' &&
+                            ` · ${
+                              needed.length > 0
+                                ? t('curriculum.advice', { module: needed.join(', ') })
+                                : t('curriculum.assessmentOpen')
+                            }`}
+                          {reuse.length > 0 &&
+                            ` · ${t('curriculum.reuse', { modules: reuse.join(', ') })}`}
                         </p>
                       </div>
                       <div className="module-actions">
-                        <StatusBadge state={state} />
+                        {state !== 'AVAILABLE' && <StatusBadge state={state} />}
                         {planned ? null : (
                           <Link
                             className={
@@ -110,7 +133,7 @@ export function CurriculumPage() {
                 );
               })}
             </ul>
-          </section>
+          </details>
         );
       })}
 

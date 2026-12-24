@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { getLesson } from '../content/index.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { LessonBody } from '../components/LessonBody.tsx';
+import { LessonSources } from '../components/LessonSources.tsx';
 
 /**
  * A labelled read-only preview of one authored lesson. It writes no progress, no draft and no
@@ -43,6 +44,7 @@ export function PreviewPage() {
 
       <div className="lesson-body">
         <LessonBody content={content} sectionLevel={2} />
+        <LessonSources content={content} />
       </div>
     </article>
   );

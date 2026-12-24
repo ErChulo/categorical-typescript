@@ -9,7 +9,6 @@ import {
   lessonProgress,
   missingPrerequisites,
   modulesFor,
-  resolveSourceRefs,
   type LessonContent,
 } from '@ct/course-core';
 import { getLesson } from '../content/index.ts';
@@ -18,6 +17,7 @@ import { useProgress } from '../state/ProgressContext.tsx';
 import { InlineText } from '../components/InlineText.tsx';
 import { lessonParts } from '../components/lessonForms.ts';
 import { LessonBody } from '../components/LessonBody.tsx';
+import { LessonSources } from '../components/LessonSources.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
 
 export function ChapterPage() {
@@ -355,6 +355,8 @@ export function ChapterPage() {
                         </Link>
                       )}
                     </div>
+
+                    <LessonSources content={content} />
                   </div>
                 </details>
               );

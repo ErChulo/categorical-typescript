@@ -14,6 +14,10 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 - The composition lab uses the signs of the figures, has a field for your prediction, and has one
   menu for the panel size.
 - In a worked example, the explanation is above each file, and the caption says where to save it.
+- The sources of a lesson are one closed row after it. The Sources page has a filter, and it marks
+  the record that you open from a lesson.
+- The curriculum opens only the phase of your next module. Each module says when its assessment
+  opens and which earlier modules it uses.
 - The rail also lists the exercise and the composition lab.
 - Lessons 9.1 to 14.2 have the form of the newer lessons: one fictional rule, a simple solution,
   its limit, the concept, and what each check shows. Their files are complete, and a test compiles
