@@ -90,7 +90,7 @@ test('a new learner follows the dashboard from M01 to course completion', async 
 
   await page.goto('/en/dashboard');
   await expect(
-    page.getByRole('heading', { name: 'Every written module is passed' }),
+    page.getByRole('heading', { name: 'You passed every module' }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Course complete' })).toHaveCount(0);
 

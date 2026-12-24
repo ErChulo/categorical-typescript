@@ -17,6 +17,7 @@ export function DashboardPage() {
   const { record } = useProgress();
   const progress = courseProgress(record, COURSE_MODULES);
   const next = nextModuleStep(record, COURSE_MODULES);
+  const nextLesson = next?.module.lessons.find((lesson) => lesson.id === next.lessonId);
 
   return (
     <div className="stack">
@@ -48,10 +49,10 @@ export function DashboardPage() {
             <StatusBadge state={next.state} />
           </div>
           <p>{pick(next.module.summary)}</p>
-          <p className="small muted">
-            {next.lessonId === null
+          <p>
+            {nextLesson === undefined
               ? t('dash.assessmentNext')
-              : t('dash.lessonNext', { lesson: next.lessonId })}
+              : t('dash.lessonNext', { title: pick(nextLesson.title) })}
           </p>
           <Link
             className="button"
@@ -63,7 +64,7 @@ export function DashboardPage() {
           >
             {next.lessonId === null
               ? t('dash.openAssessment', { module: next.module.id })
-              : `${next.lessonId} →`}
+              : t('dash.openLesson', { lesson: next.lessonId })}
           </Link>
         </section>
       ) : (

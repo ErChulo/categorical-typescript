@@ -207,9 +207,6 @@ export function ChapterPage() {
               {t('curriculum.prerequisites')}:{' '}
               {module.prerequisites.join(', ') || t('curriculum.none')}
             </span>
-            <span>
-              {t('curriculum.baseline')}: {module.baseline.join(', ')}
-            </span>
           </div>
         </header>
 

@@ -195,6 +195,22 @@ describe('concept registry', () => {
 });
 
 describe('exercise bank file', () => {
+  it('gives each lesson its own opening, and labels each quoted rule as fictional', () => {
+    const lessons = COURSE_MODULES.flatMap((module) => module.lessons)
+      .map((entry) => getLesson(entry.id))
+      .filter((entry) => entry !== undefined);
+    for (const lang of ['en', 'es'] as const) {
+      const headings = lessons.map((lesson) => lesson.sections[0]?.heading[lang]);
+      const openings = lessons.map((lesson) => lesson.sections[0]?.paragraphs[0]?.[lang]);
+      expect(new Set(headings).size).toBe(lessons.length);
+      expect(new Set(openings).size).toBe(lessons.length);
+      for (const lesson of lessons.filter((item) => Number(item.moduleId.slice(1)) >= 15)) {
+        const text = lesson.sections[0]?.paragraphs.map((paragraph) => paragraph[lang]).join(' ');
+        expect(text, lesson.id).toContain(lang === 'en' ? 'The rule (fictional)' : 'La regla (ficticia)');
+      }
+    }
+  });
+
   it('parses only verified items, each from a written module, below the targets', () => {
     const parsed = parseExerciseBank(bankJson);
     expect(parsed.ok ? [] : parsed.errors).toEqual([]);

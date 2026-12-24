@@ -99,7 +99,7 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
   ]);
   // The fresh card starts at M01.
   await expect(page.getByRole('heading', { name: 'Modules passed' })).toBeVisible();
-  await expect(page.getByText('Every written lesson is open.')).toBeVisible();
+  await expect(page.getByText('Every lesson is open, so you can look around.')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Start here' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'M01.L1 →' })).toHaveAttribute(
     'href',
@@ -247,7 +247,7 @@ test('lesson previews open from fresh progress and store nothing', async ({ page
   const last = page.locator('li', { has: page.getByRole('heading', { name: /M43/ }) });
   await expect(last.getByRole('link', { name: 'Open' })).toHaveAttribute('href', '/en/chapter/M43');
   // Every module is written, so no card shows the roadmap status.
-  await expect(page.getByRole('link', { name: 'Open', exact: true })).toHaveCount(43);
+  await expect(page.getByRole('link', { name: /^Open M\d\d$/ })).toHaveCount(43);
   await expect(page.getByText('Roadmap')).toHaveCount(0);
 });
 
@@ -870,7 +870,7 @@ test('the dashboard links to the assessment when all M01 lessons are done', asyn
   });
   await expect(nextSection.getByRole('heading', { level: 3 })).toContainText('M01');
   await expect(nextSection).toContainText(
-    'All written lessons are complete. Take the assessment next.',
+    'You completed all the lessons of this module. The assessment is next.',
   );
   const assessmentLink = nextSection.getByRole('link', { name: 'M01 assessment →' });
   await expect(assessmentLink).toBeVisible();
@@ -3209,4 +3209,21 @@ test('the lesson preview uses a wide screen and stays inside a phone', async ({ 
     scroll: document.documentElement.scrollWidth,
   }));
   expect(narrow.scroll).toBeLessThanOrEqual(narrow.viewport + 1);
+});
+
+test('the course shows a clear next action on the dashboard, the curriculum and the assessment', async ({ page }) => {
+  await page.goto('/en/dashboard');
+  await expect(page.getByText('Your next lesson: Prompt, paths and safe commands.')).toBeVisible();
+
+  await page.goto('/en/curriculum');
+  await page.getByRole('navigation', { name: 'Go to a phase' }).getByRole('link', { name: /Phase H/ }).click();
+  await expect(page.locator('#phase-H')).toBeInViewport();
+  await expect(page.locator('#phase-H')).toBeFocused();
+  await expect(page.locator('#phase-A')).not.toBeInViewport();
+
+  await page.goto('/en/assessment/M01');
+  const form = await page.getByRole('heading', { name: 'Attempt 1 of 3' }).boundingBox();
+  const policy = await page.getByRole('heading', { name: 'How to pass' }).boundingBox();
+  expect(form?.y ?? Infinity).toBeLessThan(900);
+  expect(form?.y ?? Infinity).toBeLessThan(policy?.y ?? 0);
 });

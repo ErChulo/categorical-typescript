@@ -25,28 +25,28 @@ export const en = {
 
   'dash.title': 'Dashboard',
   'dash.lead':
-    'Learn to turn a written business rule into typed, tested code. Start with the lesson below.',
+    'You will turn written business rules into typed, tested code. Take one lesson at a time.',
   'dash.progress': 'Modules passed',
   'dash.progressValue': '{passed} of {total}',
   'dash.start': 'Start here',
   'dash.continue': 'Continue where you stopped',
-  'dash.lessonNext': 'Next incomplete lesson: {lesson}.',
-  'dash.assessmentNext': 'All written lessons are complete. Take the assessment next.',
-  'dash.openAssessment': '{module} assessment →',
-  'dash.noWrittenTitle':
-    'Every written module is passed',
+  'dash.lessonNext': 'Your next lesson: {title}.',
+  'dash.openLesson': 'Open lesson {lesson} →',
+  'dash.assessmentNext':
+    'You completed all the lessons of this module. The assessment is next.',
+  'dash.openAssessment': 'Open the {module} assessment →',
+  'dash.noWrittenTitle': 'You passed every module',
   'dash.noWrittenBody':
-    'You passed every written module in this revision. The capstones are below.',
+    'Good work. The capstones are below, and you can read each lesson again at any time.',
   'dash.completeTitle': 'Course complete',
   'dash.completeBody':
-    'You passed every written module and the six required capstones. For the capstones, the course checked your answers. It did not verify your code. The course gives no certificate.',
+    'You passed every module and the six required capstones. For the capstones, the course checked your answers, but it did not verify your code. The course gives no certificate.',
   'dash.openCurriculum': 'View the curriculum',
-  'dash.notice.title': 'What this revision can and cannot do',
   'dash.notice.body':
-    'Every written lesson is open. Start at M01 and follow the order, because later lessons use earlier ones. A module pass needs its lessons, its assessment and the pass of the written module before it.',
+    'Every lesson is open, so you can look around. We recommend that you start at M01 and follow the order, because later lessons use earlier ones. To pass a module, complete its lessons and pass its assessment. The assessment opens after you pass the module before it.',
   'dash.capstones': 'Capstones',
   'dash.capstonesBody':
-    'Six pension projects are required and six domain projects are optional. Every project brief is open now. The assessment of a project opens when its prerequisites pass. The course checks your exact answers. It does not check your project code.',
+    'These are larger projects, and they use what you learned in the lessons. Six pension projects are required, and six projects from other domains are optional. You can read each brief now. The assessment of a project opens when you pass its prerequisites. The course checks your exact answers, but it does not check your project code.',
   'dash.runsTitle': 'Course runs',
   'dash.runNone': 'No course run is stored yet.',
   'dash.runActiveLead': 'Active run {id}, started',
@@ -55,7 +55,7 @@ export const en = {
   'dash.runLineArchivedSuffix': ', archived',
   'dash.runLineOpenSuffix': ', not active',
   'dash.runsBody':
-    'Each course start is a run with its own seed. Restart and export are in Settings.',
+    'When you start the course again, you start a new run with new questions. You can restart the course and export your progress in Settings.',
   'dash.openSettings': 'Open Settings',
   'dash.archiveTitle': 'Archived progress',
   'dash.archiveNone':
@@ -85,19 +85,16 @@ export const en = {
 
   'curriculum.title': 'Curriculum',
   'curriculum.lead':
-    '43 modules in eight phases, then twelve capstones. Every written lesson is open. A prerequisite is advice for a lesson and a condition for an assessment.',
+    '43 modules in eight phases, and then twelve capstones. You can read every lesson now, in any order. An assessment opens after you pass the modules that it needs.',
+  'curriculum.phases': 'Go to a phase',
   'curriculum.prerequisites': 'Prerequisites',
   'curriculum.none': 'None',
   'curriculum.lessons': '{count} lessons',
   'curriculum.lessonOne': '1 lesson',
-  'curriculum.authored': '{count} written',
-  'curriculum.authoredOne': '1 written',
-  'curriculum.advice': 'Advice: finish {module} first. The lessons are open. The assessment needs that pass.',
-  'curriculum.baseline': 'Baseline modules',
+  'curriculum.advice': 'Comes after {module}',
   'curriculum.emptyLessons': 'No lessons yet for this module.',
   'curriculum.capstones': 'Capstones',
 
-  'capstone.title': 'Capstone workspace',
   'capstone.back': 'Back to the curriculum',
   'capstone.required': 'Required',
   'capstone.optional': 'Optional',
@@ -116,9 +113,9 @@ export const en = {
   'capstone.draftNotice':
     'This capstone has no assessment in this build. You can write and save work, but no pass can be recorded yet.',
   'capstone.reviewedNotice':
-    'An agent wrote and reviewed this capstone. No human expert reviewed it. To pass, give 10 of 10 exact answers, evidence in each part and notes. The course does not compile, run or verify your code. Run npx tsc --noEmit and your own tests in your terminal, and record the commands and results in your notes.',
+    'To pass, give 10 of 10 exact answers, evidence in each part and notes. The course does not compile, run or verify your code. So run npx tsc --noEmit and your own tests in your terminal, and put the commands and the results in your notes. An agent wrote and reviewed this capstone. No human expert reviewed it.',
   'capstone.runtimeNotice':
-    'TypeScript does not run in this browser build: there is no browser compiler or execution sandbox (ADR 0014, OI-006, OI-035). Run your code in your own terminal or editor.',
+    'TypeScript does not run in this browser build. Run your code in your own terminal or editor.',
   'capstone.brief': 'Project brief',
   'capstone.briefLead':
     'Read the brief first. It gives the rules, the sample data, the API and the acceptance criteria. An agent wrote it.',
@@ -139,26 +136,27 @@ export const en = {
   'capstone.submitBlocked': 'The pass was not recorded.',
   'capstone.assessmentTitle': 'Capstone assessment',
   'capstone.assessmentLead':
-    'Five parts with two questions each. To pass, give 10 of 10 exact answers. The rubric is a self-check guide and adds no points.',
+    'There are five parts with two questions each. Use the rubric to check your own work. It adds no points.',
   'capstone.noAttempts':
     'No attempts left. The limit is {max}. For three new attempts, reset chapter M13 or M14, or restart the course in Settings. Each of these actions also clears the module and the other capstone results that depend on it. The archive keeps them.',
   'capstone.assessmentRule':
-    'To pass, give 10 of 10 exact answers. One blank or wrong answer fails the attempt. Each part also needs written evidence that is not blank. Write a number with digits only, such as 12000, and an error code with its letters, such as TS1234. The engine does not grade the evidence text.',
+    'To pass, give 10 of 10 exact answers. One blank or wrong answer fails the attempt. Each part also needs written evidence that is not blank. Write a number with digits only, such as 12000, and an error code with its letters, such as TS1234. The course does not grade the evidence text.',
   'capstone.passEvidenceRule':
-    'A pass needs a non-blank evidence answer in all five parts and non-blank evidence notes here. If the notes are blank, the passing attempt is not recorded.',
+    'To pass, write evidence in all five parts and in the notes here. If the notes are blank, the course does not record the passing attempt.',
   'capstone.submitAttempt': 'Submit capstone attempt',
   'capstone.attemptBlocked': 'The attempt was not recorded.',
   'capstone.tooLong':
     'This project draft is longer than the {max} character limit and was not saved.',
 
-  'chapter.objectives': 'Learning objectives',
+  'chapter.objectives': 'What you will learn',
   'chapter.example': 'Worked example',
   'chapter.exampleSteps': '{count} steps',
   'chapter.exampleStep': '1 step',
-  'chapter.practice': 'Practice',
+  'chapter.practice': 'Your turn',
   'chapter.showAnswer': 'Show answer',
   'preview.banner': 'Preview. This page does not store progress.',
-  'preview.note': 'Review the explanation and the steps. Nothing here unlocks the module or counts as work.',
+  'preview.note':
+    'Read the full lesson here. To keep your progress, open its module from the curriculum.',
   'preview.back': 'Back to the curriculum',
   'visual.input': 'Input value',
   'visual.previous': 'Previous',
@@ -193,7 +191,7 @@ export const en = {
   'exercise.check.quote': 'Line {line}: close the quote.',
   'exercise.check.empty': 'Line {line}: the command name is empty.',
   'exercise.note':
-    'Your code is saved on this device. The progress export includes it. The check compares your commands; it does not run them.',
+    'Your code is saved on this device, and the progress export includes it. The check compares your commands, but it does not run them.',
   'chapter.nextLesson': 'Next lesson',
   'chapter.copy': 'Copy',
   'chapter.copied': 'Copied',
@@ -213,7 +211,7 @@ export const en = {
   'chapter.terminalNote':
     'Commands run in your own terminal; this page does not run them and shows no output.',
   'chapter.prereqAdvice':
-    'Advice: finish {module} first. These lessons are open now. The assessment opens after {module} passes.',
+    'It is better to finish {module} first, but you can read these lessons now. The assessment opens after you pass {module}.',
   'chapter.roadmap':
     'Roadmap. This module has no written lesson yet. It does not block other modules and does not count toward course completion.',
   'chapter.sources': 'Sources for this lesson',
@@ -224,7 +222,7 @@ export const en = {
   'chapter.sourcePanel': 'Open in the Sources panel',
   'chapter.resetTitle': 'Reset chapter',
   'chapter.resetBody':
-    'Start a new study cycle for {module}. Current lessons, attempts and pass for this chapter are archived and cleared.',
+    'Do you want to study {module} again from the start? A reset clears the current lessons, attempts and pass of this chapter, and it keeps a copy in the archive.',
   'chapter.resetConfirm': 'Reset {module} and start a new cycle?',
   'chapter.resetScope': 'This also clears current progress for {count} dependent chapters or capstones:',
   'chapter.resetScopeOne': 'This also clears current progress for 1 dependent chapter or capstone:',
@@ -237,9 +235,9 @@ export const en = {
 
   'workbench.title': 'Requirements workbench',
   'workbench.lead':
-    'A separate workspace: paste a business rule, mark its terms, and turn predicate terms into typed conditions. The later stages are not built yet. It is not gated by the course.',
+    'Use this page to work on a rule of your own. Paste a business rule, mark its terms, and turn the predicate terms into typed conditions. The course does not grade this page.',
   'workbench.status':
-    'Status in this revision: the requirement, the annotations and the predicates are stored in this browser. The model, type, code and test stages are not built.',
+    'You can use three stages now: the requirement, the annotations and the predicates. The model, type, code and test stages are not built.',
   'workbench.draftNotice':
     'Your draft is stored in this browser only, including its predicates. Export is not built yet.',
   'workbench.projectTitle': 'Project title',
@@ -330,17 +328,17 @@ export const en = {
   'workbench.predicates.staleAnnotation':
     'Stale annotation: review the predicates that read it.',
   'workbench.predicates.previewNote':
-    'Draft preview only: the browser does not compile TypeScript (ADR 0014).',
+    'This is only a preview of the draft. The browser does not compile TypeScript.',
 
   'assessment.title': 'Assessment',
   'assessment.back': 'Back to the chapter',
   'assessment.leadBank':
-    'Five parts with two questions each. To pass, give 10 of 10 exact answers. The rubric is a self-check guide and adds no points.',
+    'There are five parts with two questions each. Use the rubric to check your own work. It adds no points.',
   'assessment.reviewedNotice':
-    'An agent wrote and reviewed this assessment ({module}). No human expert reviewed it. The engine compares your exact answers. It does not grade your text. The reference answers appear after a pass or three attempts.',
+    'An agent wrote and reviewed this assessment ({module}). No human expert reviewed it. The course compares your exact answers, but it does not grade your text. The reference answers appear after a pass or three attempts.',
   'assessment.factCheckLegend': 'Exact answers',
   'assessment.factCheckRule':
-    'To pass, give 10 of 10 exact answers. One blank or wrong answer fails the attempt. Each part also needs written evidence that is not blank. Write a number with digits only, such as 12000, and an error code with its letters, such as TS1234. The engine does not grade the evidence text.',
+    'To pass, give 10 of 10 exact answers. One blank or wrong answer fails the attempt. Each part also needs written evidence that is not blank. Write a number with digits only, such as 12000, and an error code with its letters, such as TS1234. The course does not grade the evidence text.',
   'assessment.rubricCheck': 'Self-check (not scored)',
   'assessment.referenceTitle': 'Reference answers',
   'assessment.referenceLead':
@@ -348,28 +346,29 @@ export const en = {
   'assessment.referenceAnswer': 'Reference answer:',
   'assessment.modulePassed':
     'Module {module} is passed.',
+  'assessment.nextModule': 'Go to {module} →',
   'assessment.pendingPass':
-    'The attempt passed, but the module is not passed yet. Complete every written lesson and the prerequisite.',
+    'The attempt passed, but the module is not passed yet. Complete every lesson of this module and pass its prerequisite.',
   'assessment.evidenceRule': 'An attempt with a part that has no evidence cannot pass.',
   'assessment.locked':
-    'Pass {module} first. This assessment opens after that pass. The lessons of this module are open now.',
+    'Pass {module} first. This assessment opens after that pass. You can read the lessons of this module now.',
   'assessment.lessonsLabel': 'Lessons complete',
   'assessment.variantLabel': 'Attempt',
   'assessment.bestLabel': 'Best score',
-  'assessment.lessonsFirst': 'The module pass needs every written lesson complete first.',
+  'assessment.lessonsFirst':
+    'Complete all the lessons of this module too. The module pass needs them.',
   'assessment.lastAttempt': 'Last attempt',
   'assessment.score': 'Score: {score} of {max}.',
-  'assessment.engineNote': 'Engine note (English):',
+  'assessment.engineNote': 'Detail (English):',
   'assessment.noAttempts':
     'No attempts left. The limit is {max}. Study the reference answers, then reset the chapter to start a new cycle with three new attempts.',
   'assessment.formTitle': 'Attempt {variant} of {max}',
   'assessment.evidence': 'Your answer',
-  'assessment.rubricTitle': 'Rubric',
+  'assessment.rubricTitle': 'Rubric: check your own work',
   'assessment.rubricPart': 'Part',
   'assessment.rubricCriterion': 'Criterion',
   'assessment.hints': 'Hints used',
-  'assessment.criticalNote':
-    'The engine lists each blank or wrong exact answer as a critical error.',
+  'assessment.criticalNote': 'Each blank or wrong exact answer is a critical error.',
   'assessment.submit': 'Submit attempt',
   'assessment.history': 'Attempt history',
   'assessment.none': 'No attempts yet.',
@@ -381,7 +380,7 @@ export const en = {
   'assessment.status.CRITICAL_ERROR': 'Critical error',
   'assessment.status.MISSING_EVIDENCE': 'Missing evidence',
   'assessment.entry.body':
-    'Each assessment has 10 questions in five parts. To pass, give 10 of 10 exact answers. You have three attempts. After three failed attempts, you can reset the chapter.',
+    'Do you want to start? There are 10 questions in five parts, and you need 10 of 10 exact answers. You have three attempts. After three failed attempts, you can reset the chapter and try again.',
   'assessment.entry.none': 'No attempts yet.',
   'assessment.entry.count': 'Attempts so far: {count}.',
   'assessment.entry.passed': 'An attempt passed.',
@@ -586,26 +585,25 @@ export const en = {
   'error.docs': 'Schema: docs/CONTENT-SCHEMA.md',
 
   'policy.title': 'How to pass',
-  'policy.lead':
-    'The course uses these rules for each pass.',
+  'policy.lead': 'The same rules apply to each module and each capstone.',
   'policy.rule.score':
     'Give 10 of 10 exact answers in each assessment. One blank or wrong answer fails the attempt.',
   'policy.rule.all':
-    'Pass all {modules} written modules and the {capstones} required capstones.',
+    'Pass all {modules} modules and the {capstones} required capstones.',
   'policy.rule.critical':
     'Write evidence in each part. An attempt with a blank part does not pass.',
   'policy.rule.evidence':
-    'Write notes for each required capstone. The course checks the answers. It does not verify the code.',
+    'Write notes for each required capstone. The course checks the answers, but it does not verify the code.',
   'policy.rule.excel':
     'The optional Excel extension is ungraded and is not needed for course completion.',
   'policy.check.title': 'Course completion checklist',
   'policy.check.eligible': 'Every mandatory item is met.',
-  'policy.check.pending': 'Some mandatory work is still outstanding.',
+  'policy.check.pending': 'You still have work to do. This list shows what is left.',
   'policy.check.note':
     'The course gives no certificate.',
   'policy.check.link': 'Open the curriculum',
   'policy.met': 'Met',
-  'policy.outstanding': 'Outstanding',
+  'policy.outstanding': 'To do',
   'policy.count': '{done} of {total}',
   'policy.open.assessments': '{count} modules still open.',
   'policy.open.capstones': '{count} required capstones still open.',

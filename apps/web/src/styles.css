@@ -13,7 +13,7 @@
   --header-h: 3.5rem;
   --shell-max: 90rem;
   --workspace-max: 112rem;
-  --prose: min(68ch, 52rem);
+  --prose: min(60ch, 46rem);
   --max: var(--shell-max);
   --measure: var(--prose);
   --radius: 2px;
@@ -136,6 +136,11 @@ h3 {
   line-height: 1.25;
   font-weight: 400;
   text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 h1 {
@@ -453,7 +458,7 @@ pre,
 .lead {
   font-size: 1.1rem;
   color: var(--muted);
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 
 .small {
@@ -938,7 +943,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   margin: 0.75rem 0 0;
   color: var(--muted);
   font-size: 0.875rem;
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 
 .copy-button {
@@ -1077,18 +1082,17 @@ details[open] > .lesson-summary .lesson-toggle::before {
   margin-top: 0.75rem;
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--border);
-  border-left-width: 3px;
   border-radius: var(--radius);
   background: var(--bg-subtle);
   font-size: 0.9rem;
 }
 
 .exercise-result-pass {
-  border-left-color: var(--ok);
+  border-color: var(--ok);
 }
 
 .exercise-result-fail {
-  border-left-color: var(--warn);
+  border-color: var(--warn);
 }
 
 .exercise-result-head {
@@ -1189,7 +1193,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   margin: 0.75rem 0 0;
   font-size: 0.875rem;
   color: var(--muted);
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 
 .practice {
@@ -1275,14 +1279,32 @@ details[open] > .lesson-summary .lesson-toggle::before {
 }
 
 .phase-title {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
   margin: 1.5rem 0 0.25rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--border);
+}
+
+.phase-title:focus {
+  outline: none;
+}
+
+.phase-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phase-nav li {
+  margin: 0;
+}
+
+.phase-nav a {
+  display: inline-block;
+  padding: 0.25rem 0;
 }
 
 .module-list,
@@ -2006,13 +2028,15 @@ details[open] > .lesson-summary .lesson-toggle::before {
   margin-top: 0.25rem;
 }
 
-.reference-answer {
+.reference-answer,
+.rubric-details {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 0.65rem 0.8rem;
 }
 
-.reference-answer > summary {
+.reference-answer > summary,
+.rubric-details > summary {
   cursor: pointer;
   font-weight: 600;
 }
@@ -2072,7 +2096,6 @@ details[open] > .lesson-summary .lesson-toggle::before {
   margin: 0;
   padding: 0.85rem 1rem;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--bg-subtle);
   overflow-wrap: anywhere;
