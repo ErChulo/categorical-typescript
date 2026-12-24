@@ -197,30 +197,41 @@
       ],
       "predict": {
         "question": {
-          "en": "You are in the folder `pension-lab/src`, and `tsconfig.json` is in `pension-lab`. What does `npx tsc` use?",
-          "es": "Estás en la carpeta `pension-lab/src`, y `tsconfig.json` está en `pension-lab`. ¿Qué usa `npx tsc`?"
+          "en": "`pension-lab/tsconfig.json` has your settings. Somebody adds a second file, `src/tsconfig.json`, that contains only `{}`. You run `npx tsc` in the folder `src`. Which settings does the compiler use?",
+          "es": "`pension-lab/tsconfig.json` tiene tus ajustes. Alguien añade un segundo archivo, `src/tsconfig.json`, que contiene solo `{}`. Ejecutas `npx tsc` en la carpeta `src`. ¿Qué ajustes usa el compilador?"
         },
         "options": [
           {
             "text": {
-              "en": "The defaults of the compiler",
-              "es": "Los valores por defecto del compilador"
+              "en": "Your settings from `pension-lab`",
+              "es": "Tus ajustes de `pension-lab`"
             },
             "correct": false,
             "feedback": {
-              "en": "The compiler does not stop at the first folder. It searches the parents too.",
-              "es": "El compilador no para en la primera carpeta. Busca también en las superiores."
+              "en": "The compiler looks in the parent folder only when the current folder has no such file.",
+              "es": "El compilador mira en la carpeta superior solo cuando la carpeta actual no tiene ese archivo."
             }
           },
           {
             "text": {
-              "en": "The `tsconfig.json` in `pension-lab`",
-              "es": "El `tsconfig.json` de `pension-lab`"
+              "en": "The two files together",
+              "es": "Los dos archivos juntos"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The search stops at the first file. It does not add the files together.",
+              "es": "La búsqueda para en el primer archivo. No junta los archivos."
+            }
+          },
+          {
+            "text": {
+              "en": "Only the file in `src`",
+              "es": "Solo el archivo de `src`"
             },
             "correct": true,
             "feedback": {
-              "en": "`src` has no such file, so the compiler looks in the parent folder and finds it.",
-              "es": "`src` no tiene ese archivo, así que el compilador mira en la carpeta superior y lo encuentra."
+              "en": "The file is empty, so your settings are gone, and no message tells you. One small file can hide a large one.",
+              "es": "El archivo está vacío, así que tus ajustes ya no están, y ningún mensaje te avisa. Un archivo pequeño puede ocultar uno grande."
             }
           }
         ]

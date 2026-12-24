@@ -175,7 +175,48 @@
           "en": "For the documents, the simple solution uses `documents.every((complete) => complete)`. For an empty list, `every` gives `true`. The program pays a member without documents, and there is no error message.",
           "es": "Para los documentos, la solución simple usa `documents.every((complete) => complete)`. Con una lista vacía, `every` da `true`. El programa paga a un miembro sin documentos, y no hay ningún mensaje de error."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A loop finds the largest amount. It starts with 0 and keeps the larger number each time. The list has two corrections, -50 and -20 (fictional). What does it give?",
+          "es": "Un bucle busca el importe mayor. Empieza con 0 y guarda cada vez el número mayor. La lista tiene dos correcciones, -50 y -20 (ficticias). ¿Qué da?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "-20",
+              "es": "-20"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This is the largest amount in the list, but 0 is larger, and the loop started with 0.",
+              "es": "Este es el importe mayor de la lista, pero 0 es mayor, y el bucle empezó con 0."
+            }
+          },
+          {
+            "text": {
+              "en": "0",
+              "es": "0"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "0 is not in the list. It is a safe start for a sum, but not for a maximum. Each operation has its own start value.",
+              "es": "0 no está en la lista. Es un comienzo seguro para una suma, pero no para un máximo. Cada operación tiene su propio valor inicial."
+            }
+          },
+          {
+            "text": {
+              "en": "-50",
+              "es": "-50"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "-50 is the smallest number here.",
+              "es": "-50 es aquí el número menor."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -232,7 +273,158 @@
             "es": "Termina con la identidad, y `x` no cambia."
           }
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Path 1 joins the two parts and adds the complete list. Path 2 adds each part and then combines the two totals. The two paths give 400.",
+          "es": "El camino 1 une las dos partes y suma la lista completa. El camino 2 suma cada parte y después combina los dos totales. Los dos caminos dan 400."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "cut-the-list",
+          "title": "Cut the list, get the same total",
+          "objects": [
+            {
+              "id": "a",
+              "label": "T[], T[]"
+            },
+            {
+              "id": "b",
+              "label": "T[]"
+            },
+            {
+              "id": "c",
+              "label": "T, T"
+            },
+            {
+              "id": "d",
+              "label": "T"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "join",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "fold",
+              "from": "b",
+              "to": "d"
+            },
+            {
+              "id": "h",
+              "label": "fold, fold",
+              "from": "a",
+              "to": "c"
+            },
+            {
+              "id": "i",
+              "label": "•",
+              "from": "c",
+              "to": "d"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "fold ∘ join = • ∘ (fold, fold)",
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [
+                "h",
+                "i"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "100 | 250 50",
+          "b": "100 250 50",
+          "c": "100, 300",
+          "d": "400"
+        },
+        "unit": {
+          "en": "Contributions in euros (fictional).",
+          "es": "Aportaciones en euros (ficticias)."
+        },
+        "money": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "check": {
+          "question": {
+            "en": "Now the second part is the empty list. Which law keeps the total at 400?",
+            "es": "Ahora la segunda parte es la lista vacía. ¿Qué ley mantiene el total en 400?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`x • e = x`",
+                "es": "`x • e = x`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The empty part gives `e`, and `400 • e` is 400. With a wrong `e`, each cut changes the total.",
+                "es": "La parte vacía da `e`, y `400 • e` es 400. Con un `e` incorrecto, cada corte cambia el total."
+              }
+            },
+            {
+              "text": {
+                "en": "`e • x = x`",
+                "es": "`e • x = x`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This law is for an empty first part.",
+                "es": "Esta ley es para una primera parte vacía."
+              }
+            },
+            {
+              "text": {
+                "en": "`x • y = y • x`",
+                "es": "`x • y = y • x`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A monoid does not promise this law. Here the order did not change.",
+                "es": "Un monoide no promete esta ley. Aquí el orden no ha cambiado."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

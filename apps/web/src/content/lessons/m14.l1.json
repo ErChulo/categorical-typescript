@@ -173,7 +173,48 @@
           "en": "A salary that is not in the table has no answer. For a finite list, the table and the function have the same information. But the salaries are not a short list.",
           "es": "Un salario que no está en la tabla no tiene respuesta. Con una lista finita, la tabla y la función tienen la misma información. Pero los salarios no son una lista corta."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The table has rows for the salaries 1000 and 2000 only. Somebody writes `quoteTable.basic[2500] + 10`. What occurs?",
+          "es": "La tabla tiene filas solo para los salarios 1000 y 2000. Alguien escribe `quoteTable.basic[2500] + 10`. ¿Qué ocurre?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "The compiler shows an error.",
+              "es": "El compilador muestra un error."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The type of the table promises a number for each salary, so the compiler accepts the line.",
+              "es": "El tipo de la tabla promete un número para cada salario, así que el compilador acepta la línea."
+            }
+          },
+          {
+            "text": {
+              "en": "The result is 10.",
+              "es": "El resultado es 10."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The absent row is `undefined`, and not 0.",
+              "es": "La fila que falta es `undefined`, y no 0."
+            }
+          },
+          {
+            "text": {
+              "en": "The result is `NaN`.",
+              "es": "El resultado es `NaN`."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "`undefined + 10` is `NaN`. A table has gaps, but a total function has none.",
+              "es": "`undefined + 10` es `NaN`. Una tabla tiene huecos, pero una función total no tiene ninguno."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -282,6 +323,129 @@
             }
           ]
         ]
+      },
+      "figure": {
+        "caption": {
+          "en": "An arrow from `1` selects one value. Path 1 selects the band and then makes its rule. Path 2 selects the rule immediately. `B^A` is the type of the functions from a salary to a quote.",
+          "es": "Una flecha desde `1` elige un valor. El camino 1 elige la banda y después hace su regla. El camino 2 elige la regla de inmediato. `B^A` es el tipo de las funciones de un salario a una cotización."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "a-rule-is-a-value",
+          "title": "A rule is a value too",
+          "objects": [
+            {
+              "id": "a",
+              "label": "1"
+            },
+            {
+              "id": "b",
+              "label": "Band"
+            },
+            {
+              "id": "c",
+              "label": "B^A"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "'plus'",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "curry(quote)",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "plusRule",
+              "from": "a",
+              "to": "c"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "curry(quote) ∘ 'plus' = plusRule",
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [
+                "h"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "b": "plus",
+          "c": "8%"
+        },
+        "check": {
+          "question": {
+            "en": "The office adds a third band with its own percentage. Which function must you change?",
+            "es": "La oficina añade una tercera banda con su propio porcentaje. ¿Qué función debes cambiar?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`quote`",
+                "es": "`quote`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Only the rule knows the bands. The other two operate on each type, so they stay the same.",
+                "es": "Solo la regla conoce las bandas. Las otras dos funcionan con cualquier tipo, así que no cambian."
+              }
+            },
+            {
+              "text": {
+                "en": "`curry`",
+                "es": "`curry`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`curry` never reads the band. It only gives the inputs one at a time.",
+                "es": "`curry` no lee nunca la banda. Solo da las entradas una a una."
+              }
+            },
+            {
+              "text": {
+                "en": "`evalFunction`",
+                "es": "`evalFunction`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`evalFunction` applies a function to its input, for each function.",
+                "es": "`evalFunction` aplica una función a su entrada, para cualquier función."
+              }
+            }
+          ]
+        }
       }
     },
     {

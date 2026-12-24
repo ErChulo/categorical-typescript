@@ -11,7 +11,7 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   question. All data is fictional.
 - Module 39 has two charts of time. You select how many questions are open at the same time, and
   read when the last answer comes.
-- Each lesson of modules 2 to 6, 9 to 12, 15, 16, 17, 19, 20, 21, 28, 32, 33, 37 to 41 and 43 has
+- Each lesson of modules 2 to 6, 9 to 22, 28, 32, 33, 37 to 41 and 43 has
   a figure and a question that you answer before you read on. No answer is stored.
 - Amounts of money have their own colour in the charts and in the new figures.
 

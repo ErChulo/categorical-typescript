@@ -177,30 +177,41 @@
       ],
       "predict": {
         "question": {
-          "en": "The package has type commonjs, and one file has the name `rate.mjs`. How does Node.js read this file?",
-          "es": "El paquete tiene type commonjs, y un archivo se llama `rate.mjs`. ¿Cómo lee Node.js este archivo?"
+          "en": "The package has type module. An old file, `settings.js`, uses `require`, so it stops with an error. You must not change its code. What do you do?",
+          "es": "El paquete tiene type module. Un archivo antiguo, `settings.js`, usa `require`, así que para con un error. No debes cambiar su código. ¿Qué haces?"
         },
         "options": [
           {
             "text": {
-              "en": "As CommonJS",
-              "es": "Como CommonJS"
+              "en": "Change the name to `settings.cjs`.",
+              "es": "Cambiar el nombre a `settings.cjs`."
             },
-            "correct": false,
+            "correct": true,
             "feedback": {
-              "en": "The field type is only for the .js files.",
-              "es": "El campo type es solo para los archivos .js."
+              "en": "The extension decides for this one file, and the other files stay ES modules.",
+              "es": "La extensión decide para este único archivo, y los otros archivos siguen siendo módulos ES."
             }
           },
           {
             "text": {
-              "en": "As an ES module",
-              "es": "Como un módulo ES"
+              "en": "Change the name to `settings.mjs`.",
+              "es": "Cambiar el nombre a `settings.mjs`."
             },
-            "correct": true,
+            "correct": false,
             "feedback": {
-              "en": "Node.js reads the extension first, and .mjs is always an ES module.",
-              "es": "Node.js lee primero la extensión, y .mjs es siempre un módulo ES."
+              "en": "This is always an ES module, and `require` does not exist there.",
+              "es": "Esto es siempre un módulo ES, y `require` no existe ahí."
+            }
+          },
+          {
+            "text": {
+              "en": "Change the type to commonjs.",
+              "es": "Cambiar type a commonjs."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This repairs one file, but it changes the format of each .js file in the package.",
+              "es": "Esto arregla un archivo, pero cambia el formato de cada archivo .js del paquete."
             }
           }
         ]
