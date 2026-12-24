@@ -118,6 +118,8 @@ Space and shape
   its thumb stays below the point that it moves. The rule has the text colour, and blue is only the
   value that the learner moves or the filled part of an amount. One line below gives the result.
   A period with no salary has no box and says "no rate"; it never shows 0%.
+  Use one only when it shows a relation of the lesson: a limit in time, a step function, or a part of
+  a whole. A lesson has at most three figures and charts.
 - The two legend rows of a figure are buttons. Select a path, and the line of the other path becomes faint.
 - Composition lab: the same boxes and the same two path styles as a figure.
 - Definition and law: one hairline row with the kind, the name, the formula on its own line and one
@@ -148,7 +150,10 @@ Space and shape
 
 ## Motion
 
-None by default. Reduced motion is respected. No entrance animation.
+Only the learner starts motion. In a figure or a lab, a value can move along a path after the learner
+selects a control, and the motion shows one relation, such as a composition. Nothing moves when a
+page opens or scrolls: no entrance animation, no loop and no reward effect. With reduced motion, the
+figure shows each step as a static state, and the learner can reach the same result.
 
 ## Voice
 
