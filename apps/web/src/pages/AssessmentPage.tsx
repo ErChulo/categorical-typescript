@@ -212,7 +212,7 @@ export function AssessmentPage() {
         </p>
       </header>
 
-      <p className="banner banner-text" role="note">
+      <p className="banner" role="note">
         {t('assessment.reviewedNotice', { module: module.id })}
       </p>
 

@@ -48,7 +48,7 @@ Type
 - Body: `'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif`.
 - Code: `'Cascadia Mono', 'Cascadia Code', Consolas, Menlo, Monaco, monospace`.
 - h1: `clamp(2rem, 3.4vw, 3rem)`, weight 300. h2: `1.6rem`, weight 400. h3: `1.15rem`, weight 600.
-- Body 1rem / 1.65. Measure `60ch` (`--measure`): fewer than 80 characters for each line,
+- Body 1rem / 1.65. Measure `58ch` (`--measure`): most lines have fewer than 80 characters,
   because `ch` is the width of a digit and most letters are narrower.
 
 - Below a heading there are four sizes: `--fs-xs` 0.75rem (labels), `--fs-sm` 0.875rem (notes,

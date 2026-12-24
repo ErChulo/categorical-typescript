@@ -14,7 +14,7 @@
   --header-h: 3.5rem;
   --shell-max: 90rem;
   --workspace-max: 112rem;
-  --prose: min(60ch, 46rem);
+  --prose: min(58ch, 46rem);
   --max: var(--shell-max);
   --measure: var(--prose);
   --radius: 2px;
@@ -531,7 +531,7 @@ pre,
 .button-ghost {
   background: var(--bg);
   color: var(--text);
-  border-color: var(--border-strong);
+  border-color: var(--control-edge);
   font-weight: 500;
 }
 
@@ -622,10 +622,6 @@ pre,
   border: 1px solid var(--border);
   border-radius: var(--radius);
   font-size: var(--fs-md);
-  max-width: none;
-}
-
-.banner-text {
   max-width: var(--measure);
 }
 
@@ -1668,7 +1664,9 @@ section.phase {
   overflow-wrap: anywhere;
 }
 
+/* The space of one screen, so nothing below jumps when the content arrives. */
 .loading {
+  min-height: 100vh;
   padding: 2rem;
   color: var(--muted);
 }
@@ -2554,6 +2552,7 @@ section.phase {
 }
 .composition-controls input[type='range'] {
   flex: 1 1 12rem;
+  min-height: 1.5rem;
   accent-color: var(--accent);
 }
 .composition-input-value {
@@ -2593,7 +2592,7 @@ section.phase {
     display: flex;
     align-items: stretch;
     justify-content: center;
-    width: 0.75rem;
+    width: 1.5rem;
     min-height: 8rem;
     cursor: col-resize;
     touch-action: none;
@@ -2823,7 +2822,7 @@ section.phase {
 
 .brief p,
 .brief li {
-  max-width: 72ch;
+  max-width: var(--measure);
 }
 
 /* The briefs have long inline code. It wraps so that a phone never scrolls the page sideways. */
@@ -3127,6 +3126,7 @@ h3 + .evidence {
 
 /* A link that stands alone on its line needs a 24px target. */
 .source-ref-list a,
+.source-card > p > a,
 .table td > a {
   display: inline-block;
   min-height: 1.5rem;
@@ -3448,4 +3448,16 @@ h3 + .evidence {
   .segment {
     padding-inline: 0.3rem;
   }
+}
+
+/* Long table cells keep the length of a text line. */
+.brief-table td > div,
+.brief-table td {
+  max-width: var(--measure);
+}
+.glossary-table {
+  max-width: 57rem;
+}
+.banner + .banner {
+  margin-top: 0.75rem;
 }

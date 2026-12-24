@@ -2921,6 +2921,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await d06Inputs.nth(3).fill('0');
+  await page.getByLabel('Evidence and notes').fill('Notes of the first attempt.');
   await page.waitForTimeout(1100);
   await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
