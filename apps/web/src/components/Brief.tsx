@@ -85,7 +85,8 @@ function table(lines: readonly string[], key: number): ReactNode {
 /**
  * Put the situation first. A brief file starts with its review status, the fictional-domain notice
  * and a copy of the title; on the page the title is already the heading, and the status and the
- * notice come directly after the situation. No other text changes.
+ * notice come directly after the situation. The parts of the brief move up one heading level,
+ * because the heading above them is not shown. No other text changes.
  */
 export function situationFirst(source: string): string {
   const parts =
@@ -94,7 +95,11 @@ export function situationFirst(source: string): string {
     );
   if (parts === null) return source;
   const [all, title = '', notice = '', situation = ''] = parts;
-  return `${title}\n${situation}${notice.trim()}\n\n${source.slice(parts.index + all.length)}`;
+  const rest = source.slice(parts.index + all.length);
+  const next = rest.search(/^## /m);
+  const end = next === -1 ? rest.length : next;
+  const up = (text: string): string => text.replace(/^### /gm, '## ');
+  return `${title}\n${up(situation)}${notice.trim()}\n\n${up(rest.slice(0, end))}${rest.slice(end)}`;
 }
 
 /** Shows the Markdown subset of the capstone briefs. The page has the title, so `# ` is not shown. */

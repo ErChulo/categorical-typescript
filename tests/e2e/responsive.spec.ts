@@ -265,8 +265,11 @@ test('the wide workspace exceeds 1200 px and prose stays between 60 and 75 chara
         }
         paragraphs.push(rect.width / chFor(element));
       }
+      // The code and a figure use the wide column. The paragraph limit above still covers their text.
       const lessonColumns = Array.from(
-        document.querySelectorAll('.lesson-body > .lesson-section:not(.composition-lab)'),
+        document.querySelectorAll(
+          '.lesson-body > .lesson-section:not(.composition-lab, .worked-example, :has(> .diagram-figure))',
+        ),
       )
         .filter((element) => element.getBoundingClientRect().width > 0)
         .map((element) => element.getBoundingClientRect().width / chFor(element));
@@ -764,6 +767,9 @@ test('composition values, diagram and playback survive resizing', async ({ page 
     'Step 3: g sends 16 to 26. The composition gives 26.',
     { timeout: 4_000 },
   );
+  // h(8) = 2 * 8 + 10 = 26, the same value as g(f(8)).
+  const direct = 'Step 4: h sends 8 directly to 26. The two paths agree.';
+  await expect(page.locator('.composition-trace')).toContainText(direct, { timeout: 4_000 });
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeDisabled();
 
   const log = await page.evaluate(
@@ -776,7 +782,7 @@ test('composition values, diagram and playback survive resizing', async ({ page 
   expect(step3).toBeGreaterThan(step2);
   const final = await snapshot();
   expect(final.nodes).toEqual(['8', '16', '26']);
-  expect(final.trace).toBe('Step 3: g sends 16 to 26. The composition gives 26.');
+  expect(final.trace).toBe(direct);
   expect(final.viewBox).toBe('0 0 640 205');
   expect(final.activeLines).toBe(3);
   expect(final.overflow).toBeLessThanOrEqual(1);

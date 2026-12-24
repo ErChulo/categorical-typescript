@@ -92,7 +92,8 @@ describe('situationFirst', () => {
     expect(Object.keys(briefs).length).toBe(24);
     for (const [path, source] of Object.entries(briefs)) {
       const shown = situationFirst(source);
-      expect(shown.split('\n').find((line) => line.startsWith('##')), path).toMatch(/^### Situa/);
+      expect(shown.split('\n').find((line) => line.startsWith('##')), path).toMatch(/^## Situa/);
+      expect(shown, path).not.toMatch(/^### /m);
       const notice = source.split('\n').find((line) => line.startsWith('## '))!;
       expect(shown, path).toContain(notice);
     }
