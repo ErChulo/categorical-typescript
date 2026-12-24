@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 5,
+  "id": "M16.L2",
+  "moduleId": "M16",
+  "title": {
+    "en": "Extend a record without a silent conflict",
+    "es": "Extiende un registro sin un conflicto silencioso"
+  },
+  "concepts": [
+    "C-INTERFACES-ALIASES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M15"
+    ],
+    "lessons": [
+      "M16.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "interfaces",
+      "intersection-types",
+      "literal-types",
+      "union-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-ALIASES-INTERFACES",
+        "locator": "Differences Between Type Aliases and Interfaces",
+        "supportedClaim": "A type alias cannot be opened again to add properties, and an interface can."
+      },
+      {
+        "sourceId": "SRC-TS-EXTENSION-INTERSECTION",
+        "locator": "Interface Extension vs. Intersection",
+        "supportedClaim": "The main difference between interface extension and intersection is how they handle conflicts."
+      },
+      {
+        "sourceId": "SRC-TS-DECLARATION-MERGING",
+        "locator": "Merging Interfaces",
+        "supportedClaim": "Two interfaces with the same name in the same scope join their members in one interface."
+      }
+    ],
+    "adaptationDescription": "The comparison of interfaces and aliases and the merge of declarations come from the TypeScript handbook. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Extend a base record and make one field more exact.",
+      "es": "Extender un registro base y hacer más exacto un campo."
+    },
+    {
+      "en": "Compare a conflict in `extends` with a conflict in `&`.",
+      "es": "Comparar un conflicto en `extends` con un conflicto en `&`."
+    },
+    {
+      "en": "Choose an interface or an alias, and give a reason.",
+      "es": "Elegir una interfaz o un alias y dar una razón."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"Each case has a number, a start day and a status: open, suspended or closed. A closed case also has an end day. The duration goes from the start day to the end day. For a case that is not closed, it goes to today.\"",
+          "es": "Esta regla de pensiones es ficticia: «Cada expediente tiene un número, un día de inicio y un estado: open, suspended o closed. Un expediente cerrado tiene además un día final. La duración va del día de inicio al día final. En un expediente que no está cerrado, va hasta hoy»."
+        },
+        {
+          "en": "Days are whole numbers. The end day belongs only to a closed case.",
+          "es": "Los días son números enteros. El día final pertenece solo a un expediente cerrado."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution has one interface with `closedOn?: number`. The duration is `(closedOn ?? today) - openedOn`. It is one line, and it is correct for correct records.",
+          "es": "La solución simple tiene una interfaz con `closedOn?: number`. La duración es `(closedOn ?? today) - openedOn`. Es una línea, y es correcta con registros correctos."
+        },
+        {
+          "en": "A closed case with no end day also compiles. Its duration then increases each day, and nobody sees an error.",
+          "es": "Un expediente cerrado sin día final también compila. Entonces su duración aumenta cada día, y nadie ve un error."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Extension and conflict",
+        "es": "Extensión y conflicto"
+      },
+      "paragraphs": [
+        {
+          "en": "`interface ClosedCase extends CaseBase` starts with the fields of the base and adds fields. It can also make a field more exact: `status: 'closed'` is one of the three statuses. Each `ClosedCase` is then assignable to `CaseBase`.",
+          "es": "`interface ClosedCase extends CaseBase` empieza con los campos de la base y añade campos. También puede hacer más exacto un campo: `status: 'closed'` es uno de los tres estados. Entonces cada `ClosedCase` es asignable a `CaseBase`."
+        },
+        {
+          "en": "A wrong extension, such as `status: number`, breaks this relation. With `extends`, the compiler reports TS2430 at the declaration. With `CaseBase & { status: number }` the declaration compiles. The field has the type `CaseStatus & number`, which is `never`, so you see the error only when you make a value.",
+          "es": "Una extensión incorrecta, como `status: number`, rompe esta relación. Con `extends`, el compilador informa de TS2430 en la declaración. Con `CaseBase & { status: number }` la declaración compila. El campo tiene el tipo `CaseStatus & number`, que es `never`, así que ves el error solo cuando creas un valor."
+        },
+        {
+          "en": "An alias can name each type, also a union: `type PensionCase = ActiveCase | ClosedCase`. An interface cannot name a union. In the other direction, two interfaces with the same name in one file join their fields. Two aliases with the same name are an error.",
+          "es": "Un alias puede nombrar cualquier tipo, también una unión: `type PensionCase = ActiveCase | ClosedCase`. Una interfaz no puede nombrar una unión. En la otra dirección, dos interfaces con el mismo nombre en un archivo juntan sus campos. Dos alias con el mismo nombre son un error."
+        },
+        {
+          "en": "A good choice: use an interface for a record that others extend, and an alias for a union, a function type or a literal type.",
+          "es": "Una buena elección: usa una interfaz para un registro que otros extienden, y un alias para una unión, un tipo de función o un tipo literal."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that a closed case has an end day, and that the extension agrees with the base. It does not check that the end day is after the start day.",
+          "es": "El compilador comprueba que un expediente cerrado tenga un día final y que la extensión concuerde con la base. No comprueba que el día final sea posterior al día de inicio."
+        },
+        {
+          "en": "The tests sample the three statuses, and one closed case on two different days.",
+          "es": "Las pruebas muestrean los tres estados, y un expediente cerrado en dos días distintos."
+        },
+        {
+          "en": "A proof reads `daysOpen`. In the branch `closed`, the expression is `closedOn - openedOn`, and `today` is not in it. So the duration of a closed case does not depend on today, for each day.",
+          "es": "Una demostración lee `daysOpen`. En la rama `closed`, la expresión es `closedOn - openedOn`, y `today` no está en ella. Por eso la duración de un expediente cerrado no depende de hoy, para cada día."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare an optional field with an extended interface.",
+      "es": "Continúa en pension-lab. Compara un campo opcional con una interfaz extendida."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/case-simple.ts\nexport interface LooseCase {\n  readonly caseId: string;\n  readonly openedOn: number;\n  readonly status: 'open' | 'suspended' | 'closed';\n  readonly closedOn?: number;\n}\n\nexport function looseDays(item: LooseCase, today: number): number {\n  return (item.closedOn ?? today) - item.openedOn;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/case-simple.ts. The end day is optional for each status.",
+          "es": "Guarda esto como src/case-simple.ts. El día final es opcional en cada estado."
+        }
+      },
+      {
+        "text": "// src/case.ts\nexport type CaseStatus = 'open' | 'suspended' | 'closed';\n\nexport interface CaseBase {\n  readonly caseId: string;\n  readonly openedOn: number;\n  readonly status: CaseStatus;\n}\n\nexport interface ActiveCase extends CaseBase {\n  readonly status: 'open' | 'suspended';\n}\n\nexport interface ClosedCase extends CaseBase {\n  readonly status: 'closed';\n  readonly closedOn: number;\n}\n\nexport type PensionCase = ActiveCase | ClosedCase;\n\nexport function daysOpen(item: PensionCase, today: number): number {\n  const end = item.status === 'closed' ? item.closedOn : today;\n  return end - item.openedOn;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/case.ts. Two interfaces extend the base. The alias names their union.",
+          "es": "Guarda esto como src/case.ts. Dos interfaces extienden la base. El alias nombra su unión."
+        }
+      },
+      {
+        "text": "// src/case-checks.ts\nimport type { CaseBase, PensionCase } from './case.js';\n\n// @ts-expect-error a closed case needs an end day.\nexport const noEnd: PensionCase = { caseId: 'C-1', openedOn: 10, status: 'closed' };\n\n// @ts-expect-error a number is not one of the statuses.\nexport interface WrongCase extends CaseBase {\n  readonly status: number;\n}\n\n// This declaration has the same mistake, and it compiles.\nexport type SilentCase = CaseBase & { readonly status: number };\n// @ts-expect-error no value can have the type never.\nexport const silent: SilentCase = { caseId: 'C-2', openedOn: 10, status: 1 };\n\ninterface Note {\n  readonly text: string;\n}\ninterface Note {\n  readonly author: string;\n}\n// @ts-expect-error the two declarations are one interface, so author is necessary.\nexport const note: Note = { text: 'call the member' };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/case-checks.ts. The four marked lines are expected errors. SilentCase shows a conflict that you see late.",
+          "es": "Guarda esto como src/case-checks.ts. Las cuatro líneas marcadas son errores esperados. SilentCase muestra un conflicto que ves tarde."
+        }
+      },
+      {
+        "text": "// test/case.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { looseDays } from '../dist/case-simple.js';\nimport { daysOpen } from '../dist/case.js';\n\ntest('a loose closed case can continue to count', () => {\n  const item = { caseId: 'C-1', openedOn: 10, status: 'closed' };\n  assert.equal(looseDays(item, 30), 20);\n  assert.equal(looseDays(item, 31), 21);\n});\n\ntest('a case that is not closed counts to today', () => {\n  for (const status of ['open', 'suspended']) {\n    assert.equal(daysOpen({ caseId: 'C-1', openedOn: 10, status }, 30), 20);\n  }\n});\n\ntest('a closed case does not depend on today', () => {\n  const item = { caseId: 'C-1', openedOn: 10, status: 'closed', closedOn: 25 };\n  assert.equal(daysOpen(item, 30), 15);\n  assert.equal(daysOpen(item, 300), 15);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/case.test.js. The first test shows the mistake of the simple solution.",
+          "es": "Guarda esto como test/case.test.js. La primera prueba muestra el error de la solución simple."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/case.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 3 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 3 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M16.L2.P1",
+      "question": {
+        "en": "You need a name for `PensionCase | undefined`. Do you use an interface or an alias?",
+        "es": "Necesitas un nombre para `PensionCase | undefined`. ¿Usas una interfaz o un alias?"
+      },
+      "answer": {
+        "en": "An alias, for example `type FoundCase = PensionCase | undefined`. An interface cannot name a union.",
+        "es": "Un alias, por ejemplo `type FoundCase = PensionCase | undefined`. Una interfaz no puede nombrar una unión."
+      }
+    },
+    {
+      "id": "M16.L2.P2",
+      "question": {
+        "en": "Write `type A = CaseBase & { readonly status: 'open' }`. Is there a conflict? What is the type of `status`?",
+        "es": "Escribe `type A = CaseBase & { readonly status: 'open' }`. ¿Hay un conflicto? ¿Cuál es el tipo de `status`?"
+      },
+      "answer": {
+        "en": "There is no conflict. The type of `status` is `CaseStatus & 'open'`, which is `'open'`. The intersection of a set with a part of it is this part. A conflict occurs only when the intersection is empty.",
+        "es": "No hay conflicto. El tipo de `status` es `CaseStatus & 'open'`, que es `'open'`. La intersección de un conjunto con una parte de él es esa parte. Hay un conflicto solo cuando la intersección está vacía."
+      }
+    },
+    {
+      "id": "M16.L2.P3",
+      "question": {
+        "en": "New fictional rule: \"A suspended case also has the day of the suspension. Its duration goes to that day.\" Which declarations change? Write the new `daysOpen`.",
+        "es": "Regla ficticia nueva: «Un expediente suspendido tiene además el día de la suspensión. Su duración va hasta ese día». ¿Qué declaraciones cambian? Escribe la función `daysOpen` nueva."
+      },
+      "answer": {
+        "en": "Let `ActiveCase` have only `status: 'open'`. Add `interface SuspendedCase extends CaseBase { readonly status: 'suspended'; readonly suspendedOn: number }`, and add it to the union. In `daysOpen`, use a `switch` on `item.status` with one end day for each case: `today`, `item.suspendedOn` and `item.closedOn`. The base and `ClosedCase` do not change. The data in the old tests must also change.",
+        "es": "Deja en `ActiveCase` solo `status: 'open'`. Añade `interface SuspendedCase extends CaseBase { readonly status: 'suspended'; readonly suspendedOn: number }` y añádela a la unión. En `daysOpen`, usa un `switch` sobre `item.status` con un día final en cada caso: `today`, `item.suspendedOn` e `item.closedOn`. La base y `ClosedCase` no cambian. Los datos de las pruebas antiguas también deben cambiar."
+      }
+    }
+  ]
+}

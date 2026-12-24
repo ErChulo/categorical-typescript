@@ -385,10 +385,13 @@ describe('run assignments', () => {
 describe('progress rules', () => {
   it('opens every written module from fresh progress and shows the rest as roadmap', () => {
     for (const module of COURSE_MODULES) {
-      expect(deriveModuleStatus(fresh(), module, COURSE_MODULES)).toBe(
-        authoredLessons(module).length > 0 ? 'AVAILABLE' : 'ROADMAP',
-      );
+      expect(deriveModuleStatus(fresh(), module, COURSE_MODULES)).toBe('AVAILABLE');
     }
+    // The course has no roadmap module now, so this one is made for the test.
+    const modules = COURSE_MODULES.map((module) =>
+      module.id === 'M43' ? { ...module, lessons: [] } : module,
+    );
+    expect(deriveModuleStatus(fresh(), modules.at(-1)!, modules)).toBe('ROADMAP');
     expect(missingPrerequisites(fresh(), m01)).toEqual([]);
     expect(missingPrerequisites(fresh(), m02)).toEqual(['M01']);
   });
@@ -540,6 +543,13 @@ describe('next module step', () => {
       );
     }
     expect(nextModuleStep(passed(written), COURSE_MODULES)).toBeNull();
+
+    // M20 has no lessons in this list: the step after M19 is M21.
+    const modules = COURSE_MODULES.map((module) =>
+      module.id === 'M20' ? { ...module, lessons: [] } : module,
+    );
+    const upToM19 = modules.slice(0, modules.findIndex((module) => module.id === 'M20'));
+    expect(nextModuleStep(passed(upToM19), modules)?.module.id).toBe('M21');
   });
 });
 
@@ -869,6 +879,18 @@ describe('progress schema', () => {
     if (!parsed.ok) throw new Error(parsed.error);
     expect(parsed.record.courseRevision).toBe(COURSE_REVISION);
     expect(parsed.record.waivedPrerequisites).toEqual(['M08']);
+  });
+
+  it.each(['M17', 'M22', 'M26'])('keeps the old rule for %s when new modules come before it', (id) => {
+    const old = {
+      ...fresh(),
+      courseRevision: '2026.3',
+      modules: { [id]: { lessonsCompleted: [`${id}.L1`], passedAt: null, attempts: [] } },
+    };
+    const parsed = parseProgressText(JSON.stringify(old));
+    if (!parsed.ok) throw new Error(parsed.error);
+    expect(parsed.record.courseRevision).toBe(COURSE_REVISION);
+    expect(parsed.record.waivedPrerequisites).toEqual([id]);
   });
 
   it('gives no waiver to a learner with no work in M13 and leaves an unknown revision alone', () => {

@@ -2,6 +2,27 @@
 
 All notable changes to this repository. Versions follow Keep a Changelog.
 
+## [1.2.0] - 2026-12-23
+
+### Added
+
+- Lesson 8.2: the identity laws and associativity as tests, and a mistake that they do not find.
+- Modules 15, 16 and 18 to 21, which complete the phase on the type system. Each has two lessons and
+  one assessment.
+- Modules 25 and 27 to 32, which complete the phase on structures: applicatives, comonads, folds,
+  recursion schemes, adjunctions, optics and monad transformers.
+- Modules 33 to 37, which complete the phase on rules and specifications: controlled language,
+  formal specifications, limits, invariants, state machines and traceability.
+- Modules 38 to 43, which complete the phase on engineering: typed failures, asynchronous work,
+  dependency injection, checks of outside data, property tests, laws, classes, architecture,
+  libraries, packages and performance. All 43 modules now have lessons and an assessment.
+- 100 source records with snapshots.
+
+### Changed
+
+- Course revision 2026.4. A learner who finished v1.1 keeps every pass and needs only the new modules.
+- A lesson that a later release adds to a module does not cancel an older pass.
+
 ## [1.1.0] - 2026-12-23
 
 ### Added

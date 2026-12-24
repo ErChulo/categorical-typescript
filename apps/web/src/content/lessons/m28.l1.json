@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 5,
+  "id": "M28.L1",
+  "moduleId": "M28",
+  "title": {
+    "en": "Separate the walk from the calculation",
+    "es": "Separa el recorrido del cálculo"
+  },
+  "concepts": [
+    "C-FOLDABLE"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M27"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-FOLD-OVERVIEW",
+        "locator": "Fold (higher-order function)",
+        "supportedClaim": "A fold analyzes a recursive data structure and combines its parts with a given operation."
+      },
+      {
+        "sourceId": "SRC-WIKI-FOLD-ORDER",
+        "locator": "On lists",
+        "supportedClaim": "A fold on a list can combine from the first element or from the last element."
+      }
+    ],
+    "adaptationDescription": "The definition of a fold and its two directions on a list come from the article on folds. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Write one walk for a structure and use it with many monoids.",
+      "es": "Escribir un recorrido de una estructura y usarlo con muchos monoides."
+    },
+    {
+      "en": "Compose the walks of two structures.",
+      "es": "Componer los recorridos de dos estructuras."
+    },
+    {
+      "en": "Say when the order of the elements changes the result.",
+      "es": "Decir cuándo el orden de los elementos cambia el resultado."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"The archive has a list of years. Each year has a list of payments in cents. Show the sum of all the payments, the number of payments and the largest payment. If there are no payments, the largest is 0.\"",
+          "es": "Esta regla de pensiones es ficticia: «El archivo tiene una lista de años. Cada año tiene una lista de pagos en céntimos. Muestra la suma de todos los pagos, el número de pagos y el pago más grande. Si no hay pagos, el más grande es 0»."
+        },
+        {
+          "en": "There are three calculations, and the walk over the archive is the same for all three.",
+          "es": "Hay tres cálculos, y el recorrido del archivo es el mismo en los tres."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution writes two nested loops and keeps three variables. For one report it is fast and clear.",
+          "es": "La solución simple escribe dos bucles, uno dentro del otro, y guarda tres variables. Con un solo informe es rápida y clara."
+        },
+        {
+          "en": "If the archive later also has months, each report needs a third loop. If a new calculation comes, you write the two loops again.",
+          "es": "Si más tarde el archivo tiene también meses, cada informe necesita un tercer bucle. Si llega un cálculo nuevo, escribes otra vez los dos bucles."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Foldable",
+        "es": "Foldable"
+      },
+      "paragraphs": [
+        {
+          "en": "A `Fold<S, A>` is a walk: it visits each `A` in a structure `S`. It receives a monoid (an empty value and an associative operation, module 22) and a function from `A` to the monoid. It gives one combined value.",
+          "es": "Un `Fold<S, A>` es un recorrido: visita cada `A` en una estructura `S`. Recibe un monoide (un valor vacío y una operación asociativa, módulo 22) y una función de `A` al monoide. Da un valor combinado."
+        },
+        {
+          "en": "Two walks compose. `inside(years, payments)` first visits each year and then each payment in the year. You write one small walk for each level.",
+          "es": "Dos recorridos se componen. `inside(years, payments)` visita primero cada año y después cada pago del año. Escribes un recorrido pequeño para cada nivel."
+        },
+        {
+          "en": "Now a report is only a monoid. The sum uses `+` and 0. The number of payments uses the same monoid with the function `() => 1`. The largest uses `Math.max` and 0, because no payment is negative.",
+          "es": "Ahora un informe es solo un monoide. La suma usa `+` y 0. El número de pagos usa el mismo monoide con la función `() => 1`. El más grande usa `Math.max` y 0, porque ningún pago es negativo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that the function gives a value of the monoid. It does not check that the operation is associative. Subtraction compiles, and its result depends on the groups.",
+          "es": "El compilador comprueba que la función dé un valor del monoide. No comprueba que la operación sea asociativa. La resta compila, y su resultado depende de los grupos."
+        },
+        {
+          "en": "The tests sample three years, one of them with no payments. A test with texts shows the order of the visits.",
+          "es": "Las pruebas muestrean tres años, uno de ellos sin pagos. Una prueba con textos muestra el orden de las visitas."
+        },
+        {
+          "en": "A proof about the composed walk: the inner walk gives the combination of one year. The outer walk combines these values in the order of the years. The empty value of each year changes nothing (identity law). By this law and by associativity, this is equal to one combination of all the payments in order. So the two levels give the same result as one flat list.",
+          "es": "Una demostración sobre el recorrido compuesto: el recorrido interior da la combinación de un año. El recorrido exterior combina estos valores en el orden de los años. El valor vacío de cada año no cambia nada (ley de identidad). Por esta ley y por asociatividad, esto es igual a una combinación de todos los pagos en orden. Por eso los dos niveles dan el mismo resultado que una lista plana."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare nested loops with a composed walk.",
+      "es": "Continúa en pension-lab. Compara bucles anidados con un recorrido compuesto."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/archive-simple.ts\nexport interface Year {\n  readonly year: number;\n  readonly payments: readonly number[];\n}\n\nexport function simpleReport(archive: readonly Year[]) {\n  let sum = 0;\n  let count = 0;\n  let largest = 0;\n  for (const year of archive) {\n    for (const payment of year.payments) {\n      sum += payment;\n      count += 1;\n      largest = Math.max(largest, payment);\n    }\n  }\n  return { sum, count, largest };\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/archive-simple.ts. The walk and the three calculations are together.",
+          "es": "Guarda esto como src/archive-simple.ts. El recorrido y los tres cálculos están juntos."
+        }
+      },
+      {
+        "text": "// src/archive.ts\nimport type { Year } from './archive-simple.js';\n\nexport interface Monoid<M> {\n  readonly empty: M;\n  readonly combine: (a: M, b: M) => M;\n}\nexport type Fold<S, A> = <M>(monoid: Monoid<M>, f: (a: A) => M) => (structure: S) => M;\n\nexport const list =\n  <A>(): Fold<readonly A[], A> =>\n  (monoid, f) =>\n  (items) =>\n    items.reduce((result, item) => monoid.combine(result, f(item)), monoid.empty);\n\nexport const inside =\n  <S, B, A>(outer: Fold<S, B>, inner: Fold<B, A>): Fold<S, A> =>\n  (monoid, f) =>\n    outer(monoid, inner(monoid, f));\n\nconst paymentsOf: Fold<Year, number> = (monoid, f) => (year) =>\n  list<number>()(monoid, f)(year.payments);\nexport const allPayments = inside(list<Year>(), paymentsOf);\n\nexport const sum: Monoid<number> = { empty: 0, combine: (a, b) => a + b };\nexport const largest: Monoid<number> = { empty: 0, combine: (a, b) => Math.max(a, b) };\nexport const text: Monoid<string> = { empty: '', combine: (a, b) => a + b };\n\nexport const report = (archive: readonly Year[]) => ({\n  sum: allPayments(sum, (payment) => payment)(archive),\n  count: allPayments(sum, () => 1)(archive),\n  largest: allPayments(largest, (payment) => payment)(archive),\n});\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/archive.ts. There is one walk, and each result has its own monoid.",
+          "es": "Guarda esto como src/archive.ts. Hay un recorrido, y cada resultado tiene su propio monoide."
+        }
+      },
+      {
+        "text": "// src/archive-checks.ts\nimport { allPayments, sum, type Monoid } from './archive.js';\n\n// @ts-expect-error the function gives a text, and the monoid has numbers.\nexport const wrongType = () => allPayments(sum, (payment) => `${payment}`);\n\n// This value compiles, but subtraction is not associative.\nexport const notMonoid: Monoid<number> = { empty: 0, combine: (a, b) => a - b };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/archive-checks.ts. One line is an expected error. `notMonoid` compiles.",
+          "es": "Guarda esto como src/archive-checks.ts. Una línea es un error esperado. `notMonoid` compila."
+        }
+      },
+      {
+        "text": "// test/archive.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { simpleReport } from '../dist/archive-simple.js';\nimport { allPayments, report, text } from '../dist/archive.js';\nimport { notMonoid } from '../dist/archive-checks.js';\n\nconst archive = [\n  { year: 2024, payments: [500, 700] },\n  { year: 2025, payments: [] },\n  { year: 2026, payments: [900] },\n];\n\ntest('the report agrees with the simple solution', () => {\n  assert.deepEqual(report(archive), { sum: 2100, count: 3, largest: 900 });\n  for (const value of [archive, []]) assert.deepEqual(report(value), simpleReport(value));\n});\n\ntest('the walk visits the payments in order', () => {\n  assert.equal(allPayments(text, (payment) => `${payment};`)(archive), '500;700;900;');\n});\n\ntest('subtraction depends on the groups', () => {\n  const { combine } = notMonoid;\n  assert.equal(combine(combine(9, 5), 2), 2);\n  assert.equal(combine(9, combine(5, 2)), 6);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/archive.test.js. The last test is a counterexample.",
+          "es": "Guarda esto como test/archive.test.js. La última prueba es un contraejemplo."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/archive.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 3 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 3 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M28.L1.P1",
+      "question": {
+        "en": "Which monoid and which function give the answer to: \"Is there a payment of more than 800 cents?\"",
+        "es": "¿Qué monoide y qué función responden a: «¿Hay un pago de más de 800 céntimos?»?"
+      },
+      "answer": {
+        "en": "The monoid `{ empty: false, combine: (a, b) => a || b }` and the function `(payment) => payment > 800`. For the archive in the test, the result is `true`.",
+        "es": "El monoide `{ empty: false, combine: (a, b) => a || b }` y la función `(payment) => payment > 800`. Con el archivo de la prueba, el resultado es `true`."
+      }
+    },
+    {
+      "id": "M28.L1.P2",
+      "question": {
+        "en": "Two servers each walk one half of the archive. Which property of the monoid lets you join the two results? Which property do you need if the halves can arrive in the wrong order?",
+        "es": "Dos servidores recorren cada uno una mitad del archivo. ¿Qué propiedad del monoide te permite unir los dos resultados? ¿Qué propiedad necesitas si las mitades pueden llegar en el orden incorrecto?"
+      },
+      "answer": {
+        "en": "Associativity lets you join halves in the correct order. For a wrong order you also need commutativity: `a · b = b · a`. The sum has it, and the join of texts does not.",
+        "es": "La asociatividad te permite unir las mitades en el orden correcto. Con un orden incorrecto necesitas también la conmutatividad: `a · b = b · a`. La suma la tiene, y la unión de textos no."
+      }
+    },
+    {
+      "id": "M28.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"The archive now has countries, and each country has a list of years.\" Write the new walk. What occurs to `report`?",
+        "es": "Regla ficticia nueva: «El archivo tiene ahora países, y cada país tiene una lista de años». Escribe el recorrido nuevo. ¿Qué ocurre con `report`?"
+      },
+      "answer": {
+        "en": "Write a walk `yearsOf: Fold<Country, Year>` with `list<Year>()` on `country.years`. The new walk is `inside(list<Country>(), inside(yearsOf, paymentsOf))`. In `report` only the walk and the type of the input change. The three monoids do not change.",
+        "es": "Escribe un recorrido `yearsOf: Fold<Country, Year>` con `list<Year>()` sobre `country.years`. El recorrido nuevo es `inside(list<Country>(), inside(yearsOf, paymentsOf))`. En `report` cambian solo el recorrido y el tipo de la entrada. Los tres monoides no cambian."
+      }
+    }
+  ]
+}

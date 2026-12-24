@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 5,
+  "id": "M41.L1",
+  "moduleId": "M41",
+  "title": {
+    "en": "Let the computer look for the mistake",
+    "es": "Deja que el ordenador busque el error"
+  },
+  "concepts": [
+    "C-PROPERTY-TESTS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M40"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-QUICKCHECK-INTRO",
+        "locator": "QuickCheck",
+        "supportedClaim": "QuickCheck helps with tests: it makes test cases."
+      },
+      {
+        "sourceId": "SRC-WIKI-QUICKCHECK-SOFTWARE",
+        "locator": "Software",
+        "supportedClaim": "You write a logical property, and the tool looks for a case that makes it false, and then for a smaller case."
+      }
+    ],
+    "adaptationDescription": "The idea of a property test with a smaller counterexample comes from the encyclopedia article on QuickCheck. The code is an exercise of this course. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Write a property that is true for each input.",
+      "es": "Escribir una propiedad que es verdad con cada entrada."
+    },
+    {
+      "en": "Make many inputs that you can make again.",
+      "es": "Crear muchas entradas que puedes crear otra vez."
+    },
+    {
+      "en": "Make a counterexample smaller.",
+      "es": "Hacer más pequeño un contraejemplo."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"The office writes the names of a family in one line of text, with a semicolon between two names. When the office reads the line again, it must get the same names.\"",
+          "es": "Esta regla de pensiones es ficticia: «La oficina escribe los nombres de una familia en una línea de texto, con un punto y coma entre dos nombres. Cuando la oficina lee otra vez la línea, debe recibir los mismos nombres»."
+        },
+        {
+          "en": "A name is a text of any complete Unicode characters. The list can be empty.",
+          "es": "Un nombre es un texto con cualquier carácter Unicode completo. La lista puede estar vacía."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is `names.join(';')` to write and `line.split(';')` to read, with an example: `['Ana', 'Luis']`. The test passes.",
+          "es": "La solución simple es `names.join(';')` para escribir y `line.split(';')` para leer, con un ejemplo: `['Ana', 'Luis']`. La prueba pasa."
+        },
+        {
+          "en": "A person selects the examples, and a person who forgets a case in the code also forgets it in the test. Here two cases are forgotten.",
+          "es": "Una persona elige los ejemplos, y una persona que olvida un caso en el código lo olvida también en la prueba. Aquí hay dos casos olvidados."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A property and a search",
+        "es": "Una propiedad y una búsqueda"
+      },
+      "paragraphs": [
+        {
+          "en": "A property is a sentence for each input: \"read after write gives the same list\". You do not need to know the line of text. This form is a round trip, as in module 13.",
+          "es": "Una propiedad es una frase sobre cada entrada: «leer después de escribir da la misma lista». No necesitas conocer la línea de texto. Esta forma es una ida y vuelta, como en el módulo 13."
+        },
+        {
+          "en": "`forAll` makes many inputs and looks for one that makes the property false. The numbers look random, but they come from a start number, the seed. The same seed gives the same inputs, so another person sees the same failure.",
+          "es": "`forAll` crea muchas entradas y busca una que haga falsa la propiedad. Los números parecen aleatorios, pero vienen de un número de inicio, la semilla. La misma semilla da las mismas entradas, así que otra persona ve el mismo fallo."
+        },
+        {
+          "en": "A found input is often long. `shrink` gives smaller versions of it: a list with one name less, or a name with one character less. While one smaller version also fails, continue with it. The end is a small counterexample that is easy to read.",
+          "es": "Una entrada encontrada es a menudo larga. `shrink` da versiones más pequeñas: una lista con un nombre menos, o un nombre con un carácter menos. Mientras una versión más pequeña falle también, continúa con ella. El final es un contraejemplo pequeño que es fácil de leer."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that the generator and the property use the same type. It does not check the property.",
+          "es": "El compilador comprueba que el generador y la propiedad usen el mismo tipo. No comprueba la propiedad."
+        },
+        {
+          "en": "A property test is still a sample: 500 inputs of many more. It can find a counterexample, but no failure is not a proof. The generator also selects: if it never makes a semicolon, the test never finds the mistake with the semicolon. The search also gives only one counterexample. Here it always ends at the empty list, so correct this mistake and search again to find the semicolon.",
+          "es": "Una prueba de propiedades sigue siendo una muestra: 500 entradas de muchas más. Puede encontrar un contraejemplo, pero la ausencia de fallos no es una demostración. El generador también elige: si nunca crea un punto y coma, la prueba no encuentra nunca el error del punto y coma. Además, la búsqueda da un solo contraejemplo. Aquí termina siempre en la lista vacía, así que corrige este error y busca otra vez para encontrar el punto y coma."
+        },
+        {
+          "en": "A proof that the search for a smaller case ends: each step removes one name or one character. So the number of names plus the number of characters becomes smaller, and it is a whole number from 0.",
+          "es": "Una demostración de que termina la búsqueda de un caso más pequeño: cada paso quita un nombre o un carácter. Por eso el número de nombres más el número de caracteres disminuye, y es un número entero desde 0."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare one example with a search for a counterexample.",
+      "es": "Continúa en pension-lab. Compara un ejemplo con una búsqueda de un contraejemplo."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/round-trip-simple.ts\nexport type Names = readonly string[];\n\nexport const simpleWrite = (names: Names): string => names.join(';');\nexport const simpleRead = (line: string): Names => line.split(';');\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/round-trip-simple.ts. `join` makes one text from a list, and `split` divides a text at each semicolon.",
+          "es": "Guarda esto como src/round-trip-simple.ts. `join` crea un texto a partir de una lista, y `split` divide un texto en cada punto y coma."
+        }
+      },
+      {
+        "text": "// src/round-trip.ts\nimport type { Names } from './round-trip-simple.js';\n\nexport type Random = (below: number) => number;\n\nexport function randomFrom(seed: number): Random {\n  let state = seed;\n  return (below) => {\n    state = (state * 48271) % 2147483647;\n    return state % below;\n  };\n}\n\nexport function someNames(random: Random): Names {\n  const letters = 'ab; %';\n  const name = () =>\n    Array.from({ length: random(4) }, () => letters.charAt(random(letters.length))).join('');\n  return Array.from({ length: random(4) }, name);\n}\n\nexport const shrinkNames = (names: Names): readonly Names[] => [\n  ...names.map((_, i) => names.filter((_name, k) => k !== i)),\n  ...names.flatMap((name, i) => (name === '' ? [] : [names.map((n, k) => (k === i ? n.slice(1) : n))])),\n];\n\nexport function forAll<A>(\n  make: (random: Random) => A,\n  shrink: (value: A) => readonly A[],\n  property: (value: A) => boolean,\n  seed: number,\n): A | undefined {\n  const random = randomFrom(seed);\n  for (let i = 0; i < 500; i += 1) {\n    let failed: A | undefined = make(random);\n    if (property(failed)) continue;\n    let smallest = failed;\n    while (failed !== undefined) {\n      smallest = failed;\n      failed = shrink(smallest).find((value) => !property(value));\n    }\n    return smallest;\n  }\n  return undefined;\n}\n\n// Each name is written with a mark for the special characters, and an end after each name.\nexport const write = (names: Names): string =>\n  names.map((name) => `${encodeURIComponent(name)};`).join('');\nexport const read = (line: string): Names => line.split(';').slice(0, -1).map(decodeURIComponent);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/round-trip.ts. `encodeURIComponent` writes `;` as `%3B`, and `decodeURIComponent` reads it back. `slice(0, -1)` removes the last element.",
+          "es": "Guarda esto como src/round-trip.ts. `encodeURIComponent` escribe `;` como `%3B`, y `decodeURIComponent` lo lee otra vez. `slice(0, -1)` quita el último elemento."
+        }
+      },
+      {
+        "text": "// src/round-trip-checks.ts\nimport type { Names } from './round-trip-simple.js';\nimport { forAll, read, shrinkNames, someNames, write } from './round-trip.js';\n\nexport const same = (a: Names, b: Names): boolean =>\n  a.length === b.length && a.every((name, i) => name === b[i]);\n\nexport const goodResult = forAll(someNames, shrinkNames, (n) => same(read(write(n)), n), 1);\n\n// @ts-expect-error the generator makes a list, and the property needs one text.\nexport const otherType = () => forAll(someNames, shrinkNames, (n: string) => n !== '', 1);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/round-trip-checks.ts. The marked line is an expected error.",
+          "es": "Guarda esto como src/round-trip-checks.ts. La línea marcada es un error esperado."
+        }
+      },
+      {
+        "text": "// test/round-trip.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { simpleRead, simpleWrite } from '../dist/round-trip-simple.js';\nimport { forAll, randomFrom, read, shrinkNames, someNames, write } from '../dist/round-trip.js';\nimport { goodResult, same } from '../dist/round-trip-checks.js';\n\nconst simpleProperty = (names) => same(simpleRead(simpleWrite(names)), names);\n\ntest('the example passes for the simple solution', () => {\n  assert.equal(simpleProperty(['Ana', 'Luis']), true);\n});\n\ntest('the search finds a small counterexample', () => {\n  const found = forAll(someNames, shrinkNames, simpleProperty, 1);\n  assert.deepEqual(found, []);\n  assert.equal(simpleProperty([';']), false);\n});\n\ntest('the new solution has no counterexample in 500 inputs', () => {\n  assert.equal(goodResult, undefined);\n  for (const names of [[], [''], [';'], ['Ana', '', '%3B']]) {\n    assert.deepEqual(read(write(names)), names);\n  }\n});\n\ntest('the same seed gives the same inputs', () => {\n  const first = (seed) => [someNames(randomFrom(seed)), someNames(randomFrom(seed))];\n  for (const seed of [1, 2, 3]) assert.deepEqual(...first(seed));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/round-trip.test.js. The simple solution fails for the empty list and for a name with a semicolon.",
+          "es": "Guarda esto como test/round-trip.test.js. La solución simple falla con la lista vacía y con un nombre con punto y coma."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/round-trip.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M41.L1.P1",
+      "question": {
+        "en": "What does `simpleRead(simpleWrite([]))` give? Why is this not equal to the input?",
+        "es": "¿Qué da `simpleRead(simpleWrite([]))`? ¿Por qué no es igual a la entrada?"
+      },
+      "answer": {
+        "en": "It gives `['']`: the line is the empty text, and `split` gives one empty element. So the simple solution writes the same line for `[]` and for `['']`. No reader can know which one it was.",
+        "es": "Da `['']`: la línea es el texto vacío, y `split` da un elemento vacío. Por eso la solución simple escribe la misma línea para `[]` y para `['']`. Ningún lector puede saber cuál de las dos era."
+      }
+    },
+    {
+      "id": "M41.L1.P2",
+      "question": {
+        "en": "Write a property for a function that sorts numbers, without a second sort function.",
+        "es": "Escribe una propiedad para una función que ordena números, sin una segunda función de ordenación."
+      },
+      "answer": {
+        "en": "Two properties: (1) each number is not larger than the next one; (2) the result has the same numbers, each the same number of times. These are the conditions of the specification in lesson 34.1.",
+        "es": "Dos propiedades: (1) cada número no es mayor que el siguiente; (2) el resultado tiene los mismos números, cada uno el mismo número de veces. Son las condiciones de la especificación de la lección 34.1."
+      }
+    },
+    {
+      "id": "M41.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"Two offices write the names in capitals, and the line must be the same for `Ana` and `ANA`.\" Is the round-trip property still true? Which property do you test now?",
+        "es": "Regla ficticia nueva: «Dos oficinas escriben los nombres en mayúsculas, y la línea debe ser igual para `Ana` y `ANA`». ¿Es todavía verdad la propiedad de ida y vuelta? ¿Qué propiedad pruebas ahora?"
+      },
+      "answer": {
+        "en": "No: reading gives `ANA` for `Ana`. The generator already makes the lower-case letters a and b, so the search finds this. Test this property: after one write and read, a second write and read changes nothing. Also test that the names after reading are the names in capitals. In the code, use `name.toUpperCase()` in `write`. In `round-trip-checks.ts`, change the property of `goodResult` to the new one. In the third test, also change the expected names to capitals.",
+        "es": "No: la lectura da `ANA` para `Ana`. El generador ya crea las letras minúsculas a y b, así que la búsqueda lo encuentra. Prueba esta propiedad: después de escribir y leer una vez, escribir y leer otra vez no cambia nada. Prueba también que los nombres después de la lectura son los nombres en mayúsculas. En el código, usa `name.toUpperCase()` en `write`. En `round-trip-checks.ts`, cambia la propiedad de `goodResult` por la nueva. En la tercera prueba, cambia también los nombres esperados a mayúsculas."
+      }
+    }
+  ]
+}

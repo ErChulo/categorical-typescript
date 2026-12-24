@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 5,
+  "id": "M25.L1",
+  "moduleId": "M25",
+  "title": {
+    "en": "Join values that do not depend on each other",
+    "es": "Une valores que no dependen entre sí"
+  },
+  "concepts": [
+    "C-APPLICATIVES"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M24"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "union-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-APPLICATIVE-OVERVIEW",
+        "locator": "Applicative functor",
+        "supportedClaim": "An applicative functor is an intermediate structure between functors and monads."
+      },
+      {
+        "sourceId": "SRC-WIKI-APPLICATIVE-EXAMPLES",
+        "locator": "Examples",
+        "supportedClaim": "Adding two optional numbers with an applicative gives the sum when both numbers are present."
+      }
+    ],
+    "adaptationDescription": "The place of applicatives between functors and monads and the sum of two optional numbers come from the article on applicative functors. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Join two optional values with one function.",
+      "es": "Unir dos valores opcionales con una función."
+    },
+    {
+      "en": "Build a function for three values from the function for two.",
+      "es": "Construir una función para tres valores a partir de la función para dos."
+    },
+    {
+      "en": "Say when values are independent.",
+      "es": "Decir cuándo los valores son independientes."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"The yearly pension is the salary, times the years of service, times 2 percent. The salary comes from one office, and the years come from another office. If one of them is missing, there is no result.\"",
+          "es": "Esta regla de pensiones es ficticia: «La pensión anual es el salario, por los años de servicio, por el 2 por ciento. El salario viene de una oficina, y los años vienen de otra. Si falta uno de ellos, no hay resultado»."
+        },
+        {
+          "en": "The two reads are independent: you can read the years before you know the salary.",
+          "es": "Las dos lecturas son independientes: puedes leer los años antes de conocer el salario."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is one `if` that checks the two values, and then the calculation. It is clear and correct. For one rule with two values, use it.",
+          "es": "La solución simple es un `if` que comprueba los dos valores, y después el cálculo. Es clara y correcta. Con una regla de dos valores, úsala."
+        },
+        {
+          "en": "Each new rule has the same `if` again. If you forget one value in the check, you get `NaN` or a compiler error. The calculation and the check for missing values are mixed in each function.",
+          "es": "Cada regla nueva tiene otra vez el mismo `if`. Si olvidas un valor en la comprobación, recibes `NaN` o un error del compilador. El cálculo y la comprobación de los valores que faltan están mezclados en cada función."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The applicative",
+        "es": "El aplicativo"
+      },
+      "paragraphs": [
+        {
+          "en": "A functor (module 23) puts a function of one value into a container. An applicative also does this for a function of two values. It has two operations. `of(a)` puts a value in the container. `map2(f)` changes `f: (a, b) => c` into a function on two containers.",
+          "es": "Un funtor (módulo 23) lleva una función de un valor a un contenedor. Un aplicativo lo hace también con una función de dos valores. Tiene dos operaciones. `of(a)` pone un valor en el contenedor. `map2(f)` convierte `f: (a, b) => c` en una función sobre dos contenedores."
+        },
+        {
+          "en": "For `Option`, `map2` gives a value only when the two values are present. The calculation `f` knows nothing about missing values, so you can test it alone.",
+          "es": "En `Option`, `map2` da un valor solo cuando los dos valores están presentes. El cálculo `f` no sabe nada de valores que faltan, así que puedes probarlo solo."
+        },
+        {
+          "en": "Two operations are sufficient for more values. `map3` first makes a pair of two containers and then joins the third. The same is possible for a list: there `map2` gives all the combinations.",
+          "es": "Dos operaciones son suficientes para más valores. `map3` crea primero un par de dos contenedores y después une el tercero. Lo mismo es posible con una lista: ahí `map2` da todas las combinaciones."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks the types of the two values and the type of the result. It accepts a wrong `map2` that always gives `none`.",
+          "es": "El compilador comprueba los tipos de los dos valores y el tipo del resultado. Acepta un `map2` incorrecto que da siempre `none`."
+        },
+        {
+          "en": "The tests sample the four cases of present and missing values. They also test one law: to join with a constant value `of(u)`, and to keep the first value, changes nothing.",
+          "es": "Las pruebas muestrean los cuatro casos de valores presentes y ausentes. También prueban una ley: unir con un valor constante `of(u)` y conservar el primer valor no cambia nada."
+        },
+        {
+          "en": "A proof of this law has two cases. If `x` is `none`, `map2` gives `none`, which is `x`. If `x` is `some(a)`, both values are present, and the function gives `a`, so the result is `some(a)`. There is no other case, so the law is true for each `x`.",
+          "es": "La demostración de esta ley tiene dos casos. Si `x` es `none`, `map2` da `none`, que es `x`. Si `x` es `some(a)`, los dos valores están presentes, y la función da `a`, así que el resultado es `some(a)`. No hay otro caso, así que la ley es verdad para cada `x`."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare an if in the rule with a function that joins two optional values.",
+      "es": "Continúa en pension-lab. Compara un if dentro de la regla con una función que une dos valores opcionales."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/both-simple.ts\nexport function simplePension(\n  salary: number | undefined,\n  years: number | undefined,\n): number | undefined {\n  if (salary === undefined || years === undefined) return undefined;\n  return Math.floor((salary * years * 2) / 100);\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/both-simple.ts. The check and the calculation are together.",
+          "es": "Guarda esto como src/both-simple.ts. La comprobación y el cálculo están juntos."
+        }
+      },
+      {
+        "text": "// src/both.ts\nexport type Option<A> = { readonly tag: 'none' } | { readonly tag: 'some'; readonly value: A };\n\nexport const none: Option<never> = { tag: 'none' };\nexport const of = <A>(value: A): Option<A> => ({ tag: 'some', value });\n\nexport const map2 =\n  <A, B, C>(f: (a: A, b: B) => C) =>\n  (x: Option<A>, y: Option<B>): Option<C> =>\n    x.tag === 'some' && y.tag === 'some' ? of(f(x.value, y.value)) : none;\n\nexport const map3 =\n  <A, B, C, D>(f: (a: A, b: B, c: C) => D) =>\n  (x: Option<A>, y: Option<B>, z: Option<C>): Option<D> => {\n    const pair = map2((a: A, b: B) => [a, b] as const)(x, y);\n    return map2(([a, b]: readonly [A, B], c: C) => f(a, b, c))(pair, z);\n  };\n\n// The calculation knows nothing about missing values.\nexport const pensionOf = (salary: number, years: number): number =>\n  Math.floor((salary * years * 2) / 100);\nexport const pension = map2(pensionOf);\n\n// The same idea for lists: all the combinations.\nexport const listMap2 =\n  <A, B, C>(f: (a: A, b: B) => C) =>\n  (xs: readonly A[], ys: readonly B[]): readonly C[] =>\n    xs.flatMap((a) => ys.map((b) => f(a, b)));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/both.ts. `map2` receives a function and gives a function on two containers.",
+          "es": "Guarda esto como src/both.ts. `map2` recibe una función y da una función sobre dos contenedores."
+        }
+      },
+      {
+        "text": "// src/both-checks.ts\nimport { map2, none, of, pension, type Option } from './both.js';\n\n// @ts-expect-error the years must be a number.\nexport const textYears = () => pension(of(300000), of('10'));\n\n// @ts-expect-error the raw salary is not in a container.\nexport const raw = () => pension(300000, of(10));\n\n// This function has the type of map2 for two numbers, and it is wrong.\nexport const lazy = (_x: Option<number>, _y: Option<number>): Option<number> => none;\nexport const correct: typeof lazy = map2((a: number, b: number) => a + b);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/both-checks.ts. Two lines are expected errors. `lazy` compiles, and a test must find it.",
+          "es": "Guarda esto como src/both-checks.ts. Dos líneas son errores esperados. `lazy` compila, y una prueba debe encontrarlo."
+        }
+      },
+      {
+        "text": "// test/both.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { simplePension } from '../dist/both-simple.js';\nimport { listMap2, map2, map3, none, of, pension, pensionOf } from '../dist/both.js';\nimport { lazy } from '../dist/both-checks.js';\n\ntest('the calculation is tested alone', () => {\n  assert.equal(pensionOf(3000000, 10), 600000);\n});\n\ntest('a result needs the two values', () => {\n  assert.deepEqual(pension(of(3000000), of(10)), of(simplePension(3000000, 10)));\n  assert.deepEqual(pension(none, of(10)), none);\n  assert.deepEqual(pension(of(3000000), none), none);\n  assert.deepEqual(pension(none, none), none);\n});\n\ntest('a constant changes nothing', () => {\n  const first = map2((a, _b) => a);\n  for (const x of [none, of(7)]) assert.deepEqual(first(x, of('u')), x);\n  assert.notDeepEqual(lazy(of(7), of(0)), of(7));\n});\n\ntest('three values use the function for two', () => {\n  const add = map3((a, b, c) => a + b + c);\n  assert.deepEqual(add(of(1), of(2), of(3)), of(6));\n  assert.deepEqual(add(of(1), of(2), none), none);\n});\n\ntest('a list gives all the combinations', () => {\n  assert.deepEqual(listMap2(pensionOf)([100000, 200000], [10, 20]), [20000, 40000, 40000, 80000]);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/both.test.js. The third test finds the wrong function `lazy`.",
+          "es": "Guarda esto como test/both.test.js. La tercera prueba encuentra la función incorrecta `lazy`."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/both.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 5 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 5 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M25.L1.P1",
+      "question": {
+        "en": "Which pair is independent? (a) The salary and the birth year of a member. (b) The number of an employer, and the rate that you read with this number.",
+        "es": "¿Qué par es independiente? (a) El salario y el año de nacimiento de un miembro. (b) El número de un empleador y la tasa que lees con ese número."
+      },
+      "answer": {
+        "en": "Pair (a) is independent, so `map2` is sufficient. In (b), the second read needs the result of the first. This is a chain, and it needs the monad of module 26.",
+        "es": "El par (a) es independiente, así que `map2` es suficiente. En (b), la segunda lectura necesita el resultado de la primera. Es una cadena, y necesita la mónada del módulo 26."
+      }
+    },
+    {
+      "id": "M25.L1.P2",
+      "question": {
+        "en": "How many results does `listMap2` give for a list of 3 and a list of 4? And for a list of 3 and an empty list?",
+        "es": "¿Cuántos resultados da `listMap2` con una lista de 3 y una lista de 4? ¿Y con una lista de 3 y una lista vacía?"
+      },
+      "answer": {
+        "en": "It gives 3 × 4 = 12, and 3 × 0 = 0. The empty list is the \"missing value\" of lists: it removes all the results.",
+        "es": "Da 3 × 4 = 12, y 3 × 0 = 0. La lista vacía es el «valor que falta» de las listas: elimina todos los resultados."
+      }
+    },
+    {
+      "id": "M25.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"The percentage also comes from an office, and it can be missing.\" Write the new calculation and the new `pension`.",
+        "es": "Regla ficticia nueva: «El porcentaje viene también de una oficina, y puede faltar». Escribe el cálculo nuevo y la nueva función `pension`."
+      },
+      "answer": {
+        "en": "Write `const pensionOf = (salary: number, years: number, percent: number): number => Math.floor((salary * years * percent) / 100)` and `const pension = map3(pensionOf)`. No check for missing values changes. The tests that use `pensionOf` or `pension` must change: give them the percentage as a third value. In the list test, give `listMap2` a function of two values, for example `(salary, years) => pensionOf(salary, years, 2)`. Then test one case for each missing value.",
+        "es": "Escribe `const pensionOf = (salary: number, years: number, percent: number): number => Math.floor((salary * years * percent) / 100)` y `const pension = map3(pensionOf)`. No cambia ninguna comprobación de valores que faltan. Las pruebas que usan `pensionOf` o `pension` deben cambiar: dales el porcentaje como tercer valor. En la prueba de la lista, da a `listMap2` una función de dos valores, por ejemplo `(salary, years) => pensionOf(salary, years, 2)`. Después prueba un caso para cada valor que falta."
+      }
+    }
+  ]
+}

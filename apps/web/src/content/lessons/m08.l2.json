@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 5,
+  "id": "M08.L2",
+  "moduleId": "M08",
+  "title": {
+    "en": "Laws and tests",
+    "es": "Leyes y pruebas"
+  },
+  "concepts": [
+    "C-FUNCTION-COMPOSITION",
+    "C-IDENTITY-LAW"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M07"
+    ],
+    "lessons": [
+      "M08.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "literal-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-FUNCTION-COMPOSITION",
+        "locator": "Properties",
+        "supportedClaim": "The composition of functions is always associative."
+      },
+      {
+        "sourceId": "SRC-CTFP-COMPOSITION",
+        "locator": "1.2 Properties of Composition",
+        "supportedClaim": "Composition is associative, and each object has an identity arrow that is a unit of composition."
+      },
+      {
+        "sourceId": "SRC-TS-FUNCTION-TYPES",
+        "locator": "Function Type Expressions",
+        "supportedClaim": "A type alias can name the type of a function by its parameters and its return type."
+      }
+    ],
+    "adaptationDescription": "The two laws come from the function composition article and from chapter 1 of Category Theory for Programmers. The topic comes from an earlier draft of this lesson. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Replace a special case in a rule with the identity function.",
+      "es": "Sustituir un caso especial de una regla por la función identidad."
+    },
+    {
+      "en": "Test the identity laws and associativity with samples.",
+      "es": "Probar las leyes de identidad y la asociatividad con muestras."
+    },
+    {
+      "en": "Name a mistake that the law tests do not find.",
+      "es": "Nombrar un error que las pruebas de las leyes no encuentran."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"Start with the monthly benefit in cents. Take off a fee of 500 cents. Plan B then adds a supplement of 1 000 cents, and plan A adds nothing. The yearly amount is 12 of these months.\"",
+          "es": "Esta regla de pensiones es ficticia: «Empieza con la prestación mensual en céntimos. Resta una comisión de 500 céntimos. El plan B añade después un suplemento de 1 000 céntimos, y el plan A no añade nada. El importe anual son 12 de estos meses»."
+        },
+        {
+          "en": "The rule is a sequence of steps, and the order matters. For 2 000 cents, plan A gives (2 000 - 500) × 12 = 18 000 cents. If you multiply first and take off the fee last, you get 23 500 cents.",
+          "es": "La regla es una secuencia de pasos, y el orden importa. Con 2 000 céntimos, el plan A da (2 000 - 500) × 12 = 18 000 céntimos. Si multiplicas primero y restas la comisión al final, obtienes 23 500 céntimos."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is one function with a condition for plan B. For two plans it is short and correct. Keep it if the rule does not grow.",
+          "es": "La solución simple es una función con una condición para el plan B. Con dos planes es corta y correcta. Consérvala si la regla no crece."
+        },
+        {
+          "en": "Each new plan adds a condition in the middle of the calculation. You cannot test the supplement alone, and you cannot use it in a different calculation.",
+          "es": "Cada plan nuevo añade una condición en medio del cálculo. No puedes probar el suplemento por separado ni usarlo en otro cálculo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Identity and associativity",
+        "es": "Identidad y asociatividad"
+      },
+      "paragraphs": [
+        {
+          "en": "Now each step is a function from cents to cents. Lesson 8.1 gave the notation: `g ∘ f` runs `f` first. In the code, `compose(after, before)` is `after ∘ before`, so the second argument runs first.",
+          "es": "Ahora cada paso es una función de céntimos a céntimos. La lección 8.1 dio la notación: `g ∘ f` ejecuta `f` primero. En el código, `compose(after, before)` es `after ∘ before`, así que el segundo argumento se ejecuta primero."
+        },
+        {
+          "en": "\"Plan A adds nothing\" becomes the function `identity`, which returns its input. The identity laws are `f ∘ identity = f` and `identity ∘ f = f`. So plan A has a step in the same place as plan B, and that step changes no result. The pipeline needs no condition.",
+          "es": "«El plan A no añade nada» se convierte en la función `identity`, que devuelve su entrada. Las leyes de identidad son `f ∘ identity = f` e `identity ∘ f = f`. Así, el plan A tiene un paso en el mismo lugar que el plan B, y ese paso no cambia ningún resultado. La secuencia no necesita ninguna condición."
+        },
+        {
+          "en": "Associativity is `r ∘ (q ∘ p) = (r ∘ q) ∘ p`. The order of the steps stays the same, and only the groups change. So you can give a name to any two adjacent steps, for example `monthlyNet`, and use that name in a second report.",
+          "es": "La asociatividad es `r ∘ (q ∘ p) = (r ∘ q) ∘ p`. El orden de los pasos no cambia; solo cambian los grupos. Por eso puedes dar un nombre a dos pasos contiguos cualesquiera, por ejemplo `monthlyNet`, y usar ese nombre en un segundo informe."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that each step takes a number and gives a number. It accepts the steps in the wrong order, because all the steps have the same type.",
+          "es": "El compilador comprueba que cada paso reciba un número y dé un número. Acepta los pasos en el orden equivocado, porque todos los pasos tienen el mismo tipo."
+        },
+        {
+          "en": "The tests sample the amounts of the rule and the three laws. The two kinds of test find different mistakes. If you write 11 in place of 12 in `toYear`, the law tests still pass, because the laws hold for each function. The first two tests and the last test fail, because they check amounts.",
+          "es": "Las pruebas muestrean los importes de la regla y las tres leyes. Las dos clases de prueba encuentran errores distintos. Si escribes 11 en lugar de 12 en `toYear`, las pruebas de las leyes siguen pasando, porque las leyes valen para cada función. Fallan las dos primeras pruebas y la última, porque comprueban importes."
+        },
+        {
+          "en": "The proof uses the definition of `compose`. For each `x`, both sides of associativity are `r(q(p(x)))`. For identity, both sides are `f(x)`. This is true for all steps, and the tests sample only some. So a new step needs tests of its amounts, but no new tests of the laws.",
+          "es": "La demostración usa la definición de `compose`. Para cada `x`, los dos lados de la asociatividad son `r(q(p(x)))`. En la identidad, los dos lados son `f(x)`. Esto vale para todos los pasos, y las pruebas solo muestrean algunos. Por eso un paso nuevo necesita pruebas de sus importes, pero no pruebas nuevas de las leyes."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare the function with a condition and the pipeline of steps.",
+      "es": "Continúa en pension-lab. Compara la función con una condición y la secuencia de pasos."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/yearly-simple.ts\nexport function yearlySimple(plan: 'A' | 'B', monthly: number): number {\n  const afterFee = monthly - 500;\n  const adjusted = plan === 'B' ? afterFee + 1000 : afterFee;\n  return adjusted * 12;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/yearly-simple.ts. It has a condition in the middle of the calculation.",
+          "es": "Guarda esto como src/yearly-simple.ts. Tiene una condición en medio del cálculo."
+        }
+      },
+      {
+        "text": "// src/yearly.ts\nexport type Step = (cents: number) => number;\n\nexport const identity: Step = (cents) => cents;\n\nexport function compose(after: Step, before: Step): Step {\n  return (cents) => after(before(cents));\n}\n\nexport const takeFee: Step = (cents) => cents - 500;\nexport const addSupplement: Step = (cents) => cents + 1000;\nexport const toYear: Step = (cents) => cents * 12;\n\nconst supplement = { A: identity, B: addSupplement };\n\nexport function monthlyNet(plan: 'A' | 'B'): Step {\n  return compose(supplement[plan], takeFee);\n}\n\nexport function yearly(plan: 'A' | 'B'): Step {\n  return compose(toYear, monthlyNet(plan));\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/yearly.ts. Plan A uses identity in the place of the supplement.",
+          "es": "Guarda esto como src/yearly.ts. El plan A usa identity en el lugar del suplemento."
+        }
+      },
+      {
+        "text": "// src/yearly-checks.ts\nimport { compose, takeFee, toYear, type Step } from './yearly.js';\n\n// @ts-expect-error a step takes a number, not a text.\nexport const wrongStep: Step = (text: string) => text.length;\n\n// This line compiles. The fee is taken off after the multiplication.\nexport const wrongOrder: Step = compose(takeFee, toYear);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/yearly-checks.ts. The marked line is an expected error. The last line shows a limit of the compiler.",
+          "es": "Guarda esto como src/yearly-checks.ts. La línea marcada es un error esperado. La última línea muestra un límite del compilador."
+        }
+      },
+      {
+        "text": "// test/yearly.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { yearlySimple } from '../dist/yearly-simple.js';\nimport { addSupplement, compose, identity, takeFee, toYear, yearly } from '../dist/yearly.js';\nimport { wrongOrder } from '../dist/yearly-checks.js';\n\nconst samples = [500, 2000, 2001, 90000];\n\ntest('the amounts of the rule', () => {\n  assert.equal(yearly('A')(2000), 18000);\n  assert.equal(yearly('B')(2000), 30000);\n});\n\ntest('the pipeline agrees with the simple solution', () => {\n  for (const cents of samples) {\n    assert.equal(yearly('A')(cents), yearlySimple('A', cents));\n    assert.equal(yearly('B')(cents), yearlySimple('B', cents));\n  }\n});\n\ntest('identity changes no step, before or after it', () => {\n  for (const cents of samples) {\n    assert.equal(compose(toYear, identity)(cents), toYear(cents));\n    assert.equal(compose(identity, toYear)(cents), toYear(cents));\n  }\n});\n\ntest('the groups do not change the result', () => {\n  for (const cents of samples) {\n    assert.equal(\n      compose(toYear, compose(addSupplement, takeFee))(cents),\n      compose(compose(toYear, addSupplement), takeFee)(cents),\n    );\n  }\n});\n\ntest('the order changes the result', () => {\n  assert.equal(wrongOrder(2000), 23500);\n  assert.notEqual(wrongOrder(2000), yearly('A')(2000));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/yearly.test.js. The first two tests are about the rule. The next two are about the laws. The last one is about the order.",
+          "es": "Guarda esto como test/yearly.test.js. Las dos primeras pruebas son sobre la regla. Las dos siguientes son sobre las leyes. La última es sobre el orden."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/yearly.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 5 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 5 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M08.L2.P1",
+      "question": {
+        "en": "Give `yearly('B')(500)`. Write the value after each step.",
+        "es": "Da `yearly('B')(500)`. Escribe el valor después de cada paso."
+      },
+      "answer": {
+        "en": "After the fee: 0. After the supplement: 1 000. After the multiplication: 12 000 cents.",
+        "es": "Después de la comisión: 0. Después del suplemento: 1 000. Después de la multiplicación: 12 000 céntimos."
+      }
+    },
+    {
+      "id": "M08.L2.P2",
+      "question": {
+        "en": "A colleague writes `compose` with the calls exchanged: `(cents) => before(after(cents))`. Do the tests of the laws still pass? Which tests fail?",
+        "es": "Una persona del equipo escribe `compose` con las llamadas intercambiadas: `(cents) => before(after(cents))`. ¿Siguen pasando las pruebas de las leyes? ¿Qué pruebas fallan?"
+      },
+      "answer": {
+        "en": "The law tests pass. The exchanged composition is also associative, and `identity` is also neutral for it. The first two tests and the last test fail, because they check amounts, and the order is now wrong. The laws do not tell you which function runs first.",
+        "es": "Las pruebas de las leyes pasan. La composición intercambiada también es asociativa, e `identity` también es neutra para ella. Fallan las dos primeras pruebas y la última, porque comprueban importes, y ahora el orden es incorrecto. Las leyes no te dicen qué función se ejecuta primero."
+      }
+    },
+    {
+      "id": "M08.L2.P3",
+      "question": {
+        "en": "New fictional rule: \"Plan C has no fee, and it adds the supplement two times.\" Write its yearly calculation with the functions of this lesson. Say which tests you add and which tests you do not need.",
+        "es": "Regla ficticia nueva: «El plan C no tiene comisión y añade el suplemento dos veces». Escribe su cálculo anual con las funciones de esta lección. Di qué pruebas añades y cuáles no necesitas."
+      },
+      "answer": {
+        "en": "`compose(toYear, compose(addSupplement, addSupplement))`. For 2 000 cents it gives (2 000 + 2 000) × 12 = 48 000. Add a test of one or two amounts for plan C. You do not need new law tests, because the proof is for all steps. Ask the owner of the rule if the result can be below zero in plan A, because a benefit below 500 cents gives a negative amount.",
+        "es": "`compose(toYear, compose(addSupplement, addSupplement))`. Con 2 000 céntimos da (2 000 + 2 000) × 12 = 48 000. Añade una prueba de uno o dos importes para el plan C. No necesitas pruebas nuevas de las leyes, porque la demostración vale para todos los pasos. Pregunta al dueño de la regla si el resultado puede ser menor que cero en el plan A, porque una prestación menor que 500 céntimos da un importe negativo."
+      }
+    }
+  ]
+}

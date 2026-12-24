@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 5,
+  "id": "M19.L1",
+  "moduleId": "M19",
+  "title": {
+    "en": "Correct one field with the correct type",
+    "es": "Corrige un campo con el tipo correcto"
+  },
+  "concepts": [
+    "C-KEYS-INDEXED"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M18"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "const-assertions",
+      "generics",
+      "keyof"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-KEYOF",
+        "locator": "The keyof type operator",
+        "supportedClaim": "The keyof operator gives the union of the keys of an object type."
+      },
+      {
+        "sourceId": "SRC-TS-TYPEOF",
+        "locator": "The typeof type operator",
+        "supportedClaim": "In a type position, typeof refers to the type of a variable or a property."
+      },
+      {
+        "sourceId": "SRC-TS-INDEXED-ACCESS",
+        "locator": "Indexed Access Types",
+        "supportedClaim": "An indexed access type looks up the type of one property of another type."
+      }
+    ],
+    "adaptationDescription": "The operators keyof and typeof and the indexed access come from the TypeScript handbook. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Read `keyof T`, `typeof value` and `T[K]`.",
+      "es": "Leer `keyof T`, `typeof valor` y `T[K]`."
+    },
+    {
+      "en": "Join a field name with the type of its value in one function.",
+      "es": "Unir un nombre de campo con el tipo de su valor en una función."
+    },
+    {
+      "en": "Say when this connection is lost.",
+      "es": "Decir cuándo se pierde esta conexión."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"The office can correct the city and the salary of a member. It must not change the member number. Each correction gives the corrected record and a line for the archive with the old value and the new value.\"",
+          "es": "Esta regla de pensiones es ficticia: «La oficina puede corregir la ciudad y el salario de un miembro. No debe cambiar el número de miembro. Cada corrección da el registro corregido y una línea para el archivo con el valor antiguo y el valor nuevo»."
+        },
+        {
+          "en": "The city is a text and the salary is a whole number of cents. So the correct type of the value depends on the field.",
+          "es": "La ciudad es un texto y el salario es un número entero de céntimos. Por eso el tipo correcto del valor depende del campo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution has one function for each field: `correctCity` and `correctSalary`. Each function is clear, and its type is exact. For two fields this is a good solution.",
+          "es": "La solución simple tiene una función para cada campo: `correctCity` y `correctSalary`. Cada función es clara, y su tipo es exacto. Con dos campos es una buena solución."
+        },
+        {
+          "en": "With ten fields you write the archive line ten times. One function with `field: string` and `value: unknown` is short, but it accepts a text as a salary.",
+          "es": "Con diez campos escribes la línea del archivo diez veces. Una función con `field: string` y `value: unknown` es corta, pero acepta un texto como salario."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Keys and indexed access",
+        "es": "Claves y acceso indexado"
+      },
+      "paragraphs": [
+        {
+          "en": "`keyof Member` is the union of the field names. `Member['salary']` is the type of the field `salary`, here `number`. These two operators work on types. The program has no trace of them at run time.",
+          "es": "`keyof Member` es la unión de los nombres de los campos. `Member['salary']` es el tipo del campo `salary`, aquí `number`. Estos dos operadores trabajan con tipos. En ejecución no queda nada de ellos en el programa."
+        },
+        {
+          "en": "The list of correctable fields is a value: `const editable = ['city', 'salary'] as const`. In a type position, `typeof editable` is the type of this value. `(typeof editable)[number]` is the type of its elements: `'city' | 'salary'`. You write the names one time, and you get a value and a type.",
+          "es": "La lista de campos corregibles es un valor: `const editable = ['city', 'salary'] as const`. En una posición de tipo, `typeof editable` es el tipo de este valor. `(typeof editable)[number]` es el tipo de sus elementos: `'city' | 'salary'`. Escribes los nombres una vez, y obtienes un valor y un tipo."
+        },
+        {
+          "en": "Now join them with a type variable: `field: K` and `value: Member[K]`. If `K` is `'salary'`, the value must be a number. The type of the second argument depends on the first.",
+          "es": "Ahora únelos con una variable de tipo: `field: K` y `value: Member[K]`. Si `K` es `'salary'`, el valor debe ser un número. El tipo del segundo argumento depende del primero."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler rejects a text as a salary and a change of the member number. It has one limit: if the type of the field is the full union `Editable`, then `Member[K]` is `string | number`. The connection is lost, and a number as a city compiles.",
+          "es": "El compilador rechaza un texto como salario y un cambio del número de miembro. Tiene un límite: si el tipo del campo es la unión completa `Editable`, entonces `Member[K]` es `string | number`. La conexión se pierde, y un número como ciudad compila."
+        },
+        {
+          "en": "The tests sample one correction of each field, the original record and names that come from outside. `isEditable` makes this last check at run time.",
+          "es": "Las pruebas muestrean una corrección de cada campo, el registro original y nombres que vienen de fuera. `isEditable` hace esta última comprobación en ejecución."
+        },
+        {
+          "en": "A proof reads `{ ...member, [field]: value }`. The spread copies each field, and then one field gets the new value. So each other field is equal to the original field, for each member and each value.",
+          "es": "Una demostración lee `{ ...member, [field]: value }`. Los tres puntos copian cada campo, y después un campo recibe el valor nuevo. Por eso cada campo restante es igual al original, para cada miembro y cada valor."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare one function for each field with one function for all the fields.",
+      "es": "Continúa en pension-lab. Compara una función para cada campo con una función para todos los campos."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/correction-simple.ts\nexport interface Member {\n  readonly memberId: string;\n  readonly city: string;\n  readonly salary: number;\n}\n\nexport function correctCity(member: Member, city: string) {\n  return { member: { ...member, city }, line: `city: ${member.city} -> ${city}` };\n}\n\nexport function correctSalary(member: Member, salary: number) {\n  return { member: { ...member, salary }, line: `salary: ${member.salary} -> ${salary}` };\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/correction-simple.ts. There is one function for each field.",
+          "es": "Guarda esto como src/correction-simple.ts. Hay una función para cada campo."
+        }
+      },
+      {
+        "text": "// src/correction.ts\nimport type { Member } from './correction-simple.js';\n\nexport const editable = ['city', 'salary'] as const;\nexport type Editable = (typeof editable)[number];\n\nexport interface Correction {\n  readonly member: Member;\n  readonly line: string;\n}\n\nexport function correct<K extends Editable>(\n  member: Member,\n  field: K,\n  value: Member[K],\n): Correction {\n  return {\n    member: { ...member, [field]: value },\n    line: `${field}: ${member[field]} -> ${value}`,\n  };\n}\n\nexport function isEditable(text: string): text is Editable {\n  return editable.some((field) => field === text);\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/correction.ts. The type of value depends on the field. In `[field]: value`, the square brackets use the value of `field` as the key.",
+          "es": "Guarda esto como src/correction.ts. El tipo del valor depende del campo. En `[field]: value`, los corchetes usan el valor de `field` como clave."
+        }
+      },
+      {
+        "text": "// src/correction-checks.ts\nimport type { Member } from './correction-simple.js';\nimport { correct, type Correction, type Editable } from './correction.js';\n\n// @ts-expect-error the salary is a number.\nexport const textSalary = (member: Member) => correct(member, 'salary', '3200');\n\n// @ts-expect-error the office must not change the member number.\nexport const newNumber = (member: Member) => correct(member, 'memberId', 'P-9');\n\n// This function compiles. The type of the field is the full union.\nexport function looseCorrect(member: Member, field: Editable, value: string | number): Correction {\n  return correct(member, field, value);\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/correction-checks.ts. Two lines are expected errors. looseCorrect shows the limit.",
+          "es": "Guarda esto como src/correction-checks.ts. Dos líneas son errores esperados. looseCorrect muestra el límite."
+        }
+      },
+      {
+        "text": "// test/correction.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { correctCity, correctSalary } from '../dist/correction-simple.js';\nimport { correct, isEditable } from '../dist/correction.js';\nimport { looseCorrect } from '../dist/correction-checks.js';\n\nconst member = { memberId: 'P-1', city: 'Leon', salary: 300000 };\n\ntest('one function agrees with the two simple functions', () => {\n  assert.deepEqual(correct(member, 'city', 'Vigo'), correctCity(member, 'Vigo'));\n  assert.deepEqual(correct(member, 'salary', 320000), correctSalary(member, 320000));\n});\n\ntest('the archive line has the old and the new value', () => {\n  assert.equal(correct(member, 'salary', 320000).line, 'salary: 300000 -> 320000');\n});\n\ntest('the original record does not change', () => {\n  correct(member, 'city', 'Vigo');\n  assert.equal(member.city, 'Leon');\n});\n\ntest('a name from outside needs a check', () => {\n  assert.equal(isEditable('city'), true);\n  assert.equal(isEditable('memberId'), false);\n  assert.equal(isEditable('toString'), false);\n});\n\ntest('the full union accepts a wrong value', () => {\n  assert.equal(looseCorrect(member, 'city', 5).member.city, 5);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/correction.test.js. The last test puts a number in the city.",
+          "es": "Guarda esto como test/correction.test.js. La última prueba pone un número en la ciudad."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/correction.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 5 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 5 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M19.L1.P1",
+      "question": {
+        "en": "What are `keyof Member`, `Member['city']` and `Member['city' | 'salary']`?",
+        "es": "¿Qué son `keyof Member`, `Member['city']` y `Member['city' | 'salary']`?"
+      },
+      "answer": {
+        "en": "`'memberId' | 'city' | 'salary'`, `string` and `string | number`. An indexed access with a union of keys gives the union of the types.",
+        "es": "`'memberId' | 'city' | 'salary'`, `string` y `string | number`. Un acceso indexado con una unión de claves da la unión de los tipos."
+      }
+    },
+    {
+      "id": "M19.L1.P2",
+      "question": {
+        "en": "Remove `as const` from `editable`. What is the type `Editable` then? What does the predicate in `isEditable` protect now?",
+        "es": "Quita `as const` de `editable`. ¿Cuál es entonces el tipo `Editable`? ¿Qué protege ahora el predicado de `isEditable`?"
+      },
+      "answer": {
+        "en": "The list has the type `string[]`, so `Editable` is `string`. The compiler reports errors in `correct`, because a `string` is not a key of `Member`. In `isEditable`, the predicate `text is Editable` is now true for each text by its type, so the name `Editable` protects nothing.",
+        "es": "La lista tiene el tipo `string[]`, así que `Editable` es `string`. El compilador informa de errores en `correct`, porque un `string` no es una clave de `Member`. En `isEditable`, el predicado `text is Editable` ahora es verdad para cada texto según su tipo, así que el nombre `Editable` no protege nada."
+      }
+    },
+    {
+      "id": "M19.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"The office can also correct the start year.\" Which lines change in the two source files? Which archive line do you test?",
+        "es": "Regla ficticia nueva: «La oficina puede corregir también el año de inicio». ¿Qué líneas cambian en los dos archivos de código? ¿Qué línea del archivo pruebas?"
+      },
+      "answer": {
+        "en": "Add `readonly startYear: number` to `Member` in `correction-simple.ts`, and add `'startYear'` to the list `editable` in `correction.ts`. Nothing changes in `correct` or in `isEditable`. Test for example `correct(member, 'startYear', 2011).line`, which is `startYear: 2010 -> 2011` for a member who started in 2010.",
+        "es": "Añade `readonly startYear: number` a `Member` en `correction-simple.ts` y añade `'startYear'` a la lista `editable` en `correction.ts`. Nada cambia en `correct` ni en `isEditable`. Prueba por ejemplo `correct(member, 'startYear', 2011).line`, que es `startYear: 2010 -> 2011` con un miembro que empezó en 2010."
+      }
+    }
+  ]
+}

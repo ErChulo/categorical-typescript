@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 5,
+  "id": "M27.L2",
+  "moduleId": "M27",
+  "title": {
+    "en": "Compose two rules that look at neighbors",
+    "es": "Compón dos reglas que miran a los vecinos"
+  },
+  "concepts": [
+    "C-COKLEISLI"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M26"
+    ],
+    "lessons": [
+      "M27.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-COMONAD-EXTEND",
+        "locator": "23.3 Dissecting the Composition",
+        "supportedClaim": "The operation extend is the dual of bind."
+      },
+      {
+        "sourceId": "SRC-CTFP-COMONAD-LAWS",
+        "locator": "23.5 Comonad Categorically",
+        "supportedClaim": "The comonad laws are the mirror image of the monad laws."
+      }
+    ],
+    "adaptationDescription": "The composition of functions that receive a context comes from chapter 23 of Category Theory for Programmers. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Compose two rules of the type `(focus) => value`.",
+      "es": "Componer dos reglas del tipo `(focus) => valor`."
+    },
+    {
+      "en": "Explain why normal composition does not compile here.",
+      "es": "Explicar por qué la composición normal no compila aquí."
+    },
+    {
+      "en": "Use associativity to change the groups of three rules.",
+      "es": "Usar la asociatividad para cambiar los grupos de tres reglas."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"For each month, the smooth balance is the mean of this month and the month before. The first month uses only itself. A part of a cent is removed. Give a warning for each month whose smooth balance is lower than the smooth balance of the month before.\"",
+          "es": "Esta regla de pensiones es ficticia: «En cada mes, el saldo suave es la media de ese mes y del mes anterior. El primer mes usa solo su propio saldo. Se elimina la parte de un céntimo. Da un aviso en cada mes cuyo saldo suave es menor que el saldo suave del mes anterior»."
+        },
+        {
+          "en": "There are two rules. The second looks at the results of the first, also at the result for the neighbor.",
+          "es": "Hay dos reglas. La segunda mira los resultados de la primera, también el resultado del vecino."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution has two loops: the first makes the list of the smooth balances, and the second compares neighbors in this list. It is correct and fast.",
+          "es": "La solución simple tiene dos bucles: el primero crea la lista de saldos suaves, y el segundo compara vecinos en esa lista. Es correcta y rápida."
+        },
+        {
+          "en": "You can test the two loops only through their lists. There is no name for \"smooth, then warning\" as one rule that you can use in a larger rule.",
+          "es": "Puedes probar los dos bucles solo a través de sus listas. No hay un nombre para «suavizar y después avisar» como una regla que puedas usar en otra regla mayor."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Cokleisli composition",
+        "es": "Composición de Cokleisli"
+      },
+      "paragraphs": [
+        {
+          "en": "`smooth` has the type `Focus<number> → number`, and `falls` has the type `Focus<number> → boolean`. Normal composition gives the output of `smooth`, one number, to `falls`. But `falls` needs a full focus, so this does not compile.",
+          "es": "`smooth` tiene el tipo `Focus<number> → number`, y `falls` tiene el tipo `Focus<number> → boolean`. La composición normal da la salida de `smooth`, un número, a `falls`. Pero `falls` necesita un foco completo, así que no compila."
+        },
+        {
+          "en": "`extend(smooth)` keeps the context: it gives a `Focus` with all the smooth values. Then `falls` can read it. So the composition is `(w) => second(extend(first)(w))`. It is the mirror image of `chain` in module 26.",
+          "es": "`extend(smooth)` conserva el contexto: da un `Focus` con todos los valores suaves. Entonces `falls` puede leerlo. Por eso la composición es `(w) => second(extend(first)(w))`. Es la imagen especular de `chain` del módulo 26."
+        },
+        {
+          "en": "This composition is a category: `extract` is the identity, and the composition is associative. So a rule made from three steps has one meaning, and no parentheses are necessary in the documentation.",
+          "es": "Esta composición es una categoría: `extract` es la identidad, y la composición es asociativa. Por eso una regla hecha con tres pasos tiene un solo significado, y no hacen falta paréntesis en la documentación."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that the output of the first rule is the input type of the second rule. It does not check the direction of the neighbor: `+1` in place of `-1` compiles.",
+          "es": "El compilador comprueba que la salida de la primera regla sea el tipo de entrada de la segunda. No comprueba la dirección del vecino: `+1` en lugar de `-1` compila."
+        },
+        {
+          "en": "The tests sample a list with two falls after the smooth step and compare the two solutions. They also test the identity and one case of associativity.",
+          "es": "Las pruebas muestrean una lista con dos caídas después de suavizar y comparan las dos soluciones. También prueban la identidad y un caso de asociatividad."
+        },
+        {
+          "en": "The proof of the identity: `compose(extract, second)(w)` is `second(extend(extract)(w))`. By the first law of lesson 27.1, `extend(extract)(w)` is `w`. So the result is `second(w)`. In the other direction, `compose(first, extract)(w)` is `extract(extend(first)(w))`, and by the second law this is `first(w)`.",
+          "es": "La demostración de la identidad: `compose(extract, second)(w)` es `second(extend(extract)(w))`. Por la primera ley de la lección 27.1, `extend(extract)(w)` es `w`. Por eso el resultado es `second(w)`. En la otra dirección, `compose(first, extract)(w)` es `extract(extend(first)(w))`, y por la segunda ley esto es `first(w)`."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare two loops with one composed rule.",
+      "es": "Continúa en pension-lab. Compara dos bucles con una regla compuesta."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/trend-simple.ts\nexport function simpleWarnings(balances: readonly number[]): readonly boolean[] {\n  const smooth = balances.map((balance, i) =>\n    i === 0 ? balance : Math.floor((balances[i - 1] + balance) / 2),\n  );\n  return smooth.map((value, i) => i > 0 && value < smooth[i - 1]);\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/trend-simple.ts. The second loop reads the list of the first loop.",
+          "es": "Guarda esto como src/trend-simple.ts. El segundo bucle lee la lista del primero."
+        }
+      },
+      {
+        "text": "// src/trend.ts\nexport interface Focus<A> {\n  readonly items: readonly A[];\n  readonly at: number;\n}\nexport type Rule<A, B> = (w: Focus<A>) => B;\n\nexport const extract = <A>(w: Focus<A>): A => w.items[w.at];\nexport const extend =\n  <A, B>(rule: Rule<A, B>) =>\n  (w: Focus<A>): Focus<B> => ({\n    items: w.items.map((_item, at) => rule({ items: w.items, at })),\n    at: w.at,\n  });\n\nexport const compose =\n  <A, B, C>(first: Rule<A, B>, second: Rule<B, C>): Rule<A, C> =>\n  (w) =>\n    second(extend(first)(w));\n\nconst before = <A>(w: Focus<A>): A | undefined => w.items[w.at - 1];\n\nexport const smooth: Rule<number, number> = (w) => {\n  const last = before(w);\n  return last === undefined ? extract(w) : Math.floor((last + extract(w)) / 2);\n};\nexport const falls: Rule<number, boolean> = (w) => {\n  const last = before(w);\n  return last !== undefined && extract(w) < last;\n};\n\nexport const warning = compose(smooth, falls);\n\nexport function warnings(balances: readonly number[]): readonly boolean[] {\n  return extend(warning)({ items: balances, at: 0 }).items;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/trend.ts. `warning` is one rule made from two rules.",
+          "es": "Guarda esto como src/trend.ts. `warning` es una regla hecha con dos reglas."
+        }
+      },
+      {
+        "text": "// src/trend-checks.ts\nimport { compose, falls, smooth, type Focus } from './trend.js';\n\n// @ts-expect-error falls needs a focus, and smooth gives one number.\nexport const normal = (w: Focus<number>): boolean => falls(smooth(w));\n\n// @ts-expect-error smooth needs numbers, and falls gives true or false.\nexport const wrongOrder = () => compose(falls, smooth);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/trend-checks.ts. The two marked lines are expected errors.",
+          "es": "Guarda esto como src/trend-checks.ts. Las dos líneas marcadas son errores esperados."
+        }
+      },
+      {
+        "text": "// test/trend.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { simpleWarnings } from '../dist/trend-simple.js';\nimport { compose, extend, extract, falls, smooth, warning, warnings } from '../dist/trend.js';\n\nconst balances = [10000, 14000, 9000, 9000];\nconst at = (position) => ({ items: balances, at: position });\n\ntest('the smooth balances', () => {\n  assert.deepEqual(extend(smooth)(at(0)).items, [10000, 12000, 11500, 9000]);\n});\n\ntest('the composed rule agrees with the two loops', () => {\n  assert.deepEqual(warnings(balances), [false, false, true, true]);\n  for (const list of [balances, [5], []]) assert.deepEqual(warnings(list), simpleWarnings(list));\n});\n\ntest('extract is the identity', () => {\n  for (const position of [0, 1, 2, 3]) {\n    assert.equal(compose(extract, smooth)(at(position)), smooth(at(position)));\n    assert.equal(compose(smooth, extract)(at(position)), smooth(at(position)));\n  }\n});\n\ntest('the groups do not change the result', () => {\n  const left = compose(compose(smooth, smooth), falls);\n  const right = compose(smooth, warning);\n  for (const position of [0, 1, 2, 3]) assert.equal(left(at(position)), right(at(position)));\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/trend.test.js. The last test compares two groups of three rules.",
+          "es": "Guarda esto como test/trend.test.js. La última prueba compara dos grupos de tres reglas."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/trend.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M27.L2.P1",
+      "question": {
+        "en": "Calculate the smooth balances and the warnings for `[100, 200, 200]`.",
+        "es": "Calcula los saldos suaves y los avisos de `[100, 200, 200]`."
+      },
+      "answer": {
+        "en": "The smooth balances are `[100, 150, 200]`. No value is lower than the value before it, so the warnings are `[false, false, false]`.",
+        "es": "Los saldos suaves son `[100, 150, 200]`. Ningún valor es menor que el anterior, así que los avisos son `[false, false, false]`."
+      }
+    },
+    {
+      "id": "M27.L2.P2",
+      "question": {
+        "en": "Is `compose(smooth, falls)` the same as `falls` alone? Use the list `[10000, 14000, 9000, 9000]`.",
+        "es": "¿Es `compose(smooth, falls)` igual que `falls` solo? Usa la lista `[10000, 14000, 9000, 9000]`."
+      },
+      "answer": {
+        "en": "No. On the original list, `falls` gives `[false, false, true, false]`. After `smooth`, the last month also has a warning, because its smooth balance falls from 11 500 to 9 000. The order of the steps is a part of the rule.",
+        "es": "No. En la lista original, `falls` da `[false, false, true, false]`. Después de `smooth`, el último mes tiene también un aviso, porque su saldo suave baja de 11 500 a 9 000. El orden de los pasos es parte de la regla."
+      }
+    },
+    {
+      "id": "M27.L2.P3",
+      "question": {
+        "en": "New fictional rule: \"Give an alarm for each month that has a warning and whose month before also has a warning.\" Write the third rule and compose it.",
+        "es": "Regla ficticia nueva: «Da una alarma en cada mes que tiene un aviso y cuyo mes anterior también tiene un aviso». Escribe la tercera regla y componla."
+      },
+      "answer": {
+        "en": "Write `const twice: Rule<boolean, boolean> = (w) => extract(w) && w.items[w.at - 1] === true` and `const alarm = compose(warning, twice)`. For `[10000, 14000, 9000, 9000]` only the last month has an alarm. `smooth` and `falls` do not change.",
+        "es": "Escribe `const twice: Rule<boolean, boolean> = (w) => extract(w) && w.items[w.at - 1] === true` y `const alarm = compose(warning, twice)`. Con `[10000, 14000, 9000, 9000]` solo el último mes tiene una alarma. `smooth` y `falls` no cambian."
+      }
+    }
+  ]
+}

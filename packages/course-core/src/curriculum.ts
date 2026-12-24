@@ -275,8 +275,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Identity and composition', es: 'Identidad y composición' },
     summary: {
-      en: 'Identity, composition, associativity and unit laws. The tests for the laws are planned.',
-      es: 'Identidad, composición, asociatividad y leyes de unidad. Las pruebas de las leyes están previstas.',
+      en: 'Identity, composition, associativity and unit laws. Tests of the laws.',
+      es: 'Identidad, composición, asociatividad y leyes de unidad. Pruebas de las leyes.',
     },
     lessons: [
       {
@@ -286,7 +286,7 @@ const moduleSeeds: readonly ModuleSeed[] = [
       },
       {
         id: 'M08.L2',
-        authored: false,
+        authored: true,
         title: { en: 'Laws and tests', es: 'Leyes y pruebas' },
       },
     ],
@@ -439,6 +439,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Why assignment compiles, how inference fills gaps, and how control flow narrows a union.',
       es: 'Por qué compila una asignación, cómo la inferencia llena huecos y cómo el flujo de control estrecha una unión.',
     },
+    lessons: [
+      {
+        id: 'M15.L1',
+        authored: true,
+        title: { en: 'Ask only for the fields that the rule reads', es: 'Pide solo los campos que lee la regla' },
+      },
+      {
+        id: 'M15.L2',
+        authored: true,
+        title: { en: 'Let the compiler follow your check', es: 'Deja que el compilador siga tu comprobación' },
+      },
+    ],
   },
   {
     id: 'M16',
@@ -450,6 +462,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'The algebra of union and intersection, and how interfaces and aliases differ in practice.',
       es: 'El álgebra de la unión y la intersección, y en qué se diferencian interfaces y alias en la práctica.',
     },
+    lessons: [
+      {
+        id: 'M16.L1',
+        authored: true,
+        title: { en: 'Say "or" and "and" in a type', es: 'Di «o» e «y» en un tipo' },
+      },
+      {
+        id: 'M16.L2',
+        authored: true,
+        title: { en: 'Extend a record without a silent conflict', es: 'Extiende un registro sin un conflicto silencioso' },
+      },
+    ],
   },
   {
     id: 'M17',
@@ -484,6 +508,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Covariance, contravariance, invariance, and the soundness holes TypeScript accepts.',
       es: 'Covarianza, contravarianza, invarianza y los huecos de solidez que TypeScript acepta.',
     },
+    lessons: [
+      {
+        id: 'M18.L1',
+        authored: true,
+        title: { en: 'Reuse a check for a smaller group', es: 'Reutiliza una comprobación en un grupo más pequeño' },
+      },
+      {
+        id: 'M18.L2',
+        authored: true,
+        title: { en: 'Find the errors that the compiler permits', es: 'Encuentra los errores que permite el compilador' },
+      },
+    ],
   },
   {
     id: 'M19',
@@ -495,6 +531,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'keyof, typeof, indexed access and mapped types turn a shape into another shape without repetition.',
       es: 'keyof, typeof, acceso por índice y tipos mapeados convierten una forma en otra sin repetición.',
     },
+    lessons: [
+      {
+        id: 'M19.L1',
+        authored: true,
+        title: { en: 'Correct one field with the correct type', es: 'Corrige un campo con el tipo correcto' },
+      },
+      {
+        id: 'M19.L2',
+        authored: true,
+        title: { en: 'Make one table from each record type', es: 'Crea una tabla a partir de cada tipo de registro' },
+      },
+    ],
   },
   {
     id: 'M20',
@@ -506,6 +554,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Conditional types, distribution, infer, and template literal types for names that must agree.',
       es: 'Tipos condicionales, distribución, infer y tipos literales de plantilla para nombres que deben coincidir.',
     },
+    lessons: [
+      {
+        id: 'M20.L1',
+        authored: true,
+        title: { en: 'Give each event to its own function', es: 'Da cada evento a su propia función' },
+      },
+      {
+        id: 'M20.L2',
+        authored: true,
+        title: { en: 'Calculate the names of the columns', es: 'Calcula los nombres de las columnas' },
+      },
+    ],
   },
   {
     id: 'M21',
@@ -517,6 +577,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Recursive types and their limits, utility types, branded types, type-level tests, and emulated HKT.',
       es: 'Tipos recursivos y sus límites, tipos de utilidad, tipos marcados, pruebas a nivel de tipo y HKT emulados.',
     },
+    lessons: [
+      {
+        id: 'M21.L1',
+        authored: true,
+        title: { en: 'Add the companies of a group', es: 'Suma las empresas de un grupo' },
+      },
+      {
+        id: 'M21.L2',
+        authored: true,
+        title: { en: 'Do not mix a month and a year', es: 'No mezcles un mes y un año' },
+      },
+    ],
   },
   {
     id: 'M22',
@@ -597,6 +669,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Combine independent computations and collect every error instead of stopping at the first.',
       es: 'Combina cálculos independientes y recoge todos los errores en vez de parar en el primero.',
     },
+    lessons: [
+      {
+        id: 'M25.L1',
+        authored: true,
+        title: { en: 'Join values that do not depend on each other', es: 'Une valores que no dependen entre sí' },
+      },
+      {
+        id: 'M25.L2',
+        authored: true,
+        title: { en: 'Show all the errors together', es: 'Muestra todos los errores juntos' },
+      },
+    ],
   },
   {
     id: 'M26',
@@ -631,6 +715,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'The dual picture: a value with context. Useful for audit and period control, rare elsewhere.',
       es: 'La imagen dual: un valor con contexto. Útil para auditoría y control de periodos, raro en otros sitios.',
     },
+    lessons: [
+      {
+        id: 'M27.L1',
+        authored: true,
+        title: { en: 'Calculate a value from its neighbors', es: 'Calcula un valor a partir de sus vecinos' },
+      },
+      {
+        id: 'M27.L2',
+        authored: true,
+        title: { en: 'Compose two rules that look at neighbors', es: 'Compón dos reglas que miran a los vecinos' },
+      },
+    ],
   },
   {
     id: 'M28',
@@ -642,6 +738,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Reduce to one value, or walk a structure while effects happen in a known order.',
       es: 'Reduce a un valor, o recorre una estructura mientras los efectos ocurren en un orden conocido.',
     },
+    lessons: [
+      {
+        id: 'M28.L1',
+        authored: true,
+        title: { en: 'Separate the walk from the calculation', es: 'Separa el recorrido del cálculo' },
+      },
+      {
+        id: 'M28.L2',
+        authored: true,
+        title: { en: 'Turn a list of results into one result', es: 'Convierte una lista de resultados en un resultado' },
+      },
+    ],
   },
   {
     id: 'M29',
@@ -653,6 +761,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'F-algebras, catamorphisms, coalgebras and anamorphisms, and when plain recursion is better.',
       es: 'F-álgebras, catamorfismos, coálgebras y anamorfismos, y cuándo la recursión simple es mejor.',
     },
+    lessons: [
+      {
+        id: 'M29.L1',
+        authored: true,
+        title: { en: 'Give one formula many meanings', es: 'Da muchos significados a una fórmula' },
+      },
+      {
+        id: 'M29.L2',
+        authored: true,
+        title: { en: 'Build a payment plan from a debt', es: 'Crea un plan de pagos a partir de una deuda' },
+      },
+    ],
   },
   {
     id: 'M30',
@@ -664,6 +784,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'The three ideas that explain why a refactor is safe, kept short and tied to code.',
       es: 'Las tres ideas que explican por qué una refactorización es segura, breves y ligadas al código.',
     },
+    lessons: [
+      {
+        id: 'M30.L1',
+        authored: true,
+        title: { en: 'Join partial reports without an error', es: 'Une informes parciales sin errores' },
+      },
+      {
+        id: 'M30.L2',
+        authored: true,
+        title: { en: 'Do three steps in one pass', es: 'Haz tres pasos en un recorrido' },
+      },
+    ],
   },
   {
     id: 'M31',
@@ -675,6 +807,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Lenses, prisms and traversals: read and update deep data without mutation.',
       es: 'Lentes, prismas y recorridos: lee y actualiza datos profundos sin mutación.',
     },
+    lessons: [
+      {
+        id: 'M31.L1',
+        authored: true,
+        title: { en: 'Change one deep field', es: 'Cambia un campo profundo' },
+      },
+      {
+        id: 'M31.L2',
+        authored: true,
+        title: { en: 'Change only the payments that match', es: 'Cambia solo los pagos que coinciden' },
+      },
+    ],
   },
   {
     id: 'M32',
@@ -686,6 +830,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Stack effects, lift between layers, and see why the stack order changes behaviour.',
       es: 'Apila efectos, eleva entre capas y observa por qué el orden de la pila cambia el comportamiento.',
     },
+    lessons: [
+      {
+        id: 'M32.L1',
+        authored: true,
+        title: { en: 'Search and keep a record', es: 'Busca y guarda un registro' },
+      },
+      {
+        id: 'M32.L2',
+        authored: true,
+        title: { en: 'Decide what stays after a failure', es: 'Decide qué queda después de un fallo' },
+      },
+    ],
   },
   {
     id: 'M33',
@@ -697,6 +853,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Rewrite a business rule so it has one reading, then tag entities, conditions and ambiguity.',
       es: 'Reescribe una regla de negocio para que tenga una sola lectura y marca entidades, condiciones y ambigüedad.',
     },
+    lessons: [
+      {
+        id: 'M33.L1',
+        authored: true,
+        title: { en: 'Write a rule with one meaning', es: 'Escribe una regla con un solo significado' },
+      },
+      {
+        id: 'M33.L2',
+        authored: true,
+        title: { en: 'Connect the words of a rule to the code', es: 'Conecta las palabras de una regla con el código' },
+      },
+    ],
   },
   {
     id: 'M34',
@@ -708,6 +876,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Predicates and axioms, then a commutative diagram with stated assumptions and honest status.',
       es: 'Predicados y axiomas, luego un diagrama conmutativo con supuestos declarados y estado honesto.',
     },
+    lessons: [
+      {
+        id: 'M34.L1',
+        authored: true,
+        title: { en: 'Say what, and not how', es: 'Di qué, y no cómo' },
+      },
+      {
+        id: 'M34.L2',
+        authored: true,
+        title: { en: 'Compare two paths with one result', es: 'Compara dos caminos con un resultado' },
+      },
+    ],
   },
   {
     id: 'M35',
@@ -719,6 +899,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Pullback against SQL join, with duplicate rows, nulls and bag semantics made explicit.',
       es: 'El retroceso frente al join de SQL, con filas duplicadas, nulos y semántica de bolsa explícitos.',
     },
+    lessons: [
+      {
+        id: 'M35.L1',
+        authored: true,
+        title: { en: 'Keep only the results that agree', es: 'Conserva solo los resultados que coinciden' },
+      },
+      {
+        id: 'M35.L2',
+        authored: true,
+        title: { en: 'Join two lists with a common key', es: 'Une dos listas con una clave común' },
+      },
+    ],
   },
   {
     id: 'M36',
@@ -730,6 +922,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Make illegal states unrepresentable, and write the invariants as tests, not comments.',
       es: 'Haz los estados ilegales irrepresentables y escribe los invariantes como pruebas, no como comentarios.',
     },
+    lessons: [
+      {
+        id: 'M36.L1',
+        authored: true,
+        title: { en: 'Keep one fact always true', es: 'Mantén un hecho siempre verdadero' },
+      },
+      {
+        id: 'M36.L2',
+        authored: true,
+        title: { en: 'Permit only the correct next step', es: 'Permite solo el siguiente paso correcto' },
+      },
+    ],
   },
   {
     id: 'M37',
@@ -741,6 +945,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Requirement ID to type to function to test, with stale links marked instead of ignored.',
       es: 'Del identificador de requisito al tipo, la función y la prueba, marcando enlaces obsoletos en vez de ignorarlos.',
     },
+    lessons: [
+      {
+        id: 'M37.L1',
+        authored: true,
+        title: { en: 'Connect each requirement to a test', es: 'Conecta cada requisito con una prueba' },
+      },
+      {
+        id: 'M37.L2',
+        authored: true,
+        title: { en: 'Go from a rule to a decision table', es: 'Pasa de una regla a una tabla de decisión' },
+      },
+    ],
   },
   {
     id: 'M38',
@@ -752,6 +968,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Option, Result, Either, an error taxonomy, and unknown at the boundary.',
       es: 'Option, Result, Either, una taxonomía de errores y unknown en la frontera.',
     },
+    lessons: [
+      {
+        id: 'M38.L1',
+        authored: true,
+        title: { en: 'Show a failure in the type', es: 'Muestra un fallo en el tipo' },
+      },
+      {
+        id: 'M38.L2',
+        authored: true,
+        title: { en: 'Decide who must act after a failure', es: 'Decide quién debe actuar después de un fallo' },
+      },
+    ],
   },
   {
     id: 'M39',
@@ -763,6 +991,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'The event loop, Promise semantics, cancellation with AbortSignal, and bounded concurrency.',
       es: 'El bucle de eventos, la semántica de Promise, la cancelación con AbortSignal y la concurrencia acotada.',
     },
+    lessons: [
+      {
+        id: 'M39.L1',
+        authored: true,
+        title: { en: 'Wait for an answer, and stop waiting', es: 'Espera una respuesta y deja de esperar' },
+      },
+      {
+        id: 'M39.L2',
+        authored: true,
+        title: { en: 'Ask a few at the same time', es: 'Pregunta a unos pocos al mismo tiempo' },
+      },
+    ],
   },
   {
     id: 'M40',
@@ -774,6 +1014,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Ports and adapters, persistent structures, and schema checks at every external boundary.',
       es: 'Puertos y adaptadores, estructuras persistentes y validación de esquema en cada frontera externa.',
     },
+    lessons: [
+      {
+        id: 'M40.L1',
+        authored: true,
+        title: { en: 'Give the day to the function', es: 'Da el día a la función' },
+      },
+      {
+        id: 'M40.L2',
+        authored: true,
+        title: { en: 'Check the data at the door', es: 'Comprueba los datos en la puerta' },
+      },
+    ],
   },
   {
     id: 'M41',
@@ -785,6 +1037,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Generators, shrinking, independent oracles, and seeds that make a failure reproducible.',
       es: 'Generadores, reducción, oráculos independientes y semillas que hacen reproducible un fallo.',
     },
+    lessons: [
+      {
+        id: 'M41.L1',
+        authored: true,
+        title: { en: 'Let the computer look for the mistake', es: 'Deja que el ordenador busque el error' },
+      },
+      {
+        id: 'M41.L2',
+        authored: true,
+        title: { en: 'Check a law for each case', es: 'Comprueba una ley con cada caso' },
+      },
+    ],
   },
   {
     id: 'M42',
@@ -796,6 +1060,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Classes and decorators where they help, a functional core inside an imperative shell.',
       es: 'Clases y decoradores donde ayudan, un núcleo funcional dentro de una cáscara imperativa.',
     },
+    lessons: [
+      {
+        id: 'M42.L1',
+        authored: true,
+        title: { en: 'Work with a class', es: 'Trabaja con una clase' },
+      },
+      {
+        id: 'M42.L2',
+        authored: true,
+        title: { en: 'Put the calculation in the center', es: 'Pon el cálculo en el centro' },
+      },
+    ],
   },
   {
     id: 'M43',
@@ -807,6 +1083,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'fp-ts and Effect as separate choices, complexity measurement, and shipping a typed package.',
       es: 'fp-ts y Effect como opciones separadas, medición de complejidad y publicación de un paquete tipado.',
     },
+    lessons: [
+      {
+        id: 'M43.L1',
+        authored: true,
+        title: { en: 'Decide if you need a library', es: 'Decide si necesitas una biblioteca' },
+      },
+      {
+        id: 'M43.L2',
+        authored: true,
+        title: { en: 'Give your code to other people', es: 'Da tu código a otras personas' },
+      },
+    ],
   },
 ];
 
@@ -915,7 +1203,7 @@ export function chapterResetScope(
   };
 }
 
-export const COURSE_REVISION = '2026.3';
+export const COURSE_REVISION = '2026.4';
 
 /**
  * Older course revisions that still load, oldest first. `gated` lists the modules that got a new
@@ -929,4 +1217,12 @@ export const EARLIER_REVISIONS: readonly {
   { revision: '2026.1', gated: ['M13'] },
   // Version 1.1 adds M05, M06 and M07 before M08.
   { revision: '2026.2', gated: ['M08'] },
+  // Version 1.2 adds M15 and M16 before M17, M18 to M21 before M22, and M25 before M26.
+  { revision: '2026.3', gated: ['M17', 'M22', 'M26'] },
 ];
+
+/**
+ * Lessons that a later release added to a module that had an assessment before. An older pass of
+ * the module stays valid without them. A new pass needs them.
+ */
+export const LESSONS_ADDED_LATER: readonly string[] = ['M08.L2'];

@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 5,
+  "id": "M27.L1",
+  "moduleId": "M27",
+  "title": {
+    "en": "Calculate a value from its neighbors",
+    "es": "Calcula un valor a partir de sus vecinos"
+  },
+  "concepts": [
+    "C-COMONADS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M26"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-COMONADS",
+        "locator": "23 Comonads",
+        "supportedClaim": "Comonads come from monads when you reverse the arrows."
+      },
+      {
+        "sourceId": "SRC-CTFP-COMONAD-EXTRACT",
+        "locator": "23.1 Programming with Comonads",
+        "supportedClaim": "A comonad gives a way to take one value out of the container."
+      },
+      {
+        "sourceId": "SRC-CTFP-COMONAD-LAWS",
+        "locator": "23.5 Comonad Categorically",
+        "supportedClaim": "The comonad laws are the mirror image of the monad laws."
+      }
+    ],
+    "adaptationDescription": "The operations extract and extend and their laws come from chapter 23 of Category Theory for Programmers. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Put a position in a list and read the value at this position.",
+      "es": "Poner una posición en una lista y leer el valor de esa posición."
+    },
+    {
+      "en": "Write a rule for one position and use it at each position.",
+      "es": "Escribir una regla para una posición y usarla en cada posición."
+    },
+    {
+      "en": "Compare a comonad with a monad.",
+      "es": "Comparar una comónada con una mónada."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"The office has the balance of an account for each month. For each month, show the change from the month before. For the first month, the change is 0.\"",
+          "es": "Esta regla de pensiones es ficticia: «La oficina tiene el saldo de una cuenta en cada mes. Para cada mes, muestra el cambio respecto al mes anterior. En el primer mes, el cambio es 0»."
+        },
+        {
+          "en": "The result for a month depends on this month and on its neighbor. One balance alone is not sufficient.",
+          "es": "El resultado de un mes depende de ese mes y de su vecino. Un solo saldo no es suficiente."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is `balances.map((balance, i) => i === 0 ? 0 : balance - balances[i - 1])`. It is one line and correct. For one rule, use it.",
+          "es": "La solución simple es `balances.map((balance, i) => i === 0 ? 0 : balance - balances[i - 1])`. Es una línea y es correcta. Con una sola regla, úsala."
+        },
+        {
+          "en": "In a second rule you write the loop and the limits again. A wrong index, for example `i + 1` at the end of the list, gives `undefined`, and the type does not show it.",
+          "es": "En una segunda regla escribes otra vez el bucle y los límites. Un índice incorrecto, por ejemplo `i + 1` al final de la lista, da `undefined`, y el tipo no lo muestra."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The comonad",
+        "es": "La comónada"
+      },
+      "paragraphs": [
+        {
+          "en": "A `Focus<A>` is a list that is not empty, with one selected position. `extract` reads the value at this position. `neighbor(focus, -1)` reads a neighbor, and it can give `undefined`.",
+          "es": "Un `Focus<A>` es una lista no vacía con una posición elegida. `extract` lee el valor de esa posición. `neighbor(focus, -1)` lee un vecino, y puede dar `undefined`."
+        },
+        {
+          "en": "A rule is a function `(focus: Focus<A>) => B`. It sees the context and gives one value. `extend(rule)` moves the position over the list and calls the rule at each position. So you write the rule for one month, and `extend` writes the loop.",
+          "es": "Una regla es una función `(focus: Focus<A>) => B`. Ve el contexto y da un valor. `extend(rule)` mueve la posición por la lista y llama a la regla en cada posición. Por eso escribes la regla de un mes, y `extend` escribe el bucle."
+        },
+        {
+          "en": "Compare this with module 26. A monad has `of: A → M<A>` and functions `A → M<B>`, where the effect is in the output. A comonad has `extract: W<A> → A` and functions `W<A> → B`, where the context is in the input. The arrows go in the other direction.",
+          "es": "Compáralo con el módulo 26. Una mónada tiene `of: A → M<A>` y funciones `A → M<B>`, donde el efecto está en la salida. Una comónada tiene `extract: W<A> → A` y funciones `W<A> → B`, donde el contexto está en la entrada. Las flechas van en la otra dirección."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler makes you handle the missing neighbor, because its type has `undefined`. It does not check that the position is in the list. The function `focus` is the door that makes a correct position.",
+          "es": "El compilador te obliga a tratar el vecino que falta, porque su tipo tiene `undefined`. No comprueba que la posición esté en la lista. La función `focus` es la puerta que crea una posición correcta."
+        },
+        {
+          "en": "The tests sample the changes, one month and the empty list. They also test two laws: `extend(extract)` changes nothing, and `extract` after `extend(rule)` is `rule`.",
+          "es": "Las pruebas muestrean los cambios, un solo mes y la lista vacía. También prueban dos leyes: `extend(extract)` no cambia nada, y `extract` después de `extend(rule)` es `rule`."
+        },
+        {
+          "en": "The proof of the second law: `extend(rule)` puts at position `i` the value of `rule` with the focus at `i`. The position of the result is the original position `p`. So `extract` reads the value of `rule` with the focus at `p`, and this is `rule(focus)`.",
+          "es": "La demostración de la segunda ley: `extend(rule)` pone en la posición `i` el valor de `rule` con el foco en `i`. La posición del resultado es la posición original `p`. Por eso `extract` lee el valor de `rule` con el foco en `p`, y esto es `rule(focus)`."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare a loop with an index and a rule for one position.",
+      "es": "Continúa en pension-lab. Compara un bucle con índice y una regla para una posición."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/focus-simple.ts\nexport function simpleChanges(balances: readonly number[]): readonly number[] {\n  return balances.map((balance, i) => (i === 0 ? 0 : balance - balances[i - 1]));\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/focus-simple.ts. The rule and the loop are together.",
+          "es": "Guarda esto como src/focus-simple.ts. La regla y el bucle están juntos."
+        }
+      },
+      {
+        "text": "// src/focus.ts\nexport interface Focus<A> {\n  readonly items: readonly A[];\n  readonly at: number;\n}\n\nexport function focus<A>(items: readonly A[], at = 0): Focus<A> | undefined {\n  return Number.isInteger(at) && at >= 0 && at < items.length ? { items, at } : undefined;\n}\n\nexport const extract = <A>(w: Focus<A>): A => w.items[w.at];\n\nexport function neighbor<A>(w: Focus<A>, step: number): A | undefined {\n  return w.items[w.at + step];\n}\n\nexport const extend =\n  <A, B>(rule: (w: Focus<A>) => B) =>\n  (w: Focus<A>): Focus<B> => ({\n    items: w.items.map((_item, at) => rule({ items: w.items, at })),\n    at: w.at,\n  });\n\nexport function change(w: Focus<number>): number {\n  const before = neighbor(w, -1);\n  return before === undefined ? 0 : extract(w) - before;\n}\n\nexport function changes(balances: readonly number[]): readonly number[] {\n  const w = focus(balances);\n  return w === undefined ? [] : extend(change)(w).items;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/focus.ts. `change` is the rule for one month. `extend` uses it for each month. In `focus`, `at = 0` gives a default value: a call with no position uses 0.",
+          "es": "Guarda esto como src/focus.ts. `change` es la regla de un mes. `extend` la usa en cada mes. En `focus`, `at = 0` da un valor por defecto: una llamada sin posición usa 0."
+        }
+      },
+      {
+        "text": "// src/focus-checks.ts\nimport { extend, extract, focus, neighbor, type Focus } from './focus.js';\n\n// @ts-expect-error the first month has no neighbor.\nexport const unsafe = (w: Focus<number>): number => extract(w) - neighbor(w, -1);\n\n// @ts-expect-error an empty list has no focus.\nexport const noCheck = (items: readonly number[]): number => extract(focus(items));\n\n// A rule can also give a different type.\nexport const labels = extend((w: Focus<number>) => `month ${w.at + 1}: ${extract(w)}`);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/focus-checks.ts. The two marked lines are expected errors.",
+          "es": "Guarda esto como src/focus-checks.ts. Las dos líneas marcadas son errores esperados."
+        }
+      },
+      {
+        "text": "// test/focus.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { simpleChanges } from '../dist/focus-simple.js';\nimport { change, changes, extend, extract, focus } from '../dist/focus.js';\n\nconst balances = [10000, 12500, 12000];\n\ntest('the changes agree with the simple solution', () => {\n  assert.deepEqual(changes(balances), [0, 2500, -500]);\n  for (const list of [balances, [7], []]) assert.deepEqual(changes(list), simpleChanges(list));\n});\n\ntest('a position outside the list has no focus', () => {\n  assert.equal(focus([]), undefined);\n  assert.equal(focus(balances, 3), undefined);\n});\n\ntest('extend with extract changes nothing', () => {\n  const w = focus(balances, 1);\n  assert.deepEqual(extend(extract)(w), w);\n});\n\ntest('extract after extend is the rule', () => {\n  for (const at of [0, 1, 2]) {\n    const w = focus(balances, at);\n    assert.equal(extract(extend(change)(w)), change(w));\n  }\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/focus.test.js. The last two tests are the laws.",
+          "es": "Guarda esto como test/focus.test.js. Las dos últimas pruebas son las leyes."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/focus.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M27.L1.P1",
+      "question": {
+        "en": "The focus is at position 1 of `[10000, 12500, 12000]`. Give `extract(w)`, `neighbor(w, 1)` and `neighbor(w, 2)`.",
+        "es": "El foco está en la posición 1 de `[10000, 12500, 12000]`. Da `extract(w)`, `neighbor(w, 1)` y `neighbor(w, 2)`."
+      },
+      "answer": {
+        "en": "12 500, 12 000 and `undefined`. Position 3 is outside the list.",
+        "es": "12 500, 12 000 y `undefined`. La posición 3 está fuera de la lista."
+      }
+    },
+    {
+      "id": "M27.L1.P2",
+      "question": {
+        "en": "Can a type of lists that can be empty have an `extract: List<A> → A` that is always correct? Give a reason.",
+        "es": "¿Puede un tipo de listas que pueden estar vacías tener un `extract: List<A> → A` siempre correcto? Da una razón."
+      },
+      "answer": {
+        "en": "No. An empty list has no value to give. This is why `Focus` has a position in the list, and why `focus([])` gives `undefined`.",
+        "es": "No. Una lista vacía no tiene ningún valor que dar. Por eso `Focus` tiene una posición de la lista, y por eso `focus([])` da `undefined`."
+      }
+    },
+    {
+      "id": "M27.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"Mark each month whose balance is larger than the two months next to it. A missing neighbor does not count.\" Write the rule for one position.",
+        "es": "Regla ficticia nueva: «Marca cada mes cuyo saldo es mayor que los dos meses vecinos. Un vecino que falta no cuenta». Escribe la regla para una posición."
+      },
+      "answer": {
+        "en": "Write `const isTop = (w: Focus<number>): boolean => [-1, 1].every((step) => { const other = neighbor(w, step); return other === undefined || extract(w) > other; })`. Then `extend(isTop)` marks each month. For `[10000, 12500, 12000]` the marks are `[false, true, false]`. No loop changes.",
+        "es": "Escribe `const isTop = (w: Focus<number>): boolean => [-1, 1].every((step) => { const other = neighbor(w, step); return other === undefined || extract(w) > other; })`. Después `extend(isTop)` marca cada mes. Con `[10000, 12500, 12000]` las marcas son `[false, true, false]`. No cambia ningún bucle."
+      }
+    }
+  ]
+}

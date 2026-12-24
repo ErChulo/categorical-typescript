@@ -96,6 +96,6 @@ describe('curriculum data', () => {
     const authored = COURSE_MODULES.flatMap((module) =>
       module.lessons.filter((lesson) => lesson.authored).map((lesson) => lesson.id),
     );
-    expect(authored).toEqual(['M01.L1', 'M01.L2', 'M02.L1', 'M02.L2', 'M03.L1', 'M03.L2', 'M03.L3', 'M04.L1', 'M04.L2', 'M05.L1', 'M05.L2', 'M06.L1', 'M06.L2', 'M07.L1', 'M07.L2', 'M08.L1', 'M09.L1', 'M09.L2', 'M10.L1', 'M10.L2', 'M11.L1', 'M11.L2', 'M12.L1', 'M12.L2', 'M13.L1', 'M13.L2', 'M14.L1', 'M14.L2', 'M17.L1', 'M17.L2', 'M22.L1', 'M22.L2', 'M23.L1', 'M23.L2', 'M24.L1', 'M24.L2', 'M26.L1', 'M26.L2']);
+    expect(authored).toEqual(['M01.L1', 'M01.L2', 'M02.L1', 'M02.L2', 'M03.L1', 'M03.L2', 'M03.L3', 'M04.L1', 'M04.L2', 'M05.L1', 'M05.L2', 'M06.L1', 'M06.L2', 'M07.L1', 'M07.L2', 'M08.L1', 'M08.L2', 'M09.L1', 'M09.L2', 'M10.L1', 'M10.L2', 'M11.L1', 'M11.L2', 'M12.L1', 'M12.L2', 'M13.L1', 'M13.L2', 'M14.L1', 'M14.L2', 'M15.L1', 'M15.L2', 'M16.L1', 'M16.L2', 'M17.L1', 'M17.L2', 'M18.L1', 'M18.L2', 'M19.L1', 'M19.L2', 'M20.L1', 'M20.L2', 'M21.L1', 'M21.L2', 'M22.L1', 'M22.L2', 'M23.L1', 'M23.L2', 'M24.L1', 'M24.L2', 'M25.L1', 'M25.L2', 'M26.L1', 'M26.L2', 'M27.L1', 'M27.L2', 'M28.L1', 'M28.L2', 'M29.L1', 'M29.L2', 'M30.L1', 'M30.L2', 'M31.L1', 'M31.L2', 'M32.L1', 'M32.L2', 'M33.L1', 'M33.L2', 'M34.L1', 'M34.L2', 'M35.L1', 'M35.L2', 'M36.L1', 'M36.L2', 'M37.L1', 'M37.L2', 'M38.L1', 'M38.L2', 'M39.L1', 'M39.L2', 'M40.L1', 'M40.L2', 'M41.L1', 'M41.L2', 'M42.L1', 'M42.L2', 'M43.L1', 'M43.L2']);
   });
 });

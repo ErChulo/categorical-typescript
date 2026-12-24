@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 5,
+  "id": "M42.L1",
+  "moduleId": "M42",
+  "title": {
+    "en": "Work with a class",
+    "es": "Trabaja con una clase"
+  },
+  "concepts": [
+    "C-CLASSES-DECORATORS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M41"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-CLASSES",
+        "locator": "Classes",
+        "supportedClaim": "TypeScript supports the class keyword of ES2015."
+      },
+      {
+        "sourceId": "SRC-TS-CLASS-IMPLEMENTS",
+        "locator": "implements Clauses",
+        "supportedClaim": "An implements clause checks that a class satisfies an interface."
+      },
+      {
+        "sourceId": "SRC-TS-CLASS-PRIVATE",
+        "locator": "private",
+        "supportedClaim": "A private member is not visible, also from a subclass."
+      },
+      {
+        "sourceId": "SRC-TS-DECORATORS",
+        "locator": "Decorators",
+        "supportedClaim": "A decorator changes classes and their members in a way that you can use again."
+      }
+    ],
+    "adaptationDescription": "The description of classes, implements, private and decorators comes from the TypeScript documentation. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Read a class as a state with functions.",
+      "es": "Leer una clase como un estado con funciones."
+    },
+    {
+      "en": "Say what `implements`, `private` and `#` check.",
+      "es": "Decir qué comprueban `implements`, `private` y `#`."
+    },
+    {
+      "en": "Use a class from functional code.",
+      "es": "Usar una clase desde código funcional."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"A cash box has an amount in cents. A person can add money, and can take money if the box has sufficient money. The program must write each operation in a list for the audit.\"",
+          "es": "Esta regla de pensiones es ficticia: «Una caja tiene un importe en céntimos. Una persona puede añadir dinero, y puede sacar dinero si la caja tiene dinero suficiente. El programa debe escribir cada operación en una lista para la auditoría»."
+        },
+        {
+          "en": "A library of another team gives the cash box as a class. You must use it, and not write it again.",
+          "es": "Una biblioteca de otro equipo da la caja como una clase. Debes usarla, y no escribirla otra vez."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "Without a class, the box is a number, and two functions give a new number: `add(box, cents)` and `take(box, cents)`. For one value this is the simplest solution, and the old value stays.",
+          "es": "Sin una clase, la caja es un número, y dos funciones dan un número nuevo: `add(box, cents)` y `take(box, cents)`. Con un solo valor es la solución más simple, y el valor antiguo se conserva."
+        },
+        {
+          "en": "But much code in JavaScript uses classes. You must be able to read a class and to connect it to your functions.",
+          "es": "Pero mucho código en JavaScript usa clases. Debes poder leer una clase y conectarla con tus funciones."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A class",
+        "es": "Una clase"
+      },
+      "paragraphs": [
+        {
+          "en": "A class is a plan for objects. `new CashBox(500)` makes an object and calls the `constructor`. A method is a function that belongs to the object. In a method, `this` is the object before the dot of the call. The object changes: two calls of `box.total()` can give two results.",
+          "es": "Una clase es un plan para objetos. `new CashBox(500)` crea un objeto y llama al `constructor`. Un método es una función que pertenece al objeto. En un método, `this` es el objeto que está antes del punto de la llamada. El objeto cambia: dos llamadas a `box.total()` pueden dar dos resultados."
+        },
+        {
+          "en": "`implements Box` asks the compiler to check the class against an interface. `#cents` is a private field of JavaScript: code outside the class cannot read it, also at run time. The word `private` of TypeScript is only a check of the compiler.",
+          "es": "`implements Box` pide al compilador que compruebe la clase con una interfaz. `#cents` es un campo privado de JavaScript: el código de fuera de la clase no puede leerlo, tampoco durante la ejecución. La palabra `private` de TypeScript es solo una comprobación del compilador."
+        },
+        {
+          "en": "If you take a method out of the object, `const take = box.take`, the call `take(100)` has no `this` and fails. Write `(cents) => box.take(cents)`. To write each operation in a list, use a function that receives a function: `audited(name, run, log)`. A decorator is a special syntax for the same idea on classes. This course does not need it.",
+          "es": "Si sacas un método del objeto, `const take = box.take`, la llamada `take(100)` no tiene `this` y falla. Escribe `(cents) => box.take(cents)`. Para escribir cada operación en una lista, usa una función que recibe una función: `audited(name, run, log)`. Un decorador es una sintaxis especial para la misma idea en las clases. Este curso no la necesita."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks the interface and the private field. It does not find the lost `this` in `const take = box.take`.",
+          "es": "El compilador comprueba la interfaz y el campo privado. No encuentra el `this` perdido en `const take = box.take`."
+        },
+        {
+          "en": "The tests sample the class, the lost `this` and the list of the audit. They compare the class with the two functions.",
+          "es": "Las pruebas muestrean la clase, el `this` perdido y la lista de la auditoría. Comparan la clase con las dos funciones."
+        },
+        {
+          "en": "A proof that the amount never goes under 0, if the start is a whole number from 0: only the methods of the class can write `#cents`. `add` accepts only a positive number. `take` subtracts only when the amount is sufficient. So the argument of lesson 36.1 is correct for this class, and here the private field closes the doors.",
+          "es": "Una demostración de que el importe nunca baja de 0, si el inicio es un número entero desde 0: solo los métodos de la clase pueden escribir `#cents`. `add` acepta solo un número positivo. `take` resta solo cuando el importe es suficiente. Por eso el argumento de la lección 36.1 es correcto para esta clase, y aquí el campo privado cierra las puertas."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare two functions with a class, and connect the class to functions.",
+      "es": "Continúa en pension-lab. Compara dos funciones con una clase y conecta la clase con funciones."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/cash-box-simple.ts\nexport const add = (box: number, cents: number): number => (cents > 0 ? box + cents : box);\n\nexport const take = (box: number, cents: number): number =>\n  cents > 0 && cents <= box ? box - cents : box;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/cash-box-simple.ts. Each function gives the new amount. A wrong operation changes nothing.",
+          "es": "Guarda esto como src/cash-box-simple.ts. Cada función da el importe nuevo. Una operación incorrecta no cambia nada."
+        }
+      },
+      {
+        "text": "// src/cash-box.ts\nexport interface Box {\n  total(): number;\n  add(cents: number): boolean;\n  take(cents: number): boolean;\n}\n\nexport class CashBox implements Box {\n  #cents: number;\n\n  constructor(start: number) {\n    this.#cents = start;\n  }\n\n  total(): number {\n    return this.#cents;\n  }\n\n  add(cents: number): boolean {\n    if (!(cents > 0)) return false;\n    this.#cents += cents;\n    return true;\n  }\n\n  take(cents: number): boolean {\n    if (!(cents > 0) || cents > this.#cents) return false;\n    this.#cents -= cents;\n    return true;\n  }\n}\n\nexport const audited =\n  <A, B>(name: string, run: (value: A) => B, log: string[]) =>\n  (value: A): B => {\n    const result = run(value);\n    log.push(`${name} ${value}: ${result}`);\n    return result;\n  };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/cash-box.ts. `total(): number` in an interface is a method. `!(cents > 0)` also refuses `NaN`, the value of a wrong calculation with numbers. `audited` adds the line of the audit to any function of one value.",
+          "es": "Guarda esto como src/cash-box.ts. `total(): number` en una interfaz es un método. `!(cents > 0)` también rechaza `NaN`, el valor de un cálculo incorrecto con números. `audited` añade la línea de la auditoría a cualquier función de un valor."
+        }
+      },
+      {
+        "text": "// src/cash-box-checks.ts\nimport { CashBox, type Box } from './cash-box.js';\n\n// @ts-expect-error the field is private.\nexport const read = (box: CashBox): number => box.#cents;\n\n// @ts-expect-error the class has no method take.\nexport class Broken implements Box {\n  total(): number {\n    return 0;\n  }\n  add(): boolean {\n    return true;\n  }\n}\n\n// An object with the same methods is also a Box. It needs no class.\nexport const fixed: Box = { total: () => 7, add: () => false, take: () => false };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/cash-box-checks.ts. The two marked lines are expected errors. `fixed` shows that an interface asks only for the form.",
+          "es": "Guarda esto como src/cash-box-checks.ts. Las dos líneas marcadas son errores esperados. `fixed` muestra que una interfaz pide solo la forma."
+        }
+      },
+      {
+        "text": "// test/cash-box.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { add, take } from '../dist/cash-box-simple.js';\nimport { CashBox, audited } from '../dist/cash-box.js';\n\ntest('the class agrees with the two functions', () => {\n  const box = new CashBox(500);\n  assert.equal(box.add(200), true);\n  assert.equal(box.take(600), true);\n  assert.equal(box.total(), take(add(500, 200), 600));\n  assert.equal(box.take(101), false);\n  assert.equal(box.total(), 100);\n});\n\ntest('two names can be one object', () => {\n  const box = new CashBox(500);\n  const other = box;\n  other.take(100);\n  assert.equal(box.total(), 400);\n});\n\ntest('a method without its object fails', () => {\n  const box = new CashBox(500);\n  const lost = box.take;\n  assert.throws(() => lost(100), TypeError);\n  const kept = (cents) => box.take(cents);\n  assert.equal(kept(100), true);\n});\n\ntest('the audit has one line for each operation', () => {\n  const box = new CashBox(500);\n  const log = [];\n  const takeWithLog = audited('take', (cents) => box.take(cents), log);\n  takeWithLog(100);\n  takeWithLog(900);\n  assert.deepEqual(log, ['take 100: true', 'take 900: false']);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/cash-box.test.js. The third test shows the lost `this`.",
+          "es": "Guarda esto como test/cash-box.test.js. La tercera prueba muestra el `this` perdido."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/cash-box.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M42.L1.P1",
+      "question": {
+        "en": "Two parts of a program have the same `CashBox` object. Part 1 reads `total()`, part 2 calls `take(300)`, and then part 1 uses its number. What is the problem? Does it occur with the two functions?",
+        "es": "Dos partes de un programa tienen el mismo objeto `CashBox`. La parte 1 lee `total()`, la parte 2 llama a `take(300)`, y después la parte 1 usa su número. ¿Cuál es el problema? ¿Ocurre con las dos funciones?"
+      },
+      "answer": {
+        "en": "The number of part 1 is old, because the object changed. With the functions each part has its own number, and `take` gives a new one. The old number does not change, but then the parts must tell each other which number is the current one.",
+        "es": "El número de la parte 1 es antiguo, porque el objeto cambió. Con las funciones cada parte tiene su propio número, y `take` da uno nuevo. El número antiguo no cambia, pero entonces las partes deben decirse cuál es el número actual."
+      }
+    },
+    {
+      "id": "M42.L1.P2",
+      "question": {
+        "en": "Change `#cents` to `private cents`. Which checks stay, and which one do you lose?",
+        "es": "Cambia `#cents` por `private cents`. ¿Qué comprobaciones quedan y cuál pierdes?"
+      },
+      "answer": {
+        "en": "The compiler still reports `box.cents` outside the class. But at run time the field is a normal field: a JavaScript file, or TypeScript code with `(box as any).cents = -5`, can change it. So the proof of the amount from 0 no longer holds for the full program.",
+        "es": "El compilador todavía informa de `box.cents` fuera de la clase. Pero durante la ejecución el campo es un campo normal: un archivo JavaScript, o código TypeScript con `(box as any).cents = -5`, puede cambiarlo. Por eso la demostración del importe desde 0 ya no es válida para el programa completo."
+      }
+    },
+    {
+      "id": "M42.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"A special box also has a limit: it refuses money above the limit.\" Write it as a new class that uses a `Box`, and not as a change of `CashBox`.",
+        "es": "Regla ficticia nueva: «Una caja especial tiene también un límite: rechaza el dinero por encima del límite». Escríbela como una clase nueva que usa una `Box`, y no como un cambio de `CashBox`."
+      },
+      "answer": {
+        "en": "`class LimitedBox implements Box { #box: Box; #limit: number; constructor(box: Box, limit: number) { this.#box = box; this.#limit = limit; } total(): number { return this.#box.total(); } add(cents: number): boolean { return this.total() + cents <= this.#limit && this.#box.add(cents); } take(cents: number): boolean { return this.#box.take(cents); } }`. No old file and no old test changes. Add tests at the limit and 1 cent above it. This is composition: one object contains another.",
+        "es": "`class LimitedBox implements Box { #box: Box; #limit: number; constructor(box: Box, limit: number) { this.#box = box; this.#limit = limit; } total(): number { return this.#box.total(); } add(cents: number): boolean { return this.total() + cents <= this.#limit && this.#box.add(cents); } take(cents: number): boolean { return this.#box.take(cents); } }`. Ningún archivo antiguo y ninguna prueba antigua cambian. Añade pruebas en el límite y 1 céntimo por encima. Esto es composición: un objeto contiene otro."
+      }
+    }
+  ]
+}

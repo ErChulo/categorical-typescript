@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 5,
+  "id": "M21.L2",
+  "moduleId": "M21",
+  "title": {
+    "en": "Do not mix a month and a year",
+    "es": "No mezcles un mes y un año"
+  },
+  "concepts": [
+    "C-BRANDED-HKT"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M20"
+    ],
+    "lessons": [
+      "M21.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "indexed-access",
+      "intersection-types",
+      "unique-symbol"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-UNIQUE-SYMBOL",
+        "locator": "unique symbol",
+        "supportedClaim": "Each reference to a unique symbol has an identity that is connected to one declaration."
+      },
+      {
+        "sourceId": "SRC-TS-COMPATIBILITY",
+        "locator": "Type Compatibility",
+        "supportedClaim": "Structural typing relates types based solely on their members."
+      },
+      {
+        "sourceId": "SRC-CTFP-FUNCTORS",
+        "locator": "7 Functors",
+        "supportedClaim": "A functor preserves the connections between the objects of a category."
+      }
+    ],
+    "adaptationDescription": "The unique symbol comes from the TypeScript documentation. The brand and the table of containers are techniques that this course uses. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Make two number types that you cannot exchange.",
+      "es": "Crear dos tipos de número que no puedes intercambiar."
+    },
+    {
+      "en": "Put a check at the only door to a branded type.",
+      "es": "Poner una comprobación en la única puerta de un tipo con marca."
+    },
+    {
+      "en": "Write one calculation for a list and for an optional value.",
+      "es": "Escribir un cálculo para una lista y para un valor opcional."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"The office receives a salary for each month in whole cents, from 0. The pension uses the salary for the year, and this is 12 times the salary for the month. The office has a list of salaries of members and one optional salary of a partner. Calculate the year for both.\"",
+          "es": "Esta regla de pensiones es ficticia: «La oficina recibe un salario mensual en céntimos enteros, desde 0. La pensión usa el salario anual, que es 12 veces el salario mensual. La oficina tiene una lista de salarios de miembros y un salario opcional de la pareja. Calcula el año de los dos»."
+        },
+        {
+          "en": "A month amount and a year amount are both numbers. If you mix them, the pension is 12 times too large or too small.",
+          "es": "Un importe mensual y un importe anual son números. Si los mezclas, la pensión es 12 veces demasiado grande o demasiado pequeña."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is `const toYear = (month: number): number => month * 12`. It is correct. A good variable name, such as `monthCents`, helps the reader.",
+          "es": "La solución simple es `const toYear = (month: number): number => month * 12`. Es correcta. Un buen nombre de variable, como `monthCents`, ayuda a quien lee."
+        },
+        {
+          "en": "The compiler does not read names. `toYear(toYear(1000))` compiles and gives 144 000. For this rule there must be 12 000.",
+          "es": "El compilador no lee los nombres. `toYear(toYear(1000))` compila y da 144 000. Según la regla deben ser 12 000."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Brands and containers",
+        "es": "Marcas y contenedores"
+      },
+      "paragraphs": [
+        {
+          "en": "A brand is a field that exists only in the type: `type MonthCents = number & { readonly [unit]: 'month' }`. No program makes this field. `unit` is a `unique symbol`, so no other declaration makes the same key. A normal number has no such field, so it is not a `MonthCents`. A `YearCents` has a different text at the key, so you cannot exchange them.",
+          "es": "Una marca es un campo que existe solo en el tipo: `type MonthCents = number & { readonly [unit]: 'month' }`. Ningún programa crea este campo. `unit` es un `unique symbol`, así que ninguna otra declaración crea la misma clave. Un número normal no tiene ese campo, así que no es un `MonthCents`. Un `YearCents` tiene un texto distinto en la clave, así que no puedes intercambiarlos."
+        },
+        {
+          "en": "You need one function that checks a number and then gives it the brand with an assertion. This function is the door. The brand means: this value went through the door.",
+          "es": "Necesitas una función que compruebe un número y después le dé la marca con una aserción. Esta función es la puerta. La marca significa: este valor pasó por la puerta."
+        },
+        {
+          "en": "The rule has two containers: a list and an optional value. Both have a `map`. In TypeScript you cannot write a type variable `F` and then `F<A>`. So this course uses a table: `Containers<A>` has one row for each container, and `Containers<A>[F]` means \"the container `F` of `A`\". Then `yearly` is one function for all the rows.",
+          "es": "La regla tiene dos contenedores: una lista y un valor opcional. Los dos tienen un `map`. En TypeScript no puedes escribir una variable de tipo `F` y después `F<A>`. Por eso este curso usa una tabla: `Containers<A>` tiene una fila para cada contenedor, y `Containers<A>[F]` significa «el contenedor `F` de `A`». Entonces `yearly` es una función para todas las filas."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler rejects a normal number and a year in the place of a month. It believes the assertions in the door and in `toYear`. A branded value is a normal number at run time, and `amount * 2` has the type `number` again.",
+          "es": "El compilador rechaza un número normal y un año en el lugar de un mes. Cree las aserciones de la puerta y de `toYear`. Un valor con marca es un número normal en ejecución, y `amount * 2` tiene otra vez el tipo `number`."
+        },
+        {
+          "en": "The tests sample the door and the two containers. They also test the identity law of each `map`. This law says that `map` with the function `(a) => a` gives back an equal value.",
+          "es": "Las pruebas muestrean la puerta y los dos contenedores. También prueban la ley de identidad de cada `map`. Esta ley dice que `map` con la función `(a) => a` devuelve un valor igual."
+        },
+        {
+          "en": "A proof about the door reads its one `return` with a brand. It is after the check, so each `MonthCents` from the door is a whole number from 0. For every `MonthCents` in the program, this is true only when no other code makes one with an assertion. The compiler does not prevent this, so search for the text `as MonthCents`.",
+          "es": "Una demostración sobre la puerta lee su único `return` con marca. Está después de la comprobación, así que cada `MonthCents` de la puerta es un número entero desde 0. Para todos los `MonthCents` del programa, esto es verdad solo cuando ningún otro código crea uno con una aserción. El compilador no lo impide, así que busca el texto `as MonthCents`."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare normal numbers with branded numbers.",
+      "es": "Continúa en pension-lab. Compara números normales con números con marca."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/period-simple.ts\nexport const simpleYear = (month: number): number => month * 12;\n\n// This line compiles, and the result is wrong.\nexport const twice = simpleYear(simpleYear(1000));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/period-simple.ts. The compiler does not see the unit.",
+          "es": "Guarda esto como src/period-simple.ts. El compilador no ve la unidad."
+        }
+      },
+      {
+        "text": "// src/period.ts\ndeclare const unit: unique symbol;\nexport type MonthCents = number & { readonly [unit]: 'month' };\nexport type YearCents = number & { readonly [unit]: 'year' };\n\nexport function monthCents(value: number): MonthCents | undefined {\n  return Number.isSafeInteger(value) && value >= 0 ? (value as MonthCents) : undefined;\n}\n\nexport const toYear = (month: MonthCents): YearCents => (month * 12) as YearCents;\n\nexport interface Containers<A> {\n  readonly list: readonly A[];\n  readonly option: A | undefined;\n}\nexport interface Mapper<F extends keyof Containers<unknown>> {\n  readonly map: <A, B>(value: Containers<A>[F], change: (a: A) => B) => Containers<B>[F];\n}\n\nexport const listMapper: Mapper<'list'> = {\n  map: (value, change) => value.map((a) => change(a)),\n};\nexport const optionMapper: Mapper<'option'> = {\n  map: (value, change) => (value === undefined ? undefined : change(value)),\n};\n\nexport function yearly<F extends keyof Containers<unknown>>(\n  mapper: Mapper<F>,\n  value: Containers<MonthCents>[F],\n): Containers<YearCents>[F] {\n  return mapper.map<MonthCents, YearCents>(value, toYear);\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/period.ts. monthCents is the door. yearly is one function for the two containers.",
+          "es": "Guarda esto como src/period.ts. monthCents es la puerta. yearly es una función para los dos contenedores."
+        }
+      },
+      {
+        "text": "// src/period-checks.ts\nimport { toYear, type MonthCents } from './period.js';\n\n// @ts-expect-error a normal number did not go through the door.\nexport const plain = (): number => toYear(1000);\n\n// @ts-expect-error a year is not a month.\nexport const twice = (month: MonthCents): number => toYear(toYear(month));\n\n// Arithmetic gives a normal number, so the brand is lost.\nexport const double = (month: MonthCents): number => month * 2;\n// @ts-expect-error the result of the multiplication has no brand.\nexport const branded = (month: MonthCents): MonthCents => month * 2;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/period-checks.ts. The three marked lines are expected errors.",
+          "es": "Guarda esto como src/period-checks.ts. Las tres líneas marcadas son errores esperados."
+        }
+      },
+      {
+        "text": "// test/period.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { twice } from '../dist/period-simple.js';\nimport { listMapper, monthCents, optionMapper, yearly } from '../dist/period.js';\n\ntest('the simple solution permits a second conversion', () => {\n  assert.equal(twice, 144000);\n});\n\ntest('the door accepts whole cents from 0', () => {\n  assert.equal(monthCents(0), 0);\n  assert.equal(monthCents(1000), 1000);\n  for (const value of [-1, 10.5, NaN]) assert.equal(monthCents(value), undefined);\n});\n\ntest('one function works for a list and an optional value', () => {\n  assert.deepEqual(yearly(listMapper, [1000, 2000]), [12000, 24000]);\n  assert.equal(yearly(optionMapper, 1000), 12000);\n  assert.equal(yearly(optionMapper, undefined), undefined);\n});\n\ntest('map with the identity changes nothing', () => {\n  const identity = (a) => a;\n  assert.deepEqual(listMapper.map([1, 2], identity), [1, 2]);\n  assert.equal(optionMapper.map(undefined, identity), undefined);\n  assert.equal(optionMapper.map(1, identity), 1);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/period.test.js. The tests are JavaScript, so they can give normal numbers.",
+          "es": "Guarda esto como test/period.test.js. Las pruebas son JavaScript, así que pueden dar números normales."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/period.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M21.L2.P1",
+      "question": {
+        "en": "Why does `const month: MonthCents = 1000` not compile? How do you get a `MonthCents`, and what must you do with the result of the door?",
+        "es": "¿Por qué no compila `const month: MonthCents = 1000`? ¿Cómo obtienes un `MonthCents`, y qué debes hacer con el resultado de la puerta?"
+      },
+      "answer": {
+        "en": "The number has no brand field. Call `monthCents(1000)`. The result is `MonthCents | undefined`, so you must first check that it is not `undefined`.",
+        "es": "El número no tiene el campo de la marca. Llama a `monthCents(1000)`. El resultado es `MonthCents | undefined`, así que primero debes comprobar que no sea `undefined`."
+      }
+    },
+    {
+      "id": "M21.L2.P2",
+      "question": {
+        "en": "A colleague writes a `Mapper<'list'>` with `map: () => []`. Does it compile? Which test finds the mistake?",
+        "es": "Una persona del equipo escribe un `Mapper<'list'>` con `map: () => []`. ¿Compila? ¿Qué prueba encuentra el error?"
+      },
+      "answer": {
+        "en": "It compiles, because an empty list is a list of each type. The identity law finds the mistake: `map([1, 2], identity)` gives `[]` in place of `[1, 2]`. The type says which container you get, and the law says that its form must not change.",
+        "es": "Compila, porque una lista vacía es una lista de cualquier tipo. La ley de identidad encuentra el error: `map([1, 2], identity)` da `[]` en lugar de `[1, 2]`. El tipo dice qué contenedor recibes, y la ley dice que su forma no debe cambiar."
+      }
+    },
+    {
+      "id": "M21.L2.P3",
+      "question": {
+        "en": "New fictional rule: \"The office also has a pair of salaries: the member and the partner.\" Add a container `pair`. What do you write, and what do you not change?",
+        "es": "Regla ficticia nueva: «La oficina tiene además un par de salarios: el miembro y la pareja». Añade un contenedor `pair`. ¿Qué escribes, y qué no cambias?"
+      },
+      "answer": {
+        "en": "Add the row `readonly pair: readonly [A, A]` to `Containers`. Write `pairMapper: Mapper<'pair'>` with `map: ([first, second], change) => [change(first), change(second)]`. You do not change `yearly` or `toYear`. Test `yearly(pairMapper, [1000, 2000])`, which gives `[12000, 24000]`.",
+        "es": "Añade la fila `readonly pair: readonly [A, A]` a `Containers`. Escribe `pairMapper: Mapper<'pair'>` con `map: ([first, second], change) => [change(first), change(second)]`. No cambias `yearly` ni `toYear`. Prueba `yearly(pairMapper, [1000, 2000])`, que da `[12000, 24000]`."
+      }
+    }
+  ]
+}

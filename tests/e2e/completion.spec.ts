@@ -63,7 +63,7 @@ test('every written lesson opens from fresh progress in both languages', async (
     }
   }
   expect(opened).toBe(WRITTEN.flatMap((module) => module.lessons).length * 2);
-  expect(opened).toBeGreaterThanOrEqual(38 * 2);
+  expect(opened).toBeGreaterThanOrEqual(87 * 2);
 });
 
 test('a new learner follows the dashboard from M01 to course completion', async ({ page }) => {

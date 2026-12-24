@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 5,
+  "id": "M18.L1",
+  "moduleId": "M18",
+  "title": {
+    "en": "Reuse a check for a smaller group",
+    "es": "Reutiliza una comprobación en un grupo más pequeño"
+  },
+  "concepts": [
+    "C-VARIANCE"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M17"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "annotations",
+      "generics",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-TS-FUNCTION-COMPATIBILITY",
+        "locator": "Comparing two functions",
+        "supportedClaim": "The type system enforces that the return type of the source function is a subtype of the return type of the target type."
+      },
+      {
+        "sourceId": "SRC-TS-STRICT-FUNCTION-TYPES",
+        "locator": "Strict function types",
+        "supportedClaim": "With strictFunctionTypes, the compiler checks the parameters of function types contravariantly."
+      },
+      {
+        "sourceId": "SRC-CTFP-CONTRAVARIANT",
+        "locator": "8.6 Covariant and Contravariant Functors",
+        "supportedClaim": "A mapping that inverts the direction of morphisms is a contravariant functor."
+      }
+    ],
+    "adaptationDescription": "The checks on function types come from the TypeScript documentation, and the word contravariant comes from the category theory book. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Say if a type variable is an output, an input or both.",
+      "es": "Decir si una variable de tipo es una salida, una entrada o las dos cosas."
+    },
+    {
+      "en": "Predict the direction of an assignment between generic types.",
+      "es": "Predecir la dirección de una asignación entre tipos genéricos."
+    },
+    {
+      "en": "Reuse a check for all members on a list of retired members.",
+      "es": "Reutilizar una comprobación de todos los miembros en una lista de jubilados."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"Each member number starts with P-. Each retired member also has a pension of more than 0 cents. Give the office a list of all problems of the retired members.\"",
+          "es": "Esta regla de pensiones es ficticia: «Cada número de miembro empieza con P-. Cada jubilado tiene además una pensión de más de 0 céntimos. Da a la oficina una lista de todos los problemas de los jubilados»."
+        },
+        {
+          "en": "The first sentence is about all members. The second is about retired members only.",
+          "es": "La primera frase habla de todos los miembros. La segunda habla solo de los jubilados."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is one function for retired members with the two checks in it. It is correct. The office also has a list of active members, and that list needs the first check again. So you copy it.",
+          "es": "La solución simple es una función para jubilados con las dos comprobaciones dentro. Es correcta. La oficina tiene también una lista de miembros activos, y esa lista necesita otra vez la primera comprobación. Entonces la copias."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Variance",
+        "es": "Varianza"
+      },
+      "paragraphs": [
+        {
+          "en": "`Retired` has all the fields of `Member`, so each `Retired` is a `Member`. Write this as `Retired ≤ Member`. Variance tells you what occurs to the arrow `≤` when you put the types in a generic type.",
+          "es": "`Retired` tiene todos los campos de `Member`, así que cada `Retired` es un `Member`. Escríbelo como `Retired ≤ Member`. La varianza te dice qué le ocurre a la flecha `≤` cuando pones los tipos en un tipo genérico."
+        },
+        {
+          "en": "`Source<A> = () => readonly A[]` gives values of `A`. The arrow keeps its direction: `Source<Retired> ≤ Source<Member>`. This is covariance. A source of retired members is a source of members.",
+          "es": "`Source<A> = () => readonly A[]` da valores de `A`. La flecha conserva su dirección: `Source<Retired> ≤ Source<Member>`. Esto es covarianza. Una fuente de jubilados es una fuente de miembros."
+        },
+        {
+          "en": "`Check<A> = (value: A) => readonly string[]` receives values of `A`. The arrow turns: `Check<Member> ≤ Check<Retired>`. This is contravariance. A check for each member can check a retired member. The opposite is false, because an active member has no pension to read.",
+          "es": "`Check<A> = (value: A) => readonly string[]` recibe valores de `A`. La flecha se invierte: `Check<Member> ≤ Check<Retired>`. Esto es contravarianza. Una comprobación de cualquier miembro puede comprobar un jubilado. Lo contrario es falso, porque un miembro activo no tiene una pensión que leer."
+        },
+        {
+          "en": "`Store<A>` gives and receives values of `A`. It needs the two directions, so no arrow is left. This is invariance.",
+          "es": "`Store<A>` da y recibe valores de `A`. Necesita las dos direcciones, así que no queda ninguna flecha. Esto es invarianza."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler accepts `numberCheck` in a list of checks for retired members. It rejects `pensionCheck` in a list of checks for members. You do not write a conversion.",
+          "es": "El compilador acepta `numberCheck` en una lista de comprobaciones de jubilados. Rechaza `pensionCheck` en una lista de comprobaciones de miembros. No escribes ninguna conversión."
+        },
+        {
+          "en": "The tests sample a correct member, one problem, two problems and an empty list.",
+          "es": "Las pruebas muestrean un miembro correcto, un problema, dos problemas y una lista vacía."
+        },
+        {
+          "en": "The proof is short. Let `check` accept each `Member`, and let `r` be a `Retired`. Each `Retired` is a `Member`, so `check` accepts `r`. This is true for each `r`, so `check` is a `Check<Retired>`. The proof uses only `Retired ≤ Member`, so it is correct for each pair of types with this relation.",
+          "es": "La demostración es corta. Sea `check` una comprobación que acepta cada `Member`, y sea `r` un `Retired`. Cada `Retired` es un `Member`, así que `check` acepta `r`. Es verdad para cada `r`, así que `check` es un `Check<Retired>`. La demostración usa solo `Retired ≤ Member`, así que es correcta con cada par de tipos que tenga esta relación."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare a copied check with a check that you use again.",
+      "es": "Continúa en pension-lab. Compara una comprobación copiada con una comprobación que usas otra vez."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/check-simple.ts\ninterface RetiredMember {\n  readonly memberId: string;\n  readonly pension: number;\n}\n\nexport function retiredProblems(member: RetiredMember): readonly string[] {\n  const problems: string[] = [];\n  if (!member.memberId.startsWith('P-')) problems.push('wrong number');\n  if (member.pension <= 0) problems.push('no pension');\n  return problems;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/check-simple.ts. The two checks are in one function for retired members.",
+          "es": "Guarda esto como src/check-simple.ts. Las dos comprobaciones están en una función para jubilados."
+        }
+      },
+      {
+        "text": "// src/check.ts\nexport interface Member {\n  readonly memberId: string;\n}\nexport interface Retired extends Member {\n  readonly pension: number;\n}\n\nexport type Check<A> = (value: A) => readonly string[];\nexport type Source<A> = () => readonly A[];\n\nexport const numberCheck: Check<Member> = (member) =>\n  member.memberId.startsWith('P-') ? [] : ['wrong number'];\nexport const pensionCheck: Check<Retired> = (member) =>\n  member.pension > 0 ? [] : ['no pension'];\n\nexport function problems<A>(source: Source<A>, checks: readonly Check<A>[]): readonly string[] {\n  return source().flatMap((value) => checks.flatMap((check) => check(value)));\n}\n\nexport function retiredReport(source: Source<Retired>): readonly string[] {\n  return problems<Retired>(source, [numberCheck, pensionCheck]);\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/check.ts. `flatMap` calls a function for each element and joins the lists that it returns in one list. retiredReport uses the check for all members with no conversion.",
+          "es": "Guarda esto como src/check.ts. `flatMap` llama a una función con cada elemento y une en una sola lista las listas que devuelve. retiredReport usa la comprobación de todos los miembros sin conversión."
+        }
+      },
+      {
+        "text": "// src/check-checks.ts\nimport { numberCheck, pensionCheck } from './check.js';\nimport type { Check, Member, Retired, Source } from './check.js';\n\nconst retiredSource: Source<Retired> = () => [{ memberId: 'P-1', pension: 90000 }];\nconst memberSource: Source<Member> = () => [{ memberId: 'P-2' }];\n\n// An output keeps the direction.\nexport const wideSource: Source<Member> = retiredSource;\n// @ts-expect-error a member can have no pension.\nexport const wrongSource: Source<Retired> = memberSource;\n\n// An input turns the direction.\nexport const smallCheck: Check<Retired> = numberCheck;\n// @ts-expect-error the check reads a field that a member does not have.\nexport const wrongCheck: Check<Member> = pensionCheck;\n\n// A type that gives and receives has no direction.\nexport interface Store<A> {\n  readonly read: () => A;\n  readonly write: (value: A) => void;\n}\n// @ts-expect-error write could receive a member with no pension.\nexport const wideStore = (store: Store<Retired>): Store<Member> => store;\n// @ts-expect-error read could give a member with no pension.\nexport const smallStore = (store: Store<Member>): Store<Retired> => store;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/check-checks.ts. The four marked lines are expected errors.",
+          "es": "Guarda esto como src/check-checks.ts. Las cuatro líneas marcadas son errores esperados."
+        }
+      },
+      {
+        "text": "// test/check.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { retiredProblems } from '../dist/check-simple.js';\nimport { numberCheck, problems, retiredReport } from '../dist/check.js';\n\nconst good = { memberId: 'P-1', pension: 90000 };\nconst noPension = { memberId: 'P-2', pension: 0 };\nconst twoProblems = { memberId: 'X-3', pension: 0 };\n\ntest('the report agrees with the simple solution', () => {\n  for (const member of [good, noPension, twoProblems]) {\n    assert.deepEqual(retiredReport(() => [member]), retiredProblems(member));\n  }\n});\n\ntest('the report joins the problems of all the members', () => {\n  assert.deepEqual(retiredReport(() => [good, noPension, twoProblems]), [\n    'no pension',\n    'wrong number',\n    'no pension',\n  ]);\n});\n\ntest('an empty list has no problems', () => {\n  assert.deepEqual(retiredReport(() => []), []);\n});\n\ntest('active members use the first check only', () => {\n  assert.deepEqual(problems(() => [{ memberId: 'X-9' }], [numberCheck]), ['wrong number']);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/check.test.js. The last test uses the first check with other members.",
+          "es": "Guarda esto como test/check.test.js. La última prueba usa la primera comprobación con otros miembros."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/check.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M18.L1.P1",
+      "question": {
+        "en": "`Sort<A> = (first: A, second: A) => number` compares two values. Is it covariant or contravariant? Which assignment is correct: `Sort<Member>` to `Sort<Retired>`, or the opposite?",
+        "es": "`Sort<A> = (first: A, second: A) => number` compara dos valores. ¿Es covariante o contravariante? ¿Qué asignación es correcta: `Sort<Member>` a `Sort<Retired>`, o la contraria?"
+      },
+      "answer": {
+        "en": "It is contravariant, because `A` is only an input. `Sort<Member>` is assignable to `Sort<Retired>`. A comparison of member numbers can also sort retired members.",
+        "es": "Es contravariante, porque `A` es solo una entrada. `Sort<Member>` es asignable a `Sort<Retired>`. Una comparación de números de miembro puede ordenar también jubilados."
+      }
+    },
+    {
+      "id": "M18.L1.P2",
+      "question": {
+        "en": "Let `Runner<A> = (check: Check<A>) => void`. The type `A` is the input of an input. Which direction does `Runner` have? Use signs: + for an output and − for an input.",
+        "es": "Sea `Runner<A> = (check: Check<A>) => void`. El tipo `A` es la entrada de una entrada. ¿Qué dirección tiene `Runner`? Usa signos: + para una salida y − para una entrada."
+      },
+      "answer": {
+        "en": "It is covariant, because (−)(−) = +. A runner for `Retired` gives a retired member to the check. A check for members accepts it. So `Runner<Retired>` is assignable to `Runner<Member>`.",
+        "es": "Es covariante, porque (−)(−) = +. Un `Runner` de `Retired` da un jubilado a la comprobación. Una comprobación de miembros lo acepta. Así, `Runner<Retired>` es asignable a `Runner<Member>`."
+      }
+    },
+    {
+      "id": "M18.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"A disabled retired member also has a review day of more than 0.\" Add the type and the check. Which of the three checks can you use for a list of these members, and why?",
+        "es": "Regla ficticia nueva: «Un jubilado por incapacidad tiene además un día de revisión mayor que 0». Añade el tipo y la comprobación. ¿Cuáles de las tres comprobaciones puedes usar en una lista de estos miembros, y por qué?"
+      },
+      "answer": {
+        "en": "Write `interface DisabledRetired extends Retired { readonly reviewDay: number }` and a `Check<DisabledRetired>`. You can use all three. `DisabledRetired ≤ Retired ≤ Member`, and `Check` turns each arrow, so `numberCheck` and `pensionCheck` are also checks for the new type.",
+        "es": "Escribe `interface DisabledRetired extends Retired { readonly reviewDay: number }` y un `Check<DisabledRetired>`. Puedes usar las tres. `DisabledRetired ≤ Retired ≤ Member`, y `Check` invierte cada flecha, así que `numberCheck` y `pensionCheck` son también comprobaciones del tipo nuevo."
+      }
+    }
+  ]
+}

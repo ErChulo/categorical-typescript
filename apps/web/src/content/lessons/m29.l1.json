@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 5,
+  "id": "M29.L1",
+  "moduleId": "M29",
+  "title": {
+    "en": "Give one formula many meanings",
+    "es": "Da muchos significados a una fórmula"
+  },
+  "concepts": [
+    "C-F-ALGEBRAS"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M28"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "union-types"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-F-ALGEBRAS",
+        "locator": "24 F-Algebras",
+        "supportedClaim": "An F-algebra has an endofunctor, an object and a morphism."
+      },
+      {
+        "sourceId": "SRC-CTFP-CATAMORPHISMS",
+        "locator": "24.4 Catamorphisms",
+        "supportedClaim": "The catamorphism changes an algebra into a function on the fixed point of the functor."
+      }
+    ],
+    "adaptationDescription": "F-algebras and catamorphisms come from chapter 24 of Category Theory for Programmers. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Describe one level of a formula with a type variable in the place of the parts.",
+      "es": "Describir un nivel de una fórmula con una variable de tipo en el lugar de las partes."
+    },
+    {
+      "en": "Write a calculation as an algebra for one level.",
+      "es": "Escribir un cálculo como un álgebra de un nivel."
+    },
+    {
+      "en": "Say when normal recursion is better.",
+      "es": "Decir cuándo es mejor la recursión normal."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"The office writes the pension of each plan as a formula. A formula is an amount in cents, the salary, the sum of two formulas, or a percentage of a formula. Calculate the pension of a member. Also show the formula as a text for the auditor.\"",
+          "es": "Esta regla de pensiones es ficticia: «La oficina escribe la pensión de cada plan como una fórmula. Una fórmula es un importe en céntimos, el salario, la suma de dos fórmulas, o un porcentaje de una fórmula. Calcula la pensión de un miembro. Muestra también la fórmula como texto para el auditor»."
+        },
+        {
+          "en": "A part of a cent is removed at each percentage.",
+          "es": "En cada porcentaje se elimina la parte de un céntimo."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is one recursive function with a `switch`: `simplePay(formula, salary)`. For one calculation it is the best solution. Everybody can read it.",
+          "es": "La solución simple es una función recursiva con un `switch`: `simplePay(formula, salary)`. Con un solo cálculo es la mejor solución. Todas las personas pueden leerla."
+        },
+        {
+          "en": "The text for the auditor needs a second recursive function, and a third report needs a third one. Each function calls itself in the same places. If one forgets a part, the auditor sees a formula that is different from the payment.",
+          "es": "El texto del auditor necesita una segunda función recursiva, y un tercer informe necesita una tercera. Cada función se llama a sí misma en los mismos lugares. Si una olvida una parte, el auditor ve una fórmula distinta del pago."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Algebra and catamorphism",
+        "es": "Álgebra y catamorfismo"
+      },
+      "paragraphs": [
+        {
+          "en": "Take the type of a formula, and put a type variable `R` in the place of each inner formula. The result is `Level<R>`: one level only. `mapLevel` changes the parts and keeps the level. So `Level` is a functor (module 23).",
+          "es": "Toma el tipo de una fórmula y pon una variable de tipo `R` en el lugar de cada fórmula interior. El resultado es `Level<R>`: un solo nivel. `mapLevel` cambia las partes y conserva el nivel. Por eso `Level` es un funtor (módulo 23)."
+        },
+        {
+          "en": "An algebra is a function `Level<R> → R`. It receives one level whose parts are already results, and gives the result of this level. It has no recursion.",
+          "es": "Un álgebra es una función `Level<R> → R`. Recibe un nivel cuyas partes son ya resultados, y da el resultado de ese nivel. No tiene recursión."
+        },
+        {
+          "en": "A formula contains levels in levels: `interface Formula { level: Level<Formula> }`. This is the fixed point of `Level`. The function `cata` contains the only recursion: first the results of the parts, and then the algebra. The payment and the text are two algebras for the same `cata`.",
+          "es": "Una fórmula contiene niveles dentro de niveles: `interface Formula { level: Level<Formula> }`. Es el punto fijo de `Level`. La función `cata` contiene la única recursión: primero los resultados de las partes, y después el álgebra. El pago y el texto son dos álgebras del mismo `cata`."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that each algebra handles the four kinds of level. In an algebra, the parts have the type `number` or `string`, so you cannot forget to calculate them.",
+          "es": "El compilador comprueba que cada álgebra trate las cuatro clases de nivel. En un álgebra, las partes tienen el tipo `number` o `string`, así que no puedes olvidar calcularlas."
+        },
+        {
+          "en": "The tests sample each kind of level and one formula with three levels. They compare the payment with the simple solution.",
+          "es": "Las pruebas muestrean cada clase de nivel y una fórmula con tres niveles. Comparan el pago con la solución simple."
+        },
+        {
+          "en": "The proof that `cata(pay)` is equal to `simplePay` is an induction on the formula. For an amount or the salary, the two functions read the same value. For a sum or a percentage, assume that the two agree on the parts. Then they do the same operation on equal numbers.",
+          "es": "La demostración de que `cata(pay)` es igual a `simplePay` es una inducción sobre la fórmula. En un importe o en el salario, las dos funciones leen el mismo valor. En una suma o un porcentaje, supón que las dos coinciden en las partes. Entonces hacen la misma operación con números iguales."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare a recursive function with an algebra.",
+      "es": "Continúa en pension-lab. Compara una función recursiva con un álgebra."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/formula-simple.ts\nexport type Level<R> =\n  | { readonly kind: 'amount'; readonly cents: number }\n  | { readonly kind: 'salary' }\n  | { readonly kind: 'sum'; readonly left: R; readonly right: R }\n  | { readonly kind: 'percent'; readonly rate: number; readonly of: R };\n\nexport interface Formula {\n  readonly level: Level<Formula>;\n}\n\nexport function simplePay(formula: Formula, salary: number): number {\n  const level = formula.level;\n  switch (level.kind) {\n    case 'amount':\n      return level.cents;\n    case 'salary':\n      return salary;\n    case 'sum':\n      return simplePay(level.left, salary) + simplePay(level.right, salary);\n    case 'percent':\n      return Math.floor((simplePay(level.of, salary) * level.rate) / 100);\n  }\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/formula-simple.ts. The function calls itself for each inner formula.",
+          "es": "Guarda esto como src/formula-simple.ts. La función se llama a sí misma en cada fórmula interior."
+        }
+      },
+      {
+        "text": "// src/formula.ts\nimport type { Formula, Level } from './formula-simple.js';\n\nexport function mapLevel<A, B>(level: Level<A>, f: (part: A) => B): Level<B> {\n  switch (level.kind) {\n    case 'amount':\n    case 'salary':\n      return level;\n    case 'sum':\n      return { kind: 'sum', left: f(level.left), right: f(level.right) };\n    case 'percent':\n      return { kind: 'percent', rate: level.rate, of: f(level.of) };\n  }\n}\n\nexport const cata =\n  <R>(algebra: (level: Level<R>) => R) =>\n  (formula: Formula): R =>\n    algebra(mapLevel(formula.level, cata(algebra)));\n\nexport const pay = (salary: number) => (level: Level<number>): number => {\n  switch (level.kind) {\n    case 'amount':\n      return level.cents;\n    case 'salary':\n      return salary;\n    case 'sum':\n      return level.left + level.right;\n    case 'percent':\n      return Math.floor((level.of * level.rate) / 100);\n  }\n};\n\nexport const show = (level: Level<string>): string => {\n  switch (level.kind) {\n    case 'amount':\n      return `${level.cents}`;\n    case 'salary':\n      return 'salary';\n    case 'sum':\n      return `(${level.left} + ${level.right})`;\n    case 'percent':\n      return `${level.rate}% of ${level.of}`;\n  }\n};\n\nconst make = (level: Level<Formula>): Formula => ({ level });\nexport const amount = (cents: number) => make({ kind: 'amount', cents });\nexport const salary = make({ kind: 'salary' });\nexport const sum = (left: Formula, right: Formula) => make({ kind: 'sum', left, right });\nexport const percent = (rate: number, of: Formula) => make({ kind: 'percent', rate, of });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/formula.ts. Only `cata` is recursive. The last lines make formulas.",
+          "es": "Guarda esto como src/formula.ts. Solo `cata` es recursiva. Las últimas líneas crean fórmulas."
+        }
+      },
+      {
+        "text": "// src/formula-checks.ts\nimport { cata, pay, show } from './formula.js';\nimport type { Formula, Level } from './formula-simple.js';\n\n// @ts-expect-error the text algebra gives a text.\nexport const wrongResult = (formula: Formula): number => cata(show)(formula);\n\n// @ts-expect-error an algebra must handle percent.\nexport const partial = (level: Level<number>): number => {\n  if (level.kind === 'amount') return level.cents;\n  if (level.kind === 'salary') return 0;\n  if (level.kind === 'sum') return level.left + level.right;\n};\n\nexport const yearly = (formula: Formula): number => cata(pay(3000000))(formula);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/formula-checks.ts. The two marked lines are expected errors.",
+          "es": "Guarda esto como src/formula-checks.ts. Las dos líneas marcadas son errores esperados."
+        }
+      },
+      {
+        "text": "// test/formula.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { simplePay } from '../dist/formula-simple.js';\nimport { amount, cata, pay, percent, salary, show, sum } from '../dist/formula.js';\n\nconst plan = sum(amount(50000), percent(20, salary));\n\ntest('the payment of each kind of level', () => {\n  const run = cata(pay(3000000));\n  assert.equal(run(amount(50000)), 50000);\n  assert.equal(run(salary), 3000000);\n  assert.equal(run(percent(20, salary)), 600000);\n  assert.equal(run(plan), 650000);\n});\n\ntest('the algebra agrees with the recursive function', () => {\n  for (const formula of [amount(7), salary, plan, percent(50, plan)]) {\n    assert.equal(cata(pay(2000001))(formula), simplePay(formula, 2000001));\n  }\n});\n\ntest('the auditor reads the same formula', () => {\n  assert.equal(cata(show)(plan), '(50000 + 20% of salary)');\n  assert.equal(cata(show)(percent(50, plan)), '50% of (50000 + 20% of salary)');\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/formula.test.js. The same formula gives a number and a text.",
+          "es": "Guarda esto como test/formula.test.js. La misma fórmula da un número y un texto."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/formula.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 3 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 3 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M29.L1.P1",
+      "question": {
+        "en": "In an algebra for the text, what is the type of `level.left` when the level is a sum? What is it in `simplePay`?",
+        "es": "En el álgebra del texto, ¿cuál es el tipo de `level.left` cuando el nivel es una suma? ¿Cuál es en `simplePay`?"
+      },
+      "answer": {
+        "en": "In the algebra it is `string`: the part is already a result. In `simplePay` it is `Formula`, so the function must call itself.",
+        "es": "En el álgebra es `string`: la parte es ya un resultado. En `simplePay` es `Formula`, así que la función debe llamarse a sí misma."
+      }
+    },
+    {
+      "id": "M29.L1.P2",
+      "question": {
+        "en": "Write an algebra that counts the places where the salary is used. What is the result for `sum(salary, percent(20, salary))`?",
+        "es": "Escribe un álgebra que cuente los lugares donde se usa el salario. ¿Cuál es el resultado de `sum(salary, percent(20, salary))`?"
+      },
+      "answer": {
+        "en": "An amount gives 0, the salary gives 1, a sum gives `left + right`, and a percentage gives `of`. The result is 2.",
+        "es": "Un importe da 0, el salario da 1, una suma da `left + right`, y un porcentaje da `of`. El resultado es 2."
+      }
+    },
+    {
+      "id": "M29.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"A formula can also be the smaller of two formulas.\" Which places does the compiler show you? Which function has recursion that you must change?",
+        "es": "Regla ficticia nueva: «Una fórmula puede ser también la menor de dos fórmulas». ¿Qué lugares te muestra el compilador? ¿Qué función con recursión debes cambiar?"
+      },
+      "answer": {
+        "en": "Add `{ kind: 'min', left: R, right: R }` to `Level`. The compiler reports TS2366 in `simplePay`, `mapLevel`, `pay` and `show`. In `pay` the new case is `Math.min(level.left, level.right)`. `cata` does not change. Of the functions with recursion, only `simplePay` changes.",
+        "es": "Añade `{ kind: 'min', left: R, right: R }` a `Level`. El compilador informa de TS2366 en `simplePay`, `mapLevel`, `pay` y `show`. En `pay` el caso nuevo es `Math.min(level.left, level.right)`. `cata` no cambia. De las funciones con recursión, solo cambia `simplePay`."
+      }
+    }
+  ]
+}

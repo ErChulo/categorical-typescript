@@ -14,33 +14,33 @@ test list. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Curriculum modules | 43 |
-| Modules with no content | 24 |
-| Authored lessons | 38 |
-| Source references in lessons | 130 |
+| Modules with no content | 0 |
+| Authored lessons | 87 |
+| Source references in lessons | 253 |
 
 ## Source records
 
 | Measure | Value |
 | --- | ---: |
-| Source records | 95 |
+| Source records | 195 |
 | Licences | 10 |
-| Snapshot files | 82 |
-| Source snapshots | 71 |
+| Snapshot files | 135 |
+| Source snapshots | 124 |
 | Licence evidence files | 10 |
 | GitHub API licence records | 1 |
 
 | Publisher | Source records |
 | --- | ---: |
 | Free Software Foundation (GNU manuals) | 16 |
-| npm, Inc. | 11 |
-| Microsoft (TypeScript) | 22 |
-| OpenJS Foundation (Node.js) | 8 |
+| npm, Inc. | 13 |
+| Microsoft (TypeScript) | 50 |
+| OpenJS Foundation (Node.js) | 11 |
 | Git project (manual pages) | 5 |
-| Wikimedia Foundation | 1 |
+| Wikimedia Foundation | 43 |
 | University of Calgary (forall x: Calgary) | 3 |
-| Mozilla (MDN) | 10 |
+| Mozilla (MDN) | 16 |
 | arXiv | 4 |
-| Bartosz Milewski | 15 |
+| Bartosz Milewski | 34 |
 
 ## Module evidence
 
@@ -59,14 +59,14 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Rows | 50 |
-| Reviewed | 50 |
+| Rows | 99 |
+| Reviewed | 99 |
 | Blocked | 0 |
 | Not reviewed | 0 |
 
 | Kind | Rows |
 | --- | ---: |
-| Lessons | 38 |
+| Lessons | 87 |
 | Glossary terms | 8 |
 | Interface dictionaries | 2 |
 | Excel track | 1 |
@@ -76,8 +76,8 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Reviewed concepts | 43 |
-| Planned concepts | 48 |
+| Reviewed concepts | 91 |
+| Planned concepts | 0 |
 | Modules with a concept record | 43 |
 
 ## Provenance classes
@@ -85,7 +85,7 @@ test list. Do not edit the block by hand.
 | Measure | Value |
 | --- | ---: |
 | Lessons classified `EX-002` | 9 |
-| Lessons classified `EX-003` or `EX-004` | 29 |
+| Lessons classified `EX-003` or `EX-004` | 78 |
 | References in lesson 1.1 | 9 |
 <!-- counts:end -->
 
@@ -93,7 +93,7 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Modules with lessons and an assessment | 19 (M01 to M14, M17, M22 to M24, M26) |
+| Modules with lessons and an assessment | 43 (M01 to M43) |
 | Capstones with a brief and an assessment | 12 (6 required, 6 optional) |
 | Exact answers in each assessment | 10 (5 parts, 2 for each part) |
 | Chromium browser tests | 62 |
@@ -111,8 +111,8 @@ test list. Do not edit the block by hand.
 - A module with no lessons shows as "Roadmap". The gates and the completion rule skip it.
 - Course completion = all written modules + C01 to C06. `tests/e2e/completion.spec.ts` reaches it from
   fresh progress in a browser. The course gives no certificate.
-- Progress schema 7 and course revision 2026.3 keep the work of earlier learners. A learner who finished
-  v1.0 keeps every pass, and the course asks only for the eight new modules. A learner who worked
+- Progress schema 7 and course revision 2026.4 keep the work of earlier learners. A learner who finished
+  v1.0 keeps every pass, and the course asks only for the new modules. A learner who worked
   in M13 before M01 to M12 had assessments keeps M13 open.
 
 ## Capstones

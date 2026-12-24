@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 95 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(95);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(95);
+  it('holds the 195 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(195);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(195);
   });
 
   it('resolves every licence id', () => {
@@ -76,7 +76,59 @@ describe('sources panel data', () => {
       ['Generics', 'TypeScript-Website commit 0f42ac73308b'],
       ['Array.prototype.reduce()', 'MDN Web Docs, mdn/content commit bf3ae29c8390'],
       ['Array.prototype.every()', 'MDN Web Docs, mdn/content commit bf3ae29c8390'],
+      ['Type Compatibility', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Type Inference', 'TypeScript-Website commit 0f42ac73308b'],
+      ['TypeScript 5.5', 'TypeScript-Website commit 0f42ac73308b'],
+      ['TypeScript 2.6', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Everyday Types', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Object Types', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Declaration Merging', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Keyof Type Operator', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Typeof Type Operator', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Indexed Access Types', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Mapped Types', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Conditional Types', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Template Literal Types', 'TypeScript-Website commit 0f42ac73308b'],
+      ['TypeScript 3.7', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Utility Types', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Symbols', 'TypeScript-Website commit 0f42ac73308b'],
+      ['Applicative functor', 'Wikipedia, retrieved 2026-12-20'],
+      ['Data validation', 'Wikipedia, retrieved 2026-12-20'],
+      ['Fold (higher-order function)', 'Wikipedia, retrieved 2026-12-20'],
+      ['Bidirectional transformation', 'Wikipedia, retrieved 2026-12-20'],
+      ['Monad transformer', 'Wikipedia, retrieved 2026-12-20'],
+      ['Controlled natural language', 'Wikipedia, retrieved 2026-12-20'],
+      ['Software requirements specification', 'Wikipedia, retrieved 2026-12-20'],
+      ['Annotation', 'Wikipedia, retrieved 2026-12-20'],
+      ['Formal specification', 'Wikipedia, retrieved 2026-12-20'],
+      ['Commutative diagram', 'Wikipedia, retrieved 2026-12-20'],
+      ['Join (SQL)', 'Wikipedia, retrieved 2026-12-20'],
+      ['Invariant (mathematics)', 'Wikipedia, retrieved 2026-12-20'],
+      ['Finite-state machine', 'Wikipedia, retrieved 2026-12-20'],
+      ['Algebraic data type', 'Wikipedia, retrieved 2026-12-20'],
+      ['Requirements traceability', 'Wikipedia, retrieved 2026-12-20'],
+      ['Result type', 'Wikipedia, retrieved 2026-12-20'],
+      ['Option type', 'Wikipedia, retrieved 2026-12-20'],
+      ['Error', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['Tagged union', 'Wikipedia, retrieved 2026-12-20'],
+      ['Promise', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['async function', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['AbortController', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['The Node.js Event Loop', 'Node.js Learn, retrieved 2026-12-20'],
+      ['Dependency injection', 'Wikipedia, retrieved 2026-12-20'],
+      ['Persistent data structure', 'Wikipedia, retrieved 2026-12-20'],
+      ['JSON', 'Wikipedia, retrieved 2026-12-20'],
+      ['Window: structuredClone() method', 'MDN Web Docs, retrieved 2026-12-20'],
+      ['QuickCheck', 'Wikipedia, retrieved 2026-12-20'],
+      ['Classes', 'TypeScript 7.0.2 documentation'],
+      ['TypeScript 5.0', 'TypeScript 5.0 release notes'],
+      ['Hexagonal architecture', 'Wikipedia, retrieved 2026-12-20'],
+      ['Dependency inversion principle', 'Wikipedia, retrieved 2026-12-20'],
+      ['Functional programming', 'Wikipedia, retrieved 2026-12-20'],
+      ['TypeScript', 'Wikipedia, retrieved 2026-12-20'],
+      ['Publishing', 'TypeScript 7.0.2 documentation'],
+      ['Performance measurement APIs', 'Node.js v26.15.1 documentation'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(95);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(195);
   });
 });

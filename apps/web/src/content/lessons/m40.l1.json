@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 5,
+  "id": "M40.L1",
+  "moduleId": "M40",
+  "title": {
+    "en": "Give the day to the function",
+    "es": "Da el día a la función"
+  },
+  "concepts": [
+    "C-DEPENDENCY-INJECTION"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M39"
+    ],
+    "lessons": []
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-DEPENDENCY-INJECTION",
+        "locator": "Dependency injection",
+        "supportedClaim": "With dependency injection, a function receives the objects or functions that it needs."
+      },
+      {
+        "sourceId": "SRC-WIKI-PERSISTENT-DATA",
+        "locator": "Persistent data structure",
+        "supportedClaim": "A persistent data structure always keeps its previous version when it changes."
+      }
+    ],
+    "adaptationDescription": "The definitions of dependency injection and of a persistent data structure come from two encyclopedia articles. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Find an input that the type of a function does not show.",
+      "es": "Encontrar una entrada que el tipo de una función no muestra."
+    },
+    {
+      "en": "Give a function what it needs as a parameter.",
+      "es": "Dar a una función lo que necesita como un parámetro."
+    },
+    {
+      "en": "Keep the old version of the data.",
+      "es": "Conservar la versión antigua de los datos."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"A member who pays after the due day pays a fee for each late day. The fee for one day comes from the table of the office, and the table can change. Show the fee of today, and keep the old table for old cases.\"",
+          "es": "Esta regla de pensiones es ficticia: «Un miembro que paga después del día límite paga una comisión por cada día de retraso. La comisión de un día viene de la tabla de la oficina, y la tabla puede cambiar. Muestra la comisión de hoy y conserva la tabla antigua para los casos antiguos»."
+        },
+        {
+          "en": "We write a day as a whole number: the number of days since 1 January 1970.",
+          "es": "Escribimos un día como un número entero: el número de días desde el 1 de enero de 1970."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution reads the clock and a global table inside the function. For a program that runs one time, this is the shortest code.",
+          "es": "La solución simple lee el reloj y una tabla global dentro de la función. En un programa que se ejecuta una vez, es el código más corto."
+        },
+        {
+          "en": "The type is `(dueDay: number) => number`, but the function has two more inputs that nobody sees: today and the table. The same call can give a different result tomorrow. A test that passes today can fail next week.",
+          "es": "El tipo es `(dueDay: number) => number`, pero la función tiene dos entradas más que nadie ve: el día de hoy y la tabla. La misma llamada puede dar mañana un resultado distinto. Una prueba que pasa hoy puede fallar la próxima semana."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Give what the function needs",
+        "es": "Da lo que la función necesita"
+      },
+      "paragraphs": [
+        {
+          "en": "First write the calculation as a pure function: `feeOn(today, dueDay, table)`. All its inputs are parameters.",
+          "es": "Primero escribe el cálculo como una función pura: `feeOn(today, dueDay, table)`. Todas sus entradas son parámetros."
+        },
+        {
+          "en": "Then write what the program needs from the outside as an interface: `Office` has `today()` and `table()`. `makeFee(office)` receives it and gives the function for the screen. The real program gives the real clock, and a test gives a fixed day. This is dependency injection. It is only a function that gives a function, and you need no library.",
+          "es": "Después escribe lo que el programa necesita del exterior como una interfaz: `Office` tiene `today()` y `table()`. `makeFee(office)` la recibe y da la función para la pantalla. El programa real da el reloj real, y una prueba da un día fijo. Esto es la inyección de dependencias. Es solo una función que da una función, y no necesitas ninguna biblioteca."
+        },
+        {
+          "en": "The table does not change: `withFee(table, cents)` gives a new table with the next version number. Old cases can keep the old table. A value that never changes is safe to share.",
+          "es": "La tabla no cambia: `withFee(table, cents)` da una tabla nueva con el número de versión siguiente. Los casos antiguos pueden conservar la tabla antigua. Un valor que no cambia nunca se puede compartir con seguridad."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that an `Office` has the two functions, and it refuses a direct write to a table. `readonly` exists only in the compiler: at run time another program can still write.",
+          "es": "El compilador comprueba que una `Office` tenga las dos funciones, y rechaza una escritura directa en una tabla. `readonly` existe solo en el compilador: durante la ejecución otro programa todavía puede escribir."
+        },
+        {
+          "en": "The tests give a fixed day and sample a day before the limit, the limit and a late day. They pass on each day of the year.",
+          "es": "Las pruebas dan un día fijo y muestrean un día antes del límite, el límite y un día con retraso. Pasan cualquier día del año."
+        },
+        {
+          "en": "A proof that the result depends only on the parameters: `feeOn` calls only `Math.max` and reads only its three parameters. So two calls with equal parameters give equal results. You cannot say this about `simpleFeeToday`.",
+          "es": "Una demostración de que el resultado depende solo de los parámetros: `feeOn` llama solo a `Math.max` y lee solo sus tres parámetros. Por eso dos llamadas con parámetros iguales dan resultados iguales. No puedes decir esto de `simpleFeeToday`."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare a hidden clock with a day that you give.",
+      "es": "Continúa en pension-lab. Compara un reloj oculto con un día que tú das."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/clock-simple.ts\nexport let feeForOneDay = 50;\n\nexport const todayNumber = (): number => Math.floor(Date.now() / 86400000);\n\nexport function simpleFeeToday(dueDay: number): number {\n  return Math.max(0, todayNumber() - dueDay) * feeForOneDay;\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/clock-simple.ts. `Date.now()` gives the milliseconds since 1 January 1970, and one day has 86 400 000. The clock and the table are hidden inputs.",
+          "es": "Guarda esto como src/clock-simple.ts. `Date.now()` da los milisegundos desde el 1 de enero de 1970, y un día tiene 86 400 000. El reloj y la tabla son entradas ocultas."
+        }
+      },
+      {
+        "text": "// src/clock.ts\nexport interface FeeTable {\n  readonly version: number;\n  readonly centsForOneDay: number;\n}\n\nexport const feeOn = (today: number, dueDay: number, table: FeeTable): number =>\n  Math.max(0, today - dueDay) * table.centsForOneDay;\n\nexport interface Office {\n  readonly today: () => number;\n  readonly table: () => FeeTable;\n}\n\nexport const makeFee =\n  (office: Office) =>\n  (dueDay: number): number =>\n    feeOn(office.today(), dueDay, office.table());\n\nexport const withFee = (table: FeeTable, centsForOneDay: number): FeeTable => ({\n  version: table.version + 1,\n  centsForOneDay,\n});\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/clock.ts. `feeOn` has no hidden input. `makeFee` connects it to an office.",
+          "es": "Guarda esto como src/clock.ts. `feeOn` no tiene ninguna entrada oculta. `makeFee` la conecta con una oficina."
+        }
+      },
+      {
+        "text": "// src/clock-checks.ts\nimport { todayNumber } from './clock-simple.js';\nimport { makeFee, type FeeTable } from './clock.js';\n\nconst table: FeeTable = { version: 1, centsForOneDay: 50 };\n\n// @ts-expect-error an office must also give its table.\nexport const noTable = () => makeFee({ today: () => 100 });\n\nexport function change(): void {\n  // @ts-expect-error a table does not change.\n  table.centsForOneDay = 60;\n}\n\n// The real program connects the real clock at one place.\nexport const realFee = makeFee({ today: todayNumber, table: () => table });\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/clock-checks.ts. The two marked lines are expected errors. The last line is the only place with the real clock.",
+          "es": "Guarda esto como src/clock-checks.ts. Las dos líneas marcadas son errores esperados. La última línea es el único lugar con el reloj real."
+        }
+      },
+      {
+        "text": "// test/clock.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { feeOn, makeFee, withFee } from '../dist/clock.js';\n\nconst table = { version: 1, centsForOneDay: 50 };\n\ntest('a fixed day gives a fixed result', () => {\n  const fee = makeFee({ today: () => 100, table: () => table });\n  assert.equal(fee(97), 150);\n  assert.equal(fee(100), 0);\n  assert.equal(fee(105), 0);\n});\n\ntest('the next day gives one more fee', () => {\n  let today = 100;\n  const fee = makeFee({ today: () => today, table: () => table });\n  assert.equal(fee(99), 50);\n  today = 101;\n  assert.equal(fee(99), 100);\n});\n\ntest('a new table does not change an old case', () => {\n  const next = withFee(table, 80);\n  assert.deepEqual(next, { version: 2, centsForOneDay: 80 });\n  assert.equal(feeOn(100, 97, next), 240);\n  assert.equal(feeOn(100, 97, table), 150);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/clock.test.js. The second test changes the day by hand. No test waits for the real clock.",
+          "es": "Guarda esto como test/clock.test.js. La segunda prueba cambia el día a mano. Ninguna prueba espera el reloj real."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/clock.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 3 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 3 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M40.L1.P1",
+      "question": {
+        "en": "Which of these functions have a hidden input? (a) `(a, b) => a + b`. (b) `() => Math.random()`. (c) `(id) => fetch(id)`. (d) `(list) => list.length`.",
+        "es": "¿Cuáles de estas funciones tienen una entrada oculta? (a) `(a, b) => a + b`. (b) `() => Math.random()`. (c) `(id) => fetch(id)`. (d) `(list) => list.length`."
+      },
+      "answer": {
+        "en": "(b) and (c). `Math.random()` gives a different number at each call. `fetch` asks another computer, and its answer can change. (a) and (d) depend only on their parameters.",
+        "es": "(b) y (c). `Math.random()` da un número distinto en cada llamada. `fetch` pregunta a otro ordenador, y su respuesta puede cambiar. (a) y (d) dependen solo de sus parámetros."
+      }
+    },
+    {
+      "id": "M40.L1.P2",
+      "question": {
+        "en": "Must you also give `Math.floor` as a parameter? Give a rule for the decision.",
+        "es": "¿Debes dar también `Math.floor` como parámetro? Da una regla para la decisión."
+      },
+      "answer": {
+        "en": "No. `Math.floor` always gives the same result for the same number, so it is not a hidden input. Give a thing as a parameter when its result can change, when it has an effect, or when a test needs a different version.",
+        "es": "No. `Math.floor` da siempre el mismo resultado con el mismo número, así que no es una entrada oculta. Da algo como parámetro cuando su resultado puede cambiar, cuando tiene un efecto, o cuando una prueba necesita otra versión."
+      }
+    },
+    {
+      "id": "M40.L1.P3",
+      "question": {
+        "en": "New fictional rule: \"The first 5 late days have no fee. The number 5 is also in the table.\" What do you change? Which tests change?",
+        "es": "Regla ficticia nueva: «Los 5 primeros días de retraso no tienen comisión. El número 5 está también en la tabla». ¿Qué cambias? ¿Qué pruebas cambian?"
+      },
+      "answer": {
+        "en": "Add `readonly freeDays: number` to `FeeTable`, and write `Math.max(0, today - dueDay - table.freeDays)` in `feeOn`. `withFee` must copy the field: `{ ...table, version: table.version + 1, centsForOneDay }`. The table in `clock-checks.ts` needs the field. In the tests, the table with `freeDays: 5` gives other fees, so new expected values are necessary. With `freeDays: 0` only the expected record of `withFee` changes.",
+        "es": "Añade `readonly freeDays: number` a `FeeTable` y escribe `Math.max(0, today - dueDay - table.freeDays)` en `feeOn`. `withFee` debe copiar el campo: `{ ...table, version: table.version + 1, centsForOneDay }`. La tabla de `clock-checks.ts` necesita el campo. En las pruebas, la tabla con `freeDays: 5` da otras comisiones, así que son necesarios valores esperados nuevos. Con `freeDays: 0` solo cambia el registro esperado de `withFee`."
+      }
+    }
+  ]
+}

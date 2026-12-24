@@ -36,14 +36,14 @@ export const en = {
   'dash.noWrittenTitle':
     'Every written module is passed',
   'dash.noWrittenBody':
-    'You passed every written module in this revision. The modules on the roadmap have no lessons yet. The capstones are below.',
+    'You passed every written module in this revision. The capstones are below.',
   'dash.completeTitle': 'Course complete',
   'dash.completeBody':
     'You passed every written module and the six required capstones. For the capstones, the course checked your answers. It did not verify your code. The course gives no certificate.',
   'dash.openCurriculum': 'View the curriculum',
   'dash.notice.title': 'What this revision can and cannot do',
   'dash.notice.body':
-    'Every written lesson is open. Start at M01 and follow the order, because later lessons use earlier ones. A module pass needs its lessons, its assessment and the pass of the written module before it. Modules on the roadmap have no lessons yet and do not count.',
+    'Every written lesson is open. Start at M01 and follow the order, because later lessons use earlier ones. A module pass needs its lessons, its assessment and the pass of the written module before it.',
   'dash.capstones': 'Capstones',
   'dash.capstonesBody':
     'Six pension projects are required and six domain projects are optional. Every project brief is open now. The assessment of a project opens when its prerequisites pass. The course checks your exact answers. It does not check your project code.',
@@ -591,7 +591,7 @@ export const en = {
   'policy.rule.score':
     'Give 10 of 10 exact answers in each assessment. One blank or wrong answer fails the attempt.',
   'policy.rule.all':
-    'Pass all {modules} written modules and the {capstones} required capstones. Modules on the roadmap do not count.',
+    'Pass all {modules} written modules and the {capstones} required capstones.',
   'policy.rule.critical':
     'Write evidence in each part. An attempt with a blank part does not pass.',
   'policy.rule.evidence':

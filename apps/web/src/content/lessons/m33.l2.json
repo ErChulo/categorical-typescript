@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 5,
+  "id": "M33.L2",
+  "moduleId": "M33",
+  "title": {
+    "en": "Connect the words of a rule to the code",
+    "es": "Conecta las palabras de una regla con el código"
+  },
+  "concepts": [
+    "C-SEMANTIC-ANNOTATION"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M32"
+    ],
+    "lessons": [
+      "M33.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "interfaces",
+      "keyof",
+      "satisfies"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-ANNOTATION",
+        "locator": "Annotation",
+        "supportedClaim": "An annotation is extra information at a point of a document."
+      },
+      {
+        "sourceId": "SRC-WIKI-MARKUP-ANNOTATION",
+        "locator": "Text documents",
+        "supportedClaim": "A markup language annotates a text so that you can tell the annotation from the text."
+      }
+    ],
+    "adaptationDescription": "The definition of an annotation comes from the encyclopedia article on annotation. The check of a quote is an exercise of this course. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Write an annotation as data beside the text.",
+      "es": "Escribir una anotación como datos junto al texto."
+    },
+    {
+      "en": "Find an annotation that is no longer correct.",
+      "es": "Encontrar una anotación que ya no es correcta."
+    },
+    {
+      "en": "Find a word of the rule that has no definition.",
+      "es": "Encontrar una palabra de la regla que no tiene definición."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"A member with 5 years of service can receive a pension.\" The office wants to know which code belongs to each important word. When the office changes the sentence, it wants to know which connections are no longer correct.",
+          "es": "Esta regla de pensiones es ficticia: «Un miembro con 5 años de servicio puede recibir una pensión». La oficina quiere saber qué código pertenece a cada palabra importante. Cuando la oficina cambia la frase, quiere saber qué conexiones ya no son correctas."
+        },
+        {
+          "en": "The text of the rule itself must not change.",
+          "es": "El propio texto de la regla no debe cambiar."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is a table: the word on the left, and the type or the function on the right. `simpleTable` does this. For one short rule it is good.",
+          "es": "La solución simple es una tabla: la palabra a la izquierda, y el tipo o la función a la derecha. `simpleTable` hace esto. Con una regla corta es buena."
+        },
+        {
+          "en": "The table does not say where the word is. If the office changes \"5 years\" to \"10 years\", the table stays the same and nobody sees the problem.",
+          "es": "La tabla no dice dónde está la palabra. Si la oficina cambia «5 years» por «10 years», la tabla queda igual y nadie ve el problema."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Annotations as data",
+        "es": "Anotaciones como datos"
+      },
+      "paragraphs": [
+        {
+          "en": "An annotation has a start position, a quote and a role. It is outside the text, so the text stays clean. The first character has the position 0.",
+          "es": "Una anotación tiene una posición de inicio, una cita y un papel. Está fuera del texto, así que el texto queda limpio. El primer carácter tiene la posición 0."
+        },
+        {
+          "en": "The quote seems unnecessary, because the text already has the words. But it is the check. If the text at the start position is different from the quote, the annotation is stale. A person must read it again.",
+          "es": "La cita parece innecesaria, porque el texto ya tiene las palabras. Pero es la comprobación. Si el texto en la posición de inicio es distinto de la cita, la anotación está caducada. Una persona debe leerla otra vez."
+        },
+        {
+          "en": "The roles come from a glossary: `meanings`. Each role has a definition and the name of the code. `unused(notes)` gives the roles that no annotation uses. They can be a forgotten part of the rule.",
+          "es": "Los papeles vienen de un glosario: `meanings`. Cada papel tiene una definición y el nombre del código. `unused(notes)` da los papeles que ninguna anotación usa. Pueden ser una parte olvidada de la regla."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that each annotation uses a role of the glossary. It does not check the positions.",
+          "es": "El compilador comprueba que cada anotación use un papel del glosario. No comprueba las posiciones."
+        },
+        {
+          "en": "The tests sample correct annotations, a changed text and a forgotten role.",
+          "es": "Las pruebas muestrean anotaciones correctas, un texto cambiado y un papel olvidado."
+        },
+        {
+          "en": "If `stale` gives an empty list, each quote is at its position in the text. This follows directly from the code, because `stale` compares each annotation. It does not follow that the role is correct for the word. That is a decision of a person.",
+          "es": "Si `stale` da una lista vacía, cada cita está en su posición del texto. Esto se deduce directamente del código, porque `stale` compara cada anotación. No se deduce que el papel sea correcto para la palabra. Esa es una decisión de una persona."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare a table of words with annotations that you can check.",
+      "es": "Continúa en pension-lab. Compara una tabla de palabras con anotaciones que puedes comprobar."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/annotate-simple.ts\nexport const ruleText = 'A member with 5 years of service can receive a pension.';\n\nexport const simpleTable: Readonly<Record<string, string>> = {\n  'member': 'Member',\n  '5 years of service': 'hasVested',\n  'pension': 'pensionOf',\n};\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/annotate-simple.ts. The table has no positions.",
+          "es": "Guarda esto como src/annotate-simple.ts. La tabla no tiene posiciones."
+        }
+      },
+      {
+        "text": "// src/annotate.ts\nimport { ruleText } from './annotate-simple.js';\n\nexport interface Meaning {\n  readonly definition: string;\n  readonly code: string;\n}\nexport const meanings = {\n  person: { definition: 'a person in the pension plan', code: 'Member' },\n  condition: { definition: 'a fact that must be true', code: 'hasVested' },\n  result: { definition: 'the payment that the rule permits', code: 'pensionOf' },\n} satisfies Record<string, Meaning>;\nexport type Role = keyof typeof meanings;\n\nexport interface Note {\n  readonly start: number;\n  readonly quote: string;\n  readonly role: Role;\n}\n\nexport function note(text: string, quote: string, role: Role): Note | undefined {\n  const start = text.indexOf(quote);\n  return start === -1 ? undefined : { start, quote, role };\n}\n\nexport const stale = (text: string, notes: readonly Note[]): readonly Note[] =>\n  notes.filter(({ start, quote }) => text.slice(start, start + quote.length) !== quote);\n\nexport const unused = (notes: readonly Note[]): readonly string[] =>\n  Object.keys(meanings).filter((role) => !notes.some((item) => item.role === role));\n\nexport const notes: readonly Note[] = [\n  { start: 2, quote: 'member', role: 'person' },\n  { start: 14, quote: '5 years of service', role: 'condition' },\n];\n\nexport const ready = stale(ruleText, notes).length === 0 && unused(notes).length === 0;\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/annotate.ts. `indexOf` gives the position of a text, or -1. `slice(a, b)` gives the characters from `a` to before `b`.",
+          "es": "Guarda esto como src/annotate.ts. `indexOf` da la posición de un texto, o -1. `slice(a, b)` da los caracteres desde `a` hasta antes de `b`."
+        }
+      },
+      {
+        "text": "// src/annotate-checks.ts\nimport type { Note } from './annotate.js';\n\n// @ts-expect-error the role money is not in the glossary.\nexport const unknownRole: Note = { start: 47, quote: 'pension', role: 'money' };\n\n// @ts-expect-error an annotation needs its quote.\nexport const noQuote: Note = { start: 47, role: 'result' };\n\n// The compiler accepts this wrong position.\nexport const wrongPlace: Note = { start: 0, quote: 'pension', role: 'result' };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/annotate-checks.ts. Two lines are expected errors. The compiler does not find the last mistake.",
+          "es": "Guarda esto como src/annotate-checks.ts. Dos líneas son errores esperados. El compilador no encuentra el último error."
+        }
+      },
+      {
+        "text": "// test/annotate.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { ruleText } from '../dist/annotate-simple.js';\nimport { note, notes, ready, stale, unused } from '../dist/annotate.js';\nimport { wrongPlace } from '../dist/annotate-checks.js';\n\ntest('the quotes are at their positions', () => {\n  assert.deepEqual(stale(ruleText, notes), []);\n  assert.deepEqual(stale(ruleText, [wrongPlace]), [wrongPlace]);\n});\n\ntest('a changed text gives a stale annotation', () => {\n  const next = ruleText.replace('5 years', '10 years');\n  assert.deepEqual(stale(next, notes), [notes[1]]);\n});\n\ntest('a role is not used yet', () => {\n  assert.deepEqual(unused(notes), ['result']);\n  assert.equal(ready, false);\n});\n\ntest('note finds the position', () => {\n  const pension = note(ruleText, 'pension', 'result');\n  assert.deepEqual(pension, { start: 47, quote: 'pension', role: 'result' });\n  assert.deepEqual(unused([...notes, pension]), []);\n  assert.equal(note(ruleText, 'salary', 'person'), undefined);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/annotate.test.js. The second test changes the rule and finds the old annotation.",
+          "es": "Guarda esto como test/annotate.test.js. La segunda prueba cambia la regla y encuentra la anotación antigua."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/annotate.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M33.L2.P1",
+      "question": {
+        "en": "The office changes the rule to \"Each member with 5 years of service can receive a pension.\" Which annotations are stale? Is the meaning of these words different?",
+        "es": "La oficina cambia la regla a «Each member with 5 years of service can receive a pension.» ¿Qué anotaciones están caducadas? ¿Es distinto el significado de esas palabras?"
+      },
+      "answer": {
+        "en": "Both annotations are stale, because `Each` is three characters longer than `A` and all the positions move. The meaning of the words is the same. So \"stale\" means \"look again\", and not \"wrong\". You can make the notes again with `note(text, quote, role)`.",
+        "es": "Las dos anotaciones están caducadas, porque `Each` tiene tres caracteres más que `A` y todas las posiciones se mueven. El significado de las palabras es el mismo. Por eso «caducada» significa «mira otra vez», y no «incorrecta». Puedes crear otra vez las notas con `note(text, quote, role)`."
+      }
+    },
+    {
+      "id": "M33.L2.P2",
+      "question": {
+        "en": "The word `pension` is two times in a rule. Which position does `note` give? What is the risk?",
+        "es": "La palabra `pension` está dos veces en una regla. ¿Qué posición da `note`? ¿Cuál es el riesgo?"
+      },
+      "answer": {
+        "en": "`indexOf` gives the first position. If you want the second word, the annotation is at the wrong place, and `stale` does not find this mistake because the quote is correct. Use a longer quote that is only one time in the text.",
+        "es": "`indexOf` da la primera posición. Si quieres la segunda palabra, la anotación está en el lugar incorrecto, y `stale` no encuentra este error porque la cita es correcta. Usa una cita más larga que esté una sola vez en el texto."
+      }
+    },
+    {
+      "id": "M33.L2.P3",
+      "question": {
+        "en": "New fictional rule: \"The office also wants to mark each number of the rule, such as 5.\" What do you add? Which test changes?",
+        "es": "Regla ficticia nueva: «La oficina quiere marcar también cada número de la regla, como 5». ¿Qué añades? ¿Qué prueba cambia?"
+      },
+      "answer": {
+        "en": "Add the role `limit: { definition: 'a number that the office can change', code: 'minimumYears' }` to `meanings`, and add the note `{ start: 14, quote: '5', role: 'limit' }`. This note is inside another note, and this is permitted. The tests of `unused` stay the same, because the new note uses the new role. The test of the changed text must change: the note `5` is now stale too, so the expected list is `[notes[1], notes[2]]`.",
+        "es": "Añade el papel `limit: { definition: 'a number that the office can change', code: 'minimumYears' }` a `meanings` y añade la nota `{ start: 14, quote: '5', role: 'limit' }`. Esta nota está dentro de otra nota, y está permitido. Las pruebas de `unused` quedan igual, porque la nota nueva usa el papel nuevo. Debe cambiar la prueba del texto cambiado: ahora la nota `5` también está caducada, así que la lista esperada es `[notes[1], notes[2]]`."
+      }
+    }
+  ]
+}

@@ -258,9 +258,9 @@ describe('course run lifecycle', () => {
     expect(waivedScope.modules).not.toContain('M13');
     expect(waivedScope.capstones).toEqual([]);
 
-    // Nothing depends on a roadmap module.
-    expect(chapterResetScope(COURSE_MODULES, CAPSTONES, 'M15')).toEqual({
-      modules: ['M15'],
+    // Nothing depends on the last module.
+    expect(chapterResetScope(COURSE_MODULES, CAPSTONES, 'M43')).toEqual({
+      modules: ['M43'],
       capstones: [],
     });
 
@@ -391,8 +391,8 @@ describe('course run lifecycle', () => {
         {
           ...reset.record.archived[0]!,
           kind: 'chapter-reset',
-          // No capstone depends on a roadmap chapter.
-          chapterId: 'M15',
+          // No capstone depends on the last chapter.
+          chapterId: 'M43',
           runId: null,
           modules: {},
         },
@@ -484,7 +484,7 @@ describe('course run lifecycle', () => {
         {
           ...entry,
           kind: 'chapter-reset',
-          chapterId: 'M15',
+          chapterId: 'M43',
           runId: null,
         },
       ],

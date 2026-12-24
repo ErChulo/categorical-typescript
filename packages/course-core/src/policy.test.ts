@@ -45,7 +45,7 @@ describe('passing policy', () => {
       maxScore: MAX_SCORE,
       parts: ASSESSMENT_PARTS,
       pointsPerPart: POINTS_PER_PART,
-      // 19 of 43 modules have a written lesson; the others are on the roadmap.
+      // All 43 modules have written lessons.
       moduleCount: writtenModules(COURSE_MODULES).length,
       requiredCapstoneCount: 6,
     });
