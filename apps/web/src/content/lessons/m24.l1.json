@@ -168,7 +168,48 @@
           "en": "For an empty list, JavaScript gives `undefined`, but with the options of our project the compiler says `number`. The letter then shows the word `undefined`. The address history needs a second function with the same body.",
           "es": "Con una lista vacía, JavaScript da `undefined`, pero con las opciones de nuestro proyecto el compilador dice `number`. La carta muestra entonces la palabra `undefined`. El historial de direcciones necesita una segunda función con el mismo cuerpo."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "Somebody repairs the function with `payments[0] ?? 0`. A member has no payments. What does the letter say now?",
+          "es": "Alguien arregla la función con `payments[0] ?? 0`. Un miembro no tiene pagos. ¿Qué dice ahora la carta?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "That there is no payment",
+              "es": "Que no hay ningún pago"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The function gives a number, so the letter cannot know that the list was empty.",
+              "es": "La función da un número, así que la carta no puede saber que la lista estaba vacía."
+            }
+          },
+          {
+            "text": {
+              "en": "That the last payment was 0",
+              "es": "Que el último pago fue 0"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The word `undefined` is gone, but the sentence is false. A payment of 0 and no payment are different facts.",
+              "es": "La palabra `undefined` ya no está, pero la frase es falsa. Un pago de 0 y ningún pago son hechos distintos."
+            }
+          },
+          {
+            "text": {
+              "en": "The word `undefined`",
+              "es": "La palabra `undefined`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The operator `??` puts 0 in its place.",
+              "es": "El operador `??` pone 0 en su lugar."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -188,7 +229,147 @@
           "en": "There are others. `toList` goes from `Option` to the list and gives a list with 0 or 1 element. `reverse` goes from the list to the list. None of them looks at the values. They select, copy or move them.",
           "es": "Hay otras. `toList` va de `Option` a la lista y da una lista con 0 o 1 elementos. `reverse` va de la lista a la lista. Ninguna mira los valores. Los seleccionan, los copian o los mueven."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Each arrow is `first` for a different type. The body is the same: it takes the first position and never looks at the value. The last arrow is the general form.",
+          "es": "Cada flecha es `first` para un tipo distinto. El cuerpo es el mismo: toma la primera posición y nunca mira el valor. La última flecha es la forma general."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "one-body-many-types",
+          "title": "One function body for each type",
+          "objects": [
+            {
+              "id": "a",
+              "label": "number[]"
+            },
+            {
+              "id": "b",
+              "label": "Option<number>"
+            },
+            {
+              "id": "c",
+              "label": "string[]"
+            },
+            {
+              "id": "d",
+              "label": "Option<string>"
+            },
+            {
+              "id": "e",
+              "label": "A[]"
+            },
+            {
+              "id": "f",
+              "label": "Option<A>"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "x",
+              "label": "first",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "y",
+              "label": "first",
+              "from": "c",
+              "to": "d"
+            },
+            {
+              "id": "z",
+              "label": "first",
+              "from": "e",
+              "to": "f"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "e",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "f",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "20, 10",
+          "b": "some(20)",
+          "c": "B, A",
+          "d": "some(B)"
+        },
+        "check": {
+          "question": {
+            "en": "A different function has the same general type, `(items: readonly A[]) => Option<A>`, with no `any` and no assertion. You give it `[7, 3]`. Which result is not possible?",
+            "es": "Una función distinta tiene el mismo tipo general, `(items: readonly A[]) => Option<A>`, sin `any` y sin aserciones. Le das `[7, 3]`. ¿Qué resultado no es posible?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`none`",
+                "es": "`none`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A function can always give `none`. The type permits this, although it is not useful.",
+                "es": "Una función puede dar siempre `none`. El tipo lo permite, aunque no es útil."
+              }
+            },
+            {
+              "text": {
+                "en": "`some(3)`",
+                "es": "`some(3)`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This is the last element, and it comes from the list.",
+                "es": "Este es el último elemento, y viene de la lista."
+              }
+            },
+            {
+              "text": {
+                "en": "`some(10)`",
+                "es": "`some(10)`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "10 is not in the list. The body does not know that `A` is a number, so it cannot add. The type alone tells you this.",
+                "es": "10 no está en la lista. El cuerpo no sabe que `A` es un número, así que no puede sumar. El tipo solo ya te lo dice."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

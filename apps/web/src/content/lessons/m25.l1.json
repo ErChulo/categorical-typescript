@@ -168,7 +168,48 @@
           "en": "Each new rule has the same `if` again. If you forget one value in the check, you get `NaN` or a compiler error. The calculation and the check for missing values are mixed in each function.",
           "es": "Cada regla nueva tiene otra vez el mismo `if`. Si olvidas un valor en la comprobación, recibes `NaN` o un error del compilador. El cálculo y la comprobación de los valores que faltan están mezclados en cada función."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A new member has a salary and 0 years, so the correct pension is 0. Somebody writes the check as `if (!salary || !years) return undefined`. What does the function give?",
+          "es": "Un miembro nuevo tiene un salario y 0 años, así que la pensión correcta es 0. Alguien escribe la comprobación como `if (!salary || !years) return undefined`. ¿Qué da la función?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`0`",
+              "es": "`0`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The calculation gives 0, but the program does not arrive there.",
+              "es": "El cálculo da 0, pero el programa no llega ahí."
+            }
+          },
+          {
+            "text": {
+              "en": "`undefined`",
+              "es": "`undefined`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "`!0` is `true`, so the check says that the years are missing. A known 0 and an unknown value are now the same.",
+              "es": "`!0` es `true`, así que la comprobación dice que faltan los años. Un 0 conocido y un valor desconocido son ahora lo mismo."
+            }
+          },
+          {
+            "text": {
+              "en": "`NaN`",
+              "es": "`NaN`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "`NaN` comes from a calculation with a missing value. Here there is no calculation.",
+              "es": "`NaN` viene de un cálculo con un valor que falta. Aquí no hay cálculo."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {

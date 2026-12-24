@@ -171,7 +171,48 @@
           "en": "The short way is `mapOption(raise, first(payments))`. It makes one calculation. A developer changes the order and says \"it is the same\". For the newest payment that is true. For other functions it is false, so you need a reason.",
           "es": "El camino corto es `mapOption(raise, first(payments))`. Hace un cálculo. Una persona cambia el orden y dice «es lo mismo». Con el pago más reciente es verdad. Con otras funciones es falso, así que necesitas una razón."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A stricter `raise` throws an error for a negative payment. One old payment in the list is negative, and the newest is correct. What do the two ways do?",
+          "es": "Un `raise` más estricto lanza un error con un pago negativo. Un pago antiguo de la lista es negativo, y el más nuevo es correcto. ¿Qué hacen las dos formas?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "The two give the same line.",
+              "es": "Las dos dan la misma línea."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The long way calculates each payment, so it finds the negative one and stops.",
+              "es": "La forma larga calcula cada pago, así que encuentra el negativo y para."
+            }
+          },
+          {
+            "text": {
+              "en": "The two stop with an error.",
+              "es": "Las dos paran con un error."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The short way never reads the old payment.",
+              "es": "La forma corta no lee nunca el pago antiguo."
+            }
+          },
+          {
+            "text": {
+              "en": "Only the short way gives a line.",
+              "es": "Solo la forma corta da una línea."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The two ways are equal only if `raise` always gives a value. An error is an effect, and the order of the steps can hide it.",
+              "es": "Las dos formas son iguales solo si `raise` da siempre un valor. Un error es un efecto, y el orden de los pasos puede ocultarlo."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
