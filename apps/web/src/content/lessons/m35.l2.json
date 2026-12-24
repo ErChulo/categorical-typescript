@@ -176,7 +176,37 @@
           "en": "It has two problems. In JavaScript `undefined === undefined` is true, so two records with no number match. In a database, a missing value matches nothing. And for 10 000 claims and 10 000 policies there are 100 000 000 pairs.",
           "es": "Tiene dos problemas. En JavaScript `undefined === undefined` es verdadero, así que dos registros sin número coinciden. En una base de datos, un valor que falta no coincide con nada. Y con 10 000 reclamaciones y 10 000 pólizas hay 100 000 000 de pares."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "You correct the function: it leaves out each record whose number is `undefined`. But one form writes the empty text `''` when the number is missing. Do a claim and a policy from this form match?",
+          "es": "Corriges la función: deja fuera cada registro cuyo número es `undefined`. Pero un formulario escribe el texto vacío `''` cuando falta el número. ¿Coinciden una reclamación y una póliza de este formulario?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "Yes",
+              "es": "Sí"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "`'' === ''` is `true`, and `''` is not `undefined`. Change `''` to `undefined` where the data comes in.",
+              "es": "`'' === ''` es `true`, y `''` no es `undefined`. Cambia `''` por `undefined` donde entran los datos."
+            }
+          },
+          {
+            "text": {
+              "en": "No",
+              "es": "No"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The correction finds only `undefined`. For the program, the empty text is a normal text.",
+              "es": "La corrección encuentra solo `undefined`. Para el programa, el texto vacío es un texto normal."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -214,7 +244,7 @@
       "figure": {
         "caption": {
           "en": "The pair is permitted because claim C-1 and the policy of P-1 have the same number, A.",
-          "es": "El par está permitido porque el siniestro C-1 y la póliza de P-1 tienen el mismo número, A."
+          "es": "El par está permitido porque la reclamación C-1 y la póliza de P-1 tienen el mismo número, A."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -313,7 +343,7 @@
         "check": {
           "question": {
             "en": "Claim C-2 also has the number A. What occurs?",
-            "es": "El siniestro C-2 también tiene el número A. ¿Qué ocurre?"
+            "es": "La reclamación C-2 también tiene el número A. ¿Qué ocurre?"
           },
           "options": [
             {
