@@ -171,7 +171,37 @@
           "en": "Lesson 17.1 suggests a type variable. But `item.plan` does not compile for a free `T`, because `T` can be a type without a plan. The compiler gives TS2339. The rule needs something between one fixed type and every type.",
           "es": "La lección 17.1 sugiere una variable de tipo. Pero `item.plan` no compila con un `T` libre, porque `T` puede ser un tipo sin plan. El compilador da TS2339. La regla necesita algo entre un tipo fijo y todos los tipos."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "There are 3 kinds of record: members, claims and payments. The office wants a count by plan and a count by office for each. How many copies do you write?",
+          "es": "Hay 3 tipos de registro: miembros, reclamaciones y pagos. La oficina quiere un recuento por plan y otro por oficina para cada uno. ¿Cuántas copias escribes?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "5",
+              "es": "5"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The kinds and the fields multiply: each kind needs its two counts.",
+              "es": "Los tipos y los campos se multiplican: cada tipo necesita sus dos recuentos."
+            }
+          },
+          {
+            "text": {
+              "en": "6",
+              "es": "6"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "3 × 2 = 6. The next section writes one function with the two parts as parameters.",
+              "es": "3 × 2 = 6. La sección siguiente escribe una sola función con las dos partes como parámetros."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -216,7 +246,120 @@
         "compiler",
         "tests",
         "proof"
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Path 1 counts each plan and adds the counts. Path 2 counts the records directly. The two paths give the same number for each list.",
+          "es": "El camino 1 cuenta cada plan y suma los recuentos. El camino 2 cuenta los registros directamente. Los dos caminos dan el mismo número con cada lista."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "no-record-lost",
+          "title": "The counts lose no record",
+          "objects": [
+            {
+              "id": "t",
+              "label": "T[]"
+            },
+            {
+              "id": "m",
+              "label": "Map"
+            },
+            {
+              "id": "n",
+              "label": "number"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "countBy",
+              "from": "t",
+              "to": "m"
+            },
+            {
+              "id": "g",
+              "label": "sum",
+              "from": "m",
+              "to": "n"
+            },
+            {
+              "id": "h",
+              "label": "length",
+              "from": "t",
+              "to": "n"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "sum ∘ countBy = length",
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [
+                "h"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "t",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "m",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "n",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "t": "A, B, A",
+          "m": "A 2, B 1",
+          "n": "3"
+        },
+        "check": {
+          "question": {
+            "en": "A wrong `countBy` adds 2 for each record. How do you find the mistake?",
+            "es": "Un `countBy` incorrecto suma 2 por cada registro. ¿Cómo encuentras el error?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "The two paths give 6 and 3.",
+                "es": "Los dos caminos dan 6 y 3."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "A test that compares the two paths fails for each list that is not empty.",
+                "es": "Una prueba que compara los dos caminos falla con cada lista que no está vacía."
+              }
+            },
+            {
+              "text": {
+                "en": "The compiler shows an error.",
+                "es": "El compilador muestra un error."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The wrong function has the same type, so it compiles.",
+                "es": "La función incorrecta tiene el mismo tipo, así que compila."
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "example": {

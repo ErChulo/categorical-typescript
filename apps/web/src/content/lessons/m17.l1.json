@@ -170,7 +170,37 @@
           "en": "With ten rules there are ten loops to test. One function with the type `any` removes the copies, but it loses information. Its result is `any`, so the compiler accepts a field that does not exist.",
           "es": "Con diez reglas hay diez bucles que probar. Una función con el tipo `any` elimina las copias, pero pierde información. Su resultado es `any`, así que el compilador acepta un campo que no existe."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The list of claims is empty. What does `firstOpenClaim` give?",
+          "es": "La lista de reclamaciones está vacía. ¿Qué da `firstOpenClaim`?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`undefined`",
+              "es": "`undefined`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The loop does not run, and the last line gives `undefined`. This is \"the office does nothing\".",
+              "es": "El bucle no se ejecuta, y la última línea da `undefined`. Esto es «la oficina no hace nada»."
+            }
+          },
+          {
+            "text": {
+              "en": "An error when the program runs",
+              "es": "Un error cuando el programa se ejecuta"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A loop over an empty list is correct. It does no steps.",
+              "es": "Un bucle sobre una lista vacía es correcto. No da ningún paso."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -190,7 +220,136 @@
           "en": "The rule in prose is now one line for each sentence: `firstWhere(claims, (claim) => claim.open)` and `firstWhere(members, (member) => member.age >= 65)`. The JavaScript method `find` does the same work. We write our own version to see its type.",
           "es": "La regla en prosa es ahora una línea por frase: `firstWhere(claims, (claim) => claim.open)` y `firstWhere(members, (member) => member.age >= 65)`. El método `find` de JavaScript hace el mismo trabajo. Escribimos una versión propia para ver su tipo."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The first row is the function that you write. The call replaces `T` in the full row, so the list and the result always have the same `T`. The last row shows the ages.",
+          "es": "La primera fila es la función que escribes. La llamada sustituye `T` en toda la fila, así que la lista y el resultado tienen siempre el mismo `T`. La última fila muestra las edades."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "one-body-each-type",
+          "title": "One body, and a type for each call",
+          "objects": [
+            {
+              "id": "t",
+              "label": "T[]"
+            },
+            {
+              "id": "u",
+              "label": "T | undefined"
+            },
+            {
+              "id": "c",
+              "label": "Claim[]"
+            },
+            {
+              "id": "d",
+              "label": "Claim | undefined"
+            },
+            {
+              "id": "m",
+              "label": "Member[]"
+            },
+            {
+              "id": "n",
+              "label": "Member | undefined"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "firstWhere",
+              "from": "t",
+              "to": "u"
+            },
+            {
+              "id": "g",
+              "label": "open",
+              "from": "c",
+              "to": "d"
+            },
+            {
+              "id": "h",
+              "label": "age >= 65",
+              "from": "m",
+              "to": "n"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "t",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "u",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "m",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "n",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "c": "c1, c2, c3",
+          "d": "c2",
+          "m": "64, 65",
+          "n": "65"
+        },
+        "check": {
+          "question": {
+            "en": "You call `firstWhere` with a `string[]`. Which type does the result have?",
+            "es": "Llamas a `firstWhere` con un `string[]`. ¿Qué tipo tiene el resultado?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`T | undefined`",
+                "es": "`T | undefined`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`T` is only a name in the declaration. The call puts a type in its place.",
+                "es": "`T` es solo un nombre en la declaración. La llamada pone un tipo en su lugar."
+              }
+            },
+            {
+              "text": {
+                "en": "`string | undefined`",
+                "es": "`string | undefined`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The call gives `T = string` for the full row.",
+                "es": "La llamada da `T = string` en toda la fila."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

@@ -181,7 +181,37 @@
           "en": "For the text `gold` the table gives `undefined`, but the type says `number`. The contribution is then `NaN`. The type `Record<string, number>` claims that each text has a rate, and this is false.",
           "es": "Con el texto `gold` la tabla da `undefined`, pero el tipo dice `number`. La contribución es entonces `NaN`. El tipo `Record<string, number>` afirma que cada texto tiene una tasa, y esto es falso."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The office writes the name with a capital letter. What does `contributionFor('Plus', 100000)` give?",
+          "es": "La oficina escribe el nombre con mayúscula. ¿Qué da `contributionFor('Plus', 100000)`?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`8000`",
+              "es": "`8000`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The table has the key `plus`, and `Plus` is a different text.",
+              "es": "La tabla tiene la clave `plus`, y `Plus` es un texto distinto."
+            }
+          },
+          {
+            "text": {
+              "en": "`NaN`",
+              "es": "`NaN`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "There is no row for `Plus`, so the rate is `undefined`. The type still says `number`.",
+              "es": "No hay fila para `Plus`, así que la tasa es `undefined`. El tipo todavía dice `number`."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -201,7 +231,125 @@
           "en": "You can also declare the return type `text is Plan`. Then the compiler believes you. `looseIsPlan` checks only that the text is not empty, and it compiles. If the body is a simple comparison, let the compiler infer the predicate. If you must declare it, test it well.",
           "es": "También puedes declarar el tipo de retorno `text is Plan`. Entonces el compilador te cree. `looseIsPlan` comprueba solo que el texto no esté vacío, y compila. Si el cuerpo es una comparación simple, deja que el compilador infiera el predicado. Si debes declararlo, pruébalo bien."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The check `isPlan` divides the list. On its side, the type is `Plan[]`, so each name has a rate. The other names go back to the office.",
+          "es": "La comprobación `isPlan` divide la lista. En su lado, el tipo es `Plan[]`, así que cada nombre tiene una tasa. Los otros nombres vuelven a la oficina."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "two-ways-for-a-text",
+          "title": "Each text goes one of two ways",
+          "objects": [
+            {
+              "id": "t",
+              "label": "string[]"
+            },
+            {
+              "id": "p",
+              "label": "Plan[]"
+            },
+            {
+              "id": "u",
+              "label": "string[]"
+            },
+            {
+              "id": "n",
+              "label": "number[]"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "isPlan",
+              "from": "t",
+              "to": "p"
+            },
+            {
+              "id": "g",
+              "label": "!isPlan",
+              "from": "t",
+              "to": "u"
+            },
+            {
+              "id": "h",
+              "label": "contribution",
+              "from": "p",
+              "to": "n"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "t",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "p",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "u",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "n",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "t": "plus, gold, basic",
+          "p": "plus, basic",
+          "u": "gold",
+          "n": "8000, 5000"
+        },
+        "unit": {
+          "en": "Contributions in cents, for a salary of 100 000 cents (fictional).",
+          "es": "Contribuciones en céntimos, con un salario de 100 000 céntimos (ficticio)."
+        },
+        "money": [
+          "n"
+        ],
+        "check": {
+          "question": {
+            "en": "You use `looseIsPlan` in place of `isPlan` in the two filters. Where does `gold` go?",
+            "es": "Usas `looseIsPlan` en lugar de `isPlan` en los dos filtros. ¿A dónde va `gold`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "To the amounts, as `NaN`",
+                "es": "A los importes, como `NaN`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The text is not empty, so the loose check says `Plan`. The compiler believes it.",
+                "es": "El texto no está vacío, así que la comprobación débil dice `Plan`. El compilador le cree."
+              }
+            },
+            {
+              "text": {
+                "en": "Back to the office",
+                "es": "De vuelta a la oficina"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Only the empty text goes back now. The loose check asks nothing else.",
+                "es": "Ahora solo vuelve el texto vacío. La comprobación débil no pregunta nada más."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

@@ -175,7 +175,37 @@
           "en": "Count the cases. An account and an employer can each be present or absent, so there are 2 × 2 = 4 cases. The rule permits two. A payment with no origin compiles, and the report shows `employer undefined`.",
           "es": "Cuenta los casos. La cuenta y el empleador pueden estar o faltar, así que hay 2 × 2 = 4 casos. La regla permite dos. Un pago sin origen compila, y el informe muestra `employer undefined`."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A third origin comes: a state fund. You add an optional field `fund?`. How many combinations of the three fields are there?",
+          "es": "Llega un tercer origen: un fondo del estado. Añades un campo opcional `fund?`. ¿Cuántas combinaciones de los tres campos hay?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "8",
+              "es": "8"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "2 × 2 × 2 = 8, and the rule permits only 3. Each new optional field makes the difference larger.",
+              "es": "2 × 2 × 2 = 8, y la regla permite solo 3. Cada campo opcional nuevo hace más grande la diferencia."
+            }
+          },
+          {
+            "text": {
+              "en": "6",
+              "es": "6"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The cases multiply, they do not add: each field is present or absent for each case of the others.",
+              "es": "Los casos se multiplican, no se suman: cada campo está o falta en cada caso de los otros."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -213,7 +243,127 @@
             "es": "«A o B, y además C» es lo mismo que «A y C, o B y C»."
           }
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Each arrow `⊆` goes from a set to a set that contains it. A union contains its parts, and an intersection is inside each of its parts.",
+          "es": "Cada flecha `⊆` va de un conjunto a un conjunto que lo contiene. Una unión contiene sus partes, y una intersección está dentro de cada una de sus partes."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "smaller-to-larger",
+          "title": "From the smaller set to the larger set",
+          "objects": [
+            {
+              "id": "t",
+              "label": "Transfer"
+            },
+            {
+              "id": "d",
+              "label": "Deduction"
+            },
+            {
+              "id": "e",
+              "label": "Entry"
+            },
+            {
+              "id": "x",
+              "label": "ApprovedEntry"
+            },
+            {
+              "id": "a",
+              "label": "Approval"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "⊆",
+              "from": "t",
+              "to": "e"
+            },
+            {
+              "id": "g",
+              "label": "⊆",
+              "from": "d",
+              "to": "e"
+            },
+            {
+              "id": "h",
+              "label": "⊆",
+              "from": "x",
+              "to": "e"
+            },
+            {
+              "id": "i",
+              "label": "⊆",
+              "from": "x",
+              "to": "a"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "t",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "e",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "x",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "a",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "`total` accepts a list of `Entry`. Can you give it a list of `Transfer`?",
+            "es": "`total` acepta una lista de `Entry`. ¿Puedes darle una lista de `Transfer`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "No: it needs the two types in the list.",
+                "es": "No: necesita los dos tipos en la lista."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "\"Or\" does not ask for the two. Each entry must be in one of the two sets.",
+                "es": "«O» no pide los dos. Cada entrada debe estar en uno de los dos conjuntos."
+              }
+            },
+            {
+              "text": {
+                "en": "Yes: follow the arrow.",
+                "es": "Sí: sigue la flecha."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Each `Transfer` is an `Entry`, so the function can read `amount` from each one.",
+                "es": "Cada `Transfer` es un `Entry`, así que la función puede leer `amount` en cada uno."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

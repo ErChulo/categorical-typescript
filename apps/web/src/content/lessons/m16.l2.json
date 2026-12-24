@@ -177,7 +177,37 @@
           "en": "A closed case with no end day also compiles. Its duration then increases each day, and nobody sees an error.",
           "es": "Un expediente cerrado sin día final también compila. Entonces su duración aumenta cada día, y nadie ve un error."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A case opened on day 10 and closed on day 25, but its record has no `closedOn`. Today is day 31. What does the simple solution give?",
+          "es": "Un expediente se abrió el día 10 y se cerró el día 25, pero su registro no tiene `closedOn`. Hoy es el día 31. ¿Qué da la solución simple?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "15",
+              "es": "15"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This is the correct duration, but the program does not have the day 25.",
+              "es": "Esta es la duración correcta, pero el programa no tiene el día 25."
+            }
+          },
+          {
+            "text": {
+              "en": "21",
+              "es": "21"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "31 − 10 = 21. Tomorrow it gives 22, and no error appears.",
+              "es": "31 − 10 = 21. Mañana da 22, y no aparece ningún error."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -201,7 +231,118 @@
           "en": "A good choice: use an interface for a record that others extend, and an alias for a union, a function type or a literal type.",
           "es": "Una buena elección: usa una interfaz para un registro que otros extienden, y un alias para una unión, un tipo de función o un tipo literal."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The two declarations give `status` the type `number`. `extends` compares with the base and shows the error immediately. `&` makes the type `never`, and the error waits until you make a value.",
+          "es": "Las dos declaraciones dan a `status` el tipo `number`. `extends` compara con la base y muestra el error inmediatamente. `&` hace el tipo `never`, y el error espera hasta que creas un valor."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "early-late-error",
+          "title": "The same mistake, two moments",
+          "objects": [
+            {
+              "id": "b",
+              "label": "CaseBase"
+            },
+            {
+              "id": "w",
+              "label": "WrongCase"
+            },
+            {
+              "id": "s",
+              "label": "SilentCase"
+            },
+            {
+              "id": "v",
+              "label": "silent"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "extends",
+              "from": "b",
+              "to": "w"
+            },
+            {
+              "id": "g",
+              "label": "&",
+              "from": "b",
+              "to": "s"
+            },
+            {
+              "id": "h",
+              "label": "{ … }",
+              "from": "s",
+              "to": "v"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "b",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "w",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "v",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "b": "CaseStatus",
+          "w": "TS2430",
+          "s": "never",
+          "v": "TS2322"
+        },
+        "check": {
+          "question": {
+            "en": "You write the declaration of `SilentCase`, and no code makes a value of it. What does the compiler show?",
+            "es": "Escribes la declaración de `SilentCase`, y ningún código crea un valor de este tipo. ¿Qué muestra el compilador?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Nothing",
+                "es": "Nada"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "A type with no values is correct. The mistake stays hidden in the declaration.",
+                "es": "Un tipo sin valores es correcto. El error queda oculto en la declaración."
+              }
+            },
+            {
+              "text": {
+                "en": "TS2322",
+                "es": "TS2322"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This error needs a value. It comes only at the last arrow.",
+                "es": "Este error necesita un valor. Llega solo en la última flecha."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

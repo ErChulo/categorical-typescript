@@ -174,7 +174,37 @@
           "en": "You could also convert each payroll record to an archive record before the call. In TypeScript this conversion is not necessary.",
           "es": "También podrías convertir cada registro de nóminas en un registro del archivo antes de la llamada. En TypeScript esta conversión no es necesaria."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The office changes the limit from 10 to 12 years. In how many functions of the simple solution must you change the number?",
+          "es": "La oficina cambia el límite de 10 a 12 años. ¿En cuántas funciones de la solución simple debes cambiar el número?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "1",
+              "es": "1"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Then the two offices give different answers for a member with 11 years.",
+              "es": "Entonces las dos oficinas dan respuestas distintas a un miembro con 11 años."
+            }
+          },
+          {
+            "text": {
+              "en": "2",
+              "es": "2"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Each function has its own copy of the number. If you forget one, no compiler error tells you.",
+              "es": "Cada función tiene su propia copia del número. Si olvidas una, ningún error del compilador te avisa."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -194,7 +224,112 @@
           "en": "For functions, look at the direction. A function that needs only `ServiceRecord` can do the work of a function on `PayrollRecord`. With `strict`, the opposite is an error: a function that reads the salary cannot work for each `ServiceRecord`. Ask for less, and more callers can use your function.",
           "es": "En las funciones, mira la dirección. Una función que necesita solo `ServiceRecord` puede hacer el trabajo de una función sobre `PayrollRecord`. Con `strict`, lo contrario es un error: una función que lee el salario no puede trabajar con cada `ServiceRecord`. Pide menos, y más código podrá usar tu función."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The arrow `⊆` says that each `PayrollRecord` is also a `ServiceRecord`. So a payroll record can go through `answerFor`. There is no arrow back, so `salaryOf` stays at the payroll record.",
+          "es": "La flecha `⊆` dice que cada `PayrollRecord` es también un `ServiceRecord`. Por eso un registro de nóminas puede pasar por `answerFor`. No hay flecha de vuelta, así que `salaryOf` se queda en el registro de nóminas."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "ask-less",
+          "title": "A record goes to a function that needs less",
+          "objects": [
+            {
+              "id": "p",
+              "label": "PayrollRecord"
+            },
+            {
+              "id": "n",
+              "label": "number"
+            },
+            {
+              "id": "s",
+              "label": "ServiceRecord"
+            },
+            {
+              "id": "a",
+              "label": "Answer"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "i",
+              "label": "⊆",
+              "from": "p",
+              "to": "s"
+            },
+            {
+              "id": "f",
+              "label": "salaryOf",
+              "from": "p",
+              "to": "n"
+            },
+            {
+              "id": "g",
+              "label": "answerFor",
+              "from": "s",
+              "to": "a"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "p",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "n",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "a",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "The payroll office adds a field `phone` to its record. Must you change `answerFor`?",
+            "es": "La oficina de nóminas añade un campo `phone` a su registro. ¿Debes cambiar `answerFor`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "No",
+                "es": "No"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The record still has the two fields that `answerFor` reads, so the arrow `⊆` stays.",
+                "es": "El registro todavía tiene los dos campos que lee `answerFor`, así que la flecha `⊆` se queda."
+              }
+            },
+            {
+              "text": {
+                "en": "Yes",
+                "es": "Sí"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`answerFor` asks for two fields and permits more. It never reads `phone`.",
+                "es": "`answerFor` pide dos campos y permite más. Nunca lee `phone`."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
