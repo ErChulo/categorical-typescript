@@ -35,6 +35,41 @@ export function composedPhases(steps: readonly PhaseStep[]): readonly PhaseId[] 
   return (open === -1 ? steps : steps.slice(0, open)).map((step) => step.phase);
 }
 
+export interface PathArrow {
+  readonly id: string;
+  readonly title: string;
+  /** The same facts in words, for a screen reader. */
+  readonly spoken: string;
+  readonly count?: string;
+  /** The part that is complete, from 0 to 1. */
+  readonly part: number;
+  /** The learner completed this arrow a moment ago, so its line grows one time. */
+  readonly fresh?: boolean;
+}
+
+/** Arrows in one line. A square marks each object between two arrows. */
+export function PathArrows({ arrows }: { arrows: readonly PathArrow[] }) {
+  return (
+    <ol className="course-path-arrows">
+      {arrows.map(({ id, title, spoken, count, part, fresh = false }) => (
+        <li
+          key={id}
+          className={[part === 1 && 'is-complete', fresh && 'is-fresh'].filter(Boolean).join(' ') || undefined}
+        >
+          <span className="sr-only">{spoken}</span>
+          <span className="course-path-line" aria-hidden="true">
+            <span style={{ width: `${part * 100}%` }} />
+          </span>
+          <span className="course-path-label" aria-hidden="true">
+            <strong>{id}</strong> {count !== undefined && <span className="mono">{count}</span>}
+            <span className="course-path-title">{title}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /**
  * The course as the thing that it teaches: each phase is one arrow, and a finished phase composes
  * with the phases before it. It has no motion and stores nothing.
@@ -49,27 +84,15 @@ export function CoursePath({ record }: { record: ProgressRecord }) {
 
   return (
     <div className="course-path">
-      <ol className="course-path-arrows">
-        {steps.map(({ phase, passed, total }) => (
-          <li key={phase} className={total > 0 && passed === total ? 'is-complete' : undefined}>
-            <span className="sr-only">
-              {t('path.phase', { title: pick(PHASE_TITLES[phase]), passed, total })}
-            </span>
-            <span className="course-path-line" aria-hidden="true">
-              <span style={{ width: `${total === 0 ? 0 : (passed / total) * 100}%` }} />
-            </span>
-            <span className="course-path-label" aria-hidden="true">
-              <strong>{phase}</strong>{' '}
-              <span className="mono">
-                {passed}/{total}
-              </span>
-              <span className="course-path-title">
-                {pick(PHASE_TITLES[phase]).replace(/^.*?: /, '')}
-              </span>
-            </span>
-          </li>
-        ))}
-      </ol>
+      <PathArrows
+        arrows={steps.map(({ phase, passed, total }) => ({
+          id: phase,
+          title: pick(PHASE_TITLES[phase]).replace(/^.*?: /, ''),
+          spoken: t('path.phase', { title: pick(PHASE_TITLES[phase]), passed, total }),
+          count: `${passed}/${total}`,
+          part: total === 0 ? 0 : passed / total,
+        }))}
+      />
       <p>
         {last === undefined ? (
           steps.every((step) => step.passed === 0) || first === undefined ? (

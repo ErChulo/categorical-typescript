@@ -3087,6 +3087,28 @@ test('Settings restart checks cancel, Escape, focus and archived history', async
   ).toBeVisible();
 });
 
+test('a completed lesson says what the learner can do and joins the path of the module', async ({ page }) => {
+  await page.goto('/en/chapter/M08');
+  const first = page.locator('#lesson-M08\\.L1');
+  const second = page.locator('#lesson-M08\\.L2');
+  await expect(page.locator('.lesson-recap')).toHaveCount(0);
+
+  // The second lesson alone does not compose: the first arrow is missing.
+  await second.getByRole('button', { name: 'Mark lesson complete' }).click();
+  await expect(second.getByRole('heading', { name: 'You can now' })).toBeFocused();
+  await expect(second.locator('.lesson-recap')).toContainText('First complete M08.L1.');
+
+  await first.getByRole('button', { name: 'Mark lesson complete' }).click();
+  await expect(first.getByRole('heading', { name: 'You can now' })).toBeFocused();
+  await expect(first.locator('.lesson-recap ul > li')).toHaveCount(3);
+  await expect(first.locator('.lesson-recap')).toContainText('M08.L2 ∘ M08.L1');
+  await expect(first.locator('.course-path-arrows > li.is-complete')).toHaveCount(2);
+
+  await first.getByRole('button', { name: 'Mark as not complete' }).click();
+  await expect(first.locator('.lesson-recap')).toHaveCount(0);
+  await expect(first.getByRole('button', { name: 'Mark lesson complete' })).toBeFocused();
+});
+
 test('chapter reset checks cancel, Escape, focus and archived history', async ({ page }) => {
   await page.goto('/en/chapter/M01');
   await page.getByRole('button', { name: 'Mark lesson complete' }).first().click();

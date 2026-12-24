@@ -136,7 +136,9 @@ Space and shape
   plain sentence. It is a `dl`, never a card.
 - Course path: the dashboard and a passed module show the eight phases as eight arrows, with a
   square between two arrows. Each arrow has its head at the next square and its label below its centre. The sentence below gives the composite, such as `B ∘ A`, and what you
-  can do now. A gap stops the composite. It has no motion and no reward symbol.
+  can do now. A gap stops the composite. It has no reward symbol.
+- Lesson recap: a completed lesson ends with "You can now", its objectives, and the lessons of the
+  module as arrows. When the learner marks the lesson, its arrow grows one time to the next square.
 - Formula: `.inline-math`, a serif face with real superscripts. Code stays in mono. A learner can
   see which one is a law and which one is a program.
   A formula of 20 characters or fewer never breaks across two lines.
@@ -169,7 +171,8 @@ Space and shape
 Only the learner starts motion. In a figure or a lab, a value can move along a path after the
 learner selects a control, and the motion shows one relation, such as a composition. One arrow takes
 600ms, and the dot waits 250ms at a box. Nothing moves when a page opens or scrolls: no entrance
-animation, no loop and no reward effect. With reduced motion, the figure shows each step as a static
+animation, no loop and no reward effect. The arrow of a lesson grows because the learner completed
+it, and it shows one relation: the lesson composes with the path. With reduced motion, the figure shows each step as a static
 state, and the learner can reach the same result.
 
 ## Voice

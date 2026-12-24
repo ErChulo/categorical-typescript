@@ -12,6 +12,7 @@ import { getLesson } from '../content/index.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { PrerequisiteLinks } from '../components/PrerequisiteLinks.tsx';
+import { LessonRecap } from '../components/LessonRecap.tsx';
 import { ChapterReset } from '../components/ChapterReset.tsx';
 import { InlineText } from '../components/InlineText.tsx';
 import { lessonParts } from '../components/lessonForms.ts';
@@ -328,20 +329,24 @@ export function ChapterPage() {
                   <div className="lesson-body">
                     <LessonBody content={content} />
 
+                    {isDone && (
+                      <LessonRecap
+                        content={content}
+                        lessons={contents}
+                        done={done}
+                        fresh={justMarked?.lessonId === content.id && justMarked.done}
+                        headingRef={
+                          justMarked?.lessonId === content.id && justMarked.done
+                            ? (markFocus as RefObject<HTMLHeadingElement>)
+                            : undefined
+                        }
+                      />
+                    )}
+
                     <div className="lesson-actions">
                       {isDone ? (
                         <>
-                          <p
-                            ref={
-                              justMarked?.lessonId === content.id && justMarked.done
-                                ? (markFocus as RefObject<HTMLParagraphElement>)
-                                : undefined
-                            }
-                            tabIndex={-1}
-                            className="done-line"
-                          >
-                            {t('chapter.completed')}
-                          </p>
+                          <p className="done-line">{t('chapter.completed')}</p>
                           {record.modules[module.id]?.passedAt == null && (
                             <button
                               type="button"

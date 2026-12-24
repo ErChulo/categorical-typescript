@@ -6,6 +6,8 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- A completed lesson ends with "You can now" and its objectives. Its arrow joins the path of the
+  module, and the page names the composite.
 - Module 07 has three pension charts: a line of service, the vesting percentage for each year, and
   six months of salary and contribution. You move a point and read the result. Each chart has one
   question. All data is fictional.

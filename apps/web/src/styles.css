@@ -759,6 +759,28 @@ pre,
   }
 }
 
+/* The lessons of one module: two or three arrows, so the titles fit at each width. */
+.course-path.is-lessons .course-path-arrows {
+  grid-template-columns: repeat(var(--arrows), minmax(0, 1fr));
+}
+
+.course-path.is-lessons .course-path-title {
+  display: block;
+}
+
+/* The learner completed this lesson: its arrow grows to the next square, one time. */
+@media (prefers-reduced-motion: no-preference) {
+  .course-path-arrows .is-fresh .course-path-line > span {
+    animation: arrow-grow 600ms ease-out;
+  }
+}
+
+@keyframes arrow-grow {
+  from {
+    width: 0;
+  }
+}
+
 /* Chapter: one rail as the index, one column of text. */
 
 .chapter-layout {
