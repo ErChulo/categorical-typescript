@@ -239,6 +239,7 @@ export const en = {
   'chapter.complete': 'Mark lesson complete',
   'chapter.completed': 'Lesson complete',
   'chapter.back': 'Back to curriculum',
+  'chapter.position': 'Section {index} of {total}:',
   'chapter.lessonList': 'In this module',
   'chapter.lessonCount': 'Lesson {index} of {total}',
   'chapter.showLesson': 'Open lesson',

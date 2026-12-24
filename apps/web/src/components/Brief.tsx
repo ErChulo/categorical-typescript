@@ -58,7 +58,7 @@ function table(lines: readonly string[], key: number): ReactNode {
   const [head = '', , ...rows] = lines;
   return (
     <div className="table-scroll" key={key} tabIndex={0}>
-      <table className="table">
+      <table className="table brief-table">
         <thead>
           <tr>
             {cells(head).map((cell, index) => (
@@ -72,7 +72,9 @@ function table(lines: readonly string[], key: number): ReactNode {
           {rows.map((row, at) => (
             <tr key={at}>
               {cells(row).map((cell, index) => (
-                <td key={index}>{inline(cell)}</td>
+                <td key={index} data-label={(cells(head)[index] ?? '').replaceAll('`', '')}>
+                  <div>{inline(cell)}</div>
+                </td>
               ))}
             </tr>
           ))}

@@ -69,6 +69,9 @@ Space and shape
   while open.
 - The chapter page is a two-column docs page: a 15rem lesson rail (the only lesson index) and
   a text column. The rail becomes a horizontal strip below 1000px.
+- Below 1000px one sticky line under the header names the section at the reading line and opens the
+  section list. Wide pages mark the same section in the rail.
+- On a touch screen each control is 2.75rem tall.
 - The curriculum starts with one line of links to its phases. Only the next module has a filled
   button; the others are ghost buttons.
 - The assessment page shows the questions first. The self-check criteria appear only with a result,

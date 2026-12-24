@@ -24,6 +24,10 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 - "Curriculum" stays marked in a chapter, an assessment and a capstone. When all lessons are done,
   "Open the assessment" is the main button.
 - Internal ids are in one closed record at the end of the assessment page.
+- On a phone, a line under the header says which section you read, for example "Section 3 of 7",
+  and opens the list of sections.
+- On a phone, each row of a table in a capstone brief is one block, so no name breaks. The code of
+  the composition lab wraps. Controls are 44 px tall on a touch screen.
 - The lesson preview uses your theme and links to the module.
 - A definition or a law has its own block with a name, a formula and one sentence. A rule with
   cases is a table. Each check says in the data if it is the compiler, the tests, the proof or a

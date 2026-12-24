@@ -1004,6 +1004,10 @@ details[open] > .lesson-summary .lesson-toggle::before {
   gap: 0.75rem;
   grid-column: 1 / -1;
 }
+/* A step with no caption: the button keeps its size at the end of the line. */
+.example-head .copy-button {
+  grid-column: 3;
+}
 .example-caption {
   display: flex;
   flex-wrap: wrap;
@@ -2716,7 +2720,10 @@ section.phase {
 .composition-code li {
   padding: 0.25rem 0.5rem;
   border-left: 3px solid transparent;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-indent: -1rem;
+  padding-left: 1.5rem;
 }
 .composition-code li.is-active {
   border-left-color: var(--accent);
@@ -3272,4 +3279,173 @@ h3 + .evidence {
 }
 .glossary-table tr[aria-current='true'] {
   background: var(--bg-subtle);
+}
+
+.rail-parts a[aria-current],
+.lesson-position a[aria-current] {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+/* On a narrow page the rail has no section list. This line says where the reader is and opens it. */
+.lesson-position {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .lesson-position {
+    display: block;
+    position: sticky;
+    top: var(--header-h);
+    z-index: 5;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    font-size: var(--fs-sm);
+  }
+  .lesson-position > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .lesson-position > summary::-webkit-details-marker {
+    display: none;
+  }
+  .lesson-position > summary::after {
+    content: '';
+    flex: none;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin: 0 0.5rem 0.2rem auto;
+    border-right: 2px solid var(--accent-strong);
+    border-bottom: 2px solid var(--accent-strong);
+    transform: rotate(45deg);
+  }
+  .lesson-position[open] > summary::after {
+    margin-bottom: -0.2rem;
+    transform: rotate(-135deg);
+  }
+  .lesson-position-count {
+    flex: none;
+    color: var(--muted);
+  }
+  .lesson-position-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lesson-position ol {
+    max-height: 60vh;
+    margin: 0;
+    padding: 0 0 0.5rem 1.75rem;
+    overflow-y: auto;
+  }
+  .lesson-position li {
+    margin: 0;
+  }
+  .lesson-position a {
+    display: block;
+    padding: 0.65rem 0;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .lesson-section h3[id] {
+    scroll-margin-top: calc(var(--header-h) + 3.75rem);
+  }
+}
+
+/* A name in a brief is a name to type, so it does not break. On a phone each row is one block. */
+.brief td code {
+  overflow-wrap: break-word;
+}
+@media (max-width: 600px) {
+  .brief-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .brief-table,
+  .brief-table tbody,
+  .brief-table tr {
+    display: block;
+  }
+  .brief-table tr {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .brief-table td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.2rem 0;
+    border: 0;
+  }
+  .brief-table td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+}
+@media (max-width: 24rem) {
+  .lesson-table th,
+  .lesson-table td {
+    padding-inline: 0.4rem;
+  }
+}
+
+/* Touch targets. */
+@media (pointer: coarse) {
+  .button,
+  .button-small,
+  .text-button,
+  .input,
+  .select,
+  .segment,
+  .rail-link,
+  .rubric-check,
+  .lesson-sources > summary,
+  .self-check > summary,
+  .phase-nav a,
+  .composition-size summary {
+    min-height: 2.75rem;
+  }
+  nav.small > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .rubric-check {
+    align-items: center;
+  }
+  .rubric-check input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+  }
+  .segment {
+    min-width: 2.75rem;
+  }
+  .lesson-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+/* The smallest phones: the header stays one row with full-height switches. */
+@media (max-width: 22rem) {
+  .topbar {
+    gap: 0.25rem 0.35rem;
+    padding-inline: 0.4rem;
+  }
+  .topbar-actions {
+    gap: 0.35rem;
+  }
+  .segment {
+    padding-inline: 0.3rem;
+  }
 }

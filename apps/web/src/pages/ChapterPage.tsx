@@ -26,6 +26,8 @@ export function ChapterPage() {
   const [keptOpen, setKeptOpen] = useState<ReadonlySet<string>>(new Set());
   const [toggled, setToggled] = useState<ReadonlyMap<string, boolean>>(new Map());
   const [activeLesson, setActiveLesson] = useState<string | null>(null);
+  const [activePart, setActivePart] = useState<string | null>(null);
+  const position = useRef<HTMLDetailsElement>(null);
   const [justMarked, setJustMarked] = useState<{ lessonId: string; done: boolean } | null>(null);
   const markFocus = useRef<HTMLElement>(null);
 
@@ -49,6 +51,16 @@ export function ChapterPage() {
         if (node.getBoundingClientRect().top <= line) at = node;
       }
       setActiveLesson(at?.dataset.lessonAnchor ?? null);
+      // The section at the reading line. Before the first one, the first one counts.
+      const parts =
+        at?.open === true
+          ? Array.from(at.querySelectorAll(`h3[id^="${at.dataset.lessonAnchor}-"]`))
+          : [];
+      let part = parts[0];
+      for (const heading of parts) {
+        if (heading.getBoundingClientRect().top <= line) part = heading;
+      }
+      setActivePart(part?.id ?? null);
     };
     const schedule = () => {
       if (frame === 0) frame = window.requestAnimationFrame(update);
@@ -122,6 +134,23 @@ export function ChapterPage() {
       : null,
   ].filter((line): line is string => line !== null);
 
+  const partsOf = (content: LessonContent) =>
+    lessonParts(content).map(({ id, heading }) => ({
+      id,
+      text: typeof heading === 'string' ? t(heading) : pick(heading),
+    }));
+  // Before the first scroll event, the first lesson that is open is the position.
+  const shownLesson = contents.find((content) =>
+    activeLesson === null
+      ? (toggled.get(content.id) ?? !done.has(content.id))
+      : content.id === activeLesson && activePart !== null,
+  );
+  const shownParts = shownLesson === undefined ? [] : partsOf(shownLesson);
+  const partIndex = Math.max(
+    0,
+    shownParts.findIndex((part) => part.id === activePart),
+  );
+
   function keepOpen(lessonId: string) {
     setKeptOpen((previous) => new Set(previous).add(lessonId));
   }
@@ -171,13 +200,7 @@ export function ChapterPage() {
               const isDone = done.has(lesson.id);
               const isActive = activeLesson === lesson.id;
               const content = isActive ? contents.find((item) => item.id === lesson.id) : undefined;
-              const parts =
-                content === undefined
-                  ? []
-                  : lessonParts(content).map(({ id, heading }) => ({
-                      id,
-                      text: typeof heading === 'string' ? t(heading) : pick(heading),
-                    }));
+              const parts = content === undefined ? [] : partsOf(content);
               return (
                 <li key={lesson.id}>
                   <a
@@ -198,6 +221,7 @@ export function ChapterPage() {
                         <li key={part.id}>
                           <a
                             href={`#${part.id}`}
+                            aria-current={part.id === activePart ? 'location' : undefined}
                             onClick={(event) => {
                               jumpToPart(event, lesson.id, part.id);
                             }}
@@ -222,6 +246,34 @@ export function ChapterPage() {
         </aside>
 
         <div className="chapter-body">
+          {shownLesson !== undefined && (
+            <details className="lesson-position" ref={position}>
+              <summary>
+                <span className="lesson-position-count">
+                  {t('chapter.position', { index: partIndex + 1, total: shownParts.length })}
+                </span>{' '}
+                <span className="lesson-position-title">
+                  <InlineText text={shownParts[partIndex]?.text ?? ''} />
+                </span>
+              </summary>
+              <ol>
+                {shownParts.map((part) => (
+                  <li key={part.id}>
+                    <a
+                      href={`#${part.id}`}
+                      aria-current={part.id === activePart ? 'location' : undefined}
+                      onClick={(event) => {
+                        if (position.current !== null) position.current.open = false;
+                        jumpToPart(event, shownLesson.id, part.id);
+                      }}
+                    >
+                      <InlineText text={part.text} />
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
           {contents.length > 0 && needed.length > 0 && (
             <p className="banner">{t('chapter.prereqAdvice', { module: needed.join(', ') })}</p>
           )}

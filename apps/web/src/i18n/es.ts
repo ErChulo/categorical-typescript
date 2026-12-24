@@ -241,6 +241,7 @@ export const es: Dictionary = {
   'chapter.complete': 'Marcar lección como completa',
   'chapter.completed': 'Lección completa',
   'chapter.back': 'Volver al plan de estudios',
+  'chapter.position': 'Sección {index} de {total}:',
   'chapter.lessonList': 'En este módulo',
   'chapter.lessonCount': 'Lección {index} de {total}',
   'chapter.showLesson': 'Abrir lección',
