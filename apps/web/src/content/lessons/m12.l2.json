@@ -179,7 +179,48 @@
           "en": "But a broken text and a payment with no amount give the same result. The first is an error of the sender. The second is a normal record that is not complete. The caller cannot know which one occurred.",
           "es": "Pero un texto roto y un pago sin importe dan el mismo resultado. El primero es un error de quien envía. El segundo es un registro normal que no está completo. Quien llama no puede saber cuál ocurrió."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The simple function reads `amount` from the text `{\"amount\":null}`. Its result type is `number | undefined`. What does it return?",
+          "es": "La función simple lee `amount` del texto `{\"amount\":null}`. Su tipo de resultado es `number | undefined`. ¿Qué devuelve?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`undefined`",
+              "es": "`undefined`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The field is there, and nothing throws, so `catch` does not run.",
+              "es": "El campo está ahí, y nada lanza un error, así que `catch` no se ejecuta."
+            }
+          },
+          {
+            "text": {
+              "en": "`0`",
+              "es": "`0`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "JavaScript does not change the value when it reads a field.",
+              "es": "JavaScript no cambia el valor cuando lee un campo."
+            }
+          },
+          {
+            "text": {
+              "en": "`null`",
+              "es": "`null`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The type does not contain this value, but `JSON.parse` gives `any`, and the compiler asks nothing. There is more than one \"nothing\".",
+              "es": "El tipo no contiene este valor, pero `JSON.parse` da `any`, y el compilador no pregunta nada. Hay más de una «nada»."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -297,6 +338,128 @@
             }
           ]
         ]
+      },
+      "figure": {
+        "caption": {
+          "en": "If the amount is there, it goes directly to `number`. If it is absent, `failPayment` throws. The arrow `absurd` keeps the types correct, but no value goes along it.",
+          "es": "Si el importe está, va directamente a `number`. Si falta, `failPayment` lanza un error. La flecha `absurd` mantiene los tipos correctos, pero ningún valor pasa por ella."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "never-adds-nothing",
+          "title": "The path through never brings no value",
+          "objects": [
+            {
+              "id": "a",
+              "label": "payment"
+            },
+            {
+              "id": "b",
+              "label": "number"
+            },
+            {
+              "id": "c",
+              "label": "undefined"
+            },
+            {
+              "id": "d",
+              "label": "never"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "amount",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "absent",
+              "from": "a",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "throw",
+              "from": "c",
+              "to": "d"
+            },
+            {
+              "id": "i",
+              "label": "absurd",
+              "from": "d",
+              "to": "b"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "You change the result type of `failPayment` from `never` to `void`. The function still throws. What occurs in `amountOf`?",
+            "es": "Cambias el tipo del resultado de `failPayment` de `never` a `void`. La función todavía lanza un error. ¿Qué ocurre en `amountOf`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Nothing changes.",
+                "es": "No cambia nada."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The program does the same, but the compiler reads only the type.",
+                "es": "El programa hace lo mismo, pero el compilador lee solo el tipo."
+              }
+            },
+            {
+              "text": {
+                "en": "The compiler shows an error.",
+                "es": "El compilador muestra un error."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The result is now `number | void`, and `void` does not go into `number`. Only `never` goes into each type.",
+                "es": "El resultado es ahora `number | void`, y `void` no entra en `number`. Solo `never` entra en cada tipo."
+              }
+            },
+            {
+              "text": {
+                "en": "`amountOf` returns `undefined`.",
+                "es": "`amountOf` devuelve `undefined`."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The function still throws, so there is no result.",
+                "es": "La función todavía lanza un error, así que no hay resultado."
+              }
+            }
+          ]
+        }
       }
     },
     {

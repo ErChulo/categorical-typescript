@@ -169,7 +169,48 @@
           "en": "The text `'actve'` has a spelling error, and it compiles. The function then reports a retired member. The type permits each text, but the rule permits two.",
           "es": "El texto `'actve'` tiene una errata, y compila. La función informa entonces de un miembro jubilado. El tipo permite cualquier texto, pero la regla permite dos."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "Four texts come from a form: `'active'`, `'Active'`, `' active'` and `'retired'`. For how many does the simple function say that the member still works?",
+          "es": "Cuatro textos vienen de un formulario: `'active'`, `'Active'`, `' active'` y `'retired'`. ¿Para cuántos dice la función simple que el miembro todavía trabaja?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "1",
+              "es": "1"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Only the first text is equal, letter for letter. A capital letter or a space makes a retired member.",
+              "es": "Solo el primer texto es igual, letra por letra. Una mayúscula o un espacio hace un miembro jubilado."
+            }
+          },
+          {
+            "text": {
+              "en": "2",
+              "es": "2"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "`===` compares each letter. `A` and `a` are different, and a space counts too.",
+              "es": "`===` compara cada letra. `A` y `a` son distintas, y un espacio también cuenta."
+            }
+          },
+          {
+            "text": {
+              "en": "3",
+              "es": "3"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A person reads the same word three times. The program reads three different texts.",
+              "es": "Una persona lee la misma palabra tres veces. El programa lee tres textos distintos."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -280,6 +321,112 @@
             }
           ]
         ]
+      },
+      "figure": {
+        "caption": {
+          "en": "The arrow `⊂` means \"is a part of\". The number is how many texts each type contains. A value can go along the arrows with no check. In the other direction, the program must compare the text, as `isPensionState` does.",
+          "es": "La flecha `⊂` significa «es una parte de». El número es cuántos textos contiene cada tipo. Un valor puede ir con las flechas sin comprobación. En la otra dirección, el programa debe comparar el texto, como hace `isPensionState`."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "three-sizes",
+          "title": "Three types, from small to large",
+          "objects": [
+            {
+              "id": "a",
+              "label": "'active'"
+            },
+            {
+              "id": "b",
+              "label": "PensionState"
+            },
+            {
+              "id": "c",
+              "label": "string"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "⊂",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "⊂",
+              "from": "b",
+              "to": "c"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "1",
+          "b": "2",
+          "c": "∞"
+        },
+        "check": {
+          "question": {
+            "en": "A function needs a `PensionState`. The table has four ways to write a record. For how many of them can you pass `kind` to the function?",
+            "es": "Una función necesita un `PensionState`. La tabla tiene cuatro formas de escribir un registro. ¿Con cuántas de ellas puedes pasar `kind` a la función?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "1",
+                "es": "1"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The annotation gives the type `PensionState`, but a smaller type is also correct.",
+                "es": "La anotación da el tipo `PensionState`, pero un tipo más pequeño también es correcto."
+              }
+            },
+            {
+              "text": {
+                "en": "3",
+                "es": "3"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Two of them give `'active'`, and one gives `PensionState`. Only the first record gives `string`, and that is too large.",
+                "es": "Dos de ellas dan `'active'`, y una da `PensionState`. Solo el primer registro da `string`, y es demasiado grande."
+              }
+            },
+            {
+              "text": {
+                "en": "4",
+                "es": "4"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "In the first record, `kind` has the type `string`. The arrow does not go back.",
+                "es": "En el primer registro, `kind` tiene el tipo `string`. La flecha no va hacia atrás."
+              }
+            }
+          ]
+        }
       }
     },
     {

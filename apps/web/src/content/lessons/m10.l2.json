@@ -173,7 +173,48 @@
           "en": "The type is `string`, so the compiler cannot remind you of the open case. `endDate.slice(0, 4)` reads the year of a closed contribution. For an open one, it gives the empty text, and the report shows a blank year. Also, each function can write a new `id`.",
           "es": "El tipo es `string`, así que el compilador no puede recordarte el caso abierto. `endDate.slice(0, 4)` lee el año de una cotización cerrada. Con una abierta, da el texto vacío, y el informe muestra un año en blanco. Además, cada función puede escribir un `id` nuevo."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The report sorts the end dates as texts, from small to large. Where does it put an open contribution, with the date `''`?",
+          "es": "El informe ordena las fechas de fin como textos, de menor a mayor. ¿Dónde pone una contribución abierta, con la fecha `''`?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "First",
+              "es": "La primera"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The empty text is smaller than each other text. The contribution that is still open looks like the oldest one.",
+              "es": "El texto vacío es menor que cualquier otro texto. La contribución que todavía está abierta parece la más antigua."
+            }
+          },
+          {
+            "text": {
+              "en": "Last",
+              "es": "La última"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This is the correct place, because it has not closed yet. But the program compares only texts.",
+              "es": "Este es el lugar correcto, porque todavía no se ha cerrado. Pero el programa compara solo textos."
+            }
+          },
+          {
+            "text": {
+              "en": "The sort stops with an error.",
+              "es": "La ordenación para con un error."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The empty text is a `string`, so the comparison is permitted.",
+              "es": "El texto vacío es un `string`, así que la comparación está permitida."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -255,6 +296,128 @@
             }
           ]
         ]
+      },
+      "figure": {
+        "caption": {
+          "en": "`closeContribution` does not change the record `open`. It makes the record `closed` with the same id. So `describe` still gives the old answer for the old record.",
+          "es": "`closeContribution` no cambia el registro `open`. Hace el registro `closed` con el mismo id. Por eso `describe` da todavía la respuesta antigua para el registro antiguo."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "close-makes-a-copy",
+          "title": "A close makes a second record",
+          "objects": [
+            {
+              "id": "a",
+              "label": "open"
+            },
+            {
+              "id": "b",
+              "label": "closed"
+            },
+            {
+              "id": "c",
+              "label": "string"
+            },
+            {
+              "id": "d",
+              "label": "string"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "close",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "describe",
+              "from": "a",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "describe",
+              "from": "b",
+              "to": "d"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "C1",
+          "b": "C1",
+          "c": "open",
+          "d": "2026-12-31"
+        },
+        "check": {
+          "question": {
+            "en": "The member in `open` is 66. The program closes the record and then writes `closed.member.age = 67`. What is `open.member.age` now?",
+            "es": "El miembro de `open` tiene 66 años. El programa cierra el registro y después escribe `closed.member.age = 67`. ¿Cuánto vale ahora `open.member.age`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "66",
+                "es": "66"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The copy has a new `endDate`, but `...contribution` copies only the first level.",
+                "es": "La copia tiene un `endDate` nuevo, pero `...contribution` copia solo el primer nivel."
+              }
+            },
+            {
+              "text": {
+                "en": "67",
+                "es": "67"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The two records hold the same `member`. A copy of the record is not a copy of the values in it.",
+                "es": "Los dos registros guardan el mismo `member`. Una copia del registro no es una copia de los valores que contiene."
+              }
+            },
+            {
+              "text": {
+                "en": "`undefined`",
+                "es": "`undefined`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The field is still there. Only its value can change.",
+                "es": "El campo está todavía ahí. Solo puede cambiar su valor."
+              }
+            }
+          ]
+        }
       }
     },
     {
