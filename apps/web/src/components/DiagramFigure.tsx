@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { LessonFigure } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
-import { figureGraph, fitFigure, LINE, type PathRole } from './figureLayout.ts';
+import { figureGraph, fitFigure, LINE, pathOf, type PathRole, TRAVEL_MS, travelOf } from './figureLayout.ts';
 import { Formula, InlineText } from './InlineText.tsx';
 
 const MAX_SCALE = 1.25;
@@ -35,6 +35,9 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
   const { picture, compact } = fitFigure(graph, width);
   // A small picture grows a little when the column has room. Its text never becomes smaller.
   const scale = Number.isFinite(width) ? Math.max(1, Math.min(MAX_SCALE, width / picture.width)) : 1;
+  // The learner selected a path: its value moves along the arrows, one time.
+  const travel = followed === null ? null : travelOf(picture.arrows, pathOf(figure, active, followed));
+  const runKey = `${active}-${followed ?? ''}`;
   const nameOf = (nodeId: string): string =>
     graph.nodes.find((node) => node.id === nodeId)?.label ?? nodeId;
 
@@ -91,7 +94,9 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
                 anchor="middle"
               />
               <Lines
+                key={runKey}
                 className={figure.money?.includes(node.id) ? 'diagram-value is-money' : 'diagram-value'}
+                arrival={travel?.arrival.get(node.id)}
                 lines={node.valueLines}
                 x={node.x}
                 y={node.y + ((node.labelLines.length - node.valueLines.length + 1) * LINE) / 2 + 4.5}
@@ -108,6 +113,9 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
               y={arrow.labelY}
               anchor={arrow.anchor}
             />
+          ))}
+          {travel?.legs.map((leg, index) => (
+            <Traveller key={`${runKey}-${index}`} path={leg.path} delay={leg.delay} second={followed === 'second'} />
           ))}
         </svg>
         <div className="sr-only">
@@ -132,6 +140,7 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
           </ul>
         </div>
         {figure.unit !== undefined && <p className="diagram-unit">{pick(figure.unit)}</p>}
+        {graph.pairs.length > 0 && <p className="diagram-unit">{t('figure.follow')}</p>}
         {graph.pairs.map((pair, index) => (
           <div className="diagram-equations" key={index}>
             {pair.statement !== null && (
@@ -192,22 +201,45 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
   );
 }
 
+/** The dot that moves along one arrow. CSS moves it, and hides it when motion is reduced. */
+export function Traveller({ path, delay = 0, second }: { path: string; delay?: number; second: boolean }) {
+  return (
+    <circle
+      className={second ? 'traveller is-second' : 'traveller'}
+      r="6"
+      style={{
+        offsetPath: `path('${path}')`,
+        animationDelay: `${delay}ms`,
+        animationDuration: `${TRAVEL_MS}ms`,
+      }}
+    />
+  );
+}
+
 function Lines({
   lines,
   x,
   y,
   anchor,
   className,
+  arrival,
 }: {
   lines: readonly string[];
   x: number;
   y: number;
   anchor: 'start' | 'middle' | 'end';
   className: string;
+  /** The time in ms when a moving value brings this text. */
+  arrival?: number | undefined;
 }) {
   if (lines.length === 0) return null;
   return (
-    <text className={className} y={y} textAnchor={anchor}>
+    <text
+      className={arrival === undefined ? className : `${className} is-arriving`}
+      style={arrival === undefined ? undefined : { animationDelay: `${arrival}ms` }}
+      y={y}
+      textAnchor={anchor}
+    >
       {lines.map((line, index) => (
         <tspan key={index} x={x} dy={index === 0 ? 0 : LINE}>
           {line}

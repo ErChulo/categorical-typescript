@@ -931,6 +931,10 @@ test.describe('reduced motion', () => {
 
     await page.getByRole('button', { name: 'Next', exact: true }).click();
     await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 5 to 10.');
+    // The moving dot is not shown, and the value is there immediately.
+    await expect(page.locator('.traveller')).toBeHidden();
+    await expect(page.locator('.composition-node-value').nth(1)).toHaveCSS('opacity', '1');
+    await expect(page.locator('.composition-node-value').nth(1)).toHaveCSS('animation-name', 'none');
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 5 to 10.');
     await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeDisabled();

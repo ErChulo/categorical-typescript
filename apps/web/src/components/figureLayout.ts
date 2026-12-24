@@ -144,6 +144,37 @@ export function figureGraph(figure: LessonFigure, active = 0): FigureGraph {
   };
 }
 
+/** The arrows of one path of the active pair, in the order that the path runs. */
+export function pathOf(figure: LessonFigure, active: number, role: 'first' | 'second'): readonly string[] {
+  const { diagram, differs } = figure;
+  if (diagram.kind !== 'directed-graph' && diagram.kind !== 'commutative-diagram') return [];
+  const side = differs ?? diagram.equations[active];
+  return (role === 'first' ? side?.left : side?.right) ?? [];
+}
+
+/** One arrow takes this time. The dot then waits at the box, so that you can read the value. */
+export const TRAVEL_MS = 600;
+export const PAUSE_MS = 250;
+
+export interface Travel {
+  /** One leg for each arrow. */
+  readonly legs: readonly { readonly path: string; readonly delay: number }[];
+  /** The time when the dot arrives at each box. The first box has its value from the start. */
+  readonly arrival: ReadonlyMap<string, number>;
+}
+
+/** The movement of a value along the arrows `ids` of a picture. */
+export function travelOf(arrows: readonly PlacedArrow[], ids: readonly string[]): Travel {
+  const run = ids.flatMap((id) => arrows.find((arrow) => arrow.id === id) ?? []);
+  const arrival = new Map<string, number>();
+  const legs = run.map((arrow, index) => {
+    const delay = index * (TRAVEL_MS + PAUSE_MS);
+    if (arrow.to !== run[0]?.from && !arrival.has(arrow.to)) arrival.set(arrow.to, delay + TRAVEL_MS);
+    return { path: arrow.path, delay };
+  });
+  return { legs, arrival };
+}
+
 interface Point {
   readonly x: number;
   readonly y: number;

@@ -6,7 +6,7 @@ import { getLesson } from '../content/index.ts';
 import { composedPhases, type PhaseStep } from './CoursePath.tsx';
 import { situationFirst } from './Brief.tsx';
 import { axisOf, bandAt, position, rateOf, scheduleOf, type SliderChart, writeNumber, writePercent } from './chartLayout.ts';
-import { breakLabel, figureGraph, fitFigure, layoutFigure } from './figureLayout.ts';
+import { breakLabel, figureGraph, fitFigure, layoutFigure, pathOf, PAUSE_MS, TRAVEL_MS, travelOf } from './figureLayout.ts';
 import { InlineText, isFormula } from './InlineText.tsx';
 import { fileCaption, isRule } from './lessonForms.ts';
 
@@ -66,6 +66,30 @@ describe('lesson figures', () => {
     expect(roles(0)).toEqual({ h: 'first', p1: 'first', q: 'second', p2: 'plain', r: 'plain' });
     expect(roles(1)).toEqual({ h: 'first', p2: 'first', r: 'second', p1: 'plain', q: 'plain' });
     expect(byId('agreement-equalizer').arrows.find((arrow) => arrow.id === 'i')?.role).toBe('shared');
+  });
+
+  it('moves a value along each arrow of a path in order, and each arrow starts where the last one ended', () => {
+    let paths = 0;
+    for (const figure of figures) {
+      const pairs = figureGraph(figure).pairs.length;
+      for (let active = 0; active < pairs; active += 1) {
+        const { arrows } = layoutFigure(figureGraph(figure, active), false);
+        for (const role of ['first', 'second'] as const) {
+          const ids = pathOf(figure, active, role);
+          const run = ids.map((id) => arrows.find((arrow) => arrow.id === id)!);
+          run.slice(1).forEach((arrow, index) => {
+            expect(arrow.from, figure.diagram.id).toBe(run[index]?.to);
+          });
+          const { legs, arrival } = travelOf(arrows, ids);
+          expect(legs.map((leg) => leg.path)).toEqual(run.map((arrow) => arrow.path));
+          expect(legs.map((leg) => leg.delay)).toEqual(run.map((_, index) => index * (TRAVEL_MS + PAUSE_MS)));
+          // The first box already has its value.
+          expect(arrival.has(run[0]?.from ?? '')).toBe(false);
+          paths += 1;
+        }
+      }
+    }
+    expect(paths).toBeGreaterThan(60);
   });
 
   it('fits a phone without text under 12px', () => {

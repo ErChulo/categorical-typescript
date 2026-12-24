@@ -125,8 +125,10 @@ Space and shape
   slider, and the blue line is the end of the last task.
   Use one only when it shows a relation of the lesson: a limit in time, a step function, or a part of
   a whole. A lesson has at most three figures and charts.
-- The two legend rows of a figure are buttons. Select a path, and the line of the other path becomes faint.
-- Composition lab: the same boxes and the same two path styles as a figure.
+- The two legend rows of a figure are buttons, and one muted line says so. Select a path, and the line
+  of the other path becomes faint and a dot moves along the arrows. The value of each box appears when
+  the dot arrives.
+- Composition lab: the same boxes, path styles and moving dot as a figure. `Next` and `Play` start the dot.
 - Definition and law: one hairline row with the kind, the name, the formula on its own line and one
   plain sentence. It is a `dl`, never a card.
 - Course path: the dashboard and a passed module show the eight phases as eight arrows, with a
@@ -155,10 +157,11 @@ Space and shape
 
 ## Motion
 
-Only the learner starts motion. In a figure or a lab, a value can move along a path after the learner
-selects a control, and the motion shows one relation, such as a composition. Nothing moves when a
-page opens or scrolls: no entrance animation, no loop and no reward effect. With reduced motion, the
-figure shows each step as a static state, and the learner can reach the same result.
+Only the learner starts motion. In a figure or a lab, a value can move along a path after the
+learner selects a control, and the motion shows one relation, such as a composition. One arrow takes
+600ms, and the dot waits 250ms at a box. Nothing moves when a page opens or scrolls: no entrance
+animation, no loop and no reward effect. With reduced motion, the figure shows each step as a static
+state, and the learner can reach the same result.
 
 ## Voice
 

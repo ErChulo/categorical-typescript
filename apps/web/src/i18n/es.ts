@@ -186,6 +186,7 @@ export const es: Dictionary = {
   'visual.traceDirect': 'Paso 4: h lleva {a} directamente a {c}. Los dos caminos coinciden.',
   'figure.path': 'Camino {index}:',
   'figure.then': 'luego',
+  'figure.follow': 'Selecciona un camino para seguirlo.',
   'figure.arrows': 'Flechas de este diagrama',
   'figure.arrow': '{label}: de {from} a {to}',
   'figure.value': 'Valor de ejemplo en {node}: {value}',

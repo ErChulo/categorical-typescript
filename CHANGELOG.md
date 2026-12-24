@@ -13,6 +13,9 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   read when the last answer comes.
 - Each lesson of modules 1 to 43 has
   a figure and a question that you answer before you read on. No answer is stored.
+- Select a path in a figure and a dot moves along its arrows. Each value appears when the dot
+  arrives. `Next` and `Play` in the composition panel do the same. With reduced motion, you see
+  the result immediately.
 - Amounts of money have their own colour in the charts and in the new figures.
 
 ### Changed

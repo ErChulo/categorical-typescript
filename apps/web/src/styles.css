@@ -3368,6 +3368,45 @@ h3 + .evidence {
 .diagram-canvas[data-follow='second'] .diagram-head.is-shared {
   fill: var(--text);
 }
+/* The learner starts this motion: a dot moves along an arrow, and the value appears when it arrives.
+   Reduced motion and an old browser show the end state immediately. */
+.traveller {
+  display: none;
+}
+@supports (offset-path: path('M0,0 L1,1')) {
+  @media (prefers-reduced-motion: no-preference) {
+    .traveller {
+      display: block;
+      fill: var(--accent);
+      stroke: var(--bg);
+      stroke-width: 2;
+      opacity: 0;
+      offset-rotate: 0deg;
+      animation: travel cubic-bezier(0.45, 0, 0.2, 1);
+    }
+    .traveller.is-second {
+      fill: var(--text);
+    }
+    .is-arriving {
+      animation: arrive 200ms ease-out backwards;
+    }
+  }
+}
+@keyframes travel {
+  from {
+    offset-distance: 0%;
+    opacity: 1;
+  }
+  to {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
 @media (pointer: coarse) {
   .diagram-path {
     min-height: 2.75rem;

@@ -184,6 +184,7 @@ export const en = {
   'visual.traceDirect': 'Step 4: h sends {a} directly to {c}. The two paths agree.',
   'figure.path': 'Path {index}:',
   'figure.then': 'then',
+  'figure.follow': 'Select a path to follow it.',
   'figure.arrows': 'Arrows in this diagram',
   'figure.arrow': '{label}: from {from} to {to}',
   'figure.value': 'Sample value at {node}: {value}',

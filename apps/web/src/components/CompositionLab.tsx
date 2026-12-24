@@ -17,7 +17,8 @@ import {
   withInput,
   type CompositionState,
 } from '@ct/course-core';
-import { PathSample } from './DiagramFigure.tsx';
+import { PathSample, Traveller } from './DiagramFigure.tsx';
+import { TRAVEL_MS } from './figureLayout.ts';
 import { useI18n } from '../i18n/index.tsx';
 
 type CompositionVisual = Extract<LessonVisual, { kind: 'composition' }>;
@@ -99,6 +100,8 @@ export function CompositionLab({
   const [state, setState] = useState<CompositionState>(() => initialState(visual.model));
   const [guess, setGuess] = useState('');
   const [playing, setPlaying] = useState(false);
+  /** The step whose arrow shows a moving value. Only Next and Play start it. */
+  const [moving, setMoving] = useState<number | null>(null);
   const [layout, setLayout] = useState<LayoutPreference>(readLayout);
   const [focused, setFocused] = useState(false);
   const [twoColumn, setTwoColumn] = useState(false);
@@ -203,6 +206,7 @@ export function CompositionLab({
     }
     timer.current = window.setTimeout(() => {
       setState((current) => nextStep(current));
+      setMoving(state.step + 1);
     }, 900);
     return () => {
       window.clearTimeout(timer.current);
@@ -284,6 +288,18 @@ export function CompositionLab({
     active ? `composition-arrow is-active is-${path}` : 'composition-arrow';
   const arrowHead = (active: boolean, path: 'first' | 'second'): string =>
     `url(#arrow-composition${active ? `-${path}` : ''})`;
+  const direct = `M${view.xs[0]} ${view.y + view.tall + 3} C ${view.xs[0]} ${view.low}, ${view.xs[2]} ${view.low}, ${view.xs[2]} ${view.y + view.tall + 4}`;
+  // The path of the value for the step that the learner started: f, g, or h.
+  const legStart = view.xs[(moving ?? 1) - 1] ?? 0;
+  const legEnd = view.xs[moving ?? 1] ?? 0;
+  const leg =
+    moving === null || moving > LAST_STEP
+      ? null
+      : moving === LAST_STEP
+        ? direct
+        : `M${legStart + view.half + 3} ${view.y} L${legEnd - view.half - 4} ${view.y}`;
+  // `h` arrives at a value that is already there: the two paths agree.
+  const arrivesAt = moving === LAST_STEP ? null : moving;
   const values = visibleValues(state);
   const shown = (value: number | null): string =>
     value === null ? t('visual.pending') : String(value);
@@ -313,6 +329,7 @@ export function CompositionLab({
   };
 
   const changeInput = (next: number): void => {
+    setMoving(null);
     setPlaying(false);
     setGuess('');
     setState(withInput(visual.model, next));
@@ -387,6 +404,7 @@ export function CompositionLab({
             disabled={state.step === 0}
             onClick={() => {
               setPlaying(false);
+              setMoving(null);
               setState((current) => previousStep(current));
             }}
           >
@@ -398,6 +416,7 @@ export function CompositionLab({
             disabled={state.step === LAST_STEP}
             onClick={() => {
               setState((current) => nextStep(current));
+              setMoving(state.step + 1);
             }}
           >
             {t('visual.next')}
@@ -418,6 +437,7 @@ export function CompositionLab({
             className="button button-ghost"
             onClick={() => {
               setPlaying(false);
+              setMoving(null);
               setState((current) => resetStep(current));
             }}
           >
@@ -509,7 +529,7 @@ export function CompositionLab({
 
         <path
           className={arrowClass(state.step >= LAST_STEP, 'second')}
-          d={`M${view.xs[0]} ${view.y + view.tall + 3} C ${view.xs[0]} ${view.low}, ${view.xs[2]} ${view.low}, ${view.xs[2]} ${view.y + view.tall + 4}`}
+          d={direct}
           fill="none"
           markerEnd={arrowHead(state.step >= LAST_STEP, 'second')}
         />
@@ -534,11 +554,21 @@ export function CompositionLab({
             <text className="composition-node-name" x={view.xs[index]} y={view.y - 5} textAnchor="middle">
               {node.name}
             </text>
-            <text className="composition-node-value" x={view.xs[index]} y={view.y + 16} textAnchor="middle">
+            <text
+              key={leg !== null && index === arrivesAt ? `moving-${moving}` : 'still'}
+              className={
+                leg !== null && index === arrivesAt ? 'composition-node-value is-arriving' : 'composition-node-value'
+              }
+              style={leg !== null && index === arrivesAt ? { animationDelay: `${TRAVEL_MS}ms` } : undefined}
+              x={view.xs[index]}
+              y={view.y + 16}
+              textAnchor="middle"
+            >
               {node.value}
             </text>
           </g>
         ))}
+        {leg !== null && <Traveller key={moving} path={leg} second={moving === LAST_STEP} />}
       </svg>
 
       <ul className="diagram-paths composition-paths">
