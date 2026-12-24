@@ -867,7 +867,7 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
       page.getByText(`Module ${moduleId} is passed.`),
     ).toBeVisible();
     await expect(page.locator('.reference-answer')).toHaveCount(5);
-    await expect(page.locator('.attempt-list')).toContainText('100');
+    await expect(page.locator('.attempt-list')).toContainText('10 of 10 correct');
 
     const storedModule = await readStoredModule(page, moduleId);
     if (storedModule === null) throw new Error(`stored progress for ${moduleId} is missing`);
