@@ -19,6 +19,10 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 - The assessment page shows the questions first, and links to the next module after a pass.
 - The curriculum has links to each phase and one filled button, for the next module.
 - The dashboard names the next lesson. Text lines are shorter.
+- Sources: each document is one row that you open. The page was 123,000 px tall, and is now
+  12,000 px.
+- Glossary: on a phone each term is one block, and the module link stays on the screen.
+- All pages use four text sizes below the headings, and no text is smaller than 12 px.
 
 ### Added
 

@@ -148,6 +148,12 @@ for (const lang of ['en', 'es'] as const) {
         const url = `/${lang}${route}`;
         await page.goto(url);
         await expect(page.locator('#main'), `${url} at ${width} px`).toBeVisible();
+        // The records of a closed source group must fit too.
+        await page.evaluate(() => {
+          for (const group of document.querySelectorAll<HTMLDetailsElement>('details.source-document')) {
+            group.open = true;
+          }
+        });
         await expectTextFits(page, `${url} at ${width} px`);
       }
     }

@@ -2,7 +2,6 @@ import type { Dictionary } from './en.ts';
 
 export const es: Dictionary = {
   'app.title': 'Categorical TypeScript',
-  'app.subtitle': 'Del lenguaje natural al código ejecutable mediante la teoría de categorías',
 
   'nav.dashboard': 'Panel',
   'nav.curriculum': 'Plan de estudios',
@@ -237,7 +236,6 @@ export const es: Dictionary = {
   'chapter.hideLesson': 'Cerrar lección',
   'chapter.progress': '{done} de {total} lecciones completas',
   'chapter.progressOne': '{done} de 1 lección completa',
-  'chapter.notAuthored': 'Próximamente',
   'chapter.fiction': 'Todos los datos del dominio son sintéticos y las reglas son ficticias.',
   'chapter.terminalNote':
     'Los comandos se ejecutan en tu propia terminal; esta página no los ejecuta ni muestra salida.',
@@ -503,8 +501,6 @@ export const es: Dictionary = {
 
   'glossary.title': 'Glosario',
   'glossary.lead': 'Términos que usa este curso. La lista crece con el curso.',
-  'glossary.en': 'Inglés',
-  'glossary.es': 'Español',
   'glossary.notation': 'Notación',
 
   'sources.title': 'Fuentes',

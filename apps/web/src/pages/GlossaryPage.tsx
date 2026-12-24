@@ -186,24 +186,25 @@ export function GlossaryPage() {
       </header>
 
       <div className="table-scroll">
-        <table className="table">
-        <thead>
-          <tr>
-            <th scope="col">{lang === 'es' ? 'Término' : 'Term'}</th>
-            <th scope="col">{t('glossary.notation')}</th>
-            <th scope="col">{lang === 'es' ? 'Significado' : 'Meaning'}</th>
-            <th scope="col">{lang === 'es' ? 'Módulo' : 'Module'}</th>
+        {/* The roles stay when the phone layout changes the display of the table. */}
+        <table className="table glossary-table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">{lang === 'es' ? 'Término' : 'Term'}</th>
+            <th scope="col" role="columnheader">{t('glossary.notation')}</th>
+            <th scope="col" role="columnheader">{lang === 'es' ? 'Significado' : 'Meaning'}</th>
+            <th scope="col" role="columnheader">{lang === 'es' ? 'Módulo' : 'Module'}</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {TERMS.map((item) => (
-            <tr key={item.term.en}>
-              <th scope="row">{pick(item.term)}</th>
-              <td>
+            <tr key={item.term.en} role="row">
+              <th scope="row" role="rowheader">{pick(item.term)}</th>
+              <td role="cell">
                 <InlineText text={`\`${item.notation}\``} />
               </td>
-              <td>{lang === 'es' ? item.es : item.en}</td>
-              <td className="mono small">
+              <td role="cell">{lang === 'es' ? item.es : item.en}</td>
+              <td className="mono small" role="cell">
                 <Link to={`/${lang}/chapter/${item.module}`}>{item.module}</Link>
               </td>
             </tr>

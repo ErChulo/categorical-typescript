@@ -51,6 +51,10 @@ Type
 - Body 1rem / 1.65. Measure `60ch` (`--measure`): fewer than 80 characters for each line,
   because `ch` is the width of a digit and most letters are narrower.
 
+- Below a heading there are four sizes: `--fs-xs` 0.75rem (labels), `--fs-sm` 0.875rem (notes,
+  metadata, code), `--fs-md` 0.95rem (controls, tables) and `--fs-lg` 1.1rem (lead, row titles).
+  Nothing on a page is smaller than `--fs-xs`, except an index in a formula.
+
 Space and shape
 
 - Rhythm: multiples of 0.25rem; section breaks use a 1px rule, not a box. Inside a lesson the
@@ -69,6 +73,9 @@ Space and shape
   button; the others are ghost buttons.
 - The assessment page shows the questions first. The rubric, the assignment record and the course
   checklist come after them.
+- The sources page shows one closed row for each document. The first document is open. A link to a
+  record opens its document.
+- At 600px and below, each glossary row is one block. No table column can leave the screen.
 - Every other page is one column with a `page-head` rule under the title.
 - A footer line closes every page: application, curriculum and target TypeScript versions, in
   0.875rem muted mono. It is one line, never a panel.

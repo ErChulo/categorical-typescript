@@ -212,7 +212,7 @@ export function SettingsPage() {
 
       <VersionPanel />
 
-      <section className="settings-section danger-zone">
+      <section className="settings-section">
         <h2>{t('settings.restart')}</h2>
         <p className="muted">{t('settings.restartBody')}</p>
         {confirming ? (

@@ -24,7 +24,10 @@ export function SourcesPage() {
   useEffect(() => {
     const id = decodeURIComponent(location.hash.replace(/^#/, ''));
     if (id === '') return;
-    document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    const record = document.getElementById(id);
+    const group = record?.closest('details');
+    if (group != null) group.open = true;
+    record?.scrollIntoView({ block: 'start' });
   }, [location.hash]);
 
   if (SOURCE_META === null) {
@@ -71,17 +74,24 @@ export function SourcesPage() {
 
       <p className="small muted">{t('sources.offlineNote')}</p>
 
-      {SOURCE_GROUPS.map((group) => (
-        <section className="source-document" key={`${group.title}-${group.version}`}>
+      <div>
+      {SOURCE_GROUPS.map((group, index) => (
+        <details
+          className="source-document"
+          key={`${group.title}-${group.version}`}
+          open={index === 0}
+        >
+          <summary>
           <h2>
             {group.title} <span className="mono muted">{group.version}</span>
           </h2>
-          <p className="small muted">
+          <span className="source-count small muted">
             {group.publisher} ·{' '}
             {group.sources.length === 1
               ? t('sources.sectionCountOne')
               : t('sources.sectionCount', { count: group.sources.length })}
-          </p>
+          </span>
+          </summary>
 
           <ul className="source-list">
             {group.sources.map((source) => {
@@ -146,11 +156,13 @@ export function SourcesPage() {
               );
             })}
           </ul>
-        </section>
+        </details>
       ))}
 
-      <section className="source-document">
-        <h2>{t('sources.licenseTitle')}</h2>
+      <details className="source-document">
+        <summary>
+          <h2>{t('sources.licenseTitle')}</h2>
+        </summary>
         <ul className="source-list">
           {SOURCE_LICENSES.map((license) => (
             <li className="source-card" key={license.id}>
@@ -170,7 +182,8 @@ export function SourcesPage() {
             </li>
           ))}
         </ul>
-      </section>
+      </details>
+      </div>
 
       <p className="small muted">{t('sources.fiction')}</p>
     </div>

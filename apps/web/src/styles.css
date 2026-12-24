@@ -18,6 +18,11 @@
   --max: var(--shell-max);
   --measure: var(--prose);
   --radius: 2px;
+  /* Type sizes below a heading. Nothing on a page is smaller than --fs-xs. */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 0.95rem;
+  --fs-lg: 1.1rem;
   --button-bg: #3178c6;
   --button-bg-hover: #235a97;
 }
@@ -296,7 +301,7 @@ pre,
   padding: 0.45rem 0.7rem;
   color: var(--header-text);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   border-bottom: 2px solid transparent;
 }
 
@@ -349,7 +354,7 @@ pre,
   background: transparent;
   color: #ffffff;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   padding: 0.45rem 0.7rem;
   min-height: 2.25rem;
   cursor: pointer;
@@ -457,13 +462,13 @@ pre,
 /* Type helpers */
 
 .lead {
-  font-size: 1.1rem;
+  font-size: var(--fs-lg);
   color: var(--muted);
   max-width: var(--measure);
 }
 
 .small {
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
 }
 
 .stack > nav a {
@@ -477,7 +482,7 @@ pre,
 
 .meta {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   margin: 0 0 0.25rem;
 }
 
@@ -511,7 +516,7 @@ pre,
   border: 1px solid var(--button-bg);
   border-radius: var(--radius);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -556,7 +561,7 @@ pre,
 .button-small {
   min-height: 2rem;
   padding: 0.25rem 0.65rem;
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
 }
 
 /* Status: a square dot and plain words, no pill. */
@@ -565,7 +570,7 @@ pre,
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
   white-space: nowrap;
 }
@@ -599,7 +604,7 @@ pre,
   padding: 0.05rem 0.4rem;
   border: 1px solid var(--border);
   border-radius: 2px;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
   white-space: normal;
   overflow-wrap: anywhere;
@@ -616,7 +621,7 @@ pre,
   background: var(--bg-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   max-width: none;
 }
 
@@ -706,7 +711,7 @@ pre,
 .course-path-label {
   display: block;
   padding-right: 0.75rem;
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
 }
 
 .course-path-label .mono {
@@ -752,7 +757,7 @@ pre,
 }
 
 .rail-title {
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -792,7 +797,7 @@ pre,
   margin-top: 0.2rem;
   border: 0;
   padding: 0;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
 }
 
 .rail-link .tag-ok {
@@ -806,7 +811,7 @@ pre,
 
 .rail-link .mono {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
 }
 
 .rail-link-current {
@@ -830,7 +835,8 @@ pre,
   border-bottom: 1px solid var(--border);
 }
 
-.module-head h1 .mono {
+.module-head h1 .mono,
+.page-head h1 .mono {
   font-size: 0.5em;
   letter-spacing: 0;
   vertical-align: 0.12em;
@@ -841,7 +847,7 @@ pre,
   display: grid;
   gap: 0.1rem;
   margin: 0.85rem 0 0;
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 
@@ -850,7 +856,7 @@ pre,
   flex-wrap: wrap;
   gap: 0.35rem 1.25rem;
   margin-top: 0.9rem;
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 
@@ -884,14 +890,15 @@ pre,
 .lesson-meta {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: 0.4rem;
   margin: 0.35rem 0 0;
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 
 .lesson-toggle {
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   color: var(--accent-strong);
 }
 
@@ -961,7 +968,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .section-count {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   white-space: nowrap;
 }
 
@@ -997,7 +1004,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   grid-column: 1 / -1;
   margin: 0 0 0 2.75rem;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
 }
 
 .example-caption .mono {
@@ -1018,13 +1025,13 @@ details[open] > .lesson-summary .lesson-toggle::before {
   margin: 0;
   max-width: none;
   font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   line-height: 1.6;
 }
 
 .example-num {
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
   user-select: none;
@@ -1049,13 +1056,13 @@ details[open] > .lesson-summary .lesson-toggle::before {
 .example-note {
   margin: 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
 }
 
 .example-caveat {
   margin: 0.75rem 0 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   max-width: var(--measure);
 }
 
@@ -1067,7 +1074,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   background: var(--bg);
   color: var(--muted);
   font: inherit;
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   line-height: 1.4;
   cursor: pointer;
 }
@@ -1137,7 +1144,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   border-radius: var(--radius);
   overflow-x: auto;
   max-width: 100%;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   line-height: 1.55;
   color: var(--text);
 }
@@ -1163,7 +1170,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   border-radius: var(--radius);
   background: var(--code-bg);
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   line-height: 1.55;
 }
 
@@ -1199,7 +1206,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-subtle);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
 }
 
 .exercise-result-pass {
@@ -1234,7 +1241,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   border: 1px solid var(--code-border);
   border-radius: var(--radius);
   background: var(--code-bg);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .cm-block .cm-scroller {
@@ -1306,7 +1313,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .step-comment {
   margin: 0.75rem 0 0;
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
   max-width: var(--measure);
 }
@@ -1336,7 +1343,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   cursor: pointer;
   list-style: none;
   color: var(--accent-strong);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   padding: 0.2rem 0;
   width: fit-content;
   max-width: 100%;
@@ -1446,7 +1453,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .module-title {
   margin: 0 0 0.25rem;
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
   font-weight: 600;
 }
 
@@ -1475,7 +1482,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .step-index {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
 }
 
 .pipeline h3 {
@@ -1490,7 +1497,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
 }
 
 .table th,
@@ -1502,7 +1509,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 }
 
 .table thead th {
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1523,12 +1530,23 @@ details[open] > .lesson-summary .lesson-toggle::before {
   border-top: 1px solid var(--border);
 }
 
+/* The page head already draws the rule. */
+.page-head + .banner,
+.page-head + .facts {
+  margin-top: 1.25rem;
+}
+
+.page-head + .facts {
+  padding-top: 0;
+  border-top: 0;
+}
+
 .facts > div {
   min-width: 0;
 }
 
 .facts dt {
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
@@ -1546,15 +1564,15 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .settings-section h2 {
   margin: 0 0 0.75rem;
-  font-size: 1.3rem;
 }
 
 .settings-section p:last-child {
   margin-bottom: 0;
 }
 
-.danger-zone {
-  border-bottom-color: var(--danger);
+/* The footer draws the last rule. */
+.settings-section:last-child {
+  border-bottom: 0;
 }
 
 /* Versions: one quiet footer line and a status label, never colour alone. */
@@ -1580,7 +1598,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   padding: 0.15rem 0.5rem;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 
@@ -1649,7 +1667,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 }
 
 .error-lead {
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
   max-width: 60ch;
 }
 
@@ -1662,7 +1680,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   margin: 2rem 0 0.5rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--border);
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1688,7 +1706,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 }
 
 .problem-facts dt {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
@@ -1740,7 +1758,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
   .topbar-link {
     padding: 0.4rem 0.55rem;
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
   }
 }
 
@@ -1836,6 +1854,10 @@ details[open] > .lesson-summary .lesson-toggle::before {
     padding: 1.5rem 1rem 3rem;
   }
 
+  .site-foot {
+    padding: 1rem 1rem 2rem;
+  }
+
   h1 {
     font-size: 1.85rem;
   }
@@ -1865,7 +1887,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   }
 
   .module-actions {
-    align-items: flex-start;
+    align-items: center;
     flex-direction: row;
     flex-wrap: wrap;
     text-align: left;
@@ -1880,7 +1902,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
   .segment {
     padding: 0.45rem 0.5rem;
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
   }
 }
 
@@ -1925,6 +1947,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 .select,
 .textarea {
   width: 100%;
+  min-height: 2.75rem;
   min-width: 0;
   max-width: 100%;
   padding: 0.45rem 0.55rem;
@@ -2038,7 +2061,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .predicate-subhead {
   margin: 0.6rem 0 0;
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
 }
 
 .predicate-items {
@@ -2097,7 +2120,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 }
 
 .rubric-table {
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
 }
 
 .rubric-table th,
@@ -2124,6 +2147,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .rubric-checks legend,
 .fact-checks legend {
+  padding: 0;
   font-weight: 600;
   margin-bottom: 0.35rem;
 }
@@ -2194,7 +2218,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .archive-title {
   margin: 1.5rem 0 0.4rem;
-  font-size: 1.1rem;
+  font-size: var(--fs-lg);
 }
 
 .archive-list {
@@ -2245,7 +2269,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .archive-group-title {
   margin: 0 0 0.35rem;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -2303,18 +2327,43 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 /* Sources panel: one card per recorded section, grouped by document. */
 .source-document {
-  margin-top: 2rem;
+  margin: 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.source-document > h2 {
-  margin-bottom: 0.25rem;
+.source-document > summary {
+  padding: 0.75rem 0;
+  cursor: pointer;
+}
+
+.source-document > summary::marker {
+  color: var(--accent-strong);
+}
+
+.source-document > summary:hover h2 {
+  text-decoration: underline;
+}
+
+.source-document h2 {
+  display: inline;
+  font-size: var(--fs-lg);
+  font-weight: 600;
   overflow-wrap: anywhere;
+}
+
+.source-document h2 .mono {
+  font-weight: 400;
+}
+
+.source-count {
+  display: block;
+  padding-left: 1.1rem;
 }
 
 .source-list {
   display: grid;
   gap: 1rem;
-  margin: 1rem 0 0;
+  margin: 0.25rem 0 1.5rem;
   padding: 0;
   list-style: none;
 }
@@ -2335,7 +2384,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .source-card h3 {
   margin: 0.5rem 0 0.6rem;
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
 }
 
 .source-head {
@@ -2348,8 +2397,8 @@ details[open] > .lesson-summary .lesson-toggle::before {
 
 .source-quote {
   margin: 0 0 0.75rem;
-  padding: 0.5rem 0 0.5rem 0.9rem;
-  border-left: 3px solid var(--accent);
+  padding: 0.25rem 0 0.25rem 0.9rem;
+  border-left: 1px solid var(--border-strong);
 }
 
 .source-quote p {
@@ -2361,13 +2410,9 @@ details[open] > .lesson-summary .lesson-toggle::before {
 }
 
 .source-facts {
-  margin-top: 0.25rem;
+  margin: 0.25rem 0 0.9rem;
   padding-top: 0.75rem;
   gap: 0.75rem 1rem;
-}
-
-.source-facts dt {
-  font-size: 0.7rem;
 }
 
 .source-card > p:last-child {
@@ -2375,7 +2420,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 }
 
 .source-snapshot {
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   word-break: break-all;
 }
 
@@ -2546,11 +2591,11 @@ details[open] > .lesson-summary .lesson-toggle::before {
 .composition-node-name {
   fill: var(--text);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: var(--fs-lg);
 }
 .composition-node-value {
   fill: var(--muted);
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
 }
 .composition-arrow {
   stroke: var(--border-strong);
@@ -2571,7 +2616,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 .composition-arrow-label {
   fill: var(--text);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
 }
 .composition-trace {
   margin: 0.5rem 0;
@@ -2585,7 +2630,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   border: 1px solid var(--code-border);
   border-radius: var(--radius);
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   overflow-x: auto;
 }
 .composition-code li {
@@ -2659,7 +2704,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
 .reset-scope summary {
   cursor: pointer;
   width: fit-content;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 .reset-scope-list {
@@ -2677,7 +2722,7 @@ details[open] > .lesson-summary .lesson-toggle::before {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-subtle);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .brief details > summary {
@@ -2829,7 +2874,7 @@ h3 + .evidence {
   list-style: none;
   margin: 0.5rem 0 0;
   padding: 0;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
 }
 .diagram-sample {
   margin-right: 0.5rem;
@@ -2884,7 +2929,7 @@ h3 + .evidence {
   max-width: none;
   margin: 0;
   padding: 0.25rem 0 0.6rem 1.75rem;
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
 }
 .rail-list .rail-parts li {
   border: 0;
@@ -2976,5 +3021,47 @@ h3 + .evidence {
 @media (pointer: coarse) {
   .diagram-path {
     min-height: 2.75rem;
+  }
+}
+
+/* A line of state after a button, and text after a table, need their own space. */
+.button + p,
+.table-scroll + p {
+  margin-top: 0.9rem;
+}
+
+/* On a phone each glossary row is one block, so no column leaves the screen. */
+@media (max-width: 600px) {
+  .glossary-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .glossary-table,
+  .glossary-table tbody {
+    display: block;
+  }
+  .glossary-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .glossary-table tbody th,
+  .glossary-table tbody td {
+    padding: 0;
+    border: 0;
+  }
+  .glossary-table tbody td:nth-child(2) {
+    grid-area: 2 / 1 / auto / span 2;
+  }
+  .glossary-table tbody td:nth-child(3) {
+    grid-area: 3 / 1 / auto / span 2;
+  }
+  .glossary-table tbody td:nth-child(4) {
+    grid-area: 1 / 2;
   }
 }

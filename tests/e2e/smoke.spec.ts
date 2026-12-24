@@ -116,6 +116,13 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
   await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
   await expect(page.locator('li.source-card')).toHaveCount(205); // 195 sources and 10 licences
   await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeVisible();
+
+  // Only the first document is open. A link to a record opens the document that holds it.
+  await expect(page.locator('details.source-document[open]')).toHaveCount(1);
+  const last = await page.locator('li.source-card[id]').last().getAttribute('id');
+  await page.goto('/en/dashboard');
+  await page.goto(`/en/sources#${last}`);
+  await expect(page.locator(`#${last}`)).toBeInViewport();
 });
 
 test('module 01 shows both written lessons', async ({ page }) => {

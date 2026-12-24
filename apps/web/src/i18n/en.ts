@@ -1,6 +1,5 @@
 export const en = {
   'app.title': 'Categorical TypeScript',
-  'app.subtitle': 'From natural language to executable code through category theory',
 
   'nav.dashboard': 'Dashboard',
   'nav.curriculum': 'Curriculum',
@@ -235,7 +234,6 @@ export const en = {
   'chapter.hideLesson': 'Close lesson',
   'chapter.progress': '{done} of {total} lessons complete',
   'chapter.progressOne': '{done} of 1 lesson complete',
-  'chapter.notAuthored': 'Coming soon',
   'chapter.fiction': 'All domain data is synthetic and the rules are fictional.',
   'chapter.terminalNote':
     'Commands run in your own terminal; this page does not run them and shows no output.',
@@ -498,8 +496,6 @@ export const en = {
 
   'glossary.title': 'Glossary',
   'glossary.lead': 'Terms used in this course. The list grows with the course.',
-  'glossary.en': 'English',
-  'glossary.es': 'Spanish',
   'glossary.notation': 'Notation',
 
   'sources.title': 'Sources',

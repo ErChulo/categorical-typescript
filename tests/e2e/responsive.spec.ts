@@ -246,6 +246,9 @@ test('the wide workspace exceeds 1200 px and prose stays between 60 and 75 chara
     await page.goto(route);
     await settle(page);
     const stats = await page.evaluate(() => {
+      for (const group of document.querySelectorAll<HTMLDetailsElement>('details.source-document')) {
+        group.open = true;
+      }
       const chFor = (element: Element): number => {
         const probe = document.createElement('span');
         const style = getComputedStyle(element);
