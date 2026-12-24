@@ -334,7 +334,7 @@ export function ChapterPage() {
 
                     <div className="lesson-actions">
                       {isDone ? (
-                        <p className="done-line">✓ {t('chapter.completed')}</p>
+                        <p className="done-line">{t('chapter.completed')}</p>
                       ) : (
                         <button
                           type="button"

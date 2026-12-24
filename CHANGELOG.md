@@ -22,6 +22,9 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- The dashboard and a passed module show your course as a path of eight arrows. Finished phases
+  compose, for example `B ∘ A`. A pass also names the assessments that it opens.
+- In a figure, select a path in the legend to see it alone.
 - 20 figures in 19 lessons, each with a caption and one question with feedback. The schema checks
   each figure, and the page draws it from the data.
 - 15 glossary terms, Spanish term names, and a link from each term to its module.

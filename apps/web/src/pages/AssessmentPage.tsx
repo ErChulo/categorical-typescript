@@ -18,6 +18,7 @@ import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { PassingPolicy } from '../components/PassingPolicy.tsx';
+import { CoursePath } from '../components/CoursePath.tsx';
 import {
   AttemptHistory,
   AttemptResultCard,
@@ -105,6 +106,13 @@ export function AssessmentPage() {
   const assessment = getAssessment(module.id);
   const state = deriveModuleStatus(record, module, COURSE_MODULES);
   const needed = missingPrerequisites(record, module);
+  // The assessments that this pass opens: they need this module, and nothing else is missing.
+  const opened = COURSE_MODULES.filter(
+    (item) =>
+      item.prerequisites.includes(module.id) &&
+      deriveModuleStatus(record, item, COURSE_MODULES) !== 'PASSED' &&
+      missingPrerequisites(record, item).length === 0,
+  );
   const history = attempts(module.id);
   const earlierPractice = record.earlierPractice[module.id]?.length ?? 0;
   const summary = summarizeAttempts(history);
@@ -244,6 +252,21 @@ export function AssessmentPage() {
           <p className="banner" role="status">
             {t('assessment.modulePassed', { module: module.id })}
           </p>
+          <CoursePath record={record} />
+          {opened.length > 0 && (
+            <p>
+              {t('assessment.opened')}{' '}
+              {opened.map((item, index) => (
+                <span key={item.id}>
+                  {index > 0 && ', '}
+                  <Link to={`/${lang}/assessment/${item.id}`}>
+                    {item.id} {pick(item.title)}
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
+          )}
           {nextModule !== undefined && (
             <Link className="button" to={`/${lang}/chapter/${nextModule.id}`}>
               {t('assessment.nextModule', { module: nextModule.id })}

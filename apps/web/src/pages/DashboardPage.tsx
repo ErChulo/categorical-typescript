@@ -9,6 +9,7 @@ import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
 import { PassingPolicy } from '../components/PassingPolicy.tsx';
+import { CoursePath } from '../components/CoursePath.tsx';
 import { CapstoneList } from '../components/CapstoneList.tsx';
 import { RunHistory } from '../components/RunHistory.tsx';
 
@@ -82,9 +83,7 @@ export function DashboardPage() {
         <p className="mono">
           {t('dash.progressValue', { passed: progress.passed, total: progress.total })}
         </p>
-        <div className="meter" role="img" aria-label={`${progress.passed} / ${progress.total}`}>
-          <div className="meter-fill" style={{ width: `${Math.round(progress.ratio * 100)}%` }} />
-        </div>
+        <CoursePath record={record} />
         <p className="muted small">{t('dash.notice.body')}</p>
       </section>
 

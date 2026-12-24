@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { COURSE_MODULES, type LessonContent } from '@ct/course-core';
 import { getLesson } from '../content/index.ts';
+import { composedPhases, type PhaseStep } from './CoursePath.tsx';
 import { situationFirst } from './Brief.tsx';
 import { figureGraph, layoutFigure } from './figureLayout.ts';
 import { InlineText, isFormula } from './InlineText.tsx';
@@ -79,6 +80,20 @@ describe('fixed lesson forms', () => {
     expect(fileCaption('// test/a.test.js\ncode')).toEqual({ name: 'test/a.test.js', role: 'test' });
     expect(fileCaption('// src/a.ts\n// @ts-expect-error no')?.role).toBe('error');
     expect(fileCaption('npx tsc')).toBeNull();
+  });
+});
+
+describe('course path', () => {
+  const steps = (...passed: number[]): PhaseStep[] =>
+    (['A', 'B', 'C'] as const).map((phase, index) => ({ phase, passed: passed[index] ?? 0, total: 2 }));
+  it.each([
+    [[0, 0, 0], []],
+    [[1, 0, 0], []],
+    [[2, 1, 0], ['A']],
+    [[2, 0, 2], ['A']],
+    [[2, 2, 2], ['A', 'B', 'C']],
+  ])('%j composes %j', (passed, expected) => {
+    expect(composedPhases(steps(...passed))).toEqual(expected);
   });
 });
 

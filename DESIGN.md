@@ -101,6 +101,10 @@ Space and shape
   text-colour line, and a legend names both, so colour is never the only signal. A square that fails
   has no equation and grey arrows. The caption and one question are at the right, and below the
   figure on a narrow page. A figure turns its columns into rows when it does not fit.
+- The two legend rows of a figure are buttons. Select a path, and the other path becomes faint.
+- Course path: the dashboard and a passed module show the eight phases as eight arrows, with a
+  square between two arrows. The sentence below gives the composite, such as `B ∘ A`, and what you
+  can do now. A gap stops the composite. It has no motion and no reward symbol.
 - Formula: `.inline-math`, a serif face with real superscripts. Code stays in mono. A learner can
   see which one is a law and which one is a program.
 - Rule: the quoted business rule has a full 1px hairline and `--bg-subtle`.

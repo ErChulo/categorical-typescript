@@ -572,6 +572,8 @@ async function passReviewedModule(page: Page, scenario: ReviewedAssessmentScenar
   await expect
     .poll(async () => (await readStoredModule(page, scenario.moduleId))?.passedAt ?? null)
     .not.toBeNull();
+  // The pass shows the course path, and a first pass is no longer the start of it.
+  await expect(page.locator('.course-path')).toContainText('Your path has started.');
 }
 
 test('the fresh M13 assessment hides reference answers until all three attempts are used', async ({ page }) => {

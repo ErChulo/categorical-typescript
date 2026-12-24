@@ -14,6 +14,7 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
   const id = useId().replaceAll(':', '');
   const host = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(Number.POSITIVE_INFINITY);
+  const [followed, setFollowed] = useState<PathRole | null>(null);
   const graph = figureGraph(figure);
 
   useEffect(() => {
@@ -37,7 +38,7 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
 
   return (
     <figure className="diagram-figure">
-      <div className="diagram-canvas" ref={host}>
+      <div className="diagram-canvas" ref={host} data-follow={followed ?? undefined}>
         {/* The list below gives the same facts in words, so the drawing itself is hidden. */}
         <svg
           className="diagram"
@@ -98,7 +99,7 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
           {picture.arrows.map((arrow) => (
             <text
               key={arrow.id}
-              className="diagram-arrow-label"
+              className={`diagram-arrow-label is-${arrow.role}`}
               x={arrow.labelX}
               y={arrow.labelY}
               textAnchor={arrow.anchor}
@@ -137,18 +138,32 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
             ))}
             {paths !== null && (
               <ul className="diagram-paths">
-                {[paths.first, paths.second].map((labels, index) => (
-                  <li key={index}>
-                    <PathSample role={index === 0 ? 'first' : 'second'} />
-                    {t('figure.path', { index: index + 1 })}{' '}
-                    {labels.map((label, at) => (
-                      <span key={at}>
-                        {at > 0 && ` ${t('figure.then')} `}
-                        <InlineText text={`\`${label}\``} />
-                      </span>
-                    ))}
-                  </li>
-                ))}
+                {[paths.first, paths.second].map((labels, index) => {
+                  const role = index === 0 ? 'first' : 'second';
+                  return (
+                    <li key={role}>
+                      <button
+                        type="button"
+                        className="diagram-path"
+                        aria-pressed={followed === role}
+                        onClick={() => {
+                          setFollowed(followed === role ? null : role);
+                        }}
+                      >
+                        <PathSample role={role} />
+                        <span>
+                          {t('figure.path', { index: index + 1 })}{' '}
+                          {labels.map((label, at) => (
+                            <span key={at}>
+                              {at > 0 && ` ${t('figure.then')} `}
+                              <InlineText text={`\`${label}\``} />
+                            </span>
+                          ))}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </div>

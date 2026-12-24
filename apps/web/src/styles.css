@@ -637,18 +637,97 @@ pre,
 
 /* Progress */
 
-.meter {
-  max-width: 34rem;
-  height: 6px;
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-  overflow: hidden;
-  margin: 0.5rem 0 0.9rem;
+/* The course as a path of eight arrows. A square marks each object between two arrows. */
+.course-path {
+  container-type: inline-size;
+  margin: 0.75rem 0 0.9rem;
 }
 
-.meter-fill {
-  height: 100%;
+.course-path-arrows {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.75rem 0;
+  list-style: none;
+  max-width: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+
+.course-path-arrows li {
+  position: relative;
+  margin: 0;
+}
+
+.course-path-line {
+  display: block;
+  height: 2px;
+  margin: 5px 0 5px 12px;
+  background: var(--border-strong);
+}
+
+.course-path-line > span {
+  display: block;
+  height: 4px;
+  transform: translateY(-1px);
   background: var(--accent);
+}
+
+.course-path-arrows li:last-child .course-path-line {
+  margin-right: 12px;
+}
+
+.course-path-arrows li::before,
+.course-path-arrows li:last-child::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 2px solid var(--control-edge);
+  background: var(--bg);
+}
+
+.course-path-arrows li:last-child::after {
+  left: auto;
+  right: 0;
+}
+
+/* Where an arrow ends, the next one can start. */
+.course-path-arrows li:first-child::before,
+.course-path-arrows li.is-complete::before,
+.course-path-arrows li.is-complete + li::before,
+.course-path-arrows li.is-complete:last-child::after {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.course-path-label {
+  display: block;
+  padding-right: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.course-path-label .mono {
+  color: var(--muted);
+}
+
+.course-path-title {
+  display: none;
+  color: var(--muted);
+}
+
+@container (min-width: 900px) {
+  .course-path-title {
+    display: block;
+  }
+}
+
+@container (max-width: 520px) {
+  .course-path-arrows {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* Chapter: one rail as the index, one column of text. */
@@ -2859,5 +2938,43 @@ h3 + .evidence {
   .composition-node-value,
   .composition-arrow-label {
     font-size: 1.5rem;
+  }
+}
+
+/* Select a path in the legend and the other one steps back. */
+.diagram-path {
+  display: flex;
+  align-items: baseline;
+  min-height: 1.75rem;
+  padding: 0.15rem 0.5rem 0.15rem 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.diagram-path .diagram-sample {
+  flex: none;
+  align-self: center;
+}
+.diagram-path:hover {
+  background: var(--bg-soft);
+}
+.diagram-path[aria-pressed='true'] {
+  background: var(--accent-soft);
+}
+.diagram-path:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.diagram-canvas[data-follow='first'] .diagram .is-second,
+.diagram-canvas[data-follow='second'] .diagram .is-first {
+  opacity: 0.3;
+}
+@media (pointer: coarse) {
+  .diagram-path {
+    min-height: 2.75rem;
   }
 }
