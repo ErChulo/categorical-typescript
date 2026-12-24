@@ -168,7 +168,48 @@
           "en": "It has no mark for the thousands, and it always uses a point for the decimals. Now you have three choices: write the marks yourself, use a part of JavaScript, or install a library.",
           "es": "No tiene marca para los miles, y usa siempre un punto para los decimales. Ahora tienes tres opciones: escribir tú las marcas, usar una parte de JavaScript o instalar una biblioteca."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "What does `simpleMoney(1234567)` give?",
+          "es": "¿Qué da `simpleMoney(1234567)`?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`12345.67`",
+              "es": "`12345.67`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The decimals are correct. The mark for the thousands is missing.",
+              "es": "Los decimales son correctos. Falta la marca de los miles."
+            }
+          },
+          {
+            "text": {
+              "en": "`12,345.67`",
+              "es": "`12,345.67`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "`toFixed` never writes a mark for the thousands.",
+              "es": "`toFixed` no escribe nunca una marca para los miles."
+            }
+          },
+          {
+            "text": {
+              "en": "`1234567.00`",
+              "es": "`1234567.00`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The input is in cents, and the function divides by 100.",
+              "es": "La entrada está en céntimos, y la función divide entre 100."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -188,7 +229,143 @@
           "en": "For question 5, write the interface that your program needs: `ShowMoney = (cents: number) => string`. The rest of the program knows only this type. `withIntl` and `byHand` are two solutions for it. One contract, a list of examples, tests the two. If you later use a library, you write one more small function and test it with the same contract.",
           "es": "Para la pregunta 5, escribe la interfaz que necesita tu programa: `ShowMoney = (cents: number) => string`. El resto del programa conoce solo este tipo. `withIntl` y `byHand` son dos soluciones para él. Un contrato, una lista de ejemplos, prueba las dos. Si más tarde usas una biblioteca, escribes una pequeña función más y la pruebas con el mismo contrato."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The three solutions have the type `ShowMoney`, so the compiler accepts each one. Below each is the number of examples of the contract that it passes. `lineFor` knows only the type.",
+          "es": "Las tres soluciones tienen el tipo `ShowMoney`, así que el compilador acepta cada una. Debajo está el número de ejemplos del contrato que pasa. `lineFor` conoce solo el tipo."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "one-contract",
+          "title": "Three solutions for one type",
+          "objects": [
+            {
+              "id": "a",
+              "label": "withIntl"
+            },
+            {
+              "id": "b",
+              "label": "byHand"
+            },
+            {
+              "id": "c",
+              "label": "simpleMoney"
+            },
+            {
+              "id": "s",
+              "label": "ShowMoney"
+            },
+            {
+              "id": "l",
+              "label": "lineFor"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": ":",
+              "from": "a",
+              "to": "s"
+            },
+            {
+              "id": "g",
+              "label": ":",
+              "from": "b",
+              "to": "s"
+            },
+            {
+              "id": "h",
+              "label": ":",
+              "from": "c",
+              "to": "s"
+            },
+            {
+              "id": "i",
+              "label": "show",
+              "from": "s",
+              "to": "l"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "s",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "l",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "6 / 6",
+          "b": "6 / 6",
+          "c": "1 / 6"
+        },
+        "check": {
+          "question": {
+            "en": "Somebody gives `simpleMoney` to `lineFor`. What finds the mistake?",
+            "es": "Alguien da `simpleMoney` a `lineFor`. ¿Qué encuentra el error?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "The compiler",
+                "es": "El compilador"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The type is correct. It says nothing about commas and points.",
+                "es": "El tipo es correcto. No dice nada sobre comas y puntos."
+              }
+            },
+            {
+              "text": {
+                "en": "The contract",
+                "es": "El contrato"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Five of its six examples fail. A type gives the form, and examples give the meaning.",
+                "es": "Fallan cinco de sus seis ejemplos. Un tipo da la forma, y los ejemplos dan el significado."
+              }
+            },
+            {
+              "text": {
+                "en": "`lineFor`",
+                "es": "`lineFor`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "It writes the text that it receives. It does not look at it.",
+                "es": "Escribe el texto que recibe. No lo mira."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

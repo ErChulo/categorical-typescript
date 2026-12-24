@@ -170,7 +170,48 @@
           "en": "After a failure, this loop returns an account with a part of the payments. The rule does not permit this. You need a copy of the old account, and it is easy to forget it.",
           "es": "Después de un fallo, este bucle devuelve una cuenta con una parte de los pagos. La regla no lo permite. Necesitas una copia de la cuenta antigua, y es fácil olvidarla."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The account has 1 000 cents, and the payments are `[200, 0, 300]`. Which account does the simple loop return?",
+          "es": "La cuenta tiene 1 000 céntimos, y los pagos son `[200, 0, 300]`. ¿Qué cuenta devuelve el bucle simple?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "1 000",
+              "es": "1 000"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This is what the rule wants. But the loop already added the first payment.",
+              "es": "Esto es lo que quiere la regla. Pero el bucle ya ha sumado el primer pago."
+            }
+          },
+          {
+            "text": {
+              "en": "1 200",
+              "es": "1 200"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The loop stops at 0 and keeps the first payment. The rule does not permit this.",
+              "es": "El bucle para en 0 y conserva el primer pago. La regla no lo permite."
+            }
+          },
+          {
+            "text": {
+              "en": "1 500",
+              "es": "1 500"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The loop stops at the wrong payment, so it does not read 300.",
+              "es": "El bucle para en el pago incorrecto, así que no lee 300."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -190,7 +231,163 @@
           "en": "Our rule needs both. The counter is outside the failure, and the account is inside: `{ read: number, account: Option<number> }`.",
           "es": "Nuestra regla necesita los dos. El contador está fuera del fallo, y la cuenta está dentro: `{ read: number, account: Option<number> }`."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The payments are 200 and then 0. The counter `read` goes on at the wrong payment, because it is outside the failure. The new account is inside, so it is lost.",
+          "es": "Los pagos son 200 y después 0. El contador `read` avanza en el pago incorrecto, porque está fuera del fallo. La cuenta nueva está dentro, así que se pierde."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "two-states",
+          "title": "One stays, one goes",
+          "objects": [
+            {
+              "id": "a",
+              "label": "read"
+            },
+            {
+              "id": "b",
+              "label": "read"
+            },
+            {
+              "id": "c",
+              "label": "read"
+            },
+            {
+              "id": "d",
+              "label": "account"
+            },
+            {
+              "id": "e",
+              "label": "account"
+            },
+            {
+              "id": "f",
+              "label": "account"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "i",
+              "label": "200",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "j",
+              "label": "0",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "k",
+              "label": "200",
+              "from": "d",
+              "to": "e"
+            },
+            {
+              "id": "l",
+              "label": "0",
+              "from": "e",
+              "to": "f"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "e",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "f",
+                "x": 2,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "0",
+          "b": "1",
+          "c": "2",
+          "d": "1000",
+          "e": "1200",
+          "f": "none"
+        },
+        "unit": {
+          "en": "Account in cents (fictional).",
+          "es": "Cuenta en céntimos (ficticia)."
+        },
+        "money": [
+          "d",
+          "e"
+        ],
+        "check": {
+          "question": {
+            "en": "What does `settle(500, [300, 100, -5, 400])` give?",
+            "es": "¿Qué da `settle(500, [300, 100, -5, 400])`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "account 900, read 3",
+                "es": "cuenta 900, leídos 3"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This is the result of the simple loop, with a part of the payments.",
+                "es": "Este es el resultado del bucle simple, con una parte de los pagos."
+              }
+            },
+            {
+              "text": {
+                "en": "account 500, read 4",
+                "es": "cuenta 500, leídos 4"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The rule says stop, so nobody reads the payment of 400.",
+                "es": "La regla dice que pares, así que nadie lee el pago de 400."
+              }
+            },
+            {
+              "text": {
+                "en": "account 500, read 3",
+                "es": "cuenta 500, leídos 3"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The old account comes back, and the counter keeps the wrong payment also.",
+                "es": "Vuelve la cuenta antigua, y el contador incluye también el pago incorrecto."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
