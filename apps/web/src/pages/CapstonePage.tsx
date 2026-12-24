@@ -15,6 +15,7 @@ import {
   type Capstone,
 } from '@ct/course-core';
 import { getCapstoneAssessment } from '../content/index.ts';
+import { NotFound } from '../components/NotFound.tsx';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { PrerequisiteLinks, PrerequisiteText } from '../components/PrerequisiteLinks.tsx';
@@ -48,15 +49,7 @@ export function CapstonePage() {
   const found = CAPSTONES.find((item) => item.id === capstoneId);
 
   if (found === undefined) {
-    return (
-      <div className="stack">
-        <h1>404</h1>
-        <p>{lang === 'es' ? 'Ese proyecto final no existe.' : 'That capstone does not exist.'}</p>
-        <Link className="button" to={`/${lang}/curriculum`}>
-          {t('capstone.back')}
-        </Link>
-      </div>
-    );
+    return <NotFound what="capstone" />;
   }
 
   const capstone = found;

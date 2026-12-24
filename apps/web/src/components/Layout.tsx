@@ -35,6 +35,13 @@ export function Layout({ children }: { children: ReactNode }) {
     setOpen(false);
   }, [location.pathname]);
 
+  // The browser tab and a screen reader name the page by its heading. Home has the course name.
+  useEffect(() => {
+    const course = t('app.title');
+    const heading = document.querySelector('#main h1')?.textContent?.trim() ?? course;
+    document.title = heading === course ? course : `${heading} — ${course}`;
+  });
+
   // The header can grow: pinned offsets follow its real height.
   useEffect(() => {
     const bar = topbar.current;

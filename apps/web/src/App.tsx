@@ -15,6 +15,7 @@ import { useShownTheme } from './state/theme.ts';
 import { ProgressProvider, useProgress } from './state/ProgressContext.tsx';
 import { CodeProvider } from './state/CodeContext.tsx';
 import { loadProgress, readProgressMirror } from './storage/progressStore.ts';
+import { NotFound } from './components/NotFound.tsx';
 import { Layout } from './components/Layout.tsx';
 import { DashboardPage } from './pages/DashboardPage.tsx';
 import { CurriculumPage } from './pages/CurriculumPage.tsx';
@@ -67,19 +68,6 @@ function RedirectToStoredLanguage() {
   }, [navigate, location.search]);
 
   return <p className="loading">…</p>;
-}
-
-function NotFound() {
-  const { lang } = useParams();
-  return (
-    <div className="stack">
-      <h1>404</h1>
-      <p>{lang === 'es' ? 'Esa página no existe.' : 'That page does not exist.'}</p>
-      <Link className="button" to={`/${isLang(lang) ? lang : 'en'}/dashboard`}>
-        {lang === 'es' ? 'Ir al panel' : 'Go to dashboard'}
-      </Link>
-    </div>
-  );
 }
 
 /**
@@ -141,7 +129,7 @@ function LangShell() {
             <Route path="glossary" element={<GlossaryPage />} />
             <Route path="sources" element={<SourcesPage />} />
             <Route path="settings" element={<SettingsPage />} />
-            <Route path="*" element={<NotFound />} />
+            <Route path="*" element={<NotFound what="page" />} />
           </Routes>
           </Layout>
         </CodeProvider>

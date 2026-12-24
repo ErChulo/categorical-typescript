@@ -138,6 +138,8 @@ Space and shape
 - Course path: the dashboard and a passed module show the eight phases as eight arrows, with a
   square between two arrows. Each arrow has its head at the next square and its label below its centre. The sentence below gives the composite, such as `B ∘ A`, and what you
   can do now. A gap stops the composite. It has no reward symbol.
+- Page name: the browser tab shows the heading of the page and then the course name. An address that
+  names nothing gets a heading that says what is missing, not a code.
 - Lesson recap: a completed lesson ends with "You can now", its objectives, and the lessons of the
   module as arrows. When the learner marks the lesson, its arrow grows one time to the next square.
 - Formula: `.inline-math`, a serif face with real superscripts. Code stays in mono. A learner can

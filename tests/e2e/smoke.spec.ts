@@ -3109,6 +3109,16 @@ test('a completed lesson says what the learner can do and joins the path of the 
   await expect(first.getByRole('button', { name: 'Mark lesson complete' })).toBeFocused();
 });
 
+test('the browser tab names the page, and a wrong address says what is missing', async ({ page }) => {
+  await page.goto('/en/dashboard');
+  await expect(page).toHaveTitle('Categorical TypeScript');
+  await page.getByRole('link', { name: 'Glossary', exact: true }).first().click();
+  await expect(page).toHaveTitle('Glossary — Categorical TypeScript');
+  await page.goto('/es/chapter/M99');
+  await expect(page.getByRole('heading', { level: 1, name: 'Ese módulo no existe' })).toBeVisible();
+  await expect(page).toHaveTitle('Ese módulo no existe — Categorical TypeScript');
+});
+
 test('the theme follows the device until the learner selects a theme', async ({ page }) => {
   const html = page.locator('html');
   await page.emulateMedia({ colorScheme: 'dark' });

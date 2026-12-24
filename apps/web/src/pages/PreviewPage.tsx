@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { getLesson } from '../content/index.ts';
+import { NotFound } from '../components/NotFound.tsx';
 import { useI18n } from '../i18n/index.tsx';
 import { LessonBody } from '../components/LessonBody.tsx';
 import { LessonSources } from '../components/LessonSources.tsx';
@@ -14,15 +15,7 @@ export function PreviewPage() {
   const content = getLesson(lessonId);
 
   if (content === undefined) {
-    return (
-      <div className="stack">
-        <h1>404</h1>
-        <p>{lang === 'es' ? 'Esa lección no existe.' : 'That lesson does not exist.'}</p>
-        <Link className="button" to={`/${lang}/curriculum`}>
-          {t('preview.back')}
-        </Link>
-      </div>
-    );
+    return <NotFound what="lesson" />;
   }
 
   return (

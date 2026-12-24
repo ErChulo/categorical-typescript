@@ -6,6 +6,7 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- The browser tab names each page. A wrong address gets a heading in words in place of "404".
 - A failed assessment groups the wrong answers by lesson and links each lesson. After a reload, the
   page still names the parts and the lessons.
 - The theme can follow the device ("System" in Settings), and a new learner starts with it. The

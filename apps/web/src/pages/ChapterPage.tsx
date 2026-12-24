@@ -14,6 +14,7 @@ import { useProgress } from '../state/ProgressContext.tsx';
 import { PrerequisiteLinks } from '../components/PrerequisiteLinks.tsx';
 import { LessonRecap } from '../components/LessonRecap.tsx';
 import { ChapterReset } from '../components/ChapterReset.tsx';
+import { NotFound } from '../components/NotFound.tsx';
 import { InlineText } from '../components/InlineText.tsx';
 import { lessonParts } from '../components/lessonForms.ts';
 import { LessonBody } from '../components/LessonBody.tsx';
@@ -101,15 +102,7 @@ export function ChapterPage() {
   const module = COURSE_MODULES.find((item) => item.id === moduleId);
 
   if (module === undefined) {
-    return (
-      <div className="stack">
-        <h1>404</h1>
-        <p>{lang === 'es' ? 'Ese módulo no existe.' : 'That module does not exist.'}</p>
-        <Link className="button" to={`/${lang}/curriculum`}>
-          {t('chapter.back')}
-        </Link>
-      </div>
-    );
+    return <NotFound what="module" />;
   }
 
   const state = deriveModuleStatus(record, module, COURSE_MODULES);

@@ -29,6 +29,7 @@ import {
 } from '../components/ReviewedAttempt.tsx';
 import { getAssessment, getBankItem } from '../content/index.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
+import { NotFound } from '../components/NotFound.tsx';
 import { InlineText } from '../components/InlineText.tsx';
 
 type AssignmentFailure = Extract<OpenRunAttemptResult, { readonly ok: false }>;
@@ -93,15 +94,7 @@ export function AssessmentPage() {
   ]);
 
   if (found === undefined) {
-    return (
-      <div className="stack">
-        <h1>404</h1>
-        <p>{lang === 'es' ? 'Ese módulo no existe.' : 'That module does not exist.'}</p>
-        <Link className="button" to={`/${lang}/curriculum`}>
-          {t('chapter.back')}
-        </Link>
-      </div>
-    );
+    return <NotFound what="module" />;
   }
 
   const module = found;
