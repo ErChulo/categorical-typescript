@@ -2,38 +2,106 @@
   "schemaVersion": 5,
   "id": "M08.L1",
   "moduleId": "M08",
-  "title": { "en": "Composition and identity", "es": "Composición e identidad" },
-  "concepts": ["C-FUNCTION-COMPOSITION", "C-IDENTITY-LAW"],
-  "instructionalContract": {
-    "IC01": { "status": "present", "evidence": "the pension job and the two small functions in sections.0" },
-    "IC02": { "status": "present", "evidence": "prerequisites.modules: M07" },
-    "IC03": { "status": "present", "evidence": "sections.0 and sections.1" },
-    "IC04": { "status": "present", "evidence": "the definition h(x) = g(f(x))" },
-    "IC05": { "status": "present", "evidence": "sections.0 explains f, g, h and the circle" },
-    "IC06": { "status": "present", "evidence": "visual composition" },
-    "IC07": { "status": "present", "evidence": "example.steps TypeScript" },
-    "IC08": { "status": "present", "evidence": "sections.1 explains the call syntax" },
-    "IC09": { "status": "present", "evidence": "example.steps" },
-    "IC10": { "status": "present", "evidence": "the middle-type mismatch in sections.1" },
-    "IC11": { "status": "present", "evidence": "a type check is not a test of the formula" },
-    "IC12": { "status": "present", "evidence": "visual and example.steps" },
-    "IC13": { "status": "present", "evidence": "practice and the written assessment" },
-    "IC14": { "status": "planned" },
-    "IC15": { "status": "present", "evidence": "sections link M07 to later modules" },
-    "IC16": { "status": "present", "evidence": "provenance.sourceRefs" }
+  "title": {
+    "en": "Composition and identity",
+    "es": "Composición e identidad"
   },
-  "prerequisites": { "modules": ["M07"], "lessons": [] },
+  "concepts": [
+    "C-FUNCTION-COMPOSITION",
+    "C-IDENTITY-LAW"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "the pension job and the two small functions in sections.0"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites.modules: M07"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 and sections.1"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "the definition h(x) = g(f(x))"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.0 explains f, g, h and the circle"
+    },
+    "IC06": {
+      "status": "present",
+      "evidence": "visual composition"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections.1 explains the call syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the middle-type mismatch in sections.1"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "a type check is not a test of the formula"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "visual and example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice and the written assessment"
+    },
+    "IC14": {
+      "status": "planned"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections link M07 to later modules"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M07"
+    ],
+    "lessons": []
+  },
   "version": {
     "minimum": "7.0.2",
-    "features": ["annotations"],
-    "compilerOptions": ["strict"],
-    "runtime": { "node": ">=22.11.0", "browser": "ES2022" },
+    "features": [
+      "annotations"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
     "compatibility": "compatible",
     "deprecations": []
   },
   "provenance": {
     "status": "pending",
-    "classification": ["EX-003", "EX-004"],
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
     "origin": "mathematical-or-domain-adaptation",
     "domain": "pensions",
     "sourceRefs": [
@@ -47,82 +115,343 @@
     "reviewStatus": "draft"
   },
   "objectives": [
-    { "en": "Read a composition g ∘ f from left to right and apply it on the right first.", "es": "Leer una composición g ∘ f de izquierda a derecha y aplicarla primero por la derecha." },
-    { "en": "Explain why the middle type must match, and why a matching type does not prove a correct result.", "es": "Explicar por qué el tipo intermedio debe coincidir y por qué un tipo correcto no prueba un resultado correcto." },
-    { "en": "Use composition and identity to build a pension calculation from small functions.", "es": "Usar composición e identidad para construir un cálculo de pensión con funciones pequeñas." }
+    {
+      "en": "Read a composition g ∘ f from left to right and apply it on the right first.",
+      "es": "Leer una composición g ∘ f de izquierda a derecha y aplicarla primero por la derecha."
+    },
+    {
+      "en": "Explain why the middle type must match, and why a matching type does not prove a correct result.",
+      "es": "Explicar por qué el tipo intermedio debe coincidir y por qué un tipo correcto no prueba un resultado correcto."
+    },
+    {
+      "en": "Use composition and identity to build a pension calculation from small functions.",
+      "es": "Usar composición e identidad para construir un cálculo de pensión con funciones pequeñas."
+    }
   ],
   "sections": [
     {
-      "heading": { "en": "Two small functions", "es": "Dos funciones pequeñas" },
+      "heading": {
+        "en": "Two small functions",
+        "es": "Dos funciones pequeñas"
+      },
       "paragraphs": [
-        { "en": "A pension calculation turns a monthly benefit into an annual benefit, then into a liability. One large function would do both steps, but a new rule then changes the whole function, and no test shows which result moved. Two small functions avoid that. In this course a function is total and typed: every value of its input type has exactly one output. Here f doubles a number and g adds ten. Each function has one job, one input type and one output type.", "es": "Un cálculo de pensión convierte una prestación mensual en una prestación anual y luego en un pasivo. Una función grande haría los dos pasos, pero un requisito nuevo cambia toda la función y ninguna prueba muestra qué resultado se movió. Dos funciones pequeñas evitan eso. En este curso una función es total y tipada: cada valor de su tipo de entrada tiene exactamente una salida. Aquí f duplica un número y g suma diez. Cada función tiene una tarea, un tipo de entrada y un tipo de salida." },
-        { "en": "f: A → B and g: B → C. For these number functions, A, B and C are all the type number; the diagram writes the value at each point above the type name. The output of f is the input of g, so the two functions fit together. The composition h = g ∘ f sends A to C.", "es": "f: A → B y g: B → C. Para estas funciones numéricas, A, B y C son el tipo number; el diagrama escribe el valor de cada punto encima del nombre del tipo. La salida de f es la entrada de g, así que las dos funciones encajan. La composición h = g ∘ f lleva A a C." }
+        {
+          "en": "A pension calculation turns a monthly benefit into an annual benefit, then into a liability. One large function would do both steps, but a new rule then changes the whole function, and no test shows which result moved. Two small functions avoid that. In this course a function is total and typed: every value of its input type has exactly one output. Here f doubles a number and g adds ten. Each function has one job, one input type and one output type.",
+          "es": "Un cálculo de pensión convierte una prestación mensual en una prestación anual y luego en un pasivo. Una función grande haría los dos pasos, pero un requisito nuevo cambia toda la función y ninguna prueba muestra qué resultado se movió. Dos funciones pequeñas evitan eso. En este curso una función es total y tipada: cada valor de su tipo de entrada tiene exactamente una salida. Aquí f duplica un número y g suma diez. Cada función tiene una tarea, un tipo de entrada y un tipo de salida."
+        },
+        {
+          "en": "f: A → B and g: B → C. For these number functions, A, B and C are all the type number; the diagram writes the value at each point above the type name. The output of f is the input of g, so the two functions fit together. The composition h = g ∘ f sends A to C.",
+          "es": "f: A → B y g: B → C. Para estas funciones numéricas, A, B y C son el tipo number; el diagrama escribe el valor de cada punto encima del nombre del tipo. La salida de f es la entrada de g, así que las dos funciones encajan. La composición h = g ∘ f lleva A a C."
+        }
       ]
     },
     {
-      "heading": { "en": "Order and equality", "es": "Orden e igualdad" },
+      "heading": {
+        "en": "Order and equality",
+        "es": "Orden e igualdad"
+      },
       "paragraphs": [
-        { "en": "h(x) = g(f(x)). The right function runs first. For x = 5, f gives 10 and g gives 20, so h(5) = 20.", "es": "h(x) = g(f(x)). La función de la derecha se ejecuta primero. Para x = 5, f da 10 y g da 20, así que h(5) = 20." },
-        { "en": "If the middle types do not match, the program does not compile. If they do match, the program still may compute the wrong business result. A type check is not a test of the formula.", "es": "Si los tipos intermedios no coinciden, el programa no compila. Si coinciden, el programa aún puede calcular un resultado de negocio incorrecto. Una comprobación de tipos no es una prueba de la fórmula." },
-        { "en": "Composition fixes the order of the calls, not the functions. f and g keep their meaning, and h is a new function built from them. Composition is associative: for three composable functions p: A → B, q: B → C and r: C → D, r ∘ (q ∘ p) = (r ∘ q) ∘ p. The identity function id(x) = x is neutral: id ∘ f = f and f ∘ id = f, with no change to any returned value.", "es": "La composición fija el orden de las llamadas, no las funciones. f y g conservan su significado y h es una función nueva construida con ellas. La composición es asociativa: para tres funciones componibles p: A → B, q: B → C y r: C → D, r ∘ (q ∘ p) = (r ∘ q) ∘ p. La función identidad id(x) = x es neutra: id ∘ f = f y f ∘ id = f, sin cambiar ningún valor devuelto." }
-      ]
+        {
+          "en": "h(x) = g(f(x)). The right function runs first. For x = 5, f gives 10 and g gives 20, so h(5) = 20.",
+          "es": "h(x) = g(f(x)). La función de la derecha se ejecuta primero. Para x = 5, f da 10 y g da 20, así que h(5) = 20."
+        },
+        {
+          "en": "If the middle types do not match, the program does not compile. If they do match, the program still may compute the wrong business result. A type check is not a test of the formula.",
+          "es": "Si los tipos intermedios no coinciden, el programa no compila. Si coinciden, el programa aún puede calcular un resultado de negocio incorrecto. Una comprobación de tipos no es una prueba de la fórmula."
+        },
+        {
+          "en": "Composition fixes the order of the calls, not the functions. f and g keep their meaning, and h is a new function built from them. Composition is associative: for three composable functions p: A → B, q: B → C and r: C → D, r ∘ (q ∘ p) = (r ∘ q) ∘ p. The identity function id(x) = x is neutral: id ∘ f = f and f ∘ id = f, with no change to any returned value.",
+          "es": "La composición fija el orden de las llamadas, no las funciones. f y g conservan su significado y h es una función nueva construida con ellas. La composición es asociativa: para tres funciones componibles p: A → B, q: B → C y r: C → D, r ∘ (q ∘ p) = (r ∘ q) ∘ p. La función identidad id(x) = x es neutra: id ∘ f = f y f ∘ id = f, sin cambiar ningún valor devuelto."
+        }
+      ],
+      "predict": {
+        "question": {
+          "en": "Somebody exchanges the two functions and calculates f(g(x)). For which x is the result the same as g(f(x))?",
+          "es": "Alguien intercambia las dos funciones y calcula f(g(x)). ¿Para qué x es el resultado igual que g(f(x))?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "For each x",
+              "es": "Para cada x"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "For x = 5, g(f(5)) = 20, but f(g(5)) = 30.",
+              "es": "Para x = 5, g(f(5)) = 20, pero f(g(5)) = 30."
+            }
+          },
+          {
+            "text": {
+              "en": "Only for x = 0",
+              "es": "Solo para x = 0"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "g(f(0)) = 10, but f(g(0)) = 20.",
+              "es": "g(f(0)) = 10, pero f(g(0)) = 20."
+            }
+          },
+          {
+            "text": {
+              "en": "For no x",
+              "es": "Para ningún x"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "g(f(x)) = 2x + 10, and f(g(x)) = 2x + 20. The difference is always 10, because f also doubles the ten.",
+              "es": "g(f(x)) = 2x + 10, y f(g(x)) = 2x + 20. La diferencia es siempre 10, porque f también duplica el diez."
+            }
+          }
+        ]
+      }
     },
     {
-      "heading": { "en": "The pension calculation", "es": "El cálculo de pensión" },
+      "heading": {
+        "en": "The pension calculation",
+        "es": "El cálculo de pensión"
+      },
       "paragraphs": [
-        { "en": "A monthly benefit of 100 dollars becomes an annual benefit of 1,200 dollars at 12 months per year. An illustrative annual multiplier of 8 years then gives a liability of 9,600 dollars. This is a fictional teaching convention, not pension law.", "es": "Una prestación mensual de 100 dólares se convierte en una prestación anual de 1.200 dólares con 12 meses por año. Un multiplicador anual ilustrativo de 8 años da después un pasivo de 9.600 dólares. Es una convención ficticia de enseñanza, no derecho de pensiones." },
-        { "en": "The multiplier applies to the annual amount. It ignores interest, timing and mortality. State the convention before you multiply.", "es": "El multiplicador se aplica al importe anual. Ignora interés, calendario y mortalidad. Declara la convención antes de multiplicar." },
-        { "en": "Small functions compose: monthlyToAnnual, then annualToLiability. A new requirement changes one function, and you can test that function alone.", "es": "Funciones pequeñas se componen: mensualAAnal, luego anualAPasivo. Un requisito nuevo cambia una función y puedes probar esa función sola." }
-      ]
+        {
+          "en": "A monthly benefit of 100 dollars becomes an annual benefit of 1,200 dollars at 12 months per year. An illustrative annual multiplier of 8 years then gives a liability of 9,600 dollars. This is a fictional teaching convention, not pension law.",
+          "es": "Una prestación mensual de 100 dólares se convierte en una prestación anual de 1.200 dólares con 12 meses por año. Un multiplicador anual ilustrativo de 8 años da después un pasivo de 9.600 dólares. Es una convención ficticia de enseñanza, no derecho de pensiones."
+        },
+        {
+          "en": "The multiplier applies to the annual amount. It ignores interest, timing and mortality. State the convention before you multiply.",
+          "es": "El multiplicador se aplica al importe anual. Ignora interés, calendario y mortalidad. Declara la convención antes de multiplicar."
+        },
+        {
+          "en": "Small functions compose: monthlyToAnnual, then annualToLiability. A new requirement changes one function, and you can test that function alone.",
+          "es": "Funciones pequeñas se componen: mensualAAnal, luego anualAPasivo. Un requisito nuevo cambia una función y puedes probar esa función sola."
+        }
+      ],
+      "figure": {
+        "caption": {
+          "en": "Path 1 goes through the annual benefit. Path 2 is one function that goes directly to the liability. The two give 9600.",
+          "es": "El camino 1 pasa por la prestación anual. El camino 2 es una sola función que va directamente al pasivo. Los dos dan 9600."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "monthly-to-liability",
+          "title": "From a month to a liability",
+          "objects": [
+            {
+              "id": "a",
+              "label": "monthly"
+            },
+            {
+              "id": "b",
+              "label": "annual"
+            },
+            {
+              "id": "c",
+              "label": "liability"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "× 12",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "× 8",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "× 96",
+              "from": "a",
+              "to": "c"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "(× 8) ∘ (× 12) = (× 96)",
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [
+                "h"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "100",
+          "b": "1200",
+          "c": "9600"
+        },
+        "unit": {
+          "en": "Dollars (fictional).",
+          "es": "Dólares (ficticios)."
+        },
+        "money": [
+          "a",
+          "b",
+          "c"
+        ],
+        "check": {
+          "question": {
+            "en": "A new rule pays 13 months in each year. You change `× 12` to `× 13`, but somebody wrote `× 96` by hand. What occurs?",
+            "es": "Una regla nueva paga 13 meses en cada año. Cambias `× 12` por `× 13`, pero alguien escribió `× 96` a mano. ¿Qué ocurre?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "The two paths still agree.",
+                "es": "Los dos caminos coinciden todavía."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Path 1 gives 100 × 13 × 8 = 10400, and path 2 still gives 9600.",
+                "es": "El camino 1 da 100 × 13 × 8 = 10400, y el camino 2 da todavía 9600."
+              }
+            },
+            {
+              "text": {
+                "en": "The two paths give different liabilities.",
+                "es": "Los dos caminos dan pasivos distintos."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "10400 is not equal to 9600. If you make the direct function by composition, it changes with its parts.",
+                "es": "10400 no es igual a 9600. Si creas la función directa por composición, cambia con sus partes."
+              }
+            },
+            {
+              "text": {
+                "en": "The program does not compile.",
+                "es": "El programa no compila."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Each function still goes from number to number, so the types are correct.",
+                "es": "Cada función va todavía de número a número, así que los tipos son correctos."
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "visual": {
     "kind": "composition",
-    "title": { "en": "Step through the composition", "es": "Recorre la composición paso a paso" },
-    "caption": { "en": "Choose an input and predict the result. Then use Next or Play. The steps add f, then g and h, and show the value at each point.", "es": "Elige una entrada y predice el resultado. Luego usa Siguiente o Reproducir. Los pasos añaden f y después g y h, y muestran el valor en cada punto." },
-    "model": { "min": 0, "max": 20, "initial": 5, "factor": 2, "offset": 10 }
+    "title": {
+      "en": "Step through the composition",
+      "es": "Recorre la composición paso a paso"
+    },
+    "caption": {
+      "en": "Choose an input and predict the result. Then use Next or Play. The steps add f, then g and h, and show the value at each point.",
+      "es": "Elige una entrada y predice el resultado. Luego usa Siguiente o Reproducir. Los pasos añaden f y después g y h, y muestran el valor en cada punto."
+    },
+    "model": {
+      "min": 0,
+      "max": 20,
+      "initial": 5,
+      "factor": 2,
+      "offset": 10
+    }
   },
   "example": {
-    "intro": { "en": "Write the two functions and their composition. The types are explicit so the middle type is visible.", "es": "Escribe las dos funciones y su composición. Los tipos son explícitos para que el tipo intermedio sea visible." },
+    "intro": {
+      "en": "Write the two functions and their composition. The types are explicit so the middle type is visible.",
+      "es": "Escribe las dos funciones y su composición. Los tipos son explícitos para que el tipo intermedio sea visible."
+    },
     "steps": [
       {
         "text": "const f = (x: number): number => 2 * x;",
         "language": "typescript",
         "kind": "code",
-        "comment": { "en": "f doubles its input.", "es": "f duplica su entrada." }
+        "comment": {
+          "en": "f doubles its input.",
+          "es": "f duplica su entrada."
+        }
       },
       {
         "text": "const g = (y: number): number => y + 10;",
         "language": "typescript",
         "kind": "code",
-        "comment": { "en": "g adds ten to its input.", "es": "g suma diez a su entrada." }
+        "comment": {
+          "en": "g adds ten to its input.",
+          "es": "g suma diez a su entrada."
+        }
       },
       {
         "text": "const h = (x: number): number => g(f(x));",
         "language": "typescript",
         "kind": "code",
-        "comment": { "en": "h runs f first, then g. A test checks h(5) === 20.", "es": "h ejecuta f primero y luego g. Una prueba comprueba h(5) === 20." }
+        "comment": {
+          "en": "h runs f first, then g. A test checks h(5) === 20.",
+          "es": "h ejecuta f primero y luego g. Una prueba comprueba h(5) === 20."
+        }
       }
     ],
     "notes": [
-      { "en": "The editor does not run this code in the browser yet. Compile it with the pinned TypeScript compiler and run the output in Node.", "es": "El editor todavía no ejecuta este código en el navegador. Compílalo con el compilador de TypeScript fijado y ejecuta la salida en Node." }
+      {
+        "en": "The editor does not run this code in the browser yet. Compile it with the pinned TypeScript compiler and run the output in Node.",
+        "es": "El editor todavía no ejecuta este código en el navegador. Compílalo con el compilador de TypeScript fijado y ejecuta la salida en Node."
+      }
     ]
   },
   "practice": [
     {
       "id": "M08.L1.P1",
-      "question": { "en": "With f(x) = 2x and g(y) = y + 10, what is h(4)?", "es": "Con f(x) = 2x y g(y) = y + 10, ¿cuál es h(4)?" },
-      "answer": { "en": "18. f(4) = 8, then g(8) = 18. Apply the right function first.", "es": "18. f(4) = 8 y luego g(8) = 18. Aplica primero la función de la derecha." }
+      "question": {
+        "en": "With f(x) = 2x and g(y) = y + 10, what is h(4)?",
+        "es": "Con f(x) = 2x y g(y) = y + 10, ¿cuál es h(4)?"
+      },
+      "answer": {
+        "en": "18. f(4) = 8, then g(8) = 18. Apply the right function first.",
+        "es": "18. f(4) = 8 y luego g(8) = 18. Aplica primero la función de la derecha."
+      }
     },
     {
       "id": "M08.L1.P2",
-      "question": { "en": "Show that id is neutral for f on both sides when id(x) = x.", "es": "Muestra que id es neutra para f por ambos lados cuando id(x) = x." },
-      "answer": { "en": "(id ∘ f)(x) = id(f(x)) = f(x), and (f ∘ id)(x) = f(id(x)) = f(x). Both give the same result for every admissible x.", "es": "(id ∘ f)(x) = id(f(x)) = f(x), y (f ∘ id)(x) = f(id(x)) = f(x). Ambos dan el mismo resultado para toda x admisible." }
+      "question": {
+        "en": "Show that id is neutral for f on both sides when id(x) = x.",
+        "es": "Muestra que id es neutra para f por ambos lados cuando id(x) = x."
+      },
+      "answer": {
+        "en": "(id ∘ f)(x) = id(f(x)) = f(x), and (f ∘ id)(x) = f(id(x)) = f(x). Both give the same result for every admissible x.",
+        "es": "(id ∘ f)(x) = id(f(x)) = f(x), y (f ∘ id)(x) = f(id(x)) = f(x). Ambos dan el mismo resultado para toda x admisible."
+      }
     },
     {
       "id": "M08.L1.P3",
-      "question": { "en": "A monthly benefit is 100 dollars. Use an annual multiplier of 8 years. Which two functions do you compose, and what is the liability?", "es": "Una prestación mensual es de 100 dólares. Usa un multiplicador anual de 8 años. ¿Qué dos funciones compones y cuál es el pasivo?" },
-      "answer": { "en": "First annual = monthly × 12, then liability = annual × 8. The result is 9,600 dollars. State that the 8-year multiplier is illustrative and that the real factor depends on timing, interest and mortality.", "es": "Primero anual = mensual × 12, luego pasivo = anual × 8. El resultado es 9.600 dólares. Indica que el multiplicador de 8 años es ilustrativo y que el factor real depende del calendario, el interés y la mortalidad." }
+      "question": {
+        "en": "A monthly benefit is 100 dollars. Use an annual multiplier of 8 years. Which two functions do you compose, and what is the liability?",
+        "es": "Una prestación mensual es de 100 dólares. Usa un multiplicador anual de 8 años. ¿Qué dos funciones compones y cuál es el pasivo?"
+      },
+      "answer": {
+        "en": "First annual = monthly × 12, then liability = annual × 8. The result is 9,600 dollars. State that the 8-year multiplier is illustrative and that the real factor depends on timing, interest and mortality.",
+        "es": "Primero anual = mensual × 12, luego pasivo = anual × 8. El resultado es 9.600 dólares. Indica que el multiplicador de 8 años es ilustrativo y que el factor real depende del calendario, el interés y la mortalidad."
+      }
     }
   ]
 }
