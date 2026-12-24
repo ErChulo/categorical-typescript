@@ -66,13 +66,15 @@ export interface FigureLayout {
   readonly arrows: readonly PlacedArrow[];
 }
 
-/** Width of one character of a box label, an arrow label and a value. */
-const FULL = { char: 8.1, label: 7.6, value: 7.5 };
+/** Width of one character of a box label, an arrow label and a value, then the space around them. */
+const FULL = { char: 8.1, label: 7.6, value: 7.5, pad: 16, across: 30, beside: 20, bend: 96, margin: 10 };
 /** On a narrow screen the text is 12px, and a long name takes more than one line. */
-const COMPACT = { char: 7.3, label: 7.3, value: 7.3 };
+const COMPACT = { char: 7.3, label: 7.3, value: 7.3, pad: 10, across: 18, beside: 12, bend: 84, margin: 4 };
 export const LINE = 15;
 const COMPACT_LINE_LENGTH = 9;
-const MARGIN = 10;
+/** A figure grows into its column, but a tall one stays inside one screen. */
+const MAX_SCALE = 1.5;
+const MAX_HEIGHT = 420;
 const ROW_GAP = 64;
 
 /** Break a name after a space or a comma, or before a bracket or `×`, when it is too long. */
@@ -207,7 +209,7 @@ export function layoutFigure(graph: FigureGraph, turned: boolean, compact = fals
       valueLines,
       column: turned ? node.row : node.column,
       row: turned ? node.column : node.row,
-      width: Math.max(44, longest(labelLines) * size.char + 16, longest(valueLines) * size.value + 16),
+      width: Math.max(44, longest(labelLines) * size.char + size.pad, longest(valueLines) * size.value + size.pad),
       height: 20 + (labelLines.length + valueLines.length) * LINE,
     };
   });
@@ -234,9 +236,9 @@ export function layoutFigure(graph: FigureGraph, turned: boolean, compact = fals
         if (first === last) {
           if (first !== column) return 0;
           const skips = Math.abs(from.row - to.row) > 1 ? 40 : 0;
-          return text + 20 + skips - (columnWidth[column] ?? 0) / 2;
+          return text + size.beside + skips - (columnWidth[column] ?? 0) / 2;
         }
-        return last - first === 1 && first === column ? text + 30 : 0;
+        return last - first === 1 && first === column ? text + size.across : 0;
       }),
     ),
   );
@@ -245,7 +247,7 @@ export function layoutFigure(graph: FigureGraph, turned: boolean, compact = fals
   for (const arrow of graph.arrows) pairs.set(pairKey(arrow), (pairs.get(pairKey(arrow)) ?? 0) + 1);
 
   const columnX: number[] = [];
-  let x = MARGIN;
+  let x = size.margin;
   for (let column = 0; column < columns; column += 1) {
     columnX.push(x + (columnWidth[column] ?? 0) / 2);
     x += (columnWidth[column] ?? 0) + (columnGap[column] ?? 0);
@@ -263,7 +265,7 @@ export function layoutFigure(graph: FigureGraph, turned: boolean, compact = fals
     ...graph.arrows.map((arrow) => (arrowLines(arrow).length - 1) * LINE),
   );
   const rowY: number[] = [];
-  let y = MARGIN + (looped ? 44 : curved ? 26 : bent ? 14 : 0) + (bent || looped ? above : 0);
+  let y = size.margin + (looped ? 44 : curved ? 26 : bent ? 14 : 0) + (bent || looped ? above : 0);
   for (let row = 0; row < rows; row += 1) {
     rowY.push(y + (rowHeight[row] ?? 0) / 2);
     y += (rowHeight[row] ?? 0) + ROW_GAP;
@@ -289,7 +291,7 @@ export function layoutFigure(graph: FigureGraph, turned: boolean, compact = fals
   });
   const nodeOf = new Map(nodes.map((node) => [node.id, node]));
   const seen = new Map<string, number>();
-  let bottom = y - ROW_GAP + MARGIN;
+  let bottom = y - ROW_GAP + size.margin;
   const centre = ((columnX[0] ?? 0) + (columnX.at(-1) ?? 0)) / 2;
 
   const arrows = graph.arrows.flatMap((arrow): PlacedArrow[] => {
@@ -325,7 +327,7 @@ export function layoutFigure(graph: FigureGraph, turned: boolean, compact = fals
 
     // The bend moves the control point: down for a row, right for a column.
     let bend = 0;
-    if (jumps) bend = sameRow ? 96 : 96 + Math.max(from.width, to.width) / 2;
+    if (jumps) bend = sameRow ? 96 : size.bend + Math.max(from.width, to.width) / 2;
     else if (together > 1) bend = order === 0 ? -44 : 44;
     const middle = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
     const control = sameRow
@@ -348,7 +350,7 @@ export function layoutFigure(graph: FigureGraph, turned: boolean, compact = fals
     const more = (labelLines.length - 1) * LINE;
     if (sameRow) {
       const labelY = apex.y + (bend > 0 ? 18 : -8 - more);
-      bottom = Math.max(bottom, labelY + more + MARGIN);
+      bottom = Math.max(bottom, labelY + more + size.margin);
       return [{ ...arrow, path, labelLines, labelX: round(apex.x), labelY: round(labelY), anchor: 'middle' }];
     }
     if (sameColumn) {
@@ -393,8 +395,8 @@ export function layoutFigure(graph: FigureGraph, turned: boolean, compact = fals
       return arrow.labelX - (arrow.anchor === 'end' ? text : arrow.anchor === 'middle' ? text / 2 : 0) - 4;
     }),
   );
-  if (left < 0) return shift({ width: right + MARGIN, height: bottom, nodes, arrows }, -left);
-  return { width: round(right + MARGIN), height: round(bottom), nodes, arrows };
+  if (left < 0) return shift({ width: right + size.margin, height: bottom, nodes, arrows }, -left);
+  return { width: round(right + size.margin), height: round(bottom), nodes, arrows };
 }
 
 /** Move a picture to the right, so that a label on the left side stays inside the frame. */
@@ -410,6 +412,12 @@ function shift(layout: FigureLayout, by: number): FigureLayout {
     })),
   };
 }
+
+/** How much larger the picture is than its own size. The text never becomes smaller. */
+export const scaleOf = (picture: FigureLayout, width: number): number =>
+  Number.isFinite(width)
+    ? Math.max(1, Math.min(MAX_SCALE, width / picture.width, MAX_HEIGHT / picture.height))
+    : 1;
 
 /** The picture that fits the width: straight, turned, or with 12px text on more lines. */
 export function fitFigure(

@@ -1,10 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { LessonFigure } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
-import { figureGraph, fitFigure, LINE, pathOf, type PathRole, TRAVEL_MS, travelOf } from './figureLayout.ts';
+import { figureGraph, fitFigure, LINE, pathOf, type PathRole, scaleOf, TRAVEL_MS, travelOf } from './figureLayout.ts';
 import { Formula, InlineText } from './InlineText.tsx';
-
-const MAX_SCALE = 1.25;
 
 /**
  * Draws one lesson figure from its diagram document. The document gives the objects, the arrows
@@ -33,8 +31,7 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
   }, []);
 
   const { picture, compact } = fitFigure(graph, width);
-  // A small picture grows a little when the column has room. Its text never becomes smaller.
-  const scale = Number.isFinite(width) ? Math.max(1, Math.min(MAX_SCALE, width / picture.width)) : 1;
+  const scale = scaleOf(picture, width);
   // The learner selected a path: its value moves along the arrows, one time.
   const travel = followed === null ? null : travelOf(picture.arrows, pathOf(figure, active, followed));
   const runKey = `${active}-${followed ?? ''}`;

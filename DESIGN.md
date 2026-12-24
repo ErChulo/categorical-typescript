@@ -62,7 +62,7 @@ Space and shape
 - Rhythm: multiples of 0.25rem; section breaks use a 1px rule, not a box. Inside a lesson the
   gap between blocks is 1.75rem, and every section heading carries the same rule above it.
 - Radius `2px` (`--radius`). No shadow anywhere.
-- Container `75rem`; page padding `1.5rem`, `1rem` below 720px.
+- Container `60rem`, and `112rem` for a page with a lesson; page padding `1.5rem`, `1rem` below 720px.
 
 ## Layout
 
@@ -115,7 +115,7 @@ Space and shape
   values with `≠` in `--danger`. A muted line gives the unit of the numbers. The caption and one question are at the right, and below the
   figure on a narrow page. A figure turns its columns into rows when it does not fit, and
   then breaks its labels at 12px. It never becomes smaller than that.
-  When the column has room, a figure grows up to 1.25 times.
+  When the column has room, a figure grows up to 1.5 times, but not above 420px high.
 - Pension chart: `PensionChart` draws a line of service, a step function or the pay of some months,
   at the measured width, so its text never scales. A slider has the same axis as the drawing, and
   its thumb stays below the point that it moves. The rule has the text colour, blue is the value that
@@ -129,10 +129,13 @@ Space and shape
   of the other path becomes faint and a dot moves along the arrows. The value of each box appears when
   the dot arrives.
 - Composition lab: the same boxes, path styles and moving dot as a figure. `Next` and `Play` start the dot.
+  The order is input, prediction, `Next` as the main button, then the other controls. Each path has
+  its own line from the start: thin before its step and thick after it. The code uses the same
+  tokens as a code block.
 - Definition and law: one hairline row with the kind, the name, the formula on its own line and one
   plain sentence. It is a `dl`, never a card.
 - Course path: the dashboard and a passed module show the eight phases as eight arrows, with a
-  square between two arrows. The sentence below gives the composite, such as `B ∘ A`, and what you
+  square between two arrows. Each arrow has its head at the next square and its label below its centre. The sentence below gives the composite, such as `B ∘ A`, and what you
   can do now. A gap stops the composite. It has no motion and no reward symbol.
 - Formula: `.inline-math`, a serif face with real superscripts. Code stays in mono. A learner can
   see which one is a law and which one is a program.

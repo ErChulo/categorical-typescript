@@ -28,7 +28,7 @@ describe('CompositionLab', () => {
   });
 
   it('renders the Spanish labels with the same model values', () => {
-    const html = render('es');
+    const html = render('es').replace(/<[^>]+>/g, '');
     expect(html).toContain('Paso 1: el valor 5 espera en A.');
     expect(html).toContain('Valor de entrada');
     expect(html).toContain('2 * x');
@@ -36,7 +36,8 @@ describe('CompositionLab', () => {
   });
 
   it('shows the code that the model describes, not a second copy of the arithmetic', () => {
-    const html = render('en');
+    // The highlighter puts each token in its own element, so compare the text.
+    const html = render('en').replace(/<[^>]+>/g, '');
     expect(html).toContain('const f = (x: number): number =&gt; 2 * x;');
     expect(html).toContain('const g = (y: number): number =&gt; y + 10;');
     expect(html).toContain('const h = (x: number): number =&gt; g(f(x));');

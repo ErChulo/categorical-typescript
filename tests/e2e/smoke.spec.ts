@@ -983,6 +983,9 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   const c01Card = capstoneSection.locator('li', {
     has: page.getByRole('heading', { name: /C01/ }),
   });
+  // All capstones are locked, so the row is closed until the learner opens it.
+  await expect(c01Card).toBeHidden();
+  await capstoneSection.getByRole('heading', { name: 'Capstones' }).click();
   await expect(
     c01Card.getByText('Locked until these prerequisites pass: M13, M14.'),
   ).toBeVisible();

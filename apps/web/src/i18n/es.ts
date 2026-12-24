@@ -88,8 +88,10 @@ export const es: Dictionary = {
   'dash.archiveNoAttempts': 'Sin intentos',
   'dash.archiveEvidence': 'Evidencia: {evidence}',
   'dash.capstones': 'Proyectos finales',
+  'dash.capstonesLead':
+    'Doce proyectos más grandes que usan las lecciones. Seis proyectos de pensiones son obligatorios y seis de otros dominios son opcionales.',
   'dash.capstonesBody':
-    'Son proyectos más grandes y usan lo que aprendiste en las lecciones. Seis proyectos de pensiones son obligatorios y seis proyectos de otros dominios son opcionales. Puedes leer cada guía ahora. La evaluación de un proyecto se abre cuando apruebas sus requisitos previos. El curso comprueba tus respuestas exactas, pero no comprueba el código de tu proyecto.',
+    'Puedes leer cada guía ahora. La evaluación de un proyecto se abre cuando apruebas sus requisitos previos. El curso comprueba tus respuestas exactas, pero no comprueba el código de tu proyecto.',
 
   'curriculum.title': 'Plan de estudios',
   'curriculum.lead':

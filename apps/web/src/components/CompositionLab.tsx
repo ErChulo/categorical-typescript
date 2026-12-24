@@ -17,6 +17,7 @@ import {
   withInput,
   type CompositionState,
 } from '@ct/course-core';
+import { CodeLine } from '../highlight/CodeLine.tsx';
 import { PathSample, Traveller } from './DiagramFigure.tsx';
 import { TRAVEL_MS } from './figureLayout.ts';
 import { useI18n } from '../i18n/index.tsx';
@@ -285,9 +286,7 @@ export function CompositionLab({
     ? { width: 320, height: 190, xs: [46, 160, 274], y: 56, half: 38, tall: 26, low: 142 }
     : { width: 640, height: 205, xs: [70, 320, 570], y: 62, half: 52, tall: 28, low: 162 };
   const arrowClass = (active: boolean, path: 'first' | 'second'): string =>
-    active ? `composition-arrow is-active is-${path}` : 'composition-arrow';
-  const arrowHead = (active: boolean, path: 'first' | 'second'): string =>
-    `url(#arrow-composition${active ? `-${path}` : ''})`;
+    `composition-arrow is-${path}${active ? ' is-active' : ''}`;
   const direct = `M${view.xs[0]} ${view.y + view.tall + 3} C ${view.xs[0]} ${view.low}, ${view.xs[2]} ${view.low}, ${view.xs[2]} ${view.y + view.tall + 4}`;
   // The path of the value for the step that the learner started: f, g, or h.
   const legStart = view.xs[(moving ?? 1) - 1] ?? 0;
@@ -349,38 +348,6 @@ export function CompositionLab({
       </div>
       <p>{pick(visual.caption)}</p>
 
-      <details className="composition-size">
-        <summary>{t('layout.controls')}</summary>
-        <div className="composition-panel-controls">
-        <button
-          type="button"
-          className="button button-ghost button-small"
-          aria-pressed={expanded}
-          onClick={toggleExpanded}
-        >
-          {expanded ? t('layout.collapse') : t('layout.expand')}
-        </button>
-        <button
-          ref={focusButton}
-          type="button"
-          className="button button-ghost button-small"
-          aria-pressed={focused}
-          onClick={() => {
-            setFocused((current) => !current);
-          }}
-        >
-          {focused ? t('layout.exitFocus') : t('layout.focus')}
-        </button>
-        <button
-          type="button"
-          className="button button-ghost button-small"
-          onClick={restoreLayout}
-        >
-          {t('layout.reset')}
-        </button>
-        </div>
-      </details>
-
       <div className="composition-controls">
         <label htmlFor={inputId}>{t('visual.input')}</label>
         <input
@@ -397,55 +364,7 @@ export function CompositionLab({
         <output htmlFor={inputId} className="composition-input-value mono">
           {state.input}
         </output>
-        <div className="composition-buttons">
-          <button
-            type="button"
-            className="button button-ghost"
-            disabled={state.step === 0}
-            onClick={() => {
-              setPlaying(false);
-              setMoving(null);
-              setState((current) => previousStep(current));
-            }}
-          >
-            {t('visual.previous')}
-          </button>
-          <button
-            type="button"
-            className="button button-ghost"
-            disabled={state.step === LAST_STEP}
-            onClick={() => {
-              setState((current) => nextStep(current));
-              setMoving(state.step + 1);
-            }}
-          >
-            {t('visual.next')}
-          </button>
-          <button
-            type="button"
-            className="button button-ghost"
-            aria-pressed={playing}
-            disabled={reduced || state.step === LAST_STEP}
-            onClick={() => {
-              setPlaying((current) => !current);
-            }}
-          >
-            {playing ? t('visual.pause') : t('visual.play')}
-          </button>
-          <button
-            type="button"
-            className="button button-ghost"
-            onClick={() => {
-              setPlaying(false);
-              setMoving(null);
-              setState((current) => resetStep(current));
-            }}
-          >
-            {t('visual.reset')}
-          </button>
-        </div>
       </div>
-      {reduced && <p className="small muted">{t('visual.noMotion')}</p>}
       <div className="composition-prediction">
         <label htmlFor={`${inputId}-guess`}>{t('visual.predict', { a: values.a })}</label>
         <input
@@ -470,6 +389,86 @@ export function CompositionLab({
         </span>
       </div>
 
+      <div className="composition-buttons">
+        <button
+          type="button"
+          className="button"
+          disabled={state.step === LAST_STEP}
+          onClick={() => {
+            setState((current) => nextStep(current));
+            setMoving(state.step + 1);
+          }}
+        >
+          {t('visual.next')}
+        </button>
+        <button
+          type="button"
+          className="button button-ghost"
+          disabled={state.step === 0}
+          onClick={() => {
+            setPlaying(false);
+            setMoving(null);
+            setState((current) => previousStep(current));
+          }}
+        >
+          {t('visual.previous')}
+        </button>
+        <button
+          type="button"
+          className="button button-ghost"
+          aria-pressed={playing}
+          disabled={reduced || state.step === LAST_STEP}
+          onClick={() => {
+            setPlaying((current) => !current);
+          }}
+        >
+          {playing ? t('visual.pause') : t('visual.play')}
+        </button>
+        <button
+          type="button"
+          className="button button-ghost"
+          onClick={() => {
+            setPlaying(false);
+            setMoving(null);
+            setState((current) => resetStep(current));
+          }}
+        >
+          {t('visual.reset')}
+        </button>
+        <details className="composition-size">
+          <summary>{t('layout.controls')}</summary>
+          <div className="composition-panel-controls">
+          <button
+            type="button"
+            className="button button-ghost button-small"
+            aria-pressed={expanded}
+            onClick={toggleExpanded}
+          >
+            {expanded ? t('layout.collapse') : t('layout.expand')}
+          </button>
+          <button
+            ref={focusButton}
+            type="button"
+            className="button button-ghost button-small"
+            aria-pressed={focused}
+            onClick={() => {
+              setFocused((current) => !current);
+            }}
+          >
+            {focused ? t('layout.exitFocus') : t('layout.focus')}
+          </button>
+          <button
+            type="button"
+            className="button button-ghost button-small"
+            onClick={restoreLayout}
+          >
+            {t('layout.reset')}
+          </button>
+          </div>
+        </details>
+      </div>
+      {reduced && <p className="small muted">{t('visual.noMotion')}</p>}
+
       <div
         ref={stageRef}
         className="composition-stage"
@@ -487,10 +486,10 @@ export function CompositionLab({
         aria-label={trace}
       >
         <defs>
-          {(['', '-first', '-second'] as const).map((path) => (
+          {(['first', 'second'] as const).map((path) => (
             <marker
               key={path}
-              id={`arrow-composition${path}`}
+              id={`arrow-composition-${path}`}
               markerWidth="10"
               markerHeight="9"
               refX="9"
@@ -500,7 +499,7 @@ export function CompositionLab({
             >
               <path
                 d="M0,0 L10,4.5 L0,9 Z"
-                className={`composition-arrow-head${path === '' ? '' : ` is-${path.slice(1)}`}`}
+                className={`composition-arrow-head is-${path}`}
               />
             </marker>
           ))}
@@ -518,7 +517,7 @@ export function CompositionLab({
                 y1={view.y}
                 x2={to}
                 y2={view.y}
-                markerEnd={arrowHead(active, 'first')}
+                markerEnd="url(#arrow-composition-first)"
               />
               <text className="composition-arrow-label" x={(from + to) / 2} y={view.y - 10} textAnchor="middle">
                 {name}
@@ -531,7 +530,7 @@ export function CompositionLab({
           className={arrowClass(state.step >= LAST_STEP, 'second')}
           d={direct}
           fill="none"
-          markerEnd={arrowHead(state.step >= LAST_STEP, 'second')}
+          markerEnd="url(#arrow-composition-second)"
         />
         <text className="composition-arrow-label" x={view.xs[1]} y={view.low + 6} textAnchor="middle">
           h = g ∘ f
@@ -612,7 +611,7 @@ export function CompositionLab({
       <ol className="composition-code">
         {codeLines.map((line) => (
           <li key={line.text} className={line.active ? 'is-active' : undefined}>
-            <code>{line.text}</code>
+            <CodeLine text={line.text} />
           </li>
         ))}
       </ol>

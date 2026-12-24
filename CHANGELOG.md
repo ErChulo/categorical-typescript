@@ -20,6 +20,11 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Changed
 
+- The lesson figures are larger on a wide page. On a phone their text is 12px or more.
+- The composition panel asks for the prediction first, and `Next` is the main button. The two paths
+  have different lines from the start.
+- The home page shows the capstones in one closed row. The row opens when you can start a capstone.
+- Pages without a lesson have a maximum width of 60rem.
 - A submit with a blank field sends nothing and uses no attempt. The page lists each blank field.
   A complete submit asks one question before it uses an attempt.
 - The browser keeps your unsent assessment answers.

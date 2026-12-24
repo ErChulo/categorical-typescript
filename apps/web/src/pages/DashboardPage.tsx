@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import {
   COURSE_MODULES,
   completionState,
+  CAPSTONES,
+  capstoneMissingPrerequisites,
   courseProgress,
   nextModuleStep,
 } from '@ct/course-core';
@@ -18,6 +20,12 @@ export function DashboardPage() {
   const { record } = useProgress();
   const progress = courseProgress(record, COURSE_MODULES);
   const next = nextModuleStep(record, COURSE_MODULES);
+  // The row opens by itself when the learner can work on a capstone.
+  const capstoneReady = CAPSTONES.some(
+    (capstone) =>
+      record.capstones[capstone.id]?.passedAt == null &&
+      capstoneMissingPrerequisites(record, capstone).length === 0,
+  );
   const nextLesson = next?.module.lessons.find((lesson) => lesson.id === next.lessonId);
 
   return (
@@ -88,9 +96,14 @@ export function DashboardPage() {
       </section>
 
       <section>
-        <h2>{t('dash.capstones')}</h2>
-        <p className="muted">{t('dash.capstonesBody')}</p>
-        <CapstoneList />
+        <details className="phase home-capstones" open={capstoneReady}>
+          <summary>
+            <h2 className="phase-title">{t('dash.capstones')}</h2>
+            <span className="phase-outcome">{t('dash.capstonesLead')}</span>
+          </summary>
+          <p className="muted">{t('dash.capstonesBody')}</p>
+          <CapstoneList />
+        </details>
       </section>
 
       <PassingPolicy record={record} />

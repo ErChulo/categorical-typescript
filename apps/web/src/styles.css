@@ -12,7 +12,8 @@
   --font-math: 'Cambria Math', Cambria, 'STIX Two Text', 'Times New Roman', serif;
   --rail: 15rem;
   --header-h: 3.5rem;
-  --shell-max: 90rem;
+  /* 60rem of content and the padding of the page. Only a lesson uses the wide workspace. */
+  --shell-max: 63rem;
   --workspace-max: 112rem;
   --prose: min(60ch, 46rem);
   --max: var(--shell-max);
@@ -664,8 +665,23 @@ pre,
 .course-path-line {
   display: block;
   height: 2px;
+  position: relative;
   margin: 5px 0 5px 12px;
-  background: var(--border-strong);
+  background: var(--control-edge);
+}
+
+/* The arrowhead touches the next square. */
+.course-path-line::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 0;
+  border-left: 9px solid var(--control-edge);
+  border-block: 5px solid transparent;
+}
+
+.course-path-arrows li.is-complete .course-path-line::after {
+  border-left-color: var(--accent);
 }
 
 .course-path-line > span {
@@ -708,8 +724,13 @@ pre,
 
 .course-path-label {
   display: block;
-  padding-right: 0.75rem;
+  padding: 0 0.35rem 0 calc(12px + 0.35rem);
+  text-align: center;
   font-size: var(--fs-sm);
+}
+
+.course-path-arrows li:last-child .course-path-label {
+  padding-right: calc(12px + 0.35rem);
 }
 
 .course-path-label .mono {
@@ -2564,6 +2585,7 @@ section.phase {
 .composition-buttons {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem;
 }
 .composition-diagram {
@@ -2662,23 +2684,21 @@ section.phase {
 .composition-diagram.is-narrow :is(.composition-node-name, .composition-node-value, .composition-arrow-label) {
   font-size: 13px;
 }
+/* Each path has its own line from the start, as in the legend. A step makes its line thick. */
 .composition-arrow {
   fill: none;
-  stroke: var(--muted);
-  stroke-width: 1.5;
-  transition: stroke 160ms ease;
+  stroke-width: 1.25;
+  transition: stroke-width 160ms ease;
+}
+.composition-arrow.is-active {
+  stroke-width: 3;
 }
 .composition-arrow.is-first {
   stroke: var(--accent);
-  stroke-width: 2.5;
 }
 .composition-arrow.is-second {
   stroke: var(--text);
-  stroke-width: 2;
   stroke-dasharray: 6 4;
-}
-.composition-arrow-head {
-  fill: var(--muted);
 }
 .composition-arrow-head.is-first {
   fill: var(--accent);
@@ -2693,8 +2713,8 @@ section.phase {
   gap: 0.5rem 0.75rem;
   margin: 0.75rem 0;
 }
-.composition-size {
-  margin-top: 1.25rem;
+.composition-size[open] {
+  flex-basis: 100%;
 }
 .composition-size summary {
   width: fit-content;
@@ -2734,7 +2754,7 @@ section.phase {
     transition: none;
   }
 }
-.composition-controls button:disabled {
+.composition-buttons button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }

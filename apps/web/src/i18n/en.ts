@@ -51,8 +51,10 @@ export const en = {
   'dash.notice.body':
     'Every lesson is open, so you can look around. We recommend that you start at M01 and follow the order, because later lessons use earlier ones. To pass a module, complete its lessons and pass its assessment. The assessment opens after you pass the module before it.',
   'dash.capstones': 'Capstones',
+  'dash.capstonesLead':
+    'Twelve larger projects that use the lessons. Six pension projects are required, and six from other domains are optional.',
   'dash.capstonesBody':
-    'These are larger projects, and they use what you learned in the lessons. Six pension projects are required, and six projects from other domains are optional. You can read each brief now. The assessment of a project opens when you pass its prerequisites. The course checks your exact answers, but it does not check your project code.',
+    'You can read each brief now. The assessment of a project opens when you pass its prerequisites. The course checks your exact answers, but it does not check your project code.',
   'dash.runsTitle': 'Course runs',
   'dash.runNone': 'No course run is stored yet.',
   'dash.runActiveLead': 'Active run {id}, started',

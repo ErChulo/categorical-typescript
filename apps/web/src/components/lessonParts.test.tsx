@@ -95,8 +95,11 @@ describe('lesson figures', () => {
   it('fits a phone without text under 12px', () => {
     expect(breakLabel('Option<number>')).toEqual(['Option', '<number>']);
     for (const figure of figures) {
-      const { picture } = fitFigure(figureGraph(figure), 342);
-      expect(picture.width, figure.diagram.id).toBeLessThanOrEqual(342);
+      // The column of a 390px page and of a 320px page.
+      for (const width of [342, 288]) {
+        const { picture } = fitFigure(figureGraph(figure), width);
+        expect(picture.width, `${figure.diagram.id} at ${width}`).toBeLessThanOrEqual(width);
+      }
     }
   });
 });
