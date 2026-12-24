@@ -2,6 +2,7 @@ import type { MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
   COURSE_MODULES,
+  EXCEL_MODULES,
   PHASE_OUTCOMES,
   PHASE_TITLES,
   deriveModuleStatus,
@@ -142,6 +143,19 @@ export function CurriculumPage() {
           {t('curriculum.capstones')}
         </h2>
         <CapstoneList />
+      </section>
+
+      <section>
+        <h2 className="phase-title">{t('excel.title')}</h2>
+        <p className="muted">
+          {t('curriculum.excel', {
+            written: EXCEL_MODULES.filter((module) => module.status === 'draft').length,
+            total: EXCEL_MODULES.length,
+          })}
+        </p>
+        <Link className="button button-ghost" to={`/${lang}/excel`}>
+          {t('curriculum.openExcel')}
+        </Link>
       </section>
     </div>
   );

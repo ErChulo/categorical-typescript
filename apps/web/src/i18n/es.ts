@@ -3,7 +3,7 @@ import type { Dictionary } from './en.ts';
 export const es: Dictionary = {
   'app.title': 'Categorical TypeScript',
 
-  'nav.dashboard': 'Panel',
+  'nav.dashboard': 'Inicio',
   'nav.curriculum': 'Plan de estudios',
   'nav.workbench': 'Mesa de trabajo',
   'nav.excel': 'Traducción a Excel',
@@ -24,9 +24,10 @@ export const es: Dictionary = {
   'status.REVIEW_REQUIRED': 'Revisión pendiente',
   'status.PASSED': 'Aprobado',
 
-  'dash.title': 'Panel',
+  'dash.subtitle': 'Del lenguaje natural al código ejecutable mediante la teoría de categorías',
   'dash.lead':
-    'Vas a convertir reglas de negocio escritas en código con tipos y pruebas. Avanza lección a lección.',
+    'Vas a convertir reglas de negocio escritas en código con tipos y pruebas. La teoría de categorías es tu herramienta de diseño. Avanza lección a lección.',
+  'dash.idea': 'La idea del curso',
   'dash.progress': 'Módulos aprobados',
   'dash.progressValue': '{passed} de {total}',
   'path.phase': '{title}: {passed} de {total} módulos aprobados',
@@ -106,6 +107,9 @@ export const es: Dictionary = {
   'curriculum.reuse': 'usa ideas de {modules}',
   'curriculum.phaseCount': '{passed} de {count} módulos aprobados',
   'curriculum.emptyLessons': 'Aún no hay lecciones para este módulo.',
+  'curriculum.excel':
+    'Una ruta opcional muestra las mismas ideas con fórmulas de Excel. Está escrito {written} de {total} módulos. No cambia tu progreso.',
+  'curriculum.openExcel': 'Abrir Traducción a Excel',
   'curriculum.capstones': 'Proyectos finales',
 
   'capstone.back': 'Volver al plan de estudios',
@@ -409,9 +413,9 @@ export const es: Dictionary = {
   'assessment.title': 'Evaluación',
   'assessment.back': 'Volver al capítulo',
   'assessment.leadBank':
-    'Hay cinco partes con dos preguntas cada una. Este navegador guarda tus respuestas mientras escribes.',
+    'Hay cinco partes con dos preguntas cada una. Este navegador guarda tus respuestas mientras escribes. Las respuestas de referencia aparecen después de un aprobado o de tres intentos.',
   'assessment.reviewedNotice':
-    'Un agente escribió y revisó esta evaluación ({module}). Ninguna persona experta la revisó. El curso compara tus respuestas exactas, pero no califica tu texto. Las respuestas de referencia aparecen después de un aprobado o de tres intentos.',
+    'Un agente escribió y revisó esta evaluación. Ninguna persona experta la revisó.',
   'assessment.factCheckLegend': 'Respuestas exactas',
   'assessment.factCheckRule':
     'Para aprobar, da 10 de 10 respuestas exactas. Una respuesta incorrecta hace fallar el intento. Si un campo está vacío, no se envía nada y no se usa ningún intento. Cada parte también necesita tu explicación; el curso no califica ese texto. Escribe un número solo con dígitos, como 12000, y un código de error con sus letras, como TS1234.',

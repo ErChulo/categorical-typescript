@@ -37,6 +37,14 @@ describe('composition model', () => {
     expect(() => evaluate(model, 21)).toThrow(RangeError);
   });
 
+  it('admits only the inputs on a stride', () => {
+    const pension: CompositionModel = { min: 50, max: 200, initial: 100, stride: 10, factor: 12, offset: 300 };
+    expect(isAdmissible(pension, 130)).toBe(true);
+    expect(isAdmissible(pension, 135)).toBe(false);
+    // 12 * 130 = 1560, and 1560 + 300 = 1860.
+    expect(evaluate(pension, 130)).toEqual({ input: 130, intermediate: 1560, output: 1860 });
+  });
+
   it('starts at step 0 with the initial input', () => {
     const state = initialState(model);
     expect(state.step).toBe(0);

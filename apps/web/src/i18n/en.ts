@@ -1,7 +1,7 @@
 export const en = {
   'app.title': 'Categorical TypeScript',
 
-  'nav.dashboard': 'Dashboard',
+  'nav.dashboard': 'Home',
   'nav.curriculum': 'Curriculum',
   'nav.workbench': 'Workbench',
   'nav.excel': 'Excel Casting',
@@ -22,9 +22,10 @@ export const en = {
   'status.REVIEW_REQUIRED': 'Review required',
   'status.PASSED': 'Passed',
 
-  'dash.title': 'Dashboard',
+  'dash.subtitle': 'From Natural Language to Executable Code through Category Theory',
   'dash.lead':
-    'You will turn written business rules into typed, tested code. Take one lesson at a time.',
+    'You will turn written business rules into typed, tested code. Category theory is your design tool. Take one lesson at a time.',
+  'dash.idea': 'The idea of the course',
   'dash.progress': 'Modules passed',
   'dash.progressValue': '{passed} of {total}',
   'path.phase': '{title}: {passed} of {total} modules passed',
@@ -104,6 +105,9 @@ export const en = {
   'curriculum.reuse': 'uses ideas from {modules}',
   'curriculum.phaseCount': '{passed} of {count} modules passed',
   'curriculum.emptyLessons': 'No lessons yet for this module.',
+  'curriculum.excel':
+    'An optional track shows the same ideas in Excel formulas. {written} of {total} modules is written. It has no effect on your progress.',
+  'curriculum.openExcel': 'Open Excel Casting',
   'curriculum.capstones': 'Capstones',
 
   'capstone.back': 'Back to the curriculum',
@@ -407,9 +411,9 @@ export const en = {
   'assessment.title': 'Assessment',
   'assessment.back': 'Back to the chapter',
   'assessment.leadBank':
-    'There are five parts with two questions each. This browser saves your answers while you write.',
+    'There are five parts with two questions each. This browser saves your answers while you write. The reference answers appear after a pass or three attempts.',
   'assessment.reviewedNotice':
-    'An agent wrote and reviewed this assessment ({module}). No human expert reviewed it. The course compares your exact answers, but it does not grade your text. The reference answers appear after a pass or three attempts.',
+    'An agent wrote and reviewed this assessment. No human expert reviewed it.',
   'assessment.factCheckLegend': 'Exact answers',
   'assessment.factCheckRule':
     'To pass, give 10 of 10 exact answers. One wrong answer fails the attempt. If a field is blank, nothing is sent and no attempt is used. Each part also needs your explanation; the course does not grade that text. Write a number with digits only, such as 12000, and an error code with its letters, such as TS1234.',

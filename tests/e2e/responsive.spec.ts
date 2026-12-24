@@ -549,9 +549,9 @@ test.describe('composition panel on touch screens', () => {
       exit: 'Exit focus mode',
       restore: 'Restore size',
       size: 'Panel size',
-      step1: 'Step 1: the value 5 waits at A.',
-      step2: 'Step 2: f sends 5 to 10.',
-      step3: 'g sends 10 to 20. The composition gives 20.',
+      step1: 'Step 1: the value 100 waits at A.',
+      step2: 'Step 2: f sends 100 to 1200.',
+      step3: 'g sends 1200 to 1500. The composition gives 1500.',
     },
     es: {
       next: 'Siguiente',
@@ -562,9 +562,9 @@ test.describe('composition panel on touch screens', () => {
       exit: 'Salir del enfoque',
       restore: 'Restaurar tamaño',
       size: 'Tamaño del panel',
-      step1: 'Paso 1: el valor 5 espera en A.',
-      step2: 'Paso 2: f lleva 5 a 10.',
-      step3: 'g lleva 10 a 20. La composición da 20.',
+      step1: 'Paso 1: el valor 100 espera en A.',
+      step2: 'Paso 2: f lleva 100 a 1200.',
+      step3: 'g lleva 1200 a 1500. La composición da 1500.',
     },
   } as const;
 
@@ -613,7 +613,7 @@ test.describe('composition panel on touch screens', () => {
         await expect(page.locator('.composition-trace')).toContainText(labels.step2);
         await page.getByRole('button', { name: labels.next, exact: true }).tap();
         await expect(page.locator('.composition-trace')).toContainText(labels.step3);
-        await expect(page.locator('.composition-node-value')).toHaveText(['5', '10', '20']);
+        await expect(page.locator('.composition-node-value')).toHaveText(['100', '1200', '1500']);
         expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
 
         await page.getByRole('button', { name: labels.reset, exact: true }).tap();
@@ -674,7 +674,8 @@ test('composition values, diagram and playback survive resizing', async ({ page 
   const range = page.locator('.composition-controls input[type="range"]');
   await range.focus();
   for (let step = 0; step < 3; step += 1) await page.keyboard.press('ArrowRight');
-  await expect(page.locator('.composition-input-value')).toHaveText('8');
+  // Three steps of 10 from 100. Then 12 * 130 = 1560, and 1560 + 300 = 1860.
+  await expect(page.locator('.composition-input-value')).toHaveText('130');
 
   const snapshot = () =>
     page.evaluate(() => {
@@ -700,9 +701,9 @@ test('composition values, diagram and playback survive resizing', async ({ page 
     });
 
   await page.getByRole('button', { name: 'Next', exact: true }).click();
-  await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 8 to 16.');
+  await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 130 to 1560.');
   const before = await snapshot();
-  expect(before.nodes).toEqual(['8', '16', 'pending']);
+  expect(before.nodes).toEqual(['130', '1560', 'pending']);
   expect(before.activeLines).toBe(1);
   expect(before.viewBox).toBe('0 0 640 205');
   expect(before.svgWidth).toBeGreaterThan(0);
@@ -736,7 +737,7 @@ test('composition values, diagram and playback survive resizing', async ({ page 
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(lab).toHaveClass(/is-two-column/);
   await page.getByRole('button', { name: 'Reset', exact: true }).click();
-  await expect(page.locator('.composition-trace')).toHaveText('Step 1: the value 8 waits at A.');
+  await expect(page.locator('.composition-trace')).toHaveText('Step 1: the value 130 waits at A.');
 
   await page.evaluate(() => {
     const trace = document.querySelector('.composition-trace');
@@ -767,29 +768,29 @@ test('composition values, diagram and playback survive resizing', async ({ page 
     'aria-pressed',
     'true',
   );
-  await expect(page.locator('.composition-trace')).toContainText('Step 2: f sends 8 to 16.', {
+  await expect(page.locator('.composition-trace')).toContainText('Step 2: f sends 130 to 1560.', {
     timeout: 4_000,
   });
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(page.locator('.composition-trace')).toContainText(
-    'Step 3: g sends 16 to 26. The composition gives 26.',
+    'Step 3: g sends 1560 to 1860. The composition gives 1860.',
     { timeout: 4_000 },
   );
   // h(8) = 2 * 8 + 10 = 26, the same value as g(f(8)).
-  const direct = 'Step 4: h sends 8 directly to 26. The two paths agree.';
+  const direct = 'Step 4: h sends 130 directly to 1860. The two paths agree.';
   await expect(page.locator('.composition-trace')).toContainText(direct, { timeout: 4_000 });
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeDisabled();
 
   const log = await page.evaluate(
     () => (window as unknown as { __compositionTraceLog?: string[] }).__compositionTraceLog ?? [],
   );
-  expect(log[0]).toBe('Step 1: the value 8 waits at A.');
-  const step2 = log.indexOf('Step 2: f sends 8 to 16.');
-  const step3 = log.indexOf('Step 3: g sends 16 to 26. The composition gives 26.');
+  expect(log[0]).toBe('Step 1: the value 130 waits at A.');
+  const step2 = log.indexOf('Step 2: f sends 130 to 1560.');
+  const step3 = log.indexOf('Step 3: g sends 1560 to 1860. The composition gives 1860.');
   expect(step2).toBeGreaterThan(0);
   expect(step3).toBeGreaterThan(step2);
   const final = await snapshot();
-  expect(final.nodes).toEqual(['8', '16', '26']);
+  expect(final.nodes).toEqual(['130', '1560', '1860']);
   expect(final.trace).toBe(direct);
   expect(final.viewBox).toBe('0 0 640 205');
   expect(final.activeLines).toBe(3);
@@ -930,13 +931,13 @@ test.describe('reduced motion', () => {
     expect(seconds(durations.arrow)).toBeLessThanOrEqual(0.01);
 
     await page.getByRole('button', { name: 'Next', exact: true }).click();
-    await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 5 to 10.');
+    await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 100 to 1200.');
     // The moving dot is not shown, and the value is there immediately.
     await expect(page.locator('.traveller')).toBeHidden();
     await expect(page.locator('.composition-node-value').nth(1)).toHaveCSS('opacity', '1');
     await expect(page.locator('.composition-node-value').nth(1)).toHaveCSS('animation-name', 'none');
     await page.setViewportSize({ width: 390, height: 844 });
-    await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 5 to 10.');
+    await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 100 to 1200.');
     await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeDisabled();
     await expect(lab).toContainText('Motion is off');
 

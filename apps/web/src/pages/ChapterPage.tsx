@@ -11,6 +11,7 @@ import {
 import { getLesson } from '../content/index.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
+import { PrerequisiteLinks } from '../components/PrerequisiteLinks.tsx';
 import { ChapterReset } from '../components/ChapterReset.tsx';
 import { InlineText } from '../components/InlineText.tsx';
 import { lessonParts } from '../components/lessonForms.ts';
@@ -188,7 +189,11 @@ export function ChapterPage() {
             <span>{pick(PHASE_TITLES[module.phase])}</span>
             <span>
               {t('curriculum.prerequisites')}:{' '}
-              {module.prerequisites.join(', ') || t('curriculum.none')}
+              {module.prerequisites.length === 0 ? (
+                t('curriculum.none')
+              ) : (
+                <PrerequisiteLinks ids={module.prerequisites} />
+              )}
             </span>
           </div>
         </header>

@@ -20,6 +20,14 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Changed
 
+- Lesson 8.1 and its composition panel use one fictional pension rule: 12 monthly amounts, then a
+  yearly supplement. The formulas and the laws have their own form.
+- The home page gives the course name and its subtitle. Before your first lesson, it shows the idea of
+  the course in one square with one question.
+- Each prerequisite has its title and a link. "Excel Casting" is after "Sources" in the menu, and the
+  curriculum links to it.
+- The note about the review of an assessment is one line below its title.
+- Numbers in the lessons have one format.
 - The lesson figures are larger on a wide page. On a phone their text is 12px or more.
 - The composition panel asks for the prediction first, and `Next` is the main button. The two paths
   have different lines from the start.

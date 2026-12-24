@@ -85,16 +85,16 @@ async function seedForgedPass(page: Page, moduleId: string): Promise<void> {
 test('the dashboard loads in English and gives the main routes', async ({ page }) => {
   await page.goto('/en/dashboard');
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Dashboard' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Categorical TypeScript' })).toBeVisible();
   // The topbar collapses into the drawer at narrow widths, so compare the links by text.
   const navTexts = await page.locator('nav.topbar-nav a').allInnerTexts();
   expect(navTexts).toEqual([
-    'Dashboard',
+    'Home',
     'Curriculum',
     'Workbench',
-    'Excel Casting',
     'Glossary',
     'Sources',
+    'Excel Casting',
     'Settings',
   ]);
   // The fresh card starts at M01.
@@ -803,7 +803,7 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
 
     await page.goto(`/en/assessment/${moduleId}`);
     await expect(
-      page.getByText(`An agent wrote and reviewed this assessment (${moduleId}).`),
+      page.getByText('An agent wrote and reviewed this assessment.'),
     ).toBeVisible();
     await expect(
       page.getByText(/The reference answers appear after a pass or three attempts\./),
@@ -921,7 +921,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     page.getByRole('heading', { level: 1, name: /C06 Complete offline actuarial SPA/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: C05.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: C05 Configurable business-rule engine.'),
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
@@ -931,7 +931,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     page.getByRole('heading', { level: 1, name: /C05 Configurable business-rule engine/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: C04.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: C04 Benefit classification and weighting exercise.'),
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
@@ -941,7 +941,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     page.getByRole('heading', { level: 1, name: /C04 Benefit classification and weighting exercise/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: C03.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: C03 Participant data validation and reconciliation.'),
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
@@ -951,7 +951,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     page.getByRole('heading', { level: 1, name: /C03 Participant data validation and reconciliation/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: C02.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: C02 Actuarial equivalence library.'),
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
@@ -961,7 +961,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     page.getByRole('heading', { level: 1, name: /C02 Actuarial equivalence library/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: C01.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: C01 Pension eligibility and vesting engine.'),
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
@@ -971,7 +971,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     page.getByRole('heading', { level: 1, name: /C01 Pension eligibility and vesting engine/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13 Exponential objects, M14 Universal properties and isomorphisms.'),
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone attempt' })).toHaveCount(0);
@@ -987,7 +987,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   await expect(c01Card).toBeHidden();
   await capstoneSection.getByRole('heading', { name: 'Capstones' }).click();
   await expect(
-    c01Card.getByText('Locked until these prerequisites pass: M13, M14.'),
+    c01Card.getByText('Locked until these prerequisites pass: M13 Exponential objects, M14 Universal properties and isomorphisms.'),
   ).toBeVisible();
   await expect(capstoneSection.getByRole('link', { name: 'Open workspace' })).toHaveCount(0);
 
@@ -1197,7 +1197,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     has: page.getByRole('heading', { name: /C03/ }),
   });
   await expect(
-    c03LockedCard.getByText('Locked until these prerequisites pass: C02.'),
+    c03LockedCard.getByText('Locked until these prerequisites pass: C02 Actuarial equivalence library.'),
   ).toBeVisible();
   await expect(c03LockedCard.getByRole('link', { name: 'Open workspace' })).toHaveCount(0);
   await page.goto('/en/capstone/C02');
@@ -1789,7 +1789,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     page.getByRole('heading', { level: 1, name: /C06 Complete offline actuarial SPA/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: C05.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: C05 Configurable business-rule engine.'),
   ).toHaveCount(0);
   await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
@@ -1964,7 +1964,7 @@ test('a forged capstone pass in browser storage cannot open the workspace', asyn
 
   await page.goto('/en/capstone/C01');
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13 Exponential objects, M14 Universal properties and isomorphisms.'),
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Submit capstone' })).toHaveCount(0);
@@ -1982,7 +1982,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     page.getByRole('heading', { level: 1, name: /D02 Bond cash-flow and duration engine/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13 Exponential objects, M14 Universal properties and isomorphisms.'),
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Run TypeScript' })).toHaveCount(0);
@@ -1993,7 +1993,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     page.getByRole('heading', { level: 1, name: /D03 Double-entry ledger balancing/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13 Exponential objects, M14 Universal properties and isomorphisms.'),
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Run TypeScript' })).toHaveCount(0);
@@ -2004,7 +2004,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     page.getByRole('heading', { level: 1, name: /D04 Seeded simulation and regression/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13 Exponential objects, M14 Universal properties and isomorphisms.'),
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Run TypeScript' })).toHaveCount(0);
@@ -2015,7 +2015,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     page.getByRole('heading', { level: 1, name: /D05 Relational integrity engine/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13 Exponential objects, M14 Universal properties and isomorphisms.'),
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Run TypeScript' })).toHaveCount(0);
@@ -2029,7 +2029,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13 Exponential objects, M14 Universal properties and isomorphisms.'),
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Run TypeScript' })).toHaveCount(0);
@@ -2040,7 +2040,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     page.getByRole('heading', { level: 1, name: /D01 Claims and reserve pipeline/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13 Exponential objects, M14 Universal properties and isomorphisms.'),
   ).toBeVisible();
   await expect(page.locator('.capstone-editor')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Run TypeScript' })).toHaveCount(0);
@@ -2050,7 +2050,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
 
   await page.goto('/en/capstone/D01');
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13 Exponential objects, M14 Universal properties and isomorphisms.'),
   ).toHaveCount(0);
   await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
@@ -2208,7 +2208,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     page.getByRole('heading', { level: 1, name: /D02 Bond cash-flow and duration engine/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13 Exponential objects, M14 Universal properties and isomorphisms.'),
   ).toHaveCount(0);
   await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
@@ -2366,7 +2366,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     page.getByRole('heading', { level: 1, name: /D03 Double-entry ledger balancing/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13 Exponential objects, M14 Universal properties and isomorphisms.'),
   ).toHaveCount(0);
   await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
@@ -2524,7 +2524,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     page.getByRole('heading', { level: 1, name: /D04 Seeded simulation and regression/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13 Exponential objects, M14 Universal properties and isomorphisms.'),
   ).toHaveCount(0);
   await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
@@ -2682,7 +2682,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     page.getByRole('heading', { level: 1, name: /D05 Relational integrity engine/ }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13 Exponential objects, M14 Universal properties and isomorphisms.'),
   ).toHaveCount(0);
   await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(
@@ -2843,7 +2843,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     }),
   ).toBeVisible();
   await expect(
-    page.getByText('This capstone is locked. Pass these prerequisites first: M13, M14.'),
+    page.getByText('This capstone is locked. Pass these prerequisites first: M13 Exponential objects, M14 Universal properties and isomorphisms.'),
   ).toHaveCount(0);
   await expect(page.getByText(/The course does not compile, run or verify your code/)).toBeVisible();
   await expect(

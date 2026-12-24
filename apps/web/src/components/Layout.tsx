@@ -9,9 +9,9 @@ const NAV = [
   { path: 'dashboard', key: 'nav.dashboard' },
   { path: 'curriculum', key: 'nav.curriculum' },
   { path: 'workbench', key: 'nav.workbench' },
-  { path: 'excel', key: 'nav.excel' },
   { path: 'glossary', key: 'nav.glossary' },
   { path: 'sources', key: 'nav.sources' },
+  { path: 'excel', key: 'nav.excel' },
   { path: 'settings', key: 'nav.settings' },
 ] as const;
 

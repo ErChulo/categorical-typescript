@@ -210,11 +210,10 @@ export function AssessmentPage() {
         <p className="lead">
           <span className="mono muted">{module.id}</span> {pick(module.title)}
         </p>
+        <p className="small muted" role="note">
+          {t('assessment.reviewedNotice')}
+        </p>
       </header>
-
-      <p className="banner" role="note">
-        {t('assessment.reviewedNotice', { module: module.id })}
-      </p>
 
       {needed.length > 0 && (
         <p className="banner banner-warn">

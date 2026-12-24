@@ -13,6 +13,8 @@ import { StatusBadge } from '../components/StatusBadge.tsx';
 import { PassingPolicy } from '../components/PassingPolicy.tsx';
 import { CoursePath } from '../components/CoursePath.tsx';
 import { CapstoneList } from '../components/CapstoneList.tsx';
+import { DiagramFigure } from '../components/DiagramFigure.tsx';
+import { homeFigure } from '../content/homeFigure.ts';
 import { RunHistory } from '../components/RunHistory.tsx';
 
 export function DashboardPage() {
@@ -26,13 +28,15 @@ export function DashboardPage() {
       record.capstones[capstone.id]?.passedAt == null &&
       capstoneMissingPrerequisites(record, capstone).length === 0,
   );
+  const atStart = next?.module.id === 'M01' && next.state === 'AVAILABLE';
   const nextLesson = next?.module.lessons.find((lesson) => lesson.id === next.lessonId);
 
   return (
     <div className="stack">
       <header className="page-head">
-        <h1>{t('dash.title')}</h1>
-        <p className="lead">{t('dash.lead')}</p>
+        <h1>{t('app.title')}</h1>
+        <p className="lead">{t('dash.subtitle')}</p>
+        <p>{t('dash.lead')}</p>
       </header>
 
       {next === null && completionState(record, COURSE_MODULES).complete && (
@@ -47,9 +51,7 @@ export function DashboardPage() {
       {next !== null ? (
         <section>
           <h2>
-            {next.module.id === 'M01' && next.state === 'AVAILABLE'
-              ? t('dash.start')
-              : t('dash.continue')}
+            {atStart ? t('dash.start') : t('dash.continue')}
           </h2>
           <div className="row-gap">
             <h3 className="module-title" style={{ margin: 0 }}>
@@ -83,6 +85,13 @@ export function DashboardPage() {
           <Link className="button button-ghost" to={`/${lang}/curriculum`}>
             {t('dash.openCurriculum')}
           </Link>
+        </section>
+      )}
+
+      {atStart && (
+        <section className="home-idea">
+          <h2>{t('dash.idea')}</h2>
+          <DiagramFigure figure={homeFigure(lang)} />
         </section>
       )}
 

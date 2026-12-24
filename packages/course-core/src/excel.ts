@@ -147,7 +147,7 @@ export interface CompositionCastModel {
   readonly offset: number;
 }
 
-/** f(x) = 2x and g(y) = y + 10, the same functions as the M08 visual. */
+/** f(x) = 2x and g(y) = y + 10. */
 export const COMPOSITION_CAST_MODEL: CompositionCastModel = { factor: 2, offset: 10 };
 
 export interface CastCase {

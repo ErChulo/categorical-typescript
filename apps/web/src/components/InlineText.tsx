@@ -30,8 +30,14 @@ function formula(text: string): ReactNode[] {
   });
 }
 
+/** A formula of this length fits on one line of a phone, so it does not break. */
+const SHORT = 20;
+
 export function Formula({ text }: { text: string }) {
-  return <span className="inline-math">{formula(text.startsWith(MARK) ? text.slice(MARK.length) : text)}</span>;
+  const shown = text.startsWith(MARK) ? text.slice(MARK.length) : text;
+  return (
+    <span className={shown.length <= SHORT ? 'inline-math is-short' : 'inline-math'}>{formula(shown)}</span>
+  );
 }
 
 /** The links of the lesson around a text. Outside a lesson there are none. */

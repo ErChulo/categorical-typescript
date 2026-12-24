@@ -17,6 +17,7 @@ import {
 import { getCapstoneAssessment } from '../content/index.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
+import { PrerequisiteLinks, PrerequisiteText } from '../components/PrerequisiteLinks.tsx';
 import { useCode } from '../state/CodeContext.tsx';
 import { codeHighlight } from '../highlight/theme.ts';
 import { Brief } from '../components/Brief.tsx';
@@ -78,7 +79,11 @@ export function CapstonePage() {
           <span>{capstone.required ? t('capstone.required') : t('capstone.optional')}</span>
           <span>
             {t('capstone.prerequisites')}:{' '}
-            {capstone.prerequisites.join(', ') || t('curriculum.none')}
+            {capstone.prerequisites.length === 0 ? (
+              t('curriculum.none')
+            ) : (
+              <PrerequisiteLinks ids={capstone.prerequisites} />
+            )}
           </span>
           <span>
             {t('capstone.review')}: {t(`capstone.status.${reviewStatus}` as const)}
@@ -90,7 +95,7 @@ export function CapstonePage() {
 
       {locked ? (
         <p className="banner banner-warn" role="status">
-          {t('capstone.locked', { prerequisites: missing.join(', ') })}
+          <PrerequisiteText text={t('capstone.locked')} ids={missing} />
         </p>
       ) : passed ? (
         <p className="banner" role="status">

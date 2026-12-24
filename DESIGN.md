@@ -66,7 +66,7 @@ Space and shape
 
 ## Layout
 
-- One blue header, 3.5rem tall, holds the mark, the wordmark, five nav links, the language
+- One blue header, 3.5rem tall, holds the mark, the wordmark, seven nav links, the language
   switch and the theme switch. Below 1000px the links move into a drawer that exists only
   while open.
 - The chapter page is a two-column docs page: a 15rem lesson rail (the only lesson index) and
@@ -139,6 +139,12 @@ Space and shape
   can do now. A gap stops the composite. It has no motion and no reward symbol.
 - Formula: `.inline-math`, a serif face with real superscripts. Code stays in mono. A learner can
   see which one is a law and which one is a program.
+  A formula of 20 characters or fewer never breaks across two lines.
+- Number: up to six digits have no separator, as in the code and in an answer. From a million, a
+  space separates each group of three digits.
+- Prerequisite: its id, its title and a link to its page. An id alone is not sufficient.
+- Home: the course name, the subtitle and the next lesson. Before the first lesson, one commuting
+  square shows the method of the course.
 - Rule: the quoted business rule has a full 1px hairline and `--bg-subtle`.
 - What each check shows: one hairline row for the compiler, one for the tests, one for the
   proof, one for a limit. The lesson data gives the kind.

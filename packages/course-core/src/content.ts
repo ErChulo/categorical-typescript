@@ -674,11 +674,12 @@ const compositionVisualSchema = z
     caption: localizedTextSchema,
     model: z
       .object({
-        min: z.number().int().min(0).max(100),
-        max: z.number().int().min(1).max(100),
-        initial: z.number().int().min(0).max(100),
-        factor: z.number().int().min(1).max(10),
-        offset: z.number().int().min(-100).max(100),
+        min: z.number().int().min(0).max(1000),
+        max: z.number().int().min(1).max(1000),
+        initial: z.number().int().min(0).max(1000),
+        stride: z.number().int().min(1).max(100).optional(),
+        factor: z.number().int().min(1).max(12),
+        offset: z.number().int().min(-1000).max(1000),
       })
       .strict(),
   })
@@ -689,6 +690,10 @@ const compositionVisualSchema = z
     }
     if (value.model.initial < value.model.min || value.model.initial > value.model.max) {
       ctx.addIssue({ code: 'custom', path: ['model', 'initial'], message: 'initial must be inside the range.' });
+    }
+    const { min, max, initial, stride = 1 } = value.model;
+    if ((initial - min) % stride !== 0 || (max - min) % stride !== 0) {
+      ctx.addIssue({ code: 'custom', path: ['model', 'stride'], message: 'initial and max must be on a stride from min.' });
     }
   });
 

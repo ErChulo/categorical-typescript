@@ -355,7 +355,7 @@ export function CompositionLab({
           type="range"
           min={visual.model.min}
           max={visual.model.max}
-          step={1}
+          step={visual.model.stride ?? 1}
           value={state.input}
           onChange={(event) => {
             changeInput(Number(event.target.value));
