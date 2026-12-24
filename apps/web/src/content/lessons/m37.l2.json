@@ -171,7 +171,37 @@
           "en": "But the meaning of each `if` depends on the lines before it. `days <= 90` means \"from 31 to 90\" only because of the line above. A person of the office cannot compare it with the four sentences line by line.",
           "es": "Pero el significado de cada `if` depende de las líneas anteriores. `days <= 90` significa «de 31 a 90» solo por la línea de arriba. Una persona de la oficina no puede compararlo con las cuatro frases línea por línea."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "Somebody puts the line `days <= 90` before the line `days <= 30`. Which fee does a payment get that is 10 days late?",
+          "es": "Alguien pone la línea `days <= 90` antes de la línea `days <= 30`. ¿Qué comisión recibe un pago con 10 días de retraso?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "5 euros",
+              "es": "5 euros"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The program does not come to that line. 10 is also not more than 90.",
+              "es": "El programa no llega a esa línea. 10 tampoco es más de 90."
+            }
+          },
+          {
+            "text": {
+              "en": "20 euros",
+              "es": "20 euros"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The first condition that is true gives the result. No line changed, only the order.",
+              "es": "La primera condición verdadera da el resultado. No ha cambiado ninguna línea, solo el orden."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -274,7 +304,150 @@
         "compiler",
         "tests",
         "proof"
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "This is `badTable` from the code, and not the rule. An arrow goes from a day to each row that accepts it. In a good table, each day has exactly one arrow. Day 30 has none, and day 90 has two.",
+          "es": "Esta es `badTable` del código, y no la regla. Una flecha va de un día a cada fila que lo acepta. En una buena tabla, cada día tiene exactamente una flecha. El día 30 no tiene ninguna, y el día 90 tiene dos."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "gap-and-conflict",
+          "title": "A table with a gap and a conflict",
+          "objects": [
+            {
+              "id": "a",
+              "label": "29"
+            },
+            {
+              "id": "b",
+              "label": "30"
+            },
+            {
+              "id": "c",
+              "label": "90"
+            },
+            {
+              "id": "d",
+              "label": "91"
+            },
+            {
+              "id": "r",
+              "label": "B1"
+            },
+            {
+              "id": "s",
+              "label": "B2"
+            },
+            {
+              "id": "u",
+              "label": "B3"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "when",
+              "from": "a",
+              "to": "r"
+            },
+            {
+              "id": "g",
+              "label": "when",
+              "from": "c",
+              "to": "s"
+            },
+            {
+              "id": "h",
+              "label": "when",
+              "from": "c",
+              "to": "u"
+            },
+            {
+              "id": "i",
+              "label": "when",
+              "from": "d",
+              "to": "u"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "d",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "id": "r",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "x": 1,
+                "y": 2
+              },
+              {
+                "id": "u",
+                "x": 1,
+                "y": 3
+              }
+            ]
+          }
+        },
+        "values": {
+          "r": "days < 30",
+          "s": "31 … 90",
+          "u": "days >= 90"
+        },
+        "check": {
+          "question": {
+            "en": "You change B1 to `days <= 30`. Is the table then a total function?",
+            "es": "Cambias B1 a `days <= 30`. ¿Es entonces la tabla una función total?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Yes: each day has a row.",
+                "es": "Sí: cada día tiene una fila."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The table is now complete, but complete is only one of the two properties.",
+                "es": "La tabla ahora es completa, pero esa es solo una de las dos propiedades."
+              }
+            },
+            {
+              "text": {
+                "en": "No: day 90 still has two rows.",
+                "es": "No: el día 90 todavía tiene dos filas."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "A gap and a conflict are two different mistakes. Correct B3 to `days > 90` also.",
+                "es": "Un hueco y un conflicto son dos errores distintos. Corrige también B3 a `days > 90`."
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "example": {

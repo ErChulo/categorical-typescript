@@ -170,7 +170,48 @@
           "en": "But nobody tells you that a requirement has no test. A mistake such as `R33` also gives no error.",
           "es": "Pero nadie te dice que un requisito no tiene prueba. Un error como `R33` tampoco da ningún error."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "All the tests pass, and no test has `R2` in its name. What do you know about R2?",
+          "es": "Todas las pruebas pasan, y ninguna prueba tiene `R2` en su nombre. ¿Qué sabes de R2?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "It is correct.",
+              "es": "Es correcto."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The tests that pass are about other requirements.",
+              "es": "Las pruebas que pasan tratan de otros requisitos."
+            }
+          },
+          {
+            "text": {
+              "en": "It is wrong.",
+              "es": "Es incorrecto."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "No test failed, and no test looked at R2 by name. The program can be correct.",
+              "es": "Ninguna prueba ha fallado, y ninguna ha mirado R2 por su nombre. El programa puede ser correcto."
+            }
+          },
+          {
+            "text": {
+              "en": "Nothing.",
+              "es": "Nada."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "And nobody tells you. The next section makes the program tell you.",
+              "es": "Y nadie te lo dice. En la sección siguiente, el programa te lo dice."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -190,7 +231,147 @@
           "en": "Read the relation in the two directions. `checksOf(id)` answers \"What must I test again?\". `uncovered(checks)` answers \"What did we forget?\".",
           "es": "Lee la relación en las dos direcciones. `checksOf(id)` responde a «¿Qué debo probar otra vez?». `uncovered(checks)` responde a «¿Qué hemos olvidado?»."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Each arrow goes from a check to a requirement that it covers. Follow the arrows back to a requirement to read `checksOf`. A requirement with no arrow is in `uncovered`.",
+          "es": "Cada flecha va de una comprobación a un requisito que cubre. Sigue las flechas hacia atrás desde un requisito para leer `checksOf`. Un requisito sin flecha está en `uncovered`."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "covers",
+          "title": "A relation between checks and requirements",
+          "objects": [
+            {
+              "id": "a",
+              "label": "age 59"
+            },
+            {
+              "id": "b",
+              "label": "age 60"
+            },
+            {
+              "id": "c",
+              "label": "many years"
+            },
+            {
+              "id": "r",
+              "label": "R1"
+            },
+            {
+              "id": "s",
+              "label": "R2"
+            },
+            {
+              "id": "u",
+              "label": "R3"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "covers",
+              "from": "a",
+              "to": "r"
+            },
+            {
+              "id": "g",
+              "label": "covers",
+              "from": "b",
+              "to": "r"
+            },
+            {
+              "id": "h",
+              "label": "covers",
+              "from": "b",
+              "to": "s"
+            },
+            {
+              "id": "i",
+              "label": "covers",
+              "from": "c",
+              "to": "u"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "r",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "u",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "You remove the check `age 60`. Which requirement has no check then?",
+            "es": "Quitas la comprobación `age 60`. ¿Qué requisito queda sin comprobación?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "R1",
+                "es": "R1"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "R1 still has the arrow from `age 59`.",
+                "es": "R1 todavía tiene la flecha de `age 59`."
+              }
+            },
+            {
+              "text": {
+                "en": "R2",
+                "es": "R2"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Its only arrow comes from `age 60`, so `uncovered` gives `['R2']`.",
+                "es": "Su única flecha viene de `age 60`, así que `uncovered` da `['R2']`."
+              }
+            },
+            {
+              "text": {
+                "en": "R3",
+                "es": "R3"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "R3 has its arrow from `many years`.",
+                "es": "R3 tiene su flecha de `many years`."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

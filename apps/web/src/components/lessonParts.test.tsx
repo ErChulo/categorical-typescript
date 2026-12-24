@@ -18,7 +18,7 @@ const figures = sections.flatMap((section) => section.figure ?? []);
 
 describe('lesson figures', () => {
   it('draws each figure inside its frame, in both directions, and no boxes touch', () => {
-    expect(figures).toHaveLength(44);
+    expect(figures).toHaveLength(50);
     for (const figure of figures) {
       const graph = figureGraph(figure);
       for (const [turned, compact] of [

@@ -174,7 +174,48 @@
           "en": "The type of the function is `(text: string) => number`. It does not say that the function can fail. The caller can forget the `try`, and the compiler says nothing. In the `catch` you have only a message as text.",
           "es": "El tipo de la función es `(text: string) => number`. No dice que la función puede fallar. Quien la llama puede olvidar el `try`, y el compilador no dice nada. En el `catch` tienes solo un mensaje como texto."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A member writes the salary in quotation marks: `{\"plan\":\"plus\",\"salary\":\"200\"}`. What does `simpleContribution` do?",
+          "es": "Un miembro escribe el salario entre comillas: `{\"plan\":\"plus\",\"salary\":\"200\"}`. ¿Qué hace `simpleContribution`?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "It throws an exception.",
+              "es": "Lanza una excepción."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The text is correct JSON and the plan is known, so nothing throws.",
+              "es": "El texto es JSON correcto y el plan es conocido, así que nada lanza una excepción."
+            }
+          },
+          {
+            "text": {
+              "en": "It gives `16`.",
+              "es": "Da `16`."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "JavaScript changes the text to a number in the multiplication. The wrong field passes, and nobody sees it.",
+              "es": "JavaScript convierte el texto en un número en la multiplicación. El campo incorrecto pasa, y nadie lo ve."
+            }
+          },
+          {
+            "text": {
+              "en": "It gives `NaN`.",
+              "es": "Da `NaN`."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This occurs for a text that is not a number, such as `\"two\"`.",
+              "es": "Esto ocurre con un texto que no es un número, como `\"two\"`."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -194,7 +235,168 @@
           "en": "Each step has its own error type. `then` joins them: the error type of the full calculation is the union `E | F`. You know the operation from module 26. Only the union is new.",
           "es": "Cada paso tiene su propio tipo de error. `then` los une: el tipo de error del cálculo completo es la unión `E | F`. Conoces la operación del módulo 26. Solo la unión es nueva."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "A correct text goes down through the three steps. Each step has one exit with its own reason. After an exit, `then` does not call the next step.",
+          "es": "Un texto correcto baja por los tres pasos. Cada paso tiene una salida con su propio motivo. Después de una salida, `then` no llama al paso siguiente."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "three-exits",
+          "title": "One way down, three exits",
+          "objects": [
+            {
+              "id": "t",
+              "label": "string"
+            },
+            {
+              "id": "u",
+              "label": "unknown"
+            },
+            {
+              "id": "i",
+              "label": "Input"
+            },
+            {
+              "id": "n",
+              "label": "number"
+            },
+            {
+              "id": "x",
+              "label": "'not-json'"
+            },
+            {
+              "id": "y",
+              "label": "'wrong-field'"
+            },
+            {
+              "id": "z",
+              "label": "'unknown-plan'"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "attempt",
+              "from": "t",
+              "to": "u"
+            },
+            {
+              "id": "g",
+              "label": "check",
+              "from": "u",
+              "to": "i"
+            },
+            {
+              "id": "h",
+              "label": "contribution",
+              "from": "i",
+              "to": "n"
+            },
+            {
+              "id": "p",
+              "label": "error",
+              "from": "t",
+              "to": "x"
+            },
+            {
+              "id": "q",
+              "label": "error",
+              "from": "u",
+              "to": "y"
+            },
+            {
+              "id": "r",
+              "label": "error",
+              "from": "i",
+              "to": "z"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "t",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "u",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "i",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "n",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "id": "x",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "y",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "z",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "A text has two mistakes: the plan is `gold`, and the salary is a text. Which reason does the member get?",
+            "es": "Un texto tiene dos errores: el plan es `gold`, y el salario es un texto. ¿Qué motivo recibe el miembro?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`'wrong-field'`",
+                "es": "`'wrong-field'`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "`check` comes before `contribution`, and the first exit ends the calculation. To get the two reasons, you need the applicative of module 25.",
+                "es": "`check` va antes que `contribution`, y la primera salida termina el cálculo. Para recibir los dos motivos, necesitas el aplicativo del módulo 25."
+              }
+            },
+            {
+              "text": {
+                "en": "`'unknown-plan'`",
+                "es": "`'unknown-plan'`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The program looks at the plan name only in the last step. It does not get there.",
+                "es": "El programa mira el nombre del plan solo en el último paso. No llega allí."
+              }
+            },
+            {
+              "text": {
+                "en": "The two reasons",
+                "es": "Los dos motivos"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "An `Outcome` holds one error. The steps go in order.",
+                "es": "Un `Outcome` contiene un solo error. Los pasos van en orden."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

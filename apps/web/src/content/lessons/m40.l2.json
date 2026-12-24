@@ -169,7 +169,48 @@
           "en": "You write each field two times: one time in the interface and one time in the check. For 30 fields the two lists can become different. A new field in the interface with no check compiles, if the function uses an assertion.",
           "es": "Escribes cada campo dos veces: una vez en la interfaz y otra en la comprobación. Con 30 campos las dos listas pueden llegar a ser distintas. Un campo nuevo en la interfaz sin comprobación compila, si la función usa una aserción."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The payments of a file are `[100, 1.5]`. What does `simpleRead` tell the other office?",
+          "es": "Los pagos de un archivo son `[100, 1.5]`. ¿Qué dice `simpleRead` a la otra oficina?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`payments.1`",
+              "es": "`payments.1`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The rule asks for this place, but the simple solution does not keep it.",
+              "es": "La regla pide este lugar, pero la solución simple no lo conserva."
+            }
+          },
+          {
+            "text": {
+              "en": "`undefined`",
+              "es": "`undefined`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The office knows that something is wrong, and not where.",
+              "es": "La oficina sabe que algo está mal, pero no dónde."
+            }
+          },
+          {
+            "text": {
+              "en": "The two payments",
+              "es": "Los dos pagos"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "1.5 is not a whole number of cents, so the check fails.",
+              "es": "1.5 no es un número entero de céntimos, así que la comprobación falla."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -189,7 +230,129 @@
           "en": "The reader builds a new value with only the known fields. So the sender cannot change it later, and unknown fields do not enter. For a deep copy with no check you can use `structuredClone(value)`, but a copy is not a check.",
           "es": "El lector crea un valor nuevo con solo los campos conocidos. Por eso quien lo envía no puede cambiarlo más tarde, y los campos desconocidos no entran. Para una copia profunda sin comprobación puedes usar `structuredClone(value)`, pero una copia no es una comprobación."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Each box is a reader, and below it is the place that it receives. `record` adds the name of a field, and `list` adds an index. So an error always knows its place.",
+          "es": "Cada caja es un lector, y debajo está el lugar que recibe. `record` añade el nombre de un campo, y `list` añade un índice. Por eso un error conoce siempre su lugar."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "reader-tree",
+          "title": "A large reader from small readers",
+          "objects": [
+            {
+              "id": "r",
+              "label": "record"
+            },
+            {
+              "id": "t",
+              "label": "text"
+            },
+            {
+              "id": "l",
+              "label": "list"
+            },
+            {
+              "id": "c",
+              "label": "cents"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "name",
+              "from": "r",
+              "to": "t"
+            },
+            {
+              "id": "g",
+              "label": "payments",
+              "from": "r",
+              "to": "l"
+            },
+            {
+              "id": "h",
+              "label": "1",
+              "from": "l",
+              "to": "c"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "r",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "t",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "l",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "r": "''",
+          "t": "name",
+          "l": "payments",
+          "c": "payments.1"
+        },
+        "check": {
+          "question": {
+            "en": "The file has `payments: '100'`, a text and not a list. Which error does `delivery` give?",
+            "es": "El archivo tiene `payments: '100'`, un texto y no una lista. ¿Qué error da `delivery`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`payments: not a list`",
+                "es": "`payments: not a list`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "`list` checks its own part first, and it does not call `cents`.",
+                "es": "`list` comprueba primero su propia parte, y no llama a `cents`."
+              }
+            },
+            {
+              "text": {
+                "en": "`payments.0: not cents`",
+                "es": "`payments.0: not cents`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "There is no element 0, because `list` stops before it reads the elements.",
+                "es": "No hay elemento 0, porque `list` para antes de leer los elementos."
+              }
+            },
+            {
+              "text": {
+                "en": "`payments: not a text`",
+                "es": "`payments: not a text`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The value is a text. The reader at this place wants a list.",
+                "es": "El valor es un texto. El lector de este lugar quiere una lista."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
