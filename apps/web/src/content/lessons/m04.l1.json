@@ -6,40 +6,104 @@
     "en": "Read a diagnostic and debug",
     "es": "Leer un diagnóstico y depurar"
   },
-  "concepts": ["C-DIAGNOSTICS"],
+  "concepts": [
+    "C-DIAGNOSTICS"
+  ],
   "instructionalContract": {
-    "IC01": { "status": "present", "evidence": "sections.0 names the cost of a guess after a failure" },
-    "IC02": { "status": "present", "evidence": "prerequisites: module M03 and lesson M03.L3" },
-    "IC03": { "status": "present", "evidence": "sections.0 to sections.4" },
-    "IC04": { "status": "planned" },
-    "IC05": { "status": "present", "evidence": "TS2322, src/rate.ts(2,3) and the first stack frame in sections.1 and sections.2" },
-    "IC06": { "status": "planned" },
-    "IC07": { "status": "present", "evidence": "the rate.ts and crash.ts blocks in example.steps" },
-    "IC08": { "status": "present", "evidence": "--noEmit, --enable-source-maps and --inspect in sections.1 and sections.2 and example.steps" },
-    "IC09": { "status": "present", "evidence": "the fixed rate.ts and the clean check in example.steps" },
-    "IC10": { "status": "present", "evidence": "the TS2322 diagnostic and the runtime stack in sections.1 and sections.2" },
-    "IC11": { "status": "present", "evidence": "sections.3 names what a diagnostic and a stack do not prove" },
-    "IC12": { "status": "present", "evidence": "example.steps" },
-    "IC13": { "status": "present", "evidence": "practice and exercise M04.L1.E1" },
-    "IC14": { "status": "planned" },
-    "IC15": { "status": "present", "evidence": "example.intro uses the project from lesson 3.3, and sections.4 names the next lesson" },
-    "IC16": { "status": "present", "evidence": "provenance.sourceRefs" }
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 names the cost of a guess after a failure"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites: module M03 and lesson M03.L3"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.4"
+    },
+    "IC04": {
+      "status": "planned"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "TS2322, src/rate.ts(2,3) and the first stack frame in sections.1 and sections.2"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "the rate.ts and crash.ts blocks in example.steps"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "--noEmit, --enable-source-maps and --inspect in sections.1 and sections.2 and example.steps"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "the fixed rate.ts and the clean check in example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the TS2322 diagnostic and the runtime stack in sections.1 and sections.2"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 names what a diagnostic and a stack do not prove"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice and exercise M04.L1.E1"
+    },
+    "IC14": {
+      "status": "planned"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "example.intro uses the project from lesson 3.3, and sections.4 names the next lesson"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
   },
   "prerequisites": {
-    "modules": ["M03"],
-    "lessons": ["M03.L3"]
+    "modules": [
+      "M03"
+    ],
+    "lessons": [
+      "M03.L3"
+    ]
   },
   "version": {
     "minimum": "7.0.2",
     "features": [],
-    "compilerOptions": ["strict", "target", "module", "moduleResolution", "sourceMap", "outDir", "rootDir"],
-    "runtime": { "node": ">=22.11.0", "browser": "ES2022" },
+    "compilerOptions": [
+      "strict",
+      "target",
+      "module",
+      "moduleResolution",
+      "sourceMap",
+      "outDir",
+      "rootDir"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
     "compatibility": "compatible",
     "deprecations": []
   },
   "provenance": {
     "status": "pending",
-    "classification": ["EX-002"],
+    "classification": [
+      "EX-002"
+    ],
     "origin": "documented-rule-adaptation",
     "domain": null,
     "sourceRefs": [
@@ -128,7 +192,48 @@
           "en": "Fix the value and run the same command. A clean check prints nothing and exits with code 0. No output means no diagnostic. It does not prove that the program is correct.",
           "es": "Corrige el valor y ejecuta el mismo comando. Una comprobación limpia no imprime nada y termina con el código 0. Sin salida significa que no hay diagnóstico. No demuestra que el programa sea correcto."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The function must give `x * 2`, but somebody wrote `x + 2`. What does the check print?",
+          "es": "La función debe dar `x * 2`, pero alguien escribió `x + 2`. ¿Qué imprime la comprobación?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "Nothing",
+              "es": "Nada"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The two are numbers, so the types agree. The next lesson finds this mistake with a test.",
+              "es": "Los dos son números, así que los tipos coinciden. La lección siguiente encuentra este error con una prueba."
+            }
+          },
+          {
+            "text": {
+              "en": "Error TS2322",
+              "es": "El error TS2322"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "TS2322 is for a value of a wrong type. `x + 2` is a number.",
+              "es": "TS2322 es para un valor de un tipo incorrecto. `x + 2` es un número."
+            }
+          },
+          {
+            "text": {
+              "en": "The line and the column of `+`",
+              "es": "La línea y la columna de `+`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The compiler does not know what you wanted to calculate.",
+              "es": "El compilador no sabe qué querías calcular."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -160,7 +265,113 @@
           "en": "A debugger client, such as the one in an editor, attaches to that URL. The Node.js page lists several clients.",
           "es": "Un cliente de depuración, como el de un editor, se conecta a esa URL. La página de Node.js enumera varios clientes."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The arrows show the order of the program: line 4 calls `fail`, and line 2 throws. The report starts at the end of this path. So the first frame is line 2, and the next frame is line 4.",
+          "es": "Las flechas muestran el orden del programa: la línea 4 llama a `fail`, y la línea 2 lanza el error. El informe empieza al final de este camino. Por eso el primer marco es la línea 2, y el siguiente es la línea 4."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "call-path",
+          "title": "The program goes down, the report goes up",
+          "objects": [
+            {
+              "id": "a",
+              "label": "src/crash.ts:4"
+            },
+            {
+              "id": "b",
+              "label": "src/crash.ts:2"
+            },
+            {
+              "id": "c",
+              "label": "Error"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "call",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "throw",
+              "from": "b",
+              "to": "c"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "fail()",
+          "b": "throw",
+          "c": "boom"
+        },
+        "check": {
+          "question": {
+            "en": "Line 9 calls `a`. In `a`, line 5 calls `b`. In `b`, line 2 throws. In which order does the report name the lines?",
+            "es": "La línea 9 llama a `a`. En `a`, la línea 5 llama a `b`. En `b`, la línea 2 lanza un error. ¿En qué orden nombra el informe las líneas?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "9, 5, 2",
+                "es": "9, 5, 2"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This is the order of the program. The report goes the other way.",
+                "es": "Este es el orden del programa. El informe va en la otra dirección."
+              }
+            },
+            {
+              "text": {
+                "en": "2, 5, 9",
+                "es": "2, 5, 9"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The first frame is where the error started, and the frames below show how the program arrived.",
+                "es": "El primer marco es donde empezó el error, y los marcos de abajo muestran cómo llegó el programa."
+              }
+            },
+            {
+              "text": {
+                "en": "Only 2",
+                "es": "Solo 2"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The report also shows the calls that led there.",
+                "es": "El informe muestra también las llamadas que llevaron allí."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -331,28 +542,44 @@
     "grading": {
       "steps": [
         {
-          "accepts": ["npm pkg set type=module"]
+          "accepts": [
+            "npm pkg set type=module"
+          ]
         },
         {
-          "accepts": ["printf 'export function rate(x: number): number {\\n  return \"x\" + x;\\n}\\n' > src/rate.ts"]
+          "accepts": [
+            "printf 'export function rate(x: number): number {\\n  return \"x\" + x;\\n}\\n' > src/rate.ts"
+          ]
         },
         {
-          "accepts": ["npx tsc --noEmit"]
+          "accepts": [
+            "npx tsc --noEmit"
+          ]
         },
         {
-          "accepts": ["printf 'export function rate(x: number): number {\\n  return x * 2;\\n}\\n' > src/rate.ts"]
+          "accepts": [
+            "printf 'export function rate(x: number): number {\\n  return x * 2;\\n}\\n' > src/rate.ts"
+          ]
         },
         {
-          "accepts": ["printf 'export function fail(): never {\\n  throw new Error(\"boom\");\\n}\\nfail();\\n' > src/crash.ts"]
+          "accepts": [
+            "printf 'export function fail(): never {\\n  throw new Error(\"boom\");\\n}\\nfail();\\n' > src/crash.ts"
+          ]
         },
         {
-          "accepts": ["npx tsc"]
+          "accepts": [
+            "npx tsc"
+          ]
         },
         {
-          "accepts": ["node --enable-source-maps dist/crash.js"]
+          "accepts": [
+            "node --enable-source-maps dist/crash.js"
+          ]
         },
         {
-          "accepts": ["node --inspect -e \"console.log('debug channel open')\""]
+          "accepts": [
+            "node --inspect -e \"console.log('debug channel open')\""
+          ]
         }
       ]
     }

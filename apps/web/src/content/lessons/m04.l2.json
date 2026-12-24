@@ -6,40 +6,104 @@
     "en": "A first test and a small commit",
     "es": "Una primera prueba y un commit pequeño"
   },
-  "concepts": ["C-GIT-VERIFICATION"],
+  "concepts": [
+    "C-GIT-VERIFICATION"
+  ],
   "instructionalContract": {
-    "IC01": { "status": "present", "evidence": "sections.0 names the wrong value that a type check cannot catch" },
-    "IC02": { "status": "present", "evidence": "prerequisites: module M04 and lesson M04.L1" },
-    "IC03": { "status": "present", "evidence": "sections.0 to sections.4" },
-    "IC04": { "status": "planned" },
-    "IC05": { "status": "present", "evidence": "test file, exit code, working tree, index and HEAD in sections.1 and sections.2" },
-    "IC06": { "status": "planned" },
-    "IC07": { "status": "present", "evidence": "the rate.ts function and the test file in example.steps" },
-    "IC08": { "status": "present", "evidence": "node --test, assert.equal, git add, git diff, git commit and git log in sections.1 to sections.3 and example.steps" },
-    "IC09": { "status": "present", "evidence": "the passing test and the two commits in example.steps" },
-    "IC10": { "status": "present", "evidence": "the failing assertion in sections.3 and example.steps" },
-    "IC11": { "status": "present", "evidence": "sections.4 names what one test and one commit do not prove" },
-    "IC12": { "status": "present", "evidence": "example.steps" },
-    "IC13": { "status": "present", "evidence": "practice and exercise M04.L2.E1" },
-    "IC14": { "status": "planned" },
-    "IC15": { "status": "present", "evidence": "example.intro uses the project from lesson 4.1, and sections.4 names module M05" },
-    "IC16": { "status": "present", "evidence": "provenance.sourceRefs" }
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 names the wrong value that a type check cannot catch"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites: module M04 and lesson M04.L1"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.0 to sections.4"
+    },
+    "IC04": {
+      "status": "planned"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "test file, exit code, working tree, index and HEAD in sections.1 and sections.2"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "the rate.ts function and the test file in example.steps"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "node --test, assert.equal, git add, git diff, git commit and git log in sections.1 to sections.3 and example.steps"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "the passing test and the two commits in example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the failing assertion in sections.3 and example.steps"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.4 names what one test and one commit do not prove"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice and exercise M04.L2.E1"
+    },
+    "IC14": {
+      "status": "planned"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "example.intro uses the project from lesson 4.1, and sections.4 names module M05"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
   },
   "prerequisites": {
-    "modules": ["M04"],
-    "lessons": ["M04.L1"]
+    "modules": [
+      "M04"
+    ],
+    "lessons": [
+      "M04.L1"
+    ]
   },
   "version": {
     "minimum": "7.0.2",
     "features": [],
-    "compilerOptions": ["strict", "target", "module", "moduleResolution", "sourceMap", "outDir", "rootDir"],
-    "runtime": { "node": ">=22.11.0", "browser": "ES2022" },
+    "compilerOptions": [
+      "strict",
+      "target",
+      "module",
+      "moduleResolution",
+      "sourceMap",
+      "outDir",
+      "rootDir"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
     "compatibility": "compatible",
     "deprecations": []
   },
   "provenance": {
     "status": "pending",
-    "classification": ["EX-002"],
+    "classification": [
+      "EX-002"
+    ],
     "origin": "documented-rule-adaptation",
     "domain": null,
     "sourceRefs": [
@@ -144,7 +208,48 @@
           "en": "The recorded passing run exits with code 0 and reports one passing test. The recorded failing run exits with code 1 and prints the expected and actual values.",
           "es": "La ejecución registrada que pasa termina con el código 0 e informa una prueba aprobada. La ejecución registrada que falla termina con el código 1 e imprime los valores esperado y real."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The code is wrong: `x + 2` in place of `x * 2`. Which test passes and hides the mistake?",
+          "es": "El código es incorrecto: `x + 2` en lugar de `x * 2`. ¿Qué prueba pasa y oculta el error?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`rate(21)` is 42",
+              "es": "`rate(21)` es 42"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "21 + 2 is 23, so this test fails and shows the mistake.",
+              "es": "21 + 2 es 23, así que esta prueba falla y muestra el error."
+            }
+          },
+          {
+            "text": {
+              "en": "`rate(0)` is 0",
+              "es": "`rate(0)` es 0"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "0 + 2 is 2, so this test fails.",
+              "es": "0 + 2 es 2, así que esta prueba falla."
+            }
+          },
+          {
+            "text": {
+              "en": "`rate(2)` is 4",
+              "es": "`rate(2)` es 4"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "x + 2 = 2x only for x = 2. The example that you select decides what a test can see.",
+              "es": "x + 2 = 2x solo para x = 2. El ejemplo que eliges decide qué puede ver una prueba."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -164,7 +269,113 @@
           "en": "A small commit holds one idea and a message that names it. A large commit is hard to review.",
           "es": "Un commit pequeño contiene una idea y un mensaje que la nombra. Un commit grande es difícil de revisar."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The first box is the folder with your files. You changed `rate.ts` there, and you did not add it. `git diff` compares the first box with the second.",
+          "es": "La primera caja es la carpeta con tus archivos. Has cambiado `rate.ts` ahí, y no lo has añadido. `git diff` compara la primera caja con la segunda."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "three-places",
+          "title": "Three places for one file",
+          "objects": [
+            {
+              "id": "a",
+              "label": "pension-lab"
+            },
+            {
+              "id": "b",
+              "label": "index"
+            },
+            {
+              "id": "c",
+              "label": "HEAD"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "git add",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "git commit",
+              "from": "b",
+              "to": "c"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "x + 2",
+          "b": "x * 2",
+          "c": "x * 2"
+        },
+        "check": {
+          "question": {
+            "en": "Now you run `git add src/rate.ts`. What does `git diff` print after it?",
+            "es": "Ahora ejecutas `git add src/rate.ts`. ¿Qué imprime `git diff` después?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Nothing",
+                "es": "Nada"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The first two boxes are equal now. The wrong line is in the index and waits for the next commit.",
+                "es": "Las dos primeras cajas son iguales ahora. La línea incorrecta está en el índice y espera el próximo commit."
+              }
+            },
+            {
+              "text": {
+                "en": "The line with `x + 2`",
+                "es": "La línea con `x + 2`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`git diff` shows only a change that is not in the index.",
+                "es": "`git diff` muestra solo un cambio que no está en el índice."
+              }
+            },
+            {
+              "text": {
+                "en": "The last commit",
+                "es": "El último commit"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`git log` lists the commits. `git diff` compares files.",
+                "es": "`git log` lista los commits. `git diff` compara archivos."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -486,14 +697,47 @@
     "kind": "command",
     "grading": {
       "steps": [
-        { "accepts": ["git init -b main"] },
-        { "accepts": ["git add .gitignore package.json package-lock.json tsconfig.json src/crash.ts src/main.ts src/rate.ts", "git add ."] },
-        { "accepts": ["git commit -m \"Start pension-lab\""] },
-        { "accepts": ["npx tsc"] },
-        { "accepts": ["node --test"] },
-        { "accepts": ["git add test/rate.test.js"] },
-        { "accepts": ["git commit -m \"Add the first test for rate\""] },
-        { "accepts": ["git log --oneline"] }
+        {
+          "accepts": [
+            "git init -b main"
+          ]
+        },
+        {
+          "accepts": [
+            "git add .gitignore package.json package-lock.json tsconfig.json src/crash.ts src/main.ts src/rate.ts",
+            "git add ."
+          ]
+        },
+        {
+          "accepts": [
+            "git commit -m \"Start pension-lab\""
+          ]
+        },
+        {
+          "accepts": [
+            "npx tsc"
+          ]
+        },
+        {
+          "accepts": [
+            "node --test"
+          ]
+        },
+        {
+          "accepts": [
+            "git add test/rate.test.js"
+          ]
+        },
+        {
+          "accepts": [
+            "git commit -m \"Add the first test for rate\""
+          ]
+        },
+        {
+          "accepts": [
+            "git log --oneline"
+          ]
+        }
       ]
     }
   },
