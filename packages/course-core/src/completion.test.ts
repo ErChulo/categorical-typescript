@@ -249,15 +249,19 @@ describe('completion predicate', () => {
   it('does not complete an empty record and names what is missing', () => {
     const state = completionState(EMPTY, COURSE_MODULES);
     expect(state.complete).toBe(false);
-    // Only the modules with a written lesson count; nobody can pass a roadmap module.
-    expect(state.missingModules).toEqual(
-      COURSE_MODULES.filter((module) => module.lessons.some((lesson) => lesson.authored)).map(
-        (module) => module.id,
-      ),
-    );
-    expect(state.missingModules).not.toContain('M43');
+    expect(state.missingModules).toEqual(COURSE_MODULES.map((module) => module.id));
+    expect(state.missingModules).toHaveLength(43);
     expect(state.missingCapstones).toEqual(['C01', 'C02', 'C03', 'C04', 'C05', 'C06']);
     expect(courseComplete(EMPTY, COURSE_MODULES)).toBe(false);
+  });
+
+  it('does not count a roadmap module, because nobody can pass it', () => {
+    const modules = COURSE_MODULES.map((module) =>
+      module.id === 'M43' ? { ...module, lessons: [] } : module,
+    );
+    const state = completionState(EMPTY, modules);
+    expect(state.missingModules).toHaveLength(42);
+    expect(state.missingModules).not.toContain('M43');
   });
 
   it('needs both every module and the six required capstones', () => {

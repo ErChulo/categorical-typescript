@@ -316,8 +316,8 @@
         "es": "Regla ficticia nueva: «Muestra también las reclamaciones que no tienen póliza, con el texto `none`». En una base de datos es una unión por la izquierda. Escríbela con `joinClaims`. ¿Qué reclamaciones reciben el texto con los datos de la prueba?"
       },
       "answer": {
-        "en": "`claims.flatMap((claim) => { const pairs = joinClaims([claim], policies); return pairs.length === 0 ? [[claim, 'none'] as const] : pairs; })`. The claims C-3 and C-4 get the text. This code makes the table again for each claim, so for long lists use one table for all the claims.",
-        "es": "`claims.flatMap((claim) => { const pairs = joinClaims([claim], policies); return pairs.length === 0 ? [[claim, 'none'] as const] : pairs; })`. Las reclamaciones C-3 y C-4 reciben el texto. Este código crea otra vez la tabla con cada reclamación, así que con listas largas usa una sola tabla para todas las reclamaciones."
+        "en": "`claims.flatMap((claim): readonly (readonly [Claim, Policy | 'none'])[] => { const pairs = joinClaims([claim], policies); return pairs.length === 0 ? [[claim, 'none']] : pairs; })`. The return type says that the second part is a policy or the text. Without it, the compiler reports an error. The claims C-3 and C-4 get the text. This code makes the table again for each claim, so for long lists use one table for all the claims.",
+        "es": "`claims.flatMap((claim): readonly (readonly [Claim, Policy | 'none'])[] => { const pairs = joinClaims([claim], policies); return pairs.length === 0 ? [[claim, 'none']] : pairs; })`. El tipo de retorno dice que la segunda parte es una póliza o el texto. Sin él, el compilador informa de un error. Las reclamaciones C-3 y C-4 reciben el texto. Este código crea otra vez la tabla con cada reclamación, así que con listas largas usa una sola tabla para todas las reclamaciones."
       }
     }
   ]

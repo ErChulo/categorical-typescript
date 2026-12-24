@@ -75,7 +75,7 @@ const runNode = (folder, args) =>
   });
 
 /** Each module whose lessons give complete files. Add a module with its lessons. */
-const MODULES_WITH_FILES = ['M05', 'M06', 'M07', 'M08', 'M15', 'M16', 'M17', 'M18', 'M19', 'M20', 'M21', 'M22', 'M23', 'M24', 'M25', 'M26', 'M27', 'M28', 'M29', 'M30', 'M31', 'M32', 'M33', 'M34', 'M35', 'M36', 'M37'];
+const MODULES_WITH_FILES = ['M05', 'M06', 'M07', 'M08', 'M15', 'M16', 'M17', 'M18', 'M19', 'M20', 'M21', 'M22', 'M23', 'M24', 'M25', 'M26', 'M27', 'M28', 'M29', 'M30', 'M31', 'M32', 'M33', 'M34', 'M35', 'M36', 'M37', 'M38', 'M39', 'M40', 'M41', 'M42', 'M43'];
 
 describe('lessons with complete files', () => {
   it('finds each lesson of the version 1.1 modules', () => {

@@ -38,14 +38,14 @@ export const es: Dictionary = {
   'dash.noWrittenTitle':
     'Todos los módulos escritos están aprobados',
   'dash.noWrittenBody':
-    'Aprobaste todos los módulos escritos de esta revisión. Los módulos previstos todavía no tienen lecciones. Los proyectos finales están abajo.',
+    'Aprobaste todos los módulos escritos de esta revisión. Los proyectos finales están abajo.',
   'dash.completeTitle': 'Curso completado',
   'dash.completeBody':
     'Aprobaste todos los módulos escritos y los seis proyectos finales obligatorios. En los proyectos finales, el curso comprobó tus respuestas. No verificó tu código. El curso no da ningún certificado.',
   'dash.openCurriculum': 'Ver el plan de estudios',
   'dash.notice.title': 'Lo que esta revisión puede y no puede hacer',
   'dash.notice.body':
-    'Todas las lecciones escritas están abiertas. Empieza en M01 y sigue el orden, porque las lecciones posteriores usan las anteriores. Para aprobar un módulo necesitas sus lecciones, su evaluación y el aprobado del módulo escrito anterior. Los módulos previstos todavía no tienen lecciones y no cuentan.',
+    'Todas las lecciones escritas están abiertas. Empieza en M01 y sigue el orden, porque las lecciones posteriores usan las anteriores. Para aprobar un módulo necesitas sus lecciones, su evaluación y el aprobado del módulo escrito anterior.',
   'dash.runsTitle': 'Ejecuciones del curso',
   'dash.runNone': 'Aún no hay ninguna ejecución guardada.',
   'dash.runActiveLead': 'Ejecución activa {id}, iniciada el',
@@ -596,7 +596,7 @@ export const es: Dictionary = {
   'policy.rule.score':
     'Da 10 de 10 respuestas exactas en cada evaluación. Una respuesta vacía o incorrecta hace fallar el intento.',
   'policy.rule.all':
-    'Aprueba los {modules} módulos escritos y los {capstones} proyectos finales obligatorios. Los módulos previstos no cuentan.',
+    'Aprueba los {modules} módulos escritos y los {capstones} proyectos finales obligatorios.',
   'policy.rule.critical':
     'Escribe evidencia en cada parte. Un intento con una parte vacía no se aprueba.',
   'policy.rule.evidence':

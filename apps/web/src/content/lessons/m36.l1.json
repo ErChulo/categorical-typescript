@@ -174,8 +174,8 @@
       },
       "paragraphs": [
         {
-          "en": "Write the invariant as a function: `isValid(account)`. Then make the type `Account` with a brand, so that only three functions can make it: `open`, `deposit` and `pay`. These are the only doors.",
-          "es": "Escribe el invariante como una función: `isValid(account)`. Después crea el tipo `Account` con una marca, para que solo tres funciones puedan crearlo: `open`, `deposit` y `pay`. Estas son las únicas puertas."
+          "en": "Write the invariant as a function: `isValid(account)`. Then make the type `Account` with a brand. In this program only three functions make it: `open`, `deposit` and `pay`. These are the only doors.",
+          "es": "Escribe el invariante como una función: `isValid(account)`. Después crea el tipo `Account` con una marca. En este programa solo tres funciones lo crean: `open`, `deposit` y `pay`. Estas son las únicas puertas."
         },
         {
           "en": "Each function gives a new account or `undefined`. The old account does not change. `pay` refuses a payment that is larger than the balance.",
@@ -194,8 +194,8 @@
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that no other code builds an `Account` or changes a field with no assertion. It does not calculate the sum.",
-          "es": "El compilador comprueba que ningún otro código cree una `Account` ni cambie un campo sin una aserción. No calcula la suma."
+          "en": "The compiler refuses an `Account` that you write by hand and a direct change of a field. It does not close each door: `{ ...account, balance: 0 }` keeps the brand and compiles with no assertion. So the proof needs one more rule: no other file makes an account from a copy. The compiler does not calculate the sum.",
+          "es": "El compilador rechaza una `Account` que escribes a mano y un cambio directo de un campo. No cierra todas las puertas: `{ ...account, balance: 0 }` conserva la marca y compila sin una aserción. Por eso la demostración necesita una regla más: ningún otro archivo crea una cuenta a partir de una copia. El compilador no calcula la suma."
         },
         {
           "en": "The tests do 200 operations and call `isValid` after each one. This is a sample of the possible lists of operations.",
@@ -310,8 +310,8 @@
         "es": "Regla ficticia nueva: «La oficina puede corregir el último movimiento». ¿Qué puerta nueva escribes? ¿Qué debe mostrar otra vez la demostración?"
       },
       "answer": {
-        "en": "Write `correctLast(account, cents)`. It takes the last entry `old` from the list, puts `cents` there, and gives the balance `balance - old + cents`. It gives `undefined` for an empty list, for a number that is not a safe integer, or if the new balance is negative. The proof needs one new step: the sum and the balance change by the same number, and the check keeps the balance from 0. The other steps stay the same.",
-        "es": "Escribe `correctLast(account, cents)`. Toma el último movimiento `old` de la lista, pone `cents` ahí y da el saldo `balance - old + cents`. Da `undefined` con una lista vacía, con un número que no es un entero seguro, o si el saldo nuevo es negativo. La demostración necesita un paso nuevo: la suma y el saldo cambian en el mismo número, y la comprobación mantiene el saldo desde 0. Los demás pasos quedan igual."
+        "en": "Write `correctLast(account, cents)`. It takes the last entry `old` from the list, puts `cents` there, and gives the balance `balance - old + cents`. It gives `undefined` for an empty list, for a number that is not a safe integer, or if the new balance is negative or is not a safe integer. The proof needs one new step: the sum and the balance change by the same number, and the check keeps the balance from 0. The other steps stay the same.",
+        "es": "Escribe `correctLast(account, cents)`. Toma el último movimiento `old` de la lista, pone `cents` ahí y da el saldo `balance - old + cents`. Da `undefined` con una lista vacía, con un número que no es un entero seguro, o si el saldo nuevo es negativo o no es un entero seguro. La demostración necesita un paso nuevo: la suma y el saldo cambian en el mismo número, y la comprobación mantiene el saldo desde 0. Los demás pasos quedan igual."
       }
     }
   ]

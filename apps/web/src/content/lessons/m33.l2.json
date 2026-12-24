@@ -244,7 +244,7 @@
         }
       },
       {
-        "text": "// src/annotate-checks.ts\nimport type { Note } from './annotate.js';\n\n// @ts-expect-error the role money is not in the glossary.\nexport const unknownRole: Note = { start: 46, quote: 'pension', role: 'money' };\n\n// @ts-expect-error an annotation needs its quote.\nexport const noQuote: Note = { start: 46, role: 'result' };\n\n// The compiler accepts this wrong position.\nexport const wrongPlace: Note = { start: 0, quote: 'pension', role: 'result' };\n",
+        "text": "// src/annotate-checks.ts\nimport type { Note } from './annotate.js';\n\n// @ts-expect-error the role money is not in the glossary.\nexport const unknownRole: Note = { start: 47, quote: 'pension', role: 'money' };\n\n// @ts-expect-error an annotation needs its quote.\nexport const noQuote: Note = { start: 47, role: 'result' };\n\n// The compiler accepts this wrong position.\nexport const wrongPlace: Note = { start: 0, quote: 'pension', role: 'result' };\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
@@ -312,8 +312,8 @@
         "es": "Regla ficticia nueva: «La oficina quiere marcar también cada número de la regla, como 5». ¿Qué añades? ¿Qué prueba cambia?"
       },
       "answer": {
-        "en": "Add the role `limit: { definition: 'a number that the office can change', code: 'minimumYears' }` to `meanings`, and add the note `{ start: 14, quote: '5', role: 'limit' }`. This note is inside another note, and this is permitted. The tests of `unused` change, because there is one more role.",
-        "es": "Añade el papel `limit: { definition: 'a number that the office can change', code: 'minimumYears' }` a `meanings` y añade la nota `{ start: 14, quote: '5', role: 'limit' }`. Esta nota está dentro de otra nota, y está permitido. Las pruebas de `unused` cambian, porque hay un papel más."
+        "en": "Add the role `limit: { definition: 'a number that the office can change', code: 'minimumYears' }` to `meanings`, and add the note `{ start: 14, quote: '5', role: 'limit' }`. This note is inside another note, and this is permitted. The tests of `unused` stay the same, because the new note uses the new role. The test of the changed text must change: the note `5` is now stale too, so the expected list is `[notes[1], notes[2]]`.",
+        "es": "Añade el papel `limit: { definition: 'a number that the office can change', code: 'minimumYears' }` a `meanings` y añade la nota `{ start: 14, quote: '5', role: 'limit' }`. Esta nota está dentro de otra nota, y está permitido. Las pruebas de `unused` quedan igual, porque la nota nueva usa el papel nuevo. Debe cambiar la prueba del texto cambiado: ahora la nota `5` también está caducada, así que la lista esperada es `[notes[1], notes[2]]`."
       }
     }
   ]

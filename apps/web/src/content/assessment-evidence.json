@@ -1752,5 +1752,305 @@
     "module": "M37",
     "kind": "typescript",
     "source": "const c=(k:number)=>k<=100?k*20:2000+(k-100)*10;console.log(c(101))"
+  },
+  "find-room-choice": {
+    "module": "M38",
+    "kind": "typescript",
+    "source": "const rooms=new Map([['a',1]]);const r:number|undefined=rooms.get('z');console.log(r===undefined?'option':'result')"
+  },
+  "form-reason-count": {
+    "module": "M38",
+    "kind": "typescript",
+    "source": "type E='no-name'|'no-date'|'wrong-date';const all:Record<E,true>={'no-name':true,'no-date':true,'wrong-date':true};console.log(Object.keys(all).length)"
+  },
+  "half-of-eight": {
+    "module": "M38",
+    "kind": "typescript",
+    "source": "const f=(t:string)=>/^\\d+$/.test(t)?(Number(t)%2===0?Number(t)/2:'odd'):'not-a-number';console.log(f('8'))"
+  },
+  "error-of-seven": {
+    "module": "M38",
+    "kind": "typescript",
+    "source": "const f=(t:string)=>/^\\d+$/.test(t)?(Number(t)%2===0?Number(t)/2:'odd'):'not-a-number';console.log(f('7'))"
+  },
+  "input-failure-count": {
+    "module": "M38",
+    "kind": "typescript",
+    "source": "const g={a:'input',b:'temporary',c:'defect',d:'input'};console.log(Object.values(g).filter((x)=>x==='input').length)"
+  },
+  "network-group": {
+    "module": "M38",
+    "kind": "typescript",
+    "source": "const g={a:'input',b:'temporary',c:'defect',d:'input'};console.log(g.b)"
+  },
+  "office-b-calls": {
+    "module": "M38",
+    "kind": "typescript",
+    "source": "let n=0;const ask=()=>++n<3?undefined:40;let r:number|undefined;for(let i=0;i<5&&r===undefined;i+=1)r=ask();console.log(n)"
+  },
+  "office-a-calls": {
+    "module": "M38",
+    "kind": "typescript",
+    "source": "let n=0;const ask=():number|undefined=>{n+=1;return undefined};let r:number|undefined;for(let i=0;i<5&&r===undefined;i+=1)r=ask();console.log(n)"
+  },
+  "repeat-closed-account": {
+    "module": "M38",
+    "kind": "typescript",
+    "source": "type E='no-page'|'busy'|'closed-account';const g=(e:E):'input'|'temporary'=>{switch(e){case 'busy':return 'temporary';case 'no-page':return 'input';case 'closed-account':return 'input'}};console.log(g('closed-account')==='temporary'?'yes':'no')"
+  },
+  "busy-group": {
+    "module": "M38",
+    "kind": "typescript",
+    "source": "type E='no-page'|'busy'|'closed-account';const g=(e:E):'input'|'temporary'=>e==='busy'?'temporary':'input';console.log(g('busy'))"
+  },
+  "three-in-order-seconds": {
+    "module": "M39",
+    "kind": "typescript",
+    "source": "console.log([2,3,4].reduce((a,b)=>a+b,0))"
+  },
+  "dependent-seconds": {
+    "module": "M39",
+    "kind": "typescript",
+    "source": "console.log(Math.max(2+4,3))"
+  },
+  "complete-copies": {
+    "module": "M39",
+    "kind": "typescript",
+    "source": "const c=new AbortController();let n=0;const copy=async(id:number)=>{if(id===4)c.abort();n+=1};for(const id of [1,2,3,4,5,6]){if(c.signal.aborted)break;await copy(id)}console.log(n)"
+  },
+  "signal-stops-alone": {
+    "module": "M39",
+    "kind": "typescript",
+    "source": "const c=new AbortController();const f=async()=>{await Promise.resolve();return 'finished'};const p=f();c.abort();console.log((await p)==='finished'?'no':'yes')"
+  },
+  "workers-total-seconds": {
+    "module": "M39",
+    "kind": "typescript",
+    "source": "const w=[0,0];for(const t of [3,1,1,1]){const i=w[0]!<=w[1]!?0:1;w[i]=w[i]!+t}console.log(Math.max(...w))"
+  },
+  "groups-total-seconds": {
+    "module": "M39",
+    "kind": "typescript",
+    "source": "console.log(Math.max(3,1)+Math.max(1,1))"
+  },
+  "largest-of-ten-together": {
+    "module": "M39",
+    "kind": "typescript",
+    "source": "let o=0,m=0;const ask=async()=>{o+=1;m=Math.max(m,o);await Promise.resolve();o-=1};await Promise.all(Array.from({length:10},ask));console.log(m)"
+  },
+  "largest-in-order": {
+    "module": "M39",
+    "kind": "typescript",
+    "source": "let o=0,m=0;const ask=async()=>{o+=1;m=Math.max(m,o);await Promise.resolve();o-=1};for(let i=0;i<10;i+=1)await ask();console.log(m)"
+  },
+  "started-after-cancel": {
+    "module": "M39",
+    "kind": "typescript",
+    "source": "const c=new AbortController();let next=0,started=0;const w=async()=>{while(next<9){c.signal.throwIfAborted();next+=1;started+=1;await Promise.resolve()}};const p=Promise.allSettled([w(),w(),w()]);c.abort();await p;console.log(started)"
+  },
+  "open-after-cancel": {
+    "module": "M39",
+    "kind": "typescript",
+    "source": "const c=new AbortController();let open=0;const ask=async()=>{open+=1;await Promise.resolve();open-=1};const p=[ask(),ask(),ask()];c.abort();console.log(open);await Promise.all(p);console.log(p.length)"
+  },
+  "hidden-input-count": {
+    "module": "M40",
+    "kind": "typescript",
+    "source": "const hidden=['clock','vat'];const label=(p:number,vat:number,day:number)=>day===0?'closed':String(p+p*vat/100);console.log(label.length-1===hidden.length?2:0)"
+  },
+  "monday-label": {
+    "module": "M40",
+    "kind": "typescript",
+    "source": "const label=(p:number,vat:number,day:number)=>day===0?'closed':String(p+p*vat/100);console.log(label(200,20,1))"
+  },
+  "new-list-sum": {
+    "module": "M40",
+    "kind": "typescript",
+    "source": "const l={version:1,prices:{bread:200,milk:150}};const n={version:2,prices:{...l.prices,milk:170}};console.log(n.prices.bread+n.prices.milk)"
+  },
+  "shallow-copy-old-milk": {
+    "module": "M40",
+    "kind": "typescript",
+    "source": "const list={version:1,prices:{bread:200,milk:150}};const next={...list};next.prices.milk=170;console.log(list.prices.milk)"
+  },
+  "order-error-count": {
+    "module": "M40",
+    "kind": "typescript",
+    "source": "const d:readonly {product:unknown;price:unknown}[]=[{product:'tea',price:300},{product:5,price:'3'}];console.log(d.flatMap((l)=>[typeof l.product==='string',typeof l.price==='number']).filter((x)=>!x).length)"
+  },
+  "order-price-place": {
+    "module": "M40",
+    "kind": "typescript",
+    "source": "const d:readonly {price:unknown}[]=[{price:300},{price:'3'}];console.log(`lines.${d.findIndex((l)=>typeof l.price!=='number')}.price`)"
+  },
+  "read-of-string": {
+    "module": "M40",
+    "kind": "typescript",
+    "source": "type Reader<A>=(d:unknown)=>A|undefined;type Read<R>=R extends Reader<infer X>?X:never;type T=[Read<string>] extends [never]?'never':'other';const r:T='never';console.log(r)"
+  },
+  "room-has-seats": {
+    "module": "M40",
+    "kind": "typescript",
+    "source": "type Reader<A>=(d:unknown)=>A|undefined;type Read<R>=R extends Reader<infer X>?X:never;type Room=Reader<{name:string;seats:number}>;type T='seats' extends keyof Read<Room>?'yes':'no';const r:T='yes';console.log(r)"
+  },
+  "loan-fine": {
+    "module": "M40",
+    "kind": "typescript",
+    "source": "const f=(l:number,t:number)=>Math.max(0,t-l-14)*20;console.log(f(100,120))"
+  },
+  "loan-fine-limit": {
+    "module": "M40",
+    "kind": "typescript",
+    "source": "const f=(l:number,t:number)=>Math.max(0,t-l-14)*20;console.log(f(100,114))"
+  },
+  "identity-reverse-twice": {
+    "module": "M41",
+    "kind": "typescript",
+    "source": "const r=(l:readonly number[])=>l;const l=[1,2,3];console.log(r(r(l)).join()===l.join()?'yes':'no')"
+  },
+  "smallest-reverse-counterexample": {
+    "module": "M41",
+    "kind": "typescript",
+    "source": "const good=(l:number[])=>[...l].reverse();let n=0;while(good(Array.from({length:n},(_,i)=>i)).join()===Array.from({length:n},(_,i)=>i).join())n+=1;console.log(n)"
+  },
+  "shrunk-list": {
+    "module": "M41",
+    "kind": "typescript",
+    "source": "let l=[4,9,3,8];const bad=(x:number[])=>x.reduce((a,b)=>a+b,0)>10;for(;;){const n=l.map((_,i)=>l.filter((_x,k)=>k!==i)).find(bad);if(!n)break;l=n}console.log(JSON.stringify(l))"
+  },
+  "shrink-step-count": {
+    "module": "M41",
+    "kind": "typescript",
+    "source": "let l=[4,9,3,8],c=0;const bad=(x:number[])=>x.reduce((a,b)=>a+b,0)>10;for(;;){const n=l.map((_,i)=>l.filter((_x,k)=>k!==i)).find(bad);if(!n)break;l=n;c+=1}console.log(c)"
+  },
+  "subtraction-broken-laws": {
+    "module": "M41",
+    "kind": "typescript",
+    "source": "const c=(a:number,b:number)=>a-b,e=0,v=[-1,0,1,2];console.log([v.every(a=>c(e,a)===a),v.every(a=>c(a,e)===a),v.every(a=>v.every(b=>v.every(d=>c(c(a,b),d)===c(a,c(b,d)))))].filter(x=>!x).length)"
+  },
+  "product-empty": {
+    "module": "M41",
+    "kind": "typescript",
+    "source": "const v=[-2,0,3];console.log([0,1,2].find(e=>v.every(a=>e*a===a)))"
+  },
+  "signal-cases": {
+    "module": "M41",
+    "kind": "typescript",
+    "source": "const v=['red','amber','green'];let n=0;for(const a of v)for(const b of v)for(const c of v)if(a&&b&&c)n+=1;console.log(n)"
+  },
+  "signal-empty": {
+    "module": "M41",
+    "kind": "typescript",
+    "source": "const v=['red','amber','green'];const w=(a:string,b:string)=>v.indexOf(a)<v.indexOf(b)?a:b;console.log(v.find(e=>v.every(a=>w(e,a)===a&&w(a,e)===a)))"
+  },
+  "rounded-pair-sum": {
+    "module": "M41",
+    "kind": "typescript",
+    "source": "const v=[0,0.5,1,1.5],r=Math.round;const p=v.flatMap(a=>v.map(b=>[a,b] as const)).find(([a,b])=>r(a)+r(b)!==r(a+b))!;console.log(r(p[0])+r(p[1]))"
+  },
+  "first-breaking-a": {
+    "module": "M41",
+    "kind": "typescript",
+    "source": "const v=[0,0.5,1,1.5],r=Math.round;const p=v.flatMap(a=>v.map(b=>[a,b] as const)).find(([a,b])=>r(a)+r(b)!==r(a+b))!;console.log(p[0])"
+  },
+  "counter-b-value": {
+    "module": "M42",
+    "kind": "typescript",
+    "source": "class Counter{#n=0;add(k:number):Counter{this.#n+=k;return this}value():number{return this.#n}}const a=new Counter();const b=a;const c=new Counter();a.add(2).add(3);b.add(1);c.add(10);console.log(b.value())"
+  },
+  "counter-object-count": {
+    "module": "M42",
+    "kind": "typescript",
+    "source": "class Counter{}const a=new Counter();const b=a;const c=new Counter();console.log(new Set([a,b,c]).size)"
+  },
+  "lamp-without-implements": {
+    "module": "M42",
+    "kind": "typescript",
+    "source": "interface Lamp{on():void;isOn():boolean}class L{#s=false;on():void{this.#s=true}isOn():boolean{return this.#s}}const use=(l:Lamp)=>{l.on();return l.isOn()};console.log(use(new L())?'yes':'no')"
+  },
+  "runtime-private": {
+    "module": "M42",
+    "kind": "typescript",
+    "source": "class A{private state=1;read(){return this.state}}class B{#state=1;read(){return this.#state}}console.log(Object.keys(new A()).includes('state')&&Object.keys(new B()).length===0?'#state':'private state')"
+  },
+  "actions-for-four-books": {
+    "module": "M42",
+    "kind": "typescript",
+    "source": "const d=(l:readonly string[])=>l.length>=3?['call']:l.map(()=>'reminder');console.log(d(['a','b','c','d']).length)"
+  },
+  "actions-for-two-books": {
+    "module": "M42",
+    "kind": "typescript",
+    "source": "const d=(l:readonly string[])=>l.length>=3?['call']:l.map(()=>'reminder');console.log(d(['a','b']).length)"
+  },
+  "rules-import-count": {
+    "module": "M42",
+    "kind": "typescript",
+    "source": "const imports:Record<string,string[]>={'rules.ts':[],'database.ts':['rules.ts'],'main.ts':['rules.ts','database.ts']};console.log(imports['rules.ts']!.length)"
+  },
+  "file-that-connects": {
+    "module": "M42",
+    "kind": "typescript",
+    "source": "const imports:Record<string,string[]>={'rules.ts':[],'database.ts':['rules.ts'],'main.ts':['rules.ts','database.ts']};console.log(Object.keys(imports).find((f)=>imports[f]!.length===2))"
+  },
+  "printed-pages": {
+    "module": "M42",
+    "kind": "typescript",
+    "source": "class Printer{#p=0;print(_t:string):void{this.#p+=1}pages():number{return this.#p}}const f=(o:readonly number[])=>{const l=o.filter(e=>e>=100);return [...l.map(String),`Total: ${l.length}`]};const p=new Printer();for(const t of f([99,100,250]))p.print(t);console.log(p.pages())"
+  },
+  "pages-with-no-orders": {
+    "module": "M42",
+    "kind": "typescript",
+    "source": "const f=(o:readonly number[])=>{const l=o.filter(e=>e>=100);return [...l.map(String),`Total: ${l.length}`]};console.log(f([]).length)"
+  },
+  "packages-for-last": {
+    "module": "M43",
+    "kind": "typescript",
+    "source": "console.log(1+3)"
+  },
+  "broken-slug-examples": {
+    "module": "M43",
+    "kind": "typescript",
+    "source": "const c=[['Hello World','hello-world'],['A  B','a-b'],[' Yes ','yes']] as const;const s=(t:string)=>t.toLowerCase().split(' ').join('-');console.log(c.filter(([a,b])=>s(a)!==b).length)"
+  },
+  "slug-two-spaces": {
+    "module": "M43",
+    "kind": "typescript",
+    "source": "console.log('A  B'.toLowerCase().split(' ').join('-'))"
+  },
+  "nested-steps-thousand": {
+    "module": "M43",
+    "kind": "typescript",
+    "source": "let s=0;for(let i=0;i<1000;i+=1)for(let k=0;k<1000;k+=1)s+=1;console.log(s)"
+  },
+  "map-steps-thousand": {
+    "module": "M43",
+    "kind": "typescript",
+    "source": "let s=0;for(let i=0;i<1000;i+=1)s+=1;for(let i=0;i<1000;i+=1)s+=1;console.log(s)"
+  },
+  "helper-is-public": {
+    "module": "M43",
+    "kind": "typescript",
+    "source": "const e:Record<string,string>={'.':'./dist/index.js','./money':'./src/money.js'};console.log(Object.values(e).includes('./dist/helper.js')?'yes':'no')"
+  },
+  "version-after-removal": {
+    "module": "M43",
+    "kind": "typescript",
+    "source": "const [a]='2.3.1'.split('.').map(Number);console.log(`${a!+1}.0.0`)"
+  },
+  "total-with-library": {
+    "module": "M43",
+    "kind": "typescript",
+    "source": "console.log(6+3/3+1)"
+  },
+  "total-with-no-sort": {
+    "module": "M43",
+    "kind": "typescript",
+    "source": "console.log(6+0+1)"
+  },
+  "own-crypto": {
+    "module": "M43",
+    "kind": "typescript",
+    "source": "const choice:Record<string,string>={a:'platform',b:'platform',c:'platform or library'};console.log(choice.c==='own code'?'yes':'no')"
   }
 }

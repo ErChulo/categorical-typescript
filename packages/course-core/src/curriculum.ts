@@ -968,6 +968,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Option, Result, Either, an error taxonomy, and unknown at the boundary.',
       es: 'Option, Result, Either, una taxonomía de errores y unknown en la frontera.',
     },
+    lessons: [
+      {
+        id: 'M38.L1',
+        authored: true,
+        title: { en: 'Show a failure in the type', es: 'Muestra un fallo en el tipo' },
+      },
+      {
+        id: 'M38.L2',
+        authored: true,
+        title: { en: 'Decide who must act after a failure', es: 'Decide quién debe actuar después de un fallo' },
+      },
+    ],
   },
   {
     id: 'M39',
@@ -979,6 +991,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'The event loop, Promise semantics, cancellation with AbortSignal, and bounded concurrency.',
       es: 'El bucle de eventos, la semántica de Promise, la cancelación con AbortSignal y la concurrencia acotada.',
     },
+    lessons: [
+      {
+        id: 'M39.L1',
+        authored: true,
+        title: { en: 'Wait for an answer, and stop waiting', es: 'Espera una respuesta y deja de esperar' },
+      },
+      {
+        id: 'M39.L2',
+        authored: true,
+        title: { en: 'Ask a few at the same time', es: 'Pregunta a unos pocos al mismo tiempo' },
+      },
+    ],
   },
   {
     id: 'M40',
@@ -990,6 +1014,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Ports and adapters, persistent structures, and schema checks at every external boundary.',
       es: 'Puertos y adaptadores, estructuras persistentes y validación de esquema en cada frontera externa.',
     },
+    lessons: [
+      {
+        id: 'M40.L1',
+        authored: true,
+        title: { en: 'Give the day to the function', es: 'Da el día a la función' },
+      },
+      {
+        id: 'M40.L2',
+        authored: true,
+        title: { en: 'Check the data at the door', es: 'Comprueba los datos en la puerta' },
+      },
+    ],
   },
   {
     id: 'M41',
@@ -1001,6 +1037,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Generators, shrinking, independent oracles, and seeds that make a failure reproducible.',
       es: 'Generadores, reducción, oráculos independientes y semillas que hacen reproducible un fallo.',
     },
+    lessons: [
+      {
+        id: 'M41.L1',
+        authored: true,
+        title: { en: 'Let the computer look for the mistake', es: 'Deja que el ordenador busque el error' },
+      },
+      {
+        id: 'M41.L2',
+        authored: true,
+        title: { en: 'Check a law for each case', es: 'Comprueba una ley con cada caso' },
+      },
+    ],
   },
   {
     id: 'M42',
@@ -1012,6 +1060,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'Classes and decorators where they help, a functional core inside an imperative shell.',
       es: 'Clases y decoradores donde ayudan, un núcleo funcional dentro de una cáscara imperativa.',
     },
+    lessons: [
+      {
+        id: 'M42.L1',
+        authored: true,
+        title: { en: 'Work with a class', es: 'Trabaja con una clase' },
+      },
+      {
+        id: 'M42.L2',
+        authored: true,
+        title: { en: 'Put the calculation in the center', es: 'Pon el cálculo en el centro' },
+      },
+    ],
   },
   {
     id: 'M43',
@@ -1023,6 +1083,18 @@ const moduleSeeds: readonly ModuleSeed[] = [
       en: 'fp-ts and Effect as separate choices, complexity measurement, and shipping a typed package.',
       es: 'fp-ts y Effect como opciones separadas, medición de complejidad y publicación de un paquete tipado.',
     },
+    lessons: [
+      {
+        id: 'M43.L1',
+        authored: true,
+        title: { en: 'Decide if you need a library', es: 'Decide si necesitas una biblioteca' },
+      },
+      {
+        id: 'M43.L2',
+        authored: true,
+        title: { en: 'Give your code to other people', es: 'Da tu código a otras personas' },
+      },
+    ],
   },
 ];
 

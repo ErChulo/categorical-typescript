@@ -235,8 +235,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/application.ts. `next` is the rule. `allowed` is a table for a screen or a document.",
-          "es": "Guarda esto como src/application.ts. `next` es la regla. `allowed` es una tabla para una pantalla o un documento."
+          "en": "Save this as src/application.ts. `next` is the rule. `allowed` is a table for a screen or a document. Two `case` lines together use the same code.",
+          "es": "Guarda esto como src/application.ts. `next` es la regla. `allowed` es una tabla para una pantalla o un documento. Dos líneas `case` seguidas usan el mismo código."
         }
       },
       {
@@ -308,8 +308,8 @@
         "es": "Regla ficticia nueva: «Un miembro puede cancelar una solicitud enviada. Una solicitud cancelada no cambia». ¿Qué cambias? ¿Cuántos pares hay entonces?"
       },
       "answer": {
-        "en": "Add the state `{ tag: 'cancelled' }` and the event `{ type: 'cancel' }`. In `next`, `sent` gives `cancelled` for the event `cancel`, and `cancelled` gives `undefined`. The compiler reports the missing case in `next` and the missing key in `allowed`. Write `cancelled: []` there, and add `'cancel'` to the list of `sent`. Add the state and the event to the lists in the test. There are then 5 × 4 = 20 pairs.",
-        "es": "Añade el estado `{ tag: 'cancelled' }` y el evento `{ type: 'cancel' }`. En `next`, `sent` da `cancelled` con el evento `cancel`, y `cancelled` da `undefined`. El compilador informa del caso que falta en `next` y de la clave que falta en `allowed`. Escribe ahí `cancelled: []` y añade `'cancel'` a la lista de `sent`. Añade el estado y el evento a las listas de la prueba. Entonces hay 5 × 4 = 20 pares."
+        "en": "Add the state `{ tag: 'cancelled' }` and the event `{ type: 'cancel' }`. In `next`, `sent` gives `cancelled` for the event `cancel`, and `cancelled` gives `undefined`. The compiler reports only the missing key in `allowed`. It does not report the missing case in `next`, because the result type contains `undefined`. So you must add the cases in `next` yourself. Write `cancelled: []` there, and add `'cancel'` to the list of `sent`. Add the state and the event to the lists in the test. There are then 5 × 4 = 20 pairs.",
+        "es": "Añade el estado `{ tag: 'cancelled' }` y el evento `{ type: 'cancel' }`. En `next`, `sent` da `cancelled` con el evento `cancel`, y `cancelled` da `undefined`. El compilador informa solo de la clave que falta en `allowed`. No informa del caso que falta en `next`, porque el tipo del resultado contiene `undefined`. Por eso debes añadir tú los casos en `next`. Escribe ahí `cancelled: []` y añade `'cancel'` a la lista de `sent`. Añade el estado y el evento a las listas de la prueba. Entonces hay 5 × 4 = 20 pares."
       }
     }
   ]

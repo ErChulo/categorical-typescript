@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 5,
+  "id": "M41.L2",
+  "moduleId": "M41",
+  "title": {
+    "en": "Check a law for each case",
+    "es": "Comprueba una ley con cada caso"
+  },
+  "concepts": [
+    "C-LAW-VERIFICATION"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M40"
+    ],
+    "lessons": [
+      "M41.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "generics",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-CTFP-FUNCTOR-LAWS",
+        "locator": "7.1.2 Equational Reasoning",
+        "supportedClaim": "To show that a type constructor is a functor, prove that fmap keeps identity and composition."
+      },
+      {
+        "sourceId": "SRC-WIKI-QUICKCHECK-SOFTWARE",
+        "locator": "Software",
+        "supportedClaim": "A tool looks for a test case that makes a logical property false."
+      }
+    ],
+    "adaptationDescription": "The idea to prove a law with equal steps comes from chapter 7 of Category Theory for Programmers. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Write one check of the laws for many structures.",
+      "es": "Escribir una comprobación de las leyes para muchas estructuras."
+    },
+    {
+      "en": "Say when a test of all the cases is a proof.",
+      "es": "Decir cuándo una prueba de todos los casos es una demostración."
+    },
+    {
+      "en": "Write a proof with equal steps.",
+      "es": "Escribir una demostración con pasos iguales."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"Each office joins its results, and the central office joins the results of the offices. The final result must not depend on the groups. An office with no data must change nothing.\" The office has four ways to join: the sum, the largest number, the mean and the answer yes or no.",
+          "es": "Esta regla de pensiones es ficticia: «Cada oficina une sus resultados, y la oficina central une los resultados de las oficinas. El resultado final no debe depender de los grupos. Una oficina sin datos no debe cambiar nada». La oficina tiene cuatro formas de unir: la suma, el número mayor, la media y la respuesta sí o no."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is one test for each way to join, with three numbers: `(1 + 2) + 3` and `1 + (2 + 3)`. For one structure this is a good start.",
+          "es": "La solución simple es una prueba para cada forma de unir, con tres números: `(1 + 2) + 3` y `1 + (2 + 3)`. Con una estructura es un buen inicio."
+        },
+        {
+          "en": "With four structures you write the same three laws four times. A person can also select numbers that hide a mistake. For the mean, the numbers 5, 5 and 5 give equal results.",
+          "es": "Con cuatro estructuras escribes cuatro veces las mismas tres leyes. Una persona también puede elegir números que ocultan un error. Con la media, los números 5, 5 y 5 dan resultados iguales."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Laws as one function",
+        "es": "Las leyes como una función"
+      },
+      "paragraphs": [
+        {
+          "en": "The laws of a monoid (module 22) speak about each structure in the same way. So write them one time: `brokenLaws(monoid, values)`. It looks at each group of three values from the list, and gives the names of the laws that fail.",
+          "es": "Las leyes de un monoide (módulo 22) hablan de cada estructura de la misma forma. Por eso escríbelas una vez: `brokenLaws(monoid, values)`. Mira cada grupo de tres valores de la lista y da los nombres de las leyes que fallan."
+        },
+        {
+          "en": "For `boolean` the list `[false, true]` contains all the values. There are 2 × 2 × 2 = 8 groups of three. The function looks at all of them, so this is a proof by cases, if the code of the check is correct.",
+          "es": "Para `boolean` la lista `[false, true]` contiene todos los valores. Hay 2 × 2 × 2 = 8 grupos de tres. La función los mira todos, así que es una demostración por casos, si el código de la comprobación es correcto."
+        },
+        {
+          "en": "For numbers there are too many values, so the same function is only a sample there. For these laws you write a proof with equal steps. Example with the largest number: `max(max(a, b), c)` is the largest of the three numbers. `max(a, max(b, c))` is also the largest of the three. So they are equal.",
+          "es": "Con los números hay demasiados valores, así que la misma función es ahí solo una muestra. Para estas leyes escribes una demostración con pasos iguales. Ejemplo con el número mayor: `max(max(a, b), c)` es el mayor de los tres números. `max(a, max(b, c))` es también el mayor de los tres. Por eso son iguales."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that `empty` and `combine` have the correct types. `mean` has the same type as `sum`, so the compiler sees no difference.",
+          "es": "El compilador comprueba que `empty` y `combine` tengan los tipos correctos. `mean` tiene el mismo tipo que `sum`, así que el compilador no ve ninguna diferencia."
+        },
+        {
+          "en": "The tests show three levels: all the cases for `boolean`, a sample for the sum and the largest number, and a counterexample for the mean.",
+          "es": "Las pruebas muestran tres niveles: todos los casos para `boolean`, una muestra para la suma y el número mayor, y un contraejemplo para la media."
+        },
+        {
+          "en": "A limit of the program: for decimal numbers, `(0.1 + 0.2) + 0.3` and `0.1 + (0.2 + 0.3)` are different in the computer. The proof for the sum is about whole numbers, and the program must stay under the largest safe integer. So use cents and not euros.",
+          "es": "Un límite del programa: con números decimales, `(0.1 + 0.2) + 0.3` y `0.1 + (0.2 + 0.3)` son distintos en el ordenador. La demostración de la suma habla de números enteros, y el programa debe quedar por debajo del mayor entero seguro. Por eso usa céntimos y no euros."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare a test for each structure with one check of the laws.",
+      "es": "Continúa en pension-lab. Compara una prueba para cada estructura con una sola comprobación de las leyes."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/laws-simple.ts\nexport const simpleAssociative = (combine: (a: number, b: number) => number): boolean =>\n  combine(combine(1, 2), 3) === combine(1, combine(2, 3));\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/laws-simple.ts. One group of three numbers is one example.",
+          "es": "Guarda esto como src/laws-simple.ts. Un grupo de tres números es un ejemplo."
+        }
+      },
+      {
+        "text": "// src/laws.ts\nexport interface Monoid<M> {\n  readonly empty: M;\n  readonly combine: (a: M, b: M) => M;\n}\nexport type Law = 'left empty' | 'right empty' | 'groups';\n\nexport function brokenLaws<M>({ empty, combine }: Monoid<M>, values: readonly M[]): readonly Law[] {\n  const pairs = values.flatMap((a) => values.map((b) => [a, b] as const));\n  const laws: readonly (readonly [Law, boolean])[] = [\n    ['left empty', values.every((a) => Object.is(combine(empty, a), a))],\n    ['right empty', values.every((a) => Object.is(combine(a, empty), a))],\n    [\n      'groups',\n      pairs.every(([a, b]) =>\n        values.every((c) =>\n          Object.is(combine(combine(a, b), c), combine(a, combine(b, c))),\n        ),\n      ),\n    ],\n  ];\n  return laws.flatMap(([name, holds]) => (holds ? [] : [name]));\n}\n\nexport const sum: Monoid<number> = { empty: 0, combine: (a, b) => a + b };\nexport const largest: Monoid<number> = { empty: -Infinity, combine: (a, b) => Math.max(a, b) };\nexport const everyYes: Monoid<boolean> = { empty: true, combine: (a, b) => a && b };\nexport const mean: Monoid<number> = { empty: 0, combine: (a, b) => (a + b) / 2 };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/laws.ts. `Object.is` compares two values, and it also finds that `NaN` is equal to `NaN`. The check goes over each group of three.",
+          "es": "Guarda esto como src/laws.ts. `Object.is` compara dos valores, y también encuentra que `NaN` es igual a `NaN`. La comprobación recorre cada grupo de tres."
+        }
+      },
+      {
+        "text": "// src/laws-checks.ts\nimport { brokenLaws, everyYes, type Monoid } from './laws.js';\n\n// @ts-expect-error the values must have the type of the monoid.\nexport const otherValues = () => brokenLaws(everyYes, [1, 2]);\n\n// The compiler accepts this structure, and its empty value is wrong.\nexport const wrongEmpty: Monoid<boolean> = { empty: false, combine: (a, b) => a && b };\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/laws-checks.ts. One line is an expected error. The type of `wrongEmpty` is correct, but two laws fail.",
+          "es": "Guarda esto como src/laws-checks.ts. Una línea es un error esperado. El tipo de `wrongEmpty` es correcto, pero fallan dos leyes."
+        }
+      },
+      {
+        "text": "// test/laws.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { simpleAssociative } from '../dist/laws-simple.js';\nimport { brokenLaws, everyYes, largest, mean, sum } from '../dist/laws.js';\nimport { wrongEmpty } from '../dist/laws-checks.js';\n\nconst numbers = [-7, 0, 1, 2, 500];\n\ntest('all the 8 cases for yes or no', () => {\n  assert.deepEqual(brokenLaws(everyYes, [false, true]), []);\n  assert.deepEqual(brokenLaws(wrongEmpty, [false, true]), ['left empty', 'right empty']);\n});\n\ntest('a sample for the sum and the largest number', () => {\n  assert.deepEqual(brokenLaws(sum, numbers), []);\n  assert.deepEqual(brokenLaws(largest, numbers), []);\n});\n\ntest('the mean breaks the three laws', () => {\n  assert.deepEqual(brokenLaws(mean, numbers), ['left empty', 'right empty', 'groups']);\n  assert.equal(simpleAssociative(mean.combine), false);\n});\n\ntest('decimal numbers break the law of the groups', () => {\n  assert.deepEqual(brokenLaws(sum, [0.1, 0.2, 0.3]), ['groups']);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/laws.test.js. The last test shows why the course uses whole cents.",
+          "es": "Guarda esto como test/laws.test.js. La última prueba muestra por qué el curso usa céntimos enteros."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/laws.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M41.L2.P1",
+      "question": {
+        "en": "How many groups of three does `brokenLaws` look at for 5 values? And for the 3 values of a traffic light? In which case is it a proof?",
+        "es": "¿Cuántos grupos de tres mira `brokenLaws` con 5 valores? ¿Y con los 3 valores de un semáforo? ¿En qué caso es una demostración?"
+      },
+      "answer": {
+        "en": "5 × 5 × 5 = 125, and 3 × 3 × 3 = 27. For the traffic light, the 27 groups are all the cases, so it is a proof by cases. For 5 numbers it is a sample.",
+        "es": "5 × 5 × 5 = 125, y 3 × 3 × 3 = 27. En el semáforo, los 27 grupos son todos los casos, así que es una demostración por casos. Con 5 números es una muestra."
+      }
+    },
+    {
+      "id": "M41.L2.P2",
+      "question": {
+        "en": "Prove the law \"left empty\" for the join of lists, `combine = (a, b) => [...a, ...b]` with `empty = []`. Does `brokenLaws` accept this structure?",
+        "es": "Demuestra la ley «left empty» de la unión de listas, `combine = (a, b) => [...a, ...b]` con `empty = []`. ¿Acepta `brokenLaws` esta estructura?"
+      },
+      "answer": {
+        "en": "`combine([], a)` is `[...[], ...a]`. The first part gives no element, so the result has exactly the elements of `a` in the same order. `brokenLaws` reports a failure, because `Object.is` compares two list objects and not their elements. Give the function a parameter `same` for the comparison.",
+        "es": "`combine([], a)` es `[...[], ...a]`. La primera parte no da ningún elemento, así que el resultado tiene exactamente los elementos de `a` en el mismo orden. `brokenLaws` informa de un fallo, porque `Object.is` compara dos objetos de lista y no sus elementos. Da a la función un parámetro `same` para la comparación."
+      }
+    },
+    {
+      "id": "M41.L2.P3",
+      "question": {
+        "en": "New fictional rule: \"The central office also needs the mean of all the payments.\" The mean breaks the laws. Which structure do you test and send in its place?",
+        "es": "Regla ficticia nueva: «La oficina central necesita también la media de todos los pagos». La media rompe las leyes. ¿Qué estructura pruebas y envías en su lugar?"
+      },
+      "answer": {
+        "en": "Send the pair of the count and the sum, as in lesson 30.1: `empty` is `{ count: 0, sum: 0 }`, and `combine` adds the two fields. Calculate the mean at the end. For the test, `brokenLaws` needs a comparison of records, because `Object.is` compares objects by identity. The existing tests do not change if this comparison is an optional parameter with `Object.is` as its default value.",
+        "es": "Envía el par del número y la suma, como en la lección 30.1: `empty` es `{ count: 0, sum: 0 }`, y `combine` suma los dos campos. Calcula la media al final. Para la prueba, `brokenLaws` necesita una comparación de registros, porque `Object.is` compara objetos por identidad. Las pruebas existentes no cambian si esta comparación es un parámetro opcional con `Object.is` como valor por defecto."
+      }
+    }
+  ]
+}

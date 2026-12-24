@@ -11,7 +11,12 @@ All notable changes to this repository. Versions follow Keep a Changelog.
   one assessment.
 - Modules 25 and 27 to 32, which complete the phase on structures: applicatives, comonads, folds,
   recursion schemes, adjunctions, optics and monad transformers.
-- 49 source records with snapshots.
+- Modules 33 to 37, which complete the phase on rules and specifications: controlled language,
+  formal specifications, limits, invariants, state machines and traceability.
+- Modules 38 to 43, which complete the phase on engineering: typed failures, asynchronous work,
+  dependency injection, checks of outside data, property tests, laws, classes, architecture,
+  libraries, packages and performance. All 43 modules now have lessons and an assessment.
+- 100 source records with snapshots.
 
 ### Changed
 

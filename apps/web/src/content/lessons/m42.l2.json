@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 5,
+  "id": "M42.L2",
+  "moduleId": "M42",
+  "title": {
+    "en": "Put the calculation in the center",
+    "es": "Pon el cálculo en el centro"
+  },
+  "concepts": [
+    "C-FUNCTIONAL-ARCHITECTURE"
+  ],
+  "instructionalContract": {
+    "IC01": {
+      "status": "present",
+      "evidence": "sections.0 states a fictional pension rule in prose"
+    },
+    "IC02": {
+      "status": "present",
+      "evidence": "prerequisites"
+    },
+    "IC03": {
+      "status": "present",
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
+    },
+    "IC04": {
+      "status": "present",
+      "evidence": "sections.2 gives the definition"
+    },
+    "IC05": {
+      "status": "present",
+      "evidence": "sections.2 explains each symbol and new term"
+    },
+    "IC06": {
+      "status": "planned"
+    },
+    "IC07": {
+      "status": "present",
+      "evidence": "example.steps TypeScript"
+    },
+    "IC08": {
+      "status": "present",
+      "evidence": "sections and example.steps explain the syntax"
+    },
+    "IC09": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC10": {
+      "status": "present",
+      "evidence": "the files show an expected compiler error or a failing counterexample"
+    },
+    "IC11": {
+      "status": "present",
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+    },
+    "IC12": {
+      "status": "present",
+      "evidence": "example.steps"
+    },
+    "IC13": {
+      "status": "present",
+      "evidence": "practice"
+    },
+    "IC14": {
+      "status": "present",
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
+    },
+    "IC15": {
+      "status": "present",
+      "evidence": "sections.0 or sections.3 connects the other lessons"
+    },
+    "IC16": {
+      "status": "present",
+      "evidence": "provenance.sourceRefs"
+    }
+  },
+  "prerequisites": {
+    "modules": [
+      "M41"
+    ],
+    "lessons": [
+      "M42.L1"
+    ]
+  },
+  "version": {
+    "minimum": "7.0.2",
+    "features": [
+      "discriminated-unions",
+      "interfaces"
+    ],
+    "compilerOptions": [
+      "strict"
+    ],
+    "runtime": {
+      "node": ">=22.11.0",
+      "browser": "ES2022"
+    },
+    "compatibility": "compatible",
+    "deprecations": []
+  },
+  "provenance": {
+    "status": "pending",
+    "classification": [
+      "EX-003",
+      "EX-004"
+    ],
+    "origin": "mathematical-or-domain-adaptation",
+    "domain": "pensions",
+    "sourceRefs": [
+      {
+        "sourceId": "SRC-WIKI-HEXAGONAL",
+        "locator": "Principle",
+        "supportedClaim": "The hexagonal architecture divides a system into components that you can exchange, such as the core, the database and the interface."
+      },
+      {
+        "sourceId": "SRC-WIKI-DEPENDENCY-INVERSION",
+        "locator": "Dependency inversion pattern",
+        "supportedClaim": "With an abstract layer, the high level depends less on the low level."
+      },
+      {
+        "sourceId": "SRC-WIKI-PURE-FUNCTIONS",
+        "locator": "Pure functions",
+        "supportedClaim": "A pure function has no side effects."
+      }
+    ],
+    "adaptationDescription": "The hexagonal architecture, dependency inversion and pure functions come from three encyclopedia articles. The rule, the data and the code are fictional and agent-written for this course.",
+    "reviewStatus": "draft"
+  },
+  "objectives": [
+    {
+      "en": "Divide a program into a decision and its effects.",
+      "es": "Dividir un programa en una decisión y sus efectos."
+    },
+    {
+      "en": "Write the effects as data.",
+      "es": "Escribir los efectos como datos."
+    },
+    {
+      "en": "Test the full decision without a database.",
+      "es": "Probar la decisión completa sin una base de datos."
+    }
+  ],
+  "sections": [
+    {
+      "heading": {
+        "en": "The rule",
+        "es": "La regla"
+      },
+      "paragraphs": [
+        {
+          "en": "This pension rule is fictional: \"At the end of the month, read the members. Pay each member who has an account. Send a letter to each member who has no account. If the sum of the payments is more than the budget, pay nobody and tell the head of the office.\"",
+          "es": "Esta regla de pensiones es ficticia: «Al final del mes, lee los miembros. Paga a cada miembro que tiene una cuenta. Envía una carta a cada miembro que no tiene cuenta. Si la suma de los pagos es mayor que el presupuesto, no pagues a nadie y avisa a la dirección de la oficina»."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The simple solution",
+        "es": "La solución simple"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple solution is one `async` function that reads, decides, pays and sends in one loop. A person can read it from the top to the bottom. For a small program that runs one time, this is good.",
+          "es": "La solución simple es una función `async` que lee, decide, paga y envía en un solo bucle. Una persona puede leerla de arriba abajo. En un programa pequeño que se ejecuta una vez, está bien."
+        },
+        {
+          "en": "But the loop pays the first members before it knows the full sum. When it finds that the budget is too small, some payments can already be made. To test this, you need a bank.",
+          "es": "Pero el bucle paga a los primeros miembros antes de conocer la suma completa. Cuando encuentra que el presupuesto es demasiado pequeño, es posible que algunos pagos ya estén hechos. Para probarlo, necesitas un banco."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "A pure core and thin edges",
+        "es": "Un centro puro y bordes finos"
+      },
+      "paragraphs": [
+        {
+          "en": "Divide the program into three steps: read, decide, do. Only the middle step has rules. `decide(members, budget)` is a pure function. It gives a list of actions: `pay`, `letter` or `warn`. An action is data and does nothing.",
+          "es": "Divide el programa en tres pasos: leer, decidir, hacer. Solo el paso del medio tiene reglas. `decide(members, budget)` es una función pura. Da una lista de acciones: `pay`, `letter` o `warn`. Una acción es un dato y no hace nada."
+        },
+        {
+          "en": "`Ports` is an interface with the four functions that the program needs from the outside. `runMonth(ports, budget)` reads the members, calls `decide` and sends each action to its port. It contains no pension rule.",
+          "es": "`Ports` es una interfaz con las cuatro funciones que el programa necesita del exterior. `runMonth(ports, budget)` lee los miembros, llama a `decide` y envía cada acción a su puerto. No contiene ninguna regla de pensiones."
+        },
+        {
+          "en": "The core does not import the database. The database code is written for the interface of the core. So the arrow of the dependency has the opposite direction, and you can exchange the database without a change of the rule.",
+          "es": "El centro no importa la base de datos. El código de la base de datos se escribe para la interfaz del centro. Así la flecha de la dependencia tiene la dirección contraria, y puedes cambiar la base de datos sin cambiar la regla."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
+      },
+      "paragraphs": [
+        {
+          "en": "The compiler checks that `runMonth` handles each action and that each port exists. It does not know if `decide` has a hidden effect.",
+          "es": "El compilador comprueba que `runMonth` trate cada acción y que exista cada puerto. No sabe si `decide` tiene un efecto oculto."
+        },
+        {
+          "en": "The tests of the rule need no `async`: they call `decide` and compare lists. One test of `runMonth` with false ports is sufficient to show the connection.",
+          "es": "Las pruebas de la regla no necesitan `async`: llaman a `decide` y comparan listas. Una prueba de `runMonth` con puertos falsos es suficiente para mostrar la conexión."
+        },
+        {
+          "en": "A proof of \"pay nobody\": `decide` calculates the sum before it gives an action. If the sum is more than the budget, it returns a list with only `warn`. `runMonth` pays only for an action `pay`. So in this case there is no payment. A bank that fails in the middle of the list is a different problem, and this proof does not cover it.",
+          "es": "Una demostración de «no pagues a nadie»: `decide` calcula la suma antes de dar una acción. Si la suma es mayor que el presupuesto, devuelve una lista con solo `warn`. `runMonth` paga solo con una acción `pay`. Por eso en este caso no hay ningún pago. Un banco que falla en medio de la lista es otro problema, y esta demostración no lo trata."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "intro": {
+      "en": "Continue in pension-lab. Compare one loop with a decision that is only data.",
+      "es": "Continúa en pension-lab. Compara un solo bucle con una decisión que es solo datos."
+    },
+    "steps": [
+      {
+        "text": "cd pension-lab",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
+        }
+      },
+      {
+        "text": "// src/month-simple.ts\nexport interface Pensioner {\n  readonly memberId: string;\n  readonly cents: number;\n  readonly account: string | undefined;\n}\nexport interface Ports {\n  readonly readMembers: () => Promise<readonly Pensioner[]>;\n  readonly pay: (account: string, cents: number) => Promise<void>;\n  readonly letter: (memberId: string) => Promise<void>;\n  readonly warn: (text: string) => Promise<void>;\n}\n\nexport async function simpleMonth(ports: Ports, budget: number): Promise<void> {\n  let rest = budget;\n  for (const member of await ports.readMembers()) {\n    if (member.account === undefined) await ports.letter(member.memberId);\n    else if (member.cents > rest) return ports.warn('budget too small');\n    else {\n      await ports.pay(member.account, member.cents);\n      rest -= member.cents;\n    }\n  }\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/month-simple.ts. `Promise<void>` is a promise with no value. This loop pays before it knows the full sum.",
+          "es": "Guarda esto como src/month-simple.ts. `Promise<void>` es una promesa sin valor. Este bucle paga antes de conocer la suma completa."
+        }
+      },
+      {
+        "text": "// src/month.ts\nimport type { Pensioner, Ports } from './month-simple.js';\n\nexport type Action =\n  | { readonly kind: 'pay'; readonly account: string; readonly cents: number }\n  | { readonly kind: 'letter'; readonly memberId: string }\n  | { readonly kind: 'warn'; readonly text: string };\n\n// The core: pure, with all the rules.\nexport function decide(members: readonly Pensioner[], budget: number): readonly Action[] {\n  const actions = members.map(\n    ({ memberId, cents, account }): Action =>\n      account === undefined ? { kind: 'letter', memberId } : { kind: 'pay', account, cents },\n  );\n  const sum = actions.reduce((total, a) => (a.kind === 'pay' ? total + a.cents : total), 0);\n  return sum > budget ? [{ kind: 'warn', text: 'budget too small' }] : actions;\n}\n\n// The edge: effects, with no rule.\nexport function perform(ports: Ports, action: Action): Promise<void> {\n  switch (action.kind) {\n    case 'pay':\n      return ports.pay(action.account, action.cents);\n    case 'letter':\n      return ports.letter(action.memberId);\n    case 'warn':\n      return ports.warn(action.text);\n  }\n}\n\nexport async function runMonth(ports: Ports, budget: number): Promise<void> {\n  const members = await ports.readMembers();\n  for (const action of decide(members, budget)) await perform(ports, action);\n}\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/month.ts. `decide` has no `await`. `perform` connects one action to one port.",
+          "es": "Guarda esto como src/month.ts. `decide` no tiene ningún `await`. `perform` conecta una acción con un puerto."
+        }
+      },
+      {
+        "text": "// src/month-checks.ts\nimport type { Ports } from './month-simple.js';\nimport { runMonth, type Action } from './month.js';\n\nconst quiet = async (): Promise<void> => {};\n\n// @ts-expect-error the port warn is missing.\nexport const noWarn: Ports = { readMembers: async () => [], pay: quiet, letter: quiet };\n\n// @ts-expect-error a payment needs an account.\nexport const noAccount: Action = { kind: 'pay', cents: 100 };\n\nexport const emptyMonth = () =>\n  runMonth({ readMembers: async () => [], pay: quiet, letter: quiet, warn: quiet }, 0);\n",
+        "language": "typescript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as src/month-checks.ts. The two marked lines are expected errors.",
+          "es": "Guarda esto como src/month-checks.ts. Las dos líneas marcadas son errores esperados."
+        }
+      },
+      {
+        "text": "// test/month.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { simpleMonth } from '../dist/month-simple.js';\nimport { decide, runMonth } from '../dist/month.js';\n\nconst members = [\n  { memberId: 'P-1', cents: 600, account: 'A-1' },\n  { memberId: 'P-2', cents: 500, account: undefined },\n  { memberId: 'P-3', cents: 700, account: 'A-3' },\n];\n\nfunction office() {\n  const events = [];\n  const write = (name) => async (...values) => {\n    events.push([name, ...values].join(' '));\n  };\n  const ports = {\n    readMembers: async () => members, pay: write('pay'), letter: write('letter'), warn: write('warn'),\n  };\n  return { events, ports };\n}\n\ntest('the decision is data', () => {\n  assert.deepEqual(decide(members, 1300), [\n    { kind: 'pay', account: 'A-1', cents: 600 },\n    { kind: 'letter', memberId: 'P-2' },\n    { kind: 'pay', account: 'A-3', cents: 700 },\n  ]);\n  assert.deepEqual(decide([], 0), []);\n});\n\ntest('a small budget pays nobody', () => {\n  assert.deepEqual(decide(members, 1299), [{ kind: 'warn', text: 'budget too small' }]);\n});\n\ntest('the edge does each action in order', async () => {\n  const { events, ports } = office();\n  await runMonth(ports, 1300);\n  assert.deepEqual(events, ['pay A-1 600', 'letter P-2', 'pay A-3 700']);\n});\n\ntest('the simple loop pays before it knows the sum', async () => {\n  const { events, ports } = office();\n  await simpleMonth(ports, 1299);\n  assert.deepEqual(events, ['pay A-1 600', 'letter P-2', 'warn budget too small']);\n});\n",
+        "language": "javascript",
+        "kind": "code",
+        "comment": {
+          "en": "Save this as test/month.test.js. The last test shows a payment that the rule does not permit.",
+          "es": "Guarda esto como test/month.test.js. La última prueba muestra un pago que la regla no permite."
+        }
+      },
+      {
+        "text": "npx tsc",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+        }
+      },
+      {
+        "text": "node --test test/month.test.js",
+        "language": "bash",
+        "kind": "command",
+        "comment": {
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
+        }
+      }
+    ],
+    "notes": []
+  },
+  "practice": [
+    {
+      "id": "M42.L2.P1",
+      "question": {
+        "en": "Is it the core or an edge? (a) Read a file. (b) Calculate a fee from a day and a table. (c) Read the clock. (d) Decide which letter to send.",
+        "es": "¿Es el centro o un borde? (a) Leer un archivo. (b) Calcular una comisión a partir de un día y una tabla. (c) Leer el reloj. (d) Decidir qué carta enviar."
+      },
+      "answer": {
+        "en": "(a) and (c) are edges: they ask the outside. (b) and (d) are the core: they need only their inputs. To send the letter is an edge again.",
+        "es": "(a) y (c) son bordes: preguntan al exterior. (b) y (d) son el centro: necesitan solo sus entradas. Enviar la carta es otra vez un borde."
+      }
+    },
+    {
+      "id": "M42.L2.P2",
+      "question": {
+        "en": "The bank fails at the second payment. What did the program do before this? What can you add?",
+        "es": "El banco falla en el segundo pago. ¿Qué hizo el programa antes? ¿Qué puedes añadir?"
+      },
+      "answer": {
+        "en": "The first payment and the letter are done, and `runMonth` stops with an exception. The list of actions does not make the work one transaction. Because the actions are data, you can store the list first and mark each finished action. After a failure, you continue with the actions that have no mark. Each payment needs an id, as in lesson 38.2.",
+        "es": "El primer pago y la carta están hechos, y `runMonth` para con una excepción. La lista de acciones no convierte el trabajo en una transacción. Como las acciones son datos, puedes guardar primero la lista y marcar cada acción terminada. Después de un fallo, continúas con las acciones sin marca. Cada pago necesita un identificador, como en la lección 38.2."
+      }
+    },
+    {
+      "id": "M42.L2.P3",
+      "question": {
+        "en": "New fictional rule: \"Also send a letter with the amount to each member who gets a payment.\" Which files change? Does an edge change?",
+        "es": "Regla ficticia nueva: «Envía también una carta con el importe a cada miembro que recibe un pago». ¿Qué archivos cambian? ¿Cambia un borde?"
+      },
+      "answer": {
+        "en": "In `decide`, use `flatMap`, so that a member with an account gives two actions: `pay` and `letter`. The letter needs the amount, so `letter` gets the optional field `cents`, and the port `letter` receives it as a second value. So `month.ts` and the interface in `month-simple.ts` change, and also the real code that writes the letters. The first and the third test need new expected lists.",
+        "es": "En `decide`, usa `flatMap`, para que un miembro con una cuenta dé dos acciones: `pay` y `letter`. La carta necesita el importe, así que `letter` recibe el campo opcional `cents`, y el puerto `letter` lo recibe como segundo valor. Por eso cambian `month.ts` y la interfaz de `month-simple.ts`, y también el código real que escribe las cartas. La primera y la tercera prueba necesitan listas esperadas nuevas."
+      }
+    }
+  ]
+}
