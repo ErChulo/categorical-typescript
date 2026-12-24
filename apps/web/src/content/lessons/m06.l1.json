@@ -168,7 +168,48 @@
           "en": "The type `string` is a very large set. It has `'retird'`, `''` and `'Active'`. For the wrong word `'retird'` the function gives `'statement'`, and nobody sees the error. The rule has three values, but the type accepts any text.",
           "es": "El tipo `string` es un conjunto muy grande. Contiene `'retird'`, `''` y `'Active'`. Con la palabra equivocada `'retird'` la función da `'statement'`, y nadie ve el error. La regla tiene tres valores, pero el tipo acepta cualquier texto."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A file has the status with a capital letter. What does `documentForText('Retired')` give?",
+          "es": "Un archivo tiene el estado con mayúscula. ¿Qué da `documentForText('Retired')`?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`'payslip'`",
+              "es": "`'payslip'`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "`===` compares each character, and `R` is not `r`.",
+              "es": "`===` compara cada carácter, y `R` no es `r`."
+            }
+          },
+          {
+            "text": {
+              "en": "`'statement'`",
+              "es": "`'statement'`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The text is not equal to `'retired'`, so the member gets the wrong document.",
+              "es": "El texto no es igual a `'retired'`, así que el miembro recibe el documento incorrecto."
+            }
+          },
+          {
+            "text": {
+              "en": "An error",
+              "es": "Un error"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The type is `string`, so each text is permitted, and each text gets a document.",
+              "es": "El tipo es `string`, así que se permite cualquier texto, y cualquier texto recibe un documento."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -188,7 +229,132 @@
           "en": "With a finite set, a rule can be a table. `Record<Status, DocumentKind>` is the type of a table with one row for each status. If you forget a row, the compiler gives an error. If the plan adds a fourth status, the compiler shows each table that needs a new row.",
           "es": "Con un conjunto finito, una regla puede ser una tabla. `Record<Status, DocumentKind>` es el tipo de una tabla con una fila para cada estado. Si olvidas una fila, el compilador da un error. Si el plan añade un cuarto estado, el compilador muestra cada tabla que necesita una fila nueva."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The side of the statuses is the set `Status`, and the side of the documents is the set `DocumentKind`. A table is a choice of one arrow for each status. Two arrows can go to the same document.",
+          "es": "El lado de los estados es el conjunto `Status`, y el lado de los documentos es el conjunto `DocumentKind`. Una tabla es la elección de una flecha para cada estado. Dos flechas pueden ir al mismo documento."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "status-to-document",
+          "title": "One arrow from each status",
+          "objects": [
+            {
+              "id": "a",
+              "label": "active"
+            },
+            {
+              "id": "d",
+              "label": "deferred"
+            },
+            {
+              "id": "r",
+              "label": "retired"
+            },
+            {
+              "id": "s",
+              "label": "statement"
+            },
+            {
+              "id": "p",
+              "label": "payslip"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "documentFor",
+              "from": "a",
+              "to": "s"
+            },
+            {
+              "id": "g",
+              "label": "documentFor",
+              "from": "d",
+              "to": "s"
+            },
+            {
+              "id": "h",
+              "label": "documentFor",
+              "from": "r",
+              "to": "p"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "r",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "s",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "p",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "The plan adds a fourth status. How many different tables does the compiler accept then?",
+            "es": "El plan añade un cuarto estado. ¿Cuántas tablas distintas acepta entonces el compilador?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "8",
+                "es": "8"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This is the number for three statuses: 2 × 2 × 2.",
+                "es": "Este es el número con tres estados: 2 × 2 × 2."
+              }
+            },
+            {
+              "text": {
+                "en": "10",
+                "es": "10"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The choices multiply. The fourth status has two choices for each of the 8 tables.",
+                "es": "Las elecciones se multiplican. El cuarto estado tiene dos elecciones para cada una de las 8 tablas."
+              }
+            },
+            {
+              "text": {
+                "en": "16",
+                "es": "16"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Each status selects one of two documents: 2 × 2 × 2 × 2 = 16. Only one table is the rule.",
+                "es": "Cada estado elige uno de dos documentos: 2 × 2 × 2 × 2 = 16. Solo una tabla es la regla."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

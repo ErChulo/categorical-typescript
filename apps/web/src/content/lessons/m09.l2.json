@@ -168,7 +168,48 @@
           "en": "With an open case, the function returns `undefined`. Its type says `number`. The error then appears far from its cause, in the first addition that uses the value.",
           "es": "Con un caso abierto, la función devuelve `undefined`. Su tipo dice `number`. El error aparece después lejos de su causa, en la primera suma que usa el valor."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "An open case has no amount. What does `assumedIncome(openCase) + 100` give?",
+          "es": "Un caso abierto no tiene importe. ¿Qué da `assumedIncome(openCase) + 100`?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`100`",
+              "es": "`100`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A missing amount is `undefined`, and JavaScript does not read it as 0 in an addition.",
+              "es": "Un importe que falta es `undefined`, y JavaScript no lo lee como 0 en una suma."
+            }
+          },
+          {
+            "text": {
+              "en": "`NaN`",
+              "es": "`NaN`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The type says `number`, and the value is `undefined`. From here, each sum with this result is also `NaN`.",
+              "es": "El tipo dice `number`, y el valor es `undefined`. Desde aquí, cada suma con este resultado es también `NaN`."
+            }
+          },
+          {
+            "text": {
+              "en": "An error at the addition",
+              "es": "Un error en la suma"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The program continues with no message, so the mistake is difficult to find.",
+              "es": "El programa continúa sin mensaje, así que el error es difícil de encontrar."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -237,7 +278,129 @@
             "es": "El tipo de retorno `pensionCase is PaidCase`. Si la función devuelve `true`, el compilador lee el argumento como un `PaidCase`."
           }
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The list has a member of 66 and a member of 64, and the two have 35 years. The predicate gives one truth value for each. \"All\" joins them with `&&`, and \"one or more\" joins them with `||`.",
+          "es": "La lista tiene un miembro de 66 y un miembro de 64, y los dos tienen 35 años de cotización. El predicado da un valor de verdad para cada uno. «Todos» los une con `&&`, y «uno o más» los une con `||`."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "two-quantifiers",
+          "title": "One predicate, two quantifiers",
+          "objects": [
+            {
+              "id": "m",
+              "label": "Member[]"
+            },
+            {
+              "id": "b",
+              "label": "boolean[]"
+            },
+            {
+              "id": "a",
+              "label": "∀"
+            },
+            {
+              "id": "e",
+              "label": "∃"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "meetsRule",
+              "from": "m",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "&&",
+              "from": "b",
+              "to": "a"
+            },
+            {
+              "id": "h",
+              "label": "||",
+              "from": "b",
+              "to": "e"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "m",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "a",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "e",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "m": "66, 64",
+          "b": "true, false",
+          "a": "false",
+          "e": "true"
+        },
+        "check": {
+          "question": {
+            "en": "The list has the ages 64, 66 and 67, all with 35 years. How many members does `allMeetRule` read before it stops?",
+            "es": "La lista tiene las edades 64, 66 y 67, todas con 35 años de cotización. ¿Cuántos miembros lee `allMeetRule` antes de parar?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "1",
+                "es": "1"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The first member fails, and one failure is sufficient to refute \"all\".",
+                "es": "El primer miembro falla, y un fallo es suficiente para refutar «todos»."
+              }
+            },
+            {
+              "text": {
+                "en": "2",
+                "es": "2"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This is the number for `anyMeetRule`, which stops at the first success.",
+                "es": "Este es el número para `anyMeetRule`, que para en el primer éxito."
+              }
+            },
+            {
+              "text": {
+                "en": "3",
+                "es": "3"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The loop reads all the members only when each one meets the rule, or when only the last fails.",
+                "es": "El bucle lee todos los miembros solo cuando cada uno cumple la regla, o cuando solo falla el último."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

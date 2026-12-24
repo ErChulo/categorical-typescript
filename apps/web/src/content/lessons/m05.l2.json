@@ -169,7 +169,48 @@
           "en": "With two plans it fails. Both plans use the same variable. A call for a plan of 2500 and then a call for a plan of 1000 gives 3500 for the second plan. The type is correct and each addition is correct. The state is in the wrong place.",
           "es": "Con dos planes falla. Los dos planes usan la misma variable. Una llamada para un plan de 2500 y después una llamada para un plan de 1000 da 3500 en el segundo plan. El tipo es correcto y cada suma es correcta. El estado está en el lugar equivocado."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The calls are `addMonth(2500)`, `addMonth(1000)` and `addMonth(2500)`. What does the third call give?",
+          "es": "Las llamadas son `addMonth(2500)`, `addMonth(1000)` y `addMonth(2500)`. ¿Qué da la tercera llamada?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`5000`",
+              "es": "`5000`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This is the correct statement for the first plan. But the second plan also added its 1 000.",
+              "es": "Este es el saldo correcto del primer plan. Pero el segundo plan también ha sumado sus 1 000."
+            }
+          },
+          {
+            "text": {
+              "en": "`6000`",
+              "es": "`6000`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "2 500 + 1 000 + 2 500 = 6 000. The variable does not know which plan calls.",
+              "es": "2 500 + 1 000 + 2 500 = 6 000. La variable no sabe qué plan llama."
+            }
+          },
+          {
+            "text": {
+              "en": "`2500`",
+              "es": "`2500`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The variable is outside the function, so it does not start again at 0.",
+              "es": "La variable está fuera de la función, así que no empieza otra vez en 0."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -209,7 +250,170 @@
             "es": "Una función que da un valor cada vez y espera la petición siguiente."
           }
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Each plan has one month. The two calls of `addMonth` change the same variable. `planA` and `planB` come from two calls of `makeAccount`, so each one has its own variable.",
+          "es": "Cada plan tiene un mes. Las dos llamadas de `addMonth` cambian la misma variable. `planA` y `planB` vienen de dos llamadas de `makeAccount`, así que cada una tiene su propia variable."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "own-balance",
+          "title": "One balance for two, or one for each",
+          "objects": [
+            {
+              "id": "a",
+              "label": "addMonth(2500)"
+            },
+            {
+              "id": "b",
+              "label": "addMonth(1000)"
+            },
+            {
+              "id": "s",
+              "label": "balance"
+            },
+            {
+              "id": "p",
+              "label": "planA"
+            },
+            {
+              "id": "r",
+              "label": "planB"
+            },
+            {
+              "id": "x",
+              "label": "balance"
+            },
+            {
+              "id": "y",
+              "label": "balance"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "+=",
+              "from": "a",
+              "to": "s"
+            },
+            {
+              "id": "g",
+              "label": "+=",
+              "from": "b",
+              "to": "s"
+            },
+            {
+              "id": "h",
+              "label": "+=",
+              "from": "p",
+              "to": "x"
+            },
+            {
+              "id": "i",
+              "label": "+=",
+              "from": "r",
+              "to": "y"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "s",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "p",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "r",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "id": "x",
+                "x": 1,
+                "y": 2
+              },
+              {
+                "id": "y",
+                "x": 1,
+                "y": 3
+              }
+            ]
+          }
+        },
+        "values": {
+          "s": "3500",
+          "x": "2500",
+          "y": "1000"
+        },
+        "unit": {
+          "en": "Balance in cents (fictional).",
+          "es": "Saldo en céntimos (ficticio)."
+        },
+        "money": [
+          "s",
+          "x",
+          "y"
+        ],
+        "check": {
+          "question": {
+            "en": "Start again with two new accounts. The calls are `planA()`, `planB()`, `planA()` and `planB()`. What does the last call give?",
+            "es": "Empieza otra vez con dos cuentas nuevas. Las llamadas son `planA()`, `planB()`, `planA()` y `planB()`. ¿Qué da la última llamada?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`2000`",
+                "es": "`2000`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "`planB` was called two times, and 2 × 1 000 = 2 000. The calls of `planA` change nothing here.",
+                "es": "`planB` se ha llamado dos veces, y 2 × 1 000 = 2 000. Las llamadas de `planA` no cambian nada aquí."
+              }
+            },
+            {
+              "text": {
+                "en": "`3500`",
+                "es": "`3500`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This is the sum of the two plans after one month. The accounts do not share a balance.",
+                "es": "Esta es la suma de los dos planes después de un mes. Las cuentas no comparten un saldo."
+              }
+            },
+            {
+              "text": {
+                "en": "`7000`",
+                "es": "`7000`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This occurs with one shared variable for the four calls.",
+                "es": "Esto ocurre con una sola variable compartida en las cuatro llamadas."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

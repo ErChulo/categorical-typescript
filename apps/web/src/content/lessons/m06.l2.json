@@ -182,7 +182,48 @@
           "en": "For `{\"agee\":40}` the result is `undefined`, but the type says `number`. For `{\"age\":\"40\"}` it is a text. `JSON.parse` returns the type `any`. The compiler lets you do every operation with `any`, and it lets you use `any` where a `number` is expected. So `any` switches off the check at the place where you need it most.",
           "es": "Con `{\"agee\":40}` el resultado es `undefined`, pero el tipo dice `number`. Con `{\"age\":\"40\"}` es un texto. `JSON.parse` devuelve el tipo `any`. El compilador permite cualquier operación con `any` y permite usar `any` donde se espera un `number`. Así, `any` apaga la comprobación en el lugar donde más la necesitas."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The text is `{\"age\":\"40\"}`. What does `ageFrom(text) + 1` give?",
+          "es": "El texto es `{\"age\":\"40\"}`. ¿Qué da `ageFrom(text) + 1`?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`41`",
+              "es": "`41`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The age is a text here, and `+` with a text joins the two.",
+              "es": "Aquí la edad es un texto, y `+` con un texto une los dos."
+            }
+          },
+          {
+            "text": {
+              "en": "`'401'`",
+              "es": "`'401'`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The type says `number`, but the value is the text `'40'`. The member is now 401 years old, and no error appears.",
+              "es": "El tipo dice `number`, pero el valor es el texto `'40'`. El miembro tiene ahora 401 años, y no aparece ningún error."
+            }
+          },
+          {
+            "text": {
+              "en": "A compiler error",
+              "es": "Un error del compilador"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "`JSON.parse` gives `any`, so the compiler does not check.",
+              "es": "`JSON.parse` da `any`, así que el compilador no comprueba."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -202,7 +243,129 @@
           "en": "`void` is not one of these sets. It is the return type of a function that does not return a value. `any` is not a set either. It is an instruction to stop the check.",
           "es": "`void` no es uno de estos conjuntos. Es el tipo de retorno de una función que no devuelve ningún valor. `any` tampoco es un conjunto. Es una orden para detener la comprobación."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Four values start in `unknown`. Each check removes one of them, and the compiler gives the rest a smaller type. The short form `{ age }` is an object with that field.",
+          "es": "Cuatro valores empiezan en `unknown`. Cada comprobación quita uno, y el compilador da al resto un tipo más pequeño. La forma corta `{ age }` es un objeto con ese campo."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "smaller-sets",
+          "title": "Each check makes the set smaller",
+          "objects": [
+            {
+              "id": "a",
+              "label": "unknown"
+            },
+            {
+              "id": "b",
+              "label": "object | null"
+            },
+            {
+              "id": "c",
+              "label": "object"
+            },
+            {
+              "id": "d",
+              "label": "{ age }"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "typeof",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "!== null",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "'age' in",
+              "from": "c",
+              "to": "d"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "d",
+                "x": 0,
+                "y": 3
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "40, null, {}, {age}",
+          "b": "null, {}, {age}",
+          "c": "{}, {age}",
+          "d": "{age}"
+        },
+        "check": {
+          "question": {
+            "en": "After the three checks, which type does `value.age` have?",
+            "es": "Después de las tres comprobaciones, ¿qué tipo tiene `value.age`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`number`",
+                "es": "`number`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The field exists, but nobody looked at its value. It can be the text `'40'`.",
+                "es": "El campo existe, pero nadie ha mirado su valor. Puede ser el texto `'40'`."
+              }
+            },
+            {
+              "text": {
+                "en": "`any`",
+                "es": "`any`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The value started as `unknown`, so the check stays on.",
+                "es": "El valor empezó como `unknown`, así que la comprobación sigue activa."
+              }
+            },
+            {
+              "text": {
+                "en": "`unknown`",
+                "es": "`unknown`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "So `readAge` needs one more check, `typeof age !== 'number'`, before it can compare.",
+                "es": "Por eso `readAge` necesita una comprobación más, `typeof age !== 'number'`, antes de poder comparar."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

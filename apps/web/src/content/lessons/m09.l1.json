@@ -179,7 +179,48 @@
           "en": "Try a member of 64 with 35 years. The rule says that this member cannot retire. The new function returns `false`, so the member is in neither list. The connective is wrong.",
           "es": "Prueba con un miembro de 64 años con 35 años de cotización. La regla dice que este miembro no puede jubilarse. La función nueva devuelve `false`, así que el miembro no está en ninguna lista. El conector es incorrecto."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "Four members have the age and the years 66 and 35, 66 and 29, 64 and 35, 64 and 29. For how many does the first idea give `true`?",
+          "es": "Cuatro miembros tienen la edad y los años 66 y 35, 66 y 29, 64 y 35, 64 y 29. ¿Para cuántos da `true` la primera idea?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "1",
+              "es": "1"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Only 64 and 29 fails the two conditions. The rule refuses three members, so two are lost.",
+              "es": "Solo 64 y 29 falla en las dos condiciones. La regla rechaza a tres miembros, así que se pierden dos."
+            }
+          },
+          {
+            "text": {
+              "en": "2",
+              "es": "2"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The word \"and\" needs the two parts. A member with only one failure does not count.",
+              "es": "La palabra «y» necesita las dos partes. Un miembro con un solo fallo no cuenta."
+            }
+          },
+          {
+            "text": {
+              "en": "3",
+              "es": "3"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This is the correct number of members who cannot retire. The first idea does not find them all.",
+              "es": "Este es el número correcto de miembros que no pueden jubilarse. La primera idea no los encuentra a todos."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -393,7 +434,148 @@
         "tests",
         "proof",
         "limits"
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The member is 64 with 35 years, so `p` is false and `q` is true. Path 1 joins with \"and\" and then negates. Path 2 negates each part and then joins with \"or\". The two paths agree in each of the four cases.",
+          "es": "El miembro tiene 64 años de edad y 35 de cotización, así que `p` es falsa y `q` es verdadera. El camino 1 une con «y» y después niega. El camino 2 niega cada parte y después une con «o». Los dos caminos coinciden en cada uno de los cuatro casos."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "de-morgan",
+          "title": "Join and negate, or negate and join",
+          "objects": [
+            {
+              "id": "a",
+              "label": "p, q"
+            },
+            {
+              "id": "b",
+              "label": "p && q"
+            },
+            {
+              "id": "c",
+              "label": "!p, !q"
+            },
+            {
+              "id": "d",
+              "label": "boolean"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "&&",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "!",
+              "from": "b",
+              "to": "d"
+            },
+            {
+              "id": "h",
+              "label": "!, !",
+              "from": "a",
+              "to": "c"
+            },
+            {
+              "id": "i",
+              "label": "||",
+              "from": "c",
+              "to": "d"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "¬(p ∧ q) = ¬p ∨ ¬q",
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [
+                "h",
+                "i"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "false, true",
+          "b": "false",
+          "c": "true, false",
+          "d": "true"
+        },
+        "check": {
+          "question": {
+            "en": "A different plan says: \"age 65 or more, or 30 years or more\". Who cannot retire?",
+            "es": "Un plan distinto dice: «65 años o más, o 30 años de cotización o más». ¿Quién no puede jubilarse?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`age < 65 || years < 30`",
+                "es": "`age < 65 || years < 30`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A member of 66 with 29 years can retire in this plan, but this condition says no.",
+                "es": "Un miembro de 66 con 29 años de cotización puede jubilarse en este plan, pero esta condición dice que no."
+              }
+            },
+            {
+              "text": {
+                "en": "`age < 65 && years < 30`",
+                "es": "`age < 65 && years < 30`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The second law changes `||` to `&&`. The first idea of this lesson is the correct opposite of this other rule.",
+                "es": "La segunda ley cambia `||` por `&&`. La primera idea de esta lección es el opuesto correcto de esta otra regla."
+              }
+            },
+            {
+              "text": {
+                "en": "`age <= 65 && years <= 30`",
+                "es": "`age <= 65 && years <= 30`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The opposite of \"65 or more\" is \"less than 65\". A member of exactly 65 can retire.",
+                "es": "El opuesto de «65 o más» es «menos de 65». Un miembro de 65 exactos puede jubilarse."
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "example": {
