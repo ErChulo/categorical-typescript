@@ -41,7 +41,9 @@ export function LessonBody({
 
       {content.sections.map((section, sectionIndex) => (
         <section className="lesson-section" key={sectionIndex}>
-          <SectionHeading>{pick(section.heading)}</SectionHeading>
+          <SectionHeading>
+            <InlineText text={pick(section.heading)} />
+          </SectionHeading>
           {section.paragraphs.map((paragraph, index) => (
             <p key={index}>
               <InlineText text={pick(paragraph)} />

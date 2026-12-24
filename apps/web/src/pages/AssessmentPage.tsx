@@ -8,6 +8,7 @@ import {
   deriveModuleStatus,
   lessonProgress,
   missingPrerequisites,
+  nextModuleStep,
   nextVariant,
   referenceAnswersUnlocked,
   summarizeAttempts,
@@ -158,6 +159,8 @@ export function AssessmentPage() {
     return base;
   }
 
+  const nextModule = nextModuleStep(record, COURSE_MODULES)?.module;
+
   function drawPractice(): void {
     const result = openAssignment(module.id, 'practice', { fresh: true });
     if (result.ok) setPracticeError(null);
@@ -198,17 +201,6 @@ export function AssessmentPage() {
         {t('assessment.reviewedNotice', { module: module.id })}
       </p>
 
-      <PassingPolicy record={record} />
-
-      {assignment !== null && assignment.submittedAt === null && (
-        <p className="small muted">
-          {t('assessment.assignmentNote', {
-            count: assignment.assignment.itemIds.length,
-            items: assignment.assignment.itemIds.join(', '),
-          })}
-        </p>
-      )}
-
       {needed.length > 0 && (
         <p className="banner banner-warn">
           {t('assessment.locked', { module: needed.join(', ') })}
@@ -240,40 +232,17 @@ export function AssessmentPage() {
 
       {last !== undefined && <AttemptResultCard attempt={last} />}
 
-      <section>
-        <h2>{t('assessment.rubricTitle')}</h2>
-        <p className="small muted">{t('assessment.leadBank')}</p>
-        <p className="small muted">{t('assessment.evidenceRule')}</p>
-        <div className="table-scroll">
-          <table className="table rubric-table">
-            <thead>
-              <tr>
-                <th scope="col">{t('assessment.rubricPart')}</th>
-                <th scope="col">{t('assessment.rubricCriterion')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {assessment.parts.flatMap((part) =>
-                part.rubric.map((criterion, index) => (
-                  <tr key={`${part.id}-${criterion.id}`}>
-                    {index === 0 && (
-                      <th scope="row" rowSpan={part.rubric.length}>
-                        {pick(part.title)}
-                      </th>
-                    )}
-                    <td>{pick(criterion.text)}</td>
-                  </tr>
-                )),
-              )}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
       {state === 'PASSED' ? (
-        <p className="banner" role="status">
-          {t('assessment.modulePassed', { module: module.id })}
-        </p>
+        <div className="stack">
+          <p className="banner" role="status">
+            {t('assessment.modulePassed', { module: module.id })}
+          </p>
+          {nextModule !== undefined && (
+            <Link className="button" to={`/${lang}/chapter/${nextModule.id}`}>
+              {t('assessment.nextModule', { module: nextModule.id })}
+            </Link>
+          )}
+        </div>
       ) : needed.length > 0 ? null : summary.passed ? (
         <p className="banner" role="status">
           {t('assessment.pendingPass')}
@@ -302,6 +271,44 @@ export function AssessmentPage() {
           onSubmit={(input, responses) => submitAttempt(module.id, input, responses)}
         />
       )}
+
+      {assignment !== null && assignment.submittedAt === null && (
+        <p className="small muted">
+          {t('assessment.assignmentNote', {
+            count: assignment.assignment.itemIds.length,
+            items: assignment.assignment.itemIds.join(', '),
+          })}
+        </p>
+      )}
+
+      <details className="rubric-details">
+        <summary>{t('assessment.rubricTitle')}</summary>
+        <p className="small muted">{t('assessment.evidenceRule')}</p>
+        <div className="table-scroll">
+          <table className="table rubric-table">
+            <thead>
+              <tr>
+                <th scope="col">{t('assessment.rubricPart')}</th>
+                <th scope="col">{t('assessment.rubricCriterion')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {assessment.parts.flatMap((part) =>
+                part.rubric.map((criterion, index) => (
+                  <tr key={`${part.id}-${criterion.id}`}>
+                    {index === 0 && (
+                      <th scope="row" rowSpan={part.rubric.length}>
+                        {pick(part.title)}
+                      </th>
+                    )}
+                    <td>{pick(criterion.text)}</td>
+                  </tr>
+                )),
+              )}
+            </tbody>
+          </table>
+        </div>
+      </details>
 
       {referencesUnlocked && last !== undefined && (
         <section>
@@ -375,6 +382,8 @@ export function AssessmentPage() {
           )}
         </section>
       )}
+
+      <PassingPolicy record={record} />
     </div>
   );
 }

@@ -69,7 +69,6 @@ export function CapstonePage() {
       </nav>
 
       <header className="page-head">
-        <p className="small muted">{t('capstone.title')}</p>
         <h1>
           <span className="mono muted">{capstone.id}</span> {pick(capstone.title)}
         </h1>

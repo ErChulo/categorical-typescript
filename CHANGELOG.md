@@ -2,6 +2,22 @@
 
 All notable changes to this repository. Versions follow Keep a Changelog.
 
+## [Unreleased]
+
+### Changed
+
+- 65 lessons no longer start with the same sentence and the same two headings. Each one opens with
+  its own situation or question. The rules, the code and the answers are the same.
+- The interface text speaks to the learner with more natural sentences.
+- The assessment page shows the questions first, and links to the next module after a pass.
+- The curriculum has links to each phase and one filled button, for the next module.
+- The dashboard names the next lesson. Text lines are shorter.
+
+### Added
+
+- The Impeccable design skill 4.13.20 (Apache-2.0) in `.claude/`, for development only. Its
+  telemetry is off. The course does not use it at run time.
+
 ## [1.2.0] - 2026-12-23
 
 ### Added

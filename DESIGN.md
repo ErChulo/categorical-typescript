@@ -48,7 +48,8 @@ Type
 - Body: `'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif`.
 - Code: `'Cascadia Mono', 'Cascadia Code', Consolas, Menlo, Monaco, monospace`.
 - h1: `clamp(2rem, 3.4vw, 3rem)`, weight 300. h2: `1.6rem`, weight 400. h3: `1.15rem`, weight 600.
-- Body 1rem / 1.65. Measure `70ch` (`--measure`).
+- Body 1rem / 1.65. Measure `60ch` (`--measure`): fewer than 80 characters for each line,
+  because `ch` is the width of a digit and most letters are narrower.
 
 Space and shape
 
@@ -64,6 +65,10 @@ Space and shape
   while open.
 - The chapter page is a two-column docs page: a 15rem lesson rail (the only lesson index) and
   a text column. The rail becomes a horizontal strip below 1000px.
+- The curriculum starts with one line of links to its phases. Only the next module has a filled
+  button; the others are ghost buttons.
+- The assessment page shows the questions first. The rubric, the assignment record and the course
+  checklist come after them.
 - Every other page is one column with a `page-head` rule under the title.
 - A footer line closes every page: application, curriculum and target TypeScript versions, in
   0.875rem muted mono. It is one line, never a panel.
@@ -108,6 +113,14 @@ Space and shape
 ## Motion
 
 None by default. Reduced motion is respected. No entrance animation.
+
+## Voice
+
+- ASD-STE100 rules apply: short sentences, active verbs, one meaning for each word.
+- Speak to one learner. Use "you". Join two related facts with "but", "so" or "because".
+- Each lesson opens with a different situation or question. Then the quoted rule follows, with the
+  label "The rule (fictional)".
+- Do not show internal codes, such as an ADR or an open-item number, on a page.
 
 ## Rules
 

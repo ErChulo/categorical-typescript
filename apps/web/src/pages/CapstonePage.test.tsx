@@ -720,7 +720,7 @@ describe('capstone attempt screen path', () => {
       'Cada parte también necesita evidencia escrita que no esté vacía.',
     );
     expect(container.textContent).toContain(
-      'Para aprobar se necesita una respuesta de evidencia no vacía en las cinco partes y notas de evidencia no vacías aquí.',
+      'Para aprobar, escribe evidencia en las cinco partes y en las notas de aquí.',
     );
     expect(button('Enviar intento del proyecto final')).toBeDefined();
     answerAll(true);
